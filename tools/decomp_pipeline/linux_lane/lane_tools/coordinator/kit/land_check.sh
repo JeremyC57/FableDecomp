@@ -74,6 +74,11 @@ for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py lmap.py h
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
 step() { local t=$(date +%s); printf '%s\t%s\t%s\t%s\n' "$1" "$(date -u +%T)" $((t - T0)) $((t - TP)) >> $L/STEPS.tsv; echo "[step $1] $(date -u +%T) +$((t - T0))s"; TP=$t; }
+# headgrade ADDR SOURCE: HEAD's grade of a landed row for the two step-7d guards (R-B2-1, R1c). First the census's reading of HEAD's exact source
+# (cache/<addr>.<sha1 of HEAD's file>.tsv, first line field 2), then reloc_audit.tsv at HEAD. (2026-12-22, B_LISTSWAP_1) That table was last
+# regenerated 2026-12-09, so its line may describe an older source: 0x004E74F8 reads DIFFER(30v27) there and RELOCATION_MATCH today. Empty = stop.
+headgrade() { local hs c g=; if git cat-file -e "HEAD:rebuild/src/compiled/$2" 2>/dev/null; then hs=$(git show "HEAD:rebuild/src/compiled/$2" | sha1sum | cut -c1-40); c=${CENSUS_CACHE:-$S/census/cache}/$1.$hs.tsv; [ -f "$c" ] && g=$(head -1 "$c" | cut -f2); fi
+  [ -n "$g" ] || g=$(git show HEAD:rebuild/oracles/reloc_audit.tsv 2>/dev/null | awk -F'\t' -v a="$1" '$1""==a""{print $2}' | head -1); echo "$g"; }
 stop() { step "stop"; echo "CHAIN_STOP $*"; exit 1; }
 pgrep -x wineserver32 >/dev/null || { (setsid wineserver -p </dev/null >/dev/null 2>&1 &); sleep 1; (setsid wine cmd /c echo boot </dev/null >/dev/null 2>&1 &); sleep 6; }
 [ -z "$(git status --porcelain -- rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1)" ] || stop "dirty tree under the landing paths"
@@ -556,19 +561,13 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/
     python3 $KT/leafeq.py --retail-addr $a $DA $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
     if grep -q '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt; then
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
-      hg=$(git show HEAD:rebuild/oracles/reloc_audit.tsv 2>/dev/null | awk -F'\t' -v a=$a '$1""==a""{print $2}' | head -1)
-      # (2026-12-20, CX1_CODASNP_1) reloc_audit.tsv was last regenerated 2026-12-09: a row landed since has no line, so HEAD's grade is the
-      # census's reading of HEAD's exact source (cache/<addr>.<sha1 of HEAD's file>.tsv, first line field 2); none when HEAD has no such file.
-      [ -n "$hg" ] || { hs=$(git show HEAD:rebuild/src/compiled/$src 2>/dev/null | sha1sum | cut -c1-40); git cat-file -e HEAD:rebuild/src/compiled/$src 2>/dev/null && [ -f ${CENSUS_CACHE:-$S/census/cache}/$a.$hs.tsv ] && hg=$(head -1 ${CENSUS_CACHE:-$S/census/cache}/$a.$hs.tsv | cut -f2); }
+      hg=$(headgrade "$a" "$src")
       [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: a data-addend accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
       echo "leaf equality $a: $(grep '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt | tr '\n' ' '); step-4 grade $ng = HEAD $hg (R-B2-1)" | tee -a $L/LEAFEQ_DATA_ADDEND.txt; fi
     # (P4B_TOOLS_AL, ruling R1c) an alignment-only accept also needs the row's step-4 grade unchanged against HEAD's (reloc_audit.tsv at HEAD)
     if grep -q '^LEAFEQ_R1C ALIGN_ACCEPT' $L/LEAFEQ_$a.txt; then
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
-      hg=$(git show HEAD:rebuild/oracles/reloc_audit.tsv 2>/dev/null | awk -F'\t' -v a=$a '$1""==a""{print $2}' | head -1)
-      # (2026-12-20, CX1_CODASNP_1) reloc_audit.tsv was last regenerated 2026-12-09: a row landed since has no line, so HEAD's grade is the
-      # census's reading of HEAD's exact source (cache/<addr>.<sha1 of HEAD's file>.tsv, first line field 2); none when HEAD has no such file.
-      [ -n "$hg" ] || { hs=$(git show HEAD:rebuild/src/compiled/$src 2>/dev/null | sha1sum | cut -c1-40); git cat-file -e HEAD:rebuild/src/compiled/$src 2>/dev/null && [ -f ${CENSUS_CACHE:-$S/census/cache}/$a.$hs.tsv ] && hg=$(head -1 ${CENSUS_CACHE:-$S/census/cache}/$a.$hs.tsv | cut -f2); }
+      hg=$(headgrade "$a" "$src")
       [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: R1c alignment accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
       echo "leaf equality $a: $(grep '^LEAFEQ_R1C' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
     echo "leaf equality $a: $(tail -1 $L/LEAFEQ_$a.txt)"; done < $L/own_leq/plan.tsv; rm -rf $L/own_leq; fi

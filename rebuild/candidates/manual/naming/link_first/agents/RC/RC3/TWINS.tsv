@@ -1,0 +1,583 @@
+address	twin	twin_self	twin_callers	same_callees
+0043f750	00cb9200	??_G?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@QAEPAXI@Z {agree_pdb}	0	no
+004506c0	0042a1b6	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@Z {agree_std}	3	no
+004506c0	0042a20a	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@Z {agree_std}	2	no
+004506c0	0042a237	?_M_erase@?$_Rb_tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@U?$less@W4EUsedKeys@CManager@NUISystem@@@5@V?$allocator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@2@@Z {agree_std}	2	no
+004506c0	0042a264	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJW4EEngine2DLayer@@@std@@U?$_Select1st@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@@Z {agree_std}	2	no
+004506c0	0042fe07	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z {split_unknown} <map CAND ?erase@?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE?AV?$_Tree_iterator@V?$_Tree_val@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@@2@V?$_Tree_const_iterator@V?$_Tree_val@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@@2@0@Z>	9	no
+004506c0	004506ed	?LTextTreeWalkThrough_BuildTreeArray@@YIXPAULTextTreeWalkThrough@@UNodeArg@@@Z {split_unknown}	4	no
+004506c0	0045071a	?LTextTreeWalkThrough_BuildTreeArray@@YIXPAUCTree@@PAXPAUNode@@@Z {split_unknown}	2	no
+004506c0	00450747	?BuildTreeArray@CLTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z {split_unknown}	2	no
+004506c0	00450774	?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z {split_unknown}	2	no
+004506c0	004507a1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z {split_unknown} <map CAND ?erase@?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE?AV?$_Tree_iterator@V?$_Tree_val@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@@2@V?$_Tree_const_iterator@V?$_Tree_val@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@@2@0@Z>	10	no
+004506c0	004507ce	?_M_erase@?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETargetingType@@M@std@@@3@U?$less@W4ETargetingType@@@3@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ETargetingType@@M@std@@@2@@Z {agree_std}	2	no
+004506c0	004507fb	?_M_erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@Z {split_unknown} <map CAND ?erase@?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE?AV?$_Tree_iterator@V?$_Tree_val@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@@2@V?$_Tree_const_iterator@V?$_Tree_val@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@@2@0@Z>	7	no
+004506c0	00450828	?BuildTreeArray@CTree@@QAEXPAUNode@@@Z {split_unknown}	2	no
+004506c0	0045087c	?LTextTree_BuildTreeArray@@YIXPAULTextTree@@UNodePtr@@@Z {split_unknown}	2	no
+004506c0	004508a9	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004508d6	?_M_erase@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@Z {agree_std}	2	no
+004506c0	00450903	?_M_erase@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@Z {agree_std}	10	no
+004506c0	00450930	?BuildTreeArray@CFoo@@QAEXPAUNode@@@Z {split_unknown}	2	no
+004506c0	004da1cb	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004da1f8	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004da225	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@Z {agree_std}	2	no
+004506c0	004da252	?_M_erase@?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@U?$less@W4EHeroExperienceStatCategory@@@3@V?$allocator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@2@@Z {agree_std}	8	no
+004506c0	004da27f	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCDefString@@@std@@@2@@Z {split_unknown}	4	no
+004506c0	004da2ac	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z {agree_std}	5	no
+004506c0	004da2d9	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004da306	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004da333	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004da360	?_M_erase@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@Z {split_unknown} <map CAND ?erase@?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE?AV?$_Tree_iterator@V?$_Tree_val@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@@2@V?$_Tree_const_iterator@V?$_Tree_val@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@@2@0@Z>	4	no
+004506c0	004da38d	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004da3ba	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004da40e	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004da43b	?_M_erase@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@Z {split_unknown} <map CAND ?clear@?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAEXXZ>	4	no
+004506c0	004da468	?_M_erase@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@2@@Z {split_unknown} <map CAND ?clear@?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAEXXZ>	4	no
+004506c0	004da495	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	004da4c2	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z {split_unknown}	2	no
+004506c0	00578fa1	?_M_erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@Z {agree_std}	2	no
+004506c0	00578ff5	?_M_erase@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@2@@Z {agree_std}	2	no
+004506c0	00592bce	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@Z {agree_descriptive}	6	no
+004506c0	0059ad64	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z {split_unknown}	2	no
+004506c0	005b1904	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@Z {agree_std}	2	no
+004506c0	005b1931	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@Z {agree_std}	2	no
+004506c0	005ba78b	?_M_erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@AAEXPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@@Z {agree_std}	2	no
+004506c0	005ba7cc	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z {split_unknown}	2	no
+004506c0	005f80f4	?_M_erase@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@2@@Z {agree_std}	2	no
+00451add	0042b72b	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z {agree_std}	1	no
+00451add	0042b76c	??0?$_Rb_tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@U?$less@W4EUsedKeys@CManager@NUISystem@@@5@V?$allocator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@@std@@QAE@ABU?$less@W4EUsedKeys@CManager@NUISystem@@@1@ABV?$allocator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@1@@Z {agree_std}	1	no
+00451add	0042b7ad	??0?$_Rb_tree@JU?$pair@$$CBJW4EEngine2DLayer@@@std@@U?$_Select1st@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@1@@Z {agree_std}	1	no
+00451add	0042b7ee	??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@1@@Z {agree_std}	1	no
+00451add	0043019f	?LinkedList_Initialize@ListNodeOwner_0043019f@@QAEPAU1@KK@Z {split_unknown}	2	no
+00451add	004301c9	?ListNode_Construct@ListNodeOwner_004301c9@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	0045170f	?ListNode_Init@ListNodeOwner_0045170f@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00451739	?ListNode_Init_B@ListNodeOwner_00451739@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	0045177a	?ListNode_Init_C@ListNodeOwner_0045177a@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004517bb	?ListNode_Init_D@ListNodeOwner_004517bb@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004517e5	?ListNode_Init_E@ListNodeOwner_004517e5@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00451835	?ListNode_Init_F@ListNodeOwner_00451835@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00451876	?ListNode_Init_G@ListNodeOwner_00451876@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004518b7	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z {agree_std}	1	no
+00451add	00451916	?ListNode_Init_I@ListNodeOwner_00451916@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00451957	?ListNode_Init_J@ListNodeOwner_00451957@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00451998	?ListNode_Init_K@ListNodeOwner_00451998@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004519d9	?ListNode_Init_L@ListNodeOwner_004519d9@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00451a1a	?ListNode_Init_M@ListNodeOwner_00451a1a@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00451a5b	?ListNode_Init_N@ListNodeOwner_00451a5b@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00451a9c	?ListNode_Init_O@ListNodeOwner_00451a9c@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00485ac5	?ListNode_Initialize_Circular@ListNodeOwner_00485ac5@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd0ee	?CopyBackBufferToTexture_InitSurface1@ListNodeOwner_004dd0ee@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd12f	?CopyBackBufferToTexture_InitSurface2@ListNodeOwner_004dd12f@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd170	?TextureFormat_Handler_01@ListNodeOwner_004dd170@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd19a	??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@1@@Z {agree_std}	1	no
+00451add	004dd1f2	?TextureFormat_Handler_03@ListNodeOwner_004dd1f2@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd233	?TextureFormat_Handler_04@ListNodeOwner_004dd233@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd25d	?TextureFormat_Handler_05@ListNodeOwner_004dd25d@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd287	??0?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z {agree_descriptive}	1	no
+00451add	004dd2d7	?TextureFormat_Handler_07@ListNodeOwner_004dd2d7@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd301	?TextureFormat_Handler_08@ListNodeOwner_004dd301@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd342	?TextureFormat_Handler_09@ListNodeOwner_004dd342@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd383	?TextureFormat_Handler_10@ListNodeOwner_004dd383@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd3c4	?TextureFormat_Handler_11@ListNodeOwner_004dd3c4@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd405	?TextureFormat_Handler_12@ListNodeOwner_004dd405@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd446	?TextureFormat_Handler_13@ListNodeOwner_004dd446@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd487	?TextureFormat_Handler_14@ListNodeOwner_004dd487@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd4b1	?TextureFormat_Handler_15@ListNodeOwner_004dd4b1@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd501	??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z {agree_std}	1	no
+00451add	004dd542	??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@1@@Z {agree_std}	1	no
+00451add	004dd583	?TextureFormat_Handler_18@ListNodeOwner_004dd583@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	004dd5c4	?TextureFormat_Handler_19@ListNodeOwner_004dd5c4@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00579599	??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@K@std@@@1@@Z {agree_std}	1	no
+00451add	005795ec	??0?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@ABU?$less@W4EHeroAbility@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@1@@Z {agree_std}	1	no
+00451add	0057962d	??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@@std@@QAE@ABU?$less@W4EHeroTrainableStatType@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@1@@Z {agree_std}	1	no
+00451add	00579657	??0?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@QAE@ABU?$less@W4EHeroAbility@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@1@@Z {agree_std}	1	no
+00451add	00579681	??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@ABU?$less@W4EHeroTrainableStatType@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@1@@Z {agree_std}	1	no
+00451add	005805e3	?Container_InitLarge@ListNodeOwner_005805e3@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00593a9d	??0?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z {agree_std}	1	no
+00451add	00593b3f	?HashBucket_Init@ListNodeOwner_00593b3f@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	0059b06e	?Render_InitializeNode_24Byte@ListNodeOwner_0059b06e@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	005b20f5	?Render_InitializeNode_28Byte@ListNodeOwner_005b20f5@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	005b2136	?Render_InitializeNode_24Byte_Var@ListNodeOwner_005b2136@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	005b2177	?Render_InitializeNode_28Byte_Var@ListNodeOwner_005b2177@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	005b21ca	?Render_InitializeNode_24Byte_Var2@ListNodeOwner_005b21ca@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	005bb025	??0?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@W4EClothingSuitPart@@@1@@Z {agree_std}	1	no
+00451add	005bb066	?List_InitializeEmpty_24Bytes@ListNodeOwner_005bb066@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	005f8fbc	??0?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE@ABU?$less@W4EUISpellCategory@CTCInventoryAbilities@@@1@ABV?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@1@@Z {agree_std}	1	no
+00451add	00cd2d37	?CList_InitSentinelNode@ListNodeOwner_00cd2d37@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451add	00cd2d61	?CTree_InitSentinelNode@ListNodeOwner_00cd2d61@@QAEPAU1@KK@Z {split_unknown}	1	no
+00451b82	0042b8fc	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@Z {agree_std}	2	no
+00451b82	0043020a	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z {split_unknown} <map CAND ?clear@?$_Tree@V?$_Tmap_traits@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@$0A@@std@@@std@@QAEXXZ>	15	no
+00451b82	004857e0	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z {split_unknown}	2	no
+00451b82	004e35d4	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z {split_unknown}	2	no
+00451b82	00579435	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@@Z {split_unknown} <map CAND ??3@YAXPAX@Z>	17	no
+00451b82	0057fefb	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@@Z {split_unknown}	2	no
+004857e0	0042b8fc	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@Z {agree_std}	2	no
+004857e0	0043020a	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z {split_unknown} <map CAND ?clear@?$_Tree@V?$_Tmap_traits@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@$0A@@std@@@std@@QAEXXZ>	15	no
+004857e0	00451b82	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z {split_unknown}	2	no
+004857e0	004e35d4	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z {split_unknown}	2	no
+004857e0	00579435	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@@Z {split_unknown} <map CAND ??3@YAXPAX@Z>	17	no
+004857e0	0057fefb	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@@Z {split_unknown}	2	no
+00493503	0044f30f	-	0	yes
+00493503	004d6ee5	-	0	yes
+00493503	005b9de7	?allocate@?$allocator@VCEngineTextureMorph@@@std@@QAEPAVCEngineTextureMorph@@IPBX@Z {agree_std}	1	yes
+00493503	005b9fa9	-	0	yes
+00493503	005c0436	?allocate@?$allocator@VCItem@NInventory@@@std@@QAEPAVCItem@NInventory@@IPBX@Z {split_unknown}	5	yes
+00493503	00654991	-	0	yes
+00493503	006549f8	-	0	yes
+00493503	00654a14	-	0	yes
+004cb640	00680460	? {agree_std} <map STD ??$__push_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z>	1	yes
+004e35d4	0042b8fc	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@Z {agree_std}	2	no
+004e35d4	0043020a	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z {split_unknown} <map CAND ?clear@?$_Tree@V?$_Tmap_traits@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@$0A@@std@@@std@@QAEXXZ>	15	no
+004e35d4	00451b82	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z {split_unknown}	2	no
+004e35d4	004857e0	?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z {split_unknown}	2	no
+004e35d4	00579435	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@@Z {split_unknown} <map CAND ??3@YAXPAX@Z>	17	no
+004e35d4	0057fefb	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@@Z {split_unknown}	2	no
+0053cb02	0042b945	??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1@Z {agree_std}	1	no
+0053cb02	00579786	?Insert@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1@Z {split_unknown}	1	no
+00579786	0042b945	??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1@Z {agree_std}	1	no
+00579786	0053cb02	?Insert@CRetailList_0053cb02@@QAEXUSIterator_0053cb02@@PAX1@Z {split_unknown}	1	no
+0057988c	0042ab1c	??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ {split_unknown}	5	no
+0057988c	0042ab73	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ {agree_std}	26	no
+0057988c	0042abca	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ {agree_std}	117	no
+0057988c	0042ac25	??1list_T_0042ac25@std@@QAE@XZ {split_fixable}	5	no
+0057988c	0042b755	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ {split_unknown} <map CAND ??1?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ>	6	no
+0057988c	0042b796	??1?$_Rb_tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@U?$less@W4EUsedKeys@CManager@NUISystem@@@5@V?$allocator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@@std@@QAE@XZ {agree_std}	2	no
+0057988c	0042b7d7	??1?$_Rb_tree@JU?$pair@$$CBJW4EEngine2DLayer@@@std@@U?$_Select1st@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@@std@@QAE@XZ {agree_std}	2	no
+0057988c	0042ce63	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+0057988c	004301f3	??1list_T_004301f3@std@@QAE@XZ {standin}	1	no
+0057988c	004302cd	??1list_T_004302cd@std@@QAE@XZ {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@$00@std@@@std@@QAE@XZ>	9	no
+0057988c	00450dab	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	4	no
+0057988c	00451763	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_fixable} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	4	no
+0057988c	004517a4	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_fixable} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	9	no
+0057988c	0045180f	??1list_T_0045180f@std@@QAE@XZ {split_unknown}	2	no
+0057988c	0045185f	?dtor_0045185f@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	004518a0	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	004518e1	??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ {agree_std}	5	no
+0057988c	00451940	??1?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETargetingType@@M@std@@@3@U?$less@W4ETargetingType@@@3@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+0057988c	00451981	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+0057988c	004519c2	?dtor_004519c2@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+0057988c	00451a03	?dtor_00451a03@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+0057988c	00451a44	?dtor_00451a44@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	00451a85	??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+0057988c	00451ac6	??1?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ {agree_std}	7	no
+0057988c	00451b07	??1list_T_00451b07@std@@QAE@XZ {split_fixable}	3	no
+0057988c	004543af	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1 ??1?$_Tree@V?$_Tmap_traits@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@$0A@@std@@@std@@QAE@XZ>	2	no
+0057988c	004543c6	??1list_T_004543c6@std@@QAE@XZ {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@$00@std@@@std@@QAE@XZ>	2	no
+0057988c	00485e45	??1?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ {agree_std}	3	no
+0057988c	00493bdd	??1?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@XZ {agree_std}	4	no
+0057988c	004db5bb	??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ {split_fixable} <map CAND __CxxThrowException@8>	16	no
+0057988c	004db68f	??1list_T_004db68f@std@@QAE@XZ {split_unknown}	2	no
+0057988c	004dd118	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+0057988c	004dd159	@OnReadFinished_2@4 {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+0057988c	004dd1c4	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	9	no
+0057988c	004dd1db	??1?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@U?$less@W4EHeroExperienceStatCategory@@@3@V?$allocator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@@std@@QAE@XZ {agree_std}	4	no
+0057988c	004dd21c	??1?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@XZ {agree_std}	6	no
+0057988c	004dd2b1	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ {agree_std}	6	no
+0057988c	004dd32b	?OnReadFinished_6@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+0057988c	004dd36c	?OnReadFinished_7@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@QAE@XZ>	2	no
+0057988c	004dd3ad	?OnReadFinished_8@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@XZ>	3	no
+0057988c	004dd3ee	?OnReadFinished_9@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+0057988c	004dd42f	?OnReadFinished_10@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+0057988c	004dd470	?OnReadFinished_11@@YIXPAUCActiveFile@@@Z {split_fixable}	3	no
+0057988c	004dd4db	??1list_T_004dd4db@std@@QAE@XZ {split_unknown}	2	no
+0057988c	004dd52b	??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ {agree_std}	3	no
+0057988c	004dd56c	??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+0057988c	004dd5ad	??1list_T_004dd5ad@std@@QAE@XZ {split_fixable} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+0057988c	004dd5ee	??1list_T_004dd5ee@std@@QAE@XZ {split_fixable} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+0057988c	004dfb47	?OnReadFinished_15@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	004e1bbb	?dtor_004e1bbb@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	004e350f	??1?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@XZ {agree_std}	2	no
+0057988c	004e6df5	?OnReadFinished_3@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@$0A@@std@@@std@@QAE@XZ>	2	no
+0057988c	004e81e4	??1?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@XZ {agree_std}	2	no
+0057988c	004e81fb	??1?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+0057988c	004eb98f	??1list_T_004eb98f@std@@QAE@XZ {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@4@$0A@@std@@@std@@QAE@XZ>	2	no
+0057988c	0053c965	??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ {agree_std}	5	no
+0057988c	0053c9bc	??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ {agree_pdb}	2	no
+0057988c	005792da	??1?$_List_base@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE@XZ {agree_std}	2	no
+0057988c	00579616	??1?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ {agree_std}	4	no
+0057988c	005796ab	??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+0057988c	00579faa	??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+0057988c	00579fc1	??1list_T_00579fc1@std@@QAE@XZ {split_unknown}	2	no
+0057988c	0057fdbd	??1list_T_0057fdbd@std@@QAE@XZ {split_unknown}	2	no
+0057988c	00580a64	?OnReadFinished_12@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	005931f5	??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ {agree_std}	2	no
+0057988c	005932a3	??1?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@XZ {split_unknown}	2	no
+0057988c	00593ac7	??1?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@XZ {agree_std}	3	no
+0057988c	00593b03	??1?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE@XZ {split_unknown}	2	no
+0057988c	005940d5	??1?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Select1st@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@U?$less@VCDateAndTime@@@3@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@@std@@QAE@XZ {agree_descriptive}	2	no
+0057988c	0059b098	??1?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+0057988c	005b211f	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@XZ {agree_std}	3	no
+0057988c	005b2160	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE@XZ {agree_std}	4	no
+0057988c	005b21f4	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@XZ {agree_std}	3	no
+0057988c	005b2847	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@XZ {agree_std}	4	no
+0057988c	005bb04f	??1?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAE@XZ {agree_std}	4	no
+0057988c	005bb090	??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ {split_unknown} <map CAND ??1?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ>	3	no
+0057988c	005bb5ae	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	005d864b	??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ {split_unknown}	3	no
+0057988c	005f8908	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	3	no
+0057988c	005f8fe6	??1?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ {agree_std}	2	no
+0057988c	005f900a	??1?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ {agree_std}	2	no
+0057988c	0065f1c8	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	0065f1fa	?OnReadFinished_65f1fa@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	0065f22c	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	0065f300	?OnReadFinished_65f300@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	006605fa	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	00660611	?OnReadFinished_660611@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	00660628	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	0066063f	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	00660656	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+0057988c	0066066d	??1?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@XZ {split_unknown}	2	no
+0057988c	00cd31d2	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+0057988c	00cd3211	??1?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@XZ {split_unknown}	2	no
+00579cfb	0042a944	??0?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABU01@@Z {agree_std}	2	no
+00579cfb	0042cd84	??0CDeletion@NUISystem@@QAE@ABV01@@Z {agree_pdb}	88	no
+00579cfb	0047be30	-	0	no
+00579cfb	0048b060	-	0	no
+00579cfb	004cf260	-	0	no
+00579cfb	004cf380	-	0	no
+00579cfb	005358e0	-	0	no
+00579cfb	005648c0	-	0	no
+00579cfb	00564b20	??0?$pair@MVCWideString@@@std@@QAE@ABU01@@Z {agree_pdb}	1	no
+00579cfb	00569200	-	0	no
+00579cfb	0056c760	-	0	no
+00579cfb	0056cb60	??0SPairLongCSecond_004b73a0@@QAE@ABU0@@Z {split_unknown}	1	no
+00579cfb	0056d680	-	0	no
+00579cfb	0056dab0	??0SPairLongCSecond_0056d490@@QAE@ABU0@@Z {split_unknown}	1	no
+00579cfb	00579cde	??0?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@QAE@ABU01@@Z {agree_std}	2	yes
+00579cfb	00579e1b	??$?0W4EHeroAbility@@USExpSpendUndo@@@?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@QAE@ABU?$pair@W4EHeroAbility@@USExpSpendUndo@@@1@@Z {agree_std}	1	yes
+00579cfb	00579e4e	??$?0W4EHeroTrainableStatType@@USExpSpendUndo@@@?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@QAE@ABU?$pair@W4EHeroTrainableStatType@@USExpSpendUndo@@@1@@Z {agree_std}	1	yes
+00579cfb	005b1653	??0?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAE@ABU01@@Z {agree_descriptive}	2	no
+00579cfb	005bb37d	??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z {agree_std}	2	no
+00579cfb	006192d0	-	0	no
+00579cfb	00622d80	-	0	no
+00579cfb	00622fd0	-	0	no
+00579cfb	00623010	-	0	no
+00579cfb	0062fce0	-	0	no
+00579cfb	006951a0	??0SPairLongCSecond_0099ec30@@QAE@ABU0@@Z {split_unknown}	1	no
+00579cfb	00695310	-	0	no
+00579cfb	006dc610	-	0	no
+00579cfb	006dc8d0	-	0	no
+00579cfb	006e6cd0	-	0	no
+00579cfb	006e6d10	-	0	no
+00579cfb	0071f830	-	0	no
+00579cfb	00728a00	-	0	no
+00579cfb	00728b90	-	0	no
+00579cfb	0074f3c0	-	0	no
+00579cfb	0074f3e0	-	0	no
+00579cfb	0078e780	-	0	no
+00579cfb	00793c80	-	0	no
+00579cfb	008233a0	-	0	no
+00579cfb	008237e0	-	0	no
+00579cfb	0086ce90	-	0	no
+00579cfb	00992610	-	0	no
+00579cfb	00992870	-	0	no
+00579cfb	009c9b50	-	0	no
+00579cfb	009c9d00	-	0	no
+00579cfb	00a33030	-	0	no
+00579cfb	00a70180	-	0	no
+00579cfb	00ae70a0	-	0	no
+00579cfb	00ae7640	-	0	no
+00579cfb	00af6c90	-	0	no
+00579cfb	00b98100	-	0	no
+00579cfb	00bd88d0	-	0	no
+00579cfb	00bf8d60	-	0	no
+00579cfb	00bf8e00	-	0	no
+00579cfb	00cd2395	??0?$pair@$$CBHVCCharString@@@std@@QAE@ABU01@@Z {agree_std}	2	no
+00579fc1	0042ab1c	??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ {split_unknown}	5	no
+00579fc1	0042ab73	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ {agree_std}	26	no
+00579fc1	0042abca	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ {agree_std}	117	no
+00579fc1	0042ac25	??1list_T_0042ac25@std@@QAE@XZ {split_fixable}	5	no
+00579fc1	0042b755	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ {split_unknown} <map CAND ??1?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ>	6	no
+00579fc1	0042b796	??1?$_Rb_tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@U?$less@W4EUsedKeys@CManager@NUISystem@@@5@V?$allocator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	0042b7d7	??1?$_Rb_tree@JU?$pair@$$CBJW4EEngine2DLayer@@@std@@U?$_Select1st@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@2@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	0042ce63	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	004301f3	??1list_T_004301f3@std@@QAE@XZ {standin}	1	no
+00579fc1	004302cd	??1list_T_004302cd@std@@QAE@XZ {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@$00@std@@@std@@QAE@XZ>	9	no
+00579fc1	00450dab	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	4	no
+00579fc1	00451763	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_fixable} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	4	no
+00579fc1	004517a4	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_fixable} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	9	no
+00579fc1	0045180f	??1list_T_0045180f@std@@QAE@XZ {split_unknown}	2	no
+00579fc1	0045185f	?dtor_0045185f@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	004518a0	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	004518e1	??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ {agree_std}	5	no
+00579fc1	00451940	??1?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETargetingType@@M@std@@@3@U?$less@W4ETargetingType@@@3@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	00451981	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+00579fc1	004519c2	?dtor_004519c2@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+00579fc1	00451a03	?dtor_00451a03@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+00579fc1	00451a44	?dtor_00451a44@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	00451a85	??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	00451ac6	??1?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ {agree_std}	7	no
+00579fc1	00451b07	??1list_T_00451b07@std@@QAE@XZ {split_fixable}	3	no
+00579fc1	004543af	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1 ??1?$_Tree@V?$_Tmap_traits@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@$0A@@std@@@std@@QAE@XZ>	2	no
+00579fc1	004543c6	??1list_T_004543c6@std@@QAE@XZ {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@$00@std@@@std@@QAE@XZ>	2	no
+00579fc1	00485e45	??1?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ {agree_std}	3	no
+00579fc1	00493bdd	??1?$_List_base@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@QAE@XZ {agree_std}	4	no
+00579fc1	004db5bb	??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ {split_fixable} <map CAND __CxxThrowException@8>	16	no
+00579fc1	004db68f	??1list_T_004db68f@std@@QAE@XZ {split_unknown}	2	no
+00579fc1	004dd118	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+00579fc1	004dd159	@OnReadFinished_2@4 {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+00579fc1	004dd1c4	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	9	no
+00579fc1	004dd1db	??1?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@U?$less@W4EHeroExperienceStatCategory@@@3@V?$allocator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@@std@@QAE@XZ {agree_std}	4	no
+00579fc1	004dd21c	??1?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@XZ {agree_std}	6	no
+00579fc1	004dd2b1	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ {agree_std}	6	no
+00579fc1	004dd32b	?OnReadFinished_6@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+00579fc1	004dd36c	?OnReadFinished_7@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@QAE@XZ>	2	no
+00579fc1	004dd3ad	?OnReadFinished_8@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@XZ>	3	no
+00579fc1	004dd3ee	?OnReadFinished_9@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+00579fc1	004dd42f	?OnReadFinished_10@@YIXPAUCActiveFile@@@Z {split_unknown} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	3	no
+00579fc1	004dd470	?OnReadFinished_11@@YIXPAUCActiveFile@@@Z {split_fixable}	3	no
+00579fc1	004dd4db	??1list_T_004dd4db@std@@QAE@XZ {split_unknown}	2	no
+00579fc1	004dd52b	??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ {agree_std}	3	no
+00579fc1	004dd56c	??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	004dd5ad	??1list_T_004dd5ad@std@@QAE@XZ {split_fixable} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+00579fc1	004dd5ee	??1list_T_004dd5ee@std@@QAE@XZ {split_fixable} <map P1a ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@@std@@QAE@XZ>	2	no
+00579fc1	004dfb47	?OnReadFinished_15@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	004e1bbb	?dtor_004e1bbb@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	004e350f	??1?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	004e6df5	?OnReadFinished_3@@YIXPAUCActiveFile@@@Z {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@$0A@@std@@@std@@QAE@XZ>	2	no
+00579fc1	004e81e4	??1?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	004e81fb	??1?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	004eb98f	??1list_T_004eb98f@std@@QAE@XZ {split_unknown} <map CAND ??1?$_Tree@V?$_Tmap_traits@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@4@$0A@@std@@@std@@QAE@XZ>	2	no
+00579fc1	0053c965	??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ {agree_std}	5	no
+00579fc1	0053c9bc	??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ {agree_pdb}	2	no
+00579fc1	005792da	??1?$_List_base@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	00579616	??1?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ {agree_std}	4	no
+00579fc1	005796ab	??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	0057988c	??1list_T_0057988c@std@@QAE@XZ {split_unknown}	2	no
+00579fc1	00579faa	??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	0057fdbd	??1list_T_0057fdbd@std@@QAE@XZ {split_unknown}	2	no
+00579fc1	00580a64	?OnReadFinished_12@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	005931f5	??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	005932a3	??1?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@XZ {split_unknown}	2	no
+00579fc1	00593ac7	??1?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@XZ {agree_std}	3	no
+00579fc1	00593b03	??1?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE@XZ {split_unknown}	2	no
+00579fc1	005940d5	??1?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Select1st@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@U?$less@VCDateAndTime@@@3@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@@std@@QAE@XZ {agree_descriptive}	2	no
+00579fc1	0059b098	??1?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	005b211f	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@XZ {agree_std}	3	no
+00579fc1	005b2160	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE@XZ {agree_std}	4	no
+00579fc1	005b21f4	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@XZ {agree_std}	3	no
+00579fc1	005b2847	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@XZ {agree_std}	4	no
+00579fc1	005bb04f	??1?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAE@XZ {agree_std}	4	no
+00579fc1	005bb090	??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ {split_unknown} <map CAND ??1?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ>	3	no
+00579fc1	005bb5ae	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	005d864b	??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ {split_unknown}	3	no
+00579fc1	005f8908	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	3	no
+00579fc1	005f8fe6	??1?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	005f900a	??1?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	0065f1c8	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	0065f1fa	?OnReadFinished_65f1fa@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	0065f22c	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	0065f300	?OnReadFinished_65f300@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	006605fa	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	00660611	?OnReadFinished_660611@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	00660628	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	0066063f	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	00660656	?OnReadFinished@@YIXPAUCActiveFile@@@Z {split_unknown}	2	no
+00579fc1	0066066d	??1?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@XZ {split_unknown}	2	no
+00579fc1	00cd31d2	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@QAE@XZ {agree_std}	2	no
+00579fc1	00cd3211	??1?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@XZ {split_unknown}	2	no
+005bb4e6	005f9495	?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z {split_unknown}	2	no
+0065f4e2	0042a291	??0CVector_0042a291@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f4e2	0042a2ec	??0CVector_0042a2ec@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f4e2	0042b2ea	??0CVector_0042b2ea@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f4e2	0053c8d0	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z {agree_std}	2	no
+0065f4e2	00655cdc	??0CVector_00655cdc@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	2	no
+0065f4e2	0065f50a	??0CVector_0065f50a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f4e2	0065f532	??0CVector_0065f532@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f4e2	0065f55a	??0CVector_0065f55a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f4e2	0065f582	??0CVector_0065f582@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f4e2	0065f5aa	??0CVector_0065f5aa@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f50a	0042a291	??0CVector_0042a291@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f50a	0042a2ec	??0CVector_0042a2ec@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f50a	0042b2ea	??0CVector_0042b2ea@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f50a	0053c8d0	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z {agree_std}	2	no
+0065f50a	00655cdc	??0CVector_00655cdc@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	2	no
+0065f50a	0065f4e2	??0CVector_0065f4e2@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f50a	0065f532	??0CVector_0065f532@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f50a	0065f55a	??0CVector_0065f55a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f50a	0065f582	??0CVector_0065f582@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f50a	0065f5aa	??0CVector_0065f5aa@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f532	0042a291	??0CVector_0042a291@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f532	0042a2ec	??0CVector_0042a2ec@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f532	0042b2ea	??0CVector_0042b2ea@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f532	0053c8d0	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z {agree_std}	2	no
+0065f532	00655cdc	??0CVector_00655cdc@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	2	no
+0065f532	0065f4e2	??0CVector_0065f4e2@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f532	0065f50a	??0CVector_0065f50a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f532	0065f55a	??0CVector_0065f55a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f532	0065f582	??0CVector_0065f582@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f532	0065f5aa	??0CVector_0065f5aa@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f55a	0042a291	??0CVector_0042a291@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f55a	0042a2ec	??0CVector_0042a2ec@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f55a	0042b2ea	??0CVector_0042b2ea@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f55a	0053c8d0	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z {agree_std}	2	no
+0065f55a	00655cdc	??0CVector_00655cdc@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	2	no
+0065f55a	0065f4e2	??0CVector_0065f4e2@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f55a	0065f50a	??0CVector_0065f50a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f55a	0065f532	??0CVector_0065f532@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f55a	0065f582	??0CVector_0065f582@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f55a	0065f5aa	??0CVector_0065f5aa@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f582	0042a291	??0CVector_0042a291@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f582	0042a2ec	??0CVector_0042a2ec@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f582	0042b2ea	??0CVector_0042b2ea@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f582	0053c8d0	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z {agree_std}	2	no
+0065f582	00655cdc	??0CVector_00655cdc@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	2	no
+0065f582	0065f4e2	??0CVector_0065f4e2@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f582	0065f50a	??0CVector_0065f50a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f582	0065f532	??0CVector_0065f532@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f582	0065f55a	??0CVector_0065f55a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f582	0065f5aa	??0CVector_0065f5aa@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f5aa	0042a291	??0CVector_0042a291@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f5aa	0042a2ec	??0CVector_0042a2ec@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f5aa	0042b2ea	??0CVector_0042b2ea@@QAE@USIterator@@0@Z {split_unknown}	1	no
+0065f5aa	0053c8d0	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z {agree_std}	2	no
+0065f5aa	00655cdc	??0CVector_00655cdc@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	2	no
+0065f5aa	0065f4e2	??0CVector_0065f4e2@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f5aa	0065f50a	??0CVector_0065f50a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f5aa	0065f532	??0CVector_0065f532@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f5aa	0065f55a	??0CVector_0065f55a@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+0065f5aa	0065f582	??0CVector_0065f582@@QAE@USIterator@@0@Z {split_unknown} <map CAND ??$_Find@V?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@std@@PAVCThing@@@std@@YI?AV?$_List_unchecked_iterator@V?$_List_val@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@0@V10@0ABQAVCThing@@@Z>	1	no
+00709510	00569940	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ {split_unknown} <map CAND ??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ>	22	yes
+00709510	00569a40	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+00709510	00709580	?Destroy_CRetailVector_00709580@CRetailVector_00709580@@QAEXXZ {split_unknown}	1	yes
+00709510	007659b0	-	0	yes
+00709510	00765ad0	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+00709510	00770950	?_M_clear@?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@IAEXXZ {agree_descriptive}	1	yes
+00709510	007dc890	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_fixable}	1	yes
+00709510	007dc930	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+00709510	0085e9c0	?Destroy_CRetailVector_0085e9c0@CRetailVector_0085e9c0@@QAEXXZ {split_unknown}	1	yes
+00709510	0085ea00	-	0	yes
+00709510	00a73ae0	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_fixable}	2	yes
+00709510	00a74f70	?_M_clear@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@IAEXXZ {agree_std}	1	yes
+00709510	00af78d0	??1?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ {agree_pdb}	3	yes
+00709510	00afe6b0	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+00709510	00bcda90	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+00709510	00bcdad0	??1CTrailArray@@QAE@XZ {agree_descriptive}	2	yes
+00709510	00f3f780	??1CRetailVector_SBufferEntry12@@QAE@XZ {agree_unverified}	1	yes
+00709510	00f3f820	?_M_clear@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXXZ {agree_descriptive}	2	yes
+0071f2e0	0071ea40	??$_M_allocate_and_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IPAV2@0@Z {agree_std}	1	yes
+0071f2e0	0071f380	??$_M_allocate_and_copy@PAV?$CDefPointer@$$CBVCTattooDef@@@@@?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@IAEPAV?$CDefPointer@$$CBVCTattooDef@@@@IPAV2@0@Z {agree_std}	1	yes
+0071f2e0	009ca610	??$_M_allocate_and_copy@PAVCDataBankGroupEntry@NGameText@@@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@IAEPAVCDataBankGroupEntry@NGameText@@IPAV23@0@Z {agree_std}	1	yes
+00721600	00448fc0	-	0	no
+00721600	00449000	-	0	no
+00721600	0047cc90	-	0	no
+00721600	004adaa0	?clear@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEXXZ {agree_pdb}	0	no
+00721600	004bb100	-	0	no
+00721600	0051a200	-	0	no
+00721600	0051bf40	-	0	no
+00721600	0051c7c0	-	0	no
+00721600	0051d5f0	-	0	no
+00721600	0052c2c0	-	0	no
+00721600	00553ff0	-	0	no
+00721600	005e2af0	-	0	no
+00721600	006258d0	-	0	no
+00721600	0069dae0	-	0	no
+00721600	006f4260	-	0	no
+00721600	006fc5a0	-	0	no
+00721600	00709800	-	0	no
+00721600	00721ad0	-	0	no
+00721600	00739870	-	0	no
+00721600	00765830	-	0	no
+00721600	0076c3f0	-	0	no
+00721600	0076c430	-	0	no
+00721600	00781a00	-	0	no
+00721600	008294b0	-	0	no
+00721600	0088a820	-	0	no
+00721600	008b3310	-	0	no
+00721600	009cb420	-	0	no
+00721600	009cb4a0	-	0	no
+00721600	009e7210	-	0	no
+00721600	00a2d7d0	-	0	no
+00721600	00a43c90	-	0	no
+00721600	00a46b10	-	0	no
+00721600	00a495a0	-	0	no
+00721600	00a4abd0	-	0	no
+00721600	00a5feb0	-	0	no
+00721600	00a6bc90	-	0	no
+00721600	00a82f00	-	0	no
+00721600	00a85b50	-	0	no
+00721600	00a8dd40	-	0	no
+00721600	00a97930	-	0	no
+00721600	00a979b0	-	0	no
+00721600	00aa94a0	-	0	no
+00721600	00ab3210	-	0	no
+00721600	00adcdd0	-	0	no
+00721600	00aea3f0	-	0	no
+00721600	00af1fd0	-	0	no
+00721600	00b83a50	-	0	no
+00721600	00b83e20	-	0	no
+00721600	00b97b20	-	0	no
+00721600	00cbc740	-	0	no
+00777080	005131d0	??$random_shuffle@PAPAVCThingAICreature@@@std@@YIXPAPAVCThingAICreature@@0@Z {agree_descriptive}	1	yes
+00777080	007304f0	??$random_shuffle@PAPAVCThingMarker@@@std@@YIXPAPAVCThingMarker@@0@Z {agree_std}	1	yes
+00777080	007d7860	??$random_shuffle@PAPAVCCard@@@std@@YIXPAPAVCCard@@0@Z {agree_std}	2	yes
+00789515	0053cfc2	?push_back@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAEXABV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@@Z {agree_pdb}	4	no
+00789515	005bc237	?push_back@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAEXABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@@Z {agree_pdb}	12	no
+007f3de0	006b5b00	??1CIDrawEnvironmentTextureSet@@QAE@XZ {agree_pdb}	0	yes
+007f3de0	0090ba20	??1CDualArrayRecord@@QAE@XZ {standin}	0	yes
+0081e960	0081e9f0	?GetScriptedMapBrush@CMapBrushList_0081e9f0@@QAEPAUCModeBlock@@ABVCCharString@@@Z {standin}	0	yes
+0085e9c0	00569940	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ {split_unknown} <map CAND ??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ>	22	yes
+0085e9c0	00569a40	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+0085e9c0	00709510	?Destroy_CRetailVector_00709510@CRetailVector_00709510@@QAEXXZ {split_unknown}	1	yes
+0085e9c0	00709580	?Destroy_CRetailVector_00709580@CRetailVector_00709580@@QAEXXZ {split_unknown}	1	yes
+0085e9c0	007659b0	-	0	yes
+0085e9c0	00765ad0	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+0085e9c0	00770950	?_M_clear@?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@IAEXXZ {agree_descriptive}	1	yes
+0085e9c0	007dc890	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_fixable}	1	yes
+0085e9c0	007dc930	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+0085e9c0	0085ea00	-	0	yes
+0085e9c0	00a73ae0	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_fixable}	2	yes
+0085e9c0	00a74f70	?_M_clear@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@IAEXXZ {agree_std}	1	yes
+0085e9c0	00af78d0	??1?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ {agree_pdb}	3	yes
+0085e9c0	00afe6b0	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+0085e9c0	00bcda90	??1CRetailVector_SBufferEntry12@@QAE@XZ {split_unknown}	1	yes
+0085e9c0	00bcdad0	??1CTrailArray@@QAE@XZ {agree_descriptive}	2	yes
+0085e9c0	00f3f780	??1CRetailVector_SBufferEntry12@@QAE@XZ {agree_unverified}	1	yes
+0085e9c0	00f3f820	?_M_clear@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXXZ {agree_descriptive}	2	yes
+008aca50	008ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ {split_fixable} <map CAND ?_Tidy@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXXZ>	325	yes
+0090ba20	006b5b00	??1CIDrawEnvironmentTextureSet@@QAE@XZ {agree_pdb}	0	yes
+0090ba20	007f3de0	??1CDualArrayRecord@@QAE@XZ {standin}	0	yes
+009b20b0	004c34a0	?DestroyCountedPairValue_004c34a0@DestPair@@QAEXXZ {generated_linkonly}	0	yes
+009b20b0	004c4110	?DestroyCountedPairValue_004c4110@DestPair@@QAEXXZ {generated_linkonly}	0	yes
+009b20b0	005e0160	?DestroyCountedPairValue_005e0160@DestPair@@QAEXXZ {generated_linkonly}	0	yes
+009b20b0	005e0c00	?DestroyCountedPairValue_005e0c00@DestPair@@QAEXXZ {generated_linkonly}	0	yes
+009b20b0	009b3550	?DestroyCountedPairValue_009b3550@DestPair@@QAEXXZ {standin}	0	yes
+009b3550	004c34a0	?DestroyCountedPairValue_004c34a0@DestPair@@QAEXXZ {generated_linkonly}	0	yes
+009b3550	004c4110	?DestroyCountedPairValue_004c4110@DestPair@@QAEXXZ {generated_linkonly}	0	yes
+009b3550	005e0160	?DestroyCountedPairValue_005e0160@DestPair@@QAEXXZ {generated_linkonly}	0	yes
+009b3550	005e0c00	?DestroyCountedPairValue_005e0c00@DestPair@@QAEXXZ {generated_linkonly}	0	yes
+009b3550	009b20b0	?DestroyCountedPairValue_009b20b0@DestPair@@QAEXXZ {standin}	0	yes
+009ee7b0	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ {split_unknown}	4	yes
+009ee7b0	004a9cf0	?clear@?$_List_base@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAEXXZ {split_unknown} <map CAND ?clear@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAEXXZ>	7	yes
+009ee7b0	004b8050	?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ {split_unknown} <map P2 ?clear@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ>	33	yes
+009ee7b0	00510d40	?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ {split_unknown} <map P1a ?clear@?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAEXXZ>	11	yes
+009ee7b0	007c4e80	?clear_CRetailList_007c4e80@CRetailList_007c4e80@@QAEXXZ {split_unknown}	3	yes
+009ee7b0	00824580	?clear@?$_List_base@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAEXXZ {split_unknown}	4	yes
+009ee7b0	00834f90	?clear@?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ {split_unknown} <map CAND ?clear@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ>	7	yes
+009ee7b0	00882b80	?clear@?$_List_base@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXXZ {agree_std}	2	yes
+009ee7b0	00882c00	?clear@?$_List_base@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXXZ {split_unknown}	2	yes
+009ee7b0	00882c40	?clear@?$_List_base@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXXZ {split_unknown}	2	yes
+009ee7b0	008fbab0	?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ {split_unknown}	3	yes
+009ee7b0	009e4710	?clear@?$_List_base@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEXXZ {split_unknown} <map P1 ?clear@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEXXZ>	10	yes
+009ee7b0	00a53300	?clear@?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAEXXZ {split_unknown}	3	yes
+009ee7b0	00b0f630	?clear@?$_List_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXXZ {split_unknown} <map CAND ?clear@?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAEXXZ>	4	yes
+009ee7b0	00b3a760	?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ {split_unknown} <map CAND ?clear@?$list@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ>	4	yes
+009ee7b0	00cd4df0	?clear@?$_List_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ {split_unknown} <map CAND ?clear@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ>	4	yes
+00a5d4d0	00435fc0	-	0	yes
+00a5d4d0	006618f0	-	0	yes
+00a5d4d0	00712170	-	0	yes
+00a5d4d0	00732e10	-	0	yes
+00a5d4d0	00750ad0	-	0	yes
+00a5d4d0	0077d380	-	0	yes
+00a5d4d0	0079a5a0	-	0	yes
+00a5d4d0	007b0770	-	0	yes
+00a5d4d0	007c66d0	-	0	yes
+00a5d4d0	008388a0	-	0	yes
+00a5d4d0	008b9310	-	0	yes
+00a5d4d0	009fbf44	-	0	yes
+00a5d4d0	00a23d00	-	0	yes
+00bf5fe0	00543c90	?push_back@?$vector@UCEmbeddedIcon@CIconText@NUISystem@@V?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@@std@@QAEXABUCEmbeddedIcon@CIconText@NUISystem@@@Z {agree_pdb}	1	no
+00d34e80	00cdb8e0	-	0	yes
+00d34e80	00f26f70	??1?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@XZ {agree_pdb}	4	yes
+00d34e80	00f273b0	?_M_clear@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXXZ {agree_std}	1	yes
+00e54c10	00cdb8a0	-	0	yes

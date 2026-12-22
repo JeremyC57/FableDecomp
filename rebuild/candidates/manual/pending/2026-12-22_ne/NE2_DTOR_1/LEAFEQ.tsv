@@ -1,5 +1,4 @@
 address	head_leaf	new_leaf	map_old	map_new
-00428d39	?VecDel@T@@QAEPAXI@Z	??_GCAction@NUISystem@@QAEPAXI@Z	?Dtor_0053fd00@T@@QAEXXZ	??1CAction@NUISystem@@QAE@XZ
 004aca70	?VecDel@T@@QAEPAXI@Z	??_GCOpinionReactionManager@@QAEPAXI@Z	?Dtor_004ac800@T@@QAEXXZ	??1COpinionReactionManager@@QAE@XZ
 004ba740	?VecDel@T@@QAEPAXI@Z	??_GCActiveQuest@CQuestManager@@QAEPAXI@Z	?Dtor_004b9b90@T@@QAEXXZ	??1CActiveQuest@CQuestManager@@QAE@XZ
 004c4870	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCPrimitive@NGraphicAppearance@@QAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_004c4160@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CPrimitive@NGraphicAppearance@@QAE@XZ
@@ -8,7 +7,6 @@ address	head_leaf	new_leaf	map_old	map_new
 00512030	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCLevelFiles@CObject@CLevelLoader@@QAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_0050f980@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ
 0053e860	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_0042ab1c@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ
 00565530	?VecDel@T@@QAEPAXI@Z	??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z	?Dtor_008410d0@T@@QAEXXZ	??1LHHttp2@LHNetworkLib@@QAE@XZ
-005938d5	?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z	?AutoTinyScalarDestructor_005930f3@@YIXPAX@Z	??1?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@XZ
 005c18ef	?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAXI@Z	?AutoTinyScalarDestructor_00414ea0@@YIXPAX@Z	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
 005f8d31	?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEPAXI@Z	?AutoTinyScalarDestructor_005f8736@@YIXPAX@Z	??1?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@XZ
 00656ecc	?VecDel@T@@QAEPAXI@Z	??_GCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	?Dtor_006568bb@T@@QAEXXZ	??1CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@XZ

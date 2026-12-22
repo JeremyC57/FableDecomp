@@ -1,6 +1,5 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
 00414ea0	HAND	binding	binding	respell_existing_model	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	005c18ef	
-00428d39	HAND	self	self	respell_existing_model	??_GCAction@NUISystem@@QAEPAXI@Z	00428d39	
 0042ab1c	HAND	binding	binding	respell_existing_model	??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ	0053e860	
 004ac800	HAND	binding	binding	respell_existing_model	??1COpinionReactionManager@@QAE@XZ	004aca70	
 004aca70	HAND	self	self	respell_existing_model	??_GCOpinionReactionManager@@QAEPAXI@Z	004aca70	
@@ -16,10 +15,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00512030	HAND	self	self	respell_existing_model	??_GCLevelFiles@CObject@CLevelLoader@@QAEPAXI@Z	00512030	
 005127a0	HAND	binding	binding	respell_existing_model	??1?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ	00a81030	
 0053e860	HAND	self	self	respell_existing_model	??_G?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAXI@Z	0053e860	
-0053fd00	HAND	binding	binding	respell_existing_model	??1CAction@NUISystem@@QAE@XZ	00428d39	
 00565530	HAND	self	self	respell_existing_model	??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z	00565530	
-005930f3	HAND	binding	binding	respell_existing_model	??1?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@XZ	005938d5	
-005938d5	HAND	self	self	respell_existing_model	??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z	005938d5	
 005c18ef	HAND	self	self	respell_existing_model	??_G?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAXI@Z	005c18ef	
 005f8736	HAND	binding	binding	respell_existing_model	??1?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@XZ	005f8d31	
 005f8d31	HAND	self	self	respell_existing_model	??_G?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEPAXI@Z	005f8d31	
@@ -48,8 +44,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00a780b0	HAND	binding	binding	respell_existing_model	??1CNavConnectorNode@@QAE@XZ	00a82360	
 00a81030	HAND	self	self	respell_existing_model	??_G?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAXI@Z	00a81030	
 00a82360	HAND	self	self	respell_existing_model	??_GCNavConnectorNode@@QAEPAXI@Z	00a82360	
-00a851e0	HAND	binding	binding	respell_existing_model	??1CNavigationLayer@CNavQuadTree@@QAE@XZ	00a857b0	
-00a857b0	HAND	self	self	respell_existing_model	??_GCNavigationLayer@CNavQuadTree@@QAEPAXI@Z	00a857b0	
 00ab34c0	HAND	binding	binding	respell_existing_model	??1CBoneInfo@C3DAnimationBuilder@@QAE@XZ	00ab3620	
 00ab3620	HAND	self	self	respell_existing_model	??_GCBoneInfo@C3DAnimationBuilder@@QAEPAXI@Z	00ab3620	
 00ad4a70	HAND	binding	binding	respell_existing_model	??1CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ	00ad5c30	

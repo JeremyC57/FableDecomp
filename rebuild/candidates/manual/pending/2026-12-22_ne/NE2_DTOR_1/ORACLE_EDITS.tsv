@@ -1,5 +1,4 @@
 address	field	old	new
-00428d39	name	CAction::`scalar deleting destructor'	NUISystem::CAction::`scalar deleting destructor'
 004ba740	name	CActiveQuest::`scalar deleting destructor'	CQuestManager::CActiveQuest::`scalar deleting destructor'
 004c4870	name	_global::ScalarDeletingDtor_of_CEnginePrimitiveHandle_derived_004c4870	NGraphicAppearance::CPrimitive::`scalar deleting destructor'
 004d1fc0	name	_global::ScalarDeletingDtor_004d1fc0	CSubtitledMessage::`scalar deleting destructor'
@@ -7,7 +6,6 @@ address	field	old	new
 00512030	name	CLevelFiles::`scalar deleting destructor'	CLevelLoader::CObject::CLevelFiles::`scalar deleting destructor'
 0053e860	name	_global::ScalarDeletingDtor_0053e860	std::list<NUISystem::CActionParam *>::`scalar deleting destructor'
 00565530	name	_global::ScalarDeletingDtor_00565530	LHNetworkLib::LHHttp2::`scalar deleting destructor'
-005938d5	name	_global::ScalarDeletingDtor_005938d5	std::pair<long, CDefPointer<CContextSensitiveItemDef const>>::`scalar deleting destructor'
 005f8d31	name	_global::ScalarDeletingDtor_005f8d31	std::pair<long, CDefPointer<CHeroAbilityDef const>>::`scalar deleting destructor'
 00656ecc	name	_global::ScalarDeletingDtor_00656ecc	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick::`scalar deleting destructor'
 006685f0	name	_global::ScalarDeletingDtor_006685f0	CCreatureInteraction::`scalar deleting destructor'

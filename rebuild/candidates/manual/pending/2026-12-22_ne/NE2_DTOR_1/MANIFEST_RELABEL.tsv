@@ -1,5 +1,4 @@
 address	module	name	manifest_name_now	manifest_module_now
-00428d39	NUISystem::CAction	`scalar deleting destructor'	`scalar deleting destructor'	CAction
 004ba740	CQuestManager::CActiveQuest	`scalar deleting destructor'	`scalar deleting destructor'	CActiveQuest
 004c4870	NGraphicAppearance::CPrimitive	`scalar deleting destructor'	ScalarDeletingDtor_of_CEnginePrimitiveHandle_derived_004c4870	_global
 004d1fc0	CSubtitledMessage	`scalar deleting destructor'	ScalarDeletingDtor_004d1fc0	_global
@@ -7,7 +6,6 @@ address	module	name	manifest_name_now	manifest_module_now
 00512030	CLevelLoader::CObject::CLevelFiles	`scalar deleting destructor'	`scalar deleting destructor'	CLevelFiles
 0053e860	std::list<NUISystem::CActionParam *>	`scalar deleting destructor'	ScalarDeletingDtor_0053e860	_global
 00565530	LHNetworkLib::LHHttp2	`scalar deleting destructor'	ScalarDeletingDtor_00565530	_global
-005938d5	std::pair<long, CDefPointer<CContextSensitiveItemDef const>>	`scalar deleting destructor'	ScalarDeletingDtor_005938d5	_global
 005f8d31	std::pair<long, CDefPointer<CHeroAbilityDef const>>	`scalar deleting destructor'	ScalarDeletingDtor_005f8d31	_global
 00656ecc	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick	`scalar deleting destructor'	ScalarDeletingDtor_00656ecc	_global
 006685f0	CCreatureInteraction	`scalar deleting destructor'	ScalarDeletingDtor_006685f0	_global

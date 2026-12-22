@@ -1,3 +1,1 @@
 owner	target	X	P	reason
-00a857b0	00a851e0	?CLandscapeBackgroundPatch_dtor_00a851e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CNavigationLayer@CNavQuadTree@@QAE@XZ	pk_all: NEQ pick-any copy ??1CNavigationLayer@CNavQuadTree@@QAE@XZ @ 00a851e0 in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)
-00a857b0	00a857b0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCNavigationLayer@CNavQuadTree@@QAEPAXI@Z	pk_all: NEQ pick-any copy ??1CNavigationLayer@CNavQuadTree@@QAE@XZ @ 00a851e0 in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)

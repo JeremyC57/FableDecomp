@@ -1,5 +1,4 @@
 address	name	evidence
-00428d39	NUISystem::CAction::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 004aca70	COpinionReactionManager::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 004ba740	CQuestManager::CActiveQuest::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 004c4870	NGraphicAppearance::CPrimitive::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
@@ -8,7 +7,6 @@ address	name	evidence
 00512030	CLevelLoader::CObject::CLevelFiles::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 0053e860	std::list<NUISystem::CActionParam *>::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 00565530	LHNetworkLib::LHHttp2::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
-005938d5	std::pair<long, CDefPointer<CContextSensitiveItemDef const>>::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 005c18ef	std::vector<CCharString>::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 005f8d31	std::pair<long, CDefPointer<CHeroAbilityDef const>>::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 00656ecc	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick::`scalar deleting destructor'	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls

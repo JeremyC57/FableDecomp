@@ -1,5 +1,4 @@
 old_symbol	target
-?VecDel@T@@QAEPAXI@Z	00428d39
 ?VecDel@T@@QAEPAXI@Z	004aca70
 ?VecDel@T@@QAEPAXI@Z	004ba740
 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	004c4870
@@ -8,7 +7,6 @@ old_symbol	target
 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00512030
 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	0053e860
 ?VecDel@T@@QAEPAXI@Z	00565530
-?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	005938d5
 ?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	005c18ef
 ?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	005f8d31
 ?VecDel@T@@QAEPAXI@Z	00656ecc

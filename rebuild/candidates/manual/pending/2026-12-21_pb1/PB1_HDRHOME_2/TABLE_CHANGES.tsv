@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?InsertBefore@ListWrapper_00656197@@QAEXPAKUListIterator_00656197@@K@Z	00655fb0	00656197	respell_batch PB1_HDRHOME_2: every binder of this spelling is respelt (00656197)
+add	?insert@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@U32@ABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	00655fb0	00656197	respell_batch PB1_HDRHOME_2: the PDB spelling, bound by 00656197

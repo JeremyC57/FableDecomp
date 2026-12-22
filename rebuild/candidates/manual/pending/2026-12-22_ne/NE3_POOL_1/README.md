@@ -46,3 +46,5 @@ asserts are pinned to their old line numbers.
 ## Landing
 - Queue subject: `land: The memory pool, the map height setters, GFToScreen and the minimap drawing take their PDB names, 14 tracker moves (kit NE3_POOL_1)`
 - Body: `Twelve CHandleBasedMemoryPool rows move to the shared class with its private methods and nested header record; the map size setters, the box copy constructor, GFToScreen and the two minimap drawing rows take their PDB names.`
+
+**Rebased by the coordinator (2026-12-22).** `engine/CMiniMapDisplay.h` is merged with the version of kit B_STRONG_HDR_1, which lands first (three-way merge, no conflict; both kits only add guarded opt-ins). FILES.tsv carries its sha1 as the base.

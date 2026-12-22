@@ -3,7 +3,6 @@ address	source	move	note
 004dfd8a	tracker	standin->catalog_standin	predicted standin->agree_pdb
 0053e860	tracker	standin->catalog_standin	predicted standin->agree_pdb
 00565530	tracker	standin->catalog_standin	predicted standin->agree_pdb
-005938d5	tracker	standin->catalog_standin	predicted standin->agree_pdb
 005f8d31	tracker	standin->catalog_standin	predicted standin->agree_pdb
 00656ecc	tracker	standin->catalog_standin	predicted standin->agree_pdb
 006685f0	tracker	standin->catalog_standin	predicted standin->agree_pdb

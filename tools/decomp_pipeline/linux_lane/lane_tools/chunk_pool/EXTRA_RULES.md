@@ -1803,6 +1803,21 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
   30 selves), the CCodaFrameStreamer mailbox (`CMailboxQueue` -> `PKCMailbox<CCodaFrame*>`) and 0x005C2086 (`NInventory::CCategory`). They may be built and pre-checked, not shipped.
   Not held back: single functions from the NR2 and NR3 lists, whose edit the owner approved ("Yes"), even when the proven name puts the function in another class (NE3_CODA_1), and stand-in classes such as `T` or `Slot` that take a proven name.
 
+## 2026-12-22 owner decision: rename all remaining invented classes to their real names (after the class-rename trial)
+- Owner, asked "Should the agents rename all the remaining invented classes to their real names, starting with the 93 functions already researched?": "yes".
+- Trial result (pre-checks passed, kits read): NE2_CLASS_1 19 files / 5 moves, NE2_CLASS_2 29 / 12, NE2_CLASS_3A 74 / 8. Together 122 files, 25 names, 105 rows compared: 83 whole objects equal, 22 equal in their
+  own function. Cost per class: 20 to 30 minutes of an agent's time plus 5 to 15 minutes of building and testing.
+- The trial's rules stay in force: evidence for the real name, a 1:1 rename, one shared model, the comparison rule for classes that gain virtual functions, and no blanket rename of a name that unrelated classes share.
+- Order:
+  1. what was waiting, because it clears link items: GEN_SDK_1 (36), the CRegisteredBank family GEN_HAND_2C (30), GEN_HAND_1C (17), the CCodaFrameStreamer mailbox (7), 0x005C2086 (its companions 0x005C2929 / 0x005C2954 are in
+     account B's strong-copy plan; B decides whether it takes 0x005C2086 too), and the four rows of the libpk base PKCFailedAllocationHandler (0x00C21D80, 0x00C21DC0, 0x00C287E0, 0x00C28AE0);
+  2. the names that still block linking;
+  3. the other classes of the research lists (NR NAME_FIXES, about 45 in all).
+- Owner, right after: "if there any un researched, then do the research via the swarm first". Count at census 41: 2,319 invented class names with a row that is not settled (3,655 rows). About 440 have an automatic answer or a
+  name to check (RTTI, a `_Methods` / `_Retail` suffix on a PDB class, DirectShow, template functions that are no class). 134 of the others break the link: they are researched first (`link_first/agents/RC/`,
+  brief `prompts/2026-12-22_RC_class_research.md`). The rest, about 1,900, only affects names: the coordinator brings the first wave's yield to the owner before it starts.
+- Still not covered: a created name for a stand-in class without evidence (`T` and kin), and the 79 PKCTRList rows with a placeholder item type.
+
 ## 2026-12-22 owner decision: factory-address helper for 0x00EE91E0 and its companion rows (kit B_SPEECH_1)
 - Owner, asked whether the kit may land with its helper (`TrophyFactoryAddress`, which takes the address of another class's factory): "land with helper if that is the correct decision". The coordinator checked and found it correct:
   - FableWin.pdb and Ego_r.pdb (section contributions of the DBI stream) put CV_TrophyDealerScript, CGlobal_DebugCycleThroughSpeechScript and `CScriptInfoManager::RegisterScripts` in one object, `register_scripts.obj`.
