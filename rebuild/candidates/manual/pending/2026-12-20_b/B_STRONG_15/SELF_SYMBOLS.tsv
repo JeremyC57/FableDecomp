@@ -1,0 +1,6 @@
+0075d940	?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z	RELOCATION_MATCH	?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z
+00c3ab20	?GetKey@SDriverIndexNode@@QBEABKXZ	MATCH	?GetKey@SDriverIndexNode@@QBEABKXZ
+00c3af40	?IsEqual@CDriverIndexList@@UBEHPBX0@Z	RELOCATION_MATCH	?IsEqual@CDriverIndexList@@UBEHPBX0@Z
+00c3af70	?IsLess@CDriverIndexList@@UBEHPBX0@Z	RELOCATION_MATCH	?IsLess@CDriverIndexList@@UBEHPBX0@Z
+00c3af90	?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z
+00c3afb0	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z

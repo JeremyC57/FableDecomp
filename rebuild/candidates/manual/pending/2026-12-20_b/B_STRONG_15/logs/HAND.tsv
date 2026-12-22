@@ -1,0 +1,4 @@
+owner	old	new	target
+0075daa0	?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAJAAPBVCThing@@J_N@Z	?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@12@_N@Z	00877c40
+00a9b030	??$SetStaticCast@VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	??$SetStaticCast@VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	-
+00a9b0c0	??$?0$$CBVC3DMeshFileSubMeshChunk@@@?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@@Z	??$?0$$CBVC3DMeshFileSubMeshChunk@@@?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@@Z	-

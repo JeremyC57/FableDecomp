@@ -1,0 +1,774 @@
+diff --git a/rebuild/src/compiled/00/75/CTCCameraPointBuilding_GetOwnerBuilding_0075d940.cpp b/rebuild/src/compiled/00/75/CTCCameraPointBuilding_GetOwnerBuilding_0075d940.cpp
+index f2d1c7ba99..f66ec6157f 100644
+--- a/rebuild/src/compiled/00/75/CTCCameraPointBuilding_GetOwnerBuilding_0075d940.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointBuilding_GetOwnerBuilding_0075d940.cpp
+@@ -1,7 +1,7 @@
+-// CTCCameraPointBuilding::GetOwnerBuilding(CThing** out) const -- fetch the parent thing's interface-51 component, follow its owner pointer and hand it out when that thing is a building
+-// Leaf: ?GetOwnerBuilding@CTCCameraPointBuilding@@QBE_NPAPAVCThing@@@Z
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
+-//
++// CTCCameraPointBuilding::GetOwnerBuilding(const CThingBuilding** building) const -- fetch the parent thing's owned-entity component (interface 51), follow its owner pointer and hand it out when that thing is a building
++// Leaf: ?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z
++// Name: private const member, as Ego_r.pdb and FableWin.pdb both spell it.
++// Unit (Option S): this file also defines IsLeafCriteriaMet() 0x0075DAA0, whose row is thin and includes it: retail's frame there shows that VC7.1 saw this body.
+ // Retail 0x0075D940, 87 bytes (`ret 4`). Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound
+ // @ 0x004365B0 (a second out-of-line copy of the interface-map search), CBaseIntelligentPointer::
+ // GetPItem() const @ 0x00A01B50. Called from CTCCameraPointBuilding::IsLeafCriteriaMet (0x0075DAA0).
+@@ -10,59 +10,74 @@
+ // owner pointer is an intelligent pointer at the UNALIGNED +0x0d (byte-packed component layout);
+ // the owner must carry thing-type flag 0x40 (ThingTypeFlags +0x6c) before it is stored through the
+ // out pointer. Two exits: `mov al,1` after the store, the shared `xor al,al` for every failure.
+-
+-class CBaseObject;
+-
+-struct CBaseIntelligentPointer
+-{
+-    virtual void v00();
+-    void* m_pItem;                                  // +0x04
+-    CBaseObject* GetPItem() const;                  // 0x00A01B50
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer
+-{ public:
+-    T* Get() const { return (T*)GetPItem(); }
+-};
+-
+-class CTCBase;
+-
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_GETOBSERVEDTHING
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_CONST_ACCESSORS
++#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_PASS22_LOS
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_CAMERAFOCALPOS
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/C3DVector.h"
+ #include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++#include "engine/CThingGameObject.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CTCBase.h"
++#include "engine/CTCOwnedEntity.h"
++#include "engine/CWorld.h"
++#include "engine/CAIGameCameraBase.h"
++#include "engine/CGameCameraManager.h"
++#include "engine/NCameraModes_CBase.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/CTCCameraPointBuilding.h"
++namespace NCameraModes { const CThingBuilding* __fastcall GetPBuildingThingOccupying(const CThing& thing); }   // 0x006989D0
+ 
+-enum { TC_INTERFACE_51 = 51, THING_TYPE_BUILDING = 0x40 };
+-
+-#pragma pack(push, 1)
+-struct CTCBuildingOwned                             // the interface-51 component (owner link at +0x0d)
++bool CTCCameraPointBuilding::GetOwnerBuilding(const CThingBuilding** building) const
+ {
+-    unsigned char _pad_0x00[0xd];
+-    CIntelligentPointer<CThing> POwner;             // +0x0d
+-};
+-
+-struct CTCCameraPointBuilding
+-{
+-    void*         __vftable;                        // +0x00 (CTCBase)
+-    CThing*       ParentThing;                      // +0x04 (CTCBase)
+-
+-    bool GetOwnerBuilding(CThing** out) const;
+-};
+-#pragma pack(pop)
++    const CTCOwnedEntity* powned;
++    if (ParentThing->PeekTC(&powned)) {
++        const CThing* powner = powned->GetPOwner();
++        if (powner->GetTypeFlags() & 0x40) {
++            *building = static_cast<const CThingBuilding*>(powner);
++            return true;
++        }
++    }
++    return false;
++}
+ 
+-bool CTCCameraPointBuilding::GetOwnerBuilding(CThing** out) const
++bool CTCCameraPointBuilding::IsLeafCriteriaMet()
+ {
+-    const CTCBuildingOwned* owned;
+-    if (ParentThing->PeekTC(TCI_OWNED_ENTITY, &owned))
+-    {
+-        CThing* building = owned->POwner.Get();
+-        if (building->GetTypeFlags() & THING_TYPE_BUILDING)
+-        {
+-            *out = building;
+-            return true;
++    const CThingBuilding* building;
++    const CGameCameraManager* camera_manager;
++    if (PeekWorld().PeekGameCamera()->GetCameraManager(&camera_manager) && GetOwnerBuilding(&building)) {
++        const CThingGameObject* observed_thing = camera_manager->GetCameraMode()->GetObservedThing();
++        if (observed_thing) {
++            C3DVector focal_pos = observed_thing->GetTCGraphicAppearance()->GetCameraFocalPos(1.0f);
++            C3DVector pos = ParentThing->GetPos();
++            if (building == NCameraModes::GetPBuildingThingOccupying(*observed_thing)) {
++                const CThing* hit_thing = 0;
++                if (!ExitPoint && !StartPoint) {
++                    float fraction;
++                    C3DVector hit_normal;
++                    C3DVector hit_pos;
++                    if (camera_manager->GetCameraTools().IsLineOfSight(focal_pos, pos, hit_pos, hit_normal, fraction, &hit_thing, NCameraModes::CTools::TEST_ALL_BUT_CREATURES, true))
++                        return true;
++                }
++            }
++        } else {
++            InMyBuilding = false;
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/75/CTCCameraPointBuilding_IsLeafCriteriaMet_0075daa0.cpp b/rebuild/src/compiled/00/75/CTCCameraPointBuilding_IsLeafCriteriaMet_0075daa0.cpp
+index bc5ad5c31f..d3d4805a7a 100644
+--- a/rebuild/src/compiled/00/75/CTCCameraPointBuilding_IsLeafCriteriaMet_0075daa0.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointBuilding_IsLeafCriteriaMet_0075daa0.cpp
+@@ -1,121 +1,16 @@
+ // CTCCameraPointBuilding::IsLeafCriteriaMet() -- a building camera point applies when the observed thing stands in this point's building and the camera tools see the hero from the thing's focal point (entry/exit points never apply)
+-// Leaf: IsLeafCriteriaMet
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ?IsLeafCriteriaMet@CTCCameraPointBuilding@@UAE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0075DAA0, length 229 bytes (+ int3 padding).
+ // Callees: CTCBase::PeekWorld() const @ 0x00686A80, CGameCameraManager::GetCameraManager(CCameraManager**) (virtual slot 10, +0x28;
+ // world +0x34), CTCCameraPointBuilding::GetOwnerBuilding @ 0x0075D940, NCameraModes::CBase::GetObservedThing() const @ 0x0084F1B0 (the
+ // camera manager's current mode, +0x98), CTCGraphicAppearance::GetCameraFocalPos(float) @ 0x004C12D0, CThing::GetPos
+-// @ 0x004C73D0, GetPBuildingThingOccupying(CThing*) @ 0x006989D0 (__fastcall), CTools::IsLineOfSightFiltered @ 0x00877C40 (the
++// @ 0x004C73D0, GetPBuildingThingOccupying(CThing*) @ 0x006989D0 (__fastcall), CTools::IsLineOfSight @ 0x00877C40 (the
+ // camera manager's tools at +0x78; 8 arguments).
+ // Layout = Ego_r.pdb CTCCameraPointBuilding: InMyBuilding +0x40, ExitPoint +0x41, StartPoint +0x42.
+ // Shape: nested tests sharing one false exit; the observed thing missing clears InMyBuilding; the hero position is copied into
+ // a local; the owner-building out pointer and the cleared line-of-sight hit-thing out are two locals that share one frame
+-// word. That sharing needs the same-TU GetOwnerBuilding body (0x0075D940 stand-in: writes the out pointer only on success,
++// word. That sharing needs the same-TU GetOwnerBuilding body (0x0075D940: writes the out pointer only on success,
+ // the lookup itself behind an extern), which tells VC7.1 the owner's address does not escape; with only a declaration the
+ // hit-thing gets its own word, and one shared variable swaps the camera/owner words.
+-// Naming (NF157, 2026-11-20; PRIORITY q5037): in place in the row's local NCameraModes::CBase: GetObservedThing returns
+-//   const CThingGameObject* as both PDBs spell it (Ego_r.pdb 0x00846960 / FableWin.pdb 0x02883590
+-//   ?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ, the self row 0x0084F1B0's leaf; was QBEPAVCThing); the class comes from
+-//   the row's existing retail engine/CThingBuilding.h chain (CThingGameObject.h). The observed-thing local is const accordingly.
+-#include "engine/C3DVector.h"
+-class CThing;
+-class CThingBuilding;
+-namespace NGraphicAppearance {
+-struct CTCGraphicAppearance {
+-    C3DVector GetCameraFocalPos(float height) const;   // 0x004C12D0
+-};
+-}
+-using NGraphicAppearance::CTCGraphicAppearance;
+-#define FABLE_RETAIL_CTHING
+-#include "engine/CThing.h"
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGPHYSICAL   // CThingBuilding : CThingGameObject : CThingPhysical : CThing (the retail chain; NF70 q10752)
+-#include "engine/CThingBuilding.h"
+-namespace NCameraModes { const CThingBuilding* __fastcall GetPBuildingThingOccupying(const CThing& thing); }   // 0x006989D0: Ego_r.pdb ?GetPBuildingThingOccupying@NCameraModes@@YIPBVCThingBuilding@@ABVCThing@@@Z (NF70 q10752)
+-struct CTools {
+-    bool IsLineOfSightFiltered(const C3DVector* camera, const C3DVector* pos, C3DVector* hitPos, C3DVector* hitNormal, long* hitIndex,
+-                               const CThing*& hitThing, long filter, bool flag);    // 0x00877C40
+-};
+-namespace NCameraModes {
+-class CBase { public:
+-    const CThingGameObject* GetObservedThing() const;   // 0x0084F1B0
+-};
+-}
+-struct CCameraManager {
+-    unsigned char _pad00[0x78];
+-    CTools Tools;                               // +0x78
+-    unsigned char _pad7c[0x98 - 0x7c];
+-    NCameraModes::CBase* PCurrentMode;          // +0x98
+-};
+-class CGameCameraManager { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual bool GetCameraManager(CCameraManager** out);   // slot 10 (+0x28) 0x0069E1D0
+-};
+-class CWorld { public:
+-    unsigned char _pad00[0x34];
+-    CGameCameraManager* PCameraManager;         // +0x34
+-    CGameCameraManager* GetCameraManager() const { return PCameraManager; }
+-};
+-class CTCBase
+-{
+-public:
+-    virtual void v00();
+-    virtual bool IsLeafCriteriaMet();
+-protected:
+-    const CWorld& PeekWorld() const;   // 0x00686A80
+-};
+-class CTCCameraPointDefinitionBase : public CTCBase
+-{
+-public:
+-};
+-
+-class CTCCameraPointBuilding : public CTCCameraPointDefinitionBase {
+-public:
+-    virtual bool IsLeafCriteriaMet();
+-
+-public:
+-    CThing* ParentThing;                        // +0x04
+-    unsigned char _pad08[0x40 - 0x08];
+-    bool    InMyBuilding;                       // +0x40
+-    bool    ExitPoint;                          // +0x41
+-    bool    StartPoint;                         // +0x42
+-    bool GetOwnerBuilding(const CThing** building);     // 0x0075D940
+-};
+-
+-const CThing* FindOwnerBuilding_0075d940(const CTCCameraPointBuilding* point);   // stand-in callee of the body below
+-#pragma auto_inline(off)
+-__declspec(noinline) bool CTCCameraPointBuilding::GetOwnerBuilding(const CThing** building)
+-{
+-    const CThing* owner = FindOwnerBuilding_0075d940(this);
+-    if (!owner)
+-        return false;
+-    *building = owner;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-bool CTCCameraPointBuilding::IsLeafCriteriaMet()
+-{
+-    const CThing* thing;
+-    CCameraManager* camera;
+-    if (PeekWorld().GetCameraManager()->GetCameraManager(&camera) && GetOwnerBuilding(&thing)) {
+-        const CThingGameObject* observed = camera->PCurrentMode->GetObservedThing();
+-        if (observed) {
+-            C3DVector focal = observed->GetTCGraphicAppearance()->GetCameraFocalPos(1.0f);
+-            C3DVector heroPosition = ParentThing->GetPos();
+-            if (thing == NCameraModes::GetPBuildingThingOccupying(*observed)) {
+-                const CThing* hitThing = 0;
+-                if (!ExitPoint && !StartPoint) {
+-                    long hitIndex;
+-                    C3DVector hitNormal;
+-                    C3DVector hitPos;
+-                    if (camera->Tools.IsLineOfSightFiltered(&focal, &heroPosition, &hitPos, &hitNormal, &hitIndex, hitThing, 7, true))
+-                        return true;
+-                }
+-            }
+-        } else {
+-            InMyBuilding = false;
+-        }
+-    }
+-    return false;
+-}
+\ No newline at end of file
++// Option S thin row: the function is defined in the unit owner 0x0075D940, included below; no code of its own.
++#include "../src/compiled/00/75/CTCCameraPointBuilding_GetOwnerBuilding_0075d940.cpp"
+diff --git a/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_CountTriangles_00a9b550.cpp b/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_CountTriangles_00a9b550.cpp
+index 5fbdfe10da..f2d3422cf8 100644
+--- a/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_CountTriangles_00a9b550.cpp
++++ b/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_CountTriangles_00a9b550.cpp
+@@ -1,98 +1,12 @@
+ // C3DMeshFileRootChunk::CountTriangles() const -- sum CountTriangles() over every SUBM sub-mesh chunk
++// Leaf: ?CountTriangles@C3DMeshFileRootChunk@@QBEKXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9B550, length 240 bytes.
+-// Callees: C3DMeshFileRootChunk::GetFirstSubMesh @ 0x00A9B030 (FindFirstSubChunkOfType("SUBM") cast, by value;
+-// catalog "C3DMeshFileSubMeshChunk::FindFirstBone"), GetNextSubMesh(const CCountedPointer&) @ 0x00A9B0C0 (by value;
+-// catalog "FindNextBone"; both modelled with bodies above the caller), C3DMeshFileSubMeshChunk::CountTriangles @ 0x00ABC1B0, operator delete @ 0x00BFE9BC.
++// Callees: C3DMeshFileRootChunk::FindFirstSubMesh @ 0x00A9B030 (FindFirstSubChunkOfType("SUBM") cast, by value;
++// catalog "C3DMeshFileSubMeshChunk::FindFirstBone"), FindNextSubMesh(const CCountedPointer&) @ 0x00A9B0C0 (by value;
++// catalog "FindNextBone"; both defined in the unit owner), C3DMeshFileSubMeshChunk::CountTriangles @ 0x00ABC1B0, operator delete @ 0x00BFE9BC.
+ // Shape: the sub-mesh CCountedPointer local is reassigned from the by-value GetNext temporary each pass
+ // (inline operator= reads the source's count and object into locals first, then skips when the count blocks
+ // match, else releases, copies and add-refs; then the temporary's
+ // destructor re-reads its escaped count word); the frame is 8-byte aligned (`and esp,-8`).
+-// Leaf: CountTriangles@C3DMeshFileRootChunk
+-// CCountedPointer<T>: object pointer + shared count block {references, destroy hook, hooked object}
+-// (as in the landed CChunkedFileSuperChunk::CountSubChunksOfType 0x00AA7EA0).
+-struct SCountBlock {
+-    long m_references;                              // +0
+-    void (__fastcall* m_pfnDestroy)(void*);         // +4
+-    void* m_pObject;                                // +8
+-};
+-template<class T> class CCountedPointer { public:
+-    T* Object;                                      // +0
+-    SCountBlock* Count;                             // +4
+-    CCountedPointer(const CCountedPointer& other) : Object((T*)other.Object), Count(other.Count) { if (Count) ++Count->m_references; }
+-    ~CCountedPointer() { Release(); Object = 0; Count = 0; }
+-    void Release()
+-    {
+-        if (Count) {
+-            --Count->m_references;
+-            if (Count->m_references == 0) {
+-                Count->m_pfnDestroy(Count->m_pObject);
+-                delete Count;
+-            }
+-        }
+-    }
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.Count;
+-        T* object = other.Object;
+-        if (Count != count) {
+-            Release();
+-            Object = object;
+-            Count = count;
+-            if (count) ++count->m_references;
+-        }
+-        return *this;
+-    }
+-    // upcast (bone/sub-mesh -> chunk): a plain counted copy
+-    template<class U> CCountedPointer(const CCountedPointer<U>& other) : Object((T*)other.Object), Count(other.Count) { if (Count) ++Count->m_references; }
+-    // downcast (chunk -> bone/sub-mesh): only a live block is adopted
+-    struct CastTag {};
+-    template<class U> CCountedPointer(const CCountedPointer<U>& other, CastTag) : Object(0), Count(0)
+-    {
+-        if (other.Count) { Object = (T*)other.Object; Count = other.Count; ++Count->m_references; }
+-    }
+-    T* operator->() const { return Object; }
+-};
+-
+-class C3DMeshFileSubMeshChunk { public:
+-    unsigned long CountTriangles() const;               // 0x00ABC1B0
+-};
+-
+-class CChunkedFileChunk;
+-class CChunkedFileSuperChunk { public:
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;                       // 0x00AA7F40
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunk(const CCountedPointer<CChunkedFileChunk>& prev) const; // 0x00AA7FF0
+-};
+-
+-class C3DMeshFileRootChunk : public CChunkedFileSuperChunk { public:
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> GetFirstSubMesh() const;                                                  // 0x00A9B030
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> GetNextSubMesh(const CCountedPointer<const C3DMeshFileSubMeshChunk>& current) const;   // 0x00A9B0C0
+-    unsigned long CountTriangles() const;
+-};
+-
+-// The two finders are defined above the caller (they are in the same TU in retail): VC7.1 then knows they
+-// leave the caller's counted pointer alone and keeps its words in ebx/edi across the GetNextSubMesh call.
+-#pragma auto_inline(off)
+-CCountedPointer<const C3DMeshFileSubMeshChunk> C3DMeshFileRootChunk::GetFirstSubMesh() const
+-{
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> subMesh(FindFirstSubChunkOfType("SUBM"), CCountedPointer<const C3DMeshFileSubMeshChunk>::CastTag());
+-    return subMesh;
+-}
+-
+-CCountedPointer<const C3DMeshFileSubMeshChunk> C3DMeshFileRootChunk::GetNextSubMesh(const CCountedPointer<const C3DMeshFileSubMeshChunk>& current) const
+-{
+-    CCountedPointer<CChunkedFileChunk> prev(current);
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> subMesh(FindNextSubChunk(prev), CCountedPointer<const C3DMeshFileSubMeshChunk>::CastTag());
+-    return subMesh;
+-}
+-#pragma auto_inline(on)
+-
+-unsigned long C3DMeshFileRootChunk::CountTriangles() const
+-{
+-    unsigned long total = 0;
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> subMesh = GetFirstSubMesh();
+-    while (subMesh.Object) {
+-        total += subMesh->CountTriangles();
+-        subMesh = GetNextSubMesh(subMesh);
+-    }
+-    return total;
+-}
+\ No newline at end of file
++// Option S thin row: the function is defined in the unit owner 0x00A9B030, included below; no code of its own.
++#include "../src/compiled/00/a9/C3DMeshFileRootChunk_FindFirstSubMesh_00a9b030.cpp"
+diff --git a/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_CountVertices_00a9b460.cpp b/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_CountVertices_00a9b460.cpp
+index fb067cfe94..f1921af4a2 100644
+--- a/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_CountVertices_00a9b460.cpp
++++ b/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_CountVertices_00a9b460.cpp
+@@ -1,98 +1,12 @@
+ // C3DMeshFileRootChunk::CountVertices() const -- sum CountVertices() over every SUBM sub-mesh chunk
++// Leaf: ?CountVertices@C3DMeshFileRootChunk@@QBEKXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9B460, length 240 bytes.
+-// Callees: C3DMeshFileRootChunk::GetFirstSubMesh @ 0x00A9B030 (FindFirstSubChunkOfType("SUBM") cast, by value;
+-// catalog "C3DMeshFileSubMeshChunk::FindFirstBone"), GetNextSubMesh(const CCountedPointer&) @ 0x00A9B0C0 (by value;
+-// catalog "FindNextBone"; both modelled with bodies above the caller), C3DMeshFileSubMeshChunk::CountVertices @ 0x00ABC080, operator delete @ 0x00BFE9BC.
++// Callees: C3DMeshFileRootChunk::FindFirstSubMesh @ 0x00A9B030 (FindFirstSubChunkOfType("SUBM") cast, by value;
++// catalog "C3DMeshFileSubMeshChunk::FindFirstBone"), FindNextSubMesh(const CCountedPointer&) @ 0x00A9B0C0 (by value;
++// catalog "FindNextBone"; both defined in the unit owner), C3DMeshFileSubMeshChunk::CountVertices @ 0x00ABC080, operator delete @ 0x00BFE9BC.
+ // Shape: the sub-mesh CCountedPointer local is reassigned from the by-value GetNext temporary each pass
+ // (inline operator= reads the source's count and object into locals first, then skips when the count blocks
+ // match, else releases, copies and add-refs; then the temporary's
+ // destructor re-reads its escaped count word); the frame is 8-byte aligned (`and esp,-8`).
+-// Leaf: CountVertices@C3DMeshFileRootChunk
+-// CCountedPointer<T>: object pointer + shared count block {references, destroy hook, hooked object}
+-// (as in the landed CChunkedFileSuperChunk::CountSubChunksOfType 0x00AA7EA0).
+-struct SCountBlock {
+-    long m_references;                              // +0
+-    void (__fastcall* m_pfnDestroy)(void*);         // +4
+-    void* m_pObject;                                // +8
+-};
+-template<class T> class CCountedPointer { public:
+-    T* Object;                                      // +0
+-    SCountBlock* Count;                             // +4
+-    CCountedPointer(const CCountedPointer& other) : Object((T*)other.Object), Count(other.Count) { if (Count) ++Count->m_references; }
+-    ~CCountedPointer() { Release(); Object = 0; Count = 0; }
+-    void Release()
+-    {
+-        if (Count) {
+-            --Count->m_references;
+-            if (Count->m_references == 0) {
+-                Count->m_pfnDestroy(Count->m_pObject);
+-                delete Count;
+-            }
+-        }
+-    }
+-    CCountedPointer& operator=(const CCountedPointer& other)
+-    {
+-        SCountBlock* count = other.Count;
+-        T* object = other.Object;
+-        if (Count != count) {
+-            Release();
+-            Object = object;
+-            Count = count;
+-            if (count) ++count->m_references;
+-        }
+-        return *this;
+-    }
+-    // upcast (bone/sub-mesh -> chunk): a plain counted copy
+-    template<class U> CCountedPointer(const CCountedPointer<U>& other) : Object((T*)other.Object), Count(other.Count) { if (Count) ++Count->m_references; }
+-    // downcast (chunk -> bone/sub-mesh): only a live block is adopted
+-    struct CastTag {};
+-    template<class U> CCountedPointer(const CCountedPointer<U>& other, CastTag) : Object(0), Count(0)
+-    {
+-        if (other.Count) { Object = (T*)other.Object; Count = other.Count; ++Count->m_references; }
+-    }
+-    T* operator->() const { return Object; }
+-};
+-
+-class C3DMeshFileSubMeshChunk { public:
+-    unsigned long CountVertices() const;               // 0x00ABC080
+-};
+-
+-class CChunkedFileChunk;
+-class CChunkedFileSuperChunk { public:
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;                       // 0x00AA7F40
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunk(const CCountedPointer<CChunkedFileChunk>& prev) const; // 0x00AA7FF0
+-};
+-
+-class C3DMeshFileRootChunk : public CChunkedFileSuperChunk { public:
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> GetFirstSubMesh() const;                                                  // 0x00A9B030
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> GetNextSubMesh(const CCountedPointer<const C3DMeshFileSubMeshChunk>& current) const;   // 0x00A9B0C0
+-    unsigned long CountVertices() const;
+-};
+-
+-// The two finders are defined above the caller (they are in the same TU in retail): VC7.1 then knows they
+-// leave the caller's counted pointer alone and keeps its words in ebx/edi across the GetNextSubMesh call.
+-#pragma auto_inline(off)
+-CCountedPointer<const C3DMeshFileSubMeshChunk> C3DMeshFileRootChunk::GetFirstSubMesh() const
+-{
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> subMesh(FindFirstSubChunkOfType("SUBM"), CCountedPointer<const C3DMeshFileSubMeshChunk>::CastTag());
+-    return subMesh;
+-}
+-
+-CCountedPointer<const C3DMeshFileSubMeshChunk> C3DMeshFileRootChunk::GetNextSubMesh(const CCountedPointer<const C3DMeshFileSubMeshChunk>& current) const
+-{
+-    CCountedPointer<CChunkedFileChunk> prev(current);
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> subMesh(FindNextSubChunk(prev), CCountedPointer<const C3DMeshFileSubMeshChunk>::CastTag());
+-    return subMesh;
+-}
+-#pragma auto_inline(on)
+-
+-unsigned long C3DMeshFileRootChunk::CountVertices() const
+-{
+-    unsigned long total = 0;
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> subMesh = GetFirstSubMesh();
+-    while (subMesh.Object) {
+-        total += subMesh->CountVertices();
+-        subMesh = GetNextSubMesh(subMesh);
+-    }
+-    return total;
+-}
+\ No newline at end of file
++// Option S thin row: the function is defined in the unit owner 0x00A9B030, included below; no code of its own.
++#include "../src/compiled/00/a9/C3DMeshFileRootChunk_FindFirstSubMesh_00a9b030.cpp"
+diff --git a/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_FindFirstSubMesh_00a9b030.cpp b/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_FindFirstSubMesh_00a9b030.cpp
+index cf4cd44839..3b80721167 100644
+--- a/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_FindFirstSubMesh_00a9b030.cpp
++++ b/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_FindFirstSubMesh_00a9b030.cpp
+@@ -1,5 +1,7 @@
+ // C3DMeshFileRootChunk::FindFirstSubMesh() const -- the const first sub-chunk of type "SUBM" (C3DMeshFileSubMeshChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
+ // Leaf: ?FindFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ
++// Unit (Option S): this file also defines FindNextSubMesh() const 0x00A9B0C0, CountVertices() const 0x00A9B460 and CountTriangles() const 0x00A9B550, in the PDB member order;
++//   their rows are thin and include it. Both counters keep the counted pointer's words in ebx/edi across the FindNextSubMesh call, which VC7.1 does only when it has seen the bodies of the two finders.
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9B030, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
+ // Identity: the pushed literal "SUBM" @ 0x0129E06C is C3DMeshFileSubMeshChunk's chunk type (its constructor passes it); the mesh root TU (CountTriangles 0x00A9B550 calls the const pair) places the const getter of that sub-chunk in C3DMeshFileRootChunk, and the callee is the const (QBE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
+@@ -13,30 +15,49 @@
+ //   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+ //   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+ //   0x00CE1000 does); VC7.1 drops those stores as dead.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST
++#define FABLE_RETAIL_C3DMESHFILESUBMESHCHUNK
++#define FABLE_RETAIL_C3DMESHFILESUBMESHCHUNK_COUNTS
++#define FABLE_RETAIL_C3DMESHFILEROOTCHUNK_COUNTS
+ #include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFileSubMeshChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "SUBM"; }   // literal @ 0x0129E06C
+-};
+-class C3DMeshFileRootChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> FindFirstSubMesh() const;
+-};
++#include "engine/C3DMeshFileSubMeshChunk.h"
++#include "engine/C3DMeshFileRootChunk.h"
++
+ CCountedPointer<const C3DMeshFileSubMeshChunk> C3DMeshFileRootChunk::FindFirstSubMesh() const
+ {
+     CCountedPointer<const C3DMeshFileSubMeshChunk> chunk;
+     chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileSubMeshChunk::GetStaticChunkType()));
+     return chunk;
+-}
+\ No newline at end of file
++}
++
++CCountedPointer<const C3DMeshFileSubMeshChunk> C3DMeshFileRootChunk::FindNextSubMesh(const CCountedPointer<const C3DMeshFileSubMeshChunk>& previous) const
++{
++    CCountedPointer<const C3DMeshFileSubMeshChunk> chunk;
++    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
++    return chunk;
++}
++
++unsigned long C3DMeshFileRootChunk::CountVertices() const
++{
++    unsigned long total = 0;
++    CCountedPointer<const C3DMeshFileSubMeshChunk> submesh = FindFirstSubMesh();
++    while (!submesh.IsNull()) {
++        total += submesh->CountVertices();
++        submesh = FindNextSubMesh(submesh);
++    }
++    return total;
++}
++
++unsigned long C3DMeshFileRootChunk::CountTriangles() const
++{
++    unsigned long total = 0;
++    CCountedPointer<const C3DMeshFileSubMeshChunk> submesh = FindFirstSubMesh();
++    while (!submesh.IsNull()) {
++        total += submesh->CountTriangles();
++        submesh = FindNextSubMesh(submesh);
++    }
++    return total;
++}
+diff --git a/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_FindNextSubMesh_00a9b0c0.cpp b/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_FindNextSubMesh_00a9b0c0.cpp
+index c593aa0de2..24832d0ce5 100644
+--- a/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_FindNextSubMesh_00a9b0c0.cpp
++++ b/rebuild/src/compiled/00/a9/C3DMeshFileRootChunk_FindNextSubMesh_00a9b0c0.cpp
+@@ -13,30 +13,5 @@
+ //   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+ //   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+ //   0x00CE1000 does); VC7.1 drops those stores as dead except for the lookup temporary, whose zero stores survive because the converted argument's release (a call) follows them.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFileSubMeshChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "SUBM"; }   // literal @ 0x(not referenced here)
+-};
+-class C3DMeshFileRootChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> FindNextSubMesh(const CCountedPointer<const C3DMeshFileSubMeshChunk>& previous) const;
+-};
+-CCountedPointer<const C3DMeshFileSubMeshChunk> C3DMeshFileRootChunk::FindNextSubMesh(const CCountedPointer<const C3DMeshFileSubMeshChunk>& previous) const
+-{
+-    CCountedPointer<const C3DMeshFileSubMeshChunk> chunk;
+-    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
+-    return chunk;
+-}
+\ No newline at end of file
++// Option S thin row: the function is defined in the unit owner 0x00A9B030, included below; no code of its own.
++#include "../src/compiled/00/a9/C3DMeshFileRootChunk_FindFirstSubMesh_00a9b030.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_EqualKey_00c3af90.cpp b/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_EqualKey_00c3af90.cpp
+index 6d7d0567ec..7cb59d7feb 100644
+--- a/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_EqualKey_00c3af90.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_EqualKey_00c3af90.cpp
+@@ -1,11 +1,6 @@
+-// CDriverIndexComparator::EqualKey(left,right) -- compare the unsigned key of middleware records.
+-// Leaf: ?EqualKey@CDriverIndexComparator@@UAEHPBX0@Z
+-// Identity: descriptive; Own concrete comparator table012b5530 slots0/1/2 are value equality/unsigned less/raw-key equality; four comparator slots then virtual deleting destructor. Original abstract table012b1ab0 has four pure slots and destructor00c09890 atslot4; destructor transitions prove genuine base. Actual getter00C3AB20 returns reference/pointer to record+4 and preservesEDX; same-TU visible noinline body retains its genuine effect. Constructors store collection pointer+4; record unusedprefix/complete extent and all library type/API names are explicit descriptive projections; original PDB names unavailable.
+-// Layout: actual polymorphic comparator base and four operations plus destructor, collection pointer4; record prefix contains only observed word0/key4 and does not assert full original size. Same interface as PKCTRArray binary searches. No applicable shared engine header.
+-class CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*)=0;virtual int LessValue(const void*,const void*)=0;virtual int EqualKey(const void*,const void*)=0;virtual int LessKey(const void*,const void*)=0;virtual ~CUnprovenArrayComparator(){};};
+-class CUnprovenComparisonRecord_00C3AB20{public:unsigned long UnprovenPrefix,Key;const unsigned long& KeyAtOffset4();};
+-class CDriverIndexComparator:public CUnprovenArrayComparator{public:void* Collection;virtual int EqualValue(const void*,const void*);virtual int LessValue(const void*,const void*);virtual int EqualKey(const void*,const void*);virtual int LessKey(const void*,const void*);virtual ~CDriverIndexComparator(){};};
+-#pragma auto_inline(off)
+-const unsigned long& CUnprovenComparisonRecord_00C3AB20::KeyAtOffset4(){return Key;}
+-#pragma auto_inline(on)
+-int CDriverIndexComparator::EqualKey(const void* left,const void* right){return *(const unsigned long*)left == ((CUnprovenComparisonRecord_00C3AB20*)right)->KeyAtOffset4();}
+\ No newline at end of file
++// CDriverIndexList::IsKeyEqual(const void* key, const void* item) const -- is the probe key the node's driver index
++// Leaf: ?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AF90, slot 2 of the vtable 0x012B5530; `this` unused, `ret 8`.
++// Names (descriptive): libpk is in no PDB name set and has no RTTI; trace strings "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h". The class is the shared one of libpk/CBankProcessor.h.
++// Option S thin row: the function is defined in the unit owner 0x00C3AB20, included below; no code of its own.
++#include "../src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_EqualValue_00c3af40.cpp b/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_EqualValue_00c3af40.cpp
+index fee735d4a0..79aa7b2fd2 100644
+--- a/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_EqualValue_00c3af40.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_EqualValue_00c3af40.cpp
+@@ -1,11 +1,6 @@
+-// CDriverIndexComparator::EqualValue(left,right) -- compare the unsigned key of middleware records.
+-// Leaf: ?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z
+-// Identity: descriptive; Own concrete comparator table012b5530 slots0/1/2 are value equality/unsigned less/raw-key equality; four comparator slots then virtual deleting destructor. Original abstract table012b1ab0 has four pure slots and destructor00c09890 atslot4; destructor transitions prove genuine base. Actual getter00C3AB20 returns reference/pointer to record+4 and preservesEDX; same-TU visible noinline body retains its genuine effect. Constructors store collection pointer+4; record unusedprefix/complete extent and all library type/API names are explicit descriptive projections; original PDB names unavailable.
+-// Layout: actual polymorphic comparator base and four operations plus destructor, collection pointer4; record prefix contains only observed word0/key4 and does not assert full original size. Same interface as PKCTRArray binary searches. No applicable shared engine header.
+-class CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*)=0;virtual int LessValue(const void*,const void*)=0;virtual int EqualKey(const void*,const void*)=0;virtual int LessKey(const void*,const void*)=0;virtual ~CUnprovenArrayComparator(){};};
+-class CUnprovenComparisonRecord_00C3AB20{public:unsigned long UnprovenPrefix,Key;const unsigned long& KeyAtOffset4();};
+-class CDriverIndexComparator:public CUnprovenArrayComparator{public:void* Collection;virtual int EqualValue(const void*,const void*);virtual int LessValue(const void*,const void*);virtual int EqualKey(const void*,const void*);virtual int LessKey(const void*,const void*);virtual ~CDriverIndexComparator(){};};
+-#pragma auto_inline(off)
+-const unsigned long& CUnprovenComparisonRecord_00C3AB20::KeyAtOffset4(){return Key;}
+-#pragma auto_inline(on)
+-int CDriverIndexComparator::EqualValue(const void* left,const void* right){return ((CUnprovenComparisonRecord_00C3AB20*)left)->KeyAtOffset4() == ((CUnprovenComparisonRecord_00C3AB20*)right)->KeyAtOffset4();}
+\ No newline at end of file
++// CDriverIndexList::IsEqual(const void*, const void*) const -- are the driver indices of two nodes equal
++// Leaf: ?IsEqual@CDriverIndexList@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AF40, slot 0 of the vtable 0x012B5530; `this` unused, `ret 8`.
++// Names (descriptive): libpk is in no PDB name set and has no RTTI; trace strings "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h". The class is the shared one of libpk/CBankProcessor.h.
++// Option S thin row: the function is defined in the unit owner 0x00C3AB20, included below; no code of its own.
++#include "../src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_LessValue_00c3af70.cpp b/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_LessValue_00c3af70.cpp
+index 7c692f26d6..10d2959b27 100644
+--- a/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_LessValue_00c3af70.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenComparisonAdapter00C3AF40_LessValue_00c3af70.cpp
+@@ -1,11 +1,6 @@
+-// CDriverIndexComparator::LessValue(left,right) -- compare the unsigned key of middleware records.
+-// Leaf: ?LessValue@CDriverIndexComparator@@UAEHPBX0@Z
+-// Identity: descriptive; Own concrete comparator table012b5530 slots0/1/2 are value equality/unsigned less/raw-key equality; four comparator slots then virtual deleting destructor. Original abstract table012b1ab0 has four pure slots and destructor00c09890 atslot4; destructor transitions prove genuine base. Actual getter00C3AB20 returns reference/pointer to record+4 and preservesEDX; same-TU visible noinline body retains its genuine effect. Constructors store collection pointer+4; record unusedprefix/complete extent and all library type/API names are explicit descriptive projections; original PDB names unavailable.
+-// Layout: actual polymorphic comparator base and four operations plus destructor, collection pointer4; record prefix contains only observed word0/key4 and does not assert full original size. Same interface as PKCTRArray binary searches. No applicable shared engine header.
+-class CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*)=0;virtual int LessValue(const void*,const void*)=0;virtual int EqualKey(const void*,const void*)=0;virtual int LessKey(const void*,const void*)=0;virtual ~CUnprovenArrayComparator(){};};
+-class CUnprovenComparisonRecord_00C3AB20{public:unsigned long UnprovenPrefix,Key;const unsigned long& KeyAtOffset4();};
+-class CDriverIndexComparator:public CUnprovenArrayComparator{public:void* Collection;virtual int EqualValue(const void*,const void*);virtual int LessValue(const void*,const void*);virtual int EqualKey(const void*,const void*);virtual int LessKey(const void*,const void*);virtual ~CDriverIndexComparator(){};};
+-#pragma auto_inline(off)
+-const unsigned long& CUnprovenComparisonRecord_00C3AB20::KeyAtOffset4(){return Key;}
+-#pragma auto_inline(on)
+-int CDriverIndexComparator::LessValue(const void* left,const void* right){return ((CUnprovenComparisonRecord_00C3AB20*)left)->KeyAtOffset4() < ((CUnprovenComparisonRecord_00C3AB20*)right)->KeyAtOffset4();}
+\ No newline at end of file
++// CDriverIndexList::IsLess(const void*, const void*) const -- is the first node's driver index below the second's (unsigned)
++// Leaf: ?IsLess@CDriverIndexList@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AF70, slot 1 of the vtable 0x012B5530; `this` unused, `ret 8`.
++// Names (descriptive): libpk is in no PDB name set and has no RTTI; trace strings "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h". The class is the shared one of libpk/CBankProcessor.h.
++// Option S thin row: the function is defined in the unit owner 0x00C3AB20, included below; no code of its own.
++#include "../src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenKeyedList00c3afb0_IsKeyLess_00c3afb0.cpp b/rebuild/src/compiled/00/c3/CUnprovenKeyedList00c3afb0_IsKeyLess_00c3afb0.cpp
+index 2dedb8f094..3c0f7229dc 100644
+--- a/rebuild/src/compiled/00/c3/CUnprovenKeyedList00c3afb0_IsKeyLess_00c3afb0.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenKeyedList00c3afb0_IsKeyLess_00c3afb0.cpp
+@@ -1,34 +1,6 @@
+-// CUnprovenKeyedList_00c3afb0::IsKeyLess(const unsigned long* key, CUnprovenItem_00c3afb0* item) const -- libpk keyed-list comparator: is the probe key below the item's key (unsigned)
+-// Leaf: ?IsKeyLess@?$CUnprovenKeyedList_00c3afb0@VCUnprovenItem_00c3afb0@@K$1?GetKey@1@QBEABKXZ@@UBEHPBKPAVCUnprovenItem_00c3afb0@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3AFB0, 24 bytes (+ int3 padding to 32), thiscall (`this` unused), `ret 8`.
+-// Identity (descriptive): CUnprovenKeyedList_00c3afb0<CUnprovenItem_00c3afb0, unsigned long, &CUnprovenItem_00c3afb0::GetKey>::IsKeyLess(const unsigned long*, CUnprovenItem_00c3afb0*) const; evidence: the address is the fourth entry of the comparator group {0x00C3AF40 equal, 0x00C3AF70 less, 0x00C3AF90 key-equal, 0x00C3AFB0 key-less} referenced from .rdata at 0x012B553C and 0x012B5584 (two list vtables: each group is followed by a different deleting destructor, 0x00C3AFD0 / 0x00C3B090); all four read the item key through the non-virtual getter 0x00C3AB20 (key at +4)
+-// Label: the manifest's "sub_00c3afb0" is a gap-scan placeholder (family J029: six libpk keyed-list "key < item key" comparators,
+-//   one per list template instance).
+-// Callees: the non-virtual key getter 0x00C3AB20 (`lea eax,[ecx+4] ; ret`, called directly).
+-// Naming: libpk (the audio library, trace strings "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"; GOTCHAS: no PDB, no RTTI)
+-//   -- the list template, the item class and the member names are descriptive CUnproven*_<addr> stand-ins; only the shape is
+-//   evidence: four comparators (equal, less, key equal, key less) sit in vtable order before each list's deleting destructor,
+-//   and every one reads the item key through the same getter, passed as a pointer-to-member template argument (VC7.1 calls
+-//   a virtual getter through the shared vcall thunk `??_9@$B<slot>AE`, a non-virtual one directly).
+-// Shape: `return *key < (item->*GetKeyFn)();` -- an unsigned 4-byte key (`cmp ; sbb ; neg`); the comparators return int (the
+-//   equal sibling widens with `xor ecx,ecx ; sete cl ; mov eax,ecx`, the J030 siblings with `movzx eax,al`).
+-class CUnprovenItem_00c3afb0 {
+-public:
+-    const unsigned long& GetKey() const;                    // 0x00C3AB20 `lea eax,[ecx+4] ; ret` (descriptive name; key at +4)
+-};
+-
+-template <class T, class K, const K& (T::*GetKeyFn)() const> class CUnprovenKeyedList_00c3afb0 {
+-public:
+-    virtual int IsEqual(T* a, T* b) const;                  // 0x00C3AF40
+-    virtual int IsLess(T* a, T* b) const;                   // 0x00C3AF70
+-    virtual int IsKeyEqual(const K* key, T* item) const;    // 0x00C3AF90
+-    virtual int IsKeyLess(const K* key, T* item) const;     // 0x00C3AFB0
+-};
+-
+-template <class T, class K, const K& (T::*GetKeyFn)() const>
+-int CUnprovenKeyedList_00c3afb0<T, K, GetKeyFn>::IsKeyLess(const K* key, T* item) const
+-{
+-    return *key < (item->*GetKeyFn)();
+-}
+-
+-template class CUnprovenKeyedList_00c3afb0<CUnprovenItem_00c3afb0, unsigned long, &CUnprovenItem_00c3afb0::GetKey>;
+\ No newline at end of file
++// CDriverIndexList::IsKeyLess(const void* key, const void* item) const -- is the probe key below the node's driver index (unsigned)
++// Leaf: ?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AFB0, slot 3 of the vtable 0x012B5530; `this` unused, `ret 8`.
++// Names (descriptive): libpk is in no PDB name set and has no RTTI; trace strings "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h". The class is the shared one of libpk/CBankProcessor.h.
++// Option S thin row: the function is defined in the unit owner 0x00C3AB20, included below; no code of its own.
++#include "../src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp"
+diff --git a/rebuild/src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp b/rebuild/src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp
+index d9c03e5664..e250605910 100644
+--- a/rebuild/src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp
++++ b/rebuild/src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp
+@@ -1,3 +1,38 @@
+-struct S00c3ab20;
+-struct C00c3ab20 { char pad[0x4]; char sub; void* M(); };
+-void* C00c3ab20::M(){ return &this->sub; }
+\ No newline at end of file
++// SDriverIndexNode::GetKey() const -- the address of the node's driver index (+0x04)
++// Leaf: ?GetKey@SDriverIndexNode@@QBEABKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AB20 (`lea eax,[ecx+4] ; ret`).
++// Names (descriptive): libpk is in no PDB name set and has no RTTI; trace strings "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h". The class is the shared one of libpk/CBankProcessor.h.
++// Unit (Option S): the four comparators of CDriverIndexList (0x00C3AF40 IsEqual, 0x00C3AF70 IsLess, 0x00C3AF90 IsKeyEqual, 0x00C3AFB0 IsKeyLess) are its only direct callers; they are defined here
++//   and their rows are thin. They sit in this order in the vtable 0x012B5530, before the deleting destructor; the abstract base table 0x012B1AB0 has four pure slots. Each compares unsigned keys and leaves `this` unused.
++// The getter is kept out of line (auto_inline off) as retail calls it directly from all four.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_CDRIVERINDEXLIST
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#include "libpk/CBankProcessor.h"
++
++#pragma auto_inline(off)
++const unsigned long& SDriverIndexNode::GetKey() const
++{
++    return m_index;
++}
++#pragma auto_inline(on)
++
++int CDriverIndexList::IsEqual(const void* a, const void* b) const
++{
++    return static_cast<const SDriverIndexNode*>(a)->GetKey() == static_cast<const SDriverIndexNode*>(b)->GetKey();
++}
++
++int CDriverIndexList::IsLess(const void* a, const void* b) const
++{
++    return static_cast<const SDriverIndexNode*>(a)->GetKey() < static_cast<const SDriverIndexNode*>(b)->GetKey();
++}
++
++int CDriverIndexList::IsKeyEqual(const void* key, const void* item) const
++{
++    return *static_cast<const unsigned long*>(key) == static_cast<const SDriverIndexNode*>(item)->GetKey();
++}
++
++int CDriverIndexList::IsKeyLess(const void* key, const void* item) const
++{
++    return *static_cast<const unsigned long*>(key) < static_cast<const SDriverIndexNode*>(item)->GetKey();
++}

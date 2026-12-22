@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c3ab20	SDriverIndexNode	GetKey	GetAnimFilter	NCreatureMode::CModeBlock
+00c3af40	CDriverIndexList	IsEqual	EqualValue	CDriverIndexComparator
+00c3af70	CDriverIndexList	IsLess	LessValue	CDriverIndexComparator
+00c3af90	CDriverIndexList	IsKeyEqual	EqualKey	CDriverIndexComparator
+00c3afb0	CDriverIndexList	IsKeyLess	IsKeyLess	CUnprovenKeyedList_00c3afb0<CUnprovenItem_00c3afb0, unsigned long, &CUnprovenItem_00c3afb0::GetKey(void) const>
