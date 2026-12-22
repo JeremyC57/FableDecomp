@@ -1,6 +1,7 @@
 #!/bin/bash
 # ship.sh KIT PENDING_DIR TAG "queue commit subject" [force]: kitcheck + new-local-model check, then commit_kit_wt + queue (QK_PLAN=LF).
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; K=$1; D=$2; T=$3; SUBJ=$4; MODE=$5; KD=$S/codex_review/kits/$K
+[ -n "$SUBJ" ] || { echo "REFUSED: empty subject"; exit 1; }
 case "$D" in rebuild/candidates/manual/pending/*) ;; *) echo "REFUSED: PENDING_DIR must start with rebuild/candidates/manual/pending/ (got $D)"; exit 1;; esac
 out=$(bash $S/kitcheck.sh $K 2>&1); echo "$out" | grep -v '^[<>]' | grep -vE '^[0-9a-f]+[acd][0-9,]+$' | head -12 | cut -c1-180
 bad=0
