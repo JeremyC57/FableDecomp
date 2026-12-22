@@ -1,0 +1,71 @@
+address	field	old	new
+00c0a0f0	name	_global::SetMemberConst_00c0a0f0	PKCTRItemAdapter<CListItem>::~PKCTRItemAdapter
+00c0a120	name	sub_00c0a120	PKCTRItemAdapter<CListItem>::Visit
+00c0a140	name	CVtable_012b1c40::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<CListItem>::`scalar deleting destructor'
+00c0a400	name	_global::SetMemberConst_00c0a400	PKCTRItemAdapter<CScriptHost>::~PKCTRItemAdapter
+00c0a410	name	sub_00c0a410	PKCTRItemAdapter<CScriptHost>::Visit
+00c0a430	name	_global::ScalarDeletingDtor_00c0a430	PKCTRItemAdapter<CScriptHost>::`scalar deleting destructor'
+00c0f530	name	_global::SetMemberConst_00c0f530	PKCTRItemAdapter<CBufferedSample>::~PKCTRItemAdapter
+00c0f540	name	sub_00c0f540	PKCTRItemAdapter<CBufferedSample>::Visit
+00c0f560	name	CVtable_012b2308::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CBufferedSample>::`scalar deleting destructor'
+00c0f730	name	_global::SetMemberConst_00c0f730	PKCTRItemAdapter<CDriver>::~PKCTRItemAdapter
+00c0f740	name	sub_00c0f740	PKCTRItemAdapter<CDriver>::Visit
+00c0f760	name	CVtable_012b2350::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<CDriver>::`scalar deleting destructor'
+00c0f930	name	_global::SetMemberConst_00c0f930	PKCTRItemAdapter<CQueuedEvent>::~PKCTRItemAdapter
+00c0f940	name	sub_00c0f940	PKCTRItemAdapter<CQueuedEvent>::Visit
+00c0f960	name	CVtable_012b23a0::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<CQueuedEvent>::`scalar deleting destructor'
+00c0fb30	name	_global::SetMemberConst_00c0fb30	PKCTRItemAdapter<CDriverGroup>::~PKCTRItemAdapter
+00c0fb40	name	sub_00c0fb40	PKCTRItemAdapter<CDriverGroup>::Visit
+00c0fb60	name	CVtable_012b23f0::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<CDriverGroup>::`scalar deleting destructor'
+00c24370	name	_global::SetMemberConst_00c24370	PKCTRItemAdapter<CPooledResource>::~PKCTRItemAdapter
+00c24380	name	sub_00c24380	PKCTRItemAdapter<CPooledResource>::Visit
+00c243a0	name	CVtable_012b3aa4::`scalar deleting destructor'	PKCTRItemAdapter<CPooledResource>::`scalar deleting destructor'
+00c24420	name	_global::SetMemberConst_00c24420	PKCTRItemAdapter<CSoundControl>::~PKCTRItemAdapter
+00c24430	name	sub_00c24430	PKCTRItemAdapter<CSoundControl>::Visit
+00c24450	name	CVtable_012b3aa4::Slot5_ScalarDeletingDestructor	PKCTRItemAdapter<CSoundControl>::`scalar deleting destructor'
+00c244d0	name	_global::SetMemberConst_00c244d0	PKCTRItemAdapter<CSoundEvent>::~PKCTRItemAdapter
+00c244e0	name	sub_00c244e0	PKCTRItemAdapter<CSoundEvent>::Visit
+00c24500	name	CVtable_012b3aa4::Slot7_ScalarDeletingDestructor	PKCTRItemAdapter<CSoundEvent>::`scalar deleting destructor'
+00c2b080	name	_global::SetMemberConst_00c2b080	PKCTRItemAdapter<CSoundResource>::~PKCTRItemAdapter
+00c2b090	name	sub_00c2b090	PKCTRItemAdapter<CSoundResource>::Visit
+00c2b0b0	name	CVtable_012b4210::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CSoundResource>::`scalar deleting destructor'
+00c2b120	name	_global::SetMemberConst_00c2b120	PKCTRItemAdapter<CResourceEntry>::~PKCTRItemAdapter
+00c2b130	name	sub_00c2b130	PKCTRItemAdapter<CResourceEntry>::Visit
+00c2b150	name	CVtable_012b4210::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<CResourceEntry>::`scalar deleting destructor'
+00c2b1d0	name	_global::SetMemberConst_00c2b1d0	PKCTRItemAdapter<CGridCursor>::~PKCTRItemAdapter
+00c2b1e0	name	sub_00c2b1e0	PKCTRItemAdapter<CGridCursor>::Visit
+00c2b200	name	CVtable_012b4210::Slot21_ScalarDeletingDestructor	PKCTRItemAdapter<CGridCursor>::`scalar deleting destructor'
+00c2c120	name	_global::SetMemberConst_00c2c120	PKCTRItemAdapter<CSoundEmitter>::~PKCTRItemAdapter
+00c2c130	name	sub_00c2c130	PKCTRItemAdapter<CSoundEmitter>::Visit
+00c2c150	name	CVtable_012b44c8::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CSoundEmitter>::`scalar deleting destructor'
+00c2de40	name	_global::SetMemberConst_00c2de40	PKCTRItemAdapter<CSegment>::~PKCTRItemAdapter
+00c2de50	name	sub_00c2de50	PKCTRItemAdapter<CSegment>::Visit
+00c2de70	name	CVtable_012b4740::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CSegment>::`scalar deleting destructor'
+00c2fe70	name	_global::SetMemberConst_00c2fe70	PKCTRItemAdapter<CEventRecord>::~PKCTRItemAdapter
+00c2fe80	name	sub_00c2fe80	PKCTRItemAdapter<CEventRecord>::Visit
+00c2fea0	name	CVtable_012b4a18::Slot21_ScalarDeletingDestructor	PKCTRItemAdapter<CEventRecord>::`scalar deleting destructor'
+00c30c30	name	_global::SetMemberConst_00c30c30	PKCTRItemAdapter<CLoadMessage>::~PKCTRItemAdapter
+00c30c40	name	sub_00c30c40	PKCTRItemAdapter<CLoadMessage>::Visit
+00c30c60	name	CVtable_012b4c30::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CLoadMessage>::`scalar deleting destructor'
+00c36910	name	_global::SetMemberConst_00c36910	PKCTRItemAdapter<CAmbientEmitter>::~PKCTRItemAdapter
+00c36920	name	sub_00c36920	PKCTRItemAdapter<CAmbientEmitter>::Visit
+00c36940	name	CVtable_012b50f0::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CAmbientEmitter>::`scalar deleting destructor'
+00c380c0	name	_global::SetMemberConst_00c380c0	PKCTRItemAdapter<CAmbientSource>::~PKCTRItemAdapter
+00c380d0	name	sub_00c380d0	PKCTRItemAdapter<CAmbientSource>::Visit
+00c380f0	name	CVtable_012b5298::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CAmbientSource>::`scalar deleting destructor'
+00c3ae40	name	_global::SetMemberConst_00c3ae40	PKCTRItemAdapter<SDriverIndexNode>::~PKCTRItemAdapter
+00c3ae50	name	sub_00c3ae50	PKCTRItemAdapter<SDriverIndexNode>::Visit
+00c3ae70	name	CVtable_012b54e8::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<SDriverIndexNode>::`scalar deleting destructor'
+00c3b3d0	name	_global::SetMemberConst_00c3b3d0	PKCTRItemAdapter<SSampleIndexNode>::~PKCTRItemAdapter
+00c3b3e0	name	sub_00c3b3e0	PKCTRItemAdapter<SSampleIndexNode>::Visit
+00c3b400	name	CVtable_012b55c0::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<SSampleIndexNode>::`scalar deleting destructor'
+00c45270	name	_global::SetMemberConst_00c45270	PKCTRItemAdapter<CAmbientEvent>::~PKCTRItemAdapter
+00c45280	name	sub_00c45280	PKCTRItemAdapter<CAmbientEvent>::Visit
+00c452a0	name	CVtable_012b7bc8::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<CAmbientEvent>::`scalar deleting destructor'
+00c46af0	name	_unattributed::Call_00c46af0	PKCTRList<SRegionNode>::ForEach
+00c46b40	name	_global::SetMemberConst_00c46b40	PKCTRItemAdapter<SRegionNode>::~PKCTRItemAdapter
+00c46b50	name	sub_00c46b50	PKCTRItemAdapter<SRegionNode>::Visit
+00c46b70	name	CVtable_012b7d68::Slot17_ScalarDeletingDestructor	PKCTRItemAdapter<SRegionNode>::`scalar deleting destructor'
+00c47930	name	_global::SetMemberConst_00c47930	PKCTRItemAdapter<CAmbientChannel>::~PKCTRItemAdapter
+00c47940	name	sub_00c47940	PKCTRItemAdapter<CAmbientChannel>::Visit
+00c47960	name	CVtable_012b7ea8::Slot19_ScalarDeletingDestructor	PKCTRItemAdapter<CAmbientChannel>::`scalar deleting destructor'

@@ -1,0 +1,9 @@
+??_7?$PKCTRItemAdapter@UCQueuedEvent@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b23e8
+00c0f960.obj ??_7?$PKCTRItemAdapter@UCQueuedEvent@@@@6B@ retail 012b23e8 slots 2 OK notes 0
+  1 OK 00c0f960 ??_E?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b23f0 starts here: its address is stored by the instruction at 00c0ed3b
+??_7CVtable_012b1c90@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1c90
+00c0f960.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b1c98 starts here: its address is stored by the instruction at 00c0946e
+GATE2 OK

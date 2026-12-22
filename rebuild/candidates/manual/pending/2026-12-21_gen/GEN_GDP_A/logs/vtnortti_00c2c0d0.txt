@@ -1,0 +1,9 @@
+??_7?$PKCTRItemAdapter@VCSoundEmitter@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4508
+00c2c0d0.obj ??_7?$PKCTRItemAdapter@VCSoundEmitter@@@@6B@ retail 012b4508 slots 2 OK notes 0
+  1 OK 00c2c150 ??_E?$PKCTRItemAdapter@VCSoundEmitter@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4510 starts here: its address is stored by the instruction at 00c2bdf1
+??_7CVtable_012b1c90@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1c90
+00c2c0d0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b1c98 starts here: its address is stored by the instruction at 00c0946e
+GATE2 OK

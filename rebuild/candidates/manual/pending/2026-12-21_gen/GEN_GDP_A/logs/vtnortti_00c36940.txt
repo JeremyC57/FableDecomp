@@ -1,0 +1,9 @@
+??_7?$PKCTRItemAdapter@VCAmbientEmitter@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b5130
+00c36940.obj ??_7?$PKCTRItemAdapter@VCAmbientEmitter@@@@6B@ retail 012b5130 slots 2 OK notes 0
+  1 OK 00c36940 ??_E?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b5138 starts here: its address is stored by the instruction at 00c36969
+??_7CVtable_012b1c90@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1c90
+00c36940.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b1c98 starts here: its address is stored by the instruction at 00c0946e
+GATE2 OK

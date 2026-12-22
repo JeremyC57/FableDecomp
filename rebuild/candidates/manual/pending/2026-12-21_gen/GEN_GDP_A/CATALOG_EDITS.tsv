@@ -1,0 +1,47 @@
+address	field	old	new	evidence
+00c0a140	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c0a0f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c0a430	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c0a400	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c0f560	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c0f530	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c0f760	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c0f730	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c0f960	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c0f930	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c0fb60	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c0fb30	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c243a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c24370	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c24450	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c24420	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c24500	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c244d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c2b0b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2b080	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c2b150	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2b120	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c2b200	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2b1d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c2c150	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2c120	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c452a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c45270	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c2de70	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2de40	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c2fea0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c2fe70	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c30c60	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c30c30	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c36940	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c36910	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c380f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c380c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c3ae70	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c3ae40	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c3b400	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c3b3d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c46b70	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c46b40	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
+00c47960	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte form that calls the destructor; VC7.1 emits it only under /EHsc (without: 31 bytes, destructor expanded)
+00c47930	CompilerFlags	-	/O2 /Oy /W3 /EHsc	out of line only under /EHsc, where the deleting destructor of this unit calls it
