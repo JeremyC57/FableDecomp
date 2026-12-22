@@ -36,7 +36,7 @@
 - 00af5090 / 00af5430 / 00af7c10 (SR5 PARTICLE, SR10 PARTICLESYSTEM) are the same source file family: one builder takes both.
 - Coordination with A is through docs/journal/2026-11/COORDINATION_LOG.md ONLY (A's request, 2026-12-22). Main sends no messages to A's session, kit-ready notices included.
 - SR6, libpk/PKCAutoDelete.h exists twice (SR6 and SR11 wrote different ones). Use SR11's (accessors defined after the class, no noinline attribute), add GetChecked / Release users of SR6 to it and regrade 00c2f070, 00c2f190, 00c2f2b0 on it. One builder takes all libpk kits. CThingFilter_HasFreeActionPoint.h is the same file in both: land once.
-- SR6, char_traits: the PDBs have struct (U) 433 times, class (V) never; stlport/fable_string.h says class. About 7,700 landed files include it, so the change is A's to decide (asked in the log). Hold 0083ee10 and the 0083ebd0 group.
+- char_traits (settled 2026-12-22, replaces SR6's note): retail's spelling is `class` (V). STLport 4.6.2 stlport/stl/char_traits.h lines 207/213/248 declare `class char_traits`; the PDBs' `struct` (U) is Dinkumware's. stlport/fable_string.h stays as it is. SR6's proposals for 0055ecb0 and 0083ebd0 must be built with V?$char_traits, not U. Only the imported msvcp names (`__imp_...`) are U. Hold 0083ee10 and the 0083ebd0 group until A agrees to the small U -> V kit.
 - SR6, a register kept across a call means the callee was an ordinary function of the same TU: try an Option S unit, not a pick-any home. SR6 / SR10 both touch 0055ecb0, 005615c0: one builder.
 - SR6 open: 008a89d0, 0092e950. TRIED_DIFF: 00599d5c, 005dd440, 005e3c60 (one differing copy each).
 - SR7 ruling 1, 004b96f0 <-> 004b8940 swap: the bodies are the same code (main checked: both call 004b8050 and 00bfea14), so only callers and neighbours decide. HOLD; asked in the log. Caller 00944730 waits.
@@ -47,3 +47,9 @@
 - SR9 camera unit (owner 0069ae80, five thin rows): Parents first applies.
 - SR9: 0071da70 (tattoo) uses SR1's opt-in for 0071d7c0: one builder takes both.
 - hidden_binders.py no longer counts a caller spelling that equals the proposal (bug found by SR9): 31 lines remain, was 125.
+- 2026-12-22 OWNER: implicit copy constructors are allowed under the four conditions of the implicit-destructor decision (EXTRA_RULES, "Extended to copy constructors"). 00592d97, 009f69b0, 00f28ba0 and 006eff60 are released: compiler-generated in both PDBs (checked by A and by main). Cite the conditions per row.
+- Messages to A are allowed again (owner, 2026-12-22), "kit ready" notices included. Only main sends them. Lasting questions also go in COORDINATION_LOG.md.
+- MERGED HEADERS: $S/sr/merge/x/rebuild/include holds all twelve lanes' header changes together (merge_headers.sh). Build kits from it, not from a lane's own patch. One opt-in per device: use FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY (not _HANDLE_SIZE_BODY),
+  FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY (not _RELEASE_SIZE_BODY), FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY (not _SIZE_DTOR). MERGED_CHECK.tsv says which recipes were regraded on it and how.
+- Gate step 6b lesson (B_STRONG_1): a caller moved to the shared headers can start emitting a pick-any copy of a destructor whose home row is strong. Before a gate, check each new pick-any symbol of the edited rows against self_symbols homes that are strong.
+- New pre-check steps (A, 2026-12-22): kit_tests.py KIT -> logs/kit_tests.log, last line `0 not PASS`; step 3b residual binders.

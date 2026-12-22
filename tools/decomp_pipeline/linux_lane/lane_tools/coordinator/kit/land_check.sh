@@ -338,6 +338,9 @@ open(out, 'w').write('\n'.join(sorted(rows)) + '\n'); print('header includers to
 PY
   S=$S timeout 5400 python3 $LT/lane_merge/equiv_check.py $L/oldinc/rebuild/include rebuild/include $L/EQUIV.tsv $L/eqrows.txt > $L/equiv.log 2>&1 || stop equiv_check
   bad=$(cut -f1 $L/EQUIV.tsv | sort -u | grep -vxF -f $L/rows.txt | tr '\n' ' '); echo "header equivalence: $(cat $L/eqrows.txt | grep -c .) includers, $(cut -f1 $L/EQUIV.tsv | sort -u | grep -c .) differ (kit rows only: ${bad:-yes})"
+  if [ -n "$bad" ] && [ -s $NR/HDR_OBJPROOF.tsv ] && [ -s $NR/HDR_TEXT_MAP.tsv ]; then   # (2026-12-22) a declared repo-wide header respelling: object proof instead of text equality (kit/hdr_objproof.py)
+    echo $bad | tr ' ' '\n' > $L/hdrproof_rows.txt; timeout 3600 python3 $KT/hdr_objproof.py $NR $L/oldinc/rebuild/include $L/hdrproof_rows.txt $L/hdrproof > $L/hdrproof.log 2>&1; hrc=$?; tail -1 $L/hdrproof.log | cut -c1-1500
+    [ $hrc = 0 ] && grep -q '^HDR_OBJPROOF OK' $L/hdrproof.log || stop "header object proof ($L/hdrproof.log)"; bad=; rm -rf $L/hdrproof; fi
   [ -z "$bad" ] || stop "header change reaches landed rows outside the kit: $bad"; rm -rf $L/oldinc; fi
 step 4w
 # 4w. (P4B_TOOLS_DW, PLAN4 ruling R1b) DATUM_WITNESSES.tsv (row datum_target symbol row_sha1 note): rebuild/oracles/datum_witnesses.tsv lines
