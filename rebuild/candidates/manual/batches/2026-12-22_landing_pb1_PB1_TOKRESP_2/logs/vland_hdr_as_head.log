@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00b93df0   WARN SHARED_HEADER_AVAILABLE CEngineScene (engine/CEngineScene.h)
+00b93df0   WARN STANDIN_LEAF ?ResetRenderLists@CEngineScene@@QAEXXZ (catalog CSkeletalMorphResourceManager::UnloadBoneConfigs; names another function)
+00b93df0   RELOCATION_MATCH PASS   UnloadBoneConfigs
+00bdc000   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bdc000   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00bdc000   WARN STANDIN_LEAF ?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ (catalog CLandscapeBackgroundLoadTask::ReleaseFileBlockLoad; names another function)
+00bdc000   RELOCATION_MATCH PASS   ReleaseFileBlockLoad
+
+WINS: 2
+  00b93df0 RELOCATION_MATCH CSkeletalMorphResourceManager::?ResetRenderLists@CEngineScene@@QAEXXZ
+  00bdc000 RELOCATION_MATCH CLandscapeBackgroundLoadTask::?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ

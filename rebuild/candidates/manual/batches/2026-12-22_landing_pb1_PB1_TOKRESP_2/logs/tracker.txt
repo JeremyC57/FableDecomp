@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00b93df0	split_fixable	->	agree_descriptive	1	?ResetRenderLists@CEngineScene@@QAEXXZ
+MOVE	00bdc000	split_fixable	->	agree_descriptive	1	?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ
+MOVE	00c34320	split_fixable	->	standin	1	??0COcclusion_00c21ba0@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

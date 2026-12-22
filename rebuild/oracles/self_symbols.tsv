@@ -21252,7 +21252,7 @@ address	symbol	status	leaf_given
 00b936e0	?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z	RELOCATION_MATCH	?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z
 00b937a0	?GetCellCreate@CEngineSceneGrid@@QAEPAVCEngineSceneGridCell@@KK@Z	RELOCATION_MATCH	GetCellCreate
 00b93cc0	?CheckVisibility@CEngineScene@@QAEXJ_N@Z	RELOCATION_MATCH	CheckVisibility
-00b93df0	?UnloadBoneConfigs@CSkeletalMorphResourceManager@@QAEXXZ	RELOCATION_MATCH	UnloadBoneConfigs
+00b93df0	?ResetRenderLists@CEngineScene@@QAEXXZ	RELOCATION_MATCH	?ResetRenderLists@CEngineScene@@QAEXXZ
 00b93eb0	??0CEngineSceneGrid@@QAE@K@Z	RELOCATION_MATCH	??0CEngineSceneGrid@@QAE@K@Z
 00b948e0	?ForEachUpdate@CEngineScene@@QAEXXZ	RELOCATION_MATCH	ForEachUpdate
 00b949a0	?Initialise@CEngineSceneMap@@QAEXPAVCEngineScene@@KABVC2DBoxF@@@Z	RELOCATION_MATCH	Initialise
@@ -21659,7 +21659,7 @@ address	symbol	status	leaf_given
 00bdb750	??$__uninitialized_copy@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z
 00bdbf00	?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ
 00bdbf20	?ScalarDeletingDestructor@CEngineVSConstantLayoutBasic@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00bdc000	?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ	RELOCATION_MATCH	ReleaseFileBlockLoad
+00bdc000	?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ
 00bdc020	?UpdateBackgroundTesselation@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	UpdateBackgroundTesselation
 00bdc060	?RenderBackground@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	?RenderBackground@CEngineLandscapeMap@@QAEXXZ
 00bdc130	?RelocateData@CEngineLandscapeMap@@QAEXJPAX0J@Z	MATCH	RelocateData
@@ -23013,7 +23013,7 @@ address	symbol	status	leaf_given
 00c33f20	?SetRangeOnAcceptingObject@@YGXPAUCRangedObject@@JJ@Z	RELOCATION_MATCH	SetRangeOnAcceptingObject
 00c34050	?Enable2DSceneRenderingOnAcceptingObject@@YGXPAVCRenderTarget@@_N@Z	RELOCATION_MATCH	Enable2DSceneRenderingOnAcceptingObject
 00c34180	?SetHeadTurnStatesOnAcceptingObject@@YGXPAUCLookTarget@@JJ@Z	RELOCATION_MATCH	SetHeadTurnStatesOnAcceptingObject
-00c34320	??0CEnginePrimitiveOcclusionManager@@QAE@XZ	RELOCATION_MATCH	??0CEnginePrimitiveOcclusionManager@
+00c34320	??0COcclusion_00c21ba0@@QAE@XZ	RELOCATION_MATCH	??0COcclusion_00c21ba0@@QAE@XZ
 00c34530	?SetPosition@CPositionHolder@@QAE_NMM@Z	RELOCATION_MATCH	SetPosition
 00c34600	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	MATCH	GetValue
 00c34630	?DecodeAdpcmToPcm@@YIJPAUCAudioFormat@@PBXPAXK@Z	RELOCATION_MATCH	DecodeAdpcmToPcm

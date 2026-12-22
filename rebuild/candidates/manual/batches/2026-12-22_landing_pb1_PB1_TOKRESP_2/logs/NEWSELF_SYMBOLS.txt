@@ -1,0 +1,3 @@
+??0COcclusion_00c21ba0@@QAE@XZ
+?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ
+?ResetRenderLists@CEngineScene@@QAEXXZ

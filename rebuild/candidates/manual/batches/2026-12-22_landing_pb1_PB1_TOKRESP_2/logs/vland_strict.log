@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c34320   WARN RELOC_NAME: ??0COcclusionBase_00c20390@@QAE@XZ -> 00c20390 labelled 'CSoundPosition::CSoundPosition'
+00c34320   WARN RELOC_NAME: ??0SFloatRange_00c1bd20@@QAE@MM@Z -> 00c1bd20 labelled 'CFloatPair::CFloatPair'
+00c34320   WARN STANDIN_LEAF ??0COcclusion_00c21ba0@@QAE@XZ (catalog CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager; address-only name)
+00c34320   RELOCATION_MATCH PASS   CEnginePrimitiveOcclusionManager
+
+WINS: 1
+  00c34320 RELOCATION_MATCH CEnginePrimitiveOcclusionManager::??0COcclusion_00c21ba0@@QAE@XZ

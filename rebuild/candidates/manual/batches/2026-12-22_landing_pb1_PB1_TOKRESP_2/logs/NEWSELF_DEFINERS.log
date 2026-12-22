@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 4 landed candidate objects
+orphan check: preprocessor cache 4 hits, 0 preprocessed, 4 hits repeated in full, 0 differ
+orphan check: symbol cache 4 hits, 0 compiled ($S/orphan_cache)
+  ??0COcclusion_00c21ba0@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ResetRenderLists@CEngineScene@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
