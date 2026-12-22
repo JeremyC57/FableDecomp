@@ -1,0 +1,26 @@
+00457b56 OK
+00457b72 OK
+00457e3a SAME_AS_HEAD GATE2 BAD
+00457e5b OK
+00457e77 OK
+004584c7 SAME_AS_HEAD GATE2 BAD
+004584e8 OK
+00458504 OK
+004de623 OK
+004de660 OK
+004de68b OK
+004e07e3 OK
+004e080b OK
+004e0844 OK
+004e08ab OK
+004e08e4 OK
+007f7710 OK
+007f7a50 OK
+VT NE2_CLASS_2 objects 18 ok 16 same_as_HEAD 2 differ 0
+--- the two rows with HEAD's verdict
+00457e3a.new.obj ??_7CSpecialAbilitiesBurntEffectDef@@6B@ retail 012346dc slots 25 BAD notes 1
+  0 BAD 00457e5b ??_ECSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+004584c7.new.obj ??_7CAttackPatternDef@@6B@ retail 01234a1c slots 25 BAD notes 1
+  0 BAD 004584e8 ??_ECAttackPatternDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

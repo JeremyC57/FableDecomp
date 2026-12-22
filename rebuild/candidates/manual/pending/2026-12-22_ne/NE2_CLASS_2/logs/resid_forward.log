@@ -1,0 +1,54 @@
+# at wt_coord c4c079dae1: python3 resid.py "\b_Forward\b" _Forward 007f75b0 (compiles every landed row whose text has the word and looks for an undefined symbol _Forward)
+00412f60 not in the object
+00472033 not in the object
+004ae990 not in the object
+004bffc0 not in the object
+004df54f not in the object
+004da6f7 defines its own
+004df885 not in the object
+0055b880 not in the object
+005bd1ae not in the object
+006590bf not in the object
+00661a60 defines its own
+006e0de0 not in the object
+00749c80 not in the object
+00749c90 not in the object
+00815870 defines its own
+0082c060 defines its own
+008631a0 not in the object
+008fe93b defines its own
+008fda24 defines its own
+00a44610 defines its own
+00a6c120 not in the object
+00c16890 not in the object
+00c168a0 not in the object
+00c26aa0 defines its own
+00c26f00 defines its own
+00c27540 not in the object
+00c3d0d0 not in the object
+00c3d0e0 not in the object
+00c33100 not in the object
+00c33110 defines its own
+00c3f680 defines its own
+00c3f7f0 defines its own
+00c3e330 not in the object
+00c3f620 not in the object
+00c466b0 defines its own
+00c554e0 not in the object
+00c55510 not in the object
+00c55540 not in the object
+00c55570 not in the object
+00c555a0 not in the object
+00c555d0 not in the object
+00c564b0 not in the object
+00c56850 not in the object
+00c568e0 not in the object
+00c763c0 not in the object
+00c763d0 defines its own
+00ca7a10 defines its own
+00caeea0 defines its own
+00ca7200 defines its own
+00ca85e0 not in the object
+00cb2020 not in the object
+00f27180 not in the object
+RESID \b_Forward\b files 52 binders or failures 0
