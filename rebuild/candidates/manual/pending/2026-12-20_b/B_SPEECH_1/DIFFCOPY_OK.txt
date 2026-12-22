@@ -1,0 +1,1 @@
+Reviewed 2026-12-22 (coordinator): the one definer that is not identical is landed 0x00ACD0E0, whose object at HEAD already holds ??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ as a 5-byte forwarder to ??1_Rb_tree (compiled and read). Nothing in that object references it, no kit file changes that row, and the home 0x004D0E20 comes first in catalog order.
