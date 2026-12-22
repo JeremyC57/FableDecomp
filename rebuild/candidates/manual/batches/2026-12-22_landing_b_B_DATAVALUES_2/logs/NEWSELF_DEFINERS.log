@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 17481 landed candidate objects
+orphan check: preprocessor cache 17481 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 17481 hits, 0 compiled ($S/orphan_cache)
+  ??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Wait@CSemaphore@@QAEJK@Z: 0 landed objects define or reference it, 0 not cleared
+  _CODA_GetCaps@4: 0 landed objects define or reference it, 0 not cleared

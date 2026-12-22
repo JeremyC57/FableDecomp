@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C90D40 todB (see src/00c90d40.cpp): (bits(|x|) * 7.17711438e-7f - 764.6161886f), i.e. ~20*log10(|x|).
+// Behaviour test for 0x00C90D40 todB (see src/00c90d40.cpp): (bits(|x|) * 7.17711438e-7f - 764.27118f), i.e. ~20*log10(|x|).
 #include <cstdio>
 #include <cstring>
 #include <cmath>
@@ -6,7 +6,7 @@ static float todB(const float* x)
 {
     int i; std::memcpy(&i, x, 4);
     i = i & 0x7fffffff;
-    return (float)(i * 7.17711438e-7f - 764.6161886f);
+    return (float)(i * 7.17711438e-7f - 764.27118f);
 }
 int main()
 {

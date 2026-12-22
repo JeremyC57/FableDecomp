@@ -1,15 +1,16 @@
-// StrPtr::operator!=  retail 0x00c36150
-// this in ecx points to a char* (the held string pointer); param is a char*.
-// Body: r = (*g_cmp)(*this, rhs); return (r == 0x102) ? 1 : 0;
+// CSemaphore::Wait(unsigned long timeout) -- wait on the wrapped Win32 semaphore; 1 when the wait timed out
+// Leaf: ?Wait@CSemaphore@@QAEJK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36150, 27 bytes, thiscall `ret 4`.
+// Identity: the call goes through IAT 0x0143FEAC = KERNEL32 WaitForSingleObject (bound __imp__WaitForSingleObject@8); 0x102 is
+//   WAIT_TIMEOUT. `this` holds the handle at +0: the only caller 0x00C2A2A0 passes its member at +4, which the thread constructor
+//   0x00C2A230 builds with the landed CSemaphore constructor 0x00C36120; destructor 0x00C36140 and Release 0x00C36170 are next to it.
+//   The method name is descriptive (libpk, no PDB).
+// Label correction: the landed row was StrPtr::operator!= over a function pointer variable `g_cmp`; that address is the import slot.
+extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);   // IAT 0x0143FEAC
 
-class StrPtr { public:
-    char* p;
-};
+#include "libpk/CSemaphore.h"
 
-typedef int (__stdcall *CmpFn)(char*, char*);
-CmpFn g_cmp;
-
-int __fastcall StrPtr_operator_ne(StrPtr* ptr, int /*edx*/, char* rhs)
+long CSemaphore::Wait(unsigned long timeout)
 {
-    return (*g_cmp)(ptr->p, rhs) == 0x102;
+    return WaitForSingleObject(m_handle, timeout) == 0x102;      // WAIT_TIMEOUT
 }

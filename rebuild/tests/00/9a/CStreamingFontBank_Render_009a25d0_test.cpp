@@ -8,8 +8,8 @@
 #include <cmath>
 #include <vector>
 struct Glyph { unsigned short cell; signed char ox, oy; unsigned char w, h, adv; };
-struct Quad { float x0, y0, x1, y1, u, v; };
-static const float kAdjScale = 64.0f, kBaseline = 2.0f; // one adjustment record: Scale 64 (weight 1.0), Baseline 2
+struct Quad { float x0, y0, x1, y1, u, v, u1, v1; };
+static const float kAdjScale = 100.0f, kBaseline = 2.0f; // one adjustment record: Scale 100 per cent (weight 1.0), Baseline 2
 static const Glyph* Lookup(unsigned short c)
 {
     static const Glyph a = { 37, 1, 3, 8, 10, 9 }, sp = { 0, 0, 0, 0, 0, 5 };
@@ -45,11 +45,12 @@ static void Render(const unsigned short* text, float px, float py, float scale, 
         if (c == 0xa0) c = 0x20;
         const Glyph* g = Lookup(c);
         if (!g) continue;
-        float ws = kAdjScale * (1.0f / 64.0f);
+        float ws = kAdjScale * 0.01f;
         if (c == 0x20) { cursor_x += (float)Round(g->adv * ws); continue; }
         float gs = scale * ws;
         Quad q;
         q.u = (float)(g->cell % 16) / 16.0f; q.v = (float)(g->cell / 16) / 8.0f;
+        q.u1 = g->w * (1.0f / 1024.0f) + q.u; q.v1 = g->h * (1.0f / 512.0f) + q.v;   // 1024 x 512 cache texture, 16 x 8 cells
         q.x0 = (cursor_x - line_x) * scale + g->ox * gs + line_x - 0.5f;
         q.y0 = (cursor_y - line_y) * scale + (kBaseline + g->oy) * gs + line_y - 0.5f;
         q.x1 = g->w * gs + q.x0; q.y1 = g->h * gs + q.y0;
@@ -71,6 +72,7 @@ int main()
     check(quads[1].x0 == 114.5f && quads[2].x0 == 128.5f, "space and 0xA0 advance by the rounded width");
     check(quads[3].x0 == 100.5f && quads[3].y0 == 74.5f, "newline returns to line_x and moves down one font height");
     check(quads[0].u == 5.0f / 16.0f && quads[0].v == 2.0f / 8.0f, "cell UVs");
+    check(quads[0].u1 == 5.0f / 16.0f + 8.0f / 1024.0f && quads[0].v1 == 2.0f / 8.0f + 10.0f / 512.0f, "far UVs: glyph size in texels of 1024 x 512");
     check(flushes.size() == 1 && flushes[0] == 8, "final flush, triangle count = vertices / 2");
     quads.clear(); flushes.clear();
     Render(t1, 100.0f, 50.0f, 1.0f, 8, 41.0f, 20.0f);

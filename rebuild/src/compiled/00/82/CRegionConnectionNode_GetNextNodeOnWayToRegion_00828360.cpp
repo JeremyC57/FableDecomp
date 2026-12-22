@@ -51,7 +51,7 @@ public:
     long GetNextNodeOnWayToRegion(long toRegion, const CRegionConnectionGraph& graph) const;
 };
 
-long g_RegionSearchID;                                 // 0x013847BC
+extern long g_RegionSearchID;                          // 0x013847BC (first value 1)
 
 long CRegionConnectionNode::GetNextNodeOnWayToRegion(long toRegion, const CRegionConnectionGraph& graph) const
 {

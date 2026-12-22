@@ -263,7 +263,7 @@ public:
     long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
     long GetExperiencePickupMultiplierForParam(float param) const
     {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;
@@ -319,17 +319,17 @@ int main()
         g_fallbackResult = 4;   // absent -> size
         CHECK(hero->GetExperienceMultiplierFallbackIndex() == n);
     }
-    // the multiplier passed on: param / 2.0 + 0.5 truncated, clamped to at least 1
+    // the multiplier passed on: param / 2.0 + 1.0 truncated, clamped to at least 1
     def->FallbackMultipliers._Mylast = table + 9;
     g_fallbackCalls = 0;
-    hero->ExperienceMultiplierParam = 7.0f;     // 3.5 + 0.5 = 4
+    hero->ExperienceMultiplierParam = 7.0f;     // 3.5 + 1 = 4.5 -> 4
     g_fallbackResult = 13;
     CHECK(hero->GetExperienceMultiplierFallbackIndex() == 4);
     CHECK(g_seenMultiplier == 4);
-    hero->ExperienceMultiplierParam = 6.8f;     // 3.4 + 0.5 = 3.9 -> 3
+    hero->ExperienceMultiplierParam = 5.8f;     // 2.9 + 1 = 3.9 -> 3
     hero->GetExperienceMultiplierFallbackIndex();
     CHECK(g_seenMultiplier == 3);
-    hero->ExperienceMultiplierParam = 0.0f;     // 0.5 -> 0 -> clamped to 1
+    hero->ExperienceMultiplierParam = 0.0f;     // 0 + 1 = 1
     hero->GetExperienceMultiplierFallbackIndex();
     CHECK(g_seenMultiplier == 1);
     hero->ExperienceMultiplierParam = -10.0f;   // negative -> clamped to 1

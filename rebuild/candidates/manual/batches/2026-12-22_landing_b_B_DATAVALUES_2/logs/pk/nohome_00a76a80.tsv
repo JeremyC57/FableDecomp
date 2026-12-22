@@ -1,0 +1,11 @@
+??$swap@PBVCANavQuadTreeNode@@@@YAXAAPBVCANavQuadTreeNode@@0@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ
+??1CANavQuadTreeNode@@UAE@XZ
+??A?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEAAPBVCANavQuadTreeNode@@J@Z
+??_GCNavNavigableLeafNode@@UAEPAXI@Z
+?begin@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+?end@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+?size@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEJXZ

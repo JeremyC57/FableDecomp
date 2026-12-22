@@ -1,0 +1,6 @@
+006d7e10	??0bidirectional_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+006d7e10	??0forward_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+006d7e10	??0random_access_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+00a76a80	??0bidirectional_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+00a76a80	??0forward_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+00a76a80	??0random_access_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached

@@ -8162,7 +8162,7 @@ address	symbol	status	leaf_given
 006bc410	??0CRegion@@QAE@XZ	RELOCATION_MATCH	??0CRegion
 006bc4a0	?AddMap@CRegion@@QAEXJ@Z	RELOCATION_MATCH	push_back
 006bc510	?LoadBinary@CRegion@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	?LoadBinary@CRegion@@QAEXAAVCDataInputStream@@@Z
-006bcc10	?Find_006bcc10@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_006bcc10
+006bcc10	??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z
 006bd060	??$GetDef@VCRegionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCRegionDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCRegionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCRegionDef@@@@@Z
 006bd830	?CTCPhysicsNavigator_EnableNavigator@@YIXPAUCTCPhysicsNavigator@@HD@Z	MATCH	EnableNavigator
 006bd870	?ResetMusicEntriesOffsets@CMusicManager_006bd870@@QAEXXZ	MATCH	ResetMusicEntriesOffsets
@@ -19407,7 +19407,7 @@ address	symbol	status	leaf_given
 00a7bf70	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	RELOCATION_MATCH	??1CThingComponentSet@
 00a7c0a0	?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCNavRegionConnection@@@@SIXPAX@Z
 00a7cb50	??$for_each@PAPAVCANavQuadTreeNode@@VCDeleteNavNode@@@std@@YI?AVCDeleteNavNode@@PAPAVCANavQuadTreeNode@@0V1@@Z	RELOCATION_MATCH	??$for_each@
-00a7d050	?Find_00a7d050@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_00a7d050
+00a7d050	??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z
 00a7d0e0	??$__find@PBQBVCANavQuadTreeNode@@PBV1@@std@@YIPBQBVCANavQuadTreeNode@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find@PBQBVCANavQuadTreeNode@@PBV1@@std@@YIPBQBVCANavQuadTreeNode@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z
 00a7d570	??$__unguarded_linear_insert@PAV?$pair@_K_N@std@@V12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAV?$pair@_K_N@0@V10@V?$CKeyPairCompareLess@_K_N@@@Z	MATCH	??$__unguarded_linear_insert@
 00a7d610	??$__unguarded_linear_insert@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@V10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	MATCH	??$__unguarded_linear_insert@
@@ -22996,7 +22996,7 @@ address	symbol	status	leaf_given
 00c33050	?Validate@CEmitterOwner_00c33050@@QAEXXZ	RELOCATION_MATCH	Validate
 00c330a0	??0CVtable_012b4f60@@QAE@PAX0@Z	RELOCATION_MATCH	??0CVtable_012b4f60
 00c331a0	??1CScriptDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??1CScriptDefinitionManager@
-00c33400	?GetDefaults_0139c988@CDefaultsProvider@@QBEXAAUSBlock160@@@Z	RELOCATION_MATCH	GetDefaults_0139c988
+00c33400	_CODA_GetCaps@4	RELOCATION_MATCH	_CODA_GetCaps@4
 00c33470	?StdcallForward_00c3e260@@YGXPAX@Z	RELOCATION_MATCH	operator_new
 00c334d0	?AudioSystem_Create@@YGPAUCAudioSystem@@KPBX@Z	RELOCATION_MATCH	AudioSystem_Create
 00c334f0	?Check@T@@QAE_NPAUThing@@@Z	MATCH	??RCThingFilter_IsValid@
@@ -23064,7 +23064,7 @@ address	symbol	status	leaf_given
 00c36090	?StdcallForward_00c3cde0@@YGXPAX@Z	RELOCATION_MATCH	StdcallForward_00c3cde0
 00c36120	??0CSemaphore@@QAE@JJ@Z	RELOCATION_MATCH	??0CSemaphore@
 00c36140	??1CClass_00c36140@@QAE@XZ	RELOCATION_MATCH	??1CClass_00c36140@
-00c36150	?StrPtr_operator_ne@@YIHPAVStrPtr@@HPAD@Z	RELOCATION_MATCH	??9StrPtr@
+00c36150	?Wait@CSemaphore@@QAEJK@Z	RELOCATION_MATCH	?Wait@CSemaphore@@QAEJK@Z
 00c36180	?AllocateFor@CResourceWorld@@QAEXPAX@Z	RELOCATION_MATCH	AllocateFor
 00c361f0	?Resize@Ctx@@QAEXJ@Z	RELOCATION_MATCH	Resize
 00c36230	?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z	RELOCATION_MATCH	?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z

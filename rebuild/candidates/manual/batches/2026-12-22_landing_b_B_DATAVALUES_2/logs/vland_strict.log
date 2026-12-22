@@ -1,0 +1,53 @@
+addr       parity           behav  name
+006bcc10   MATCH            PASS   Find_006bcc10
+0088fc00   RELOCATION_MATCH PASS   SetTradingPriceMult
+00aea9f0   RELOCATION_MATCH PASS   GetTickRate
+00c36150   RELOCATION_MATCH PASS   Wait
+00c9dd40   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c9dd40   RELOCATION_MATCH PASS   todB
+00c9ef70   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c9ef70   RELOCATION_MATCH PASS   todB
+
+WINS: 6
+  006bcc10 MATCH _global::??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z
+  0088fc00 RELOCATION_MATCH CGameScriptInterface::?SetTradingPriceMult@CGameScriptInterface@@UAEXM@Z
+  00aea9f0 RELOCATION_MATCH NParticleEngine::?GetTickRate@NParticleEngine@@YIJXZ
+  00c36150 RELOCATION_MATCH CSemaphore::?Wait@CSemaphore@@QAEJK@Z
+  00c9dd40 RELOCATION_MATCH libvorbis::@todB@4
+  00c9ef70 RELOCATION_MATCH libvorbis::@todB@4
+addr       parity           behav  name
+00827e40   RELOCATION_MATCH PASS   StdList_Clear_00827e40
+0099e260   RELOCATION_MATCH PASS   InitExternalStrings
+00aeaa00   RELOCATION_MATCH PASS   GetOneOverTickRate
+00c90d40   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c90d40   RELOCATION_MATCH PASS   todB
+00c9dd60   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c9dd60   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c9dd60   RELOCATION_MATCH PASS   _ve_amp
+00c9ef90   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c9ef90   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c9ef90   RELOCATION_MATCH PASS   mapping0_forward
+
+WINS: 6
+  00827e40 RELOCATION_MATCH _global::??1?$_List_base@PBVCRegionConnectionNode@@V?$allocator@PBVCRegionConnectionNode@@@std@@@std@@QAE@XZ
+  0099e260 RELOCATION_MATCH _global::@InitExternalStrings@0
+  00aeaa00 RELOCATION_MATCH NParticleEngine::?GetOneOverTickRate@NParticleEngine@@YIMXZ
+  00c90d40 RELOCATION_MATCH libvorbis::@todB@4
+  00c9dd60 RELOCATION_MATCH libvorbis::@_ve_amp@24
+  00c9ef90 RELOCATION_MATCH libvorbis::@mapping0_forward@4
+addr       parity           behav  name
+00828360   WARN RELOC_NAME: ??1?$_List_base@PBVCRegionConnectionNode@@V?$allocator@PBVCRegionConnectionNode@@@std@@@std@@QAE@XZ -> 00827e40 labelled '_global::StdList_Clear_00827e40'
+00828360   RELOCATION_MATCH PASS   GetNextNodeOnWayToRegion
+00a7d050   MATCH            PASS   Find_00a7d050
+00c33400   RELOCATION_MATCH PASS   CODA_GetCaps
+00c90d60   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c90d60   RELOCATION_MATCH PASS   _analysis_output_always
+00c9e280   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c9e280   RELOCATION_MATCH PASS   _ve_envelope_search
+
+WINS: 5
+  00828360 RELOCATION_MATCH CRegionConnectionNode::?GetNextNodeOnWayToRegion@CRegionConnectionNode@@QBEJJABVCRegionConnectionGraph@@@Z
+  00a7d050 MATCH _global::??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z
+  00c33400 RELOCATION_MATCH _global::_CODA_GetCaps@4
+  00c90d60 RELOCATION_MATCH libvorbis::@_analysis_output_always@32
+  00c9e280 RELOCATION_MATCH libvorbis::@_ve_envelope_search@4

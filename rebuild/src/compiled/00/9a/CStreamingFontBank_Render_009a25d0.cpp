@@ -154,7 +154,7 @@ void CStreamingFontBank::Render(const CWideString& text, const C3DVector& pos, f
             continue;
         const CStreamingGlyphAdjustment* weight = glyphTextureCacheGlyphAdjustment + glyph->indices.AdjustmentIndex;
         unsigned short cell = glyph->cachePos;
-        float weight_scale = (float)weight->Scale * (1.0f / 64.0f);
+        float weight_scale = (float)weight->Scale * 0.01f;
         if (c == 0x20) {
             float advance = (float)(glyph->data.Advance) * weight_scale;
             cursor_x += (float)(signed char)(long)(advance < 0.0f ? advance - 0.5f : advance + 0.5f);
@@ -173,8 +173,8 @@ void CStreamingFontBank::Render(const CWideString& text, const C3DVector& pos, f
         float y1 = height * glyph_scale + y0;
         float advance = (float)(glyph->data.Advance) * weight_scale;
         cursor_x += (float)(signed char)(long)(advance < 0.0f ? advance - 0.5f : advance + 0.5f);
-        float u1 = width * (1.0f / 256.0f) + u;
-        float v1 = height * (1.0f / 256.0f) + v;
+        float u1 = width * (1.0f / 1024.0f) + u;
+        float v1 = height * (1.0f / 512.0f) + v;
         if (two_textures) {
             float su0 = (x0 * inv_half_width - 1.0f) * CStreamingFontBank::AlphaMaskUVMul.X + CStreamingFontBank::AlphaMaskUVAdd.X;
             float sv0 = (1.0f - y0 * inv_half_height) * CStreamingFontBank::AlphaMaskUVMul.Y + CStreamingFontBank::AlphaMaskUVAdd.Y;

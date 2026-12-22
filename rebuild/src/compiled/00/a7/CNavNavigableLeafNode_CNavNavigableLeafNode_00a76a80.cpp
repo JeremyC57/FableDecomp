@@ -1,5 +1,5 @@
 // CNavNavigableLeafNode::~CNavNavigableLeafNode() -- unlink this node from every neighbour's neighbour list (find it, swap it with the last entry, shrink by one), then free the neighbour storage and run the base destructors
-// Leaf: ??1CNavNavigableLeafNode
+// Leaf: ??1CNavNavigableLeafNode@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A76A80, 260 bytes (+ int3 padding), plain `ret`.
 // Callees: the neighbour's virtual slot 1 (+4, its neighbour list), the `__fastcall` STLport find(first, last, const T&,
 //   const random_access_iterator_tag&) 0x00A7D050, CSmallVector<const CANavQuadTreeNode*, 8>::resize(unsigned long,
@@ -9,7 +9,10 @@
 // Shape: same-TU stand-ins for find / resize let VC7.1 hoist the loop-invariant temporaries as retail's build did; the find key (`this` as a const node pointer) and resize's zero fill are loop-invariant temporaries stored once
 //   before the loop; every list access goes through the virtual getter; the CSmallVector dtor is inline.
 void __cdecl operator delete[](void* p);           // 0x00BFEB1C
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 struct CBaseClassNonCopyable {                     // vtable 0x0129A7C4
 protected:
     virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
@@ -36,34 +39,6 @@ void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22
 // Same-TU stand-ins (retail compiled these templates in this TU; VC7.1 uses what it knows of them): the STLport
 // 4-way unrolled find 0x00A7D050 (as landed) and CSmallVector::resize 0x00A7DB10.
 #pragma auto_inline(off)
-const CANavQuadTreeNode** __fastcall find(const CANavQuadTreeNode** first, const CANavQuadTreeNode** last, const CANavQuadTreeNode* const& value, const random_access_iterator_tag&)
-{
-    long count;
-    for (count = (last - first) >> 2; 0 < count; --count) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-    case 0:
-    default:
-        break;
-    }
-    return last;
-}
 template <class T, int N> void CSmallVector<T, N>::resize(long size, const T& value)
 {
     if (size <= 0)
@@ -106,7 +81,7 @@ CNavNavigableLeafNode::~CNavNavigableLeafNode()
 {
     for (const CANavQuadTreeNode** it = Neighbours.begin(); it != Neighbours.end(); ++it) {
         CANavQuadTreeNode* neighbour = (CANavQuadTreeNode*)*it;
-        const CANavQuadTreeNode** self = find(neighbour->GetNeighbours()->begin(), neighbour->GetNeighbours()->end(), this, random_access_iterator_tag());
+        const CANavQuadTreeNode** self = std::__find(neighbour->GetNeighbours()->begin(), neighbour->GetNeighbours()->end(), this, std::random_access_iterator_tag());
         if (self - neighbour->GetNeighbours()->begin() < neighbour->GetNeighbours()->size() - 1)
             swap(*self, (*neighbour->GetNeighbours())[neighbour->GetNeighbours()->size() - 1]);
         CNodeNeighbours* list = neighbour->GetNeighbours();

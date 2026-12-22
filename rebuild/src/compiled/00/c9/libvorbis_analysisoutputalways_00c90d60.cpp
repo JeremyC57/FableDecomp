@@ -30,13 +30,9 @@ extern "C" double __cdecl atan(double x);
 extern "C" {
 /* Segher was off (too high) by ~ .3 decibel.  Center the conversion correctly. */
 static __declspec(noinline) float todB(const float *x){
-  union {
-    ogg_uint32_t i;
-    float f;
-  } ix;
-  ix.f = *x;
-  ix.i = ix.i&0x7fffffff;
-  return (float)(ix.i * 7.17711438e-7f -764.6161886f);
+  int i=*(int *)x;
+  i=i&0x7fffffff;
+  return (float)(i * 7.17711438e-7f -764.27118f);
 }
 
 /* there was no great place to put this.... */

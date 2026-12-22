@@ -1,0 +1,4 @@
+00828360.obj : error LNK2005: "long g_RegionSearchID" (?g_RegionSearchID@@3JA) already defined in 00827e40.obj
+00c9dd40.obj : error LNK2005: @todB_caller@8 already defined in 00c90d40.obj
+00c9e280.obj : error LNK2005: @_ve_envelope_search@4 already defined in 00c9dd60.obj
+00c9ef70.obj : error LNK2005: @todB_caller@8 already defined in 00c90d40.obj

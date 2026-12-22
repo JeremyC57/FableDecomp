@@ -3702,7 +3702,6 @@ __chkstk	00bfea30	00ab6060
 ?UnguardedInsertionSortAux_00ae9db0@@YIXPAUSElement12@@00USCompare@@@Z	00ae9db0	00aea680
 ?FinalInsertionSort_00aea680@@YIXPAUSElement12@@0USCompare@@@Z	00aea680	00aea880
 ?IntrosortLoop_00aea780@@YIXPAUSElement12@@00JUSCompare@@@Z	00aea780	00aea880
-?g_maxDrawDistance@@3MA	01399508	00aeaa00
 ?g_MaxDrawDistance@@3MA	01399510	00aeaa60
 _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?GetParticleStats@CParticleEmitter@NParticleEngine@@QAEXPAUCParticleStats@@@Z	00aed290	00aeb000
@@ -4303,7 +4302,6 @@ _CodaSource_SetPropertyFCUnlessAccepted@8	00c35f20	00c27670
 ??0CSemaphore@@QAE@JJ@Z	00c36120	00c2a230
 ??_7CVtable_012b4148@@6B@	012b4148	00c2a230
 ?AsyncThreadProc@@YGKPAX@Z	00c2a210	00c2a270
-?Wait@CWaitableHandle@@QAEJK@Z	00c36150	00c2a2a0
 ?ResetPeak@CSoundResource@@QAEXXZ	00c377a0	00c2a450
 ?OnModeActivityUpdate@CPlayer@@QAEXXZ	00c37840	00c2a460
 ??0CProperty_00c2a490@@QAE@PAUCRecord_00c2a490@@PAXJ1111@Z	00c364a0	00c2a490
@@ -4425,7 +4423,6 @@ __imp__rand	01440124	00c2d100
 ??_7CVtable_012b4f38@@6B@	012b4f38	00c33000
 ?EditFrameUpdate@CEmitter_00c33050@@QAEXPAUCEmitterOwner_00c33050@@@Z	00c1b930	00c33050
 ??_7CVtable_012b4f60@@6B@	012b4f60	00c330a0
-?g_defaults_0139c988@@3USBlock160@@A	0139c988	00c33400
 _Callback_00C3E260	00c3e260	00c33470
 ?g_allocInstance@@3UAlloc@@A	0143bb58	00c33670
 @RealConsVal@12	00c3d3e0	00c33670
@@ -4450,7 +4447,6 @@ _Callback_00C3E260	00c3e260	00c33470
 ?UpdateIdle@CNavigation_00c35c50@@QAEXPAX0@Z	00c43980	00c35c50
 ?SetTarget@CMarkedBufferOwner_00c43810@@QAE_NPAUCTarget_00c43e20@@@Z	00c43e20	00c35d50
 __imp__CreateSemaphoreA@16	0143fea8	00c36120
-?g_cmp@@3P6GHPAD0@ZA	0143feac	00c36150
 ?MethodA@Sub@@QAEXPAUFieldA@@@Z	00c457e0	00c361f0
 ?MethodB@Sub@@QAEXJ@Z	00c458d0	00c361f0
 ?Add@Sub@@QAEHPAX@Z	00c458a0	00c36210
@@ -5336,7 +5332,6 @@ __imp__realloc	01440054	00c90fc0
 ??_7CTCCreatureGenerator@@6B@	01268c24	0074aa00
 ?g_QuadTreeLevelSizes@@3QBMB	0129dcac	00a76640
 ??_7CNavNavigableLeafNode@@6B@	0129dda4	00a76a80
-?find@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z	00a7d050	00a76a80
 ?resize@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXJABQBVCANavQuadTreeNode@@@Z	00a7db10	00a76a80
 ??_7CPSCRenderSprite@NParticleEngine@@6B@	0129f67c	00afbbd0
 ??_7CPSCRenderMesh@NParticleEngine@@6B@	0129f96c	00b017f0
@@ -42039,7 +42034,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_value_0125aab8@@3MA	0125aab8	00661cc0
 ?g_value_0129f198@@3MA	0129f198	00aeaa30
 ?g_value_0129f19c@@3MA	0129f19c	00aeaa20
-?g_value_01399504@@3HA	01399504	00aea9f0
 ?g_value_01399514@@3MA	01399514	00aeaa50
 ?g_value_013d2e0c@@3PAXA	013d2e0c	00aeaa90
 ?g_value_0143bb38@@3PAXA	0143bb38	00c1beb0
@@ -47589,3 +47583,7 @@ _CODA_EnvironmentRelease@4	00c33990	00c1c230
 ??0CAmbientVolumeVisitor@@QAE@M@Z	00c44d80	00c44dc0
 ?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	00c3e640	00c3e640
 ??0CSalSwReverb@@QAE@XZ	00c54090	00c3e640
+?TickRate@NParticleEngine@@3JA	01399504	00aea9f0
+?OneOverTickRate@NParticleEngine@@3MA	01399508	00aeaa00
+?Wait@CSemaphore@@QAEJK@Z	00c36150	00c2a2a0
+_CODA_GetCaps@4	00c33400	00c33400

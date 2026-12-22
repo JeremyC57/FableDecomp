@@ -37,7 +37,7 @@ extern "C" int __fastcall RetrieveString(HINSTANCE module, unsigned int id, char
 
 extern "C" HINSTANCE hStrings;                // 0x013BD6EC _hStrings (Ego_r.pdb S_PUB32 + Ego_d.pdb; engine/ErrorDialog.h declares it so; NF193 q4244, was g_hStringsDll)
 HINSTANCE hStrings;
-unsigned short gApplicationLanguage;                   // 0x0138E060 ?gApplicationLanguage@@3GA (Ego_d.pdb public; engine/ErrorDialog.h; NF183 q4243)
+extern unsigned short gApplicationLanguage;            // 0x0138E060 ?gApplicationLanguage@@3GA (Ego_d.pdb public; engine/ErrorDialog.h; NF183 q4243)
 char g_ExceptionTitle[0x100];                  // 0x013BD1C8
 char g_ExceptionText[0x100];                   // 0x013BD0C8
 char g_EulaFileName[0x20];                     // 0x013BD2C8

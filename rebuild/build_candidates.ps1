@@ -48441,10 +48441,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36150'
-        Module = 'StrPtr'
+        Module = 'CSemaphore'
         Source = '00/c3/StrPtr_operator_00c36150.cpp'
         TestSource = '00/c3/StrPtr_operator_00c36150_test.cpp'
-        PassPattern = 'STRPTR_NE_OK'
+        PassPattern = '00c36150_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5e3d0'
@@ -185427,7 +185427,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c33400'
-        Module = '_unattributed'
+        Module = '_global'
         Source = '00/c3/unattributed_GetDefaults0139c988_00c33400.cpp'
         TestSource = '00/c3/unattributed_GetDefaults0139c988_00c33400_test.cpp'
         PassPattern = '00c33400_TEST PASS'

@@ -157,6 +157,6 @@ public:
     mutable long      FirstNodeInSearch;                 
     long GetNextNodeOnWayToRegion(long toRegion, const CRegionConnectionGraph& graph) const;
 };
-long g_RegionSearchID;
+extern long g_RegionSearchID;
 
 template  std::_List_base<CRegionConnectionNode const *, std::allocator<CRegionConnectionNode const *> >::~_List_base<CRegionConnectionNode const *, std::allocator<CRegionConnectionNode const *> >();
