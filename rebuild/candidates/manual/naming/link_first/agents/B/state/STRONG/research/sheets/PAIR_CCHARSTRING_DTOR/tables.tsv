@@ -1,0 +1,9 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00591f62 | ??1?$pair@VCCharString@@V1@@std@@QAE@XZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00591f62 _global / Dtor_CCharStringBase_00591f62	00591f62 std::pair<CCharString,CCharString> / ~pair	label
+rebuild/oracles/self_symbols.tsv	00593764 | ?clear@CRetailList_CValue_00591f62@@QAEXXZ | RELOCATION_MATCH | clear	00593764 | ?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00593764 CRetailList_CValue_00591f62 / clear	00593764 std::_List_base<std::pair<CCharString,CCharString>> / clear	label
+rebuild/oracles/reloc_bindings.tsv	??1CValue_00591f62@@QAE@XZ | 00591f62 | 00593764	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??1?$pair@VCCharString@@V1@@std@@QAE@XZ | 00591f62 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00593764 | ?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXXZ | one-source:caller-binding | STLport instance name	descriptive name
+rebuild/oracles/reloc_bindings.tsv	??1CValue_00591f62@@QAE@XZ | 00591f62 | 00593764	??1?$pair@VCCharString@@V1@@std@@QAE@XZ | 00591f62 | 00593764	the callee

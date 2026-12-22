@@ -16,3 +16,4 @@ Tables: respell_batch writes self_symbols, reloc_bindings, catalog and manifest;
 - Group marriage (SR1) has recipe 00580928 beside it; no shared row.
 
 STATUS: READY
+NOTE from main, 2026-12-22: 00580194 is done in B_STRONG_21; 007ae3d0 waits until 006c9490 and 008315c0 hold an equal copy of 00403ff0 (scalar_readers).

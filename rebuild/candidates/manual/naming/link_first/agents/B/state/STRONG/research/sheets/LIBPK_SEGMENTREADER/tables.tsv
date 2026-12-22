@@ -1,0 +1,17 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c3a9d0 | _Forward | RELOCATION_MATCH | TeleportData>	00c3a9d0 | ??1CBufferedRangeReader@@QAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c3a9d0 std / _Dest_val<std::allocator<NScript::CQ_BountyHuntScript::TeleportData>,NScript::CQ_BountyHuntScript::TeleportData>	00c3a9d0 CBufferedRangeReader / ~CBufferedRangeReader	label
+rebuild/oracles/self_symbols.tsv	00c3aa30 | _Forward | RELOCATION_MATCH | GetCount	00c3aa30 | ?GetCount@CBufferedRangeReader@@QBEKXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c3aa30 CLiOnHeAdSegmentReader / GetCount	00c3aa30 CBufferedRangeReader / GetCount	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c3aa40 | ?GetPosition@CBufferedRangeReader@@QBEKXZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c3aa40 CSegmentFile / GetPosition	00c3aa40 CBufferedRangeReader / GetPosition	label
+rebuild/oracles/descriptive_names.tsv	00c3aa40 | ?GetPosition@CSegmentFile@@QBEKXZ | style | libpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CSegmentFile; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings; no PDB / RTTI name found; insufficient naming evidence	see below	remove the stale line
+rebuild/oracles/self_symbols.tsv	00c2da10 | _Forward | RELOCATION_MATCH | GetPThingUniqueID	00c2da10 | ?GetPosition@CSegmentFile@@QAEKXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c2da10 CGameScriptThing / GetPThingUniqueID	00c2da10 CSegmentFile / GetPosition	label
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_00c3aa40 | 00c3aa40 | 00c2da10	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetPosition@CBufferedRangeReader@@QBEKXZ | 00c3aa40 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c3a9d0 | ??1CBufferedRangeReader@@QAE@XZ | style | shared libpk header	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c3aa30 | ?GetCount@CBufferedRangeReader@@QBEKXZ | style | shared libpk header	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c3aa40 | ?GetPosition@CBufferedRangeReader@@QBEKXZ | style | changes the line for ?GetPosition@CSegmentFile@@QBEKXZ (line 644 at HEAD)	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c2da10 | ?GetPosition@CSegmentFile@@QAEKXZ | style | the callers' name	descriptive name
+rebuild/include/libpk/CSegmentFile.h	-	in CBufferedRangeReader after GetCount: #ifdef FABLE_RETAIL_CBUFFEREDRANGEREADER_GETPOSITION | unsigned long GetPosition() const;   // 0x00C3AA40: ReadOffset + RangeStart | #endif	declaration only

@@ -1,0 +1,7 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c21f30 | ?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z | RELOCATION_MATCH | AddLearnedExpression	00c21f30 | ?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c21f30 CTCInventoryAbilities / AddLearnedExpression	00c21f30 CSoundEventSet / ReturnEvent	label
+rebuild/oracles/descriptive_names.tsv	-	00c21f30 | ?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z | style | landed callers and shared header	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c22820 | ?ReturnAndClear@?$PKCFrallocStatic@VCSoundEvent@@@@QAEXAAPAVCSoundEvent@@@Z | style | as a binding; the self stays A's until then	descriptive name
+rebuild/include/libpk/PKCFrallocStatic.h	-	in the FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32 class after Get: #ifdef FABLE_RETAIL_PK_FRALLOC_RETURNANDCLEAR | void ReturnAndClear(T*& object);   // 0x00C22820 <CSoundEvent> | #endif	declaration only
+rebuild/oracles/reloc_bindings.tsv	?remove_00c22820@TList@@QAEXABQAVCTCBase@@@Z | 00c22820 | 00c21f30	?ReturnAndClear@?$PKCFrallocStatic@VCSoundEvent@@@@QAEXAAPAVCSoundEvent@@@Z | 00c22820 | 00c21f30	the callee of the home

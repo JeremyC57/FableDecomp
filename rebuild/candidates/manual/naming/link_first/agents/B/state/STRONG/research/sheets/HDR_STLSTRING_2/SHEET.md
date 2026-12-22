@@ -19,3 +19,4 @@
 - Read: sources, headers, both object indexes, bindings, PDB name sets. Inferred: every "likely equal", every mode mismatch without a byte count, the draft instantiations.
 
 STATUS: READY TO TRY (compile the 1 homes and the edited binders)
+NOTE from main, 2026-12-22: 008f99a0 is rebuilt as the owner of LSOCKET_UNIT; this kit goes after LSOCKET_UNIT and keeps its text.

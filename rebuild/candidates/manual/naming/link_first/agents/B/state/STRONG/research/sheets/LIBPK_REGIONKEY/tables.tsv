@@ -1,0 +1,12 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c466b0 | _Forward | RELOCATION_MATCH | _Forward	00c466b0 | ??8@YI_NABUSRegionLookupKey@@0@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c466b0 _global / TailJmp_operator___00c466b0	00c466b0 global / operator==	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c46c80 | ?IsKeyEqual@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c46c80 CUnprovenKeyedList_00c46c40 / IsKeyEqual	module / function = the new name read by llvm-undname	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c46ca0 | ?IsKeyLess@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c46ca0 CUnprovenKeyedList_00c46c40 / IsKeyLess	module / function = the new name read by llvm-undname	label
+rebuild/oracles/reloc_bindings.tsv	??8@YI_NABVCUnprovenKey_00c46c40@@0@Z | 00c466b0 | 00c46c40	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??8@YI_NABUSRegionLookupKey@@0@Z | 00c466b0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c466b0 | ??8@YI_NABUSRegionLookupKey@@0@Z | style | same key class as landed 00c466c0	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c46c80 | ?IsKeyEqual@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z | style | changes the existing line	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c46ca0 | ?IsKeyLess@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z | style | changes the existing line	descriptive name

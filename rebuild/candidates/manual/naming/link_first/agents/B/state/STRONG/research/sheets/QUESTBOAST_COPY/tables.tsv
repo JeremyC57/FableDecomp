@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	??0CBoast@@QAE@ABU0@@Z | 004b73a0 | 004b1720	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??0CBoast@@QAE@ABU0@@Z | 004b73a0 | 004b1720	??0CBoast@CQuestManager@@QAE@ABV01@@Z | 004b73a0 | 004b1720	the callee

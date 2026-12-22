@@ -1,0 +1,20 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c3ea80 | ?AddChildPrimitive@@YIHXZ | MATCH | AddChildPrimitive	00c3ea80 | ?GetSpeakerSeparation@CSalPlatform@@QBEHXZ | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c3ea80 _global / ReturnZero_ret0_00c3ea80	00c3ea80 CSalPlatform / GetSpeakerSeparation	label
+rebuild/oracles/self_symbols.tsv	00c3ea60 | ?GetData@CGuiControlListBox@@QAEHXZ | MATCH | GetCurrentSelectedEntryData	00c3ea60 | ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c3ea60 CGuiControlListBox / GetCurrentSelectedEntryData	00c3ea60 CSalPlatform / GetOutputConfig	label
+rebuild/oracles/self_symbols.tsv	00c33590 | ?AudioSystem_GetDeviceInfo@@YGXPAK0@Z | RELOCATION_MATCH | AudioSystem_GetDeviceInfo	00c33590 | _CODA_GetOutputConfig@8 | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c33590 _global / AudioSystem_GetDeviceInfo	00c33590 global / CODA_GetOutputConfig	label
+rebuild/oracles/reloc_bindings.tsv	?GetFirstInfo@CAudioDevice@@QAEKXZ | 00c3ea60 | 00c33590	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetSecondInfo@CAudioDevice@@QAEKXZ | 00c3ea80 | 00c33590	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?QueryDevice@@YGXPAJ0@Z | 00c33590 | 00c1c700	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetOutputMode@CCodaSystem@@QAEJXZ | 00c3ea60 | 00c59960	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ | 00c3ea60 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?GetSpeakerSeparation@CSalPlatform@@QBEHXZ | 00c3ea80 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	_CODA_GetOutputConfig@8 | 00c33590 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c3ea60 | ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ | one-source:gamecoda-sdk | SalPlatform.obj, 20 bytes equal	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c3ea80 | ?GetSpeakerSeparation@CSalPlatform@@QBEHXZ | one-source:gamecoda-sdk | SalPlatform.obj, 3 bytes equal	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c33590 | _CODA_GetOutputConfig@8 | one-source:gamecoda-sdk | ApiGlobal.obj, 47 bytes equal, same callees	descriptive name
+rebuild/include/engine/CSalPlatform.h	-	#ifdef FABLE_RETAIL_CSALPLATFORM_GETOUTPUTCONFIG | COUTPUTCONFIG GetOutputConfig();   // 0x00C3EA60 | int GetSpeakerSeparation()const;   // 0x00C3EA80 | #endif, next to SetOutputConfig	declarations only
+rebuild/include/engine/CodaPositionApi.h	-	under FABLE_RETAIL_CODA_OUTPUT_CONFIG: extern "C" void FABLE_STDCALL CODA_GetOutputConfig(COUTPUTCONFIG* config, int* speakerSeparation);   // 0x00C33590	declaration only
+rebuild/oracles/reloc_bindings.tsv	?g_pCodaSystem@@3PAVCCodaSystem@@A | 0143bc2c | 00c59960	?g_pSal@@3PAVCSalPlatform@@A already stands (0143bc2c)	the global of the two callers

@@ -1,0 +1,12 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	(no line today: the Leaf line is read)	008f86a0\t?ResolveHost@LSocket@LHNetworkLib@@SIKABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z\tRELOCATION_MATCH\t?ResolveHost@LSocket@LHNetworkLib@@SIKABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+rebuild/oracles/self_symbols.tsv	008f87a0\t?CreateSocket@LSocket@LHNetworkLib@@SIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z\tRELOCATION_MATCH\t?CreateSocket@LSocket@LHNetworkLib@@	008f87a0\t?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z\tRELOCATION_MATCH\t?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z
+rebuild/oracles/self_symbols.tsv	008f8bb0\t?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@SI_NABUsockaddr_in@@AAULAddress@2@@Z\tRELOCATION_MATCH\t?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@	008f8bb0\t?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@CI_NABUsockaddr_in@@AAULAddress@2@@Z\tRELOCATION_MATCH\t?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@CI_NABUsockaddr_in@@AAULAddress@2@@Z
+rebuild/oracles/reloc_bindings.tsv	?ConvertSockaddr2LAddress@@YI_NPAUsockaddr_in@@PAULAddress@@@Z\t008f8bb0\t008f8c00	(keep: follow-up, binder not in this kit)
+rebuild/oracles/reloc_bindings.tsv	?CreateSocket@LSocket@@SIIABULAddress@@J@Z\t008f87a0\t008f8910	(keep: follow-up, binder not in this kit)
+rebuild/oracles/reloc_bindings.tsv	?ResolveHost@LSocket@@SI_NAAULAddress@@AAK@Z\t008f86f0\t008f8cc0	(keep: follow-up, binder not in this kit)
+rebuild/oracles/reloc_bindings.tsv	(thin row 008f86a0)	(only if the gate reports an unbound symbol for 008f86a0: copy the matching line of its owner 008f99a0, 0 lines there; other thin rows carry none)
+rebuild/oracles/reloc_bindings.tsv	(thin row 008f86f0)	(only if the gate reports an unbound symbol for 008f86f0: copy the matching line of its owner 008f99a0, 0 lines there; other thin rows carry none)
+rebuild/oracles/reloc_bindings.tsv	(thin row 008f87a0)	(only if the gate reports an unbound symbol for 008f87a0: copy the matching line of its owner 008f99a0, 0 lines there; other thin rows carry none)
+rebuild/oracles/reloc_bindings.tsv	(thin row 008f8bb0)	(only if the gate reports an unbound symbol for 008f8bb0: copy the matching line of its owner 008f99a0, 0 lines there; other thin rows carry none)
+rebuild/oracles/reloc_bindings.tsv	(thin row 008f9320)	(only if the gate reports an unbound symbol for 008f9320: copy the matching line of its owner 008f99a0, 0 lines there; other thin rows carry none)

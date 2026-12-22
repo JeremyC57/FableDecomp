@@ -1,0 +1,4 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+00c21f30	home EDIT	rebuild/src/compiled/00/c2/CTCInventoryAbilities_AddLearnedExpression_00c21f30.cpp	?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z	?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z	-	/opt/fable_lane/sr/sheets/LIBPK_RETURNEVENT/src/00c21f30.cpp	-	
+006404b0	definer	rebuild/src/compiled/00/64/CTCInventoryAbilities_AddLearnedExpression_006404b0.cpp	?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z	same	-	-	-	defines a copy of 00c21f30 under ?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z
+00c21620	binder	rebuild/src/compiled/00/c2/CSoundEvent_Stop_00c21620.cpp	?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	same	-	-	-	binds 00c21f30 under the right name: nothing

@@ -1,0 +1,7 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00656d0b | ?AddUBYTE@CGameEvent@@QAEPAV1@XZ | RELOCATION_MATCH | AddUBYTE	00656d0b | ??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00656d0b CGameEvent / AddUBYTE	00656d0b std::deque<std::pair<CCharString,long>> / deque	label
+rebuild/oracles/reloc_bindings.tsv	??0CRetailMessageQueue@NPlayerGui@@QAE@XZ | 00656d0b | 00651904	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ | 00656d0b | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	??0CRetailMessageQueue@NPlayerGui@@QAE@XZ | 00656d0b | 00651904 ; ?Helper_00655c55@CGameEvent@@QAEXPAXH@Z | 00655c55 | 00656d0b	??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ | 00656d0b | 00651904 ; the landed self of 00655c55 for 00656d0b	callee names
+naming/status/ONE_PDB.tsv	-	00656d0b | FableWin.pdb	the tracker's note

@@ -1,0 +1,10 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00abea40 | ?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z | MATCH | erase	00abea40 | ?erase@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@PAV3@0@Z | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00abea40 CRetailVector_pod8 / erase	00abea40 std::vector<C3DVertexBlend2> / erase	label
+rebuild/oracles/self_symbols.tsv	00ac41d0 | ?Resize@CSimulationTable_00ac41d0@@QAEXK@Z | RELOCATION_MATCH | Resize	00ac41d0 | ?Resize@C3DGroup2@@QAEXK@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00ac41d0 C3DGroup2 / Resize	00ac41d0 C3DGroup2 / Resize	label
+rebuild/oracles/reloc_bindings.tsv	?erase@CRetailVector_simulation@@QAEPAUSSimulationEntry@@PAU2@0@Z | 00abea40 | 00ac41d0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?erase@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@PAV3@0@Z | 00abea40 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00abea40 | ?erase@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@PAV3@0@Z | one-source:caller-binding | STLport instance name; element type from the landed siblings	descriptive name
+rebuild/include/engine/C3DGroup2.h	-	after SetBoneIndex: #ifdef FABLE_RETAIL_C3DGROUP2_RESIZE | void Resize(unsigned long size);   // 0x00AC41D0 | #endif	declaration only
+rebuild/oracles/reloc_bindings.tsv	the ?erase@CRetailVector_simulation and ?insert@CRetailVector_simulation lines of 00ac41d0	?erase@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@PAV3@0@Z | 00abea40 ; the landed self of 00ac42f0	the callees

@@ -1,0 +1,10 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	006a9640 | ?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QAEMXZ | RELOCATION_MATCH | GetCurrentRelativeMovementAngleXY	006a9640 | ?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006a9640 CThingPlayerCreature / GetCurrentRelativeMovementAngleXY	006a9640 CThingPlayerCreature / GetCurrentRelativeMovementAngleXY	label
+rebuild/oracles/reloc_bindings.tsv	?Call_004c7ab0@CThingCreatureBase_Calls@@QAEPAXXZ | 004c7ab0 | 006929e0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GFGetDisplayEngine@@YAPAUCDisplayEngineCalls@@XZ | 004c7ab0 | 00662820	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetDisplayEngine@CThingPlayerCreature@@QAEPAVCDisplayEngine@@XZ | 004c7ab0 | 006a9640	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetCurrentRelativeMovementAngleXY@CThing@@QBEMXZ | 006a9640 | 0066fc90	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetCurrentRelativeMovementAngleXY@Creature@@QBEMXZ | 006a9640 | 00857b70	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetWorld@CThingCreatureBase@@QAEPAVCWorld@@XZ | 004c7ab0 | 00693030	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GFGetDisplayEngine@@.. | 00662820 ; ?Call_004c7ab0@.. | 006929e0 ; ?GetWorld@CThingCreatureBase@@QAEPAVCWorld@@XZ | 00693030 ; ?GetDisplayEngine@CThingPlayerCreature@@.. | 006a9640 (all 004c7ab0) ; ?GetCurrentRelativeMovementAngleXY@CThing@@QBEMXZ | 006a9640 | 0066fc90 ; ?GetCurrentRelativeMovementAngleXY@Creature@@QBEMXZ | 006a9640 | 00857b70	?PeekWorld@CThing@@IBEABVCWorld@@XZ | 004c7ab0 | 00662820, 006929e0, 00693030, 006a9640 ; ?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ | 006a9640 | 0066fc90, 00857b70	the callee; 00662410 and 00662430 take ?GetWorld@CThing@@.. from the census: check that the census binder line goes too

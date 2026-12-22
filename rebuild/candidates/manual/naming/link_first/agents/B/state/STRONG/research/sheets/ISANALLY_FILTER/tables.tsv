@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	006a7a40 | ?Cons_val@@YIXPAUAlloc@@PAUPair@@1@Z | RELOCATION_MATCH | CEntry>_const&>	006a7a40 | ??RCThingFilter_IsAnAlly@@QBE_NABVCThing@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006a7a40 std / _Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	006a7a40 CThingFilter_IsAnAlly / operator()	label
+rebuild/oracles/reloc_bindings.tsv	?cons_construct_0076d4f0@@YIXPAXPAUPair@@@Z | 0076d4f0 | 006a7a40	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?cons_construct_0076d4f0@@YIXPAXPAUPair@@@Z | 0076d4f0 | 006a7a40	?AreThingsAllies@CTCEnemy@@SI_NABVCThing@@0@Z | 0076d4f0 | 006a7a40	the callee

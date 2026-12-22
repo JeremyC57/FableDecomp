@@ -1,0 +1,3 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+00656d0b	home EDIT	rebuild/src/compiled/00/65/CGameEvent_AddUBYTE_00656d0b.cpp	?AddUBYTE@CGameEvent@@QAEPAV1@XZ	??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	-	/opt/fable_lane/sr/sheets/GUILDSEAL_QUEUE/src/00656d0b.cpp	-	
+00651904	caller/binder EDIT	rebuild/src/compiled/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904.cpp	??0CDrawGuildSeal@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	same	00656d0b: ??0CRetailMessageQueue@NPlayerGui@@QAE@XZ -> ??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	/opt/fable_lane/sr/sheets/GUILDSEAL_QUEUE/src/00651904.cpp	-	

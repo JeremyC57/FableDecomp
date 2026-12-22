@@ -1,0 +1,7 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	005d8c6a | ?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z | RELOCATION_MATCH | Transfer<long>	005d8c6a | ??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005d8c6a CPersistContext / Transfer<long>	005d8c6a CPersistContext / TransferMap<long,unsigned long>	label
+rebuild/oracles/reloc_bindings.tsv	??$Transfer@UCCreatureKillMap@@@CPersistContext@@QAEXPBDPAUCCreatureKillMap@@@Z | 005d8c6a | 005d7fab	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z | 005d8c6a | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	??$Transfer@UCCreatureKillMap@@@CPersistContext@@QAEXPBDPAUCCreatureKillMap@@@Z | 005d8c6a | 005d7fab ; ?CPersistContext_TransferHelper@@YGXPADPAJ1@Z | 005d8978 | 005d8c6a	??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z | 005d8c6a | 005d7fab ; ??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABJ@Z | 005d8978 | 005d8c6a	callee names
+naming/status/ONE_PDB.tsv	-	005d8c6a | FableWin.pdb	the tracker's note (record field pdb_sets)

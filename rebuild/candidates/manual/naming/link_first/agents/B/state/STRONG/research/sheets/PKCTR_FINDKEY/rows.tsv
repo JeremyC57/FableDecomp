@@ -1,0 +1,3 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+00c32220	home EDIT	rebuild/src/compiled/00/c3/CSortedPtrArray_FindIndexAlt_00c32220.cpp	?FindIndexAlt@CSortedPtrArray@@QAEJPBUCKeyComparator@@PBXPAK@Z	?FindKeyIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z	-	/opt/fable_lane/sr/sheets/PKCTR_FINDKEY/src/00c32220.cpp	-	
+00c324b0	caller/binder EDIT	rebuild/src/compiled/00/c3/PKCTRArray_FindKey_00c324b0.cpp	?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z	same	00c32220: ?FindKeyIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z -> ?FindKeyIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z	/opt/fable_lane/sr/sheets/PKCTR_FINDKEY/src/00c324b0.cpp	-	

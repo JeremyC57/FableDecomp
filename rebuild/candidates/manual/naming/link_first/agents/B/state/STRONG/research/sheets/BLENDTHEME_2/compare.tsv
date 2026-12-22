@@ -1,0 +1,11 @@
+home	landed definer	spelling	what the object shows / what to check
+00889cb0	008884d0	?reserve@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEXI@Z	measured at HEAD: DIFFERENT (201 v 230 bytes); new object must be IDENTICAL to the new home object
+00889cb0	008886e0	?reserve@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEXI@Z	as 008884d0
+006b67a0	008884d0	??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z	measured at HEAD: DIFFERENT (38 v 86); must be gone from the new object
+006b67a0	008886e0	??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z	as 008884d0
+006b67a0	00889cb0	??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z	recipe object: IDENTICAL (86)
+00724e30	008884d0	?reserve@?$vector@MV?$allocator@M@std@@@std@@QAEXI@Z	measured at HEAD: DIFFERENT (148 v 179); expected IDENTICAL with RESERVE_ALLOCATE_AND_COPY (inferred)
+00724e30	008886e0	?reserve@?$vector@MV?$allocator@M@std@@@std@@QAEXI@Z	as 008884d0
+00889700	00889cb0	??$__uninitialized_copy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z	IDENTICAL (52)
+00889700	008884d0	??$__uninitialized_copy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z	retail bytes at HEAD (52); compare again
+00889700	008886e0	??$__uninitialized_copy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z	as 008884d0

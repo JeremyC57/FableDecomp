@@ -1,0 +1,32 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c74360 | ?CreateProcessor@CReverbDspProcessor@@AAE_NXZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c74360 _global / CreateSharedOps	00c74360 CReverbDspProcessor / CreateProcessor	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c74420 | ??0CReverbDspProcessor@@QAE@XZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c74420 CVtable_012bf050 / CVtable_012bf050	00c74420 CReverbDspProcessor / CReverbDspProcessor	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c74450 | ??1CReverbDspProcessor@@UAE@XZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c74450 CVtable_012bf050 / ~CVtable_012bf050	00c74450 CReverbDspProcessor / ~CReverbDspProcessor	label
+rebuild/oracles/self_symbols.tsv	00c74480 | ??_GCVtable_012BF050@@UAEPAXI@Z | RELOCATION_MATCH | ??_GCVtable_012BF050	00c74480 | ??_GCReverbDspProcessor@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c74480 CVtable_012BF050 / `scalar deleting destructor'	00c74480 CReverbDspProcessor / scalar deleting destructor	label
+rebuild/oracles/self_symbols.tsv	00c763d0 | _Forward | RELOCATION_MATCH | _Forward	00c763d0 | ??3CReverbFns@@SAXPAX@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c763d0 _global / TailJmp_InformOfEvent_00c763d0	00c763d0 CReverbFns / operator delete	label
+rebuild/oracles/self_symbols.tsv	00c88a30 | ??0CVtable_012bf1f4@@QAE@XZ | RELOCATION_MATCH | ??0CVtable_012bf1f4@	00c88a30 | ??0CReverbFnsSSE@@QAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c88a30 CVtable_012bf1f4 / CVtable_012bf1f4	00c88a30 CReverbFnsSSE / CReverbFnsSSE	label
+rebuild/oracles/self_symbols.tsv	012167d0 | ?CreateSharedOps@@YA_NXZ | RELOCATION_MATCH | Unwind@012167d0	012167d0 | ?CreateProcessor@CReverbDspProcessor@@AAE_NXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/oracles/reloc_bindings.tsv	??0CVtable_012bf1f4@@QAE@XZ | 00c88a30 | 00c74360	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?CreateSharedOps@@YA_NXZ | 00c74360 | 00c74420	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?FreeSharedTable@@YAXPAX@Z | 00c763d0 | 00c74450	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??0CVtable_012bf050@@QAE@XZ | 00c74420 | 00c77440	(stays)	still used by 00c75a00
+rebuild/oracles/reloc_bindings.tsv	??1CVtable_012bf050@@UAE@XZ | 00c74450 | 00c69680	(stays)	still used by 00c75a00 012164e0 01216500 01216520 01216540 01216560 01216580 012167f0 01216810
+rebuild/oracles/reloc_bindings.tsv	-	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ | 00c74360 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??0CReverbDspProcessor@@QAE@XZ | 00c74420 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??1CReverbDspProcessor@@UAE@XZ | 00c74450 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??3CReverbFns@@SAXPAX@Z | 00c763d0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??0CReverbFnsSSE@@QAE@XZ | 00c88a30 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c74360 | ?CreateProcessor@CReverbDspProcessor@@AAE_NXZ | one-source:gamecoda-sdk | ReverbDspModule.obj / ReverbFns.obj / ReverbFns_SSE.obj	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c74420 | ??0CReverbDspProcessor@@QAE@XZ | one-source:gamecoda-sdk | ReverbDspModule.obj / ReverbFns.obj / ReverbFns_SSE.obj	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c74450 | ??1CReverbDspProcessor@@UAE@XZ | one-source:gamecoda-sdk | ReverbDspModule.obj / ReverbFns.obj / ReverbFns_SSE.obj	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c74480 | ??_GCReverbDspProcessor@@UAEPAXI@Z | one-source:gamecoda-sdk | ReverbDspModule.obj / ReverbFns.obj / ReverbFns_SSE.obj	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c763d0 | ??3CReverbFns@@SAXPAX@Z | one-source:gamecoda-sdk | ReverbDspModule.obj / ReverbFns.obj / ReverbFns_SSE.obj	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c88a30 | ??0CReverbFnsSSE@@QAE@XZ | one-source:gamecoda-sdk | ReverbDspModule.obj / ReverbFns.obj / ReverbFns_SSE.obj	descriptive name
+rebuild/include/engine/CReverbFnsSSE.h	-	#ifdef FABLE_RETAIL_CREVERBFNSSSE_CTOR_DECL | CReverbFnsSSE();   // 0x00C88A30 | #endif, first in the public part	declaration only
+rebuild/oracles/reloc_bindings.tsv	??_7CVtable_012bf050@@6B@, ??_7CVtable_012BF050@@6B@, ??_7CVtable_012bf1f4@@6B@, ??_7CDspOps@@6B@ and the s_pSharedTable / s_pOps / s_refCount lines of 0143ccdc and 0143cce0	??_7CReverbDspProcessor@@6B@ | 012bf050 ; ??_7CReverbFns@@6B@ | 012bf02c ; ??_7CReverbFnsSSE@@6B@ | 012bf1f4 ; ?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A | 0143ccdc (stands) ; ?m_iDSP_ResourceCount@CReverbDspProcessor@@1HA | 0143cce0	data symbols

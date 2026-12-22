@@ -1,0 +1,30 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c716c0 | _Forward | RELOCATION_MATCH | Audio_MixerHandle_Close	00c716c0 | ??1CSalSysMixerCtrl@@QAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c716c0 _global / Audio_MixerHandle_Close	00c716c0 CSalSysMixerCtrl / ~CSalSysMixerCtrl	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c71420 | ??0CSalSysMixerCtrl@@QAE@XZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c71420 CUnprovenMixerVolumeControl_00c71420 / CUnprovenMixerVolumeControl_00c71420	00c71420 CSalSysMixerCtrl / CSalSysMixerCtrl	label
+rebuild/oracles/self_symbols.tsv	00c71430 | ?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z | RELOCATION_MATCH | EnumerateAndOpenDevice	00c71430 | ?Create@CSalSysMixerCtrl@@QAE_NPBD@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c71430 CAudioMixer / EnumerateAndOpenDevice	00c71430 CSalSysMixerCtrl / Create	label
+rebuild/oracles/descriptive_names.tsv	00c71430 | ?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z | style | libpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CAudioMixer; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings; no PDB / RTTI name found; insufficient naming evidence	see below	remove the stale line
+rebuild/oracles/self_symbols.tsv	00c715d0 | ?CloseAndCleanup@CAudioMixer@@QAEXXZ | RELOCATION_MATCH | CloseAndCleanup	00c715d0 | ?Release@CSalSysMixerCtrl@@QAEXXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c715d0 CAudioMixer / CloseAndCleanup	00c715d0 CSalSysMixerCtrl / Release	label
+rebuild/oracles/self_symbols.tsv	00c71640 | ?SetVolume@CAudioMixer@@QAEXM@Z | RELOCATION_MATCH | ?SetVolume@CAudioMixer@@	00c71640 | ?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c71640 CAudioMixer / SetVolume	00c71640 CSalSysMixerCtrl / SetWaveOutVolume	label
+rebuild/oracles/descriptive_names.tsv	00c71640 | ?SetVolume@CAudioMixer@@QAEXM@Z | style | libpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CAudioMixer; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings; no PDB / RTTI name found; insufficient naming evidence	see below	remove the stale line
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_00c715d0 | 00c715d0 | 00c716c0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??0CUnprovenMixerVolumeControl_00c71420@@QAE@XZ | 00c71420 | 00c55cd0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??1CMixerHandle@@QAE@XZ | 00c716c0 | 00c56370	(stays)	still used by 01216258
+rebuild/oracles/reloc_bindings.tsv	?Sub_Cleanup@@YIXPAUSub@@@Z | 00c715d0 | 00c56490	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z | 00c71430 | 00c56a40	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?SetVolume@CAudioMixer@@QAEXM@Z | 00c71640 | 00c56a40	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??0CSalSysMixerCtrl@@QAE@XZ | 00c71420 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?Create@CSalSysMixerCtrl@@QAE_NPBD@Z | 00c71430 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?Release@CSalSysMixerCtrl@@QAEXXZ | 00c715d0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z | 00c71640 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??1CSalSysMixerCtrl@@QAE@XZ | 00c716c0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c71420 | ??0CSalSysMixerCtrl@@QAE@XZ | one-source:gamecoda-sdk | SalSysMixerCtrl.obj	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c71430 | ?Create@CSalSysMixerCtrl@@QAE_NPBD@Z | one-source:gamecoda-sdk | SalSysMixerCtrl.obj	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c715d0 | ?Release@CSalSysMixerCtrl@@QAEXXZ | one-source:gamecoda-sdk | SalSysMixerCtrl.obj	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c71640 | ?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z | one-source:gamecoda-sdk | SalSysMixerCtrl.obj	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c716c0 | ??1CSalSysMixerCtrl@@QAE@XZ | one-source:gamecoda-sdk | SalSysMixerCtrl.obj	descriptive name
+rebuild/include/engine/CSalSysMixerCtrl.h	-	#ifndef FABLE_CSALSYSMIXERCTRL_H | #define FABLE_CSALSYSMIXERCTRL_H | // GameCODA CSalSysMixerCtrl: the class and its five members are defined by the SDK's SalSysMixerCtrl.obj (2.10 CODAApi.lib). Layout: the landed bodies 0x00C71420..0x00C716C0. Member names descriptive. | struct HMIXER__; | struct CSalMixerControlA {   // the Windows SDK's MIXERCONTROLA, 0x94 bytes |     unsigned long cbStruct, dwControlID, dwControlType, fdwControl, cMultipleItems; |     char szShortName[16]; |     char szName[64]; |     unsigned long Bounds[6]; |     unsigned long Metrics[6]; | }; | class CSalSysMixerCtrl { | public: |     CSalSysMixerCtrl();   // 0x00C71420 |     ~CSalSysMixerCtrl();   // 0x00C716C0 |     bool Create(const char* deviceName);   // 0x00C71430 |     void Release();   // 0x00C715D0 |     void SetWaveOutVolume(float level);   // 0x00C71640 |     HMIXER__* Mixer;   // +0x00 |     CSalMixerControlA VolumeControl;   // +0x04 |     unsigned long SavedVolume;   // +0x98 | }; | #endif	new shared header (there is none for this class)

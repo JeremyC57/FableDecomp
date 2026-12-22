@@ -165,3 +165,20 @@ All of these, else the row stays as at HEAD:
 - 0063e950 (ROUGHAREA_0063FD40) stays as it is: no spelling gives equal copies of both filter bodies, and landing it would depend on the final link order. Explained, not open.
 - 00721f70 stays out of B_SH_TATTOO until A's 00768210 is equal.
 - 007ae3d0 waits until 006c9490 and 008315c0 hold an equal copy of 00403ff0 (sheet scalar_readers).
+- 07:03 from A. Leave out for now: 0046efb8 007355f0 0081be80; 00aabd50 only on a HEAD with NE2_CLASS_1. 004dbe8e: respell its callee 004d6902 (destructor of pair<CCharString, CTCBase::CRegisteredTCInfo>) once NE2_LINK_1 has landed.
+- CTCCOMBAT_1, CTCCOMBAT_2 and COMBATMANAGER wait for A (007355f0); VECTOR_ASSIGN_DEFS waits for A (0046efb8).
+- Moves that depend on which of two kits lands second: say so in the README, with the exact line for EXPECTED_MOVES.tsv (A, 07:11).
+- 07:18, from B6: a row ported to a shared class with virtuals can stop at gate step 6 (vtgate2) although it grades. Pre-check it before the gate: /opt/fable_lane/p9_b6/tools/vtpre.sh KDIR. Actions: the opt-ins of engine/CCombatActionBase.h (JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27, FRAMEUPDATE, OWN_VIRTUALS) give the retail overrides.
+- 008d9e30 belongs to B_SH_EFFECTSDEF_1 (B7), not to B_SH_UNIT_00657BA0. No row keeps a strong stand-in of GetEffectFromString.
+- 00451c83: A renames it in NE3_NR6_A (??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z). No kit of B edits it.
+- 07:42: main fills the shared census cache once for all 1,265 landed rows without an entry (HEAD 383a6c9609; about 6 minutes). After that a "no census proof" stop only comes from rows landed later; to have the new entries, re-link your private copy: cp -aln /opt/fable_lane/census/cache/. YOURDIR/census/cache/
+- Before a new kit: look at /opt/fable_lane/sr/kitplans/STALE_ROWS.tsv (row, kit, sheet; main keeps it). The landed source of these rows changed after the sheet was written: start from HEAD's text and carry the sheet's edits over, do not copy the draft over it.
+
+## 2026-12-22 07:52 gate changed on FullDecomp (A)
+- Step 6b now reads every self line a kit adds, not only rows with an owner line; it also runs for a kit of self lines alone. Merge FullDecomp into your build tree before the next gate.
+- The gate prepares its slow inputs in parallel: GATE_JOBS, default 3. We are three builders on four cores: export GATE_JOBS=2.
+- NOHOME_BOOK: an emitter: line must name ANOTHER landed row whose copy is identical. A copy booked against its own row compares nothing and is not accepted.
+- 08:24: the gate on FullDecomp stops at once on an OWNERS.tsv line without a leaf (pre-check too); respell_batch.py takes the // Leaf: line for EH funclet owners. B_STRONG_10 has landed: B4 drops the throwaway commit in p9_b4/w2.
+- 08:43: NOHOME_BOOK lines of ?A0x names are matched with the hash masked (A, pk_all.py on FullDecomp).
+- Every README ends with "## Landing" (Queue subject, Body). B_STRONG_33 and B_SH_GROUPINFO lacked it; main added it.
+- 09:02, from B6: unwind funclet rows that include their parent need a line each in OPTION_S.tsv (funclet, parent). Without it gate step 7b links parent and funclet side by side and stops on duplicate constructors.

@@ -1,0 +1,11 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c36490 | _Forward | RELOCATION_MATCH | SteeringAgentList_Constructor	00c36490 | ?Finish@CSequenceTrack@@QAEXK@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c36490 _global / SteeringAgentList_Constructor	00c36490 CSequenceTrack / Finish	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c363e0 | ?PostFinish@CSequenceTrack@@QAEXPAX@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c363e0 CUnprovenPKAgent_00c363e0 / Post	00c363e0 CSequenceTrack / PostFinish	label
+rebuild/oracles/self_symbols.tsv	0121445b | ?Post@CUnprovenPKAgent_00c363e0@@QAEXPAX@Z | RELOCATION_MATCH | Unwind@0121445b	0121445b | ?PostFinish@CSequenceTrack@@QAEXPAX@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_00c363e0 | 00c363e0 | 00c36490	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?PostFinish@CSequenceTrack@@QAEXPAX@Z | 00c363e0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c36490 | ?Finish@CSequenceTrack@@QAEXK@Z | style | landed caller and shared header	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c363e0 | ?PostFinish@CSequenceTrack@@QAEXPAX@Z | style | same this and argument as Finish, its only caller; changes the existing line	descriptive name
+rebuild/include/libpk/CGridCursorOwners.h	-	in CSequenceTrack after Finish: #ifdef FABLE_RETAIL_CSEQUENCETRACK_POSTFINISH | void PostFinish(void* entry);   // 0x00C363E0 | #endif	declaration only

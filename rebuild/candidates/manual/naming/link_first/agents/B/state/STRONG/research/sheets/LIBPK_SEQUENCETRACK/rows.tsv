@@ -1,0 +1,5 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+00c36490	home/binder EDIT	rebuild/src/compiled/00/c3/global_SteeringAgentListConstructor_00c36490.cpp	_Forward	?Finish@CSequenceTrack@@QAEXK@Z	00c363e0: _ForwardTarget_00c363e0 -> ?PostFinish@CSequenceTrack@@QAEXPAX@Z	/opt/fable_lane/sr/sheets/LIBPK_SEQUENCETRACK/src/00c36490.cpp	-	CL:2026-12-22/B/claimed
+00c363e0	callee EDIT	rebuild/src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp	?Post@CUnprovenPKAgent_00c363e0@@QAEXPAX@Z	?PostFinish@CSequenceTrack@@QAEXPAX@Z	-	/opt/fable_lane/sr/sheets/LIBPK_SEQUENCETRACK/src/00c363e0.cpp	-	
+00c36ea0	binder	rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_ExecuteAttackSequence_00c36ea0.cpp	?UpdateCell@CGridCursor@@QAEXJ@Z	same	-	-	-	binds 00c36490 under the right name: nothing
+0121445b	follow	rebuild/src/compiled/01/21/global_Unwind0121445b_0121445b.cpp	?Post@CUnprovenPKAgent_00c363e0@@QAEXPAX@Z	?PostFinish@CSequenceTrack@@QAEXPAX@Z	-	-	-	Unwind funclet of 00c363e0: its self is the parent name, change with it

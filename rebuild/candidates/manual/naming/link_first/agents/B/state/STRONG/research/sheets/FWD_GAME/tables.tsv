@@ -1,0 +1,48 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	00558b00\t_Forward\tRELOCATION_MATCH\tsub_00558b00	00558b00\t??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ\tRELOCATION_MATCH\t??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+rebuild/manifest/functions.tsv (columns 2 and 3 only)	00558b00\tsub_00558b00\t_global	00558b00\t~list\tstd::list<EGameAction>
+rebuild/build_candidates.ps1 (Module)	00558b00\tModule = '_gapscan'	00558b00\tModule = 'std::list<EGameAction>'
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00558b00\tsub_00558b00	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/self_symbols.tsv	0058a724\t_Forward\tRELOCATION_MATCH\tGetStyleCardsListUIComponent	0058a724\t?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z\tRELOCATION_MATCH\t?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
+rebuild/manifest/functions.tsv (columns 2 and 3 only)	0058a724\tGetStyleCardsListUIComponent\tCTCInventory	0058a724\tConstructStyleCardsScreen\tCTCInventory
+rebuild/oracles/self_symbols.tsv	005bcf4c\t_Forward\tRELOCATION_MATCH\tSetQuestPersistentFlagForItems	005bcf4c\t?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z\tRELOCATION_MATCH\t?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z
+rebuild/manifest/functions.tsv (columns 2 and 3 only)	005bcf4c\tSetQuestPersistentFlagForItems\tNInventory::CTCInventoryBase	005bcf4c\tSetQuestPersistFlagForAllItems\tNInventory::CTCInventoryBase
+rebuild/build_candidates.ps1 (Module)	005bcf4c\tModule = 'CTCInventoryBase'	005bcf4c\tModule = 'NInventory::CTCInventoryBase'
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	005bcf4c\tNInventory::CTCInventoryBase::SetQuestPersistentFlagForItems	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/self_symbols.tsv	005bca05\t?SetQuestPersistentFlagForItems@CTCInventoryBase_Retail@@QAEX_N@Z\tRELOCATION_MATCH\t?SetQuestPersistentFlagForItems@CTCInventoryBase_Retail	005bca05\t?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z\tRELOCATION_MATCH\t?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z
+rebuild/manifest/functions.tsv (columns 2 and 3 only)	005bca05\tSetQuestPersistentFlagForItems\tCTCInventoryBase	005bca05\tSetQuestPersistentFlagForItems\tNInventory::CTCInventoryBase
+rebuild/build_candidates.ps1 (Module)	005bca05\tModule = 'CTCInventoryBase'	005bca05\tModule = 'NInventory::CTCInventoryBase'
+rebuild/oracles/self_symbols.tsv	00661a60\t_Forward\tRELOCATION_MATCH\t_Forward	00661a60\t?Save@CThingCreatureBase@@UAEXAAVCCharString@@@Z\tRELOCATION_MATCH\t?Save@CThingCreatureBase@@UAEXAAVCCharString@@@Z
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00661a60\tCThingCreatureBase::Save	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_landed_names_2026-10-24.tsv	00661a60\tCThingCreatureBase::Save	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/self_symbols.tsv	00815870\t_Forward\tRELOCATION_MATCH\t_Forward	00815870\t?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@ABVC3DVector@@@Z\tRELOCATION_MATCH\t?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@ABVC3DVector@@@Z
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00815870\t_global::TailJmp_GetPCombatFirstHitLocationPosInside_00815870	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_landed_names_2026-10-24.tsv	00815870\t_global::TailJmp_GetPCombatFirstHitLocationPosInside_00815870	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/self_symbols.tsv	008fe93b\t_Forward\tRELOCATION_MATCH\t_Forward	008fe93b\t??1CAIStateGroupInfo@@QAE@XZ\tRELOCATION_MATCH\t??1CAIStateGroupInfo@@QAE@XZ
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	008fe93b\t_global::TailJmp__CCharString_008fe93b	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_landed_names_2026-10-24.tsv	008fe93b\t_global::TailJmp__CCharString_008fe93b	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/self_symbols.tsv	00a155c0\t_Forward\tRELOCATION_MATCH\tremove_if<CIsNavigator>	00a155c0\t?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z\tRELOCATION_MATCH\t?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+rebuild/manifest/functions.tsv (columns 2 and 3 only)	00a155c0\tremove_if<CIsNavigator>\tstd::list<std::pair<long,const CNavigatorBase*> >	00a155c0\tRemoveNavigatorFromQueue\tCNavigatorQueueManager
+rebuild/build_candidates.ps1 (Module)	00a155c0\tModule = 'list<std::pair<long'	00a155c0\tModule = 'CNavigatorQueueManager'
+ghidra_out/labels_chunk664_2026-10-27.tsv	00a155c0\tstd::list<std::pair<long,const CNavigatorBase*> >::remove_if<CIsNavigator>	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_naming_wave1_2026-10-28.tsv	00a155c0\tCNavigatorQueueManager::RemoveNavigatorFromQueue	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/self_symbols.tsv	00a44610\t_Forward\tRELOCATION_MATCH\t_Forward	00a44610\t??1CASuspendableProcess@@UAE@XZ\tRELOCATION_MATCH\t??1CASuspendableProcess@@UAE@XZ
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a44610\t_global::TailJmp_CBase_00a44610	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_landed_names_2026-10-24.tsv	00a44610\t_global::TailJmp_CBase_00a44610	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/build_candidates.ps1 (Module)	009c3510\tModule = 'CActiveFile'	009c3510\tModule = 'CFileInstaller::CActiveFile'
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	009c3510\tCFileInstaller::CActiveFile::OnReadFinished	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/reloc_bindings.tsv	?Notify@SubObject@@QAEXPAX@Z\t00a155c0\t00a1a150	(remove)
+rebuild/oracles/reloc_bindings.tsv	??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEXVCIsNavigator@@@Z\t00a155c0\t00a1cb40	(remove)
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_00558aa0\t00558aa0\t00558b00	(remove)
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_005850fd\t005850fd\t0058a724	(remove)
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_005bca05\t005bca05\t005bcf4c	(remove)
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_006a4ba0\t006a4ba0\t00661a60	(remove)
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_008153c0\t008153c0\t00815870	(remove)
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_0099a300\t0099a300\t00a44610	(remove)
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_0099eae0\t0099eae0\t008fe93b	(remove)
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_00a16eb0\t00a16eb0\t00a155c0	(remove)
+rebuild/oracles/reloc_bindings.tsv	?SetQuestPersistentFlagForItems@CCategory@@QAEX_N@Z\t005bc7a6\t005bca05	?SetQuestPersistentFlagForItems@CCategory@NInventory@@QAEX_N@Z\t005bc7a6\t005bca05
+rebuild/oracles/reloc_bindings.tsv	(thin row 00558b00)	(only if the gate reports an unbound symbol for 00558b00: copy the matching line of its owner 00558660, 5 lines there; other thin rows carry none)
+rebuild/oracles/reloc_bindings.tsv	(thin row 008fe93b)	(only if the gate reports an unbound symbol for 008fe93b: copy the matching line of its owner 0121f86f, 408 lines there; other thin rows carry none)
+rebuild/oracles/reloc_bindings.tsv	(thin row 00a44610)	(only if the gate reports an unbound symbol for 00a44610: copy the matching line of its owner 00a44620, 5 lines there; other thin rows carry none)
+rebuild/oracles/reloc_bindings.tsv	(thin row 009c3510)	(only if the gate reports an unbound symbol for 009c3510: copy the matching line of its owner 009c53a0, 6 lines there; other thin rows carry none)
