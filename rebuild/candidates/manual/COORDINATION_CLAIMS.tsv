@@ -2631,3 +2631,5 @@ date	account	item	kind	status	note
 2026-12-22	B	006ce710	naming	claimed	B_NAVIF_2, ??_G of CGroundNavigatorExternalInterface with 006cd890; thin row waits for a one-row grant
 2026-12-22	B	0075c420,009cd330,0049b8d0	naming	claimed	B_SH_RETYPE_1, with the 14 rows of B_SELFLINES_1's claim
 2026-12-22	B	007748e0,00568440,00567790	naming	claimed	B_LHSTRING_1, three rows beside its sheet
+2026-12-22	B	005bfd5e,005bf77d,005bf482,005bf2c6,005bf03c,00599d5c,005955ab,00596cce,00597006,005e3620,008fbb90,008fac30,00734c60,00733750,00599e3f	naming	claimed	sheets from the trial link of 2026-12-22 (GETEVENT_2, MODECTORS, INVSELECTED, INVENTORY_005BF482, CTCCOMBAT_00733750, FRONTEND_005955AB, ANIMCOMP_005E29D0, SCAN_008FC430)
+2026-12-22	B	0055f710,004110d0	naming	claimed	B_LHSTRING_1, two more rows
