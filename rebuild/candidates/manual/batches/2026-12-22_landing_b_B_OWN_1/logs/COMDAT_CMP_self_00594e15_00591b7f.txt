@@ -1,0 +1,8 @@
+selection	2	2	same
+size	56	56	same
+value	0	0	same
+bytes	d292a4ee96cd1dd0ab1a0d61e58f14165490417e	d292a4ee96cd1dd0ab1a0d61e58f14165490417e	same
+relocs	2	2	same
+  reloc	+16	type 20	??0?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@ABU01@@Z
+  reloc	+2f	type 20	?_M_insert_overflow@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

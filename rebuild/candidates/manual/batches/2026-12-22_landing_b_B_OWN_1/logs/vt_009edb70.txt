@@ -1,0 +1,3 @@
+009edb70.obj ??_7?$CTBaseSingleton@VCConsole@@@@6B@ retail 0129c44c slots 1 OK notes 0
+  0 OK 009edb70 ??_E?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

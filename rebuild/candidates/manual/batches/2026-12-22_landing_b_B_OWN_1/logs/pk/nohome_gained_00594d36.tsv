@@ -1,0 +1,9 @@
+??$_Construct@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@ABU10@@Z
+??0?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXXZ
+?_M_set@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@00@Z
+?size@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QBEIXZ
+??$max@I@std@@YAABIABI0@Z
+?allocate@?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@QAEPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@IPBX@Z

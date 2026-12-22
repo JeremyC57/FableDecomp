@@ -1,0 +1,7 @@
+selection	2	2	same
+size	38	38	same
+value	0	0	same
+bytes	2f568066b45fa6a4aaf6e50980ffd508dbc6ab83	2f568066b45fa6a4aaf6e50980ffd508dbc6ab83	same
+relocs	1	1	same
+  reloc	+15	type 20	??0?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@ABU01@@Z
+IDENTICAL

@@ -1,28 +1,14 @@
-#pragma optimize("s",on)
-// _Uninit_copy<CElement8_00592dfb*> -- placement-copy [first, last) to dest (8-byte elements, copy ctor @ 0x00592DFB)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00593800, oracle length 43 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CElement8_00592dfb::CElement8_00592dfb(const CElement8_00592dfb&) ; S: add esi,8 ; add edi,8 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
-// dest on the stack): copy-constructs every element in place with placement new (hence the null
-// test on the destination) through the out-of-line copy constructor @ 0x00592DFB and returns
-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
-// type is named from the copy constructor's label when unique. One of 21 bodies.
-#include <new>
-
-struct CElement8_00592dfb {
-    unsigned char _body[0x8];
-    CElement8_00592dfb(const CElement8_00592dfb& other);           // 0x00592DFB
-};
-
-struct CRetailAllocator { };
-
-CElement8_00592dfb* __fastcall UninitCopy_CElement8_00592dfb_00593800(CElement8_00592dfb* first, CElement8_00592dfb* last, CElement8_00592dfb* dest, CRetailAllocator allocator)
-{
-    CElement8_00592dfb* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
-        new (d) CElement8_00592dfb(*first);
-    return d;
-}
+// std::__uninitialized_copy(first, last, result, const __false_type&) over pair<long, CDefPointer<const CContextSensitiveItemDef> >*
+// Leaf: ??$__uninitialized_copy@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00593800, 43 bytes, size TU (unaligned entry).
+// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
+// Form: explicit instantiation of the shared stlport/fable_containers.h template.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#pragma optimize("s", on)
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+class CContextSensitiveItemDef;
+typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
+template CPriorityDefPair* __fastcall std::__uninitialized_copy(CPriorityDefPair*, CPriorityDefPair*, CPriorityDefPair*, const std::__false_type&);

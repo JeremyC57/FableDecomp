@@ -1,0 +1,6 @@
+# leaf ??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CTBaseSingleton@VCEngineManager@@@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingleton@VCEngineManager@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0ProbeCEngineManagerSingleton@?A0xe244cc35@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?ReferenceCEngineManagerSingletonVtable@?A0xe244cc35@@YAXPAX@Z

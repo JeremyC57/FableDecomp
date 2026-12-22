@@ -1,0 +1,3 @@
+004a7d00.obj ??_7?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@6B@ retail 01238c50 slots 1 OK notes 0
+  0 OK 004a7d00 ??_E?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

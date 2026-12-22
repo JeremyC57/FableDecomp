@@ -1,0 +1,6 @@
+# leaf ??_G?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0ProbeCSkeletalMorphResourceManagerSingleton@?A0x3e40fbc1@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?ReferenceCSkeletalMorphResourceManagerSingletonVtable@?A0x3e40fbc1@@YAXPAX@Z

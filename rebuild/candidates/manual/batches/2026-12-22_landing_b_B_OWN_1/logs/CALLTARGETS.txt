@@ -1,0 +1,2 @@
+stand-in 00594d36 -> 00594c10 ?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemD | home self ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+CALLTARGETS B_OWN_1: 37 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

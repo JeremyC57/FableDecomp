@@ -1,0 +1,3 @@
+004360f0.obj ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ retail 0123156c slots 1 OK notes 0
+  0 OK 004360f0 ??_E?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

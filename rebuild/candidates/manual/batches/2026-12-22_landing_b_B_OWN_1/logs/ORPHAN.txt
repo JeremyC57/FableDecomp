@@ -1,0 +1,32 @@
+orphan check: 27 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14507 live self addresses added)
+orphan check: 27 symbols lose their last address
+orphan check: 31300 landed candidate objects
+orphan check: preprocessor cache 31270 hits, 30 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31276 hits, 24 compiled ($S/orphan_cache)
+  ??0CElement8_00592dfb@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SAbilityEntry@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement8_00592dfb@@QAEXPAUCElement8_00592dfb@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_0046fedb@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement8_00592dfb_00594e15@CRetailVector_CElement8_00592dfb@@QAEXABUCElement8_00592dfb@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement8_00592dfb_00593800@@YIPAUCElement8_00592dfb@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CElement8_00592dfb_0059382b@@YIPAUCElement8_00592dfb@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@QAEXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@N004cb640@@YIXPAUSPair@1@JJU21@USLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__insertion_sort@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@0USAbilityEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@0U21@USAbilityEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAUSAbilityEntry@@00U1@USAbilityEntryLess@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap_aux@@YIXPAUSAbilityEntry@@00USAbilityEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort_aux@std@@YIXPAU?$pair@JJ@1@00USKeyEntryALess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort_aux@std@@YIXPAU?$pair@JJ@1@00USKeyEntryBLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@std@@YIXPAU?$pair@JJ@1@U21@USKeyEntryALess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@std@@YIXPAU?$pair@JJ@1@U21@USKeyEntryBLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@1@PBU21@0PAU21@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@1@PAU21@IABU21@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?heap_adjust_45_00593e10@@YIXPAUCThingHeapElem@@0HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?heap_adjust_45_005f85ab@@YIXPAUCThingHeapElem@@0HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?heap_adjust_45_005f85f1@@YIXPAUCThingHeapElem@@0HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?heap_build_44_00594b59@@YIXPAUCThingHeapElem@@0PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?heap_build_44_005f9cde@@YIXPAUCThingHeapElem@@0PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?heap_build_44_005f9d16@@YIXPAUCThingHeapElem@@0PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?make_heap_004711f5@@YIXPAUCThingHeapElem@@0PAX@Z: 0 landed objects define or reference it, 0 not cleared

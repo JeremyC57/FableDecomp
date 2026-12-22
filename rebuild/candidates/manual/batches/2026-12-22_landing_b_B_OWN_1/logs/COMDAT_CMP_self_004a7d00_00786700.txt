@@ -1,0 +1,8 @@
+selection	2	2	same
+size	31	30	DIFF
+value	0	0	same
+bytes	78bd52438f10b4e6568d8da6b9eb6f8e4f30d59c	6cfd6ed8ca1781a2ec278bd19e31575b7b8d2012	DIFF
+relocs	2	2	DIFF
+  reloc	+a	type 6	??_7?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@6B@
+  reloc	+12	type 20	??3@YAXPAX@Z
+DIFFERENT

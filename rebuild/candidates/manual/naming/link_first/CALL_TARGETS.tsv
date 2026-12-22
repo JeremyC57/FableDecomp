@@ -1,0 +1,29 @@
+row	offset	name_used	address_of_that_name	retail_address	self_there	lane
+004d04f0	+65	?_Push_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cb640	004cfd80	_Push_heap	B (next kit)
+004dce57	+8	??0CComponentContainer@@QAE@J@Z	00727580	007f5370	??0CTCSoundAtmosphere@@QAE@AAVCThing@@@Z	B
+005359a0	+4	?clear@CActionList@@QAEXXZ	00719280	005356a0	?clear@CRetailList_CountedPointer@@QAEXXZ	B
+0056cb40	+16	??0CAnimationEntry@@QAE@ABV0@@Z	00471954	004b73a0	??0CBoast@CQuestManager@@QAE@ABV01@@Z	B
+005794c3	+1f	?insert@?$CList@PAVCClass@@@@QAE?AV?$CListIterator@PAVCClass@@@@V2@ABQAVCClass@@@Z	0053ca7b	0042ab33	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@st	B
+0058301a	+12e	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	00429b72	00429160	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	B
+0058301a	+136	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	00429b72	00429160	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ	B
+00662410	+4	?GetWorld@CThing@@IAEAAVCWorld@@XZ	004c7aa0	004c7ab0	?PeekWorld@CThing@@IBEABVCWorld@@XZ	B
+00662430	+4	?GetWorld@CThing@@IAEAAVCWorld@@XZ	004c7aa0	004c7ab0	?PeekWorld@CThing@@IBEABVCWorld@@XZ	B
+006d7e10	+44	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	0050e540	006bcc10	?Find_006bcc10@@YIPAJPAJ0ABJUCIteratorTag@@@Z	B
+00715a70	+b62	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	01237f1c	-	B
+00725b70	+a4	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@	00727500	00726610	?for_each@@YI?AVCApplyAdditionalPlayerImpulseIfTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	A NE3
+0074b770	+aa	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInter	0040f020	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInter	B
+0076aae0	+1c	?__copy_backward@@YIPAUSElement16@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	0086a4a0	00768b30	??$__copy_backward@PAU?$pair@KVC3DVector@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DVector@@@0@P	B
+0076aae0	+60	?__unguarded_linear_insert@@YIXPAUSElement16@@U1@USKeyLess@@@Z	0086a6e0	00769420	??$__unguarded_linear_insert@PAV?$pair@KVC3DVector@@@std@@V12@V?$CKeyPairCompareLess@KVC3D	B
+007f7810	+33	?InsertGrow@?$CRetailVector@PAUCListItem@@@@QAEXPAPAUCListItem@@ABQAU2@ABUSScalarTag@@K_N@	0049c370	00436ac0	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThin	B
+0080eb40	+33	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N	0048d0d0	00436ac0	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThin	B
+0086f680	+7a	?resize@CExpressionPairVector@@QAEXKABUSExpressionPair@@@Z	0081d920	00870040	?resize@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$	A GEN5
+0086f680	+111	?SortExpressionPairs@@YIXPAUSExpressionPair@@0USExpressionCompare@@@Z	0081e030	008701d0	?Sort_SElement12_008701d0@@YIXPAUSElement12@@0USCompare@@@Z	A GEN5
+00918150	+17	??1CCharString@@QAE@XZ	0099eae0	0099a2e0	??1CBaseClass@@UAE@XZ	B
+009438f0	+95	?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z	00436c80	0074fae0	?PushBack_dword_0074fae0@CRetailVector_dword@@QAEXABJ@Z	B
+00a5e830	+2e	??4SVector@@QAEAAU0@ABU0@@Z	00888ee0	00a5e4d0	??4?$vector@USElement8@@V?$allocator@USElement8@@@std@@@std@@QAEAAV01@ABV01@@Z	B
+00c331a0	+1f	??_7CScriptDefinitionManager@@6B@	012c2648	012b4f84	-	A GEN5
+00c35170	+4	??_7CBaseIntelligentPointer@@6B@	0129c95c	012b504c	-	A NE3
+00c3cb30	+1f	??_7CTCFishingSpot@@6B@	0126d51c	012b5870	-	A NE3
+00c3cec0	+1f	??_7CScriptDefinitionManager@@6B@	012c2648	012b5a84	-	A NE3
+00c5d550	+9	??_7CFireEffectCreationSet@@6B@	012421d4	012b8fc8	-	A NE3
+00f3f960	+3f	??0?$CArray@G@@QAE@ABV0@@Z	00a870f0	00a87090	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z	B
