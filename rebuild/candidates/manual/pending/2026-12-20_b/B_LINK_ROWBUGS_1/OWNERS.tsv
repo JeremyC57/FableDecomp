@@ -1,0 +1,8 @@
+address	leaf
+00401296	___onexit
+0055d180	?TakeQuickScreenshot@CTCPhotojournalCapture@@QAEXXZ
+00ab3810	?AddDataElement@CVertexStreamFormat@@QAEXKW4EVertexStreamDataType@@@Z
+00c0ce50	?Replace@CString@@QAEHPBD0@Z
+00c48f80	??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z
+00c4d340	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z
+00c591f0	??0CMixBuffer@@QAE@XZ

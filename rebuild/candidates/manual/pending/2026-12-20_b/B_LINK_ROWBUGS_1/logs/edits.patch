@@ -1,0 +1,292 @@
+diff --git a/rebuild/src/compiled/00/40/Global_OnExit_00401296.cpp b/rebuild/src/compiled/00/40/Global_OnExit_00401296.cpp
+index 56e14d09a8..5d3bda1f93 100644
+--- a/rebuild/src/compiled/00/40/Global_OnExit_00401296.cpp
++++ b/rebuild/src/compiled/00/40/Global_OnExit_00401296.cpp
+@@ -1,5 +1,6 @@
+ #pragma optimize("s",on)
+ // __onexit(_onexit_t function) -- register an exit-time callback with the C runtime
++// Leaf: ___onexit
+ // Library: msvcrt.lib(build\intel\dll_obj\atonexit.obj) __onexit
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00401296, 38 bytes. Callees: msvcr71!_onexit (import), __dllonexit (import).
+ //
+@@ -16,22 +17,22 @@
+ // (`jmp dword ptr [__imp__onexit]`), hence the dllimport declaration; `optimize("s")` makes the argument
+ // be pushed straight from the stack (`push [esp+0x0c]`) instead of being hoisted into ecx first.
+ 
+-#include <stdlib.h>
++typedef int (__cdecl* _onexit_t)(void);   // <stdlib.h>; the header is left out because it declares _onexit without dllimport outside /MD
+ 
+ // The runtime DLL's registrar, reached through the import table.
+-extern "C" __declspec(dllimport) _onexit_t __cdecl CrtOnExit(_onexit_t function);
++extern "C" __declspec(dllimport) _onexit_t __cdecl _onexit(_onexit_t function);
+ // Appends `function` to the module-private onexit table bounded by *first / *last.
+ extern "C" _onexit_t __cdecl __dllonexit(
+     _onexit_t function, _onexit_t** first, _onexit_t** last);
+ // Module-private onexit table: start pointer and end pointer. The end pointer is -1 until the table is created.
+-extern "C" _onexit_t* DAT_0143e990;
+-extern "C" _onexit_t* DAT_0143e9a0;
++extern "C" _onexit_t* __onexitend;
++extern "C" _onexit_t* __onexitbegin;
+ 
+ extern "C" _onexit_t __cdecl __onexit(_onexit_t function)
+ {
+     // No private table: hand the callback to the runtime DLL.
+-    if (DAT_0143e9a0 == reinterpret_cast<_onexit_t*>(-1))
+-        return CrtOnExit(function);
++    if (__onexitbegin == reinterpret_cast<_onexit_t*>(-1))
++        return _onexit(function);
+     // Otherwise record it in this module's own table.
+-    return __dllonexit(function, &DAT_0143e9a0, &DAT_0143e990);
++    return __dllonexit(function, &__onexitbegin, &__onexitend);
+ }
+diff --git a/rebuild/src/compiled/00/55/CTCPhotojournalCapture_TakeQuickScreenshot_0055d180.cpp b/rebuild/src/compiled/00/55/CTCPhotojournalCapture_TakeQuickScreenshot_0055d180.cpp
+index feb7e67502..602a2a0683 100644
+--- a/rebuild/src/compiled/00/55/CTCPhotojournalCapture_TakeQuickScreenshot_0055d180.cpp
++++ b/rebuild/src/compiled/00/55/CTCPhotojournalCapture_TakeQuickScreenshot_0055d180.cpp
+@@ -7,7 +7,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0055D180, 772 bytes; /GS esp frame (cookie 0x0139C8A8, check 0x00BFE9F9), no EH frame, plain `ret`.
+ // Ego_r.pdb / FableWin.pdb ?TakeQuickScreenshot@CTCPhotojournalCapture@@QAEXXZ.
+ // Callees: CPlayerGui::IsShowingScreenshotMessage 0x00437A00 / HideScreenshotMessage 0x004379F0 / ShowScreenshotMessage 0x004379E0
+-//   (CPlayerGui singleton 0x013B8790, re-read per call), GetLocalTime [0x0143FE18], CDateAndTime(const _SYSTEMTIME&) 0x009E9A30,
++//   (CPlayerGui singleton 0x013B8790, re-read per call), GetSystemTime [0x0143FE18], CDateAndTime(const _SYSTEMTIME&) 0x009E9A30,
+ //   CDateAndTime::ToFileTime 0x009E9D40, CXBConfig::FormatDateTime 0x00A0D980, CWideString(const wchar_t*) 0x0099B6B0,
+ //   ~CWideString 0x0099B510, CWideString::operator= 0x0099B7D0, operator+(W, const wchar_t*) 0x0099BF30, operator+(W, W) 0x0099BE70,
+ //   CWideString::Replace 0x0099C1E0, CUserProfileManager::Get 0x0040D2A0, GetValidProfileName 0x00406350,
+@@ -47,7 +47,7 @@
+ 
+ typedef struct _SYSTEMTIME { unsigned short wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds; } SYSTEMTIME;
+ typedef struct _FILETIME { unsigned long dwLowDateTime, dwHighDateTime; } FILETIME;
+-extern "C" __declspec(dllimport) void __stdcall GetLocalTime(_SYSTEMTIME* systemTime);   // [0x0143FE18] kernel32
++extern "C" __declspec(dllimport) void __stdcall GetSystemTime(_SYSTEMTIME* systemTime);   // [0x0143FE18] kernel32
+ enum D3DXIMAGE_FILEFORMAT { D3DXIFF_BMP = 0, D3DXIFF_JPG = 1, D3DXIFF_FORCE_DWORD = 0x7fffffff };
+ struct tagPALETTEENTRY; struct tagRECT;
+ extern "C" long __stdcall D3DXSaveSurfaceToFileW(const wchar_t* destFile, D3DXIMAGE_FILEFORMAT destFormat, IDirect3DSurface9* srcSurface,
+@@ -91,7 +91,7 @@ void CTCPhotojournalCapture::TakeQuickScreenshot()
+         return;
+     }
+     _SYSTEMTIME now;
+-    GetLocalTime(&now);
++    GetSystemTime(&now);
+     CDateAndTime dateTime(now);
+     wchar_t dateText[128];
+     wchar_t timeText[128];
+diff --git a/rebuild/src/compiled/00/ab/CVertexStreamFormat_AddDataElement_00ab3810.cpp b/rebuild/src/compiled/00/ab/CVertexStreamFormat_AddDataElement_00ab3810.cpp
+index b6d20161aa..d1f2f9e108 100644
+--- a/rebuild/src/compiled/00/ab/CVertexStreamFormat_AddDataElement_00ab3810.cpp
++++ b/rebuild/src/compiled/00/ab/CVertexStreamFormat_AddDataElement_00ab3810.cpp
+@@ -1,48 +1,11 @@
+-// 00ab3810 CVertexStreamFormat::AddDataElement
+-// Flags: /Gr
++// CVertexStreamFormat::AddDataElement(unsigned long Register, EVertexStreamDataType DataType) -- append one stream element: STLport push_back into DataElements
+ // Leaf: ?AddDataElement@CVertexStreamFormat@@QAEXKW4EVertexStreamDataType@@@Z
+-#include "fable_compiler.h"
+-#include <new>
+-#include <stdlib.h>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __declspec(x)
+-#endif
+-enum EVertexStreamDataType{};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-namespace std{
+- struct __false_type{};
+- template<class T>class allocator{};
+- template<class P,class T,class A>class _STLP_alloc_proxy:public A{public:P _M_data;};
+- template<class T,class A>class _Vector_base{protected:T*_M_start,*_M_finish;_STLP_alloc_proxy<T*,T,A>_M_end_of_storage;};
+- template<class T1,class T2>FABLE_FORCEINLINE void _Construct(T1*p,const T2&x){new(p)T1(x);}
+- template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{
+- protected:
+-  __declspec(noinline) void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool=false);
+- public:
+-  unsigned int size()const{return this->_M_finish-this->_M_start;}
+-  FABLE_FORCEINLINE void push_back(const T&x){if(this->_M_finish!=this->_M_end_of_storage._M_data){_Construct(this->_M_finish,x);++this->_M_finish;}else _M_insert_overflow(this->_M_finish,x,__false_type(),1,true);}
+- };
+- template<class T,class A>__declspec(noinline)void vector<T,A>::_M_insert_overflow(T*position,const T&x,const __false_type&,unsigned int fill,bool atEnd){
+-  unsigned int old_size=size();unsigned int capacity=old_size+(old_size<fill?fill:old_size);
+-  T*new_start=(T*)malloc(capacity*sizeof(T));if(!new_start)throw bad_alloc();
+-  T*new_finish=new_start;
+-  for(T*p=this->_M_start;p!=position;++p,++new_finish)new(new_finish)T(*p);
+-  for(unsigned int i=0;i<fill;++i,++new_finish)new(new_finish)T(x);
+-  if(!atEnd)for(T*p=position;p!=this->_M_finish;++p,++new_finish)new(new_finish)T(*p);
+-  for(T*p=this->_M_start;p!=this->_M_finish;++p)p->~T();
+-  if(this->_M_start)free(this->_M_start);
+-  this->_M_start=new_start;this->_M_finish=new_finish;this->_M_end_of_storage._M_data=new_start+capacity;
+- }
++// Flags: /Gr
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AB3810, 83 bytes, `ret 8`. Callee: vector<CDataElement>::_M_insert_overflow 0x00AB4150 (malloc / free, no exception).
++// Shape: the growth body is visible and out of line, as in the retail unit, so its copy here is the one 0x00AB4150 holds.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "engine/CVertexStreamFormat.h"
++void CVertexStreamFormat::AddDataElement(unsigned long reg, EVertexStreamDataType type)
++{
++    DataElements.push_back(CDataElement(reg, type));
+ }
+-template<class T>class CArray:public std::vector<T>{};
+-// Layout: original CBaseClass4 and STLport12-byte CArray DataElements4; real
+-// nested CDataElement Register0/DataType4, size8. No matching engine header.
+-class CVertexStreamFormat:public CBaseClass{public:
+- class CDataElement{public:unsigned long Register;EVertexStreamDataType DataType;
+-  FABLE_FORCEINLINE CDataElement(unsigned long r,EVertexStreamDataType t):Register(r),DataType(t){}
+- };
+- CArray<CDataElement>DataElements;
+- void AddDataElement(unsigned long,EVertexStreamDataType);
+-};
+-void CVertexStreamFormat::AddDataElement(unsigned long r,EVertexStreamDataType t){DataElements.push_back(CDataElement(r,t));}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c0/CString_Replace_00c0ce50.cpp b/rebuild/src/compiled/00/c0/CString_Replace_00c0ce50.cpp
+index 825a7854be..b894359731 100644
+--- a/rebuild/src/compiled/00/c0/CString_Replace_00c0ce50.cpp
++++ b/rebuild/src/compiled/00/c0/CString_Replace_00c0ce50.cpp
+@@ -3,14 +3,14 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0CE50, 681 bytes, thiscall `ret 8`, returns the replacement count. No callers
+ //   (an unreferenced library member kept by the linker).
+ // Identity (two sources): (1) the body is MFC's CString::Replace(LPCTSTR lpszOld, LPCTSTR lpszNew) (strex.cpp) line for line --
+-//   the SafeStrlen pair with the early `return 0`, the strstr / lstrlen counting loop, CopyBeforeWrite, the
++//   the SafeStrlen pair with the early `return 0`, the _mbsstr / lstrlen counting loop, CopyBeforeWrite, the
+ //   `nAllocLength < nNewLength || nRefs > 1` reallocation (AllocBuffer, memcpy, Release(pOldData)), the memmove / memcpy
+ //   replacement loop and its assertion text "m_pchData[nNewLength] == '\0'\n" (0x012B20CC); (2) the row sits in the libpk
+ //   MFC-style CString TU between the landed CString::Insert 0x00C0CB50 and the other strex members, calling the landed
+ //   CString::SafeStrlen 0x00C0BCC0, CopyBeforeWrite 0x00C0BE20, GetData 0x00C0B8C0, AllocBuffer 0x00C0BDA0 and
+ //   Release(CStringData*) 0x00C0B9F0. The catalog label "CCharString_ReplaceAll" is a descriptive guess (libpk has no PDB);
+ //   the CString member name is MFC's. Spelling as the landed CString rows (public members, `int`, PASCAL statics).
+-// Callees: SafeStrlen x2 (__stdcall), strstr (IAT 0x0143FFDC), lstrlenA (IAT 0x0143FD88), CopyBeforeWrite, GetData (VC7.1
++// Callees: SafeStrlen x2 (__stdcall), _mbsstr (IAT 0x0143FFDC), lstrlenA (IAT 0x0143FD88), CopyBeforeWrite, GetData (VC7.1
+ //   expands the inline GetData everywhere but the `nRefs > 1` test, where it calls the out-of-line COMDAT 0x00C0B8C0 -- the
+ //   inline budget, reproduced from the in-class body), AllocBuffer, Release, memmove (IAT 0x01440144), memcpy intrinsic,
+ //   the assertion hook through 0x0143BB2C ("m_pchData != NULL\n" 0x012B1EC0) and CDebugBreak::CDebugBreak 0x00C16750.
+@@ -18,7 +18,7 @@
+ extern "C" void* __cdecl memcpy(void* dst, const void* src, size_t n);
+ #pragma intrinsic(memcpy)
+ extern "C" __declspec(dllimport) void* __cdecl memmove(void* dst, const void* src, size_t n);   // IAT 0x01440144
+-extern "C" __declspec(dllimport) char* __cdecl strstr(const char* s, const char* sub);          // IAT 0x0143FFDC
++extern "C" __declspec(dllimport) unsigned char* __cdecl _mbsstr(const unsigned char* s, const unsigned char* sub);   // IAT 0x0143FFDC (the _MBCS build of the MFC code: _tcsstr)
+ extern "C" __declspec(dllimport) int __stdcall lstrlenA(const char* text);                      // IAT 0x0143FD88
+ 
+ typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
+@@ -65,7 +65,7 @@ int CString::Replace(const char* lpszOld, const char* lpszNew)
+     char* lpszEnd = m_pchData + GetData()->nDataLength;
+     char* lpszTarget;
+     while (lpszStart < lpszEnd) {
+-        while ((lpszTarget = strstr(lpszStart, lpszOld)) != NULL) {
++        while ((lpszTarget = (char*)_mbsstr((const unsigned char*)lpszStart, (const unsigned char*)lpszOld)) != NULL) {
+             nCount++;
+             lpszStart = lpszTarget + nSourceLen;
+         }
+@@ -88,7 +88,7 @@ int CString::Replace(const char* lpszOld, const char* lpszNew)
+         lpszEnd = m_pchData + GetData()->nDataLength;
+ 
+         while (lpszStart < lpszEnd) {
+-            while ((lpszTarget = strstr(lpszStart, lpszOld)) != NULL) {
++            while ((lpszTarget = (char*)_mbsstr((const unsigned char*)lpszStart, (const unsigned char*)lpszOld)) != NULL) {
+                 int nBalance = nOldLength - (lpszTarget - m_pchData + nSourceLen);
+                 memmove(lpszTarget + nReplacementLen, lpszTarget + nSourceLen, nBalance * sizeof(char));
+                 memcpy(lpszTarget, lpszNew, nReplacementLen * sizeof(char));
+diff --git a/rebuild/src/compiled/00/c4/PKCStaticQueue_PKCStaticQueue_00c48f80.cpp b/rebuild/src/compiled/00/c4/PKCStaticQueue_PKCStaticQueue_00c48f80.cpp
+index c2f77fd88e..d625375e09 100644
+--- a/rebuild/src/compiled/00/c4/PKCStaticQueue_PKCStaticQueue_00c48f80.cpp
++++ b/rebuild/src/compiled/00/c4/PKCStaticQueue_PKCStaticQueue_00c48f80.cpp
+@@ -13,6 +13,7 @@
+ //   constructor 0x00C48F30, destructor 0x00C48740 = `add ecx,0x14; jmp 0x00C167C0`). Shape (agent439): the new[] result is homed in
+ //   the dead `capacity` slot for the EH state-0 cleanup; a null block yields a null array (`xor ebx,ebx`); `/EHsc` for the frame.
+ void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22
++void __cdecl operator delete[](void* block);       // 0x00BFEB1C (the unwind funclet 0x01215A30 frees the array with it)
+ 
+ struct SDecoderMessage {                        // 0x40 bytes: one async-decoder message record
+     SDecoderMessage();                          // 0x00C48F30
+diff --git a/rebuild/src/compiled/00/c4/global_CreateMasterObject00c4d340_00c4d340.cpp b/rebuild/src/compiled/00/c4/global_CreateMasterObject00c4d340_00c4d340.cpp
+index 31d369038d..94619c8121 100644
+--- a/rebuild/src/compiled/00/c4/global_CreateMasterObject00c4d340_00c4d340.cpp
++++ b/rebuild/src/compiled/00/c4/global_CreateMasterObject00c4d340_00c4d340.cpp
+@@ -2,6 +2,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D340, oracle length 245 bytes. Built under /EHsc.
+ // Retail bytes:  ... push ecx ; push ebx ; push 1D8h ; call Allocate ; add esp,4 ; mov [esp+4],eax ; test eax,eax ; mov dword ptr [esp+10h],0 ; je null ; mov ecx,eax ; call CMaster::CMaster ; mov ebx,eax ; jmp got ; null: xor ebx,ebx ; got: test ebx,ebx ; mov dword ptr [esp+10h],-1 ; jne init ; mov eax,-5 ; pop ebx ; ... ret ; init: mov eax,[esp+1Ch] ; mov ecx,[esp+18h] ; push ebp ; push eax ; push ecx ; mov ecx,ebx ; mov [g_pMaster],ebx ; call CMaster::Init ; mov ebp,eax ; test ebp,ebp ; jne fail ; mov edx,[esp+24h] ; mov [edx],ebx ; mov eax,[ebx+1D4h] ; test eax,eax ; je a ; mov ecx,eax ; mov eax,[ecx] ; push 1 ; call [eax+1Ch] ; a: mov eax,[ebx+180h] ; test eax,eax ; je done ; mov ecx,[ebx+58h] ; mov edx,[ecx] ; mov dword ptr [ecx+1Ch],1 ; call [edx+4] ; mov eax,ebp ; ... ret ; fail: push esi ; push edi ; mov ecx,28h ; mov esi,offset k_defaults ; mov edi,offset g_record ; rep movsd ; mov eax,[ebx] ; push 1 ; mov ecx,ebx ; call [eax] ; pop edi ; pop esi ; done: ... mov eax,ebp ; ... ret
+ // The classes are named by address.
++#include "engine/CCodaObjectBase.h"   // CodaMalloc 0x00C3C360; the unwind funclet 0x012160A0 calls ??3CCodaObjectBase@@SAXPAX@Z 0x00C33100
+ struct INotify_00c4d340 {
+     virtual void Slot0(); virtual void Slot4(); virtual void Slot8(); virtual void SlotC();
+     virtual void Slot10(); virtual void Slot14(); virtual void Slot18();
+@@ -19,8 +20,7 @@ struct SRecord_00c4d340 { unsigned char _body[0xa0]; };
+ extern SRecord_00c4d340 g_record_0139c988;          // 0x0139C988
+ extern const SRecord_00c4d340 k_defaults_012b5ad8;  // 0x012B5AD8
+ 
+-struct CMaster_00c4d340 {                  // 0x1d8 bytes
+-    virtual ~CMaster_00c4d340();
++struct CMaster_00c4d340 : public CCodaObjectBase {   // 0x1d8 bytes; the root class's inline operator new / delete
+     unsigned char _pad[0x54];
+     CPart_00c4d340* m_pPart;               // +0x58
+     unsigned char _pad2[0x180 - 0x5c];
+@@ -29,7 +29,6 @@ struct CMaster_00c4d340 {                  // 0x1d8 bytes
+     INotify_00c4d340* m_pNotify;           // +0x1d4
+     CMaster_00c4d340();                    // 0x00C3E520
+     long Init(void* a, void* b);           // 0x00C3FD20
+-    static void* __cdecl operator new(unsigned int size);   // 0x00C3C360
+ };
+ extern CMaster_00c4d340* g_pMaster_0143bc2c;        // 0x0143BC2C
+ 
+diff --git a/rebuild/src/compiled/00/c5/CMixBuffer_CMixBuffer_00c591f0.cpp b/rebuild/src/compiled/00/c5/CMixBuffer_CMixBuffer_00c591f0.cpp
+index 839f8ca94c..c658b0e46d 100644
+--- a/rebuild/src/compiled/00/c5/CMixBuffer_CMixBuffer_00c591f0.cpp
++++ b/rebuild/src/compiled/00/c5/CMixBuffer_CMixBuffer_00c591f0.cpp
+@@ -16,8 +16,12 @@
+ // samples under a ramped Q15 gain (gain += step per sample).
+ // The kernels have distinct names on purpose: VC7.1 lays out OVERLOADED virtuals in reverse declaration order, so
+ // `MixAddFloat(src, dst, float)` / `MixAddFloat(src, dst)` overloads swap slots 6 and 8.
++#include "engine/CodaMemory.h"   // CodaFree 0x00C3C370
+ class CMixBuffer {
+ public:
++    // The class derives from the libpk root CCodaObjectBase (engine/CCodaObjectBase.h, vtable 0x012B5868); of it only the operator delete is
++    // modelled here, because the deleting destructor in slot 0 frees through it.
++    static void __cdecl operator delete(void* block) { CodaFree(block); }
+     virtual ~CMixBuffer();                                                            // slot 0 (0x00C59250)
+     virtual void Reset();                                                             // slot 1 (0x00C59240)
+     virtual void Clear();                                                             // slot 2 (0x00C57F00)
+diff --git a/rebuild/tests/00/40/Global_OnExit_00401296_test.cpp b/rebuild/tests/00/40/Global_OnExit_00401296_test.cpp
+index 2617fb1540..d405759d79 100644
+--- a/rebuild/tests/00/40/Global_OnExit_00401296_test.cpp
++++ b/rebuild/tests/00/40/Global_OnExit_00401296_test.cpp
+@@ -2,13 +2,13 @@
+ #include <stdio.h>
+ 
+ // Links against the real reconstruction. The source tail-jumps through an IMPORT slot,
+-// so the test has to supply that slot: a C symbol spelled `_imp__CrtOnExit` is emitted
+-// as `__imp__CrtOnExit`, which is exactly the name `__declspec(dllimport) CrtOnExit`
++// so the test has to supply that slot: a C symbol spelled `_imp___onexit` is emitted
++// as `__imp___onexit`, which is exactly the name `__declspec(dllimport) _onexit`
+ // resolves to. That lets BOTH branches run here (the old test could only reach one).
+ 
+ extern "C" _onexit_t __cdecl __onexit(_onexit_t function);
+-extern "C" _onexit_t* DAT_0143e990 = 0;
+-extern "C" _onexit_t* DAT_0143e9a0 = 0;
++extern "C" _onexit_t* __onexitend = 0;
++extern "C" _onexit_t* __onexitbegin = 0;
+ 
+ static int g_dllCalls;
+ static int g_crtCalls;
+@@ -25,22 +25,22 @@ extern "C" _onexit_t __cdecl __dllonexit(
+     return function;
+ }
+ 
+-static _onexit_t __cdecl FakeCrtOnExit(_onexit_t function)
++static _onexit_t __cdecl FakeOnExit(_onexit_t function)
+ {
+     ++g_crtCalls;
+     return function;
+ }
+ 
+-extern "C" _onexit_t (__cdecl *_imp__CrtOnExit)(_onexit_t) = &FakeCrtOnExit;
++extern "C" _onexit_t (__cdecl *_imp___onexit)(_onexit_t) = &FakeOnExit;
+ 
+ int main()
+ {
+-    DAT_0143e9a0 = 0;
++    __onexitbegin = 0;
+     __onexit(&Callback);
+     if (g_dllCalls != 1 || g_seenFunction != &Callback) return 1;
+-    if (g_seenFirst != &DAT_0143e9a0 || g_seenLast != &DAT_0143e990) return 2;
++    if (g_seenFirst != &__onexitbegin || g_seenLast != &__onexitend) return 2;
+ 
+-    DAT_0143e9a0 = reinterpret_cast<_onexit_t*>(-1);
++    __onexitbegin = reinterpret_cast<_onexit_t*>(-1);
+     if (__onexit(&Callback) != &Callback) return 3;
+     if (g_dllCalls != 1 || g_crtCalls != 1) return 4;
+ 
