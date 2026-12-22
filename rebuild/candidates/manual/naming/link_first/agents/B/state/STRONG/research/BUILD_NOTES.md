@@ -10,3 +10,6 @@
 - SR3 0052c300 group: re-port 0052bca0 in the same kit (its table line binds ??4?$CArray@E@@ to 005295b0, whose self is vector<unsigned char>::operator=).
 - SR3 / SR4 / SR1 header patches use different path prefixes: apply by header, not blindly; main merges them.
 - cl.exe can hang under wine on a hit `#error`: run a preprocessor pass (/EP) on a new source first.
+- SR8 ruling 1, 007363a0 (Option S unit, owner 007355f0): acceptable. Its two differing copies are the ones the landed owner already emits. List both in the README. First kits of the Option S form get a review by main.
+- SR8 ruling 2, nine GetDef<T> homes: allowed. Explicit instantiation of a shared-header template stays outside rule 3 (EXTRA_RULES line 1187; landed precedents 006a3060, 0079bd80).
+- SR8 nine new headers: classes are in the PDB name sets. CTCSmokeGenerator.h and the three without a size assert need the size / member check against struct_layouts before they ship.

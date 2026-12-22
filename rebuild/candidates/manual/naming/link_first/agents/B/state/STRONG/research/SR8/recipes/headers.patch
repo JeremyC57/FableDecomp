@@ -1,0 +1,801 @@
+--- a/engine/CCarryingDef.h	2026-12-21 23:51:26.083614579 +0000
++++ b/engine/CCarryingDef.h	2026-12-22 00:27:37.646849431 +0000
+@@ -12,6 +12,11 @@
+ #include "engine/CSubDefClassBase.h"
+ class CCarryingDef : public CSubDefClassBase {
+ public:
++#ifdef FABLE_RETAIL_CCARRYINGDEF_STATGETTYPENAME
++    // Add-only opt-in (row 0x006A2540 CTCCarrying::OnCreate): the inline class-name accessor CDefClassBase::GetSubDef<CCarryingDef> 0x006A2FA0 builds its
++    // lookup key from (Ego_r.pdb / FableWin.pdb ?StatGetTypeName@CCarryingDef@@SI?AVCCharString@@XZ, literal "CCarryingDef"). No layout change.
++    static CCharString __fastcall StatGetTypeName() { return CCharString("CCarryingDef", -1); }
++#endif
+     std::vector<long> AvailableCarrySlots;                              // +0x28
+     CDefString OverriddenDummyObject;                                   // +0x34
+ #ifdef FABLE_RETAIL_CCARRYINGDEF_VIRTUAL_DECLS
+--- a/engine/CChestDef.h	2026-12-21 23:51:26.087614580 +0000
++++ b/engine/CChestDef.h	2026-12-22 00:27:37.647163839 +0000
+@@ -20,6 +20,11 @@
+ #pragma pack(push, 1)
+ class CChestDef : public CSubDefClassBase {
+ public:
++#ifdef FABLE_RETAIL_CCHESTDEF_STATGETTYPENAME
++    // Add-only opt-in (rows 0x00750050 / 0x00750540 CTCChest): the inline class-name accessor CDefClassBase::GetSubDef<CChestDef> 0x0074F7D0 builds its
++    // lookup key from (Ego_r.pdb / FableWin.pdb ?StatGetTypeName@CChestDef@@SI?AVCCharString@@XZ, literal "CChestDef"). No layout change.
++    static CCharString __fastcall StatGetTypeName() { return CCharString("CChestDef", -1); }
++#endif
+     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DE204 ?Transfer@CChestDef@@UAEXAAVCPersistContext@@@Z
+     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0564 ?Copy@CChestDef@@UAEXPBVCDefClassBase@@@Z
+     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D3840 ?GetSizeofClass@CChestDef@@UAEKXZ
+--- a/engine/CCreatureAction_BriarRoseInvulnerableTeleport.h	1970-01-01 00:00:00.000000000 +0000
++++ b/engine/CCreatureAction_BriarRoseInvulnerableTeleport.h	2026-12-22 00:41:31.877430789 +0000
+@@ -0,0 +1,13 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_BRIARROSEINVULNERABLETELEPORT_H
++#define FABLE_ENGINE_CCREATUREACTION_BRIARROSEINVULNERABLETELEPORT_H
++// CCreatureAction_BriarRoseInvulnerableTeleport : CCombatActionBase (Ego_r.pdb / FableWin.pdb ?Initialise@CCreatureAction_BriarRoseInvulnerableTeleport@@UAEXXZ,
++// retail 0x008C1F70; the enemy handle at +0x114). Needs FABLE_RETAIL_CCREATUREACTIONBASE and FABLE_RETAIL_CINTELLIGENTPOINTER. Declarations only.
++#include "engine/CCombatActionBase.h"
++#include "engine/CIntelligentPointer.h"
++class CCreatureAction_BriarRoseInvulnerableTeleport : public CCombatActionBase {
++public:
++    virtual void Initialise();                                           // 0x008C1F70
++protected:
++    CIntelligentPointer<CThingCreatureBase> PEnemy;                      // +0x114
++};
++#endif
+--- a/engine/CCreatureAction_BriarRoseShotFarOutof.h	2026-12-21 23:51:26.095614580 +0000
++++ b/engine/CCreatureAction_BriarRoseShotFarOutof.h	2026-12-22 00:40:37.051185511 +0000
+@@ -19,6 +19,9 @@
+ class CCreatureAction_BriarRoseShotFarOutof : public CCombatActionBase {
+ public:
+     CCreatureAction_BriarRoseShotFarOutof(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008C39A0
++#ifdef FABLE_RETAIL_CCREATUREACTION_BRIARROSESHOTFAROUTOF_PERFORMACTION
++    virtual void PerformAction();                                        // add-only opt-in: slot 3 0x008C0900 ?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ
++#endif
+ protected:
+     CIntelligentPointer<CThing> PShot;                                   // +0x114
+ };
+--- a/engine/CCreatureAction_CastStrengthMultiStrikeProper.h	2026-12-21 23:51:26.095614580 +0000
++++ b/engine/CCreatureAction_CastStrengthMultiStrikeProper.h	2026-12-22 00:35:25.570625708 +0000
+@@ -20,6 +20,11 @@
+ #include "engine/CCombatActionBase.h"
+ class CCreatureAction_CastStrengthMultiStrikeProper : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKEPROPER_CTORS
++    // Add-only opt-in (rows 0x008E6BB0 / 0x008E6C90): Ego_r.pdb / FableWin.pdb, declarations only.
++    CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase& creature, CThingCreatureBase& target, long spell_level);   // 0x008E6BB0
++    CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase& creature, long spell_level);                               // 0x008E6C90
++#endif
+     virtual void FinishAction();
+     virtual CCreatureActionBase * Clone() const;
+     virtual void Initialise();
+--- a/engine/CCreatureAction_DragonLandFireball.h	1970-01-01 00:00:00.000000000 +0000
++++ b/engine/CCreatureAction_DragonLandFireball.h	2026-12-22 00:40:37.051302349 +0000
+@@ -0,0 +1,13 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_DRAGONLANDFIREBALL_H
++#define FABLE_ENGINE_CCREATUREACTION_DRAGONLANDFIREBALL_H
++// CCreatureAction_DragonLandFireball : CCombatActionBase (Ego_r.pdb / FableWin.pdb ?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ, retail
++// 0x008F3100; PShot CIntelligentPointer<CThing> +0x114). Needs FABLE_RETAIL_CCREATUREACTIONBASE and FABLE_RETAIL_CINTELLIGENTPOINTER. Declarations only.
++#include "engine/CCombatActionBase.h"
++#include "engine/CIntelligentPointer.h"
++class CCreatureAction_DragonLandFireball : public CCombatActionBase {
++public:
++    virtual void PerformAction();                                        // slot 3, 0x008F3100
++protected:
++    CIntelligentPointer<CThing> PShot;                                   // +0x114
++};
++#endif
+--- a/engine/CCreatureAction_ShowItemToThing.h	2026-12-21 23:51:26.103614581 +0000
++++ b/engine/CCreatureAction_ShowItemToThing.h	2026-12-22 00:34:24.655192764 +0000
+@@ -4,6 +4,7 @@
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CIntelligentPointer.h"
+ class CThing;
++class CThingCreatureBase;
+ class CCreatureAction_ShowItemToThing : public CCreatureActionBase {
+ public:
+ #ifdef FABLE_TEST_CREATURE_ACTION_LIFETIME
+@@ -11,6 +12,9 @@
+     friend struct CreatureActionLifetimeFixture;
+ #endif
+     CCreatureAction_ShowItemToThing(const CCreatureAction_ShowItemToThing& other);
++#ifdef FABLE_RETAIL_CCREATUREACTION_SHOWITEMTOTHING_CTOR
++    CCreatureAction_ShowItemToThing(CThingCreatureBase& creature, CThing& receiving_thing, CThing& item);   // 0x007ED780, declaration only (row 0x007ED870)
++#endif
+     virtual void PerformAction() ;
+     virtual CCreatureActionBase * Clone() const ;
+ private:
+--- a/engine/CCreatureAction_UseWallMount.h	2026-12-21 23:51:26.103614581 +0000
++++ b/engine/CCreatureAction_UseWallMount.h	2026-12-22 00:34:09.191504002 +0000
+@@ -20,7 +20,9 @@
+ class CCreatureAction_UseWallMount : public CCreatureActionBase {
+ public:
+     CCreatureAction_UseWallMount(CThingCreatureBase& creature, CThing& object_to_use);    // 0x00843610
++#ifndef FABLE_RETAIL_CCREATUREACTION_USEWALLMOUNT_IMPLICIT_DTOR   // opt-in (row 0x007EDBE0): the implicit destructor, expanded by OnActionUse
+     virtual ~CCreatureAction_UseWallMount();                                               // 0x007DF380
++#endif
+     virtual void Initialise();                                                             // ?Initialise@..@@UAEXXZ 0x00842140
+     virtual void PerformAction();                                                          // ?PerformAction@..@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                                            // ?Clone@..@@UBEPAVCCreatureActionBase@@XZ 0x0084C0C0
+--- a/engine/CDefPointer.h	2026-12-21 23:51:26.107614581 +0000
++++ b/engine/CDefPointer.h	2026-12-22 00:43:43.497896793 +0000
+@@ -226,6 +226,11 @@
+     }
+ };
+ #endif
++#ifdef FABLE_RETAIL_CDEFPOINTER_EQUAL
++// Add-only opt-in (row 0x00738810 std::__find over CTCCombat::AbilityList): FableWin.pdb ??$?8$$CBVCMeleeCombatAbilityDef@@@@YI_NABV?$CDefPointer@
++// $$CBVCMeleeCombatAbilityDef@@@@0@Z, the free template compare of two handles (__fastcall), inline in retail (0x00738829 `cmp [eax],esi`).
++template<class T> inline bool FABLE_FASTCALL operator==(const CDefPointer<T>& first, const CDefPointer<T>& second) { return first.Object == second.Object; }
++#endif
+ #ifdef FABLE_RETAIL_TARGETED_WALK_HEROCOMBAT_HANDLE
+ // The original size-optimized hero-combat handle bodies survive in several landed owners.
+ class CHeroCombatDef;
+@@ -278,6 +283,28 @@
+ #ifdef _MSC_VER
+ #pragma optimize("", on)
+ #endif
++#endif
++#ifdef FABLE_RETAIL_CDEFPOINTER_CBONUSITEMDEF_SETDYNAMICCAST_SIZE_BODY
++// Add-only opt-in (rows 0x007E1EB0 / 0x007EDD60 / 0x007EDBE0 / 0x007ED870 / 0x00847BE0 and the home 0x007E1D30), same device and same conditions as the
++// block above. Fidelity: scaffolding, not retail. A /O2 TU that compiles GetSubDef<CBonusItemDef> emits its own copy of
++// ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCBonusItemDef@@@@..; the home 0x00592EE3 is the 50-byte copy of a size TU with the re-reading
++// body (FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD). This explicit specialization is that body under optimize("s", on); callers still expand it.
++class CDefClassBase;
++class CBonusItemDef;
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
++template<> template<> FABLE_DEFPTR_INLINE void CDefPointer<const CBonusItemDef>::SetDynamicCast<const CDefClassBase>(const CDefPointer<const CDefClassBase>& other)
++{
++    if (Object != other.InternalGetObject()) {
++        Release();
++        Object = other.InternalGetObject();
++        if (Object) Object->AddRef();
++    }
++}
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
+ #endif
+ FABLE_STATIC_ASSERT_AT(180, sizeof(CDefPointer<CDefPointeeBase>) == 0x4);
+ 
+--- a/engine/CDefinitionManager.h	2026-12-21 23:51:26.107614581 +0000
++++ b/engine/CDefinitionManager.h	2026-12-22 00:32:45.873638689 +0000
+@@ -521,6 +521,87 @@
+ #pragma optimize("", on)
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CABILITYDEF_SIZE_BODY
++// Nested add-only opt-in: the CAbilityDef twin of the CEntitySoundDef block below, same device and same conditions. Fidelity: scaffolding, not
++// retail: it is for link determinism and makes no claim about retail's text. Home 0x005936C2 (162 B, rebuild/src/compiled/00/59/CDefClassBase_GetSubDefCAbilityDef_005936c2.cpp:
++// optimize("y", off) / optimize("s", on)). engine/_quarantine/CAbilityDef.h needs FABLE_RETAIL_CABILITYDEF_SUBDEF and FABLE_RETAIL_CABILITYDEF_STATGETTYPENAME for the inline StatGetTypeName. The pair ends with
++// optimize("", on): valid only in a TU with no optimize pragma above this include.
++#include "engine/_quarantine/CAbilityDef.h"
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++template<> __declspec(noinline) inline
++#else
++template<> inline
++#endif
++bool CDefClassBase::GetSubDef<CAbilityDef>(CDefPointer<const CAbilityDef>* out)const
++{
++ const CSubDefInfo* info=GetPSubDefInfo(CAbilityDef::StatGetTypeName());
++ if(info){
++  CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
++  out->SetDynamicCast(def);
++  return true;
++ }
++ return false;
++}
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
++#endif
++#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CHERODEF_SIZE_BODY
++// Nested add-only opt-in: the CHeroDef twin of the CEntitySoundDef block below, same device and same conditions. Fidelity: scaffolding, not
++// retail: it is for link determinism and makes no claim about retail's text. Home 0x00580034 (162 B, rebuild/src/compiled/00/58/CDefClassBase_GetSubDefCHeroDef_00580034.cpp:
++// optimize("y", off) / optimize("s", on)). engine/CHeroDef.h needs FABLE_RETAIL_CHERODEF_TYPENAME for the inline StatGetTypeName. The pair ends with
++// optimize("", on): valid only in a TU with no optimize pragma above this include.
++#include "engine/CHeroDef.h"
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++template<> __declspec(noinline) inline
++#else
++template<> inline
++#endif
++bool CDefClassBase::GetSubDef<CHeroDef>(CDefPointer<const CHeroDef>* out)const
++{
++ const CSubDefInfo* info=GetPSubDefInfo(CHeroDef::StatGetTypeName());
++ if(info){
++  CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
++  out->SetDynamicCast(def);
++  return true;
++ }
++ return false;
++}
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
++#endif
++#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTHINGMULTIARROWSHOTDEF_SIZE_BODY
++// Nested add-only opt-in: the CThingMultiArrowShotDef twin of the CEntitySoundDef block below, same device and same conditions. Fidelity: scaffolding, not
++// retail: it is for link determinism and makes no claim about retail's text. Home 0x007BE7EA (162 B, rebuild/src/compiled/00/7b/CDefClassBase_GetSubDefCThingMultiArrowShotDef_007be7ea.cpp:
++// optimize("y", off) / optimize("s", on)). engine/CThingMultiArrowShotDef.h needs FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION for the class model with the inline StatGetTypeName. The pair ends with
++// optimize("", on): valid only in a TU with no optimize pragma above this include.
++#include "engine/CThingMultiArrowShotDef.h"
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++template<> __declspec(noinline) inline
++#else
++template<> inline
++#endif
++bool CDefClassBase::GetSubDef<CThingMultiArrowShotDef>(CDefPointer<const CThingMultiArrowShotDef>* out)const
++{
++ const CSubDefInfo* info=GetPSubDefInfo(CThingMultiArrowShotDef::StatGetTypeName());
++ if(info){
++  CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
++  out->SetDynamicCast(def);
++  return true;
++ }
++ return false;
++}
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CENTITYSOUNDDEF_SIZE_BODY
+ // Nested opt-in (AUTH23 2026-11-22, row 0x0066B370 CTCSoundPlayer::PlayAllSoundEvents). Fidelity: scaffolding, not retail: it is for link
+ // determinism and makes no claim about retail's text. A /O2 TU that keeps the GetSubDef body visible emits its own pick-any copy of
+--- a/engine/CGroundNavigatorExternalInterface.h	2026-12-21 23:51:26.123614582 +0000
++++ b/engine/CGroundNavigatorExternalInterface.h	2026-12-22 00:37:05.246260175 +0000
+@@ -22,6 +22,10 @@
+ #pragma pack(push, 1)
+ class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface {
+ public:
++#ifdef FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_CTOR
++    // Add-only opt-in (row 0x006CD890): Ego_r.pdb / FableWin.pdb ??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z. Declaration only.
++    CGroundNavigatorExternalInterface(CThingCreatureBase& creature);
++#endif
+     virtual bool IsMovementBlockedAt(const C3DVector&, const C3DVector&, bool&, bool&) const; // slot 0 0x006CDDF0 ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
+     virtual float GetTerrainDesirabilityAt(const C3DVector&) const;       // slot 1 0x006CD9B0 ?GetTerrainDesirabilityAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+     virtual float GetTerrainHeightAt(const C3DVector&) const;             // slot 2 0x006CD9C0 ?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+--- a/engine/CHeroDef.h	2026-12-21 23:51:26.123614582 +0000
++++ b/engine/CHeroDef.h	2026-12-22 00:06:27.834032513 +0000
+@@ -14,18 +14,31 @@
+ // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
+ // Needs (defined by the including row, above its first #include): FABLE_RETAIL_DEF_CLASS_BASE.
+ #include "engine/CSubDefClassBase.h"
++#ifdef FABLE_RETAIL_CHERODEF_TYPENAME
++#include "fable_string.h"
++#include "engine/EHeroTrainingStatus.h"
++#endif
+ class CDefClassBase;
+ class CPersistContext;
+ #pragma pack(push, 1)
+ class CHeroDef : public CSubDefClassBase {
+ public:
++#ifdef FABLE_RETAIL_CHERODEF_TYPENAME
++    // Nested opt-in (B_STRONG_20, row 0x0057ADB8 CTCHeroStats::ResetTrainingStatus): the inline class-name accessor CDefClassBase::GetSubDef<CHeroDef>
++    // 0x00580034 builds its lookup key from (literal "CHeroDef"), and DefaultHeroTrainingStatus typed as its Ego_r.pdb EHeroTrainingStatus. Same layout.
++    static CCharString __fastcall StatGetTypeName() { return CCharString("CHeroDef", -1); }
++#endif
+     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DDEAA ?Transfer@CHeroDef@@UAEXAAVCPersistContext@@@Z
+     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0331 ?Copy@CHeroDef@@UAEXPBVCDefClassBase@@@Z
+     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D3464 ?GetSizeofClass@CHeroDef@@UAEKXZ
+ public:
+     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
+     long          DefaultTitle;                              // +0x28
++#ifdef FABLE_RETAIL_CHERODEF_TYPENAME
++    EHeroTrainingStatus DefaultHeroTrainingStatus;           // +0x2c
++#else
+     unsigned char DefaultHeroTrainingStatus[0x4];            // +0x2c EHeroTrainingStatus
++#endif
+ #ifdef FABLE_RETAIL_CHERODEF_ALLOC
+ // Opt-in (agent DEF5, 2026-12-06, row 0x004D7CFF CHeroDef::Alloc): the static allocator ?Alloc@CHeroDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+ // Declaration only (elaborated `class`: needs no include); no layout change.
+--- a/engine/CSoundMap.h	2026-12-21 23:51:26.155614584 +0000
++++ b/engine/CSoundMap.h	2026-12-22 00:42:01.879063790 +0000
+@@ -16,6 +16,7 @@
+ class CMemoryDataInputStream;
+ class CDataOutputStream;
+ class CCharString;
++#ifndef FABLE_CSOUNDPAIR_H   // add-only (row 0x008C1F70): engine/CSoundPair.h, included first, already defines the class
+ class CSoundPair {
+ public:
+     CSoundPair() { }                                         // FableWin.pdb ??0CSoundPair@@QAE@XZ: leaves both sounds unset
+@@ -23,6 +24,7 @@
+     long FirstSound;                                         // +0x00
+     long LastSound;                                          // +0x04
+ };
++#endif
+ class CSoundMap {
+ public:
+     void AddEntry(const CCharString& name,const CSoundPair& sounds);
+--- a/engine/CTCAIScratchpad.h	2026-12-21 23:51:26.159614584 +0000
++++ b/engine/CTCAIScratchpad.h	2026-12-22 00:46:48.189653509 +0000
+@@ -138,6 +138,10 @@
+     unsigned long GetIgnoringPhrase() const { return IgnoringPhrase; }
+ #endif
+ public: C3DVector WanderCentrePoint;
++#ifdef FABLE_RETAIL_CTCAISCRATCHPAD_GETWANDERCENTREPOINT
++    // Add-only opt-in (row 0x0092C070): FableWin.pdb ?GetWanderCentrePoint@CTCAIScratchpad@@QBE?AVC3DVector@@XZ (by value), inline in retail (0x0092C11B copies it to a temporary).
++    C3DVector GetWanderCentrePoint() const { return WanderCentrePoint; }
++#endif
+ public: float WanderMinDistance;
+ public: float WanderMaxDistance;
+ public: long GossipCounter;
+--- a/engine/CTCActionUseActivateQuest.h	2026-12-21 23:51:26.159614584 +0000
++++ b/engine/CTCActionUseActivateQuest.h	2026-12-22 00:34:24.655620304 +0000
+@@ -9,6 +9,10 @@
+ #include "fable_string.h"
+ #include "engine/CTCActionUseBase.h"
+ class CTCActionUseActivateQuest : public CTCActionUseBase {
++#ifdef FABLE_RETAIL_CTCACTIONUSEACTIVATEQUEST_ONACTIONUSE
++public:   // Add-only opt-in (row 0x007EF600): Ego_r.pdb / FableWin.pdb ?OnActionUse@CTCActionUseActivateQuest@@UAEXAAVCThing@@@Z, the CTCActionUseBase slot-28 override
++    virtual void OnActionUse(CThing& user);
++#endif
+ public:
+     static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCActionUseActivateQuest"); }
+ };
+--- a/engine/CTCCarriedActionUseAbility.h	1970-01-01 00:00:00.000000000 +0000
++++ b/engine/CTCCarriedActionUseAbility.h	2026-12-22 00:24:57.108436197 +0000
+@@ -0,0 +1,13 @@
++#ifndef FABLE_ENGINE_CTCCARRIEDACTIONUSEABILITY_H
++#define FABLE_ENGINE_CTCCARRIEDACTIONUSEABILITY_H
++// CTCCarriedActionUseAbility : CTCCarriedActionUseBase (Ego_r.pdb / FableWin.pdb ?OnActionUse@CTCCarriedActionUseAbility@@UAEXAAVCThing@@@Z, retail 0x007F4D50; slot 28).
++// Needs FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS where the row calls the base OnActionUse.
++#include "engine/CTCCarriedActionUseBase.h"
++
++class CTCCarriedActionUseAbility : public CTCCarriedActionUseBase {
++public:
++    virtual void OnActionUse(CThing& user);                              // slot 28, 0x007F4D50
++
++};
++FABLE_STATIC_ASSERT(sizeof(CTCCarriedActionUseAbility) == 20);
++#endif
+--- a/engine/CTCCarriedActionUseFish.h	1970-01-01 00:00:00.000000000 +0000
++++ b/engine/CTCCarriedActionUseFish.h	2026-12-22 00:24:57.105158571 +0000
+@@ -0,0 +1,16 @@
++#ifndef FABLE_ENGINE_CTCCARRIEDACTIONUSEFISH_H
++#define FABLE_ENGINE_CTCCARRIEDACTIONUSEFISH_H
++// CTCCarriedActionUseFish : CTCCarriedActionUseBase (Ego_r.pdb / FableWin.pdb ?OnActionUse@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z, retail 0x007EDBE0; slot 28).
++// Needs FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS where the row calls the base OnActionUse.
++#include "engine/CTCCarriedActionUseBase.h"
++
++class CTCCarriedActionUseFish : public CTCCarriedActionUseBase {
++public:
++protected:
++    bool IsWallMountTargeted(const CThing& user) const;                  // ?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z
++public:
++    virtual void OnActionUse(CThing& user);                              // slot 28, 0x007EDBE0
++
++};
++FABLE_STATIC_ASSERT(sizeof(CTCCarriedActionUseFish) == 20);
++#endif
+--- a/engine/CTCCarriedActionUsePotion.h	1970-01-01 00:00:00.000000000 +0000
++++ b/engine/CTCCarriedActionUsePotion.h	2026-12-22 00:24:57.101942209 +0000
+@@ -0,0 +1,13 @@
++#ifndef FABLE_ENGINE_CTCCARRIEDACTIONUSEPOTION_H
++#define FABLE_ENGINE_CTCCARRIEDACTIONUSEPOTION_H
++// CTCCarriedActionUsePotion : CTCCarriedActionUseBase (Ego_r.pdb / FableWin.pdb ?OnActionUse@CTCCarriedActionUsePotion@@UAEXAAVCThing@@@Z, retail 0x007EDD60; slot 28).
++// Needs FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS where the row calls the base OnActionUse.
++#include "engine/CTCCarriedActionUseBase.h"
++
++class CTCCarriedActionUsePotion : public CTCCarriedActionUseBase {
++public:
++    virtual void OnActionUse(CThing& user);                              // slot 28, 0x007EDD60
++
++};
++FABLE_STATIC_ASSERT(sizeof(CTCCarriedActionUsePotion) == 20);
++#endif
+--- a/engine/CTCCarriedActionUseRead.h	1970-01-01 00:00:00.000000000 +0000
++++ b/engine/CTCCarriedActionUseRead.h	2026-12-22 00:24:57.099734120 +0000
+@@ -0,0 +1,14 @@
++#ifndef FABLE_ENGINE_CTCCARRIEDACTIONUSEREAD_H
++#define FABLE_ENGINE_CTCCARRIEDACTIONUSEREAD_H
++// CTCCarriedActionUseRead : CTCCarriedActionUseBase (Ego_r.pdb / FableWin.pdb ?OnActionUse@CTCCarriedActionUseRead@@UAEXAAVCThing@@@Z, retail 0x007E1EB0; slot 28).
++// Needs FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS where the row calls the base OnActionUse.
++#include "engine/CTCCarriedActionUseBase.h"
++class CCarriedReadableDef;
++class CTCCarriedActionUseRead : public CTCCarriedActionUseBase {
++public:
++    virtual void OnActionUse(CThing& user);                              // slot 28, 0x007E1EB0
++    CDefPointer<const CCarriedReadableDef> PDef;                         // +0x14
++    bool AlreadyRead;                                                    // +0x18
++};
++FABLE_STATIC_ASSERT(sizeof(CTCCarriedActionUseRead) == 28);
++#endif
+--- a/engine/CTCCarriedActionUseShow.h	1970-01-01 00:00:00.000000000 +0000
++++ b/engine/CTCCarriedActionUseShow.h	2026-12-22 00:24:57.106873387 +0000
+@@ -0,0 +1,13 @@
++#ifndef FABLE_ENGINE_CTCCARRIEDACTIONUSESHOW_H
++#define FABLE_ENGINE_CTCCARRIEDACTIONUSESHOW_H
++// CTCCarriedActionUseShow : CTCCarriedActionUseBase (Ego_r.pdb / FableWin.pdb ?OnActionUse@CTCCarriedActionUseShow@@UAEXAAVCThing@@@Z, retail 0x007ED870; slot 28).
++// Needs FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS where the row calls the base OnActionUse.
++#include "engine/CTCCarriedActionUseBase.h"
++
++class CTCCarriedActionUseShow : public CTCCarriedActionUseBase {
++public:
++    virtual void OnActionUse(CThing& user);                              // slot 28, 0x007ED870
++
++};
++FABLE_STATIC_ASSERT(sizeof(CTCCarriedActionUseShow) == 20);
++#endif
+--- a/engine/CTCCarrying.h	2026-12-21 23:51:26.159614584 +0000
++++ b/engine/CTCCarrying.h	2026-12-22 00:31:11.703654492 +0000
+@@ -13,6 +13,10 @@
+ class CThing;
+ class CTCCarrying : public CTCBase {
+ public:
++#ifdef FABLE_RETAIL_CTCCARRYING_ONCREATE
++    // Add-only opt-in (row 0x006A2540): Ego_r.pdb / FableWin.pdb ?OnCreate@CTCCarrying@@UAEXXZ, the CTCBase slot-4 override. Declaration only.
++    virtual void OnCreate();                                             // 0x006A2540
++#endif
+ #ifdef FABLE_RETAIL_POWERUP_SWORD_FIXTURE_PASS27
+     CTCCarrying(CThing& thing);
+ #endif
+--- a/engine/CTCChest.h	2026-12-21 23:51:26.159614584 +0000
++++ b/engine/CTCChest.h	2026-12-22 00:27:37.647612370 +0000
+@@ -11,8 +11,31 @@
+ #endif
+ #include "engine/CTCBase.h"
+ class CCharString;
++#ifdef FABLE_RETAIL_CTCCHEST_MEMBERS
++#include "engine/CIntelligentPointer.h"
++// Add-only opt-in (rows 0x00750050 GetNumberOfKeysToUnlock / 0x00750540 Open): Ego_r.pdb COpenCloseHelper and the CTCChest members after the container base.
++class COpenCloseHelper {
++public:
++    void Open() { Opened = false; Closed = false; Opening = true; Closing = false; }   // ?Open@COpenCloseHelper@@QAEXXZ, inline in retail
++private:
++    bool Opened, Closed, Opening, Closing;                               // +0x00
++    float OpenCloseTransitionAmount, LastOpenCloseTransitionAmount;      // +0x04
++    float TotalTimeToOpen, TotalTimeToClose;                             // +0x0c
++};
++#pragma pack(push, 1)
++#endif
+ class CTCChest : public CTCBase {
+ public:
++#ifdef FABLE_RETAIL_CTCCHEST_MEMBERS
++    long GetNumberOfKeysToUnlock(CCharString& key_name) const;           // 0x00750050 ?GetNumberOfKeysToUnlock@CTCChest@@QBEJAAVCCharString@@@Z
++    void SetPushableByHero(bool pushable);                               // 0x007502A0
++private:
++    unsigned char _pad_0x0c[0x1c - 0x0c];                                // +0x0c container base members (not modelled)
++    COpenCloseHelper ChestOpener;                                        // +0x1c
++    bool ChestOpen;                                                      // +0x30
++    CIntelligentPointer<CThing> POpenParticle;                           // +0x31
++public:
++#endif
+     CCharString GetOpenAnimNameForCreature() const;                      // 0x00750240
+     void Open();                                                         // 0x00750540
+     void Close();                                                        // 0x007506C0
+@@ -35,4 +58,7 @@
+ public:
+ #endif // FABLE_RETAIL_CTCCHEST_VSLOTS2
+ };
++#ifdef FABLE_RETAIL_CTCCHEST_MEMBERS
++#pragma pack(pop)
++#endif
+ #endif
+--- a/engine/CTCCombat.h	2026-12-21 23:51:26.159614584 +0000
++++ b/engine/CTCCombat.h	2026-12-22 00:38:50.590086882 +0000
+@@ -19,6 +19,12 @@
+ #include "stlport/fable_map.h"
+ class CCombatManager;class CThingCreatureBase;class CCombatTypeDef;class CMeleeCombatAbilityDef;
+ class CTCCombat:public CTCBase {
++#ifdef FABLE_RETAIL_CTCCOMBAT_ONCREATE
++    // Add-only opt-in (row 0x007363A0): Ego_r.pdb / FableWin.pdb ?OnCreate@CTCCombat@@EAEXXZ, the CTCBase override. Declaration only.
++private:
++    virtual void OnCreate();
++public:
++#endif
+ #ifdef FABLE_RETAIL_CDRAWABILITYBUTTONS_TEST_CTORS_PASS27
+ public:
+     CTCCombat(CThing&);
+--- a/engine/CTCDParticleEmitter.h	2026-12-21 23:51:26.163614584 +0000
++++ b/engine/CTCDParticleEmitter.h	2026-12-22 00:30:22.906830446 +0000
+@@ -69,7 +69,13 @@
+  void SetEmitterUpdateParameters(const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long> & p0);
+  void SetEmitterOrientation(const CRightHandedSet & p0);
+  void SetEmitterPosition(const C3DVector & p0);
++#ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_SETALWAYSUPDATE_VISIBLE
++ // Add-only opt-in (row 0x006E0BE0 AttachToThing): the body of 0x006E0590 visible, as in retail's TU, which expands it in place (0x006E0D6D). Needs
++ // engine/CParticleEmitter.h (FABLE_RETAIL_CPARTICLEEMITTER, _INTERPOLATE) above. Only for a TU in which every call is expanded: no copy is emitted.
++ void SetAlwaysUpdate(bool p0) { AlwaysUpdate = p0; NParticleEngine::CParticleEmitter* emitter = PEmitter.Get(); if (emitter) emitter->SetAlwaysUpdate(p0); }
++#else
+  void SetAlwaysUpdate(bool p0);
++#endif
+  C3DVector GetEmitterPosition() const;
+  void EnterTimelineEnd();
+ #ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_ATTACHED_INLINE
+--- a/engine/CTCEntityEvents.h	2026-12-21 23:51:26.163614584 +0000
++++ b/engine/CTCEntityEvents.h	2026-12-22 00:30:12.085672532 +0000
+@@ -31,6 +31,11 @@
+  // ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z (retail 0x008113C0, out of line). Declaration only.
+  void AddEvent(NEntityEvents::CEventBase* event);                   // 0x008113C0
+ #endif
++#ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
++ // Add-only opt-in (row 0x008643A0 NCreatureAI::Talk): Ego_r.pdb / FableWin.pdb ?HasEventOfType@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@@Z.
++ // Declaration only; needs NEntityEvents::EEventType complete.
++ bool HasEventOfType(NEntityEvents::EEventType type) const;
++#endif
+ #ifdef FABLE_RETAIL_CTCENTITYEVENTS_FRAMEUPDATE
+  // Nested opt-in (agentNF14, row 0x00811450): Ego_r.pdb / FableWin.pdb ?FrameUpdate@CTCEntityEvents@@UAEXXZ, the CTCBase slot-9
+  // override (Events.remove_if(NEntityEvents::CPred_EventExpired(frame)), the instantiation 0x00812030). Declaration only.
+--- a/engine/CTCNoiseDef.h	2026-12-21 23:51:26.167614584 +0000
++++ b/engine/CTCNoiseDef.h	2026-12-22 00:36:42.378050150 +0000
+@@ -36,7 +36,9 @@
+  // it with no CTCNoiseDef vtable store, down to ~CDefPointeeBase's store of 0x01230BA0 and the ~CResource 0x009FC550 call. Only
+  // FableWin.pdb (debug) has ??1CTCNoiseDef@@UAE@XZ; Ego_r.pdb inlines it. Without this macro the landed includers keep the declaration.
+ #endif
++#ifndef FABLE_RETAIL_CTCNOISEDEF_IMPLICIT_ASSIGN   // add-only opt-in (row 0x007498E0): the implicit member-wise assignment, expanded by CTCNoise::OnCreate
+  CTCNoiseDef & operator=(const CTCNoiseDef & p0);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(26, sizeof(CTCNoiseDef)==52);
+ #endif
+--- a/engine/CTCObjectAugmentations.h	2026-12-21 23:51:26.167614584 +0000
++++ b/engine/CTCObjectAugmentations.h	2026-12-22 00:12:15.923688874 +0000
+@@ -172,6 +172,14 @@
+     // ?GetDamageMultiplier@CTCObjectAugmentations@@QBEMXZ, out of line in retail at 0x00766140 (landed). Declaration only.
+     float GetDamageMultiplier() const;                               // 0x00766140
+ #endif
++#ifdef FABLE_RETAIL_CTCOBJECTAUGMENTATIONS_QUERIES
++    // Add-only opt-in (rows 0x00766050 / 0x00766260 / 0x00766330 / 0x00766400, binders of GetSubDef<CAugmentationDef> 0x0042B248): the const query members
++    // in the Ego_r.pdb / FableWin.pdb spellings. Declarations only.
++    bool HasCombinationOfAugmentations(EObjectAugmentationType types) const;   // 0x00766050
++    long GetHealthToAddThisFrame() const;                                      // 0x00766260
++    long GetStaminaToAddThisFrame() const;                                     // 0x00766330
++    float GetExperienceMultiplier() const;                                     // 0x00766400
++#endif
+ #ifdef FABLE_RETAIL_CTCOBJECTAUGMENTATIONS_MEMBERS
+     // Retail opt-in (agentNF10, rows 0x00768010 OnInitialActivate / 0x00768120 AttachAugmentationToSlot): the first Ego_r.pdb members
+     // (struct_layouts_egor.tsv; PDef +0x0C, LoadedFromSaveGame +0x10, Augmentations +0x14 are at the same offsets in retail: the
+--- a/engine/CTCSmokeGenerator.h	1970-01-01 00:00:00.000000000 +0000
++++ b/engine/CTCSmokeGenerator.h	2026-12-22 00:39:37.586720096 +0000
+@@ -0,0 +1,28 @@
++#ifndef FABLE_ENGINE_CTCSMOKEGENERATOR_H
++#define FABLE_ENGINE_CTCSMOKEGENERATOR_H
++// CTCSmokeGenerator : CTCBase (Ego_r.pdb / FableWin.pdb members and function names; retail vtable 0x01265D98), the model of the landed row 0x00722740 moved
++// to one shared header for 0x00722590 as well. Needs FABLE_RETAIL_CTCBASE, FABLE_RETAIL_CTHING and FABLE_RETAIL_CINTELLIGENTPOINTER.
++#include "engine/C3DVector.h"
++#include "engine/CTCBase.h"
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++class CTCSmokeGenerator : public CTCBase {
++public:
++    class CGenerationPos {                                               // 0x14 bytes
++    public:
++#ifdef FABLE_RETAIL_CTCSMOKEGENERATOR_GENERATIONPOS_CTOR
++        CGenerationPos(const C3DVector& pos, CThing* smoke) : Pos(pos), PSmoke(smoke) {}
++#endif
++        C3DVector Pos;                                                   // +0x00
++        CIntelligentPointer<CThing> PSmoke;                              // +0x0c
++    };
++    virtual void FrameUpdate();                                          // 0x00722740
++protected:
++    void CreatePositions();                                              // 0x00722590
++public:
++    float GenerationDistance;                                            // +0x0c
++    std::vector<CGenerationPos> GenerationPositions;                     // +0x10
++    bool PositionsCreated;                                               // +0x1c
++};
++#endif
+--- a/engine/CTCSoundPlayer.h	2026-12-21 23:51:26.171614585 +0000
++++ b/engine/CTCSoundPlayer.h	2026-12-22 00:37:29.340471763 +0000
+@@ -45,6 +45,10 @@
+ #ifdef FABLE_RETAIL_CTCBERSERK_INITABILITY_PASS29
+ public: void SetExtraTag(const CCharString& tag) { ExtraTag = tag; }
+ #endif
++#ifdef FABLE_RETAIL_CTCSOUNDPLAYER_PLAYUNATTACHEDSAMPLE
++    // Add-only opt-in (rows 0x007C04A0 / 0x008C1F70): Ego_r.pdb / FableWin.pdb ?PlayUnattachedSample@CTCSoundPlayer@@QAEKJABVCSoundInit@@_N1@Z. Declaration only.
++    unsigned long PlayUnattachedSample(long sample, const class CSoundInit& init, bool loop, bool p3);   // 0x0066ACE0
++#endif
+     unsigned long PlayAttachedCriteria(const CCharString&,bool,bool,bool,long);
+ #ifdef FABLE_RETAIL_CTCSOUNDPLAYER_PLAYATTACHEDSOUNDEVENT
+     // Retail opt-in (hand3c3, row 0x0078A690 CTCHeroRangedAttacks::FrameUpdate): ?PlayAttachedSoundEvent@CTCSoundPlayer@@QAEKABVCCharString@@_N11@Z
+@@ -86,6 +90,10 @@
+     // 0x0066AFF0 (reloc_bindings; the SetSpecificSamplePitch 0x0066AFA0 twin). Declaration only.
+     void SetSpecificSampleVolume(unsigned long sampleID, float volume);  // 0x0066AFF0
+ #endif
++#ifdef FABLE_RETAIL_CTCSOUNDPLAYER_ONINITIALACTIVATE
++    // Add-only opt-in (row 0x0066B040): Ego_r.pdb / FableWin.pdb ?OnInitialActivate@CTCSoundPlayer@@UAEXXZ, the CTCBase slot-6 override. Declaration only.
++    virtual void OnInitialActivate();                                    // 0x0066B040
++#endif
+ #ifdef FABLE_RETAIL_CTCSOUNDPLAYER_VOICENAME
+     // Opt-in (chunk 765, row 0x0066A9D0): Ego_r.pdb / FableWin.pdb ?SetVoiceName@CTCSoundPlayer@@QAEXABVCCharString@@@Z (VoiceName +0x14).
+     void SetVoiceName(const CCharString&);                               // 0x0066A9D0
+--- a/engine/CThingAICreature.h	2026-12-21 23:51:26.175614585 +0000
++++ b/engine/CThingAICreature.h	2026-12-22 00:38:19.687547085 +0000
+@@ -178,6 +178,12 @@
+     // [esi+10h],1`). Body only, no layout change.
+     bool IsImmuneToAttack() const { return ImmuneToAttack; }
+ #endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_ONCREATE
++    // Add-only opt-in (row 0x00833A70): Ego_r.pdb / FableWin.pdb ?OnCreate@CThingAICreature@@MAE_NXZ, the CThingCreatureBase override. Declaration only.
++protected:
++    virtual bool OnCreate();
++public:
++#endif
+ #ifdef FABLE_RETAIL_CTHINGAICREATURE_INITFROMDEF
+     // Nested opt-in (agentNF12, 2026-11-11, row 0x008338D0): Ego_r.pdb / FableWin.pdb ?InitialiseFromDef@CThingAICreature@@IAEXXZ (protected)
+     // and ?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ (retail 0x00830DD0, out of line). Needs FABLE_RETAIL_CTHINGAICREATURE_LEVELSCRIPT
+--- a/engine/CThingCreatureBase.h	2026-12-21 23:51:26.175614585 +0000
++++ b/engine/CThingCreatureBase.h	2026-12-22 00:39:19.675535283 +0000
+@@ -373,6 +373,15 @@
+     bool IsFollowingHeroThroughTeleporters() const { return FollowHeroThroughTeleporters; }
+ protected:
+ #endif // FABLE_RETAIL_CTHINGCREATUREBASE_ISFOLLOWINGTELEPORTERS
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_CREATEDEFAULTWEAPONS
++    // Add-only opt-in (row 0x00833A70): Ego_r.pdb ?CreateDefaultWeapons@CThingCreatureBase@@IAEXXZ. Declaration only.
++protected:
++    void CreateDefaultWeapons();                                         // 0x00664680
++#ifndef FABLE_RETAIL_CREATURE_ONCREATE_PASS27
++    virtual bool OnCreate();                                             // 0x00666310 ?OnCreate@CThingCreatureBase@@MAE_NXZ
++#endif
++protected:
++#endif
+ #ifdef FABLE_RETAIL_CREATURE_ONCREATE_PASS27
+     virtual bool OnCreate();
+     void PlayCreatureContinuousSounds();
+--- a/engine/CThingPhysical.h	2026-12-21 23:51:26.179614585 +0000
++++ b/engine/CThingPhysical.h	2026-12-22 00:39:19.674899598 +0000
+@@ -34,6 +34,12 @@
+ #endif
+ 
+ private:
++#if defined(FABLE_RETAIL_CTHINGPHYSICAL_VALIDATEINITIALISATION) && !defined(FABLE_RETAIL_CREATURE_ONCREATE_PASS27)
++    // Add-only opt-in (row 0x00833A70): Ego_r.pdb / FableWin.pdb ?ValidateInitialisation@CThingPhysical@@IAE_NXZ (0x006A4D60), the declaration of the block below alone.
++protected:
++    bool ValidateInitialisation();
++private:
++#endif
+ #ifdef FABLE_RETAIL_CREATURE_ONCREATE_PASS27
+ public:
+     void SetScale(float);
+--- a/engine/CThingSwitch.h	2026-12-21 23:51:26.179614585 +0000
++++ b/engine/CThingSwitch.h	2026-12-22 00:35:25.571097170 +0000
+@@ -17,6 +17,18 @@
+     CCharString TriggerableObjectScriptName; // +e0 ctor529b35
+     long TimesTriggered; // +e4; complete nativee8
+ public: static CClass* __fastcall Alloc();
++#ifdef FABLE_RETAIL_CTHINGSWITCH_PEEKDEFINITION_EXPANDED
++    // Add-only opt-in (row 0x0083CC10 OnThingWithScriptNameApplied, which expands the accessor; the out-of-line copy stays 0x0083C1E0): never emits a copy.
++    // Needs the full DEF_CLASS_BASE models, FABLE_RETAIL_CTHING_MOREACCESS and engine/CGameDefinitionManager.h.
++protected:
++    FABLE_FORCEINLINE CDefPointer<const class CThingSwitchDef> PeekDefinition() const
++    {
++        CDefPointer<const class CThingSwitchDef> def;
++        PeekDefinitionManager().GetDef(GetDefGlobalIndex(), &def);
++        return def;
++    }
++public:
++#endif
+ #ifdef FABLE_RETAIL_CTHINGSWITCH_PEEKDEFINITION
+     // Retail opt-in (agentNF8, row 0x0083C1E0): Ego_r.pdb ?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ
+     // (protected const, the def by value through the hidden pointer; out of line in retail at 0x0083C1E0, called by WorldUpdate
+--- a/engine/NCreatureMode_CModeBriarRoseTeleportIntangible.h	1970-01-01 00:00:00.000000000 +0000
++++ b/engine/NCreatureMode_CModeBriarRoseTeleportIntangible.h	2026-12-22 00:44:38.448267393 +0000
+@@ -0,0 +1,24 @@
++#ifndef FABLE_ENGINE_NCREATUREMODE_CMODEBRIARROSETELEPORTINTANGIBLE_H
++#define FABLE_ENGINE_NCREATUREMODE_CMODEBRIARROSETELEPORTINTANGIBLE_H
++// NCreatureMode::CModeBriarRoseTeleportIntangible : CModeStandBase (Ego_r.pdb / FableWin.pdb names; the members are the ones the landed
++// constructor row 0x008C3700 fills; 0x80 bytes, the operator new size at 0x008C1F70). Needs FABLE_RETAIL_CINTELLIGENTPOINTER. Declarations only.
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++#include "engine/CAnimFilterOfGroup.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++class CThingCreatureBase;
++namespace NCreatureMode {
++class CModeBriarRoseTeleportIntangible : public CModeStandBase {
++public:
++    CModeBriarRoseTeleportIntangible(CThing& thing, CThingCreatureBase& target);   // 0x008C3700
++    virtual unsigned long GetType() const;
++    virtual bool IsRemoveOnDeactivate() const;                           // 0x008C37B0
++    virtual void FrameUpdate();                                          // 0x008E8940
++protected:
++    CAnimFilterOfGroup AnimFilter;                                       // +0x68
++    unsigned long Timer;                                                 // +0x74
++    CIntelligentPointer<CThingCreatureBase> PTarget;                     // +0x78
++};
++}
++#endif
+--- a/engine/NThingShot_CTCShotDefinitionMultiArrow.h	2026-12-21 23:51:26.199614586 +0000
++++ b/engine/NThingShot_CTCShotDefinitionMultiArrow.h	2026-12-22 00:31:03.479755899 +0000
+@@ -11,6 +11,14 @@
+ // Both complete original PDB type records; real lifetimes for self-contained fixtures.
+ public: CTCShotDefinitionMultiArrow(CThing&); virtual ~CTCShotDefinitionMultiArrow();
+ #endif
++#ifdef FABLE_RETAIL_MULTIARROW_GRAPHICS
++    // Add-only opt-in (rows 0x007BD2A7 / 0x007BDD77): FableWin.pdb ?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ and
++    // ?InitAttachedEffects@CTCShotDefinitionMultiArrow@NThingShot@@MAEXXZ, overrides of the base's virtuals. Declarations only.
++public:
++    virtual long GetWeaponTrailGraphic() const;                          // 0x007BD2A7
++protected:
++    virtual void InitAttachedEffects();                                  // 0x007BDD77
++#endif
+ protected:
+ #ifdef FABLE_RETAIL_SHOT_UPDATEMOVEMENT_PASS26
+     // Both original PDBs protected virtual MAE; native caller's virtual slot.
+--- a/engine/_quarantine/CSmokeGeneratorDef.h	2026-12-21 23:51:26.211614587 +0000
++++ b/engine/_quarantine/CSmokeGeneratorDef.h	2026-12-22 00:39:37.631554464 +0000
+@@ -8,6 +8,20 @@
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ 
++#ifdef FABLE_RETAIL_CSMOKEGENERATORDEF_SUBDEF
++// Add-only opt-in (rows 0x00722740 / 0x00722590): the class over its retail base (RTTI .?AVCSmokeGeneratorDef@@ : CSubDefClassBase), inline StatGetTypeName.
++#include "fable_string.h"
++#include "engine/CSubDefClassBase.h"
++class CSmokeGeneratorDef : public CSubDefClassBase {
++public:
++    static CCharString __fastcall StatGetTypeName() { return CCharString("CSmokeGeneratorDef", -1); }
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++    float GenerationDistance;                                            // +0x28
++    long  ParticleEmitter;                                               // +0x2c
++};
++#else
+ #pragma pack(push, 1)
+ class CSmokeGeneratorDef {
+ public:
+@@ -31,4 +45,5 @@
+ FABLE_STATIC_ASSERT(offsetof(CSmokeGeneratorDef, GenerationDistance) == 0x28);
+ FABLE_STATIC_ASSERT(offsetof(CSmokeGeneratorDef, ParticleEmitter) == 0x2c);
+ 
++#endif // FABLE_RETAIL_CSMOKEGENERATORDEF_SUBDEF
+ #endif // FABLE_ENGINE_CSMOKEGENERATORDEF_H
+--- a/engine/_quarantine/CThingSwitchDef.h	2026-12-21 23:51:26.211614587 +0000
++++ b/engine/_quarantine/CThingSwitchDef.h	2026-12-22 00:35:25.571670781 +0000
+@@ -9,6 +9,15 @@
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ 
++#ifdef FABLE_RETAIL_CTHINGSWITCHDEF_VIRTUAL_MODEL
++// Add-only opt-in (rows 0x0083CC10 / 0x0083CFA0): the polymorphic class (Ego_r.pdb: CThingSwitchDef : CThingBaseDef, TriggerType ESwitchTriggerType +0x70).
++#include "engine/CThingBaseDef.h"
++enum ESwitchTriggerType;
++class CThingSwitchDef : public CThingBaseDef {
++public:
++    ESwitchTriggerType TriggerType;                          // +0x70
++};
++#else
+ #pragma pack(push, 1)
+ class CThingSwitchDef {
+ public:
+@@ -45,5 +54,6 @@
+ FABLE_STATIC_ASSERT(sizeof(CThingSwitchDef) == 0x74);
+ FABLE_STATIC_ASSERT(offsetof(CThingSwitchDef, __vftable) == 0x0);
+ FABLE_STATIC_ASSERT(offsetof(CThingSwitchDef, TriggerType) == 0x70);
++#endif // FABLE_RETAIL_CTHINGSWITCHDEF_VIRTUAL_MODEL
+ 
+ #endif // FABLE_ENGINE_CTHINGSWITCHDEF_H
+--- a/stlport/targeting_algorithms.h	2026-12-21 23:51:26.221987887 +0000
++++ b/stlport/targeting_algorithms.h	2026-12-22 00:47:29.711642381 +0000
+@@ -53,6 +53,13 @@
+  return __result;
+ }
+ // Original STLport4.6.2 _algo.h:241-250.
++#if defined(FABLE_RETAIL_STLP_REMOVE_COPY_NOINLINE_BODY)
++// Add-only opt-in (rows 0x007366C0 / 0x00738720): the same STLport body, visible to the TU but called out of line, as retail calls 0x00738720 at 0x007366F8.
++template<class I,class O,class T> __declspec(noinline) O FABLE_FASTCALL remove_copy(I first,I last,O result,const T& value){
++ for(;first!=last;++first)if(!(*first==value)){*result=*first;++result;}
++ return result;
++}
++#else
+ #ifdef FABLE_RETAIL_TRIGGERER_RANGE_CALLS_PASS33
+ template<class I,class O,class T> O FABLE_FASTCALL remove_copy(I first,I last,O result,const T& value);
+ #else
+@@ -61,6 +68,7 @@
+  return result;
+ }
+ #endif
++#endif
+ // Original STLport4.6.2 _algo.h:281-293, including the conditional lifetime of __next.
+ template<class I,class P> inline I FABLE_FASTCALL remove_if(I __first,I __last,P __pred){
+  __first=find_if(__first,__last,__pred);

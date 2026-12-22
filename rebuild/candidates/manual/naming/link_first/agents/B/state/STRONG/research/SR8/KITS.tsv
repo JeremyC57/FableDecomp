@@ -1,0 +1,36 @@
+kit_group	home_edited	callers_edited	outside_rows_to_claim	outside_self_respells	blocked_by
+CTCCOMBAT_ABILITYDEF	00737f80,00737ff0,00738810	007363a0,007366c0	007355f0 (owner of the unit), 00738720, 00738c20 (self to the std spelling)	00739bc0 (self spelling)	none
+GETDEF_CTHINGNOISEDEF	00749ac0	007498e0	none	none	none
+GETDEF_CTHINGSHOTDEF	0078b230	008c0900,008f3100	none	none	none
+GETDEF_CBRAINDEF	none (pick-any already, self right)	0079acc0,00833a70	none	00835560 (self spelling, bound by 00833a70)	none
+GETDEF_CSPECIALABILITIESMULTISTRIKEDEF	007cd760	008e6690,008e6bb0,008e6c90	none	00857f30 (self spelling, bound by 008e6bb0)	none
+GETDEF_CTHINGSWITCHDEF	0083cfa0	0083cc10	none	none	none
+GETDEF_CREGIONSCRIPTDEF	00cde280	00ec2240	none	none	A holds 00ec2240
+GETDEF_OBJECT_CREATURE	008abf80,008abff0	00894aa0	none	none	none
+GETSUBDEF_CAUGMENTATIONDEF	0042b248	0041e6d3,00766050,007660c0,00766140,00766260,00766330,00766400	none	none	A holds 00766050,007660c0
+GETSUBDEF_CHERODEF_0057adb8	none (pick-any already, self right)	0057adb8	none	none	none
+GETSUBDEF_CABILITYDEF_007f4d50	none (pick-any already, self right)	007f4d50	none	none	none
+GETSUBDEF_CENTITYSOUNDDEF	0065f604	00665f90,0066b040,00698a30,006e0be0,00779ef0,007c04a0,008643a0,008c1f70	006594bb, 0066b1d0 (wrong spellings; may follow later, they do not clash)	0073acc0 (self spelling, bound by 008c1f70)	none
+GETSUBDEF_CSPECIALEFFECTSDEF	none (pick-any already, self right)		the 32 binders in ROUTES.tsv (separate work, home needs no edit)	none	none
+GETSUBDEF_CCARRYINGDEF_006a2540	none (pick-any already, self right)	006a2540	none	none	none
+GETSUBDEF_CCREATURENAVIGATIONDEF_006cd890	none (pick-any already, self right)	006cd890	none	none	none
+GETSUBDEF_CCREATURENAVIGATIONDEF_009195d0	none (pick-any already, self right)	009195d0	none	none	none
+GETSUBDEF_CCREATURENAVIGATIONDEF_0092c070	none (pick-any already, self right)	0092c070	none	none	none
+GETSUBDEF_CWIFEDEF_006cf480	none (pick-any already, self right)	006cf480	none	none	none
+GETSUBDEF_CSMOKEGENERATORDEF_00722590	none (pick-any already, self right)	00722590	none	none	none
+GETSUBDEF_CSMOKEGENERATORDEF_00722740	none (pick-any already, self right)	00722740	none	none	none
+GETSUBDEF_CCHESTDEF_00750050	none (pick-any already, self right)	00750050	none	none	none
+GETSUBDEF_CCHESTDEF_00750540	none (pick-any already, self right)	00750540	none	007504e0 (self spelling)	none
+GETSUBDEF_CHIGHLIGHTITEMDEF_0077cb60	none (pick-any already, self right)	0077cb60	none	none	none
+GETSUBDEF_CHIGHLIGHTITEMDEF_0077cbe0	none (pick-any already, self right)	0077cbe0	none	none	none
+GETSUBDEF_CHIGHLIGHTITEMDEF_0077cca0	none (pick-any already, self right)	0077cca0	none	none	none
+GETSUBDEF_CHIGHLIGHTITEMDEF_0077cd50	none (pick-any already, self right)	0077cd50	none	none	none
+GETSUBDEF_CACTIVATEQUESTDEF_007ef600	none (pick-any already, self right)	007ef600	none	none	none
+GETSUBDEF_CTAVERNTABLEDEF_007b8680	none (pick-any already, self right)	007b8680	none	none	none
+GETSUBDEF_CTAVERNTABLEDEF_007b90f0	none (pick-any already, self right)	007b90f0	none	none	none
+GETSUBDEF_CTHINGMULTIARROWSHOTDEF	007be7ea	007bd2a7,007bdd77	none	none	none
+GETSUBDEF_CBONUSITEMDEF_007e1eb0	none (pick-any already, self right)	007e1eb0	none	none	none
+GETSUBDEF_CBONUSITEMDEF_007ed870	none (pick-any already, self right)	007ed870	none	none	none
+GETSUBDEF_CBONUSITEMDEF_007edbe0	none (pick-any already, self right)	007edbe0	none	none	none
+GETSUBDEF_CBONUSITEMDEF_007edd60	none (pick-any already, self right)	007edd60	none	none	none
+GETSUBDEF_CBONUSITEMDEF_00847be0	none (pick-any already, self right)	00847be0	none	none	none
