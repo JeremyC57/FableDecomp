@@ -138,8 +138,9 @@ def pdbset(s):
 def leaves(a):
     s=set()
     for f in glob.glob(f'{W}/rebuild/src/compiled/{a[0:2]}/{a[2:4]}/*_{a}.cpp'):
-        m=re.search(r'// Leaf: (\S+)',open(f,errors='replace').read())
-        if m: s.add(m.group(1))
+        t=open(f,errors='replace').read()
+        for m in (re.search(r'// Leaf: (\S+)',t),re.search(r'^// Vendor-library: \S+ (\?\S+) -- ',t,re.M)):   # a library row has no Leaf line: its proof line names it
+            if m: s.add(m.group(1))
     return s
 if sys.argv[1:2]==['--selftest']:
     # planted controls for the BEH16 paths (FN emptied, so only the byte rules can call an address a function start)
