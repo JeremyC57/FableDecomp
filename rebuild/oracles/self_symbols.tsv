@@ -4176,7 +4176,7 @@ address	symbol	status	leaf_given
 00512e60	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
 00512ed0	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@$$CBVCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@PAPBVCThingObject@@@Z	RELOCATION_MATCH	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@$$CBVCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@PAPBVCThingObject@@@Z
 00512f60	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@$$CBVCThingBuilding@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@PAPBVCThingBuilding@@@Z	RELOCATION_MATCH	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@$$CBVCThingBuilding@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@PAPBVCThingBuilding@@@Z
-00513160	?GetDef_00513160@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CThingCreatureDef>
+00513160	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z
 005131d0	??$random_shuffle@PAPAVCThingAICreature@@@std@@YIXPAPAVCThingAICreature@@0@Z	RELOCATION_MATCH	??$random_shuffle@PAPAVCThingAICreature@@@std@@YIXPAPAVCThingAICreature@@0@Z
 00513210	??$random_shuffle@PAPAVCThingBuilding@@URandFunc@?A0x4d0b4504@@@std@@YIXPAPAVCThingBuilding@@0AAURandFunc@?A0x4d0b4504@@@Z	RELOCATION_MATCH	??$random_shuffle@
 00513270	??$random_shuffle@PAPAVCThingAICreature@@URandFunc@?A0x7d4a19da@@@std@@YIXPAPAVCThingAICreature@@0AAURandFunc@?A0x7d4a19da@@@Z	RELOCATION_MATCH	??$random_shuffle@
@@ -8313,7 +8313,7 @@ address	symbol	status	leaf_given
 006cd540	?GetClassTypeName@CTCCreatureNavigation@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureNavigation@@UBE?AVCCharString@@XZ
 006cd7b0	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	RELOCATION_MATCH	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
 006cd7f0	?ScalarDeletingDestructor@CTCCreatureNavigation@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-006cd890	??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CGroundNavigatorExternalInterface
+006cd890	??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z
 006cd990	?FindPosZAtIncludingThemes@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z	RELOCATION_MATCH	?FindPosZAtIncludingThemes@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z
 006cd9b0	?GetTerrainDesirabilityAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetTerrainDesirabilityAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
 006cd9c0	?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
@@ -24649,7 +24649,7 @@ address	symbol	status	leaf_given
 00cdd410	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ	MATCH	?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ
 00cdd420	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ	MATCH	?OnInterrupted@CSpawnedFuncBase@@UAEXXZ
 00cdd450	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	RELOCATION_MATCH	??0CSpawnedFuncBase
-00cde280	?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef_00cde280
+00cde280	??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z
 00cdebb0	?Init@CEntityScriptBase@@UAEXXZ	MATCH	sub_00cdebb0
 00cdebc0	?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z	MATCH	sub_00cdebc0
 00cdebd0	?OnPredicateFail@CEntityScriptBase@@UAEXXZ	MATCH	sub_00cdebd0

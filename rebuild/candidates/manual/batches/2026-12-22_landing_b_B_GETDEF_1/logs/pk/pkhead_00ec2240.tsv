@@ -1,0 +1,10 @@
+# leaf ?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4CDefPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@@QBEPAVCRegionDef@@XZ
+EQ	EQ	00cde280	a	strong	104	104	y	y	?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z
+EQ	EQ	00411570	a,b,c	pickany	40	40	y	y	?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ	EQ	004115a0	b	pickany	88	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??8CCharString@@QBE_NPBD@Z

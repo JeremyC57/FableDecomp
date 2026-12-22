@@ -1,0 +1,4 @@
+??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z	006cd890
+?GetDef_00513160@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00513160
+?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z	00cde280
+?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00cde280

@@ -8,7 +8,7 @@
 //   following calls as retail does; declared extern they are reloaded after every call), GFGetPDefinitionManager
 //   0x00CD3EF0, GetPDefFromInstantiationName 0x009ADA40, SetCurrentPopulationRegionFromRegionName 0x00EC2520 (the
 //   manifest's CScriptBase_ProcessAlbionPopulationSim_Filter), IsActiveThreadTerminating 0x00CB7940; Game slots 7
-//   NewScriptFrame, 22 MsgOnRegionLoaded, 284 IsQuestActive. The def's type name is not recovered (MaxPopulation[3] +0x3c).
+//   NewScriptFrame, 22 MsgOnRegionLoaded, 284 IsQuestActive. The def is CRegionScriptDef (RandomBanditMax, RandomVillagerMax, RandomGuardMax).
 // Layout (retail = Ego_r.pdb - 0x14): Game +0x40, HighDetailSimulationActive +0x58, PopulationSim[3] +0x78.
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
@@ -19,6 +19,7 @@
 // LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
 //   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
 //   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
+// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and strong copy of 0x00CDE280 are gone; the row binds GetDef<CRegionScriptDef>(name) through the shared headers. Leaf unchanged.
 //   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
 //   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
 //   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
@@ -31,70 +32,18 @@
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #include "fable_string.h"
 CCharString __fastcall operator+(const CCharString& a, const CCharString& b);   // 0x0099F570
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                                 // slot 1
-};
-struct CRefCounted {                                        // second base: the count sits at +4 behind the vptr
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefBase : CDefVirtual, CRefCounted {
-    void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-class CRegionDef : public CDefBase { public:                              // the REGION_<name> def (type name not recovered)
-    unsigned char _pad08[0x3c - 0x08];
-    long MaxPopulation[3];                                  // +0x3c bandits / villagers / guards
-};
-struct CDefPointer {
-    CRegionDef* m_p;
-    CDefPointer() : m_p(0) { }
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->Release();
-    }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (m_p != other.m_p) {
-            if (m_p) {
-                m_p->Release();
-                m_p = 0;
-            }
-            m_p = other.m_p;
-            if (m_p)
-                ++m_p->m_count;
-        }
-        return *this;
-    }
-    CRegionDef* operator->() const { return m_p; }
-};
-class CDefinitionManager { public:
-    CDefPointer GetPDefFromInstantiationName(const CCharString& name);   // 0x009ADA40 (hidden result pointer)
-    bool GetDef_00cde280(const CCharString& name, CDefPointer& out);   // 0x00CDE280 (body below: the template's header definition)
-};
-#pragma auto_inline(off)
-bool CDefinitionManager::GetDef_00cde280(const CCharString& name, CDefPointer& out)
-{
-    CDefPointer def = GetPDefFromInstantiationName(name);
-    if (def.m_p) {
-        out = def;
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CRegionScriptDef.h"
+#include "engine/CDefinitionManager.h"
 CDefinitionManager* GFGetPDefinitionManager();              // 0x00CD3EF0
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
@@ -143,15 +92,15 @@ void NScript::CV_RandomPopulationSimScript::ProcessAlbionPopulationSim()
                 }
             }
             HighDetailSimulationActive = false;
-            CDefPointer def;
+            CDefPointer<const CRegionScriptDef> def;
             CCharString defName = CCharString("REGION_") + CCharString(region).GetAsUpperCase();
-            if (!bountyHuntRegion && GFGetPDefinitionManager()->GetDef_00cde280(defName, def)) {
+            if (!bountyHuntRegion && GFGetPDefinitionManager()->GetDef(defName, &def)) {
                 if (IsActiveThreadTerminating())
                     return;
                 SetCurrentPopulationRegionFromRegionName(region);
-                PopulationSim[0].MaxPopulation = def->MaxPopulation[0];
-                PopulationSim[1].MaxPopulation = def->MaxPopulation[1];
-                PopulationSim[2].MaxPopulation = def->MaxPopulation[2];
+                PopulationSim[0].MaxPopulation = def->RandomVillagerMax;
+                PopulationSim[1].MaxPopulation = def->RandomGuardMax;
+                PopulationSim[2].MaxPopulation = def->RandomBanditMax;
                 if (PopulationSim[0].MaxPopulation == 0 && PopulationSim[1].MaxPopulation == 0 && PopulationSim[2].MaxPopulation == 0) {
                     if (IsActiveThreadTerminating())
                         return;

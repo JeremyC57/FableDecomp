@@ -1,0 +1,65 @@
+addr       parity           behav  name
+00513160   RELOCATION_MATCH PASS   GetDef<CThingCreatureDef>
+00836260   WARN SHARED_HEADER_AVAILABLE CTCFadeOutAndIn (engine/CTCFadeOutAndIn.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CThingBodyReorienter (engine/CThingBodyReorienter.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00836260   WARN RELOC_NAME: ?SetFlag_00863260@CThingBodyReorienter@@QAEX_N@Z -> 00863260 labelled '_global::SetMember_byte0x8_00863260'
+00836260   RELOCATION_MATCH PASS   WorldUpdate
+00cde280   RELOCATION_MATCH PASS   GetDef<CRegionScriptDef>
+
+WINS: 3
+  00513160 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z
+  00836260 RELOCATION_MATCH CThingDeadCreature::?WorldUpdate@CThingDeadCreature@@UAE_NXZ
+  00cde280 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z
+addr       parity           behav  name
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CNavigatorExternalInterface (engine/CNavigatorExternalInterface.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CGroundNavigatorExternalInterface (engine/CGroundNavigatorExternalInterface.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CNavigatorFlyer (engine/CNavigatorFlyer.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+006cc6b0   RELOCATION_MATCH PASS   OnCreate
+00894500   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00894500   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00894500   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00894500   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00894500   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00894500   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00894500   WARN SHARED_HEADER_AVAILABLE CThingAICreatureInit (engine/CThingAICreatureInit.h)
+00894500   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00894500   RELOCATION_MATCH PASS   CreateCreatureOnEntity
+00ec2240   WARN RELOC_NAME: ?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ -> 00cd3ef0 labelled '_global::GetGlobal_0143e920_00cd3ef0'
+00ec2240   RELOCATION_MATCH PASS   ProcessAlbionPopulationSim
+
+WINS: 3
+  006cc6b0 RELOCATION_MATCH CTCCreatureNavigation::?OnCreate@CTCCreatureNavigation@@UAEXXZ
+  00894500 RELOCATION_MATCH CGameScriptInterface::?CreateCreatureOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z
+  00ec2240 RELOCATION_MATCH NScript::CV_RandomPopulationSimScript::?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ
+addr       parity           behav  name
+006cd890   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CCreatureNavigationDef (engine/CCreatureNavigationDef.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CNavigatorExternalInterface (engine/CNavigatorExternalInterface.h)
+006cd890   WARN SHARED_HEADER_AVAILABLE CGroundNavigatorExternalInterface (engine/CGroundNavigatorExternalInterface.h)
+006cd890   WARN RELOC_NAME: ?g_registeredObstacles@@3UCObstaclesList@@A -> 013d2834 labelled '?AgentLists@CNavigatorExternalInterface@@0V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A'
+006cd890   RELOCATION_MATCH PASS   CGroundNavigatorExternalInterface
+0089f4a0   WARN SHARED_HEADER_AVAILABLE CThingAICreatureInit (engine/CThingAICreatureInit.h)
+0089f4a0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreatureInit (engine/CThingPlayerCreatureInit.h)
+0089f4a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0089f4a0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0089f4a0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089f4a0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089f4a0   RELOCATION_MATCH PASS   TurnCreatureInto
+
+WINS: 2
+  006cd890 RELOCATION_MATCH CGroundNavigatorExternalInterface::??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z
+  0089f4a0 RELOCATION_MATCH CGameScriptInterface::?TurnCreatureInto@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z

@@ -1,0 +1,17 @@
+# leaf ??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAUCTCBase_Retail@@J@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+NEQ	NEQ	006cd2f0	a,b	strong	25	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureNavigationDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThingCreatureBase@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CNavigatorExternalInterface@@UAE@XZ
+NEQ	NEQ	004df532	c	pickany	31	29	n	n	??_GCNavigatorExternalInterface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CNavigatorExternalInterface@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCCreatureNavigationDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@VCCreatureNavigationDef@@@@QAE@PAVCCreatureNavigationDef@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$CDefHolder@VCCreatureNavigationDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefHolder@VCCreatureNavigationDef@@@@QBEPAVCCreatureNavigationDef@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCCreatureNavigation_Retail@@@CThingCreatureBase@@QAE_NPAPAUCTCCreatureNavigation_Retail@@J@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@QAEPAUCNavigatorObstacles@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z

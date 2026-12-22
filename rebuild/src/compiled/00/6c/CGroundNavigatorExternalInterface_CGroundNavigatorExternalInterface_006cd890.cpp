@@ -1,5 +1,5 @@
-// CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase* creature) -- the ground navigator's view of a creature: register the creature's navigation obstacle record in the global obstacle list (once), then take the radius from the creature's CCreatureNavigationDef sub-def, padded by 0.1 for creatures of kind 2
-// Leaf: ??0CGroundNavigatorExternalInterface
+// CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase& creature) -- the ground navigator's view of a creature: register the creature's navigation obstacle record in the global obstacle list (once), then take the radius from the creature's CCreatureNavigationDef sub-def, padded by 0.1 for creatures of kind 2
+// Leaf: ??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006CD890, 221 bytes, `ret 4`.
 // Callees: the component-map LowerBound @ 0x0040F020 (kind 7), malloc @ 0x00BFEA0E (the 12-byte list node),
 //   CDefClassBase::GetSubDef<CCreatureNavigationDef>(CDefPointer*) @ 0x006CD2F0 (on the creature's def, +0x70), the
@@ -14,6 +14,7 @@
 //   the sub-def out pointer is zeroed after the def fetch, then copied into a holder whose destructor releases it with
 //   no null test (`dec [ecx+4] ; jne`), so the def stays in ecx for the radius read; the radius stays on the FPU for
 //   the conditional 0.1 pad.
+// B_GETDEF_1 (2026-12-22): the constructor takes CThingCreatureBase&, as in Ego_r.pdb and FableWin.pdb. Bytes unchanged.
 #include "fable_compiler.h"
 #include <new>
 static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
@@ -129,12 +130,12 @@ class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { p
         return 0;
     }
     virtual void v00();
-    CGroundNavigatorExternalInterface(CThingCreatureBase* creature);
+    CGroundNavigatorExternalInterface(CThingCreatureBase& creature);
     virtual ~CGroundNavigatorExternalInterface();
 };
 
-CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase* creature)
-    : Creature(creature), Radius(0.0f)
+CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase& creature)
+    : Creature(&creature), Radius(0.0f)
 {
     CNavigatorObstacles* obstacles = GetPNavigatorObstacles();
     _List_node* sentinel = g_registeredObstacles._M_node;

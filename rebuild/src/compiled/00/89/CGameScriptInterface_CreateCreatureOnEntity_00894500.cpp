@@ -2,16 +2,24 @@
 // Leaf: ?CreateCreatureOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Flags:
-#define FABLE_RETAIL_NSCRIPT
+// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and stand-in body of GetDef<CThingCreatureDef>(long) (0x00513160) are gone; the shared headers give the same copy as the home. Leaf unchanged.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_NSCRIPT
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 #include "engine/CGameScriptInterface.h"
 #include "engine/CDefPointer.h"
 #include "engine/CDefClassBase.h"
-#define CDefinitionManager CDefinitionManagerFields
-#include "engine/CDefinitionManager.h"
-#undef CDefinitionManager
 #define CTCBase CTCBaseFields
 #include "engine/CTCBase.h"
 #undef CTCBase
@@ -22,8 +30,8 @@
 #include "engine/_quarantine/CThing.h"
 #undef CThing
 #include "engine/_quarantine/CThingCreatureDef.h"
-class CCharStringData;
-class CCharString{protected:CCharStringData*PStringData;public:CCharString(const char*,long=-1);CCharString(const CCharString&);~CCharString();const CCharString&operator=(const CCharString&);};
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
 #include "engine/C3DVector.h"
 class CRightHandedSet;
 inline CScriptThing::CScriptThing(){}
@@ -112,15 +120,12 @@ public:virtual CRightHandedSet GetRHSet(float)const;
 // Layout: shared native CThing prefix and original const script conversion.
 class CThing:public CThingFields{public:CScriptThing GetScriptThing()const;CTCPhysicsBase*GetPhysicsTC(){return PhysicsTC;}const CTCPhysicsBase*GetPhysicsTC()const{return PhysicsTC;}};
 class CThingPhysical:public CThing{};class CThingGameObject:public CThingPhysical{};class CThingCreatureBase:public CThingGameObject{};
-class CDefinitionManager:public CDefinitionManagerFields{public:long GetDefGlobalIndexFromName(const CCharString&)const;CDefPointer<const CDefClassBase>GetPDefFromGlobalIndex(long)const;template<class T>bool GetDef(long,CDefPointer<const T>*)const;};
-class CGameDefinitionManager:public CDefinitionManager{};
 class CThingBuilding;
 // Layout: original28-byte init fields and exact six-parameter constructor; native004facd0 proves arg6 Drawable.
 class CThingAICreatureInit{public:CThingPhysical*OriginalThing,*PreviousThing;CCharString ScriptName,OverridingBrainName;bool PlayerCharacter,Drawable,PlaceAtEndOfList,EnableCreatureAutoPlacing;CThingBuilding*HomeBuilding,*WorkBuilding;
  CThingAICreatureInit(CThingPhysical*original=0,CThingPhysical*previous=0,bool player=false,const CCharString&script=CCharString(""),const CCharString&brain=CCharString(""),bool drawable=true):OriginalThing(original),PreviousThing(previous),ScriptName(script),OverridingBrainName(brain),PlayerCharacter(player),Drawable(drawable),PlaceAtEndOfList(true),EnableCreatureAutoPlacing(false),HomeBuilding(0),WorkBuilding(0){}
 };
 class CThingAICreature:public CThingCreatureBase{public:static CThingAICreature*__fastcall Create(long,const C3DVector&,long,const CThingAICreatureInit&);};
-template<class T>__declspec(noinline)bool CDefinitionManager::GetDef(long index,CDefPointer<const T>*out)const{if(index<=0)return false;CDefPointer<const CDefClassBase>value=GetPDefFromGlobalIndex(index);if(value.IsNull())return false;out->SetDynamicCast(value);return true;}
 CScriptThing CGameScriptInterface::CreateCreatureOnEntity(const CCharString&defName,const CScriptThing&entity,const CCharString&scriptName)const{
  CScriptThing result;
  if(entity.IsAlive()){

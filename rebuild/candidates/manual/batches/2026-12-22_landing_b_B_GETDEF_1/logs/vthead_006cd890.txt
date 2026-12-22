@@ -1,0 +1,11 @@
+006cd890.obj ??_7CGroundNavigatorExternalInterface@@6B@ retail 0125ec9c slots 2 BAD notes 1
+  0 BAD 006cddf0 ?v00@CGroundNavigatorExternalInterface@@UAEXXZ want ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
+  1 BAD 006cd9b0 ??_ECGroundNavigatorExternalInterface@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 006cd9c0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 2 emitted (our table is short)
+006cd890.obj ??_7CNavigatorExternalInterface@@6B@ retail 01241d74 slots 2 BAD notes 1
+  0 BAD 00bfea08 ?v00@CNavigatorExternalInterface@@UAEXXZ want ;__purecall
+  1 BAD 00bfea08 ??_ECNavigatorExternalInterface@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 23, 2 emitted (our table is short)
+GATE2 BAD

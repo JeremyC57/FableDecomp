@@ -21941,7 +21941,6 @@ _MusicFadeTimes	0137fae8	006bd9b0
 ?MoveInMapwho@CTCMapwho@@QAEXABVC3DVector@@@Z	0071a750	006b0c10
 ?SetCurrentMapNumber@CThing@@QAEXJ@Z	004c7580	006b0c10
 ??$GetSubDef@VCBuyableHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyableHouseDef@@@@@Z	006c1b00	006bf9e0
-??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z	006cd890	006cc6b0
 ??1CGroundNavigatorExternalInterface@@UAE@XZ	006cdd50	006cc6b0
 ?Create@CNavigatorAStar@@SIPAVCNavigatorBase@@PAVCNavigatorManager@@PAVCNavigatorExternalInterface@@@Z	00a1cbf0	006cc6b0
 ?Create@CNavigatorFlyer@@SIPAVCNavigatorBase@@PAVCNavigatorManager@@PAVCNavigatorExternalInterface@@@Z	00a18f70	006cc6b0
@@ -27334,7 +27333,6 @@ _toupper	00bfed16	0099ee20
 ??_7CQ_TraderEscortScript@NScript@@6B@	012df16c	00e0af60
 ??_7CQ_UndeadRisingScript@NScript@@6B@	012dfd3c	00e0e760
 ??_7CV_FishingCompetitionScript@NScript@@6B@	012ea478	00e81eb0
-?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z	00cde280	00ec2240
 ?SetCurrentPopulationRegionFromRegionName@CV_RandomPopulationSimScript@NScript@@QAEXAAVCCharString@@@Z	00ec2520	00ec2240
 ?g_refreshRateOptions@@3QBJB	0122de30	00406890
 ??0?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@ABV01@@Z	00410460	00408900
@@ -47519,3 +47517,4 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	00cac300	00cac300
 ??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	00cac570	00cac570
 ?FrameUpdate@CTCNymph@@UAEXXZ	0080fad0	0080fad0
+??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z	006cd890	006cc6b0

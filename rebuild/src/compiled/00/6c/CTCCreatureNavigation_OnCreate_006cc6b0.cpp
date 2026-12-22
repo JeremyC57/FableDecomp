@@ -14,24 +14,30 @@
 // release's null test.
 // CThingCreatureDef NavigatorTypes at retail +0xc8 (PDB +0xcc: an earlier 16-byte PDB vector is 12 bytes in retail);
 // the thing manager's navigator manager +0x34; CThing's definition index is the word at +0x8c.
+// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and stand-in body of GetDef<CThingCreatureDef>(long) (0x00513160) are gone; the shared headers give the same copy as the home. The navigator constructor 0x006CD890 takes a reference, as in both PDBs. Leaf unchanged.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #include <new>
 #include "stlport/fable_containers.h"
 
+#include "fable_string.h"
+class CThing;
+class CTCBase;
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
 enum ENavigatorType { NAVIGATOR_TYPE_NONE = 0, NAVIGATOR_TYPE_ASTAR = 1, NAVIGATOR_TYPE_FLYER = 2 };
-
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy() const;                       // slot 1
-    mutable long m_refCount;                            // +0x04
-};
-template <class T> class CDefPointer { public:
-    CDefPointeeBase* Object;                            // the pointee as its base (engine/CDefPointer.h)
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Destroy(); }
-    T* operator->() const { return static_cast<T*>(Object); }
-};
 struct CNavigatorTypeVector {                           // STLport vector<ENavigatorType>
     ENavigatorType* _M_start;
     ENavigatorType* _M_finish;
@@ -39,27 +45,10 @@ struct CNavigatorTypeVector {                           // STLport vector<ENavig
     const ENavigatorType* begin() const { return _M_start; }
     const ENavigatorType* end() const { return _M_finish; }
 };
-class CThingCreatureDef : public CDefPointeeBase { public:
-    unsigned char        _pad08[0xc8 - 0x08];
+class CThingCreatureDef : public CDefClassBase { public:
+    unsigned char        _pad08[0xc8 - sizeof(CDefClassBase)];
     CNavigatorTypeVector NavigatorTypes;                // +0xc8
 };
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x00513160 GetDef<CThingCreatureDef> (FableWin template)
-};
-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
-void* FindDef(long index);
-#pragma auto_inline(off)
-// Same-TU stand-in for the out-of-line GetDef template: it writes the out pointer only inline.
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    void* def = FindDef(index);
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-
 class CThing { public:
     unsigned char  _pad00[0x8c];
     unsigned short DefIndex;                            // +0x8c
@@ -77,7 +66,7 @@ class CNavigatorExternalInterface { public:
 class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { public:
     CThingCreatureBase* Creature;                       // +0x04
     float               Radius;                         // +0x08
-    CGroundNavigatorExternalInterface(CThingCreatureBase* creature);   // 0x006CD890
+    CGroundNavigatorExternalInterface(CThingCreatureBase& creature);   // 0x006CD890
     ~CGroundNavigatorExternalInterface();               // 0x006CDD50
 };
 class CNavigatorBase;
@@ -114,13 +103,13 @@ void CTCCreatureNavigation::OnCreate()
         case NAVIGATOR_TYPE_ASTAR: {
             CThingCreatureBase* creature = (CThingCreatureBase*)ParentThing;
             CNavigatorManager* manager = GetThingManager().NavigatorManager;
-            PossibleNavigators.push_back(CNavigatorAStar::Create(manager, &CGroundNavigatorExternalInterface(creature)));
+            PossibleNavigators.push_back(CNavigatorAStar::Create(manager, &CGroundNavigatorExternalInterface(*creature)));
             break;
         }
         case NAVIGATOR_TYPE_FLYER: {
             CThingCreatureBase* creature = (CThingCreatureBase*)ParentThing;
             CNavigatorManager* manager = GetThingManager().NavigatorManager;
-            PossibleNavigators.push_back(CNavigatorFlyer::Create(manager, &CGroundNavigatorExternalInterface(creature)));
+            PossibleNavigators.push_back(CNavigatorFlyer::Create(manager, &CGroundNavigatorExternalInterface(*creature)));
             break;
         }
         }

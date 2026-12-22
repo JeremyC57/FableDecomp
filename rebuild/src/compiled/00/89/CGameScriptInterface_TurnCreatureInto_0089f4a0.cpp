@@ -27,11 +27,20 @@
 //   the player GUI singleton 0x013B8790 is read through CPlayerGui::Get() (?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@..; was
 //   the stand-in global g_pPlayerGui). The local CCharString model is now fable_string.h (needed by the manager header); the other
 //   local models are pre-existing.
+// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and stand-in body of GetDef<CThingCreatureDef>(long) (0x00513160) are gone; the shared headers give the same copy as the home. Leaf unchanged.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#include "fable_string.h"
 void __cdecl operator delete(void* p);                  // 0x00BFE9BC
 #include "engine/C3DVector.h"
-#define FABLE_RETAIL_CCHARSTRING
-#include "fable_string.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/CCountedPointer.h"
 class CThing;
@@ -42,51 +51,10 @@ class CThing;
 inline CScriptThing::CScriptThing() {}
 inline CScriptThing::~CScriptThing() {}
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
-struct CDefVirtual {
-    virtual void v000();
-    virtual void DestroyDef();                          // slot 1 (+4)
-};
-struct CRefCounted {
-    long m_refCount;
-};
-class CDefPointeeBase : public CDefVirtual, public CRefCounted { public:
-    void ReleaseDef()
-    {
-        if (--m_refCount == 0)
-            DestroyDef();
-    }
-};
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template<class T> class CDefPointer { public:
-    typename CDefNonConst<T>::Type* m_pObject;
-    CDefPointer() : m_pObject(0) { }
-    ~CDefPointer()
-    {
-        if (m_pObject)
-            m_pObject->ReleaseDef();
-    }
-};
-class CThingCreatureDef : public CDefPointeeBase { public: };
-class CDefinitionManager { public:   // the PDB base the accessor belongs to (empty here: offset 0)
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x00513160 GetDef<CThingCreatureDef> (Ego_r.pdb member template)
-    long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410 (Ego_r.pdb CDefinitionManager, const)
-};
-class CGameDefinitionManager : public CDefinitionManager { public:
-};
-void* FindDef_CGameDefinitionManager_GetDef_F4A0();
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingCreatureDef>(long index, CDefPointer<const CThingCreatureDef>* out) const
-{
-    void* def = FindDef_CGameDefinitionManager_GetDef_F4A0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
+#include "engine/CThingCreatureDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"

@@ -25,61 +25,25 @@
 //   +0xc / +0xd.
 // Shape: the first def read is an inline PeekDefinition (the CDefPointer temporary released before the float load);
 //   GetDef and GetTCDriver get same-TU noinline stand-ins that only write their out slot.
+// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and stand-in body of GetDef<CThingCreatureDef>(long) (0x00513160) are gone; the shared headers give the same copy as the home. Leaf unchanged.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#include "fable_string.h"
 #include "engine/C3DVector.h"
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-struct CDefVirtual {
-    virtual void v000();
-    virtual void DestroyDef();                          // slot 1 (+4)
-};
-struct CRefCounted {
-    long m_refCount;
-};
-class CDefPointeeBase : public CDefVirtual, public CRefCounted { public:
-    void ReleaseDef()
-    {
-        if (--m_refCount == 0)
-            DestroyDef();
-    }
-};
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template<class T> class CDefPointer { public:
-    typename CDefNonConst<T>::Type* m_pObject;
-    CDefPointer() : m_pObject(0) { }
-    ~CDefPointer()
-    {
-        if (m_pObject)
-            m_pObject->ReleaseDef();
-    }
-    typename CDefNonConst<T>::Type& operator*() const { return *m_pObject; }
-};
-class CThingCreatureDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x88 - 0x08];
-    float NumSecondsToPersistOnDeath;                   // +0x88
-    unsigned char _pad8c[0x144 - 0x8c];
-    long DeadBodyDecayEffect;                           // +0x144
-};
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x00513160 GetDef<CThingCreatureDef> (Ego_r.pdb member template)
-};
-void* FindDef_CDefinitionManager_GetDef_6260();
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingCreatureDef>(long index, CDefPointer<const CThingCreatureDef>* out) const
-{
-    void* def = FindDef_CDefinitionManager_GetDef_6260();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
+#include "engine/CThingCreatureDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
 
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -187,7 +151,7 @@ public:
     const CThingCreatureDef& PeekDefinitionInline() const
     {
         CDefPointer<const CThingCreatureDef> def;
-        const_cast<CDefinitionManager*>(reinterpret_cast<const CDefinitionManager*>(&reinterpret_cast<const CThing*>(this)->PeekDefinitionManager()))->GetDef(m_defGlobalIndex, &def);
+        PeekDefinitionManager().GetDef(m_defGlobalIndex, &def);
         return *def;
     }
     virtual bool WorldUpdate();                         // ?WorldUpdate@CThingDeadCreature@@UAE_NXZ (Ego_r / FableWin)
