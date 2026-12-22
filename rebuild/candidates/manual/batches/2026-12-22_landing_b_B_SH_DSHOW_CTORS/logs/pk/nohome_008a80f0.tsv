@@ -1,0 +1,15 @@
+??$find@PAVCScriptThing@@V1@@std@@YAPAVCScriptThing@@PAV1@0ABV1@@Z
+??0CThingVector@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1CThingVector@@QAE@XZ
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+??D?$CCountedPointer@VCScriptThing@@@@QBEAAVCScriptThing@@XZ
+?GetInterface@CThing@@QAEPAUCTCBase_Retail@@J@Z
+?HasInterface@CThing@@QBEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ

@@ -1,0 +1,23 @@
+# leaf ??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z  source_a=yes  
+EQ	EQ	00ca7780	b	pickany	19	19	n	n	??1CUnknown@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CRefTime@@QAE@_J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??BCRefTime@@QBE_JXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBaseDispatch@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetIID@CDeferredCommand@@QAEABU_GUID@@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0COARefTime@@QAE@N@Z
+EQ	EQ	00cacd90	b,c	strong	221	221	n	n	?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IUnknown@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IDeferredCommand@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1085
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1086
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1087
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	y	?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	y	?AddRef@CDeferredCommand@@UAGKXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	y	?Release@CDeferredCommand@@UAGKXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCDeferredCommand@@UAEPAXI@Z
+NEQ_AMBIG	NEQ	01217210	c	pickany	117	8	n	y	??1CDeferredCommand@@UAE@XZ
+NEQ_AMBIG	NEQ	01217218	c	pickany	117	11	n	y	??1CDeferredCommand@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1172
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1173
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$??1CDeferredCommand@@UAE@XZ

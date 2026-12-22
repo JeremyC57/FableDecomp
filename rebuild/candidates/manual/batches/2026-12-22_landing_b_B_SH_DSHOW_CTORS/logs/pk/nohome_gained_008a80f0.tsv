@@ -1,0 +1,8 @@
+??$find@PAVCScriptThing@@V1@@std@@YAPAVCScriptThing@@PAV1@0ABV1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+??D?$CCountedPointer@VCScriptThing@@@@QBEAAVCScriptThing@@XZ
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ

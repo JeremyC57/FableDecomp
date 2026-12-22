@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14634 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 19277 landed candidate objects
+orphan check: preprocessor cache 19230 hits, 47 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 19239 hits, 38 compiled ($S/orphan_cache)
+  ??0CBaseFilter@@QAE@PBDPAUIUnknown@@PAUCCritSec@@ABUGUID@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__find@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared

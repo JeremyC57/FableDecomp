@@ -18,26 +18,21 @@ extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+// B_SH_DSHOW_CTORS (2026-12-22): the parameters are const CScriptThing& and vector<CScriptThing>&, as in both PDBs; std::__find is called by its own name.
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_EQUAL
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing() {}
 inline CScriptThing::~CScriptThing() {}
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-struct __false_type { __false_type() {} };
-struct CScriptThingVector {                             // STLport vector<CScriptThing> (12-byte elements)
-    CScriptThing* _M_start;
-    CScriptThing* _M_finish;
-    CScriptThing* _M_end_of_storage;
-    long size() const { return _M_finish - _M_start; }
-    void reserve(unsigned long n);                      // 0x008ACD30
-    void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
-                            unsigned long fill_len, bool atend);   // 0x008AD5F0
-    CScriptThing* begin() { return _M_start; }
-    CScriptThing* end() { return _M_finish; }
-    void push_back(const CScriptThing& x);              // 0x008ADF90 (out of line here)
-};
 class CThing;
 struct CThingVector {                                   // STLport vector<CThing*> (malloc allocator)
     CThing** _M_start;
@@ -48,29 +43,6 @@ struct CThingVector {                                   // STLport vector<CThing
     bool empty() const { return _M_start == _M_finish; }
     unsigned long size() const { return _M_finish - _M_start; }
 };
-struct input_iterator_tag {};                          // the STLport tag hierarchy (non-aggregate: no zero store)
-struct forward_iterator_tag : public input_iterator_tag {};
-struct bidirectional_iterator_tag : public forward_iterator_tag {};
-struct random_access_iterator_tag : public bidirectional_iterator_tag {};
-CScriptThing* __fastcall __find(CScriptThing* first, CScriptThing* last, const CScriptThing& val,
-                                const random_access_iterator_tag&);   // 0x008AB5D0
-bool __fastcall SameScriptThing_s7(const void* a, const void* b);   // stand-in: CScriptThing equality on the imp data
-#pragma auto_inline(off)
-// Same-TU body of the STLport random-access __find instantiation 0x008AB5D0: walks the range comparing each element
-// with the value read through its const reference; the empty tag is never touched.
-__declspec(noinline) CScriptThing* __fastcall __find(CScriptThing* first, CScriptThing* last, const CScriptThing& val,
-                                                     const random_access_iterator_tag&)
-{
-    for (; first != last; ++first)
-        if (SameScriptThing_s7(first->PImp.Data, val.PImp.Data))
-            return first;
-    return last;
-}
-#pragma auto_inline(on)
-inline CScriptThing* find(CScriptThing* first, CScriptThing* last, const CScriptThing& val)
-{
-    return __find(first, last, val, random_access_iterator_tag());
-}
 struct CTCBase_Retail;
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -94,26 +66,21 @@ class CThing { public:
     CScriptThing GetScriptThing() const;                      // 0x004C7E50
 };
 struct CTCFollowed_Retail { void GetFollowers(CThingVector& out); };   // 0x006D5850
-struct CScriptThingRef {
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
-    virtual void v008(); virtual void v009(); virtual void v010();
-    virtual CThing* GetThing() const;        // slot 11 (+0x2c)
-};
 class CGameScriptInterface { public:
-    virtual bool GetFollowingEntityList(const CScriptThingRef& leader, CScriptThingVector& followers) const;
+    virtual bool GetFollowingEntityList(const CScriptThing& leader, std::vector<CScriptThing>& followers) const;
 };
 
-bool CGameScriptInterface::GetFollowingEntityList(const CScriptThingRef& leader, CScriptThingVector& followers) const
+bool CGameScriptInterface::GetFollowingEntityList(const CScriptThing& leader, std::vector<CScriptThing>& followers) const
 {
     bool added = false;
-    CThing* thing = leader.GetThing();
+    CThing* thing = leader.GetPThing();
     if (thing && !thing->m_dead && thing->HasInterface(0xbc)) {
         CTCFollowed_Retail* followed = (CTCFollowed_Retail*)thing->GetInterface(0xbc);
         CThingVector found;
         followed->GetFollowers(found);
         for (CThing** it = found._M_start; it != found._M_finish; ++it) {
             CThing* follower = *it;
-            if (find(followers.begin(), followers.end(), follower->GetScriptThing()) == followers.end()) {
+            if (std::find(followers.begin(), followers.end(), follower->GetScriptThing()) == followers.end()) {
                 followers.push_back(follower->GetScriptThing());
                 added = true;
             }

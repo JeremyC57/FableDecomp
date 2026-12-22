@@ -1,0 +1,7 @@
+??0CBaseFilter@@QAE@PBDPAUIUnknown@@PAUCCritSec@@ABUGUID@@@Z	00cac830
+??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z	00cac070,01217080,01217088
+??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z	00cab370,01216f40,01216f48
+??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z	00cac300,012170c0,012170c8
+??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z	01216fa0,01216fa8
+?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	00617780
+?__find@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z	008ab5d0

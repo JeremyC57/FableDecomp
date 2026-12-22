@@ -5043,7 +5043,6 @@ __imp__CoCreateInstance@20	01440640	00caaea0
 __imp__CoFreeUnusedLibraries@0	01440634	00caaea0
 ??_7CVtable_012bf6bc@@6B@	012bf6bc	00cab120
 ??0CMediaType@@QAE@XZ	00cb1d00	00cab370
-??0CUnknown@@QAE@PBGPAUIUnknown@@@Z	00cacb80	00cab370
 __imp__lstrlenW@4	0143fe48	00cab370
 ??_7CBufferedReader_00cab6d0@@6B@	012bf6e0	00cab6d0
 ?FreeBuffer@CBufferedReader_00cab6d0@@QAEXPAX@Z	00cb1f20	00cab6d0
@@ -5055,7 +5054,6 @@ _IID_IPinConnection	012a93f4	00cab990
 ??_7CVsyncCallbackTimer_00cabe00@@6B@	012bf69c	00cabe00
 ?CopyFrom@CVsyncCallbackTimerInfo_00cabe00@@QAEXPBU1@@Z	00cb1540	00cabe00
 ??0CEntryBase_00cac070@@QAE@JJJJJJ@Z	00cac070	00cac260
-??0CUnknown@@QAE@PBDPAUIUnknown@@@Z	00cacc80	00cac830
 ??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	00cabe00	00cac890
 __imp__InterlockedIncrement@4	0143fd34	00cacb80
 @Helper_caf070@4	00caefb0	00caf070
@@ -12340,8 +12338,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$ForEachMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@UCGameScriptInterface_MsgOnLevelLoaded_Callback@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABUCGameScriptInterface_MsgOnLevelLoaded_Callback@@@Z	008ad050	0089ac10
 ?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCCharString@@1111KM_N2@Z	00493049	0089e540
 ?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCCharString@@111KM_N2@Z	00492fb4	0089e540
-?__find@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z	008ab5d0	008a80f0
-?push_back@CScriptThingVector@@QAEXABVCScriptThing@@@Z	008adf90	008a80f0
 ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	005ed860	008a8570
 ??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	008ad950	008a86c0
 ??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	008ad710	008a86c0
@@ -14975,7 +14971,6 @@ __imp__GetModuleHandleW@4	0143fea4	00cb0d80
 @floor0_free_info@4	00ca3580	00ca3600
 ??0CAutoLock@@QAE@PAVCCritSec@@@Z	00ca48a0	00ca7210
 ?InitMediaType@CMediaType@@QAEXXZ	00cb1ac0	00ca8370
-??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z	00cab370	00cab770
 ??_7CDynamicOutputPin@@6B@	012bf738	00cab770
 ??_7CDynamicOutputPin@@6BCUnknown@@@	012bf7a8	00cab770
 ??_7CDynamicOutputPin@@6BIPin@@@	012bf760	00cab770
@@ -40244,7 +40239,6 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z	0049c780	005163b0
 ?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z	0049c780	00516830
 ??ACSuitPartMap@@QAEAAJABJ@Z	005bbbf3	005b5be6
-?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	00617780	005fd1d0
 ??1?$vector@VCConversation@@U?$allocator@VCConversation@@@std@@@std@@QAE@XZ	00440c40	007e5920
 ?DisplayMiniGameInfo@CDrawQuestInfo@@QAEXJJJ@Z	00654593	007e62d0
 ?GetActionName@@YI_NABVCActionInputControl@@AAVCWideString@@_N@Z	00446720	0049124e
@@ -40624,7 +40618,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CArrayDefString@N_004ec4b0@@QAE@ABV01@@Z	004ec4b0	004ec46d
 ??0CBase@@QAE@XZ	0099a2f0	009d58d0
 ??0CBaseIntelligentPointer@N_00c167b0@@QAE@XZ	00c167b0	00c48d90
-??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z	00cac070	00cac300
 ??0CCharString@N_00673e10@@QAE@ABU01@@Z	00673e10	00674a80
 ??0CCharString@N_0099b720@@QAE@ABU01@@Z	0099b720	004b8330
 ??0CCharStringMember@N_0099aed0@@QAE@XZ	0099aed0	004060e0
@@ -47514,3 +47507,14 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ	00adac30	00adac30
 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z	00adba40	00adba40
 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z	00adb740	00adba40
+?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@IAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z	00618550	005fd1d0
+?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	008a80f0	008a80f0
+??$__find@PAVCScriptThing@@V1@@std@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	008ab5d0	008a80f0
+??0CUnknown@@QAE@PBDPAUIUnknown@@@Z	00cacb80	00cab370
+??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	00cab370	00cab370
+??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	00cab770	00cab770
+??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z	00cabae0	00cabae0
+??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	00cac070	00cac070
+??0CUnknown@@QAE@PBGPAUIUnknown@@@Z	00cacc80	00cac070
+??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	00cac300	00cac300
+??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	00cac570	00cac570

@@ -1,7 +1,10 @@
-// DirectShow CBasePin wide-object-name constructor, native CAB370.
+// CBasePin::CBasePin(CHAR* pObjectName, ...) -- amfilter.cpp, the CHAR overload (it calls CUnknown(LPCSTR, LPUNKNOWN) 0x00CACB80).
+// Leaf: ??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+// Flags: /O2 /Oy /W3 /GX
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z -- 250 bytes verified against Fable.exe 0x00CAB370
 // SDK abstract novtable interfaces preserved; no production vtable emitted.
 // Genuine SDK CBaseObject is distinct from Fable engine CBaseObject.
+// B_SH_DSHOW_CTORS (2026-12-22): the object-name parameter is CHAR*: this is the overload that calls CUnknown(LPCSTR, IUnknown*) 0x00CACB80. Bytes unchanged.
 #include <stddef.h>
 #ifndef _MSC_VER
 #define __declspec(x)
@@ -16,10 +19,10 @@ typedef LONG HRESULT;typedef ULONG DWORD;typedef int BOOL;typedef void* HANDLE;
 struct GUID {ULONG Data1;unsigned short Data2,Data3;unsigned char Data4[8];};
 struct __declspec(novtable) IUnknown {virtual HRESULT __stdcall QueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall AddRef()=0;virtual ULONG __stdcall Release()=0;};
 struct __declspec(novtable) INonDelegatingUnknown {virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall NonDelegatingAddRef()=0;virtual ULONG __stdcall NonDelegatingRelease()=0;};
-class CBaseObject { public:CBaseObject(const wchar_t*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
-struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;volatile LONG m_cRef;CUnknown(const wchar_t*,IUnknown*);virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
-struct CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
-enum PIN_DIRECTION {PINDIR_INPUT,PINDIR_OUTPUT};
+class CBaseObject { public:CBaseObject(const char*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
+struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;volatile LONG m_cRef;CUnknown(const char*,IUnknown*);virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
+class CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
+typedef enum _PinDirection {PINDIR_INPUT,PINDIR_OUTPUT} PIN_DIRECTION;
 struct AM_MEDIA_TYPE {GUID majortype,subtype;BOOL bFixedSizeSamples,bTemporalCompression;ULONG lSampleSize;GUID formattype;IUnknown* pUnk;ULONG cbFormat;unsigned char* pbFormat;};
 struct CMediaType:AM_MEDIA_TYPE {CMediaType();~CMediaType();};
 struct PIN_INFO;struct ALLOCATOR_PROPERTIES;
@@ -38,13 +41,13 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITIC
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventW(void*,BOOL,BOOL,const wchar_t*);
 HRESULT AmGetLastErrorToHResult(); //CB0BC0 actual __cdecl
-struct CCritSec {CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
+class CCritSec { public:CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
 #define UNKNOWN_METHODS HRESULT __stdcall QueryInterface(const GUID&,void**);ULONG __stdcall AddRef();ULONG __stdcall Release();
 struct CRefTime {REFERENCE_TIME m_time;CRefTime():m_time(0){} CRefTime(REFERENCE_TIME t):m_time(t){}};
 struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
  wchar_t* m_pName;IPin* m_Connected;PIN_DIRECTION m_dir;CCritSec* m_pLock;bool m_bRunTimeError,m_bCanReconnectWhenActive,m_bTryMyTypesFirst;
  CBaseFilter* m_pFilter;IQualityControl* m_pQSink;LONG m_TypeVersion;CMediaType m_mt;CRefTime m_tStart,m_tStop;double m_dRate;
- CBasePin(const wchar_t*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAB370
+ CBasePin(char*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAB370
  virtual ~CBasePin();UNKNOWN_METHODS
  HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingRelease();ULONG __stdcall NonDelegatingAddRef();
  HRESULT __stdcall Connect(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall ReceiveConnection(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall Disconnect();HRESULT __stdcall ConnectedTo(IPin**);HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE*);
@@ -58,6 +61,6 @@ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
 #include <string.h>
 #include <new>
 extern "C" __declspec(dllimport) int __stdcall lstrlenW(const wchar_t*);
-CBasePin::CBasePin(const wchar_t* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin,PIN_DIRECTION dir)
+CBasePin::CBasePin(char* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin,PIN_DIRECTION dir)
  :CUnknown(name,0),m_pName(0),m_Connected(0),m_dir(dir),m_pLock(lock),m_bRunTimeError(false),m_bCanReconnectWhenActive(false),m_bTryMyTypesFirst(false),m_pFilter(filter),m_pQSink(0),m_TypeVersion(1),m_tStart(),m_tStop(SDK_MAX_TIME),m_dRate(1.0)
 {if(pin){int length=lstrlenW(pin)+1;int bytes=length*sizeof(wchar_t);m_pName=new wchar_t[length];if(m_pName)memcpy(m_pName,pin,bytes);}}

@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/ca/CBaseFilter_CBaseFilter_00cac830.cpp: new local class _GUID (no shared header)
