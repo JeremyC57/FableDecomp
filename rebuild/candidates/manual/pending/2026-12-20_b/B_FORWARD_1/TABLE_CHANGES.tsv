@@ -1,0 +1,29 @@
+action	symbol	target	witness	note
+delete	??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEXVCIsNavigator@@@Z	00a155c0	00a1cb40	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00a1cb40,00a1cc30,00a1ceb0,00a1e370)
+delete	?Notify@SubObject@@QAEXPAX@Z	00a155c0	00a1a150	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00a1a150)
+delete	?SetQuestPersistentFlagForItems@CCategory@@QAEX_N@Z	005bc7a6	005bca05	respell_batch B_FORWARD_1: every binder of this spelling is respelt (005bca05)
+delete	_ForwardTarget_00558aa0	00558aa0	00558b00	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00558b00)
+delete	_ForwardTarget_005850fd	005850fd	0058a724	respell_batch B_FORWARD_1: every binder of this spelling is respelt (0058a724)
+delete	_ForwardTarget_005bca05	005bca05	005bcf4c	respell_batch B_FORWARD_1: every binder of this spelling is respelt (005bcf4c)
+delete	_ForwardTarget_006a4ba0	006a4ba0	00661a60	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00661a60)
+delete	_ForwardTarget_008153c0	008153c0	00815870	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00815870)
+delete	_ForwardTarget_0099a300	0099a300	00a44610	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00a44610)
+delete	_ForwardTarget_0099eae0	0099eae0	008fe93b	respell_batch B_FORWARD_1: every binder of this spelling is respelt (008fe93b)
+delete	_ForwardTarget_00a16eb0	00a16eb0	00a155c0	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00a155c0)
+delete	_ForwardTarget_00c363e0	00c363e0	00c36490	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00c36490)
+delete	_ForwardTarget_00c3aa40	00c3aa40	00c2da10	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00c2da10)
+delete	_ForwardTarget_00c46dc0	00c46dc0	00c466b0	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00c466b0)
+delete	_ForwardTarget_00c4aa30	00c4aa30	00c3aa30	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00c3aa30)
+delete	_ForwardTarget_00c4b270	00c4b270	00c3a9d0	respell_batch B_FORWARD_1: every binder of this spelling is respelt (00c3a9d0)
+add	??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ	00558b00	00558b00	respell_batch B_FORWARD_1: the PDB spelling, bound by 00558b00
+add	?GetStyleCardsListUIComponent@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z	005850fd	0058a724	respell_batch B_FORWARD_1: the PDB spelling, bound by 0058a724
+add	?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z	005bca05	005bca05	respell_batch B_FORWARD_1: the PDB spelling, bound by 005bca05
+add	?SetQuestPersistentFlagForItems@CCategory@NInventory@@QAEX_N@Z	005bc7a6	005bca05	respell_batch B_FORWARD_1: the PDB spelling, bound by 005bca05
+add	?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABVC3DVector@@@Z	008153c0	00815870	respell_batch B_FORWARD_1: the PDB spelling, bound by 00815870
+add	?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ	009c3510	009c3510	respell_batch B_FORWARD_1: the PDB spelling, bound by 009c3510
+add	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z	00a155c0	00a155c0	respell_batch B_FORWARD_1: the PDB spelling, bound by 00a155c0
+add	??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEXVCIsNavigator@@@Z	00a16eb0	00a155c0	respell_batch B_FORWARD_1: the PDB spelling, bound by 00a155c0
+add	?GetPosition@CBufferedRangeReader@@QBEKXZ	00c3aa40	00c2da10	respell_batch B_FORWARD_1: the PDB spelling, bound by 00c2da10
+add	?PostFinish@CSequenceTrack@@QAEXPAX@Z	00c363e0	00c363e0	respell_batch B_FORWARD_1: the PDB spelling, bound by 00c363e0
+add	__ehhandler$?PostFinish@CSequenceTrack@@QAEXPAX@Z	01214463	00c363e0	respell_batch B_FORWARD_1: the PDB spelling, bound by 00c363e0
+add	??8@YI_NABUSRegionLookupKey@@0@Z	00c466b0	00c466b0	respell_batch B_FORWARD_1: the PDB spelling, bound by 00c466b0

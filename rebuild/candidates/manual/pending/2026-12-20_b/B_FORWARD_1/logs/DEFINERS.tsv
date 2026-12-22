@@ -1,0 +1,17 @@
+home	definer	in_kit	result	symbol
+00558b00	00558660	landed	IDENTICAL	??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+00558b00	00558b10	landed	IDENTICAL	??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+00558b00	00558b20	landed	IDENTICAL	??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+008fe93b	0121f86f	landed	IDENTICAL	??1CAIStateGroupInfo@@QAE@XZ
+008fe93b	0122a20a	landed	IDENTICAL	??1CAIStateGroupInfo@@QAE@XZ
+00a155c0	00a1a0a0	landed	DIFFERENT	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+00a155c0	00a1a7e0	landed	DIFFERENT	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+00a155c0	00a1ceb0	landed	DIFFERENT	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+00a155c0	00a1d290	landed	DIFFERENT	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+00a155c0	00a1e370	landed	DIFFERENT	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+00a155c0	00a21640	landed	DIFFERENT	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+00a155c0	00a224d0	landed	DIFFERENT	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+009c3510	009c3530	landed	IDENTICAL	?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ
+009c3510	009c4330	landed	IDENTICAL	?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ
+009c3510	009c4440	landed	IDENTICAL	?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ
+009c3510	009c53a0	landed	IDENTICAL	?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ
