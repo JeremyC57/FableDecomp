@@ -1,0 +1,9 @@
+home copy_in verdict symbol
+0040f8a0 004312b4 IDENTICAL ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+0040f8a0 0045c95a IDENTICAL ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+0040f8a0 0046461d IDENTICAL ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+0040f8a0 004648a1 IDENTICAL ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+0040f8a0 00520670 IDENTICAL ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+0040f8a0 00521620 IDENTICAL ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+0040f8a0 00632b90 IDENTICAL ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+COPIES 7, 0 not IDENTICAL
