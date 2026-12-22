@@ -2736,3 +2736,4 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CFontBankStateBlock.h	naming	claimed	B_DELDTOR_2: add-only opt-in FABLE_RETAIL_CFONTBANKSTATEBLOCK_IMPLICIT_DTOR
 2026-12-22	B	rebuild/include/engine/CStreamingFontBankStateBlock.h	naming	claimed	B_DELDTOR_2: add-only opt-in FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_IMPLICIT_DTOR, FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_STATE
 2026-12-22	B	0041b800,004c0050,004dc737,004dc991,004df14b,005482d0,00548350,0054f5c0,0057cdb5,00651a7e,0071afe0,0076e620,007ca830,00953630,00af0380,00afb7c0,00b1a640,00b3a180,00b3a910,00b3aae0,00bfbbc0,00bfbc80,00bfbd80	naming	claimed	PRIMITIVEHANDLE_LOCAL: local models whose destructor copy never releases the primitive
+2026-12-22	B	rebuild/include/engine/CEnginePrimitiveHandle.h	naming	claimed	B_PRIMHANDLE_1: add-only opt-in FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
