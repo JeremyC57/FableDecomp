@@ -1,0 +1,3 @@
+source	address	unit	reason
+NE3_POOL_1	0x0041A7C0	pick-any debt (copy)	??0C2DBoxF@@QAE@ABV0@@Z: emitted by 1 row(s): 00646f67 (34-byte copy with a frame pointer; unreferenced in each object, at HEAD already; the home 0x0041A7C0 links first)
+NE3_POOL_1	0x00643BEF	pick-any debt (copy)	?GFToScreen@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z: emitted by 4 row(s): 00644677 00646f67 0064e978 0064fdb4 (25-byte copy: the implicit C2DBoxF copy is expanded in it; 25-byte copy: the box copy is expanded in it; unreferenced in each object, at HEAD already; the home 0x00643BEF links first)
