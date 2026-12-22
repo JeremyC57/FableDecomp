@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006bcc10	B4D3	self	self	hand_port	??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z	006bcc10	
+00a7d050	B4D3	self	self	hand_port	??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z	00a7d050	
+00c33400	B4D3	self	self	hand_port	_CODA_GetCaps@4	00c33400	
+00c36150	B4D3	self	self	hand_port	?Wait@CSemaphore@@QAEJK@Z	00c36150	
+006bcc10	B4D3	binder	binder	hand_port	??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z	006d7e10	
+00a7d050	B4D3	binder	binder	hand_port	??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z	00a76a80	
+00c36150	B4D3	binder	binder	hand_port	?Wait@CSemaphore@@QAEJK@Z	00c2a2a0	

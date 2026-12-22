@@ -1,0 +1,4 @@
+006bcc10	??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z
+00a7d050	??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z
+00c33400	_CODA_GetCaps@4	RELOCATION_MATCH	_CODA_GetCaps@4
+00c36150	?Wait@CSemaphore@@QAEJK@Z	RELOCATION_MATCH	?Wait@CSemaphore@@QAEJK@Z

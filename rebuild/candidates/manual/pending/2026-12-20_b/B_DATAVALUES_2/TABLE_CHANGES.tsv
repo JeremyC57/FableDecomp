@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?Wait@CWaitableHandle@@QAEJK@Z	00c36150	00c2a2a0	respell_batch B_DATAVALUES_2: every binder of this spelling is respelt (00c2a2a0)
+delete	?find@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z	00a7d050	00a76a80	respell_batch B_DATAVALUES_2: every binder of this spelling is respelt (00a76a80)
+delete	?g_cmp@@3P6GHPAD0@ZA	0143feac	00c36150	respell_batch B_DATAVALUES_2: every binder of this spelling is respelt (00c36150)
+delete	?g_defaults_0139c988@@3USBlock160@@A	0139c988	00c33400	respell_batch B_DATAVALUES_2: every binder of this spelling is respelt (00c33400)
+delete	?g_maxDrawDistance@@3MA	01399508	00aeaa00	respell_batch B_DATAVALUES_2: every binder of this spelling is respelt (00aeaa00)
+delete	?g_value_01399504@@3HA	01399504	00aea9f0	respell_batch B_DATAVALUES_2: every binder of this spelling is respelt (00aea9f0)
+add	?TickRate@NParticleEngine@@3JA	01399504	00aea9f0	respell_batch B_DATAVALUES_2: the PDB spelling, bound by 00aea9f0
+add	?OneOverTickRate@NParticleEngine@@3MA	01399508	00aeaa00	respell_batch B_DATAVALUES_2: the PDB spelling, bound by 00aeaa00
+add	?Wait@CSemaphore@@QAEJK@Z	00c36150	00c2a2a0	respell_batch B_DATAVALUES_2: the PDB spelling, bound by 00c2a2a0
+add	_CODA_GetCaps@4	00c33400	00c33400	respell_batch B_DATAVALUES_2: the PDB spelling, bound by 00c33400
