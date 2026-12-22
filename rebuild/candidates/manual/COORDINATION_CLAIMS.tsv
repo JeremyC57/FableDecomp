@@ -2742,3 +2742,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00839940	naming	claimed	PRIMITIVEHANDLE_LOCAL_2: double Delete in 00839940
 2026-12-22	B	00be65a0,00be8dc0,00be63f0,00be8db0	naming	claimed	slot functions of the table of 00be6090 (CLandscapeBackgroundPatch): own names
 2026-12-22	B	00be5ca0	naming	claimed	B_DELDTOR_3 (with header opt-ins in CLandscapeBackgroundPatch.h, CPatchTesselationEdgeStrip.h): InvalidateEdge
+2026-12-22	B	004308f0	naming	claimed	B_TREE_ERASE_3: slot 20 of the table of 004317d0 takes its PDB name
