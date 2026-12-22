@@ -2722,3 +2722,4 @@ date	account	item	kind	status	note
 2026-12-22	B	008a9e00,008aa050,008aa2b0,008aa510	naming	claimed	TREE_BOUNDS_3: callers of 008ae380 whose range erase passes the wrong node
 2026-12-22	B	rebuild/include/engine/CSalOpenALReverb.h	naming	claimed	B_SALREVERB_1: add-only opt-ins FABLE_RETAIL_CSALREVERB_INLINE_DTOR, FABLE_RETAIL_CSALBASEREVERB_CTOR, FABLE_RETAIL_CSALOPENALREVERB_CTOR
 2026-12-22	B	00a3e290,00a3f9c0,00a3f9e0,00a3ef00	naming	done	released to A (GEN5), not started by B
+2026-12-22	B	004c6140,0058148d,005b4a95,005b4eba,005cacb9,009d6350	naming	claimed	ERASEKEY_SCAN: rows whose range erase passes the wrong node
