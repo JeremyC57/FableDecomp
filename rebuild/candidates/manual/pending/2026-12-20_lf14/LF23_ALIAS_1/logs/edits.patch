@@ -1,0 +1,1691 @@
+diff --git a/rebuild/src/compiled/00/44/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_LowerBound_00447c80.cpp b/rebuild/src/compiled/00/44/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_LowerBound_00447c80.cpp
+index 745b79c8d3..ff1ecfeb18 100644
+--- a/rebuild/src/compiled/00/44/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_LowerBound_00447c80.cpp
++++ b/rebuild/src/compiled/00/44/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_LowerBound_00447c80.cpp
+@@ -1,55 +1,25 @@
+-// CVectorMap<long,CIntelligentPointer<CThing>,CKeyPairCompareLess<long,CIntelligentPointer<CThing> > >::LowerBound(const long& key) -- binary search of the sorted 12-byte entries for the first key not below `key`
+-// Leaf: ?LowerBound@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@ABJ@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe @ 0x00447C80, 82 bytes, `ret 4`; callers 0x00445BEE, 0x00445C52, 0x00445CD6, 0x00446B51, 0x00446BA1,
+-// 0x00446D61, 0x00448169 -- these include CGamePlayerInterface's Controls map (+0x7a8, EGameAction -> CCountedPointer, also
+-// 12-byte entries), so this is one folded body for several 12-byte-entry CVectorMap instances. 0x00447CE0 next to it is
+-// the matching UpperBound (`key < entry` test), not a twin. Ego_r.pdb
+-// ?LowerBound@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@...@@QAE?AV?$_Vector_iterator@...@std@@ABJ@Z (Dinkumware
+-// iterator there; the retail STLport iterator is a plain pointer returned in eax).
+-// Body: the inline lower_bound -- count = (last - first) / 12; while (count > 0) { half = count / 2; if (first[half].first
+-// < key) { first += half + 1; count -= half + 1; } else count = half; } return first.
+-// Layout: STLport vector {first, last, end_of_storage}; entry pair<long, CIntelligentPointer<CThing> > = 12 bytes (key
+-// +0, the 8-byte intelligent pointer +4).
+-// Shape: the key read once before the loop (`mov edi,[eax]`); `count -= half + 1` as `count += -1 - half`.
+-class CThing;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-};
+-}
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const std::pair<K, V>& entry, const K& key) const { return entry.first < key; }
+-};
+-template <class K, class V, class C> class CVectorMap {
+-public:
+-    typedef std::pair<K, V> value_type;
+-    value_type* First;                                   // +0x00
+-    value_type* Last;                                    // +0x04
+-    value_type* EndOfStorage;                            // +0x08
+-    value_type* LowerBound(const K& key);
+-};
+-template <class K, class V, class C>
+-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::LowerBound(const K& key)
+-{
+-    value_type* first = First;
+-    int count = Last - First;
+-    C comp;
+-    while (count > 0)
+-    {
+-        int half = count / 2;
+-        value_type* middle = first + half;
+-        if (comp(*middle, key))
+-        {
+-            first = middle + 1;
+-            count -= half + 1;
+-        }
+-        else
+-            count = half;
+-    }
+-    return first;
+-}
+-template class CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing> > >;
+\ No newline at end of file
++// public: struct std::pair<enum EGameAction, class CCountedPointer<class CInputTypeBase const>> const * __thiscall CVectorMap<enum EGameAction, class CCountedPointer<class CInputTypeBase const>, class C
++// Leaf: ?LowerBound@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QBEPBU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@ABW4EGameAction@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00447C80; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x00446D10 (CGamePlayerInterface::IsControlInputSharedBetweenGameActions) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?LowerBound@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCT....
++// Model: the caller 0x00446D10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_SHARED_CONTROLS_PASS29
++#define FABLE_RETAIL_COMBAT_INPUT_PASS26
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CVECTORMAP_INLINE_CONST_LOWERBOUND
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
++#include "engine/EGameAction.h"
++#include "engine/CInputTypeBase.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++#include "engine/CGamePlayerInterface.h"
++
++template std::pair<EGameAction, CCountedPointer<CInputTypeBase const> > const * CVectorMap<EGameAction, CCountedPointer<CInputTypeBase const>, CKeyPairCompareLess<EGameAction, CCountedPointer<CInputTypeBase const> > >::LowerBound(EGameAction const &) const;
+diff --git a/rebuild/src/compiled/00/44/unattributed_UpperBoundCVectorMap00447ce0_00447ce0.cpp b/rebuild/src/compiled/00/44/unattributed_UpperBoundCVectorMap00447ce0_00447ce0.cpp
+index 5d6f880369..79d80f1ab2 100644
+--- a/rebuild/src/compiled/00/44/unattributed_UpperBoundCVectorMap00447ce0_00447ce0.cpp
++++ b/rebuild/src/compiled/00/44/unattributed_UpperBoundCVectorMap00447ce0_00447ce0.cpp
+@@ -1,39 +1,25 @@
+-// CVectorMap_00447ce0::UpperBound(const long&) -- binary search for the first 12-byte entry whose signed dword key at +0 is greater than the key
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00447CE0, oracle length 82 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,[ecx] ; mov ecx,[ecx+4] ; sub ecx,esi ; mov eax,magic ; imul ecx ; sar edx,k ; mov ecx,edx ; shr ecx,1Fh ; add ecx,edx ; test ecx,ecx ; jle R ; mov eax,[key] ; push ebx ; push edi ; mov edi,[eax] ; L: mov eax,ecx ; cdq ; sub eax,edx ; sar eax,1 ; lea edx,[eax*N] ; mov ebx,[esi+edx*4] ; cmp edi,ebx ; lea edx,[esi+edx*4] ; jl H ; lea esi,[edx+0xc] ; or edx,-1 ; sub edx,eax ; add ecx,edx ; jmp T ; H: mov ecx,eax ; T: test ecx,ecx ; jg L ; pop edi ; pop ebx ; R: mov eax,esi ; pop esi ; ret 4
+-// Dinkumware `upper_bound` over the map's contiguous 12-byte entries (count = byte span divided
+-// by 12 through the multiply-by-reciprocal idiom): halve the count, and unless the key is less
+-// than the middle entry's key step past the middle (`count -= half + 1`), else keep the lower
+-// half; the key reference is read once. The negated comparison puts the advance in the
+-// fall-through block. The manifest label is propagated; the entry's payload is opaque. One of
+-// 8 bodies of this shape.
+-struct SEntry {
+-    long m_key;                            // +0 signed key
+-    unsigned char _payload[0xc - 4];
+-};
++// public: struct std::pair<enum EGameAction, class CCountedPointer<class CInputTypeBase const>> const * __thiscall CVectorMap<enum EGameAction, class CCountedPointer<class CInputTypeBase const>, class C
++// Leaf: ?UpperBound@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QBEPBU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@ABW4EGameAction@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00447CE0; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x00446D10 (CGamePlayerInterface::IsControlInputSharedBetweenGameActions) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?UpperBound_CVectorMap_00447ce0@CVectorMap_00447ce0@@QAEPAUSEntry@@ABJ@Z.
++// Model: the caller 0x00446D10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_SHARED_CONTROLS_PASS29
++#define FABLE_RETAIL_COMBAT_INPUT_PASS26
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CVECTORMAP_INLINE_CONST_LOWERBOUND
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
++#include "engine/EGameAction.h"
++#include "engine/CInputTypeBase.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++#include "engine/CGamePlayerInterface.h"
+ 
+-struct CVectorMap_00447ce0 {
+-    SEntry* m_begin;
+-    SEntry* m_end;
+-    SEntry* UpperBound_CVectorMap_00447ce0(const long& key);
+-};
+-
+-SEntry* CVectorMap_00447ce0::UpperBound_CVectorMap_00447ce0(const long& key)
+-{
+-    SEntry* first = m_begin;
+-    long count = m_end - m_begin;
+-    while (0 < count) {
+-        long half = count / 2;
+-        SEntry* mid = first + half;
+-        if (!(key < mid->m_key)) {
+-            first = ++mid;
+-            count -= half + 1;
+-        }
+-        else
+-            count = half;
+-    }
+-    return first;
+-}
+\ No newline at end of file
++template std::pair<EGameAction, CCountedPointer<CInputTypeBase const> > const * CVectorMap<EGameAction, CCountedPointer<CInputTypeBase const>, CKeyPairCompareLess<EGameAction, CCountedPointer<CInputTypeBase const> > >::UpperBound(EGameAction const &) const;
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450e92.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450e92.cpp
+index 365a176c3e..e870dc4a8e 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450e92.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450e92.cpp
+@@ -1,27 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: OnKill
+-struct Node {
+-    void* f0;
+-    void* f4;
+-    Node* f8;
+-    Node* fc;
+-};
+-class CTCCarryable { public:
+-    Node* head;
+-    int count;
+-};
+-extern void __stdcall freeNode(void* p);
++// public: void __thiscall std::_Rb_tree<enum EHeroTrainableStatType, struct std::pair<enum EHeroTrainableStatType const, long>, struct std::_Select1st<struct std::pair<enum EHeroTrainableStatType const,
++// Leaf: ?clear@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00450E92; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x004621E9 (public: class std::_Rb_tree<enum EHeroTrainableStatType, struct std::pair<enum EHeroTraina) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
++// Model: the caller 0x004621E9's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++#include "engine/EHeroTrainableStatType.h"
+ 
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->count != 0) {
+-        Node* n = self->head;
+-        freeNode(n->f4);
+-        n = self->head;
+-        n->f8 = n;
+-        self->head->f4 = 0;
+-        n = self->head;
+-        n->fc = n;
+-        self->count = 0;
+-    }
+-}
+\ No newline at end of file
++#pragma optimize("s", on)
++template void std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, long> > >::clear();
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp
+index 98b82ccbb3..64c480bf98 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp
+@@ -1,26 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: OnKill
+-struct Node {
+-    void* field0;    // +0x0
+-    void* next;      // +0x4
+-    void* field8;    // +0x8
+-    void* fieldC;    // +0xC
+-};
++// public: void __thiscall std::_Rb_tree<enum EWorldMapNameGraphic, struct std::pair<enum EWorldMapNameGraphic const, unsigned long>, struct std::_Select1st<struct std::pair<enum EWorldMapNameGraphic con
++// Leaf: ?clear@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00450F50; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x00462FE4 (public: class std::_Rb_tree<enum EWorldMapNameGraphic, struct std::pair<enum EWorldMapName) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
++// Model: the caller 0x00462FE4's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++enum EWorldMapNameGraphic;
+ 
+-class CTCCarryable { public:
+-    Node* obj;       // +0x0
+-    int   count;     // +0x4
+-};
+-
+-extern void __stdcall ReleaseThing(void* p);
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->count != 0) {
+-        ReleaseThing(self->obj->next);
+-        self->obj->field8 = self->obj;
+-        self->obj->next = 0;
+-        self->obj->fieldC = self->obj;
+-        self->count = 0;
+-    }
+-}
+\ No newline at end of file
++#pragma optimize("s", on)
++template void std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long> >, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> > >::clear();
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp
+index ea25a800b9..cd7b76e672 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp
+@@ -1,15 +1,21 @@
+-#pragma optimize("s",on)
+-// Leaf: OnKill
+-extern void __stdcall FreeNode_00450747(void* p);
+-struct ListNode { ListNode* nextish; void* freeptr; ListNode* nxt; ListNode* prv; };
+-class CTCCarryable { public: ListNode* head; int count; };
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->count != 0) {
+-        FreeNode_00450747(self->head->freeptr);
+-        self->head->nxt = self->head;
+-        self->head->freeptr = 0;
+-        self->head->prv = self->head;
+-        self->count = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall std::_Rb_tree<long, struct std::pair<long const, class CBlendedParticleEffectSet>, struct std::_Select1st<struct std::pair<long const, class CBlendedParticleEffectSet>>, struct
++// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00450FAC; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x0045C19F (public: class std::_Rb_tree<long, struct std::pair<long const, class CBlendedParticleEffec) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
++// Model: the caller 0x0045C19F's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++class CBlendedParticleEffectSet {    
++public:
++    long Particle1Index;     
++    float Particle1Value;    
++    long Particle2Index;     
++    float Particle2Value;    
++};
++
++#pragma optimize("s", on)
++template void std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet> >, std::less<long>, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >::clear();
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450ff9.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450ff9.cpp
+index 48b341a2ce..5a2778a1c1 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450ff9.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450ff9.cpp
+@@ -1,15 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: OnKill
+-struct Node { void* p0; void* f4; Node* f8; Node* fc; };
+-class CTCCarryable { public: Node* head; long count; };
+-extern void __stdcall FreeChunk(void* p);
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->count != 0) {
+-        FreeChunk(self->head->f4);
+-        self->head->f8 = self->head;
+-        self->head->f4 = 0;
+-        self->head->fc = self->head;
+-        self->count = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall std::_Rb_tree<enum ECombatCreatureType, struct std::pair<enum ECombatCreatureType const, long>, struct std::_Select1st<struct std::pair<enum ECombatCreatureType const, long>>, 
++// Leaf: ?clear@?$_Rb_tree@W4ECombatCreatureType@@U?$pair@$$CBW4ECombatCreatureType@@J@std@@U?$_Select1st@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@U?$less@W4ECombatCreatureType@@@3@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00450FF9; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x0045C3CF (public: class std::_Rb_tree<enum ECombatCreatureType, struct std::pair<enum ECombatCreatur) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
++// Model: the caller 0x0045C3CF's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++#include "engine/ECombatCreatureType.h"
++
++#pragma optimize("s", on)
++template void std::_Rb_tree<ECombatCreatureType, std::pair<ECombatCreatureType const, long>, std::_Select1st<std::pair<ECombatCreatureType const, long> >, std::less<ECombatCreatureType>, std::allocator<std::pair<ECombatCreatureType const, long> > >::clear();
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00451159.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00451159.cpp
+index b3c1138660..4472b4ffc8 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00451159.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00451159.cpp
+@@ -1,30 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: OnKill
+-struct ListHead {
+-    void* pad0;    /* +0 */
+-    void* next;    /* +4 */
+-    void* prev8;   /* +8 */
+-    void* prev12;  /* +0xc */
+-};
++// public: void __thiscall std::_Rb_tree<enum EOpinionDeedType, struct std::pair<enum EOpinionDeedType const, bool>, struct std::_Select1st<struct std::pair<enum EOpinionDeedType const, bool>>, struct st
++// Leaf: ?clear@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00451159; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x0045E1AE (public: class std::_Rb_tree<enum EOpinionDeedType, struct std::pair<enum EOpinionDeedType ) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
++// Model: the caller 0x0045E1AE's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++#include "engine/EOpinionDeedType.h"
+ 
+-extern void __stdcall FreeNode_00450828(void* p);
+-
+-class CTCCarryable { public:
+-    ListHead* head;  /* +0 */
+-    int flag;        /* +4 */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->flag != 0) {
+-        ListHead* h = self->head;
+-        FreeNode_00450828(h->next);
+-        h = self->head;
+-        h->prev8 = h;
+-        h = self->head;
+-        h->next = 0;
+-        h = self->head;
+-        h->prev12 = h;
+-        self->flag = 0;
+-    }
+-}
+\ No newline at end of file
++#pragma optimize("s", on)
++template void std::_Rb_tree<EOpinionDeedType, std::pair<EOpinionDeedType const, bool>, std::_Select1st<std::pair<EOpinionDeedType const, bool> >, std::less<EOpinionDeedType>, std::allocator<std::pair<EOpinionDeedType const, bool> > >::clear();
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511a6.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511a6.cpp
+index f6a58ce8f5..64e12b12af 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511a6.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511a6.cpp
+@@ -1,25 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: OnKill
+-struct Node {
+-    Node* v0;     // +0
+-    int   v4;     // +4
+-    Node* v8;     // +8
+-    Node* vc;     // +0xc
+-};
+-struct List {
+-    Node* head;   // +0
+-    int   node;   // +4
+-};
+-extern void __stdcall FreeNode(int p);
++// public: void __thiscall std::_Rb_tree<enum EOpinionAttitudeType, struct std::pair<enum EOpinionAttitudeType const, bool>, struct std::_Select1st<struct std::pair<enum EOpinionAttitudeType const, bool>
++// Leaf: ?clear@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004511A6; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x0045E694 (public: class std::_Rb_tree<enum EOpinionAttitudeType, struct std::pair<enum EOpinionAttit) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAUList@@@Z.
++// Model: the caller 0x0045E694's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++#include "engine/EOpinionAttitudeType.h"
+ 
+-void __fastcall CTCCarryable_OnKill(List* self)
+-{
+-    if (self->node) {
+-        Node* n = self->head;
+-        FreeNode(n->v4);
+-        self->head->v8 = self->head;
+-        self->head->v4 &= 0;
+-        self->head->vc = self->head;
+-        self->node &= 0;
+-    }
+-}
+\ No newline at end of file
++#pragma optimize("s", on)
++template void std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool> >, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, bool> > >::clear();
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511f3.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511f3.cpp
+index da5fa2aefd..56afbf0428 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511f3.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511f3.cpp
+@@ -1,16 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: OnKill
+-struct Node { Node* self0; unsigned int f4; Node* f8; Node* fc; };
+-class CTCCarryable { public: Node* node; int count; };
+-extern "C" void __stdcall Freer(unsigned int x);
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->count != 0) {
+-        Node* n = self->node;
+-        Freer(n->f4);
+-        self->node->f8 = self->node;
+-        self->node->f4 = 0;
+-        self->node->fc = self->node;
+-        self->count = 0;
+-    }
+-}
+\ No newline at end of file
++// public: void __thiscall std::_Rb_tree<enum EOpinion, struct std::pair<enum EOpinion const, float>, struct std::_Select1st<struct std::pair<enum EOpinion const, float>>, struct std::less<enum EOpinion>
++// Leaf: ?clear@?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004511F3; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x0045F03A (public: class std::_Rb_tree<enum EOpinion, struct std::pair<enum EOpinion const, float>, s) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
++// Model: the caller 0x0045F03A's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++#include "engine/EOpinion.h"
++
++#pragma optimize("s", on)
++template void std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float> >, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >::clear();
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004512da.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004512da.cpp
+index 4d10b1599d..5aa8616fd6 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004512da.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004512da.cpp
+@@ -1,26 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: OnKill
+-extern void __stdcall freefn(void* p);
++// public: void __thiscall std::_Rb_tree<enum EWeaponClass, enum EWeaponClass, struct std::_Identity<enum EWeaponClass>, struct std::less<enum EWeaponClass>, class std::allocator<enum EWeaponClass>>::cle
++// Leaf: ?clear@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004512DA; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x00461BF0 (public: class std::_Rb_tree<enum EWeaponClass, enum EWeaponClass, struct std::_Identity<en) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
++// Model: the caller 0x00461BF0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
++#include "engine/EWeaponClass.h"
+ 
+-struct Node {
+-    Node* next;   /* +0x0 */
+-    void* data;   /* +0x4 */
+-    Node* a;      /* +0x8 */
+-    Node* b;      /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    Node* head;   /* +0x0 */
+-    Node* count;  /* +0x4 */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->count != 0) {
+-        freefn(self->head->data);
+-        self->head->a = self->head;
+-        self->head->data = 0;
+-        self->head->b = self->head;
+-        self->count = 0;
+-    }
+-}
+\ No newline at end of file
++#pragma optimize("s", on)
++template void std::_Rb_tree<EWeaponClass, EWeaponClass, std::_Identity<EWeaponClass>, std::less<EWeaponClass>, std::allocator<EWeaponClass> >::clear();
+diff --git a/rebuild/src/compiled/00/49/STLvectorCTexture_erase_0049b3b0.cpp b/rebuild/src/compiled/00/49/STLvectorCTexture_erase_0049b3b0.cpp
+index ab5c1ebc6f..c704606696 100644
+--- a/rebuild/src/compiled/00/49/STLvectorCTexture_erase_0049b3b0.cpp
++++ b/rebuild/src/compiled/00/49/STLvectorCTexture_erase_0049b3b0.cpp
+@@ -1,61 +1,41 @@
+-// std::vector<CTexture>::erase(CTexture*, CTexture*) -- STLport range erase of 8-byte textures: assign the tail [last, finish) down onto first, destroy the vacated tail and pull finish back; returns first
+-// Leaf: erase
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049B3B0, 104 bytes, `ret 8` (__fastcall: this -> ebp, first and last on
+-//   the stack; the iterators are raw pointers).
+-// Callees: 0x009FA1C0 CTexture::operator= (out of line, `push src ; mov ecx,dst`), 0x009F9F70 ~CTexture (byte twin of
+-//   CTexture::Uninitialise: release the D3D texture, clear the pointer, keep the 28-bit ByteLength).
+-// Callers: nine sites in CProgressDisplay (0x00499F00..0x0049B818) clearing its texture vectors.
+-// Identity: FableWin.pdb names `vector<CTexture>::erase` / `??1CTexture@@QAE@XZ`; the 8-byte element is Ego_r.pdb
+-//   CTexture { IDirect3DTexture9* PD3DTexture; ulong ByteLength:28, AllocationSource:4; } (the generated engine header
+-//   has the layout but no member functions, so the class is modelled locally like the landed CTexture users).
+-// Shape: STLport 4.x `pointer i = copy(last, _M_finish, first); _Destroy(i, _M_finish); _M_finish = i; return first;`
+-//   with the random-access `__copy` (`for (n = last - first; n > 0; --n) { *result = *first; ++first; ++result; }`,
+-//   one counted `dec ebx` loop, the source addressed as dst + (last - first)) and `_Destroy` over the tail; the two
+-//   exits are tail-duplicated (empty tail: `mov eax,ecx`).
+-// Label correction: catalogued as `Vector_EraseRange` (right idea); the element is CTexture.
+-#include "fable_compiler.h"
+-
++// public: class CTexture * __thiscall std::vector<class CTexture, class std::allocator<class CTexture>>::erase(class CTexture *, class CTexture *)
++// Leaf: ?erase@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEPAVCTexture@@PAV3@0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049B3B0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x00499D90 (CProgressDisplay::StopProgress) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?erase@CTextureVector@@QAEPAVCTexture@@PAV2@0@Z.
++// Model: the caller 0x00499D90's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTEXTURE
+-#include "engine/CTexture.h"   // NF139: was a local CTexture model (out-of-line ~CTexture bound ??1CTexture at 0x009F9F70)
+-
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+-                          _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-
+-inline CTexture* copy(CTexture* __first, CTexture* __last, CTexture* __result)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-
+-inline void _Destroy(CTexture* __pointer) { __pointer->~CTexture(); }
+-
+-inline void _Destroy(CTexture* __first, CTexture* __last)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(__first);
+-}
+-
+-struct CTextureVector {
+-    CTexture* _M_start;                                 // +0x00
+-    CTexture* _M_finish;                                // +0x04
+-    CTexture* _M_end_of_storage;                        // +0x08
+-    CTexture* erase(CTexture* __first, CTexture* __last);
+-};
+-
+-CTexture* CTextureVector::erase(CTexture* __first, CTexture* __last)
+-{
+-    CTexture* __i = copy(__last, _M_finish, __first);
+-    _Destroy(__i, _M_finish);
+-    _M_finish = __i;
+-    return __first;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CSYSTEMMANAGER
++#define FABLE_RETAIL_CDISPLAYMANAGER
++#define FABLE_RETAIL_CDISPLAYMANAGER_RENDERTARGET
++#define FABLE_RETAIL_CRENDERMANAGERCORE
++#define FABLE_RETAIL_CRENDERMANAGER2D_LOADINGSCREEN
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_GRAPHICBANK
++#define FABLE_RETAIL_SINGLETON_ISSETUP
++#include "fable_string.h"
++#include "engine/C2DBoxF.h"
++#include "engine/CRGBColour.h"
++#include "engine/CTexture.h"
++#include "engine/CSystemManager.h"
++#include "engine/CRenderManager.h"
++#include "engine/CDisplayManager.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CProgressDisplay.h"
++CSystemManager* __fastcall GFGetSystemManager();
++extern double VIRTUAL_SCREEN_WIDTH;
++extern double VIRTUAL_SCREEN_HEIGHT;
++extern bool   g_bProgressDisplayEnabled;
++extern bool   g_bProgressDisplaySuppressed;
++extern bool   g_ProgressBlackScreenA;
++extern bool   g_bSaveLoadFailed;
++
++template CTexture * std::vector<CTexture, std::allocator<CTexture> >::erase(CTexture *, CTexture *);
+diff --git a/rebuild/src/compiled/00/4a/global_ISTHINGALIVECThingBuilding_004a88f0.cpp b/rebuild/src/compiled/00/4a/global_ISTHINGALIVECThingBuilding_004a88f0.cpp
+index 3e1739bbbb..ee20d25191 100644
+--- a/rebuild/src/compiled/00/4a/global_ISTHINGALIVECThingBuilding_004a88f0.cpp
++++ b/rebuild/src/compiled/00/4a/global_ISTHINGALIVECThingBuilding_004a88f0.cpp
+@@ -1,11 +1,40 @@
+-struct CThingInner { char pad[0x91]; unsigned char flags; };
+-// Leaf: ?IS_THING_ALIVE@@YI_NPBUCThingHolder@@@Z
+-struct CThingHolder { CThingInner* inner; };
++// bool __fastcall IS_THING_ALIVE<class CThingAICreature *>(class CThingAICreature *const &)
++// Leaf: ??$IS_THING_ALIVE@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004A88F0; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Name (PDB, pdb): the retail caller 0x0065B142 (CTCVillage::EnableVillagerDefTypes) binds this address under this spelling (census) and the
++//   tracker's PDB name set spells it so.
++//   Was the stand-in spelling ?IS_THING_ALIVE@@YI_NPBUCThingHolder@@@Z.
++// Model: the caller 0x0065B142's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_ENABLE_DEF_TYPES
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCCREATURENAVIGATION
++#define FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
++#include "fable_string.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CTCVillage.h"
++#include "engine/CTCDummyVillager.h"
++#include "engine/CTCCreatureNavigation.h"
++#include "engine/CDefIndex.h"
++template<class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing) {
++ if(thing!=0) { if(!thing->IsDead())return true; }
++ return false;
++}
+ 
+-bool __fastcall IS_THING_ALIVE(const CThingHolder* self)
+-{
+-    const CThingInner* p = self->inner;
+-    if (p != 0 && (p->flags & 1) == 0)
+-        return true;
+-    return false;
+-}
+\ No newline at end of file
++template bool __fastcall IS_THING_ALIVE<CThingAICreature *>(CThingAICreature *const &);
+diff --git a/rebuild/src/compiled/00/4c/stdlist_insert_004ccc80.cpp b/rebuild/src/compiled/00/4c/stdlist_insert_004ccc80.cpp
+index 6a14cd75e8..2731b6c32d 100644
+--- a/rebuild/src/compiled/00/4c/stdlist_insert_004ccc80.cpp
++++ b/rebuild/src/compiled/00/4c/stdlist_insert_004ccc80.cpp
+@@ -1,77 +1,26 @@
+-// std::list::insert(iterator __position, const pair<CIntelligentPointer<CThing>, CTCBase*>& __x) -- (list<pair<CIntelligentPointer<CThing>, CTCBase*> >) insert a copy before position
+-// Leaf: ?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@2@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004CCC80, 89 bytes, thiscall, `ret 0Ch` (the iterator by hidden pointer, position, x).
+-// Identity (probable): the intelligent pointer stores vtable 0x01238C6C (RTTI .?AV?$CIntelligentPointer@VCThing@@@@) and the second member is a dword; its callers are 0x004C9840 (catalogued CThing::RemoveTC) and that list's push_back 0x004CD2D0; Ego_r.pdb has list<pair<CIntelligentPointer<CThing>, CTCBase*> > -- and pair<CIntelligentPointer<CThing>, long>'s insert is the separate COMDAT 0x00810C20, so this one is the CTCBase* list (the owning member is not in Ego_r.pdb's dump, hence probable).
+-// Callees: malloc 0x00BFEA0E (the 0x14-byte node), CBaseIntelligentPointer() 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90.
+-// Shape (family M092, representative 0x004CCC80): STLport 4.6 list::insert with _M_create_node inline: allocate(1), the
+-//   placement copy under its null test (STLport pair's copy constructor: the intelligent pointer through its typed
+-//   GetPItem/SetPItem, then the dword second), then the four link stores and the iterator result; speed TU.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+-class CBaseObject;
+-class CThing;
+-class CTCBase;
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
+-    CBaseObject* GetPItem() const;                          // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-    void* PData;                                            // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-};
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-    _T1 first;
+-    _T2 second;
+-};
+-struct _List_node_base {
+-    _List_node_base* _M_next;                             // +0x0
+-    _List_node_base* _M_prev;                             // +0x4
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                          // +0x8
+-};
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> struct allocator {
+-    FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return static_cast<_Tp*>(malloc(__n * sizeof(_Tp))); }
+-};
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    FABLE_FORCEINLINE _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    FABLE_FORCEINLINE _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-    struct : allocator<_Node> { _List_node_base* _M_data; } _M_node;   // _STLP_alloc_proxy: the sentinel
+-    FABLE_FORCEINLINE _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = _M_node.allocate(1);
+-        _Construct(&__p->_M_data, __x);
+-        return __p;
+-    }
+-    iterator insert(iterator __position, const _Tp& __x);
+-};
+-template <class _Tp, class _Alloc> typename list<_Tp, _Alloc>::iterator list<_Tp, _Alloc>::insert(iterator __position, const _Tp& __x)
+-{
+-    _Node* __tmp = _M_create_node(__x);
+-    _List_node_base* __n = __position._M_node;
+-    _List_node_base* __p = __n->_M_prev;
+-    __tmp->_M_next = __n;
+-    __tmp->_M_prev = __p;
+-    __p->_M_next = __tmp;
+-    __n->_M_prev = __tmp;
+-    return iterator(__tmp);
+-}
+-typedef pair<CIntelligentPointer<CThing>, CTCBase*> _E;
+-template list<_E>::iterator list<_E>::insert(list<_E>::iterator, const _E&);
+-}
+\ No newline at end of file
++// public: struct std::_List_iterator<struct std::pair<class CIntelligentPointer<class CThing>, class CTCBase *>, struct std::_Nonconst_traits<struct std::pair<class CIntelligentPointer<class CThing>, cl
++// Leaf: ?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CCC80; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x004C9840 (CThing::RemoveTC) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$allocator@U?$pair@V?$CIntelligen....
++// Model: the caller 0x004C9840's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_TCSTOBEREMOVED
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
++#define FABLE_RETAIL_STLP_BITSET_RESET_DECL
++#include "fable_string.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++
++template std::_List_iterator<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::_Nonconst_traits<std::pair<CIntelligentPointer<CThing>, CTCBase *> > > std::list<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::allocator<std::pair<CIntelligentPointer<CThing>, CTCBase *> > >::insert(std::_List_iterator<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::_Nonconst_traits<std::pair<CIntelligentPointer<CThing>, CTCBase *> > >, std::pair<CIntelligentPointer<CThing>, CTCBase *> const &);
+diff --git a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd159.cpp b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd159.cpp
+index 933813c8a5..106ec7c0e0 100644
+--- a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd159.cpp
++++ b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd159.cpp
+@@ -1,13 +1,58 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-struct CActiveFile;
+-extern "C" void __fastcall helper_4db795(CActiveFile* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-struct CActiveFile { void* p0; };
+-extern "C" void __fastcall OnReadFinished_2(CActiveFile* self)
+-{
+-    helper_4db795(self);
+-    void* p = self->p0;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree<enum EClothingSuitPart, struct std::pair<enum EClothingSuitPart const, long>, struct std::_Select1st<struct std::pair<enum EClothingSuitPart const, long>>, struct std:
++// Leaf: ??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DD159; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x005B7049 (CTCInventoryClothing::~CTCInventoryClothing) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling @OnReadFinished_2@4.
++// Model: the caller 0x005B7049's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_CTCINVENTORYBASE_LIFETIMES
++#define FABLE_RETAIL_CTCINVENTORYBASE_PASS22_DTOR
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
++#define FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW
++#define FABLE_RETAIL_CLOTHING_LIFETIME_PASS33
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_SCREEN
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_MENUENTRIES
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_LISTS
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_ACTIVATE
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_SELECT
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_VSLOTS
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_HISCREEN
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_GLOBALUPDATE
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_PROCESSBUTTONARELEASED
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
++#define FABLE_RETAIL_PROJECTILE_COUNTED_RELEASE_PASS30
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
++#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
++#define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CTCInventoryClothing.h"
++inline NHeroInformationScreens::CBase::~CBase() {}
++
++#pragma optimize("s", on)
++template  std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long> >, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, long> > >::~_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long> >, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, long> > >();
+diff --git a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd3ad.cpp b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd3ad.cpp
+index 4effb1bffd..df188c6431 100644
+--- a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd3ad.cpp
++++ b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd3ad.cpp
+@@ -1,13 +1,59 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-struct CActiveFile;
+-extern void __fastcall CActiveFile_helper_004dba39(CActiveFile* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-struct CActiveFile { void* m_ptr; };
+-void __fastcall OnReadFinished_8(CActiveFile* self)
++// public: __thiscall std::_Rb_tree<enum EObjectAugmentationType, struct std::pair<enum EObjectAugmentationType const, long>, struct std::_Select1st<struct std::pair<enum EObjectAugmentationType const, l
++// Leaf: ??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DD3AD; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x005C4F42 (CTCInventoryWeapons::ConstructAugmentationsLeftDescription) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?OnReadFinished_8@@YIXPAUCActiveFile@@@Z.
++// Model: the caller 0x005C4F42's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY    
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY    
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAUGMENTATIONDEF
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventoryWeapons.h"
++#include "engine/CTCInventoryStats.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CAugmentationDef.h"
++#include "stlport/fable_map.h"
++#include "engine/EObjectAugmentationType.h"
++#include "engine/CThingBaseDef.h"
++CWideString FABLE_FASTCALL GFIntToWideString(long value);
++namespace {
++extern const CWideString NEWLINE;
++}
++#pragma auto_inline(off)
++template <class T>
++bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
+ {
+-    CActiveFile_helper_004dba39(self);
+-    void* p = self->m_ptr;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++    const CSubDefInfo* info = GetPSubDefInfo(T::StatGetTypeName());
++    if (info) {
++        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
++}
++#pragma auto_inline(on)
++
++#pragma optimize("s", on)
++template  std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >::~_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >();
+diff --git a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp
+index d0d74c8637..d2bcd88728 100644
+--- a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp
++++ b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp
+@@ -1,18 +1,58 @@
+-// CopyBackBufferToTexture @ 0x004df8e9
+-// __fastcall CTexture* (CDisplayManager*) -- modeled as __fastcall(self)
+-class CTexture;
+-class CDisplayManager;
+-
+-// helper @ 0x4dd383 (__stdcall, callee-cleaned, two byte-buffer pointers)
+-void __stdcall helper_4dd383(char* a, char* b);
++// public: __thiscall std::map<enum EObjectAugmentationType, long, struct std::less<enum EObjectAugmentationType>, class std::allocator<struct std::pair<enum EObjectAugmentationType const, long>>>::map<e
++// Leaf: ??0?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF8E9; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Name (PDB, pdb): the retail caller 0x005C4F42 (CTCInventoryWeapons::ConstructAugmentationsLeftDescription) binds this address under this spelling (census) and the
++//   tracker's PDB name set spells it so.
++//   Was the stand-in spelling ?CopyBackBufferToTexture@@YIPAVCTexture@@PAVCDisplayManager@@@Z.
++// Model: the caller 0x005C4F42's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY    
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY    
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAUGMENTATIONDEF
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventoryWeapons.h"
++#include "engine/CTCInventoryStats.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CAugmentationDef.h"
++#include "stlport/fable_map.h"
++#include "engine/EObjectAugmentationType.h"
++#include "engine/CThingBaseDef.h"
++CWideString FABLE_FASTCALL GFIntToWideString(long value);
++namespace {
++extern const CWideString NEWLINE;
++}
++#pragma auto_inline(off)
++template <class T>
++bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
++{
++    const CSubDefInfo* info = GetPSubDefInfo(T::StatGetTypeName());
++    if (info) {
++        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
++}
++#pragma auto_inline(on)
+ 
+ #pragma optimize("s", on)
+-CTexture* __fastcall CopyBackBufferToTexture(CDisplayManager* self)
+-{
+-    char* pa;
+-    char* pb;
+-    { char a; pa = &a; }
+-    { char b; pb = &b; }
+-    helper_4dd383(pa, pb);
+-    return (CTexture*)self;
+-}
+\ No newline at end of file
++template  std::map<EObjectAugmentationType, long, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >::map<EObjectAugmentationType, long, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >();
+diff --git a/rebuild/src/compiled/00/52/stdRbtreeunsignedint64stdpairconstunsignedint64CThing_Mfind_00527d80.cpp b/rebuild/src/compiled/00/52/stdRbtreeunsignedint64stdpairconstunsignedint64CThing_Mfind_00527d80.cpp
+index 0e44113339..9a50e2266a 100644
+--- a/rebuild/src/compiled/00/52/stdRbtreeunsignedint64stdpairconstunsignedint64CThing_Mfind_00527d80.cpp
++++ b/rebuild/src/compiled/00/52/stdRbtreeunsignedint64stdpairconstunsignedint64CThing_Mfind_00527d80.cpp
+@@ -1,90 +1,72 @@
+-// std::_Rb_tree<unsigned __int64, std::pair<const unsigned __int64, CThing*>, ...>::_M_find(const unsigned __int64& k) const -- STLport map lookup: walk to the first node whose key is not less than k, return it if k is not less than its key, else the header (end)
+-// Leaf: ?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@2@AB_K@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00527d80, 84 bytes, thiscall, `ret 4`.
+-// Identity (proven): callers CWorld::GetThingWithUID 0x0051ED80, CStopWatch::GetTicks-labelled 0x0051ED60 and CThingManager::CheckAndFixUID 0x0051F340 (landed; 'map<unsigned __int64, CThing*>::find @ 0x00527D80') look UIDs up in Ego_r.pdb CThingManager::UIDToThingMap (map<unsigned __int64, CThing*>).
+-// Callees: none.
+-// Shape (family L008, model the landed _M_find 0x00756350): STLport 4.6 _tree.h _M_find verbatim with less<unsigned __int64>
+-//   (the 64-bit compare `cmp hi ; jb/ja ; cmp lo`), the key reloaded from its reference for the final test.
+-class CThing;
+-namespace std {
+-
+-template <class _Tp> class allocator { };
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-};
+-
+-} // namespace std
+-
+-namespace std {
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-
+-template <class _Tp, class _Alloc> class _Rb_tree_base {
+-public:
+-    _STLP_alloc_proxy<_Rb_tree_node<_Tp>*, _Rb_tree_node<_Tp>, allocator<_Rb_tree_node<_Tp> > > _M_header;
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    unsigned int _M_node_count;
+-    _Compare _M_key_compare;
+-    static const _Key& _S_key(_Link_type __x) { return _KeyOfValue()(__x->_M_value_field); }
+-    static _Link_type _S_left(_Link_type __x) { return (_Link_type)__x->_M_left; }
+-    static _Link_type _S_right(_Link_type __x) { return (_Link_type)__x->_M_right; }
+-    protected:
+-    _Link_type _M_root() const { return (_Link_type)this->_M_header._M_data->_M_parent; }
+-    public:
+-    private:
+-    _Rb_tree_node<_Value>* _M_find(const _Key& __k) const;
+-    public:
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _Key& __k) const
++// private: struct std::_Rb_tree_node<struct std::pair<unsigned __int64 const, class CThing *>> * __thiscall std::_Rb_tree<unsigned __int64, struct std::pair<unsigned __int64 const, class CThing *>, stru
++// Leaf: ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@1@AB_K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00527D80; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x0051FD80 (CThingManager::LoadSingleThing) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_....
++// Model: the caller 0x0051FD80's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CCLASSFACTORY_ALLOCATECLASS
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_ISBINARY
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_LOADSINGLE
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTHINGMANAGER_LOADSINGLE
++#define FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_DEAD
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_ONACTIVATEENTITY
++#include "stlport/fable_containers.h"
++#include "engine/CThingManager.h"
++#include "fable_game.h"
++#include "engine/CWorld.h"
++#include "engine/CThing.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CPersistContext.h"
++#include "engine/CStringParser.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CPlayer.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CQuestManager.h"
++namespace NProgressDisplay {
++void __fastcall DisplayProgress(const CCharString&,float,bool,bool);
++}
++#pragma auto_inline(off)
++template<class T> bool CDefinitionManager::GetDef(const CCharString& name,CDefPointer<const T>* out) const
+ {
+-    _Link_type __y = this->_M_header._M_data;      // last node which is not less than __k
+-    _Link_type __x = _M_root();                    // current node
+-    while (__x != 0)
+-        if (!_M_key_compare(_S_key(__x), __k))
+-            __y = __x, __x = _S_left(__x);
+-        else
+-            __x = _S_right(__x);
+-    if (__y == this->_M_header._M_data || _M_key_compare(__k, _S_key(__y)))
+-        __y = this->_M_header._M_data;
+-    return __y;
++    CDefPointer<const CDefClassBase> def=GetPDefFromInstantiationName(name);
++    if(!def.IsNull()) {
++        out->SetDynamicCast(def);
++        return true;
++    }
++    return false;
+ }
++#pragma auto_inline(on)
+ 
+-template class _Rb_tree<unsigned __int64, pair<const unsigned __int64, CThing* >, _Select1st<pair<const unsigned __int64, CThing* > >,
+-                        less<unsigned __int64>, allocator<pair<const unsigned __int64, CThing* > > >;
+-} // namespace std
+\ No newline at end of file
++template std::_Rb_tree_node<std::pair<unsigned __int64 const, CThing *> > * std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CThing *>, std::_Select1st<std::pair<unsigned __int64 const, CThing *> >, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CThing *> > >::_M_find<unsigned __int64>(unsigned __int64 const &) const;
+diff --git a/rebuild/src/compiled/00/59/global_ListNodeCreate_00593b1a.cpp b/rebuild/src/compiled/00/59/global_ListNodeCreate_00593b1a.cpp
+index 2a11d1475a..8273273a94 100644
+--- a/rebuild/src/compiled/00/59/global_ListNodeCreate_00593b1a.cpp
++++ b/rebuild/src/compiled/00/59/global_ListNodeCreate_00593b1a.cpp
+@@ -1,4 +1,82 @@
+-#pragma optimize("s",on)
+-struct InsertNode_00593b1a{InsertNode_00593b1a* next;InsertNode_00593b1a* prev;unsigned long value;};
+-InsertNode_00593b1a* __stdcall AllocateInsertNode_00593b1a(unsigned long value);
+-InsertNode_00593b1a** __stdcall ListNode_Create(InsertNode_00593b1a** output,InsertNode_00593b1a* before,unsigned long value){InsertNode_00593b1a* inserted=AllocateInsertNode_00593b1a(value);InsertNode_00593b1a* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++// public: struct std::_List_iterator<struct std::pair<class NUISystem::CComponent *, class NUISystem::CComponent *>, struct std::_Nonconst_traits<struct std::pair<class NUISystem::CComponent *, class NU
++// Leaf: ?insert@?$list@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@2@U32@ABU?$pair@PAVCComponent@NUISystem@@PAV12@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00593B1A; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x0058AF10 (CTCInventory::OpenPCOptionsMenu) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?ListNode_Create@@YGPAPAUInsertNode_00593b1a@@PAPAU1@PAU1@K@Z.
++// Model: the caller 0x0058AF10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY
++#define FABLE_RETAIL_CTCINVENTORY_OPTIONSMENU
++#define FABLE_RETAIL_CTCINGAMEMENU
++#define FABLE_RETAIL_CTCINGAMEMENU_OPENPC
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAKE_PAIR_ARRAYS
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
++#define FABLE_RETAIL_CACTIONPARAMSLONG
++#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27    
++#define FABLE_RETAIL_CACTIONPARAMULONG
++#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR    
++#define FABLE_RETAIL_CACTIONPARAMEBOOL
++#define FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR    
++#define FABLE_RETAIL_CREDEFINERLIST_SETACCEPTBUTTON
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_DISPLAYMODES
++#define FABLE_RETAIL_CDISPLAYMANAGER
++#define FABLE_RETAIL_CDISPLAYMANAGER_ANTIALIASING
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#include "stlport/fable_containers.h"
++#include "engine/CDisplayManager.h"
++#include "engine/CUserProfileManager.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventory.h"
++#include "engine/CTCInGameMenu.h"
++#include "engine/CSystemManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CViewport.h"
++#include "engine/NUISystem_CText.h"
++#include "engine/NUISystem_CSlider.h"
++#include "engine/NUISystem_CTextSlider.h"
++#include "engine/NUISystem_CRedefinerList.h"
++#include "engine/NUISystem_CUIState.h"
++#include "engine/NUISystem_CAction.h"
++#include "engine/NUISystem_CActionParamSLONG.h"
++#include "engine/NUISystem_CActionParamULONG.h"
++#include "engine/NUISystem_CActionParamEBOOL.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_map.h"
++using NUISystem::CComponent;
++using NUISystem::CViewport;
++using NUISystem::CText;
++using NUISystem::CSlider;
++using NUISystem::CTextSlider;
++using NUISystem::CRedefinerList;
++using NUISystem::CUIState;
++using NUISystem::CAction;
++using NUISystem::CActionParamSLONG;
++using NUISystem::CActionParamULONG;
++using NUISystem::CActionParamEBOOL;
++CWideString __fastcall GFIntToWideString(long value);
++typedef std::map<unsigned long, CUIState, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, CUIState> > > CUIStateMap;
++
++#pragma optimize("s", on)
++template std::_List_iterator<std::pair<NUISystem::CComponent *, NUISystem::CComponent *>, std::_Nonconst_traits<std::pair<NUISystem::CComponent *, NUISystem::CComponent *> > > std::list<std::pair<NUISystem::CComponent *, NUISystem::CComponent *>, std::allocator<std::pair<NUISystem::CComponent *, NUISystem::CComponent *> > >::insert(std::_List_iterator<std::pair<NUISystem::CComponent *, NUISystem::CComponent *>, std::_Nonconst_traits<std::pair<NUISystem::CComponent *, NUISystem::CComponent *> > >, std::pair<NUISystem::CComponent *, NUISystem::CComponent *> const &);
+diff --git a/rebuild/src/compiled/00/59/global_ListNodeInsertBefore00593ade_00593ade.cpp b/rebuild/src/compiled/00/59/global_ListNodeInsertBefore00593ade_00593ade.cpp
+index a1e200b5fc..4f3d7df874 100644
+--- a/rebuild/src/compiled/00/59/global_ListNodeInsertBefore00593ade_00593ade.cpp
++++ b/rebuild/src/compiled/00/59/global_ListNodeInsertBefore00593ade_00593ade.cpp
+@@ -1,5 +1,82 @@
+-#pragma optimize("s",on)
+-// Leaf: ?ListNode_InsertBefore_00593ade@@YGPAPAUInsertNode_00593ade@@PAPAU1@PAU1@K@Z
+-struct InsertNode_00593ade{InsertNode_00593ade* next;InsertNode_00593ade* prev;unsigned long value;};
+-InsertNode_00593ade* __stdcall AllocateInsertNode_00593ade(unsigned long value);
+-InsertNode_00593ade** __stdcall ListNode_InsertBefore_00593ade(InsertNode_00593ade** output,InsertNode_00593ade* before,unsigned long value){InsertNode_00593ade* inserted=AllocateInsertNode_00593ade(value);InsertNode_00593ade* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++// public: struct std::_List_iterator<struct std::pair<class CCharString, class CCharString>, struct std::_Nonconst_traits<struct std::pair<class CCharString, class CCharString>>> __thiscall std::list<st
++// Leaf: ?insert@?$list@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@V1@@std@@@2@@2@U32@ABU?$pair@VCCharString@@V1@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00593ADE; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x0058AF10 (CTCInventory::OpenPCOptionsMenu) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?ListNode_InsertBefore_00593ade@@YGPAPAUInsertNode_00593ade@@PAPAU1@PAU1@K@Z.
++// Model: the caller 0x0058AF10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY
++#define FABLE_RETAIL_CTCINVENTORY_OPTIONSMENU
++#define FABLE_RETAIL_CTCINGAMEMENU
++#define FABLE_RETAIL_CTCINGAMEMENU_OPENPC
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAKE_PAIR_ARRAYS
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
++#define FABLE_RETAIL_CACTIONPARAMSLONG
++#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27    
++#define FABLE_RETAIL_CACTIONPARAMULONG
++#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR    
++#define FABLE_RETAIL_CACTIONPARAMEBOOL
++#define FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR    
++#define FABLE_RETAIL_CREDEFINERLIST_SETACCEPTBUTTON
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_DISPLAYMODES
++#define FABLE_RETAIL_CDISPLAYMANAGER
++#define FABLE_RETAIL_CDISPLAYMANAGER_ANTIALIASING
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#include "stlport/fable_containers.h"
++#include "engine/CDisplayManager.h"
++#include "engine/CUserProfileManager.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventory.h"
++#include "engine/CTCInGameMenu.h"
++#include "engine/CSystemManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CViewport.h"
++#include "engine/NUISystem_CText.h"
++#include "engine/NUISystem_CSlider.h"
++#include "engine/NUISystem_CTextSlider.h"
++#include "engine/NUISystem_CRedefinerList.h"
++#include "engine/NUISystem_CUIState.h"
++#include "engine/NUISystem_CAction.h"
++#include "engine/NUISystem_CActionParamSLONG.h"
++#include "engine/NUISystem_CActionParamULONG.h"
++#include "engine/NUISystem_CActionParamEBOOL.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_map.h"
++using NUISystem::CComponent;
++using NUISystem::CViewport;
++using NUISystem::CText;
++using NUISystem::CSlider;
++using NUISystem::CTextSlider;
++using NUISystem::CRedefinerList;
++using NUISystem::CUIState;
++using NUISystem::CAction;
++using NUISystem::CActionParamSLONG;
++using NUISystem::CActionParamULONG;
++using NUISystem::CActionParamEBOOL;
++CWideString __fastcall GFIntToWideString(long value);
++typedef std::map<unsigned long, CUIState, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, CUIState> > > CUIStateMap;
++
++#pragma optimize("s", on)
++template std::_List_iterator<std::pair<CCharString, CCharString>, std::_Nonconst_traits<std::pair<CCharString, CCharString> > > std::list<std::pair<CCharString, CCharString>, std::allocator<std::pair<CCharString, CCharString> > >::insert(std::_List_iterator<std::pair<CCharString, CCharString>, std::_Nonconst_traits<std::pair<CCharString, CCharString> > >, std::pair<CCharString, CCharString> const &);
+diff --git a/rebuild/src/compiled/00/59/unattributed_FreeBuffer_0059ac77.cpp b/rebuild/src/compiled/00/59/unattributed_FreeBuffer_0059ac77.cpp
+index 99273bdf1d..8898373e41 100644
+--- a/rebuild/src/compiled/00/59/unattributed_FreeBuffer_0059ac77.cpp
++++ b/rebuild/src/compiled/00/59/unattributed_FreeBuffer_0059ac77.cpp
+@@ -1,31 +1,17 @@
+-// CPointerArrayOwner_0059ac77::FreeBuffer() -- free the owned pointer elements, then the block itself
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059AC77, oracle length 40 bytes.
+-// Callees: the element freeing loop @ 0x0059AA64 (`__stdcall`-shaped: ret 8, frees every non-null pointer in [first, last)),
+-//          free @ 0x00BFEA14 (__cdecl, `pop ecx`).  Size-optimised translation unit (`#pragma optimize("s", on)`).
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; cmp dword ptr [esi+20h],0 ; je E ; mov eax,[esi+1Ch] ; add eax,4 ; push eax ; push dword ptr [esi+0Ch] ; call FreeElements ;
+-//                mov esi,[esi+20h] ; test esi,esi ; je E ; push esi ; call free ; pop ecx ; E: pop esi ; ret
+-// The same shape as the landed CBankFileAsyncData::FreeBuffer bodies (0x0040F470 ..) built for size:
+-// the argument is pushed straight from memory and the free's argument popped into ecx.  The
+-// element range is [m_pElements, m_pElementsEnd + 4) -- one past the stored end pointer.
+-#pragma optimize("s", on)
+-extern "C" void __cdecl free(void* block);                                  // 0x00BFEA14
+-void __stdcall FreeElements(void** first, void** last);                      // 0x0059AA64
+-
+-struct CPointerArrayOwner_0059ac77 {
+-    unsigned char _pad[0x0c];
+-    void** m_pElements;        // +0x0c
+-    unsigned char _pad2[0x0c];
+-    void** m_pElementsEnd;     // +0x1c
+-    void*  m_pBlock;           // +0x20
+-    void FreeBuffer();         // 0x0059AC77
+-};
++// public: __thiscall std::_Deque_base<class NUISystem::CComponent *, class std::allocator<class NUISystem::CComponent *>>::~_Deque_base<class NUISystem::CComponent *, class std::allocator<class NUISyste
++// Leaf: ??1?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059AC77; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x005954AD (NUISystem::CFrontEndManager::~CFrontEndManager) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?FreeBuffer@CPointerArrayOwner_0059ac77@@QAEXXZ.
++// Model: the caller 0x005954AD's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
++#define FABLE_RETAIL_COBSERVER_DESTRUCTOR
++#define FABLE_RETAIL_CMANAGER_CLEAR
++#include "engine/CFrontEndManager.h"
++#include "engine/NUISystem_CManager.h"
+ 
+-void CPointerArrayOwner_0059ac77::FreeBuffer()
+-{
+-    if (m_pBlock != 0) {
+-        FreeElements(m_pElements, m_pElementsEnd + 1);
+-        if (m_pBlock != 0)
+-            free(m_pBlock);
+-    }
+-}
+\ No newline at end of file
++#pragma optimize("s", on)
++template  std::_Deque_base<NUISystem::CComponent *, std::allocator<NUISystem::CComponent *> >::~_Deque_base<NUISystem::CComponent *, std::allocator<NUISystem::CComponent *> >();
+diff --git a/rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp b/rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp
+index ea8d2d14b2..e45eaffc7f 100644
+--- a/rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp
++++ b/rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp
+@@ -1,53 +1,159 @@
+-// _global::UninitFillN_AnimationEntryPair_005e1740(CAnimationEntryPair* first, unsigned int n, const CAnimationEntryPair& x, const __false_type&) -- STLport __uninitialized_fill_n<pair<unsigned long, CAnimationEntry>*>: copy-construct n keyed animation entries (add a reference to the component map), return first + n
+-// Leaf: UninitFillN_AnimationEntryPair_005e1740
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E1740, length 69 bytes (+11 int3 pad), `ret 8`.
+-// Callers: 0x005E189A (0x005E1820's neighbour region: the landed std::fill<pair<unsigned long, CAnimationEntry>*> 0x005E1820
+-//   is the assignment counterpart of this element), 0x005E3296 (landed vector<Element>::_M_insert_overflow 0x005E31F0,
+-//   20-byte element with the counted pointer last) and 0x005E33C3 (resize 0x005E32F0).
+-// Identity: the catalog label `_Uninit_fill_n<pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>*, ...>` is
+-//   propagated. Types from Ego_r.pdb as the landed 0x005E1820: CAnimationEntry (16 bytes) = BankIndex +0, AnimName
+-//   CDefString +4, GroupName CDefString +8, Components CIVCountedPointer<CAnimComponentMap> +0xC (count at +4 of the map);
+-//   the pair is 20 bytes (first +0, second +4).
+-// Shape: STLport 4.x `__uninitialized_fill_n(first, n, x, const __false_type&)`, `__fastcall` (first in ecx -> eax as `cur`,
+-//   n in edx -> ecx counted down, &x on the stack -> edx loaded once). STLport pair's memberwise user copy constructor over
+-//   a member whose implicit copy is non-trivial keeps a second induction register at &second + 8 (`lea esi,[eax+0Ch]`,
+-//   GOTCHAS 00769000); the key, BankIndex and the two one-word CDefStrings, then `P(x.P) { if (P) ++P->m_count; }`;
+-//   placement-new null test.
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+-
+-class CAnimComponentMap { public:                      // CIVCountedPointeeBase-derived: vptr, intrusive count
+-    void* __vftable;                            // +0x00
+-    long  m_count;                              // +0x04
++// struct std::pair<unsigned long, class CAnimationEntry> * __fastcall std::__uninitialized_fill_n<struct std::pair<unsigned long, class CAnimationEntry> *, unsigned int, struct std::pair<unsigned long, 
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@KVCAnimationEntry@@@std@@IU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@IABU10@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E1740; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x005E32F0 () binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?UninitFillN_AnimationEntryPair_005e1740@@YIPAUCAnimationEntryPair@@PAU1@IABU1@ABU__false_type@@@Z.
++// Model: the caller 0x005E32F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
++#include "fable_compiler.h"
++inline void* operator new(unsigned int, void* __p) throw() { return __p; }
++class CAnimComponentMap { public:                                  
++    virtual void v00();
++    virtual void Delete();                                  
++    long IVRefCount;                                        
+ };
+-
+-struct CIVCountedPointer_CAnimComponentMap {    // CIVCountedPointer<CAnimComponentMap>
+-    CAnimComponentMap* Object;
+-    CIVCountedPointer_CAnimComponentMap(const CIVCountedPointer_CAnimComponentMap& x) : Object(x.Object) { if (Object) ++Object->m_count; }
++template <class T> class CIVCountedPointer { public:               
++    T* Object;
++    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
++    {
++        if (Object)
++            ++Object->IVRefCount;
++    }
++    FABLE_FORCEINLINE void Release()
++    {
++        T* object = Object;
++        if (object) {
++            if (--object->IVRefCount == 0)
++                object->Delete();
++            Object = 0;
++        }
++    }
++    ~CIVCountedPointer() { Release(); }
++    CIVCountedPointer& operator=(const CIVCountedPointer& other)
++    {
++        if (Object != other.Object) {
++            Release();
++            Object = other.Object;
++            if (Object)
++                ++Object->IVRefCount;
++        }
++        return *this;
++    }
+ };
+-
+-class CDefString { public:                             // one word (Ego_r.pdb: TablePos)
+-    long TablePos;                              // +0x00
++class CDefString { public:                                         
++    long TablePos;                                          
+ };
+-
+-class CAnimationEntry { public:                        // 16 bytes
+-    long                                BankIndex;     // +0x00
+-    CDefString                          AnimName;      // +0x04
+-    CDefString                          GroupName;     // +0x08
+-    CIVCountedPointer_CAnimComponentMap Components;    // +0x0C
++class CAnimationEntry { public:                                    
++    long                                 BankIndex;         
++    CDefString                           AnimName;          
++    CDefString                           GroupName;         
++    CIVCountedPointer<CAnimComponentMap> Components;        
+ };
+-
+-struct CAnimationEntryPair {                    // std::pair<unsigned long, CAnimationEntry>, 20 bytes
+-    unsigned long   first;                      // +0x00
+-    CAnimationEntry second;                     // +0x04
+-    CAnimationEntryPair(const CAnimationEntryPair& o) : first(o.first), second(o.second) { }
++namespace std {
++template <class _T1, class _T2> struct pair {               
++    _T1 first;
++    _T2 second;
++    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+ };
+-
+-CAnimationEntryPair* __fastcall UninitFillN_AnimationEntryPair_005e1740(CAnimationEntryPair* first, unsigned int n, const CAnimationEntryPair& x, const __false_type&)
++struct __false_type { __false_type() { } };
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++#pragma auto_inline(off)
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
++{                                                                                  
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIter, class _Size, class _Tp>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
++{                                                                                  
++    _ForwardIter __cur = __first;
++    for (; __n > 0; --__n, ++__cur)
++        _Construct(&*__cur, __x);
++    return __cur;
++}
++template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
++__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
++{                                                                                  
++    for (_Distance __n = __last - __first; __n > 0; --__n)
++        *--__result = *--__last;
++    return __result;
++}
++template <class _ForwardIter, class _Tp>
++__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
++{                                                                                  
++    for (; __first != __last; ++__first)
++        *__first = __val;
++}
++#pragma auto_inline(on)
++template <class _ForwardIter, class _Size, class _Tp>
++FABLE_FORCEINLINE _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+ {
+-    CAnimationEntryPair* cur = first;
+-    for (; n > 0; --n, ++cur)
+-        new (cur) CAnimationEntryPair(x);
+-    return cur;
+-}
+\ No newline at end of file
++    return __uninitialized_fill_n(__first, __n, __x, __false_type());
++}
++template <class _Tp>
++FABLE_FORCEINLINE _Tp* __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
++{
++    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++template <class _Tp> class allocator {
++public:
++    allocator() { }
++};
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
++};
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
++};
++template <class _Tp, class _Alloc = allocator<_Tp> >
++class vector : protected _Vector_base<_Tp, _Alloc> {
++public:
++    typedef unsigned int size_type;
++    typedef _Tp* pointer;
++    typedef __false_type _TrivialAss;
++    typedef __false_type _IsPODType;
++    protected:
++    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
++                            bool __atend = false);                                
++    public:
++    void _M_fill_insert(pointer __position, size_type __n, const _Tp& __x);
++};
++template <class _Tp, class _Alloc>
++void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, const _Tp& __x)
++{
++    if (__n != 0) {
++        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
++            _Tp __x_copy = __x;
++            const size_type __elems_after = this->_M_finish - __position;
++            pointer __old_finish = this->_M_finish;
++            if (__elems_after > __n) {
++                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, _IsPODType());
++                this->_M_finish += __n;
++                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, _TrivialAss());
++                fill(__position, __position + __n, __x_copy);
++            } else {
++                uninitialized_fill_n(this->_M_finish, __n - __elems_after, __x_copy);
++                this->_M_finish += __n - __elems_after;
++                __uninitialized_copy(__position, __old_finish, this->_M_finish, _IsPODType());
++                this->_M_finish += __elems_after;
++                fill(__position, __old_finish, __x_copy);
++            }
++        } else
++            _M_insert_overflow(__position, __x, _IsPODType(), __n);
++    }
++}
++}
++
++template std::pair<unsigned long, CAnimationEntry> * __fastcall std::__uninitialized_fill_n<std::pair<unsigned long, CAnimationEntry> *, unsigned int, std::pair<unsigned long, CAnimationEntry> >(std::pair<unsigned long, CAnimationEntry> *, unsigned int, std::pair<unsigned long, CAnimationEntry> const &, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/65/global_ISTHINGALIVECThingBuilding_0065d55f.cpp b/rebuild/src/compiled/00/65/global_ISTHINGALIVECThingBuilding_0065d55f.cpp
+index 1c7fd2cfc5..1e6c449f78 100644
+--- a/rebuild/src/compiled/00/65/global_ISTHINGALIVECThingBuilding_0065d55f.cpp
++++ b/rebuild/src/compiled/00/65/global_ISTHINGALIVECThingBuilding_0065d55f.cpp
+@@ -1,10 +1,50 @@
+-#include "rebuild_abi.h"
+-// Leaf: @FableIsAlive_65d55f@4
+-// IS_THING_ALIVE(CThingBuilding*) @ 0x0065d55f
+-class CThingBuilding { public: char pad[0x91]; unsigned char m_flags; };
+-struct Wrap { CThingBuilding *m_p; };
+-extern "C" char FABLE_FASTCALL FableIsAlive_65d55f(Wrap *w){
+-    CThingBuilding *p = w->m_p;
+-    if (p && !(p->m_flags & 1)) return 1;
+-    return 0;
+-}
+\ No newline at end of file
++// bool __fastcall IS_THING_ALIVE<class CThingSoundEmitter *>(class CThingSoundEmitter *const &)
++// Leaf: ??$IS_THING_ALIVE@PAVCThingSoundEmitter@@@@YI_NABQAVCThingSoundEmitter@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065D55F; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x006B3B80 (CEnvironment::LightingFlash) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling @FableIsAlive_65d55f@4.
++// Model: the caller 0x006B3B80's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CENVIRONMENT
++#define FABLE_RETAIL_CENVIRONMENT_THEMESTACKS
++#define FABLE_RETAIL_CENVIRONMENT_DEFAULTTHEME
++#define FABLE_RETAIL_CENVIRONMENT_RAINSTRENGTH
++#define FABLE_RETAIL_CENVIRONMENT_LIGHTINGFLASH
++#define FABLE_RETAIL_CENVIRONMENT_WEATHERSCALERS
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTHINGSOUNDEMITTER_SOUNDEMITTER
++#define FABLE_RETAIL_CTHINGSOUNDEMITTER_CREATE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CEnvironment.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CPlayer.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CTCVolumeContainmentTracker.h"
++#include "engine/CThingSoundEmitter.h"
++#include "engine/CSoundInit.h"
++#include "engine/CASoundManager.h"
++#include "engine/GFFloatRandom.h"
++#include "engine/GFGetTime.h"
++#include "engine/ThingAlive.h"
++
++template bool __fastcall IS_THING_ALIVE<CThingSoundEmitter *>(CThingSoundEmitter *const &);
