@@ -1,11 +1,4 @@
 address	symbol	emitter
-005939ee	??2@YAPAXIPAX@Z	0058301a
-005939ee	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0058301a
-005939ee	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	0058301a
-005939ee	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	0058301a
-005939ee	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	0058301a
-005939ee	?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@@2@U32@ABQAVCActionParam@NUISystem@@@Z	0058301a
-005939ee	?insert@?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCEditBox@NUISystem@@@2@U32@ABQAVCEditBox@NUISystem@@@Z	0058301a
 005e36b0	?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@KVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z	005e38c0
 00629060	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	007b57c0
 00629060	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	007b57c0

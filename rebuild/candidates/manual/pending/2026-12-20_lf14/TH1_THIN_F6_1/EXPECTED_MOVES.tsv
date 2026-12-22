@@ -1,6 +1,5 @@
 address	from	to
 00453447	split_fixable	agree_pdb
-005939ee	split_fixable	agree_pdb
 005e36b0	split_unknown	agree_descriptive
 00629060	split_fixable	agree_pdb
 00674d80	split_unknown	agree_descriptive
@@ -14,6 +13,7 @@ address	from	to
 007934f0	split_fixable	agree_pdb
 00797f40	split_unknown	agree_std
 00798330	split_fixable	agree_pdb
+0081ac20	split_unknown	agree_std
 0081bbd0	split_unknown	agree_descriptive
 0086e710	split_unknown	agree_descriptive
 0086e740	split_unknown	agree_descriptive

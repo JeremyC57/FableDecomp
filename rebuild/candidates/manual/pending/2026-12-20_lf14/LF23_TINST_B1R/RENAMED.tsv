@@ -1,0 +1,12 @@
+old_symbol	target
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	00534760
+?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord18@FableCopy_00543810@@@FableCopy_00543810@@PBU23@0PAU23@ABU__false_type@@@Z	00543810
+?__uninitialized_copy@std@@YIPAUSRecord0C@FableCopy_005790c3@@PBU23@0PAU23@ABU__false_type@@@Z	005790c3
+?__uninitialized_copy@std@@YIPAUCTestQuest@FableCopy_00623700@@PBU23@0PAU23@ABU__false_type@@@Z	00623700
+?__uninitialized_copy@std@@YIPAUCThingGraphicArgPasser@FableCopy_006a3130@@PBU23@0PAU23@ABU__false_type@@@Z	006a3130
+?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7b70@@PBU23@0PAU23@ABU__false_type@@@Z	006b7b70
+?__uninitialized_copy@std@@YIPAU?$pair@KU?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@@FableCopy_006e1f80@@PBU23@0PAU23@ABU__false_type@@@Z	006e1f80
+?__uninitialized_copy@std@@YIPAUCConversationLine@FableCopy_006e65a0@@PBU23@0PAU23@ABU__false_type@@@Z	006e65a0
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	006efe10
+?__uninitialized_copy@std@@YIPAU?$pair@UC3DVector@FableCopy_006efec0@@_N@FableCopy_006efec0@@PBU23@0PAU23@ABU__false_type@@@Z	006efec0
+?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	00b85ae0

@@ -1,0 +1,7 @@
+address	class	header
+00543810	C2DVector	engine/C2DVector.h
+00543810	CIconText	engine/NUISystem_CIconText.h
+005790c3	CTCInventoryExperience	engine/CTCInventoryExperience.h
+00623700	CTestQuest	engine/CTestQuest.h
+006a3130	CIntelligentPointer	engine/CIntelligentPointer.h
+006a3130	CScreenEffectPriorityStack	engine/NScreenEffect_CScreenEffectPriorityStack.h

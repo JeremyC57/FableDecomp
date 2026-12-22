@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ	00a01b10	006a3130	respell_batch LF23_TINST_B1R: every binder of this spelling is respelt (006a3130)
+delete	??0CCharString@FableCopy_00623700@@QAE@ABU01@@Z	0099ec30	00623700	respell_batch LF23_TINST_B1R: every binder of this spelling is respelt (00623700)
+delete	??0CCharString@FableCopy_006e65a0@@QAE@ABU01@@Z	0099ec30	006e65a0	respell_batch LF23_TINST_B1R: every binder of this spelling is respelt (006e65a0)
+delete	??_7?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@6B@	01238c6c	006a3130	respell_batch LF23_TINST_B1R: every binder of this spelling is respelt (006a3130)
+delete	??_7?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@6B@	0125fee4	006e1f80	respell_batch LF23_TINST_B1R: every binder of this spelling is respelt (006e1f80)
+delete	?GetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QBEPAVCBaseObject@2@XZ	00a01b50	006a3130	respell_batch LF23_TINST_B1R: every binder of this spelling is respelt (006a3130)
+delete	?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVCBaseObject@2@@Z	00a01b90	006a3130	respell_batch LF23_TINST_B1R: every binder of this spelling is respelt (006a3130)

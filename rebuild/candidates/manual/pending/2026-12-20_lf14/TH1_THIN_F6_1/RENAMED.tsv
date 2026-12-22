@@ -1,6 +1,5 @@
 old_symbol	target
 ?map@map_T_00453447@std@@QAEPAU12@XZ	00453447
-?ListPushFrontWrapper_005939ee@ListWrapper_005939ee@@QAEXK@Z	005939ee
 ?push_back@?$vector@U?$pair@KVCAnimationEntry@@@@@@QAEXABU?$pair@KVCAnimationEntry@@@@@Z	005e36b0
 ??1CAggregate_00629060@@QAE@XZ	00629060
 ??$__copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00674d80
