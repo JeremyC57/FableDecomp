@@ -1,0 +1,11 @@
+address	field	old	new
+00437a30	name	_global::Forward_ToggleFlash_via0x1d8_00437a30	CPlayerGui::FlashQuickAccessDPadIcon
+005819a7	name	_global::Nop_ret4_005819a7	CTCInventory::UseQuickAccessExpressionInCutscene
+00697b60	name	_global::Forward_OnEngineSurveyLMBHeld_via0x98_00697b60	CGameCameraManager::SetLeftStickLookAroundVector
+00733180	name	_global::Forward_IsCombatant_via0x24_00733180	CTCCombat::IsInMeleeAsAttacked
+00737190	name	_global::UninitCopy_00737190	std::__uninitialized_copy
+00738c20	name	_global::Destroy_00738c20	std::__destroy_aux
+00739bc0	name	std::vector_insert_CCountedPointer	std::vector::_M_insert_overflow
+00759570	name	CVectorMap_WoundMorphs::Add	CVectorMap<EBodyLocation, CWoundMorphs::CEntry>::Insert
+008e6fb0	name	_global::Find_008e6fb0	std::__find
+00a73840	name	C3DAnimFile::AddStringKeyedChunk	CVectorMap<CCharString, C3DMeshVolume>::Insert
