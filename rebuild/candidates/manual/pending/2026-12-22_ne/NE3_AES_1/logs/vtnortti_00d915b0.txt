@@ -1,0 +1,6 @@
+00d915b0 ??_7?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@6B@ retail table 012d5b70 (stored by the row at +135)
+00d915b0 ??_7?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@6B@ retail table 012d5b70 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@6B@ retail 012d5b70 slots 7 OK notes 0
+  0 OK 00d91710 ??_E?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_HobbeCaveScript@NScript@@@@6B@ retail 012d5828 slots 2 OK notes 0
+GATE2 OK

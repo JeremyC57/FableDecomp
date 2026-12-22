@@ -1,0 +1,6 @@
+00d82210 ??_7?$CActiveEntityScript@VCQ_HeroSoulsBriarScript@NScript@@@@6B@ retail table 012d4428 (stored by the row at +135)
+00d82210 ??_7?$CActiveEntityScript@VCQ_HeroSoulsBriarScript@NScript@@@@6B@ retail table 012d4428 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_HeroSoulsBriarScript@NScript@@@@6B@ retail 012d4428 slots 7 OK notes 0
+  0 OK 00d82370 ??_E?$CActiveEntityScript@VCQ_HeroSoulsBriarScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_HeroSoulsBriarScript@NScript@@@@6B@ retail 012d42e4 slots 2 OK notes 0
+GATE2 OK

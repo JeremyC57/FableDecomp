@@ -556,7 +556,7 @@ if [ -s $NR/RENAME.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_new; plan $L/
     python3 $OBJEQ $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv > $L/OBJEQ_$a.txt 2>&1 || { cat $L/OBJEQ_$a.txt; stop "objeq_rename $a"; }
     echo "rename equality $a: $(tail -1 $L/OBJEQ_$a.txt)"; done < $L/own_new/plan.tsv; rm -rf $L/own_new; fi
 step 7d
-# 7d. (naming kits n02+) LEAFEQ.tsv (address head_leaf new_leaf [map_old map_new]): for a port whose class model changes (so 7c's whole-object
+# 7d. (naming kits n02+) LEAFEQ.tsv (address head_leaf new_leaf [map_old map_new [reloc_offset_hex, __real@ constants only]]): for a port whose class model changes (so 7c's whole-object
 #     equality does not apply), the graded function's own COMDAT recompiled from the new text equals HEAD's: size, characteristics, raw bytes and
 #     relocations under the map (the leaf pair plus every callee pair of its LEAFEQ lines), tools/leafeq.py. The rest of the object is covered by 4-7b.
 #     (P4B_TOOLS_AL, ruling R1c) leafeq.py gets the row address as --retail-addr: a difference in the section alignment bits alone is
@@ -567,7 +567,7 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/
   { grep -P "^($(cut -f1 $NR/LEAFEQ.tsv | grep -P '^[0-9a-f]{8}$' | sort -u | paste -sd'|' | grep . || echo NONE))\t" $L/own_leq/plan.tsv || true; } > $L/own_leq/pre.tsv; ccpre $L/own_leq/pre.tsv $L/own_leq
   while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv || continue
     [ -f $L/own_leq/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_leq/$a.obj $fl > $L/own_leq/$a.log 2>&1 || stop "new owner $a does not compile (7d)"
-    awk -F'\t' -v a=$a 'BEGIN{print "old\tnew"} $1""==a"" && NF>4{print $4"\t"$5}' $NR/LEAFEQ.tsv > $L/own_leq/map_$a.tsv
+    awk -F'\t' -v a=$a 'BEGIN{print "old\tnew"} $1""==a"" && NF>4{print $4"\t"$5 (NF>5 && $6!="" ? "\t"$6 : "")}' $NR/LEAFEQ.tsv > $L/own_leq/map_$a.tsv
     hl=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/LEAFEQ.tsv | head -1); nl=$(awk -F'\t' -v a=$a '$1""==a""{print $3}' $NR/LEAFEQ.tsv | head -1)
     # (P3 tools patch 2026-12-18) lmap reads HEAD's leaf keys through the leaf pair and the callee pairs, so a respelt self keeps its `$L` map
     { cat $L/own_leq/map_$a.tsv; printf '%s\t%s\n' "$hl" "$nl"; } > $L/own_leq/lkey_$a.tsv

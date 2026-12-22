@@ -1,0 +1,7 @@
+00d9d930 ??_7?$CActiveEntityScript@VCQ_HobbeToothContestScript@NScript@@@@6B@ retail table 012d6c44 (stored by the row at +135)
+00d9d930 ??_7?$CActiveEntityScript@VCQ_HobbeToothContestScript@NScript@@@@6B@ retail table 012d6c44 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_HobbeToothContestScript@NScript@@@@6B@ retail 012d6c44 slots 7 BAD notes 0
+  0 OK 00d9dac0 ??_E?$CActiveEntityScript@VCQ_HobbeToothContestScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00da2f70 is a manifest function start
+??_7?$CEntityScriptBinding@VCQ_HobbeToothContestScript@NScript@@@@6B@ retail 012d679c slots 2 OK notes 0
+GATE2 BAD
