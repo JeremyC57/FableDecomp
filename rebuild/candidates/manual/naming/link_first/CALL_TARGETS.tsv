@@ -27,3 +27,4 @@ row	offset	name_used	address_of_that_name	retail_address	self_there	lane
 00c3cec0	+1f	??_7CScriptDefinitionManager@@6B@	012c2648	012b5a84	-	A NE3
 00c5d550	+9	??_7CFireEffectCreationSet@@6B@	012421d4	012b8fc8	-	A NE3
 00f3f960	+3f	??0?$CArray@G@@QAE@ABV0@@Z	00a870f0	00a87090	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z	B
+0080ebe0	+45	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N	0048d0d0	00436ac0	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThin	B
