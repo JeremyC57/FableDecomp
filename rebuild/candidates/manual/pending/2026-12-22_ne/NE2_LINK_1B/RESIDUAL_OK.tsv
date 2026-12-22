@@ -1,0 +1,5 @@
+symbol	reason
+??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006755A0
+?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	respell_batch: the text census greps `?::?`, which also matches 11 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005C297A
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	respell_batch: the text census greps `?::?`, which also matches 186 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00675770
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	respell_batch: the text census greps `?::?`, which also matches 186 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0076B4D0

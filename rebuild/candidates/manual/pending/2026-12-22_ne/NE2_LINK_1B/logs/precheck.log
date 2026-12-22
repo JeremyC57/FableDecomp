@@ -1,0 +1,36 @@
+pre-check at f2b4239777
+[step 0] 12:26:16 +2s
+[step 0b] 12:26:38 +24s
+[step 0e] 12:26:40 +26s
+header snapshot: 6 staged sources / tests (0 new); HDR_AS_HEAD 5 rows
+[step 1] 12:26:41 +27s
+include_gate: 6 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 14 file(s)
+placeholder_gate: 6 staged files, 0 new placeholder identifiers
+[step 1e] 12:26:51 +37s
+header policy: 6 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 12:26:53 +39s
+catalog edits 4
+oracle edits 4
+rows: 0; owners: 7
+[step 2] 12:26:53 +39s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 4 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 12:26:58 +44s
+table lines 14 to apply; 0 adds already in the table
+{'rewitness': 1, 'delete': 6, 'add': 7} misses 0
+multi-target before 37 after 37 new []
+self_symbols lines added 3 replaced (in-place rows) 1
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 837, now 837; widened or new 0
+respelt selves 4; descriptive lines left on an old spelling 0
+[step 3b] 12:27:01 +47s
+# residual binders: 0
+[step 8] 12:27:13 +59s
+moves 7 expected 7
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 12:27:43 +89s
+KIT_NE2_LINK_1B_PRECHECK_PASS

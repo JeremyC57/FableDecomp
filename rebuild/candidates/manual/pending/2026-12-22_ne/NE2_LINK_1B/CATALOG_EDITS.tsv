@@ -1,0 +1,5 @@
+address	field	old	new	evidence
+005c297a	Module	_global	NInventory::CCategory	NR2 2026-12-21: PDB name (see the row's Name line)
+00675770	Module	_global	CArray<CRandomAppearanceMorph::CBodyPartMesh>	NR2 2026-12-21: PDB name (see the row's Name line)
+0076b4d0	Module	_global	std::vector<ParticleAndEndPoints>	NR2 2026-12-21: PDB name (see the row's Name line)
+0086ee50	Module	CRecordVectorVector_0086ee50	std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>>	NR2 2026-12-21: PDB name (see the row's Name line)

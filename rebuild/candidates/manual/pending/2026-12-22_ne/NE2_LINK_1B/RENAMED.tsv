@@ -1,0 +1,5 @@
+old_symbol	target
+?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	005c297a
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00675770
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	0076b4d0
+?resize@CRecordVectorVector_0086ee50@@QAEXI@Z	0086ee50
