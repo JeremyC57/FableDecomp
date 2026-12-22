@@ -1596,6 +1596,7 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
 - Steps 7d's data-addend (R-B2-1) and alignment (R1c) accepts need the row's step-4 grade to equal HEAD's.
 - HEAD's grade was read only from rebuild/oracles/reloc_audit.tsv, last regenerated 2026-12-09. A row landed since then has no line there, so the guard stopped with "HEAD none" (0x00C436C0, 0x00C43E20).
 - Fallback: the census cache entry for HEAD's exact source file, `cache/<addr>.<sha1 of HEAD's file>.tsv`, first-line grade.
+- Changed 2026-12-22: the order is reversed. The census entry of HEAD's exact source is read first, `reloc_audit.tsv` second (function `headgrade`, used by R-B2-1 and R1c). An old audit line had measured another function of the object (0x004E74F8).
 - If HEAD has no file at that path, or the census has not read that exact source, the guard still stops.
 - The guard is unchanged otherwise: no fresh compile, no table lookup.
 
@@ -1824,3 +1825,34 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
   - Retail's only references to the two factories (0x00EE80A0 at 0x00CD998B, 0x00EE9450 at 0x00CD9AE7) are inside RegisterScripts 0x00CD52D0. So the original source file itself takes both addresses in one function, and the helper stands in for it.
 - Scope: this function and its eight companions (as for the arena group of MC2_CF_1). The rule against helpers that take a different function's address stands for every other row; a new case goes to the owner with this same evidence
   (`link_first/coordinator/pdb_module.py <pdb> <symbol regex>` prints the object that contributed each symbol).
+
+## 2026-12-22 coordinator: every kit runs the new-self scan before it is handed over
+- Step 6b (`kit/strongdef_check.py`) stops a kit whose new self a landed unit already defines strongly, or as a different copy that is used. The pre-check does not test this, so builders run the scan for the kit's new selves before they report the kit ready, and give the result line.
+- **A copy takes the optimize setting in force where the inline function is DEFINED** (TH1, compile table for 0x00457776; corrects this section's first version, which called such copies compiler output and booked them
+  as debt). VC7.1 compiles an inline function's out-of-line copy under the setting at its definition, and its inline expansion under the caller's setting. A local model or `#include` below `#pragma optimize("s", on)`
+  therefore gives a 6-byte `or [eax],-1` copy where retail has the 9-byte `mov [eax],-1`. Fix: move the definition above the pragma (or put the size pragma around the class when the home is size-optimised).
+  The unit's own function must stay equal, and every COMDAT of the object is compared before and after. Check this first for every differing copy in a unit with an optimize pragma.
+
+## 2026-12-22 advisor ruling (RC1): twin order of tree destructors from the compiler's own order
+Applies where nothing in retail refers to either twin. It amends the LF15 rule "Tree-dtor twin placed by the tree's own member run"; a real witness still outranks it.
+- Evidence:
+  - Compiler: in all 212 distinct object sets (70 tree types) that hold both twins with equal size, `~_Rb_tree` comes before the container's destructor.
+  - Retail: in the 31 landed pairs whose constructors on both sides fix the order, `~_Rb_tree` is always lower. 26 of them have an object of the exact type, and all 26 agree.
+- The lower twin takes `~_Rb_tree<...>` and the higher the container's destructor when:
+  1. no call, jump or address constant in the image refers to either twin;
+  2. both twins come from one object: they are adjacent, or the container's constructor stands directly before the higher twin;
+  3. the third-body check of LF15 passes.
+- The `~_Rb_tree` twin is descriptive. Its basis names both addresses and the two counts above.
+- Families that pass (20): 0047c6a0 004ae490 005286d0 00567980 00569a80 0056d440 005e1f30 006196d0 00696970 00738eb0 00792300 00797840 00869bb0 0098d120 009aa7c0 009aa880 009b40f0 009d3e80 009d8460 00bd8a10 (named by their `_M_erase`).
+- Held, because condition 2 fails (4): 006efc30 00824830 00824870 00b97580.
+- Lists are not covered. 0x0075F6C0 keeps its landed name, and 0x007193A0 / 0x007196B0 are not swapped on order alone.
+
+## 2026-12-22 owner decision: linking and building the game comes first, final naming waits
+- Owner, asked whether the about 1,750 unresearched invented classes should wait until the link-blocking names are done: "yes because i want to have the code at a point where linking and building the game is possible, the final naming
+  after that can wait". And: "the final naming past the link breaking work is basically just cosmetic so that it is easier to read and edit the code for modders in the future".
+- Order of work in every lane: rows that are open in `link_first/LINK_BREAKING_OPEN.part*.tsv` (groups 1 to 3) first. A row that only improves a name is taken only when a link-breaking row needs it in the same kit.
+- The naming rules do not change: a proven name is never replaced by a made-up one, and a needed new name is a created one marked descriptive or `generated:link-only`.
+- The class research of 2026-12-22 (RC1 to RC3) covered the 134 link-breaking classes. The others are not researched now.
+- The tracker's open count is an upper bound: `link-only` self renames (GEN_SO_P1, 53 rows; GEN_SO_2, 16 rows) and Q1 link-fix rows clear a link item and stay open in it. The measure for this goal is a new full-link probe
+  (`link_first/probe/README.md`); the last one is of 2026-12-19.
+

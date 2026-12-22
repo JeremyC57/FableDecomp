@@ -1,0 +1,66 @@
+action	symbol	target	witness	note
+delete	?CGuiVarBool_Apply@@YIXPAUCGuiVarBoolTarget@@HE@Z	00befc20	00befc80	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00befc80)
+delete	?CGuiVarTransferBool_Sink_004d2570@@YIXPAXHE@Z	004d2570	004d2640	respell_batch LF23_CVM_1: every binder of this spelling is respelt (004d2640)
+delete	?CGuiVarTransferBool_Sink_006fd380@@YIXPAXHE@Z	006fd380	006fd3e0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (006fd3e0)
+delete	?CGuiVarTransferBool_Sink_00a84160@@YIXPAXHE@Z	00a84160	00a84590	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00a84590)
+delete	?CGuiVarTransferBool_Sink_00a841f0@@YIXPAXHE@Z	00a841f0	00a845e0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00a845e0)
+delete	?CGuiVarTransferBool_Sink_00a853a0@@YIXPAXHE@Z	00a853a0	00a857d0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00a857d0)
+delete	?Callee@@YIXPAUCObj@@PAXE@Z	00bef5c0	00bef9a0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00bef9a0)
+delete	?GuiSetBool_006bb140@@YIXPAUGuiTarget@@H_N@Z	006bb140	006bb1a0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (006bb1a0)
+delete	?GuiTargetSet@@YIXPAUGuiTarget@@HE@Z	009b84c0	009b8970	respell_batch LF23_CVM_1: every binder of this spelling is respelt (009b8970)
+delete	?GuiVarBool_Apply@@YIXPAUCGuiVar@@PAUCGuiVarSrc@@_N@Z	009b8ef0	009b91d0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (009b91d0)
+delete	?Helper@@YIXPAUInner@@HE@Z	00a841f0	00a84b60	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00a84b60)
+delete	?Helper_7597C0@@YIXPAXHE@Z	007597c0	00759820	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00759820)
+delete	?InnerActivate_005e3ad0@@YIXPAUCInner@@PAXE@Z	005e3ad0	005e3d30	respell_batch LF23_CVM_1: every binder of this spelling is respelt (005e3d30)
+delete	?InnerActivate_006813a0@@YIXPAUCInner@@PAXE@Z	006813a0	00681440	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00681440)
+delete	?InnerActivate_006a3f20@@YIXPAUCInner@@PAXE@Z	006a3f20	006a3fa0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (006a3fa0)
+delete	?InnerActivate_006fd380@@YIXPAUCInner@@PAXE@Z	006fd380	006fd440	respell_batch LF23_CVM_1: every binder of this spelling is respelt (006fd440)
+delete	?InnerActivate_007597c0@@YIXPAUCInner@@PAXE@Z	007597c0	00759840	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00759840)
+delete	?InnerActivate_0088d130@@YIXPAUCInner@@PAXE@Z	0088d130	0088d1d0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (0088d1d0)
+delete	?InnerActivate_00a84160@@YIXPAUCInner@@PAXE@Z	00a84160	00a84b10	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00a84b10)
+delete	?InnerActivate_00a853a0@@YIXPAUCInner@@PAXE@Z	00a853a0	00a858f0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00a858f0)
+delete	?InnerActivate_00befc20@@YIXPAUCInner@@PAXE@Z	00befc20	00befca0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00befca0)
+delete	?InnerActivate_00cbd370@@YIXPAUCInner@@PAXE@Z	00cbd370	00cbded0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00cbded0)
+delete	?Inner_Do@@YIXPAUCInner@@HE@Z	004d2470	004d2690	respell_batch LF23_CVM_1: every binder of this spelling is respelt (004d2690)
+delete	?Inner_Do@@YIXPAUInner@@HE@Z	006bb140	006bb1c0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (006bb1c0)
+delete	?Sub_9b84c0@@YIXPAX0E@Z	009b84c0	009b8a90	respell_batch LF23_CVM_1: every binder of this spelling is respelt (009b8a90)
+delete	?Sub_Call@@YIXPAUSubObj@@HE@Z	004d24f0	004d26b0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (004d26b0)
+delete	?Sub_Handle@@YIXPAUSub@@HE@Z	00a84cf0	00a85340	respell_batch LF23_CVM_1: every binder of this spelling is respelt (00a85340)
+delete	?helper_4d24f0@@YIXPAX0_N@Z	004d24f0	004d2620	respell_batch LF23_CVM_1: every binder of this spelling is respelt (004d2620)
+delete	@CGuiVarTransferBool_Setter@12	0088d130	0088d1b0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (0088d1b0)
+delete	@Callee_9b8ef0@12	009b8ef0	009b9300	respell_batch LF23_CVM_1: every binder of this spelling is respelt (009b9300)
+delete	@Callee_Do@12	004d2570	004d26d0	respell_batch LF23_CVM_1: every binder of this spelling is respelt (004d26d0)
+add	?Sort@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXXZ	004d2620	004d2620	respell_batch LF23_CVM_1: the PDB spelling, bound by 004d2620
+add	?Sort@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ	004d2640	004d2640	respell_batch LF23_CVM_1: the PDB spelling, bound by 004d2640
+add	?Update@?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@QAEXXZ	004d2690	004d2690	respell_batch LF23_CVM_1: the PDB spelling, bound by 004d2690
+add	?Update@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXXZ	004d26b0	004d26b0	respell_batch LF23_CVM_1: the PDB spelling, bound by 004d26b0
+add	?Update@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ	004d26d0	004d26d0	respell_batch LF23_CVM_1: the PDB spelling, bound by 004d26d0
+add	?Update@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXXZ	005e3d30	005e3d30	respell_batch LF23_CVM_1: the PDB spelling, bound by 005e3d30
+add	?Update@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEXXZ	00681440	00681440	respell_batch LF23_CVM_1: the PDB spelling, bound by 00681440
+add	??$sort@PAU?$pair@W4EReactionSpeechType@@J@std@@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@0V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	006813a0	00681440	respell_batch LF23_CVM_1: the PDB spelling, bound by 00681440
+add	?Update@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXXZ	006a3fa0	006a3fa0	respell_batch LF23_CVM_1: the PDB spelling, bound by 006a3fa0
+add	?Sort@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAEXXZ	006bb1a0	006bb1a0	respell_batch LF23_CVM_1: the PDB spelling, bound by 006bb1a0
+add	?Update@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAEXXZ	006bb1c0	006bb1c0	respell_batch LF23_CVM_1: the PDB spelling, bound by 006bb1c0
+add	?Sort@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAEXXZ	006fd3e0	006fd3e0	respell_batch LF23_CVM_1: the PDB spelling, bound by 006fd3e0
+add	??$sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	006fd380	006fd3e0	respell_batch LF23_CVM_1: the PDB spelling, bound by 006fd3e0
+add	?Update@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAEXXZ	006fd440	006fd440	respell_batch LF23_CVM_1: the PDB spelling, bound by 006fd440
+add	?Sort@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXXZ	00759820	00759820	respell_batch LF23_CVM_1: the PDB spelling, bound by 00759820
+add	??$sort@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z	007597c0	00759820	respell_batch LF23_CVM_1: the PDB spelling, bound by 00759820
+add	?Update@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXXZ	00759840	00759840	respell_batch LF23_CVM_1: the PDB spelling, bound by 00759840
+add	?Sort@?$CVectorMap@JPAVCAIStateGroupBase@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@@QAEXXZ	0088d1b0	0088d1b0	respell_batch LF23_CVM_1: the PDB spelling, bound by 0088d1b0
+add	?Update@?$CVectorMap@JPAVCAIStateGroupBase@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@@QAEXXZ	0088d1d0	0088d1d0	respell_batch LF23_CVM_1: the PDB spelling, bound by 0088d1d0
+add	?Sort@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXXZ	009b8970	009b8970	respell_batch LF23_CVM_1: the PDB spelling, bound by 009b8970
+add	?Update@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXXZ	009b8a90	009b8a90	respell_batch LF23_CVM_1: the PDB spelling, bound by 009b8a90
+add	?Sort@?$CVectorMap@VCCharString@@KV?$CKeyPairCompareLess@VCCharString@@K@@@@QAEXXZ	009b91d0	009b91d0	respell_batch LF23_CVM_1: the PDB spelling, bound by 009b91d0
+add	?Update@?$CVectorMap@VCCharString@@KV?$CKeyPairCompareLess@VCCharString@@K@@@@QAEXXZ	009b9300	009b9300	respell_batch LF23_CVM_1: the PDB spelling, bound by 009b9300
+add	?Sort@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAEXXZ	00a84590	00a84590	respell_batch LF23_CVM_1: the PDB spelling, bound by 00a84590
+add	?Sort@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEXXZ	00a845e0	00a845e0	respell_batch LF23_CVM_1: the PDB spelling, bound by 00a845e0
+add	?Update@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAEXXZ	00a84b10	00a84b10	respell_batch LF23_CVM_1: the PDB spelling, bound by 00a84b10
+add	?Update@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEXXZ	00a84b60	00a84b60	respell_batch LF23_CVM_1: the PDB spelling, bound by 00a84b60
+add	?Update@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXXZ	00a85340	00a85340	respell_batch LF23_CVM_1: the PDB spelling, bound by 00a85340
+add	?Sort@?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAEXXZ	00a857d0	00a857d0	respell_batch LF23_CVM_1: the PDB spelling, bound by 00a857d0
+add	?Update@?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAEXXZ	00a858f0	00a858f0	respell_batch LF23_CVM_1: the PDB spelling, bound by 00a858f0
+add	?Update@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEXXZ	00bef9a0	00bef9a0	respell_batch LF23_CVM_1: the PDB spelling, bound by 00bef9a0
+add	?Sort@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEXXZ	00befc80	00befc80	respell_batch LF23_CVM_1: the PDB spelling, bound by 00befc80
+add	?Update@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEXXZ	00befca0	00befca0	respell_batch LF23_CVM_1: the PDB spelling, bound by 00befca0
+add	?Update@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ	00cbded0	00cbded0	respell_batch LF23_CVM_1: the PDB spelling, bound by 00cbded0

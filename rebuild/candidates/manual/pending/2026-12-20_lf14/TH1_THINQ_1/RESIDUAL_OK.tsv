@@ -1,0 +1,2 @@
+symbol	reason
+??0CThemeChannel@@QAE@ABU0@@Z	respell_batch: the text census greps `CThemeChannel::CThemeChannel`, which also matches 5 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006B6010

@@ -1,0 +1,61 @@
+row	local model (at HEAD too)	shared header	names the row uses that the header text does not have
+006b4900	CBlendedEnvironmentTheme	engine/CBlendedEnvironmentTheme.h	nothing by name; kept because this kit only changes the container calls
+006b4900	CEnvironment	engine/CEnvironment.h	BuildThemes SpellEffectInterface SpellEffectInterpolator
+006b4900	CEnvironmentDefs	(none of that name)	-
+006b4900	CEnvironmentGameTickState	(none of that name)	-
+006b4900	CEnvironmentSpellEffectInterface	engine/CEnvironmentSpellEffectInterface.h	nothing by name; kept because this kit only changes the container calls
+006b4900	CEnvironmentSpellEffectInterpolator	engine/CEnvironmentSpellEffectInterpolator.h	nothing by name; kept because this kit only changes the container calls
+006b4900	CEnvironmentSpellEffectSubState	(none of that name)	-
+006b4900	CEnvironmentThemePriorityStack	engine/CEnvironmentThemePriorityStack.h	End Finish Start
+006b4900	CEnvironmentThemePriorityStackEntry	engine/CEnvironmentThemePriorityStackEntry.h	End Finish SetOnlyTheme Start
+006b4900	CEnvironmentThemeResourcePallette	engine/CEnvironmentThemeResourcePallette.h	Day End Finish
+006b4900	CEnvironmentThemeSetDay	(none of that name)	-
+006b4900	CGameDefinitionManager	engine/CGameDefinitionManager.h	Environment
+006b4900	CRGBFloatColour	engine/CRGBFloatColour.h	nothing by name; kept because this kit only changes the container calls
+006b4900	CVectorRaw	(none of that name)	-
+006cc6b0	CDefPointeeBase	engine/CDefPointeeBase.h	Destroy m_refCount
+006cc6b0	CDefinitionManager	engine/CDefinitionManager.h	nothing by name; kept because this kit only changes the container calls
+006cc6b0	CGameDefinitionManager	engine/CGameDefinitionManager.h	nothing by name; kept because this kit only changes the container calls
+006cc6b0	CGroundNavigatorExternalInterface	engine/CGroundNavigatorExternalInterface.h	nothing by name; kept because this kit only changes the container calls
+006cc6b0	CNavigatorAStar	engine/CNavigatorAStar.h	Create
+006cc6b0	CNavigatorExternalInterface	engine/CNavigatorExternalInterface.h	nothing by name; kept because this kit only changes the container calls
+006cc6b0	CNavigatorFlyer	engine/CNavigatorFlyer.h	Create
+006cc6b0	CNavigatorTypeVector	(none of that name)	-
+006cc6b0	CTCBase	engine/CTCBase.h	nothing by name; kept because this kit only changes the container calls
+006cc6b0	CTCCreatureNavigation	engine/CTCCreatureNavigation.h	OnCreate
+006cc6b0	CThing	engine/CThing.h	DefIndex
+006cc6b0	CThingCreatureDef	engine/CThingCreatureDef.h	nothing by name; kept because this kit only changes the container calls
+006cc6b0	CThingManager	engine/CThingManager.h	NavigatorManager
+00706c90	CAGraphicAppearanceComponent	(none of that name)	-
+00706c90	CDefPointerTex	(none of that name)	-
+00706c90	CModifierGraphic	(none of that name)	-
+00706c90	CModifierGraphicVector	(none of that name)	-
+00706c90	CRetailContainer12	(none of that name)	-
+00706c90	CTCBase	engine/CTCBase.h	nothing by name; kept because this kit only changes the container calls
+00706c90	CTCHeroAttachableAppearanceModifiers	engine/CTCHeroAttachableAppearanceModifiers.h	GetMeshesUsed OnAppearanceClear
+00820b80	C2DBoxI	engine/C2DBoxI.h	nothing by name; kept because this kit only changes the container calls
+00820b80	CCharString	(none of that name)	-
+00820b80	CMainGameComponent	engine/CMainGameComponent.h	nothing by name; kept because this kit only changes the container calls
+00820b80	CMap	engine/CMap.h	ApplyScriptedMapBrush ApplyScriptedMapBrushUpdate CScriptedMapBrushUpdateArea GetScriptedMapBrush Name Timer
+00820b80	CScriptedMapBrush	engine/CScriptedMapBrush.h	GetBrushName GetGameArea
+00820b80	CScriptedMapBrushUpdateArea	(none of that name)	-
+008a9ae0	CBoastPayload	(none of that name)	-
+0098b860	CShaderRenderManager	engine/CShaderRenderManager.h	nothing by name; kept because this kit only changes the container calls
+0098b860	CShaderResource	engine/CShaderResource.h	nothing by name; kept because this kit only changes the container calls
+00a1d5d0	C2DVector	engine/C2DVector.h	nothing by name; kept because this kit only changes the container calls
+00a1d5d0	CNavigatorAStar	engine/CNavigatorAStar.h	CalculateRouteFromTo Interrupt MoveToPos
+00a1d5d0	CWayPointList	(none of that name)	-
+00a1d5d0	SWayPointNode	(none of that name)	-
+00a1d5d0	_Nonscalar_ptr_iterator_tag	(none of that name)	-
+00abcc80	C3DMeshFileGroupChunk	engine/C3DMeshFileGroupChunk.h	nothing by name; kept because this kit only changes the container calls
+00abcc80	C3DVertexBlend2	engine/C3DVertexBlend2.h	Weight
+00abcc80	CChunkedFileSuperChunk	engine/CChunkedFileSuperChunk.h	nothing by name; kept because this kit only changes the container calls
+00abcc80	CDataInputStream	engine/CDataInputStream.h	ReadLong ReadULong ReadUShort m_pData m_position m_remaining
+00babf70	CEngineCamera	engine/CEngineCamera.h	nothing by name; kept because this kit only changes the container calls
+00babf70	CEngineInternalPrimitiveBase	engine/CEngineInternalPrimitiveBase.h	DepthBias Flags OcclusionInfo RefCount SortDepth WorldPosition
+00babf70	CEnginePrimitiveManagerRepeatedZSprites	engine/CEnginePrimitiveManagerRepeatedZSprites.h	Enable
+00babf70	CEnginePrimitiveOcclusionInfo	engine/CEnginePrimitiveOcclusionInfo.h	Destroy RefCount Release
+00babf70	CEnginePrimitiveOcclusionManager	engine/CEnginePrimitiveOcclusionManager.h	IsRecentlyVisible MaxOccludedFrames
+00babf70	CEngineSubPrimitiveBase	engine/CEngineSubPrimitiveBase.h	nothing by name; kept because this kit only changes the container calls
+00babf70	CEngineSubPrimitiveOcclusionTest	(none of that name)	-
+00babf70	CEngineSubPrimitiveRenderer	engine/CEngineSubPrimitiveRenderer.h	nothing by name; kept because this kit only changes the container calls

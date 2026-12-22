@@ -1,0 +1,59 @@
+// CShaderRenderManager::CreateResource() -- new CShaderResource, wrap it in a counted pointer, initialise it against this manager, register it in ResourceManagers and return it
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0098B860, length 208 bytes (`ret 4`: hidden result pointer).
+// GRAPHICS LAYER (replacement work later): true class CShaderRenderManager (vtable 0x0129A080, per the landed
+// Uninitialise 0x0098A7A0); Ego_r.pdb ?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ.
+// The catalog label "C3DAnimFile::C3DAnimFile" is wrong (no vtable store; a by-value counted-pointer return).
+// Callers: 0x009D9B80, 0x00B3B60A, 0x00B3B70A, 0x00B3D698 (ecx = the singleton 0x013BC470).
+// Callees: operator new @ 0x00BFEA1A (0x3c-byte CShaderResource, 0x0C-byte count block), CShaderResource::CShaderResource
+// @ 0x00A5D870, CShaderResource::Initialise(CShaderRenderManager&) @ 0x00A5D4D0 (catalog "CObservable::AddExclusiveObserver"),
+// the counted pointer's __fastcall DeleteData hook @ 0x0098BA10, ResourceManagers' _M_insert_overflow @ 0x0098DC30,
+// operator delete @ 0x00BFE9BC.
+// Retail offsets: ResourceManagers (CArray<CCountedPointer<CShaderResource> >, 12 bytes, 8-byte elements) +0x3a8
+// (PDB +0x3b8: PDB containers are 4 bytes wider).
+// Shape: `CCountedPointer<T> p(new T); ... return p;` (no NRVO: merged inc/dec copy-out), the inline STLport
+// push_back (placement copy + `add [v+4],8`, else _M_insert_overflow(pos, x, __false_type(), 1, true)).
+// Leaf: ?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ
+// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Count->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+
+
+class CShaderRenderManager;
+class CShaderResource { public:                            // 0x3c bytes
+    CShaderResource();                              // 0x00A5D870
+    void Initialise(CShaderRenderManager& manager); // 0x00A5D4D0
+    unsigned char _body[0x3c];
+};
+void* FindRef_CShaderResource_Initialise_1();   // stand-in callee of the stand-in body below
+// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+// VC7.1 knows the caller's address-taken local does not escape the call.
+#pragma auto_inline(off)
+__declspec(noinline) void CShaderResource::Initialise(CShaderRenderManager& manager)
+{
+    void* p = FindRef_CShaderResource_Initialise_1();
+    if (!p)
+        return;
+    *(void**)&manager = p;
+    
+}
+#pragma auto_inline(on)
+
+class CShaderRenderManager { public:
+    void* __vftable;                                // +0x000
+    unsigned char _pad004[0x3a4];
+    std::vector<CCountedPointer<CShaderResource> > ResourceManagers;          // +0x3a8
+    CCountedPointer<CShaderResource> CreateResource();
+};
+
+CCountedPointer<CShaderResource> CShaderRenderManager::CreateResource()
+{
+    CCountedPointer<CShaderResource> resource(new CShaderResource);
+    resource->Initialise(*this);
+    ResourceManagers.push_back(resource);
+    return resource;
+}

@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	??0CSoundEventFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z	00c22060	00c22100	respell_batch NE2_HANDLER_1: every binder of this spelling is respelt (00c22100)
+delete	??_7CVtable_012b37fc@@6B@	012b37fc	00c21dc0	respell_batch NE2_HANDLER_1: every binder of this spelling is respelt (00c21dc0)
+delete	??_7CVtable_012b3850@@6B@	012b3850	00c22060	respell_batch NE2_HANDLER_1: every binder of this spelling is respelt (00c22060)
+delete	??_7T@@6B@	012b37fc	00c21d80	respell_batch NE2_HANDLER_1: every binder of this spelling is respelt (00c21d80,00c22790)
+delete	?CLandscapeBackgroundPatch_dtor_00c22790@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c22790	00c22e30	respell_batch NE2_HANDLER_1: every binder of this spelling is respelt (00c22e30)
+add	??_7PKCFailedAllocationHandler@@6B@	012b37fc	00c21d80	respell_batch NE2_HANDLER_1: the PDB spelling, bound by 00c21d80
+add	??1PKCFailedAllocationHandler@@UAE@XZ	00c21d80	00c21d80	respell_batch NE2_HANDLER_1: the PDB spelling, bound by 00c21d80
+add	?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z	00c21d90	00c21d90	respell_batch NE2_HANDLER_1: the PDB spelling, bound by 00c21d90
+add	??_GPKCFailedAllocationHandler@@UAEPAXI@Z	00c21dc0	00c21dc0	respell_batch NE2_HANDLER_1: the PDB spelling, bound by 00c21dc0
+add	??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z	00c22060	00c22060	respell_batch NE2_HANDLER_1: the PDB spelling, bound by 00c22060
+add	??_7CPanelFailedAllocationHandler@@6B@	012b3850	00c22060	respell_batch NE2_HANDLER_1: the PDB spelling, bound by 00c22060
+add	?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z	00c22080	00c22080	respell_batch NE2_HANDLER_1: the PDB spelling, bound by 00c22080
+add	??1CPanelFailedAllocationHandler@@UAE@XZ	00c22790	00c22790	respell_batch NE2_HANDLER_1: the PDB spelling, bound by 00c22790
+add	??_GCPanelFailedAllocationHandler@@UAEPAXI@Z	00c22e30	00c22e30	respell_batch NE2_HANDLER_1: the PDB spelling, bound by 00c22e30

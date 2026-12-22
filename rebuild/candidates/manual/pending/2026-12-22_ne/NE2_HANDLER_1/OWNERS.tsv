@@ -1,0 +1,16 @@
+address	leaf
+00a02220	?BeginShutdown@CHandleBasedMemoryPool@@QAE_NM@Z
+00a03180	?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z
+00c21d80	??1PKCFailedAllocationHandler@@UAE@XZ
+00c21d90	?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z
+00c21dc0	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+00c22060	??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z
+00c22080	?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z
+00c22100	?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z
+00c22790	??1CPanelFailedAllocationHandler@@UAE@XZ
+00c22e30	??_GCPanelFailedAllocationHandler@@UAEPAXI@Z
+00c28220	?MoveResource@PKCHandleBasedMemoryPool@@UAEXPAXJ00K@Z
+00c28c20	?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z
+00c29cd0	?CanMoveResource@PKCHandleBasedMemoryPool@@UAEHPAXJ@Z
+00c29ce0	?ValidateResource@PKCHandleBasedMemoryPool@@UAEXPAX@Z
+01212b26	?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z

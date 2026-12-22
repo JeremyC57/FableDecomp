@@ -1,0 +1,8 @@
+address	source	move	note
+00c21d80	tracker	standin->agree_unverified	predicted no move
+00c21d90	tracker	agree_descriptive->agree_unverified	predicted no move
+00c22060	tracker	split_unknown->agree_unverified	predicted no move
+00c22080	tracker	agree_descriptive->agree_unverified	predicted no move
+00c22790	tracker	split_unknown->agree_unverified	predicted no move
+012b3850	tracker	standin->agree_descriptive	predicted no move
+01215000	tracker	unmeasured	first line is a plain description, not an `// EH ... funclet @` marker, and the Leaf is `.text$x`: rule RP-1 cannot match it, so it does not close with its parent 0x00C3DB80; the file is left alone
