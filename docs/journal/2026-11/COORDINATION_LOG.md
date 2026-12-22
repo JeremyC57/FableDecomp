@@ -2942,3 +2942,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   hold constructor, `??_E` and destructor in one object (lib_shader_render_manager.obj), and the class is in that file's unnamed namespace. Conditions: the unit emits the `??_G` by itself (no helper added), 30 bytes, RELOCATION_MATCH; no other
   landed definer at 6b; the README says which `?A0x` spelling the vftable 0x0129A078 binds in the link; listed under Home changes. 0x0041E6D3 is edited only by NE3_NR6_A now; B's GetSubDef kit waits for it.
   NE3_NR6_A lands after LF22_TINST_B1 (0x006C4FC0 gives up the name that 0x0042A291 takes).
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_13, 30 rows, 23 tracker moves, no header edit, no Option S. Full gate PASS at 96fc459b30, kit_tests 30 rows, 0 not PASS; step 6b counts 33 definers, 33 identical.
+  B's separate review: 30 of 30 rows recompiled, no differing copy.
+  Please look at: 0x00592D97 lands as an implicit copy constructor (four conditions in the README); 0x00580928 (standin -> split_unknown) and 0x00F359F0 (split_unknown -> split_fixable) do not end in agree, the README says why; 0x0057A3A2 needs respell_batch.py of 1eba439abf or later for a rebuild.
+  Order: B_CAMERATAG_1 (not built yet) lands after this kit, because this kit gives the camera-tag helper names back.
