@@ -130,7 +130,7 @@ address	symbol	status	leaf_given
 0040fa20	?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@VCActionInputControl@@
 0040fba0	?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
 0040fca0	??$GFSerialiseVectorBinaryOut@VCActionInputControl@@@@YIXAAVCDataOutputStream@@AAV?$CRetailVector@VCActionInputControl@@@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@VCActionInputControl@@
-0040fe60	?TransferBinaryIn_0040fe60@@YGXPAVCMemoryDataInputStream@@PAJ@Z	RELOCATION_MATCH	TransferBinaryIn
+0040fe60	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
 00410090	?DoNothing_00410090@T@@QAEXH@Z	MATCH	?DoNothing_00410090@T@@QAEXH@Z
 00410120	?TransferBinaryIn@CActionInputControl@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	TransferBinaryIn
 00410800	?Transfer@CPersistContext@@QAEXHH@Z	RELOCATION_MATCH	Transfer<long>

@@ -1,0 +1,14 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??$ReadType@W4EObjectAugmentationType@@@CDataInputStream@@QAE?AW4EObjectAugmentationType@@XZ
+??0?$CArray@VCDefString@@@@QAE@XZ
+??0?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAE@XZ
+??0?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@QAE@ABW4EObjectAugmentationType@@ABVCObjectAugmentationParticleSet@@@Z
+??0?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAE@XZ
+??1?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAE@XZ
+??1?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@QAE@XZ
+??1?$pair@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@QAE@XZ
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?clear@?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@4@@std@@QAEXXZ
+?insert@?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@2@@Z

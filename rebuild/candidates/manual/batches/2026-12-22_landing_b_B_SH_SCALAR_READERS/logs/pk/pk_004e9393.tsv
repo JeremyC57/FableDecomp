@@ -1,0 +1,13 @@
+# leaf ??$GFSerialiseMapBinaryIn@JW4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+EQ	EQ	0040fe60	a,b,c	pickany	129	129	y	y	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@W4EObjectAugmentationType@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?clear@?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?insert@?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EObjectAugmentationType@@J@2@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0?$pair@W4EObjectAugmentationType@@J@std@@QAE@XZ
+EQ	EQ	00452d8e	a,b	pickany	99	99	y	y	?TransferBinaryIn@?$CPersistTraits@W4EObjectAugmentationType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EObjectAugmentationType@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$?0W4EObjectAugmentationType@@J@?$pair@$$CBW4EObjectAugmentationType@@J@std@@QAE@ABU?$pair@W4EObjectAugmentationType@@J@1@@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ

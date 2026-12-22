@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 24808 landed candidate objects
+orphan check: preprocessor cache 24789 hits, 19 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24790 hits, 18 compiled ($S/orphan_cache)
+  ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z: 21 landed objects define or reference it, 21 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4ECombatCreatureType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECombatCreatureType@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4EObjectAugmentationType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EObjectAugmentationType@@@Z: 5 landed objects define or reference it, 5 not cleared

@@ -24,6 +24,8 @@
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
 #define FABLE_RETAIL_CPERSISTTRAITS
 #define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
 #define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
@@ -35,8 +37,6 @@
 #define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
 #define FABLE_RETAIL_CCREATUREDEF_TRANSFER
 #include "engine/CDefString.h"
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
@@ -60,5 +60,7 @@ public:
     bool operator()(const CDefString& a, const CDefString& b) const { return a.TablePos < b.TablePos; }
 };
 #include "engine/CPersistTraits.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 template void FABLE_FASTCALL GFSerialiseMapBinaryIn<long, CDefString, CCompareDefString<long> >(CMemoryDataInputStream& is, std::map<CDefString, long, CCompareDefString<long>, std::allocator<std::pair<const CDefString, long > > >& m);

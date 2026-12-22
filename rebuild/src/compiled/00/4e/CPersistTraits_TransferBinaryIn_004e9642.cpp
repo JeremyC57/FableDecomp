@@ -1,5 +1,6 @@
 // CPersistTraits<CObjectAugmentationParticleSet>::TransferBinaryIn(CMemoryDataInputStream& is, CObjectAugmentationParticleSet& value) -- binary read of one augmentation particle set: PeriodSecs, the four particle-effect handles, then the StartPoint and EndPoint def-string arrays
 // Leaf: ?TransferBinaryIn@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCObjectAugmentationParticleSet@@@Z
+// The optimize pragmas stand after the last include, so that the scalar reader copies of this object are speed code like their homes (CPersistTraits<long>::TransferBinaryIn 0x0040FE60).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E9642, 460 bytes, `ret 8` (traits `this` unused).
 // Ego_r.pdb: ?TransferBinaryIn@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCObjectAugmentationParticleSet@@@Z
 //   (a member of the explicit specialisation CPersistTraits<CObjectAugmentationParticleSet>, overlay opt-in
@@ -16,10 +17,9 @@
 //   CObjectAugmentationParticleSet / CDefString / CArray headers (the local CDataInputStream / CDefString / CObjectAugmentationParticleSet
 //   models, the CMemoryDataInputStreamReader stand-in and the local CPersistTraits specialisations are gone); the self leaf is now the
 //   PDB by-reference spelling (was ...QAEXPAVCMemoryDataInputStream@@PAVCObjectAugmentationParticleSet@@@Z, pointers).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_INLINE
@@ -29,6 +29,8 @@
 #include "engine/CPersistTraits.h"
 #include "engine/CObjectAugmentationParticleSet.h"
 #include "stlport/fable_containers.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryIn(CMemoryDataInputStream&,std::vector<T,std::allocator<T> >&);
 

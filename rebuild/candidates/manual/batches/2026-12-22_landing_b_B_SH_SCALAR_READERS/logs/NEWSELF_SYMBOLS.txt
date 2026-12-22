@@ -1,0 +1,3 @@
+?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+?TransferBinaryIn@?$CPersistTraits@W4ECombatCreatureType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECombatCreatureType@@@Z
+?TransferBinaryIn@?$CPersistTraits@W4EObjectAugmentationType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EObjectAugmentationType@@@Z

@@ -151,7 +151,7 @@ public:
 
 // CPersistTraits<EObjectAugmentationType>::TransferBinaryIn 0x00452D8E: the real body as a same-TU noinline callee.
 #pragma auto_inline(off)
-template <> __declspec(noinline) void CPersistTraits<EObjectAugmentationType>::TransferBinaryIn(CMemoryDataInputStream& stream,
+template <> inline __declspec(noinline) void CPersistTraits<EObjectAugmentationType>::TransferBinaryIn(CMemoryDataInputStream& stream,
                                                                                                EObjectAugmentationType& value)
 {
     value = stream.ReadType<EObjectAugmentationType>();

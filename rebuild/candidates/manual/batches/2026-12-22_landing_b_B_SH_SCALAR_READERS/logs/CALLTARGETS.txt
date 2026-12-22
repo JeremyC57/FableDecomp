@@ -1,0 +1,9 @@
+stand-in 004e50c0 -> 0040efb0 ?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@A | home self ?TransferBinaryIn@?$CPersistTraits@M@@QBEXPAUCMemoryDataInputStreamRea
+stand-in 004e9642 -> 00465852 ??$GFSerialiseVectorBinaryIn@VCDefString@@@@YIXAAVCMemoryDataInputStre | home self ??$GFSerialiseVectorBinaryIn@VCDefString@@@@YIXAAUCMemoryDataInputStre
+stand-in 004e9642 -> 00465852 ??$GFSerialiseVectorBinaryIn@VCDefString@@@@YIXAAVCMemoryDataInputStre | home self ??$GFSerialiseVectorBinaryIn@VCDefString@@@@YIXAAUCMemoryDataInputStre
+stand-in 00632830 -> 00630b20 ?clear@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprit | home self ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z
+stand-in 008008b0 -> 008001f0 ??$__copy@PAU?$pair@VC2DVector@@E@std@@PAU12@H@std@@YIPAU?$pair@VC2DVe | home self ?Copy_SElement9_008001f0@@YIPAUSElement9@@PAU1@00USRandomAccessIterato
+stand-in 008008b0 -> 00800ca0 ?reserve@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2D | home self ?reserve@?$vector@U?$pair@VC2DVector@@E@std@@@std@@QAEXK@Z
+stand-in 00b22670 -> 0075b8d0 ??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ | home self ??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z
+stand-in 00b22670 -> 00b21dd0 ??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCar | home self ??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCar
+CALLTARGETS B_SH_SCALAR_READERS: 287 references, 0 BAD, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

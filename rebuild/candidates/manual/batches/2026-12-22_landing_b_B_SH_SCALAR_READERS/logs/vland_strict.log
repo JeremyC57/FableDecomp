@@ -1,0 +1,33 @@
+addr       parity           behav  name
+0045c95a   RELOCATION_MATCH PASS   less<unsigned long>>
+004e50c0   RELOCATION_MATCH PASS   less<long> >
+00520670   RELOCATION_MATCH PASS   LoadHeroStateBinary
+006dcfa0   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn
+
+WINS: 4
+  0045c95a RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JKU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
+  004e50c0 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@MJU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@@Z
+  00520670 RELOCATION_MATCH CThingManager::?LoadHeroStateBinary@CThingManager@@QAEXAAVCPersistContext@@@Z
+  006dcfa0 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@VCComboMultiplierData@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCComboMultiplierData@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@3@@std@@@Z
+addr       parity           behav  name
+00469381   RELOCATION_MATCH PASS   less<long> >
+004e5a76   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn<long, CDefString, CCompareDefString<long> >
+00521620   RELOCATION_MATCH PASS   SaveToGameStateBinary
+008008b0   RELOCATION_MATCH PASS   LoadRoute
+
+WINS: 4
+  00469381 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@VCBlendedParticleEffectSet@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@@Z
+  004e5a76 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JVCDefString@@V?$CCompareDefString@J@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@@Z
+  00521620 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
+  008008b0 RELOCATION_MATCH CTCPreCalculatedNavigationRoute::?LoadRoute@CTCPreCalculatedNavigationRoute@@AAEXAAVCPersistContext@@J@Z
+addr       parity           behav  name
+00472896   RELOCATION_MATCH PASS   less<long> >
+004e9642   RELOCATION_MATCH PASS   TransferBinaryIn
+00632830   RELOCATION_MATCH PASS   ETableSprites>
+00b22670   RELOCATION_MATCH PASS   DatabaseSerialise
+
+WINS: 4
+  00472896 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@VCCharString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@@Z
+  004e9642 RELOCATION_MATCH CPersistTraits<CObjectAugmentationParticleSet>::?TransferBinaryIn@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCObjectAugmentationParticleSet@@@Z
+  00632830 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@@std@@@Z
+  00b22670 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z

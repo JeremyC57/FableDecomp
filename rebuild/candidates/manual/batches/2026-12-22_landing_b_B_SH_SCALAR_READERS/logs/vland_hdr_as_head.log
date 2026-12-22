@@ -1,0 +1,40 @@
+addr       parity           behav  name
+0040fe60   RELOCATION_MATCH PASS   TransferBinaryIn
+0046fa94   RELOCATION_MATCH PASS   less<ECombatCreatureType>>
+004e62ca   RELOCATION_MATCH PASS   less<EIdleStateGroup>>
+004ec8c2   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+004ec8c2   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+004ec8c2   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+004ec8c2   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+004ec8c2   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004ec8c2   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+004ec8c2   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationParticleSet (engine/CObjectAugmentationParticleSet.h)
+004ec8c2   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+004ec8c2   RELOCATION_MATCH PASS   less<EObjectAugmentationType>>
+
+WINS: 4
+  0040fe60 RELOCATION_MATCH CPersistTraits<long>::?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+  0046fa94 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JW4ECombatCreatureType@@U?$less@W4ECombatCreatureType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ECombatCreatureType@@JU?$less@W4ECombatCreatureType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@@Z
+  004e62ca RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JW4EIdleStateGroup@@U?$less@W4EIdleStateGroup@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@@Z
+  004ec8c2 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@VCObjectAugmentationParticleSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@4@@std@@@Z
+addr       parity           behav  name
+00463d18   RELOCATION_MATCH PASS   less<EHeroTrainableStatType>>
+004e52f0   RELOCATION_MATCH PASS   less<long>>
+004e7a9f   RELOCATION_MATCH PASS   less<EQuestCardPrerequisite>>
+
+WINS: 3
+  00463d18 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@@Z
+  004e52f0 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JJU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@@Z
+  004e7a9f RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JW4EQuestCardPrerequisite@@U?$less@W4EQuestCardPrerequisite@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@@Z
+addr       parity           behav  name
+00466aa7   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00466aa7   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00466aa7   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00466aa7   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<long>
+004e5673   RELOCATION_MATCH PASS   less<EClothingSuitPart>>
+004e9393   RELOCATION_MATCH PASS   less<EObjectAugmentationType>>
+
+WINS: 3
+  00466aa7 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@J@@YIXAAVCMemoryDataInputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  004e5673 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JW4EClothingSuitPart@@U?$less@W4EClothingSuitPart@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@@Z
+  004e9393 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@JW4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@@Z

@@ -1,5 +1,6 @@
 // GFSerialiseMapBinaryIn(CMemoryDataInputStream& stream, map<long, CBlendedParticleEffectSet>& out) -- clear the map, read the count, then read each long key and blended particle-effect set and insert the pair
 // Leaf: ??$GFSerialiseMapBinaryIn@VCBlendedParticleEffectSet@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@@Z
+// The optimize pragmas stand after the last include, so that the scalar reader copies of this object are speed code like their homes (CPersistTraits<long>::TransferBinaryIn 0x0040FE60).
 // Inline-budget: __declspec(noinline) pair() (overlay stlport/fable_containers.h opt-in FABLE_RETAIL_STLP_PAIR_DEFAULT_CTOR_NOINLINE) -- retail
 //   calls pair<long, CBlendedParticleEffectSet>() 0x00469435 out of line; VC7.1 /Os expands it (also with /d2inlS5; NF61 grades).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00469381, length 180 bytes (__fastcall stream, out).
@@ -15,14 +16,14 @@
 //   / NF61 0x0045DF5E pattern: retail stream models, CPersistTraits, stlport/fable_map.h map with STLP_TREE_CLEAR_OUTOFLINE); the
 //   local std::map / CPersistTraits / stream-reader models are gone. The insert now binds NF58's _Rb_tree::insert_unique and the
 //   self leaf is the PDB-form spelling (CMemoryDataInputStream&, 4-argument STLport map).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_PAIR_DEFAULT_CTOR_NOINLINE
 #include "stlport/fable_containers.h"   // first, so the overlay copy (with the opt-in) is the one every later header reaches
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
 #define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
 #define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
 #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
@@ -42,6 +43,8 @@ public:
     void TransferBinaryIn(CMemoryDataInputStream& stream);   // 0x0046944C, Ego_r.pdb ?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z
 };
 #include "engine/CPersistTraits.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 // CPersistTraits<CBlendedParticleEffectSet>::TransferBinaryIn: the value reads itself (inline in retail: the direct call of
 // CBlendedParticleEffectSet::TransferBinaryIn 0x0046944C, as the header's CDefString / CWoundMorphs traits forward).
 template<> inline void CPersistTraits<CBlendedParticleEffectSet>::TransferBinaryIn(CMemoryDataInputStream& is, CBlendedParticleEffectSet& value) { value.TransferBinaryIn(is); }

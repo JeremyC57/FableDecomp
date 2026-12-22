@@ -23,10 +23,8 @@
 #include "stlport/fable_map.h"
 #include "engine/CPersistTraits.h"
 // The two readers, visible to the caller. unsigned long: the pick-any copy of 0x0040F8A0, compiled for speed as that row is.
+template<> inline void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& is, long& val) { long tval; is.Read(&tval, sizeof(long)); val = tval; }   // 0x0040FE60
 template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& is, unsigned long& val) { unsigned long tval; is.Read(&tval, sizeof(unsigned long)); val = tval; }
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-#pragma auto_inline(off)
-template<> void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& is, long& val) { long tval; is.Read(&tval, sizeof(long)); val = tval; }   // 0x0040FE60
-#pragma auto_inline(on)
 template void FABLE_FASTCALL GFSerialiseMapBinaryIn<long, unsigned long, std::less<unsigned long> >(CMemoryDataInputStream& is, std::map<unsigned long, long, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, long> > >& m);

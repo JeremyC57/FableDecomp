@@ -20,10 +20,11 @@ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes)
 #pragma intrinsic(memcpy)
 class CDataInputStream : public CDataInputStreamPdb {      // engine/CDataInputStream.h is data-only: the reader is added here
 public:
+    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }   // as in the shared header
     FABLE_FORCEINLINE void Read(void* buffer, long size)       // FableWin.pdb ?Read@CDataInputStream@@QAEXPAXJ@Z (inline here)
     {
         __int64 newPosition = (__int64)(unsigned long)(StreamPos + size);
-        if (newPosition < 0 || newPosition > 0x7fffffff)
+        if (!IsValidPosition(newPosition))
             return;
         if (SourceChunkBytesRemaining >= size) {
             memcpy(buffer, CurrentSourcePtr, size);
@@ -50,14 +51,17 @@ public:
     ~CPersistTraits() { }
     void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);
 };
+#pragma optimize("", on)   // the scalar reader is speed code, like its home 0x0040FE60; the size pragmas follow it again
 #pragma auto_inline(off)
-template <> void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream, long& value)
+template <> inline void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream, long& value)
 {
     long temp;
     stream.Read(&temp, sizeof(temp));
     value = temp;
 }
 #pragma auto_inline(on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 namespace std {
 template <class _Tp> class allocator { };
 template <class _Value, class _Tp, class _MaybeReboundAlloc> struct _STLP_alloc_proxy { _Value _M_data; };

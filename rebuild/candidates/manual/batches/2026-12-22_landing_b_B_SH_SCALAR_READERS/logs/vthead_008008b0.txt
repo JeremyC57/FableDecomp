@@ -1,0 +1,7 @@
+008008b0.obj ??_7?$CPersistContext_TransferableComponent@E@@6B@ retail 0122dcd4 slots 2 OK notes 0
+008008b0.obj ??_7?$CPersistContext_TransferableComponent@J@@6B@ retail 0122df38 slots 2 OK notes 0
+008008b0.obj ??_7?$CPersistContext_TransferableComponent@VC2DVector@@@@6B@ retail 01272208 slots 2 BAD notes 0
+  0 BAD 00800430 ?TransferOut@?$CPersistContext_TransferableComponent@VC2DVector@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z want ?TransferOut@?$CPersistContext_TransferableComponent;?TransferOut@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z
+  1 BAD 00800400 ?TransferIn@?$CPersistContext_TransferableComponent@VC2DVector@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z want ?TransferIn@?$CPersistContext_TransferableComponent;?TransferIn@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z
+008008b0.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 BAD

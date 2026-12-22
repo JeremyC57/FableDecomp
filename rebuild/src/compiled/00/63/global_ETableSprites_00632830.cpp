@@ -1,14 +1,16 @@
 // GFSerialiseMapBinaryIn<long,NUISystem::ETableSprites> -- read the persisted sprite map.
 // Leaf: ??$GFSerialiseMapBinaryIn@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@@std@@@Z
+// FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES: the copy of CPersistTraits<long>::TransferBinaryIn is pick-any and equal to its home 0x0040FE60.
 // Retail: Fable.exe 0x00632830,196 bytes.
 // Flags: /d2inlT1
 // Inline-budget: /d2inlT1 -- tree clear called as native; visible body expands in004/T0; smallest positive setting.
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS
 #define FABLE_RETAIL_CPERSISTTRAITS_EMPTY_DTOR
-#define FABLE_RETAIL_CPERSISTTRAITS_LONG_BINARY_BODY
+#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE

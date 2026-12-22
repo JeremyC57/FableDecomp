@@ -1,0 +1,10 @@
+??$?0JVCBlendedParticleEffectSet@@@?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@QAE@ABU?$pair@JVCBlendedParticleEffectSet@@@1@@Z
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0?$CPersistTraits@J@@QAE@XZ
+??0?$CPersistTraits@VCBlendedParticleEffectSet@@@@QAE@XZ
+??0CBlendedParticleEffectSet@@QAE@XZ
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?TransferBinaryIn@?$CPersistTraits@VCBlendedParticleEffectSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCBlendedParticleEffectSet@@@Z
+?clear@?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@QAEXXZ
+?insert@?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCBlendedParticleEffectSet@@@2@@Z
