@@ -1,0 +1,7 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	aedf356b08b2703bdddd35c1b7327000283c4a65	aedf356b08b2703bdddd35c1b7327000283c4a65	same
+relocs	1	1	same
+  reloc	+2b	type 20	?_M_insert_overflow@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@IAEXPAPAVCHeader@CHandleBasedMemoryPool@@ABQAV34@ABU__true_type@2@I_N@Z
+IDENTICAL

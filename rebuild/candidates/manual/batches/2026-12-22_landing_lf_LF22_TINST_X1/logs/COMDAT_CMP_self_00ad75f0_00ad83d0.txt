@@ -1,0 +1,9 @@
+selection	2	2	same
+size	235	235	same
+value	0	0	same
+bytes	f3fbb64328b0c84e66bee43bb305f1066bd9fdc1	f3fbb64328b0c84e66bee43bb305f1066bd9fdc1	same
+relocs	3	3	same
+  reloc	+48	type 20	_malloc
+  reloc	+a5	type 20	_malloc
+  reloc	+c6	type 20	??$__uninitialized_copy@PBVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PBV12@0PAV12@ABU__false_type@0@@Z
+IDENTICAL

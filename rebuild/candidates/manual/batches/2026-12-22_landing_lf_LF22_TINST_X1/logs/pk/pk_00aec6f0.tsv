@@ -1,0 +1,8 @@
+# leaf ?insert@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@U32@ABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YAXPAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_M_create_node@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@2@ABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z

@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00aa8f00.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0098bff0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF22_TINST_X1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

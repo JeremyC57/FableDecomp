@@ -1,0 +1,27 @@
+orphan check: 22 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14744 live self addresses added)
+orphan check: 22 symbols lose their last address
+orphan check: 31726 landed candidate objects
+orphan check: preprocessor cache 31690 hits, 36 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31690 hits, 36 compiled ($S/orphan_cache)
+  ??$_Push_heap@PAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N009b1ca0@@@N009b1ca0@@HU12@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N009b1ca0@@@2@@N009b1ca0@@YIXPAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N009b1ca0@@@0@HHU10@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N009b1ca0@@@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@PAU12@@std@@YIPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@PBU10@0PAU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedSubMesh@QuadricOptimiserInternals@@PBV12@0PAV12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAU?$pair@JU?$CIntelligentPointer@VCThing@FableFill_006a3220@@@FableFill_006a3220@@@FableFill_006a3220@@IU12@@std@@YIPAU?$pair@JU?$CIntelligentPointer@VCThing@FableFill_006a3220@@@FableFill_006a3220@@@FableFill_006a3220@@PAU12@IABU12@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAUSCountedPointerLong@@IU1@@std@@YIPAUSCountedPointerLong@@PAU1@IABU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@IV12@@std@@YIPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@PAV10@IABV10@ABV__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBaseIntelligentPointer@FableFill_006a3220@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4SList_00a37940@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CIntelligentPointer@VCThing@FableFill_006a3220@@@FableFill_006a3220@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SListRecord14_00a37a80@@YIPAUSListRecord14@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_C3DMeshInfo_00a2bbb0@@YIPAVC3DMeshInfo@@PBV1@0PAV1@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00a03780@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@KUSValue20@@V?$CKeyPairCompareLess@KUSValue20@@@@@@QAEPAU?$pair@KUSValue20@@@@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Move_CountedPointer_00a95d90@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_00a038c0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseFirstMember_0040f2c0@CFirstMemberOwner_0040f2c0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointer@FableFill_006a3220@@QAEXPAVCBaseObject@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_SPairCharStringNamedCountedPointer_00a6ff40@@YIPAUSPairCharStringNamedCountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpperBound_CVectorMap_00ae95e0@CVectorMap_00ae95e0@@QAEPAUSEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@N009fffc0@@YIPAUCGraphicBankRecord@1@PAU21@IABU21@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEXABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@@Z: 0 landed objects define or reference it, 0 not cleared

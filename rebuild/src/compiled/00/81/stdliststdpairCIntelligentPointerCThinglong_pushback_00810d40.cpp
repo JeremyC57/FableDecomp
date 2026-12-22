@@ -1,41 +1,84 @@
-// std::list<std::pair<CIntelligentPointer<CThing>,long> >::push_back(const std::pair<CIntelligentPointer<CThing>,long>& x) -- STLport list append: insert x before the sentinel
-// Leaf: ?push_back@?$list@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe @ 0x00810D40, 25 bytes, `ret 4`: __fastcall (this passed through in ecx), the value reference on the
-//   stack.
-// Caller: 0x00810855. Callee: list::insert(iterator pos, const T& x) 0x00810C20 (thiscall, hidden iterator result;
-//   it mallocs a 0x14-byte node and copy-constructs the pair at +8).
-// Identity: Ego_r.pdb has `?push_back@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@...` (the node is 0x14 bytes:
-//   next, prev, the 12-byte pair). Label: catalogued `std_vector_PushBackIntelligent` (a list, not a vector).
-// Shape: STLport `void push_back(const T& x) { insert(end(), x); }` -- end() is copied into its argument slot by the
-//   iterator's user copy constructor (`push ecx ; mov eax,esp ; mov [eax],edx`), the discarded result iterator lands in
-//   the dead x argument slot (`lea eax,[esp+0Ch]`).
-class CBaseObject;
-class CThing;
+// public: void __thiscall std::list<struct std::pair<class CIntelligentPointer<class CThing>, long>, class std::allocator<struct std::pair<class CIntelligentPointer<class CThing>, long>>>::push_back(str
+// Leaf: ?push_back@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEXABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00810D40; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF22_TINST_X1; best evidence, one source): the retail caller 0x008101F0 (CTCDExplosiveTrail::FrameUpdate) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?push_back@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEXABU?$pair@V?$CIntelligentPointer@....
+// Model: the caller 0x008101F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at bcbf7b4e7f).
+#define FABLE_RETAIL_EXPLOSIVE_TRAIL_UPDATE_PASS28
+#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ORIGINAL_YXZ
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_STLP_LIST_REVERSE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
+#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_CROSSWITHUP
+#define FABLE_RETAIL_C3DVECTOR_NORMALISE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-namespace std {
-template <class T1, class T2> struct pair {
-    T1 first;                                                // +0x00
-    T2 second;                                               // +0x08
-};
-template <class T> struct _List_node {
-    _List_node<T>* _M_next;                                  // +0x00
-    _List_node<T>* _M_prev;                                  // +0x04
-    T _M_data;                                               // +0x08
-};
-template <class T> struct _List_iterator {
-    _List_node<T>* _M_node;
-    _List_iterator(_List_node<T>* n) : _M_node(n) { }
-    _List_iterator(const _List_iterator<T>& o) : _M_node(o._M_node) { }
-};
-template <class T> class list {
-public:
-    typedef _List_iterator<T> iterator;
-    _List_node<T>* _M_node;                                  // +0x00 sentinel (retail lists are 4 bytes)
-    iterator end() { return iterator(_M_node); }
-    iterator insert(iterator position, const T& x);          // 0x00810C20
-    void push_back(const T& x) { insert(end(), x); }
-};
-template void list<pair<CIntelligentPointer<CThing>, long> >::push_back(const pair<CIntelligentPointer<CThing>, long>&);
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_LASTPOSITION
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGOBJECT_CREATE
+#define FABLE_RETAIL_CTHINGMAPMANAGER_PLACE_PASS27
+#define FABLE_RETAIL_CTHING_CONSTRUCTFROMLEVELSCRIPT
+#define FABLE_RETAIL_CTCTRAPBASE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_HEIGHTZ
+#define FABLE_RETAIL_GFANGLES_SIGNED_ROUNDING
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_STLP_LIST
+#include "rebuild_abi.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CTCDExplosiveTrail.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CExplosiveTrailDef.h"
+#include "engine/CTCTrapBase.h"
+#include "engine/CThingObject.h"
+#include "engine/CWorld.h"
+#include "engine/CWorldMap.h"
+#include "engine/GFAngles.h"
+#include "engine/GFTanh.h"
+#include "engine/ThingAlive.h"
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#include "engine/CMainGameComponent.h"
+#include "engine/GFFloatRandom.h"
+namespace NExplosiveTrailHelpers {
+void FABLE_FASTCALL RandomiseThingOrientationAroundDirection(CThing&,const C3DVector&);
 }
+extern const float DELTA_NOTIONAL_ZERO;
+typedef std::list<std::pair<CIntelligentPointer<CThing>,long> > TrapList;
+#if defined(_MSC_VER)
+#pragma inline_depth(0)
+#endif
+namespace std {
+template<> inline pair<CIntelligentPointer<CThing>,long>::pair(const pair<CIntelligentPointer<CThing>,long>& source)
+    : first(source.first), second(source.second) {}
+}
+#if defined(_MSC_VER)
+#pragma inline_depth()
+#endif
+template<class T, class U>
+inline void FABLE_FASTCALL GFLimitUpper(T& value, const U& limit)
+{
+    if (value > limit)
+        value = limit;
+}
+namespace std {
+template<> list<pair<CIntelligentPointer<CThing>,long> >::iterator
+list<pair<CIntelligentPointer<CThing>,long> >::insert(iterator, const pair<CIntelligentPointer<CThing>,long>&);
+}
+
+template void std::list<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long> > >::push_back(std::pair<CIntelligentPointer<CThing>, long> const &);

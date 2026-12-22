@@ -1,32 +1,56 @@
-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x00A03780 for one element
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A038C0, oracle length 50 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
-// reallocating insert @ 0x00A03780 is called for one element with `noTail` set, its third
-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
-// stays in ecx for the call. One of 13 bodies of this shape.
-#include <new>
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CRetailVector_dword {
-    long* first;
-    long* last;
-    long* end;
-    void InsertGrow_00a03780(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00A03780
-    void PushBack_dword_00a038c0(const long& value);
-};
-
-void CRetailVector_dword::PushBack_dword_00a038c0(const long& value)
+// public: void __thiscall std::vector<class CHandleBasedMemoryPool::CHeader *, class std::allocator<class CHandleBasedMemoryPool::CHeader *>>::push_back(class CHandleBasedMemoryPool::CHeader *const &)
+// Leaf: ?push_back@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@CHandleBasedMemoryPool@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A038C0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF22_TINST_X1; best evidence, one source): the retail caller 0x00A02DF0 (CHandleBasedMemoryPool::PartialDefragment) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?PushBack_dword_00a038c0@CRetailVector_dword@@QAEXABJ@Z.
+// Model: the caller 0x00A02DF0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at bcbf7b4e7f).
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG
+#include "engine/CHandleBasedMemoryPool.h"
+inline bool CHandleBasedMemoryPool::GrowFreeArea(CHeader*& area)
 {
-    if (last != end) {
-        new (last) long(value);
-        ++last;
+    CHeader* next = area->NextContiguous;
+    if (next) {
+        CHeader* combined = next;
+        if (next->RefAvailable) {
+            CombineAreas(area, next);
+            return true;
+        }
+        if (!next->Locked && CanMoveResource(next->Resource, next->Handle)) {
+            area->Locked = 1;
+            CHeader* freeArea = FindFreeArea(next->Size);
+            area->Locked = 0;
+            if (freeArea && freeArea != next && freeArea != area) {
+                MoveArea(next, freeArea);
+                CombineAdjacentAreas(combined);
+                area = combined;
+                return true;
+            }
+        }
     }
-    else
-        InsertGrow_00a03780(last, value, SScalarTag(), 1, true);
+    next = area->PrevContiguous;
+    if (next) {
+        CHeader* combined = next;
+        if (next->RefAvailable) {
+            CombineAreas(next, area);
+            area = next;
+            return true;
+        }
+        if (!next->Locked && CanMoveResource(next->Resource, next->Handle)) {
+            area->Locked = 1;
+            CHeader* freeArea = FindFreeArea(next->Size);
+            area->Locked = 0;
+            if (freeArea && freeArea != next && freeArea != area) {
+                MoveArea(next, freeArea);
+                CombineAdjacentAreas(combined);
+                area = combined;
+                return true;
+            }
+        }
+    }
+    return false;
 }
+
+template void std::vector<CHandleBasedMemoryPool::CHeader *, std::allocator<CHandleBasedMemoryPool::CHeader *> >::push_back(CHandleBasedMemoryPool::CHeader *const &);

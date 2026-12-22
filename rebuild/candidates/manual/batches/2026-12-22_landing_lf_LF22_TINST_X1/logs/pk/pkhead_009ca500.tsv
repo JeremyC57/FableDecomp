@@ -1,0 +1,4 @@
+# leaf ??$__uninitialized_fill_n@PAUSCountedPointerLong@@IU1@@std@@YIPAUSCountedPointerLong@@PAU1@IABU1@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0SIVCountedPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0SCountedPointerLong@@QAE@ABU0@@Z

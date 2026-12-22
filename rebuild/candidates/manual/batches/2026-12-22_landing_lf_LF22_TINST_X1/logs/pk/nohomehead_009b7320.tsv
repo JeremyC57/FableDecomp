@@ -1,0 +1,13 @@
+??$_Construct@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@U12@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@ABU10@@Z
+??0?$CArray@K@@QAE@ABV0@@Z
+??0?$_STLP_alloc_proxy@PAKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z
+??0?$allocator@K@std@@QAE@XZ
+??0?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@QAE@ABU01@@Z
+??0CDefClassInfo@CDefinitionManager@@QAE@ABV01@@Z
+??1?$CArray@K@@QAE@XZ
+??1CDefClassInfo@CDefinitionManager@@QAE@XZ
+??2@YIPAXIPAX@Z
+?allocate@?$allocator@K@std@@QAEPAKI@Z
+?deallocate@?$allocator@K@std@@QAEXPAKI@Z
+?get_allocator@?$vector@KV?$allocator@K@std@@@std@@QBE?AV?$allocator@K@2@XZ
+?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ

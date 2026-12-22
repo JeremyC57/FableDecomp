@@ -1,0 +1,61 @@
+addr       parity           behav  name
+0040f2c0   RELOCATION_MATCH PASS   ReleaseFirstMember_0040f2c0
+009b1ca0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+009b1ca0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+009b1ca0   WARN STANDIN_LEAF ??$__push_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@HU12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@HHU10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z (catalog std::_Push_heap; names another function)
+009b1ca0   MATCH            PASS   _Push_heap
+00a038c0   RELOCATION_MATCH PASS   PushBack_dword_00a038c0
+00ae95e0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00ae95e0   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+00ae95e0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterDatabase (engine/CParticleEmitterDatabase.h)
+00ae95e0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00ae95e0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+00ae95e0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CParticleEmitterDatabase (engine/CParticleEmitterDatabase.h)
+00ae95e0   MATCH            PASS   UpperBound_CVectorMap_00ae95e0
+00be0ac0   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00be0ac0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00be0ac0   RELOCATION_MATCH PASS   _M_create_node
+
+WINS: 5
+  0040f2c0 RELOCATION_MATCH _unattributed::??1?$_Vector_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+  009b1ca0 MATCH std::??$__push_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@HU12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@HHU10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
+  00a038c0 RELOCATION_MATCH _global::?push_back@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@CHandleBasedMemoryPool@@@Z
+  00ae95e0 MATCH _unattributed::?UpperBound@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@ABJ@Z
+  00be0ac0 RELOCATION_MATCH std::_Rb_tree<long, pair<const long, SEntry_00be0ac0>, ...>::?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@ABU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@2@@Z
+addr       parity           behav  name
+00810d40   RELOCATION_MATCH PASS   push_back
+009ca500   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+009ca500   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+009ca500   MATCH            PASS   __uninitialized_fill_n
+00a37a80   WARN SHARED_HEADER_AVAILABLE CClassTypeInfo (engine/CClassTypeInfo.h)
+00a37a80   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CClassTypeInfo (engine/CClassTypeInfo.h)
+00a37a80   RELOCATION_MATCH PASS   CopyBackward_SListRecord14_00a37a80
+00aec6f0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aec6f0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterList (engine/CParticleEmitterList.h)
+00aec6f0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aec6f0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CParticleEmitterList (engine/CParticleEmitterList.h)
+00aec6f0   RELOCATION_MATCH PASS   insert
+
+WINS: 4
+  00810d40 RELOCATION_MATCH std::list<std::pair<CIntelligentPointer<CThing>,long> >::?push_back@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEXABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@@Z
+  009ca500 MATCH std::??$__uninitialized_fill_n@PAVCDataBankTextEntry@NGameText@@IV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z
+  00a37a80 RELOCATION_MATCH _global::??$__copy_backward@PAVCClassTypeInfo@@PAV1@H@std@@YIPAVCClassTypeInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00aec6f0 RELOCATION_MATCH std::list<CCountedPointer<CSpawnedFuncBase> >::?insert@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@U32@ABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
+addr       parity           behav  name
+0098bff0   WARN STANDIN_LEAF ??$__uninitialized_copy@PAV?$CCountedPointer@VCShaderResource@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCShaderResource@@@@PAV1@00ABU__false_type@0@@Z (catalog std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>; names another function)
+0098bff0   MATCH            PASS   pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+009fffc0   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+009fffc0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+009fffc0   WARN STANDIN_LEAF ??$uninitialized_fill_n@PAVCGraphicInfo@@IV1@@std@@YIPAVCGraphicInfo@@PAV1@IABV1@@Z (catalog std::__uninitialized_fill_n; names another function)
+009fffc0   MATCH            PASS   __uninitialized_fill_n
+00aa8f00   WARN STANDIN_LEAF ??$__uninitialized_copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z (catalog std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>; names another function)
+00aa8f00   MATCH            PASS   pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+00b3e390   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+00b3e390   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+00b3e390   MATCH            PASS   __uninitialized_fill_n<CTextureManagerPoolInfo *, unsigned int, CTextureManagerPoolInfo>
+
+WINS: 4
+  0098bff0 MATCH _Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::??$__uninitialized_copy@PAV?$CCountedPointer@VCShaderResource@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCShaderResource@@@@PAV1@00ABU__false_type@0@@Z
+  009fffc0 MATCH std::??$uninitialized_fill_n@PAVCGraphicInfo@@IV1@@std@@YIPAVCGraphicInfo@@PAV1@IABV1@@Z
+  00aa8f00 MATCH _Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::??$__uninitialized_copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00b3e390 MATCH std::??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@@@Z
