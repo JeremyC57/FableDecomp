@@ -1,0 +1,5 @@
+00c15a50 ??_7CMusicSystem@LHA@@6B@ retail table 012b2a40 (stored by the row at +10)
+00c15a50.n.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 13 BAD notes 0
+  0 OK 00c15a50 ??_ECMusicSystem@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c162c0 is a manifest function start
+GATE2 BAD

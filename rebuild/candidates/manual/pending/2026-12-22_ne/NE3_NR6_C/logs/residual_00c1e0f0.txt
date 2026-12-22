@@ -1,0 +1,10 @@
+Old spelling: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+Dropped by: 0x00C1E0F0 0x00C2A2E0
+Pattern: \?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+Landed rows that match and have no census pairs yet, read from their HEAD objects:
+0x0048D870  neither defines nor references it  matching text lines: 1
+0x0070BB60  neither defines nor references it  matching text lines: 1
+0x007A40B0  neither defines nor references it  matching text lines: 1
+0x008413D0  neither defines nor references it  matching text lines: 1
+0x008503F0  neither defines nor references it  matching text lines: 1
+0x00AECB60  neither defines nor references it  matching text lines: 1
