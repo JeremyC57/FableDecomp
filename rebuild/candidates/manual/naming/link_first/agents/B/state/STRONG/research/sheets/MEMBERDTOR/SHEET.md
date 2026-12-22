@@ -28,4 +28,9 @@
 - Read: all rows, retail bytes of the homes, member types.
 - Inferred: that the map and list members destroy through the declared-only base with no other code (landed so elsewhere).
 
+## Check against the present HEAD (SR26)
+- No row changed since, none is held. The four homes (004dfa66, 004dfb47, 0058060d, 0066a1c0) are what the link needs, with their own-name neighbours 004dd641 and 00580a64. 004e3210, 004e4045 and 00719cb0 bind private names: alias, leave; take them only if the first try holds. 005814e5: no edit.
+- 004dfa66 and 0066a1c0 stand in the list of SR25 too; they are built here. Fits in one kit with STLHOMES_1.
+
 STATUS: READY TO TRY (the six bodies first, then 004e4045, 004e3210, 00719cb0)
+CHECKED AT 5af3fec296

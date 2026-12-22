@@ -1,0 +1,11 @@
+home	landed definer	spelling	what the source shows
+00d732c0	00d73220 (after its edit)	??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z	one definer only
+00e5fcb0	00e5f240 (after its edit)	??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	one definer only
+00e5fce0	00e5f640 (after its edit)	??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	one definer only
+00e5fd10	00e5f880 (after its edit)	??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	one definer only
+00d2d900	00d2d7b0 (after its edit)	??_GCPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z	one definer only
+00ce0ec0	00cdfeb0 (after its edit)	??_GCEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z	one definer only
+00ee1be0	00ee02c0 (after its edit)	??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z	one definer only
+00e57a80	00e57aa0 00e54310	??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z	00e57aa0 calls the retail destructor; 00e54310 has a copy with a short model (present at HEAD)
+00e37660	00e32350	??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z	calls ??1, which that object holds as a call target
+00d9f1a0 00e82940 0057a253 00619f30 0072dd10	none	-	no landed object defines the names

@@ -19,4 +19,9 @@
 ## Read or inferred
 - Read: sources, headers, both object indexes, bindings, PDB name sets. Inferred: every "likely equal", every mode mismatch without a byte count, the draft instantiations.
 
-STATUS: READY TO TRY (compile the 1 homes and the edited binders)
+## Check against the present HEAD (SR26)
+- 0053cc6a is a home of STLHOMES_1. Differing copies of 0042d5b1 no longer block the link (A, 13:37), so the declaration-only edits of this sheet are cleanup.
+- 0041e6d3 changed since (B_GETSUBDEF_1 and A's NE3_NR6 kit): read it again before an edit.
+
+STATUS: OPEN (nothing left that the link needs: 0053cc6a moved to STLHOMES_1, the other edits only remove copies)
+CHECKED AT 5af3fec296

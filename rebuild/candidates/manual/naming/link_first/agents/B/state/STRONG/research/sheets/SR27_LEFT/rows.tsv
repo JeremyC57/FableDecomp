@@ -1,0 +1,17 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+0046ffd0	index, no edit here	-	?resize@CRetailVector_elem24@@QAEXKABUSElement24@@@Z	see APPEARANCEENTRY_RESIZE	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+00475e92	index, no edit here	-	?resize@CArrayPair@@QAEXIABUPair@@@Z	see HDR_VECRESIZE	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+00476123	index, no edit here	-	?resize@CArrayElem@@QAEXIABUElem@@@Z	see HDR_VECRESIZE	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+00478be4	index, no edit here	-	?resize@CArrayElem@@QAEXIABUElem@@@Z	see HDR_VECRESIZE	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+004ed07d	index, no edit here	-	?resize@CArrayElem@@QAEXIABUElem@@@Z	see HDR_VECRESIZE	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+004f9d32	index, no edit here	-	?resize@CArrayElem@@QAEXIABUElem@@@Z	see HDR_VECRESIZE	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+00579ef5	index, no edit here	-	?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z	see EXPERIENCESPEND_RESIZE	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+005ba7f9	index, no edit here	-	?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z	see CLOTHINGSUITPART_FIND	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+00656fab	index, no edit here	-	?resize@CArrayPair@@QAEXIABUPair@@@Z	see VECMEMBERS	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+0076aae0	index, no edit here	-	?__linear_insert@@YIXPAUSElement16@@0U1@USKeyLess@@@Z	see SORT_PARTICLEVEC	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+0081bda0	index, no edit here	-	?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z	see SORT_MORPHENTRY	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+0086c620	index, no edit here	-	?__linear_insert@@YIXPAUSElement16@@0U1@USKeyLess@@@Z	see SORT_SKELMORPH	-	-	-	held by kit agent B6 (B_SH_SORT_SKELMORPH)
+008b2580	index, no edit here	-	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	see COMBATACTION_VEC	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+009d2a40	index, no edit here	-	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z	see done at HEAD	-	-	-	landed kit B_VECFILL_1 respelt 00567560 to its own vector; 009ccb20 00a5b590 00ac85d0 00f3ae50 now use the name of 009d2a40: no edit
+00abea40	index, no edit here	-	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	see VERTEXBLEND2_ERASE	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is
+00b2ec80	index, no edit here	-	??0?$CSTLportVector@USHandle@@@@QAE@K@Z	see HDR_VECRESIZE	-	-	-	complete older sheet, checked against HEAD: no row it edits has changed; build it as it is

@@ -13,4 +13,10 @@
 ## Read or inferred
 - Read: both bodies, the header, the caller.
 
+## Check against the present HEAD (SR26)
+- No source or table line changed since; no row is held. The one caller 00c36ea0 binds the final name already; funclet 0121445b takes its text from 00c363e0 and follows its new self without an edit.
+- FABLE_RETAIL_CSEQUENCETRACK_POSTFINISH is not in libpk/CGridCursorOwners.h yet: the kit writes it (text in tables.tsv).
+- Build in one kit with LIBPK_REGIONKEY (5) and LIBPK_SEGMENTREADER (4).
+
 STATUS: READY TO TRY (00c363e0 must keep its 77 bytes with the cast)
+CHECKED AT 5af3fec296

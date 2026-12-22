@@ -22,4 +22,9 @@ Nothing was compiled for this sheet. "Read" = seen in retail bytes, a source or 
 - Read: all selves, bindings and call sites. Inferred: the two drafts; that 0065B6DD keeps its bytes (types only).
 - SR21's LISTBASE_1 / LISTCLEAR_1 do not touch these rows.
 
-STATUS: READY TO TRY (compile 00429B02, 004B7CA0, 0065B6DD; the six remove rows are name-only)
+## Check against the present HEAD (SR26)
+- 0065b6dd (find side) is the one row left; it binds private names: alias, leave.
+- 00655a2e (list<long>::pop_front) is a home of STLHOMES_1. 0041d8a8 declares the shared list<long>::erase at HEAD: no edit.
+
+STATUS: BUILT ELSEWHERE: kit B_SH_RANGEHOMES_1 (B4) holds the two homes and the six remove rows; do not build this sheet
+CHECKED AT 5af3fec296

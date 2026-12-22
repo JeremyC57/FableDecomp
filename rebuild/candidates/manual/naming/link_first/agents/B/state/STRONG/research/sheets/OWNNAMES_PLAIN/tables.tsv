@@ -1,0 +1,15 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?remove@TList@@QAEXABQAVCTCBase@@@Z 006405b0 006404b0	?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z 006405b0 006404b0	-
+rebuild/oracles/reloc_bindings.tsv	??0SubObj@@QAE@J@Z 00471c9a 00471c79	??0COpinionTransientOffset@@QAE@ABV0@@Z 00471c9a 00471c79	-
+rebuild/oracles/reloc_bindings.tsv	??4CBaseTableDef@@QAEAAV0@ABV0@@Z 0099b720 00485125	-	both binders now use ??0CWideString@@QAE@ABV0@@Z, which the table has
+rebuild/oracles/reloc_bindings.tsv	?GetLookDir_helper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAD@Z 00581266 005813a0	??$__copy_aux@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABU__false_type@0@@Z 00581266 005813a0	-
+rebuild/oracles/reloc_bindings.tsv	??_7CVtable_012b8fc8@@6B@ 012b8fc8 00c5d5b0	-	only with the optional row; ??_7CSalMutex@@6B@ is in the table
+rebuild/oracles/self_symbols.tsv	the old selves of rows.tsv	the new selves	the builder writes them
+rebuild/oracles/descriptive_names.tsv	-	00c5d550 ??0CSalMutex@@QAE@XZ one-source:gamecoda-sdk	CODAApi.lib Release/SalMutex.obj defines it
+rebuild/oracles/descriptive_names.tsv	-	00c5d5b0 ??_GCSalMutex@@UAEPAXI@Z one-source:gamecoda-sdk	only with the optional row
+rebuild/oracles/descriptive_names.tsv	-	00485125 ??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z one-source:caller-binding	callers 0047ed0a 005957d9; STLport 4.6 _pair.h
+rebuild/oracles/descriptive_names.tsv	-	004853bd ??0?$pair@$$CBVCWideString@@_N@std@@QAE@ABU01@@Z layout:stlport	node factory 00485a46 of map<CWideString,bool>
+rebuild/oracles/descriptive_names.tsv	-	00471c79 ?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z layout:stlport	STLport 4.6 _list.h; list type in both PDBs
+rebuild/oracles/descriptive_names.tsv	-	005813a0 ??$copy@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@@Z one-source:caller-binding	caller 0057e2f1; STLport 4.6 _algobase.h
+rebuild/oracles/placement_guesses.tsv	-	0041c150 ??1CGraphicFrame@@QAE@XZ group-then-module-order	FableWin.pdb sprite unit: 01d2d2f0 then 01d2d310; retail holds two uncalled equal bodies
+rebuild/oracles/placement_guesses.tsv	-	0041c700 ?ReleaseData@CGraphicFrame@@AAEXXZ group-then-module-order	the same

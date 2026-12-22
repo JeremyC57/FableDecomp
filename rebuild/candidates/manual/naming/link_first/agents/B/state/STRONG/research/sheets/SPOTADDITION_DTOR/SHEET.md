@@ -17,4 +17,8 @@
 - Read: both rows, 007d8da0, 007d7ec0, the header, retail bytes of 007d9ef0.
 - Inferred: that the vftable of the shared class pulls only names that have a landed definer.
 
+## Check against the present HEAD (SR26)
+- Both rows are unchanged and not held; the destructor is [COMPGEN] in FableWin.pdb (tpi_flags.py, run again) and 0126f814 slot 0 holds 007d9ed0. Fits in one kit with MEMBERHOMES_1.
+
 STATUS: READY TO TRY (both rows)
+CHECKED AT 5af3fec296

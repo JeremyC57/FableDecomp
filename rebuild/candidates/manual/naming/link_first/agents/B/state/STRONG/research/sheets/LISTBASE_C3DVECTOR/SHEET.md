@@ -17,3 +17,5 @@
 - Inferred: the inlining of push_back in 008faa80.
 
 STATUS: READY TO TRY (compile 008faa80 and 006fe780)
+NOTE (SR23, 2026-12-22): the three rows are unchanged since the sheet was written. By the 14:45 rule only the home 0048ca60 must change: 006fe780 binds a private stand-in (alias, leave) and 008faa80 binds the copy it defines itself. If one of the two ports does not match, leave that row and land the home. 00850240 is still on A's list: alias, leave.
+CHECKED AT 5af3fec296

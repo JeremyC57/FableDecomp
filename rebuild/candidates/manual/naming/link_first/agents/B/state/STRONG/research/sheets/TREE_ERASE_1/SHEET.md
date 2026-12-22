@@ -1,4 +1,4 @@
-# TREE_ERASE_1: twelve size-mode _Rb_tree<K,V>::_M_erase homes under BuildTreeArray stand-ins; self change only
+# TREE_ERASE_1: twelve size-mode _Rb_tree<K,V>::_M_erase homes under BuildTreeArray stand-ins, and the clear / ~_Rb_tree chain of two of them
 Nothing was compiled for this sheet. "Read" = seen in retail bytes, a source or a table; "inferred" is marked.
 ## Names
 - 004508a9 ?_M_erase@?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@AAEXPAU?$_Rb. T read from landed 0045F03A 0045F360, which bind this tree's clear by its full name; the clear (row 004511F3) calls this address with the root node.
@@ -13,7 +13,11 @@ Nothing was compiled for this sheet. "Read" = seen in retail bytes, a source or 
 - 004da4c2 ?_M_erase@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@. T read from landed 004E6645 004E6A9C, which bind this tree's clear by its full name; the clear (row 004DBCD4) calls this address with the root node. CRumbleDef::QuakeDurations.
 - 00579dce ?_M_erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pai. Landed 0057846F binds this tree's destructor 00579FC1 -> clear 00579ECC -> here (CTCInventoryExperience::UndoableAbilityBuys, Ego_r).
 - 005ba7cc ?_M_erase@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4. Only caller 005BAC05 is an explicit instantiation of the clear and binds this name (read).
-## Rows to edit (16; symbols, drafts and opt-ins: rows.tsv)
+- 004dbb91 ?clear@ of the map<void*, float> tree (same class as 004da40e). Landed 00580658 binds exactly this name here (read).
+- 004dd4db ??1 (~_Rb_tree) of the same tree. Calls clear 004dbb91, frees the header (read); called by CTCHaste's deleting destructor 004e2b68 on member +0x18 = Multipliers (Ego_r layout).
+- 00579ecc ?clear@ of the map<EHeroAbility, SExpSpendUndo> tree (class of 00579dce). Landed 00577216 0057770a 005778ca 00577ac0 bind exactly this name here (read).
+- 00579fc1 ??1 (~_Rb_tree) of the same tree. Landed 0057846f binds exactly this name here (read).
+## Rows to edit (21; symbols, drafts and opt-ins: rows.tsv)
 - 004508a9 (home): explicit instantiation of the shared size-mode _M_erase (draft in src/, form of landed 004507A1 / 00578FA1); strong -> pick-any
 - 004da1cb (home): explicit instantiation of the shared size-mode _M_erase (draft in src/, form of landed 004507A1 / 00578FA1); strong -> pick-any
 - 004da1f8 (home): explicit instantiation of the shared size-mode _M_erase (draft in src/, form of landed 004507A1 / 00578FA1); strong -> pick-any
@@ -30,16 +34,22 @@ Nothing was compiled for this sheet. "Read" = seen in retail bytes, a source or 
 - 00694430: replace the two lines `#define FABLE_RETAIL_STLP_TREE_ERASE` and `#define FABLE_RETAIL_STLP_TREE_ERASE_KEY` by `#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY`: retail and the object both call erase(const K&) 0058119B out of line, so the leaf must stay identical; the speed copies of _M_erase, clear and both erase members (retail has size-mode bodies at 004DA40E 004DBB91 00580658 0058119B) leave the object
 - 0078b640: replace the two lines `#define FABLE_RETAIL_STLP_TREE_ERASE` and `#define FABLE_RETAIL_STLP_TREE_ERASE_KEY` by `#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY`: retail and the object both call erase(const K&) 0058119B out of line, so the leaf must stay identical; the speed copies of _M_erase, clear and both erase members (retail has size-mode bodies at 004DA40E 004DBB91 00580658 0058119B) leave the object
 - 008c7480: replace the two lines `#define FABLE_RETAIL_STLP_TREE_ERASE` and `#define FABLE_RETAIL_STLP_TREE_ERASE_KEY` by `#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY`: retail and the object both call erase(const K&) 0058119B out of line, so the leaf must stay identical; the speed copies of _M_erase, clear and both erase members (retail has size-mode bodies at 004DA40E 004DBB91 00580658 0058119B) leave the object
+- 004dbb91, 00579ecc (homes and callers): explicit instantiation of clear, drafts in src/, form of landed 004dbad3 / 005bac05; strong -> pick-any
+- 004dd4db, 00579fc1 (homes and callers): explicit instantiation of ~_Rb_tree, drafts in src/, form of landed 005bb090; strong -> pick-any
+- 004e2b68: destroy member +24 through its real tree type, destructor declared only (rows.tsv). Self stays: its retail name ??_GCTCHaste@@UAEPAXI@Z (FableWin, vtable 012423CC slot 0) needs a thin ??_G home, which is not approved
 ## Header edits
 - none; header text used as it is: stlport/fable_map.h _M_erase (no opt-in; the size pragma stands BELOW the includes, as in landed 005BAC05 and 0042A8BD)
 ## Settled, do not decide again
 - The name is private in STLport (AAE); all right binders use that access.
 - An instantiation of a shared-header template is pick-any and outside rule 3.
-- The caller rows bind OTHER spellings than the home's HEAD self, so the homes may land before A's rows: nothing gets worse, and the link pair closes when A's kit is in.
-- No row needs a port. The stand-in name ?BuildTreeArray@@YI..AutoTiny is defined by several rows at once, so each home that leaves it also removes a duplicate.
+- The nine callers A held (004511f3 004db748 004db795 004db99f 004dba39 004dbad3 004dbc87 004dbcd4 005bac05) have LANDED and already bind the new names; nothing to do in them. 004dbb91 and 00579ecc are free now and are edited here.
+- Order inside the kit: _M_erase homes, clear, ~_Rb_tree, 004e2b68. Nothing else in the kit depends on anything outside it. No row is shared with B_SH_RANGEHOMES_1 (0046ece7 0046ec57 0046ebe4) or with TREE_ERASE_2.
+- The tests of the homes are self-contained models; they need no change.
+- No row needs a port. The only new code is the call in 004e2b68. The stand-in name ?BuildTreeArray@@YI..AutoTiny is defined by several rows at once, so each home that leaves it also removes a duplicate.
 ## Read or inferred, other groups
 - Read: bytes (45 bytes; 55 for 00579DCE, which destroys the value), callers, landed spellings of the clears. Inferred: that the drafts grade as the landed siblings did.
 - EQuestCardPrerequisite has no shared header; landed 004E4326 forward-declares it and so does the draft.
 - CCompareDefString<long> is copied from landed 004E5878 (engine/CFireEffectCreationSet.h has it too, but brings the class chain). No code of it is emitted by _M_erase.
 
-STATUS: READY TO TRY (compile the 12 drafts; the four opt-in rows go together with 004DA40E; no binder port)
+STATUS: READY TO TRY (compile the 16 drafts and 004e2b68; the four opt-in rows go together with 004DA40E; no binder port)
+CHECKED AT 5af3fec296 (SR23): twelve homes unchanged since the sheet was written; caller rows, tables and compare list renewed.

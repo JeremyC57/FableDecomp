@@ -1,0 +1,10 @@
+home	landed definer	spelling	note
+0046fece	none	??0CAppearanceModifierGraphics@@QAE@XZ	0046fe40 only refers to it
+0046fedb	0045641a	??1CAppearanceModifierGraphics@@QAE@XZ	copy inside ~CAppearanceModifierDef; compare with comdat_cmp
+004ea2ae	none	??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	004ea21e only refers to it
+0066c000	0066b370 006fa4e0 006fb8a0 006fbb30 006fbee0 006fc3e0 006fc6a0 006fc7a0 006fc950 006fcb30 006fcb90 006fcd90 006fcea0 006fd1e0 006fd330 006fd400	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	the name had no home; 006fbd10 and 006fc2d0 only refer to it; the row stays pick-any (explicit instantiation of a shared header)
+0066c150	006fc7a0 006fc950	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	13 other animation-event rows define a QAE copy from local models: their spelling, not touched here
+004360f0	00435530 00436d30 00436fb0 00437020 00437040 004feb70 00507650 00507c30	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z	some see the destructor declared only (30-byte form that calls it): these are the 8 wrong uses today
+004a7d00	004ae2a0 004ae3b0 00786700	??_G?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAEPAXI@Z	-
+009edb70	009ecf30	??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z	-
+009f0710	009f0320	??_G?$CTBaseSingleton@VCCodeSectionManager@@@@UAEPAXI@Z	-

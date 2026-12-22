@@ -103,3 +103,246 @@ row	sheet	writer	note
 007e92d0	THINGLIST_CLEAR	SR18	edited here; follow row (no edit) in ATEXIT_3
 00c2e960	SUBEVENT	SR18	edited here (owner of three bodies); binder only in LIBPK_BANKRECORDS
 00beeda0	BLEND_ASSIGN	SR18	also "joins" CTCHEROMORPH with the SR7 recipe: one text only, the draft of BLEND_ASSIGN; compare 005ba48a
+0042b636	LISTSIZE_1	SR26	replaces PLACEMENT_2 line
+0042b677	LISTSIZE_1	SR26	replaces PLACEMENT_2 line
+004dbb91	TREE_ERASE_1	SR23	edited here with 004dd4db
+00579ecc	TREE_ERASE_1	SR23	edited here with 00579fc1
+004dd4db	TREE_ERASE_1	SR23	edited here
+00579fc1	TREE_ERASE_1	SR23	edited here
+004e2b68	TREE_ERASE_1	SR23	edited here: callee only
+004e1bfb	VECCLEAR_1	SR25	home _M_clear, done here with 004e3526 (no longer in DESTROY_PAIR_1)
+006568cf	VECCLEAR_1	SR25	home _M_clear, done here with 00656d5e (no longer in DESTROY_PAIR_1)
+004e3526	VECCLEAR_1	SR25	access line only
+00656d5e	VECCLEAR_1	SR25	access line only
+007890c7	VECCLEAR_1	SR25	home _M_clear; calls 004dbe73
+00cd325f	VECCLEAR_1	SR25	home _M_clear
+00cd3d0b	VECCLEAR_1	SR25	home _M_clear
+00cd36df	VECCLEAR_1	SR25	access line only
+00cd3dcd	VECCLEAR_1	SR25	access line only
+0047832d	VECCLEAR_1	SR25	operator=, SR7 recipe (no longer in VECTOR_ASSIGN_DEFS)
+0047857d	VECCLEAR_1	SR25	operator=, SR7 recipe (no longer in VECTOR_ASSIGN_DEFS)
+004788ca	VECCLEAR_1	SR25	operator=, SR7 recipe (no longer in VECTOR_ASSIGN_DEFS)
+0047889d	VECCLEAR_1	SR25	member type only (no longer in VECTOR_ASSIGN_DEFS)
+00451981	DEFDTOR_2	SR26	in SR25 list: built in DEFDTOR_2 (B7), do not plan again
+0045110c	DEFDTOR_2	SR26	clear of map<EOpinionReactionType,bool>, with its destructor 00451981
+00450edf	TREE_ERASE_2	SR23	edited here: clear of map<EHeroTrainableStatType,float>, with 004506ed (its _M_erase)
+004517a4	-	SR23	NOT edited by SR23, stays with SR25: it is ~_Rb_tree<EHeroTrainableStatType, pair<EHeroTrainableStatType const, float>, ..> (std::map member of CHeroAbilityStatWeight); its callee notify@CActiveFile = 00450edf = clear of the same tree (TREE_ERASE_2)
+00430046	TREE_ERASE_4	SR23	edited here: clear of map<unsigned long, unsigned long>, with 0042fe07
+004301f3	TREE_ERASE_4	SR23	edited here: ~_Rb_tree of the same tree
+004e4108	TREE_ERASE_4	SR23	edited here: clear, with 004e35d4 (its _M_erase)
+004dba86	TREE_ERASE_4	SR23	edited here: clear of map<EOpinionAttitudeType,float>, with 004dd3ee
+004dd3ee	TREE_ERASE_4	SR23	edited here
+00485aef	TREE_ERASE_4	SR23	edited here with 004857e0
+004c4f70	TREEIT_DEC	SR24	edited here (tree member of an iterator home)
+004c4a20	TREEIT_DEC	SR24	edited here (tree member of an iterator home)
+007929a0	TREEIT_DEC	SR24	edited here (tree member of an iterator home)
+00797ca0	TREEIT_DEC	SR24	edited here (tree member of an iterator home)
+007ae1d0	TREEIT_DEC	SR24	edited here (tree member of an iterator home)
+004c6e00	TREEIT_INC	SR24	edited here (tree member of an iterator home)
+00592dfb	CTXDEF_PAIR	SR27	edited here; replaces sheet ctxdef (00591b7f is not needed)
+00593800	CTXDEF_PAIR	SR27	edited here; replaces sheet ctxdef (00591b7f is not needed)
+0059382b	CTXDEF_PAIR	SR27	edited here; replaces sheet ctxdef (00591b7f is not needed)
+00594d36	CTXDEF_PAIR	SR27	edited here; replaces sheet ctxdef (00591b7f is not needed)
+00594e15	CTXDEF_PAIR	SR27	edited here; replaces sheet ctxdef (00591b7f is not needed)
+0059474e	CTXDEF_PAIR	SR27	edited here; replaces sheet ctxdef (00591b7f is not needed)
+00594b59	CTXDEF_PAIR	SR27	edited here; replaces sheet ctxdef (00591b7f is not needed)
+00594c10	CTXDEF_PAIR	SR27	not edited (SR25 list): 00594d36 binds it as ?_M_clear@?$vector@U?$pair@JV?$CDefPointer@..@@IAEXXZ, use that spelling
+005f85ab	CTXDEF_PAIR	SR27	edited here
+005f85f1	CTXDEF_PAIR	SR27	edited here
+00c35170	IPTR_CTORS	SR27	edited here with 00c1f640 00c1f720 00c20230: CSingleItemTable constructor (table 012b504c)
+0046fece	OWNNAMES_SINGLETON	SR28	edited here with 0046fedb: constructor and destructor of CAppearanceModifierGraphics, new opt-in in its header
+0066c000	OWNNAMES_SINGLETON	SR28	edited here with 0066c150: destructor and Clear of CSmallVector<NAnimationEvents::CEvent, 32>
+007c2930	IPTR_CTORS	SR27	edited here: converting constructor name; 00654d58 keeps ??0..ABV0
+0090dea0	IPTR_CTORS	SR27	edited here: converting constructor name; 00654d58 keeps ??0..ABV0
+00910bb0	IPTR_CTORS	SR27	edited here: converting constructor name; 00654d58 keeps ??0..ABV0
+00911600	IPTR_CTORS	SR27	edited here: converting constructor name; 00654d58 keeps ??0..ABV0
+00926660	IPTR_CTORS	SR27	edited here: converting constructor name; 00654d58 keeps ??0..ABV0
+00930d20	IPTR_CTORS	SR27	edited here: converting constructor name; 00654d58 keeps ??0..ABV0
+00935500	IPTR_CTORS	SR27	edited here: converting constructor name; 00654d58 keeps ??0..ABV0
+00935a40	IPTR_CTORS	SR27	edited here: converting constructor name; 00654d58 keeps ??0..ABV0
+00936860	IPTR_CTORS	SR27	edited here: converting constructor name; 00654d58 keeps ??0..ABV0
+00c1f540	IPTR_CTORS	SR27	edited here: ??1CSingleItemTable
+00c1f720	IPTR_CTORS	SR27	edited here: ??0CKeyedItem@@QAE@J@Z
+006e6650	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00835010	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00a20fe0	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00a7e730	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00be0310	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+006c3090	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+006f00f0	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+006da140	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+006856c0	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00565d50	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+005662b0	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+006e6f70	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00835560	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00a221b0	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00ad4480	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00a2dd90	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00b2f130	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+0056a170	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+0056a680	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+006e6ea0	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00835270	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+0056a0a0	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00a21d90	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00a2dc90	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00b2f060	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+00be0b20	TREEITER_1	SR24	edited here: own name of a tree member (TREEITER_2 and TREE_SCOREBOARD are merged into it)
+0042fe07	TREE_ERASE_4	SR23	home; explicit instantiation
+004857e0	TREE_ERASE_4	SR23	home; explicit instantiation
+004e35d4	TREE_ERASE_4	SR23	home; explicit instantiation
+004506c0	TREE_ERASE_4	SR23	home; explicit instantiation
+00cd3699	TREE_ERASE_4	SR23	home; explicit instantiation
+005cc0cb	TREE_ERASE_4	SR23	home; explicit instantiation
+005d8417	TREE_ERASE_4	SR23	home; explicit instantiation
+004cc220	TREE_ERASE_4	SR23	home; explicit instantiation
+007e6dc0	TREE_ERASE_4	SR23	home; explicit instantiation
+0053caa0	TREE_ERASE_4	SR23	home; explicit instantiation
+005794c3	TREE_ERASE_4	SR23	home; explicit instantiation
+00ca7a20	DSHOW_SLOTS	SR29	edited here; replaces the draft in CBASELIST
+00caaf90	DSHOW_SLOTS	SR29	edited here (free since 14:28)
+00caa6e0	DSHOW_SLOTS	SR29	edited here
+00cacd60	DSHOW_SLOTS	SR29	edited here
+00caaac0	DSHOW_SLOTS	SR29	edited here
+00cabc60	DSHOW_SLOTS	SR29	edited here
+004517a4	VECCLEAR_2	SR25	home only
+005f9f14	VECCLEAR_2	SR25	home only (no longer in HDR_SIZE_VECDTOR)
+00473023	VECCLEAR_2	SR25	home only
+00461f3b	VECCLEAR_2	SR25	home only
+004e34ec	VECCLEAR_2	SR25	home only
+005b31ac	VECCLEAR_2	SR25	home only
+005bc080	VECCLEAR_2	SR25	home only (no longer in HDR_SIZE_VECDTOR)
+00451763	VECCLEAR_2	SR25	home only
+005f9f37	VECCLEAR_2	SR25	home only
+005bc0a3	VECCLEAR_2	SR25	home only
+00594be8	VECCLEAR_2	SR25	home only (no longer in HDR_SIZE_VECDTOR)
+00594c10	VECCLEAR_2	SR25	home only
+004e6dd2	VECCLEAR_2	SR25	home only (no longer in DESTROY_PAIR_1)
+0045d175	VECCLEAR_2	SR25	home only
+00460c33	VECCLEAR_2	SR25	home only
+004e726b	VECCLEAR_2	SR25	home only
+004e787c	VECCLEAR_2	SR25	home only
+004e78e4	VECCLEAR_2	SR25	home only
+004e794c	VECCLEAR_2	SR25	home only
+00450dab	DTOR_HOMES	SR25	home only (no longer in LISTBASE_1)
+0045322c	DTOR_HOMES	SR25	home only (no longer in GLOBALDEF_DTORS and DIALOGUELAYER_VEC)
+004543af	DTOR_HOMES	SR25	home only (no longer in GLOBALDEF_DTORS)
+00453483	DTOR_HOMES	SR25	home only (no longer in OPINIONDEED_DTORS)
+00472038	DTOR_HOMES	SR25	home only (no longer in OPINIONDEED_DTORS)
+004dfa66	DTOR_HOMES	SR25	home only (no longer in MEMBERDTOR)
+0066a1c0	DTOR_HOMES	SR25	home only (no longer in MEMBERDTOR)
+00cb01b0	DTOR_HOMES	SR25	home only (no longer in CAMEVENT_DTOR)
+0065f1c8	DTOR_HOMES	SR25	home only (no longer in VILLAGE_LISTDTOR)
+0065f22c	DTOR_HOMES	SR25	home only (no longer in VILLAGE_LISTDTOR)
+006605fa	DTOR_HOMES	SR25	home only (no longer in VILLAGE_LISTDTOR)
+00660628	DTOR_HOMES	SR25	home only (no longer in VILLAGE_LISTDTOR)
+0066063f	DTOR_HOMES	SR25	home only (no longer in VILLAGE_LISTDTOR)
+00660656	DTOR_HOMES	SR25	home only (no longer in VILLAGE_LISTDTOR)
+00c8db60	VORBIS_ILOG2	SR29	edited here
+00c9ec20	VORBIS_ILOG2	SR29	NOT edited: keeps @ilog2@4
+0046420b	FILL_N	SR27	edited here: own name; callers already right
+00465a57	FILL_N	SR27	edited here: own name; callers already right
+00466f54	FILL_N	SR27	edited here: own name; callers already right
+00467445	FILL_N	SR27	edited here: own name; callers already right
+004699c9	FILL_N	SR27	edited here: own name; callers already right
+0046b81d	FILL_N	SR27	edited here: own name; callers already right
+0046ccfc	FILL_N	SR27	edited here: own name; callers already right
+00479875	FILL_N	SR27	edited here: own name; callers already right
+0047a6e7	FILL_N	SR27	edited here: own name; callers already right
+004e887d	FILL_N	SR27	edited here: own name; callers already right
+004ea0e3	FILL_N	SR27	edited here: own name; callers already right
+004eb5bb	FILL_N	SR27	edited here: own name; callers already right
+00513a00	FILL_N	SR27	edited here: own name; callers already right
+00b28f60	FILL_N	SR27	edited here: own name; callers already right
+00b82cc0	FILL_N	SR27	edited here: own name; callers already right
+00b95f60	FILL_N	SR27	edited here: own name; callers already right
+0047547d	TREE_BOUNDS	SR24	edited here: own name
+00475d07	TREE_BOUNDS	SR24	edited here: own name
+004754c6	TREE_BOUNDS	SR24	edited here: own name
+00475d50	TREE_BOUNDS	SR24	edited here: own name
+0042ae0e	TREE_BOUNDS	SR24	edited here: own name
+00593375	TREE_BOUNDS	SR24	edited here: own name
+00819fd0	TREE_BOUNDS	SR24	edited here: own name
+0086a8d0	TREE_BOUNDS	SR24	edited here: own name
+009b2190	TREE_BOUNDS	SR24	edited here: own name
+00a2ac30	TREE_BOUNDS	SR24	edited here: own name
+009d2ba0	TREE_BOUNDS	SR24	edited here: own name
+00cba190	TREE_BOUNDS	SR24	edited here: own name
+00cba1f0	TREE_BOUNDS	SR24	edited here: own name
+00513420	TREE_BOUNDS	SR24	edited here: own name
+008839e0	TREE_BOUNDS	SR24	edited here: own name
+00cd39b1	TREE_BOUNDS	SR24	edited here: own name
+00cd367c	TREE_BOUNDS	SR24	edited here: own name
+00475026	TREE_BOUNDS	SR24	edited here: own name; the operator== edit HDR_STRINGEQ plans for this row is then not needed
+0047536c	TREE_BOUNDS	SR24	edited here: own name
+004753b1	TREE_BOUNDS	SR24	edited here: own name
+008ae380	TREE_BOUNDS	SR24	edited here: own name
+00be6090	OWNNAMES_DELDTOR_1	SR28	edited here (shared class instead of a stand-in)
+00bdfd80	OWNNAMES_DELDTOR_1	SR28	edited here (shared class instead of a stand-in)
+009d61f0	OWNNAMES_DELDTOR_1	SR28	edited here (shared class instead of a stand-in)
+0044c3ee	OWNNAMES_DELDTOR_1	SR28	edited here (shared class instead of a stand-in)
+00739760	OWNNAMES_DELDTOR_1	SR28	edited here (shared class instead of a stand-in)
+004174f1	OWNNAMES_DELDTOR_1	SR28	edited here (shared class instead of a stand-in)
+0067c2f0	OWNNAMES_DELDTOR_1	SR28	edited here (shared class instead of a stand-in)
+00cab750	DSHOW_SLOTS	SR29	edited here
+00caeea0	DSHOW_SLOTS	SR29	edited here; replaces the draft in CBASELIST
+00a3ef00	OWNNAMES_DELDTOR_2	SR28	edited here (shared class instead of a local model)
+00a5f290	OWNNAMES_DELDTOR_2	SR28	edited here (shared class instead of a local model)
+00a63630	OWNNAMES_DELDTOR_2	SR28	edited here (shared class instead of a local model)
+0076d7b0	STLHOMES_1	SR26	home: list<CIntelligentPointer<const CThing> >::remove
+0053cc6a	STLHOMES_1	SR26	home, taken out of HDR_MAPINDEX_2
+00655a2e	STLHOMES_1	SR26	home: list<long>::pop_front, taken out of LISTERASE
+0043027a	STLHOMES_1	SR26	home: clear of the map<CCharString,long> tree
+005b26e9	STLHOMES_1	SR26	home: __destroy_aux<CDefPointer<const CThingBaseDef>*> (its caller 005b31ac is in VECCLEAR_2)
+004e6dd2	VECCLEAR_2	SR26	taken out of DESTROY_PAIR_1
+00455e59	MEMBERHOMES_1	SR26	home with 00419352 00419764 0047955b 00f25f00
+00440e00	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+00454b4c	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+00695d90	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+006f5260	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+00448380	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+00827f80	VEC_MEMBERS_27	SR27	no edit: name is right; settled when 00448380 moves
+00a49f20	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+00a73ae0	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+00569a40	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+00f25ce0	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+00656d20	VEC_MEMBERS_27	SR27	edited here: own name; callers already right or alias
+004dd1f2	MAPCTOR_3	SR29	edited here
+004dd405	MAPCTOR_3	SR29	edited here
+00451a9c	MAPCTOR_3	SR29	edited here
+004db8b3	MAPCTOR_3	SR29	edited here
+004dbafc	MAPCTOR_3	SR29	edited here
+004512b6	MAPCTOR_3	SR29	edited here
+00787f29	TREE_BOUNDS_2	SR24	edited here: strong Compare_00411570 leaves, own name stays
+008d19a0	TREE_BOUNDS_2	SR24	edited here: strong Compare_00411570 leaves, own name stays
+008d1fd0	TREE_BOUNDS_2	SR24	edited here: strong Compare_00411570 leaves, own name stays
+008d2bb0	TREE_BOUNDS_2	SR24	edited here: strong Compare_00411570 leaves, own name stays
+008d2d90	TREE_BOUNDS_2	SR24	edited here: strong Compare_00411570 leaves, own name stays
+008d2f80	TREE_BOUNDS_2	SR24	edited here: strong Compare_00411570 leaves, own name stays
+00c6ac50	CODA_DTORS	SR29	edited here
+00c71cf0	CODA_DTORS	SR29	edited here
+00c71710	CODA_DTORS	SR29	edited here
+00c71cd0	CODA_DTORS	SR29	edited here
+00c77650	CODA_DTORS	SR29	edited here
+00c73ea0	CODA_DTORS	SR29	edited here
+00c88890	CODA_DTORS	SR29	edited here
+0055a330	SHORT_HOMES_29	SR29	edited here
+0055a360	SHORT_HOMES_29	SR29	edited here
+00543ac0	SHORT_HOMES_29	SR29	edited here
+00543ad0	SHORT_HOMES_29	SR29	edited here
+004378b0	SHORT_HOMES_29	SR29	edited here
+004e77b6	SHORT_HOMES_29	SR29	edited here
+00594de2	SHORT_HOMES_29	SR29	edited here
+00a0b980	SHORT_HOMES_29	SR29	edited here
+006404b0	OWNNAMES_PLAIN	SR28	edited here: own name
+006405b0	OWNNAMES_PLAIN	SR28	edited here: own name
+0041c150	OWNNAMES_PLAIN	SR28	edited here: own name
+0041c700	OWNNAMES_PLAIN	SR28	edited here: own name
+00471c79	OWNNAMES_PLAIN	SR28	edited here: own name
+00471c9a	OWNNAMES_PLAIN	SR28	edited here: own name
+00485125	OWNNAMES_PLAIN	SR28	edited here: own name
+004853bd	OWNNAMES_PLAIN	SR28	edited here: own name
+00c5d550	OWNNAMES_PLAIN	SR28	edited here: own name
+005813a0	OWNNAMES_PLAIN	SR28	edited here: own name
+006a81f0	OWNNAMES_PLAIN	SR28	edited here: own name

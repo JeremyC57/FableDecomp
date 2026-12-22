@@ -25,3 +25,4 @@
 - Read: sources, headers, both object indexes, bindings, PDB name sets. Inferred: every "likely equal", every mode mismatch without a byte count, the draft instantiations.
 
 STATUS: READY TO TRY (compile the 5 homes and the edited binders)
+NOTE (SR23, 2026-12-22): 0042fe07 and 00430046 are now edited in TREE_ERASE_4 under the same names. Leave them out of this kit. Everything else here stays.

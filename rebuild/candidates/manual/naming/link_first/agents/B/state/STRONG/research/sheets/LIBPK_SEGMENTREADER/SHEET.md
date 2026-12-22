@@ -18,4 +18,10 @@
 ## Read or inferred
 - Read: the four bodies, the two headers, the binders.
 
+## Check against the present HEAD (SR26)
+- No source or table line changed since; no row is held. All callers of the four rows bind the final names already.
+- FABLE_RETAIL_CBUFFEREDRANGEREADER_GETPOSITION is not in libpk/CSegmentFile.h yet: the kit writes it (text in tables.tsv).
+- Build in one kit with LIBPK_REGIONKEY (5) and LIBPK_SEQUENCETRACK (2).
+
 STATUS: READY TO TRY (compile all four)
+CHECKED AT 5af3fec296

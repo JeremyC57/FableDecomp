@@ -47,4 +47,11 @@
 - Read: SDK and retail bytes of the six, all 26 sources, the three headers.
 - Inferred: the 20 parts keep their bytes with the header base class (same size, same two members declared).
 
+## Check against the present HEAD (SR26)
+- No source changed since the sheet; no row is held (all claimed for B). The drafts and the three headers agree with each other (read).
+- 012167d0 takes its text from the owner file: its self and its binding of 00c763d0 (`??3CDspOps`) change with 00c74360, no edit of its own.
+- The 20 constructor/destructor parts bind the names of the two homes, so they must follow in this kit (they are not "alias, leave").
+- The ctor opt-in of engine/CReverbFnsSSE.h (text in tables.tsv) is not in the header yet: the kit writes it.
+
 STATUS: READY TO TRY (compile the owner file first; then the 20 parts are a mechanical change)
+CHECKED AT 5af3fec296

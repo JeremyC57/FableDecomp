@@ -27,3 +27,6 @@ If 005FBD90 does not match on any budget: FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIB
 
 STATUS: READY TO TRY (compile 005FBD90 with the budget sweep, 00936C70, the two homes; then comdat_cmp of the callers' copies)
 NOTE from main, 2026-12-22: B_STRONG_33 (in A's landing queue) binds 005fbd90 to 006153c0 as ~list; this kit lands after it and corrects that binding.
+NOTE (SR23, 2026-12-22): B_STRONG_33 HAS LANDED (7207becf6f). The row 005fbd90 now has the source this draft was made from; draft and landed file differ only in the intended lines (header comment, FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST). None of the four rows is on A's list.
+By the 14:45 rule only the homes must change: 006153c0 can land alone. 005fbd90 and 00936c70 are respells; if the budget sweep fails, leave them and land the homes.
+CHECKED AT 5af3fec296

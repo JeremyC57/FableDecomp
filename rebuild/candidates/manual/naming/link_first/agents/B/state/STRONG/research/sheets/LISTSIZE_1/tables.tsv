@@ -1,0 +1,9 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	0042b636 | ?Count@List@@QBEHXZ	0042b636 | ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ	self line; 
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042b636 | _global / CBasicString<char>::CalcStringLength	0042b636 | ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ	module / name; check the label against the new self
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0042b636 | CBasicString<char>::CalcStringLength	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0042b636 | 0042b636 | MATCH | - | 0	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	0042b677 | ?Count@List@@QBEHXZ	0042b677 | ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ	self line; 
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042b677 | _global / CBasicString<char>::CalcStringLength	0042b677 | ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ	module / name; check the label against the new self
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0042b677 | CBasicString<char>::CalcStringLength	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0042b677 | 0042b677 | MATCH | - | 0	-	oracle line; respell or drop

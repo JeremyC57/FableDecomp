@@ -1,0 +1,11 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	??_7CTBaseSingleton@@6B@ 0123156c 004360f0	- (??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ 0123156c exists, witness 00437040)	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??_7CTBaseSingleton@@6B@ 01238c50 004a7d00	- (??_7?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@6B@ 01238c50 exists, witness 004ae3b0)	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??_7CTBaseSingleton@@6B@ 0129c44c 009edb70	- (??_7?$CTBaseSingleton@VCConsole@@@@6B@ 0129c44c exists, witness 009ecf30)	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??_7CTBaseSingleton@@6B@ 0129c75c 009f0710	??_7?$CTBaseSingleton@VCCodeSectionManager@@@@6B@ 0129c75c 009f0710	new line
+rebuild/oracles/self_symbols.tsv	0046fece, 004ea2ae ??0CIndexBuffer@@QAE@XZ; 0066c000, 0066c150 ??1CPackedUIntArray@@QAE@XZ; 0046fedb OnReadFinished stand-in	the new selves	the builder writes them; the four CTBaseSingleton rows have no line at HEAD
+rebuild/manifest/functions.tsv + build_candidates.ps1 + oracles/auto-re-candidates.tsv	0046fece CIndexBuffer / CIndexBuffer	CAppearanceModifierGraphics / CAppearanceModifierGraphics	module and function label
+rebuild/manifest/functions.tsv + build_candidates.ps1 + oracles/auto-re-candidates.tsv	004ea2ae CIndexBuffer / CIndexBuffer	CPersistTraits<NGraphicAppearance::CReplaceableMeshes> / CPersistTraits	as the landed 004ea2bb
+rebuild/manifest/functions.tsv + build_candidates.ps1 + oracles/auto-re-candidates.tsv	0066c000 CPackedUIntArray / ~CPackedUIntArray	CSmallVector<NAnimationEvents::CEvent, 32> / ~CSmallVector	label
+rebuild/manifest/functions.tsv + build_candidates.ps1 + oracles/auto-re-candidates.tsv	0066c150 CPackedUIntArray / ~CPackedUIntArray	CSmallVector<NAnimationEvents::CEvent, 32> / Clear	label
+rebuild/oracles/placement_guesses.tsv (if the kit uses it, as the landed 0046abc4 did)	-	0066c000 / 0066c150: which of two equal bodies is the destructor	placement by the order in FableWin.pdb

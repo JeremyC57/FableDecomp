@@ -1,0 +1,8 @@
+home	landed definer	spelling	note
+00a3e290	none	??_GCAllocator@LHA@@UAEPAXI@Z	-
+00a3f9c0	00a3ef00	??_GCBBBSoundAllocator@@UAEPAXI@Z	equal only after the edit of 00a3ef00
+00a3f9e0	00a3ef00	??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z	equal only after the edit of 00a3ef00
+00a5ee70	none (00a5f290 joins)	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z	-
+00a63320	00a63630	??_GCFontBankStateBlock@@UAEPAXI@Z	equal only after the edit of 00a63630
+009fcca0	00a00920 00a2d650 00a2d710 00a2d770 00a3a410 00a5f3a0 00a61f70 00a620d0 00a62860 00a63680 00b2d330 00b3ff70 00b43b30	??_GCBankStateBlock@@UAEPAXI@Z	the new units emit this copy too (base class table)
+00a5ee40	none	?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	-

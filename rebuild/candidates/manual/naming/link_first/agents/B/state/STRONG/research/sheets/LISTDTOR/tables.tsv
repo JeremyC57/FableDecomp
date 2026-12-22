@@ -9,5 +9,5 @@ rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00936910 std::list
 ghidra_out/labels_landed_names_2026-10-24.tsv	00936910 _global::StdList_Clear_00936910 (old file: history)	new labels file of the kit: 00936910 std::_List_base<CThingDeadCreature*>::~_List_base
 ghidra_out/labels_manifest_sync_2026-11-03.tsv	00936910 _global::StdList_Clear_00936910 (old file: history)	new labels file of the kit: 00936910 std::_List_base<CThingDeadCreature*>::~_List_base
 rebuild/oracles/reloc_bindings.tsv	00936910 ??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ	??1?$_List_base@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
-rebuild/oracles/reloc_bindings.tsv	006153c0 ??1?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ (only if B_STRONG_33 has added it)	-
-rebuild/build_candidates.ps1 (CompilerFlags)	005fbd90 /d2inlT65 (if B_STRONG_33 has added it)	005fbd90 the budget found by the new sweep, or none
+rebuild/oracles/reloc_bindings.tsv	006153c0 ??1?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ	-
+rebuild/build_candidates.ps1 (CompilerFlags)	005fbd90 /d2inlT65	005fbd90 the budget found by the new sweep, or none

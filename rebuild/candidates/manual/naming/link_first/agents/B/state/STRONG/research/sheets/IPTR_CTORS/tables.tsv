@@ -1,0 +1,55 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	007c2930 | ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z | RELOCATION_MATCH | ??0?$CIntelligentPointer@	007c2930 | ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007c2930 CIntelligentPointer<const CThing> / CIntelligentPointer	007c2930 CIntelligentPointer<const CThing> / CIntelligentPointer	label
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	007c2930 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	007c2930 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	0090dea0 | ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z | RELOCATION_MATCH | ??0?$CIntelligentPointer@	0090dea0 | ??$?0VCThingAICreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingAICreature@@@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0090dea0 CIntelligentPointer<const CThing> / CIntelligentPointer	0090dea0 CIntelligentPointer<const CThing> / CIntelligentPointer	label
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	0090dea0 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0090dea0 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00910bb0 | ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z | RELOCATION_MATCH | ??0?$CIntelligentPointer@	00910bb0 | ??$?0$$CBVCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00910bb0 CIntelligentPointer<const CThing> / CIntelligentPointer	00910bb0 CIntelligentPointer<const CThing> / CIntelligentPointer	label
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	00910bb0 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00910bb0 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00911600 | ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z | RELOCATION_MATCH | ??0?$CIntelligentPointer@	00911600 | ??$?0$$CBVCThingGameObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingGameObject@@@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00911600 CIntelligentPointer<const CThing> / CIntelligentPointer	00911600 CIntelligentPointer<const CThing> / CIntelligentPointer	label
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	00911600 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00911600 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00926660 | ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z | RELOCATION_MATCH | ??0?$CIntelligentPointer@	00926660 | ??$?0$$CBVCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV0@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00926660 CIntelligentPointer<const CThing> / CIntelligentPointer	00926660 CIntelligentPointer<const CThing> / CIntelligentPointer	label
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	00926660 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00926660 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00930d20 | ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z | RELOCATION_MATCH | ??0?$CIntelligentPointer@	00930d20 | ??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00930d20 CIntelligentPointer<const CThing> / CIntelligentPointer	00930d20 CIntelligentPointer<const CThing> / CIntelligentPointer	label
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	00930d20 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00930d20 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00935500 | ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z | RELOCATION_MATCH | ??0?$CIntelligentPointer@	00935500 | ??$?0$$CBVCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00935500 CIntelligentPointer<const CThing> / CIntelligentPointer	00935500 CIntelligentPointer<const CThing> / CIntelligentPointer	label
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	00935500 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00935500 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00935a40 | ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z | RELOCATION_MATCH | ??0?$CIntelligentPointer@	00935a40 | ??$?0VCThingObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingObject@@@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00935a40 CIntelligentPointer<const CThing> / CIntelligentPointer	00935a40 CIntelligentPointer<const CThing> / CIntelligentPointer	label
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	00935a40 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00935a40 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00936860 | ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z | RELOCATION_MATCH | ??0?$CIntelligentPointer@	00936860 | ??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingDeadCreature@@@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00936860 CIntelligentPointer<const CThing> / CIntelligentPointer	00936860 CIntelligentPointer<const CThing> / CIntelligentPointer	label
+ghidra_out/labels_collisions_fistp2_2026-10-24.tsv	00936860 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00936860 CIntelligentPointer<const CThing>::CIntelligentPointer (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00c35170 | ??0CBaseIntelligentPointer@@QAE@XZ | RELOCATION_MATCH | ??0CBaseIntelligentPointer@	00c35170 | ??0CSingleItemTable@@QAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c35170 CBaseIntelligentPointer / CBaseIntelligentPointer	00c35170 CSingleItemTable / CSingleItemTable	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c1f540 | ??1CSingleItemTable@@UAE@XZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1f540 _global / SetMemberConst_00c1f540	00c1f540 CSingleItemTable / ~CSingleItemTable	label
+ghidra_out/labels_landed_names_2026-10-24.tsv	00c1f540 _global::SetMemberConst_00c1f540 (old labels file: leave it)	new labels file of the kit	history
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00c1f540 _global::SetMemberConst_00c1f540 (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	00c1f720 | ??0CVtable_012b3498@@QAE@PAX@Z | RELOCATION_MATCH | ??0CVtable_012b3498@	00c1f720 | ??0CKeyedItem@@QAE@J@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c1f720 CVtable_012b3498 / CVtable_012b3498	00c1f720 CKeyedItem / CKeyedItem	label
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00c1f720 CVtable_012b3498::CVtable_012b3498 (old labels file: leave it)	new labels file of the kit	history
+rebuild/oracles/self_symbols.tsv	01212700 | ??0CVtable_012b3498@@QAE@PAX@Z | RELOCATION_MATCH | Unwind@01212700	01212700 | ??0CKeyedItem@@QAE@J@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/oracles/reloc_bindings.tsv	??0CMember_00c35170@@QAE@XZ | 00c35170 | 00c1f640	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??0CMember8@N_00c35170@@QAE@XZ | 00c35170 | 00c20230	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z | 00930d20 | 0092fab0	(stays)	still used by 0093a080
+rebuild/oracles/reloc_bindings.tsv	-	??0CSingleItemTable@@QAE@XZ | 00c35170 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c35170 | ??0CSingleItemTable@@QAE@XZ | one-source:libpk class table 012b504c (landed slots 3, 4, 8) | no PDB / RTTI name found; insufficient naming evidence	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1f540 | ??1CSingleItemTable@@UAE@XZ | one-source:libpk class table 012b504c slot 11 (00c35190) | no PDB / RTTI name found; insufficient naming evidence	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c1f720 | ??0CKeyedItem@@QAE@J@Z | one-source:libpk class table 012b3498 (landed 00c1f7b0, 00c1f7c0, 00c1f7d0); bound by 00c1ee60 | no PDB / RTTI name found; insufficient naming evidence	descriptive name
+rebuild/include/libpk/CItemTable.h	(new file)	text: headers/CItemTable.h of this sheet	CSingleItemTable is needed by eight rows; a local model in each would be refused

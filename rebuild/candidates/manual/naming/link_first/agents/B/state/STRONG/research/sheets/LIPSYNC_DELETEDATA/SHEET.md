@@ -13,4 +13,8 @@
 - Read: retail bytes, 00992220, 0085a5a0.
 - Inferred: the include chain compiles with this subset of opt-ins; the implicit destructor of CLipSyncDataBank is not emitted (the delete goes through the vtable).
 
+## Check against the present HEAD (SR26)
+- The row is unchanged and not held; engine/CBankFile.h changed with B_SH_RETYPE_1 (compile check only). Fits in one kit with STLHOMES_1.
+
 STATUS: READY TO TRY (compile it)
+CHECKED AT 5af3fec296

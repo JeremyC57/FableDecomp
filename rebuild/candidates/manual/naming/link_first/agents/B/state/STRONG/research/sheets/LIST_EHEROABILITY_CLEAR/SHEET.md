@@ -12,4 +12,9 @@
 ## Read or inferred
 - Read: the row, both binders of 005f8908, landed 0042a18f.
 
+## Check against the present HEAD (SR26)
+- 005f8197 is unchanged and not held. Its caller 005f8908 is in A_INFLIGHT and binds a private name: alias, leave. The definers 0057f58e, 00592ba7, 00613b20 and 00a20e10 took their own names since; drop them from compare.tsv.
+- Fits in one kit with STLHOMES_1.
+
 STATUS: READY (the home; 005f8908 follows when A has landed it)
+CHECKED AT 5af3fec296

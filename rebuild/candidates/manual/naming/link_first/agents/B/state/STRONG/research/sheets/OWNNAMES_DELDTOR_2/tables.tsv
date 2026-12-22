@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	??_7CAllocator@@6B@ 0129d264 00a3e290	??_7CAllocator@LHA@@6B@ 0129d264 00a3e290	all three binders respelt
+rebuild/oracles/self_symbols.tsv	the old selves of rows.tsv	the new selves	the builder writes them
+rebuild/oracles/descriptive_names.tsv	-	- (none)	the three allocator names are type-descriptor names, not guesses

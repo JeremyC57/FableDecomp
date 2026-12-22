@@ -1,0 +1,3 @@
+home	landed definer	spelling	note
+00411570	008d19a0 008d1fd0 008d2bb0 008d2d90 008d2f80 00787f29	?Compare@?$CBasicString@D@@KIJPBD0@Z	new pick-any copies; check that each equals the home 00411570
+004a93c0	00787f29	??8?$CBasicString@D@@QBE_NABV0@@Z	strong copy becomes pick-any; check that it equals the home 004a93c0 (34 bytes)

@@ -1,0 +1,9 @@
+home	landed definer	spelling	what the source shows
+00ca7340	00ca6370 00ca61d0 00ca62d0	??_GCBaseRenderer@@UAEPAXI@Z	class with a virtual destructor, default speed setting: 30-byte form expected in all
+00ca73d0	00ca7310 00ca7360	??_GCBaseVideoRenderer@@UAEPAXI@Z	the same
+00cabc60	00caa410 00cac9d0	??_GCMemAllocator@@UAEPAXI@Z	the same
+00caaf90	00ca7a20 (after its edit)	??_GCEnumPins@@UAEPAXI@Z	no other landed row emits the table
+00cab750	00ca9690	??_GCDynamicOutputPin@@UAEPAXI@Z	virtual destructor defined in the unit; the newest object list of the unit names it
+00caeea0	00caf500	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	the same 5-byte jump
+00caaac0	00a3bd00	??1CBaseFilter@@UAE@XZ	implicit destructor of a short model, differs; present at HEAD, not edited (the build keeps the home)
+00ca8880 00ca8890 00ca88a0 00caa3b0 00cacd60 00caa6e0	none	-	no landed object defines the name (index of 05:26; the index misses rows landed later)

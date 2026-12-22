@@ -1,0 +1,4 @@
+home	landed definer	spelling	what the source shows
+00c8f060	00c8f200 00c8f5f0 00c8ff00	@ilog2@4 (static)	same body, one file-local copy in each object; none is external
+00c8db60	00c8e6e0	@ilog2@4 (static)	same body
+00ca17a0	00ca17c0	@ilog2@4 (static)	same body, already compiled there today
