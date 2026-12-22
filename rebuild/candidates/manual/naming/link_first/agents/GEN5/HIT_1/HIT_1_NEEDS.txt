@@ -1,0 +1,70 @@
+HIT_1_NEEDS: what GEN_HIT_1 needs from the hit-location headers of B_DELDTOR_1 (GEN5)
+
+Rows left in GEN_HIT_1 (B's four deleting destructors are out): the 14 slot functions marked below, and the three Alloc rows 0067fdb0 0067fdd0 0067f790.
+B_DELDTOR_1 names and emits the four tables. The Alloc rows also emit the three derived tables today, from local models with 2 of the 12 slots: a second, shorter copy under the same name.
+  On the shared headers their copies equal B's. If B_DELDTOR_1 already ports the three Alloc rows, tell me and I leave them out.
+
+Classes, all in namespace NHitLocations, declared with `class`:
+- CPhysicalPrimitiveBase (table 0125b97c), CPhysicalPrimitiveSphere (0125b9fc), CPhysicalPrimitiveCylinder (0125ba4c), CPhysicalPrimitiveMesh (0125b9b0). Sphere, Cylinder and Mesh derive publicly and only from the base.
+- One definition of the base and of EPhysicalPrimitiveType for all three: the Cylinder and Mesh headers should include engine/NHitLocations_CPhysicalPrimitiveSphere.h (my draft does) and not define them again.
+- Member functions public, all virtual, declared in slot order in the base; the derived classes override 1 to 11 (Mesh and Cylinder: every slot is an own function).
+
+Sphere, table 0125b9fc:
+   0  0067f710  ??_GCPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z   [Ego_d]
+   1  0067fdb0  ?Alloc@CPhysicalPrimitiveSphere@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ   [Ego_r, FableWin]
+   2  0067f6e0  ?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ   [Ego_r, FableWin]
+   3  0067f700  ?GetType@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ   [FableWin]
+   4  00816000  ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z   [Ego_r, FableWin]
+   5  00815620  ?TransferBinaryIn@CPhysicalPrimitiveSphere@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z   [Ego_r, FableWin]   <- HIT_1 row
+   6  00814c10  ?TransferBinaryOut@CPhysicalPrimitiveSphere@NHitLocations@@UBEXAAVCDataOutputStream@@@Z   [Ego_r, FableWin]   <- HIT_1 row
+   7  00814d10  ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z   [Ego_r, FableWin]   <- HIT_1 row
+   8  00814d90  ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z   [Ego_r, FableWin]   <- HIT_1 row
+   9  00814e10  ?IsPosInside@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z   [Ego_r, FableWin]   <- HIT_1 row
+  10  00814ea0  ?GetClosestPointToPos2D@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z   [Ego_r, FableWin]
+  11  00814f90  ?GetBoundingSphere@CPhysicalPrimitiveSphere@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z   [Ego_r, FableWin]   <- HIT_1 row
+
+Cylinder, table 0125ba4c:
+   0  0067f770  ??_GCPhysicalPrimitiveCylinder@NHitLocations@@UAEPAXI@Z   [FableWin]
+   1  0067fdd0  ?Alloc@CPhysicalPrimitiveCylinder@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ   [Ego_r, FableWin]
+   2  0067f740  ?GetToken@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVCCharString@@XZ   [Ego_r, FableWin]   <- HIT_1 row
+   3  0067f760  ?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ   [FableWin]
+   4  00816150  ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z   [Ego_r, FableWin]
+   5  008156a0  ?TransferBinaryIn@CPhysicalPrimitiveCylinder@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z   [Ego_r, FableWin]
+   6  00815010  ?TransferBinaryOut@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXAAVCDataOutputStream@@@Z   [Ego_r, FableWin]   <- HIT_1 row
+   7  00815ba0  ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z   [Ego_r, FableWin]   <- HIT_1 row
+   8  00815c40  ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z   [Ego_r, FableWin]   <- HIT_1 row
+   9  00815ce0  ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z   [Ego_r, FableWin]
+  10  00816410  ?GetClosestPointToPos2D@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z   [Ego_r, FableWin]
+  11  00815aa0  ?GetBoundingSphere@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z   [Ego_r, FableWin]
+
+Mesh, table 0125b9b0:
+   0  0067f7b0  ??_GCPhysicalPrimitiveMesh@NHitLocations@@UAEPAXI@Z   [Ego_r]
+   1  0067f790  ?Alloc@CPhysicalPrimitiveMesh@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ   [Ego_r, FableWin]
+   2  0067f5b0  ?GetToken@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVCCharString@@XZ   [Ego_r, FableWin]   <- HIT_1 row
+   3  0067f5d0  ?GetType@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ   [FableWin]
+   4  00814b80  ?Init@CPhysicalPrimitiveMesh@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z   [Ego_r, FableWin]
+   5  00814b90  ?TransferBinaryIn@CPhysicalPrimitiveMesh@NHitLocations@@UAEXAAVCMemoryDataInputStream@@@Z   [Ego_r, FableWin]   <- HIT_1 row
+   6  00814ba0  ?TransferBinaryOut@CPhysicalPrimitiveMesh@NHitLocations@@UBEXAAVCDataOutputStream@@@Z   [Ego_r, FableWin]   <- HIT_1 row
+   7  00815070  ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z   [Ego_r, FableWin]
+   8  00815770  ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z   [Ego_r, FableWin]   <- HIT_1 row
+   9  00814bb0  ?IsPosInside@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z   [Ego_r, FableWin]
+  10  00814bc0  ?GetClosestPointToPos2D@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z   [Ego_r, FableWin]
+  11  00815200  ?GetBoundingSphere@CPhysicalPrimitiveMesh@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z   [Ego_r, FableWin]
+
+Members (private or protected is fine if the functions above are members):
+- Sphere: CDefString BaseName +0x04, float Radius +0x08; as at HEAD, with GetSphereBase(const CThing&) const 00814c70 and the inline GetSphereRadius(const CThing&) const of the header.
+- Cylinder: CDefString BaseName +0x04, float Radius +0x08, float Height +0x0C (size 0x10); void GetCylinderBaseAndTop(const CThing&,C3DVector&,C3DVector&) const, out of line at 008158d0:
+  ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+  and an inline float GetCylinderRadius(const CThing&) const, expanded in 00815ba0 and 00815c40. My body, which gives retail's bytes there:
+    const CTCPhysicsBase* physics=thing.GetPhysicsTC(); float radius=Radius;
+    if(radius<DELTA_NOTIONAL_ZERO){ radius=physics->GetRadius(); if(thing.GetTypeFlags()&8)radius=static_cast<const CThingCreatureBase&>(thing).GetCombatRadius(); }
+    return radius;
+  If B's header lacks it, I add it under an opt-in of my own; B need not change anything for it.
+- Mesh: no members.
+
+Destructors: the base's is written and empty, in line in the deleting destructors; the other three are compiler-generated (not declared). The Alloc rows need that form: with it each of the three emits its
+  full table and the retail copy of the deleting destructor. Please tell me the name of the opt-in that switches it on.
+Parameter types that matter for the spelling: TransferBinaryIn takes CMemoryDataInputStream&, TransferBinaryOut takes CDataOutputStream& and is const; the triangle is const std::vector<C3DVector>&;
+  the `bool` returns stand as listed.
+My draft headers, for comparison: the draft_*.h.txt files beside this one
+Checked: with these headers all 20 of my drafts give retail's bytes, and the four tables compare without a wrong or open slot.
