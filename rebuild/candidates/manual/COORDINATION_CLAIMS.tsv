@@ -2813,3 +2813,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00581266,005810da	naming	claimed	B_OWN_3: call chain of 005813a0
 2026-12-22	B	rebuild/include/libpk/CObjectMap.h	naming	claimed	B_STRONG_31B: new header, class with Find 00C196A0 and GetScope 00C19680
 2026-12-22	B	rebuild/include/libpk/CSoundEventManager.h	naming	claimed	B_STRONG_31B: five lines inside FABLE_RETAIL_EVENT_LIST_PLAY_PASS33 take libpk/CObjectMap.h, no line moves
+2026-12-22	B	rebuild/include/libpk/CSoundEventManager.h	naming	released	NE3_EVENT_SET_1 edits it; the five lines follow with 00C133D0 after that landing
