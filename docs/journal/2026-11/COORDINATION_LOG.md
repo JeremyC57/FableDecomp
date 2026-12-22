@@ -3111,3 +3111,7 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_NAVIF_2, 3 rows, 3 tracker moves, two Option S rows on 0x006CD890, one declaration-only header opt-in (CGroundNavigatorExternalInterface.h), off by default. Full gate PASS at 682b86fd49, kit_tests 3 rows, 0 not PASS.
   B's separate review: 3 of 3 rows recompiled, all RELOCATION_MATCH; the only differing copy in each is the unreached 31-byte ??_G of 0x004DF532 that HEAD has too.
   VT_ACCEPT for the three rows as allowed by A (09:41, 09:47 and 11:39); each line carries its full reason. 0x006CE710 and 0x006CD7B0 turn from strong to pick-any.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_PRONG_1, 5 rows, 4 tracker moves, no header edit, no Option S. LANDS AFTER B_CAMERATAG_1. Full gate PASS at 47a9805567 with B_CAMERATAG_1 applied, kit_tests 5 rows, 0 not PASS.
+  B's separate review: 5 of 5 rows recompiled, all RELOCATION_MATCH, no differing copy in any object.
+  Please look at: the opt-in A named (FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32) gives the ??_G its home's 28 bytes; the README carries the owner's four conditions for CProng's compiler-made copy constructor, with the [COMPGEN] lines of both PDBs; 0x006EC380 uses the for-scope form `if (false) {} else for`, as other landed sources do.
