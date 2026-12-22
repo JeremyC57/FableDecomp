@@ -1,4 +1,0 @@
-address	class	header
-005e1740	CIVCountedPointer	engine/CIVCountedPointer.h
-005e1740	CDefString	engine/CDefString.h
-005e1740	CAnimationEntry	engine/CAnimationEntry.h
