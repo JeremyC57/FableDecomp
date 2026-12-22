@@ -1,36 +1,17 @@
-// 00a801a0 std::_Push_heap
+// std::__push_heap<pair<long, CCountedPointer<CNavConnectorNode> >*, int, .., CKeyPairCompareLess<..> > -- STLport 4.6 (stlport/fable_containers.h), explicit instantiation
+// Leaf: ??$__push_heap@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A801A0, 246 bytes; RELOCATION_MATCH at HEAD of this kit.
+// Identity (LF22, LF22_PUSHHEAP_1; best evidence, one source): the retail caller(s) 0x00A81170 (std::__adjust_heap, same instance) bind this
+//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
+//   (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00a801a0@@@FableHeap_00a801a0@@@FableHeap_00a801....
+//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
 // Flags: /Gr
-// Leaf: _Push_heap
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Spellings unified: own ??$_Push_heap@U?$pair@HU?$CCountedPointer@UCFaction@FableHeap_00a801a0@@@FableHeap_00a801a0@@@FableHeap_00a801a0@@UCKeyPairCompareLess@2@@FableHeap_00a801a0@@YIXPAU?$pair@HU?$CCountedPointer@UCFaction@FableHeap_00a801a0@@@FableHeap_00a801a0@@@0@HHU10@UCKeyPairCompareLess@0@@Z -> ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00a801a0@@@FableHeap_00a801a0@@@FableHeap_00a801a0@@UCKeyPairCompareLess@2@@FableHeap_00a801a0@@YIXPAU?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00a801a0@@@FableHeap_00a801a0@@@0@HHU10@UCKeyPairCompareLess@0@@Z
-// Layout: 12-byte keyed counted pointer; count+0, callback+4, Data+8; oracle signed key comparison.
-namespace FableHeap_00a801a0 {
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
 #include "engine/CCountedPointer.h"
-struct CFaction;
-template<class K,class V> struct pair { K first;V second;pair(){}pair(const pair& p):first(p.first),second(p.second){} };
-typedef pair<int,CCountedPointer<CFaction> > CKeyedCountedPointer;
-struct CKeyPairCompareLess {int state;bool operator()(const CKeyedCountedPointer&a,const CKeyedCountedPointer&b)const{return a.first<b.first;} };
+#include "engine/CNavConnectorNode.h"
 
-template<class T,class C> void _Push_heap(T* first,int hole,int top,T value,C comp) {
- int parent=(hole-1)/2;
- while(hole>top && comp(first[parent],value)) {
-  first[hole]=first[parent];hole=parent;parent=(hole-1)/2;
- }
- first[hole]=value;
-}
-template<class T,class C> void _Adjust_heap(T* first,int hole,int length,T value,C comp) {
- int top=hole;int second=2*hole+2;
- while(second<length){
-  if(comp(first[second],first[second-1]))--second;
-  first[hole]=first[second];hole=second;second=2*(second+1);
- }
- if(second==length){first[hole]=first[second-1];hole=second-1;}
- _Push_heap(first,hole,top,value,comp);
-}
-template<class T,class C> inline void _Pop_heap(T* first,T* last,T* dest,T value,C comp) {
- *dest=*first;_Adjust_heap(first,0,int(last-first),value,comp);
-}
-template<class T,class C> void sort_heap(T* first,T* last,C comp) {
- for(;last-first>1;--last)_Pop_heap(first,last-1,last-1,*(last-1),comp);
-}
-template void _Push_heap<CKeyedCountedPointer,CKeyPairCompareLess>(CKeyedCountedPointer*,int,int,CKeyedCountedPointer,CKeyPairCompareLess);
-}
+template void __fastcall std::__push_heap<std::pair<long, CCountedPointer<CNavConnectorNode> >*, int, std::pair<long, CCountedPointer<CNavConnectorNode> >, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode> > >(std::pair<long, CCountedPointer<CNavConnectorNode> >*, int, int, std::pair<long, CCountedPointer<CNavConnectorNode> >, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode> >);

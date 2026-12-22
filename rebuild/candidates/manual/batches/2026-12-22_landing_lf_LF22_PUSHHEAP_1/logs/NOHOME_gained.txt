@@ -1,0 +1,15 @@
+006b9000	??1?$CCountedPointer@VCFaction@@@@QAE@XZ	listed: unbooked, unreached
+006b9000	??1?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAE@XZ	listed: unbooked, unreached
+006b9000	??4?$CCountedPointer@VCFaction@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+006b9000	??R?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@QBE_NABU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@0@Z	listed: unbooked, unreached
+006b9000	?ReleaseData@?$CCountedPointer@VCFaction@@@@QAEXXZ	listed: unbooked, unreached
+006b9000	?ShareData@?$CCountedPointer@VCFaction@@@@QAEXPAVCFaction@@PAVCCPPointerInfo@@@Z	listed: unbooked, unreached
+00a801a0	??1?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@QAE@XZ	listed: unbooked, unreached
+00a801a0	??4?$CCountedPointer@VCNavConnectorNode@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00a801a0	??R?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@QBE_NABU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@0@Z	listed: unbooked, unreached
+00a801a0	?ReleaseData@?$CCountedPointer@VCNavConnectorNode@@@@QAEXXZ	listed: unbooked, unreached
+00a801a0	?ShareData@?$CCountedPointer@VCNavConnectorNode@@@@QAEXPAVCNavConnectorNode@@PAVCCPPointerInfo@@@Z	listed: unbooked, unreached
+00ae9b00	??1?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAE@XZ	listed: unbooked, unreached
+00ae9b00	??R?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@QBE_NABU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@0@Z	listed: unbooked, unreached
+00ae9b00	?ReleaseData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXXZ	listed: unbooked, unreached
+00ae9b00	?ShareData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXPAVCParticleEmitter@NParticleEngine@@PAVCCPPointerInfo@@@Z	listed: unbooked, unreached

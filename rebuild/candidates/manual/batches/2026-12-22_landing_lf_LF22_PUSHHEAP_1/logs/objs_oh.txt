@@ -1,0 +1,1 @@
+$S/land_lf_LF22_PUSHHEAP_1/own_head/006b9000.obj $S/land_lf_LF22_PUSHHEAP_1/own_head/00a801a0.obj $S/land_lf_LF22_PUSHHEAP_1/own_head/00ae9b00.obj

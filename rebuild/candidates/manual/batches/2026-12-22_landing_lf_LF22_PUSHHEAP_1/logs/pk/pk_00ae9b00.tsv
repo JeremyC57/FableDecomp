@@ -1,0 +1,8 @@
+# leaf ??$__push_heap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z  source_a=yes  
+EQ	EQ	00ae94a0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@QBE_NABU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXPAVCParticleEmitter@NParticleEngine@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00ae96e0	b	pickany	72	72	n	n	??4?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00ae98e0	b,c	pickany	78	78	n	n	??4?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEAAU01@ABU01@@Z
