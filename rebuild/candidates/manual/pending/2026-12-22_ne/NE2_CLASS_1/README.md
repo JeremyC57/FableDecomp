@@ -32,3 +32,5 @@ Callers bound to the new names: 0x00A0B790 0x00A0B850 0x00A0B900 0x00A0BA40 0x00
 ## Landing
 - Queue subject: `land: the sound engine's event key LHA::CET replaces three stand-in classes, 11 rows, 5 tracker moves (NE kit NE2_CLASS_1)`
 - Body: `Both PDB type records give the class, its members and its constructors; the callers in CSoundBankLH and CSoundEmitterLH now bind them.`
+
+**Leaf line of 00aabd50 (coordinator, 2026-12-22).** The first landing try stopped at the strict regrade: the row's `// Leaf:` line and its descriptive line spelled the last parameter `_N@Z` where the compiler writes the back-reference `2@Z`. Both lines are corrected; the code is unchanged.

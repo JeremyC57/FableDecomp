@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042aeda	B6	self	self	hand_port	??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z	0042aeda,0041d21b,00530ec0	
+0042b374	B6	self	self	hand_port	??$GetDef@VCUIIconsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIIconsDef@NUISystem@@@@@Z	0042b374,0041d98a	
+00512e60	B6	self	self	hand_port	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	00512e60,004fe7f0	
+008abf80	B6	self	self	hand_port	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	008abf80,00894aa0	
+008abff0	B6	self	self	hand_port	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	008abff0,00894aa0	
+004cc290	B6	binder	binder	hand_port	??0?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAE@ABV01@@Z	004c9560,004c9690,004c97b0,004cd2b0	
+005930c4	B6	binder	binder	hand_port	??$__copy_backward@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00594946	
+006a3060	B6	binder	binder	hand_port	??$GetDef@VCCarrySlotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCarrySlotDef@@@@@Z	006a1270	
+006d3dc0	B6	binder	binder	hand_port	??$GetSubDef@VCWifeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWifeDef@@@@@Z	006cf480	
+0077d080	B6	binder	binder	hand_port	??$GetSubDef@VCHighlightItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	0077cb60,0077cbe0,0077cca0,0077cd50	
+01238c6c	B6	binder	binder	hand_port	??_7?$CIntelligentPointer@VCThing@@@@6B@	0077cbe0	
+007b9700	B6	binder	binder	hand_port	??$GetSubDef@VCTavernTableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernTableDef@@@@@Z	007b8680,007b90f0	
+00696130	B6	binder	binder	hand_port	??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z	00838bc0,00858a20	
+008c33e0	B6	binder	binder	hand_port	??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z	008d99b0,00972340	
+008e3300	B6	binder	binder	hand_port	??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z	0094fff0,00950a30,009500e0,00951d60	
+00956590	B6	binder	binder	hand_port	??$GetSubDef@VCWhisperBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWhisperBattleDef@@@@@Z	00954cd0,0096a7a0	
+0042b312	B6	binder	binder	hand_port	??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z	0041d8e7	

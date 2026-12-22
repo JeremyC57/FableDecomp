@@ -1,0 +1,5 @@
+old	new	address	note
+?SetAsFinished@CAnimSet@@QAEXJ@Z	?SetAsFinished@CAnimSet@@QAEXJ@Z	00668a50	the self (respell_batch)
+?ProcessLoading@CGraphicBankManager@@QAEXAAUCRetailVector_ptr@@@Z	?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z	0070d100	the self (respell_batch)
+?InsertGrow@CRetailVector_ptr@@QAEXPAPAUSBankEntry@@ABQAU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@IAEXPAPAVCAnimSet@@ABQAV3@ABU__true_type@2@I_N@Z	0070d100	the call / reference to 0x0066C3F0 (respell_batch)
+?Init@CAnimSet@@AAEXAAVCAnimateThing@@ABVCAnimInit@@M@Z	?Init@CAnimSet@@AAEXAAVCAnimateThing@@ABVCAnimInit@@M@Z	0070d580	a definition inside the object with no retail target (HAND, map only) (respell_batch)

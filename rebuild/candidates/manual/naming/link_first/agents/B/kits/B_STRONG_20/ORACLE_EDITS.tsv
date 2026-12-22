@@ -1,0 +1,5 @@
+address	field	old	new
+0042b374	name	CDefinitionManager::GetDef_0042b374	CDefinitionManager::GetDef<NUISystem::CUIIconsDef>
+00512e60	name	CDefinitionManager::GetDef_00512e60	CDefinitionManager::GetDef<CSoundThemeDef>
+008abf80	name	CDefinitionManager::GetDef_008abf80	CDefinitionManager::GetDef<CThingObjectDef>
+008abff0	name	CDefinitionManager::GetDef_008abff0	CDefinitionManager::GetDef<CThingCreatureDef>

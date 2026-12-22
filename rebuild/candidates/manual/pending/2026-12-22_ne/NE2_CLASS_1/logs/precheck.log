@@ -1,36 +1,35 @@
-pre-check at cf55a2d94f
-[step 0] 05:19:05 +1s
-[step 0b] 05:19:24 +20s
-[step 0e] 05:19:29 +25s
+[step 0] 05:46:05 +2s
+[step 0b] 05:46:53 +50s
+[step 0e] 05:47:06 +63s
 header snapshot: 19 staged sources / tests (0 new); HDR_AS_HEAD 7 rows
-[step 1] 05:19:30 +26s
+[step 1] 05:47:08 +65s
 include_gate: 19 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 23 file(s)
 placeholder_gate: 20 staged files, 0 new placeholder identifiers
-[step 1e] 05:19:45 +41s
+[step 1e] 05:47:44 +101s
 header policy: 19 staged sources / tests, 0 gained warnings, 8 notes (HDR_GATE.txt)
-[step 1b] 05:19:46 +42s
+[step 1b] 05:47:46 +103s
 catalog edits 4
 oracle edits 4
 rows: 0; owners: 11
-[step 2] 05:19:47 +43s
+[step 2] 05:47:48 +105s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 relabel 4 rows
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 3] 05:19:51 +47s
+[step 3] 05:47:55 +112s
 table lines 11 to apply; 0 adds already in the table
 {'delete': 6, 'add': 5} misses 0
 multi-target before 39 after 39 new []
 self_symbols lines added 2 replaced (in-place rows) 2
-descriptive lines added/replaced 5 (already present 0 )
-self_symbols symbols at 2+ addresses: HEAD 875, now 875; widened or new 0
+descriptive lines added/replaced 6 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 873, now 873; widened or new 0
 respelt selves 4; descriptive lines left on an old spelling 0
-[step 3b] 05:19:52 +48s
+[step 3b] 05:47:58 +115s
 # residual binders: 0
-[step 8] 05:20:03 +59s
+[step 8] 05:48:23 +140s
 moves 5 expected 5
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step end] 05:20:23 +79s
+[step end] 05:48:54 +171s
 KIT_NE2_CLASS_1_PRECHECK_PASS

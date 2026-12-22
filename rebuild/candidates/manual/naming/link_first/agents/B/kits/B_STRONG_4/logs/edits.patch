@@ -1,0 +1,145 @@
+diff --git a/rebuild/src/compiled/00/66/CAnimSet_SetAsFinished_00668a50.cpp b/rebuild/src/compiled/00/66/CAnimSet_SetAsFinished_00668a50.cpp
+index 778dce9bf4..620404139e 100644
+--- a/rebuild/src/compiled/00/66/CAnimSet_SetAsFinished_00668a50.cpp
++++ b/rebuild/src/compiled/00/66/CAnimSet_SetAsFinished_00668a50.cpp
+@@ -1,30 +1,14 @@
+-// CAnimSet::SetAsFinished(long framesToFadeOver) -- marks the set finished once and sets the per-frame alpha
+-// change so the current alpha fades out over `framesToFadeOver` frames (at least one).
++// CAnimSet::SetAsFinished(long frames) -- marks the set finished once and sets the per-frame alpha
++// change so the current alpha fades out over `frames` frames (at least one).
++// Leaf: ?SetAsFinished@CAnimSet@@QAEXJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00668A50, length 42 bytes. No callees.
+-// Layout: retail CAnimSet is the PDB layout minus 8 (the two std::vectors at +4 and +0x10 are 12 bytes each,
+-// not 16): CurrentAlpha +0x2c (PDB 52), ChangeAlphaBy +0x38 (PDB 64), the bit-field byte +0x51 (PDB 89):
+-// Looping:1, Finished:1, Forwards:1, HadUpdate:1, OwnedByMainAnim:1. The clamp writes the parameter slot
+-// in place (`mov [esp+4],eax` then `fild [esp+4]`), and the flag byte is read once, or'ed and stored.
+-class CAnimSet { public:
+-    unsigned char _pad0[0x2c];
+-    float CurrentAlpha;                                  // +0x2c
+-    unsigned char _pad1[0x8];
+-    float ChangeAlphaBy;                                 // +0x38
+-    unsigned char _pad2[0x15];
+-    unsigned char Looping : 1;                           // +0x51
+-    unsigned char Finished : 1;
+-    unsigned char Forwards : 1;
+-    unsigned char HadUpdate : 1;
+-    unsigned char OwnedByMainAnim : 1;
+-    void SetAsFinished(long framesToFadeOver);
+-};
++// Name: Ego_r.pdb and FableWin.pdb list the member with this spelling.
++// Body and layout: engine/CAnimSet.h (CurrentAlpha +0x2c, ChangeAlphaBy +0x38, the bit-field byte +0x51). The limit
++// writes the parameter slot in place, and the flag byte is read once, or'ed and stored.
++#include "engine/CAnimSet.h"
+ 
+-void CAnimSet::SetAsFinished(long framesToFadeOver)
+-{
+-    if (!Finished) {
+-        Finished = 1;
+-        if (framesToFadeOver < 1)
+-            framesToFadeOver = 1;
+-        ChangeAlphaBy = CurrentAlpha / (float)framesToFadeOver;
+-    }
+-}
+\ No newline at end of file
++// The retail copy is a pick-any COMDAT: an inline member, kept by an address-of in this file only.
++namespace {
++typedef void (CAnimSet::*SetAsFinishedPtr)(long);
++SetAsFinishedPtr AddressOfSetAsFinished() { return &CAnimSet::SetAsFinished; }
++}
+diff --git a/rebuild/src/compiled/00/70/CAnimateThing_SetMainAnim_0070d580.cpp b/rebuild/src/compiled/00/70/CAnimateThing_SetMainAnim_0070d580.cpp
+index 6e96ac1fe4..6a47d2ef14 100644
+--- a/rebuild/src/compiled/00/70/CAnimateThing_SetMainAnim_0070d580.cpp
++++ b/rebuild/src/compiled/00/70/CAnimateThing_SetMainAnim_0070d580.cpp
+@@ -1,8 +1,9 @@
+ // CAnimateThing::SetMainAnim -- replace the main animation with transition blending.
+ // Inline-budget: Plain and S50 expand genuine list::push_back; native calls it. The scoped noinline on its complete STLport body preserves that call.
+-// Flags:
+ // Retail: 0070d580,504 bytes,thiscall with animation initializer and two frame counts.
+ // Leaf: ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z
++// TU: this file is the unit of two functions that Ego_r.pdb and FableWin.pdb both place in animate_thing.obj: this one and GetAllCombinationAnims 0x0070D100 (a thin row that includes it).
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+ #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
+ #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+@@ -40,4 +41,4 @@ void CAnimateThing::SetMainAnim(const CAnimInit& init,long world_ticks_transitio
+   anim.MainAnimCanTransitionOut=!(init.Flags&2);
+   anim.MainAnimSet.SetChangeAlphaBy(-ChangeAlphaBy);
+  }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/70/CGraphicBankManager_ProcessLoading_0070d100.cpp b/rebuild/src/compiled/00/70/CGraphicBankManager_ProcessLoading_0070d100.cpp
+index d33a25c11d..65a966e7f6 100644
+--- a/rebuild/src/compiled/00/70/CGraphicBankManager_ProcessLoading_0070d100.cpp
++++ b/rebuild/src/compiled/00/70/CGraphicBankManager_ProcessLoading_0070d100.cpp
+@@ -1,62 +1,8 @@
+-// CGraphicBankManager::ProcessLoading(vector<SBankEntry*>& out) -- appends the address of every entry of the two entry lists (+0x58, +0x64) to the caller's pointer vector
++// CAnimateThing::GetAllCombinationAnims(std::vector<CAnimSet*>& anims) -- append the address of every combination anim set of the current and the delayed animation to the caller's vector
++// Leaf: ?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
++// Name: Ego_r.pdb and FableWin.pdb ?GetAllCombinationAnims@CAnimateThing@@...; the caller SetMainAnim 0x0070D580 calls this address by it. The catalog label CGraphicBankManager::ProcessLoading is wrong.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070D100, length 156 bytes (padded to 160).
+-// Callees: the 4-byte-element vector's reallocating insert @ 0x0066C3F0 (manifest "std::vector<uint>::_Ufill", the
+-//          PushBackConstant family's InsertGrow shape: position, value by reference, the empty tag, count 1, true).
+-// Shape: two STLport list walks; the inlined retail push_back of `&entry` -- the value is an rvalue homed in the dead
+-// argument slot (the vector pointer was moved to esi), stored in place when there is room (null-checked placement new,
+-// `add [esi+4],ebp` with the hoisted 4), else handed to the insert with the empty-tag temporary in the same slot.
+-// Model: local (the list element type is opaque; only its address is used).
+-#include <new>
+-struct SScalarTag { SScalarTag() { } };
+-struct SBankEntry;
+-struct CRetailVector_ptr {
+-    SBankEntry** first;
+-    SBankEntry** last;
+-    SBankEntry** end;
+-    void InsertGrow(SBankEntry** where, SBankEntry* const& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0066C3F0
+-    void push_back(SBankEntry* const& value)
+-    {
+-        if (last != end) {
+-            new (last) SBankEntry*(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-void* FindRef_CRetailVector_ptr_InsertGrow_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+-// VC7.1 knows the caller's address-taken local does not escape the call.
+-#pragma auto_inline(off)
+-__declspec(noinline) void CRetailVector_ptr::InsertGrow(SBankEntry** where, SBankEntry* const& value, const SScalarTag& tag, unsigned long count, bool noTail)
+-{
+-    void* p = FindRef_CRetailVector_ptr_InsertGrow_0();
+-    if (!p)
+-        return;
+-    if (*(void**)&value != p)
+-        return;
+-}
+-#pragma auto_inline(on)
+-struct _List_node {
+-    _List_node*   _M_next;
+-    _List_node*   _M_prev;
+-    unsigned char _M_data[4];                      // +0x08: the entry (opaque)
+-};
+-struct list {
+-    _List_node* _M_node;
+-};
+-class CGraphicBankManager { public:
+-    unsigned char _pad00[0x58];
+-    list          m_loadingA;                      // +0x58
+-    unsigned char _pad5c[8];
+-    list          m_loadingB;                      // +0x64
+-    void ProcessLoading(CRetailVector_ptr& out);
+-};
+-
+-void CGraphicBankManager::ProcessLoading(CRetailVector_ptr& out)
+-{
+-    for (_List_node* node = m_loadingA._M_node->_M_next; node != m_loadingA._M_node; node = node->_M_next)
+-        out.push_back((SBankEntry*)node->_M_data);
+-    for (_List_node* node2 = m_loadingB._M_node->_M_next; node2 != m_loadingB._M_node; node2 = node2->_M_next)
+-        out.push_back((SBankEntry*)node2->_M_data);
+-}
+\ No newline at end of file
++// Callee: vector<CAnimSet*>::_M_insert_overflow 0x0066C3F0 (one copy for the four-byte element vectors).
++// Shape: two std::list<CAnimSet> walks (CombinationAnims at +0x58 and +0x64) with the shared STLport push_back expanded: the value is an rvalue homed in the dead argument slot.
++// TU: one retail compiland (animate_thing.obj in Ego_r.pdb and FableWin.pdb). The unit is the landed row 0x0070D580, included below with no code of its own here (Option S).
++#include "../src/compiled/00/70/CAnimateThing_SetMainAnim_0070d580.cpp"
