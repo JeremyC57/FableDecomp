@@ -20,3 +20,6 @@
 - SR11, recipes/homes/ (8 pick-any homes): graded by main, all RELOCATION_MATCH with no NEQ copy.
 - SR11 listed pending unlanded kits that hold its callers (00502170: P2_BF_1, CX1_PDBSELF_2; 0056be00: P4A_R11B2, LF6_CPCALL_2; 00c322e0 / 00c32470 / 00c32cd0: CX_D8_PKCTROperations_1; 008d1130: P4A_E3A). Ask A which still count before claiming.
 - Header patches use absolute paths ($S/sr/SRn/x/...): apply with `patch -p6` (SR11) or by header; `git apply --check` fails on the path only.
+- RIGHT_COPIES.tsv (right_copies.py, 1 s): landed objects that define a copy of a home under its RIGHT name; bind.tsv and HIDDEN.tsv do not show them. Most are ordinary pick-any copies. Before a kit changes a home's body, strength or name,
+  list its rows there and show with comdat_cmp that they equal the new home; a strong copy in another row is a duplicate definition and joins the kit. SR11 found two unequal ones: 0095b820 (of 008e3eb0, recipe ready), 0096c2e0 (of 0056d050, untried).
+- SR11 final: 006e94d0 is NOT closed (it holds a strong GetRing); kit RING needs claims 006e93c0, 006e89b0, 006f2c00, 006f2de0. Its headers.patch applies with -p1.

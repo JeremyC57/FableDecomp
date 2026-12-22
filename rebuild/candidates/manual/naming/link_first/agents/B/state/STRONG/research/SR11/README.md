@@ -1,7 +1,7 @@
 # SR11: CThingSearchTools, GetEvent, FindValueIndex and other game-class rows (28 rows)
 
 Names: PROPOSALS.tsv (checker OK): 26 PROVEN, all in both Ego_r and FableWin; 2 DESCRIPTIVE (00c17740, 00c32160: libpk is in no PDB set and no SDK).
-Routes: ROUTES.tsv (39 lines). CLOSED UNTRIED 1; HEADER TRIED_OK 2; OPTIN TRIED_DIFF 1; OPTIN TRIED_OK 18; OWNER TRIED_DIFF 1; OWNER TRIED_OK 16.
+Routes: ROUTES.tsv (39 lines). HEADER TRIED_OK 3; OPTIN TRIED_DIFF 1; OPTIN TRIED_OK 18; OWNER TRIED_DIFF 1; OWNER TRIED_OK 16.
 Every source in recipes/ has its Leaf line; RECHECK.tsv is the uniform check. recipes/homes/ = new pick-any homes (explicit instantiations).
 recipes/headers.patch = guarded, add-only opt-ins and 11 new headers, against $T/rebuild/include.
 It applies cleanly. One existing line changes: the #if above the CFilter_Bind3 operator gains `|| defined(FABLE_RETAIL_CFILTER_BIND3_INLINE)`.
@@ -21,6 +21,9 @@ It applies cleanly. One existing line changes: the #if above the CFilter_Bind3 o
 6. vector<long>::operator[] const in a size TU emits an unequal copy of 0040f220: use begin()[i].
 7. `obj->ptr->Virtual()` through an inline accessor loads the pointer straight into ecx; through the raw member it goes by eax (0075daa0, 7 lines of difference).
 
+8. Rule 3(b) for a small member (006e8520 GetRing): body in a guarded header opt-in, home = address-of helper, callers use the opt-in. The body also removed the
+   137v139 residue of 006e93c0 that the declaration left. Check callers for a strong copy under the RIGHT name: bind.tsv and HIDDEN.tsv do not show those.
+
 ## Notes for builders
 - Units (one TU, lowest address owns): ab_ (005edea3), ca_ (006a2220), cm_ (0075d940), ev_ (008d1130), fi_ (0095d4c0), in_ (00582027), me_ (00a9b030), pk_ (00c32160).
   The per-address files differ only in the Leaf line. ev_008d48f0 / ev_008d49b0 name the leaf by a fragment (the ?A0x hash depends on the path). ab_ and in_ carry optimize pragmas: home size mode, `y` off / on as in the file.
@@ -28,7 +31,9 @@ It applies cleanly. One existing line changes: the #if above the CFilter_Bind3 o
 - PAUSE: 00c17850 (PKCAutoDelete Release) is in A_INFLIGHT.txt. 007fdb10 (stand-in kept by 007fd580) is a LANE_B5 row.
 - Pending kits that already list my callers: 00502170 (P2_BF_1, CX1_PDBSELF_2), 0056be00 (P4A_R11B2, LF6_CPCALL_2), 00c322e0 / 00c32470 / 00c32cd0 (CX_D8_PKCTROperations_1),
   008d1130 (P4A_E3A).
-- 00921630 and 006e93c0 bind wrong spellings of my rows and are outside the lanes: they need a claim. 00853ba0 too (recipe included). 005fbd90 uses one inline_depth(0) region.
+- Outside rows EDITED, claims needed: RING 006e93c0 006e89b0 006f2c00 006f2de0; PKAUTO 00c16ce0 00c16d90 00c16f00 00c17640 00c17940; CAMFOCAL 00853ba0; GETEVENT 008d1130;
+  ST_008e3eb0 0095b820 (unequal copy under the right name); ST_0056d050 00921630 and 0096c2e0 (UNTRIED). All but the last two have recipes.
+- HIDDEN.tsv: my 7 lines (4 on 00c17740, 3 on 006e8520) are edited in their kits. The 3 GetRing lines carry the right name; the issue is their own inline copy. 005fbd90 uses one inline_depth(0) region.
 - An earlier 00963640 trial hung cl.exe (missing FABLE_RETAIL_CDEFSTRINGTABLE, fatal error in CDefString.h; cause inferred). The recipe does not.
 
 ## Open

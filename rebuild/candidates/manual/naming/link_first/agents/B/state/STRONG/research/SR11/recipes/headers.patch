@@ -1,6 +1,6 @@
-diff -ruN $S/wt_coord/rebuild/include/engine/C3DMeshFileRootChunk.h $S/sr/SR11/x/rebuild/include/engine/C3DMeshFileRootChunk.h
---- $S/wt_coord/rebuild/include/engine/C3DMeshFileRootChunk.h	2026-12-21 23:51:26.067614578 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/C3DMeshFileRootChunk.h	2026-12-22 00:38:49.198480980 +0000
+diff -ruN a/rebuild/include/engine/C3DMeshFileRootChunk.h b/rebuild/include/engine/C3DMeshFileRootChunk.h
+--- a/rebuild/include/engine/C3DMeshFileRootChunk.h	2026-12-21 23:51:26.067614578 +0000
++++ b/rebuild/include/engine/C3DMeshFileRootChunk.h	2026-12-22 00:38:49.198480980 +0000
 @@ -8,6 +8,15 @@
  #include "engine/CChunkedFileSuperChunk.h"
  class C3DMeshFileRootChunk : public CChunkedFileSuperChunk {
@@ -17,9 +17,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/C3DMeshFileRootChunk.h $S/sr/SR11/x
  #ifdef FABLE_RETAIL_QUADRIC_MESH_CTOR_PASS30
      CCountedPointer<class C3DMeshFileSubMeshChunk> FindFirstSubMesh();
      CCountedPointer<class C3DMeshFileSubMeshChunk> FindNextSubMesh(const CCountedPointer<const class C3DMeshFileSubMeshChunk>&);
-diff -ruN $S/wt_coord/rebuild/include/engine/C3DMeshFileSubMeshChunk.h $S/sr/SR11/x/rebuild/include/engine/C3DMeshFileSubMeshChunk.h
---- $S/wt_coord/rebuild/include/engine/C3DMeshFileSubMeshChunk.h	2026-12-21 23:51:26.067614578 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/C3DMeshFileSubMeshChunk.h	2026-12-22 00:38:49.198817845 +0000
+diff -ruN a/rebuild/include/engine/C3DMeshFileSubMeshChunk.h b/rebuild/include/engine/C3DMeshFileSubMeshChunk.h
+--- a/rebuild/include/engine/C3DMeshFileSubMeshChunk.h	2026-12-21 23:51:26.067614578 +0000
++++ b/rebuild/include/engine/C3DMeshFileSubMeshChunk.h	2026-12-22 00:38:49.198817845 +0000
 @@ -10,6 +10,13 @@
  #include "fable_string.h"
  class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk {
@@ -34,9 +34,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/C3DMeshFileSubMeshChunk.h $S/sr/SR1
  #ifdef FABLE_RETAIL_QUADRIC_MESH_CTOR_PASS30
      CCountedPointer<class C3DMeshFileBoneChunk> FindFirstBone();
      CCountedPointer<class C3DMeshFileBoneChunk> FindNextBone(const CCountedPointer<const class C3DMeshFileBoneChunk>&);
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h	2026-12-21 23:51:26.071614579 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h	2026-12-22 00:17:14.124609274 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h b/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h
+--- a/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h	2026-12-21 23:51:26.071614579 +0000
++++ b/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h	2026-12-22 00:17:14.124609274 +0000
 @@ -30,6 +30,11 @@
      bool IsExpressionPerfomedTo(const CCharString& expression, CIntelligentPointer<CThing>& performer) const;   // 0x00966290
  public:
@@ -49,9 +49,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_CarryCrateAndFollow.h
  protected:
      CIntelligentPointer<CThing> PCrate;                                  // +0x14
      CIntelligentPointer<CThing> PPreviouslyCarriedItem;                  // +0x1c
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_ChickenPanic.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_ChickenPanic.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_ChickenPanic.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_ChickenPanic.h	2026-12-22 00:43:16.439799468 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_ChickenPanic.h b/rebuild/include/engine/CAIStateGroup_ChickenPanic.h
+--- a/rebuild/include/engine/CAIStateGroup_ChickenPanic.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/CAIStateGroup_ChickenPanic.h	2026-12-22 00:43:16.439799468 +0000
 @@ -0,0 +1,13 @@
 +#ifndef FABLE_ENGINE_CAISTATEGROUP_CHICKENPANIC_H
 +#define FABLE_ENGINE_CAISTATEGROUP_CHICKENPANIC_H
@@ -66,9 +66,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_ChickenPanic.h $S/sr/
 +};
 +FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ChickenPanic) == 0x14);
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_Guildmaster.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_Guildmaster.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_Guildmaster.h	2026-12-21 23:51:26.071614579 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_Guildmaster.h	2026-12-22 00:29:40.102158704 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_Guildmaster.h b/rebuild/include/engine/CAIStateGroup_Guildmaster.h
+--- a/rebuild/include/engine/CAIStateGroup_Guildmaster.h	2026-12-21 23:51:26.071614579 +0000
++++ b/rebuild/include/engine/CAIStateGroup_Guildmaster.h	2026-12-22 00:29:40.102158704 +0000
 @@ -20,6 +20,10 @@
  class CThing; class CThingCreatureBase; class C3DVector;
  class CAIStateGroup_Guildmaster : public CAIStateGroupBase {
@@ -80,9 +80,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_Guildmaster.h $S/sr/S
      virtual void Update();                                               // slot 12 0x00977E00
  protected:
      bool GetBetterTeleportPos(C3DVector& pos);                           // 0x00977820
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h	2026-12-22 00:20:52.805879305 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h b/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
+--- a/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h	2026-12-22 00:20:52.805879305 +0000
 @@ -0,0 +1,20 @@
 +#ifndef FABLE_ENGINE_CAISTATEGROUP_MINIONGUARDFOLLOWPLAYER_H
 +#define FABLE_ENGINE_CAISTATEGROUP_MINIONGUARDFOLLOWPLAYER_H
@@ -104,9 +104,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlay
 +};
 +FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionGuardFollowPlayer) == 0x1c);
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h	2026-12-21 23:51:26.075614579 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h	2026-12-22 00:15:44.854641339 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h b/rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h
+--- a/rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h	2026-12-21 23:51:26.075614579 +0000
++++ b/rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h	2026-12-22 00:15:44.854641339 +0000
 @@ -10,6 +10,11 @@
  #ifdef FABLE_RETAIL_GOTOWELL_PASS29
      bool GoToWell();
@@ -119,9 +119,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h $
      CIntelligentPointer<CThingBuilding> PBuildingOnFire;
  #ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONPUTOUTFIRES_ALLOC_DECLS
      // Opt-in (agent BEH, 2026-12-06, row 0x009020B4 CAIStateGroup_MinionPutOutFires::Alloc, which tail-jumps to it): the out-of-line
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_MinionWatchFires.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_MinionWatchFires.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_MinionWatchFires.h	2026-12-21 23:51:26.075614579 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_MinionWatchFires.h	2026-12-22 00:15:44.855000996 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_MinionWatchFires.h b/rebuild/include/engine/CAIStateGroup_MinionWatchFires.h
+--- a/rebuild/include/engine/CAIStateGroup_MinionWatchFires.h	2026-12-21 23:51:26.075614579 +0000
++++ b/rebuild/include/engine/CAIStateGroup_MinionWatchFires.h	2026-12-22 00:15:44.855000996 +0000
 @@ -14,6 +14,10 @@
  class CThingBuilding;
  class CAIStateGroup_MinionWatchFires:public CAIStateGroupBase {
@@ -133,9 +133,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_MinionWatchFires.h $S
  protected:CIntelligentPointer<CThingBuilding> PBuildingOnFire;
  };
  FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionWatchFires)==0x1c);
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h	2026-12-21 23:51:26.075614579 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h	2026-12-22 00:36:36.213127654 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h b/rebuild/include/engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h
+--- a/rebuild/include/engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h	2026-12-21 23:51:26.075614579 +0000
++++ b/rebuild/include/engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h	2026-12-22 00:36:36.213127654 +0000
 @@ -29,6 +29,12 @@
  class CThing;class CThingCreatureBase;
  class CAIStateGroup_RangedCombatUsePreferredFirePoint:public CAIStateGroupBase {
@@ -149,9 +149,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_RangedCombatUsePrefer
  #ifdef FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_STILLRUNNABLE
   // Nested opt-in (chunk Q8, row 0x0095D0E0): Ego_r.pdb ?IsStillRunnable@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ
   // (protected, non-virtual), out of line at retail 0x0095D0E0. Declaration only: no layout change.
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_TellStory.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_TellStory.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_TellStory.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_TellStory.h	2026-12-22 00:08:26.973577216 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_TellStory.h b/rebuild/include/engine/CAIStateGroup_TellStory.h
+--- a/rebuild/include/engine/CAIStateGroup_TellStory.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/CAIStateGroup_TellStory.h	2026-12-22 00:08:26.973577216 +0000
 @@ -0,0 +1,19 @@
 +#ifndef FABLE_ENGINE_CAISTATEGROUP_TELLSTORY_H
 +#define FABLE_ENGINE_CAISTATEGROUP_TELLSTORY_H
@@ -172,9 +172,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_TellStory.h $S/sr/SR1
 +};
 +FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_TellStory) == 0x14);
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h	2026-12-21 23:51:26.079614579 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h	2026-12-22 00:25:04.131854707 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h b/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h
+--- a/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h	2026-12-21 23:51:26.079614579 +0000
++++ b/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h	2026-12-22 00:25:04.131854707 +0000
 @@ -30,6 +30,12 @@
      bool FindChargeEvent();
  #endif                                            // 0x00963810
@@ -188,9 +188,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h 
  #ifdef FABLE_RETAIL_CAISTATEGROUP_VERSUSSCORPIONKING_RTTI_DECLS
      // Opt-in (NF319, 2026-11-23): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
      // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual
-diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_WorkAtSchool.h $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_WorkAtSchool.h
---- $S/wt_coord/rebuild/include/engine/CAIStateGroup_WorkAtSchool.h	2026-12-21 23:51:26.079614579 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CAIStateGroup_WorkAtSchool.h	2026-12-22 00:09:48.688586798 +0000
+diff -ruN a/rebuild/include/engine/CAIStateGroup_WorkAtSchool.h b/rebuild/include/engine/CAIStateGroup_WorkAtSchool.h
+--- a/rebuild/include/engine/CAIStateGroup_WorkAtSchool.h	2026-12-21 23:51:26.079614579 +0000
++++ b/rebuild/include/engine/CAIStateGroup_WorkAtSchool.h	2026-12-22 00:09:48.688586798 +0000
 @@ -18,6 +18,11 @@
  #endif
  protected:
@@ -203,9 +203,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CAIStateGroup_WorkAtSchool.h $S/sr/
  #ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_INITSTATEGROUP
      // Nested opt-in (agent BEH11, 2026-12-06, row 0x009425E0; R522-7 port of agent BEH10's held respell): Ego_r.pdb + FableWin.pdb
      // ?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z, the override of CAIStateGroupBase's slot 13
-diff -ruN $S/wt_coord/rebuild/include/engine/CCombatManager.h $S/sr/SR11/x/rebuild/include/engine/CCombatManager.h
---- $S/wt_coord/rebuild/include/engine/CCombatManager.h	2026-12-21 23:51:26.091614580 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CCombatManager.h	2026-12-22 00:33:17.325590382 +0000
+diff -ruN a/rebuild/include/engine/CCombatManager.h b/rebuild/include/engine/CCombatManager.h
+--- a/rebuild/include/engine/CCombatManager.h	2026-12-21 23:51:26.091614580 +0000
++++ b/rebuild/include/engine/CCombatManager.h	2026-12-22 00:33:17.325590382 +0000
 @@ -124,6 +124,10 @@
  #else
   const CCombatantInfo& GetCombatantInfo(const CThingCreatureBase&)const;
@@ -217,9 +217,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CCombatManager.h $S/sr/SR11/x/rebui
  #ifdef FABLE_RETAIL_CCOMBATMANAGER_SETUPPLACEMENTWHEEL
   // Opt-in (hand4a, row 0x006ECEA0): Ego_r.pdb (0x007167A0) + FableWin.pdb (0x0241AD40) private
   // ?SetupDefenderPlacementWheel@CCombatManager@@AAEXAAUCCombatantInfo@@_N@Z, with the two private inlines it expands: FableWin
-diff -ruN $S/wt_coord/rebuild/include/engine/CDefPointer.h $S/sr/SR11/x/rebuild/include/engine/CDefPointer.h
---- $S/wt_coord/rebuild/include/engine/CDefPointer.h	2026-12-21 23:51:26.107614581 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CDefPointer.h	2026-12-22 00:47:46.652758189 +0000
+diff -ruN a/rebuild/include/engine/CDefPointer.h b/rebuild/include/engine/CDefPointer.h
+--- a/rebuild/include/engine/CDefPointer.h	2026-12-21 23:51:26.107614581 +0000
++++ b/rebuild/include/engine/CDefPointer.h	2026-12-22 00:47:46.652758189 +0000
 @@ -279,6 +279,59 @@
  #pragma optimize("", on)
  #endif
@@ -280,9 +280,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CDefPointer.h $S/sr/SR11/x/rebuild/
  FABLE_STATIC_ASSERT_AT(180, sizeof(CDefPointer<CDefPointeeBase>) == 0x4);
  
  #endif // FABLE_RETAIL_DEF_CLASS_BASE
-diff -ruN $S/wt_coord/rebuild/include/engine/CDefendingCombatantInfo.h $S/sr/SR11/x/rebuild/include/engine/CDefendingCombatantInfo.h
---- $S/wt_coord/rebuild/include/engine/CDefendingCombatantInfo.h	2026-12-21 23:51:26.107614581 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CDefendingCombatantInfo.h	2026-12-22 00:33:17.325880038 +0000
+diff -ruN a/rebuild/include/engine/CDefendingCombatantInfo.h b/rebuild/include/engine/CDefendingCombatantInfo.h
+--- a/rebuild/include/engine/CDefendingCombatantInfo.h	2026-12-21 23:51:26.107614581 +0000
++++ b/rebuild/include/engine/CDefendingCombatantInfo.h	2026-12-22 01:01:16.809560269 +0000
 @@ -38,6 +38,10 @@
   public:
    bool IsRotating() const {return (float)fabs(DeltaRotation)>DELTA_NOTIONAL_ZERO;}
@@ -294,9 +294,22 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CDefendingCombatantInfo.h $S/sr/SR1
  #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PASS22_INIT
    // Ego_r00711D10 / FableWin024113C0, retail006E8B60.
    void Reset();
-diff -ruN $S/wt_coord/rebuild/include/engine/CFilter_Bind3.h $S/sr/SR11/x/rebuild/include/engine/CFilter_Bind3.h
---- $S/wt_coord/rebuild/include/engine/CFilter_Bind3.h	2026-12-21 23:51:26.119614581 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CFilter_Bind3.h	2026-12-22 00:20:52.794655850 +0000
+@@ -77,7 +81,12 @@
+ #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
+   // (same opt-in) ?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z (0x006E8520) and
+   // ?GetRingRadius@..@@QBEMJ@Z (0x006E8850), out of line in retail. Declarations only.
++#ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_GETRING_BODY
++  // Per-TU opt-in (row 0x006E8520): the body of the FableWin.pdb debug copy 0x024111E0, a pick-any copy in every TU that uses it.
++  const CCombatRing* GetRing(long index) const { if (index >= 0 && (unsigned long)index < CombatRings.size()) return &CombatRings[index]; return 0; }
++#else
+   const CCombatRing* GetRing(long index) const;                                  // 0x006E8520
++#endif
+ #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PLACEMENTVECTOR
+   // Retail opt-in (Codex pass 24). Both PDBs and the hidden result at
+   // 0x006E89B0 identify this const method.
+diff -ruN a/rebuild/include/engine/CFilter_Bind3.h b/rebuild/include/engine/CFilter_Bind3.h
+--- a/rebuild/include/engine/CFilter_Bind3.h	2026-12-21 23:51:26.119614581 +0000
++++ b/rebuild/include/engine/CFilter_Bind3.h	2026-12-22 00:20:52.794655850 +0000
 @@ -8,7 +8,7 @@
   const TF3& F3;
  public:
@@ -306,9 +319,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CFilter_Bind3.h $S/sr/SR11/x/rebuil
   // Inline-budget: the shot search expands this 128-byte Bind3 operator.
   template<class T> FABLE_FORCEINLINE bool operator()(const T& t)const{return F1(t)&&F2(t)&&F3(t);}
  #else
-diff -ruN $S/wt_coord/rebuild/include/engine/CGameCameraManager.h $S/sr/SR11/x/rebuild/include/engine/CGameCameraManager.h
---- $S/wt_coord/rebuild/include/engine/CGameCameraManager.h	2026-12-21 23:51:26.119614581 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CGameCameraManager.h	2026-12-22 00:46:50.708622849 +0000
+diff -ruN a/rebuild/include/engine/CGameCameraManager.h b/rebuild/include/engine/CGameCameraManager.h
+--- a/rebuild/include/engine/CGameCameraManager.h	2026-12-21 23:51:26.119614581 +0000
++++ b/rebuild/include/engine/CGameCameraManager.h	2026-12-22 00:46:50.708622849 +0000
 @@ -75,6 +75,11 @@
      const NCameraModes::CBase* GetCameraMode() const { return CurrentMode.Get(); }
      const NCameraModes::CTools& GetCameraTools() const { return CamTools; }
@@ -321,9 +334,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CGameCameraManager.h $S/sr/SR11/x/r
  #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_BUILDINGMODE
      // Opt-in (NF62, row 0x0069AD10): Ego_r.pdb ?PushBuildingCameraMode@CGameCameraManager@@QAEXXZ (retail 0x0069AD10),
      // ?PushCombatCameraMode@CGameCameraManager@@QAEXXZ (retail 0x0069A8B0: the melee camera def through SetCameraManagerDef, then
-diff -ruN $S/wt_coord/rebuild/include/engine/CIntelligentPointer.h $S/sr/SR11/x/rebuild/include/engine/CIntelligentPointer.h
---- $S/wt_coord/rebuild/include/engine/CIntelligentPointer.h	2026-12-21 23:51:26.127614582 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CIntelligentPointer.h	2026-12-22 00:56:37.668956072 +0000
+diff -ruN a/rebuild/include/engine/CIntelligentPointer.h b/rebuild/include/engine/CIntelligentPointer.h
+--- a/rebuild/include/engine/CIntelligentPointer.h	2026-12-21 23:51:26.127614582 +0000
++++ b/rebuild/include/engine/CIntelligentPointer.h	2026-12-22 00:56:37.668956072 +0000
 @@ -331,4 +331,19 @@
  #pragma optimize("",on)
  #endif
@@ -344,9 +357,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CIntelligentPointer.h $S/sr/SR11/x/
 +#endif
 +#endif
  #endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CQuestManager.h $S/sr/SR11/x/rebuild/include/engine/CQuestManager.h
---- $S/wt_coord/rebuild/include/engine/CQuestManager.h	2026-12-21 23:51:26.143614583 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CQuestManager.h	2026-12-22 00:45:18.027751365 +0000
+diff -ruN a/rebuild/include/engine/CQuestManager.h b/rebuild/include/engine/CQuestManager.h
+--- a/rebuild/include/engine/CQuestManager.h	2026-12-21 23:51:26.143614583 +0000
++++ b/rebuild/include/engine/CQuestManager.h	2026-12-22 00:45:18.027751365 +0000
 @@ -123,6 +123,13 @@
  }
  #endif
@@ -361,9 +374,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CQuestManager.h $S/sr/SR11/x/rebuil
  #ifdef FABLE_RETAIL_CQUESTMANAGER_ONDEACTIVATEENTITY
  public:
      // Opt-in (agent BEH53, row 0x005252B0): Ego_r.pdb 0x004B5100 / FableWin.pdb 0x01C5DD30
-diff -ruN $S/wt_coord/rebuild/include/engine/CTCCameraPointBuilding.h $S/sr/SR11/x/rebuild/include/engine/CTCCameraPointBuilding.h
---- $S/wt_coord/rebuild/include/engine/CTCCameraPointBuilding.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CTCCameraPointBuilding.h	2026-12-22 00:42:31.981601019 +0000
+diff -ruN a/rebuild/include/engine/CTCCameraPointBuilding.h b/rebuild/include/engine/CTCCameraPointBuilding.h
+--- a/rebuild/include/engine/CTCCameraPointBuilding.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/CTCCameraPointBuilding.h	2026-12-22 00:42:31.981601019 +0000
 @@ -0,0 +1,20 @@
 +#ifndef FABLE_ENGINE_CTCCAMERAPOINTBUILDING_H
 +#define FABLE_ENGINE_CTCCAMERAPOINTBUILDING_H
@@ -385,9 +398,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CTCCameraPointBuilding.h $S/sr/SR11
 +};
 +FABLE_STATIC_ASSERT(sizeof(CTCCameraPointBuilding) == 0x44);
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CTCCarrying.h $S/sr/SR11/x/rebuild/include/engine/CTCCarrying.h
---- $S/wt_coord/rebuild/include/engine/CTCCarrying.h	2026-12-21 23:51:26.159614584 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CTCCarrying.h	2026-12-22 00:35:09.633911038 +0000
+diff -ruN a/rebuild/include/engine/CTCCarrying.h b/rebuild/include/engine/CTCCarrying.h
+--- a/rebuild/include/engine/CTCCarrying.h	2026-12-21 23:51:26.159614584 +0000
++++ b/rebuild/include/engine/CTCCarrying.h	2026-12-22 00:35:09.633911038 +0000
 @@ -112,6 +112,14 @@
      // STLport vector by reference). Declaration only; needs std::vector (stlport/fable_containers.h) before this header.
      void GetAllCarriedThings(std::vector<CThing*>& things) const;   // 0x006A2220
@@ -403,9 +416,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CTCCarrying.h $S/sr/SR11/x/rebuild/
  #ifdef FABLE_RETAIL_CTCCARRYING_INTERPOLATEDPOS
      // Retail opt-in (agentC32, row 0x006A1A00): Ego_r.pdb 0x006C61A0 / FableWin.pdb 0x02216AF0
      // ?GetCarriedThingInterpolatedPosAndOrientation@CTCCarrying@@QBE_NABVCThing@@AAVC3DVector@@AAVCRightHandedSet@@_NM@Z (`ret 14h`).
-diff -ruN $S/wt_coord/rebuild/include/engine/CTCInventoryAbilities.h $S/sr/SR11/x/rebuild/include/engine/CTCInventoryAbilities.h
---- $S/wt_coord/rebuild/include/engine/CTCInventoryAbilities.h	2026-12-21 23:51:26.167614584 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CTCInventoryAbilities.h	2026-12-22 00:36:04.002229248 +0000
+diff -ruN a/rebuild/include/engine/CTCInventoryAbilities.h b/rebuild/include/engine/CTCInventoryAbilities.h
+--- a/rebuild/include/engine/CTCInventoryAbilities.h	2026-12-21 23:51:26.167614584 +0000
++++ b/rebuild/include/engine/CTCInventoryAbilities.h	2026-12-22 00:36:04.002229248 +0000
 @@ -213,6 +213,12 @@
      // Declaration only.
      void UpgradeAbility(EHeroAbility ability);                          // 0x005EEEE6
@@ -419,9 +432,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CTCInventoryAbilities.h $S/sr/SR11/
  #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_SETLEVEL
      // Opt-in (chunk 1005, row 0x00576C4F UndoBuyAbility): Ego_r.pdb ?SetAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z,
      // out of line at 0x005EE01A.
-diff -ruN $S/wt_coord/rebuild/include/engine/CTCInventoryMap.h $S/sr/SR11/x/rebuild/include/engine/CTCInventoryMap.h
---- $S/wt_coord/rebuild/include/engine/CTCInventoryMap.h	2026-12-21 23:51:26.167614584 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CTCInventoryMap.h	2026-12-22 00:30:52.007578574 +0000
+diff -ruN a/rebuild/include/engine/CTCInventoryMap.h b/rebuild/include/engine/CTCInventoryMap.h
+--- a/rebuild/include/engine/CTCInventoryMap.h	2026-12-21 23:51:26.167614584 +0000
++++ b/rebuild/include/engine/CTCInventoryMap.h	2026-12-22 00:30:52.007578574 +0000
 @@ -183,6 +183,12 @@
   void TeleportToActiveRegion();                                       // 0x005FBFA0
  public:
@@ -435,9 +448,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CTCInventoryMap.h $S/sr/SR11/x/rebu
  private:
   #endif
   #ifdef FABLE_RETAIL_CTCINVENTORYMAP_FRAMEUPDATE
-diff -ruN $S/wt_coord/rebuild/include/engine/CThingCreatureBase.h $S/sr/SR11/x/rebuild/include/engine/CThingCreatureBase.h
---- $S/wt_coord/rebuild/include/engine/CThingCreatureBase.h	2026-12-21 23:51:26.175614585 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CThingCreatureBase.h	2026-12-22 00:44:19.337121779 +0000
+diff -ruN a/rebuild/include/engine/CThingCreatureBase.h b/rebuild/include/engine/CThingCreatureBase.h
+--- a/rebuild/include/engine/CThingCreatureBase.h	2026-12-21 23:51:26.175614585 +0000
++++ b/rebuild/include/engine/CThingCreatureBase.h	2026-12-22 00:44:19.337121779 +0000
 @@ -75,6 +75,12 @@
      float GetCurrentSpeed() const;                                       // 0x00661CD0
  private:
@@ -477,9 +490,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CThingCreatureBase.h $S/sr/SR11/x/r
  #ifndef FABLE_RETAIL_CTCTARGETINGAI_ATTACK
   CThingCreatureBase* GetPLastAttackedByCreature()const{return PLastAttackedByCreature.Get();}
  #endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CThingFilter_HasAnyScriptName.h $S/sr/SR11/x/rebuild/include/engine/CThingFilter_HasAnyScriptName.h
---- $S/wt_coord/rebuild/include/engine/CThingFilter_HasAnyScriptName.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CThingFilter_HasAnyScriptName.h	2026-12-22 00:45:18.009602202 +0000
+diff -ruN a/rebuild/include/engine/CThingFilter_HasAnyScriptName.h b/rebuild/include/engine/CThingFilter_HasAnyScriptName.h
+--- a/rebuild/include/engine/CThingFilter_HasAnyScriptName.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/CThingFilter_HasAnyScriptName.h	2026-12-22 00:45:18.009602202 +0000
 @@ -0,0 +1,12 @@
 +#ifndef FABLE_ENGINE_CTHINGFILTER_HASANYSCRIPTNAME_H
 +#define FABLE_ENGINE_CTHINGFILTER_HASANYSCRIPTNAME_H
@@ -493,9 +506,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CThingFilter_HasAnyScriptName.h $S/
 +    bool operator()(const CThing& thing) const;                          // 0x006A74F0
 +};
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CThingFilter_HasFreeActionPoint.h $S/sr/SR11/x/rebuild/include/engine/CThingFilter_HasFreeActionPoint.h
---- $S/wt_coord/rebuild/include/engine/CThingFilter_HasFreeActionPoint.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CThingFilter_HasFreeActionPoint.h	2026-12-22 00:17:14.124242297 +0000
+diff -ruN a/rebuild/include/engine/CThingFilter_HasFreeActionPoint.h b/rebuild/include/engine/CThingFilter_HasFreeActionPoint.h
+--- a/rebuild/include/engine/CThingFilter_HasFreeActionPoint.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/CThingFilter_HasFreeActionPoint.h	2026-12-22 00:17:14.124242297 +0000
 @@ -0,0 +1,10 @@
 +#ifndef FABLE_ENGINE_CTHINGFILTER_HASFREEACTIONPOINT_H
 +#define FABLE_ENGINE_CTHINGFILTER_HASFREEACTIONPOINT_H
@@ -507,9 +520,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CThingFilter_HasFreeActionPoint.h $
 +public: bool operator()(const CThing& thing) const;                      // 0x006A8B40
 +};
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CThingFilter_IsHuman.h $S/sr/SR11/x/rebuild/include/engine/CThingFilter_IsHuman.h
---- $S/wt_coord/rebuild/include/engine/CThingFilter_IsHuman.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CThingFilter_IsHuman.h	2026-12-22 00:10:10.488774103 +0000
+diff -ruN a/rebuild/include/engine/CThingFilter_IsHuman.h b/rebuild/include/engine/CThingFilter_IsHuman.h
+--- a/rebuild/include/engine/CThingFilter_IsHuman.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/CThingFilter_IsHuman.h	2026-12-22 00:10:10.488774103 +0000
 @@ -0,0 +1,10 @@
 +#ifndef FABLE_ENGINE_CTHINGFILTER_ISHUMAN_H
 +#define FABLE_ENGINE_CTHINGFILTER_ISHUMAN_H
@@ -521,9 +534,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CThingFilter_IsHuman.h $S/sr/SR11/x
 +    bool operator()(const CThingCreatureBase& creature) const;           // 0x006A7B90
 +};
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CThingFilter_IsOnFire.h $S/sr/SR11/x/rebuild/include/engine/CThingFilter_IsOnFire.h
---- $S/wt_coord/rebuild/include/engine/CThingFilter_IsOnFire.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CThingFilter_IsOnFire.h	2026-12-22 00:15:44.854222170 +0000
+diff -ruN a/rebuild/include/engine/CThingFilter_IsOnFire.h b/rebuild/include/engine/CThingFilter_IsOnFire.h
+--- a/rebuild/include/engine/CThingFilter_IsOnFire.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/CThingFilter_IsOnFire.h	2026-12-22 00:15:44.854222170 +0000
 @@ -0,0 +1,10 @@
 +#ifndef FABLE_ENGINE_CTHINGFILTER_ISONFIRE_H
 +#define FABLE_ENGINE_CTHINGFILTER_ISONFIRE_H
@@ -535,9 +548,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CThingFilter_IsOnFire.h $S/sr/SR11/
 +public: bool operator()(const CThing& thing) const;                      // 0x006A8A80
 +};
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/engine/CThingPlayerCreature.h $S/sr/SR11/x/rebuild/include/engine/CThingPlayerCreature.h
---- $S/wt_coord/rebuild/include/engine/CThingPlayerCreature.h	2026-12-21 23:51:26.179614585 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CThingPlayerCreature.h	2026-12-22 00:30:52.007185710 +0000
+diff -ruN a/rebuild/include/engine/CThingPlayerCreature.h b/rebuild/include/engine/CThingPlayerCreature.h
+--- a/rebuild/include/engine/CThingPlayerCreature.h	2026-12-21 23:51:26.179614585 +0000
++++ b/rebuild/include/engine/CThingPlayerCreature.h	2026-12-22 00:30:52.007185710 +0000
 @@ -33,6 +33,12 @@
  #endif
  #pragma pack(push, 1)
@@ -551,9 +564,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CThingPlayerCreature.h $S/sr/SR11/x
  #ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_ONDIE
  // NF62 opt-in (2026-11-17, row 0x006A9590): Ego_r.pdb ?OnDie@CThingPlayerCreature@@MAEXXZ (protected virtual, the CThing slot-11 override; vtable
  // 0x01245828 holds 0x006A9590). Declaration only: no layout change.
-diff -ruN $S/wt_coord/rebuild/include/engine/CThingSearchTools.h $S/sr/SR11/x/rebuild/include/engine/CThingSearchTools.h
---- $S/wt_coord/rebuild/include/engine/CThingSearchTools.h	2026-12-21 23:51:26.179614585 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/CThingSearchTools.h	2026-12-22 00:22:35.332326524 +0000
+diff -ruN a/rebuild/include/engine/CThingSearchTools.h b/rebuild/include/engine/CThingSearchTools.h
+--- a/rebuild/include/engine/CThingSearchTools.h	2026-12-21 23:51:26.179614585 +0000
++++ b/rebuild/include/engine/CThingSearchTools.h	2026-12-22 00:22:35.332326524 +0000
 @@ -979,4 +979,30 @@
      return false;
  }
@@ -585,9 +598,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/CThingSearchTools.h $S/sr/SR11/x/re
 +#pragma optimize("", on)
 +#endif
  #endif // FABLE_ENGINE_CTHINGSEARCHTOOLS_H
-diff -ruN $S/wt_coord/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h $S/sr/SR11/x/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h
---- $S/wt_coord/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h	2026-12-22 00:29:40.041706546 +0000
+diff -ruN a/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h b/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h
+--- a/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h	2026-12-22 00:29:40.041706546 +0000
 @@ -0,0 +1,20 @@
 +#ifndef FABLE_ENGINE_NCREATUREMODE_CMODEGUILDMASTERPOWERUPHEAL_H
 +#define FABLE_ENGINE_NCREATUREMODE_CMODEGUILDMASTERPOWERUPHEAL_H
@@ -609,9 +622,9 @@ diff -ruN $S/wt_coord/rebuild/include/engine/NCreatureMode_CModeGuildmasterPower
 +};
 +}
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/libpk/PKCAutoDelete.h $S/sr/SR11/x/rebuild/include/libpk/PKCAutoDelete.h
---- $S/wt_coord/rebuild/include/libpk/PKCAutoDelete.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/libpk/PKCAutoDelete.h	2026-12-22 00:39:26.487641794 +0000
+diff -ruN a/rebuild/include/libpk/PKCAutoDelete.h b/rebuild/include/libpk/PKCAutoDelete.h
+--- a/rebuild/include/libpk/PKCAutoDelete.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/libpk/PKCAutoDelete.h	2026-12-22 00:39:26.487641794 +0000
 @@ -0,0 +1,49 @@
 +// PKCAutoDelete.h -- libpk's owner of one heap object. Identity (descriptive; libpk has no PDB or RTTI): the trace strings of its checked
 +// accessors name "d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDelete.h" lines 32 and 42, and libpk names classes after their files. One
@@ -662,9 +675,9 @@ diff -ruN $S/wt_coord/rebuild/include/libpk/PKCAutoDelete.h $S/sr/SR11/x/rebuild
 +    return object;
 +}
 +#endif
-diff -ruN $S/wt_coord/rebuild/include/libpk/PKCTRArray.h $S/sr/SR11/x/rebuild/include/libpk/PKCTRArray.h
---- $S/wt_coord/rebuild/include/libpk/PKCTRArray.h	1970-01-01 00:00:00.000000000 +0000
-+++ $S/sr/SR11/x/rebuild/include/libpk/PKCTRArray.h	2026-12-22 00:34:35.549671632 +0000
+diff -ruN a/rebuild/include/libpk/PKCTRArray.h b/rebuild/include/libpk/PKCTRArray.h
+--- a/rebuild/include/libpk/PKCTRArray.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/libpk/PKCTRArray.h	2026-12-22 00:34:35.549671632 +0000
 @@ -0,0 +1,33 @@
 +// PKCTRArray -- libpk's sorted pointer array (PKCTRArray.cpp), one implementation of the container interface of libpk/PKCTRList.h.
 +// Identity (descriptive; libpk has no PDB or RTTI): its trace strings name ".\PKCTRArray.cpp" (0x012B4E4C) and libpk names classes after

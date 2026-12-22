@@ -44,3 +44,4 @@ address	landed	right_name	evidence
 0084f1b0 / 00877c40	CTools::IsLineOfSightFiltered (0075daa0)	?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@12@_N@Z	Ego_r.pdb 0x0085e770, FableWin.pdb 0x029c23b0; 0x00877C40; fraction is a float&
 00853ba0	?Update@CScriptModuleUseLamp@NCameraModes@@QAEXXZ	?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ	Ego_r.pdb 0x00828e30, FableWin.pdb 0x0283c160; virtual
 006e84e0	?GetRing@CCombatWheel@@QAEPAUCCombatRing@@J@Z (in 006e9d90)	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QAEPAVCCombatRing@2@J@Z	Ego_r.pdb 0x007115a0, FableWin.pdb 0x024111a0; non-const twin of 0x006E8520
+00c16ce0	?RunProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSProcessorSettings_00c16ce0@@@Z	?RunBankProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z	descriptive (libpk has no PDB): both landed callers 00c16d90 and 00c17400 bind this spelling, one address one name; recipe matches
