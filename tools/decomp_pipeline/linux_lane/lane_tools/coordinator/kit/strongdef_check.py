@@ -28,7 +28,12 @@ every catalog row the census has not read; a landed candidate is compiled only w
 class. --selves FILE screens selves already landed (the retro screen); --wide adds every row that names them.
 (N4_TOOLS3, N1_MZB) The candidates also include every landed object that defines the new self, measured by gate step 3d's census
 (orphan_check.py --symbols over the shared orphan cache): a unit that emits the self as a pick-any copy from its own `??_G` or vftable is
-no caller of the address (the 8 Maze parents' `??1CAIStateGroup_MazeBase@@UAE@XZ`). STRONGDEF_NO_DEFINERS=1 turns that census off. Origin: 0x00560D00 defines the PDB spelling of 0x0055FB80's self strongly (K07)."""
+no caller of the address (the 8 Maze parents' `??1CAIStateGroup_MazeBase@@UAE@XZ`). STRONGDEF_NO_DEFINERS=1 turns that census off. Origin: 0x00560D00 defines the PDB spelling of 0x0055FB80's self strongly (K07).
+
+(2026-12-22) DIFFCOPY_REF.tsv of the kit (home row symbol reason; after the coordinator's review): a DIFFERENT pick-any copy that the code of an
+outside landed row refers to. It is not excused by the line: the copy goes through the HEAD check below and passes only if the row's object has the
+identical copy under this same name at HEAD, so the kit adds none; a new or changed one still stops. Origin: 0x0041E6D3 and the homes 0x0042B636,
+0x0042B677 (list<T>::size): a landed home lets the cut link (link_first/gen/gen_cut.py) drop the differing copy."""
 import csv, os, re, struct, subprocess, sys
 CO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, CO); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -293,6 +298,7 @@ if JOBS > 1:
     ahead(cmpself, want)
 order = None
 same, sdebt, nchk, ncomp, noself, nocomp, anon = [], [], 0, 0, [], [], []
+refok = {tuple(l.split('\t')[:3]) for l in open(os.path.join(kit, 'DIFFCOPY_REF.tsv'), encoding='utf-8').read().splitlines()[1:]} if os.path.exists(os.path.join(kit, 'DIFFCOPY_REF.tsv')) else set()
 pre, outside = [], []   # (N4_TOOLS3) unreferenced DIFFERENT outside copies: pending the HEAD compile; then listed (pre-existing)
 for a, sym in newself:
     ho = os.path.join(out, 'lv', a[:2], a[2:4], a, a + '.obj')
@@ -321,6 +327,7 @@ for a, sym in newself:
             from shared_gates import catalog_order
             order = {y: i for i, y in enumerate(catalog_order())}
         rf = refs(o, sym)   # EXTRA_RULES caller-copy rule (2026-12-15): only an unreferenced copy may stay as debt
+        if (a, x, sym) in refok and x not in rows: pre.append((a, sym, x, o, line, rf)); continue
         if x in measured and not (x in t3emit.get(a, set()) and order.get(a, 1 << 30) < order.get(x, -1)):
             # (N4_TOOLS3, advisor ruling on patch 02) a DIFFERENT copy in an outside object that only the definer census found: stops when
             # code in its object references it; otherwise it is the kit's only if the kit changed it, which the HEAD compile below decides
@@ -399,7 +406,7 @@ if pre:
     ho_ = head_objects({x for _, _, x, _, _, _ in pre})
     for a, sym, x, o, line, rf in pre:
         h = ho_.get(x)
-        al = alias_refs(o, sym); how = ('referenced from data (%s)' % rf[0][0]) if rf else ('reached by alias: %s (weak, default this copy) from %s' % (al[0][0][:40], al[0][1]) if al else 'unreferenced')
+        al = alias_refs(o, sym); how = ('referenced (%s), reviewed: DIFFCOPY_REF.tsv' % rf[0][0]) if rf and (a, x, sym) in refok else ('referenced from data (%s)' % rf[0][0]) if rf else ('reached by alias: %s (weak, default this copy) from %s' % (al[0][0][:40], al[0][1]) if al else 'unreferenced')
         if h == 'same':
             outside.append(line + ' [comdat_cmp DIFFERENT from the home; 0x%s\'s include closure holds no kit file, so the copy is HEAD\'s: pre-existing, listed; %s]' % (x.upper(), how)); continue
         if not h: stops.append(line + ' [TOOL ERROR: 0x%s did not compile from HEAD\'s text in %s; a landed row compiles at HEAD by definition, so this is the check failing, not the kit]' % (x.upper(), os.path.join(out, 'head_tree'))); continue
