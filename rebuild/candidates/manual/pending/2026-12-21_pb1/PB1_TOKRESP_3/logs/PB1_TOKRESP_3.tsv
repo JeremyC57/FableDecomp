@@ -1,4 +1,0 @@
-address	family	kind	side	route	target_spelling	owner_rows	flags
-006d5ac0	PB1	respell	X_self	self_other	?InitCreaturePosition@CThingAICreature@@QAEXXZ	006d5ac0	
-0070d510	PB1	respell	X_self	self_other	?ClearQueues@CAnimateThing@@QAEXXZ	0070d510	
-008fcf30	PB1	respell	X_self	self_other	?Process@CAIStateGroupBase@@QAEXXZ	008fcf30	
