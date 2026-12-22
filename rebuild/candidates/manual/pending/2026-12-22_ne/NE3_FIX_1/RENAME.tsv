@@ -1,0 +1,12 @@
+old	new	address	note
+?TransferMap@CPersistContext@@QAEXPBDAAUCAtmosGroupMap@@ABJ@Z	??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z	0046329e	the call / reference to 0x00463334 (respell_batch)
+?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z	??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z	00463334	the self (respell_batch)
+??1?$CConsoleCommand@VCGameTimeManager@@@@UAE@XZ	??1CConsoleCommandBase@@UAE@XZ	006bbc30	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?Dtor@CConsoleCommand@@QAEXXZ	??1CConsoleCommandBase@@UAE@XZ	006bbee0	the call / reference to 0x00414F90 (respell_batch)
+?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z	006bbee0	the self (respell_batch)
+?DropItems@CTCCreatureItemLevitationBase@@QAEXXZ	?DropItems@CTCCreatureItemLevitationBase@@UAEXXZ	007f8390	the self (respell_batch)
+?UpdateLevitationTarget@CTCCreatureItemLevitationNymph@@QAEXXZ	?LeafUpdate@CTCCreatureItemLevitationNymph@@MAEXXZ	007f84c0	the self (respell_batch)
+??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@@Z	??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@ABUinput_iterator_tag@0@@Z	00946d40	the self (respell_batch)
+??1?$CConsoleCommand@VCConsole@@@@UAE@XZ	??1CConsoleCommandBase@@UAE@XZ	009ed190	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?Dtor@CConsoleCommand@@QAEXXZ	??1CConsoleCommandBase@@UAE@XZ	009efff0	the call / reference to 0x00414F90 (respell_batch)
+?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z	009efff0	the self (respell_batch)
