@@ -1,0 +1,16 @@
+address	leaf
+0042fe07	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKK@std@@@2@@Z
+00430046	?clear@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAEXXZ
+004301f3	??1?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
+004304e0	??0CUIMiscThingsDef@NUISystem@@QAE@XZ
+004308f0	?GetSizeofClass@CUIMiscThingsDef@NUISystem@@UAEKXZ
+004317d0	??1CUIMiscThingsDef@NUISystem@@UAE@XZ
+004e35d4	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@Z
+004e4108	?clear@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXXZ
+00555120	??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z
+00555130	??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z
+00555140	??_GCMorphingSprite@NUISystem@@UAEPAXI@Z
+006303c0	??0CUIDef@NUISystem@@QAE@ABV01@@Z
+009cda70	?InternalWriteEntryList@CBankFile@@QAEKAAVCDataOutputStream@@@Z
+00a8b990	?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z
+00aca0c0	?RemoveBones@COptimisedMesh@QuadricOptimiserInternals@@UAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z

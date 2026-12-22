@@ -1,0 +1,410 @@
+diff --git a/rebuild/include/stlport/fable_map.h b/rebuild/include/stlport/fable_map.h
+index 6a8d7223ff..c60e7a3267 100644
+--- a/rebuild/include/stlport/fable_map.h
++++ b/rebuild/include/stlport/fable_map.h
+@@ -1411,6 +1411,11 @@ inline void CUIAliasTree::clear()
+         _M_node_count = 0;
+     }
+ }
++#ifdef FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER
++// Nested opt-in (kit B_TREE_ERASE_3): ~_Rb_tree under the same size state, so that its copies are the 23 bytes of the owner 004301F3 (it calls clear).
++template<>
++inline CUIAliasTree::~_Rb_tree() { clear(); }
++#endif
+ }
+ #pragma optimize("", on)
+ #endif // FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26
+diff --git a/rebuild/src/compiled/00/42/stdRbtree_Merase_0042fe07.cpp b/rebuild/src/compiled/00/42/stdRbtree_Merase_0042fe07.cpp
+index 830ac2a939..54747ca260 100644
+--- a/rebuild/src/compiled/00/42/stdRbtree_Merase_0042fe07.cpp
++++ b/rebuild/src/compiled/00/42/stdRbtree_Merase_0042fe07.cpp
+@@ -1,13 +1,10 @@
+-#pragma optimize("s",on)
+-// __fastcall this=ecx, node=stack. family len45 x5 (template 0042a1b6). self-recursive tree free.
+-struct Node { char pad[8]; Node* m8; Node* mc; };
+-struct Tree { void BuildTreeArray(Node* node); };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void Tree::BuildTreeArray(Node* node) {
+-    while (node) {
+-        this->BuildTreeArray(node->mc);
+-        Node* next = node->m8;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++// std::_Rb_tree<unsigned long, pair<unsigned long const, unsigned long> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKK@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0042FE07, 45 bytes, compiled for size.
++// Identity (best evidence, one source): landed 0x004317D0, 0x005541E0, 0x009CDA70, 0x00A8B990 and 0x00ACA0C0 bind exactly this name.
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@Tree@@QAEXPAUNode@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
++#pragma optimize("s", on)
++template void std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned long const, unsigned long> >*);
+diff --git a/rebuild/src/compiled/00/43/CTCCarryable_OnKill_00430046.cpp b/rebuild/src/compiled/00/43/CTCCarryable_OnKill_00430046.cpp
+index fe1aaeda72..72c82ec6da 100644
+--- a/rebuild/src/compiled/00/43/CTCCarryable_OnKill_00430046.cpp
++++ b/rebuild/src/compiled/00/43/CTCCarryable_OnKill_00430046.cpp
+@@ -1,13 +1,10 @@
+-#pragma optimize("s",on)
+-// CTCCarryable::OnKill. family len41 x6 (template 0042abe1). Repeated this->m0 reloads are faithful.
+-struct Inner { char pad4[4]; void* m4; void* m8; void* mc; };
+-struct T { Inner* m0; long m4; void OnKill(); void BuildTreeArray_0042fe07(void* n); };
+-void T::OnKill() {
+-    if (this->m4) {
+-        this->BuildTreeArray_0042fe07(this->m0->m4);
+-        this->m0->m8 = this->m0;
+-        this->m0->m4 = 0;
+-        this->m0->mc = this->m0;
+-        this->m4 = 0;
+-    }
+-}
+\ No newline at end of file
++// std::_Rb_tree<unsigned long, pair<unsigned long const, unsigned long> >::clear() -- STLport 4.6: erase every node from the root and reset the header
++// Leaf: ?clear@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00430046, 41 bytes, compiled for size.
++// Identity (best evidence, one source): landed 0x004312B4 and 0x00432A35 bind exactly this name.
++//   No PDB name set lists STLport instances. Was the stand-in ?OnKill@T@@QAEXXZ.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
++#pragma optimize("s", on)
++template void std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > >::clear();
+diff --git a/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_CUIMiscThingsDef_004304e0.cpp b/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_CUIMiscThingsDef_004304e0.cpp
+index 2187e35c15..b1e48d5d24 100644
+--- a/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_CUIMiscThingsDef_004304e0.cpp
++++ b/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_CUIMiscThingsDef_004304e0.cpp
+@@ -20,6 +20,8 @@
+ #define FABLE_RETAIL_CPARENTDEFCLASSBASE
+ #define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+ #define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
+ #include "engine/NUISystem_CUIMiscThingsDef.h"
+ // The original factory (PDB ?Alloc@CUIMiscThingsDef@NUISystem@@SIPAVCDefClassBase@@XZ, retail 0x00432C40) instantiates the
+ // implicit constructor and destructor in this TU.
+diff --git a/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_CUIMiscThingsDef_004317d0.cpp b/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_CUIMiscThingsDef_004317d0.cpp
+index 609db852e2..761ef4ab34 100644
+--- a/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_CUIMiscThingsDef_004317d0.cpp
++++ b/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_CUIMiscThingsDef_004317d0.cpp
+@@ -5,6 +5,10 @@
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
+ #include "engine/NUISystem_CUIMiscThingsDef.h"
+ // The original factory makes the implicit destructor available to the compiler.
+ // PDB exact factory plus native00432c40: new sizeof0x260, constructor004304e0.
+diff --git a/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_GetSizeofClass_004308f0.cpp b/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_GetSizeofClass_004308f0.cpp
+index 2fa8106a8e..89b75b90bd 100644
+--- a/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_GetSizeofClass_004308f0.cpp
++++ b/rebuild/src/compiled/00/43/NUISystemCUIMiscThingsDef_GetSizeofClass_004308f0.cpp
+@@ -1,3 +1,10 @@
+-// Constant-return member: returns 0x260. __fastcall this=ecx.
+-struct CUIMiscThingsDef { int GetSizeofClass(); };
+-int CUIMiscThingsDef::GetSizeofClass() { return 0x260; }
+\ No newline at end of file
++// NUISystem::CUIMiscThingsDef::GetSizeofClass() -- slot 20 of vftable 0x01230EEC: the size of the class
++// Leaf: ?GetSizeofClass@CUIMiscThingsDef@NUISystem@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004308F0, 6 bytes: returns 0x260.
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#include "engine/NUISystem_CUIMiscThingsDef.h"
++unsigned long NUISystem::CUIMiscThingsDef::GetSizeofClass() { return sizeof(NUISystem::CUIMiscThingsDef); }
+diff --git a/rebuild/src/compiled/00/43/std_list_T_004301f3_dtor_004301f3.cpp b/rebuild/src/compiled/00/43/std_list_T_004301f3_dtor_004301f3.cpp
+index df28481576..184fdba3fe 100644
+--- a/rebuild/src/compiled/00/43/std_list_T_004301f3_dtor_004301f3.cpp
++++ b/rebuild/src/compiled/00/43/std_list_T_004301f3_dtor_004301f3.cpp
+@@ -1,19 +1,10 @@
+-// std::list<T_004301f3>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00430046) then free the sentinel node
+-// Leaf: ??1list_T_004301f3@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/43/CActiveFile_OnReadFinished_004301f3.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00430046) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004301F3, 23 bytes.
++// std::_Rb_tree<unsigned long, pair<unsigned long const, unsigned long> >::~_Rb_tree() -- STLport 4.6: clear the tree and free the header node
++// Leaf: ??1?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004301F3, 23 bytes, compiled for size.
++// Identity (best evidence, one source): calls this tree's clear() 0x00430046 and frees the header.
++//   No PDB name set lists STLport instances. Was the stand-in ??1list_T_004301f3@std@@QAE@XZ.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_004301f3 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00430046 (_List_base::clear, out of line)
+-    ~list_T_004301f3();
+-};
+-}
+-std::list_T_004301f3::~list_T_004301f3()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long> >, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/4e/CTCCarryable_OnKill_004e4108.cpp b/rebuild/src/compiled/00/4e/CTCCarryable_OnKill_004e4108.cpp
+index 67c7655f8b..d56278c227 100644
+--- a/rebuild/src/compiled/00/4e/CTCCarryable_OnKill_004e4108.cpp
++++ b/rebuild/src/compiled/00/4e/CTCCarryable_OnKill_004e4108.cpp
+@@ -1,13 +1,28 @@
++// std::_Rb_tree<long, pair<long const, CEnginePrimitiveHandle> >::clear() -- STLport 4.6: erase every node from the root and reset the header
++// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E4108, 41 bytes, compiled for size.
++// Identity (best evidence, one source): landed 0x005B6A2D binds exactly this name.
++//   No PDB name set lists STLport instances. Was the stand-in ?OnKill@T@@QAEXXZ.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_COPY_DECL
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
+ #pragma optimize("s",on)
+-// CTCCarryable::OnKill. family len41 x6 (template 0042abe1). Repeated this->m0 reloads are faithful.
+-struct Inner { char pad4[4]; void* m4; void* m8; void* mc; };
+-struct T { Inner* m0; long m4; void OnKill(); void BuildTreeArray_004e35d4(void* n); };
+-void T::OnKill() {
+-    if (this->m4) {
+-        this->BuildTreeArray_004e35d4(this->m0->m4);
+-        this->m0->m8 = this->m0;
+-        this->m0->m4 = 0;
+-        this->m0->mc = this->m0;
+-        this->m4 = 0;
+-    }
+-}
+\ No newline at end of file
++#include "stlport/fable_map.h"
++namespace std {
++// The value type, with its destructor declared only: retail calls ~pair 0x004DD728 out of line. The shared pair has the implicit destructor, whose copy here
++// would expand ~CEnginePrimitiveHandle and with it emit a copy of 0x0041C4A0 (a strong definition in its own row).
++template<> struct pair<const long, CEnginePrimitiveHandle> {
++    typedef long const first_type;
++    typedef CEnginePrimitiveHandle second_type;
++    long const first;                                     // +0x00
++    CEnginePrimitiveHandle second;                        // +0x04
++    ~pair();                                              // 0x004DD728
++};
++}
++template void std::_Rb_tree<long, std::pair<long const, CEnginePrimitiveHandle>, std::_Select1st<std::pair<long const, CEnginePrimitiveHandle> >, std::less<long>, std::allocator<std::pair<long const, CEnginePrimitiveHandle> > >::clear();
+diff --git a/rebuild/src/compiled/00/4e/LTextTreeWalkThrough_BuildTreeArray_004e35d4.cpp b/rebuild/src/compiled/00/4e/LTextTreeWalkThrough_BuildTreeArray_004e35d4.cpp
+index 0f05884208..2236ddc7f3 100644
+--- a/rebuild/src/compiled/00/4e/LTextTreeWalkThrough_BuildTreeArray_004e35d4.cpp
++++ b/rebuild/src/compiled/00/4e/LTextTreeWalkThrough_BuildTreeArray_004e35d4.cpp
+@@ -1,35 +1,28 @@
++// std::_Rb_tree<long, pair<long const, CEnginePrimitiveHandle> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
++// Leaf: ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E35D4, 53 bytes, compiled for size.
++// Identity (best evidence, one source): the clear() 0x004E4108 calls it; it destroys the value with the landed ~pair 0x004DD728.
++//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z.
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_COPY_DECL
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
+ #pragma optimize("s",on)
+-
+-// Sub-object embedded at TreeNode+0x10.  Its cleanup is an out-of-line
+-// __fastcall member (this in ecx) taking no arguments -> emits
+-//   lea ecx,[esi+0x10]
+-//   call <Sub::Cleanup>
+-struct SubObject {
+-    void Cleanup_004dd728();
++#include "stlport/fable_map.h"
++namespace std {
++// The value type, with its destructor declared only: retail calls ~pair 0x004DD728 out of line. The shared pair has the implicit destructor, whose copy here
++// would expand ~CEnginePrimitiveHandle and with it emit a copy of 0x0041C4A0 (a strong definition in its own row).
++template<> struct pair<const long, CEnginePrimitiveHandle> {
++    typedef long const first_type;
++    typedef CEnginePrimitiveHandle second_type;
++    long const first;                                     // +0x00
++    CEnginePrimitiveHandle second;                        // +0x04
++    ~pair();                                              // 0x004DD728
+ };
+-
+-class TreeNode { public:
+-    char pad0[8];
+-    TreeNode* next;      // +0x8
+-    TreeNode* child;     // +0xc
+-    SubObject sub;       // +0x10
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-struct CTextTreeWalkThrough {
+-    void BuildTreeArray(TreeNode* node);
+-};
+-
+-void CTextTreeWalkThrough::BuildTreeArray(TreeNode* node)
+-{
+-    if (node) {
+-        do {
+-            this->BuildTreeArray(node->child);
+-            TreeNode* next = node->next;
+-            node->sub.Cleanup_004dd728();
+-            free(node);
+-            node = next;
+-        } while (node);
+-    }
+-}
+\ No newline at end of file
++}
++template void std::_Rb_tree<long, std::pair<long const, CEnginePrimitiveHandle>, std::_Select1st<std::pair<long const, CEnginePrimitiveHandle> >, std::less<long>, std::allocator<std::pair<long const, CEnginePrimitiveHandle> > >::_M_erase(std::_Rb_tree_node<std::pair<long const, CEnginePrimitiveHandle> >*);
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_scalardeletingdestructor_00555140.cpp b/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_scalardeletingdestructor_00555140.cpp
+index 458b43e939..83e89d07b3 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_scalardeletingdestructor_00555140.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_scalardeletingdestructor_00555140.cpp
+@@ -13,6 +13,8 @@
+ // Header: engine/NUISystem_CMorphingSprite.h.
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
+ #include "engine/NUISystem_CMorphingSprite.h"
+ namespace NUISystem {
+ CMorphingSprite::~CMorphingSprite()
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_vectordeletingdestructor_00555120.cpp b/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_vectordeletingdestructor_00555120.cpp
+index 6fbf25ecfb..35ed32d1d8 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_vectordeletingdestructor_00555120.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_vectordeletingdestructor_00555120.cpp
+@@ -12,6 +12,8 @@
+ // Header: engine/NUISystem_CMorphingSprite.h (new, chunk 752).
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
+ #include "engine/NUISystem_CMorphingSprite.h"
+ namespace NUISystem {
+ CMorphingSprite::~CMorphingSprite()
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_vectordeletingdestructor_00555130.cpp b/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_vectordeletingdestructor_00555130.cpp
+index 562c6c6085..3e3f9e4b55 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_vectordeletingdestructor_00555130.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMorphingSprite_vectordeletingdestructor_00555130.cpp
+@@ -12,6 +12,8 @@
+ // Header: engine/NUISystem_CMorphingSprite.h (new, chunk 752).
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
+ #include "engine/NUISystem_CMorphingSprite.h"
+ namespace NUISystem {
+ CMorphingSprite::~CMorphingSprite()
+diff --git a/rebuild/src/compiled/00/63/NUISystemCUIDef_CUIDef_006303c0.cpp b/rebuild/src/compiled/00/63/NUISystemCUIDef_CUIDef_006303c0.cpp
+index c450f1f36f..c8b728bca8 100644
+--- a/rebuild/src/compiled/00/63/NUISystemCUIDef_CUIDef_006303c0.cpp
++++ b/rebuild/src/compiled/00/63/NUISystemCUIDef_CUIDef_006303c0.cpp
+@@ -30,6 +30,8 @@
+ #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+ #define FABLE_PDCB_TYPED_MEMBERS
+ #define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
+ #include "engine/CDefString.h"
+ #include "engine/CVectorMap.h"
+ #include "engine/NUISystem_CUIStateDef.h"
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_InternalWriteEntryList_009cda70.cpp b/rebuild/src/compiled/00/9c/CBankFile_InternalWriteEntryList_009cda70.cpp
+index 986a50dcaa..7efe040cc6 100644
+--- a/rebuild/src/compiled/00/9c/CBankFile_InternalWriteEntryList_009cda70.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_InternalWriteEntryList_009cda70.cpp
+@@ -22,6 +22,8 @@ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes)
+ extern "C" void* __cdecl memset(void* dest, int value, unsigned int bytes);
+ #pragma intrinsic(memcpy, memset)
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
+ #include "stlport/fable_map.h"
+ class CCharString { public:
+     void* PStringData;
+diff --git a/rebuild/src/compiled/00/a8/C3DMesh2_InitialiseBones_00a8b990.cpp b/rebuild/src/compiled/00/a8/C3DMesh2_InitialiseBones_00a8b990.cpp
+index 1652607477..c9ed638aeb 100644
+--- a/rebuild/src/compiled/00/a8/C3DMesh2_InitialiseBones_00a8b990.cpp
++++ b/rebuild/src/compiled/00/a8/C3DMesh2_InitialiseBones_00a8b990.cpp
+@@ -25,6 +25,8 @@
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM_WRITESTRING
+ #define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
+ #include "stlport/fable_map.h"
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_RemoveBones_00aca0c0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_RemoveBones_00aca0c0.cpp
+index 39d37ab543..bec687a735 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_RemoveBones_00aca0c0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_RemoveBones_00aca0c0.cpp
+@@ -9,40 +9,19 @@ friend int ::main();
+ #endif
+ };
+ 
+-namespace std {
+-template<class T>class allocator{public:allocator(){}allocator(const allocator&){}T*allocate(unsigned int count){return count?(T*)malloc(count*sizeof(T)):0;}void deallocate(T*p,unsigned int){if(p)free(p);}};
+-template<class P,class T,class A>class _STLP_alloc_proxy:public A{public:P _M_data;_STLP_alloc_proxy(const A&a,P p):A(a),_M_data(p){}};
+-template<class T>struct less{bool operator()(const T&a,const T&b)const{return a<b;}};
+-template<class T>struct _Identity{const T&operator()(const T&value)const{return value;}};
+-template<class T1,class T2>struct pair{typedef T1 first_type;typedef T2 second_type;T1 first;T2 second;pair(const T1&a,const T2&b):first(a),second(b){}};
+-struct _Rb_tree_node_base{bool _M_color;_Rb_tree_node_base*_M_parent,*_M_left,*_M_right;};
+-template<class V>struct _Rb_tree_node:public _Rb_tree_node_base{V _M_value_field;};
+-template<class D>class _Rb_global{public:static _Rb_tree_node_base*__cdecl _M_increment(_Rb_tree_node_base*node){if(node->_M_right){node=node->_M_right;while(node->_M_left)node=node->_M_left;}else{_Rb_tree_node_base*parent=node->_M_parent;while(node==parent->_M_right){node=parent;parent=parent->_M_parent;}if(node->_M_right!=parent)node=parent;}return node;}};
+-typedef _Rb_global<bool>_Rb_global_inst;
+-struct _Rb_tree_base_iterator{_Rb_tree_node_base*_M_node;bool operator==(const _Rb_tree_base_iterator&other)const{return _M_node==other._M_node;}bool operator!=(const _Rb_tree_base_iterator&other)const{return _M_node!=other._M_node;}};
+-template<class T>struct _Nonconst_traits{typedef T&reference;typedef T*pointer;};template<class T>struct _Const_traits{typedef const T&reference;typedef const T*pointer;};
+-template<class V,class Traits>struct _Rb_tree_iterator:public _Rb_tree_base_iterator{_Rb_tree_iterator(){_M_node=0;}_Rb_tree_iterator(_Rb_tree_node<V>*node){_M_node=node;}_Rb_tree_iterator(const _Rb_tree_iterator<V,_Nonconst_traits<V> >&other){_M_node=other._M_node;}typename Traits::pointer operator->()const{return &operator*();}typename Traits::reference operator*()const{return static_cast<_Rb_tree_node<V>*>(_M_node)->_M_value_field;}_Rb_tree_iterator&operator++(){_M_node=_Rb_global_inst::_M_increment(_M_node);return*this;}};
+-template<class V,class A>struct _Rb_tree_base{protected:_STLP_alloc_proxy<_Rb_tree_node<V>*,_Rb_tree_node<V>,allocator<_Rb_tree_node<V> > >_M_header;public:_Rb_tree_base(const A&a):_M_header(allocator<_Rb_tree_node<V> >(),0){(void)a;_M_header._M_data=_M_header.allocate(1);}~_Rb_tree_base(){_M_header.deallocate(_M_header._M_data,1);}};
+-template<class K,class V,class Extract,class Compare,class A>class _Rb_tree:public _Rb_tree_base<V,A>{public:typedef _Rb_tree_node<V>*_Link_type;typedef _Rb_tree_iterator<V,_Nonconst_traits<V> >iterator;typedef _Rb_tree_iterator<V,_Const_traits<V> >const_iterator;
+-protected:unsigned int _M_node_count;Compare _M_key_compare;_Link_type&_M_root()const{return (_Link_type&)this->_M_header._M_data->_M_parent;}_Link_type&_M_leftmost()const{return (_Link_type&)this->_M_header._M_data->_M_left;}_Link_type&_M_rightmost()const{return (_Link_type&)this->_M_header._M_data->_M_right;}
+-private:void _M_erase(_Link_type node){while(node){_M_erase(static_cast<_Link_type>(node->_M_right));_Link_type left=static_cast<_Link_type>(node->_M_left);node->_M_value_field.~V();this->_M_header.deallocate(node,1);node=left;}}void _M_empty_initialize(){this->_M_header._M_data->_M_color=false;_M_root()=0;_M_leftmost()=this->_M_header._M_data;_M_rightmost()=this->_M_header._M_data;}
+-public:_Rb_tree(const Compare&compare,const A&a):_Rb_tree_base<V,A>(a),_M_node_count(0),_M_key_compare(compare){_M_empty_initialize();}_Rb_tree(const _Rb_tree&);~_Rb_tree(){clear();}void clear(){if(_M_node_count){_M_erase(_M_root());_M_leftmost()=this->_M_header._M_data;_M_root()=0;_M_rightmost()=this->_M_header._M_data;_M_node_count=0;}}unsigned int size()const{return _M_node_count;}iterator begin(){return iterator(_M_leftmost());}iterator end(){return iterator(this->_M_header._M_data);}template<class _KT> const_iterator find(const _KT&key)const{return const_iterator(_M_find(key));}private:template<class _KT> _Link_type _M_find(const _KT&)const;public:const_iterator begin()const{return const_iterator(_M_leftmost());}const_iterator end()const{return const_iterator(this->_M_header._M_data);}pair<iterator,bool>insert_unique(const V&);iterator insert_unique(iterator,const V&);
+-#ifdef PASS9_TEST
+-friend int ::main();
+-#endif
+-};
+-}
+-namespace std{template<class P>struct _Select1st{const typename P::first_type&operator()(const P&value)const{return value.first;}};template<class K,class T,class Compare=less<K>,class A=allocator<pair<const K,T> > >class map{public:typedef pair<const K,T>value_type;private:typedef _Rb_tree<K,value_type,_Select1st<value_type>,Compare,A>_Rep_type;_Rep_type _M_t;public:typedef typename _Rep_type::iterator iterator;typedef typename _Rep_type::const_iterator const_iterator;map():_M_t(Compare(),A()){}map(const map&other):_M_t(other._M_t){}map&operator=(const map&);iterator begin(){return _M_t.begin();}iterator end(){return _M_t.end();}const_iterator begin()const{return _M_t.begin();}const_iterator end()const{return _M_t.end();}const_iterator find(const K&key)const{return _M_t.find(key);}pair<iterator,bool>insert(const value_type&v){return _M_t.insert_unique(v);}T&operator[](const K&);bool empty()const{return _M_t.size()==0;}
+-#ifdef PASS9_TEST
+-friend int ::main();
+-#endif
+-};}
+-
+-namespace std{template<class K,class C=less<K>,class A=allocator<K> >class set{typedef _Rb_tree<K,K,_Identity<K>,C,A>_Rep_type;_Rep_type _M_t;public:typedef typename _Rep_type::const_iterator iterator;typedef iterator const_iterator;set():_M_t(C(),A()){}const_iterator find(const K&key)const{return _M_t.find(key);}const_iterator end()const{return _M_t.end();}
+-#ifdef PASS9_TEST
+-friend int ::main();
+-#endif
+-};template<class T,class A>class _Vector_base{protected:T*_M_start,*_M_finish;_STLP_alloc_proxy<T*,T,A>_M_end_of_storage;};template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{public:unsigned int size()const{return this->_M_finish-this->_M_start;}T&operator[](unsigned int i){return this->_M_start[i];}};}
++// The STLport containers come from the shared header; map operator[] and the set tree's _M_find are called out of line.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY
++#define FABLE_RETAIL_STLP_MAP_EMPTY
++#define FABLE_RETAIL_STLP_SET_EMPTY
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_SET_FIND
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26    // _M_erase and clear copies as 0x0042FE07 / 0x00430046
++#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER    // ~_Rb_tree copy as 0x004301F3
++#include "stlport/fable_map.h"
+ template<class T>class CArray:public std::vector<T>{};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ class CBaseClassNonCopyable:public CBaseClass{CBaseClassNonCopyable(const CBaseClassNonCopyable&);const CBaseClassNonCopyable&operator=(const CBaseClassNonCopyable&);protected:CBaseClassNonCopyable();virtual ~CBaseClassNonCopyable();};class C3DMeshFile;class C3DOptimisedMeshBase:public CBaseClassNonCopyable{public:virtual ~C3DOptimisedMeshBase();virtual void RemoveBones(const std::set<CCharString>&)=0;virtual void CopyTo(C3DMeshFile&)=0;};
+@@ -51,4 +30,4 @@ class CCPPointerInfo;template<class T>class CCountedPointer{public:T*Data;CCPPoi
+ namespace QuadricOptimiserInternals{class COptimisedPrimitive{unsigned char unread[132];public:void RemapGroups(const std::map<unsigned long,unsigned long>&);};class COptimisedBone{public:CCharString BoneName;long Parent;bool Remapped;long NewIndex;};class COptimisedSubMesh{public:CArray<CCountedPointer<COptimisedPrimitive> >Primitives;CArray<COptimisedBone>Bones;};class COptimisedMesh:public C3DOptimisedMeshBase{public:CArray<COptimisedSubMesh>SubMeshes;virtual void RemoveBones(const std::set<CCharString>&);virtual void CopyTo(C3DMeshFile&);};
+ void COptimisedMesh::RemoveBones(const std::set<CCharString>&removed){for(unsigned long i=0;i<SubMeshes.size();++i){COptimisedSubMesh&sub=SubMeshes[i];std::map<unsigned long,unsigned long>mapping;for(unsigned long j=0;j<sub.Bones.size();++j){COptimisedBone&bone=sub.Bones[j];if(bone.Parent!=-1){COptimisedBone&parent=sub.Bones[bone.Parent];if(parent.Remapped){bone.NewIndex=parent.NewIndex;bone.Remapped=true;}else if(removed.find(bone.BoneName.GetAsLowerCase())!=removed.end()){bone.NewIndex=bone.Parent;bone.Remapped=true;}if(bone.Remapped)mapping[j]=bone.NewIndex;}}if(!mapping.empty())for(unsigned long j=0;j<sub.Primitives.size();++j)sub.Primitives[j]->RemapGroups(mapping);}}
+ }
+-FABLE_STATIC_ASSERT(sizeof(QuadricOptimiserInternals::COptimisedMesh)==16);FABLE_STATIC_ASSERT(sizeof(QuadricOptimiserInternals::COptimisedSubMesh)==24);FABLE_STATIC_ASSERT(sizeof(QuadricOptimiserInternals::COptimisedBone)==16);
+\ No newline at end of file
++FABLE_STATIC_ASSERT(sizeof(QuadricOptimiserInternals::COptimisedMesh)==16);FABLE_STATIC_ASSERT(sizeof(QuadricOptimiserInternals::COptimisedSubMesh)==24);FABLE_STATIC_ASSERT(sizeof(QuadricOptimiserInternals::COptimisedBone)==16);

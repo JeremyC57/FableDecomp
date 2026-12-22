@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	?BuildTreeArray_0042fe07@T@@QAEXPAX@Z	0042fe07	00430046	respell_batch B_TREE_ERASE_3: every binder of this spelling is respelt (00430046)
+delete	?BuildTreeArray_004e35d4@T@@QAEXPAX@Z	004e35d4	004e4108	respell_batch B_TREE_ERASE_3: every binder of this spelling is respelt (004e4108)
+delete	?Cleanup_004dd728@SubObject@@QAEXXZ	004dd728	004e35d4	respell_batch B_TREE_ERASE_3: every binder of this spelling is respelt (004e35d4)
+delete	?clear@list_T_004301f3@std@@QAEXXZ	00430046	004301f3	respell_batch B_TREE_ERASE_3: every binder of this spelling is respelt (004301f3)
+add	??1?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ	004301f3	004301f3	respell_batch B_TREE_ERASE_3: the PDB spelling, bound by 004301f3
+add	?GetSizeofClass@CUIMiscThingsDef@NUISystem@@UAEKXZ	004308f0	004308f0	respell_batch B_TREE_ERASE_3: the PDB spelling, bound by 004308f0
+add	??1CUIMiscThingsDef@NUISystem@@UAE@XZ	004317d0	004317d0	respell_batch B_TREE_ERASE_3: the PDB spelling, bound by 004317d0
+add	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@Z	004e35d4	004e35d4	respell_batch B_TREE_ERASE_3: the PDB spelling, bound by 004e35d4
+add	??_GCMorphingSprite@NUISystem@@UAEPAXI@Z	00555140	00555140	respell_batch B_TREE_ERASE_3: the PDB spelling, bound by 00555140
+add	??0CUIDef@NUISystem@@QAE@ABV01@@Z	006303c0	006303c0	respell_batch B_TREE_ERASE_3: the PDB spelling, bound by 006303c0
+add	?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z	00a8b990	00a8b990	respell_batch B_TREE_ERASE_3: the PDB spelling, bound by 00a8b990
+add	?RemoveBones@COptimisedMesh@QuadricOptimiserInternals@@UAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	00aca0c0	00aca0c0	respell_batch B_TREE_ERASE_3: the PDB spelling, bound by 00aca0c0
