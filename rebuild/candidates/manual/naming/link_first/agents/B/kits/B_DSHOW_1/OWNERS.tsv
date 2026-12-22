@@ -1,0 +1,17 @@
+address	leaf
+00c8db60	@ilog2@4
+00c8e6e0	__vorbis_pack_info
+00c8f060	@ilog2@4
+00c8f200	__vds_shared_init@12
+00c8f5f0	@vorbis_analysis_init@8
+00c8ff00	@vorbis_synthesis_init@8
+00ca17a0	@ilog2@4
+00ca17c0	@floor1_pack@8
+00ca8880	?EndOfStream@CBaseOutputPin@@UAGJXZ
+00ca8890	?BeginFlush@CBaseOutputPin@@UAGJXZ
+00ca88a0	?EndFlush@CBaseOutputPin@@UAGJXZ
+00caa3b0	?Free@CMemAllocator@@MAEXXZ
+00caa6e0	??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ
+00cacd60	??1CBaseDispatch@@QAE@XZ
+00caeea0	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ
+00caefb0	??1CMediaPosition@@UAE@XZ

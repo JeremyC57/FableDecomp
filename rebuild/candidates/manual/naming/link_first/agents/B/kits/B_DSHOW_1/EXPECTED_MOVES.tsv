@@ -1,0 +1,9 @@
+address	from	to
+00ca8880	standin	agree_descriptive
+00ca8890	standin	agree_descriptive
+00ca88a0	standin	agree_descriptive
+00caa3b0	standin	agree_descriptive
+00caa6e0	agree_pdb	agree_descriptive
+00cacd60	agree_pdb	agree_unverified
+00caeea0	standin	agree_descriptive
+012171c7	-	agree_std

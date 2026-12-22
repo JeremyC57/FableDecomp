@@ -1,0 +1,7 @@
+action	address	symbol	basis	note
+add	00ca8880	?EndOfStream@CBaseOutputPin@@UAGJXZ	sdk:DirectShow BaseClasses/amfilter.cpp ?EndOfStream@CBaseOutputPin@@UAGJXZ	vendor object bytes equal; slot 14 of the IPin vftable 0x012BF760
+add	00ca8890	?BeginFlush@CBaseOutputPin@@UAGJXZ	sdk:DirectShow BaseClasses/amfilter.cpp ?BeginFlush@CBaseOutputPin@@UAGJXZ	vendor object bytes equal; slot 15 of the IPin vftable 0x012BF760
+add	00ca88a0	?EndFlush@CBaseOutputPin@@UAGJXZ	sdk:DirectShow BaseClasses/amfilter.cpp ?EndFlush@CBaseOutputPin@@UAGJXZ	vendor object bytes equal; slot 16 of the IPin vftable 0x012BF760
+add	00caa3b0	?Free@CMemAllocator@@MAEXXZ	sdk:DirectShow BaseClasses/amfilter.cpp ?Free@CMemAllocator@@MAEXXZ	vendor object bytes equal; slot 4 of vftable 0x012BF83C, before the landed CMemAllocator::Alloc 0x00CAC640
+add	00caa6e0	??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ	sdk:DirectShow BaseClasses/amfilter.cpp ??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ	vendor object bytes equal; called by the unwind funclet 0x01216FE0 only, which uses this name
+add	00caeea0	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	sdk:DirectShow BaseClasses/ctlutil.cpp ??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	vendor object bytes equal; called by four unwind funclets of CCmdQueue, which use this name

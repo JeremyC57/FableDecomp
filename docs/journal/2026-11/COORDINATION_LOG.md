@@ -3274,3 +3274,9 @@ B's own review: 27 of 27 rows recompiled and match, 71 references with 0 BAD and
 14 rows: deleting destructors, GetDefault, Set and constructors of CFontBankStateBlock and CStreamingFontBankStateBlock, ~vector and _M_clear of a CDefPointer pair vector, and four rows whose class tables were wrong (0x00DAC4F0, 0x00DAC650, 0x00DB2A70, 0x00BDFD80). Gate `KIT_B_DELDTOR_2_GATES_PASS` at 7c3657aa9a, 9 expected moves, none worse; four add-only opt-ins in two headers; one NOHOME_BOOK line (??_GCMovableResource at 0x009D5110).
 B's own review: 14 of 14 rows recompiled and match, 35 references with 0 BAD and 0 BAD VALUE.
 0x00A63630 keeps the one differing copy it has at HEAD, none gained.
+
+## 2026-12-22, B: B_DSHOW_1 handed over
+
+16 rows: eight functions of the DirectShow base classes under their SDK names, and ilog2 of libvorbis as one file static per file, as in retail. Gate `KIT_B_DSHOW_1_GATES_PASS` at c23ea59218, 8 expected moves; two rows leave agree_pdb because their old name (CTexture::Uninitialise) is that of the byte twin 0x009F9F70. No shared header edited, no class table in any object.
+One flag change: 0x00CA17A0 gets /Gr, the flag of its unit 0x00CA17C0 and of the whole library in `vendor_libs.tsv` (libvorbis-1.0.1).
+B's own review: 16 of 16 rows recompiled and match, 55 references with 0 BAD and 0 BAD VALUE, no differing copy. Five small row-local library classes are listed in the README with their reasons.
