@@ -764,7 +764,14 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     P_ = json.load(open(os.path.join(out, '_work', 'head_pairs.json')))['pairs']
     # (P2_VIL_4) an owner reached only by map-only HAND lines has no '#self' in head_pairs.json: its leaf is its unchanged self (self_symbols.tsv)
     sself = {q[0]: q[1] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 1}
-    W('OWNERS.tsv', 'address\tleaf\n', [(o, selfs[o][1] if o in selfs else (P_.get(o + '#self') or sself.get(o, ''))) for o in ok])
+    # (NE2_STREAMER_1, 2026-12-22) an EH funclet row has no self line: its leaf is the `// Leaf:` line of its source; an owner with none stops the build
+    def srcleaf(o):
+        for d in (os.path.join(out, 'stage', 'rebuild', 'src', 'compiled'), os.path.join('rebuild', 'src', 'compiled')):
+            f = os.path.join(d, ent[o]['Source']) if o in ent else ''
+            m = re.search(r'^// Leaf:[ \t]*(\S+)', open(f, encoding='utf-8', errors='replace').read(), re.M) if os.path.isfile(f) else None
+            if m: return m.group(1)
+        sys.exit('OWNERS.tsv: no self, no self_symbols line and no // Leaf: line for owner ' + o)
+    W('OWNERS.tsv', 'address\tleaf\n', [(o, selfs[o][1] if o in selfs else (P_.get(o + '#self') or sself.get(o) or srcleaf(o))) for o in ok])
     W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else ('the call / reference to 0x' + t.upper()) if t else 'a definition inside the object with no retail target (HAND, map only)') + ' (respell_batch)') for x, p, o, t, s in renames])
     W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
     # tools02d: the self line keeps the row's HEAD grade (an objeq-equal respell does not change it; S2_HDRA's MATCH rows), else RELOCATION_MATCH

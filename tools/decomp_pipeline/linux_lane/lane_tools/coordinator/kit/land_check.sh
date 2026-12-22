@@ -94,6 +94,9 @@ timeout 1800 python3 tools/decomp_pipeline/naming_status.py --out $L/trk0 --dump
 step 0b
 # 0b. HEAD objects of the owners (7b's baseline)
 owners=$(awk -F'\t' 'NR>1 && $1!=""{print $1}' $NR/OWNERS.tsv 2>/dev/null | tr '\n' ' ')
+# (NE2_STREAMER_1, 2026-12-22) an owner without a leaf stops here, also in a pre-check: step 5 would refuse it after three minutes
+noleaf=$(awk -F'\t' 'FILENAME ~ /SELF_SYMBOLS/{if($2!="")s[$1""]=1; next} FNR>1 && $1!="" && $2=="" && !($1"" in s){printf "%s ",$1}' $(ls $NR/SELF_SYMBOLS.tsv $NR/OWNERS.tsv 2>/dev/null) /dev/null)
+[ -z "$noleaf" ] || stop "OWNERS.tsv: no leaf for $noleaf"
 plan() { python3 - "$1" <<'PY'
 import re, sys
 ps = open('rebuild/build_candidates.ps1', encoding='utf-8-sig').read(); ent = {}
