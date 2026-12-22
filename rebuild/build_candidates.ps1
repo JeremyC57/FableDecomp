@@ -148139,6 +148139,7 @@ $catalog = @(
         Module = '_unattributed'
         Source = '00/c2/unattributed_CBuffer00c29ca0_00c29ca0.cpp'
         TestSource = '00/c2/unattributed_CBuffer00c29ca0_00c29ca0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c29ca0_TEST PASS'
     }
     [pscustomobject]@{

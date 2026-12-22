@@ -1,0 +1,11 @@
+# leaf ??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ  source_a=yes  
+EQ	EQ	00c21d80	b,c	pickany	7	7	n	n	??1PKCFailedAllocationHandler@@UAE@XZ
+EQ	EQ	00c21dc0	b,c	pickany	31	31	n	n	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+EQ_AMBIG	EQ	00c287e0	b,c	strong	136	136	n	n	??1PKCHandleBasedMemoryPool@@QAE@XZ
+EQ_AMBIG	NEQ	012134a0	c	strong	136	11	n	n	??1PKCHandleBasedMemoryPool@@QAE@XZ
+EQ_AMBIG	NEQ	012134ab	c	strong	136	14	n	n	??1PKCHandleBasedMemoryPool@@QAE@XZ
+EQ_AMBIG	NEQ	012134b9	c	strong	136	14	n	n	??1PKCHandleBasedMemoryPool@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L582
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L583
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L584
+EQ	EQ	012134c7	a2	static	10	-	n	n	__ehhandler$??1PKCHandleBasedMemoryPool@@QAE@XZ

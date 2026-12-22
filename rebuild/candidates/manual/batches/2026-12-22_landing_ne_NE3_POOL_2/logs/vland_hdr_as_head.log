@@ -1,0 +1,182 @@
+addr       parity           behav  name
+00c08880   RELOCATION_MATCH PASS   CString
+00c27ef0   WARN STANDIN_LEAF ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z (catalog PKCHandleBasedMemoryPool::InsertFreeArea; address-only name)
+00c27ef0   MATCH            PASS   InsertFreeArea
+00c28400   RELOCATION_MATCH PASS   Defragment
+00c28ae0   RELOCATION_MATCH PASS   PKCHandleBasedMemoryPool
+01212b52   RELOCATION_MATCH PASS   Unwind@01212b52
+01212b70   RELOCATION_MATCH PASS   Unwind@01212b70
+01212b94   RELOCATION_MATCH PASS   Unwind@01212b94
+01212bbe   RELOCATION_MATCH PASS   Unwind@01212bbe
+01212be8   RELOCATION_MATCH PASS   Unwind@01212be8
+01212c12   RELOCATION_MATCH PASS   Unwind@01212c12
+01212c36   RELOCATION_MATCH PASS   Unwind@01212c36
+01212c5a   RELOCATION_MATCH PASS   Unwind@01212c5a
+01212c78   RELOCATION_MATCH PASS   Unwind@01212c78
+01212cac   RELOCATION_MATCH PASS   Unwind@01212cac
+01212cca   RELOCATION_MATCH PASS   Unwind@01212cca
+01212cee   RELOCATION_MATCH PASS   Unwind@01212cee
+01212d18   RELOCATION_MATCH PASS   Unwind@01212d18
+01212d42   RELOCATION_MATCH PASS   Unwind@01212d42
+01212d6c   RELOCATION_MATCH PASS   Unwind@01212d6c
+01212d96   RELOCATION_MATCH PASS   Unwind@01212d96
+01212dc0   RELOCATION_MATCH PASS   Unwind@01212dc0
+01212dde   RELOCATION_MATCH PASS   Unwind@01212dde
+01212df6   RELOCATION_MATCH PASS   Unwind@01212df6
+01212e0e   RELOCATION_MATCH PASS   Unwind@01212e0e
+01212e26   RELOCATION_MATCH PASS   Unwind@01212e26
+012134b9   RELOCATION_MATCH PASS   Unwind@012134b9
+
+WINS: 26
+  00c08880 RELOCATION_MATCH CString::??0CString@@QAE@XZ
+  00c27ef0 MATCH PKCHandleBasedMemoryPool::?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z
+  00c28400 RELOCATION_MATCH PKCHandleBasedMemoryPool::?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ
+  00c28ae0 RELOCATION_MATCH PKCHandleBasedMemoryPool::??0PKCHandleBasedMemoryPool@@QAE@XZ
+  01212b52 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b70 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b94 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bbe RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212be8 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c12 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c36 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c5a RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c78 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212cac RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212cca RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212cee RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d18 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d42 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d6c RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d96 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dc0 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dde RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212df6 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e0e RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e26 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  012134b9 RELOCATION_MATCH _global::??1PKCHandleBasedMemoryPool@@QAE@XZ
+addr       parity           behav  name
+00c222d0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c222d0   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c222d0   WARN RELOC_NAME: ??0CTable_00c239b0@@QAE@J@Z -> 00c239b0 labelled '_global::NScript_CEvent_InitializeSubscriptions'
+00c222d0   WARN RELOC_NAME: ??0CTable_00c23c10@@QAE@J@Z -> 00c23c10 labelled 'PKCFrallocStatic<struct_PKCTRRedblackNode>::PKCFrallocStatic'
+00c222d0   WARN RELOC_NAME: ??0CView_00c252d0@@QAE@PAUCTable_00c23c10@@@Z -> 00c252d0 labelled 'CVtable_012b3f10::CVtable_012b3f10'
+00c222d0   WARN RELOC_NAME: ??0CView_00c25370@@QAE@PAUCTable_00c23c10@@@Z -> 00c25370 labelled 'CVtable_012b3f58::CVtable_012b3f58'
+00c222d0   WARN RELOC_NAME: ??0CView_00c25410@@QAE@PAUCTable_00c23c10@@@Z -> 00c25410 labelled 'CVtable_012b3ac8::CVtable_012b3ac8'
+00c222d0   WARN RELOC_NAME: ??0CView_00c25460@@QAE@PAUCTable_00c23c10@@@Z -> 00c25460 labelled 'CVtable_012b3b10::CVtable_012b3b10'
+00c222d0   WARN RELOC_NAME: ??0CTable_00c23e00@@QAE@J@Z -> 00c23e00 labelled '_global::NScript_CEvent_InitializeActionParameters'
+00c222d0   WARN RELOC_NAME: ??0CView_00c254b0@@QAE@PAUCTable_00c23c10@@@Z -> 00c254b0 labelled 'CVtable_012b3b58::CVtable_012b3b58'
+00c222d0   WARN RELOC_NAME: ??0CTable_00c24050@@QAE@J@Z -> 00c24050 labelled '_global::NScript_CEvent_InitializeMessageEvents'
+00c222d0   RELOCATION_MATCH PASS   CSoundEventSet
+00c27fd0   MATCH            PASS   FindFreeArea
+00c286f0   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c286f0   WARN RELOC_NAME: ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z -> 00c282e0 labelled 'CLandscapeFreeAreaList_00c282e0::MergeFreeArea'
+00c286f0   RELOCATION_MATCH PASS   GrowFreeArea
+00c29ca0   WARN STANDIN_LEAF ??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ (catalog _unattributed::~CBuffer_00c29ca0; names another function)
+00c29ca0   RELOCATION_MATCH PASS   ~CBuffer_00c29ca0
+01212b5a   RELOCATION_MATCH PASS   Unwind@01212b5a
+01212b7b   RELOCATION_MATCH PASS   Unwind@01212b7b
+01212ba2   RELOCATION_MATCH PASS   Unwind@01212ba2
+01212bcc   RELOCATION_MATCH PASS   Unwind@01212bcc
+01212bf6   RELOCATION_MATCH PASS   Unwind@01212bf6
+01212c20   RELOCATION_MATCH PASS   Unwind@01212c20
+01212c44   RELOCATION_MATCH PASS   Unwind@01212c44
+01212c62   RELOCATION_MATCH PASS   Unwind@01212c62
+01212c86   RELOCATION_MATCH PASS   Unwind@01212c86
+01212cb4   RELOCATION_MATCH PASS   Unwind@01212cb4
+01212cd5   RELOCATION_MATCH PASS   Unwind@01212cd5
+01212cfc   RELOCATION_MATCH PASS   Unwind@01212cfc
+01212d26   RELOCATION_MATCH PASS   Unwind@01212d26
+01212d50   RELOCATION_MATCH PASS   Unwind@01212d50
+01212d7a   RELOCATION_MATCH PASS   Unwind@01212d7a
+01212da4   RELOCATION_MATCH PASS   Unwind@01212da4
+01212dce   RELOCATION_MATCH PASS   Unwind@01212dce
+01212de6   RELOCATION_MATCH PASS   Unwind@01212de6
+01212dfe   RELOCATION_MATCH PASS   Unwind@01212dfe
+01212e16   RELOCATION_MATCH PASS   Unwind@01212e16
+012134a0   RELOCATION_MATCH PASS   Unwind@012134a0
+012134e3   RELOCATION_MATCH PASS   Unwind@012134e3
+
+WINS: 26
+  00c222d0 RELOCATION_MATCH CSoundEventSet::??0CSoundEventSet@@QAE@JJJ@Z
+  00c27fd0 MATCH PKCHandleBasedMemoryPool::?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z
+  00c286f0 RELOCATION_MATCH PKCHandleBasedMemoryPool::?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z
+  00c29ca0 RELOCATION_MATCH _unattributed::??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+  01212b5a RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b7b RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212ba2 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bcc RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bf6 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c20 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c44 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c62 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c86 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212cb4 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212cd5 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212cfc RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d26 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d50 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d7a RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212da4 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dce RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212de6 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dfe RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e16 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  012134a0 RELOCATION_MATCH _global::??1PKCHandleBasedMemoryPool@@QAE@XZ
+  012134e3 RELOCATION_MATCH _global::??0PKCHandleBasedMemoryPool@@QAE@XZ
+addr       parity           behav  name
+00c22520   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c22520   WARN RELOC_NAME: ??1PKCHandleBasedMemoryPool@@QAE@XZ -> 00c287e0 labelled 'CStackOwner_00c287e0::~CStackOwner_00c287e0'
+00c22520   WARN STANDIN_LEAF ??1CSoundEventSet@@QAE@XZ (catalog CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet; names another function)
+00c22520   RELOCATION_MATCH PASS   ~CEngineVSConstantBlockSet
+00c28200   MATCH            PASS   ClearFreeLists
+00c287e0   WARN STANDIN_LEAF ??1PKCHandleBasedMemoryPool@@QAE@XZ (catalog CStackOwner_00c287e0::~CStackOwner_00c287e0; names another function)
+00c287e0   RELOCATION_MATCH PASS   ~CStackOwner_00c287e0
+01212b4a   RELOCATION_MATCH PASS   Unwind@01212b4a
+01212b65   RELOCATION_MATCH PASS   Unwind@01212b65
+01212b86   RELOCATION_MATCH PASS   Unwind@01212b86
+01212bb0   RELOCATION_MATCH PASS   Unwind@01212bb0
+01212bda   RELOCATION_MATCH PASS   Unwind@01212bda
+01212c04   RELOCATION_MATCH PASS   Unwind@01212c04
+01212c2e   RELOCATION_MATCH PASS   Unwind@01212c2e
+01212c4c   RELOCATION_MATCH PASS   Unwind@01212c4c
+01212c70   RELOCATION_MATCH PASS   Unwind@01212c70
+01212c94   RELOCATION_MATCH PASS   Unwind@01212c94
+01212cbf   RELOCATION_MATCH PASS   Unwind@01212cbf
+01212ce0   RELOCATION_MATCH PASS   Unwind@01212ce0
+01212d0a   RELOCATION_MATCH PASS   Unwind@01212d0a
+01212d34   RELOCATION_MATCH PASS   Unwind@01212d34
+01212d5e   RELOCATION_MATCH PASS   Unwind@01212d5e
+01212d88   RELOCATION_MATCH PASS   Unwind@01212d88
+01212db2   RELOCATION_MATCH PASS   Unwind@01212db2
+01212dd6   RELOCATION_MATCH PASS   Unwind@01212dd6
+01212dee   RELOCATION_MATCH PASS   Unwind@01212dee
+01212e06   RELOCATION_MATCH PASS   Unwind@01212e06
+01212e1e   RELOCATION_MATCH PASS   Unwind@01212e1e
+012134ab   RELOCATION_MATCH PASS   Unwind@012134ab
+
+WINS: 25
+  00c22520 RELOCATION_MATCH CEngineVSConstantBlockSet::??1CSoundEventSet@@QAE@XZ
+  00c28200 MATCH PKCHandleBasedMemoryPool::?ClearFreeLists@PKCHandleBasedMemoryPool@@QAEXXZ
+  00c287e0 RELOCATION_MATCH _unattributed::??1PKCHandleBasedMemoryPool@@QAE@XZ
+  01212b4a RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b65 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b86 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bb0 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bda RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c04 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c2e RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c4c RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c70 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c94 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212cbf RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212ce0 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d0a RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d34 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d5e RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d88 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212db2 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dd6 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dee RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e06 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e1e RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  012134ab RELOCATION_MATCH _global::??1PKCHandleBasedMemoryPool@@QAE@XZ

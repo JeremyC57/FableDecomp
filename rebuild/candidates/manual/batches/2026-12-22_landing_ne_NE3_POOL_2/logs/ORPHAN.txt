@@ -1,0 +1,23 @@
+orphan check: 18 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14386 live self addresses added)
+orphan check: 18 symbols lose their last address
+orphan check: 238 landed candidate objects
+orphan check: preprocessor cache 233 hits, 5 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 238 hits, 0 compiled ($S/orphan_cache)
+  ??1CBuffer_00c29ca0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CStackOwner_00c287e0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CListener_00c287e0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CStackOwner_00c287e0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup@CStackOwner_00c287e0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@PAXKPAU2@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c27fd0@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CHandleBasedMemoryPool_Methods@@QAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@PKCHandleBasedMemoryPool@@QAE_NKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MergeBlocks@CLandscapeFreeAreaList_00c282e0@@QAEPAUSFreeArea_00c282e0@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MergeFreeArea@CLandscapeFreeAreaList_00c282e0@@QAEPAUSFreeArea_00c282e0@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHandleBasedMemoryPoolHeader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResizeArea_00c28290@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z: 0 landed objects define or reference it, 0 not cleared

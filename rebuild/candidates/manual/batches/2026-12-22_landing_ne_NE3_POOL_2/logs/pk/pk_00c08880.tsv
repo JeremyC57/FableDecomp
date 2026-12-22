@@ -1,0 +1,3 @@
+# leaf ??0CString@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+NOADDR	NOADDR	-	-	strong	19	-	n	n	?EmitDefaultConstructor@?A0xd5e91bbf@@YAXXZ

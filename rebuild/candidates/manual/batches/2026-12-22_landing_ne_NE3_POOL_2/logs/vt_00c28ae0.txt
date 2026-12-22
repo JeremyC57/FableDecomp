@@ -1,0 +1,8 @@
+00c28ae0.obj ??_7PKCFailedAllocationHandler@@6B@ retail 012b37fc slots 2 OK notes 0
+  BOUND 012b37fc from the landed bindings; stored by the instruction at 00c21d80, 00c21dc8, 00c22782
+  0 OK 00c21dc0 ??_EPKCFailedAllocationHandler@@UAEPAXI@Z ??_G by name
+  END next table 012b3804 starts here, stored by the instruction at 00c21de2
+00c28ae0.obj ??_7PKCHandleBasedMemoryPool@@6B@ retail 012b4098 slots 3 OK notes 0
+  BOUND 012b4098 from the landed bindings; stored by the instruction at 00c287fd, 00c28aff
+  END next table 012b40a4 starts here, stored by the instruction at 00c29eb0
+GATE2 OK

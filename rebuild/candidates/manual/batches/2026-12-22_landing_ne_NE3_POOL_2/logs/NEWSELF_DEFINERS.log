@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 36274 landed candidate objects
+orphan check: preprocessor cache 36265 hits, 9 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36273 hits, 1 compiled ($S/orphan_cache)
+  ??0CString@@QAE@XZ: 117 landed objects define or reference it, 117 not cleared
+  ??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCHandleBasedMemoryPool@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Initialise@PKCHandleBasedMemoryPool@@QAEXKJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z: 2 landed objects define or reference it, 2 not cleared

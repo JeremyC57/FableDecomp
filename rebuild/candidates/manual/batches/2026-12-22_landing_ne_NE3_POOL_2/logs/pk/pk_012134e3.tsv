@@ -1,0 +1,12 @@
+# leaf ??0PKCHandleBasedMemoryPool@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c21d80	a,b,c	pickany	7	7	y	y	??1PKCFailedAllocationHandler@@UAE@XZ
+EQ	EQ	00c21dc0	b,c	pickany	31	31	n	y	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0PKCFailedAllocationHandler@@QAE@XZ
+EQ	EQ	00c29ca0	b,c	pickany	42	42	n	n	??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QBEIXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	83	-	n	n	?_Buy@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAE_NI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L658
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0PKCHandleBasedMemoryPool@@QAE@XZ

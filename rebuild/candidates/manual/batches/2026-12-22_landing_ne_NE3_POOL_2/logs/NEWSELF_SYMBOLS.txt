@@ -1,0 +1,11 @@
+??0CString@@QAE@XZ
+??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+??1PKCHandleBasedMemoryPool@@QAE@XZ
+?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z
+?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z
+?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z
+?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z
+?Initialise@PKCHandleBasedMemoryPool@@QAEXKJ@Z
+?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ
+?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z
+?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z

@@ -1,0 +1,7 @@
+# leaf ??1CStackOwner_00c287e0@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CListener_00c287e0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??1CBuffer_00c29ca0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L360
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L361
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L362
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CStackOwner_00c287e0@@QAE@XZ

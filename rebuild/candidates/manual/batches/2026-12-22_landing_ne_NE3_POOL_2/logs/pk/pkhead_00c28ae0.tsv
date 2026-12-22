@@ -1,0 +1,9 @@
+# leaf ??0PKCHandleBasedMemoryPool@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFailedAllocationHandler@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?reserve@CHandleVector@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1CHandleVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPoolName@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFailedAllocationHandler@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CHandleVector@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L405
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0PKCHandleBasedMemoryPool@@QAE@XZ

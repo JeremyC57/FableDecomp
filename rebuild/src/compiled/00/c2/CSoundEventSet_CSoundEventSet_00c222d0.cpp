@@ -6,6 +6,12 @@
 // Callees: PKCTRRedblackTree 0x00C194F0 inside five inline keyed-tree wrappers (vtables 0x012B3EC8, 0x012B3BA8, 0x012B3860,
 //   0x012B38A8, 0x012B38F0), the table / view ctors, PKCHandleBasedMemoryPool 0x00C28AE0 + Initialise 0x00C28240.
 // Shape: one init-list entry per member, the pool initialised in the body.
+#define FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+#define FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_LIBPK_POOL_AREAS
+#include "libpk/PKCHandleBasedMemoryPool.h"
+
 struct PKCTRAllocator;
 class PKCTRRedblackTree {                          // libpk red-black tree, 0x28 bytes
 public:
@@ -59,14 +65,6 @@ struct CView_00c25370 { unsigned char _body[0x30]; CView_00c25370(CTable_00c23c1
 struct CView_00c25410 { unsigned char _body[0x30]; CView_00c25410(CTable_00c23c10* table); ~CView_00c25410(); };   // 0x00C25410
 struct CView_00c25460 { unsigned char _body[0x30]; CView_00c25460(CTable_00c23c10* table); ~CView_00c25460(); };   // 0x00C25460
 struct CView_00c254b0 { unsigned char _body[0x30]; CView_00c254b0(CTable_00c23c10* table); ~CView_00c254b0(); };   // 0x00C254B0
-
-class PKCHandleBasedMemoryPool {           // the libpk build of the handle pool (vtable 0x012B4098)
-public:
-    unsigned char _body[0x454];
-    PKCHandleBasedMemoryPool();                                  // 0x00C28AE0
-    ~PKCHandleBasedMemoryPool();
-    bool Initialise(unsigned long size, unsigned long flags);           // 0x00C28240
-};
 
 struct CSoundEventSet {
     CVtable_012b3ec8 m_eventTree;                  // +0x000

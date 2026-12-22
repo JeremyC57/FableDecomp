@@ -1,14 +1,24 @@
+// Behaviour test for 0x00C282E0: a freed area is merged with its free neighbours, first the next, then the previous one; the row's own source is compiled in.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-static char g_seq[64] = "";
-struct SArea { unsigned char _pad[0xe]; char m_state; unsigned char _p[9]; SArea* m_pPrev; SArea* m_pNext; };
-static SArea* g_a; static SArea* g_b; static SArea* g_c;
-struct CList { SArea* MergeBlocks(SArea* f, SArea* s) { std::strcat(g_seq, "M("); std::strcat(g_seq, f == g_a ? "a" : f == g_b ? "b" : "c"); std::strcat(g_seq, ","); std::strcat(g_seq, s == g_a ? "a" : s == g_b ? "b" : "c"); std::strcat(g_seq, ")"); return f; }
-    SArea* MergeFreeArea(SArea* area) { if (area->m_pNext && area->m_pNext->m_state == 'N') MergeBlocks(area, area->m_pNext); if (area->m_pPrev && area->m_pPrev->m_state == 'N') return MergeBlocks(area->m_pPrev, area); return area; } };
+#include "../src/compiled/00/c2/CLandscapeFreeAreaList00c282e0_MergeFreeArea_00c282e0.cpp"
 
-int main() {
-    CList l; SArea a, b, c; g_a = &a; g_b = &b; g_c = &c; std::memset(&a, 0, sizeof a); std::memset(&b, 0, sizeof b); std::memset(&c, 0, sizeof c); b.m_pPrev = &a; b.m_pNext = &c; a.m_state = 'N'; c.m_state = 'N';
-    SArea* r = l.MergeFreeArea(&b); if (r != &a || std::strcmp(g_seq, "M(b,c)M(a,b)")) { std::printf("00c282e0_TEST FAIL\n"); return 1; } g_seq[0] = 0; a.m_state = 'U'; r = l.MergeFreeArea(&b); if (r != &b || std::strcmp(g_seq, "M(b,c)")) { std::printf("00c282e0_TEST FAIL\n"); return 1; } g_seq[0] = 0; c.m_state = 'U'; r = l.MergeFreeArea(&b); if (r != &b || std::strcmp(g_seq, "")) { std::printf("00c282e0_TEST FAIL\n"); return 1; }
-    std::printf("00c282e0_TEST PASS\n"); return 0;
+static CHeader* g_first[4]; static CHeader* g_second[4]; static int g_n = 0;
+CHeader* PKCHandleBasedMemoryPool::CombineAreas(CHeader* first, CHeader* second) { g_first[g_n] = first; g_second[g_n++] = second; return first; }
+int main()
+{
+    int ok = 1;
+    PKCHandleBasedMemoryPool* pool = (PKCHandleBasedMemoryPool*)std::calloc(1, sizeof(PKCHandleBasedMemoryPool));   // no constructor: the members are set by hand
+    CHeader a, b, c; std::memset(&a, 0, sizeof a); b = c = a;
+    b.PrevContiguous = &a; b.NextContiguous = &c; a.Status = 'N'; c.Status = 'N';
+    if (pool->CombineAdjacentAreas(&b) != &a || g_n != 2 || g_first[0] != &b || g_second[0] != &c || g_first[1] != &a || g_second[1] != &b) ok = 0;
+    a.Status = 'T'; g_n = 0;
+    if (pool->CombineAdjacentAreas(&b) != &b || g_n != 1 || g_first[0] != &b || g_second[0] != &c) ok = 0;
+    c.Status = 'T'; g_n = 0;
+    if (pool->CombineAdjacentAreas(&b) != &b || g_n != 0) ok = 0;
+    b.PrevContiguous = 0; b.NextContiguous = 0;
+    if (pool->CombineAdjacentAreas(&b) != &b || g_n != 0) ok = 0;
+    std::printf(ok ? "00c282e0_TEST PASS\n" : "00c282e0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	00c27e60	split_unknown	->	agree_descriptive	1	?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ
+MOVE	00c27ea0	split_unknown	->	agree_descriptive	1	?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z
+MOVE	00c27ef0	split_unknown	->	standin	1	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z
+MOVE	00c27f50	split_unknown	->	agree_descriptive	1	?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z
+MOVE	00c27f80	split_unknown	->	agree_descriptive	1	?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z
+MOVE	00c27fd0	split_unknown	->	agree_descriptive	1	?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z
+MOVE	00c28240	split_unknown	->	agree_descriptive	1	?Initialise@PKCHandleBasedMemoryPool@@QAEXKJ@Z
+MOVE	00c28290	split_unknown	->	agree_descriptive	1	?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z
+MOVE	00c282e0	split_unknown	->	agree_descriptive	1	?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z
+MOVE	00c287e0	standin	->	agree_descriptive	1	??1PKCHandleBasedMemoryPool@@QAE@XZ
+MOVE	00c29ca0	standin	->	agree_descriptive	1	??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+MOVE	012134a0	standin	->	agree_std	1	??1PKCHandleBasedMemoryPool@@QAE@XZ
+MOVE	012134ab	standin	->	agree_std	1	??1PKCHandleBasedMemoryPool@@QAE@XZ
+MOVE	012134b9	standin	->	agree_std	1	??1PKCHandleBasedMemoryPool@@QAE@XZ
+MOVE	012b37fc	split_fixable	->	agree_descriptive	1	
+MOVE	012b4098	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

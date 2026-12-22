@@ -72,6 +72,28 @@ public:
         _Myend = 0;
     }
 #endif
+#ifdef FABLE_RETAIL_LIBPK_POOL_CONSTRUCTOR
+    // The VC7.1 (Dinkumware) default constructor. _Buy(0) stores the three null pointers and folds away; its call of _Xlen, which can throw, is why
+    // the pool's constructor 0x00C28AE0 has an exception frame although nothing in it throws.
+    vector() { _Buy(0); }
+    unsigned int max_size() const { return (unsigned int)-1 / sizeof(_Ty); }
+protected:
+    bool _Buy(unsigned int _Capacity)
+    {
+        _Myfirst = 0, _Mylast = 0, _Myend = 0;
+        if (_Capacity == 0)
+            return (false);
+        else if (max_size() < _Capacity)
+            _Xlen();                            // 0x00C28DC0
+        else {
+            _Myfirst = (_Ty*)::operator new(_Capacity * sizeof(_Ty));
+            _Mylast = _Myfirst;
+            _Myend = _Myfirst + _Capacity;
+        }
+        return (true);
+    }
+    void _Xlen() const;
+#endif
 };
 }
 
@@ -148,11 +170,22 @@ public:
     long                  NumAllocations;       // +0x14
     long                  LockCount;            // +0x18
     long                  LargestFreeArea;      // +0x1c
+#ifdef FABLE_RETAIL_LIBPK_POOL_AREAS
+    // Names of the engine twin's words (Ego_r.pdb CHandleBasedMemoryPool); the constructor 0x00C28AE0 stores 0x80000, 0x100000, 1 and 0x10.
+    unsigned long         MaxFreeSizeBeforeDefrag;      // +0x20
+    unsigned long         MaxFreeSizeBeforeFailure;     // +0x24
+    long                  m_28;                         // +0x28
+    long                  m_2c;                         // +0x2c
+    long                  MaxBlocksToTryOnPartialDefrag; // +0x30 (0x00C28240 stores its second argument)
+#else
     unsigned char         _pad20[0x34 - 0x20];
+#endif
 #ifdef FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
     PKCFailedAllocationHandler DefaultFailureHandler;
     PKCFailedAllocationHandler* FailureHandler;
+#ifndef FABLE_RETAIL_LIBPK_POOL_AREAS
     void ReleaseBuffer();
+#endif
 #ifdef FABLE_RETAIL_LIBPK_PANEL_FAILURE_HANDLER
     long Allocate(long* handle, long size);                                 // 0x00C28C20
     void SetFailureHandler(PKCFailedAllocationHandler* handler)             // inline; both PDBs: ?SetFailureHandler@CHandleBasedMemoryPool@@ of the engine twin
@@ -184,7 +217,22 @@ public:
 #endif
     PKCHandleBasedMemoryPool();
     ~PKCHandleBasedMemoryPool();
-    bool Initialise(unsigned long size, unsigned long flags);
+#endif
+#ifdef FABLE_RETAIL_LIBPK_POOL_AREAS
+    // Retail opt-in: the pool's own functions, with the names Ego_r.pdb gives them in the engine twin CHandleBasedMemoryPool. Declarations only.
+    void       ReleaseBuffer();                                                     // 0x00C27E60 (no PDB name)
+    ::CHeader* CreateArea(void* address, unsigned long size, ::CHeader* prev, ::CHeader* next);   // 0x00C27EA0
+    void       InsertFreeArea_00c27ef0(::CHeader* area);                            // 0x00C27EF0 (the landed spelling; the engine twin's name is InsertFreeArea)
+    void       RemoveFreeArea(::CHeader* area);                                     // 0x00C27F50
+    ::CHeader* CombineAreas(::CHeader* first, ::CHeader* second);                   // 0x00C27F80 (the libpk build returns the merged area)
+    ::CHeader* FindFreeArea(long size);                                             // 0x00C27FD0
+    void       ClearFreeLists() throw();                                            // 0x00C28200
+    ::CHeader* CombineAdjacentAreas(::CHeader* area);                               // 0x00C282E0 (the libpk build returns the merged area)
+    void       ResizeArea(::CHeader* area, long newSize);                           // 0x00C28290
+    void       Defragment();                                                        // 0x00C28400
+#endif
+#if defined(FABLE_RETAIL_LIBPK_POOL_AREAS) || defined(FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33)
+    void Initialise(unsigned long size, long maxBlocksToTry);                       // 0x00C28240
 #endif
 protected:
     void  InternalSetResource(long handle, void* resource);   // 0x00C28540

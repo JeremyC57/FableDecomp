@@ -1,3 +1,4 @@
+// Leaf: ?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z
 // PKCHandleBasedMemoryPool::GrowFreeArea(CHeader*&) -- relocate an adjacent block into a free area.
 // Retail00c286f0,231 bytes. Labels incorrectly call this PartialDefragment.
 // c27f50 RemoveFreeArea,c27fd0 FindFreeArea,c27ef0 InsertFreeArea,
@@ -23,7 +24,7 @@ class PKCHandleBasedMemoryPool { public:
  int TestIfAreaIsGrowable(CHeader*,int);
  int GrowFreeArea(CHeader*&);
  void RemoveFreeArea(CHeader*); // 00c27f50
- CHeader* FindFreeArea(int); // 00c27fd0
+ CHeader* FindFreeArea(long); // 00c27fd0
  __declspec(noinline) void InsertFreeArea_00c27ef0(CHeader*); // 00c27ef0
  void MoveArea(CHeader*,CHeader*); // 00c28580
  CHeader* CombineAdjacentAreas(CHeader*); // 00c282e0

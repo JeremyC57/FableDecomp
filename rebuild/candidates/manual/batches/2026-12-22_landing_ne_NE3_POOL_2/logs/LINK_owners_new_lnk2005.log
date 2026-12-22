@@ -1,0 +1,1 @@
+00c286f0.obj : error LNK2005: "public: void __thiscall PKCHandleBasedMemoryPool::InsertFreeArea_00c27ef0(struct CHeader *)" (?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z) already defined in 00c27ef0.obj

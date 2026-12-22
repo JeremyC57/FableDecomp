@@ -1,0 +1,45 @@
+01212cee.obj ??_7CVSConstantAmbient@@6B@ retail 012b3f10 slots 1 BAD notes 0
+  BOUND 012b3f10 from the landed bindings; stored by the instruction at 00c226e6, 00c25300, 00c2533d
+  0 BAD 00c24e70 ??_ECVSConstantAmbient@@UAEPAXI@Z want ?IsEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z
+  RETAIL_LONGER next dword 00c24ea0 is a manifest function start
+01212cee.obj ??_7CVSConstantBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ??_ECVSConstantBase@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01212cee.obj ??_7CVSConstantBump@@6B@ retail 012b38f0 slots 1 BAD notes 0
+  BOUND 012b38f0 from the landed bindings; stored by the instruction at 00c224b5, 00c2256d, 00c2329d
+  0 BAD 00c23340 ??_ECVSConstantBump@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c23340@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c23360 is a manifest function start
+01212cee.obj ??_7CVSConstantColour@@6B@ retail 012b38a8 slots 1 BAD notes 0
+  BOUND 012b38a8 from the landed bindings; stored by the instruction at 00c22493, 00c22590, 00c2313d
+  0 BAD 00c23200 ??_ECVSConstantColour@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c23200@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c23220 is a manifest function start
+01212cee.obj ??_7CVSConstantDirectional@@6B@ retail 012b3f58 slots 1 BAD notes 0
+  BOUND 012b3f58 from the landed bindings; stored by the instruction at 00c226c3, 00c253a0, 00c253dd
+  0 BAD 00c24fd0 ??_ECVSConstantDirectional@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c24fd0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c24ff0 is a manifest function start
+01212cee.obj ??_7CVSConstantFog@@6B@ retail 012b3860 slots 1 BAD notes 0
+  BOUND 012b3860 from the landed bindings; stored by the instruction at 00c22471, 00c225b3, 00c22f0d
+  0 BAD 00c230a0 ??_ECVSConstantFog@@UAEPAXI@Z want ?IsEqual@CVtable_012b3860@@UBEHPBX0@Z
+  RETAIL_LONGER next dword 00c230c0 is a manifest function start
+01212cee.obj ??_7CVSConstantMain@@6B@ retail 012b3ec8 slots 1 BAD notes 0
+  BOUND 012b3ec8 from the landed bindings; stored by the instruction at 00c22300, 00c22745, 00c25260
+  0 BAD 00c24d10 ??_ECVSConstantMain@@UAEPAXI@Z want ?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z
+  RETAIL_LONGER next dword 00c24d40 is a manifest function start
+01212cee.obj ??_7CVSConstantPointA@@6B@ retail 012b3ac8 slots 1 BAD notes 0
+  BOUND 012b3ac8 from the landed bindings; stored by the instruction at 00c2265a, 00c2267d, 00c226a0
+  0 BAD 00c24600 ??_ECVSConstantPointA@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c24600@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c24620 is a manifest function start
+01212cee.obj ??_7CVSConstantPointB@@6B@ retail 012b3b10 slots 1 BAD notes 0
+  BOUND 012b3b10 from the landed bindings; stored by the instruction at 00c22637, 00c2469d, 00c25490
+  0 BAD 00c24760 ??_ECVSConstantPointB@@UAEPAXI@Z want ?IsEqual@CUnprovenKeyedList_00c24760@@UBEHPAVCUnprovenItem_00c24760@@0@Z
+  RETAIL_LONGER next dword 00c24780 is a manifest function start
+01212cee.obj ??_7CVSConstantShadow@@6B@ retail 012b3ba8 slots 1 BAD notes 0
+  BOUND 012b3ba8 from the landed bindings; stored by the instruction at 00c2244f, 00c225d6, 00c249fd
+  0 BAD 00c24ac0 ??_ECVSConstantShadow@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c24ac0@@YG_NPAUT@@0@Z
+  RETAIL_LONGER next dword 00c24ae0 is a manifest function start
+01212cee.obj ??_7CVSConstantSpot@@6B@ retail 012b3b58 slots 1 BAD notes 0
+  BOUND 012b3b58 from the landed bindings; stored by the instruction at 00c225f9, 00c247fd, 00c254e0
+  0 BAD 00c248c0 ??_ECVSConstantSpot@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c248c0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c248e0 is a manifest function start
+GATE2 BAD

@@ -4310,9 +4310,7 @@ _CodaSource_SetPropertyFCUnlessAccepted@8	00c35f20	00c27670
 ?Add@CRegistry_00c27a60@@QAEXPAUCInventoryItem_00c27a60@@@Z	00c22040	00c27a60
 ?FreeBlockC_00c35980@@YGXPAX@Z	00c35980	00c27a60
 ?Remove@CRegistry_00c27a60@@QAEXPAUCInventoryItem_00c27a60@@@Z	00c21ea0	00c27a60
-?MergeBlocks@CLandscapeFreeAreaList_00c282e0@@QAEPAUSFreeArea_00c282e0@@PAU2@0@Z	00c27f80	00c282e0
 ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z	00c282e0	00c286f0
-?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@H@Z	00c27fd0	00c286f0
 ?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	00c28580	00c286f0
 ?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	00c27f50	00c286f0
 ?PushBack@CHandleVector_00c28a80@@QAEXABQAUSFreeArea_00c28a80@@@Z	00c29c30	00c28a80
@@ -8226,10 +8224,7 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 _CODA_3DSourceSetPosition@8	00c33fd0	00c27550
 _CODA_SetSourceVolume@8	00c35af0	00c27620
 ??_7CCodaPlayback@@6B@	012b4034	00c27af0
-?RemoveFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	00c27f50	00c27f80
-?CreateArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@PAXKPAU2@1@Z	00c27ea0	00c28240
 ?PoolAlloc@@YIPAXK@Z	00c16670	00c28240
-?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ	00c27e60	00c28240
 ??0CNode_00c372c0@@QAE@J@Z	00c194f0	00c372c0
 ??_7CContainer_00c372c0@@6B@	012b51f0	00c372c0
 ??0CRegisteredEntry_00c37990@@QAE@PAUCEntryHost_00c37990@@PAX@Z	00c47340	00c37990
@@ -18628,7 +18623,6 @@ _mdct_butterflies@12	00c9c400	00c9c620
 ??0CView_00c25460@@QAE@PAUCTable_00c23c10@@@Z	00c25460	00c222d0
 ??0CView_00c254b0@@QAE@PAUCTable_00c23c10@@@Z	00c254b0	00c222d0
 ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	00c194f0	00c222d0
-?Initialise@PKCHandleBasedMemoryPool@@QAE_NKK@Z	00c28240	00c222d0
 ??$_Ucopy@PAPAVCHeader@PKCHandleBasedMemoryPool@@@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV23@00@Z	00c29480	00c295b0
 ??$copy_backward@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@@std@@YIPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@00@Z	00c29290	00c295b0
 ??$fill@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@0ABQAV12@@Z	00c28fc0	00c295b0
@@ -18826,7 +18820,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ??1CAutoLock_00ca98e0@@QAE@XZ	00ca48c0	01216d00
 ??1CMyBaseObject@@QAE@XZ	00cacaf0	00ca7780
 ??1CPredicateOwner_00c473f0@@QAE@XZ	00c473f0	00c37b90
-??1CStackOwner_00c287e0@@QAE@XZ	00c287e0	00c22520
 ??1CTypedContainer_00c3ac40@@QAE@XZ	00c3ac40	00c2e140
 ??1CTypedContainer_00c3b1d0@@QAE@XZ	00c3b1d0	00c2e140
 ??1CVtable_012b3a94@@QAE@XZ	00c23ba0	00c22520
@@ -32004,9 +31997,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?FrameUpdate@CWillButtonHelperTimer@@QAEXXZ	008eddd0	007c93b0
 ?ProcessLevellingUpFX@CTCFireballSpell@@AAEXXZ	007c8de0	007c93b0
 ?_M_insert_overflow@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@IAEXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV345@ABU__false_type@2@I_N@Z	008ec070	008ec1a0
-??_7CListener_00c287e0@@6B@	012b37fc	00c287e0
-??_7CStackOwner_00c287e0@@6B@	012b4098	00c287e0
-?Cleanup@CStackOwner_00c287e0@@QAEXXZ	00c27e60	00c287e0
 ?CalcParams@CSalOpenAL2DVoice@@QAEXPBVCCoda2DSource@@I@Z	00c733d0	00c72e00
 ?ComputePitchScale@CAudioSource@@QAEXPBM_J@Z	00c71f80	00c72e00
 ?InitializeProperties@CAudioSource@@QAEKPAVCAudioObject@@PBUCAudioSourceProperties@@_J@Z	00c72af0	00c72e00
@@ -34278,7 +34268,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ?GetTarget_00c16800@CIntelligentPointer@@QAEPAVCThingCreatureBase@@XZ	00c16800	00c16950
 ?FindItem@CSoundEventSet@@QAEPAUCSoundEvent@@K@Z	00c21e60	00c11f00
 ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z	00c26580	00c123b0
-?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	00c27ef0	00c27f80
 ?Defragment@PKCHandleBasedMemoryPool@@QAEXXZ	00c28400	00c28c20
 ??0CMember8@N_00c34b30@@QAE@XZ	00c34b30	00c1fd60
 ??0CMember8@N_00c34dd0@@QAE@XZ	00c34dd0	00c1fe00
@@ -34298,7 +34287,6 @@ _vorbis_ftoi@8	00c89be0	00c8bb20
 ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@	0129f38c	00af1670
 ??_7CAudioParamBlock@@6B@	012b1e84	00c0a9a0
 ??_7CPixelShaderData@@6B@	012b2dec	00c17b10
-??_7CFailedAllocationHandler@@6B@	012b37fc	00c28ae0
 ??_7CActionParamString@@6B@	012b4e80	00c32ba0
 ??_7C3DAnimationUtil@@6B@	012b5d40	00c3f660
 ??_7CCreatureAction_SummonerFlameSlice@@6B@	012b8fcc	00c5d790
@@ -45166,7 +45154,6 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 ?ForwardToMemberVirtual_00c21e90@C@@QAEXXZ	00c21e90	00c21e90
 ?ForwardToMemberVirtual_00c21ea0@C@@QAEXXZ	00c21ea0	00c21ea0
 _ForwardCall_00c27540	00c27540	00c27540
-?ResizeArea_00c28290@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z	00c28290	00c28290
 ?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z	00c2d0c0	00c2d0c0
 ?GetIntMember_00c2d0f0@T@@QAEHXZ	00c2d0f0	00c2d0f0
 ?GetIntMember_00c2d900@@YIHPBE@Z	00c2d900	00c2d900
@@ -47601,3 +47588,8 @@ _CODA_EnvironmentRelease@4	00c33990	00c1c230
 ?SetupRenderStates@CRenderStateManager@@AAEXXZ	00a04630	00a07900
 ?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	00c265e0	00c265e0
 ?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	00c26630	00c26630
+?Initialise@PKCHandleBasedMemoryPool@@QAEXKJ@Z	00c28240	00c222d0
+??1PKCHandleBasedMemoryPool@@QAE@XZ	00c287e0	00c22520
+?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ	00c27e60	00c27e60
+?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z	00c27f80	00c27f80
+??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ	00c29ca0	00c29ca0

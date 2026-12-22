@@ -1,0 +1,8 @@
+# leaf ??1PKCHandleBasedMemoryPool@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c21d80	b,c	pickany	7	7	n	n	??1PKCFailedAllocationHandler@@UAE@XZ
+EQ	EQ	00c21dc0	b,c	pickany	31	31	n	y	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+EQ	EQ	00c29ca0	b,c	pickany	42	42	n	n	??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L582
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L583
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L584
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCHandleBasedMemoryPool@@QAE@XZ

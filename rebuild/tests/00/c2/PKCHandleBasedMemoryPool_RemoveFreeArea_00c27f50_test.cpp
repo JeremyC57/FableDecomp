@@ -1,42 +1,29 @@
-// behaviour test for 00c27f50: PKCHandleBasedMemoryPool::RemoveFreeArea -- unlink a header from its
-// free list through its back-link, repoint the successor's back-link, clear status and links.
+// Behaviour test for 0x00C27F50: the area leaves its free list and its list links are cleared; the row's own source is compiled in.
 #include <cstdio>
-struct CHeader {
-    void* Resource;
-    long Handle;
-    long Size;
-    short Padding;
-    unsigned char Status;
-    unsigned char Locked;
-    CHeader** RefAvailable;
-    CHeader* NextAvailable;
-    CHeader* PrevContiguous;
-    CHeader* NextContiguous;
-};
-static void RemoveFreeArea(CHeader* area)
-{
-    area->Status = 0;
-    *area->RefAvailable = area->NextAvailable;
-    if (area->NextAvailable)
-        area->NextAvailable->RefAvailable = area->RefAvailable;
-    area->RefAvailable = 0;
-    area->NextAvailable = 0;
-}
+#include <cstdlib>
+#include <cstring>
+#include "../src/compiled/00/c2/PKCHandleBasedMemoryPool_RemoveFreeArea_00c27f50.cpp"
+
+
 int main()
 {
-    CHeader a, b, c;
-    CHeader* list = &a;
-    a.RefAvailable = &list; a.NextAvailable = &b; a.Status = 'N';
-    b.RefAvailable = &a.NextAvailable; b.NextAvailable = &c; b.Status = 'N';
-    c.RefAvailable = &b.NextAvailable; c.NextAvailable = 0; c.Status = 'N';
     int ok = 1;
-    RemoveFreeArea(&b);
-    if (a.NextAvailable != &c || c.RefAvailable != &a.NextAvailable || b.RefAvailable || b.NextAvailable || b.Status != 0) ok = 0;
-    RemoveFreeArea(&a);
-    if (list != &c || c.RefAvailable != &list || a.Status != 0) ok = 0;
-    RemoveFreeArea(&c);
-    if (list != 0 || c.Status != 0 || c.RefAvailable) ok = 0;
-    if (!ok) { std::printf("00c27f50_TEST FAIL\n"); return 1; }
-    std::printf("00c27f50_TEST PASS\n");
-    return 0;
+    PKCHandleBasedMemoryPool* pool = (PKCHandleBasedMemoryPool*)std::calloc(1, sizeof(PKCHandleBasedMemoryPool));   // no constructor: the members are set by hand
+    CHeader a, b; std::memset(&a, 0, sizeof a); std::memset(&b, 0, sizeof b);
+    CHeader* head = &a;
+    a.Status = 'N'; a.RefAvailable = &head; a.NextAvailable = &b; b.Status = 'N'; b.RefAvailable = &a.NextAvailable;
+    pool->RemoveFreeArea(&a);
+    if (head != &b || b.RefAvailable != &head || a.Status != 0 || a.RefAvailable || a.NextAvailable || b.Status != 'N') ok = 0;
+    pool->RemoveFreeArea(&b);                               // the last one
+    if (head != 0 || b.Status != 0 || b.RefAvailable) ok = 0;
+    CHeader x, y, z; std::memset(&x, 0, sizeof x); y = z = x; CHeader* list = &x;      // the middle one of three, then the first, then the last
+    x.RefAvailable = &list; x.NextAvailable = &y; y.RefAvailable = &x.NextAvailable; y.NextAvailable = &z; z.RefAvailable = &y.NextAvailable; x.Status = y.Status = z.Status = 'N';
+    pool->RemoveFreeArea(&y);
+    if (x.NextAvailable != &z || z.RefAvailable != &x.NextAvailable || y.RefAvailable || y.NextAvailable || y.Status != 0) ok = 0;
+    pool->RemoveFreeArea(&x);
+    if (list != &z || z.RefAvailable != &list || x.Status != 0) ok = 0;
+    pool->RemoveFreeArea(&z);
+    if (list != 0 || z.Status != 0 || z.RefAvailable) ok = 0;
+    std::printf(ok ? "00c27f50_TEST PASS\n" : "00c27f50_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

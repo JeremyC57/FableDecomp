@@ -1,135 +1,29 @@
-// behaviour test for 0x00C28240 PKCHandleBasedMemoryPool::Initialise: release, allocate size + 16, align to 16, one free area
+// Behaviour test for 0x00C28240: the old buffer goes, a new one is aligned to 16 and becomes one free area; the row's own source is compiled in.
 #include <cstdio>
-#include <string.h>
-#include <stdlib.h>
+#include <cstdlib>
+#include <cstring>
+#include "../src/compiled/00/c2/PKCHandleBasedMemoryPool_Initialise_00c28240.cpp"
 
-struct CHeader {
-    void*          Resource;
-    long           Handle;
-    long           Size;
-    short          Padding;
-    unsigned char  Status;
-    unsigned char  Locked;
-    CHeader**      RefAvailable;
-    CHeader*       NextAvailable;
-    CHeader*       PrevContiguous;
-    CHeader*       NextContiguous;
-};
-
-static int g_inserted = 0, g_removed = 0, g_released = 0, g_moves = 0;
-static CHeader* g_lastInserted = 0;
-static unsigned long g_lastMoveSize = 0;
-
-struct CTestPool {
-    void*    Buffer;
-    void*    UnalignedBuffer;
-    long     PoolSize;
-    long     AllocatedSize;
-    long     MaxBlocksToTryOnPartialDefrag;
-    CHeader* FreeLists[256];
-    CHeader* HandleTable[16];
-    void RemoveFreeArea(CHeader* area) { ++g_removed; area->Status = 0; }
-    void InsertFreeArea(CHeader* area) { ++g_inserted; g_lastInserted = area; }
-    void ReleaseBuffer() { ++g_released; }
-    void MoveResource(void* resource, long, void* from, void* to, unsigned long size) { ++g_moves; g_lastMoveSize = size; memmove(to, from, size); (void)resource; }
-    CHeader* CreateArea(void* address, unsigned long size, CHeader* prev, CHeader* next);
-    CHeader* CombineAreas(CHeader* first, CHeader* second);
-    void ClearFreeLists();
-    void Initialise(long poolSize, long maxBlocksToTry);
-    void ResizeArea(CHeader* area, long newSize);
-    void MoveArea(CHeader* from, CHeader* to);
-};
-
-static void* PoolAlloc(unsigned long size) { return malloc(size); }
-
-CHeader* CTestPool::CreateArea(void* address, unsigned long size, CHeader* prev, CHeader* next)
+static CHeader* g_args[8]; static int g_n = 0;
+void PKCHandleBasedMemoryPool::InsertFreeArea_00c27ef0(CHeader* area) { g_args[g_n++] = area; }
+static void* g_at; static unsigned long g_bytes; static CHeader g_made;
+CHeader* PKCHandleBasedMemoryPool::CreateArea(void* address, unsigned long size, CHeader* prev, CHeader* next)
 {
-    CHeader* area = (CHeader*)address;
-    area->Size = size - sizeof(CHeader);
-    area->Padding = 0;
-    area->Status = 'N';
-    area->Locked = 0;
-    area->PrevContiguous = prev;
-    area->NextContiguous = next;
-    area->Resource = 0;
-    if (prev)
-        prev->NextContiguous = area;
-    if (next)
-        next->PrevContiguous = area;
-    return area;
+    g_at = address; g_bytes = size; g_made.PrevContiguous = prev; g_made.NextContiguous = next;
+    return &g_made;
 }
-
-CHeader* CTestPool::CombineAreas(CHeader* first, CHeader* second)
-{
-    RemoveFreeArea(first);
-    RemoveFreeArea(second);
-    CHeader* next = second->NextContiguous;
-    first->NextContiguous = next;
-    if (next)
-        next->PrevContiguous = first;
-    first->Size += second->Size + sizeof(CHeader);
-    first->Status = 'N';
-    InsertFreeArea(first);
-    return first;
-}
-
-void CTestPool::ClearFreeLists()
-{
-    memset(FreeLists, 0, sizeof(FreeLists));
-}
-
-void CTestPool::Initialise(long poolSize, long maxBlocksToTry)
-{
-    ReleaseBuffer();
-    PoolSize = poolSize;
-    MaxBlocksToTryOnPartialDefrag = maxBlocksToTry;
-    UnalignedBuffer = PoolAlloc(poolSize + 16);
-    Buffer = (void*)(((size_t)UnalignedBuffer + 15) / 16 * 16);
-    InsertFreeArea(CreateArea(Buffer, PoolSize, 0, 0));
-}
-
-void CTestPool::ResizeArea(CHeader* area, long newSize)
-{
-    long spare = area->Size - newSize;
-    if (spare > (long)sizeof(CHeader)) {
-        InsertFreeArea(CreateArea((char*)area + newSize + sizeof(CHeader), spare, area, area->NextContiguous));
-        area->Size = newSize;
-    } else {
-        area->Size = newSize;
-        area->Padding = (short)spare;
-    }
-}
-
-void CTestPool::MoveArea(CHeader* from, CHeader* to)
-{
-    long size = from->Size;
-    MoveResource(from->Resource, from->Handle, (char*)from + sizeof(CHeader), (char*)to + sizeof(CHeader), size);
-    RemoveFreeArea(to);
-    ResizeArea(to, size);
-    to->Resource = from->Resource;
-    to->Status = from->Status;
-    to->Handle = from->Handle;
-    to->Locked = from->Locked;
-    HandleTable[from->Handle] = to;
-    AllocatedSize += to->Padding - from->Padding;
-    from->Status = 'N';
-    InsertFreeArea(from);
-}
-
-static unsigned char g_arena[4096];
-
+static int g_released = 0; static unsigned long g_asked = 0; static char g_block[256];
+void PKCHandleBasedMemoryPool::ReleaseBuffer() { ++g_released; }
+void* __fastcall PoolAlloc(unsigned long size) { g_asked = size; return g_block + 3; }
 int main()
 {
-    CTestPool pool;
-    pool.Initialise(4096, 7);
-    CHeader* area = (CHeader*)pool.Buffer;
-    bool ok = g_released == 1 && pool.PoolSize == 4096 && pool.MaxBlocksToTryOnPartialDefrag == 7
-           && ((size_t)pool.Buffer & 15) == 0 && (char*)pool.Buffer >= (char*)pool.UnalignedBuffer
-           && (char*)pool.Buffer < (char*)pool.UnalignedBuffer + 16
-           && g_inserted == 1 && g_lastInserted == area && area->Size == (long)(4096 - sizeof(CHeader))
-           && area->Status == 'N' && area->PrevContiguous == 0 && area->NextContiguous == 0;
-    free(pool.UnalignedBuffer);
-    if (!ok) { std::printf("00c28240_TEST FAIL\n"); return 1; }
-    std::printf("00c28240_TEST PASS\n");
-    return 0;
+    int ok = 1;
+    PKCHandleBasedMemoryPool* pool = (PKCHandleBasedMemoryPool*)std::calloc(1, sizeof(PKCHandleBasedMemoryPool));   // no constructor: the members are set by hand
+    pool->Initialise(200, 16);
+    unsigned long at = (unsigned long)pool->Buffer;
+    if (g_released != 1 || g_asked != 216 || pool->PoolSize != 200 || pool->MaxBlocksToTryOnPartialDefrag != 16 || pool->UnalignedBuffer != g_block + 3) ok = 0;
+    if (at % 16 != 0 || at < (unsigned long)(g_block + 3) || at > (unsigned long)(g_block + 18)) ok = 0;
+    if (g_at != pool->Buffer || g_bytes != 200 || g_made.PrevContiguous || g_made.NextContiguous || g_n != 1 || g_args[0] != &g_made) ok = 0;
+    std::printf(ok ? "00c28240_TEST PASS\n" : "00c28240_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

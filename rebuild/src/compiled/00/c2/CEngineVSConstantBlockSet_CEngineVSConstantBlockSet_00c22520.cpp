@@ -17,12 +17,16 @@
 #define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
 #define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
 #define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
+#define FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+#define FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_LIBPK_POOL_AREAS
+#include "libpk/PKCHandleBasedMemoryPool.h"
 #include "libpk/PKCTRRedblackTree.h"
 #include "libpk/PKCFrallocStatic.h"   // the seven node pools: ~PKCFrallocStatic<PKCTRRedblackNode> 0x00C22A00, declared throw()
 struct CVtable_012b3a94 { unsigned char _b[0x18]; ~CVtable_012b3a94(); };     // 0x00C23BA0
 struct CVtable_012b3a9c { unsigned char _b[0x18]; ~CVtable_012b3a9c(); };     // 0x00C23FE0
 struct CVtable_012b3aa4 { unsigned char _b[0x1c]; ~CVtable_012b3aa4(); };     // 0x00C24240
-struct CStackOwner_00c287e0 { unsigned char _b[0x4]; ~CStackOwner_00c287e0(); };      // 0x00C287E0
 struct CVSConstantBase { virtual ~CVSConstantBase() { } long Register; };   // vtable 0x012B1AB0
 struct CVSConstantMain : CVSConstantBase { virtual ~CVSConstantMain() { } PKCTRRedblackTree Param; };
 struct CVSConstantAmbient : CVSConstantBase { virtual ~CVSConstantAmbient() { } PKCTRRedblackTree Param; };
@@ -60,7 +64,7 @@ struct CSoundEventSet {
     CVSConstantColour Colour;
     CVSConstantBump Bump;
     CVtable_012b3aa4 ResD;
-    CStackOwner_00c287e0 ResE;
+    PKCHandleBasedMemoryPool ResE;                       // the set's pool, destructor 0x00C287E0
     ~CSoundEventSet();
 };
 CSoundEventSet::~CSoundEventSet()

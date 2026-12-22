@@ -1,77 +1,19 @@
-// PKCHandleBasedMemoryPool::PKCHandleBasedMemoryPool() -- pool ctor: zero the buffer/size/count words +4..+0x18, the default failure handler at +0x34, clear the 256 free lists (ClearFreeLists), an empty handle vector at +0x440, FirstUnusedHandle = -1, the name string from the nil string 0x0139C900, then point FailureHandler at the default handler and set the four defrag/size defaults
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28AE0, length 158 bytes. Callees: ClearFreeLists @ 0x00C28200 (rep stosd of 0x100 dwords at +0x3c).
-// Label: the catalog's "CSoundDef::CSoundDef" is propagated. The class is this copy of PKCHandleBasedMemoryPool (0x00C27EF0..0x00C28A80):
-//   the callee 0x00C28200 is PKCHandleBasedMemoryPool::ClearFreeLists (labels_chunk223_corrections), the landed neighbours
-//   Lock 0x00C283C0 / FreeHandle 0x00C28610 / InternalAllocateHandle 0x00C28A80 / FindLargestFreeArea 0x00C28050 read the same
-//   retail layout (free lists +0x3c, handle table +0x440, FirstUnusedHandle +0x44c), and the dtor 0x00C287E0 (landed as
-//   "PKCHandleBasedMemoryPool") stores the same vtable 0x012B4098.
-// Layout: local retail view. Retail provably differs from engine/CHandleBasedMemoryPool.h (Ego_r: FailureHandler +0x34,
-//   FreeLists +0x38, FirstUnusedHandle +0x448, Name +0x44c): this ctor stores a vptr at +0x34 (an embedded default handler,
-//   vtable 0x012B37FC), sets +0x38 = &(+0x34), and ClearFreeLists zeroes +0x3c..+0x43c; +0x44c = -1 and +0x450 = the nil string.
-//   The +0x20..+0x2c words are named by offset (their Ego_r names do not fit the dword stores).
-// Shape: retail opens the /EHsc frame (and reserves the `this` home slot) but stores no EH state: ClearFreeLists() is non-throwing
-// (declared throw(); it is a bare rep stosd) and the only throwing call, an inline vector reserve(0) whose
-// `capacity() < 0` unsigned test folds away, disappears after the frame is laid out. A throwing ClearFreeLists() stores states
-// and homes `this`; a non-throwing ClearFreeLists() alone drops the frame; a same-TU ClearFreeLists() body changes the scheduling.
-// The identity of the folded call is not recoverable from the bytes; reserve(0) on the empty +0x440 vector is a stand-in.
+// PKCHandleBasedMemoryPool::PKCHandleBasedMemoryPool() -- zeroes the buffer, size and count words, clears the 256 free lists, makes the default failure handler the current one and sets the four defragmentation defaults
 // Leaf: ??0PKCHandleBasedMemoryPool@@QAE@XZ
 // Flags: /EHsc
-// Funclet fix (2026-11-09, chunk 896): retail FuncInfo 0x0136CED0 has ONE unwind action (+0x34 handler, funclet 0x012134E3); the reserve(0) stand-in in the body ran with the vector and name alive and gave three. As the vector's own constructor work (Dinkumware `vector() { _Buy(0); }`) it runs before the vector is alive, leaving state 0 only. Body bytes unchanged.
-void __cdecl operator delete(void* block) throw();       // 0x00BFE9BC
-
-class CFailedAllocationHandler { public:          // embedded at +0x34, vtable 0x012B37FC
-    virtual void v00();
-    ~CFailedAllocationHandler() { }
-};
-
-struct CHandleVector {                  // +0x440: {begin, end, capacity}
-    void* m_pBegin;
-    void* m_pEnd;
-    void* m_pCapacity;
-    CHandleVector() : m_pBegin(0), m_pEnd(0), m_pCapacity(0) { reserve(0); }   // the vector's own _Buy(0): runs before the vector is alive
-    void Reallocate(unsigned long bytes);
-    void reserve(unsigned long bytes) { if ((unsigned long)((char*)m_pCapacity - (char*)m_pBegin) < bytes) Reallocate(bytes); }
-    ~CHandleVector()
-    {
-        if (m_pBegin)
-            operator delete(m_pBegin);
-        m_pBegin = 0;
-        m_pEnd = 0;
-        m_pCapacity = 0;
-    }
-};
-
-extern char* _afxPchNil;                      // 0x0139C900 (the nil string block)
-
-struct CPoolName {                  // +0x450
-    long m_value;
-    CPoolName() : m_value((long)_afxPchNil) {}
-    ~CPoolName();                          // 0x00C0BA40
-};
-
-class PKCHandleBasedMemoryPool { public:              // vtable 0x012B4098
-    virtual void v00();
-    void* Buffer;                          // +0x04
-    void* UnalignedBuffer;                 // +0x08
-    long  PoolSize;                        // +0x0c
-    long  AllocatedSize;                   // +0x10
-    long  NumAllocations;                  // +0x14
-    long  LockCount;                       // +0x18
-    long  LargestFreeArea;                 // +0x1c
-    long m_20, m_24, m_28, m_2c;           // +0x20 .. +0x2c
-    long m_30;
-    CFailedAllocationHandler  DefaultFailureHandler;        // +0x34
-    CFailedAllocationHandler* FailureHandler;       // +0x38
-    unsigned long       FreeLists[0x100];    // +0x3c
-    long                m_43c;             // +0x43c
-    CHandleVector    Handles;          // +0x440
-    long                FirstUnusedHandle;             // +0x44c
-    CPoolName    Name;          // +0x450
-    void ClearFreeLists() throw();         // 0x00C28200 (rep stosd over FreeLists)
-    PKCHandleBasedMemoryPool();
-    ~PKCHandleBasedMemoryPool();
-};
-
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28AE0, length 158 bytes. Callee: ClearFreeLists 0x00C28200.
+// Name: descriptive (libpk has no PDB or RTTI). The class is this library's copy of the engine's CHandleBasedMemoryPool; it stores vftable 0x012B4098, as the destructor 0x00C287E0 does.
+// Layout: libpk/PKCHandleBasedMemoryPool.h. The pool holds its default failure handler (+0x34, vftable 0x012B37FC) and a pointer to the current one (+0x38); the engine's pool has only the pointer.
+// Shape: retail opens an exception frame but stores no state. ClearFreeLists does not throw; the frame comes from the handle vector's VC7.1 default constructor, `vector() { _Buy(0); }`,
+//   whose call of the throwing _Xlen (0x00C28DC0) folds away after the frame is laid out. Retail's FuncInfo 0x0136CED0 has one unwind action (the handler at +0x34, funclet 0x012134E3).
+#define FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+#define FABLE_RETAIL_LIBPK_EVENT_LISTS_PASS33
+#define FABLE_RETAIL_LIBPK_POOL_CONSTRUCTOR
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#define FABLE_RETAIL_LIBPK_POOL_AREAS
+#include "libpk/PKCHandleBasedMemoryPool.h"
 PKCHandleBasedMemoryPool::PKCHandleBasedMemoryPool()
     : Buffer(0), UnalignedBuffer(0), PoolSize(0), AllocatedSize(0), NumAllocations(0), LockCount(0),
       FailureHandler(0),
@@ -79,8 +21,8 @@ PKCHandleBasedMemoryPool::PKCHandleBasedMemoryPool()
 {
     ClearFreeLists();
     FailureHandler = &DefaultFailureHandler;
-    m_20 = 0x80000;
-    m_24 = 0x100000;
+    MaxFreeSizeBeforeDefrag = 0x80000;
+    MaxFreeSizeBeforeFailure = 0x100000;
     m_28 = 1;
     m_2c = 0x10;
 }

@@ -1,0 +1,2 @@
+# leaf ?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z  source_a=yes  
+EQ	EQ	00c27ef0	a,b,c	strong	81	81	y	y	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z

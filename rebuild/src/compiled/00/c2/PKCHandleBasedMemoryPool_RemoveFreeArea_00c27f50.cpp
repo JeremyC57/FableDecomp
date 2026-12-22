@@ -1,5 +1,6 @@
 // PKCHandleBasedMemoryPool::RemoveFreeArea(CHeader* area) -- unlink an area header from its free list (clear its status, splice the list through its back-link) and clear its list links
-// Leaf: RemoveFreeArea
+// Leaf: ?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z
+// Name: descriptive (libpk has no PDB or RTTI): Ego_r.pdb names this function RemoveFreeArea in the engine twin, CHandleBasedMemoryPool.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C27F50, 41 bytes (+ int3 padding).
 // Counterpart of the landed PKCHandleBasedMemoryPool::InsertFreeArea @ 0x00C27EF0; called six times
 // from the pool's allocate / defragment paths (0x00C27F8A, 0x00C27F96, 0x00C285AA, 0x00C28722,
@@ -10,26 +11,10 @@
 // members are not touched), but the function is a __fastcall member (`ret 4`, ecx free).
 // Shape: `*RefAvailable = NextAvailable`, then the successor's back-link is repointed; the status
 // byte store is scheduled first (one zero register, edx).
-#include "engine/CHandleBasedMemoryPool.h"
+#define FABLE_RETAIL_LIBPK_POOL_AREAS
+#include "libpk/PKCHandleBasedMemoryPool.h"
 
-struct CHandleBasedMemoryPoolHeader {           // PKCHandleBasedMemoryPool::CHeader
-    void* Resource;                             // +0x00
-    long Handle;                                // +0x04
-    long Size;                                  // +0x08
-    short Padding;                              // +0x0c
-    unsigned char Status;                       // +0x0e
-    unsigned char Locked;                       // +0x0f
-    CHandleBasedMemoryPoolHeader** RefAvailable;    // +0x10
-    CHandleBasedMemoryPoolHeader* NextAvailable;    // +0x14
-    CHandleBasedMemoryPoolHeader* PrevContiguous;   // +0x18
-    CHandleBasedMemoryPoolHeader* NextContiguous;   // +0x1c
-};
-
-struct CHandleBasedMemoryPool_Methods : CHandleBasedMemoryPool {
-    void RemoveFreeArea(CHandleBasedMemoryPoolHeader* area);
-};
-
-void CHandleBasedMemoryPool_Methods::RemoveFreeArea(CHandleBasedMemoryPoolHeader* area)
+void PKCHandleBasedMemoryPool::RemoveFreeArea(CHeader* area)
 {
     area->Status = 0;
     *area->RefAvailable = area->NextAvailable;

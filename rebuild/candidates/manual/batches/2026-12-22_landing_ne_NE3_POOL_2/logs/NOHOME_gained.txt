@@ -1,0 +1,11 @@
+00c08880	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c28ae0	??0?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00c28ae0	??0PKCFailedAllocationHandler@@QAE@XZ	listed: unbooked, unreached
+00c28ae0	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c28ae0	?_Buy@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAE_NI@Z	listed: unbooked, unreached
+00c28ae0	?max_size@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+012134e3	??0?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+012134e3	??0PKCFailedAllocationHandler@@QAE@XZ	listed: unbooked, unreached
+012134e3	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+012134e3	?_Buy@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAE_NI@Z	listed: unbooked, unreached
+012134e3	?max_size@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QBEIXZ	listed: unbooked, unreached

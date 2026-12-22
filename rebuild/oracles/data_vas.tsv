@@ -2936,7 +2936,7 @@ va	section	kind	evidence
 0x012B3600	.rdata	bound	??_7CNamedItem@@6B@ (witness 00c20230)
 0x012B3674	.rdata	bound	??_7CSoundEvent@@6B@ (witness 00c207f0)
 0x012B37DC	.rdata	bound	??_7CListener_00c21ba0@@6B@ (witness 00c21ba0)
-0x012B37FC	.rdata	bound	??_7CListener_00c287e0@@6B@ (witness 00c287e0)
+0x012B37FC	.rdata	bound	??_7PKCFailedAllocationHandler@@6B@ (witness 00c21d80)
 0x012B3804	.rdata	bound	??_7CVtable_012b3804@@6B@ (witness 00c22e00)
 0x012B380C	.rdata	bound	??_7CVtable_012b380c@@6B@ (witness 00c22e60)
 0x012B3820	.rdata	bound	??_7?$PKCFrallocStatic@UPKCTRRedblackNode@@@@6B@ (witness 00c23c10)
