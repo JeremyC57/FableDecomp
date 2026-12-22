@@ -1,0 +1,3 @@
+?macroFXGetITD@@YAIMM@Z
+_filter3dGetFilterPair
+_filter3dGetIndex

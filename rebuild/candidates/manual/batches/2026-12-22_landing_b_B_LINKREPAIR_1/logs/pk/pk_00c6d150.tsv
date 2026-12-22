@@ -1,0 +1,5 @@
+# leaf ?SetPosition@CSalRenderPanDelay@@UAEXMMMMPBM_N1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_cosf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sinf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?cos@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sin@@YAMM@Z

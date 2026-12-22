@@ -1,0 +1,2 @@
+00c6bdc0	?pow@@YAMMM@Z	listed: unbooked, unreached
+00c6bdc0	_powf	listed: unbooked, unreached

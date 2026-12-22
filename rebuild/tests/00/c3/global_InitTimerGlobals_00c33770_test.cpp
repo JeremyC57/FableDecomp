@@ -1,19 +1,18 @@
-// Behaviour test for 00c33770: InitTimerGlobals -- count 1, both links at the anchor
+// Behaviour test for 0x00C33770 InitTimerGlobals, linked against the row object: mode HRTF_FULL, both filter libraries at the filter table
+#define FABLE_RETAIL_FILTER3D
+#include "engine/CSalHrtf.h"
 #include <cstdio>
-struct CAnchor { long m_value; };
-static CAnchor g_anchor;
-struct CStaticRecord { long m_count; CAnchor* m_pFirst; CAnchor* m_pLast; };
-static CStaticRecord g_record = { 7, 0, 0 };
-static void InitTimerGlobals()
-{
-    g_record.m_count = 1;
-    g_record.m_pFirst = &g_anchor;
-    g_record.m_pLast = &g_anchor;
+extern "C" {
+HrtfMode g_HRTFMode = HRTF_NONE;
+const FirFilter* g_pFilterLib = 0;
+const FirFilter* g_pFilterLibHeadphones = 0;
+const FirFilter filter44[2 * 1111] = { { { 1 }, 2 } };
 }
+void InitTimerGlobals();
 int main()
 {
     InitTimerGlobals();
-    if (g_record.m_count != 1 || g_record.m_pFirst != &g_anchor || g_record.m_pLast != &g_anchor) { std::printf("00c33770_TEST FAIL\n"); return 1; }
+    if (g_HRTFMode != HRTF_FULL || g_pFilterLib != filter44 || g_pFilterLibHeadphones != filter44) { std::printf("00c33770_TEST FAIL\n"); return 1; }
     std::printf("00c33770_TEST PASS\n");
     return 0;
 }

@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00c3ff90   WARN STANDIN_LEAF _filter3dGetIndex (catalog _global::LookupAzimuthElevation; names another function)
+00c3ff90   RELOCATION_MATCH PASS   LookupAzimuthElevation
+00c6d150   WARN RELOC_NAME: _filter3dGetFilterPair -> 00c400d0 labelled '_global::LookupDirectionFilterPair'
+00c6d150   RELOCATION_MATCH PASS   SetPosition
+00c33770   RELOCATION_MATCH PASS   InitTimerGlobals
+
+WINS: 3
+  00c3ff90 RELOCATION_MATCH _global::_filter3dGetIndex
+  00c6d150 RELOCATION_MATCH CSalRenderPanDelay::?SetPosition@CSalRenderPanDelay@@UAEXMMMMPBM_N1@Z
+  00c33770 RELOCATION_MATCH _global::?InitTimerGlobals@@YAXXZ
+addr       parity           behav  name
+00c6bdc0   WARN STANDIN_LEAF ?macroFXGetITD@@YAIMM@Z (catalog _global::GetFrequencyTableEntry; names another function)
+00c6bdc0   RELOCATION_MATCH PASS   GetFrequencyTableEntry
+00c708a0   WARN RELOC_NAME: _filter3dGetFilterPair -> 00c400d0 labelled '_global::LookupDirectionFilterPair'
+00c708a0   RELOCATION_MATCH PASS   Update
+00c400d0   WARN RELOC_NAME: _filter3dGetIndex -> 00c3ff90 labelled '_global::LookupAzimuthElevation'
+00c400d0   WARN STANDIN_LEAF _filter3dGetFilterPair (catalog _global::LookupDirectionFilterPair; names another function)
+00c400d0   RELOCATION_MATCH PASS   LookupDirectionFilterPair
+
+WINS: 3
+  00c6bdc0 RELOCATION_MATCH _global::?macroFXGetITD@@YAIMM@Z
+  00c708a0 RELOCATION_MATCH CVtable_012bedcc::?Update@CVtable_012bedcc@@UAEXMMMMPBM_N1@Z
+  00c400d0 RELOCATION_MATCH _global::_filter3dGetFilterPair
+addr       parity           behav  name
+00c6be60   WARN RELOC_NAME: ?macroFXGetITD@@YAIMM@Z -> 00c6bdc0 labelled '_global::GetFrequencyTableEntry'
+00c6be60   RELOCATION_MATCH PASS   SAL_CalcMacroFxGains
+00c71270   WARN RELOC_NAME: _filter3dGetFilterPair -> 00c400d0 labelled '_global::LookupDirectionFilterPair'
+00c71270   RELOCATION_MATCH PASS   Update
+
+WINS: 2
+  00c6be60 RELOCATION_MATCH _global::?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z
+  00c71270 RELOCATION_MATCH CVtable_012bede0::?Update@CVtable_012bede0@@UAEXMMMMPBM_N1@Z

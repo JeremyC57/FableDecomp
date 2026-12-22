@@ -23004,7 +23004,7 @@ address	symbol	status	leaf_given
 00c335c0	_CODA_SetOutputConfig@8	RELOCATION_MATCH	_CODA_SetOutputConfig@8
 00c336b0	?SetTarget@CRenderTargetOwner_00c336b0@@QAEXPAX@Z	MATCH	SetTarget
 00c336f0	?AudioSystem_SetListenerTarget@@YGXPAX@Z	RELOCATION_MATCH	AudioSystem_SetListenerTarget
-00c33770	?InitTimerGlobals@@YAXXZ	RELOCATION_MATCH	InitTimerGlobals
+00c33770	?InitTimerGlobals@@YAXXZ	RELOCATION_MATCH	?InitTimerGlobals@@YAXXZ
 00c338c0	?SetTargetPosition@CScriptRenderBinding_00c338c0@@QAEXPAUCTrackedTransform_00c40450@@ABVC3DVector@@@Z	RELOCATION_MATCH	SetTargetPosition
 00c338f0	?SetTargetDirection@CScriptRenderBinding_00c338f0@@QAEXPAUCTrackedTransform_00c404a0@@ABVC3DVector@@@Z	RELOCATION_MATCH	SetTargetDirection
 00c33920	?SetOrientationVectorsFromCopies@@YGXPAVCRightHandedSet@@PBVC3DVector@@1@Z	RELOCATION_MATCH	SetOrientationVectorsFromCopies
@@ -23784,7 +23784,7 @@ address	symbol	status	leaf_given
 00c6b8c0	?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z	RELOCATION_MATCH	?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z
 00c6b9d0	?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z	RELOCATION_MATCH	?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z
 00c6bae0	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z	RELOCATION_MATCH	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z
-00c6bdc0	?GetFrequencyTableEntry@@YAKMM@Z	RELOCATION_MATCH	?GetFrequencyTableEntry@@
+00c6bdc0	?macroFXGetITD@@YAIMM@Z	RELOCATION_MATCH	?macroFXGetITD@@YAIMM@Z
 00c6be60	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	RELOCATION_MATCH	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z
 00c6bf60	?sal_alog@SalIIRFilter@@YAMM@Z	MATCH	?sal_alog@SalIIRFilter@@YAMM@Z
 00c6ca20	??0CSalRenderPanDelay@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012bed7c
@@ -33267,3 +33267,5 @@ address	symbol	status	leaf_given
 00c74230	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMI@Z	RELOCATION_MATCH	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMI@Z
 00c742c0	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMMI@Z	RELOCATION_MATCH	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMMI@Z
 00478706	??_GCAbilityTrackDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAbilityTrackDef@@UAEPAXI@Z
+00c3ff90	_filter3dGetIndex	RELOCATION_MATCH	_filter3dGetIndex
+00c400d0	_filter3dGetFilterPair	RELOCATION_MATCH	_filter3dGetFilterPair

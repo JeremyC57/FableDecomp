@@ -6,6 +6,8 @@
 #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
 #define FABLE_RETAIL_CSALRENDER_MEMBERS
 #define FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
+#define FABLE_RETAIL_FILTER3D
+#include "engine/CSalHrtf.h"
 #include "engine/CSalRenderPanDelaySSE2.h"
 #include "engine/CSalRenderPanDelayMMX.h"
 #include <cstdio>
@@ -41,16 +43,15 @@ void CSalRenderPanDelay::UpdateFilters(const bool bNew) { ++g_updates; g_lastNew
 static int g_lookups = 0;
 #define g_rebuilds g_updates
 #define g_lastImmediate g_lastNew
-struct SDirectionFilter { short m_coefficients[25]; unsigned short m_delay; };
-static SDirectionFilter g_left, g_right; static long g_table; static float g_az, g_el;
-void LookupDirectionFilterPair(long table, float azimuth, float elevation, const SDirectionFilter** first, const SDirectionFilter** second)
+static FirFilter g_left, g_right; static int g_table; static float g_az, g_el;
+extern "C" void __cdecl filter3dGetFilterPair(int table, float azimuth, float elevation, const FirFilter** first, const FirFilter** second)
 { ++g_lookups; g_table = table; g_az = azimuth; g_el = elevation; *first = &g_left; *second = &g_right; }
 static bool Near(float a, float b) { return std::fabs(a - b) < 1e-4f; }
 int main()
 {
     bool ok = true;
     CSalRender* r = new CSalRenderPanDelay;
-    g_left.m_delay = 7; g_right.m_delay = 11; g_master.m_outputChannels = 4;
+    g_left.timeDelay = 7; g_right.timeDelay = 11; g_master.m_outputChannels = 4;
     r->SetPosition(30.0f, 5.0f, 0.0f, 0.75f, 0, true, false);
     float s = (float)std::sin(30.0f * 0.017453292f) * 0.4f, c = (float)std::cos(30.0f * 0.017453292f) * 0.4f;
     ok = ok && g_lookups == 1 && g_table == 4 && g_az == 30.0f && g_el == 5.0f;
@@ -63,7 +64,7 @@ int main()
     r->SetPosition(30.0f, 5.0f, 0.0f, 0.75f, 0, false, false);
     ok = ok && g_rebuilds == 2 && At<unsigned>(r, 0x1fc) == 7 && At<float>(r, 0x20) == 0.75f;
     // a new delay pair and a new volume
-    g_left.m_delay = 3; r->SetPosition(30.0f, 5.0f, 0.0f, 0.5f, 0, false, true);
+    g_left.timeDelay = 3; r->SetPosition(30.0f, 5.0f, 0.0f, 0.5f, 0, false, true);
     ok = ok && g_rebuilds == 3 && !g_lastImmediate && At<unsigned>(r, 0x1fc) == 3 && At<unsigned>(r, 0x204) == 3 && At<float>(r, 0x20) == 0.5f;
     g_master.m_outputChannels = 2; At<float>(r, 0x1f0) = 9.0f;
     r->SetPosition(-45.0f, 0.0f, 0.0f, 0.75f, 0, false, false);

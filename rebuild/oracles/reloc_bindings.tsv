@@ -8131,8 +8131,6 @@ __imp__strncmp	01440138	00c2ecd0
 ?g_audioSystem@@3UCAudioSystem@@A	0143bb58	00c334d0
 ?GetFirstInfo@CAudioDevice@@QAEKXZ	00c3ea60	00c33590
 ?GetSecondInfo@CAudioDevice@@QAEKXZ	00c3ea80	00c33590
-?g_anchor_01443000@@3UCAnchor_01443000@@A	01443000	00c33770
-?g_record_0143bc18@@3UCStaticRecord_0143bc18@@A	0143bc18	00c33770
 ?SetError@CAudioSystem@@QAEXJ@Z	00c3d090	00c33dc0
 ?SetModeFlags@CAudioSystem@@QAEXK@Z	00c3db80	00c33dc0
 ?GetPitch@CAudioParamBlock@@QBEMMG@Z	00c0b130	00c34410
@@ -13212,7 +13210,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?g_cpuDetected@@3_NA	0143bc78	00c6b3a0
 ?g_cpuHasSSE2@@3_NA	0143bc7d	00c6b3a0
 ?g_cpuHasSSE@@3_NA	0143bc7c	00c6b3a0
-?g_frequencyTable@@3PAY0BP@EA	012b9610	00c6bdc0
 _kLevelScale	0125d640	00c6bdc0
 _kMinLevel	012b7b60	00c6bdc0
 _kOctaveScale	0125a4dc	00c6bdc0
@@ -15187,7 +15184,6 @@ __imp__SetCursor@4	014402f4	0099d660
 ?DeleteData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@SIXPAX@Z	00ae91d0	00ae8c30
 ?SetDefaultRenderStates@CEngine@@AAEXXZ	00b24850	00b25950
 ?RoundHalfDownToLong@@YAJM@Z	00c3ff70	00c3ff90
-?g_DirectionFilterTable_012b5e10@@3QBGB	012b5e10	00c3ff90
 ?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	009d58d0	00b41e50
 ?OpenStaticMap@CEngineLandscapeMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	00bdd0e0	00b41e50
 ?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	00bdf010	00b41e50
@@ -16691,7 +16687,6 @@ __01forward@24	00ca0ba0	00ca1060
 ?CreateDirectoryForFile@CAFile@@SIXABVCWideString@@@Z	00999620	0099a6a0
 ?GFGetLastWindowsError@@YI?AVCCharString@@XZ	00a5ed60	0099a6a0
 ?ValidatePathnameIsOnWriteableDrive@CAFile@@SIXABVCWideString@@@Z	00999970	0099a6a0
-?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z	00c400d0	00c6d150
 ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScript@@QAEXXZ	00cefcc0	00cefac0
 ?Tutorial_LowHealth@CGameflowAssistanceScript@NScript@@QAEXXZ	00ceffb0	00cefac0
 ?Tutorial_LowMagic@CGameflowAssistanceScript@NScript@@QAEXXZ	00cf0180	00cefac0
@@ -21104,7 +21099,6 @@ _IID_IMediaEvent	012aa084	00a3b9d0
 ?GetDanger@CState@CMusicManager@@QBE_NXZ	006bd780	006bd9b0
 ?PlayMusic@CMusicManager@@IAEXJABVCFadeTimes@1@J@Z	006bd900	006bd9b0
 _MusicFadeTimes	0137fae8	006bd9b0
-?LookupAzimuthElevation@@YAJMM@Z	00c3ff90	00c400d0
 ?AcquireVoiceA@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d520	00c43b30
 ?AcquireVoiceB@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d5f0	00c43b30
 ?ApplySlotA@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d440	00c43b30
@@ -33837,9 +33831,6 @@ _COS_45	013bad6c	0121ee10
 ?insert_unique@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@2@@Z	00a61360	00a614b0
 ?SetLungedThisFrame@@YAMXZ	00c62350	00c62370
 ??$GetAllThings@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z	0094b490	00947eb0
-?GetFrequencyTableEntry@@YAKMM@Z	00c6bdc0	00c6be60
-?g_directionGainsA@@3QAY0FA@$$CBMA	012b9d78	00c6be60
-?g_directionGainsB@@3QAY0FA@$$CBMA	012bc578	00c6be60
 ??0CProfile@@QAE@XZ	00c34aa0	00c1f7e0
 ?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z	00733cf0	006eb390
 ?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ	00789a60	00899c10
@@ -47527,3 +47518,13 @@ __real@37800080	012b3230	00c1bb00
 ??$_M_allocate_and_copy@PBVCAbilityTrackLevelDef@@@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEPAVCAbilityTrackLevelDef@@IPBV2@0@Z	00478a1e	004788ca
 ?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ	004e1bfb	004e1bfb
 ?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ	006568cf	006568cf
+_filter3dGetIndex	00c3ff90	00c3ff90
+_filterIndexTable	012b5e10	00c3ff90
+?macroFXGetITD@@YAIMM@Z	00c6bdc0	00c6bdc0
+_itdTable	012b9610	00c6bdc0
+_macroFXNearGain	012b9d78	00c6be60
+_macroFXFarGain	012bc578	00c6be60
+_filter3dGetFilterPair	00c400d0	00c6d150
+_filter44	01443000	00c33770
+_g_pFilterLib	0143bc1c	00c33770
+_g_pFilterLibHeadphones	0143bc20	00c33770

@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	012b5e10	standin	->	agree_descriptive	1	
+MOVE	012b9d78	agree_unverified	->	agree_descriptive	1	
+MOVE	012bc578	agree_unverified	->	agree_descriptive	1	
+MOVE	0143bc18	split_unknown	->	agree_descriptive	1	
+MOVE	0143bc1c	-	->	agree_descriptive	1	
+MOVE	0143bc20	-	->	agree_descriptive	1	
+MOVE	01443000	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

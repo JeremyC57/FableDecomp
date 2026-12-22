@@ -1,0 +1,1 @@
+HEAD	00c3ff90 (strong) v 0x00C3FF70 (strong): ?RoundHalfDownToLong@@YAJM@Z

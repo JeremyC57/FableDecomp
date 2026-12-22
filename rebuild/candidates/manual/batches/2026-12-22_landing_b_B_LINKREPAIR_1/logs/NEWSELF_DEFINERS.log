@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?macroFXGetITD@@YAIMM@Z: 0 landed objects define or reference it, 0 not cleared
+  _filter3dGetFilterPair: 0 landed objects define or reference it, 0 not cleared
+  _filter3dGetIndex: 0 landed objects define or reference it, 0 not cleared

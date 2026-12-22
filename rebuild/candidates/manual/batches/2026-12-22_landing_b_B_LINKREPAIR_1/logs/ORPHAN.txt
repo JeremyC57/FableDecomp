@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14359 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?GetFrequencyTableEntry@@YAKMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LookupAzimuthElevation@@YAJMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_DirectionFilterTable_012b5e10@@3QBGB: 0 landed objects define or reference it, 0 not cleared
+  ?g_anchor_01443000@@3UCAnchor_01443000@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_directionGainsA@@3QAY0FA@$$CBMA: 0 landed objects define or reference it, 0 not cleared
+  ?g_directionGainsB@@3QAY0FA@$$CBMA: 0 landed objects define or reference it, 0 not cleared
+  ?g_frequencyTable@@3PAY0BP@EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_record_0143bc18@@3UCStaticRecord_0143bc18@@A: 0 landed objects define or reference it, 0 not cleared

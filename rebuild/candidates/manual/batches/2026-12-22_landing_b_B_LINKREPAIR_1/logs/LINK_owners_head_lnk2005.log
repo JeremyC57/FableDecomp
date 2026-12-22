@@ -1,0 +1,1 @@
+00c6be60.obj : error LNK2005: "unsigned long __cdecl GetFrequencyTableEntry(float,float)" (?GetFrequencyTableEntry@@YAKMM@Z) already defined in 00c6bdc0.obj

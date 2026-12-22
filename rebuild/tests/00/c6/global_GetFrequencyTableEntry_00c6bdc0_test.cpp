@@ -3,7 +3,7 @@
 #endif
 #include "libpk/FtoL.h"
 #include <cstdio>
-// behaviour test of GetFrequencyTableEntry (0x00C6BDC0): table[round(|octaves| / 3)][round((level + 90) / 6)]
+// behaviour test of macroFXGetITD (0x00C6BDC0): table[round(|azimuth| / 3)][round((elevation + 90) / 6)]
 #ifdef _MSC_VER
 // libpk's inline-assembly truncation helper
 __forceinline long FloatToLongTrunc(float value)
@@ -31,29 +31,29 @@ inline long FloatToLongTrunc(float value)
 static const float kOctaveScale = 1.0f / 3.0f;
 static const float kMinLevel = -90.0f;
 static const float kLevelScale = 1.0f / 6.0f;
-unsigned char g_frequencyTable[4][31];
-unsigned long GetFrequencyTableEntry(float octaves, float level)
+unsigned char itdTable[61][31];
+unsigned int macroFXGetITD(const float fAzimuth, const float fElevation)
 {
-    long row;
-    if (octaves < 0.0f)
-        row = FloatToLongTrunc(0.5f - octaves * kOctaveScale);
+    int azIndex;
+    if (fAzimuth < 0.0f)
+        azIndex = FloatToLongTrunc(0.5f - fAzimuth * kOctaveScale);
     else
-        row = FloatToLongTrunc(octaves * kOctaveScale + 0.5f);
-    long column = FloatToLongTrunc((level - kMinLevel) * kLevelScale + 0.5f);
-    return g_frequencyTable[row][column];
+        azIndex = FloatToLongTrunc(fAzimuth * kOctaveScale + 0.5f);
+    int elIndex = FloatToLongTrunc((fElevation - kMinLevel) * kLevelScale + 0.5f);
+    return itdTable[azIndex][elIndex];
 }
 int main()
 {
-    for (int r = 0; r < 4; ++r) for (int c = 0; c < 31; ++c) g_frequencyTable[r][c] = (unsigned char)(r * 40 + c);
-    bool ok = GetFrequencyTableEntry(0.0f, -90.0f) == 0            // row 0, column 0
-           && GetFrequencyTableEntry(3.0f, -90.0f) == 40           // row 1
-           && GetFrequencyTableEntry(-3.0f, -90.0f) == 40          // the magnitude selects the row
-           && GetFrequencyTableEntry(-7.0f, -90.0f) == 80          // 7/3 = 2.33 -> 2
-           && GetFrequencyTableEntry(8.0f, -90.0f) == 120          // 8/3 = 2.67 -> 3
-           && GetFrequencyTableEntry(0.0f, 90.0f) == 30            // (90 + 90) / 6 = 30
-           && GetFrequencyTableEntry(0.0f, -84.0f) == 1
-           && GetFrequencyTableEntry(0.0f, -81.0f) == 2            // 9 / 6 = 1.5 -> 2 (half up on the positive side)
-           && GetFrequencyTableEntry(0.0f, -77.0f) == 2;           // 13 / 6 = 2.17 -> 2
+    for (int r = 0; r < 4; ++r) for (int c = 0; c < 31; ++c) itdTable[r][c] = (unsigned char)(r * 40 + c);
+    bool ok = macroFXGetITD(0.0f, -90.0f) == 0            // row 0, column 0
+           && macroFXGetITD(3.0f, -90.0f) == 40           // row 1
+           && macroFXGetITD(-3.0f, -90.0f) == 40          // the magnitude selects the row
+           && macroFXGetITD(-7.0f, -90.0f) == 80          // 7/3 = 2.33 -> 2
+           && macroFXGetITD(8.0f, -90.0f) == 120          // 8/3 = 2.67 -> 3
+           && macroFXGetITD(0.0f, 90.0f) == 30            // (90 + 90) / 6 = 30
+           && macroFXGetITD(0.0f, -84.0f) == 1
+           && macroFXGetITD(0.0f, -81.0f) == 2            // 9 / 6 = 1.5 -> 2 (half up on the positive side)
+           && macroFXGetITD(0.0f, -77.0f) == 2;           // 13 / 6 = 2.17 -> 2
     std::printf(ok ? "00c6bdc0_TEST PASS\n" : "00c6bdc0_TEST FAIL\n");
     return ok ? 0 : 1;
 }

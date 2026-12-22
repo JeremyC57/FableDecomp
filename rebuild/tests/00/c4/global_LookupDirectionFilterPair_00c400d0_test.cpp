@@ -1,63 +1,37 @@
-// Behaviour test for 0x00C400D0 LookupDirectionFilterPair(long table, float azimuth, float elevation, first, second)
+// Behaviour test for 0x00C400D0 filter3dGetFilterPair, linked against the row object
+#define FABLE_RETAIL_FILTER3D
+#include "engine/CSalHrtf.h"
 #include <stdio.h>
 
-struct SDirectionFilter { short m_coefficients[25]; unsigned short m_delay; };
-struct CStaticRecord_0143bc18 { long m_count; const SDirectionFilter* m_pFirst; const SDirectionFilter* m_pLast; };
-static SDirectionFilter g_tableFirst[400];
-static SDirectionFilter g_tableLast[400];
-static CStaticRecord_0143bc18 g_record_0143bc18 = { 1, g_tableFirst, g_tableLast };
-static float g_lastAzimuth;
-static long LookupAzimuthElevation(float azimuth, float elevation)   // stub: records the (folded) azimuth
+static FirFilter s_speakers[400];
+static FirFilter s_headphones[400];
+static float s_lastAzimuth;
+extern "C" {
+const FirFilter* g_pFilterLib = s_speakers;
+const FirFilter* g_pFilterLibHeadphones = s_headphones;
+int __cdecl filter3dGetIndex(float fAzimuth, float fElevation)   // stub: records the (folded) azimuth
 {
-    g_lastAzimuth = azimuth;
-    return (long)(azimuth + 180.0f) + (long)elevation;
+    s_lastAzimuth = fAzimuth;
+    return (int)(fAzimuth + 180.0f) + (int)fElevation;
 }
-
-static void LookupDirectionFilterPair(long table, float azimuth, float elevation, const SDirectionFilter** first,
-                                      const SDirectionFilter** second)   // the row's body
-{
-    const SDirectionFilter* filters;
-    switch (table) {
-    case 1:
-        filters = g_record_0143bc18.m_pLast;
-        break;
-    case 8:
-    case 64:
-        if (azimuth > 90.0f)
-            azimuth = 180.0f - azimuth;
-        else if (azimuth < -90.0f)
-            azimuth = -180.0f - azimuth;
-    case 4:
-        filters = g_record_0143bc18.m_pFirst;
-        break;
-    default:
-        return;
-    }
-    long index = LookupAzimuthElevation(azimuth, elevation);
-    if (azimuth >= 0.0f) {
-        *first = &filters[index];
-        *second = &filters[index + 1];
-    } else {
-        *second = &filters[index];
-        *first = &filters[index + 1];
-    }
 }
 
 int main()
 {
     int ok = 1;
-    const SDirectionFilter* a = 0;
-    const SDirectionFilter* b = 0;
-    LookupDirectionFilterPair(1, 10.0f, 0.0f, &a, &b);
-    ok &= a == &g_tableLast[190] && b == &g_tableLast[191];
-    LookupDirectionFilterPair(4, 120.0f, 0.0f, &a, &b);              // mode 4: no folding
-    ok &= g_lastAzimuth == 120.0f && a == &g_tableFirst[300] && b == &g_tableFirst[301];
-    LookupDirectionFilterPair(8, 120.0f, 0.0f, &a, &b);              // folded to 60
-    ok &= g_lastAzimuth == 60.0f && a == &g_tableFirst[240] && b == &g_tableFirst[241];
-    LookupDirectionFilterPair(64, -150.0f, 2.0f, &a, &b);            // folded to -30: negative, swapped
-    ok &= g_lastAzimuth == -30.0f && b == &g_tableFirst[152] && a == &g_tableFirst[153];
+    const FirFilter* a = 0;
+    const FirFilter* b = 0;
+    ok &= sizeof(FirFilter) == 0x34;
+    filter3dGetFilterPair(1, 10.0f, 0.0f, &a, &b);
+    ok &= a == &s_headphones[190] && b == &s_headphones[191];
+    filter3dGetFilterPair(4, 120.0f, 0.0f, &a, &b);              // stereo: no folding
+    ok &= s_lastAzimuth == 120.0f && a == &s_speakers[300] && b == &s_speakers[301];
+    filter3dGetFilterPair(8, 120.0f, 0.0f, &a, &b);              // folded to 60
+    ok &= s_lastAzimuth == 60.0f && a == &s_speakers[240] && b == &s_speakers[241];
+    filter3dGetFilterPair(64, -150.0f, 2.0f, &a, &b);            // folded to -30: negative, swapped
+    ok &= s_lastAzimuth == -30.0f && b == &s_speakers[152] && a == &s_speakers[153];
     a = b = 0;
-    LookupDirectionFilterPair(2, 10.0f, 0.0f, &a, &b);               // unknown mode: untouched
+    filter3dGetFilterPair(2, 10.0f, 0.0f, &a, &b);               // unknown configuration: untouched
     ok &= a == 0 && b == 0;
     printf(ok ? "00c400d0_TEST PASS\n" : "00c400d0_TEST FAIL\n");
     return ok ? 0 : 1;
