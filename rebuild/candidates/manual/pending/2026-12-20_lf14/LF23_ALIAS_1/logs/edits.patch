@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/44/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_LowerBound_00447c80.cpp b/rebuild/src/compiled/00/44/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_LowerBound_00447c80.cpp
-index 745b79c8d3..b499cd4393 100644
+index 745b79c8d3..ff1ecfeb18 100644
 --- a/rebuild/src/compiled/00/44/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_LowerBound_00447c80.cpp
 +++ b/rebuild/src/compiled/00/44/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_LowerBound_00447c80.cpp
-@@ -1,55 +1,31 @@
+@@ -1,55 +1,25 @@
 -// CVectorMap<long,CIntelligentPointer<CThing>,CKeyPairCompareLess<long,CIntelligentPointer<CThing> > >::LowerBound(const long& key) -- binary search of the sorted 12-byte entries for the first key not below `key`
 -// Leaf: ?LowerBound@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@ABJ@Z
 -// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
@@ -67,13 +67,7 @@ index 745b79c8d3..b499cd4393 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?LowerBound@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCT....
 +// Model: the caller 0x00446D10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00445BD0 binds this address as ?LowerBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z
-+//   0x00445C30 binds this address as ?LowerBound@CControlsMap@@QAEPAUSControlEntry@@PBJ@Z
-+//   0x00445CB0 binds this address as ?LowerBound@CControlMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z
-+//   0x00446B40 binds this address as ?LowerBound@CControlsMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z
-+//   0x00446B90 binds this address as ?LowerBound@CControlsMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_SHARED_CONTROLS_PASS29
 +#define FABLE_RETAIL_COMBAT_INPUT_PASS26
 +#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
@@ -91,10 +85,10 @@ index 745b79c8d3..b499cd4393 100644
 +
 +template std::pair<EGameAction, CCountedPointer<CInputTypeBase const> > const * CVectorMap<EGameAction, CCountedPointer<CInputTypeBase const>, CKeyPairCompareLess<EGameAction, CCountedPointer<CInputTypeBase const> > >::LowerBound(EGameAction const &) const;
 diff --git a/rebuild/src/compiled/00/44/unattributed_UpperBoundCVectorMap00447ce0_00447ce0.cpp b/rebuild/src/compiled/00/44/unattributed_UpperBoundCVectorMap00447ce0_00447ce0.cpp
-index 5d6f880369..ad299dac5e 100644
+index 5d6f880369..79d80f1ab2 100644
 --- a/rebuild/src/compiled/00/44/unattributed_UpperBoundCVectorMap00447ce0_00447ce0.cpp
 +++ b/rebuild/src/compiled/00/44/unattributed_UpperBoundCVectorMap00447ce0_00447ce0.cpp
-@@ -1,39 +1,29 @@
+@@ -1,39 +1,25 @@
 -// CVectorMap_00447ce0::UpperBound(const long&) -- binary search for the first 12-byte entry whose signed dword key at +0 is greater than the key
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00447CE0, oracle length 82 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -119,11 +113,7 @@ index 5d6f880369..ad299dac5e 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?UpperBound_CVectorMap_00447ce0@CVectorMap_00447ce0@@QAEPAUSEntry@@ABJ@Z.
 +// Model: the caller 0x00446D10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00445BD0 binds this address as ?UpperBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z
-+//   0x00445C30 binds this address as ?UpperBound@CControlsMap@@QAEPAUSControlEntry@@PBJ@Z
-+//   0x00445CB0 binds this address as ?UpperBound@CControlMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_SHARED_CONTROLS_PASS29
 +#define FABLE_RETAIL_COMBAT_INPUT_PASS26
 +#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
@@ -164,10 +154,10 @@ index 5d6f880369..ad299dac5e 100644
 \ No newline at end of file
 +template std::pair<EGameAction, CCountedPointer<CInputTypeBase const> > const * CVectorMap<EGameAction, CCountedPointer<CInputTypeBase const>, CKeyPairCompareLess<EGameAction, CCountedPointer<CInputTypeBase const> > >::UpperBound(EGameAction const &) const;
 diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450e92.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450e92.cpp
-index 365a176c3e..bd5e6c98a9 100644
+index 365a176c3e..e870dc4a8e 100644
 --- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450e92.cpp
 +++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450e92.cpp
-@@ -1,27 +1,17 @@
+@@ -1,27 +1,15 @@
 -#pragma optimize("s",on)
 -// Leaf: OnKill
 -struct Node {
@@ -189,9 +179,7 @@ index 365a176c3e..bd5e6c98a9 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
 +// Model: the caller 0x004621E9's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00451763 binds this address as @CActiveFile_BaseNotify@4
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
 +#include "stlport/fable_map.h"
 +#include "engine/EHeroTrainableStatType.h"
@@ -213,10 +201,10 @@ index 365a176c3e..bd5e6c98a9 100644
 +#pragma optimize("s", on)
 +template void std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, long> > >::clear();
 diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp
-index 98b82ccbb3..fe1aeea0df 100644
+index 98b82ccbb3..64c480bf98 100644
 --- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp
 +++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp
-@@ -1,26 +1,17 @@
+@@ -1,26 +1,15 @@
 -#pragma optimize("s",on)
 -// Leaf: OnKill
 -struct Node {
@@ -233,9 +221,7 @@ index 98b82ccbb3..fe1aeea0df 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
 +// Model: the caller 0x00462FE4's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x0045180F binds this address as ?clear@list_T_0045180f@std@@QAEXXZ
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
 +#include "stlport/fable_map.h"
 +enum EWorldMapNameGraphic;
@@ -261,10 +247,10 @@ index 98b82ccbb3..fe1aeea0df 100644
 +#pragma optimize("s", on)
 +template void std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long> >, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> > >::clear();
 diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp
-index ea25a800b9..0cdcd143a6 100644
+index ea25a800b9..cd7b76e672 100644
 --- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp
 +++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp
-@@ -1,15 +1,23 @@
+@@ -1,15 +1,21 @@
 -#pragma optimize("s",on)
 -// Leaf: OnKill
 -extern void __stdcall FreeNode_00450747(void* p);
@@ -289,9 +275,7 @@ index ea25a800b9..0cdcd143a6 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
 +// Model: the caller 0x0045C19F's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x0045185F binds this address as ?CActiveFile_Notify@@YIXPAUCActiveFile@@@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
 +#include "stlport/fable_map.h"
 +class CBlendedParticleEffectSet {    
@@ -305,10 +289,10 @@ index ea25a800b9..0cdcd143a6 100644
 +#pragma optimize("s", on)
 +template void std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet> >, std::less<long>, std::allocator<std::pair<long const, CBlendedParticleEffectSet> > >::clear();
 diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450ff9.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450ff9.cpp
-index 48b341a2ce..28ba3f080d 100644
+index 48b341a2ce..5a2778a1c1 100644
 --- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450ff9.cpp
 +++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450ff9.cpp
-@@ -1,15 +1,17 @@
+@@ -1,15 +1,15 @@
 -#pragma optimize("s",on)
 -// Leaf: OnKill
 -struct Node { void* p0; void* f4; Node* f8; Node* fc; };
@@ -333,9 +317,7 @@ index 48b341a2ce..28ba3f080d 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
 +// Model: the caller 0x0045C3CF's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x004518A0 binds this address as ?Close@CActiveFile@@QAEXXZ
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
 +#include "stlport/fable_map.h"
 +#include "engine/ECombatCreatureType.h"
@@ -343,10 +325,10 @@ index 48b341a2ce..28ba3f080d 100644
 +#pragma optimize("s", on)
 +template void std::_Rb_tree<ECombatCreatureType, std::pair<ECombatCreatureType const, long>, std::_Select1st<std::pair<ECombatCreatureType const, long> >, std::less<ECombatCreatureType>, std::allocator<std::pair<ECombatCreatureType const, long> > >::clear();
 diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00451159.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00451159.cpp
-index b3c1138660..6f95d3d232 100644
+index b3c1138660..4472b4ffc8 100644
 --- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00451159.cpp
 +++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00451159.cpp
-@@ -1,30 +1,17 @@
+@@ -1,30 +1,15 @@
 -#pragma optimize("s",on)
 -// Leaf: OnKill
 -struct ListHead {
@@ -363,9 +345,7 @@ index b3c1138660..6f95d3d232 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
 +// Model: the caller 0x0045E1AE's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x004519C2 binds this address as ?CActiveFile_step@@YIXPAUCActiveFile@@@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
 +#include "stlport/fable_map.h"
 +#include "engine/EOpinionDeedType.h"
@@ -395,10 +375,10 @@ index b3c1138660..6f95d3d232 100644
 +#pragma optimize("s", on)
 +template void std::_Rb_tree<EOpinionDeedType, std::pair<EOpinionDeedType const, bool>, std::_Select1st<std::pair<EOpinionDeedType const, bool> >, std::less<EOpinionDeedType>, std::allocator<std::pair<EOpinionDeedType const, bool> > >::clear();
 diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511a6.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511a6.cpp
-index f6a58ce8f5..795ccaf280 100644
+index f6a58ce8f5..64e12b12af 100644
 --- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511a6.cpp
 +++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511a6.cpp
-@@ -1,25 +1,17 @@
+@@ -1,25 +1,15 @@
 -#pragma optimize("s",on)
 -// Leaf: OnKill
 -struct Node {
@@ -420,9 +400,7 @@ index f6a58ce8f5..795ccaf280 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAUList@@@Z.
 +// Model: the caller 0x0045E694's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00451A03 binds this address as @CActiveFile_helper_004511a6@4
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
 +#include "stlport/fable_map.h"
 +#include "engine/EOpinionAttitudeType.h"
@@ -442,10 +420,10 @@ index f6a58ce8f5..795ccaf280 100644
 +#pragma optimize("s", on)
 +template void std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool> >, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, bool> > >::clear();
 diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511f3.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511f3.cpp
-index da5fa2aefd..9fb3e9d52d 100644
+index da5fa2aefd..56afbf0428 100644
 --- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511f3.cpp
 +++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004511f3.cpp
-@@ -1,16 +1,17 @@
+@@ -1,16 +1,15 @@
 -#pragma optimize("s",on)
 -// Leaf: OnKill
 -struct Node { Node* self0; unsigned int f4; Node* f8; Node* fc; };
@@ -471,9 +449,7 @@ index da5fa2aefd..9fb3e9d52d 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
 +// Model: the caller 0x0045F03A's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00451A44 binds this address as ?CActiveFile_Notify_004511f3@@YIXPAUCActiveFile@@@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
 +#include "stlport/fable_map.h"
 +#include "engine/EOpinion.h"
@@ -481,10 +457,10 @@ index da5fa2aefd..9fb3e9d52d 100644
 +#pragma optimize("s", on)
 +template void std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float> >, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >::clear();
 diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004512da.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004512da.cpp
-index 4d10b1599d..bb33162536 100644
+index 4d10b1599d..5aa8616fd6 100644
 --- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004512da.cpp
 +++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_004512da.cpp
-@@ -1,26 +1,17 @@
+@@ -1,26 +1,15 @@
 -#pragma optimize("s",on)
 -// Leaf: OnKill
 -extern void __stdcall freefn(void* p);
@@ -496,9 +472,7 @@ index 4d10b1599d..bb33162536 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
 +// Model: the caller 0x00461BF0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00451B07 binds this address as ?clear@list_T_00451b07@std@@QAEXXZ
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
 +#include "stlport/fable_map.h"
 +#include "engine/EWeaponClass.h"
@@ -529,10 +503,10 @@ index 4d10b1599d..bb33162536 100644
 +#pragma optimize("s", on)
 +template void std::_Rb_tree<EWeaponClass, EWeaponClass, std::_Identity<EWeaponClass>, std::less<EWeaponClass>, std::allocator<EWeaponClass> >::clear();
 diff --git a/rebuild/src/compiled/00/49/STLvectorCTexture_erase_0049b3b0.cpp b/rebuild/src/compiled/00/49/STLvectorCTexture_erase_0049b3b0.cpp
-index ab5c1ebc6f..c1dc5be991 100644
+index ab5c1ebc6f..c704606696 100644
 --- a/rebuild/src/compiled/00/49/STLvectorCTexture_erase_0049b3b0.cpp
 +++ b/rebuild/src/compiled/00/49/STLvectorCTexture_erase_0049b3b0.cpp
-@@ -1,61 +1,43 @@
+@@ -1,61 +1,41 @@
 -// std::vector<CTexture>::erase(CTexture*, CTexture*) -- STLport range erase of 8-byte textures: assign the tail [last, finish) down onto first, destroy the vacated tail and pull finish back; returns first
 -// Leaf: erase
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049B3B0, 104 bytes, `ret 8` (__fastcall: this -> ebp, first and last on
@@ -558,9 +532,7 @@ index ab5c1ebc6f..c1dc5be991 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?erase@CTextureVector@@QAEPAVCTexture@@PAV2@0@Z.
 +// Model: the caller 0x00499D90's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x0049B7F0 binds this address as ?erase@?$vector@VCTexture@@@std@@QAEPAVCTexture@@PAV3@0@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CWIDESTRING
  #define FABLE_RETAIL_CTEXTURE
@@ -637,213 +609,11 @@ index ab5c1ebc6f..c1dc5be991 100644
 +extern bool   g_bSaveLoadFailed;
 +
 +template CTexture * std::vector<CTexture, std::allocator<CTexture> >::erase(CTexture *, CTexture *);
-diff --git a/rebuild/src/compiled/00/4a/CMessageEventManager_FindMostRecentMessage_004ab8b0.cpp b/rebuild/src/compiled/00/4a/CMessageEventManager_FindMostRecentMessage_004ab8b0.cpp
-index d72dd3db2a..7a2d0be8b9 100644
---- a/rebuild/src/compiled/00/4a/CMessageEventManager_FindMostRecentMessage_004ab8b0.cpp
-+++ b/rebuild/src/compiled/00/4a/CMessageEventManager_FindMostRecentMessage_004ab8b0.cpp
-@@ -1,35 +1,163 @@
--// CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType>(const CMessageEventFilter_IsOfType& filter) -- the first event of the message list (+4, newest first) accepted by the filter (operator() @ 0x006AF1C0), null when none
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AB8B0, length 57 bytes.
--// Callees: CMessageEventFilter_IsOfType::operator()(CMessageEvent*) @ 0x006AF1C0 (the label CMessageEventFilter_HasExtraData is propagated over the byte-identical body). PDB: CMessageEventManager = { CWorld* World; list<CMessageEvent> Messages (+4) }. Shape: the manager in ebx, the filter in ebp, the node in esi and the event (node + 8) in edi, the sentinel re-read for every pass (the filter may alias), `ret 4`.
--class CMessageEvent;                              // PDB layout: Type +8, OriginatorUID +0x20, TimeStamp +0x34, Lifespan +0x38, MessageID +0x40, POriginator +0x48 (0x58 bytes)
--struct SMessageNode {                              // the STLport-style list node: next, prev, then the event at +8
--    SMessageNode*  m_pNext;
--    SMessageNode*  m_pPrev;
--    unsigned char  m_value[0x58];                  // +0x08 CMessageEvent
--    CMessageEvent* GetEvent() { return (CMessageEvent*)m_value; }
--};
--struct CMessageList {                              // list<CMessageEvent>: one sentinel pointer, no size word (size() walks)
--    SMessageNode* m_pHead;
--};
--
--class CMessageEventFilter_IsOfType { public:
--    long Type;
--    bool operator()(const CMessageEvent& event) const;   // 0x006AF1C0 Ego_r/FableWin ??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z
--};
--
--class CWorld;
--class CMessageEventManager { public:
--    CWorld*      World;                            // +0x00
--    CMessageList Messages;                         // +0x04
--    template<class TFilter> CMessageEvent* FindMostRecentMessage(const TFilter& filter)
--    {
--        for (SMessageNode* node = Messages.m_pHead->m_pNext; node != Messages.m_pHead; node = node->m_pNext) {
--            CMessageEvent* event = node->GetEvent();   // a local: retail keeps node + 8 in a register and returns it
--            if (filter(*event))
--                return event;
--        }
--        return 0;
-+// public: class CMessageEvent const * __thiscall CMessageEventManager::FindMostRecentMessage<class CMessageEventFilter_IsOfType>(class CMessageEventFilter_IsOfType const &) const
-+// Leaf: ??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AB8B0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
-+// Name (PDB, pdb): the retail caller 0x006D0830 (CTCWife::GlobalUpdate) binds this address under this spelling (census) and the
-+//   tracker's PDB name set spells it so.
-+//   Was the stand-in spelling ??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessag....
-+// Model: the caller 0x006D0830's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x006E7920 binds this address as ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z
-+//   0x007173D0 binds this address as ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z
-+//   0x0072EE30 binds this address as ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z
-+//   0x00771DE0 binds this address as ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z
-+//   0x008942C0 binds this address as ?Find@CMgr@@QAEPAXPAH@Z
-+//   0x0093DFC0 binds this address as ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z
-+//   0x0096EB40 binds this address as ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@PAVCMessageEventFilter_IsOfType@@@Z
-+//   0x009825F0 binds this address as ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@PAVCMessageEventFilter_IsOfType@@@Z
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CWIDESTRING
-+#define FABLE_RETAIL_CCLASS
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CTCBASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHINGPHYSICAL
-+#define FABLE_RETAIL_CTHINGGAMEOBJECT
-+#define FABLE_RETAIL_CTHINGCREATUREBASE
-+#define FABLE_RETAIL_CTHINGAICREATURE
-+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
-+#define FABLE_RETAIL_CTHINGBUILDING
-+#define FABLE_RETAIL_CPLAYERMANAGER
-+#define FABLE_RETAIL_PLAYER
-+#define FABLE_RETAIL_CWORLD
-+#define FABLE_RETAIL_CGAMECOMPONENT
-+#define FABLE_RETAIL_CMAINGAMECOMPONENT
-+#define FABLE_RETAIL_SCOPED_PTR
-+#define FABLE_RETAIL_CDISPLAYENGINE
-+#define FABLE_RETAIL_CPLAYERGUI
-+#define FABLE_RETAIL_CSUBTITLERENDERER
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
-+#define FABLE_RETAIL_CTCVILLAGE
-+#define FABLE_RETAIL_CTCPHYSICSBASE
-+#define FABLE_RETAIL_CTCSOUNDPLAYER
-+#define FABLE_RETAIL_CTCBUYABLEHOUSE
-+#define FABLE_RETAIL_CTCWIFE
-+#define FABLE_RETAIL_CHEROMARRIAGEDEF
-+#define FABLE_RETAIL_CGAMECAMERAMANAGER
-+#define FABLE_RETAIL_CAIGAMECAMERABASE
-+#define FABLE_RETAIL_C3DVECTOR
-+#define FABLE_RETAIL_NSCRIPT
-+#define FABLE_RETAIL_STLP_VECTOR
-+#define FABLE_RETAIL_CRESOURCELIST
-+#define FABLE_RETAIL_CDEFINITIONMANAGER
-+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
-+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
-+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
-+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
-+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
-+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_ISOPEN
-+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
-+#define FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT
-+#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
-+#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT
-+#define FABLE_RETAIL_CTCWIFE_MARRY
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
-+#define FABLE_RETAIL_CMESSAGEEVENT
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_CTCVILLAGE_TCI
-+#define FABLE_RETAIL_CTCPHYSICSBASE_STATTYPE
-+#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
-+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX
-+#define FABLE_RETAIL_CDISPLAYENGINE_ISSCREENFULLYFADEDOUT
-+#define FABLE_RETAIL_CFADEINFADEOUTBASE_OPEN
-+#define FABLE_RETAIL_CWORLD_GAMESCRIPTINTERFACE
-+#define FABLE_RETAIL_CGAMETIMEMANAGER_FULL
-+#define FABLE_RETAIL_CTHINGCREATUREBASE_AUTOPLACENEAR
-+#define FABLE_RETAIL_CTCVILLAGE_ONHEROSLEPT
-+#define FABLE_RETAIL_CGAMECAMERAMANAGER_RESETCAMERA
-+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
-+#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT_CHAR
-+#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
-+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
-+#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
-+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SERVERFRAME_OUTOFLINE
-+#define FABLE_RETAIL_CTCBASE_WORLDSEED
-+#define FABLE_RETAIL_CTCSOUNDPLAYER_ATTACHEDDIALOGUE
-+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
-+#define FABLE_RETAIL_CMAINGAMECOMPONENT_CUTSCENEFONT
-+#define FABLE_RETAIL_CDISPLAYENGINE_ENDSCREENFADEOUT
-+#define FABLE_RETAIL_CSUBTITLERENDERER_CUTSCENEFLAGS
-+#define FABLE_RETAIL_PLAYER_REMOVEMODE
-+#define FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE
-+#define FABLE_RETAIL_CTHINGVILLAGE_STATGETTYPE
-+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
-+#define FABLE_RETAIL_NGAMETEXT_CONSTRUCTSTRING_LONGS
-+#include "stlport/fable_containers.h"
-+#include "fable_string.h"
-+#include "engine/CMainGameComponent.h"
-+#include "engine/CTCWife.h"
-+#include "engine/CHeroMarriageDef.h"
-+#include "engine/CWifeDef.h"
-+#include "engine/CDefinitionManager.h"
-+#include "engine/CThingBaseDef.h"
-+#include "engine/CPlayerManager.h"
-+#include "engine/CPlayer.h"
-+#include "engine/CThingPlayerCreature.h"
-+#include "engine/CThingAICreature.h"
-+#include "engine/CThingBuilding.h"
-+#include "engine/CThingVillage.h"
-+#include "engine/CThingFilter_None.h"
-+#include "engine/CThingSearchTools.h"
-+#include "engine/CTCPhysicsBase.h"
-+#include "engine/CTCVillage.h"
-+#include "engine/CTCSoundPlayer.h"
-+#include "engine/CTCBuyableHouse.h"
-+#include "engine/CTCHeroOpinionDeedLog.h"
-+#include "engine/CWorld.h"
-+#include "engine/CDisplayEngine.h"
-+#include "engine/CPlayerGui.h"
-+#include "engine/CSubtitleRenderer.h"
-+#include "engine/NHeroInformationScreens_CManager.h"
-+#include "engine/CMessageEvent.h"
-+#include "engine/CMessageEventManager.h"
-+#include "engine/CMessageEventFilters.h"
-+#include "engine/CGameTimeManager.h"
-+#include "engine/CAIGameCameraBase.h"
-+#include "engine/CGameCameraManager.h"
-+#include "engine/CGameScriptInterface.h"
-+#include "engine/NGameText_CDataBank.h"
-+#include "engine/GFFloatRandom.h"
-+inline CThingBuilding* CThingAICreature::GetHomeBuilding() const { return HomeBuilding.Get(); }
-+class CXMVPlayerBuffers;
-+class CIEngine;
-+bool __fastcall GFPlayFullScreenXBoxMovie(const CCharString& file_name, unsigned long flags, unsigned long width, unsigned long height,
-+    unsigned long buffer_size, const NGameText::CDataBank* text_bank, CIEngine* engine, bool display_subtitles, float no_skip_duration,
-+    bool (__fastcall* pcallback)(), CXMVPlayerBuffers* pbuffers, CWideString* perror_message);
-+extern "C" double __cdecl atan2(double y, double x);
-+extern "C" double __cdecl fmod(double x, double y);
-+#pragma intrinsic(atan2, fmod)
-+inline float __fastcall GFArcTan(double opposite,double adjacent)
-+{ return (float)atan2(opposite,adjacent)/(2.0f*3.14159265358979323846f); }
-+extern const unsigned long INVALID_SAMPLE_ID;
-+template <class T> bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-+{
-+    const CSubDefInfo* info = GetPSubDefInfo(T::StatGetTypeName());
-+    if (info) {
-+        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-+        out->SetDynamicCast(def);
-+        return true;
-+    }
-+    return false;
-+}
-+template <class T, class Container, class Filter> void CThingSearchTools::GetAllLeafThings(const Filter& filter, Container& result) const
-+{
-+    const std::list<CClass*>& things = PeekTypeList(T::StatGetType());
-+    for (std::list<CClass*>::const_iterator it = things.begin(); it != things.end(); ++it) {
-+        CClass* thing = *it;
-+        if (static_cast<T*>(thing)->IsIncludedInThingScans() && filter(*static_cast<T*>(thing)))
-+            result.push_back(static_cast<T*>(thing));
-     }
--};
-+}
- 
--template CMessageEvent* CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType>(const CMessageEventFilter_IsOfType& filter);
-\ No newline at end of file
-+template CMessageEvent const * CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType>(CMessageEventFilter_IsOfType const &) const;
 diff --git a/rebuild/src/compiled/00/4a/global_ISTHINGALIVECThingBuilding_004a88f0.cpp b/rebuild/src/compiled/00/4a/global_ISTHINGALIVECThingBuilding_004a88f0.cpp
-index 3e1739bbbb..ad2c516629 100644
+index 3e1739bbbb..ee20d25191 100644
 --- a/rebuild/src/compiled/00/4a/global_ISTHINGALIVECThingBuilding_004a88f0.cpp
 +++ b/rebuild/src/compiled/00/4a/global_ISTHINGALIVECThingBuilding_004a88f0.cpp
-@@ -1,11 +1,42 @@
+@@ -1,11 +1,40 @@
 -struct CThingInner { char pad[0x91]; unsigned char flags; };
 -// Leaf: ?IS_THING_ALIVE@@YI_NPBUCThingHolder@@@Z
 -struct CThingHolder { CThingInner* inner; };
@@ -854,9 +624,7 @@ index 3e1739bbbb..ad2c516629 100644
 +//   tracker's PDB name set spells it so.
 +//   Was the stand-in spelling ?IS_THING_ALIVE@@YI_NPBUCThingHolder@@@Z.
 +// Model: the caller 0x0065B142's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00932990 binds this address as ??$IS_THING_ALIVE@VCThing@@@@YI_NABQAVCThing@@@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_DEF_CLASS_BASE
@@ -898,10 +666,10 @@ index 3e1739bbbb..ad2c516629 100644
 \ No newline at end of file
 +template bool __fastcall IS_THING_ALIVE<CThingAICreature *>(CThingAICreature *const &);
 diff --git a/rebuild/src/compiled/00/4c/stdlist_insert_004ccc80.cpp b/rebuild/src/compiled/00/4c/stdlist_insert_004ccc80.cpp
-index 6a14cd75e8..465620523b 100644
+index 6a14cd75e8..2731b6c32d 100644
 --- a/rebuild/src/compiled/00/4c/stdlist_insert_004ccc80.cpp
 +++ b/rebuild/src/compiled/00/4c/stdlist_insert_004ccc80.cpp
-@@ -1,77 +1,28 @@
+@@ -1,77 +1,26 @@
 -// std::list::insert(iterator __position, const pair<CIntelligentPointer<CThing>, CTCBase*>& __x) -- (list<pair<CIntelligentPointer<CThing>, CTCBase*> >) insert a copy before position
 -// Leaf: ?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@2@@Z
 -// Retail: Fable.exe (TLC, VC7.1) @ 0x004CCC80, 89 bytes, thiscall, `ret 0Ch` (the iterator by hidden pointer, position, x).
@@ -988,9 +756,7 @@ index 6a14cd75e8..465620523b 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$allocator@U?$pair@V?$CIntelligen....
 +// Model: the caller 0x004C9840's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x004CD2D0 binds this address as ?insert@CPointerRecordList@@QAE?AUSListIterator@@U2@ABUSPointerRecord@@@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CTCBASE
@@ -1009,10 +775,10 @@ index 6a14cd75e8..465620523b 100644
 +
 +template std::_List_iterator<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::_Nonconst_traits<std::pair<CIntelligentPointer<CThing>, CTCBase *> > > std::list<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::allocator<std::pair<CIntelligentPointer<CThing>, CTCBase *> > >::insert(std::_List_iterator<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::_Nonconst_traits<std::pair<CIntelligentPointer<CThing>, CTCBase *> > >, std::pair<CIntelligentPointer<CThing>, CTCBase *> const &);
 diff --git a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd159.cpp b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd159.cpp
-index 933813c8a5..d2ede9cb25 100644
+index 933813c8a5..106ec7c0e0 100644
 --- a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd159.cpp
 +++ b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd159.cpp
-@@ -1,13 +1,60 @@
+@@ -1,13 +1,58 @@
 -#pragma optimize("s",on)
 -// Leaf: OnReadFinished
 -struct CActiveFile;
@@ -1035,9 +801,7 @@ index 933813c8a5..d2ede9cb25 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling @OnReadFinished_2@4.
 +// Model: the caller 0x005B7049's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x004E281F binds this address as ?CMember_dtor_004dd159@@YIXPAUCMember@@@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
 +#define FABLE_RETAIL_BASE_OBJECT
@@ -1088,10 +852,10 @@ index 933813c8a5..d2ede9cb25 100644
 +#pragma optimize("s", on)
 +template  std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long> >, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, long> > >::~_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long> >, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, long> > >();
 diff --git a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd3ad.cpp b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd3ad.cpp
-index 4effb1bffd..f10eb4c10d 100644
+index 4effb1bffd..df188c6431 100644
 --- a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd3ad.cpp
 +++ b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd3ad.cpp
-@@ -1,13 +1,61 @@
+@@ -1,13 +1,59 @@
 -#pragma optimize("s",on)
 -// Leaf: OnReadFinished
 -struct CActiveFile;
@@ -1107,9 +871,7 @@ index 4effb1bffd..f10eb4c10d 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?OnReadFinished_8@@YIXPAUCActiveFile@@@Z.
 +// Model: the caller 0x005C4F42's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x004E3D4A binds this address as ??1CArrowTrailMap@@QAE@XZ
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY    
 +#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 +#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY    
@@ -1167,10 +929,10 @@ index 4effb1bffd..f10eb4c10d 100644
 +#pragma optimize("s", on)
 +template  std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >::~_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >();
 diff --git a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp
-index d0d74c8637..2739391e2e 100644
+index d0d74c8637..d2bcd88728 100644
 --- a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp
 +++ b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp
-@@ -1,18 +1,60 @@
+@@ -1,18 +1,58 @@
 -// CopyBackBufferToTexture @ 0x004df8e9
 -// __fastcall CTexture* (CDisplayManager*) -- modeled as __fastcall(self)
 -class CTexture;
@@ -1185,9 +947,7 @@ index d0d74c8637..2739391e2e 100644
 +//   tracker's PDB name set spells it so.
 +//   Was the stand-in spelling ?CopyBackBufferToTexture@@YIPAVCTexture@@PAVCDisplayManager@@@Z.
 +// Model: the caller 0x005C4F42's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x004E2612 binds this address as ??0CArrowTrailMap@@QAE@XZ
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY    
 +#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 +#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY    
@@ -1249,10 +1009,10 @@ index d0d74c8637..2739391e2e 100644
 \ No newline at end of file
 +template  std::map<EObjectAugmentationType, long, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >::map<EObjectAugmentationType, long, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >();
 diff --git a/rebuild/src/compiled/00/52/stdRbtreeunsignedint64stdpairconstunsignedint64CThing_Mfind_00527d80.cpp b/rebuild/src/compiled/00/52/stdRbtreeunsignedint64stdpairconstunsignedint64CThing_Mfind_00527d80.cpp
-index 0e44113339..51b84f609b 100644
+index 0e44113339..9a50e2266a 100644
 --- a/rebuild/src/compiled/00/52/stdRbtreeunsignedint64stdpairconstunsignedint64CThing_Mfind_00527d80.cpp
 +++ b/rebuild/src/compiled/00/52/stdRbtreeunsignedint64stdpairconstunsignedint64CThing_Mfind_00527d80.cpp
-@@ -1,90 +1,76 @@
+@@ -1,90 +1,72 @@
 -// std::_Rb_tree<unsigned __int64, std::pair<const unsigned __int64, CThing*>, ...>::_M_find(const unsigned __int64& k) const -- STLport map lookup: walk to the first node whose key is not less than k, return it if k is not less than its key, else the header (end)
 -// Leaf: ?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@2@AB_K@Z
 -// Retail: Fable.exe (TLC, VC7.1) @ 0x00527d80, 84 bytes, thiscall, `ret 4`.
@@ -1335,11 +1095,7 @@ index 0e44113339..51b84f609b 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_....
 +// Model: the caller 0x0051FD80's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x0051ED60 binds this address as ?Find@Map@@QBEPAUNode@@PAX@Z
-+//   0x0051ED80 binds this address as ?Find@Sub@@QAEPAUNode@@PAX@Z
-+//   0x0051F340 binds this address as ?find@CUIDToThingMap@@QAEPAUCUIDToThingNode@@AB_K@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDATAINPUTSTREAM
 +#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
@@ -1418,10 +1174,10 @@ index 0e44113339..51b84f609b 100644
 \ No newline at end of file
 +template std::_Rb_tree_node<std::pair<unsigned __int64 const, CThing *> > * std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CThing *>, std::_Select1st<std::pair<unsigned __int64 const, CThing *> >, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CThing *> > >::_M_find<unsigned __int64>(unsigned __int64 const &) const;
 diff --git a/rebuild/src/compiled/00/59/global_ListNodeCreate_00593b1a.cpp b/rebuild/src/compiled/00/59/global_ListNodeCreate_00593b1a.cpp
-index 2a11d1475a..df3b48fff5 100644
+index 2a11d1475a..8273273a94 100644
 --- a/rebuild/src/compiled/00/59/global_ListNodeCreate_00593b1a.cpp
 +++ b/rebuild/src/compiled/00/59/global_ListNodeCreate_00593b1a.cpp
-@@ -1,4 +1,84 @@
+@@ -1,4 +1,82 @@
 -#pragma optimize("s",on)
 -struct InsertNode_00593b1a{InsertNode_00593b1a* next;InsertNode_00593b1a* prev;unsigned long value;};
 -InsertNode_00593b1a* __stdcall AllocateInsertNode_00593b1a(unsigned long value);
@@ -1435,9 +1191,7 @@ index 2a11d1475a..df3b48fff5 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?ListNode_Create@@YGPAPAUInsertNode_00593b1a@@PAPAU1@PAU1@K@Z.
 +// Model: the caller 0x0058AF10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00593F1F binds this address as ?InsertBefore@ListWrapper_00593f1f@@QAEXPAKUListIterator_00593f1f@@K@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
@@ -1512,10 +1266,10 @@ index 2a11d1475a..df3b48fff5 100644
 +#pragma optimize("s", on)
 +template std::_List_iterator<std::pair<NUISystem::CComponent *, NUISystem::CComponent *>, std::_Nonconst_traits<std::pair<NUISystem::CComponent *, NUISystem::CComponent *> > > std::list<std::pair<NUISystem::CComponent *, NUISystem::CComponent *>, std::allocator<std::pair<NUISystem::CComponent *, NUISystem::CComponent *> > >::insert(std::_List_iterator<std::pair<NUISystem::CComponent *, NUISystem::CComponent *>, std::_Nonconst_traits<std::pair<NUISystem::CComponent *, NUISystem::CComponent *> > >, std::pair<NUISystem::CComponent *, NUISystem::CComponent *> const &);
 diff --git a/rebuild/src/compiled/00/59/global_ListNodeInsertBefore00593ade_00593ade.cpp b/rebuild/src/compiled/00/59/global_ListNodeInsertBefore00593ade_00593ade.cpp
-index a1e200b5fc..21e070952c 100644
+index a1e200b5fc..4f3d7df874 100644
 --- a/rebuild/src/compiled/00/59/global_ListNodeInsertBefore00593ade_00593ade.cpp
 +++ b/rebuild/src/compiled/00/59/global_ListNodeInsertBefore00593ade_00593ade.cpp
-@@ -1,5 +1,84 @@
+@@ -1,5 +1,82 @@
 -#pragma optimize("s",on)
 -// Leaf: ?ListNode_InsertBefore_00593ade@@YGPAPAUInsertNode_00593ade@@PAPAU1@PAU1@K@Z
 -struct InsertNode_00593ade{InsertNode_00593ade* next;InsertNode_00593ade* prev;unsigned long value;};
@@ -1530,9 +1284,7 @@ index a1e200b5fc..21e070952c 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?ListNode_InsertBefore_00593ade@@YGPAPAUInsertNode_00593ade@@PAPAU1@PAU1@K@Z.
 +// Model: the caller 0x0058AF10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00593F00 binds this address as ?InsertBefore@ListWrapper_00593f00@@QAEXPAKUListIterator_00593f00@@K@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
@@ -1607,10 +1359,10 @@ index a1e200b5fc..21e070952c 100644
 +#pragma optimize("s", on)
 +template std::_List_iterator<std::pair<CCharString, CCharString>, std::_Nonconst_traits<std::pair<CCharString, CCharString> > > std::list<std::pair<CCharString, CCharString>, std::allocator<std::pair<CCharString, CCharString> > >::insert(std::_List_iterator<std::pair<CCharString, CCharString>, std::_Nonconst_traits<std::pair<CCharString, CCharString> > >, std::pair<CCharString, CCharString> const &);
 diff --git a/rebuild/src/compiled/00/59/unattributed_FreeBuffer_0059ac77.cpp b/rebuild/src/compiled/00/59/unattributed_FreeBuffer_0059ac77.cpp
-index 99273bdf1d..83da6b82eb 100644
+index 99273bdf1d..8898373e41 100644
 --- a/rebuild/src/compiled/00/59/unattributed_FreeBuffer_0059ac77.cpp
 +++ b/rebuild/src/compiled/00/59/unattributed_FreeBuffer_0059ac77.cpp
-@@ -1,31 +1,19 @@
+@@ -1,31 +1,17 @@
 -// CPointerArrayOwner_0059ac77::FreeBuffer() -- free the owned pointer elements, then the block itself
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059AC77, oracle length 40 bytes.
 -// Callees: the element freeing loop @ 0x0059AA64 (`__stdcall`-shaped: ret 8, frees every non-null pointer in [first, last)),
@@ -1641,9 +1393,7 @@ index 99273bdf1d..83da6b82eb 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?FreeBuffer@CPointerArrayOwner_0059ac77@@QAEXXZ.
 +// Model: the caller 0x005954AD's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x005959AB binds this address as ??1?$deque@PAVCComponent@NUISystem@@@std@@QAE@XZ
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
 +#define FABLE_RETAIL_COBSERVER_DESTRUCTOR
 +#define FABLE_RETAIL_CMANAGER_CLEAR
@@ -1662,10 +1412,10 @@ index 99273bdf1d..83da6b82eb 100644
 +#pragma optimize("s", on)
 +template  std::_Deque_base<NUISystem::CComponent *, std::allocator<NUISystem::CComponent *> >::~_Deque_base<NUISystem::CComponent *, std::allocator<NUISystem::CComponent *> >();
 diff --git a/rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp b/rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp
-index ea8d2d14b2..7d589055f8 100644
+index ea8d2d14b2..e45eaffc7f 100644
 --- a/rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp
 +++ b/rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp
-@@ -1,53 +1,161 @@
+@@ -1,53 +1,159 @@
 -// _global::UninitFillN_AnimationEntryPair_005e1740(CAnimationEntryPair* first, unsigned int n, const CAnimationEntryPair& x, const __false_type&) -- STLport __uninitialized_fill_n<pair<unsigned long, CAnimationEntry>*>: copy-construct n keyed animation entries (add a reference to the component map), return first + n
 -// Leaf: UninitFillN_AnimationEntryPair_005e1740
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E1740, length 69 bytes (+11 int3 pad), `ret 8`.
@@ -1696,9 +1446,7 @@ index ea8d2d14b2..7d589055f8 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?UninitFillN_AnimationEntryPair_005e1740@@YIPAUCAnimationEntryPair@@PAU1@IABU1@ABU__false_type@@@Z.
 +// Model: the caller 0x005E32F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x005E31F0 binds this address as ?__uninitialized_fill_n@Row005e31f0@@YIPAUElement@1@PAU21@IABU21@AB_N@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +#include "fable_compiler.h"
 +inline void* operator new(unsigned int, void* __p) throw() { return __p; }
@@ -1876,10 +1624,10 @@ index ea8d2d14b2..7d589055f8 100644
 +
 +template std::pair<unsigned long, CAnimationEntry> * __fastcall std::__uninitialized_fill_n<std::pair<unsigned long, CAnimationEntry> *, unsigned int, std::pair<unsigned long, CAnimationEntry> >(std::pair<unsigned long, CAnimationEntry> *, unsigned int, std::pair<unsigned long, CAnimationEntry> const &, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/65/global_ISTHINGALIVECThingBuilding_0065d55f.cpp b/rebuild/src/compiled/00/65/global_ISTHINGALIVECThingBuilding_0065d55f.cpp
-index 1c7fd2cfc5..b000e3efba 100644
+index 1c7fd2cfc5..1e6c449f78 100644
 --- a/rebuild/src/compiled/00/65/global_ISTHINGALIVECThingBuilding_0065d55f.cpp
 +++ b/rebuild/src/compiled/00/65/global_ISTHINGALIVECThingBuilding_0065d55f.cpp
-@@ -1,10 +1,52 @@
+@@ -1,10 +1,50 @@
 -#include "rebuild_abi.h"
 -// Leaf: @FableIsAlive_65d55f@4
 -// IS_THING_ALIVE(CThingBuilding*) @ 0x0065d55f
@@ -1899,9 +1647,7 @@ index 1c7fd2cfc5..b000e3efba 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling @FableIsAlive_65d55f@4.
 +// Model: the caller 0x006B3B80's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x0065C781 binds this address as ?IS_THING_ALIVE@@YI_NABQAVCThingSoundEmitter@@@Z
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CARRAY
 +#define FABLE_RETAIL_CTCBASE

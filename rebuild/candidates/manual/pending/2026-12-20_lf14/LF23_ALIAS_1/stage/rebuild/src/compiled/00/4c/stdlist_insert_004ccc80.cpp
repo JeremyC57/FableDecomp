@@ -6,9 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$allocator@U?$pair@V?$CIntelligen....
 // Model: the caller 0x004C9840's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-//   0x004CD2D0 binds this address as ?insert@CPointerRecordList@@QAE?AUSListIterator@@U2@ABUSPointerRecord@@@Z
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE

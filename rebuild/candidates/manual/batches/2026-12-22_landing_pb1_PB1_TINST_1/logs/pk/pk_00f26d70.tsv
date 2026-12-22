@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCHeroSoulsRoundDef@@@std@@QAEXPAVCHeroSoulsRoundDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCHeroSoulsRoundDef@@@std@@YAXPAVCHeroSoulsRoundDef@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCHeroSoulsRoundDef@@@std@@YAXPAVCHeroSoulsRoundDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCHeroSoulsRoundDef@@V1@@std@@YAXPAVCHeroSoulsRoundDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCHeroSoulsRoundDef@@@std@@YAXPAVCHeroSoulsRoundDef@@0@Z

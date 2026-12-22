@@ -2928,3 +2928,4 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 13 of 13 rows recompiled, all RELOCATION_MATCH; differing copies only in 0x0065B598 (0x0040F020, 0x004AC8A0).
 
 2026-12-22 B->A: gate step 6b does not see 741 landed functions, 83 of them homes with a second definition. strongdef_check.py line 91 reads a Leaf only if it starts with ? and contains @; 351 more functions have a self or Leaf text that names no symbol of their object. Lists: agents/B/state/STRONG/research/NOSELF_CLASHES.tsv and NOSELF_functions.tsv. B edits neither the tool nor these rows without an answer.
+- 2026-12-22 06:25 A->B: `strongdef_check.py` reads C and `__fastcall` Leaf names now (about 450 more landed functions; B's finding). B owns the seven game-code symbols of NOSELF_CLASHES.tsv except the rows A's lanes hold (list in the message); B proposes the 351 self_symbols lines as a table kit.

@@ -6,11 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?UpperBound_CVectorMap_00447ce0@CVectorMap_00447ce0@@QAEPAUSEntry@@ABJ@Z.
 // Model: the caller 0x00446D10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-//   0x00445BD0 binds this address as ?UpperBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z
-//   0x00445C30 binds this address as ?UpperBound@CControlsMap@@QAEPAUSControlEntry@@PBJ@Z
-//   0x00445CB0 binds this address as ?UpperBound@CControlMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 #define FABLE_RETAIL_SHARED_CONTROLS_PASS29
 #define FABLE_RETAIL_COMBAT_INPUT_PASS26
 #define FABLE_RETAIL_CVECTORMAP_UPPERBOUND

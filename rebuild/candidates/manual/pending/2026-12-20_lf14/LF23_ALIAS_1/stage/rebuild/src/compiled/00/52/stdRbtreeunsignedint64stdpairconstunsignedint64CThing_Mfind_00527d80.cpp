@@ -6,11 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_....
 // Model: the caller 0x0051FD80's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-//   0x0051ED60 binds this address as ?Find@Map@@QBEPAUNode@@PAX@Z
-//   0x0051ED80 binds this address as ?Find@Sub@@QAEPAUNode@@PAX@Z
-//   0x0051F340 binds this address as ?find@CUIDToThingMap@@QAEPAUCUIDToThingNode@@AB_K@Z
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM

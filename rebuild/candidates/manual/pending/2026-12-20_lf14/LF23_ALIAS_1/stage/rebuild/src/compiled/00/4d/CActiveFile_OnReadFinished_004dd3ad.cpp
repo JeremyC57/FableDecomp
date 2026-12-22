@@ -6,9 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?OnReadFinished_8@@YIXPAUCActiveFile@@@Z.
 // Model: the caller 0x005C4F42's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-//   0x004E3D4A binds this address as ??1CArrowTrailMap@@QAE@XZ
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY    
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY    

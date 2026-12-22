@@ -1,3 +1,9 @@
+// Leaf: ?_M_clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXXZ
+// Name fix (PB1, kit PB1_TINST_1): self respelt from ??1CRetailVector_SBufferEntry12@@QAE@XZ to
+//   ?_M_clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXXZ, the STLport 4.6.2 member spelling over the element
+//   type the caller fixes (no PDB set names it at this address; descriptive_names line), which the landed caller(s) already bind
+//   (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation (grade RELOCATION_MATCH at HEAD
+//   probe); the row-local model is retired.
 // CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AFE6B0, oracle length 57 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -9,26 +15,8 @@
 // null-checked), then the element array itself is freed. `last` is cached in a named local
 // because the loop body calls. The manifest label (`Vector_DeleteAllElements_Impl`) is
 // propagated; the classes are named by shape. One of 13 bodies.
-extern "C" void __cdecl free(void* block);
+#include "engine/CArray.h"
+#include "stlport/fable_containers.h"
 
-struct SBufferEntry12 {
-    void* m_pBuffer;                       // +0
-    unsigned char _rest[0x8];
-    ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
-};
-
-struct CRetailVector_SBufferEntry12 {
-    SBufferEntry12* first;
-    SBufferEntry12* last;
-    SBufferEntry12* end;
-    ~CRetailVector_SBufferEntry12();
-};
-
-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
-{
-    SBufferEntry12* l = last;
-    for (SBufferEntry12* p = first; p != l; ++p)
-        p->~SBufferEntry12();
-    if (first)
-        free(first);
-}
+// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00AFE6B0 is.
+template void std::vector<CArray<long>, std::allocator<CArray<long> > >::_M_clear();

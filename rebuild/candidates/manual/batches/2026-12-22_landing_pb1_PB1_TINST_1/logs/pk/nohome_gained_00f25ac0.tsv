@@ -1,0 +1,6 @@
+??$_Destroy@PAVCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@0@Z
+??$_Destroy@VCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@@Z
+??$__destroy@PAVCArenaRoundDef@@V1@@std@@YAXPAVCArenaRoundDef@@00@Z
+??$__destroy_aux@PAVCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCArenaRoundDef@@@std@@QAEXPAVCArenaRoundDef@@I@Z

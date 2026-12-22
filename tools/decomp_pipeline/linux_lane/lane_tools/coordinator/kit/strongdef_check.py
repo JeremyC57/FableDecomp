@@ -88,8 +88,8 @@ unitof = {}; leafself = {}; haveself = set().union(*selfof.values()) if selfof e
 for x, kv in ent.items():
     try: s = open('rebuild/src/compiled/' + kv.get('Source', '-'), encoding='utf-8', errors='replace').read()
     except OSError: continue
-    m = re.search(r'^// Leaf:\s*(\?\S+)', s, re.M)   # (tools02f, S2_SUBDEF-4) a landed row's Leaf is its self even with no self_symbols line
-    if m and '@' in m.group(1) and x not in haveself: leafself.setdefault(m.group(1), set()).add(x)
+    m = re.search(r'^// Leaf:\s*([?@_]\S+)', s, re.M)   # (tools02f, S2_SUBDEF-4) a landed row's Leaf is its self even with no self_symbols line; (account B, 2026-12-22) C and __fastcall names too (`_Forward`, `@VecDelDtor@12`), not the static `_$E1`
+    if m and ('@' in m.group(1) or m.group(1)[0] == '_') and not m.group(1).startswith('_$') and x not in haveself: leafself.setdefault(m.group(1), set()).add(x)
     code = [l for l in re.sub(r'/\*.*?\*/', '', s, flags=re.S).splitlines() if l.strip() and not l.strip().startswith('//')]
     if code and len(code) == 1 and THIN.match(code[0]) and THIN.match(code[0]).group(1) in bysrc: unitof[x] = bysrc[THIN.match(code[0]).group(1)]
 for t_, p_ in par.items(): unitof[t_] = p_

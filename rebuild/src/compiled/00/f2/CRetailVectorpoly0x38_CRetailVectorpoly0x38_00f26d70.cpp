@@ -1,3 +1,9 @@
+// Leaf: ?_M_clear@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXXZ
+// Name fix (PB1, kit PB1_TINST_1): self respelt from ??1CRetailVector_poly0x38@@QAE@XZ to
+//   ?_M_clear@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXXZ, the STLport 4.6.2 member spelling
+//   over the element type the caller fixes (no PDB set names it at this address; descriptive_names line), which the landed caller(s)
+//   already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit instantiation (grade
+//   RELOCATION_MATCH at HEAD probe); the row-local model is retired.
 // CRetailVector_poly0x38::~CRetailVector_poly0x38() -- destroys the polymorphic 0x38-byte elements through vtable slot 0, frees the buffer
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F26D70, oracle length 50 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -9,26 +15,14 @@
 // storage is not freed) runs over [first, last), then the buffer is released with free
 // @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
 // destructor. One of 19 bodies of this shape.
-extern "C" void __cdecl free(void* block);
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
+#include "engine/CHeroSoulsWaveDef.h"
+#include "engine/CHeroSoulsRoundDef.h"
+#include "stlport/fable_containers.h"
 
-struct CPolyElement {
-    virtual ~CPolyElement();
-    unsigned char _body[0x38 - 4];
-};
-
-struct CRetailVector_poly0x38 {
-    CPolyElement* first;
-    CPolyElement* last;
-    CPolyElement* end;
-    ~CRetailVector_poly0x38();
-};
-
-CRetailVector_poly0x38::~CRetailVector_poly0x38()
-{
-    CPolyElement* p = first;
-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
-    for (; p != stop; ++p)
-        p->~CPolyElement();
-    if (first)
-        free(first);
-}
+// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x00F26D70 is.
+template void std::vector<CHeroSoulsRoundDef, std::allocator<CHeroSoulsRoundDef> >::_M_clear();

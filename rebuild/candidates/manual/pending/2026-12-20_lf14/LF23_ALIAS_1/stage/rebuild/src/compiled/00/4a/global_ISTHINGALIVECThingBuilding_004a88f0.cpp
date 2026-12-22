@@ -5,9 +5,7 @@
 //   tracker's PDB name set spells it so.
 //   Was the stand-in spelling ?IS_THING_ALIVE@@YI_NPBUCThingHolder@@@Z.
 // Model: the caller 0x0065B142's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-//   0x00932990 binds this address as ??$IS_THING_ALIVE@VCThing@@@@YI_NABQAVCThing@@@Z
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE

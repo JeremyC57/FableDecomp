@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCArenaRoundDef@@@std@@QAEXPAVCArenaRoundDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCArenaRoundDef@@V1@@std@@YAXPAVCArenaRoundDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@0@Z
