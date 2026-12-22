@@ -1,0 +1,26 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006a2fa0	B7	binder	binder	hand_port	??$GetSubDef@VCCarryingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryingDef@@@@@Z	006a2540	
+006a3a70	B7	binder	binder	hand_port	?_M_insert_overflow@?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@2@ABU32@ABU__false_type@2@I_N@Z	006a2540	
+006a3f20	B7	binder	binder	hand_port	??$sort@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	006a2540	
+00723270	B7	binder	binder	hand_port	?push_back@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAEXABVCGenerationPos@CTCSmokeGenerator@@@Z	00722590	
+00722d30	B7	binder	binder	hand_port	??$GetSubDef@VCSmokeGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@@Z	00722590	
+00787c62	B7	binder	binder	hand_port	?GetUpdateTimeForThing@?A0x18753e61@@YIMABVCThing@@ABVCWorld@@@Z	007888b4	
+0080c190	B7	binder	binder	hand_port	?GetExplosionEffectInterpolate@?A0x7cdce4f0@@YIMABVCExplosionDef@@M@Z	0080d0b0	
+00853ba0	B7	self	self	hand_port	?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ	00853ba0	
+00a01b50	B7	binder	binder	hand_port	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00853ba0	
+004c12d0	B7	binder	binder	hand_port	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	00853ba0	
+008c9a40	B7	binder	binder	hand_port	?AttachEffectToStaff@?A0xa3c9e072@@YIPAVCThing@@AAVCThingCreatureBase@@ABVCCharString@@@Z	008c9c80	
+006cd2f0	B7	binder	binder	hand_port	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z	009195d0	
+006cd2f0	B7	binder	binder	hand_port	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z	0092c070	
+00adac30	B7	self	self	hand_port	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ	00adac30	
+00adba40	B7	self	self	hand_port	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z	00adba40	
+00adb740	B7	binder	binder	hand_port	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z	00adba40	
+00adb670	B7	binder	binder	hand_port	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@0@Z	00adba40	
+00adac30	B7	binder	binder	hand_port	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ	00adba40	
+00adae60	B7	binder	binder	hand_port	??F?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ	00adba40	
+00ae9450	B7	binder	binder	hand_port	??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z	00aeb600	
+00aeb060	B7	binder	binder	hand_port	?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z	00aeb600	
+00ae94a0	B7	binder	binder	hand_port	??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	00aeb600	
+00ae9450	B7	binder	binder	hand_port	??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z	00aeb6d0	
+00aeb060	B7	binder	binder	hand_port	?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z	00aeb6d0	
+00ae94a0	B7	binder	binder	hand_port	??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	00aeb6d0	
