@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""test_data.py --link link.exe --work <folder> <the arguments of check_data.py>
+"""test_data.py --link link.exe --work <folder> <the arguments of check_data.py> [-- <the arguments of gen_data.py without --exe and --out>]
 Tests of gen_data.py and check_data.py. First the real linker on the data object, one row that uses each alias, the objects that define
 the variables behind the aliases, and rows that use the other names: in the linked image every use in these rows must hold
 the address of the definition check_data.py expects, and any two names of one section must be as far apart as in retail; the same run with
-one name moved must fail. Then check_data.py on altered copies: every deliberate mistake must be reported under its own heading."""
+one name moved must fail. Then check_data.py on altered copies: every deliberate mistake must be reported under its own heading. Last gen_data.py
+itself on a copy of the exe with a broken end marker, a pixel that is no pixel and another constant: these names must stay open."""
 import collections
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -98,7 +100,10 @@ def linked(a, state, data, tag):
 
 
 def main():
-    argv, own = sys.argv[1:], {}
+    argv, own, gen = sys.argv[1:], {}, []
+    if "--" in argv:
+        gen = argv[argv.index("--") + 1:]
+        argv = argv[:argv.index("--")]
     for x in ("--link", "--work"):
         i = argv.index(x)
         own[x[2:]] = argv[i + 1]
@@ -195,6 +200,46 @@ def main():
     wrong(f"an alias to another virtual table ({x[:40]})", "tables", alias=g)
     for y in (f, g):
         os.remove(y)
+    # vertex tables, classes of plain bytes, constants named after their value
+    D, good = K.D, pe.b
+    vt = next(n for n in place if n.endswith("@@3QBU_D3DVERTEXELEMENT9@@B") and D.vertex_table(pe, n, used[n][0], used[n][0] + 0x400))
+    px = next(n for n in place if facts.bytes_class(n, {o for x, w, add, t, u, o in state[2] if x == n}) and set(pe.read(used[n][0], 36)) == {0, 1})
+    who = {o for x, w, add, t, u, o in state[2] if x == px}
+    size = facts.bytes_class(px, who)
+    co = next(x for x, y in al.items() if D.CONSTANT.match(y) and x in used and x not in defs and len({t for z in used if z == y for t in used[z]}) > 1)
+    vend, at = D.vertex_table(pe, vt, used[vt][0], used[vt][0] + 0x400), used[px][0]
+
+    def other(*changes):
+        """the exe with bytes changed: (address, new byte)"""
+        b = bytearray(good)
+        for va, v in changes:
+            b[pe.off(va)] = v
+        return bytes(b)
+    marker, pixel, value = (used[vt][0] + vend - 4, 16), (at + 5, 2), (used[co][0] + 2, good[pe.off(used[co][0] + 2)] ^ 0x40)
+    say(D.plain_bytes(pe, size, at, size + 4) == size, f"plain bytes with another distance, all 0 or 1 ({px[:40]})")
+    pe.b = other(marker, pixel)
+    say(D.vertex_table(pe, vt, used[vt][0], used[vt][0] + vend) is None, f"a vertex table without its end marker ({vt[:40]})")
+    say(D.plain_bytes(pe, size, at, size) == size and not D.plain_bytes(pe, size, at, size + 4), "plain bytes with a byte that is 2: only the distance counts")
+    pe.b = other(value)
+    e = [y for y in K.judge(state, a.data, a.alias)[0] if y[0] == "object"]
+    say(bool(e), f"another value where a constant is used ({co[:40]})", " ".join(e[0])[:120] if e else "")
+    pe.b = good
+    source = facts.base
+    facts.base = a.work + "/src/"
+    for o in who & set(facts.src):
+        os.makedirs(os.path.dirname(facts.base + facts.src[o]), exist_ok=True)
+        text = open(source + facts.src[o], encoding="utf-8", errors="replace").read()
+        open(facts.base + facts.src[o], "w", encoding="utf-8").write(re.sub(r"unsigned char Bits\[\d+\];", "unsigned char* Next; unsigned char Bits[32];", text))
+    say(facts.bytes_class(px, who) is None, "a class that is not only bytes")
+    facts.base = source
+    shutil.rmtree(a.work + "/src")
+    if gen:
+        open(a.work + "/other.exe", "wb").write(other(marker, value))
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_data.py"), *gen, "--exe", a.work + "/other.exe", "--out", a.work + "/gen"], capture_output=True)
+        res = {q[0]: q for q in (l.rstrip("\n").split("\t") for l in open(a.work + "/gen/names.tsv", encoding="utf-8"))}
+        say(res[vt][5] != "end marker" and res[co][1] == "open", "gen_data.py on an exe with a broken marker and another constant", f"{res[vt][1]} {res[vt][8] or res[vt][5]}; {res[co][8]}")
+        shutil.rmtree(a.work + "/gen")
+        os.remove(a.work + "/other.exe")
     print("TEST " + ("FAILED" if fails else "OK"))
     return 1 if fails else 0
 

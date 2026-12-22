@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""gen_vendor_objs.py --exe Fable.exe --root <source root> --names <check>/names.tsv --out <dir>
+"""gen_vendor_objs.py --exe Fable.exe --root <source root> (--names <check>/names.tsv | --stubs <list.tsv>) --out <dir>
 Build-only: the vendor objects behind the names no import or C runtime library defines. The landed stub at the name's retail
 address names the vendor file; lib_verify.py's own routines fetch it and prove it, this script only writes the object:
   <lib>.lib(<member>)     the member is copied out of the vendor's library   (FABLE_LIBSIG_LIBDIRS=tag=dir)
   <tree>(<file>.asm)      ML 7.10 assembles the vendor file                  (FABLE_THIRDPARTY)
   <tag>(<file>.c)         cl 13.10.3077 compiles the unmodified file         (FABLE_THIRDPARTY, vendor_libs.tsv)
+--stubs: landed stubs of vendor source by address (first column). The objects of a vendor are written only if every stub of that vendor in the
+list is a MATCH, and are cut down to exactly these names, so that they define no landed row a second time; the rest becomes undefined.
 Writes the objects and vendor.tsv (object, address, result of lib_verify). An object without a MATCH is not written."""
 import argparse
 import os
@@ -13,15 +15,76 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import coffedit
+import lkcommon as L
+
+
+def only(b, keep):
+    """(object with no other external definition than keep, [external names that could not be taken out])"""
+    ob = L.Obj(b)
+    names = {s[0] for s in ob.syms.values() if s[1] > 0 and s[3] == 2 and s[2] == 0 and ob.secs[s[1] - 1][9] & coffedit.COMDAT} - set(keep)
+    names = {n for n in names if not n.startswith(("??_C@", "__real@"))}                      # strings and constants: pick-any, equal everywhere
+    lead = {s[1] for s in ob.syms.values() if s[0] in names and s[1] > 0}
+    both = {s[0] for s in ob.syms.values() if s[0] in keep and s[1] in lead}
+    if both:
+        raise ValueError(f"{sorted(both)[0]} shares a section with another name")
+    b = coffedit.cut(b, names)
+    d = {s[0] for s in L.Obj(b).syms.values() if s[1] > 0 and s[3] == 2 and not s[0].startswith(("??_C@", "__real@"))}
+    if set(keep) - d:
+        raise ValueError(f"{sorted(set(keep) - d)[0]} is not defined")
+    return b, sorted(d - set(keep))
+
+
+def stubs(a, LV, pe, cfg):
+    log, objs, bad = [], {}, set()
+    for l in open(a.stubs, encoding="utf-8").read().splitlines():
+        if not re.match(r"[0-9a-f]{8}(\t|$)", l):
+            continue
+        t = int(l[:8], 16)
+        src = LV.catalog_source(t)
+        c = LV.parse_claim(Path(src).read_text(encoding="utf-8", errors="replace")) if src else None
+        if not c or c["lib"] not in cfg or c["address"] != t:
+            log.append(["-", "%08x" % t, c["symbol"] if c else "", "NOT WRITTEN", "no vendor claim in the row"])
+            bad.add(c["lib"] if c else "")
+            continue
+        ok, why = LV.verify(c, pe)[:2]
+        log.append([re.split(r"[/\\]", c["member"])[-1].rsplit(".", 1)[0] + ".obj", "%08x" % t, c["symbol"], "MATCH" if ok else "NOT WRITTEN", why[:200]])
+        objs.setdefault((c["lib"], c["member"]), []).append(log[-1])
+        if not ok:
+            bad.add(c["lib"])
+    built = {}
+    for (lib, member), rows in objs.items():
+        if lib not in bad and "" not in bad:
+            try:
+                built[(lib, member)] = only(open(LV.VL.build_tu(cfg, lib, member)[0], "rb").read(), {x[2] for x in rows})
+            except ValueError as e:
+                bad.add(lib)
+                for x in rows:
+                    x[3:] = ["NOT WRITTEN", str(e)]
+    for (lib, member), rows in objs.items():
+        if bad & {lib, ""}:
+            for x in rows:
+                x[4] = x[4] if x[3] != "MATCH" else "another stub of the list cannot be used"
+                x[0], x[3] = "-", "NOT WRITTEN"
+            continue
+        b, more = built[(lib, member)]
+        open(f"{a.out}/{rows[0][0]}", "wb").write(b)
+        if more:
+            print(f"{rows[0][0]} also defines (not in a section of their own): {' '.join(more[:5])}")
+    return log
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--exe", required=True)
     ap.add_argument("--root", required=True)
-    ap.add_argument("--names", required=True)
+    ap.add_argument("--names")
+    ap.add_argument("--stubs")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    if bool(a.names) == bool(a.stubs):
+        ap.error("either --names or --stubs")
     sys.path.insert(0, f"{a.root}/tools/decomp_pipeline/libsig")
     import coff_lib as C
     import lib_verify as LV
@@ -30,12 +93,13 @@ def main():
     os.environ["FABLE_EXE"] = a.exe
     os.environ["FABLE_VENDOR_OBJ"] = os.path.abspath(a.out) + "/cache"      # vendor_lib's default is inside the shared vendor tree
     todo = {}
-    for l in open(a.names, encoding="utf-8").read().splitlines()[1:]:
+    for l in open(a.names, encoding="utf-8").read().splitlines()[1:] if a.names else ():
         q = l.split("\t")
         m = re.search(r"; retail has .* at ([0-9a-f]{8})$", q[3])
         if q[2] == "refused" and m:
             todo[int(m.group(1), 16)] = q[0]
-    log, bad = [], 0
+    log, bad = stubs(a, LV, pe, cfg) if a.stubs else [], 0
+    bad = sum(x[3] != "MATCH" for x in log)
     for t, name in sorted(todo.items()):
         c = LV.parse_claim(Path(LV.catalog_source(t)).read_text(encoding="utf-8", errors="replace"))
         r = LV.verify(c, pe)

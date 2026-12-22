@@ -97,6 +97,8 @@ About 3,400 more rows share a name without blocking anything; they are readabili
 ## DATA_VALUES.tsv
 
 Landed rows whose object holds a constant or variable with another first value than retail has at that address (`gen/gen_data.py`, 2026-12-22,
-snapshot 60702875d4). The row check compares code bytes and the address of the use, not the value behind it, so these rows count as matching. Eight are
-float constants (`__real@<value in hex>`): the source spells a number that is slightly off; read the right one at the retail address. The others are
+snapshot 60702875d4). The row check compares code bytes and the address of the use, not the value behind it, so these rows count as matching. The
+`__real@<value in hex>` lines are float constants the source spells wrong: some are slightly off, others are another number altogether (0x006D72D0 and seven
+more experience functions add 0.5 where retail adds 1.0; 0x00657240 compares with 10, retail with 25). Read the right one at the retail address, as float or
+double by the instruction; such a repair changes what the function does, so its test must be checked too. The others are
 variables that the row's file defines with a value or a type of its own.

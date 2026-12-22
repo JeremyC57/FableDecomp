@@ -228,8 +228,8 @@ def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=N
                 fsyms.add(s)
                 if s in fns: add(s, t, 'a')
             leaf_ok = True; note.append('EH funclet slice')
-        except Exception as ex: note.append(f'source a unavailable: funclet slice ({type(ex).__name__}: {ex})')
-    elif leafsym and use_leaf_relocs:
+        except Exception as ex: note.append(f'funclet slice not found ({type(ex).__name__}: {ex}): read as before')
+    if not leaf_ok and leafsym and use_leaf_relocs:
         n = row_length or tables()[2].get(f'{row:08x}')
         if not n: note.append('row length unknown: source a unavailable')
         else:
