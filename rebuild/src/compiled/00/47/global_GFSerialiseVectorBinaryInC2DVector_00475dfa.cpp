@@ -24,6 +24,7 @@
 #define FABLE_RETAIL_CDATAINPUTSTREAM_READ2DVECTOR
 #define FABLE_RETAIL_CPERSISTTRAITS_C2DVECTOR_BINARYIN
 #define FABLE_RETAIL_GFSERIALISEVECTORBINARYIN
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // erase(first, last) is its own copy in retail, 0x00440E00
 #include "engine/C2DVector.h"
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"

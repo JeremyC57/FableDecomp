@@ -1,0 +1,4 @@
+# leaf ?resize@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEXIABVCBrainBehaviour@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEPAVCBrainBehaviour@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEPAVCBrainBehaviour@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QBEIXZ

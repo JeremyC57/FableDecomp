@@ -1,22 +1,16 @@
-// std::pair<long, CCountedPointer<CRegionConnectionNode> >::operator=(const pair&) -- the implicit copy assignment: the key, then the counted pointer (release old, share new)
-// Leaf: ??4?$pair@
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Retail: Fable.exe @ 0x00448380, 78 bytes, `ret 4`, returns this; callers 0x004489F6 / 0x00448EB4 in the heap/insertion sort
-// code over this 12-byte element (with 0x00448910 / 0x004488B0). Catalog label NInventory::CItem::operator= is wrong.
-// Body: first = o.first; CCountedPointer::operator=: if (Info != o.Info) { release ours (if Info, --RefCount, at zero
-// DeleteFunc(Data) __fastcall + operator delete(Info) 0x00BFE9BC); Data = o.Data; Info = o.Info; if (Info) ++RefCount }.
-// Layout: pair {long first +0, CCountedPointer second: Data +4, Info +8}; CCPPointerInfo {RefCount, DeleteFunc, Data}.
-// Shape: /O2 (16-aligned entry); the source Data / Info read into locals first (retail loads both before the compare); the compiler-generated operator=, emitted out of line by an assignment in a helper.
+// std::pair<EGameAction, CCountedPointer<const CInputTypeBase> >::operator=(const pair&) -- copy first, then the counted pointer's assignment
+// Leaf: ??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00448380, 78 bytes, thiscall `ret 4`, returns this; speed mode.
+// Identity: called by std::__linear_insert 0x00448E90 and the heap helper 0x00448950 over the same entries; the first names it.
+// Shape: the implicit operator= of the shared std::pair over engine/CCountedPointer.h, emitted as in the landed 0x00A7FAF0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA    // the copy of ReleaseData as its home 0x00447760
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
-class CRegionConnectionNode;
-namespace std {
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-};
-}
-typedef std::pair<long, CCountedPointer<CRegionConnectionNode> > CRegionNodeEntry;
-void AssignRegionNodeEntry(CRegionNodeEntry& to, const CRegionNodeEntry& from)      // emission helper, not a retail function
-{
-    to = from;
+#include "engine/EGameAction.h"
+class CInputTypeBase;
+typedef std::pair<EGameAction, CCountedPointer<const CInputTypeBase> > TInputEntry;
+namespace {   // Fidelity: scaffolding, not retail (emits the implicit operator= as this row's COMDAT; the form of 0x00A7FAF0)
+typedef TInputEntry& (TInputEntry::*AssignPtr)(const TInputEntry&);
+template<AssignPtr F> struct CAddressOfAssign { static AssignPtr Get() { return F; } };
+template struct CAddressOfAssign<&TInputEntry::operator=>;
 }

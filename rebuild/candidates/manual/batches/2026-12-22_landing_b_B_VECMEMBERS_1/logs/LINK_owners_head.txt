@@ -1,0 +1,13 @@
+rc=145 LNK2005/LNK1169 lines=12
+0046bf98.obj : error LNK2005: "public: void __thiscall CArrayPair::resize(unsigned int,struct Pair const &)" (?resize@CArrayPair@@QAEXIABUPair@@@Z) already defined in 0046b144.obj
+0046c430.obj : error LNK2005: "public: void __thiscall CArrayPair::resize(unsigned int,struct Pair const &)" (?resize@CArrayPair@@QAEXIABUPair@@@Z) already defined in 0046b144.obj
+00592260.obj : error LNK2005: "public: struct CRetailAllocator_12::element * __thiscall CRetailAllocator_12::allocate(unsigned long,void const *)" (?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z) already defined in 00578bde.obj
+00639050.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 00440e00.obj
+00656d20.obj : error LNK2005: "public: void __thiscall CArrayPair::resize(unsigned int,struct Pair const &)" (?resize@CArrayPair@@QAEXIABUPair@@@Z) already defined in 0046b144.obj
+0066e210.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 00440e00.obj
+00695d90.obj : error LNK2005: "void __fastcall Dest_val(struct Pair *)" (?Dest_val@@YIXPAUPair@@@Z) already defined in 00454b4c.obj
+006f5260.obj : error LNK2005: "void __fastcall Dest_val(struct Pair *)" (?Dest_val@@YIXPAUPair@@@Z) already defined in 00454b4c.obj
+00a49f20.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 00440e00.obj
+00a73ae0.obj : error LNK2005: "public: __thiscall CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12(void)" (??1CRetailVector_SBufferEntry12@@QAE@XZ) already defined in 00569a40.obj
+00f28870.obj : error LNK2005: "public: void __thiscall CRetailVector_elem56::resize(unsigned long,struct SElement56 const &)" (?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z) already defined in 00f26490.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_VECMEMBERS_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

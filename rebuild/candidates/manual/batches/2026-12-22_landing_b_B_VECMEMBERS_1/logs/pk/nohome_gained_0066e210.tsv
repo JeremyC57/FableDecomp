@@ -1,0 +1,10 @@
+??$_Destroy@PAURegionMinimapCellData@CRegionMinimap@@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@0@Z
+??$_Destroy@URegionMinimapCellData@CRegionMinimap@@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@@Z
+??$__copy@PAURegionMinimapCellData@CRegionMinimap@@PAU12@H@std@@YIPAURegionMinimapCellData@CRegionMinimap@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAURegionMinimapCellData@CRegionMinimap@@PAU12@@std@@YAPAURegionMinimapCellData@CRegionMinimap@@PAU12@00ABU__false_type@0@@Z
+??$__destroy@PAURegionMinimapCellData@CRegionMinimap@@U12@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@00@Z
+??$__destroy_aux@PAURegionMinimapCellData@CRegionMinimap@@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

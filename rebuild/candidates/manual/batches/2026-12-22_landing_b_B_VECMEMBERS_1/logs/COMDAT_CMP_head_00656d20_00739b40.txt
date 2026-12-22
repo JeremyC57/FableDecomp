@@ -1,0 +1,8 @@
+selection	2	2	same
+size	66	66	same
+value	0	0	same
+bytes	7614ac110ac798f9a0eb374fedd80c544df2bebc	7614ac110ac798f9a0eb374fedd80c544df2bebc	same
+relocs	2	2	same
+  reloc	+1c	type 20	?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z
+  reloc	+39	type 20	?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@IABV3@@Z
+IDENTICAL

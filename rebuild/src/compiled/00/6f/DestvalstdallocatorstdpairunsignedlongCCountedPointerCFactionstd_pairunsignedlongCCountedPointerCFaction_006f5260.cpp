@@ -1,28 +1,16 @@
-// Leaf: ?Dest_val@@YIXPAUPair@@@Z
+// std::pair<EActionRegisteredType, CCountedPointer<CCreatureActionBase> >::~pair() -- release the counted action
+// Leaf: ??1?$pair@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006F5260, 49 bytes, thiscall, speed mode.
+// Identity: FableWin.pdb has this instance; called eleven times by CCreatureActionBase::StatRegisterClass 0x006F5C10 for the pair temporaries.
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/EActionRegisteredType.h"
+class CCreatureActionBase;
 
-struct CtrlBlock {
-    long refcount;      /* +0x0 */
-    void (__fastcall* dtor)(void* self); /* +0x4 */
-    void* obj;          /* +0x8 */
-};
-
-struct Pair {
-    unsigned long first; /* +0x0 */
-    void* dummy;         /* +0x4 */
-    CtrlBlock* ctrl;     /* +0x8 : CCountedPointer control block */
-};
-
-void __fastcall Dest_val(Pair* self)
+typedef std::pair<EActionRegisteredType, CCountedPointer<CCreatureActionBase> > TRegisteredAction;
+namespace {   // Fidelity: scaffolding, not retail (emits the implicit destructor as this row's COMDAT)
+void EmitRegisteredActionDestructor(TRegisteredAction* p)
 {
-    CtrlBlock* cb = self->ctrl;
-    if (cb != 0) {
-        --cb->refcount;
-        cb = self->ctrl;
-        if (cb->refcount == 0) {
-            cb->dtor(cb->obj);
-            operator delete(self->ctrl);
-        }
-    }
-    self->dummy = 0;
-    self->ctrl = 0;
+    p->TRegisteredAction::~TRegisteredAction();
+}
 }

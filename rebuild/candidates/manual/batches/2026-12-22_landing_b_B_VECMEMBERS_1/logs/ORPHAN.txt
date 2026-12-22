@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14376 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 31 landed candidate objects
+orphan check: preprocessor cache 26 hits, 5 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 26 hits, 5 compiled ($S/orphan_cache)
+  ?Dest_val@@YIXPAUPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_004672d6@CRetailVector_elem12@@QAEPAUSElement12@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_0058034c@CRetailVector_elem24@@QAEPAUSElement24@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_00f26500@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_00f288e0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert_0046730f@CRetailVector_elem12@@QAEXPAUSElement12@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert_00580928@CRetailVector_elem24@@QAEXPAUSElement24@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert_00f26570@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert_00f28990@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_0046b1b8@CArrayPair@@QAEXPAUPair@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_0046c022@CArrayPair@@QAEXPAUPair@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_0046c4a4@CArrayPair@@QAEXPAUPair@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_006562e7@CArrayPair@@QAEXPAUPair@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_0046b182@CArrayPair@@QAEXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_0046bfe0@CArrayPair@@QAEXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_0046c46e@CArrayPair@@QAEXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_004ac0f0@CArrayPair@@QAEXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared

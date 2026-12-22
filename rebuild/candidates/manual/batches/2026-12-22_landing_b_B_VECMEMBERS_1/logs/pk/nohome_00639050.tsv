@@ -1,0 +1,10 @@
+??$_Destroy@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@YAXPAVCThingMapInfo@CThingMapManager@NThingMap@@0@Z
+??$_Destroy@VCThingMapInfo@CThingMapManager@NThingMap@@@std@@YAXPAVCThingMapInfo@CThingMapManager@NThingMap@@@Z
+??$__copy@PAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@H@std@@YIPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@@std@@YAPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV123@00ABU__false_type@0@@Z
+??$__destroy@PAVCThingMapInfo@CThingMapManager@NThingMap@@V123@@std@@YAXPAVCThingMapInfo@CThingMapManager@NThingMap@@00@Z
+??$__destroy_aux@PAVCThingMapInfo@CThingMapManager@NThingMap@@@std@@YAXPAVCThingMapInfo@CThingMapManager@NThingMap@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

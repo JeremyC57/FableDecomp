@@ -1,0 +1,5 @@
+# leaf ??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z  source_a=yes  
+NEQ	NEQ	00510bf0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCRegionConnectionNode@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCRegionConnectionNode@@@@QAEXPAVCRegionConnectionNode@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCRegionConnectionNode@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	76	-	n	n	?AssignRegionNodeEntry@@YAXAAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@ABU12@@Z

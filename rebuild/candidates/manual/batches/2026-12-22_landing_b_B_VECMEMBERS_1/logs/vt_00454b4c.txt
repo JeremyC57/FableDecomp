@@ -1,0 +1,7 @@
+00454b4c.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00454b4c.obj ??_7CTCNoiseDef@@6B@ retail 01231e9c slots 25 OK notes 0
+  0 OK 0044f71b ??_ECTCNoiseDef@@UAEPAXI@Z ??_G bytes EQ (34)
+00454b4c.obj ??_7CThingNoiseDef@@6B@ retail 0123388c slots 25 OK notes 0
+  0 OK 0045c5da ??_ECThingNoiseDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

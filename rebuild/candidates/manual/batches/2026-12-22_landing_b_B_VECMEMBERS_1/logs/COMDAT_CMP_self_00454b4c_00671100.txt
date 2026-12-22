@@ -1,0 +1,8 @@
+selection	2	2	same
+size	19	53	DIFF
+value	0	0	same
+bytes	cdcca136178c751160edca9ec10aae12a3b40c59	38df9f9106b2f696e5a5ca1d0a95a839ce047a4c	DIFF
+relocs	2	4	DIFF
+  reloc	+7	type 20	??1CThingComponentSet@@QAE@XZ
+  reloc	+f	type 20	??1CParentDefClassBase@@UAE@XZ
+DIFFERENT

@@ -1,0 +1,10 @@
+??$_Destroy@PAVCComplexNumber@@@std@@YAXPAVCComplexNumber@@0@Z
+??$_Destroy@VCComplexNumber@@@std@@YAXPAVCComplexNumber@@@Z
+??$__copy@PAVCComplexNumber@@PAV1@H@std@@YIPAVCComplexNumber@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVCComplexNumber@@PAV1@@std@@YAPAVCComplexNumber@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVCComplexNumber@@V1@@std@@YAXPAVCComplexNumber@@00@Z
+??$__destroy_aux@PAVCComplexNumber@@@std@@YAXPAVCComplexNumber@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

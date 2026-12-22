@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/44/stdpairlongCCountedPointerCRegionConnectionNode_operator_00448380.cpp: new local class CAddressOfAssign (no shared header)
+NOTE	rebuild/src/compiled/00/63/CRetailVectorpod8_erase_00639050.cpp: new local class CEmitErase (no shared header)
+NOTE	rebuild/src/compiled/00/a4/CRetailVectorpod8_erase_00a49f20.cpp: new local class CComplexNumber (no shared header)

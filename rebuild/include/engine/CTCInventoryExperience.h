@@ -83,6 +83,15 @@ struct ExperienceSpendEvent {
 #endif
 class CTCInventoryExperience : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
 public:
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
+    // Opt-in (row 0x00578BDE std::allocator<ExperienceSpendInfo>::allocate): Ego_r.pdb CTCInventoryExperience::ExperienceSpendInfo, 12 bytes, the
+    // element of the three ExperienceSpendValues vectors (+0x1E0, +0x1EC, +0x1F8). No layout change.
+    struct ExperienceSpendInfo {
+        long currentSpend;                                                   // +0x0
+        long initialSpend;                                                   // +0x4
+        long levelUpSpend;                                                   // +0x8
+    };
+#endif
 #ifdef FABLE_RETAIL_QUICKACCESS_MAGIC_TEST_PASS27
     CTCInventoryExperience(CThing&);
     virtual ~CTCInventoryExperience();

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00454b4c   RELOCATION_MATCH PASS   ~CThingBaseDef
+
+WINS: 1
+  00454b4c RELOCATION_MATCH CThingBaseDef::??1CThingBaseDef@@UAE@XZ
+addr       parity           behav  name
+00b8e880   MATCH            PASS   fill
+
+WINS: 1
+  00b8e880 MATCH std::??$fill@PAUCOccluderFlareEntry@CEngineOcclusionManager@@U12@@std@@YIXPAUCOccluderFlareEntry@CEngineOcclusionManager@@0ABU12@@Z

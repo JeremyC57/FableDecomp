@@ -1,0 +1,3 @@
+stand-in 0046bf98 -> 0046c022 ?_M_fill_insert@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReve | home self ?_M_fill_insert@?$vector@VCReverbEnvironmentEntry@@@std@@QAEXPAVCRever
+stand-in 00475dfa -> 00475e92 ?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEX | home self ?resize@CArrayPair@@QAEXIABUPair@@@Z
+CALLTARGETS B_VECMEMBERS_1: 31 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,6 @@
+OUTSIDE	0x00454B4C new self (pickany) v 0x00454D9E (pickany): ??1CThingBaseDef@@UAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00454D9E's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00454B4C new self (pickany) v 0x00454DF4 (pickany): ??1CThingBaseDef@@UAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00454DF4's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00454B4C new self (pickany) v 0x00454F32 (pickany): ??1CThingBaseDef@@UAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00454F32's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00454B4C new self (pickany) v 0x00459102 (pickany): ??1CThingBaseDef@@UAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00459102's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00454B4C new self (pickany) v 0x00671100 (pickany): ??1CThingBaseDef@@UAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00671100's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00656D20 new self (pickany) v 0x00739B40 (pickany): ?resize@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00739B40's own copy at HEAD: pre-existing, listed; unreferenced]

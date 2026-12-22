@@ -1,0 +1,53 @@
+addr       parity           behav  name
+00440e00   MATCH            PASS   erase
+0046b144   RELOCATION_MATCH PASS   resize
+00475dfa   WARN RELOC_NAME: ?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXIABVC2DVector@@@Z -> 00475e92 labelled 'CArray<std::pair<long,long>_>::push_back'
+00475dfa   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<C2DVector>
+005811f1   RELOCATION_MATCH PASS   resize
+00656d20   RELOCATION_MATCH PASS   resize
+006f5260   RELOCATION_MATCH PASS   ~pair
+00f25ce0   RELOCATION_MATCH PASS   ~vector
+
+WINS: 7
+  00440e00 MATCH std::vector<C2DVector>::?erase@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEPAVC2DVector@@PAV3@0@Z
+  0046b144 RELOCATION_MATCH std::vector<CAtmosBankEntry>::?resize@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QAEXIABVCAtmosBankEntry@@@Z
+  00475dfa RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VC2DVector@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@Z
+  005811f1 RELOCATION_MATCH std::vector<CHeroMarriageInfo>::?resize@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXIABVCHeroMarriageInfo@@@Z
+  00656d20 RELOCATION_MATCH std::vector<CIntelligentPointer<CThing>>::?resize@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCThing@@@@@Z
+  006f5260 RELOCATION_MATCH std::pair<EActionRegisteredType, CCountedPointer<CCreatureActionBase> >::??1?$pair@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ
+  00f25ce0 RELOCATION_MATCH std::vector<CArenaCreatureDef>::??1?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+00448380   RELOCATION_MATCH PASS   operator=
+0046bf98   RELOCATION_MATCH PASS   resize
+00569a40   RELOCATION_MATCH PASS   _M_clear
+00592260   RELOCATION_MATCH PASS   allocate
+0066e210   MATCH            PASS   erase
+00a49f20   MATCH            PASS   erase
+00f26490   RELOCATION_MATCH PASS   resize
+
+WINS: 7
+  00448380 RELOCATION_MATCH std::pair<EGameAction, CCountedPointer<const CInputTypeBase> >::??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z
+  0046bf98 RELOCATION_MATCH std::vector<CReverbEnvironmentEntry>::?resize@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXIABVCReverbEnvironmentEntry@@@Z
+  00569a40 RELOCATION_MATCH std::vector<std::string>::?_M_clear@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ
+  00592260 RELOCATION_MATCH std::allocator<CTCInventory::CContextSensitiveItem>::?allocate@?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@QAEPAVCContextSensitiveItem@CTCInventory@@IPBX@Z
+  0066e210 MATCH std::vector<CRegionMinimap::RegionMinimapCellData>::?erase@?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAEPAURegionMinimapCellData@CRegionMinimap@@PAU34@0@Z
+  00a49f20 MATCH std::vector<CComplexNumber>::?erase@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@PAV3@0@Z
+  00f26490 RELOCATION_MATCH std::vector<CArenaCreatureDef>::?resize@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEXIABVCArenaCreatureDef@@@Z
+addr       parity           behav  name
+0046728d   RELOCATION_MATCH PASS   resize
+0046c430   WARN RELOC_NAME: ?erase@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAEPAVCObjectFamilyEntry@@PAV3@0@Z -> 0046c46e labelled 'std::std::vector_copy_8byte_norealloc'
+0046c430   RELOCATION_MATCH PASS   resize
+00578bde   RELOCATION_MATCH PASS   allocate
+00639050   MATCH            PASS   erase
+00695d90   RELOCATION_MATCH PASS   ~pair
+00a73ae0   RELOCATION_MATCH PASS   ~CArray
+00f28870   RELOCATION_MATCH PASS   resize
+
+WINS: 7
+  0046728d RELOCATION_MATCH std::vector<CBrainBehaviour>::?resize@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEXIABVCBrainBehaviour@@@Z
+  0046c430 RELOCATION_MATCH std::vector<CObjectFamilyEntry>::?resize@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAEXIABVCObjectFamilyEntry@@@Z
+  00578bde RELOCATION_MATCH std::allocator<CTCInventoryExperience::ExperienceSpendInfo>::?allocate@?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@QAEPAUExperienceSpendInfo@CTCInventoryExperience@@IPBX@Z
+  00639050 MATCH std::vector<NThingMap::CThingMapManager::CThingMapInfo>::?erase@?$vector@VCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@VCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV345@0@Z
+  00695d90 RELOCATION_MATCH std::pair<const EActionRegisteredType, CCountedPointer<CCreatureActionBase> >::??1?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ
+  00a73ae0 RELOCATION_MATCH CArray<CArray<C2DLineF> >::??1?$CArray@V?$CArray@VC2DLineF@@@@@@QAE@XZ
+  00f28870 RELOCATION_MATCH std::vector<CHeroSoulsWaveDef>::?resize@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEXIABVCHeroSoulsWaveDef@@@Z

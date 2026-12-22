@@ -4588,7 +4588,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00454b4c'
-        Module = '_global'
+        Module = 'CThingBaseDef'
         Source = '00/45/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00454b4c.cpp'
         TestSource = '00/45/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00454b4c_test.cpp'
         PassPattern = '_Dest_val_00454b4c_TEST PASS'
@@ -64531,14 +64531,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0046b144'
-        Module = 'CArray<std::pair<long'
+        Module = 'std::vector<CAtmosBankEntry>'
         Source = '00/46/CArraystdpairlong_pushback_0046b144.cpp'
         TestSource = '00/46/CArraystdpairlong_pushback_0046b144_test.cpp'
         PassPattern = 'CARRAY_PAIR_RESIZE_0046B144_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0046c430'
-        Module = 'CArray<std::pair<long'
+        Module = 'std::vector<CObjectFamilyEntry>'
         Source = '00/46/CArraystdpairlong_pushback_0046c430.cpp'
         TestSource = '00/46/CArraystdpairlong_pushback_0046c430_test.cpp'
         PassPattern = 'CARRAY_PAIR_RESIZE_0046C430_TEST PASS'
@@ -64552,7 +64552,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656d20'
-        Module = 'CArray<std::pair<long'
+        Module = 'std::vector<CIntelligentPointer<CThing>>'
         Source = '00/65/CArraystdpairlong_pushback_00656d20.cpp'
         TestSource = '00/65/CArraystdpairlong_pushback_00656d20_test.cpp'
         PassPattern = 'CARRAY_PAIR_RESIZE_00656D20_TEST PASS'
@@ -89590,7 +89590,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00695d90'
-        Module = '_global'
+        Module = 'std::pair<const EActionRegisteredType, CCountedPointer<CCreatureActionBase> >'
         Source = '00/69/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_00695d90.cpp'
         TestSource = '00/69/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_00695d90_test.cpp'
         PassPattern = 'PASS_00695d90'
@@ -89625,7 +89625,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f5260'
-        Module = '_global'
+        Module = 'std::pair<EActionRegisteredType, CCountedPointer<CCreatureActionBase> >'
         Source = '00/6f/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_006f5260.cpp'
         TestSource = '00/6f/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_006f5260_test.cpp'
         PassPattern = 'PASS_006f5260'
@@ -91935,7 +91935,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b8e880'
-        Module = '_global'
+        Module = 'std'
         Source = '00/b8/global_FillCHeroMarriageInfoCHeroMarriageInfo_00b8e880.cpp'
         TestSource = '00/b8/global_FillCHeroMarriageInfoCHeroMarriageInfo_00b8e880_test.cpp'
         PassPattern = 'PASS_00b8e880'
@@ -92401,7 +92401,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0046bf98'
-        Module = 'CArray<std::pair<unsigned_long'
+        Module = 'std::vector<CReverbEnvironmentEntry>'
         Source = '00/46/CArraystdpairunsignedlong_pushback_0046bf98.cpp'
         TestSource = '00/46/CArraystdpairunsignedlong_pushback_0046bf98_test.cpp'
         PassPattern = 'PASS_0046bf98'
@@ -148872,7 +148872,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00578bde'
-        Module = 'CRetailAllocator_12'
+        Module = 'std::allocator<CTCInventoryExperience::ExperienceSpendInfo>'
         Source = '00/57/CRetailAllocator12_allocate_00578bde.cpp'
         TestSource = '00/57/CRetailAllocator12_allocate_00578bde_test.cpp'
         PassPattern = '00578bde_TEST PASS'
@@ -148886,7 +148886,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00592260'
-        Module = 'CRetailAllocator_12'
+        Module = 'std::allocator<CTCInventory::CContextSensitiveItem>'
         Source = '00/59/CRetailAllocator12_allocate_00592260.cpp'
         TestSource = '00/59/CRetailAllocator12_allocate_00592260_test.cpp'
         PassPattern = '00592260_TEST PASS'
@@ -156704,7 +156704,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f25ce0'
-        Module = 'CRetailVector_poly0x38'
+        Module = 'std::vector<CArenaCreatureDef>'
         Source = '00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ce0.cpp'
         TestSource = '00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ce0_test.cpp'
         PassPattern = '00f25ce0_TEST PASS'
@@ -171756,7 +171756,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00569a40'
-        Module = 'CRetailVector_SBufferEntry12'
+        Module = 'std::vector<std::string>'
         Source = '00/56/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00569a40.cpp'
         TestSource = '00/56/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00569a40_test.cpp'
         PassPattern = '00569a40_TEST PASS'
@@ -171799,7 +171799,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a73ae0'
-        Module = 'CRetailVector_SBufferEntry12'
+        Module = 'CArray<CArray<C2DLineF> >'
         Source = '00/a7/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00a73ae0.cpp'
         TestSource = '00/a7/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00a73ae0_test.cpp'
         PassPattern = '00a73ae0_TEST PASS'
@@ -172185,7 +172185,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0066e210'
-        Module = 'CRetailVector_pod8'
+        Module = 'std::vector<CRegionMinimap::RegionMinimapCellData>'
         Source = '00/66/CRetailVectorpod8_erase_0066e210.cpp'
         TestSource = '00/66/CRetailVectorpod8_erase_0066e210_test.cpp'
         PassPattern = '0066e210_TEST PASS'
@@ -172255,14 +172255,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00440e00'
-        Module = 'CRetailVector_pod8'
+        Module = 'std::vector<C2DVector>'
         Source = '00/44/CRetailVectorpod8_erase_00440e00.cpp'
         TestSource = '00/44/CRetailVectorpod8_erase_00440e00_test.cpp'
         PassPattern = '00440e00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00639050'
-        Module = 'CRetailVector_pod8'
+        Module = 'std::vector<NThingMap::CThingMapManager::CThingMapInfo>'
         Source = '00/63/CRetailVectorpod8_erase_00639050.cpp'
         TestSource = '00/63/CRetailVectorpod8_erase_00639050_test.cpp'
         PassPattern = '00639050_TEST PASS'
@@ -172297,7 +172297,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a49f20'
-        Module = 'CRetailVector_pod8'
+        Module = 'std::vector<CComplexNumber>'
         Source = '00/a4/CRetailVectorpod8_erase_00a49f20.cpp'
         TestSource = '00/a4/CRetailVectorpod8_erase_00a49f20_test.cpp'
         PassPattern = '00a49f20_TEST PASS'
@@ -172325,7 +172325,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0046728d'
-        Module = 'CRetailVector_elem12'
+        Module = 'std::vector<CBrainBehaviour>'
         Source = '00/46/CRetailVectorelem12_resize_0046728d.cpp'
         TestSource = '00/46/CRetailVectorelem12_resize_0046728d_test.cpp'
         PassPattern = '0046728d_TEST PASS'
@@ -172367,7 +172367,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005811f1'
-        Module = 'CRetailVector_elem24'
+        Module = 'std::vector<CHeroMarriageInfo>'
         Source = '00/58/CRetailVectorelem24_resize_005811f1.cpp'
         TestSource = '00/58/CRetailVectorelem24_resize_005811f1_test.cpp'
         PassPattern = '005811f1_TEST PASS'
@@ -174152,7 +174152,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f26490'
-        Module = 'CRetailVector_elem56'
+        Module = 'std::vector<CArenaCreatureDef>'
         Source = '00/f2/CRetailVectorelem56_resize_00f26490.cpp'
         TestSource = '00/f2/CRetailVectorelem56_resize_00f26490_test.cpp'
         PassPattern = '00f26490_TEST PASS'
@@ -174166,7 +174166,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f28870'
-        Module = 'CRetailVector_elem56'
+        Module = 'std::vector<CHeroSoulsWaveDef>'
         Source = '00/f2/CRetailVectorelem56_resize_00f28870.cpp'
         TestSource = '00/f2/CRetailVectorelem56_resize_00f28870_test.cpp'
         PassPattern = '00f28870_TEST PASS'
@@ -260918,7 +260918,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00448380'
-        Module = 'std::pair<long, CCountedPointer<CRegionConnectionNode> >'
+        Module = 'std::pair<EGameAction, CCountedPointer<const CInputTypeBase> >'
         Source = '00/44/stdpairlongCCountedPointerCRegionConnectionNode_operator_00448380.cpp'
         TestSource = '00/44/stdpairlongCCountedPointerCRegionConnectionNode_operator_00448380_test.cpp'
         PassPattern = '00448380_TEST PASS'

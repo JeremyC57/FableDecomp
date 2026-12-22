@@ -1,0 +1,10 @@
+selection	2	2	same
+size	53	53	same
+value	0	0	same
+bytes	38df9f9106b2f696e5a5ca1d0a95a839ce047a4c	38df9f9106b2f696e5a5ca1d0a95a839ce047a4c	same
+relocs	4	4	same
+  reloc	+8	type 20	??_V@YAXPAX@Z
+  reloc	+20	type 20	_free
+  reloc	+29	type 6	??_7CDefPointeeBase@@6B@
+  reloc	+31	type 20	??1CResource@@UAE@XZ
+IDENTICAL

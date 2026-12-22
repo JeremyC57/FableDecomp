@@ -1,0 +1,8 @@
+selection	2	2	same
+size	62	66	DIFF
+value	0	0	same
+bytes	fb285f82c57f950e5934d271823e977deb01375f	7614ac110ac798f9a0eb374fedd80c544df2bebc	DIFF
+relocs	2	2	DIFF
+  reloc	+1c	type 20	?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z
+  reloc	+35	type 20	?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@IABV3@@Z
+DIFFERENT

@@ -1,0 +1,10 @@
+??$_Destroy@PAVC2DVector@@@std@@YAXPAVC2DVector@@0@Z
+??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z
+??$__copy@PAVC2DVector@@PAV1@H@std@@YIPAVC2DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVC2DVector@@PAV1@@std@@YAPAVC2DVector@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVC2DVector@@V1@@std@@YAXPAVC2DVector@@00@Z
+??$__destroy_aux@PAVC2DVector@@@std@@YAXPAVC2DVector@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	cdcca136178c751160edca9ec10aae12a3b40c59	cdcca136178c751160edca9ec10aae12a3b40c59	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CThingComponentSet@@QAE@XZ
+  reloc	+f	type 20	??1CParentDefClassBase@@UAE@XZ
+IDENTICAL

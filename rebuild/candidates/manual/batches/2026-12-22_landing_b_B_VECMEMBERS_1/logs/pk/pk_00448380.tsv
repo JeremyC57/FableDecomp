@@ -1,0 +1,5 @@
+# leaf ??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z  source_a=yes  
+EQ	EQ	00447760	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXXZ
+EQ	EQ	00447920	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CAddressOfAssign@$1??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU12@ABU12@@Z@?A0x1422b027@@SAP8?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@AEAAU34@ABU34@@ZXZ

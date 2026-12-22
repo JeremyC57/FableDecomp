@@ -1,61 +1,17 @@
-#pragma optimize("s",on)
-// Byte-exact reconstruction of retail 0x00475e92
-// CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
-// the body is the classic resize(_Newsize, const T&) dispatch).
-//
-// Retail disasm:
-//   mov edx,[ecx]          ; _First   (this+0x00)
-//   mov eax,[esp+4]        ; _Newsize (stack arg 1)
-//   push esi; push edi
-//   mov esi,[ecx+4]        ; _Last    (this+0x04)
-//   mov edi,esi; sub edi,edx; sar edi,3   ; size() = (_Last-_First)/8
-//   cmp eax,edi; jae INSERT ; _Newsize < size() -> ERASE, else INSERT
-// ERASE:
-//   push esi               ; end()
-//   lea eax,[edx+eax*8]    ; begin()+_Newsize
-//   push eax
-//   call erase(begin()+_Newsize, end())      ; this in ecx (kept)
-//   jmp END
-// INSERT:
-//   mov esi,[ecx+4]        ; _Last reloaded (end())
-//   push [esp+0x10]        ; &_Val (const T& reference, one dword)
-//   mov edi,esi; sub edi,edx; sar edi,3      ; size() recomputed
-//   sub eax,edi            ; _Newsize - size()
-//   push eax
-//   push esi               ; end()
-//   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
-// END:
-//   pop edi; pop esi; ret 8
-//
-// Element stride is 8 bytes (std::pair<long,long>).  _Val is passed by const
-// reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
-// same container (this in ecx), declared but not defined here so cl emits the
-// direct relocation-masked calls with ecx preserved as `this`.
+// std::vector<CAtmosBankEntry>::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
+// Leaf: ?resize@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QAEXIABVCAtmosBankEntry@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046B144, 62 bytes, thiscall `ret 8`; size-optimised TU.
+// Identity: its caller GFSerialiseVectorBinaryIn<CAtmosBankEntry> 0x0046B03A fixes the element; both callees belong to the same vector.
+// Callees: erase(first, last) 0x0046B182 and _M_fill_insert 0x0046B1B8, out of line.
+// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x00466D9C.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CSoundDef.h"
+#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
 
-struct Pair {
-    long first;   // +0
-    long second;  // +4
-};                // sizeof == 8
-
-struct CArrayPair {
-    Pair* _First;  // +0x00
-    Pair* _Last;   // +0x04
-
-    Pair* begin() const { return _First; }
-    Pair* end() const   { return _Last; }
-    unsigned int size() const { return (unsigned int)(_Last - _First); }
-
-    // Out-of-line members -> direct __fastcall calls, ecx = this.
-    void erase_0046b182(Pair* _F, Pair* _L);
-    void _Insert_n_0046b1b8(Pair* _Where, unsigned int _Count, const Pair& _Val);
-
-    void resize(unsigned int _Newsize, const Pair& _Val);
-};
-
-void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
-{
-    if (_Newsize < size())
-        erase_0046b182(begin() + _Newsize, end());
-    else
-        _Insert_n_0046b1b8(end(), _Newsize - size(), _Val);
-}
+template void std::vector<CAtmosBankEntry >::resize(std::vector<CAtmosBankEntry >::size_type, const CAtmosBankEntry&);

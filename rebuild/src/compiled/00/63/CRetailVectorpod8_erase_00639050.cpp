@@ -1,35 +1,19 @@
-// CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00639050, oracle length 59 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[f] ; push esi ; mov esi,[ecx+4] ; push edi ; mov edi,[l] ; sub esi,edi ; sar esi,3 ; test esi,esi ; mov edx,eax ; jle E ; sub edi,eax ; push ebx ; L: (copy 8 bytes from [edi+edx] to [edx]) ; add edx,0x8 ; dec esi ; jne L ; pop ebx ; E: pop edi ; mov [ecx+4],edx ; pop esi ; ret 8
-// Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
-// SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
-// destination), then the first iterator is returned. One of 9 bodies of this shape.
-struct SElement8 {
-    unsigned char _body[0x8];
+// std::vector<NThingMap::CThingMapManager::CThingMapInfo>::erase(iterator first, iterator last) -- move the tail down with the counted copy, set the finish, return first
+// Leaf: ?erase@?$vector@VCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@VCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV345@0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00639050, 59 bytes, thiscall `ret 8`.
+// Identity: called by std::vector<NThingMap::CThingMapManager::CThingMapInfo>::resize(n) 0x00639810, which fixes the element.
+// Form: the STLport 4.6 body of stlport/fable_containers.h.
+#define FABLE_RETAIL_CTHINGMAPMANAGER_PLACE_PASS27
+#define FABLE_RETAIL_MAP_VALIDATE
+#define FABLE_RETAIL_CTHINGMAPMANAGER
+#include "engine/CThingMapManager.h"
+namespace {   // Fidelity: scaffolding, not retail: the element type is protected, so a derived class makes VC7.1 emit the row's member. Never called.
+class CEmitErase : public NThingMap::CThingMapManager {
+public:
+    void Erase(CThingMapInfo* first, CThingMapInfo* last);
 };
-
-struct CRetailVector_pod8 {
-    SElement8* first;
-    SElement8* last;
-    SElement8* end;
-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
-    {
-        for (long n = l - f; n > 0; --n) {
-            *result = *f;
-            ++f;
-            ++result;
-        }
-        return result;
-    }
-    SElement8* erase(SElement8* f, SElement8* l);
-};
-
-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
+void CEmitErase::Erase(CThingMapInfo* first, CThingMapInfo* last)
 {
-    SElement8* s = Copy(l, last, f);
-    last = s;
-    return f;
+    ThingMaps.erase(first, last);
+}
 }
