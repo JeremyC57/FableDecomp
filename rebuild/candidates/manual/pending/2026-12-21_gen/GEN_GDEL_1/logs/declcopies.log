@@ -1,0 +1,32 @@
+0044c4ab added ??_7CCombatAbilityData@@6B@ EQ at 01232484
+0044c4ab added ??_GCCombatAbilityData@@UAEPAXI@Z EQ at 0044c45e
+0044c4ab changed ??_GCCombatAbilityStrafingData@@UAEPAXI@Z EQ at 0044fc9d
+0044c4d5 added ??_7CCombatAbilityData@@6B@ EQ at 01232484
+0044c4d5 added ??_GCCombatAbilityData@@UAEPAXI@Z EQ at 0044c45e
+0044c4d5 changed ??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z EQ at 0044fcba
+00737370 changed ??_GCCombatAbilityData@@UAEPAXI@Z EQ at 0044c45e
+00737370 changed ??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z EQ at 0044fc80
+007355f0 changed ??_GCCombatAbilityData@@UAEPAXI@Z EQ at 0044c45e
+007355f0 changed ??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z EQ at 0044fcba
+007355f0 changed ??_GCCombatAbilityStrafingData@@UAEPAXI@Z EQ at 0044fc9d
+007355f0 changed ?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ EQ at 0044c45b
+007355f0 changed ?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ EQ at 0044c4f8
+007355f0 changed ?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ EQ at 0044c4ca
+0070c900 changed ??_GC3DAnimationState@@UAEPAXI@Z EQ at 005508b0
+0070c900 changed ??_GC3DAnimationStateBase@@UAEPAXI@Z EQ at 00550820
+0070c900 changed ??_GCIVCountedPointeeBase@@UAEPAXI@Z EQ at 004664e0
+006782b0 changed ??_GCReactionMatch@@UAEPAXI@Z EQ at 00677520
+006782b0 changed ??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z EQ at 0067a490
+006782b0 changed ??_GCReactionMatch_MRPyramid@@UAEPAXI@Z EQ at 0067a4b0
+006782b0 changed ??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z EQ at 0067a470
+006782b0 changed ??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z EQ at 0067a450
+004c84b0 changed ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z EQ at 0044b890
+007355f0 changed ??0CCombatAbilityData@@QAE@ABV0@@Z no retail address; 0 landed copies equal [] 0 differ [] 
+0070c900 changed ??1C3DAnimationStateBase@@UAE@XZ no retail address; 7 landed copies equal ['005502e0', '0064e978', '0070d940', '00a3bf10'] 0 differ [] 
+0044c4ab changed ??1CCombatAbilityData@@UAE@XZ no retail address; 7 landed copies equal ['0044fcd7', '0044fd16', '0044fd55', '0044fd94'] 0 differ [] 
+0044c4d5 changed ??1CCombatAbilityData@@UAE@XZ no retail address; 7 landed copies equal ['0044fcd7', '0044fd16', '0044fd55', '0044fd94'] 0 differ [] 
+00737370 changed ??1CCombatAbilityData@@UAE@XZ no retail address; 7 landed copies equal ['0044fcd7', '0044fd16', '0044fd55', '0044fd94'] 0 differ [] 
+007355f0 changed ??1CCombatAbilityData@@UAE@XZ no retail address; 7 landed copies equal ['0044fcd7', '0044fd16', '0044fd55', '0044fd94'] 0 differ [] 
+0070c900 changed ??1CIVCountedPointeeBase@@UAE@XZ no retail address; 61 landed copies equal ['004664ff', '004c2f50', '004c2fe0', '004c3000'] 0 differ [] 
+006782b0 changed ??1CReactionMatch@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+DECLCOPIES GEN_GDEL_1 stops 0

@@ -1,0 +1,21 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0044fc80	HAND	self	self	respell_existing_model	??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z	0044fc80	
+0044fc9d	HAND	self	self	respell_existing_model	??_GCCombatAbilityStrafingData@@UAEPAXI@Z	0044fc9d	
+0044fcba	HAND	self	self	respell_existing_model	??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z	0044fcba	
+00550820	HAND	self	self	respell_existing_model	??_GC3DAnimationStateBase@@UAEPAXI@Z	00550820	
+005df5d0	HAND	self	self	respell_existing_model	??_GCAnimComponentBase@@UAEPAXI@Z	005df5d0	
+0067a450	HAND	self	self	respell_existing_model	??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z	0067a450	
+0067a470	HAND	self	self	respell_existing_model	??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z	0067a470	
+0067a490	HAND	self	self	respell_existing_model	??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z	0067a490	
+0067a4b0	HAND	self	self	respell_existing_model	??_GCReactionMatch_MRPyramid@@UAEPAXI@Z	0067a4b0	
+0067a4d0	HAND	self	self	respell_existing_model	??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z	0067a4d0	
+006ff040	HAND	self	self	respell_existing_model	?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z	006ff040	
+006ff2c0	HAND	self	self	respell_existing_model	?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z	006ff2c0	
+0044b890	HAND	self	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z	0044b890	
+00677620	HAND	self	self	respell_existing_model	??0CReactionMatch_AsymmetricPyramid@@QAE@W4EOpinionReactionType@@W4EOpinion@@1MMMMMM@Z	00677620,00677760	
+006fefb0	HAND	binding	binding	respell_existing_model	?TransferBinaryIn@CReactionMatch@@UAEXAAVCMemoryDataInputStream@@@Z	006ff040,006ff2c0	
+0125b718	HAND	binding	binding	respell_existing_model	??_7CReactionMatch_AsymmetricPyramid@@6B@	00677620	
+0044c45b	HAND	self	self	respell_existing_model	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c45b	
+0044c4a0	HAND	self	self	respell_existing_model	?GetCombatAbilityDataType@CCombatAbilityMeleeAttackData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c4a0	
+0044c4ca	HAND	self	self	respell_existing_model	?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c4ca	
+0044c4f8	HAND	self	self	respell_existing_model	?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c4f8	

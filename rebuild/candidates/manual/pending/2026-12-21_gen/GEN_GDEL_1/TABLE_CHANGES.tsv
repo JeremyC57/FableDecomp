@@ -1,0 +1,22 @@
+action	symbol	target	witness	note
+delete	??0CReactionMatch_AsymmetricPyramidRetail@@QAE@W4EOpinionReactionType@@JJMMMMMM@Z	00677620	00677760	respell_batch GEN_GDEL_1: every binder of this spelling is respelt (00677760)
+delete	??_7CReactionMatch_AsymmetricPyramidRetail@@6B@	0125b718	00677620	respell_batch GEN_GDEL_1: every binder of this spelling is respelt (00677620)
+delete	?TransferBinaryIn@CReactionMatch_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	006fefb0	006ff040	respell_batch GEN_GDEL_1: every binder of this spelling is respelt (006ff040,006ff2c0)
+add	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c45b	0044c45b	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0044c45b
+add	?GetCombatAbilityDataType@CCombatAbilityMeleeAttackData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c4a0	0044c4a0	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0044c4a0
+add	?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c4ca	0044c4ca	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0044c4ca
+add	?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ	0044c4f8	0044c4f8	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0044c4f8
+add	??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z	0044fc80	0044fc80	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0044fc80
+add	??_GCCombatAbilityStrafingData@@UAEPAXI@Z	0044fc9d	0044fc9d	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0044fc9d
+add	??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z	0044fcba	0044fcba	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0044fcba
+add	??_GC3DAnimationStateBase@@UAEPAXI@Z	00550820	00550820	respell_batch GEN_GDEL_1: the PDB spelling, bound by 00550820
+add	??_GCAnimComponentBase@@UAEPAXI@Z	005df5d0	005df5d0	respell_batch GEN_GDEL_1: the PDB spelling, bound by 005df5d0
+add	??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z	0067a450	0067a450	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0067a450
+add	??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z	0067a470	0067a470	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0067a470
+add	??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z	0067a490	0067a490	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0067a490
+add	??_GCReactionMatch_MRPyramid@@UAEPAXI@Z	0067a4b0	0067a4b0	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0067a4b0
+add	??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z	0067a4d0	0067a4d0	respell_batch GEN_GDEL_1: the PDB spelling, bound by 0067a4d0
+add	?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z	006ff040	006ff040	respell_batch GEN_GDEL_1: the PDB spelling, bound by 006ff040
+add	?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z	006ff2c0	006ff2c0	respell_batch GEN_GDEL_1: the PDB spelling, bound by 006ff2c0
+add	??_GCCombatAbilityData@@UAEPAXI@Z	0044c45e	0044fc80	the landed leaf of 0x0044C45E; it had no table line, and the kit's objects carry its pick-any copy (gate step 5)
+add	??_GCReactionMatch@@UAEPAXI@Z	00677520	0067a450	the landed leaf of 0x00677520; it had no table line, and the kit's objects carry its pick-any copy (gate step 5)
