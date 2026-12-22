@@ -1,0 +1,5 @@
+# leaf ?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEABVCItem@NInventory@@I@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBEABVCCategory@NInventory@@I@Z
+EQ	EQ	005bc99c	a,b,c	strong	20	20	y	y	?GetSelectedItem@CCategory@NInventory@@QBEJXZ

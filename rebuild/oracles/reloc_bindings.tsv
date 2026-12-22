@@ -1153,13 +1153,11 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?IsQuestPersistent_005bc746@CItem_Methods@@QAE_NXZ	005bc746	005bc836
 ?OnKill@CCategory@@QAEXXZ	005bc754	005bc9c8
 ?UpdateNonQuestPersistentRefCountForItems@CCategory@@QAEX_N@Z	005bc7ee	005bca46
-?GetSelectedItem@CCategory@@QAEJXZ	005bc99c	005bca87
 ?GetHandle@InvItem@@QAEJXZ	005bc988	005bcae3
 ?DtorHelper@T@@QAEXH@Z	005bca46	005bcf51
 ?RemoveAllNonQuestPersistentItems@CCategory_Retail@@QAEXXZ	005bc836	005bd1eb
 ?CaptureBackBufferForUIBackgroundIfNonExistant@CUserProfileManager@@QAEXXZ	004075b0	005bdd39
 ?FindItemOfType@@YIPAUCItem_Methods@@PAU1@0USItemTypeBinder@@@Z	005c13e3	005bdec1
-?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z	005bc450	005bdec1
 ??0CPerItemData@@QAE@ABU0@@Z	005c14c4	005bec40
 ?Reset@CCountedPointer_PerItemData@@QAEXPAUCPerItemData@@@Z	005c1946	005bec40
 ?PushBack@CItemPairVector_005bf03c@@QAEXABUSItemPair_005bf03c@@@Z	005947b6	005bf03c
@@ -3350,7 +3348,6 @@ __imp__TryEnterCriticalSection@4	0143fd30	00a02140
 ?clear@list_T_00a0a880@std@@QAEXXZ	00a0a720	00a0a880
 ??_7CSystemFont@@6B@	0129c998	00a0a8f0
 ?Initialise@CSystemFont@@QAE_NXZ	00a6c170	00a0a940
-?RenderStateManagerInit@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z	00a07900	00a0a940
 ??0CRenderStateManager@@QAE@K@Z	00a05970	00a0afe0
 ??_7CRenderManagerCore@@6B@	0129c9a4	00a0afe0
 ?TextureTransformStates@@3QBJB	0139703c	00a0b280
@@ -5479,9 +5476,6 @@ _wcsrchr	00bfedb2	009a5340
 ?FinalInsertionSort_009d3ed0@@YIXPAJ0UCFreeBlockCompare@@@Z	009d3ed0	009d0630
 ?IntrosortLoop_009d48c0@@YIXPAJ00JUCFreeBlockCompare@@@Z	009d48c0	009d0630
 ?ForceResendRenderStatesToHardware@CRenderStateManager@@QAEXXZ	00a044e0	00a07900
-?SetDefaultRenderStates@CRenderStateManager_Methods@@QAEXXZ	00a059e0	00a07900
-?SetupRenderStates@CRenderStateManager_Methods@@QAEXXZ	00a04630	00a07900
-?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A	013cb508	00a07900
 ??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z	00a62120	00a623d0
 ?_M_insert_overflow@?$CArray@PAVCShaderBankEntry@@@@QAEXPAPAVCShaderBankEntry@@ABQAV2@ABU__true_type@@K_N@Z	00a62740	00a623d0
 ?push_back@CBoxedWaterPatchVector@@QAEXABUSBoxedWaterPatch@@@Z	00bf5fe0	00bf44a0
@@ -5494,7 +5488,6 @@ _wcsrchr	00bfedb2	009a5340
 ??0?$CIntelligentPointer@VCThingTrackNode@@@@QAE@PAVCThingTrackNode@@@Z	0065e15d	0065890b
 ?SetPOwner@CTCOwnedEntity@@QAEXPAVCThing@@@Z	007e8590	0071b380
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	0072c230
-?GFGetValPositionInLimitsLooping@@YI_NMMMMMPAM@Z	00778610	007786f0
 ??$GetSubDef@VCTimeAppearanceFadeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@@Z	00778900	007786f0
 ?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z	004bfac0	007786f0
 ??_7CTCTavernTable@@6B@	0126dbb4	007b8710
@@ -15064,8 +15057,6 @@ __setdefaultprecision	0040135c	00401067
 ??$fill@PAV?$CArray@G@@V1@@std@@YIXPAV?$CArray@G@@0ABV1@@Z	00f3b850	00f3f960
 ?_M_insert_overflow@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXPAV?$CArray@G@@ABV3@ABU__false_type@2@I_N@Z	00f3f890	00f3f960
 ?DecodeFixed16@@YGMG@Z	00c1ba40	00c1ba60
-?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z	00c26580	00c265e0
-?IsStateOne@CMember@NUnprovenLibraryState@@QAEHXZ	00c265a0	00c265e0
 ?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	00c32160	00c32470
 ?FindKeyIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	00c32220	00c324b0
 ??1CUnprovenBackendAudioSource_00C331A0@@UAE@XZ	00c331a0	00c33330
@@ -29200,7 +29191,6 @@ __wcsicmp	00f3fb84	00599e3f
 ?_M_copy@?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@U?$less@W4EHeroExperienceStatCategory@@@3@V?$allocator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@2@PAU32@0@Z	004f99de	004f9960
 ??$find_if@PBVCItem@NInventory@@V?$const_mem_fun_ref_t@_NVCItem@NInventory@@@std@@@std@@YIPBVCItem@NInventory@@PBV12@0V?$const_mem_fun_ref_t@_NVCItem@NInventory@@@0@@Z	005c0c86	005bd96b
 ?IsSlotEmpty@CItem@NInventory@@QBE_NXZ	005bc46c	005bd96b
-?GetHighlightedItem@CCategory@NInventory@@QBEJXZ	005bc99c	005beaf5
 ?AddItem@CItem@NInventory@@QAEXJJJ@Z	005bec92	005bf060
 ?IsSlotFull@CItem@NInventory@@QBE_NXZ	005bde50	005bf060
 ?SetSelectedItemIndex@CCategory@NInventory@@QAEXJ@Z	005bc479	005bf060
@@ -41670,7 +41660,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SetHeroPos@CTCFireheartMinigame@@QAEXJJ_N@Z	007e7760	007e79c0
 ?SetPItem@CBaseIntelligentPointer@@QAEXPBVCThing@@@Z	00a01b90	00883180
 ?SetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z	006b0c10	00726ce0
-?SetSelectedItemIndex@CCategory_Retail@@QAEXJ@Z	005bc479	005bdec1
 ?SetTargetVertexNormal@CLandscapeLayerMesh@@AAEXAAVCTVertexLandscapeForeground@@K@Z	00bfdec0	00bfe050
 ?SetViewport@CDisplayManager@@QAEXPAX@Z	009bef80	00b89140
 ?Shutdown_00c3c720@CScriptDefinitionManager@@QAEXXZ	00c3c720	00c331a0
@@ -47606,3 +47595,9 @@ _CODA_EnvironmentRelease@4	00c33990	00c1c230
 ?resize@CEnginePrimitiveHandleList@@QAEXK@Z	00bbdcb0	00bbdcb0
 ??0CObject@CLocalDetailLayer@@QAE@XZ	00bfbbc0	00bfbbc0
 ??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z	00bfbc80	00bfbc80
+?GetSelectedItem@CCategory@NInventory@@QBEJXZ	005bc99c	005bc99c
+?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z	00778610	00778610
+?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z	00a07900	00a07900
+?SetupRenderStates@CRenderStateManager@@AAEXXZ	00a04630	00a07900
+?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	00c265e0	00c265e0
+?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	00c26630	00c26630

@@ -5818,7 +5818,7 @@ va	section	kind	evidence
 0x013CB4F4	.data	bound	?LatestBlockIndex@CVsyncCallbackTimer@@0JC (witness 009f7050)
 0x013CB4F8	.data	bound	?g_ProfileManager@@3PAVCProfileManager@@A (witness 009f9160)
 0x013CB4FC	.data	bound	?g_pointer_013cb4fc@@3UCCountedPointerStatic@@A (witness 0122aa00)
-0x013CB508	.data	bound	?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A (witness 00a07900)
+0x013CB508	.data	bound	?g_pRenderStateManager@@3PAVCRenderStateManager@@A (witness 00f38930)
 0x013CB530	.data	bound	?GFastArcCosTable@@3PAMA (witness 00a4d770)
 0x013CC540	.data	bound	?g_ASinTable@@3PAMA (witness 00a0db60)
 0x013CD550	.data	bound	?GFastCosTable@@3PAMA (witness 00afcc30)

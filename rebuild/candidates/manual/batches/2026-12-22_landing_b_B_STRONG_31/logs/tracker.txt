@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	005bc450	split_fixable	->	agree_pdb	1	?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z
+MOVE	005bc479	split_fixable	->	agree_pdb	1	?SetSelectedItemIndex@CCategory@NInventory@@QAEXJ@Z
+MOVE	005bc99c	split_fixable	->	agree_pdb	1	?GetSelectedItem@CCategory@NInventory@@QBEJXZ
+MOVE	005bca87	split_fixable	->	agree_pdb	1	?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z
+MOVE	005bdec1	split_fixable	->	agree_pdb	1	?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z
+MOVE	00778610	split_fixable	->	agree_pdb	1	?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z
+MOVE	00a04630	split_fixable	->	agree_pdb	1	?SetupRenderStates@CRenderStateManager@@AAEXXZ
+MOVE	00a059e0	split_fixable	->	agree_pdb	1	?SetDefaultRenderStates@CRenderStateManager@@QAEXXZ
+MOVE	00a07900	split_unknown	->	agree_pdb	1	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z
+MOVE	00c265a0	split_unknown	->	agree_descriptive	1	?IsActive@CPooledResource@@QAEJXZ
+MOVE	00c265e0	standin	->	agree_descriptive	1	?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+MOVE	00c26630	standin	->	agree_descriptive	1	?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+MOVE	00c5c980	split_unknown	->	agree_descriptive	1	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

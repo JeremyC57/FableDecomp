@@ -1263,7 +1263,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bc99c'
-        Module = 'CCategory'
+        Module = 'NInventory::CCategory'
         Source = '00/5b/CCategory_GetHighlightedItem_005bc99c.cpp'
         TestSource = '00/5b/CCategory_GetHighlightedItem_005bc99c_test.cpp'
         PassPattern = 'CCategory_005bc99c_TEST PASS'
@@ -127477,7 +127477,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bc450'
-        Module = 'CItem'
+        Module = 'NInventory::CItem'
         Source = '00/5b/CItem_IsSameItemTypeAsDefIndex_005bc450.cpp'
         TestSource = '00/5b/CItem_IsSameItemTypeAsDefIndex_005bc450_test.cpp'
         PassPattern = '005bc450_TEST PASS'
@@ -192904,7 +192904,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bdec1'
-        Module = 'CCategory'
+        Module = 'NInventory::CCategory'
         Source = '00/5b/CCategory_SelectItemOfType_005bdec1.cpp'
         TestSource = '00/5b/CCategory_SelectItemOfType_005bdec1_test.cpp'
         PassPattern = '005bdec1_TEST PASS'
@@ -215518,7 +215518,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bca87'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_IsItemSelected_005bca87.cpp'
         TestSource = '00/5b/CTCInventoryBase_IsItemSelected_005bca87_test.cpp'
         PassPattern = '005bca87_TEST PASS'
@@ -308219,7 +308219,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5c980'
-        Module = '_global'
+        Module = 'CSalSw2DVoice'
         Source = '00/c5/global_SpeakerToChannelIndex_00c5c980.cpp'
         TestSource = '00/c5/global_SpeakerToChannelIndex_00c5c980_test.cpp'
         PassPattern = '00c5c980_TEST PASS'
@@ -360155,14 +360155,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c265e0'
-        Module = 'NUnprovenLibraryState::CMember'
+        Module = 'CPooledResource'
         Source = '00/c2/NUnprovenLibraryStateCMember_OnEventOne_00c265e0.cpp'
         TestSource = '00/c2/NUnprovenLibraryStateCMember_OnEventOne_00c265e0_test.cpp'
         PassPattern = '00c265e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c26630'
-        Module = 'NUnprovenLibraryState::CMember'
+        Module = 'CPooledResource'
         Source = '00/c2/NUnprovenLibraryStateCMember_OnEventFour_00c26630.cpp'
         TestSource = '00/c2/NUnprovenLibraryStateCMember_OnEventFour_00c26630_test.cpp'
         PassPattern = '00c26630_TEST PASS'

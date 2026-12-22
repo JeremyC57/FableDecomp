@@ -1,0 +1,4 @@
+# leaf ?IsItemSelected@CTCInventoryBase_Retail@@QAE_NJ@Z  source_a=yes  
+EQ	EQ	005bc99c	a	strong	20	20	y	y	?GetSelectedItem@CCategory@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CCategoryVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACCategoryVector@@QAEAAUCCategory@@K@Z

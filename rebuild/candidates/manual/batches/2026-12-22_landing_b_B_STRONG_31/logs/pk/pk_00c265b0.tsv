@@ -1,0 +1,4 @@
+# leaf ?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z  source_a=yes  
+EQ	EQ	00c265a0	a,a2,b,c	strong	11	11	y	y	?IsActive@CPooledResource@@QAEJXZ
+EQ	EQ	00c265e0	b,c	strong	17	17	n	n	?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+EQ	EQ	00c26630	b,c	strong	17	17	n	n	?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z

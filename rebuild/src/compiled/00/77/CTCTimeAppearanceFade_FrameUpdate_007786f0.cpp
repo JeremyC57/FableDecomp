@@ -4,7 +4,7 @@
 // Callees: CDefClassBase::GetSubDef<CTimeAppearanceFadeDef>(CDefPointer<const CTimeAppearanceFadeDef>*) 0x00778900 (on the
 //          owner's def class, owner +0x70; this TU, see the stand-in below; manifest label "<CAICreatureWillPowerIndicatorDef>"
 //          is propagated); CTCBase::GetWorld() 0x00686A70; GFGetValPositionInLimitsLooping(float, float, float, float,
-//          float, float*) 0x00778610 (`__fastcall`: the out position in ecx, five floats on the stack, `ret 14h`);
+//          float, float&) 0x00778610 (`__fastcall`: the out position in ecx, five floats on the stack, `ret 14h`);
 //          __ftol2 0x00BFEA70; NGraphicAppearance::CTCGraphicAppearance::SetAlpha(unsigned char) 0x004BFAC0; the def's
 //          slot 1 on release. Constants: 255.0f 0x01230014, 1.0f 0x0122DED8.
 // Layout (retail): CThing PTCGraphicAppearance +0x64 (PDB +0x74), def class +0x70; CWorld::PGameTimeManager +0x1c,
@@ -18,88 +18,82 @@
 //   ?GetSubDef@CDefClassBase@@QAE_NPAUCFadeDefPointer@@@Z with a same-TU stand-in body over a made-up FindRef callee). The def side moves onto the
 //   shared engine/CTimeAppearanceFadeDef.h (VIRTUAL_MODEL, FadeInStart..FadeOutEnd +0x28..+0x34, the inline StatGetTypeName under
 //   ..._TYPENAME_INLINE), CThingBaseDef.h and CDefinitionManager.h, whose visible noinline FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY does the
-//   stand-in's job; its pick-any COMDAT is object-identical to the home 0x00778900's. The landed CThing / CTCBase / time models and the same-TU
-//   GFGetValPositionInLimitsLooping stand-in stay; the +0x70 word is typed CDefPointer<const CThingBaseDef>.
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_DEF_CLASS_BASE
+//   stand-in's job; its pick-any COMDAT is object-identical to the home 0x00778900's.
+// TU (strong-copy rows, 2026-12-22): Option S. This file also holds GFGetValPositionInLimitsLooping 0x00778610 (the real body; a stand-in stood here), whose row includes it. Both PDBs
+//   put the two in tc_time_appearance_fade.obj. CThing, CTCBase and the time classes come from the shared headers.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CRESOURCE
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_VIRTUAL_MODEL
 #define FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_TYPENAME_INLINE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CGAMETIMEMANAGER
+#define FABLE_RETAIL_CGAMETIMEMANAGER_GETTIME
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_SETALPHA
 #include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CTimeAppearanceFadeDef.h"
 #include "engine/CDefinitionManager.h"
-class CThing;
-namespace NGraphicAppearance {
-class CTCGraphicAppearance { public:
-    void SetAlpha(unsigned char alpha);         // 0x004BFAC0
-};
-}
-// Stand-in body (the real 0x00778610 is in this TU, out of line, and also handles a window that wraps past maxLimit): it
-// only touches eax/ecx and the x87 stack like the retail body, so VC7.1 knows edx survives the call (retail keeps the
-// time in edx across all three calls).
-#pragma auto_inline(off)
+#include "engine/CWorld.h"
+#include "engine/CGameTimeManager.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+
 bool __fastcall GFGetValPositionInLimitsLooping(float value, float start, float end, float minLimit, float maxLimit,
-                                                float* position)   // 0x00778610
+                                                float& position)
 {
-    if (value < start || value > end)
+    if (start < end) {
+        if (value >= start && value <= end) {
+            position = (value - start) / (end - start);
+            return true;
+        }
         return false;
-    *position = (value - start) / (end - start);
-    return true;
+    }
+    float tail = maxLimit - end;
+    float offset = (end - minLimit) + tail;
+    float range = (end - minLimit) + tail;
+    if (value >= minLimit && value < end) {
+        position = offset / range;
+        return true;
+    }
+    if (value >= start && value <= maxLimit) {
+        position = (value - start) / range;
+        return true;
+    }
+    return false;
 }
-#pragma auto_inline(on)
 
-class CThing {
+class CTCTimeAppearanceFade : public CTCBase {
 public:
-    unsigned char   _pad_0x00[0x64];
-    NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;   // +0x64
-    unsigned char   _pad_0x68[0x8];
-    CDefPointer<const CThingBaseDef> DefClass;  // +0x70 (retail; CThing.h's PBaseDef member type)
-};
-class CGameTimeManager { public:
-    void*  World;                               // +0x00
-    void*  GameComponent;                       // +0x04
-    float  Time;                                // +0x08
-};
-class CWorld { public:
-    unsigned char     _pad_0x00[0x1c];
-    CGameTimeManager* PGameTimeManager;         // +0x1c
-};
-
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04
-    bool ToBeRemoved;                           // +0x08
-    bool IsInGlobalUpdateTCs;                   // +0x09
-    unsigned char _pad0a[2];
-protected:
-    CWorld& GetWorld() const;   // 0x00686A70
-};
-struct CTCTimeAppearanceFade : CTCBase {
     virtual void FrameUpdate();
 };
 
 void CTCTimeAppearanceFade::FrameUpdate()
 {
-    NGraphicAppearance::CTCGraphicAppearance* appearance = ParentThing->PTCGraphicAppearance;
+    NGraphicAppearance::CTCGraphicAppearance* appearance = GetParentThing().GetTCGraphicAppearance();
     if (!appearance)
         return;
-    const CThingBaseDef* defClass = ParentThing->DefClass.Get();
+    const CThingBaseDef* defClass = &GetParentThing().PeekBaseDef();
     CDefPointer<const CTimeAppearanceFadeDef> def;
     if (defClass->GetSubDef(&def)) {
-        float time = GetWorld().PGameTimeManager->Time;
+        float time = GetWorld().PeekGameTimeManager().GetTime();
         float position = 0.0f;
-        if (GFGetValPositionInLimitsLooping(time, def->FadeInEnd, def->FadeOutStart, 0.0f, 1.0f, &position))
+        if (GFGetValPositionInLimitsLooping(time, def->FadeInEnd, def->FadeOutStart, 0.0f, 1.0f, position))
             appearance->SetAlpha(0xff);
-        else if (GFGetValPositionInLimitsLooping(time, def->FadeInStart, def->FadeInEnd, 0.0f, 1.0f, &position))
+        else if (GFGetValPositionInLimitsLooping(time, def->FadeInStart, def->FadeInEnd, 0.0f, 1.0f, position))
             appearance->SetAlpha((unsigned char)(long)(position * 255.0f));
-        else if (GFGetValPositionInLimitsLooping(time, def->FadeOutStart, def->FadeOutEnd, 0.0f, 1.0f, &position))
+        else if (GFGetValPositionInLimitsLooping(time, def->FadeOutStart, def->FadeOutEnd, 0.0f, 1.0f, position))
             appearance->SetAlpha((unsigned char)(long)((1.0f - position) * 255.0f));
         else
             appearance->SetAlpha(0);

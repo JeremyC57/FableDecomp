@@ -1,0 +1,4 @@
+005bfd5e.obj : error LNK2005: "protected: void __thiscall NInventory::CTCInventoryBase::GetAllSelectedItems(class std::vector<long,class std::allocator<long> > &)const " (?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z) already defined in 005beaf5.obj
+00c265b0.obj : error LNK2005: "public: long __thiscall CPooledResource::IsActive(void)" (?IsActive@CPooledResource@@QAEJXZ) already defined in 00c265a0.obj
+00c26630.obj : error LNK2005: "public: int __thiscall NUnprovenLibraryState::CMember::IsStateOne(void)" (?IsStateOne@CMember@NUnprovenLibraryState@@QAEHXZ) already defined in 00c265e0.obj
+00c26630.obj : error LNK2005: "public: void __thiscall NUnprovenLibraryState::CMember::Complete(class NUnprovenLibraryState::CContext *)" (?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z) already defined in 00c265e0.obj

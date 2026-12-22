@@ -1,0 +1,15 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@QBEPBVCTimeAppearanceFadeDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?Get@?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@QBEPBVCTimeAppearanceFadeDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCTimeAppearanceFadeDef@@@@QAEXXZ
+?StatGetTypeName@CTimeAppearanceFadeDef@@SI?AVCCharString@@XZ

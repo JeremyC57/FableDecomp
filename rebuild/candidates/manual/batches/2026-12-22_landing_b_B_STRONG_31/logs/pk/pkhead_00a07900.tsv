@@ -1,0 +1,2 @@
+# leaf ?Init@CRenderStateManager_Methods@@QAEXPAUIDirect3DDevice9@@@Z  source_a=yes  
+NEQ	NEQ	00a059e0	a	strong	21	7958	y	y	?SetDefaultRenderStates@CRenderStateManager_Methods@@QAEXXZ

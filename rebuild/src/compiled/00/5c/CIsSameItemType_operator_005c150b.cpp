@@ -24,7 +24,7 @@
 #define FABLE_RETAIL_NINVENTORY_CITEM_ISSAMEITEMTYPEASDEFINDEX
 #include "engine/NInventory_CTCInventoryBase.h"
 
-// Fidelity: same-TU strong definition of 0x005BC450 (retail TU-mate)
+// 0x005BC450: this file is the Option S owner of that row (strong-copy rows, 2026-12-22; both PDBs put the two in tc_inventory_base.obj)
 #pragma auto_inline(off)
 bool NInventory::CItem::IsSameItemTypeAsDefIndex(long defIndex) const
 {

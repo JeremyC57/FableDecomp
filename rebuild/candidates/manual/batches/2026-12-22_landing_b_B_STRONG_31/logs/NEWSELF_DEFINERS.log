@@ -1,0 +1,17 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: operator ??RCIsSameItemType@@QBE_NABVCItem@NInventory@@@Z: 785 class-token rows, 762 define or spell it (preprocessed text)
+orphan check: 1552 landed candidate objects
+orphan check: preprocessor cache 777 hits, 1551 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1551 hits, 1 compiled ($S/orphan_cache)
+  ??RCIsSameItemType@@QBE_NABVCItem@NInventory@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSelectedItem@CCategory@NInventory@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsActive@CPooledResource@@QAEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetDefaultRenderStates@CRenderStateManager@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z: 1 landed objects define or reference it, 1 not cleared

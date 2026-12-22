@@ -1,14 +1,8 @@
-// NUnprovenLibraryState::CMember::OnEventFour(CContext*) -- Complete a member only when its state is one.
-// Leaf: ?OnEventFour@CMember@NUnprovenLibraryState@@UAEXPAVCContext@2@@Z
-// Identity: descriptive. Own shared virtual table012b3fdc slots1/4, helper00c265a0 compares ushort State116==1; helper00c26580 sets2 and calls context+44 interface slot8 with original receiver. No PDB covers this library. Names and event signatures remain descriptive ABI projections; original event meanings and unused fields unproven. Visible real helper bodies preserve ECX across the state check, not an invented calling convention.
-// Layout: original member vptr0, opaque4..115, State116; context interface44. No applicable engine header. Unused interface slots are explicit projections.
-namespace NUnprovenLibraryState{
-class CMember;class CContext;
-class CMember{public:virtual void UnknownSlot0(){}virtual void OnEventOne(CContext*);virtual void UnknownSlot2(){}virtual void UnknownSlot3(){}virtual void OnEventFour(CContext*);unsigned char UnprovenFields04[112];unsigned short State;int IsStateOne();void Complete(CContext*);};
-class CListener{public:virtual void UnknownSlot0(){}virtual void UnknownSlot1(){}virtual void UnknownSlot2(){}virtual void UnknownSlot3(){}virtual void UnknownSlot4(){}virtual void UnknownSlot5(){}virtual void UnknownSlot6(){}virtual void UnknownSlot7(){} virtual void Complete(CMember*);};class CContext{public:unsigned char UnprovenPrefix00[44];CListener Listener;};
-#pragma auto_inline(off)
-int CMember::IsStateOne(){return State==1;}
-void CMember::Complete(CContext* context){State=2;context->Listener.Complete(this);}
-#pragma auto_inline(on)
-}
-void NUnprovenLibraryState::CMember::OnEventFour(CContext* context){if(IsStateOne())Complete(context);}
+// CPooledResource::EventRelease(CSoundEventManager* manager) -- if the resource is active, deactivate it with its manager
+// Leaf: ?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C26630, 17 bytes, thiscall `ret 4`; slot 4 of vtable 0x012B3FDC. Callees: IsActive 0x00C265A0, Deactivate 0x00C26580.
+// Identity (descriptive; libpk has no PDB): the method name libpk/CPooledResource.h declares for that slot.
+// TU (strong-copy rows, 2026-12-22): Option S, one compiland with 0x00C265B0, whose file holds the body; this row adds no code. Likely one source file, not
+//   proven (libpk has no PDB): one address run, and this function only matches when the compiler has seen IsActive's body. Was landed as
+//   NUnprovenLibraryState::CMember::OnEventFour over a local model of the same object.
+#include "../src/compiled/00/c2/CPooledResource_Release_00c265b0.cpp"

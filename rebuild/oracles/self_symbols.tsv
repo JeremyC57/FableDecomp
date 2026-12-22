@@ -5648,7 +5648,7 @@ address	symbol	status	leaf_given
 005bc237	?push_back@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAEXABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@@Z	RELOCATION_MATCH	?push_back@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAEXABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@@Z
 005bc2d7	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ
 005bc3ed	?GFGetGraphicFrame@?A0xfbddf27f@@YIKMKKK@Z	RELOCATION_MATCH	?GFGetGraphicFrame@?A
-005bc450	?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z	MATCH	IsSameItemTypeAsDefIndex
+005bc450	?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z	MATCH	?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z
 005bc499	?RemoveItemFromInventory@CTCInventoryBase@NInventory@@IAEXAAVCThing@@@Z	MATCH	RemoveItemFromInventory@CTCInventoryBase
 005bc4c0	?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z	MATCH	?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z
 005bc4cb	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	MATCH	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z
@@ -5665,10 +5665,10 @@ address	symbol	status	leaf_given
 005bc7ee	?UpdateNonQuestPersistentRefCountForItems@CCategory_Retail@@QAEX_N@Z	RELOCATION_MATCH	UpdateNonQuestPersistentRefCountForItems
 005bc836	?RemoveAllNonQuestPersistentItems@CCategory_Retail@@QAEXXZ	RELOCATION_MATCH	RemoveAllNonQuestPersistentItems
 005bc8eb	?GetNumberOfSlotsBetweenIndexesInDirection@CCategory_Retail@@QAEJJJJ@Z	MATCH	GetNumberOfSlotsBetweenIndexesInDirection
-005bc99c	?CCategory_GetHighlightedItem@@YIJPBUCCategory@@@Z	MATCH	GetHighlightedItem
+005bc99c	?GetSelectedItem@CCategory@NInventory@@QBEJXZ	MATCH	?GetSelectedItem@CCategory@NInventory@@QBEJXZ
 005bca05	?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z	RELOCATION_MATCH	?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z
 005bca46	?UpdateNonQuestPersistentRefCountForItems@CTCInventoryBase_Retail@@QAEX_N@Z	RELOCATION_MATCH	?UpdateNonQuestPersistentRefCountForItems@CTCInventoryBase_Retail
-005bca87	?IsItemSelected@CTCInventoryBase_Retail@@QAE_NJ@Z	RELOCATION_MATCH	IsItemSelected
+005bca87	?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z	RELOCATION_MATCH	?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z
 005bcace	?GetSelectedCategory@CTCInventoryBase@NInventory@@QAEPAVCCategory@2@XZ	MATCH	GetSelectedCategory@CTCInventoryBase
 005bcae3	?GetHighlightedItem@CTCInventoryBase@@QAEJXZ	RELOCATION_MATCH	GetHighlightedItem
 005bccf1	?DeselectAll@CTCInventoryBase_Retail@@QAEXXZ	MATCH	DeselectAll
@@ -5687,7 +5687,7 @@ address	symbol	status	leaf_given
 005bdb94	?SelectNextCategory@CTCInventoryBase@NInventory@@QAEXXZ	RELOCATION_MATCH	SelectNextCategory
 005bdc08	?SelectPreviousCategory@CTCInventoryBase@NInventory@@QAEXXZ	RELOCATION_MATCH	SelectPreviousCategory
 005bdc77	?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ	RELOCATION_MATCH	?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ
-005bdec1	?SelectItemOfType@CCategory_Retail@@QAEXJ@Z	RELOCATION_MATCH	SelectItemOfType
+005bdec1	?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z	RELOCATION_MATCH	?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z
 005bdf08	?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z	RELOCATION_MATCH	?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z
 005bdfb1	?SelectItemWithDefIndex@CTCInventoryBase@NInventory@@IAEXJ@Z	RELOCATION_MATCH	?SelectItemWithDefIndex@CTCInventoryBase@NInventory@@IAEXJ@Z
 005be028	?OnItemAdded@CTCInventoryBase@NInventory@@MAEXJ_N0@Z	RELOCATION_MATCH	?OnItemAdded@CTCInventoryBase@NInventory@@MAEXJ_N0@Z
@@ -18223,7 +18223,7 @@ address	symbol	status	leaf_given
 00a044b0	??1CRenderStateManager@@UAE@XZ	RELOCATION_MATCH	??1CRenderStateManager
 00a044e0	?ForceResendRenderStatesToHardware@CRenderStateManager@@QAEXXZ	RELOCATION_MATCH	?ForceResendRenderStatesToHardware@CRenderStateManager@@QAEXXZ
 00a05970	??0CRenderStateManager@@QAE@K@Z	RELOCATION_MATCH	??0CRenderStateManager@
-00a07900	?Init@CRenderStateManager_Methods@@QAEXPAUIDirect3DDevice9@@@Z	RELOCATION_MATCH	Init
+00a07900	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z	RELOCATION_MATCH	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z
 00a09dc0	?CloseMeshBank@CMeshBankManager@@QAEXV?$CCountedPointer@VCMeshDataBank@@@@@Z	RELOCATION_MATCH	CloseMeshBank
 00a09e70	?FlushUnusedBanks@CMeshBankManager@@QAEXXZ	RELOCATION_MATCH	FlushUnusedBanks
 00a0a3d0	??0C3DMeshVolume@@QAE@XZ	RELOCATION_MATCH	??0CMeshDataBankInfo@
@@ -23679,7 +23679,7 @@ address	symbol	status	leaf_given
 00c5c2d0	?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	RELOCATION_MATCH	?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
 00c5c800	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	RELOCATION_MATCH	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z
 00c5c880	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z	RELOCATION_MATCH	?ProcessReverbMixMultichannel@CSalSw2DVoice@@AAEXPBFI@Z
-00c5c980	?SpeakerToChannelIndex@@YAJK@Z	RELOCATION_MATCH	?SpeakerToChannelIndex@@
+00c5c980	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z	RELOCATION_MATCH	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z
 00c5ce60	?SetSize@CSalSwBuffer@@QAEXI_N@Z	MATCH	?SetSize@CSalSwBuffer@@QAEXI_N@Z
 00c5cf00	?Add@CSalSwBuffer@@QAEXI@Z	MATCH	?Add@CSalSwBuffer@@QAEXI@Z
 00c5cf20	?Remove@CSalSwBuffer@@QAEXI@Z	MATCH	?Remove@CSalSwBuffer@@QAEXI@Z
@@ -33239,3 +33239,9 @@ address	symbol	status	leaf_given
 00b32e90	?AddPrimitive@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitive@@@Z	RELOCATION_MATCH	?AddPrimitive@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitive@@@Z
 00bbdcb0	?resize@CEnginePrimitiveHandleList@@QAEXK@Z	RELOCATION_MATCH	?resize@CEnginePrimitiveHandleList@@QAEXK@Z
 00bfbc80	??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z	RELOCATION_MATCH	??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z
+005c150b	??RCIsSameItemType@@QBE_NABVCItem@NInventory@@@Z	RELOCATION_MATCH	??RCIsSameItemType@@QBE_NABVCItem@NInventory@@@Z
+00778610	?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z	RELOCATION_MATCH	?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z
+00a059e0	?SetDefaultRenderStates@CRenderStateManager@@QAEXXZ	RELOCATION_MATCH	?SetDefaultRenderStates@CRenderStateManager@@QAEXXZ
+00c265a0	?IsActive@CPooledResource@@QAEJXZ	RELOCATION_MATCH	?IsActive@CPooledResource@@QAEJXZ
+00c265e0	?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+00c26630	?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z

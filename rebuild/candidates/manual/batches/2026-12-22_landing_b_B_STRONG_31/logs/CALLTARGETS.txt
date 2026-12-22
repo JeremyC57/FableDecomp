@@ -1,0 +1,2 @@
+stand-in 005bdec1 -> 005c13e3 ?FindItemOfType@@YIPAUCItem_Methods@@PAU1@0USItemTypeBinder@@@Z | home self ??$find_if@PAVCItem@NInventory@@V?$binder2nd@V?$const_mem_fun1_ref_t@_
+CALLTARGETS B_STRONG_31: 110 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,12 @@
+??RCIsSameItemType@@QBE_NABVCItem@NInventory@@@Z
+?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z
+?GetSelectedItem@CCategory@NInventory@@QBEJXZ
+?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z
+?IsActive@CPooledResource@@QAEJXZ
+?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z
+?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z
+?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z
+?SetDefaultRenderStates@CRenderStateManager@@QAEXXZ
+?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z

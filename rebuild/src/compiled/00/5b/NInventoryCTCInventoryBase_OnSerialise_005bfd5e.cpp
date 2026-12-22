@@ -1,5 +1,4 @@
 // 005bfd5e NInventory::CTCInventoryBase::OnSerialise
-// Flags:
 // Leaf: ?OnSerialise@CTCInventoryBase@NInventory@@MAEXAAVCPersistContext@@_N@Z
 #define FABLE_RETAIL_STLP_INVENTORY_LONG_OWNERS_PASS27
 #define FABLE_RETAIL_CWORLD_INVENTORY_SERIALISE_PASS27
@@ -7,7 +6,7 @@
 #define FABLE_RETAIL_CPERSISTCONTEXT_ISSAVING_OUTOFLINE
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
 #define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
-#define FABLE_RETAIL_CCATEGORY_GETHIGHLIGHTEDITEM
+#define FABLE_RETAIL_CCATEGORY_GETSELECTEDITEM
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -45,11 +44,13 @@ template<> vector<NInventory::CItem>::iterator vector<NInventory::CItem>::erase(
 #endif
 namespace NInventory {
 
+// 0x005BEAF5, whose row includes this file (Option S; tc_inventory_base.obj in both PDBs): OnSerialise matches only when VC7.1 sees this body
+// (432 v 425 bytes with a declaration). It reads each category's selected item, 0x005BC99C, as retail does at 0x005BEB28.
 void CTCInventoryBase::GetAllSelectedItems(std::vector<long>& items) const
 {
     items.clear();
     for (unsigned long i = 0; i < Categories.size(); ++i)
-        items.push_back(Categories[i].GetHighlightedItem());
+        items.push_back(Categories[i].GetSelectedItem());
 }
 
 void CTCInventoryBase::OnSerialise(CPersistContext& context, bool in_game)

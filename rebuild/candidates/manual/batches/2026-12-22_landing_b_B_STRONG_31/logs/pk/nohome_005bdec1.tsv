@@ -1,0 +1,7 @@
+??0SItemMemFun@@QAE@P8CItem_Methods@@AE_NJ@Z@Z
+??0SItemTypeBinder@@QAE@ABUSItemMemFun@@ABJ@Z
+??0SSelectTag@@QAE@XZ
+?BindItemType@@YA?AUSItemTypeBinder@@ABUSItemMemFun@@ABJ@Z
+?ItemMemFunRef@@YA?AUSItemMemFun@@P8CItem_Methods@@AE_NJ@Z@Z
+?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+?end@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ

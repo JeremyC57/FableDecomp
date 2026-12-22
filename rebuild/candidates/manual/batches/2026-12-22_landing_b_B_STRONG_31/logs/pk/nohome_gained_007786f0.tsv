@@ -1,0 +1,6 @@
+??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?GetTime@CGameTimeManager@@QBEMXZ
+?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ
+?PeekGameTimeManager@CWorld@@QBEABVCGameTimeManager@@XZ

@@ -1,0 +1,6 @@
+# leaf ?SelectItemOfType@CCategory_Retail@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SItemMemFun@@QAE@P8CItem_Methods@@AE_NJ@Z@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ItemMemFunRef@@YA?AUSItemMemFun@@P8CItem_Methods@@AE_NJ@Z@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0SItemTypeBinder@@QAE@ABUSItemMemFun@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?BindItemType@@YA?AUSItemTypeBinder@@ABUSItemMemFun@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SSelectTag@@QAE@XZ

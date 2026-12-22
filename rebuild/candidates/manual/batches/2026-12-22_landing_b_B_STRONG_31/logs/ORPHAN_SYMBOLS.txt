@@ -1,0 +1,16 @@
+?CCategory_GetHighlightedItem@@YIJPBUCCategory@@@Z	005bc99c
+?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z	00c26580
+?GFGetValPositionInLimitsLooping@@YI_NMMMMMPAM@Z	00778610
+?GetHighlightedItem@CCategory@NInventory@@QBEJXZ	005bc99c
+?GetSelectedItem@CCategory@@QAEJXZ	005bc99c
+?Init@CRenderStateManager_Methods@@QAEXPAUIDirect3DDevice9@@@Z	00a07900
+?IsItemSelected@CTCInventoryBase_Retail@@QAE_NJ@Z	005bca87
+?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z	005bc450
+?IsStateOne@CMember@NUnprovenLibraryState@@QAEHXZ	00c265a0
+?RenderStateManagerInit@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z	00a07900
+?SelectItemOfType@CCategory_Retail@@QAEXJ@Z	005bdec1
+?SetDefaultRenderStates@CRenderStateManager_Methods@@QAEXXZ	00a059e0
+?SetSelectedItemIndex@CCategory_Retail@@QAEXJ@Z	005bc479
+?SetupRenderStates@CRenderStateManager_Methods@@QAEXXZ	00a04630
+?SpeakerToChannelIndex@@YAJK@Z	00c5c980
+?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A	013cb508

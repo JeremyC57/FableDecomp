@@ -5,15 +5,6 @@
 //   address (its state 1/2 setters are 0x00C26560 / 0x00C26580); slots 1 and 4 of vtable 0x012B3FDC (0x00C265E0,
 //   0x00C26630) call it before deactivating. The catalog's "CManager::GetKeyPressed" is a propagated label.
 // Shape: a long result of `==` gives `xor eax,eax ; cmp ; sete al`.
-struct CPooledResource {
-    void* __vftable;                            // +0x00 (0x012B3FDC)
-    long  m_handle;                             // +0x04
-    unsigned char _pad08[0x74 - 0x08];
-    short m_state;                              // +0x74
-    long IsActive();
-};
-
-long CPooledResource::IsActive()
-{
-    return m_state == 1;
-}
+// TU (strong-copy rows, 2026-12-22): Option S, one compiland with 0x00C265B0, whose file holds the body; this row adds no code. Likely one source file, not proven (libpk has no
+//   PDB): one address run, and the callers only match when the compiler has seen this body.
+#include "../src/compiled/00/c2/CPooledResource_Release_00c265b0.cpp"

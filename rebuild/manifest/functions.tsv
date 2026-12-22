@@ -11691,7 +11691,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bc2d7	~vector	std::vector<std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet> >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\OnReadFinished_OnReadFinished_005bc2d7.cpp
 005bc3e3	GetType	NEntityEvents::CEventReceivedItemInInventory	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005bc3ed	GFGetGraphicFrame	_global	__fastcall	ulong	4	float,ulong,ulong,ulong	1	yes	accepted									
-005bc450	IsSameItemTypeAsDefIndex	CItem	__thiscall	bool	2	CItem *,long	1	yes	accepted									
+005bc450	IsSameItemTypeAsDefIndex	NInventory::CItem	__thiscall	bool	2	CItem *,long	1	yes	accepted									
 005bc479	SetSelectedItemIndex	NInventory::CCategory	__thiscall	void	2	CCategory *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCategory_SetSelectedItemIndex_005bc479.cpp
 005bc499	RemoveItemFromInventory	NInventory::CTCInventoryBase	__thiscall	void	2	CTCInventoryBase *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CTCInventoryBase_RemoveItemFromInventory_005bc499.cpp
 005bc4b2	GetSelectedCategoryIndex	NInventory::CTCInventoryBase	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\global_DrawGetEnvironment_005bc4b2.cpp
@@ -11744,12 +11744,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bc8eb	GetNumberOfSlotsBetweenIndexesInDirection	CCategory	__thiscall	long	4	CCategory *,long,long,long	1	yes	accepted									
 005bc934	SetAsSelected	NInventory::CCategory	__thiscall	void	2	CCategory *,bool	1	yes	accepted									
 005bc988	GetHighlightedItem	NInventory::CCategory	__thiscall	long	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCategory_GetHighlightedItem_005bc988.cpp
-005bc99c	GetHighlightedItem	NInventory::CCategory	__thiscall	long	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCategory_GetHighlightedItem_005bc99c.cpp
+005bc99c	GetSelectedItem	NInventory::CCategory	__thiscall	long	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCategory_GetHighlightedItem_005bc99c.cpp
 005bc9b0	GetItemInSlotWithIndex	NInventory::CCategory	__thiscall	long	2	CCategory *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CCategory_GetItemInSlotWithIndex_005bc9b0.cpp
 005bc9c8	OnKill	CTCInventoryBase_Retail	__thiscall	void	2	CTCInventoryBase *,bool	1	yes	accepted									
 005bca05	SetQuestPersistentFlagForItems	CTCInventoryBase	__thiscall	void	2	CTCInventoryBase *,bool	1	yes	accepted									
 005bca46	UpdateNonQuestPersistentRefCountForItems	CTCInventoryBase	__thiscall	void	2	CTCInventoryBase *,bool	1	yes	accepted									
-005bca87	IsItemSelected	CTCInventoryBase	__thiscall	bool	2	CTCInventoryBase *,long	1	yes	accepted									
+005bca87	IsItemSelected	NInventory::CTCInventoryBase	__thiscall	bool	2	CTCInventoryBase *,long	1	yes	accepted									
 005bcace	GetSelectedCategory	NInventory::CTCInventoryBase	__thiscall	CCategory *	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CTCInventoryBase_GetSelectedCategory_005bcace.cpp
 005bcae3	GetHighlightedItem	NInventory::CTCInventoryBase	__thiscall	long	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CTCInventoryBase_GetHighlightedItem_005bcae3.cpp
 005bcafe	Draw2DText	NInventory::CTCInventoryBase	__fastcall	void	6	C2DVector *,CWideString *,CFontBank *,CRGBColour *,float,bool	1	yes	accepted									
@@ -11807,7 +11807,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bdde4	AddInventoryItem	NInventory::CItem	__thiscall	void	2	CItem *,CItem *	1	yes	accepted									
 005bde50	IsSlotFull	NInventory::CItem	__thiscall	bool	1	CItem *	1	yes	accepted									
 005bde96	GetNumberOfItemsOfTypeInCategory	NInventory::CCategory	__thiscall	long	2	CCategory *,long	1	yes	accepted									
-005bdec1	SelectItemOfType	CCategory	__thiscall	void	2	CCategory *,long	1	yes	accepted									
+005bdec1	SelectItemOfType	NInventory::CCategory	__thiscall	void	2	CCategory *,long	1	yes	accepted									
 005bdf08	GetNumberOfItemsOfTypeInInventory	NInventory::CTCInventoryBase	__thiscall	long	2	CTCInventoryBase *,long	1	yes	accepted									
 005bdfb1	SelectItemWithDefIndex	NInventory::CTCInventoryBase	__thiscall	void	2	CTCInventoryBase *,long	1	yes	accepted									
 005be028	OnItemAdded	NInventory::CTCInventoryBase	__thiscall	void	4	CTCInventoryBase *,long,bool,bool	1	yes	accepted									
@@ -45089,11 +45089,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c26580	Deactivate	CPooledResource	__thiscall	bool	1	CIsThingAlive *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CIsThingAlive_operator_00c26580.cpp
 00c265a0	IsActive	CPooledResource	__thiscall	wchar_t	1	CManager *	1	yes	accepted									
 00c265b0	Release	CPooledResource	__thiscall	void	1	CTCInventoryWeapons *	1	yes	accepted									
-00c265e0	OnEventOne	NUnprovenLibraryState::CMember	unknown	undefined	0		0			discovered	gapscan							
+00c265e0	EventStop	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
 00c26600	SetDword_00c26600	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00c26610	sub_00c26610	_global	unknown	undefined	0		0			discovered	gapscan							
 00c26620	SetDword_00c26620	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c26630	OnEventFour	NUnprovenLibraryState::CMember	unknown	undefined	0		0			discovered	gapscan							
+00c26630	EventRelease	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
 00c26650	SetRecord54	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
 00c26670	sub_00c26670	_global	unknown	undefined	0		0			discovered	gapscan							
 00c26680	SetStateValues	CPooledResource	unknown	undefined	0		0			discovered	gapscan							
@@ -47213,7 +47213,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5c360	Mesh_UpdateVertexColors	_global	unknown	undefined	0		0	yes	accepted									
 00c5c800	ProcessReverbMixMono	CSalSw2DVoice	unknown	undefined	0		0	yes	accepted									
 00c5c880	ProcessReverbMixMultichannel	CSalSw2DVoice	unknown	undefined	0		0	yes	accepted									
-00c5c980	SpeakerToChannelIndex	_global	unknown	undefined	0		0	yes	accepted									
+00c5c980	SpeakerIdToChannel	CSalSw2DVoice	unknown	undefined	0		0	yes	accepted									
 00c5ca60	CalcParams	CSalSw2DVoice	unknown	undefined	0		0	yes	accepted									
 00c5cdc0	MixReverbInput	CSalSw2DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5ce00	Create	CSalSwBuffer	__thiscall	undefined	9	CReactionMatch_SecondaryAxisCentredMRShifted *,EOpinionReactionType,EOpinion,float,float,float,float,float,float	0	yes	accepted									

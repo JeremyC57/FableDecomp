@@ -1,0 +1,36 @@
+addr       parity           behav  name
+005bc450   MATCH            PASS   IsSameItemTypeAsDefIndex
+005bfd5e   RELOCATION_MATCH PASS   OnSerialise
+00a059e0   RELOCATION_MATCH PASS   SetDefaultRenderStates
+00c265e0   RELOCATION_MATCH PASS   EventStop
+00c265a0   MATCH            PASS   IsActive
+
+WINS: 5
+  005bc450 MATCH NInventory::CItem::?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z
+  005bfd5e RELOCATION_MATCH NInventory::CTCInventoryBase::?OnSerialise@CTCInventoryBase@NInventory@@MAEXAAVCPersistContext@@_N@Z
+  00a059e0 RELOCATION_MATCH CRenderStateManager::?SetDefaultRenderStates@CRenderStateManager@@QAEXXZ
+  00c265e0 RELOCATION_MATCH CPooledResource::?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+  00c265a0 MATCH CPooledResource::?IsActive@CPooledResource@@QAEJXZ
+addr       parity           behav  name
+005bdec1   WARN RELOC_NAME: ?FindItemOfType@@YIPAUCItem_Methods@@PAU1@0USItemTypeBinder@@@Z -> 005c13e3 labelled 'std::vector<std::pair<long,CCountedPointer<CContainmentVolume>_>,std::allocator<std::pair<long,CCountedPointer<CContainmentVolume>_>_>_>::_Ucopy<std::pair<long,CCountedPointer<CContainmentVolume>_>*>'
+005bdec1   RELOCATION_MATCH PASS   SelectItemOfType
+005c150b   RELOCATION_MATCH PASS   operator()
+00a07900   RELOCATION_MATCH PASS   Init
+00c26630   RELOCATION_MATCH PASS   EventRelease
+
+WINS: 4
+  005bdec1 RELOCATION_MATCH NInventory::CCategory::?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z
+  005c150b RELOCATION_MATCH CIsSameItemType::??RCIsSameItemType@@QBE_NABVCItem@NInventory@@@Z
+  00a07900 RELOCATION_MATCH CRenderStateManager::?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z
+  00c26630 RELOCATION_MATCH CPooledResource::?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z
+addr       parity           behav  name
+005beaf5   RELOCATION_MATCH PASS   GetAllSelectedItems
+00778610   MATCH            PASS   GFGetValPositionInLimitsLooping
+00c265b0   RELOCATION_MATCH PASS   Release
+00c5c980   RELOCATION_MATCH PASS   SpeakerIdToChannel
+
+WINS: 4
+  005beaf5 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  00778610 MATCH _global::?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z
+  00c265b0 RELOCATION_MATCH CPooledResource::?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+  00c5c980 RELOCATION_MATCH CSalSw2DVoice::?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z

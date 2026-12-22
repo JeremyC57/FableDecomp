@@ -1,0 +1,26 @@
+addr       parity           behav  name
+005bc99c   MATCH            PASS   GetSelectedItem
+00a0a940   WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+00a0a940   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+00a0a940   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00a0a940   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00a0a940   WARN SHARED_HEADER_AVAILABLE CSystemFont (engine/CSystemFont.h)
+00a0a940   RELOCATION_MATCH PASS   Init
+
+WINS: 2
+  005bc99c MATCH NInventory::CCategory::?GetSelectedItem@CCategory@NInventory@@QBEJXZ
+  00a0a940 RELOCATION_MATCH CRenderManagerCore::?Init@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z
+addr       parity           behav  name
+005bca87   RELOCATION_MATCH PASS   IsItemSelected
+00c265a0   MATCH            PASS   IsActive
+
+WINS: 2
+  005bca87 RELOCATION_MATCH NInventory::CTCInventoryBase::?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z
+  00c265a0 MATCH CPooledResource::?IsActive@CPooledResource@@QAEJXZ
+addr       parity           behav  name
+007786f0   RELOCATION_MATCH PASS   FrameUpdate
+00778610   MATCH            PASS   GFGetValPositionInLimitsLooping
+
+WINS: 2
+  007786f0 RELOCATION_MATCH CTCTimeAppearanceFade::?FrameUpdate@CTCTimeAppearanceFade@@UAEXXZ
+  00778610 MATCH _global::?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z

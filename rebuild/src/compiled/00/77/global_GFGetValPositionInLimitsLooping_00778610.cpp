@@ -13,26 +13,5 @@
 //   (One shared `range` local alone coalesces into one slot and loses the copy and the kept `tail`: 200 v 221.)
 //   (The retail arithmetic is reproduced as compiled; the `maxLimit - end` term and the [minLimit, end) numerator look
 //   like a source slip for `maxLimit - start` and `(value - minLimit) + (maxLimit - start)`.)
-bool __fastcall GFGetValPositionInLimitsLooping(float value, float start, float end, float minLimit, float maxLimit,
-                                                float& position)
-{
-    if (start < end) {
-        if (value >= start && value <= end) {
-            position = (value - start) / (end - start);
-            return true;
-        }
-        return false;
-    }
-    float tail = maxLimit - end;
-    float offset = (end - minLimit) + tail;
-    float range = (end - minLimit) + tail;
-    if (value >= minLimit && value < end) {
-        position = offset / range;
-        return true;
-    }
-    if (value >= start && value <= maxLimit) {
-        position = (value - start) / range;
-        return true;
-    }
-    return false;
-}
+// TU (strong-copy rows, 2026-12-22): Option S, one compiland with 0x007786F0, whose file holds the body; this row adds no code. Both PDBs put the two in tc_time_appearance_fade.obj.
+#include "../src/compiled/00/77/CTCTimeAppearanceFade_FrameUpdate_007786f0.cpp"

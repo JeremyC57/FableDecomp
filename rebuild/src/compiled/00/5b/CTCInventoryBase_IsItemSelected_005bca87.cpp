@@ -1,62 +1,41 @@
-// CTCInventoryBase::IsItemSelected(long) -- whether any category currently has the given item type selected
+// NInventory::CTCInventoryBase::IsItemSelected(long itemType) const -- whether any category currently has the given item type selected
+// Leaf: ?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BCA87, length 71 bytes; size TU (`push 2Ch ; pop ecx` divisor, shared `mov al,1` exit placed last).
+// Name: Ego_r.pdb 0x0061F8CD + FableWin.pdb 0x02368039 (protected const); was landed on a local CTCInventoryBase_Retail.
+// Callee: CCategory::GetSelectedItem() const 0x005BC99C (the ItemType of the stack at SelectedItemIndex, 0 when none is selected).
+// Shape: the selected type is the left operand of `==` (`call ; cmp eax,[esp+10h]`); size() is re-evaluated after every call, but the element pointer is
+//   strength-reduced from ONE read of Categories.first (`mov edi,[esi+20h]` before the loop, `add edi,2Ch`): VC7.1 has seen that the getter writes no
+//   memory. With the getter only declared it re-reads `first` every iteration (73 v 71).
+// TU (strong-copy rows, 2026-12-22): Option S. This file also holds the getter; the row 0x005BC99C includes it. Both PDBs put the two in tc_inventory_base.obj.
 #pragma optimize("s", on)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BCA87, length 71 bytes.
-// Callees: CCategory::GetSelectedItem() @ 0x005BC99C (landed as "CCategory::GetHighlightedItem": the ItemType of
-//          the stack at SelectedItemIndex (+0x20), 0 when none is selected). It belongs to the same TU and its
-//          body is reproduced below (byte-identical to the landed 0x005BC99C body).
-// Pragma: optimize("s", on) -- size TU (`push 2Ch ; pop ecx` divisor, shared `mov al,1` exit placed last).
-// Layout: CTCInventoryBase has no engine header; Ego_r.pdb with the shipped 12-byte vectors gives Categories
-//         (vector<CCategory>, 0x2C-byte elements) at +0x20 (PDB +0x24).
-// Shape: the selected type is the left operand of `==` (`call ; cmp eax,[esp+10h]`); size() is re-evaluated
-//        after every call, but the element pointer is strength-reduced from ONE read of Categories.first
-//        (`mov edi,[esi+20h]` before the loop, `add edi,2Ch`): VC7.1 knows the same-TU getter writes no memory.
-//        With the getter only declared it re-reads `first` every iteration (73v71).
-// Leaf note: the TU also defines CCategory::GetSelectedItem; the line-1 name IsItemSelected is unique.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#define FABLE_RETAIL_CCATEGORY_GETSELECTEDITEM
+#define FABLE_RETAIL_STLP_VECTOR_INDEX_START
+#include "engine/NInventory_CTCInventoryBase.h"
 
-struct CItem {
-    long          ItemType;                       // +0x00
-    unsigned char _rest[0x10];
-};
-
-struct CCategory {
-    unsigned char PAssociatedThing[0x8];          // +0x00
-    CItem*        ItemsFirst;                     // +0x08 vector<CItem>::first
-    CItem*        ItemsLast;                      // +0x0C
-    CItem*        ItemsEnd;                       // +0x10
-    unsigned char _pad_0x14[0x0C];
-    long          SelectedItemIndex;              // +0x20
-    unsigned char _rest_0x24[0x08];
-    long GetSelectedItem();                       // 0x005BC99C (defined below: same TU)
-};
-
-long CCategory::GetSelectedItem()
+namespace NInventory {
+// 0x005BC99C
+#pragma auto_inline(off)
+long CCategory::GetSelectedItem() const
 {
-    long index = SelectedItemIndex;
-    if (index >= 0)
-        return ItemsFirst[index].ItemType;
+    if (SelectedItemIndex >= 0)
+        return ItemsInCategory[SelectedItemIndex].ItemType;
     return 0;
 }
+#pragma auto_inline(on)
 
-// Retail std::vector<CCategory> (12 bytes).
-struct CCategoryVector {
-    CCategory* first;                             // +0x00
-    CCategory* last;                              // +0x04
-    CCategory* end_of_storage;                    // +0x08
-    unsigned long size() const { return (unsigned long)(last - first); }
-    CCategory& operator[](unsigned long n) { return first[n]; }
-};
-
-struct CTCInventoryBase_Retail {
-    unsigned char   _pad_0x00[0x20];
-    CCategoryVector Categories;                   // +0x20 (PDB +0x24)
-    bool IsItemSelected(long itemType);
-};
-
-bool CTCInventoryBase_Retail::IsItemSelected(long itemType)
+// 0x005BCA87
+bool CTCInventoryBase::IsItemSelected(long itemType) const
 {
-    for (unsigned long i = 0; i < Categories.size(); ++i) {
+    for (unsigned long i = 0; i < Categories.size(); ++i)
         if (Categories[i].GetSelectedItem() == itemType)
             return true;
-    }
     return false;
+}
 }

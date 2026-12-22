@@ -1,0 +1,21 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14386 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 809 landed candidate objects
+orphan check: preprocessor cache 807 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 807 hits, 2 compiled ($S/orphan_cache)
+  ?CCategory_GetHighlightedItem@@YIJPBUCCategory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFGetValPositionInLimitsLooping@@YI_NMMMMMPAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHighlightedItem@CCategory@NInventory@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSelectedItem@CCategory@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CRenderStateManager_Methods@@QAEXPAUIDirect3DDevice9@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsItemSelected@CTCInventoryBase_Retail@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsStateOne@CMember@NUnprovenLibraryState@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RenderStateManagerInit@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SelectItemOfType@CCategory_Retail@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultRenderStates@CRenderStateManager_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetSelectedItemIndex@CCategory_Retail@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetupRenderStates@CRenderStateManager_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SpeakerToChannelIndex@@YAJK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A: 0 landed objects define or reference it, 0 not cleared

@@ -10,8 +10,10 @@
 // Shape: statement order as below (one `mov al,1` for both true flags, one zero register `ebx` for the rest; the device
 // is re-read after the font call); the pixel format temporary is homed in the dead device-argument slot.
 // The method is attached through a derived shell because the generated header is a plain layout struct.
-// Leaf: Init@CRenderManagerCore
+// Leaf: ?Init@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z
+#define FABLE_RETAIL_CRENDERSTATEMANAGER
 #include "engine/CRenderManagerCore.h"
+#include "engine/CRenderStateManager.h"
 
 struct _D3DCAPS9;
 struct IDirect3DDevice9 {
@@ -43,13 +45,12 @@ struct CSystemFont {
 };
 
 struct CRenderManagerCore_Init : CRenderManagerCore {
-    void RenderStateManagerInit(IDirect3DDevice9* device);   // 0x00A07900 CRenderStateManager::Init (base at +0)
     void Init(IDirect3DDevice9* device);
 };
 
 void CRenderManagerCore_Init::Init(IDirect3DDevice9* device)
 {
-    RenderStateManagerInit(device);
+    reinterpret_cast<CRenderStateManager*>(this)->Init(device);   // 0x00A07900, the base at +0
     PD3DDevice = device;
     reinterpret_cast<CSystemFont*>(SystemFont)->Initialise();
     TexturesEnabled = true;
