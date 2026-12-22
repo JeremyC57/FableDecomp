@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z	00cac070	00cac300	respell_batch B_SH_DSHOW_CTORS: every binder of this spelling is respelt (00cac070,00cac300)
+delete	??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z	00cab370	00cab770	respell_batch B_SH_DSHOW_CTORS: every binder of this spelling is respelt (00cab370,00cab770)
+delete	??0CUnknown@@QAE@PBDPAUIUnknown@@@Z	00cacc80	00cac830	respell_batch B_SH_DSHOW_CTORS: every binder of this spelling is respelt (00cac070,00cac570,00cac830,00cac9d0,00caf230)
+delete	??0CUnknown@@QAE@PBGPAUIUnknown@@@Z	00cacb80	00cab370	respell_batch B_SH_DSHOW_CTORS: every binder of this spelling is respelt (00cab370,00cabae0)
+delete	?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	00617780	005fd1d0	respell_batch B_SH_DSHOW_CTORS: every binder of this spelling is respelt (005fd1d0)
+delete	?__find@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z	008ab5d0	008a80f0	respell_batch B_SH_DSHOW_CTORS: every binder of this spelling is respelt (008a80f0)
+delete	?push_back@CScriptThingVector@@QAEXABVCScriptThing@@@Z	008adf90	008a80f0	respell_batch B_SH_DSHOW_CTORS: every binder of this spelling is respelt (008a80f0)
+add	?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@IAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z	00618550	005fd1d0	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 005fd1d0
+add	?GetFollowingEntityList@CGameScriptInterface@@UBE_NABVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	008a80f0	008a80f0	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 008a80f0
+add	??$__find@PAVCScriptThing@@V1@@std@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	008ab5d0	008a80f0	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 008a80f0
+add	??0CUnknown@@QAE@PBDPAUIUnknown@@@Z	00cacb80	00cab370	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 00cab370
+add	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	00cab370	00cab370	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 00cab370
+add	??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	00cab770	00cab770	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 00cab770
+add	??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z	00cabae0	00cabae0	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 00cabae0
+add	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	00cac070	00cac070	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 00cac070
+add	??0CUnknown@@QAE@PBGPAUIUnknown@@@Z	00cacc80	00cac070	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 00cac070
+add	??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	00cac300	00cac300	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 00cac300
+add	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	00cac570	00cac570	respell_batch B_SH_DSHOW_CTORS: the PDB spelling, bound by 00cac570

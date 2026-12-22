@@ -1,0 +1,3 @@
+address	field	old	new
+00cab370	name	CParticleMorphs::CEntry_Constructor	CBasePin::CBasePin
+00cac300	name	CEngineScreenEffectRenderer::Initialize	CDynamicOutputPin::CDynamicOutputPin
