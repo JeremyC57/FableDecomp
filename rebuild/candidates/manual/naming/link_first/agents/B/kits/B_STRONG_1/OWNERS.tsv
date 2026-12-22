@@ -1,0 +1,10 @@
+address	leaf
+004a6ab0	??1CWorld@@UAE@XZ
+004ae4d0	??_GCFactionManager@@QAEPAXI@Z
+004ae8a0	??_ECWorld@@W3AEPAXI@Z
+0051c8e0	??_GCRegionConnectionGraph@@QAEPAXI@Z
+006b5b00	??1CIDrawEnvironmentTextureSet@@QAE@XZ
+006b6f10	??_GCEnvironmentThemeSetDay@NEnvironmentInternal@@QAEPAXI@Z
+0076b4f0	??_G?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z
+00820e20	?Destroy@CMap@NManager00820e20@@QAEXXZ
+00827470	??_GCCachedVolumes@@QAEPAXI@Z
