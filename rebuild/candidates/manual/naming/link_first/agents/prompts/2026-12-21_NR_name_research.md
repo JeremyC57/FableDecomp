@@ -46,6 +46,8 @@ Read the repo through `$S/wt_p2` (read-only). `git grep` there is fast.
 `$S/nr/<YOU>/PROPOSALS.tsv`, tab-separated, one line per row, header:
 `address  verdict  proposed  kind  evidence1  evidence2  twins  note`
 - verdict: PROVEN, DESCRIPTIVE, GENERATE (searched, nothing found; a generated name is right), OPEN (conflict or needs a ruling).
+- verdict PLACED (added 23:55): the name is in a PDB name set, but nothing references the function and only object order, neighbours or elimination
+  pick this one out of several identical bodies. It goes into `rebuild/oracles/placement_guesses.tsv` and counts as descriptive, not proven.
 - proposed: the full decorated spelling. kind: pdb, std, sdk, map, caller, style or `-`.
 - evidence1 / evidence2: concrete, with addresses ("slot 57 of the CFoo table 0x01290594; 266 landed rows hold IsBar there").
 - twins: `none`, or the twin addresses and what separates them.

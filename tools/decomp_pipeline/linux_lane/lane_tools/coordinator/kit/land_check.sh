@@ -41,6 +41,9 @@
 #  10. (tools02) size guard: any file of OUT that land_followon copies into the batch (*.log, *.txt, pk/*.tsv) over 400 KB stops the run
 # Kit file formats are the n12 fork's (its header comment, kept below). Env: S (scratch lane root), BATCH (default <day>_landing_adv_<kit>).
 # Run from a clean checkout.
+# LAND_PRE=1 (owner 2026-12-21, "once per kit"): the builder's pre-check. It runs steps 0 to 3 and step 8 (files, policy, tables, tracker against
+#   EXPECTED_MOVES), skips the compile and link steps 0b and 3d to 7b, and ends with KIT_<kit>_PRECHECK_PASS, never GATES_PASS. The full gate then
+#   runs once, at landing (land_followon.sh), which accepts only GATES_PASS.
 # --- the n12 fork's notes ---
 # Naming kits n01+ (2026-12-15): this script is r10's plus t04's step 7c (rename equality), RENAME.tsv column 3 = owner address;
 # n02+ add step 7d (LEAFEQ.tsv: the graded COMDAT's equality for ports whose class model changes); n12+ add step 3a (SELF_SYMBOLS_DROP.tsv).
@@ -90,7 +93,7 @@ for a in open(sys.argv[1]).read().split():
     print(a, e['Source'], ' '.join(fl), sep='\t')
 PY
 }
-if [ -n "$owners" ]; then mkdir -p $L/own_head; echo $owners > $L/owners.txt; plan $L/owners.txt > $L/own_head/plan.tsv
+if [ -n "$owners" ] && [ "${LAND_PRE:-0}" != 1 ]; then mkdir -p $L/own_head; echo $owners > $L/owners.txt; plan $L/owners.txt > $L/own_head/plan.tsv
   while IFS=$'\t' read a src fl; do python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_head/$a.obj $fl > $L/own_head/$a.log 2>&1 || stop "HEAD owner $a does not compile"; done < $L/own_head/plan.tsv; fi
 # 0c. header equivalence baseline: HEAD's include tree, when the kit replaces a shared header (step 4b compares includers against it)
 hdrs=$(awk -F'\t' '$5=="replace" && $1 ~ /^rebuild\/include\//{print $1}' $NR/FILES.tsv | tr '\n' ' ')
@@ -266,6 +269,7 @@ for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'), delimiter='\t', quo
 open(p, 'w', encoding='utf-8', newline='').write((t if t.endswith('\n') else t + '\n') + ''.join(l + '\n' for l in add)); print('no-home bookings added', len(add), '(already present', same, ')')
 PY
 fi
+if [ "${LAND_PRE:-0}" != 1 ]; then   # 3d to 7b: the compile and link gates (not in a builder's pre-check)
 step 3d
 # 3d. (N1_TOOLS3) orphaned spellings (kit/orphan_check.py): every symbol whose last address the kit removes (an old self, a reloc_bindings
 #     delete / replace) is censused over the landed rows whose translation units name it; an object outside the kit that still defines or
@@ -579,6 +583,7 @@ if [ -n "$owners" ]; then mkdir -p $L/odef; plan $NR/OWNER_DEFINERS.txt > $L/ode
   echo "owner link: $(echo $owners | wc -w) new owner objects + $(echo $odobjs | wc -w) definers: $(head -1 $L/LINK_owners_new.txt); HEAD owner objects: $(head -1 $L/LINK_owners_head.txt); LNK2005 symbols or definers gained $onew"
   [ "$onew" = 0 ] || { cat $L/LINK_owners_gained.txt; stop "owner ports gain LNK2005"; }
   rm -rf $L/lnk_on $L/lnk_oh $L/odef/*.obj $L/own_head/*.obj; fi
+fi   # LAND_PRE
 step 8
 # 8. tracker
 timeout 1800 python3 tools/decomp_pipeline/naming_status.py --out $L/trk1 --dump-rec $L/after.json >/dev/null 2>&1 || stop "tracker dump"
@@ -596,6 +601,7 @@ print('addresses that gain a spelling outside EXPECTED_MOVES:', len(g), *g)
 sys.exit(1 if bad or g else 0)
 PY
 head -1 $L/tracker.txt; tail -1 $L/tracker.txt
+if [ "${LAND_PRE:-0}" = 1 ]; then rm -rf $L/trk0 $L/trk1; step end; echo "KIT_${KIT^^}_PRECHECK_PASS"; exit 0; fi
 # 8b. (advisor kits, from g45) T3_ADD.tsv: lines appended to rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv (an identical line already there is skipped)
 if [ -s $NR/T3_ADD.tsv ]; then python3 - $NR/T3_ADD.tsv <<'PY' || stop t3_add
 import sys

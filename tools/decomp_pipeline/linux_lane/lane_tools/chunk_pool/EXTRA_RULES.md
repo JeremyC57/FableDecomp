@@ -1749,7 +1749,10 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
   - Allowed only where, after the change, that leftover spelling has exactly one target and is nobody's self, and is in no PDB name set.
   - X must not be an invented name. The README lists each leftover caller (address, spelling), the row note says "other callers resolve through the alias table", and the tracker keeps the row open.
 - By hand, after the automatic part:
-  - the 10 rows whose X is itself an invented class name: 0081a650, 0086f090, 009922f0, 00a95a10, 00bbd7b0, 00c10730, 00c10760, 00c10770, 00c22790, 00c2abd0. They need a real name first. Q2 (invented namespaces and classes) is still unanswered, so no tool lands them;
+  - the 10 rows whose X is itself an invented class name: 0081a650, 0086f090, 009922f0, 00a95a10, 00bbd7b0, 00c10730, 00c10760, 00c10770, 00c22790, 00c2abd0. They need a real name first. No tool lands them;
+    research result (GEN5, reviewed): 0081a650, 00a95a10, 00bbd7b0 and 0086f090 have proven element types (Ego_r layouts plus PDB-named callers). 009922f0 takes `CASoundManager::CRegisteredBank`
+    as a one-source descriptive name (Anniversary 360 publics; the TLC record layout agrees). The five 00c1/00c2 rows are libpk vendor code, so the 2026-11-04 vendor ruling covers them, not Q2:
+    a class name that is already landed on the same table (or in the landed caller), listed in descriptive_names.tsv;
   - the leftover callers of the 82 rows, respelt to the row's name, and any row a gate stops.
 
 ## 2026-12-21 rule: class-table slots are name evidence
@@ -1757,3 +1760,12 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - An anonymous-namespace class counts like any other: match by class name, because the `?A0x` hash differs between builds.
 - Found at the GEN_B05 review: 18 of its 24 rows had such a name (CCreatureAction_Kraken* / SummonerCharge* in FableWin.pdb). No other generated row, landed or queued, did.
 - `link_first/coordinator/slot_name_check.py KIT_DIR` checks it from the retail exe ($FABLE_EXE). ship.sh runs it on every kit with generated names, and force does not skip it. Generator lanes run it before their gate.
+
+## 2026-12-21 owner decision: the full landing gate runs once per kit
+- Owner, asked "Run the full check once per kit, at landing, instead of twice?": "Yes, once per kit". No check is dropped: a kit still lands only after `land_check.sh` prints GATES_PASS.
+- Builder (account A lanes): build as before (every row compiles and matches, copies compared), then run the pre-check on a clean tree and keep its log:
+  `LAND_PRE=1 bash <kit>/land_check.sh $OUT > <kit>/logs/precheck.log 2>&1`, which ends with `KIT_<kit>_PRECHECK_PASS`. It takes about a minute (steps 0 to 3 and the tracker). Reset the tree afterwards.
+  Do not run the full gate, and do not use a gate slot. The source-file check for helper rows (line records), slot_name_check and the pick-any variant screen stay the builder's work.
+- Coordinator: reviews the kit, then `ship.sh`, which marks it ONE_GATE. The landing runs the full gate, and land_followon also stops when step 6b finds a definer of a new self that is not identical, unless the coordinator put DIFFCOPY_OK.txt in the kit.
+- `landq4.sh` sets a refused kit aside ($S/landq.aside, reason included) and goes on. Two refusals in a row, a failed commit or an incomplete restore still stop the queue.
+- Account B builds on its own machine and keeps its own full gate.
