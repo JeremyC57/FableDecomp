@@ -1,0 +1,2 @@
+address	symbol	reason
+00cb0c10	_timeSetEvent@20	compiled function: DirectShow wxutil.cpp CompatibleTimeSetEvent, a tail jump through the import slot; the linker thunk of _timeSetEvent@20 is 0x00F3FE0A

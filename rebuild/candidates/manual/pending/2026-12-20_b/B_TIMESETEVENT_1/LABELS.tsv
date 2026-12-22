@@ -1,0 +1,2 @@
+address	name	evidence
+00cb0c10	CompatibleTimeSetEvent	DirectX SDK summer 2004 BaseClasses/wxutil.cpp; caller 0x00CA6F90
