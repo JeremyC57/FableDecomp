@@ -1,0 +1,5 @@
+??_7CChickenSign@CV_ChickenKickingScript@NScript@@6B@ retail 012e7648 slots 7 OK notes 0
+  0 OK 00e64f80 ??_ECChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z ??_G bytes EQ (40)
+??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

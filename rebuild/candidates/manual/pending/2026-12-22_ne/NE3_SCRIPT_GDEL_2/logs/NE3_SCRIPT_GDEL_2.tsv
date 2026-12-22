@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00cbd510	HAND	binding	binding	respell_existing_model	??1CScriptBase@@UAE@XZ	00d7c6d0,00d84b20	
+00d7c6d0	HAND	self	self	respell_existing_model	??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z	00d7c6d0	
+00d84b20	HAND	self	self	respell_existing_model	??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z	00d84b20	
+00e64f80	HAND	self	self	respell_existing_model	??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z	00e64f80	
+00eb62b0	HAND	self	self	respell_existing_model	??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	00eb62b0	
+00eb62e0	HAND	self	self	respell_existing_model	??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	00eb62e0	
