@@ -1,0 +1,953 @@
+diff --git a/rebuild/src/compiled/00/43/CThingFilterIsValid_operator_0043e430.cpp b/rebuild/src/compiled/00/43/CThingFilterIsValid_operator_0043e430.cpp
+index fbfa66ea35..6fb4089803 100644
+--- a/rebuild/src/compiled/00/43/CThingFilterIsValid_operator_0043e430.cpp
++++ b/rebuild/src/compiled/00/43/CThingFilterIsValid_operator_0043e430.cpp
+@@ -1,17 +1,11 @@
++// Leaf: ??_9@$B3AE
+ // CThingFilter_IsValid::operator()() -- no-argument forwarder to the object's own virtual slot 1 (tail jump); returns its pointer result
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0043E430, 5 bytes. Callees: virtual slot 1 (+4) of `this`.
+-// Shape: `return Slot01();` through the vtable becomes `mov eax,[ecx] ; jmp [eax+4]`.
+ // Label note: the propagated label says operator()(CThing*) returning bool, but every caller (0xC09D25,
+ // 0xC09D30, 0xC09D55 ... sort comparators) calls it with ecx only, no stack argument, and dereferences
+ // the returned eax as a pointer; 0x004382CD also passes its address as a callback. It is an ICF-folded
+ // "call virtual slot 1" body shared by several classes.
+-class CThingFilter_IsValid { public:
+-    virtual void  Slot00();
+-    virtual long* Slot01();     // slot 1
+-    long* operator()();
+-};
+-
+-long* CThingFilter_IsValid::operator()()
+-{
+-    return Slot01();
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??_9@$B3AE as a pick-any COMDAT in the landed row 0x004382C0 (CPlayerGui_PrepareForLoad_004382c0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/43/CPlayerGui_PrepareForLoad_004382c0.cpp"
+diff --git a/rebuild/src/compiled/00/53/CRetailTreeIterator_Decrement_00534da0.cpp b/rebuild/src/compiled/00/53/CRetailTreeIterator_Decrement_00534da0.cpp
+index 634967e018..d53b1a8c37 100644
+--- a/rebuild/src/compiled/00/53/CRetailTreeIterator_Decrement_00534da0.cpp
++++ b/rebuild/src/compiled/00/53/CRetailTreeIterator_Decrement_00534da0.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ??F?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ
+ // CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00534DA0, oracle length 79 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,31 +10,7 @@
+ // child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+ // left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+ // copy at this address. One of 37 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??F?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ as a pick-any COMDAT in the landed row 0x00535240 (stdRbtree_insertunique_00535240.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/53/stdRbtree_insertunique_00535240.cpp"
+diff --git a/rebuild/src/compiled/00/59/stdpairconstCCharStringCCharString_pair_00592495.cpp b/rebuild/src/compiled/00/59/stdpairconstCCharStringCCharString_pair_00592495.cpp
+index 9c1b95b8fa..6fa2d3d38d 100644
+--- a/rebuild/src/compiled/00/59/stdpairconstCCharStringCCharString_pair_00592495.cpp
++++ b/rebuild/src/compiled/00/59/stdpairconstCCharStringCCharString_pair_00592495.cpp
+@@ -1,5 +1,5 @@
+ // std::pair<const CCharString, CCharString>::pair(const pair<const char*, const char*>& p) -- build a string-pair map entry from a pair of literals
+-// Leaf: ??$?0PBDPBD@?$pair@$$CBVCCharString
++// Leaf: ??$?0PBDPBD@?$pair@VCCharString@@V1@@std@@QAE@ABU?$pair@PBDPBD@1@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00592495, 37 bytes, `ret 4` (returns `this`).
+ // Callee: CCharString::CCharString(const char*, long = -1) @ 0x0099EBF0 (twice: first at +0, second at +4).
+ // Callers: 23 sites 0x0058CC86 .. 0x0058D1F3 in one CTCInventory routine, each storing two string literals into a
+@@ -9,22 +9,7 @@
+ // constructor `template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first),
+ // second(__p.second) {}`, emitted out of line by the size TU; each member is the implicit `const char*` ->
+ // CCharString conversion with the defaulted length.
+-// Shape: size TU (unaligned entry): `#pragma optimize("s", on)`.
+-#pragma optimize("s", on)
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-};
+-
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) {}
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) {}
+-};
+-
+-template pair<const CCharString, CCharString>::pair(const pair<const char*, const char*>&);
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??$?0PBDPBD@?$pair@VCCharString@@V1@@std@@QAE@ABU?$pair@PBDPBD@1@@Z as a pick-any COMDAT in the landed row 0x0058AF10 (CTCInventory_OpenPCOptionsMenu_0058af10.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/58/CTCInventory_OpenPCOptionsMenu_0058af10.cpp"
+diff --git a/rebuild/src/compiled/00/65/std_findif_0065f96d.cpp b/rebuild/src/compiled/00/65/std_findif_0065f96d.cpp
+index 961ae5f612..43ddad31bd 100644
+--- a/rebuild/src/compiled/00/65/std_findif_0065f96d.cpp
++++ b/rebuild/src/compiled/00/65/std_findif_0065f96d.cpp
+@@ -1,5 +1,5 @@
+ // std::__find_if(std::list<CCountedPointer<CVillageTaskHorn> >::iterator first, std::list<CCountedPointer<CVillageTaskHorn> >::iterator last, CIsHornTaskWithThisHorn pred, const std::input_iterator_tag&) -- finds the first horn task bound to a given horn thing (out-of-line by-value predicate)
+-// Leaf: __find_if
++// Leaf: ??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@VCIsHornTaskWithThisHorn@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@0@U10@0VCIsHornTaskWithThisHorn@@ABUinput_iterator_tag@0@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pInfo->Info are the header CCountedPointer's (same offsets).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0065F96D, 62 bytes, `ret 10h`. Caller: the STLport find_if front end 0x0065FFCA
+@@ -10,47 +10,7 @@
+ // references are shorter than [esp+N]). Model: STLport 4.x _List_node/_List_iterator (the one-argument iterator model of
+ // the landed sibling __find_if 0x0065EA75 / IsThingInTaskList 0x0065FF5E); the earlier Dinkumware SListNode/CListIterator
+ // stand-ins were wrong (FINDINGS chunk 383) -- retail STL is STLport.
+-#pragma optimize("s", on)
+-class CThing;
+-class CVillageTaskHorn;
+-namespace std {
+-struct input_iterator_tag {};
+-}
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CCountedPointer.h"
+-namespace std {
+-struct _List_node_base {                          // STLport 4.x list node (retail STL is STLport, not Dinkumware)
+-    _List_node_base* _M_next;                     // +0x00
+-    _List_node_base* _M_prev;                     // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                  // +0x08
+-};
+-template <class _Tp> struct _List_iterator {      // list<T>::iterator: one node pointer with a user copy ctor
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node<_Tp>* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-}
+-namespace std {
+-template <class _InputIter, class _Predicate>
+-_InputIter __fastcall __find_if(_InputIter __first, _InputIter __last, _Predicate __pred, const input_iterator_tag&)
+-{
+-    while (__first != __last && !__pred(*__first))
+-        ++__first;
+-    return __first;
+-}
+-}
+-class CIsHornTaskWithThisHorn {
+-public:
+-    CIntelligentPointer<CThing> m_horn;           // +0x00
+-    bool operator()(CCountedPointer<CVillageTaskHorn> task) const;   // 0x0065F116 (out of line)
+-};
+-template std::_List_iterator<CCountedPointer<CVillageTaskHorn> > __fastcall std::__find_if(std::_List_iterator<CCountedPointer<CVillageTaskHorn> >,
+-    std::_List_iterator<CCountedPointer<CVillageTaskHorn> >, CIsHornTaskWithThisHorn, const std::input_iterator_tag&);
+\ No newline at end of file
++// TU: VC7.1 emits ??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@VCIsHornTaskWithThisHorn@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@0@U10@0VCIsHornTaskWithThisHorn@@ABUinput_iterator_tag@0@@Z as a pick-any COMDAT in the landed row 0x0065FFCA (std_findif_0065ffca.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/65/std_findif_0065ffca.cpp"
+diff --git a/rebuild/src/compiled/00/6f/CRetailListnode0xc_Initialise_006f2bb0.cpp b/rebuild/src/compiled/00/6f/CRetailListnode0xc_Initialise_006f2bb0.cpp
+index 8be520383c..c198c4d9f1 100644
+--- a/rebuild/src/compiled/00/6f/CRetailListnode0xc_Initialise_006f2bb0.cpp
++++ b/rebuild/src/compiled/00/6f/CRetailListnode0xc_Initialise_006f2bb0.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ??_F?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXXZ
+ // std::list<T> (node 0xc bytes)::Initialise() -- re-creates the sentinel node (no allocator argument, no `this` return)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F2BB0, oracle length 28 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -8,19 +9,7 @@
+ // argument (`ret`) and no `this` returned in eax. Nulls the head, allocates one node of 0xc
+ // bytes (malloc @ 0x00BFEA0E, landed-trusted) and links it to itself. The element type is not
+ // recoverable from the body. One of 7 bodies of this shape.
+-extern "C" void* __cdecl malloc(unsigned int size);
+-
+-struct CRetailList_node0xc {
+-    struct node { node* next; node* prev; unsigned char value[0xc - 8]; };
+-    node* head;
+-    void Initialise();
+-};
+-
+-void CRetailList_node0xc::Initialise()
+-{
+-    head = 0;
+-    node* sentinel = (node*)malloc(sizeof(node));
+-    sentinel->next = sentinel;
+-    sentinel->prev = sentinel;
+-    head = sentinel;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??_F?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXXZ as a pick-any COMDAT in the landed row 0x006F3A30 (std_Ssort_006f3a30.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/6f/std_Ssort_006f3a30.cpp"
+diff --git a/rebuild/src/compiled/00/6f/FuncIdentityReturnArg_FuncIdentityReturnArg_006f8aa0.cpp b/rebuild/src/compiled/00/6f/FuncIdentityReturnArg_FuncIdentityReturnArg_006f8aa0.cpp
+index ad528d2938..e0deca6842 100644
+--- a/rebuild/src/compiled/00/6f/FuncIdentityReturnArg_FuncIdentityReturnArg_006f8aa0.cpp
++++ b/rebuild/src/compiled/00/6f/FuncIdentityReturnArg_FuncIdentityReturnArg_006f8aa0.cpp
+@@ -1,2 +1,5 @@
+-struct C006f8aa0 { int x; C006f8aa0* M(); };
+-C006f8aa0* C006f8aa0::M(){ return this; }
+\ No newline at end of file
++// Leaf: ??0CEvent@NAnimationEvents@@QAE@XZ
++// TU: VC7.1 emits ??0CEvent@NAnimationEvents@@QAE@XZ as a pick-any COMDAT in the landed row 0x006FADE0 (CSmallVectorNAnimationEventsCEvent32_resize_006fade0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/6f/CSmallVectorNAnimationEventsCEvent32_resize_006fade0.cpp"
+diff --git a/rebuild/src/compiled/00/75/STL_fill_00758220.cpp b/rebuild/src/compiled/00/75/STL_fill_00758220.cpp
+index 6216a6d940..047c5ed495 100644
+--- a/rebuild/src/compiled/00/75/STL_fill_00758220.cpp
++++ b/rebuild/src/compiled/00/75/STL_fill_00758220.cpp
+@@ -1,5 +1,5 @@
+ // std::fill(pair<EBodyLocation,CWoundMorphs::CEntry>* first, pair<EBodyLocation,CWoundMorphs::CEntry>* last, const pair<EBodyLocation,CWoundMorphs::CEntry>& val) -- assign val to every 0x2C-byte wound-morph entry in [first, last)
+-// Leaf: fill
++// Leaf: ??$fill@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0ABU10@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00758220, 40 bytes, `ret 4` (link-time __fastcall: first in ecx, last in edx, the
+ //   value reference on the stack). No callees.
+ // Callers: 0x00759336 and 0x00759387, both inside vector<pair<EBodyLocation,CEntry>>::_M_fill_insert (0x00759290), which
+@@ -7,25 +7,7 @@
+ //   entry (stride 0x2C, the 0x2E8BA2E9 divide by 44 in that caller).
+ // Label: the manifest's `_Fill<CHeroMarriageInfo*,CHeroMarriageInfo>` is a propagation over the byte-identical skeleton
+ //   (STLport spells the algorithm `fill`); the element type comes from the caller.
+-// Shape: STLport `for (; first != last; ++first) *first = val;` -- the implicit assignment of the 11-dword POD-like pair
+-//   is one `rep movsd` (ecx = 0Bh) per element, the cursor kept in eax and copied to edi each pass.
+-enum EBodyLocation { BODY_LOCATION_NONE = 0 };
+-
+-struct CWoundMorphsEntry {                       // CWoundMorphs::CEntry, 40 bytes of POD
+-    long Words[10];
+-};
+-
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;                                     // +0x00
+-    B second;                                    // +0x04
+-};
+-
+-typedef pair<EBodyLocation, CWoundMorphsEntry> TWoundPair;
+-
+-void __fastcall fill(TWoundPair* first, TWoundPair* last, const TWoundPair& val)
+-{
+-    for (; first != last; ++first)
+-        *first = val;
+-}
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??$fill@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0ABU10@@Z as a pick-any COMDAT in the landed row 0x00759290 (stdvector_Mfillinsert_00759290.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/75/stdvector_Mfillinsert_00759290.cpp"
+diff --git a/rebuild/src/compiled/00/79/CRetailTreeIterator_Decrement_0079ef30.cpp b/rebuild/src/compiled/00/79/CRetailTreeIterator_Decrement_0079ef30.cpp
+index d6778852c8..45e182401e 100644
+--- a/rebuild/src/compiled/00/79/CRetailTreeIterator_Decrement_0079ef30.cpp
++++ b/rebuild/src/compiled/00/79/CRetailTreeIterator_Decrement_0079ef30.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ??F?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@QAEAAU01@XZ
+ // CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079EF30, oracle length 79 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,31 +10,7 @@
+ // child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+ // left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+ // copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??F?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@QAEAAU01@XZ as a pick-any COMDAT in the landed row 0x0079F330 (stdRbtree_insertunique_0079f330.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/79/stdRbtree_insertunique_0079f330.cpp"
+diff --git a/rebuild/src/compiled/00/80/global_CopyBackwardPairIntelligentPointerInt0080dff0_0080dff0.cpp b/rebuild/src/compiled/00/80/global_CopyBackwardPairIntelligentPointerInt0080dff0_0080dff0.cpp
+index 19a4b93bc5..d39d993840 100644
+--- a/rebuild/src/compiled/00/80/global_CopyBackwardPairIntelligentPointerInt0080dff0_0080dff0.cpp
++++ b/rebuild/src/compiled/00/80/global_CopyBackwardPairIntelligentPointerInt0080dff0_0080dff0.cpp
+@@ -1,41 +1,12 @@
+ // _global::CopyBackward_PairIntelligentPointerInt_0080dff0(const SPairIntelligentPointerInt* first, const SPairIntelligentPointerInt* last, SPairIntelligentPointerInt* result, const random_access_iterator_tag&, int*) -- assign [first, last) backwards onto the range ending at result ((thing pointer, int) pairs), return the moved-back result
+-// Leaf: CopyBackward_PairIntelligentPointerInt_0080dff0
++// Leaf: ??$__copy_backward@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU12@H@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080DFF0, length 79 bytes (`ret 0Ch`).
+ // Identity: catalog `_Move<std::pair<CIntelligentPointer<CThing const>,NStealth::CDangerStatus>*>` is propagated: that pair is
+ //   16 bytes and the body is a BACKWARD copy (both pointers start at their ends and step down 12 bytes). The 12-byte
+ //   {CIntelligentPointer, int} element matches the caller label `make_pair<CIntelligentPointer<CThing>,int>` 0x0080E200;
+ //   the other caller is the vector insert-range 0x0080EF50.
+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 / SetPItem 0x00A01B90.
+-// Shape: SGI `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` (the counted form), `__fastcall`:
+-//   first in ecx, last in edx, result + the tag reference + the distance pointer on the stack (`ret 0Ch`); both pointers
+-//   step back one element before each assignment; the moved-back result is returned.
+-//   last is kept in esi and the count in ebx; the int is copied after the SetPItem call.
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };   // empty tag, passed by const reference
+-
+-class CBaseObject;
+-
+-struct CBaseIntelligentPointer {                // vtable +0, item handle +4
+-    void* PData;                                // +0x04
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
+-
+-class CThing;
+-
+-struct SPairIntelligentPointerInt {             // std::pair<CIntelligentPointer<CThing>, int>, 12 bytes
+-    CIntelligentPointer<CThing> first;          // +0x00
+-    int                         second;         // +0x08
+-};
+-
+-SPairIntelligentPointerInt* __fastcall CopyBackward_PairIntelligentPointerInt_0080dff0(const SPairIntelligentPointerInt* first, const SPairIntelligentPointerInt* last, SPairIntelligentPointerInt* result, const random_access_iterator_tag&, int*)
+-{
+-    for (int n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??$__copy_backward@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU12@H@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z as a pick-any COMDAT in the landed row 0x0080EF50 (stdvector_insert_0080ef50.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/80/stdvector_insert_0080ef50.cpp"
+diff --git a/rebuild/src/compiled/00/81/SGroupMemberPair008132d0_SGroupMemberPair008132d0_008132d0.cpp b/rebuild/src/compiled/00/81/SGroupMemberPair008132d0_SGroupMemberPair008132d0_008132d0.cpp
+index c4885c2bea..0527db659a 100644
+--- a/rebuild/src/compiled/00/81/SGroupMemberPair008132d0_SGroupMemberPair008132d0_008132d0.cpp
++++ b/rebuild/src/compiled/00/81/SGroupMemberPair008132d0_SGroupMemberPair008132d0_008132d0.cpp
+@@ -1,51 +1,14 @@
+ // SGroupMemberPair_008132d0::SGroupMemberPair_008132d0(const SGroupMemberPairMutable_008132d0&) -- pair<const unsigned __int64, CGroupMemberData> converting constructor from pair<unsigned __int64, CGroupMemberData>: copy the 64-bit key and the member data
+-// Leaf: ??0SGroupMemberPair_008132d0
++// Leaf: ??$?0_KVCGroupMemberData@@@?$pair@$$CB_KVCGroupMemberData@@@std@@QAE@ABU?$pair@_KVCGroupMemberData@@@1@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008132D0, length 79 bytes, thiscall `ret 4`, returns this.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
+ //          CBaseIntelligentPointer::SetPItem @ 0x00A01B90; CIntelligentPointer vtable 0x01264BAC.
+-// Shape: STLport `template <class U1, class U2> pair(const pair<U1,U2>& p) : first(p.first), second(p.second) {}`
+ // instantiated for the map value_type (the catalog's argument is `pair<unsigned __int64,CGroupMemberData>`). The key
+ // moves as two words, then CGroupMemberData's implicit copy constructor inlines through re-based pointers (esi =
+ // &this->second, ebx = &p.second): the CIntelligentPointer copy constructor (base ctor, vtable store,
+ // SetPItem(other.GetPItem())), the flag byte (+8) and two words (+0xC, +0x10).
+ // The sibling 0x00812840 is a byte-identical instantiation. CGroupMemberData member names are descriptive.
+-class CThing;
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-class CThingAICreature;
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {         // vtable 0x01264BAC
+-public:
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-class CGroupMemberData { public:                   // 0x14 bytes
+-    CIntelligentPointer<const CThingAICreature> m_member;           // +0x00
+-    bool m_isLeader;                        // +0x08
+-    long m_role;                            // +0x0c
+-    long m_joinTime;                        // +0x10
+-};
+-struct SGroupMemberPairMutable_008132d0 {   // std::pair<unsigned __int64, CGroupMemberData>
+-    unsigned __int64 first;                 // +0x00
+-    CGroupMemberData second;                // +0x08
+-};
+-struct SGroupMemberPair_008132d0 {          // std::pair<const unsigned __int64, CGroupMemberData>
+-    const unsigned __int64 first;           // +0x00
+-    CGroupMemberData second;                // +0x08
+-    SGroupMemberPair_008132d0(const SGroupMemberPairMutable_008132d0& p);
+-};
+-
+-SGroupMemberPair_008132d0::SGroupMemberPair_008132d0(const SGroupMemberPairMutable_008132d0& p)
+-    : first(p.first), second(p.second)
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??$?0_KVCGroupMemberData@@@?$pair@$$CB_KVCGroupMemberData@@@std@@QAE@ABU?$pair@_KVCGroupMemberData@@@1@@Z as a pick-any COMDAT in the landed row 0x00813010 (CTCCreatureGroup_AddNewMember_00813010.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/81/CTCCreatureGroup_AddNewMember_00813010.cpp"
+diff --git a/rebuild/src/compiled/00/88/CRetailTreeIterator_Decrement_00882e50.cpp b/rebuild/src/compiled/00/88/CRetailTreeIterator_Decrement_00882e50.cpp
+index 07e22e8b91..ef59e5f82c 100644
+--- a/rebuild/src/compiled/00/88/CRetailTreeIterator_Decrement_00882e50.cpp
++++ b/rebuild/src/compiled/00/88/CRetailTreeIterator_Decrement_00882e50.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ??F?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEAAU01@XZ
+ // CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00882E50, oracle length 79 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,31 +10,7 @@
+ // child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+ // left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+ // copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??F?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEAAU01@XZ as a pick-any COMDAT in the landed row 0x00883FD0 (stdRbtree_insertunique_00883fd0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/88/stdRbtree_insertunique_00883fd0.cpp"
+diff --git a/rebuild/src/compiled/00/8a/CRetailTreeIterator_Decrement_008aed60.cpp b/rebuild/src/compiled/00/8a/CRetailTreeIterator_Decrement_008aed60.cpp
+index 87839a357a..c87ccc7d3a 100644
+--- a/rebuild/src/compiled/00/8a/CRetailTreeIterator_Decrement_008aed60.cpp
++++ b/rebuild/src/compiled/00/8a/CRetailTreeIterator_Decrement_008aed60.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ??F?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QAEAAU01@XZ
+ // CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AED60, oracle length 79 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,31 +10,7 @@
+ // child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
+ // left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
+ // copy at this address. One of 72 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Decrement();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Decrement()
+-{
+-    node* p = current;
+-    if (p->flag == 0 && p->parent->parent == p)
+-        p = p->right;
+-    else if (p->left) {
+-        node* q = p->left;
+-        while (q->right)
+-            q = q->right;
+-        p = q;
+-    }
+-    else {
+-        node* q = p->parent;
+-        while (p == q->left) {
+-            p = q;
+-            q = q->parent;
+-        }
+-        p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??F?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QAEAAU01@XZ as a pick-any COMDAT in the landed row 0x008AFD00 (stdRbtree_insertunique_008afd00.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/8a/stdRbtree_insertunique_008afd00.cpp"
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00929e60.cpp b/rebuild/src/compiled/00/92/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00929e60.cpp
+index 719df1c998..8883b8dc17 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00929e60.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00929e60.cpp
+@@ -1,21 +1,6 @@
++// Leaf: ??1CCreatureAction_ReloadMissileWeapon@@UAE@XZ
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-struct Sub { char pad[4]; };
+-struct Obj {
+-    char head[0xa8];
+-    Sub  member;
+-};
+-
+-
+-void __fastcall DestVal_A8_E(Obj* action)
+-{
+-    ((CBaseIntelligentPointer*)(&action->member))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??1CCreatureAction_ReloadMissileWeapon@@UAE@XZ as a pick-any COMDAT in the landed row 0x0095E0B0 (CAIStateGroupCreatureRangedCombatFireAtSpecificTargets_Update_0095e0b0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/95/CAIStateGroupCreatureRangedCombatFireAtSpecificTargets_Update_0095e0b0.cpp"
+diff --git a/rebuild/src/compiled/00/93/CIntelligentPointer_CVillageTaskTorch_CIntelligentPointer_0093e800.cpp b/rebuild/src/compiled/00/93/CIntelligentPointer_CVillageTaskTorch_CIntelligentPointer_0093e800.cpp
+index e686476e16..55649e74c3 100644
+--- a/rebuild/src/compiled/00/93/CIntelligentPointer_CVillageTaskTorch_CIntelligentPointer_0093e800.cpp
++++ b/rebuild/src/compiled/00/93/CIntelligentPointer_CVillageTaskTorch_CIntelligentPointer_0093e800.cpp
+@@ -1,19 +1,8 @@
+ // CIntelligentPointer<CVillageTaskTorch>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+-// Leaf: ??0?$CIntelligentPointer@
++// Leaf: ??$?0VCVillageTaskTorch@@@?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@AAV0@@Z
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/93/CIntelligentPointer_CIntelligentPointer_0093e800.cpp: the constructor stores vtable 0x0128B088, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCVillageTaskTorch@@@@` = CIntelligentPointer<CVillageTaskTorch>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0093E800, 37 bytes.
+-#include <stddef.h>
+-class CBaseObject;
+-class CVillageTaskTorch;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(const CIntelligentPointer<T>& other);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-template class CIntelligentPointer<CVillageTaskTorch>;
++// TU: VC7.1 emits ??$?0VCVillageTaskTorch@@@?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@AAV0@@Z as a pick-any COMDAT in the landed row 0x0093EA90 (CAIStateGroupVillageTaskTorch_Update_0093ea90.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/93/CAIStateGroupVillageTaskTorch_Update_0093ea90.cpp"
+diff --git a/rebuild/src/compiled/00/a4/STL_operator_00a40250.cpp b/rebuild/src/compiled/00/a4/STL_operator_00a40250.cpp
+index fc1c05691e..a316b44837 100644
+--- a/rebuild/src/compiled/00/a4/STL_operator_00a40250.cpp
++++ b/rebuild/src/compiled/00/a4/STL_operator_00a40250.cpp
+@@ -1,46 +1,16 @@
+ // std::operator<(const pair<CCharString, CCharString>& x, const pair<CCharString, CCharString>& y) -- STLport lexicographic pair compare of two string pairs: first strings, then (when neither first sorts before the other) the second strings, each through the inline CCharString::operator<
+-// Leaf: ??$?M
++// Leaf: ??$?MVCCharString@@V0@@std@@YA_NABU?$pair@VCCharString@@V1@@0@0@Z
+ // Flags: /Oa
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A40250, 110 bytes, plain `ret` (__cdecl, both references on the stack),
+ // result 0/1 in eax. Callee: CBasicString<char>::operator< @ 0x00429950 (the string-data compare behind the inline
+ // CCharString::operator<; the landed 0x00AF3000 model).
+-// Shape: `return x.first < y.first || (!(y.first < x.first) && x.second < y.second);` -- CCharString::operator< tests
+ // `other.PData == PData` (false), a null left (true), a null right (false), then calls the data compare; VC7.1 threads
+ // the equal-pointer exit of the first test straight to the second-string compare. /Oa (assume no aliasing): retail keeps
+ // both first-string data pointers in edi/esi across the data-compare call for the reversed test; without it VC7.1 reloads
+ // them (`mov eax,[edi] ; mov ecx,[esi]`) and the pair pointers do not need ebx/ebp.
+ // Label correction: catalogued as `_Med3<pair<CCharString,CCharString>*, CKeyPairCompareLess<CCharString,CCharString> >`
+ // (propagated over a family of bodies); this one is the out-of-line pair operator< (no third argument, cdecl).
+-template <class C> class CBasicString {
+-public:
+-    bool operator<(const CBasicString& other) const;     // 0x00429950
+-};
+-
+-class CCharString {
+-public:
+-    CBasicString<char>* PData;
+-    bool operator<(const CCharString& other) const
+-    {
+-        if (other.PData == PData)
+-            return false;
+-        if (PData == 0)
+-            return true;
+-        if (other.PData == 0)
+-            return false;
+-        return *PData < *other.PData;
+-    }
+-};
+-
+-template <class T1, class T2>
+-struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-
+-template <class T1, class T2>
+-bool operator<(const pair<T1, T2>& x, const pair<T1, T2>& y)
+-{
+-    return x.first < y.first || (!(y.first < x.first) && x.second < y.second);
+-}
+-
+-template bool operator<(const pair<CCharString, CCharString>& x, const pair<CCharString, CCharString>& y);
+\ No newline at end of file
++// TU: VC7.1 emits ??$?MVCCharString@@V0@@std@@YA_NABU?$pair@VCCharString@@V1@@0@0@Z as a pick-any COMDAT in the landed row 0x00A40F50 (STL_linearinsert_00a40f50.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/a4/STL_linearinsert_00a40f50.cpp"
+diff --git a/rebuild/src/compiled/00/b3/global_UninitCopyRecord3200b31a30_00b31a30.cpp b/rebuild/src/compiled/00/b3/global_UninitCopyRecord3200b31a30_00b31a30.cpp
+index 188d706d61..f4258babf8 100644
+--- a/rebuild/src/compiled/00/b3/global_UninitCopyRecord3200b31a30_00b31a30.cpp
++++ b/rebuild/src/compiled/00/b3/global_UninitCopyRecord3200b31a30_00b31a30.cpp
+@@ -1,32 +1,9 @@
+ // _global::UninitCopy_Record32_00b31a30(const SRecord32* first, const SRecord32* last, SRecord32* result, const __false_type&) -- placement copy-construct [first, last) of 0x20-byte records into raw storage, return the advanced result
+-// Leaf: UninitCopy_Record32_00b31a30
++// Leaf: ??$__uninitialized_copy@PAUCDebugScriptElement@CEngineCamera@@PAU12@@std@@YIPAUCDebugScriptElement@CEngineCamera@@PAU12@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B31A30, length 87 bytes (`ret 8`).
+ // Identity: catalog `_Move<CTCCameraPointScriptedSpline::CKeyCamera*>` is propagated (placement copy, 0x20 stride; CKeyCamera
+ //   is 0x38). The element is a descriptive 0x20-byte record. Caller: the vector insert/resize 0x00B31B10 (two calls).
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)`, `__fastcall` (first in ecx, last in
+-//   edx, result + the tag reference on the stack, `ret 8`); the placement new keeps the `test eax,eax` null test on the
+-//   destination and the advanced result is returned.
+-//   Memberwise user copy constructor around a 3-long record with its own user copy constructor at +0x0c: the
+-//   induction pair sits at +0x14 (= &record + 8), the first word is copied through ecx/eax directly.
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+-
+-struct SRecord12 {                              // 3-long record with its own user copy constructor
+-    long m_a, m_b, m_c;
+-    SRecord12(const SRecord12& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c) { }
+-};
+-
+-struct SRecord32 {                              // 0x20 bytes
+-    long      m_0, m_4, m_8;                    // +0x00 .. +0x08
+-    SRecord12 m_record;                         // +0x0c
+-    long      m_18, m_1c;                       // +0x18, +0x1c
+-    SRecord32(const SRecord32& o) : m_0(o.m_0), m_4(o.m_4), m_8(o.m_8), m_record(o.m_record), m_18(o.m_18), m_1c(o.m_1c) { }
+-};
+-
+-SRecord32* __fastcall UninitCopy_Record32_00b31a30(const SRecord32* first, const SRecord32* last, SRecord32* result, const __false_type&)
+-{
+-    for (; first != last; ++first, ++result)
+-        new (result) SRecord32(*first);
+-    return result;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??$__uninitialized_copy@PAUCDebugScriptElement@CEngineCamera@@PAU12@@std@@YIPAUCDebugScriptElement@CEngineCamera@@PAU12@00ABU__false_type@0@@Z as a pick-any COMDAT in the landed row 0x00B31B10 (STLvector_Minsertoverflow_00b31b10.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/b3/STLvector_Minsertoverflow_00b31b10.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CCountedPointerCVertexBufferWin32_operator_00b8ebc0.cpp b/rebuild/src/compiled/00/b8/CCountedPointerCVertexBufferWin32_operator_00b8ebc0.cpp
+index 874ca2d524..eda15f48b7 100644
+--- a/rebuild/src/compiled/00/b8/CCountedPointerCVertexBufferWin32_operator_00b8ebc0.cpp
++++ b/rebuild/src/compiled/00/b8/CCountedPointerCVertexBufferWin32_operator_00b8ebc0.cpp
+@@ -1,5 +1,5 @@
+ // CCountedPointer<T>::operator=(const CCountedPointer<T>&) @ 0x009A9BF0
+-// Leaf: @CCountedPtr_assign@12
++// Leaf: ??4?$CCountedPointer@VCVertexBufferWin32@@@@QAEAAV0@ABV0@@Z
+ //
+ // Genuine C++ reconstruction (no inline assembly). Releases this object's
+ // current reference (decrementing the shared refcount block and, on the
+@@ -12,48 +12,7 @@
+ //
+ // Block layout matches the already-landed sibling _Dest_val<CCountedPointer<T>>
+ // at 0x009A9BB0: RefBlock{ int count; void(__fastcall*dtor)(void*); void* ptr; }.
+-
+-struct RefBlock
+-{
+-    int count;
+-    void (__fastcall *dtor)(void*);
+-    void* ptr;
+-};
+-
+-struct CCountedPtr
+-{
+-    void* obj;
+-    RefBlock* blk;
+-};
+-
+-extern "C" CCountedPtr* __fastcall CCountedPtr_assign(CCountedPtr* self, int /*edx*/, CCountedPtr* rhs)
+-{
+-    void* rhsObj = rhs->obj;
+-    RefBlock* rhsBlk = rhs->blk;
+-    RefBlock* curBlk = self->blk;
+-
+-    if (curBlk != rhsBlk)
+-    {
+-        if (curBlk != 0)
+-        {
+-            --curBlk->count;
+-            curBlk = self->blk;
+-            if (curBlk->count == 0)
+-            {
+-                curBlk->dtor(curBlk->ptr);
+-                curBlk = self->blk;
+-                ::operator delete(curBlk);
+-            }
+-        }
+-
+-        self->obj = rhsObj;
+-        self->blk = rhsBlk;
+-
+-        if (rhsBlk != 0)
+-        {
+-            ++rhsBlk->count;
+-        }
+-    }
+-
+-    return self;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??4?$CCountedPointer@VCVertexBufferWin32@@@@QAEAAV0@ABV0@@Z as a pick-any COMDAT in the landed row 0x00B8DCD0 (CEngineOcclusionManager_SelectFlareTestVertexBuffer_00b8dcd0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/b8/CEngineOcclusionManager_SelectFlareTestVertexBuffer_00b8dcd0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/SCountedRecord00b8ec90_operator_00b8ec90.cpp b/rebuild/src/compiled/00/b8/SCountedRecord00b8ec90_operator_00b8ec90.cpp
+index 6735aaa155..94129734b9 100644
+--- a/rebuild/src/compiled/00/b8/SCountedRecord00b8ec90_operator_00b8ec90.cpp
++++ b/rebuild/src/compiled/00/b8/SCountedRecord00b8ec90_operator_00b8ec90.cpp
+@@ -1,36 +1,8 @@
++// Leaf: ??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z
+ // SCountedRecord_00b8ec90::operator=(const SCountedRecord_00b8ec90& other) -- copy the word at +0 and, when the count block (+8) differs, release the old one (destroy and delete at zero) and take the other's object (+4) and block (counted up)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B8EC90, length 78 bytes.
+ // The chunk label "CItem::operator=" is propagated (two byte-identical bodies); named by address. Shape: the other's object in ebx and block in edi, `this` in esi, `mov eax,esi`, `ret 4`.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct SCountBlock_00b8ec90 {
+-    long  m_references;                            // +0x00
+-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
+-    void* m_pObject;                               // +0x08
+-};
+-struct SCountedRecord_00b8ec90 {
+-    long               m_0;                        // +0x00
+-    void*              m_pObject;                  // +0x04
+-    SCountBlock_00b8ec90*  m_pCount;                   // +0x08
+-    SCountedRecord_00b8ec90& operator=(const SCountedRecord_00b8ec90& other);
+-};
+-
+-SCountedRecord_00b8ec90& SCountedRecord_00b8ec90::operator=(const SCountedRecord_00b8ec90& other)
+-{
+-    m_0 = other.m_0;
+-    void* object = other.m_pObject;
+-    SCountBlock_00b8ec90* count = other.m_pCount;
+-    if (m_pCount != count) {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                operator delete(m_pCount);
+-            }
+-        }
+-        m_pObject = object;
+-        m_pCount = count;
+-        if (count)
+-            ++count->m_references;
+-    }
+-    return *this;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z as a pick-any COMDAT in the landed row 0x00B8F950 (stdvector_insert_00b8f950.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/b8/stdvector_insert_00b8f950.cpp"
+diff --git a/rebuild/src/compiled/00/b8/stdvector_Minsertoverflow_00b85ec0.cpp b/rebuild/src/compiled/00/b8/stdvector_Minsertoverflow_00b85ec0.cpp
+index 0c0727edf9..22fd4e39c1 100644
+--- a/rebuild/src/compiled/00/b8/stdvector_Minsertoverflow_00b85ec0.cpp
++++ b/rebuild/src/compiled/00/b8/stdvector_Minsertoverflow_00b85ec0.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_00b85ec0>) STLport growth insert for an 8-byte element STLport does not know to be POD: allocate size + max(size, fill_len) elements, copy-construct the head, x (once, or fill_len times) and the tail unless atend, free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@VCUnprovenElement_00b85ec0@@V?$allocator@
++// Leaf: ?_M_insert_overflow@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@IAEXPAVCSortElement@CEngineSubPrimitiveRenderer@@ABV34@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B85EC0, 259 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+ // Identity: element `CUnprovenElement_00b85ec0` -- DESCRIPTIVE element type: `CUnprovenElement_00b85ec0` is a placeholder for an unidentified 8-byte element; evidence: its callers are CEngineSubPrimitiveRenderer::AddSubPrimitive 0x00B84580 and its sort-key helpers (the landed 0x00B846E0 calls the key `SSortKey`, descriptive); the element is not named.
+ //   Family F008 (25 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
+@@ -7,112 +7,7 @@
+ //   const __false_type&, fill_len, atend)` (no EH: _STLP_TRY/_STLP_UNWIND are empty) with every callee inlined.
+ // Callees: malloc 0x00BFEA0E (allocator::allocate), free 0x00BFEA14 (_M_clear's deallocate behind its null test); the
+ //   element's trivial copy constructor is two dword moves behind placement new's null test.
+-// Shape: `(max)` through its references (`lea ecx,[esp+20h]` / `jb` / `lea ecx,[esp+0Ch]`), len homed in the dead fill_len
+-//   slot and new_start in ebp, the head copy loop, the fill_len == 1 single construct else the __uninitialized_fill_n
+-//   loop (`dec ecx` counting), the tail copy strength-reduced to one offset register, then `_M_clear()` and `_M_set()`.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CUnprovenElement_00b85ec0 { public: unsigned long Word0, Word1; };   // descriptive 8-byte element
+-
+-namespace std {
+-
+-struct __true_type { };
+-struct __false_type { };
+-
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-};
+-
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _InputIter, class _ForwardIter>
+-inline _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-protected:
+-    void _M_clear()
+-    {
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);
+-};
+-
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                             size_type __fill_len, bool __atend)
+-{
+-    const size_type __old_size = size();
+-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-    pointer __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-    // handle insertion
+-    if (__fill_len == 1) {
+-        _Construct(__new_finish, __x);
+-        ++__new_finish;
+-    } else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        // copy remainder
+-        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-
+-template void vector<CUnprovenElement_00b85ec0 >::_M_insert_overflow(CUnprovenElement_00b85ec0*, const CUnprovenElement_00b85ec0&, const __false_type&, unsigned int, bool);
+-
+-} // namespace std
+\ No newline at end of file
++// TU: VC7.1 emits ?_M_insert_overflow@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@IAEXPAVCSortElement@CEngineSubPrimitiveRenderer@@ABV34@ABU__false_type@2@I_N@Z as a pick-any COMDAT in the landed row 0x00B84580 (CEngineSubPrimitiveRenderer_AddSubPrimitive_00b84580.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/b8/CEngineSubPrimitiveRenderer_AddSubPrimitive_00b84580.cpp"
+diff --git a/rebuild/src/compiled/00/cb/stdpairunsignedint64CCountedPointerCActiveEntityScriptBase_pair_00cb9c20.cpp b/rebuild/src/compiled/00/cb/stdpairunsignedint64CCountedPointerCActiveEntityScriptBase_pair_00cb9c20.cpp
+index 43e1f8adea..d2587b44e8 100644
+--- a/rebuild/src/compiled/00/cb/stdpairunsignedint64CCountedPointerCActiveEntityScriptBase_pair_00cb9c20.cpp
++++ b/rebuild/src/compiled/00/cb/stdpairunsignedint64CCountedPointerCActiveEntityScriptBase_pair_00cb9c20.cpp
+@@ -1,22 +1,8 @@
++// Leaf: ??0?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAE@ABU01@@Z
+ // SCountedRecord_00cb9c20::SCountedRecord_00cb9c20(const SCountedRecord_00cb9c20& other) -- copy a 0x10-byte record: two words, the object pointer at +8 and the count block at +0xc (its reference count incremented when present)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB9C20, length 48 bytes.
+ // The chunk label "CItem::CItem" is propagated (a CItem-like record without the +0x10 word); named by address. Shape: `this` returned in eax, `other` in ecx, `inc dword ptr [ecx]`, `ret 4`.
+-struct SCountBlock_00cb9c20 {
+-    long  m_references;                            // +0x00
+-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
+-    void* m_pObject;                               // +0x08
+-};
+-struct SCountedRecord_00cb9c20 {
+-    long                   m_0;                    // +0x00
+-    long                   m_4;                    // +0x04
+-    void*                  m_pObject;              // +0x08
+-    SCountBlock_00cb9c20*  m_pCount;               // +0x0c
+-    SCountedRecord_00cb9c20(const SCountedRecord_00cb9c20& other);
+-};
+-
+-SCountedRecord_00cb9c20::SCountedRecord_00cb9c20(const SCountedRecord_00cb9c20& other)
+-    : m_0(other.m_0), m_4(other.m_4), m_pObject(other.m_pObject), m_pCount(other.m_pCount)
+-{
+-    if (m_pCount)
+-        ++m_pCount->m_references;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??0?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAE@ABU01@@Z as a pick-any COMDAT in the landed row 0x00CBD700 (std_introsortloop_00cbd700.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/cb/std_introsortloop_00cbd700.cpp"
