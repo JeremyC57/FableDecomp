@@ -6,7 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?LowerBound@?$CVectorMap@KUSValue20@@V?$CKeyPairCompareLess@KUSValue20@@@@@@QAEPAU?$pair@KUSValue20@@@@ABK@Z.
 // Model: the caller 0x009AD350's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at c905c9bc81).
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at bcbf7b4e7f).
 // Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 class CCharStringData { public:
     char*         PData;                         

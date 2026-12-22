@@ -6,7 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?push_back@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEXABU?$pair@V?$CIntelligentPointer@....
 // Model: the caller 0x008101F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at c905c9bc81).
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at bcbf7b4e7f).
 #define FABLE_RETAIL_EXPLOSIVE_TRAIL_UPDATE_PASS28
 #define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ORIGINAL_YXZ
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN

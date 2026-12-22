@@ -7,7 +7,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ??$_Push_heap@PAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N009b1ca0@@@N009b1ca0@@HU12@U?$CKeyPairCompareL....
 // Model: the caller 0x009B2F30's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at c905c9bc81).
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at bcbf7b4e7f).
 // Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 class CDefClassBase { public: class CSubDefInfo { public: long DefIndex,OriginalParentDefIndex; }; };
 #ifndef _MSC_VER

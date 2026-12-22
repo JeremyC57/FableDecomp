@@ -20,6 +20,5 @@ old_symbol	target
 ??$__uninitialized_copy@PBVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedSubMesh@QuadricOptimiserInternals@@PBV12@0PAV12@ABU__false_type@0@@Z	00ad75f0
 ?UpperBound_CVectorMap_00ae95e0@CVectorMap_00ae95e0@@QAEPAUSEntry@@ABJ@Z	00ae95e0
 ?insert@?$list@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@U2@ABV?$CCountedPointer@VCSpawnedFuncBase@@@@@Z	00aec6f0
-?UninitCopy_ParamDescPair_00b0f670@@YIPAUCParamDescPair@@PBU1@0PAU1@ABU__false_type@@@Z	00b0f670
 ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	00b3e390
 ?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJUSEntry_00be0ac0@@@std@@U?$_Select1st@U?$pair@$$CBJUSEntry_00be0ac0@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUSEntry_00be0ac0@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBJUSEntry_00be0ac0@@@std@@@2@ABU?$pair@$$CBJUSEntry_00be0ac0@@@2@@Z	00be0ac0
