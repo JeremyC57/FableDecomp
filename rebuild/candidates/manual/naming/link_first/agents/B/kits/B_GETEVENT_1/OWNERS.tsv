@@ -1,0 +1,5 @@
+address	leaf
+008d1130	?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z
+008d43c0	??RCEventFilter_HitEventWithWeapon@?A0x540c9b14@@QBE_NPAVCEventHitBase@NEntityEvents@@@Z
+008d48f0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitEventWithNoWeapon@?A0xf502b8e8@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitEventWithNoWeapon@?A0xf502b8e8@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+008d49b0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitEventWithWeapon@?A0xcde79c65@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitEventWithWeapon@?A0xcde79c65@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z

@@ -1,0 +1,7 @@
+// CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const [TEvent = NEntityEvents::CEventHitBy, TFilter = CFilter_Bind4<NEntityEvents::CIsHitEventHitByThingWithScriptName, CEventFilter_HitEventWithWeapon, NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter>] -- the newest CEventHitBy event (type 0x1) whose hitting thing has the held script name (0x00811100), with a live weapon of the held definition (0x00810FD0), created on or before the frame, created after the frame
+// Leaf: ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitEventWithWeapon@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitEventWithWeapon@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008D49B0, 216 bytes (+ int3 padding to 224) (`ret 8`, bool in al).
+// Name: Ego_r.pdb 0x0090B6B0 + FableWin.pdb 0x02B07340 (compare with the `?A0x` hash stripped).
+// TU: Option S, one retail compiland (game_script_thing.obj in both PDBs) with 0x008D48F0, whose file holds the body; this row adds no code.
+//   Was a made-up derived class CTCEntityEventsMethods over local event, list and filter models.
+#include "../src/compiled/00/8d/CTCEntityEvents_GetEvent_008d48f0.cpp"
