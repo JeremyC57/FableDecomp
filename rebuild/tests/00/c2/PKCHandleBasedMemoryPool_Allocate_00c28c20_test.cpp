@@ -6,7 +6,7 @@ class CFailedAllocationHandler { public:
     int freesPerCall;
     int budget;                       // how many calls succeed
     struct CPool* pool;
-    int HandleFailure(long size);
+    int HandleFailedAllocation(long size);
 };
 struct CPool {
     long PoolSize;
@@ -26,20 +26,20 @@ struct CPool {
     {
         if (FailureHandler) {
             while (size > PoolSize - AllocatedSize) {
-                if (!FailureHandler->HandleFailure(size))
+                if (!FailureHandler->HandleFailedAllocation(size))
                     return 0;
             }
             while (LargestFreeArea < size) {
                 if (PoolSize - AllocatedSize >= MaxFreeSizeBeforeDefrag + size)
                     break;
-                if (!FailureHandler->HandleFailure(size))
+                if (!FailureHandler->HandleFailedAllocation(size))
                     break;
             }
             if (LargestFreeArea < size && !PartialDefragment(size)) {
                 while (LargestFreeArea < size) {
                     if (PoolSize - AllocatedSize >= MaxFreeSizeBeforeFailure + size)
                         break;
-                    if (!FailureHandler->HandleFailure(size))
+                    if (!FailureHandler->HandleFailedAllocation(size))
                         break;
                 }
                 if (LargestFreeArea < size && !PartialDefragment(size)) {
@@ -53,7 +53,7 @@ struct CPool {
         return InternalAllocate(handle, size);
     }
 };
-int CFailedAllocationHandler::HandleFailure(long)
+int CFailedAllocationHandler::HandleFailedAllocation(long)
 {
     ++calls;
     if (calls > budget)

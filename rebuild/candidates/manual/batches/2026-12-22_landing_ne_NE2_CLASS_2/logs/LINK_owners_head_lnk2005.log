@@ -1,0 +1,3 @@
+00457e77.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 00457b72.obj
+004de60a.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 00457b72.obj
+004de6b3.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 004de65d.obj

@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 220 landed candidate objects
+orphan check: preprocessor cache 206 hits, 14 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 220 hits, 0 compiled ($S/orphan_cache)
+  ??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CPanelFailedAllocationHandler@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCFailedAllocationHandler@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPanelFailedAllocationHandler@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GPKCFailedAllocationHandler@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z: 0 landed objects define or reference it, 0 not cleared

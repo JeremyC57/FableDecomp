@@ -1,0 +1,3 @@
+004e07e3.obj ??_7CTCActivationReceptorChest@@6B@ retail 01242084 slots 31 OK notes 0
+  0 OK 004e080b ??_ECTCActivationReceptorChest@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

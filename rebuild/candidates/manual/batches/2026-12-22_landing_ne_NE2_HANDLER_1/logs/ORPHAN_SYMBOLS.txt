@@ -1,0 +1,8 @@
+??0CSoundEventFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z	00c22060
+??0CVtable_012b3850@@QAE@PAX0@Z	00c22060
+??_7CVtable_012b37fc@@6B@	012b37fc
+??_7CVtable_012b3850@@6B@	012b3850
+??_GCVtable_012b37fc@@UAEPAXI@Z	00c21dc0
+?CLandscapeBackgroundPatch_dtor_00c22790@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c22790
+?HandleFailure@PKCFailedAllocationHandler@@UAEHJ@Z	00c21d90
+?OnAllocationFailed@CPanelFailedAllocationHandler@@UAEJJ@Z	00c22080

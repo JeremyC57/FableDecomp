@@ -1,0 +1,3 @@
+004e08ab.obj ??_7CTCActivationReceptorDoor@@6B@ retail 0124146c slots 31 OK notes 0
+  0 OK 004e08ab ??_ECTCActivationReceptorDoor@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

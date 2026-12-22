@@ -1,79 +1,31 @@
-// behaviour test for 0x00C22100 CSoundEventSet::AllocateHandle: install a stack failure handler around the pool allocation, restore the default one, return the handle or -1
+// Behaviour test for 0x00C22100 CSoundEventSet::AllocateHandle: install a stack failure handler around the pool allocation, restore the default one, return the handle or -1.
+// The row's own source is compiled in.
 #include <cstdio>
+#include <cstring>
+#include "../src/compiled/00/c2/CSoundEventSet_AllocateHandle_00c22100.cpp"
 
-struct CSoundEventManager { int dummy; };
-
-class CFailedAllocationHandler { public:
-    virtual ~CFailedAllocationHandler() {}
-    virtual long OnAllocationFailed(long size) = 0;
-};
-
-static int g_handlerCalls = 0;
-
-struct CSoundEventFailedAllocationHandler : CFailedAllocationHandler {
-    CSoundEventManager* m_pManager;
-    long    m_key;
-    CSoundEventFailedAllocationHandler(CSoundEventManager* manager, long key) : m_pManager(manager), m_key(key) {}
-    virtual long OnAllocationFailed(long) { ++g_handlerCalls; return 0; }
-};
-
-struct CDefaultFailedAllocationHandler : CFailedAllocationHandler {
-    virtual long OnAllocationFailed(long) { return 0; }
-};
-
-class PKCHandleBasedMemoryPool { public:
-    CDefaultFailedAllocationHandler m_defaultHandler;
-    CFailedAllocationHandler*       m_pFailureHandler;
-    long m_free;
-    long m_next;
-    long m_seenKey;
-    long Allocate(long* handle, long size)                  // stand-in for 0x00C28C20
-    {
-        if (size > m_free) {
-            m_pFailureHandler->OnAllocationFailed(size);
-            m_seenKey = static_cast<CSoundEventFailedAllocationHandler*>(m_pFailureHandler)->m_key;
-            return 0;
-        }
-        m_free -= size;
-        *handle = m_next++;
-        return 1;
-    }
-    void SetFailureHandler(CFailedAllocationHandler* handler)
-    {
-        if (handler)
-            m_pFailureHandler = handler;
-        else
-            m_pFailureHandler = &m_defaultHandler;
-    }
-};
-
-struct CSoundEventSet {
-    PKCHandleBasedMemoryPool m_pool;
-    long AllocateHandle(CSoundEventManager* manager, long size, long key);
-};
-
-long CSoundEventSet::AllocateHandle(CSoundEventManager* manager, long size, long key)
+static int g_dummy; static CSoundEventManager* const g_manager = (CSoundEventManager*)&g_dummy;   // only its address is used
+static int g_handlerCalls = 0; static long g_free = 100, g_next = 5, g_seenKey = 0; static CSoundEventManager* g_seenManager = 0; static int g_defaultDuringCall = 0;
+int PKCFailedAllocationHandler::HandleFailedAllocation(long) { return 0; }
+int CPanelFailedAllocationHandler::HandleFailedAllocation(long) { ++g_handlerCalls; g_seenKey = m_key; g_seenManager = m_pManager; return 0; }
+CPanelFailedAllocationHandler::CPanelFailedAllocationHandler(CSoundEventManager* manager, long key) : m_pManager(manager), m_key(key) { }
+long PKCHandleBasedMemoryPool::Allocate(long* handle, long size)         // stand-in for 0x00C28C20
 {
-    CSoundEventFailedAllocationHandler handler(manager, key);
-    m_pool.SetFailureHandler(&handler);
-    long handle;
-    long ok = m_pool.Allocate(&handle, size);
-    m_pool.SetFailureHandler(0);
-    if (!ok)
-        return -1;
-    return handle;
+    if (FailureHandler == &DefaultFailureHandler) ++g_defaultDuringCall;
+    if (size > g_free) { FailureHandler->HandleFailedAllocation(size); return 0; }
+    g_free -= size; *handle = g_next++; return 1;
 }
+inline void* operator new(size_t, void* p, int) { return p; }
 
 int main()
 {
-    CSoundEventManager manager;
-    CSoundEventSet set;
-    set.m_pool.m_pFailureHandler = &set.m_pool.m_defaultHandler;
-    set.m_pool.m_free = 100; set.m_pool.m_next = 5; set.m_pool.m_seenKey = 0;
-    if (set.AllocateHandle(&manager, 60, 7) != 5 || set.m_pool.m_pFailureHandler != &set.m_pool.m_defaultHandler) { std::printf("00c22100_TEST FAIL\n"); return 1; }
-    if (set.AllocateHandle(&manager, 60, 9) != -1 || g_handlerCalls != 1 || set.m_pool.m_seenKey != 9) { std::printf("00c22100_TEST FAIL\n"); return 1; }
-    if (set.m_pool.m_pFailureHandler != &set.m_pool.m_defaultHandler) { std::printf("00c22100_TEST FAIL\n"); return 1; }
-    if (set.AllocateHandle(&manager, 40, 1) != 6) { std::printf("00c22100_TEST FAIL\n"); return 1; }
-    std::printf("00c22100_TEST PASS\n");
-    return 0;
+    static long raw[(sizeof(CSoundEventSet) + 3) / 4]; CSoundEventSet* set = (CSoundEventSet*)raw;   // the pool's own constructor is another row
+    PKCHandleBasedMemoryPool& pool = set->m_pool; new (&pool.DefaultFailureHandler, 0) PKCFailedAllocationHandler; pool.FailureHandler = &pool.DefaultFailureHandler;
+    int ok = (char*)&pool.FailureHandler - (char*)&pool == 0x38;
+    if (set->AllocateHandle(g_manager, 60, 7) != 5 || pool.FailureHandler != &pool.DefaultFailureHandler) ok = 0;
+    if (set->AllocateHandle(g_manager, 60, 9) != -1 || g_handlerCalls != 1 || g_seenKey != 9 || g_seenManager != g_manager) ok = 0;
+    if (pool.FailureHandler != &pool.DefaultFailureHandler) ok = 0;
+    if (set->AllocateHandle(g_manager, 40, 1) != 6 || g_defaultDuringCall != 0) ok = 0;
+    std::printf(ok ? "00c22100_TEST PASS\n" : "00c22100_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

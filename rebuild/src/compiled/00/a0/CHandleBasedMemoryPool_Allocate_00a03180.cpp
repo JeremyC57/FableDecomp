@@ -18,10 +18,7 @@ struct _RTL_CRITICAL_SECTION_Retail { long m_words[6]; };   // 24 bytes
 extern "C" __declspec(dllimport) int  __stdcall TryEnterCriticalSection(_RTL_CRITICAL_SECTION_Retail* cs);   // IAT 0x0143FD30
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION_Retail* cs);      // IAT 0x0143FE0C
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION_Retail* cs);      // IAT 0x0143FE10
-class CFailedAllocationHandler { public:
-    virtual void v00();
-    virtual bool HandleFailure(unsigned long size);    // slot 1 (+0x04)
-};
+#include "engine/CFailedAllocationHandler.h"                // slot 1 (+0x04): HandleFailedAllocation, both PDBs
 struct CHeader;
 class CHandleBasedMemoryPool { public:
     virtual void v00();
@@ -88,20 +85,20 @@ bool CHandleBasedMemoryPool::Allocate(long* handle, unsigned long size, unsigned
         return false;
     if (FailureHandler && ((unsigned char)~(flags >> 1) & 1)) {
         while (size > (unsigned long)(PoolSize - AllocatedSize)) {
-            if (!FailureHandler->HandleFailure(size))
+            if (!FailureHandler->HandleFailedAllocation(size))
                 return false;
         }
         while ((unsigned long)LargestFreeArea < size) {
             if ((unsigned long)(PoolSize - AllocatedSize) >= MaxFreeSizeBeforeDefrag + size)
                 break;
-            if (!FailureHandler->HandleFailure(size))
+            if (!FailureHandler->HandleFailedAllocation(size))
                 break;
         }
         if ((unsigned long)LargestFreeArea < size && !PartialDefragment(size)) {
             while ((unsigned long)LargestFreeArea < size) {
                 if ((unsigned long)(PoolSize - AllocatedSize) >= MaxFreeSizeBeforeFailure + size)
                     break;
-                if (!FailureHandler->HandleFailure(size))
+                if (!FailureHandler->HandleFailedAllocation(size))
                     break;
             }
             if ((unsigned long)LargestFreeArea < size && !PartialDefragment(size))

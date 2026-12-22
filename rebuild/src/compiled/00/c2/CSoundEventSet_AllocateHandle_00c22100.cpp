@@ -9,8 +9,8 @@
 //   covers this middleware library): the manifest's "NUISystem_CSteeringAgent_FindAgentInList" is propagated.
 //   Callers 0x00C12FAD and 0x00C21874 call it on the manager's event set (`lea ecx,[edi+2Ch]`) with the manager as the
 //   first argument and test the result with `jl`.
-// Callees: CSoundEventFailedAllocationHandler::CSoundEventFailedAllocationHandler(manager, key) @ 0x00C22060 (vtable 0x012B3850,
-//   slot 1 = OnAllocationFailed 0x00C22080), PKCHandleBasedMemoryPool::Allocate(long* handle, long size) @ 0x00C28C20.
+// Callees: CPanelFailedAllocationHandler::CPanelFailedAllocationHandler(manager, key) @ 0x00C22060 (vtable 0x012B3850,
+//   slot 1 = HandleFailedAllocation 0x00C22080), PKCHandleBasedMemoryPool::Allocate(long* handle, long size) @ 0x00C28C20.
 // Layout: the event set's pool sits at +0x334 (manager +0x360, the pool the stream buffers Lock/Unlock); this
 //   library's pool variant keeps an embedded default handler (one vptr) at +0x34 and the current handler pointer
 //   at +0x38, one word above the engine's PKCHandleBasedMemoryPool (FailureHandler +0x34 in engine/
@@ -22,37 +22,9 @@
 //   ternary `handler ? handler : &m_defaultHandler` forms the default address in ecx (retail: edx), a direct
 //   member store reschedules the whole call sequence.
 
-struct CSoundEventManager;
-
-class CFailedAllocationHandler { public:               // the pool's failure callback interface
-    virtual ~CFailedAllocationHandler() {}      // slot 0
-    virtual long OnAllocationFailed(long size) = 0;   // slot 1
-};
-
-struct CSoundEventFailedAllocationHandler : CFailedAllocationHandler {   // vtable 0x012B3850
-    CSoundEventManager* m_pManager;                           // +0x04
-    long    m_key;                              // +0x08
-    CSoundEventFailedAllocationHandler(CSoundEventManager* manager, long key);   // 0x00C22060
-    virtual long OnAllocationFailed(long size); // 0x00C22080
-};
-
-struct CDefaultFailedAllocationHandler : CFailedAllocationHandler {
-    virtual long OnAllocationFailed(long size);
-};
-
-class PKCHandleBasedMemoryPool { public:                 // this library's pool variant (see Layout)
-    unsigned char                   _pad00[0x34];
-    CDefaultFailedAllocationHandler m_defaultHandler;    // +0x34
-    CFailedAllocationHandler*       m_pFailureHandler;   // +0x38
-    long Allocate(long* handle, long size);     // 0x00C28C20
-    void SetFailureHandler(CFailedAllocationHandler* handler)
-    {
-        if (handler)
-            m_pFailureHandler = handler;
-        else
-            m_pFailureHandler = &m_defaultHandler;
-    }
-};
+#define FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+#define FABLE_RETAIL_LIBPK_PANEL_FAILURE_HANDLER
+#include "libpk/PKCHandleBasedMemoryPool.h"
 
 struct CSoundEventSet {                          // +0x2C of the manager
     unsigned char          _pad000[0x334];
@@ -62,7 +34,7 @@ struct CSoundEventSet {                          // +0x2C of the manager
 
 long CSoundEventSet::AllocateHandle(CSoundEventManager* manager, long size, long key)
 {
-    CSoundEventFailedAllocationHandler handler(manager, key);
+    CPanelFailedAllocationHandler handler(manager, key);
     m_pool.SetFailureHandler(&handler);
     long handle;
     long ok = m_pool.Allocate(&handle, size);

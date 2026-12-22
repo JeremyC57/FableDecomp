@@ -3,7 +3,7 @@
 static int g_enter, g_leave, g_tryFail, g_handled, g_defrags;
 class CFailedAllocationHandler { public:
     long freePerCall; int budget; class CHandleBasedMemoryPool* pool;
-    bool HandleFailure(unsigned long size);
+    bool HandleFailedAllocation(unsigned long size);
 };
 class CHandleBasedMemoryPool { public:
     long PoolSize, AllocatedSize, LargestFreeArea; bool MultiThreaded, ShutdownFlag;
@@ -14,7 +14,7 @@ class CHandleBasedMemoryPool { public:
     bool InternalAllocate(long* handle, unsigned long size) { if ((unsigned long)LargestFreeArea < size) return false; AllocatedSize += (long)size; *handle = 7; return true; }
     bool Allocate(long* handle, unsigned long size, unsigned long flags);
 };
-bool CFailedAllocationHandler::HandleFailure(unsigned long) { ++g_handled; if (budget-- <= 0) return false; pool->AllocatedSize -= freePerCall; return true; }
+bool CFailedAllocationHandler::HandleFailedAllocation(unsigned long) { ++g_handled; if (budget-- <= 0) return false; pool->AllocatedSize -= freePerCall; return true; }
 struct CScopedCritical {
     CHandleBasedMemoryPool* m_pPool; bool m_locked;
     CScopedCritical(CHandleBasedMemoryPool* pool, bool tryOnly) : m_pPool(pool) { m_locked = pool->BeginCritical(tryOnly); }
@@ -26,15 +26,15 @@ bool CHandleBasedMemoryPool::Allocate(long* handle, unsigned long size, unsigned
     if (!lock.m_locked) return false;
     if (ShutdownFlag) return false;
     if (FailureHandler && ((unsigned char)~(flags >> 1) & 1)) {
-        while (size > (unsigned long)(PoolSize - AllocatedSize)) { if (!FailureHandler->HandleFailure(size)) return false; }
+        while (size > (unsigned long)(PoolSize - AllocatedSize)) { if (!FailureHandler->HandleFailedAllocation(size)) return false; }
         while ((unsigned long)LargestFreeArea < size) {
             if ((unsigned long)(PoolSize - AllocatedSize) >= MaxFreeSizeBeforeDefrag + size) break;
-            if (!FailureHandler->HandleFailure(size)) break;
+            if (!FailureHandler->HandleFailedAllocation(size)) break;
         }
         if ((unsigned long)LargestFreeArea < size && !PartialDefragment(size)) {
             while ((unsigned long)LargestFreeArea < size) {
                 if ((unsigned long)(PoolSize - AllocatedSize) >= MaxFreeSizeBeforeFailure + size) break;
-                if (!FailureHandler->HandleFailure(size)) break;
+                if (!FailureHandler->HandleFailedAllocation(size)) break;
             }
             if ((unsigned long)LargestFreeArea < size && !PartialDefragment(size)) return false;
         }

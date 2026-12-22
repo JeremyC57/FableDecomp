@@ -1,0 +1,22 @@
+orphan check: 18 symbols to census (--symbols)
+orphan check: 163 landed candidate objects
+orphan check: preprocessor cache 163 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 163 hits, 0 compiled ($S/orphan_cache)
+  ??1CAttackPatternDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesFireballSpellDef@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CTCActivationReceptorBase@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAttackPatternDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCActivationReceptorBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCActivationReceptorChest@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCActivationReceptorCreatureGenerator@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCActivationReceptorDoor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCActivationReceptorRelay@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Activate@CTCActivationReceptorRelay@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Deactivate@CTCActivationReceptorCreatureGenerator@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Deactivate@CTCActivationReceptorRelay@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterfaceType@CTCActivationReceptorBase@@UBE?AW4ETCInterfaceType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorCreatureGenerator@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorRelay@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared

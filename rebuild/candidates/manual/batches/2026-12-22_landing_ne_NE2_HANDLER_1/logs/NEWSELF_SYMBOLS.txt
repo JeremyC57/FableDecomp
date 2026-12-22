@@ -1,0 +1,7 @@
+??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z
+??1CPanelFailedAllocationHandler@@UAE@XZ
+??1PKCFailedAllocationHandler@@UAE@XZ
+??_GCPanelFailedAllocationHandler@@UAEPAXI@Z
+??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z
+?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z

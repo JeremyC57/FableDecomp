@@ -1,0 +1,7 @@
+# leaf ?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFailedAllocationHandler@@UAE@XZ
+EQ	EQ	009d5140	c	pickany	31	31	n	n	??_GCFailedAllocationHandler@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?SetFailureHandler@PKCHandleBasedMemoryPool@@QAEXPAVCFailedAllocationHandler@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSoundEventFailedAllocationHandler@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L414
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z

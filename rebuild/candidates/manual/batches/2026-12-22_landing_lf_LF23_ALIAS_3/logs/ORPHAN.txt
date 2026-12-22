@@ -1,0 +1,16 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14734 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 19974 landed candidate objects
+orphan check: preprocessor cache 19960 hits, 14 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 19961 hits, 13 compiled ($S/orphan_cache)
+  ??$_Destroy_range@USComponentPair@NParticleEngine@@@std@@YIXPAUSComponentPair@NParticleEngine@@0ABU?$allocator@USComponentPair@NParticleEngine@@@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailVector_SPairCMember_0099eae020@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CRetailList_0075f580@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SElement24_00819670@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_PairCharStringSymbolInfo_009e6600@@YIPAUSPairCharStringSymbolInfo@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange_CountedPointer_00b96920@@YIXPAUCCountedPointer@@0UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeTree_CTreeOwner_009d7430@CTreeOwner_009d7430@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@JUSValue@@V?$CKeyPairCompareLess@JUSValue@@@@@@QAEPAU?$pair@JUSValue@@@std@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@KVC3DMeshVolume@@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@@QBEPAU?$pair@KVC3DMeshVolume@@@@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_SElement8_009b2620@@YIPAUSElement8@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpperBound@?$CVectorMap@JUSValue@@V?$CKeyPairCompareLess@JUSValue@@@@@@QAEPAU?$pair@JUSValue@@@std@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared

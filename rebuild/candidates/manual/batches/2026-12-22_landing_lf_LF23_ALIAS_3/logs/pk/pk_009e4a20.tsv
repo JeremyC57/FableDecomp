@@ -1,0 +1,15 @@
+# leaf ?insert@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@2@U32@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CMaintainedEvent@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CMaintainedEvent@@UAE@XZ
+EQ	EQ	009e45f0	c	pickany	40	40	n	y	??_GCMaintainedEvent@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@VCMaintainedEvent@@@std@@@std@@QAEPAU?$_List_node@VCMaintainedEvent@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CMaintainedEvent@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?_M_create_node@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@IAEPAU?$_List_node@VCMaintainedEvent@@@2@ABVCMaintainedEvent@@@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?insert@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@2@U32@ABVCMaintainedEvent@@@Z

@@ -1,5 +1,5 @@
 // CHandleBasedMemoryPool::BeginShutdown(float timeout) -- under the pool lock: keep asking the failure handler to free the outstanding allocations, sleeping 10 ms with the lock released between rounds, until nothing is allocated (false once `timeout` seconds have passed); then hand the buffer back to the global allocator, clear the free lists, drop the buffer pointers and mark the pool shut down
-// Leaf: BeginShutdown
+// Leaf: ?BeginShutdown@CHandleBasedMemoryPool@@QAE_NM@Z
 // Flags: /d2inlT114
 // Inline-budget: /d2inlT114 (EXTRA_RULES 2026-11-08 preference 2; replaces the nf140 FABLE_FORCEINLINE in the header) -- retail
 //   expands the header inlines CMemoryAllocator::Deallocate and Destroy (engine/CMemoryAllocator.h opt-in
@@ -16,7 +16,7 @@
 // Layout: Ego_r.pdb CHandleBasedMemoryPool names with the critical section at retail +0x44C (engine header +0x450: the
 //   retail CArray<CHandleInfo> is 12 bytes), modelled locally as in the landed BeginCritical 0x00A02140 / Allocate.
 // Shape: BeginCritical(false) / EndCritical inline; the drain loop is `while (AllocatedSize > 0) { if (!handler) break;
-//   if (!handler->HandleFailure(..)) break; }` (rotated; its exit flags feed the `AllocatedSize == 0` test); the timeout is
+//   if (!handler->HandleFailedAllocation(..)) break; }` (rotated; its exit flags feed the `AllocatedSize == 0` test); the timeout is
 //   `!(GFGetTime() <= start + timeout)` (`fcompp ; test ah,1 ; je`); GFFreeFromGlobalAllocator needs `__forceinline`; the
 //   pointer/flag stores precede the memset of the free lists (`rep stosd`).
 #include "fable_compiler.h"
@@ -36,10 +36,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITIC
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);                         // IAT 0x0143FE1C
 #include "rebuild_abi.h"
 #include "engine/GFGetTime.h"                          // 0x009E1BC0 ?GFGetTime@@YINXZ (Ego_r.pdb / FableWin.pdb; NF133 q4294)
-class CFailedAllocationHandler { public:
-    virtual void v00();
-    virtual bool HandleFailure(unsigned long size);    // slot 1 (+0x04)
-};
+#include "engine/CFailedAllocationHandler.h"                // slot 1 (+0x04): HandleFailedAllocation, both PDBs
 struct CHeader;
 class CHandleBasedMemoryPool { public:
     virtual void v00();
@@ -94,7 +91,7 @@ bool CHandleBasedMemoryPool::BeginShutdown(float timeout)
         while (AllocatedSize > 0) {
             if (!FailureHandler)
                 break;
-            if (!FailureHandler->HandleFailure(AllocatedSize))
+            if (!FailureHandler->HandleFailedAllocation(AllocatedSize))
                 break;
         }
         if (AllocatedSize == 0)

@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00c21d80   RELOCATION_MATCH PASS   ~PKCFailedAllocationHandler
+00c22060   RELOCATION_MATCH PASS   CPanelFailedAllocationHandler
+00c29cd0   MATCH            PASS   CanMoveResource
+00c22e30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00c21d80 RELOCATION_MATCH PKCFailedAllocationHandler::??1PKCFailedAllocationHandler@@UAE@XZ
+  00c22060 RELOCATION_MATCH CPanelFailedAllocationHandler::??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z
+  00c29cd0 MATCH PKCHandleBasedMemoryPool::?CanMoveResource@PKCHandleBasedMemoryPool@@UAEHPAXJ@Z
+  00c22e30 RELOCATION_MATCH CPanelFailedAllocationHandler::??_GCPanelFailedAllocationHandler@@UAEPAXI@Z
+addr       parity           behav  name
+00c21d90   MATCH            PASS   HandleFailedAllocation
+00c22790   RELOCATION_MATCH PASS   ~CPanelFailedAllocationHandler
+00c29ce0   MATCH            PASS   ValidateResource
+
+WINS: 3
+  00c21d90 MATCH PKCFailedAllocationHandler::?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z
+  00c22790 RELOCATION_MATCH CPanelFailedAllocationHandler::??1CPanelFailedAllocationHandler@@UAE@XZ
+  00c29ce0 MATCH PKCHandleBasedMemoryPool::?ValidateResource@PKCHandleBasedMemoryPool@@UAEXPAX@Z
+addr       parity           behav  name
+00c21dc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c28220   RELOCATION_MATCH PASS   MoveResource
+01212b26   RELOCATION_MATCH PASS   Unwind@01212b26
+
+WINS: 3
+  00c21dc0 RELOCATION_MATCH PKCFailedAllocationHandler::??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+  00c28220 RELOCATION_MATCH PKCHandleBasedMemoryPool::?MoveResource@PKCHandleBasedMemoryPool@@UAEXPAXJ00K@Z
+  01212b26 RELOCATION_MATCH _global::Unwind@01212b26

@@ -2,7 +2,7 @@
 //
 // Body ported onto the shared headers from the Codex pass 33 unit respell/00c21d90 (naming pass, 2026-12-14). The comments above are the landed
 // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
-// Leaf: ?HandleFailure@PKCFailedAllocationHandler@@UAEHJ@Z
+// Leaf: ?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z
 // Flags: /O2 /Oy /W3
 // Descriptive: libpk handle pool. See PROOF.md.
 #define FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
@@ -15,7 +15,7 @@ FABLE_STATIC_ASSERT(offsetof(PKCHandleBasedMemoryPool,DefaultFailureHandler)==0x
 FABLE_STATIC_ASSERT(offsetof(PKCHandleBasedMemoryPool,Handles)==0x43c);
 FABLE_STATIC_ASSERT(offsetof(PKCHandleBasedMemoryPool,Name)==0x450);
 
-int PKCFailedAllocationHandler::HandleFailure(long)
+int PKCFailedAllocationHandler::HandleFailedAllocation(long)
 {
     return 0;
 }

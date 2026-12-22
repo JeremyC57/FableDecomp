@@ -1,3 +1,12 @@
-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
-extern "C" void ForwardTarget_007f7700();
-extern "C" void Forward() { ForwardTarget_007f7700(); }
+// CTCActivationReceptorCreatureGenerator::Deactivate() -- the base version
+// Leaf: ?Deactivate@CTCActivationReceptorCreatureGenerator@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007F75B0, thiscall.
+// Identity: slot 29 of the class's retail RTTI vftable 0x012413EC; Ego_r.pdb and FableWin.pdb both list the method, and the class tables of both
+//   donors hold it at the matching slot. The body has byte-identical twins elsewhere; the slot separates them.
+// Callee: CTCActivationReceptorBase::Deactivate 0x007F7700 (tail jump).
+#include "engine/CTCActivationReceptorCreatureGenerator.h"
+
+void CTCActivationReceptorCreatureGenerator::Deactivate()
+{
+    CTCActivationReceptorBase::Deactivate();
+}

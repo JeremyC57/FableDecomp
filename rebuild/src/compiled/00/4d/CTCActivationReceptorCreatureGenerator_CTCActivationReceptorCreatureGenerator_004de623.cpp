@@ -6,21 +6,11 @@
 // Callees: CTCActivationReceptorBase::CTCActivationReceptorBase(CThing&) 0x007F7710.
 // Shape (family K091, representative 0x0044C4D5): the argument forwarded to the base, the vtable store, the two member
 //   initialisers in declaration order; size TU (the pass-through `push dword ptr [esp+8]`).
+// Model: the shared engine/CTCActivationReceptorCreatureGenerator.h; was a row-local copy of both classes.
+#include "engine/CTCActivationReceptorCreatureGenerator.h"
 #pragma optimize("s", on)
-class CThing;
-class CTCActivationReceptorBase {                                            // retail 0x2C bytes (members not touched here)
-public:
-    CTCActivationReceptorBase(CThing& arg);                                   // 0x007F7710
-    virtual ~CTCActivationReceptorBase();
-    unsigned char _body[0x2C - 4];
-};
-class CTCActivationReceptorCreatureGenerator : public CTCActivationReceptorBase {
-public:
-    CTCActivationReceptorCreatureGenerator(CThing& arg);
-    bool      TriggerOnActivate;                   // +0x2C
-    bool      ActivateOnActivate;                  // +0x2D
-};
-CTCActivationReceptorCreatureGenerator::CTCActivationReceptorCreatureGenerator(CThing& arg)
-    : CTCActivationReceptorBase(arg), TriggerOnActivate(true), ActivateOnActivate(false)
+
+CTCActivationReceptorCreatureGenerator::CTCActivationReceptorCreatureGenerator(CThing& thing)
+    : CTCActivationReceptorBase(thing), TriggerOnActivate(true), ActivateOnActivate(false)
 {
 }

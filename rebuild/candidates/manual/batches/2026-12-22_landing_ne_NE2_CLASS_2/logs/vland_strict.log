@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00457e3a   RELOCATION_MATCH PASS   CSpecialAbilitiesBurntEffectDef
+004611a1   RELOCATION_MATCH PASS   Copy
+004e080b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e08e4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00457e77   RELOCATION_MATCH PASS   ~CSpecialAbilitiesBurntEffectDef
+
+WINS: 5
+  00457e3a RELOCATION_MATCH CSpecialAbilitiesBurntEffectDef::??0CSpecialAbilitiesBurntEffectDef@@QAE@XZ
+  004611a1 RELOCATION_MATCH CAttackPatternDef::?Copy@CAttackPatternDef@@UAEXPBVCDefClassBase@@@Z
+  004e080b RELOCATION_MATCH CTCActivationReceptorChest::??_GCTCActivationReceptorChest@@UAEPAXI@Z
+  004e08e4 RELOCATION_MATCH CTCActivationReceptorRelay::??_GCTCActivationReceptorRelay@@UAEPAXI@Z
+  00457e77 RELOCATION_MATCH CSpecialAbilitiesBurntEffectDef::??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ
+addr       parity           behav  name
+00457e5b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004de65d   MATCH            PASS   SetSelfTriggeringIfTriggerPresent
+004e0844   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006e97f0   RELOCATION_MATCH PASS   IsDefenderDueForAttack
+
+WINS: 4
+  00457e5b RELOCATION_MATCH CSpecialAbilitiesBurntEffectDef::??_GCSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z
+  004de65d MATCH CTCActivationReceptorCreatureGenerator::?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorCreatureGenerator@@UAE_NXZ
+  004e0844 RELOCATION_MATCH CTCActivationReceptorCreatureGenerator::??_GCTCActivationReceptorCreatureGenerator@@UAEPAXI@Z
+  006e97f0 RELOCATION_MATCH CCombatManager::?IsDefenderDueForAttack@CCombatManager@@QBE_NABUCCombatantInfo@@@Z
+addr       parity           behav  name
+004584e8   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004de6b3   MATCH            PASS   SetSelfTriggeringIfTriggerPresent
+004e08ab   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007f75b0   RELOCATION_MATCH PASS   Deactivate
+
+WINS: 4
+  004584e8 RELOCATION_MATCH CAttackPatternDef::??_GCAttackPatternDef@@UAEPAXI@Z
+  004de6b3 MATCH CTCActivationReceptorRelay::?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorRelay@@UAE_NXZ
+  004e08ab RELOCATION_MATCH CTCActivationReceptorDoor::??_GCTCActivationReceptorDoor@@UAEPAXI@Z
+  007f75b0 RELOCATION_MATCH CTCActivationReceptorCreatureGenerator::?Deactivate@CTCActivationReceptorCreatureGenerator@@UAEXXZ

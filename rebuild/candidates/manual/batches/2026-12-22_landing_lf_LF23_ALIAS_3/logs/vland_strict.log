@@ -1,0 +1,25 @@
+addr       parity           behav  name
+0075f580   WARN STANDIN_LEAF ?clear@?$_List_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ (catalog std::list<CCharString>::clear; names another function)
+0075f580   RELOCATION_MATCH PASS   clear
+00819670   MATCH            PASS   CopyBackward_SElement24_00819670
+009e6600   RELOCATION_MATCH PASS   Copy_PairCharStringSymbolInfo_009e6600
+
+WINS: 3
+  0075f580 RELOCATION_MATCH std::list<CCharString>::?clear@?$_List_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ
+  00819670 MATCH _global::??$__copy_backward@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@PAU12@H@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  009e6600 RELOCATION_MATCH _global::??$__copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+addr       parity           behav  name
+0076b0e0   RELOCATION_MATCH PASS   ~CRetailVector_SPairCMember_0099eae020
+009b2620   MATCH            PASS   UninitCopy_SElement8_009b2620
+
+WINS: 2
+  0076b0e0 RELOCATION_MATCH CRetailVector_SPairCMember_0099eae020::??1?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAE@XZ
+  009b2620 MATCH _global::??$__uninitialized_copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00ABU__false_type@0@@Z
+addr       parity           behav  name
+00782e90   MATCH            PASS   _M_find
+009d7430   WARN STANDIN_LEAF ?_M_erase@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@AAEXPAU?$_Rb_tree_node@PAVCBankFileAsyncData@@@2@@Z (catalog std::set::_M_erase; names another function)
+009d7430   RELOCATION_MATCH PASS   _M_erase
+
+WINS: 2
+  00782e90 MATCH std::_Rb_tree<unsigned __int64, std::pair<const unsigned __int64, CIntelligentPointer<CThing>>, ...>::??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@1@AB_K@Z
+  009d7430 RELOCATION_MATCH std::set::?_M_erase@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@AAEXPAU?$_Rb_tree_node@PAVCBankFileAsyncData@@@2@@Z

@@ -1,0 +1,9 @@
+SAME	0x00C21D80 new self (pickany) v 0x00C22100 (pickany): ??1PKCFailedAllocationHandler@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C21D80 new self (pickany) v 0x01212B26 (pickany): ??1PKCFailedAllocationHandler@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C21DC0 new self (pickany) v 0x00C22100 (pickany): ??_GPKCFailedAllocationHandler@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C21DC0 new self (pickany) v 0x01212B26 (pickany): ??_GPKCFailedAllocationHandler@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C22790 new self (pickany) v 0x00C22100 (pickany): ??1CPanelFailedAllocationHandler@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C22790 new self (pickany) v 0x01212B26 (pickany): ??1CPanelFailedAllocationHandler@@UAE@XZ [comdat_cmp IDENTICAL]
+HEAD	00a02220 (pickany) v 0x00A02140 (strong): ?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z
+HEAD	00a03180 (pickany) v 0x00A03530 (strong): ??1CScopedCritical@@QAE@XZ
+HEAD	00a03180 (pickany) v 0x00A02140 (strong): ?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z

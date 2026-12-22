@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00c21d80	standin	->	agree_descriptive	1	??1PKCFailedAllocationHandler@@UAE@XZ
+MOVE	00c21dc0	standin	->	agree_descriptive	1	??_GPKCFailedAllocationHandler@@UAEPAXI@Z
+MOVE	00c22060	split_unknown	->	agree_descriptive	1	??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z
+MOVE	00c22790	split_unknown	->	agree_descriptive	1	??1CPanelFailedAllocationHandler@@UAE@XZ
+MOVE	00c22e30	standin	->	agree_descriptive	1	??_GCPanelFailedAllocationHandler@@UAEPAXI@Z
+MOVE	012b3850	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

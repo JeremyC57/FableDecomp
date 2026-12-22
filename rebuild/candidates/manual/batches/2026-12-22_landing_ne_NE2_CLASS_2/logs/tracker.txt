@@ -1,0 +1,22 @@
+moves 19 expected 19
+
+MOVE	00457b56	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z
+MOVE	00457b72	split_unknown	->	agree_pdb	1	??1CSpecialAbilitiesFireballSpellDef@@UAE@XZ
+MOVE	00457e5b	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z
+MOVE	00457e77	split_unknown	->	agree_pdb	1	??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ
+MOVE	004584e8	rtti_identified	->	agree_pdb	1	??_GCAttackPatternDef@@UAEPAXI@Z
+MOVE	00458504	split_unknown	->	agree_pdb	1	??1CAttackPatternDef@@UAE@XZ
+MOVE	004de60a	split_unknown	->	agree_pdb	1	??1CTCActivationReceptorBase@@UAE@XZ
+MOVE	004de643	agree_descriptive	->	agree_pdb	1	?GetInterfaceType@CTCActivationReceptorBase@@UBE?AW4ETCInterfaceType@@XZ
+MOVE	004de65d	standin	->	agree_pdb	1	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorCreatureGenerator@@UAE_NXZ
+MOVE	004de6b3	standin	->	agree_pdb	1	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorRelay@@UAE_NXZ
+MOVE	004e080b	agree_unverified	->	agree_pdb	1	??_GCTCActivationReceptorChest@@UAEPAXI@Z
+MOVE	004e0844	agree_unverified	->	agree_pdb	1	??_GCTCActivationReceptorCreatureGenerator@@UAEPAXI@Z
+MOVE	004e08ab	agree_unverified	->	agree_pdb	1	??_GCTCActivationReceptorDoor@@UAEPAXI@Z
+MOVE	004e08e4	agree_unverified	->	agree_pdb	1	??_GCTCActivationReceptorRelay@@UAEPAXI@Z
+MOVE	007f75b0	standin	->	agree_pdb	1	?Deactivate@CTCActivationReceptorCreatureGenerator@@UAEXXZ
+MOVE	007f7700	split_fixable	->	agree_pdb	1	?Deactivate@CTCActivationReceptorBase@@UAEXXZ
+MOVE	007f7a50	agree_unverified	->	agree_pdb	1	??_GCTCActivationReceptorBase@@UAEPAXI@Z
+MOVE	007f81c0	standin	->	agree_pdb	1	?Activate@CTCActivationReceptorRelay@@UAEXXZ
+MOVE	007f81e0	agree_unverified	->	agree_pdb	1	?Deactivate@CTCActivationReceptorRelay@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

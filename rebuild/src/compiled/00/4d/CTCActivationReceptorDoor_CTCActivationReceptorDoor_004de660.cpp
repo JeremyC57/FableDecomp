@@ -1,5 +1,5 @@
-#pragma optimize("s",on)
 // CTCActivationReceptorDoor::CTCActivationReceptorDoor(CThing*) -- base CTCActivationReceptorBase(argument) then this class's vtable
+// Leaf: ??0CTCActivationReceptorDoor@@QAE@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DE660, oracle length 24 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -11,19 +11,17 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x007F7710; the compiler then stores this class's vtable (0x0124146C, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-class CThing;
+// Model: the shared engine/CTCActivationReceptorBase.h (opt-ins below); was a row-local copy of both classes.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32
+#define FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_CTOR_DTOR
+#define FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ONSERIALISE
+#define FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_VSLOTS
+#define FABLE_RETAIL_CTCACTIVATIONRECEPTOR_CHEST_DOOR
+#include "engine/CTCActivationReceptorBase.h"
+#pragma optimize("s", on)
 
-class CTCActivationReceptorBase { public:
-    virtual void v00();
-    CTCActivationReceptorBase(CThing& argument);            // 0x007F7710
-};
-
-struct CTCActivationReceptorDoor : CTCActivationReceptorBase {
-    virtual void v00();
-    CTCActivationReceptorDoor(CThing& argument);
-};
-
-CTCActivationReceptorDoor::CTCActivationReceptorDoor(CThing& argument)
-    : CTCActivationReceptorBase(argument)
+CTCActivationReceptorDoor::CTCActivationReceptorDoor(CThing& thing)
+    : CTCActivationReceptorBase(thing)
 {
 }

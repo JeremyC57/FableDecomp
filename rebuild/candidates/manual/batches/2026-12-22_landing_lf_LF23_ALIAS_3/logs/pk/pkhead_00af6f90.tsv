@@ -1,0 +1,5 @@
+# leaf ??$_Destroy_range@USComponentPair@NParticleEngine@@@std@@YIXPAUSComponentPair@NParticleEngine@@0ABU?$allocator@USComponentPair@NParticleEngine@@@0@@Z  source_a=yes  
+EQ	EQ	00af5fd0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CComponentInstance@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??1SComponentPair@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??_GSComponentPair@NParticleEngine@@QAEPAXI@Z

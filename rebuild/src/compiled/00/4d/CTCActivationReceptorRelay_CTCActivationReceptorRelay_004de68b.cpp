@@ -1,5 +1,5 @@
-#pragma optimize("s",on)
 // CTCActivationReceptorRelay::CTCActivationReceptorRelay(CThing*) -- base CTCActivationReceptorBase(argument) then this class's vtable
+// Leaf: ??0CTCActivationReceptorRelay@@QAE@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DE68B, oracle length 24 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -11,19 +11,11 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x007F7710; the compiler then stores this class's vtable (0x012414EC, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-class CThing;
+// Model: the shared engine/CTCActivationReceptorRelay.h; was a row-local copy of both classes.
+#include "engine/CTCActivationReceptorRelay.h"
+#pragma optimize("s", on)
 
-class CTCActivationReceptorBase { public:
-    virtual void v00();
-    CTCActivationReceptorBase(CThing& argument);            // 0x007F7710
-};
-
-struct CTCActivationReceptorRelay : CTCActivationReceptorBase {
-    virtual void v00();
-    CTCActivationReceptorRelay(CThing& argument);
-};
-
-CTCActivationReceptorRelay::CTCActivationReceptorRelay(CThing& argument)
-    : CTCActivationReceptorBase(argument)
+CTCActivationReceptorRelay::CTCActivationReceptorRelay(CThing& thing)
+    : CTCActivationReceptorBase(thing)
 {
 }
