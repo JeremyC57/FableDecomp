@@ -26,7 +26,8 @@
 #      plain headers): every row MATCH / RELOCATION_MATCH with test PASS, no swept flag or pragma; 4b header equivalence
 #   4c. (2026-12-22) call targets of each row's own function against retail and the homes of the names and the value of each __real@ constant (kit/calltargets.py); CALLTARGET_OK.tsv
 #   5. pk_all --leaf on every row object: 0 NEQ, and each file's `# leaf` line names the row's own leaf
-#   6. vtgate2 on every row object that defines a ??_7: GATE2 OK, or (VT_ACCEPT.tsv rows) exactly the recorded verdict lines
+#   6. vtgate2 on every row object that defines a ??_7: GATE2 OK, or (VT_ACCEPT.tsv rows) exactly the recorded verdict lines; an owner: HEAD's
+#      verdict, or one that only got better (coordinator/vtbetter.py; a table the object no longer emits needs a line in VT_GONE.tsv)
 #   6b (tools02) strong-definition pre-check: a row object that defines another landed row's self, with one side strong, stops (LNK2005);
 #      (tools02d, S2_CST-2) and each new self of the kit against the landed binders that define it: strong stops, two pick-any copies
 #      must be comdat_cmp IDENTICAL or a T3 `pick-any debt (copy)` with the home first in link order (census cache: $S/census/cache)
@@ -466,6 +467,12 @@ echo "no-home pick-any copies gained: $nhstop stopping, $nhlist listed (unbooked
 [ $neq -eq 0 ] && [ $nhstop -eq 0 ] && [ -z "$ostop" ] || stop "${ostop}pk NEQ $neq; no-home pick-any copies gained that stop: $nhstop"
 step 6
 # 6. vtgate2
+export VTG_HEAD_BINDINGS=$L/reloc_bindings_head.tsv   # tables without a type descriptor are found by a binding whose address HEAD has already
+# vtemit ADDR...: vtgate2 on the objects of the rows VT_GONE.tsv names as emitters: the kit's own object when the row is in the kit, else the landed row compiled here
+vtemit() { local e o pa src fl; mkdir -p $L/vtem; for e in "$@"; do [ -f $L/vtem/vt_$e.txt ] && continue; o=$L/lv/${e:0:2}/${e:2:2}/$e/$e.obj
+  if [ ! -f $o ]; then echo $e > $L/vtem/$e.txt; plan $L/vtem/$e.txt > $L/vtem/$e.plan 2> $L/vtem/$e.log || continue; IFS=$'\t' read -r pa src fl < $L/vtem/$e.plan; o=$L/vtem/$e.obj
+    python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $o $fl > $L/vtem/$e.log 2>&1 || continue; fi
+  timeout 600 python3 $LC/vtgate2.py $o > $L/vtem/vt_$e.txt 2>&1; done; return 0; }
 : > $L/VT.txt; for a in $rows $owners; do o=$L/lv/${a:0:2}/${a:2:2}/$a/$a.obj; [ "$(llvm-objdump -t $o 2>/dev/null | grep -cF '??_7')" -gt 0 ] || continue   # grep -c, not -q: -q closes the pipe early and pipefail reads that as a failure
   timeout 600 python3 $LC/vtgate2.py $o > $L/vt_$a.txt 2>&1; v=$(tail -1 $L/vt_$a.txt); echo "$a $v" >> $L/VT.txt
   if [ "$v" != "GATE2 OK" ] && [[ " $owners " == *" $a "* ]]; then   # an owner: the verdict must be its HEAD object's, line for line
@@ -473,7 +480,10 @@ step 6
     # the ?A0x hash of an anonymous namespace follows the compile path (lv against own_head): masked on both sides (account B, 2026-12-22)
     if diff <(grep -vE '^\s*[0-9]+ OK ' $L/vt_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') <(grep -vE '^\s*[0-9]+ OK ' $L/vthead_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') > /dev/null; then
     echo "$a (owner) same verdict as its HEAD object" >> $L/VT_owner_same.txt; v="GATE2 OK"; sed -i "\$s/.*/$a GATE2 OK (owner: HEAD verdict unchanged)/" $L/VT.txt
-    else grep -qP "^$a\t" $NR/VT_ACCEPT.tsv 2>/dev/null || stop "vtgate2 owner $a differs from its HEAD verdict"; fi; fi   # (advisor kits) a differing owner verdict may still be the one VT_ACCEPT records
+    # (owner, 2026-12-22) a landed row also passes when its result only got better: vtbetter.py, table by table; a table that left the object needs its line in VT_GONE.tsv
+    elif vtemit $(python3 $LC/vtbetter.py --emitters $a $NR/VT_GONE.tsv); python3 $LC/vtbetter.py $a $L/vthead_$a.txt $L/vt_$a.txt $NR/VT_GONE.tsv $L/vtem > $L/VTBETTER_$a.txt 2>&1; then
+      cat $L/VTBETTER_$a.txt; v="GATE2 OK"; sed -i "\$s/.*/$a GATE2 OK (owner: better than HEAD, VTBETTER_$a.txt)/" $L/VT.txt
+    else cat $L/VTBETTER_$a.txt; grep -qP "^$a\t" $NR/VT_ACCEPT.tsv 2>/dev/null || stop "vtgate2 owner $a differs from its HEAD verdict"; fi; fi   # (advisor kits) a differing owner verdict may still be the one VT_ACCEPT records
   if [ "$v" != "GATE2 OK" ]; then grep -qP "^$a\t" $NR/VT_ACCEPT.tsv 2>/dev/null || stop "vtgate2 $a: $v"
     diff <(grep -vE '^\s*[0-9]+ OK ' $L/vt_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') <(grep -vE '^\s*[0-9]+ OK ' $NR/logs/vt_$a.expected | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') > /dev/null || stop "vtgate2 $a differs from the recorded verdict"; fi; done
 echo "vtgate2: $(grep -c . $L/VT.txt) objects with a vftable, $(grep -c 'GATE2 OK' $L/VT.txt) OK, $(grep -vc 'GATE2 OK' $L/VT.txt) as recorded in VT_ACCEPT.tsv"
