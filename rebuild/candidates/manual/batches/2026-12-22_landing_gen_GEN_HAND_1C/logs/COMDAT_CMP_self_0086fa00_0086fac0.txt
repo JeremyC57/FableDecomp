@@ -1,0 +1,8 @@
+selection	2	2	same
+size	91	91	same
+value	0	0	same
+bytes	6430482bb77178d0d8367891ce10622365702a72	6430482bb77178d0d8367891ce10622365702a72	same
+relocs	2	2	same
+  reloc	+1c	type 20	??$__copy_backward@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAU12@H@std@@YIPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+52	type 20	??$__unguarded_linear_insert@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@U10@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z
+IDENTICAL

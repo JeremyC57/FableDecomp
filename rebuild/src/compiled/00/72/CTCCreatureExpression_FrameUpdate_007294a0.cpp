@@ -1,5 +1,5 @@
 // CTCCreatureExpression::FrameUpdate() -- every 16th frame (staggered by the thing's id) pick the creature's facial expression: expression 7 while it faces along the camera, else by the hero stats' morality (8 below 45%, 9 above 55%, scaled), else expression 1
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCCreatureExpression@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail 0x007294A0, 445 bytes (plain `ret`). Ego_r.pdb ?FrameUpdate@CTCCreatureExpression@@UAEXXZ.
@@ -16,6 +16,8 @@
 // inline accessor; the dot product accumulates Z, Y, X in statements; the morality weights are named float locals.
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CEXPRESSIONSET_ADD_GETRANDOMEXPRESSION   // ?GetRandomExpression@CExpressionSet@@QBEJW4EExpressionType@@AAK@Z 0x0086F510 (PDB)
+#include "engine/CExpressionSet.h"
 #include "engine/C3DVector.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -43,13 +45,9 @@ class CDefPointeeBase { public:
     long m_refCount;                                // +4
 };
 
-struct CExpressionMap {
-    long FindRandomElement(long expressionType, unsigned long* seed);   // 0x0086F510
-};
-
 class CCreatureDef : public CDefPointeeBase { public:
     unsigned char   _pad08[0x38 - 0x08];
-    CExpressionMap* Expressions;                    // +0x38
+    CExpressionSet* Expressions;                    // +0x38
 };
 
 // agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
@@ -165,8 +163,8 @@ FABLE_FORCEINLINE void CTCCreatureExpression::SetExpressionInline(long expressio
     }
     CDefPointer<const CCreatureDef> def;
     ParentThing->PDef_Object->GetSubDef(&def);
-    CExpressionMap* expressions = def->Expressions;
-    long anim = expressions->FindRandomElement(expressionType, GetWorld().GetWorldSeed());
+    CExpressionSet* expressions = def->Expressions;
+    long anim = expressions->GetRandomExpression((EExpressionType)expressionType, *GetWorld().GetWorldSeed());
     if (anim)
         ForcePrimaryExpression(anim, maxWeight);
 }

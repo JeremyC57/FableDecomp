@@ -1,37 +1,13 @@
-// CRetailVector_SRecord32::PushBack_SRecord32_00abed70(const SRecord32& value) -- retail vector push_back of a 32-byte record: placement-copy at `last` when there is room, else InsertGrow @ 0x00A96B30
-// Leaf: PushBack_SRecord32_00abed70
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABED70, length 94 bytes.
-// Callees: the reallocating insert @ 0x00A96B30 (one element, `noTail` set) when the vector is full.
-// Shape: `this` stays in ecx (no frame); the element has an explicit memberwise copy constructor, so the placement copy is 8 direct
-// dword moves through esi (a POD element of this width would be a `rep movsd` block copy).
-// The full branch passes a const reference to an empty iterator-category tag whose 1-byte temporary
-// VC homes in this function's dead argument slot (`lea edx,[esp+0Ch]` after the two `push 1`).
-// The manifest label "CScriptModuleTransitionBetweenPoints::OnInitLeaf" is propagated from an unrelated body (the bytes are
-// a vector {first, last, end} push_back); named by element size and address.
-#include <new>
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct SRecord32 {                     // 32-byte element: 8 dwords, explicit memberwise copy constructor
-    long m_a, m_b, m_c, m_d, m_e, m_f, m_g, m_h;
-    SRecord32() { }
-    SRecord32(const SRecord32& other) : m_a(other.m_a), m_b(other.m_b), m_c(other.m_c), m_d(other.m_d), m_e(other.m_e), m_f(other.m_f), m_g(other.m_g), m_h(other.m_h) { }
-};
-
-struct CRetailVector_SRecord32 {
-    SRecord32* first;
-    SRecord32* last;
-    SRecord32* end;
-    void InsertGrow(SRecord32* where, const SRecord32& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00A96B30
-    void PushBack_SRecord32_00abed70(const SRecord32& value);
-};
-
-void CRetailVector_SRecord32::PushBack_SRecord32_00abed70(const SRecord32& value)
-{
-    if (last != end) {
-        new (last) SRecord32(value);
-        ++last;
-    }
-    else
-        InsertGrow(last, value, SScalarTag(), 1, true);
-}
+// std::vector<C3DVertex2>::push_back(const C3DVertex2& x) -- construct at the end, or grow through _M_insert_overflow
+// Leaf: ?push_back@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXABVC3DVertex2@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00ABED70, 94 bytes, thiscall `ret 4`.
+// Identity: C3DMeshFileVerticesChunk::AddVertex 0x00ABCEB0 (PDB name, a const C3DVertex2& argument) calls it with this spelling.
+// Callees: vector<C3DVertex2>::_M_insert_overflow 0x00A96B30 (declared only here).
+// Body: the STLport 4.6 text of the shared model stlport/fable_containers.h, explicitly instantiated; same bytes as the earlier local model.
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ?PushBack_SRecord32_00abed70@CRetailVector_SRecord32@@QAEXABUSRecord32@@@Z.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVertex2.h"
+template void std::vector<C3DVertex2>::push_back(const C3DVertex2&);

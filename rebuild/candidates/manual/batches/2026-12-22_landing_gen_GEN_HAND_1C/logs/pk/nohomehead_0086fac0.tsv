@@ -1,0 +1,5 @@
+??0SLongKeyedRecord@@QAE@ABU0@@Z
+??0random_access_iterator_tag@@QAE@XZ
+??RCKeyPairCompareLess@@QBE_NABUSLongKeyedRecord@@0@Z
+?__linear_insert@@YAXPAUSLongKeyedRecord@@0U1@UCKeyPairCompareLess@@@Z
+?copy_backward@@YAPAUSLongKeyedRecord@@PAU1@00@Z

@@ -1,0 +1,7 @@
+# leaf ?__insertion_sort@@YIXPAUSLongKeyedRecord@@0UCKeyPairCompareLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0SLongKeyedRecord@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??RCKeyPairCompareLess@@QBE_NABUSLongKeyedRecord@@0@Z
+EQ	EQ	0086eff0	a	strong	76	76	y	y	?__copy_backward@@YIPAUSLongKeyedRecord@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?copy_backward@@YAPAUSLongKeyedRecord@@PAU1@00@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?__linear_insert@@YAXPAUSLongKeyedRecord@@0U1@UCKeyPairCompareLess@@@Z

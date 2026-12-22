@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/81/CExpressionSet_TransferBinaryOut_0081ace0.cpp: new local class CTextureMorphs (no shared header)
+NOTE	rebuild/src/compiled/00/81/CExpressionSet_TransferBinaryOut_0081ad50.cpp: new local class CParticleMorphs (no shared header)

@@ -1,3 +1,4 @@
+// Leaf: ?SetExpression@CTCCreatureExpression@@QAEXJM@Z
 // CTCCreatureExpression::SetExpression(long expressionType, float maxWeight) -- pick a random animation for the expression type from the creature's expression def and force it as the primary expression; type 0 first restores or demotes the front state
 //
 // Retail 0x00729410, 134 bytes (`ret 8`). Callees: CDefClassBase::GetSubDef<CCreatureDef>
@@ -13,6 +14,8 @@
 // at the end without a null test.
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CEXPRESSIONSET_ADD_GETRANDOMEXPRESSION   // ?GetRandomExpression@CExpressionSet@@QBEJW4EExpressionType@@AAK@Z 0x0086F510 (PDB)
+#include "engine/CExpressionSet.h"
 static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
 struct CExpressionState {
     long          AnimIndex;                        // +0x00
@@ -35,13 +38,9 @@ class CDefPointeeBase { public:
     long m_refCount;                                // +4
 };
 
-struct CExpressionMap {
-    long FindRandomElement(long expressionType, unsigned long* seed);   // 0x0086F510
-};
-
 class CCreatureDef : public CDefPointeeBase { public:
     unsigned char   _pad08[0x38 - 0x08];
-    CExpressionMap* Expressions;                    // +0x38
+    CExpressionSet* Expressions;                    // +0x38
 };
 
 // agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
@@ -115,8 +114,8 @@ void CTCCreatureExpression::SetExpression(long expressionType, float maxWeight)
     }
     CDefPointer<const CCreatureDef> def;
     ParentThing->PDef_Object->GetSubDef(&def);
-    CExpressionMap* expressions = def->Expressions;
-    long anim = expressions->FindRandomElement(expressionType, GetWorld().GetWorldSeed());
+    CExpressionSet* expressions = def->Expressions;
+    long anim = expressions->GetRandomExpression((EExpressionType)expressionType, *GetWorld().GetWorldSeed());
     if (anim)
         ForcePrimaryExpression(anim, maxWeight);
 }

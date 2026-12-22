@@ -1,0 +1,6 @@
+# leaf ?push_back@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXABVC3DVertex2@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0C3DVertex2@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$_Construct@VC3DVertex2@@V1@@std@@YAXPAVC3DVertex2@@ABV1@@Z

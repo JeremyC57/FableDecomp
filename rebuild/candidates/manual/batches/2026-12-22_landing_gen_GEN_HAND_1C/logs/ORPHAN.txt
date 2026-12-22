@@ -1,0 +1,42 @@
+orphan check: 37 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14374 live self addresses added)
+orphan check: 37 symbols lose their last address
+orphan check: 33067 landed candidate objects
+orphan check: preprocessor cache 33045 hits, 22 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33045 hits, 22 compiled ($S/orphan_cache)
+  ??$IntrosortLoop@UElement_008700a0@@UCompare_008700a0@@@@YIXPAUElement_008700a0@@00HUCompare_008700a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_backward@PAU?$pair@JVCLongMapValue8@@@std@@PAU12@H@std@@YIPAU?$pair@JVCLongMapValue8@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__linear_insert@PAU?$pair@JVCLongMapValue8@@@std@@U12@V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@std@@YIXPAU?$pair@JVCLongMapValue8@@@0@0U10@V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_insertion_sort_aux@PAU?$pair@JVCLongMapValue8@@@std@@U12@V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@std@@YIXPAU?$pair@JVCLongMapValue8@@@0@00V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_linear_insert@PAU?$pair@JVCLongMapValue8@@@std@@U12@V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@std@@YIXPAU?$pair@JVCLongMapValue8@@@0@U10@V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAUSKeyRecord32@@PAU1@@std@@YIPAUSKeyRecord32@@PAU1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAUSKeyRecord32@@IU1@@std@@YIPAUSKeyRecord32@@PAU1@IABU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort@PAU?$pair@JVCLongMapValue8@@@std@@V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@std@@YIXPAU?$pair@JVCLongMapValue8@@@0@0V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$CVectorMap@JVCLongMapValue8@@V?$CKeyPairCompareLess@JVCLongMapValue8@@@@@@QAEXABVCLongMapValue8@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SElement12_0086eff0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_0086fe60@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_SElement12_0086fe60@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindRandomElement@CExpressionMap@@QAEJJPAK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindRandomElement@CThingVectorMap@@QBEPAVCThing@@JAAUCRandomGenerator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GuiSetBool@@YIXPAUCGuiTarget@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_008701d0@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_SRecord32@@QAEXPAUSRecord32@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_0086fac0@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_008700a0@@YIXPAUSElement12@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CThingVectorMap@@QBEPBUCThingEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PartialSort@@YIXPAUElement_008700a0@@000UCompare_008700a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Partition@@YIPAUElement_008700a0@@PAU1@0U1@UCompare_008700a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_SRecord32_00abed70@CRetailVector_SRecord32@@QAEXABUSRecord32@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_00870230@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement12_008701d0@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CRecordVector@USRecord12@@@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CRecordVector@USRecord24@@@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CRecordVector@USRecord40@@@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CRecordVector@USRecord44@@@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_0086f3e0@@YIXPAUSElement12@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_Record32_00a95a10@@YIPAUSRecord32@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpperBound@CThingVectorMap@@QBEPBUCThingEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpperBound_CVectorMap_0086f1e0@CVectorMap_0086f1e0@@QAEPAUSEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@JVCLongMapValue8@@@std@@@std@@QAEXPAU?$pair@JVCLongMapValue8@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@USKeyRecord32@@V?$allocator@USKeyRecord32@@@std@@@std@@IAEXPAUSKeyRecord32@@ABU3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@@YIPAUSLongKeyedRecord@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@@YIXPAUSLongKeyedRecord@@U1@UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared

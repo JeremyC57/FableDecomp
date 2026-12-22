@@ -1,0 +1,1 @@
+OUTSIDE	0x00A96B30 new self (pickany) v 0x00A91640 (pickany): ?_M_insert_overflow@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@IAEXPAVC3DVertex2@@ABV3@ABU__f [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00A91640's own copy at HEAD: pre-existing, listed; referenced (.text), reviewed: DIFFCOPY_REF.tsv]

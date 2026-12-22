@@ -1,0 +1,12 @@
+selection	2	2	same
+size	261	261	same
+value	0	0	same
+bytes	a96dd62faf3cb009295c46fecf0710de44e9189a	a96dd62faf3cb009295c46fecf0710de44e9189a	same
+relocs	6	6	same
+  reloc	+32	type 20	_malloc
+  reloc	+4e	type 20	??$__uninitialized_copy@PAVC3DVertex2@@PAV1@@std@@YAPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z
+  reloc	+a8	type 20	??$__uninitialized_fill_n@PAVC3DVertex2@@IV1@@std@@YAPAVC3DVertex2@@PAV1@IABV1@ABU__false_type@0@@Z
+  reloc	+c9	type 20	??$__uninitialized_copy@PAVC3DVertex2@@PAV1@@std@@YAPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z
+  reloc	+dd	type 20	??$__destroy_aux@PAVC3DVertex2@@@std@@YIXPAVC3DVertex2@@0ABU__false_type@0@@Z
+  reloc	+e9	type 20	_free
+IDENTICAL

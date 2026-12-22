@@ -1,0 +1,53 @@
+addr       parity           behav  name
+00729410   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00729410   WARN SHARED_HEADER_AVAILABLE CTCCreatureExpression (engine/CTCCreatureExpression.h)
+00729410   RELOCATION_MATCH PASS   SetExpression
+0081ace0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+0081ace0   RELOCATION_MATCH PASS   TransferBinaryOut
+0086f600   WARN RELOC_NAME: ??$sort@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z -> 008701d0 labelled 'std::sort<std::pair<EExpressionType, CExpressionSet::CEntry> >'
+0086f600   RELOCATION_MATCH PASS   Add
+
+WINS: 3
+  00729410 RELOCATION_MATCH CTCCreatureExpression::?SetExpression@CTCCreatureExpression@@QAEXJM@Z
+  0081ace0 RELOCATION_MATCH CExpressionSet::?TransferBinaryOut@CTextureMorphs@@QBEXAAVCDataOutputStream@@@Z
+  0086f600 RELOCATION_MATCH CVectorMap::?Add@CExpressionSet@@QAEXABVCEntry@1@@Z
+addr       parity           behav  name
+007294a0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007294a0   WARN SHARED_HEADER_AVAILABLE CTCCreatureExpression (engine/CTCCreatureExpression.h)
+007294a0   RELOCATION_MATCH PASS   FrameUpdate
+0081ad50   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+0081ad50   RELOCATION_MATCH PASS   TransferBinaryOut
+0086f680   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+0086f680   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+0086f680   WARN RELOC_NAME: ??$sort@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z -> 008701d0 labelled 'std::sort<std::pair<EExpressionType, CExpressionSet::CEntry> >'
+0086f680   RELOCATION_MATCH PASS   TransferBinaryIn
+
+WINS: 3
+  007294a0 RELOCATION_MATCH CTCCreatureExpression::?FrameUpdate@CTCCreatureExpression@@UAEXXZ
+  0081ad50 RELOCATION_MATCH CExpressionSet::?TransferBinaryOut@CParticleMorphs@@QBEXAAVCDataOutputStream@@@Z
+  0086f680 RELOCATION_MATCH CExpressionSet::?TransferBinaryIn@CExpressionSet@@QAEXAAVCMemoryDataInputStream@@@Z
+addr       parity           behav  name
+00757500   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00757500   RELOCATION_MATCH PASS   TransferBinaryOut
+0086f590   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+0086f590   RELOCATION_MATCH PASS   TransferBinaryOut
+00870250   WARN RELOC_NAME: ??$sort@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z -> 008701d0 labelled 'std::sort<std::pair<EExpressionType, CExpressionSet::CEntry> >'
+00870250   RELOCATION_MATCH PASS   Update
+
+WINS: 3
+  00757500 RELOCATION_MATCH CExpressionSet::?TransferBinaryOut@CWoundMorphs@@QBEXAAVCDataOutputStream@@@Z
+  0086f590 RELOCATION_MATCH CExpressionSet::?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z
+  00870250 RELOCATION_MATCH CTCVillage::?Update@?$CVectorMap@W4EExpressionType@@VCEntry@CExpressionSet@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@@QAEXXZ
