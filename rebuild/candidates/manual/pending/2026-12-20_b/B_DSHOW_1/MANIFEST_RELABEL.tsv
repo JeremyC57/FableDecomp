@@ -1,0 +1,9 @@
+address	module	name	manifest_name_now	manifest_module_now
+00ca8880	CBaseOutputPin	EndOfStream	sub_00ca8880	_global
+00ca8890	CBaseOutputPin	BeginFlush	sub_00ca8890	_global
+00ca88a0	CBaseOutputPin	EndFlush	sub_00ca88a0	_global
+00caa3b0	CMemAllocator	Free	sub_00caa3b0	_global
+00caa6e0	QzCComPtr<IPinConnection>	~QzCComPtr<IPinConnection>	Uninitialise	_global
+00cacd60	CBaseDispatch	~CBaseDispatch	Uninitialise	_global
+00caeea0	CGenericList<CDeferredCommand>	~CGenericList<CDeferredCommand>	TailJmp__CEngineLandscapePatch_00cb1890_00caeea0	_global
+00caefb0	CMediaPosition	~CMediaPosition	~CBase_00caefb0	CBase_00caefb0

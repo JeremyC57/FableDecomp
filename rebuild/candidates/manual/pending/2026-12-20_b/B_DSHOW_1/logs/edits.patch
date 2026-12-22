@@ -1,0 +1,404 @@
+diff --git a/rebuild/src/compiled/00/c8/global_vorbisanalysisinit_00c8f5f0.cpp b/rebuild/src/compiled/00/c8/global_vorbisanalysisinit_00c8f5f0.cpp
+index 4ed27f998a..30b49f8b53 100644
+--- a/rebuild/src/compiled/00/c8/global_vorbisanalysisinit_00c8f5f0.cpp
++++ b/rebuild/src/compiled/00/c8/global_vorbisanalysisinit_00c8f5f0.cpp
+@@ -92,7 +92,18 @@ typedef struct vorbis_func_residue {
+ } vorbis_func_residue;
+ extern vorbis_func_floor* _floor_P[];                   // 0x013A3DC8
+ extern vorbis_func_residue* _residue_P[];               // 0x013A3DD0
+-int __fastcall ilog2(unsigned int v);                   // 0x00C8F060
++// block.c's own static: retail has one ilog2 per file (0x00C8DB60 info.c, 0x00C8F060 block.c, 0x00CA17A0 floor1.c)
++static __declspec(noinline) int __fastcall ilog2(unsigned int v)   // 0x00C8F060
++{
++    int ret = 0;
++    if (v)
++        --v;
++    while (v) {
++        ret++;
++        v >>= 1;
++    }
++    return (ret);
++}
+ void __fastcall mdct_init(mdct_lookup* lookup, int n);  // 0x00C9BCD0
+ void __fastcall drft_init(drft_lookup* l, int n);       // 0x00C9BC50
+ int __fastcall vorbis_book_init_encode(codebook* dest, const static_codebook* source);   // 0x00C954A0
+diff --git a/rebuild/src/compiled/00/c8/global_vorbissynthesisinit_00c8ff00.cpp b/rebuild/src/compiled/00/c8/global_vorbissynthesisinit_00c8ff00.cpp
+index b428adfcd4..c2d028ead3 100644
+--- a/rebuild/src/compiled/00/c8/global_vorbissynthesisinit_00c8ff00.cpp
++++ b/rebuild/src/compiled/00/c8/global_vorbissynthesisinit_00c8ff00.cpp
+@@ -92,7 +92,18 @@ typedef struct vorbis_func_residue {
+ } vorbis_func_residue;
+ extern vorbis_func_floor* _floor_P[];                   // 0x013A3DC8
+ extern vorbis_func_residue* _residue_P[];               // 0x013A3DD0
+-int __fastcall ilog2(unsigned int v);                   // 0x00C8F060
++// block.c's own static: retail has one ilog2 per file (0x00C8DB60 info.c, 0x00C8F060 block.c, 0x00CA17A0 floor1.c)
++static __declspec(noinline) int __fastcall ilog2(unsigned int v)   // 0x00C8F060
++{
++    int ret = 0;
++    if (v)
++        --v;
++    while (v) {
++        ret++;
++        v >>= 1;
++    }
++    return (ret);
++}
+ void __fastcall mdct_init(mdct_lookup* lookup, int n);  // 0x00C9BCD0
+ void __fastcall drft_init(drft_lookup* l, int n);       // 0x00C9BC50
+ int __fastcall vorbis_book_init_encode(codebook* dest, const static_codebook* source);   // 0x00C954A0
+diff --git a/rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8db60.cpp b/rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8db60.cpp
+index 5d602c3cef..c7faf8f079 100644
+--- a/rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8db60.cpp
++++ b/rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8db60.cpp
+@@ -7,14 +7,6 @@
+ // Identity (proven): its caller 0x00C8E6E0 is info.c's _vorbis_pack_info: after the 32-bit rate / bitrate writes it calls this twice (0x00C8E75B, 0x00C8E76E) and writes each result with 4 bits -- `oggpack_write(opb, ilog2(ci->blocksizes[0]), 4)` and blocksizes[1]. Each libvorbis file that needs it has its own static copy (no identical-code folding).
+ // Shape (family L136): the libvorbis body verbatim; `if (v) --v;` folds into `test ecx,ecx ; je ; dec ecx ; je`, the loop
+ //   head aligned with a 7-byte `lea esp,[esp]`.
+-extern "C" int __fastcall ilog2(unsigned int v)
+-{
+-    int ret = 0;
+-    if (v)
+-        --v;
+-    while (v) {
+-        ret++;
+-        v >>= 1;
+-    }
+-    return (ret);
+-}
+\ No newline at end of file
++// TU: a file static of info.c, compiled with its caller 0x00C8E6E0, whose source is included below with no code of its own (Option S). Internal linkage:
++//   the other copies of ilog2 in retail belong to other files of the library.
++#include "../src/compiled/00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp"
+diff --git a/rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8f060.cpp b/rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8f060.cpp
+index 0881cd71b7..a7e9bc2020 100644
+--- a/rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8f060.cpp
++++ b/rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8f060.cpp
+@@ -7,14 +7,6 @@
+ // Identity (probable): its caller 0x00C8F200 is block.c's _vds_shared_init: `b->modebits = ilog2(ci->modes)` (0x00C8F253) and `ilog2(ci->blocksizes[0..1]) - 6` for the window shapes (0x00C8F2AD / 0x00C8F2BB, `sub eax,6`). Each libvorbis file that needs it has its own static copy (no identical-code folding).
+ // Shape (family L136): the libvorbis body verbatim; `if (v) --v;` folds into `test ecx,ecx ; je ; dec ecx ; je`, the loop
+ //   head aligned with a 7-byte `lea esp,[esp]`.
+-extern "C" int __fastcall ilog2(unsigned int v)
+-{
+-    int ret = 0;
+-    if (v)
+-        --v;
+-    while (v) {
+-        ret++;
+-        v >>= 1;
+-    }
+-    return (ret);
+-}
+\ No newline at end of file
++// TU: a file static of block.c, compiled with its caller 0x00C8F200, whose source is included below with no code of its own (Option S). Internal linkage:
++//   the other copies of ilog2 in retail belong to other files of the library.
++#include "../src/compiled/00/c8/libvorbis_vdssharedinit_00c8f200.cpp"
+diff --git a/rebuild/src/compiled/00/c8/libvorbis_vdssharedinit_00c8f200.cpp b/rebuild/src/compiled/00/c8/libvorbis_vdssharedinit_00c8f200.cpp
+index f6d723a6c2..3cf9dbcf6e 100644
+--- a/rebuild/src/compiled/00/c8/libvorbis_vdssharedinit_00c8f200.cpp
++++ b/rebuild/src/compiled/00/c8/libvorbis_vdssharedinit_00c8f200.cpp
+@@ -97,7 +97,18 @@ typedef struct vorbis_func_residue {
+ } vorbis_func_residue;
+ extern vorbis_func_floor* _floor_P[];                   // 0x013A3DC8
+ extern vorbis_func_residue* _residue_P[];               // 0x013A3DD0
+-int __fastcall ilog2(unsigned int v);                   // 0x00C8F060
++// block.c's own static: retail has one ilog2 per file (0x00C8DB60 info.c, 0x00C8F060 block.c, 0x00CA17A0 floor1.c)
++static __declspec(noinline) int __fastcall ilog2(unsigned int v)   // 0x00C8F060
++{
++    int ret = 0;
++    if (v)
++        --v;
++    while (v) {
++        ret++;
++        v >>= 1;
++    }
++    return (ret);
++}
+ void __fastcall mdct_init(mdct_lookup* lookup, int n);  // 0x00C9BCD0
+ void __fastcall drft_init(drft_lookup* l, int n);       // 0x00C9BC50
+ int __fastcall vorbis_book_init_encode(codebook* dest, const static_codebook* source);   // 0x00C954A0
+diff --git a/rebuild/src/compiled/00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp b/rebuild/src/compiled/00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp
+index f3a658ebff..d5d6a04b57 100644
+--- a/rebuild/src/compiled/00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp
++++ b/rebuild/src/compiled/00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp
+@@ -5,7 +5,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C8E6E0, 175 bytes. libpk's statically linked Xiph libvorbis 20030909 (lib/info.c). Retail
+ // convention: opb arrives in EAX and vi in ESI (neither is loaded in the body), and it calls _v_writestring 0x00C8DB80 with opb
+ // in EBX, the string in ECX and the length in EAX; with _v_writestring's body in the TU as a static VC7.1 /O2 picks both itself.
+-// ilog2 0x00C8DB60 stays the landed extern "C" __fastcall declaration (v in ECX).
++// ilog2 0x00C8DB60 is info.c's static too (v in ECX): retail has one copy per file (0x00C8DB60, 0x00C8F060, 0x00CA17A0), so its body stands here.
+ // Identity: the "vorbis" literal 0x012BF238 with length 6, the 8/32/8/32/32/32/32/4/4/1 field widths and OV_EFAULT (-129) are
+ // info.c _vorbis_pack_info exactly; ilog2 0x00C8DB60 and _v_writestring 0x00C8DB80 are info.c's statics. Catalogued as gap-scan.
+ // Callees: oggpack_write @ 0x00C90FC0, _v_writestring @ 0x00C8DB80, ilog2 @ 0x00C8DB60.
+@@ -32,9 +32,20 @@ typedef struct codec_setup_info {      // codec_internal.h (leading members)
+ } codec_setup_info;
+ 
+ extern "C" void __fastcall oggpack_write(oggpack_buffer* b, unsigned long value, int bits);   // 0x00C90FC0
+-extern "C" int __fastcall ilog2(unsigned int v);                                              // 0x00C8DB60
+ 
+ extern "C" {
++static __declspec(noinline) int __fastcall ilog2(unsigned int v)   // 0x00C8DB60
++{
++    int ret = 0;
++    if (v)
++        --v;
++    while (v) {
++        ret++;
++        v >>= 1;
++    }
++    return (ret);
++}
++
+ static __declspec(noinline) void _v_writestring(oggpack_buffer* o, const char* s, int bytes)   // 0x00C8DB80
+ {
+     while (bytes--) {
+diff --git a/rebuild/src/compiled/00/ca/CBase00caefb0_CBase00caefb0_00caefb0.cpp b/rebuild/src/compiled/00/ca/CBase00caefb0_CBase00caefb0_00caefb0.cpp
+index 57a56b8159..848b18f65b 100644
+--- a/rebuild/src/compiled/00/ca/CBase00caefb0_CBase00caefb0_00caefb0.cpp
++++ b/rebuild/src/compiled/00/ca/CBase00caefb0_CBase00caefb0_00caefb0.cpp
+@@ -1,11 +1,12 @@
+-// CAudioObjectBase00caefb0::~CAudioObjectBase00caefb0() -- EH-framed destructor of a strmbase-style COM object: release the +0x10 COM pointer (its smart-pointer member's destructor), then the CUnknown base at +4 (its CBaseObject destructor at +8)
++// CMediaPosition::~CMediaPosition() -- EH-framed destructor of a strmbase-style COM object: release the +0x10 COM pointer (its smart-pointer member's destructor), then the CUnknown base at +4 (its CBaseObject destructor at +8)
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/ctlutil.cpp) ??1CMediaPosition@@UAE@XZ -- 118 bytes verified against Fable.exe 0x00CAEFB0
+ // Retry 10b: the COM pointer at +10h is a smart-pointer MEMBER whose inline destructor releases it (the destructor body is empty):
+ // the release then dereferences the member's `this`, not the destructor's, so VC7.1 keeps the `test esi,esi` null check of
+ // the base conversions; a release written in the destructor body dereferences `this` and the check is dropped.
+-// Leaf: ??1CAudioObjectBase00caefb0@@UAE@XZ
++// Leaf: ??1CMediaPosition@@UAE@XZ
+ // Vendor naming V2 (plan phase 1, one address, one name; V1 decision D2): 0x00CACAF0 ??1CMyBaseObject@@QAE@XZ (was ??1CBaseObject@N_00cacaf0@@QAE@XZ): Fable's strmbase renames combase.h CBaseObject to CMyBaseObject (RTTI of vtable 0x0129D08C), which keeps it apart from the engine's CBaseObject 0x0099A380 / 0x0099A430 without a namespace
+ // Vendor naming wave V1 (one address, one name): 0x00CAEFB0 ??1CAudioObjectBase00caefb0@@UAE@XZ (was ??1CBase_00caefb0@@UAE@XZ)
++// Naming (B4, 2026-12-22): the vendor name of the Vendor-proof line, was ??1CAudioObjectBase00caefb0@@UAE@XZ. The derived vendor destructors call it by this name.
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAEFB0, length 118 bytes.
+ // Label correction: the catalog's "CVolume::ReleaseVolume" is propagated. Callers: the derived destructors 0x00CAF070
+@@ -39,11 +40,11 @@ struct CComPointer_Retail {                       // inline smart pointer: relea
+     IUnknownRetail* p;
+     ~CComPointer_Retail() { if (p) p->Release(); }
+ };
+-class __declspec(novtable) CAudioObjectBase00caefb0 : public IUnknownRetail, public CUnknown {
++class __declspec(novtable) CMediaPosition : public IUnknownRetail, public CUnknown {
+ public:
+     CComPointer_Retail m_pObject;                  // +0x10
+-    ~CAudioObjectBase00caefb0();
++    ~CMediaPosition();
+ };
+-CAudioObjectBase00caefb0::~CAudioObjectBase00caefb0()
++CMediaPosition::~CMediaPosition()
+ {
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ca/CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00caeea0.cpp b/rebuild/src/compiled/00/ca/CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00caeea0.cpp
+index eb6e3071d0..f5705c2467 100644
+--- a/rebuild/src/compiled/00/ca/CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00caeea0.cpp
++++ b/rebuild/src/compiled/00/ca/CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00caeea0.cpp
+@@ -1,4 +1,11 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_00cb1890();
+-extern "C" void Forward() { ForwardTarget_00cb1890(); }
+\ No newline at end of file
++// CGenericList<CDeferredCommand>::~CGenericList() -- strmbase wxlist.h: no body of its own, tail jump to ~CBaseList 0x00CB1890
++// Leaf: ??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CAEEA0, 5 bytes.
++// Name: the vendor object ctlutil.obj (strmbase-dxsdk-sum2004) holds it; its callers are the unwind funclets of CCmdQueue's constructor and
++//   destructor (0x0121723B, 0x01217246, 0x0121726B, 0x01217276), whose list member holds CDeferredCommand.
++#include "engine/CBaseList.h"
++class CDeferredCommand;
++namespace {
++// Fidelity: scaffolding, not retail. Names the implicit destructor so that this unit emits it (the form of the landed 0x00C3D0E0).
++void DestroyList(CGenericList<CDeferredCommand>* list) { list->CGenericList<CDeferredCommand>::~CGenericList(); }
++}
+diff --git a/rebuild/src/compiled/00/ca/CTexture_Uninitialise_00caa6e0.cpp b/rebuild/src/compiled/00/ca/CTexture_Uninitialise_00caa6e0.cpp
+index 72c76e98a3..e803e851b6 100644
+--- a/rebuild/src/compiled/00/ca/CTexture_Uninitialise_00caa6e0.cpp
++++ b/rebuild/src/compiled/00/ca/CTexture_Uninitialise_00caa6e0.cpp
+@@ -1,7 +1,15 @@
+-struct CTextureResource;
+-struct CTextureResourceVTable { void* reserved0; void* reserved4; void (__stdcall *Release)(CTextureResource*); };
+-struct CTextureResource { CTextureResourceVTable* vtable; };
+-class CTexture { public: CTextureResource* resource; void Uninitialise(); };
+-void CTexture::Uninitialise() {
+-    if (resource != 0) resource->vtable->Release(resource);
+-}
+\ No newline at end of file
++// QzCComPtr<IPinConnection>::~QzCComPtr() -- strmbase wxutil.h: release the interface
++// Leaf: ??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CAA6E0, 13 bytes. Called by the unwind funclet 0x01216FE0 only, which already uses this name.
++// Name: the vendor object amfilter.obj holds the function with these bytes. Byte twins (each its own function): CTexture 0x009F9F70, ~CBaseDispatch 0x00CACD60.
++struct IPinConnection {                         // strmif.h; only the IUnknown slots
++    virtual long __stdcall QueryInterface(const void* riid, void** ppv) = 0;
++    virtual unsigned long __stdcall AddRef() = 0;
++    virtual unsigned long __stdcall Release() = 0;
++};
++template <class T> class QzCComPtr {            // wxutil.h
++public:
++    ~QzCComPtr() { if (p) p->Release(); }
++    T* p;
++};
++template class QzCComPtr<IPinConnection>;
+diff --git a/rebuild/src/compiled/00/ca/CTexture_Uninitialise_00cacd60.cpp b/rebuild/src/compiled/00/ca/CTexture_Uninitialise_00cacd60.cpp
+index f466c21672..232ae90a44 100644
+--- a/rebuild/src/compiled/00/ca/CTexture_Uninitialise_00cacd60.cpp
++++ b/rebuild/src/compiled/00/ca/CTexture_Uninitialise_00cacd60.cpp
+@@ -1,8 +1,20 @@
++// CBaseDispatch::~CBaseDispatch() -- strmbase ctlutil.cpp: release the cached type information
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/ctlutil.cpp) ??1CBaseDispatch@@QAE@XZ -- 13 bytes verified against Fable.exe 0x00CACD60
+-struct CTextureResource;
+-struct CTextureResourceVTable { void* reserved0; void* reserved4; void (__stdcall *Release)(CTextureResource*); };
+-struct CTextureResource { CTextureResourceVTable* vtable; };
+-class CTexture { public: CTextureResource* resource; void Uninitialise(); };
+-void CTexture::Uninitialise() {
+-    if (resource != 0) resource->vtable->Release(resource);
+-}
+\ No newline at end of file
++// Leaf: ??1CBaseDispatch@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CACD60, 13 bytes. Called by the unwind funclet 0x012171F3 of CDeferredCommand's constructor 0x00CAF230, which
++//   already uses this name. Byte twins (each its own function): CTexture 0x009F9F70, ~QzCComPtr<IPinConnection> 0x00CAA6E0.
++struct ITypeInfo {                              // oaidl.h; only the IUnknown slots
++    virtual long __stdcall QueryInterface(const void* riid, void** ppv) = 0;
++    virtual unsigned long __stdcall AddRef() = 0;
++    virtual unsigned long __stdcall Release() = 0;
++};
++class CBaseDispatch {                           // ctlutil.h
++    ITypeInfo* m_pti;                           // +0x00
++public:
++    ~CBaseDispatch();
++};
++CBaseDispatch::~CBaseDispatch()
++{
++    if (m_pti)
++        m_pti->Release();
++}
+diff --git a/rebuild/src/compiled/00/ca/gapscan_sub00ca8880_00ca8880.cpp b/rebuild/src/compiled/00/ca/gapscan_sub00ca8880_00ca8880.cpp
+index 22d529b642..5573757875 100644
+--- a/rebuild/src/compiled/00/ca/gapscan_sub00ca8880_00ca8880.cpp
++++ b/rebuild/src/compiled/00/ca/gapscan_sub00ca8880_00ca8880.cpp
+@@ -1,3 +1,11 @@
+-// Constant-return member: returns 0x8000ffff. __fastcall this=ecx.
+-struct T { int Get(int a0); };
+-int T::Get(int a0) { return 0x8000ffff; }
+\ No newline at end of file
++// CBaseOutputPin::EndOfStream() -- strmbase amfilter.cpp: an output pin does not take it from downstream; E_UNEXPECTED
++// Leaf: ?EndOfStream@CBaseOutputPin@@UAGJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA8880, 8 bytes, STDMETHODIMP: `this` (the IPin subobject) on the stack, `ret 4`.
++// Name: slot 14 of the IPin vftable 0x012BF760 of CDynamicOutputPin (word 0x012BF798, its only reference); EndOfStream, BeginFlush, EndFlush are slots
++//   14, 15, 16 of IPin (strmif.h) and CDynamicOutputPin does not override them. The vendor object amfilter.obj holds the three with these bytes.
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
++#include "engine/CBaseOutputPin.h"
++long __stdcall CBaseOutputPin::EndOfStream()
++{
++    return (long)0x8000FFFFL;                   // E_UNEXPECTED
++}
+diff --git a/rebuild/src/compiled/00/ca/gapscan_sub00ca8890_00ca8890.cpp b/rebuild/src/compiled/00/ca/gapscan_sub00ca8890_00ca8890.cpp
+index 22d529b642..27dae3b02b 100644
+--- a/rebuild/src/compiled/00/ca/gapscan_sub00ca8890_00ca8890.cpp
++++ b/rebuild/src/compiled/00/ca/gapscan_sub00ca8890_00ca8890.cpp
+@@ -1,3 +1,11 @@
+-// Constant-return member: returns 0x8000ffff. __fastcall this=ecx.
+-struct T { int Get(int a0); };
+-int T::Get(int a0) { return 0x8000ffff; }
+\ No newline at end of file
++// CBaseOutputPin::BeginFlush() -- strmbase amfilter.cpp: an output pin does not take it from downstream; E_UNEXPECTED
++// Leaf: ?BeginFlush@CBaseOutputPin@@UAGJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA8890, 8 bytes, STDMETHODIMP: `this` (the IPin subobject) on the stack, `ret 4`.
++// Name: slot 15 of the IPin vftable 0x012BF760 of CDynamicOutputPin (word 0x012BF79C, its only reference); EndOfStream, BeginFlush, EndFlush are slots
++//   14, 15, 16 of IPin (strmif.h) and CDynamicOutputPin does not override them. The vendor object amfilter.obj holds the three with these bytes.
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
++#include "engine/CBaseOutputPin.h"
++long __stdcall CBaseOutputPin::BeginFlush()
++{
++    return (long)0x8000FFFFL;                   // E_UNEXPECTED
++}
+diff --git a/rebuild/src/compiled/00/ca/gapscan_sub00ca88a0_00ca88a0.cpp b/rebuild/src/compiled/00/ca/gapscan_sub00ca88a0_00ca88a0.cpp
+index 22d529b642..c98d5b8f3b 100644
+--- a/rebuild/src/compiled/00/ca/gapscan_sub00ca88a0_00ca88a0.cpp
++++ b/rebuild/src/compiled/00/ca/gapscan_sub00ca88a0_00ca88a0.cpp
+@@ -1,3 +1,11 @@
+-// Constant-return member: returns 0x8000ffff. __fastcall this=ecx.
+-struct T { int Get(int a0); };
+-int T::Get(int a0) { return 0x8000ffff; }
+\ No newline at end of file
++// CBaseOutputPin::EndFlush() -- strmbase amfilter.cpp: an output pin does not take it from downstream; E_UNEXPECTED
++// Leaf: ?EndFlush@CBaseOutputPin@@UAGJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA88A0, 8 bytes, STDMETHODIMP: `this` (the IPin subobject) on the stack, `ret 4`.
++// Name: slot 16 of the IPin vftable 0x012BF760 of CDynamicOutputPin (word 0x012BF7A0, its only reference); EndOfStream, BeginFlush, EndFlush are slots
++//   14, 15, 16 of IPin (strmif.h) and CDynamicOutputPin does not override them. The vendor object amfilter.obj holds the three with these bytes.
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
++#include "engine/CBaseOutputPin.h"
++long __stdcall CBaseOutputPin::EndFlush()
++{
++    return (long)0x8000FFFFL;                   // E_UNEXPECTED
++}
+diff --git a/rebuild/src/compiled/00/ca/gapscan_sub00caa3b0_00caa3b0.cpp b/rebuild/src/compiled/00/ca/gapscan_sub00caa3b0_00caa3b0.cpp
+index 3674a18ac6..43afe27792 100644
+--- a/rebuild/src/compiled/00/ca/gapscan_sub00caa3b0_00caa3b0.cpp
++++ b/rebuild/src/compiled/00/ca/gapscan_sub00caa3b0_00caa3b0.cpp
+@@ -1,3 +1,13 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void Hook(); };
+-void T::Hook() {}
+\ No newline at end of file
++// CMemAllocator::Free() -- strmbase amfilter.cpp: nothing to do, the memory is deleted in the destructor by ReallyFree
++// Leaf: ?Free@CMemAllocator@@MAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CAA3B0, 1 byte (`ret`).
++// Name: slot 4 of CMemAllocator's primary vftable 0x012BF83C (its only reference), between the deleting destructor 0x00CABC60 and the landed
++//   CMemAllocator::Alloc 0x00CAC640; amfilter.h declares `virtual void Free(void) PURE` and `virtual HRESULT Alloc(void)` in that order. The vendor
++//   object amfilter.obj holds ?Free@CMemAllocator@@MAEXXZ with this byte.
++class CMemAllocator {                           // amfilter.h; only the member defined here
++protected:
++    virtual void Free();
++};
++void CMemAllocator::Free()
++{
++}
+diff --git a/rebuild/src/compiled/00/ca/global_floor1pack_00ca17c0.cpp b/rebuild/src/compiled/00/ca/global_floor1pack_00ca17c0.cpp
+index ff7c27010d..40b97f8f28 100644
+--- a/rebuild/src/compiled/00/ca/global_floor1pack_00ca17c0.cpp
++++ b/rebuild/src/compiled/00/ca/global_floor1pack_00ca17c0.cpp
+@@ -46,7 +46,9 @@ extern "C" void __fastcall oggpack_write(oggpack_buffer*,unsigned long,int);
+ #ifdef _MSC_VER
+ #pragma auto_inline(off)
+ #endif
+-extern "C" int __fastcall ilog2(unsigned int v){
++extern "C" {
++/* floor1.c static, 0x00CA17A0: retail has one ilog2 per file */
++static int __fastcall ilog2(unsigned int v){
+   int ret=0;
+   if(v)--v;
+   while(v){
+@@ -55,6 +57,7 @@ extern "C" int __fastcall ilog2(unsigned int v){
+   }
+   return(ret);
+ }
++}
+ #ifdef _MSC_VER
+ #pragma auto_inline(on)
+ #endif
+diff --git a/rebuild/src/compiled/00/ca/libvorbis_ilog2_00ca17a0.cpp b/rebuild/src/compiled/00/ca/libvorbis_ilog2_00ca17a0.cpp
+index e08191a1fe..0f37f82085 100644
+--- a/rebuild/src/compiled/00/ca/libvorbis_ilog2_00ca17a0.cpp
++++ b/rebuild/src/compiled/00/ca/libvorbis_ilog2_00ca17a0.cpp
+@@ -1,19 +1,12 @@
+ // libvorbis::ilog2(unsigned int v) -- libvorbis floor1.c static helper: the bit length of v - 1 (0 for 0 and 1)
+ // Leaf: @ilog2@4
++// Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ca17a0, 24 bytes, v in ecx, plain `ret` (the LTCG __fastcall shape of the library's
+ //   register-argument functions). libvorbis 1.0.1 lib/floor1.c `static int ilog2(unsigned int v)` (libpk's statically linked
+ //   Xiph libvorbis, "Xiph.Org libVorbis I 20030909").
+ // Identity (probable): its caller 0x00CA17C0 is floor1.c's floor1_pack: `oggpack_write(opb, info->mult - 1, 2)` (0x00CA18C2, `dec edx ; push 2`) then `ilog2(maxposit)` (0x00CA18D0). Each libvorbis file that needs it has its own static copy (no identical-code folding).
+ // Shape (family L136): the libvorbis body verbatim; `if (v) --v;` folds into `test ecx,ecx ; je ; dec ecx ; je`, the loop
+ //   head aligned with a 7-byte `lea esp,[esp]`.
+-extern "C" int __fastcall ilog2(unsigned int v)
+-{
+-    int ret = 0;
+-    if (v)
+-        --v;
+-    while (v) {
+-        ret++;
+-        v >>= 1;
+-    }
+-    return (ret);
+-}
+\ No newline at end of file
++// TU: a file static of floor1.c, compiled with its caller 0x00CA17C0, whose source is included below with no code of its own (Option S). Internal linkage:
++//   the other copies of ilog2 in retail belong to other files of the library.
++#include "../src/compiled/00/ca/global_floor1pack_00ca17c0.cpp"

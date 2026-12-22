@@ -1,0 +1,10 @@
+address	field	old	new
+00ca17a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ca8880	Module	_gapscan	CBaseOutputPin
+00ca8890	Module	_gapscan	CBaseOutputPin
+00ca88a0	Module	_gapscan	CBaseOutputPin
+00caa3b0	Module	_gapscan	CMemAllocator
+00caa6e0	Module	CTexture	QzCComPtr<IPinConnection>
+00cacd60	Module	CTexture	CBaseDispatch
+00caeea0	Module	_global	CGenericList<CDeferredCommand>
+00caefb0	Module	CBase_00caefb0	CMediaPosition

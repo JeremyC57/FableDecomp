@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c8db60	@ilog2@4	@ilog2@4	.text	.text
+00c8e6e0	__vorbis_pack_info	__vorbis_pack_info	??_C@_06EFKACOKC@vorbis?$AA@	??_C@_06EFKACOKC@vorbis?$AA@
+00c8f060	@ilog2@4	@ilog2@4	.text	.text
+00c8f200	__vds_shared_init@12	__vds_shared_init@12	__floor_P	__floor_P
+00c8f5f0	@vorbis_analysis_init@8	@vorbis_analysis_init@8	__floor_P	__floor_P
+00c8ff00	@vorbis_synthesis_init@8	@vorbis_synthesis_init@8	__floor_P	__floor_P
+00ca17a0	@ilog2@4	@ilog2@4	.text	.text
+00ca17c0	@floor1_pack@8	@floor1_pack@8	.text	.text
+00caeea0	_Forward	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	_ForwardTarget_00cb1890	??1CBaseList@@QAE@XZ

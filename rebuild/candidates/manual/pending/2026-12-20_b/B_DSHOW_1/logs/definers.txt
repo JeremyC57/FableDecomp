@@ -1,0 +1,2 @@
+landed rows that emit one of the new names, compiled at HEAD and compared with the home (bytes and relocations; {} = no code or data refers to the copy)
+00caeea0 00caf500 IDENTICAL home 5 copy 5 {'.text$x#14': 2}

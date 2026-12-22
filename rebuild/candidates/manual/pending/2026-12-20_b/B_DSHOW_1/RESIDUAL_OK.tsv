@@ -1,0 +1,8 @@
+symbol	reason
+?Get@T@@QAEHH@Z	respell_batch: the text census greps `T::Get`, which also matches 36 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CA8880
+?Get@T@@QAEHH@Z	respell_batch: the text census greps `T::Get`, which also matches 36 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CA8890
+?Get@T@@QAEHH@Z	respell_batch: the text census greps `T::Get`, which also matches 36 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CA88A0
+?Hook@T@@QAEXXZ	respell_batch: the text census greps `T::Hook`, which also matches 237 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CAA3B0
+?Uninitialise@CTexture@@QAEXXZ	respell_batch: the text census greps `CTexture::Uninitialise`, which also matches 27 other landed rows and 27 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CAA6E0
+?Uninitialise@CTexture@@QAEXXZ	respell_batch: the text census greps `CTexture::Uninitialise`, which also matches 27 other landed rows and 27 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CACD60
+_Forward	respell_batch: the text census greps `?::?`, which also matches 2028 other landed rows and 822 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CAEEA0

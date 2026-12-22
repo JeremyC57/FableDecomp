@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	??1CAudioObjectBase00caefb0@@UAE@XZ	00caefb0	00cafd90	respell_batch B_DSHOW_1: every binder of this spelling is respelt (00caefb0)
+rewitness	_ForwardTarget_00cb1890	00cb1890	00cb0ca0	respell_batch B_DSHOW_1: the witness is respelt; 1 binders remain
+add	?EndOfStream@CBaseOutputPin@@UAGJXZ	00ca8880	00ca8880	respell_batch B_DSHOW_1: the PDB spelling, bound by 00ca8880
+add	?BeginFlush@CBaseOutputPin@@UAGJXZ	00ca8890	00ca8890	respell_batch B_DSHOW_1: the PDB spelling, bound by 00ca8890
+add	?EndFlush@CBaseOutputPin@@UAGJXZ	00ca88a0	00ca88a0	respell_batch B_DSHOW_1: the PDB spelling, bound by 00ca88a0
+add	?Free@CMemAllocator@@MAEXXZ	00caa3b0	00caa3b0	respell_batch B_DSHOW_1: the PDB spelling, bound by 00caa3b0
+add	??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ	00caa6e0	00caa6e0	respell_batch B_DSHOW_1: the PDB spelling, bound by 00caa6e0
+add	??1CBaseDispatch@@QAE@XZ	00cacd60	00cacd60	respell_batch B_DSHOW_1: the PDB spelling, bound by 00cacd60
+add	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	00caeea0	00caeea0	respell_batch B_DSHOW_1: the PDB spelling, bound by 00caeea0
+add	??1CMediaPosition@@UAE@XZ	00caefb0	00caefb0	respell_batch B_DSHOW_1: the PDB spelling, bound by 00caefb0
+add	__ehhandler$??1CMediaPosition@@UAE@XZ	012171c7	00caefb0	respell_batch B_DSHOW_1: the PDB spelling, bound by 00caefb0

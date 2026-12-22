@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00ca8880	B4DS	self	self	hand_port	?EndOfStream@CBaseOutputPin@@UAGJXZ	00ca8880	
+00ca8890	B4DS	self	self	hand_port	?BeginFlush@CBaseOutputPin@@UAGJXZ	00ca8890	
+00ca88a0	B4DS	self	self	hand_port	?EndFlush@CBaseOutputPin@@UAGJXZ	00ca88a0	
+00caa3b0	B4DS	self	self	hand_port	?Free@CMemAllocator@@MAEXXZ	00caa3b0	
+00caa6e0	B4DS	self	self	hand_port	??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ	00caa6e0	
+00cacd60	B4DS	self	self	hand_port	??1CBaseDispatch@@QAE@XZ	00cacd60	
+00caeea0	B4DS	self	self	hand_port	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	00caeea0	
+00caefb0	B4DS	self	self	hand_port	??1CMediaPosition@@UAE@XZ	00caefb0	
