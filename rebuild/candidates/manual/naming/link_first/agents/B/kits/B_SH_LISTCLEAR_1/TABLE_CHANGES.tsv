@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+rewitness	??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z	0042ab01	0041e3f6	respell_batch: 0x0041E3F6 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?LinearInsert_00a33780@@YIXPAUSPair@@0U1@USCompare@@@Z	00a33780	00a340f0	respell_batch B_SH_LISTCLEAR_1: every binder of this spelling is respelt (00a340f0)
+delete	?__copy_backward_00a31480@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	00a31480	00a33780	respell_batch B_SH_LISTCLEAR_1: every binder of this spelling is respelt (00a33780)
+delete	?__unguarded_linear_insert_00a31280@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z	00a31280	00a33780	respell_batch B_SH_LISTCLEAR_1: every binder of this spelling is respelt (00a33780)
+delete	?clear@list_T_00442330@std@@QAEXXZ	00441140	00442330	respell_batch B_SH_LISTCLEAR_1: every binder of this spelling is respelt (00442330)
+delete	?clear@list_T_00443290@std@@QAEXXZ	00441140	00443290	respell_batch B_SH_LISTCLEAR_1: every binder of this spelling is respelt (00443290)
+delete	?clear@list_T_00742260@std@@QAEXXZ	0073e6a0	00742260	respell_batch B_SH_LISTCLEAR_1: every binder of this spelling is respelt (00742260)
+delete	?clear@list_T_00743220@std@@QAEXXZ	0073e6a0	00743220	respell_batch B_SH_LISTCLEAR_1: every binder of this spelling is respelt (00743220)
+add	??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ	00442330	00442330	respell_batch B_SH_LISTCLEAR_1: the PDB spelling, bound by 00442330
+add	??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ	00443290	00443290	respell_batch B_SH_LISTCLEAR_1: the PDB spelling, bound by 00443290
+add	??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ	00742260	00742260	respell_batch B_SH_LISTCLEAR_1: the PDB spelling, bound by 00742260
+add	??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ	00743220	00743220	respell_batch B_SH_LISTCLEAR_1: the PDB spelling, bound by 00743220
+add	??$__copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a31480	00a31480	respell_batch B_SH_LISTCLEAR_1: the PDB spelling, bound by 00a31480
+add	??$__linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a33780	00a33780	respell_batch B_SH_LISTCLEAR_1: the PDB spelling, bound by 00a33780
