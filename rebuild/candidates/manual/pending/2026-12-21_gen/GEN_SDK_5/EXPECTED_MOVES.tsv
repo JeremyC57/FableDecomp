@@ -1,0 +1,16 @@
+address	from	to
+00c4d740	split_unknown	agree_descriptive
+00c557f0	split_unknown	agree_descriptive
+00c55800	generated_linkonly	agree_descriptive
+00c55810	generated_linkonly	agree_descriptive
+00c55820	standin	agree_descriptive
+00c55b70	split_unknown	agree_descriptive
+00c55c80	split_unknown	agree_descriptive
+00c55cd0	split_unknown	agree_descriptive
+00c56290	agree_unverified	agree_descriptive
+00c56420	agree_unverified	agree_descriptive
+00c71420	standin	agree_descriptive
+00c715d0	split_unknown	agree_descriptive
+00c716c0	split_unknown	agree_descriptive
+01216210	standin	agree_std
+012b8c18	split_unknown	agree_descriptive
