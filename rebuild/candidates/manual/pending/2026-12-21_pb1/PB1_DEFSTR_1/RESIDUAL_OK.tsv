@@ -1,0 +1,2 @@
+symbol	reason
+?SetToMinusOne@C@@QAEPAU1@XZ	respell_batch: the text census greps `C::SetToMinusOne`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0042D9D0

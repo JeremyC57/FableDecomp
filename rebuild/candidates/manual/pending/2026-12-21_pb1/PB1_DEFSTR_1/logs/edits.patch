@@ -1,0 +1,838 @@
+diff --git a/rebuild/src/compiled/00/42/global_FieldSetToMinusOne_0042d9d0.cpp b/rebuild/src/compiled/00/42/global_FieldSetToMinusOne_0042d9d0.cpp
+index 54f697f7d7..8a50e9fa74 100644
+--- a/rebuild/src/compiled/00/42/global_FieldSetToMinusOne_0042d9d0.cpp
++++ b/rebuild/src/compiled/00/42/global_FieldSetToMinusOne_0042d9d0.cpp
+@@ -1,10 +1,35 @@
+-struct C {
+-    int field0;
+-    C* SetToMinusOne();
++// Leaf: ??0CDefString@@QAE@XZ
++// Name fix (PB1, kit PB1_DEFSTR_1): self respelt from ?SetToMinusOne@C@@QAEPAU1@XZ to the Ego_r.pdb + FableWin.pdb spelling
++//   ??0CDefString@@QAE@XZ that the landed caller(s) already bind (wrong binding: they bound a non-row pick-any copy). The row emits the body
++//   from the copy owner 0x0042D9E0's own declarations as the pick-any COMDAT through the address-of helper (rule-3 inline + address-of
++//   home); comdat_cmp IDENTICAL to 0x0042D9E0's copy, grade MATCH.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_PDCB_TYPED_MEMBERS
++#define FABLE_PDCB_TYPED_MEMBERS
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#include <new>
++#include "engine/CDefString.h"
++#include "engine/CVectorMap.h"
++#include "engine/CParentDefClassBase.h"
++namespace {
++class __declspec(novtable) TDefClassBaseUse : public CParentDefClassBase {
++public:
++    TDefClassBaseUse();
+ };
++}
+ 
+-C* C::SetToMinusOne()
++namespace {
++// Construction scaffolding (rule 3 home helper): the out-of-line construction makes VC7.1 emit the inline constructor's COMDAT
++//   in this unit (retail 0x0042D9D0 is that out-of-line copy); file-local, never called.
++#pragma inline_depth(0)
++CDefString* ConstructOne()
+ {
+-    this->field0 = -1;
+-    return this;
++    return new CDefString();
++}
++#pragma inline_depth()
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/44/CActionUseDef_CActionUseDef_0044c253.cpp b/rebuild/src/compiled/00/44/CActionUseDef_CActionUseDef_0044c253.cpp
+index b498e51289..a2449f7366 100644
+--- a/rebuild/src/compiled/00/44/CActionUseDef_CActionUseDef_0044c253.cpp
++++ b/rebuild/src/compiled/00/44/CActionUseDef_CActionUseDef_0044c253.cpp
+@@ -5,6 +5,9 @@
+ // Callees: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
+ // Shape (family M032, representative 0x0044C253): `optimize("s", on)` -- the base constructor out of line, the vtable store,
+ //   then the member's inline default constructor as a size-form store (`or dword ptr [esi + 0x28], 0xffffffff`).
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
+ #pragma optimize("s", on)
+ class CDefinitionManager;
+ class CResource {                                         // vptr + CResource members (Ego_r.pdb, 0x1c bytes)
+@@ -26,7 +29,6 @@ class CSubDefClassBase : public CDefClassBase {
+ public:
+     CSubDefClassBase();                                   // 0x0044C0C0
+ };
+-class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
+ enum ETutorialCategory { TUTORIAL_CATEGORY_NONE = 0 };
+ class CActionUseDef : public CSubDefClassBase {
+ public:
+diff --git a/rebuild/src/compiled/00/44/CCarrySlotDef_CCarrySlotDef_0044c1dc.cpp b/rebuild/src/compiled/00/44/CCarrySlotDef_CCarrySlotDef_0044c1dc.cpp
+index ea35772d15..2769915749 100644
+--- a/rebuild/src/compiled/00/44/CCarrySlotDef_CCarrySlotDef_0044c1dc.cpp
++++ b/rebuild/src/compiled/00/44/CCarrySlotDef_CCarrySlotDef_0044c1dc.cpp
+@@ -6,12 +6,14 @@
+ // Callees: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
+ // Shape (family K089, representative 0x0044C1DC): the implicit-style default constructor in a size TU: the base call, the
+ //   vtable store, each CDefString's inline `TablePos(-1)` as `or dword ptr [m],-1`; the POD members stay uninitialised.
+-#pragma optimize("s", on)
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+ class CDefString {                                       // 4 bytes, an index into the def string table
+ public:
+     long TablePos;
+     CDefString() : TablePos(-1) { }
+ };
++#pragma optimize("s", on)
+ class CSubDefClassBase {                                            // retail 0x28 bytes (members not touched here)
+ public:
+     CSubDefClassBase();                                             // 0x0044C0C0
+diff --git a/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp b/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp
+index 5959e54f28..c19eef23a6 100644
+--- a/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp
+@@ -6,11 +6,13 @@
+ // header is a flat POD, so the `_Retail` model carries the constructor. The zero float goes through
+ // `fldz ; fstp` while -1.0f is an immediate store, and the def string's -1 is `or dword ptr,-1`:
+ // both are the size optimiser's choices (`#pragma optimize("s", on)`).
+-#pragma optimize("s", on)
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+ class CDefString { public:
+     long TablePos;
+     CDefString() : TablePos(-1) { }
+ };
++#pragma optimize("s", on)
+ 
+ struct CCombatAbilityData_Retail {
+     virtual void v00();
+diff --git a/rebuild/src/compiled/00/45/CInventoryDef_CInventoryDef_004550ac.cpp b/rebuild/src/compiled/00/45/CInventoryDef_CInventoryDef_004550ac.cpp
+index 813c8b49a5..0e24bcdbaf 100644
+--- a/rebuild/src/compiled/00/45/CInventoryDef_CInventoryDef_004550ac.cpp
++++ b/rebuild/src/compiled/00/45/CInventoryDef_CInventoryDef_004550ac.cpp
+@@ -10,6 +10,12 @@
+ //   long, and C2DVector / CEngineGraphic (long, two floats, two bools: 14 bytes) are 2-byte aligned (the PDB offsets
+ //   0x264, 0x272, 0xa4a, the retail inline stride 0xe). No engine header.
+ #pragma optimize("y", off)
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:
++    long TablePos;
++    CDefString() : TablePos(-1) {}
++};
+ #pragma optimize("s", on)
+ #pragma pack(push, 2)
+ class C2DVector { public: float X, Y; };
+@@ -25,10 +31,6 @@ class CEngineGraphic { public:
+ #include "engine/C3DVector.h"
+ class CRGBColour { public: unsigned char B, G, R, A; };
+ enum EInventoryIdentifier { INVENTORY_IDENTIFIER_0 };
+-class CDefString { public:
+-    long TablePos;
+-    CDefString() : TablePos(-1) {}
+-};
+ struct CRetailVector {                                 // STLport vector (12 bytes)
+     void* _M_start;
+     void* _M_finish;
+diff --git a/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp b/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp
+index 42f5a3f7a8..087202fe90 100644
+--- a/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp
++++ b/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp
+@@ -13,6 +13,12 @@
+ // the combo bounds +0x78/+0x7c.
+ // Shape: vtable store, the two CDefString inline constructors as `or dword ptr [..],-1` (size-optimised def
+ // module, `#pragma optimize("s", on)`), the vector's three zero stores, the package's out-of-line constructor.
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:                             // a def-name table index, -1 = none
++    long m_index;
++    CDefString() : m_index(-1) { }
++};
+ #pragma optimize("s", on)
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+@@ -33,10 +39,6 @@ struct CRetailVector {                          // STLport _Vector_base: _M_star
+     CRetailVector() : first(0), last(0), end(0) { }
+ };
+ 
+-class CDefString { public:                             // a def-name table index, -1 = none
+-    long m_index;
+-    CDefString() : m_index(-1) { }
+-};
+ 
+ class CHeroAbilityStatPackage { public:
+     long m_stats[4];                            // 16 bytes (PDB)
+diff --git a/rebuild/src/compiled/00/45/CRegionDef_CRegionDef_004564b5.cpp b/rebuild/src/compiled/00/45/CRegionDef_CRegionDef_004564b5.cpp
+index 2cd83f3607..f4a04c8a81 100644
+--- a/rebuild/src/compiled/00/45/CRegionDef_CRegionDef_004564b5.cpp
++++ b/rebuild/src/compiled/00/45/CRegionDef_CRegionDef_004564b5.cpp
+@@ -11,6 +11,12 @@
+ // Shape: the body is empty -- only member objects with inline constructors run (each vector map zeroes its pointers and
+ // its flag through eax, the def string stores -1 as `or dword ptr [esi+74h],-1`); that `or` marks a size-optimised TU.
+ // Leaf: ??0CRegionDef
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:
++    long TablePos;                                      // +0x00
++    CDefString() : TablePos(-1) {}
++};
+ #pragma optimize("s", on)
+ 
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+@@ -30,10 +36,6 @@ template <class K, class V, class C> class CVectorMap { public:   // retail: vec
+ };
+ 
+ class CSoundPair;
+-class CDefString { public:
+-    long TablePos;                                      // +0x00
+-    CDefString() : TablePos(-1) {}
+-};
+ 
+ class CSoundMap { public:
+     CVectorMap<unsigned long, CSoundPair, CKeyPairCompareLess<unsigned long, CSoundPair> > SoundMap;      // +0x00
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesBulletTimeDef_CSpecialAbilitiesBulletTimeDef_00457537.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesBulletTimeDef_CSpecialAbilitiesBulletTimeDef_00457537.cpp
+index 08a30188b2..24431ce314 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesBulletTimeDef_CSpecialAbilitiesBulletTimeDef_00457537.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesBulletTimeDef_CSpecialAbilitiesBulletTimeDef_00457537.cpp
+@@ -7,13 +7,15 @@
+ // Layout: PDB (Ego_r) names; the TLC def base is 0x3c bytes (PDB 0x40), so every retail offset is the PDB offset - 4.
+ //   Retail vectors are 12-byte STLport vectors. Local model: engine/CParentDefClassBase.h is a flat generated layout
+ //   without the virtual table or constructor needed here.
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public: long TablePos; CDefString() : TablePos(-1) {} };
+ #pragma optimize("s", on)
+ class CParentDefClassBase { public:
+     virtual void VFunc00();                             // polymorphic root; slot contents irrelevant here
+     unsigned char _base[0x38];                          // +0x04..+0x3b
+     CParentDefClassBase();                              // 0x00430370
+ };
+-class CDefString { public: long TablePos; CDefString() : TablePos(-1) {} };
+ template<class T> struct CRetailVector {                // STLport vector: begin/end/capacity
+     T* m_first; T* m_last; T* m_end;
+     CRetailVector() : m_first(0), m_last(0), m_end(0) {}
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesLightningSpellDef_CSpecialAbilitiesLightningSpellDef_00457b8b.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesLightningSpellDef_CSpecialAbilitiesLightningSpellDef_00457b8b.cpp
+index 2ea15b3bdd..89833ea855 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesLightningSpellDef_CSpecialAbilitiesLightningSpellDef_00457b8b.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesLightningSpellDef_CSpecialAbilitiesLightningSpellDef_00457b8b.cpp
+@@ -7,6 +7,12 @@
+ // Shape: size-optimised def module (`#pragma optimize("s", on)`): the code generator forms `lea ecx,[esi+N]` only where it is
+ // shorter than three direct stores, so the five vectors that fit disp8 (+0x3c..+0x74) are stored directly and the rest go
+ // through ecx; the four -1 CDefStrings share `or eax,-1`. Local model: engine/CParentDefClassBase.h is a flat generated layout.
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:                             // def-table string index, -1 = none
++    long TablePos;
++    CDefString() : TablePos(-1) { }
++};
+ #pragma optimize("s", on)
+ class CParentDefClassBase { public:
+     virtual void v00();
+@@ -14,10 +20,6 @@ class CParentDefClassBase { public:
+     CParentDefClassBase();                      // 0x00430370
+ };
+ 
+-class CDefString { public:                             // def-table string index, -1 = none
+-    long TablePos;
+-    CDefString() : TablePos(-1) { }
+-};
+ 
+ template <class T>
+ struct CAllocProxy {                            // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own ctor
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiArrowDef_CSpecialAbilitiesMultiArrowDef_0045725b.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiArrowDef_CSpecialAbilitiesMultiArrowDef_0045725b.cpp
+index 096f040a30..7b7b9ab854 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiArrowDef_CSpecialAbilitiesMultiArrowDef_0045725b.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiArrowDef_CSpecialAbilitiesMultiArrowDef_0045725b.cpp
+@@ -1,6 +1,5 @@
+ // CSpecialAbilitiesMultiArrowDef::CSpecialAbilitiesMultiArrowDef() -- the def constructor: the out-of-line CParentDefClassBase() 0x00430370, the CSpecialAbilitiesMultiArrowDef vtable, then the members' constructors
+ // Leaf: ??0CSpecialAbilitiesMultiArrowDef@@QAE@XZ
+-#pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x0045725B. Identity: the vtable it stores, 0x01234194, is RTTI .?AVCSpecialAbilitiesMultiArrowDef@@ : CParentDefClassBase
+ //   (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??0CSpecialAbilitiesMultiArrowDef@@QAE@XZ.
+ // Callees: CParentDefClassBase::CParentDefClassBase 0x00430370 (Ego_r.pdb / FableWin.pdb ??0CParentDefClassBase@@QAE@XZ), the shared
+@@ -14,6 +13,9 @@
+ #include "stlport/fable_containers.h"
+ #include "fable_string.h"
+ #include "engine/CDefString.h"
++// The size pragma follows the #include block: engine/CDefString.h is compiled under the command-line setting, so the default
++//   constructor's out-of-line copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++#pragma optimize("s",on)
+ class CPersistContext;
+ 
+ class CSpecialAbilitiesMultiArrowDef : public CParentDefClassBase {
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_CSpecialAbilitiesPhysicalShieldDef_00457776.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_CSpecialAbilitiesPhysicalShieldDef_00457776.cpp
+index f3e42e279c..2a745a3ac6 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_CSpecialAbilitiesPhysicalShieldDef_00457776.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_CSpecialAbilitiesPhysicalShieldDef_00457776.cpp
+@@ -11,16 +11,18 @@
+ // Shape: size-optimised def module (`or [m],-1`, `lea ecx` vector zeroing through one shared zero register): the lone
+ //   CDefStrings use the inline `TablePos(-1)` ctor, the arrays go through the iterator with the out-of-line copy (held
+ //   in edi for both calls); an empty ctor body, as the landed CSpecialAbilitiesMultiStrikeDef ctor 0x00457178.
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:
++    long TablePos;
++    CDefString() : TablePos(-1) {}                 // out-of-line copy 0x0042D9D0 for the arrays
++};
+ #pragma optimize("s", on)
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+ //   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+-class CDefString { public:
+-    long TablePos;
+-    CDefString() : TablePos(-1) {}                 // out-of-line copy 0x0042D9D0 for the arrays
+-};
+ template <class T> struct CRetailVector {          // retail std::vector<T> (12 bytes)
+     T* m_first; T* m_last; T* m_end;
+     CRetailVector() : m_first(0), m_last(0), m_end(0) {}
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesSummonSpellDef_CSpecialAbilitiesSummonSpellDef_00457da9.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesSummonSpellDef_CSpecialAbilitiesSummonSpellDef_00457da9.cpp
+index bab36da360..00d3780bd3 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesSummonSpellDef_CSpecialAbilitiesSummonSpellDef_00457da9.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesSummonSpellDef_CSpecialAbilitiesSummonSpellDef_00457da9.cpp
+@@ -10,6 +10,12 @@
+ // Shape: vtable store, the first vector's three zero stores, the CDefString's inline constructor as
+ // `or dword ptr [esi+48h],-1` (the size-optimised def module, `#pragma optimize("s", on)`), the second
+ // vector, then the two out-of-line CCharString default constructors in declaration order.
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:                             // a def-name table index, -1 = none
++    long m_index;
++    CDefString() : m_index(-1) { }
++};
+ #pragma optimize("s", on)
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+@@ -30,10 +36,6 @@ struct CRetailVector {                          // STLport _Vector_base: _M_star
+     CRetailVector() : first(0), last(0), end(0) { }
+ };
+ 
+-class CDefString { public:                             // a def-name table index, -1 = none
+-    long m_index;
+-    CDefString() : m_index(-1) { }
+-};
+ 
+ class CCharString {
+ public:
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_CSpecialAbilitiesThunderLightningStormDef_00457f73.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_CSpecialAbilitiesThunderLightningStormDef_00457f73.cpp
+index a6768033bd..68cf062dca 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_CSpecialAbilitiesThunderLightningStormDef_00457f73.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_CSpecialAbilitiesThunderLightningStormDef_00457f73.cpp
+@@ -6,12 +6,14 @@
+ // Callees: CParentDefClassBase::CParentDefClassBase() 0x00430370.
+ // Shape (family K089, representative 0x0044C1DC): the implicit-style default constructor in a size TU: the base call, the
+ //   vtable store, each CDefString's inline `TablePos(-1)` as `or dword ptr [m],-1`; the POD members stay uninitialised.
+-#pragma optimize("s", on)
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+ class CDefString {                                       // 4 bytes, an index into the def string table
+ public:
+     long TablePos;
+     CDefString() : TablePos(-1) { }
+ };
++#pragma optimize("s", on)
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+ //   operator= 0x00431ED0).
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_scalardeletingdestructor_00458017.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_scalardeletingdestructor_00458017.cpp
+index ecdb126cf4..e236b3ccae 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_scalardeletingdestructor_00458017.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_scalardeletingdestructor_00458017.cpp
+@@ -1,6 +1,5 @@
+ // CSpecialAbilitiesThunderLightningStormDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit ~CSpecialAbilitiesThunderLightningStormDef expanded (the members' destructors, then the out-of-line ~CParentDefClassBase 0x00430300), then operator delete when bit 0 of the flags is set
+ // Leaf: ??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z
+-#pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x00458017. Identity: slot 0 of vtable 0x01234814, RTTI .?AVCSpecialAbilitiesThunderLightningStormDef@@ : CParentDefClassBase
+ //   (ghidra_out/rtti_bases.tsv; the catalog name agrees).
+ // Callees: CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), operator delete 0x00BFE9BC; the shared
+@@ -13,6 +12,9 @@
+ #include "engine/CParentDefClassBase.h"
+ #include "fable_string.h"
+ #include "engine/CDefString.h"
++// The size pragma follows the #include block: engine/CDefString.h is compiled under the command-line setting, so the default
++//   constructor's out-of-line copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++#pragma optimize("s",on)
+ class CPersistContext;
+ 
+ class CSpecialAbilitiesThunderLightningStormDef : public CParentDefClassBase {
+diff --git a/rebuild/src/compiled/00/45/CThingShotDef_CThingShotDef_00458d3f.cpp b/rebuild/src/compiled/00/45/CThingShotDef_CThingShotDef_00458d3f.cpp
+index 634bb2ea73..5499ad83de 100644
+--- a/rebuild/src/compiled/00/45/CThingShotDef_CThingShotDef_00458d3f.cpp
++++ b/rebuild/src/compiled/00/45/CThingShotDef_CThingShotDef_00458d3f.cpp
+@@ -1,4 +1,10 @@
+ // Leaf: ??0CThingShotDef@@QAE@XZ
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:                        // a def-name table position, -1 = none (inline ctor)
++    long TablePos;
++    CDefString() : TablePos(-1) { }
++};
+ #pragma optimize("s", on)
+ // CThingShotDef::CThingShotDef() -- CParentDefClassBase(), vtable, ShotDefinitionClassName (-1) and two zeroed CFloatRange members
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00458D3F, oracle length 42 bytes. Size-optimised TU
+@@ -22,10 +28,6 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
+-class CDefString { public:                        // a def-name table position, -1 = none (inline ctor)
+-    long TablePos;
+-    CDefString() : TablePos(-1) { }
+-};
+ 
+ class CFloatRange { public:                       // Ego_r.pdb CFloatRange (8 bytes), zeroed by its inline ctor
+     float HighValue;
+diff --git a/rebuild/src/compiled/00/45/CVillagerInteractionsDef_CVillagerInteractionsDef_00456f09.cpp b/rebuild/src/compiled/00/45/CVillagerInteractionsDef_CVillagerInteractionsDef_00456f09.cpp
+index 56861071a0..2f26ae6192 100644
+--- a/rebuild/src/compiled/00/45/CVillagerInteractionsDef_CVillagerInteractionsDef_00456f09.cpp
++++ b/rebuild/src/compiled/00/45/CVillagerInteractionsDef_CVillagerInteractionsDef_00456f09.cpp
+@@ -6,12 +6,14 @@
+ // Callees: CParentDefClassBase::CParentDefClassBase() 0x00430370.
+ // Shape (family K089, representative 0x0044C1DC): the implicit-style default constructor in a size TU: the base call, the
+ //   vtable store, each CDefString's inline `TablePos(-1)` as `or dword ptr [m],-1`; the POD members stay uninitialised.
+-#pragma optimize("s", on)
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+ class CDefString {                                       // 4 bytes, an index into the def string table
+ public:
+     long TablePos;
+     CDefString() : TablePos(-1) { }
+ };
++#pragma optimize("s", on)
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+ //   operator= 0x00431ED0).
+diff --git a/rebuild/src/compiled/00/46/STLvector_resize_0046aca8.cpp b/rebuild/src/compiled/00/46/STLvector_resize_0046aca8.cpp
+index cf4c089b4f..48acec1980 100644
+--- a/rebuild/src/compiled/00/46/STLvector_resize_0046aca8.cpp
++++ b/rebuild/src/compiled/00/46/STLvector_resize_0046aca8.cpp
+@@ -10,12 +10,14 @@
+ // Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`. CSoundBankEntry() initialises only ID (`and [ebp-14h],0`); the
+ //   three CDefString members are `or -1`; DVD stays uninitialised.
+ #pragma optimize("y", off)
+-#pragma optimize("s", on)
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+ class CDefString {
+ public:
+     long Index;
+     CDefString() : Index(-1) { }
+ };
++#pragma optimize("s", on)
+ 
+ class CSoundBankEntry {
+ public:
+diff --git a/rebuild/src/compiled/00/46/STLvector_resize_0046b65a.cpp b/rebuild/src/compiled/00/46/STLvector_resize_0046b65a.cpp
+index 0cd01a0fe2..ce23a8c640 100644
+--- a/rebuild/src/compiled/00/46/STLvector_resize_0046b65a.cpp
++++ b/rebuild/src/compiled/00/46/STLvector_resize_0046b65a.cpp
+@@ -9,12 +9,14 @@
+ // Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`; CMusicEntry() : ID(0), Gain(0.0f), CacheToHD(false) with the
+ //   CDefString's -1: `and [ebp-10h],0 ; fldz ; or [ebp-0Ch],-1 ; fstp [ebp-8] ; ... mov byte [ebp-4],0`.
+ #pragma optimize("y", off)
+-#pragma optimize("s", on)
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+ class CDefString {
+ public:
+     long Index;
+     CDefString() : Index(-1) { }
+ };
++#pragma optimize("s", on)
+ 
+ class CMusicEntry {
+ public:
+diff --git a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCBrainBehaviour_0046712b.cpp b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCBrainBehaviour_0046712b.cpp
+index c299aee813..54bd55d081 100644
+--- a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCBrainBehaviour_0046712b.cpp
++++ b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCBrainBehaviour_0046712b.cpp
+@@ -16,6 +16,13 @@
+ //   down-counter. The size TU keeps the one-argument resize out of line unless __forceinline.
+ #include "fable_compiler.h"
+ #pragma optimize("y", off)
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString {
++public:
++    long TablePos;                                          // +0x00
++    CDefString() : TablePos(-1) {}
++};
+ #pragma optimize("s", on)
+ #include "engine/CMemoryDataInputStream.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+@@ -55,11 +62,6 @@ public:
+ };
+ }
+ 
+-class CDefString {
+-public:
+-    long TablePos;                                          // +0x00
+-    CDefString() : TablePos(-1) {}
+-};
+ 
+ class CBrainBehaviour {                                    // 12 bytes
+ public:
+diff --git a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCDefString_00465852.cpp b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCDefString_00465852.cpp
+index 459b3c3eda..eea0923d6b 100644
+--- a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCDefString_00465852.cpp
++++ b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCDefString_00465852.cpp
+@@ -54,12 +54,15 @@ public:
+ };
+ }
+ 
++#pragma optimize("", on)    // the CDefString model is compiled under the command-line setting: its out-of-line default constructor is retail's 9-byte copy (0x0042D9D0)
+ class CDefString {
+ public:
+     long TablePos;                                          // +0x00
+     CDefString() : TablePos(-1) {}
+     void TransferBinaryIn(CMemoryDataInputStreamReader& stream);   // 0x0044FC00
+ };
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ 
+ template <class T> struct CPersistTraits;
+ template <> struct CPersistTraits<CDefString> {
+diff --git a/rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00479574.cpp b/rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00479574.cpp
+index 1d6282458d..0afbe85fa8 100644
+--- a/rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00479574.cpp
++++ b/rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00479574.cpp
+@@ -8,6 +8,9 @@
+ //   store, then each STLport vector's inline default constructor (three zero stores; CDefString's inline constructor is the `or -1`).
+ // Header debt: the base is modelled by its retail size, the scalar members before the first vector as opaque bytes
+ //   (Ego_r.pdb: none).
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
+ #pragma optimize("s", on)
+ namespace std {
+ template <class _Tp> class allocator { public: allocator() { } };
+@@ -28,7 +31,6 @@ public:
+     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+ };
+ }
+-class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
+ enum EOpinionAttitudeType { EOPINIONATTITUDETYPE_NONE = 0 };
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+diff --git a/rebuild/src/compiled/00/47/CSoundMap_TransferBinaryIn_0047042a.cpp b/rebuild/src/compiled/00/47/CSoundMap_TransferBinaryIn_0047042a.cpp
+index a6fa271e8a..94aae00220 100644
+--- a/rebuild/src/compiled/00/47/CSoundMap_TransferBinaryIn_0047042a.cpp
++++ b/rebuild/src/compiled/00/47/CSoundMap_TransferBinaryIn_0047042a.cpp
+@@ -2,6 +2,19 @@
+ // Grade: RELOCATION_MATCH -- w24A: the one SIB operand order (`lea ecx,[eax+ecx+4]`, 0x004706C9: index * 8 first) comes from the release ASSERT of CArray<T>::operator[]: with its dead arm (fable_assert.h; FABLE_RETAIL_CARRAY_INDEX_ASSERT, engine/CArray.h) in the indexer the second `CriteriaMap[j]` access comes out index-first as retail, without it begin-first (graded both ways; cause not measured). No spelling of the element access itself moves it (Q9 and earlier: 11 inert probes).
+ // Leaf: ?TransferBinaryIn@CSoundMap@@QAEXAAVCMemoryDataInputStream@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0047042A, 716 bytes, thiscall `ret 4`, size-optimised def TU (`mov ebp,esp` frame).
++// engine/CDefString.h is included above the size pragma (with this unit's own opt-ins) so that its inline default constructor's out-of-line
++//   copy is compiled under the command-line setting: retail's 9-byte ??0CDefString (0x0042D9D0). The later includes of it are no-ops.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_TRANSFER
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CSOUNDMAP
++#define FABLE_RETAIL_ASSERT_DEAD_ARM
++#define FABLE_RETAIL_CARRAY_INDEX_ASSERT
++#include "engine/CDefString.h"
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/4d/CActivateQuestDef_CActivateQuestDef_004d5056.cpp b/rebuild/src/compiled/00/4d/CActivateQuestDef_CActivateQuestDef_004d5056.cpp
+index 3754a7d8e9..3ffe1c8f17 100644
+--- a/rebuild/src/compiled/00/4d/CActivateQuestDef_CActivateQuestDef_004d5056.cpp
++++ b/rebuild/src/compiled/00/4d/CActivateQuestDef_CActivateQuestDef_004d5056.cpp
+@@ -5,6 +5,9 @@
+ // Callees: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
+ // Shape (family M032, representative 0x0044C253): `optimize("s", on)` -- the base constructor out of line, the vtable store,
+ //   then the member's inline default constructor as a size-form store (`or dword ptr [esi + 0x28], 0xffffffff`).
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
+ #pragma optimize("s", on)
+ class CDefinitionManager;
+ class CResource {                                         // vptr + CResource members (Ego_r.pdb, 0x1c bytes)
+@@ -26,7 +29,6 @@ class CSubDefClassBase : public CDefClassBase {
+ public:
+     CSubDefClassBase();                                   // 0x0044C0C0
+ };
+-class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
+ class CActivateQuestDef : public CSubDefClassBase {
+ public:
+     CActivateQuestDef();
+diff --git a/rebuild/src/compiled/00/4d/CBedDef_CBedDef_004d7a25.cpp b/rebuild/src/compiled/00/4d/CBedDef_CBedDef_004d7a25.cpp
+index 506b3f0ba2..045e5a2a93 100644
+--- a/rebuild/src/compiled/00/4d/CBedDef_CBedDef_004d7a25.cpp
++++ b/rebuild/src/compiled/00/4d/CBedDef_CBedDef_004d7a25.cpp
+@@ -8,6 +8,12 @@
+ // GetUpFromBedAnimName +0x30, GetUpFromBedFastAnimName +0x34 (CDefString, -1 = no name).
+ // Shape: the vtable store precedes the four `-1` stores because each is a member object with an
+ // inline constructor (a CDefString, "no name" = -1); one `or eax,-1` register feeds all four.
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:                             // a name index into the def string table
++    long m_index;
++    CDefString() : m_index(-1) { }
++};
+ #pragma optimize("s", on)
+ class CSubDefClassBase { public:
+     virtual void v00();
+@@ -15,10 +21,6 @@ class CSubDefClassBase { public:
+     CSubDefClassBase();                   // 0x0044C0C0
+ };
+ 
+-class CDefString { public:                             // a name index into the def string table
+-    long m_index;
+-    CDefString() : m_index(-1) { }
+-};
+ 
+ class CBedDef : public CSubDefClassBase { public:   // vtable 0x0123E8BC
+     CDefString GetInBedAnimName;        // +0x28
+diff --git a/rebuild/src/compiled/00/4d/CCarriedReadableDef_CCarriedReadableDef_004d5eca.cpp b/rebuild/src/compiled/00/4d/CCarriedReadableDef_CCarriedReadableDef_004d5eca.cpp
+index 7d651af7b4..2b0760dc3d 100644
+--- a/rebuild/src/compiled/00/4d/CCarriedReadableDef_CCarriedReadableDef_004d5eca.cpp
++++ b/rebuild/src/compiled/00/4d/CCarriedReadableDef_CCarriedReadableDef_004d5eca.cpp
+@@ -6,12 +6,14 @@
+ // Callees: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
+ // Shape (family K089, representative 0x0044C1DC): the implicit-style default constructor in a size TU: the base call, the
+ //   vtable store, each CDefString's inline `TablePos(-1)` as `or dword ptr [m],-1`; the POD members stay uninitialised.
+-#pragma optimize("s", on)
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+ class CDefString {                                       // 4 bytes, an index into the def string table
+ public:
+     long TablePos;
+     CDefString() : TablePos(-1) { }
+ };
++#pragma optimize("s", on)
+ class CSubDefClassBase {                                            // retail 0x28 bytes (members not touched here)
+ public:
+     CSubDefClassBase();                                             // 0x0044C0C0
+diff --git a/rebuild/src/compiled/00/4d/CSummonableCreatureDef_CSummonableCreatureDef_004d4c3e.cpp b/rebuild/src/compiled/00/4d/CSummonableCreatureDef_CSummonableCreatureDef_004d4c3e.cpp
+index e843188c60..bde684b3be 100644
+--- a/rebuild/src/compiled/00/4d/CSummonableCreatureDef_CSummonableCreatureDef_004d4c3e.cpp
++++ b/rebuild/src/compiled/00/4d/CSummonableCreatureDef_CSummonableCreatureDef_004d4c3e.cpp
+@@ -5,6 +5,9 @@
+ // Callees: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
+ // Shape (family M032, representative 0x0044C253): `optimize("s", on)` -- the base constructor out of line, the vtable store,
+ //   then the member's inline default constructor as a size-form store (`or dword ptr [esi + 0x2c], 0xffffffff`).
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
+ #pragma optimize("s", on)
+ class CDefinitionManager;
+ class CResource {                                         // vptr + CResource members (Ego_r.pdb, 0x1c bytes)
+@@ -26,7 +29,6 @@ class CSubDefClassBase : public CDefClassBase {
+ public:
+     CSubDefClassBase();                                   // 0x0044C0C0
+ };
+-class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
+ class CSummonableCreatureDef : public CSubDefClassBase {
+ public:
+     CSummonableCreatureDef();
+diff --git a/rebuild/src/compiled/00/4d/CTrophyDef_CTrophyDef_004d36fe.cpp b/rebuild/src/compiled/00/4d/CTrophyDef_CTrophyDef_004d36fe.cpp
+index 4aac8785c4..c359e32816 100644
+--- a/rebuild/src/compiled/00/4d/CTrophyDef_CTrophyDef_004d36fe.cpp
++++ b/rebuild/src/compiled/00/4d/CTrophyDef_CTrophyDef_004d36fe.cpp
+@@ -10,6 +10,12 @@
+ // Shape: as the landed CTavernGameDef constructor 0x004E1049: the def string's inline constructor stores
+ // -1 after the vtable (`or dword ptr [esi+3Ch],-1` = a size-optimised TU, `#pragma optimize("s", on)`),
+ // then the string members in declaration order; the scalar members are left uninitialised.
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:
++    long TablePos;
++    CDefString() : TablePos(-1) { }
++};
+ #pragma optimize("s", on)
+ class CSubDefClassBase { public:
+     virtual void v00();
+@@ -17,10 +23,6 @@ class CSubDefClassBase { public:
+     CSubDefClassBase();                            // 0x0044C0C0
+ };
+ 
+-class CDefString { public:
+-    long TablePos;
+-    CDefString() : TablePos(-1) { }
+-};
+ 
+ class CCharString { public:
+     void* m_pStringData;
+diff --git a/rebuild/src/compiled/00/4d/CVillageDef_CVillageDef_004dff04.cpp b/rebuild/src/compiled/00/4d/CVillageDef_CVillageDef_004dff04.cpp
+index f3d501e45e..187c901d69 100644
+--- a/rebuild/src/compiled/00/4d/CVillageDef_CVillageDef_004dff04.cpp
++++ b/rebuild/src/compiled/00/4d/CVillageDef_CVillageDef_004dff04.cpp
+@@ -12,15 +12,17 @@
+ // CurfewEndSound +0xec, WorkStartSound +0xf0, WorkEndSound +0xf4, the bribe/snoop longs +0xf8..+0x108.
+ // Shape: a size-optimised TU (`#pragma optimize("s", on)`: `or dword ptr [m],-1` for the -1 store and `lea ecx` bases for the
+ // vectors past +0x80).
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:
++    long TablePos;
++    CDefString() : TablePos(-1) {}
++};
+ #pragma optimize("s", on)
+ class CCharString { public:
+     void* PStringData;
+     CCharString();                                 // 0x0099E4B0
+ };
+-class CDefString { public:
+-    long TablePos;
+-    CDefString() : TablePos(-1) {}
+-};
+ template <class T> struct CRetailVector {          // STLport vector (12 bytes)
+     T* _M_start;
+     T* _M_finish;
+diff --git a/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp b/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp
+index 74ac1cf3b9..29ddd56ebd 100644
+--- a/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp
++++ b/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp
+@@ -12,6 +12,12 @@
+ // RenownReward / GoldReward +0x40..+0x48, RewardObjects +0x4c, four flags +0x58..+0x5b, Prerequisites +0x5c.
+ // Shape: vtable store, the two CDefString inline constructors as `or dword ptr [..],-1` (size-optimised
+ // module, `#pragma optimize("s", on)`), the vector's three zero stores, the map's out-of-line constructor.
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:                             // a def-name table index, -1 = none
++    long m_index;
++    CDefString() : m_index(-1) { }
++};
+ #pragma optimize("s", on)
+ class CSubDefClassBase { public:
+     virtual void v00();
+@@ -32,10 +38,6 @@ struct CRetailVector {                          // STLport _Vector_base: _M_star
+     CRetailVector() : first(0), last(0), end(0) { }
+ };
+ 
+-class CDefString { public:                             // a def-name table index, -1 = none
+-    long m_index;
+-    CDefString() : m_index(-1) { }
+-};
+ 
+ struct CPrerequisiteMap {                       // map<EQuestCardPrerequisite, long>
+     long m_words[4];
+diff --git a/rebuild/src/compiled/00/4e/CTavernGameDef_CTavernGameDef_004e1049.cpp b/rebuild/src/compiled/00/4e/CTavernGameDef_CTavernGameDef_004e1049.cpp
+index fbe5a2d89c..915b9cc240 100644
+--- a/rebuild/src/compiled/00/4e/CTavernGameDef_CTavernGameDef_004e1049.cpp
++++ b/rebuild/src/compiled/00/4e/CTavernGameDef_CTavernGameDef_004e1049.cpp
+@@ -8,6 +8,12 @@
+ // (vector<CPrizeScoreDef>, 12 bytes in retail) +0x174. The four def strings share one `or eax,-1`
+ // and the vector's inline constructor zeroes its three pointers through `lea eax,[esi+174h]` -- the
+ // size optimiser hoists the far base address into a register (`#pragma optimize("s", on)`).
++// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++class CDefString { public:
++    long TablePos;
++    CDefString() : TablePos(-1) { }
++};
+ #pragma optimize("s", on)
+ class CSubDefClassBase { public:
+     virtual void v00();
+@@ -15,10 +21,6 @@ class CSubDefClassBase { public:
+     CSubDefClassBase();                                     // 0x0044C0C0
+ };
+ 
+-class CDefString { public:
+-    long TablePos;
+-    CDefString() : TablePos(-1) { }
+-};
+ 
+ class CPrizeScoreDef;
+ 
+diff --git a/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryIn_004e5a76.cpp b/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryIn_004e5a76.cpp
+index b5363d4d3d..435083e98a 100644
+--- a/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryIn_004e5a76.cpp
++++ b/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryIn_004e5a76.cpp
+@@ -19,6 +19,22 @@
+ //   / NF61 0x0045DF5E pattern: retail stream models, CPersistTraits, stlport/fable_map.h map with STLP_TREE_CLEAR_OUTOFLINE); the
+ //   local std::map / CPersistTraits / stream-reader models are gone. The insert now binds NF58's _Rb_tree::insert_unique and the
+ //   self leaf is the PDB-form spelling (CMemoryDataInputStream&, 4-argument STLport map).
++// engine/CDefString.h is included above the size pragma (with this unit's own opt-ins) so that its inline default constructor's out-of-line
++//   copy is compiled under the command-line setting: retail's 9-byte ??0CDefString (0x0042D9D0). The later includes of it are no-ops.
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
++#define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY   // retail: no DefaultVal store for the value traits, which shares the map-pointer word (the generic traits body is visible)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_TRANSFER
++#define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#include "engine/CDefString.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+diff --git a/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryIn_004ec66c.cpp b/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryIn_004ec66c.cpp
+index ce1af26c6c..35ee0dabe9 100644
+--- a/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryIn_004ec66c.cpp
++++ b/rebuild/src/compiled/00/4e/global_GFSerialiseMapBinaryIn_004ec66c.cpp
+@@ -12,6 +12,21 @@
+ //   / NF61 0x0045DF5E pattern: retail stream models, CPersistTraits, stlport/fable_map.h map with STLP_TREE_CLEAR_OUTOFLINE); the
+ //   local std::map / CPersistTraits / stream-reader models are gone. The insert now binds NF58's _Rb_tree::insert_unique and the
+ //   self leaf is the PDB-form spelling (CMemoryDataInputStream&, 4-argument STLport map).
++// engine/CDefString.h is included above the size pragma (with this unit's own opt-ins) so that its inline default constructor's out-of-line
++//   copy is compiled under the command-line setting: retail's 9-byte ??0CDefString (0x0042D9D0). The later includes of it are no-ops.
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
++#define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY   // retail: no DefaultVal store for the key traits, which shares the map-pointer word (the generic traits body is visible)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_TRANSFER
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#include "engine/CDefString.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+diff --git a/rebuild/src/compiled/00/9a/CDefinitionManager_GetDefNameFromGlobalIndex_009accc0.cpp b/rebuild/src/compiled/00/9a/CDefinitionManager_GetDefNameFromGlobalIndex_009accc0.cpp
+index 32b9874b38..008c1c4050 100644
+--- a/rebuild/src/compiled/00/9a/CDefinitionManager_GetDefNameFromGlobalIndex_009accc0.cpp
++++ b/rebuild/src/compiled/00/9a/CDefinitionManager_GetDefNameFromGlobalIndex_009accc0.cpp
+@@ -1,18 +1,17 @@
+ // Leaf: ?GetDefNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z
++// CDefinitionManager::GetDefNameFromGlobalIndex(long index) -- the name of the definition at a global index, by value
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009ACCC0. The entry's name word (+4) is a CDefString (engine/CDefString.h: one long, TablePos); the
++//   function returns a copy of it. The row-local CDefString model with an empty default constructor is gone (it emitted a 3-byte
++//   ??0CDefString copy that differed from retail's 0x0042D9D0).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "fable_string.h"
++#include "engine/CDefString.h"
+ 
+ struct CDefEntry
+ {
+     void* unused0;
+-    const char* name;
+-};
+-
+-class CDefString
+-{ public:
+-    const char* name;
+-
+-    CDefString() {}
+-    CDefString(const CDefString& other) : name(other.name) {}
+-    CDefString& operator=(const CDefString& other) { name = other.name; return *this; }
++    CDefString name;
+ };
+ 
+ class CDefinitionManager
+@@ -25,7 +24,5 @@ class CDefinitionManager
+ 
+ CDefString CDefinitionManager::GetDefNameFromGlobalIndex(long index) const
+ {
+-    CDefString result;
+-    result.name = globalIndexTable[index]->name;
+-    return result;
+-}
+\ No newline at end of file
++    return globalIndexTable[index]->name;
++}
