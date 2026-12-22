@@ -801,7 +801,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         if (p, t) not in tabset and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
     tch, rok = residual_ok(tch, ent, files, P_, left, L, [(x, o) for o, (x, p) in selfs.items()])
-    tch = definer_check(tch, ok, out)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
+    tch = definer_check(tch, ok, out, B, tabset)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
     lost = handover_open(a._vac, ok, tabset, tch)
     if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
     W('TABLE_CHANGES.tsv', 'action\tsymbol\ttarget\twitness\tnote\n', tch)
@@ -950,14 +950,17 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     print('build: %d rows proven, %d renames, %d leafeq, %d self respells, %d table lines, %d predicted moves (tracker check: %s), %d lines left'
           % (len(ok), len(renames), len(leafeq), len(selfs), len(tch), len(moves_pred), chk, n_l))
 
-def definer_check(tch, ok, out):
+def definer_check(tch, ok, out, B=None, tabset=()):
     """(N4_TOOLS1, N3 S1_01: 0x0041DB84) The delete test above counts census binders: rows whose graded leaf relocates to (X, T). A row
     that only defines the spelling (a same-TU stand-in body that its own leaf does not call) is no binder, so a delete could leave a landed
     definer with no table home, and gate step 3d stopped on it (0x0041CFB2). Each delete is checked here with gate
     step 3d's own census (kit/orphan_check.py), run on the worktree as the build leaves it (the proven edits in place), with only the
     deletes applied to reloc_bindings.tsv and restored after. A delete whose symbol a landed row outside the kit still defines or references
     (not cleared by a nohome booking) is dropped: the line is rewitnessed to the lowest such row when its witness is a kit row, else kept.
-    The respell itself stays; DEFINER_KEPT.tsv lists what was kept and why."""
+    The respell itself stays; DEFINER_KEPT.tsv lists what was kept and why.
+    (account B, 2026-12-22; B_OWN_1, ?_Push_heap 0x004CB640) orphan_check.py knows the spelling only. A row that references it for ANOTHER
+    address (census B: retail holds T2 at its call) is no witness of (X, T): when every such row does, the delete stands and the table gets
+    the line (X, T2) they need; else the new witness is a row that binds T, or one that defines X."""
     dels = [c for c in tch if c[0] == 'delete']
     if not dels: return tch
     NA = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)
@@ -981,7 +984,19 @@ def definer_check(tch, ok, out):
     new, kept = [], []
     for c in tch:
         if c[0] == 'delete' and NA(c[1]) in orph:
-            rs = sorted(orph[NA(c[1])]); w = rs[0][0]
+            rs = sorted(orph[NA(c[1])]); tg = collections.defaultdict(set)
+            for (x2, t2), ws in (B or {}).items():
+                if NA(x2) == NA(c[1]):
+                    for q in ws: tg[q.lower()].add((x2, t2.lower()))
+            T_ = c[2].lower(); far = [q for q in rs if q[1] == 'references' and tg[q[0].lower()] and T_ not in {t2 for _, t2 in tg[q[0].lower()]}]
+            if len(far) == len(rs):
+                new.append(c)
+                for q in far:
+                    for x2, t2 in sorted(tg[q[0].lower()]):
+                        if (x2, t2) not in tabset and not any(n[0] == 'add' and n[1:3] == (x2, t2) for n in new + tch):
+                            new.append(('add', x2, t2, q[0], 'respell_batch: 0x%s references this spelling for 0x%s, not for 0x%s, whose line goes' % (q[0].upper(), t2.upper(), T_.upper())))
+                continue
+            w = [q for q in rs if q not in far][0][0]
             kept.append((c[1], c[2], ','.join('%s:%s:%s' % x for x in rs)))
             if c[3].lower() in ok: new.append(('rewitness', c[1], c[2], w, 'respell_batch: 0x%s still %s this spelling (gate step 3d census, N4_TOOLS1); the line stays' % (w.upper(), rs[0][1])))
             continue
