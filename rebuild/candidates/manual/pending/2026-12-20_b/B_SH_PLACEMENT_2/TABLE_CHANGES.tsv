@@ -1,0 +1,26 @@
+action	symbol	target	witness	note
+delete	??ACStringMap@@QAEAAJABVCCharString@@@Z	00519230	009d4f90	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (009d4f90)
+delete	??ACStringOffsetMap@@QAEAAJABVCCharString@@@Z	00519230	009d4f10	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (009d4f10)
+delete	??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z	00cd22c0	00cd29f0	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (00cd29f0)
+rewitness	?AutoTinyFinishRead_00cd3625@@YIXPAX0PAD@Z	00cd3625	00cd3d0b	respell_batch B_SH_PLACEMENT_2: the witness is respelt; 1 binders remain
+delete	?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAUCTextTreeNode@@@Z	00451b4b	00451b4b	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (00451b4b)
+delete	?Destroy@CInner@@QAEXH@Z	004509d9	00451b4b	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (00451b4b)
+delete	?DestroyPair@@YIXPAUAnimPair@@@Z	004aa840	00cd3625	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (00cd3625)
+delete	?FreeNode_00451b4b@@YGXPAX@Z	00451b4b	00453607	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (00453607)
+delete	?Helper592f92_0042b467@@YGHH@Z	0042b467	0042bef2	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (0042bef2)
+delete	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z	00cd29f0	00cd29f0	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (00cd29f0,00cd2ddc)
+delete	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z	00451b4b	009f9020	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (009f9020)
+delete	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z	0043020a	009f9020	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (009f9020)
+delete	?_M_erase@CCutSceneEventMap@@QAEXPAUSRbTreeNodeBase@@@Z	00451b4b	00693ef0	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (00693ef0)
+delete	?find@CCharStringLongMap@@QAEPAUSGraphicNode@@ABVCCharString@@@Z	0042b467	005beb57	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (005beb57)
+delete	?find@CNameIndexMap@@QAEPAUCNameIndexNode@@ABVCCharString@@@Z	0042b467	0098a9a0	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (0098a9a0)
+delete	?find@CStringMap@@QAEPAUSStringNode@@ABVCCharString@@@Z	0042b467	009d4f90	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (009d4f90)
+delete	?find@CSubDefMap@@QAEPAUSSubDefMapNode@@J@Z	0042b467	00666850	respell_batch B_SH_PLACEMENT_2: every binder of this spelling is respelt (00666850)
+rewitness	?g_emptyString@@3QBDB	0129aaf4	009cc750	respell_batch B_SH_PLACEMENT_2: the witness is respelt; 1 binders remain
+add	??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z	004509d9	004509d9	respell_batch B_SH_PLACEMENT_2: the PDB spelling, bound by 004509d9
+add	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z	00451b4b	00451b4b	respell_batch B_SH_PLACEMENT_2: the PDB spelling, bound by 00451b4b
+add	?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z	00666850	00666850	respell_batch B_SH_PLACEMENT_2: the PDB spelling, bound by 00666850
+add	??_G?$pair@$$CBHVCCharString@@@std@@QAEPAXI@Z	00cd22c0	00cd22c0	respell_batch B_SH_PLACEMENT_2: the PDB spelling, bound by 00cd22c0
+add	?_M_erase@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@@Z	00cd29f0	00cd29f0	respell_batch B_SH_PLACEMENT_2: the PDB spelling, bound by 00cd29f0
+add	?clear@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAEXXZ	00cd2ddc	00cd2ddc	respell_batch B_SH_PLACEMENT_2: the PDB spelling, bound by 00cd2ddc
+add	??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z	00cd3625	00cd3625	respell_batch B_SH_PLACEMENT_2: the PDB spelling, bound by 00cd3625

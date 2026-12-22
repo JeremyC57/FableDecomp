@@ -1,0 +1,11 @@
+address	module	name	manifest_name_now	manifest_module_now
+00451b4b	std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>, std::allocator<std::pair<long const, CCharString>>>	_M_erase	BuildTreeArray	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough
+00453607	std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>, std::allocator<std::pair<long const, CCharString>>>	clear	RbTree_Clear_00453607	_global
+004509d9	std::pair<long const,CCharString>	`scalar deleting destructor'	ScalarDeletingDtor_004509d9	_global
+00cd22c0	std::pair<int const,CCharString>	`scalar deleting destructor'	ScalarDeletingDtor_00cd22c0	_global
+00cd29f0	std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString>>, std::less<int>, std::allocator<std::pair<int const, CCharString>>>	_M_erase	_M_erase	_Rb_tree
+00cd2ddc	std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString>>, std::less<int>, std::allocator<std::pair<int const, CCharString>>>	clear	clear	std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>, std::allocator<std::pair<long const, CCharString>>>
+00cd3211	std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString>>, std::less<int>, std::allocator<std::pair<int const, CCharString>>>	~_Rb_tree	~_Rb_tree	std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>, std::allocator<std::pair<long const, CCharString>>>
+0042bef2	std::map<CCharString,long>	find	SetMiniMapRegionExitTextOffsetX	CRegion
+00666850	CThingCreatureBase	GetPhonemeAnim	vfunc_71	CThingPlayerCreature
+00cd3625	std	__destroy_aux<CScreenFilterSThingByPass*>	ForEachElem0x10__C3DClothPrimitive_00cd3625	_global
