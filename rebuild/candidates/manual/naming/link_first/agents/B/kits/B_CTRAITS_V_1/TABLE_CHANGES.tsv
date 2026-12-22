@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z	005693b0	007748e0	respell_batch B_CTRAITS_V_1: every binder of this spelling is respelt (007748e0)
+rewitness	?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	00777f80	0083ebd0	respell_batch: 0x0083EBD0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?reserve@basic_string@std@@QAEXI@Z	00777db0	00777f80	respell_batch B_CTRAITS_V_1: every binder of this spelling is respelt (00777f80)
+add	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	00777f80	007748e0	respell_batch B_CTRAITS_V_1: the PDB spelling, bound by 007748e0

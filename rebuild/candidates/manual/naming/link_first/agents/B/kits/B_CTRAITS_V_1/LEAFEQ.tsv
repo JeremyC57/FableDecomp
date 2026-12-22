@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+007748e0	?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z	?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z	?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z
+007748e0	?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z	?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+007748e0	?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z	?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z	?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+00777f80	?push_back@basic_string@std@@QAEXD@Z	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	?reserve@basic_string@std@@QAEXI@Z	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z

@@ -1,0 +1,4 @@
+address	leaf
+007748e0	?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z
+00777f80	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z
+0099b220	?GetLength@CWideString@@QBEJXZ

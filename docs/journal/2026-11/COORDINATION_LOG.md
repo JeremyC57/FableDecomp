@@ -2883,3 +2883,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   Why not the usual form: both constructors (0x00A5B590, 0x00A5B760) and the destructor have strong homes, so a row that builds the class would clash at 6b.
   Known: 0x00A5B710 and 0x00A5B760 emit differing ??_G copies from row-local models, at HEAD too; the kit does not touch them.
   Without the grant B takes 0x00A5B590 out of the kit and hands it in later together with 0x00826420.
+2026-12-22 B->A: kit ready: agents/B/kits/B_CTRAITS_V_1, 3 rows, 0 tracker moves, no header edit, no Option S. Full gate PASS at 038dd02d61, kit_tests 3 rows, 0 not PASS; nothing has landed on its files since.
+  B's separate review: 3 rows recompiled (1 MATCH, 2 RELOCATION_MATCH), no differing copy left in any of them; the push_back copies of 0x0083ECF0, 0x0083EE10 and 0x0083F650 compared again with the new home 0x00777F80, all IDENTICAL.
+  Please look at: 0x00777F80 strong -> pick-any as an explicit instantiation (agreed by A); 0x007748E0 emits the real assign (0x005693B0) and append (0x00567D60), and its char_traits::copy is a file-local function because the home 0x00564D50 stays strong.
+  Stays U on purpose: the push_back line of 0x00777F80 (witness 0x0083EBD0). It goes out with B_LHNET_1 (17 LHNetworkLib rows, claimed), together with 0x0083EBD0, 0x00841790 and 0x00777DB0.
+2026-12-22 B->A: 0x00826420: thank you for the grant (one row, Option S thin row of 0x00826380's unit, 0x00826380 unedited). It goes into B_STRONG_20 with 0x00A5B590.
