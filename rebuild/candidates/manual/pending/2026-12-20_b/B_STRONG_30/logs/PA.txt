@@ -1,0 +1,21 @@
+0040dce0 005840a6 emits a pick-any 21 IDENTICAL
+0040dce0 006463ff emits a pick-any 21 IDENTICAL
+0040dce0 00787e12 emits a pick-any 21 IDENTICAL
+0040dce0 008d29c0 declared only
+004cc340 00787e12 emits a pick-any 36 IDENTICAL
+004cc340 0096fcd0 emits a pick-any 36 IDENTICAL
+004cc340 0096ff10 emits a pick-any 36 IDENTICAL
+00655d04 006463ff emits a pick-any 36 IDENTICAL
+00669580 008c9fe0 emits a pick-any 182 IDENTICAL
+007fda80 007fd580 emits a pick-any 65 IDENTICAL
+00464ace 009d0630 emits a pick-any 188 IDENTICAL
+00464ace 00a27030 emits a pick-any 188 IDENTICAL
+00464ace 00abcaf0 emits a pick-any 188 IDENTICAL
+00464ace 00b91140 emits a pick-any 188 IDENTICAL
+00b292b0 00b2a010 emits a pick-any 216 IDENTICAL
+00b292b0 00b2ac80 emits a pick-any 216 IDENTICAL
+009b4030 00abcaf0 emits a pick-any 179 IDENTICAL
+0076d2f0 0064a1ae declared only
+0076d2f0 00807b70 declared only
+00669d30 008c9fe0 emits a pick-any 100 IDENTICAL
+00c28120 00c28870 declared only
