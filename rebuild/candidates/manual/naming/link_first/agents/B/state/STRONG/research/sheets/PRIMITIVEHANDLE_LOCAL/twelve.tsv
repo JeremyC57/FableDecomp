@@ -1,0 +1,13 @@
+address	bytes	behaves like the home	what it does
+00442350	62	yes	notify at count 1, one release, null store
+00485d30	66	yes	as the 62-byte ones, count read through a null test
+004dc9d2	89	yes	the home's steps in size mode
+004dd728	89	yes	the home's steps in size mode
+004de44d	89	yes	the home's steps in size mode
+004e160c	89	yes	the home's steps in size mode
+005814e5	89	yes	the home's steps in size mode
+00839940	71	NO	calls Delete (slot 1) twice when the count reaches zero; shared header, not a local model
+00b32e90	62	yes	notify at count 1, one release, null store
+00bae160	84	yes	Clear, then the member release that finds null; the null store stands outside the test
+00bbcf70	62	yes	notify at count 1, one release, null store
+00bbdcb0	62	yes	notify at count 1, one release, null store

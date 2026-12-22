@@ -28,7 +28,7 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 | B_FORWARD_1 | FWD_GAME, FWD_LIGHTNING (after RANGEHOMES_1), LIBPK_REGIONKEY / SEGMENTREADER / SEQUENCETRACK | 27 | B6 | |
 | B_TREE_ERASE_1 | TREE_ERASE_1 + 005797fa | 22 | B7 | building |
 | B_OWN_1 | OWNNAMES_SINGLETON, CTXDEF_PAIR (61 blocks) | 22 | B7 | trials match |
-| B_TREE_ERASE_3 | 0042fe07 00430046 004301f3 + nine definers | 12 | B7 | ready |
+| B_TREE_ERASE_3 | 0042fe07 00430046 004301f3 + nine definers + 004e35d4 004e4108 (sheet PRIMITIVEHANDLE_DTOR) | 14 | B7 | ready |
 | B_TREE_ERASE_2 | TREE_ERASE_2, TREE_ERASE_4 without 005794c3 | 26 | B7 | |
 | B_DEFDTOR_1 | DEFDTOR_1, DEFDTOR_2 | ~30 | B7 | |
 | B_TREEITER_1 | TREEITER_1 | 26 | B4 | |
@@ -40,12 +40,13 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 | B_DATAVALUES_2 | DATA_VALUES_2 (without the 14 text-only rows) + 009a25d0 (needs leafeq_per_offset.patch on FullDecomp) + 006d7e10 with FIND_POINTER_PAIR | ~25 | free, first | |
 | B_CALLTARGETS_1 | CALL_TARGETS_1 (without 005359a0; 0074b770 from alt/, no header edit) + EXPLOSION_2 + CARRAYUSHORT_COPY (2) + home 0074fae0 with 0074f900 | ~24 | free, second | |
 | B_CALLTARGETS_2 | THING_PEEKWORLD (8) + HOLYSITE + POINTER_OWNERS + QUESTBOAST_COPY (1) | ~20 | free, third | |
-| B_PRIMHANDLE_1 | PRIMITIVEHANDLE_DTOR: 0041c4a0 004e35d4 004e4108 with ten rows that call a differing copy | ~13 | free when SR30's sheet is ready | |
+| B_PRIMHANDLE_1 | PRIMITIVEHANDLE_DTOR: the ten rows with a differing copy (header opt-in claimed; thin rows 00645292 0064546f 00643cda re-checked); 0041c4a0 stays strong | 10 | free | |
+| B_PRIMHANDLE_2 | PRIMITIVEHANDLE_LOCAL: 23 rows whose destructor copy never releases the primitive (wrong code; header.patch of PRIMHANDLE_1 first) + 00839940 (double Delete) | 24 | free, after B_PRIMHANDLE_1; before the naming-only kits | |
 | B_TREE_BOUNDS_2 | TREE_BOUNDS_3 (6) + ERASEKEY_SCAN (6): wrong code in linked copies, urgent | 12 | B6, after B_DELDTOR_1 | |
-| B_ERASEKEY_GUARD | #error in the shared tree header for ERASE_KEY without _POSTINC / _DECL_ONLY / _UNUSED; the seven harmless rows (00990430 005bab9d 009d5bf0 0098eff0 0098eb20 00639250 00734320) take _UNUSED with one comment line; SAMEOBJ.tsv; one GOTCHAS line; README: every ERASE_KEY row and test compiles, a row without the way out stops (A, 17:28) | 7 | B6, after B_TREE_BOUNDS_2 has LANDED | |
+| B_ERASEKEY_GUARD (edits fable_map.h: after B_TREE_ERASE_3 has landed) | #error in the shared tree header for ERASE_KEY without _POSTINC / _DECL_ONLY / _UNUSED; the seven harmless rows (00990430 005bab9d 009d5bf0 0098eff0 0098eb20 00639250 00734320) take _UNUSED with one comment line; SAMEOBJ.tsv; one GOTCHAS line; README: every ERASE_KEY row and test compiles, a row without the way out stops (A, 17:28) | 7 | B6, after B_TREE_BOUNDS_2 has LANDED | |
 | B_OWN_3 | OWNNAMES_PLAIN, GUILDSEAL_QUEUE, FILTER_SHOTFIRED, ROUGHAREA_BIND3, LIBPK_RETURNEVENT, REPEATEDMESH, VORBIS_PACKCOMMENT | ~27 | free | |
 | B_SOUNDPARAMS_1 | SOUNDPARAMS_GET (12 getters / setters; the 8 callers optional) | 12 | free | |
-| B_SALREVERB_1 | SALREVERB (10 rows, header opt-ins claimed; 00c6ac50 in written form) | 10 | B4 | |
+| B_SALREVERB_1 | SALREVERB (10 rows, header opt-ins claimed; 00c6ac50 in written form) | 11 | B4 | |
 | B_REVERB_1 | REVERB_DSPMODULE (with 00c77650 00c77590 00c77470; claimed) | 29 | free | |
 | B_DELDTOR_1 | OWNNAMES_DELDTOR_1 + the definers its homes need | ~26 | B6 | |
 | B_DELDTOR_2 | OWNNAMES_DELDTOR_2 without 00a3e290 00a3f9c0 00a3f9e0 00a3ef00 (A, GEN5) + SET_EWEAPONCLASS (00739760, 00453e1a) + its definers + 005f9f14 005f9f37 005f4b30 005f64dd 0064db2b 00594be8 00594c10 | ~14 | B6 | |

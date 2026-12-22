@@ -9,6 +9,7 @@ Objects read: p9_b7/defobj (508 rows; a row outside that scan is not covered). P
 - INFERRED: with a row-local `template<> struct pair<const long, CEnginePrimitiveHandle>` whose destructor is declared only, neither row emits ~pair,
   ~CEnginePrimitiveHandle or the handle's ??_G. The symbol names stay. No header edit. Precedent for such a specialization: landed 005b12f4.
 - The seven opt-ins that only shaped the destructor copies are gone from B7's drafts.
+- (00839940, listed in definers.tsv as differing, calls Delete twice: see sheet PRIMITIVEHANDLE_LOCAL.)
 - Limit: strong is only a stopover. 139 landed rows hold a COMDAT copy (definers.tsv: 53 equal, 63 differing, 23 wrong) and still meet the
   strong home in a full link (LNK2005).
 
@@ -31,8 +32,8 @@ READ: none is a local model. All ten expand the DEFAULT destructor of engine/CEn
 READ: 23 further rows hold a 5-byte copy (`jmp ~CBaseClass`) from local models without a destructor body: it never releases the primitive. If the linker took
 one, that would be wrong code; 0041b800 even precedes the home in address order. INFERRED cure: `virtual ~CEnginePrimitiveHandle();` in the local model.
 0041b800 004c0050 004dc737 004dc991 004df14b 005482d0 00548350 0054f5c0 0057cdb5 00651a7e 0071afe0 0076e620 007ca830 00953630 00af0380 00afb7c0 00b1a640 00b3a180 00b3a910 00b3aae0 00bfbbc0 00bfbc80 00bfbd80
-The other 53 differing copies: 41 are the default body (47 or 60 bytes) and behave like the home; 12 come from local models (62 to 89 bytes) whose behaviour
-I did not check one by one.
+The other 53 differing copies: 41 are the default body (47 or 60 bytes) and behave like the home; the other 12 are judged in sheet PRIMITIVEHANDLE_LOCAL (00839940
+deletes twice, 11 behave like the home).
 
 ## Risks
 - First compile of each row: leaf bytes and relocations. Most at risk: 00652fa4 (4653 bytes, two callees no longer visible; three thin rows include it:
