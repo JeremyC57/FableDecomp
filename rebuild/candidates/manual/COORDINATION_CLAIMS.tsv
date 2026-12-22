@@ -2671,3 +2671,4 @@ date	account	item	kind	status	note
 2026-12-22	B	004301f3,004506c0,00485aef,004dd3ee	naming	claimed	TREE_ERASE_4 homes
 2026-12-22	B	00caa6e0	naming	claimed	DSHOW_SLOTS
 2026-12-22	B	00cab750	naming	claimed	DSHOW_SLOTS / CBASELIST, released by A 14:48
+2026-12-22	B	00c8db60,00c8e6e0,00c8f200,00c8f5f0,00c8ff00,00ca17c0,00cdfeb0,00d2d7b0,00d73220,00e5f240,00e5f640,00e5f880,00ee02c0	naming	claimed	VORBIS_ILOG2, SCRIPT_SLOTS
