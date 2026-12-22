@@ -1,0 +1,12 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: operator ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ: 15016 class-token rows, 9927 define or spell it (preprocessed text)
+orphan check: 28864 landed candidate objects
+orphan check: preprocessor cache 39796 hits, 3398 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28864 hits, 0 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCSmokeGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z: 11 landed objects define or reference it, 11 not cleared
+  ?FrameUpdate@CTCSmokeGenerator@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z: 0 landed objects define or reference it, 0 not cleared

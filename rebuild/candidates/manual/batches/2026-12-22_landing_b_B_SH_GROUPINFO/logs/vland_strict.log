@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00adac30   MATCH            PASS   operator++
+
+WINS: 1
+  00adac30 MATCH std::_Rb_tree_iterator<std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >::??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ
+addr       parity           behav  name
+00aeb790   RELOCATION_MATCH PASS   Create2DEmitter
+
+WINS: 1
+  00aeb790 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z

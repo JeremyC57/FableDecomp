@@ -52,8 +52,8 @@ class CExplosionDef { public:
     bool  ShakeCamera;                                       // +0x66
     long  ShakeStrength;                                     // +0x68
     long  ShakeDuration;                                     // +0x6c
-    float GetEmitterSpacing(float radius) const;             // 0x0080C190
 };
+namespace { float __fastcall GetExplosionEffectInterpolate(const CExplosionDef& def, float radius); }   // 0x0080C190 (file-local in Ego_r.pdb)
 // NF158 (q4754): 0x00AEAAF0 is Ego_r.pdb / FableWin.pdb ?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ
 //   (free __fastcall in NParticleEngine, reference return; the declaration of engine/CParticleEmitterManager.h, which this row cannot
 //   include because it models C3DVector locally); was the stand-in static CParticleEmitterManager::Get() (a local class model, dropped).
@@ -113,7 +113,7 @@ void CTCDExplosion::CreateStaticExplosion()
         C3DVector direction = EndPos - StartPos;
         if (direction.MagnitudeSquared() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO)
             direction.AccurateNormalise();
-        float spacing = PExplosionDef->GetEmitterSpacing(radius);
+        float spacing = GetExplosionEffectInterpolate(*PExplosionDef, radius);
         for (long i = 0; i != count; ++i) {
             C3DVector pos = StartPos + direction * (float)i * radius;
             CThing* emitter = CTCDParticleEmitter::Create(PExplosionDef->EmitterDefIndex, PExplosionDef->EmitterParam, spacing, pos, false);

@@ -1,0 +1,16 @@
+??$__distance@U?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Const_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@@std@@YAHABU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Const_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@0@0ABUinput_iterator_tag@0@@Z
+??$distance@U?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Const_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@@std@@YAHABU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Const_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@0@0@Z
+??0?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Const_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1C3DOrientationInterpolator@@UAE@XZ
+??1C3DPositionInterpolator@@UAE@XZ
+??C?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QBEPAVCParticleEmitterDatabase@NParticleEngine@@XZ
+??E?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Const_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEAAU01@XZ
+?Get@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+?GetPriority@CParticleEmitter@NParticleEngine@@QBE?AW4EEmitterPriority@2@XZ
+?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@2@IPBX@Z
+?begin@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@XZ
+?begin@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Const_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@XZ
+?end@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@XZ
+?end@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Const_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@XZ

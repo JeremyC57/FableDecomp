@@ -1,0 +1,50 @@
+addr       parity           behav  name
+006a2540   RELOCATION_MATCH PASS   OnCreate
+007888b4   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+007888b4   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007888b4   WARN SHARED_HEADER_AVAILABLE CTCTrapBase (engine/CTCTrapBase.h)
+007888b4   RELOCATION_MATCH PASS   FrameUpdate
+008c9c80   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008c9c80   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericFireProjectileWeapon (engine/CCreatureAction_GenericFireProjectileWeapon.h)
+008c9c80   RELOCATION_MATCH PASS   PerformAction
+00adba40   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ -> 00adae60 labelled 'CRetailTreeIterator::Decrement'
+00adba40   RELOCATION_MATCH PASS   insert_unique
+00aeb6d0   RELOCATION_MATCH PASS   CreateEmitter
+
+WINS: 5
+  006a2540 RELOCATION_MATCH CTCCarrying::?OnCreate@CTCCarrying@@UAEXXZ
+  007888b4 RELOCATION_MATCH CTCTrapBase::?FrameUpdate@CTCTrapBase@@UAEXXZ
+  008c9c80 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterFire::?PerformAction@CCreatureAction_HobbeSpellcasterFire@@UAEXXZ
+  00adba40 RELOCATION_MATCH std::_Rb_tree<unsigned long, std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >::?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z
+  00aeb6d0 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?CreateEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z
+addr       parity           behav  name
+00722590   RELOCATION_MATCH PASS   CreatePositions
+0080d0b0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0080d0b0   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+0080d0b0   WARN SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h)
+0080d0b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0080d0b0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0080d0b0   WARN SHARED_HEADER_AVAILABLE CTCDriverBase (engine/CTCDriverBase.h)
+0080d0b0   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+0080d0b0   RELOCATION_MATCH PASS   CreateStaticExplosion
+009195d0   RELOCATION_MATCH PASS   Update
+00aeb060   RELOCATION_MATCH PASS   Insert
+00aeb790   RELOCATION_MATCH PASS   Create2DEmitter
+
+WINS: 5
+  00722590 RELOCATION_MATCH CTCSmokeGenerator::?CreatePositions@CTCSmokeGenerator@@IAEXXZ
+  0080d0b0 RELOCATION_MATCH CTCDExplosion::?CreateStaticExplosion@CTCDExplosion@@AAEXXZ
+  009195d0 RELOCATION_MATCH CAIStateGroup_LookAtInterestingThings::?Update@CAIStateGroup_LookAtInterestingThings@@MAEXXZ
+  00aeb060 RELOCATION_MATCH NParticleEngine::CParticleEmitterList::?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
+  00aeb790 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z
+addr       parity           behav  name
+00722740   RELOCATION_MATCH PASS   FrameUpdate
+00853ba0   RELOCATION_MATCH PASS   Update
+0092c070   RELOCATION_MATCH PASS   Update
+00aeb600   RELOCATION_MATCH PASS   CreateInterpolatedEmitter
+
+WINS: 4
+  00722740 RELOCATION_MATCH CTCSmokeGenerator::?FrameUpdate@CTCSmokeGenerator@@UAEXXZ
+  00853ba0 RELOCATION_MATCH NCameraModes::CScriptModuleUseLamp::?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ
+  0092c070 RELOCATION_MATCH CAIStateGroup_MinionWander::?Update@CAIStateGroup_MinionWander@@UAEXXZ
+  00aeb600 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@0MABVC3DVector@@ABVCRightHandedSet@@@Z

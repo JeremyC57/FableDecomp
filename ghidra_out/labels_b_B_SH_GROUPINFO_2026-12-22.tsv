@@ -1,0 +1,3 @@
+address	name	evidence
+00adac30	std::_Rb_tree_iterator<std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >::operator++	CVertexGroupBlockOptimiser::CGroupInfo in Ego_r.pdb and FableWin.pdb; caller 0x00AD94F0 CVertexGroupBlockOptimiser::FindBestStartingBlock
+00adba40	std::_Rb_tree<unsigned long, std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >::insert_unique	CVertexGroupBlockOptimiser::CGroupInfo in Ego_r.pdb and FableWin.pdb

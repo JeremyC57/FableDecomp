@@ -1,13 +1,13 @@
 // Naming (NF191, 2026-11-20, q4492): the row-local CBaseIntelligentPointer stand-in replaced by the shared engine/CIntelligentPointer.h;
+// Leaf: ?FrameUpdate@CTCTrapBase@@UAEXXZ
 //   the hit pair's key is CIntelligentPointer<CThing> (pair<CIntelligentPointer<CThing>, long>, as the comment already said), and the
 //   liveness test is the IS_THING_ALIVE template declaration (the out-of-line instance 0x004CC340): it binds the FableWin.pdb
 //   ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z (was the stand-in
 //   ?IS_THING_ALIVE_004cc340@@YI_NABUCBaseIntelligentPointer@@@Z). Other row-local models unchanged.
 #pragma optimize("s", on)
 // CTCTrapBase::FrameUpdate() -- advance the trap opener by the owner's update time, age the hit-things list (drop dead or expired entries), update the trigger things and the trigger, then the trap's own update
-// Leaf: ?FrameUpdate@CTCTrapBase@@UAEXXZ
 // Retail: Fable.exe @ 0x007888B4, 105 bytes; size TU (unaligned entry, as the landed CTCTrapBase rows): `optimize("s",on)`.
-// Callees: CTCBase::GetWorld() 0x00686A70; GetUpdateTimeForThing(CThing*, CWorld*) 0x00787C62 (__fastcall, float);
+// Callees: CTCBase::GetWorld() 0x00686A70; GetUpdateTimeForThing(const CThing&, const CWorld&) 0x00787C62 (__fastcall, float);
 //          CFadeInFadeOutBase::Update(float) 0x00434870 (TrapOpener); IS_THING_ALIVE(const CIntelligentPointer<CThing>&)
 //          0x004CC340 (__fastcall); vector<pair<CIntelligentPointer<CThing>,long>>::erase(iterator) 0x00789085 (manifest
 //          label "Vector_PopBack_CBodyPartMesh" is wrong); CTCTrapBase::UpdateTriggerThings 0x007881AD (walks the +0x2c
@@ -23,7 +23,7 @@ class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 template <class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);   // 0x004CC340
-float __fastcall GetUpdateTimeForThing(CThing* thing, CWorld* world);   // 0x00787C62
+namespace { float __fastcall GetUpdateTimeForThing(const CThing& thing, const CWorld& world); }   // 0x00787C62 (file-local in the PDB)
 
 struct SHitThing {                                      // pair<CIntelligentPointer<CThing>, long>
     CIntelligentPointer<CThing> first;
@@ -73,7 +73,7 @@ class CTCTrapBase : public CTCBase { public:
 void CTCTrapBase::FrameUpdate()
 {
     CThing* thing = ParentThing;
-    TrapOpener.Update(GetUpdateTimeForThing(thing, (&GetWorld())));
+    TrapOpener.Update(GetUpdateTimeForThing(*thing, GetWorld()));
     for (SHitThing* it = HitThings.begin(); it != HitThings.end(); ) {
         if (it->second != 0 && IS_THING_ALIVE(it->first)) {
             --it->second;

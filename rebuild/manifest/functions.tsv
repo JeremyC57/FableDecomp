@@ -39923,7 +39923,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00adaa30	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
 00adaaa0	__push_heap<CVertexGroupBlockOptimiser::CBlockInfo *, int, CVertexGroupBlockOptimiser::CBlockInfo, std::less<CVertexGroupBlockOptimiser::CBlockInfo>>	std	__fastcall	void	4	CBlockInfo *,int,int,CBlockInfo *	1	yes	accepted									
 00adab20	__copy_backward<CVertexGroupBlockOptimiser::CBlockInfo*,CVertexGroupBlockOptimiser::CBlockInfo*,int>	std	__fastcall	pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *	4	pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00adac30	Increment	CRetailTreeIterator	unknown	undefined	0		0	yes	accepted									
+00adac30	operator++	std::_Rb_tree_iterator<std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >	unknown	undefined	0		0	yes	accepted									
 00adae00	_M_erase	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>, std::_Select1st<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
 00adae60	Decrement	CRetailTreeIterator	unknown	undefined	0		0	yes	accepted									
 00adaf60	GFToScreen	_global	__fastcall	C2DBoxF	1	C2DBoxF *	1	yes	accepted									
@@ -39943,7 +39943,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00adb890	map	std::map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo>	unknown	undefined	0		0	yes	accepted									
 00adb8d0	~map	std::map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo>	unknown	undefined	0		0	yes	accepted									
 00adb960	reserve	std::vector	unknown	undefined	0		0	yes	accepted									
-00adba40	insert_unique	RecutTree_00adba40::_Rb_tree	unknown	undefined	0		0	yes	accepted									
+00adba40	insert_unique	std::_Rb_tree<unsigned long, std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >	unknown	undefined	0		0	yes	accepted									
 00adbc50	__linear_insert	std	unknown	undefined	0		0	yes	accepted									
 00adbcb0	sort_heap<CVertexGroupBlockOptimiser::CBlockInfo *, std::less<CVertexGroupBlockOptimiser::CBlockInfo>>	std	__fastcall	void	3	pair<long,CMusicManager::CRegisteredMusicEntry> *,pair<long,CMusicManager::CRegisteredMusicEntry> *,CKeyPairCompareLess<long,CMusicManager::CRegisteredMusicEntry>	1	yes	accepted									
 00adbd50	_M_insert_overflow	std::vector<CVertexGroupBlockOptimiser::CBlockInfo, std::allocator<CVertexGroupBlockOptimiser::CBlockInfo>>	unknown	undefined	0		0	yes	accepted									

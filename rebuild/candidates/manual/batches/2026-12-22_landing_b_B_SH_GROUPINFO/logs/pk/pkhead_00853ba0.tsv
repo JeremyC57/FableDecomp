@@ -1,0 +1,8 @@
+# leaf ?Update@CScriptModuleUseLamp@NCameraModes@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@NCameraModes@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@NCameraModes@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@NCameraModes@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??DC3DVector@NCameraModes@@QBE?AU01@M@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??HC3DVector@NCameraModes@@QBE?AU01@ABU01@@Z
+EQ	EQ	004c12d0	a	strong	116	116	y	y	?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z
+NEQ	NEQ	00a01b50	a	pickany	33	54	y	y	?GetPItem@CBaseIntelligentPointer@NCameraModes@@QAEPAUCThing@2@XZ

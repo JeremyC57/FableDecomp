@@ -18,171 +18,54 @@
 //   first. (2) the insert position is `--it; Active.insert(it, emitter);` (the walk pointer itself steps back, `mov esi,[esi+4]`,
 //   then the by-value iterator is built in the argument slot); building iterator(it->_M_prev) loads into ecx. The first push_back
 //   is expanded inline, the last one calls the COMDAT (VC7.1's own per-site choice); erase inlines CCountedPointer's destructor.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#define FABLE_RETAIL_CPARTICLEEMITTER_CREATE2D
+#define FABLE_RETAIL_CPARTICLEEMITTER_KILL
+#define FABLE_RETAIL_CPARTICLEEMITTER_GETPRIORITY
+#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#define FABLE_RETAIL_CPARTICLEEMITTERLIST_INSERT
+#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATE2D
+#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATEEMITTERS
+#define FABLE_RETAIL_CPARTICLEEMITTER_SHOULDSPAWN
+#define FABLE_RETAIL_CPARTICLEEMITTER_INTERPOLATETO
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR
+#define FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE
+#include "engine/C2DVector.h"
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/C3DOrientationInterpolator.h"
+#include "engine/C3DPositionInterpolator.h"
 #include "engine/CCountedPointer.h"
-extern "C" void* __cdecl malloc(unsigned int size);                     // 0x00BFEA0E
-extern "C" void __cdecl free(void* p);                                  // 0x00BFEA14
-inline void* operator new(unsigned int, void* p) { return p; }
-
+#include "engine/CParticleEmitter.h"
+#include "engine/CParticleEmitterManager.h"
+#include "engine/CParticleEmitterDatabase.h"
 namespace NParticleEngine {
-class CParticleEmitter {
-public:
-    unsigned char  _pad00[0x40];
-    unsigned short Priority : 3;                    // +0x40
-    unsigned short IsScreenDisplacement : 1;
-    unsigned short ReadZBuffer : 1;
-    unsigned short Dead : 1;
-    unsigned short ParticleCreationDisabled : 1;
-    unsigned short ContinuousEmitter : 1;
-    unsigned short Initialised : 1;
-    unsigned short _bits9 : 7;
-    bool IsDead() const { return Dead; }
-};
+extern CCountedPointer<CParticleEmitterDatabase> PEmitterDatabase;      // 0x013D2E14 (the name the landed Initialise 0x00AEBE20 binds)
 }
 
-namespace std {
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-
-struct _List_node_base {
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-template <class _Tp> struct _List_node : public _List_node_base {
-    _Tp _M_data;
-};
-
-struct input_iterator_tag { };
-template <class _InputIterator>
-inline int __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
-{
-    int __n = 0;
-    _InputIterator __it(__first);
-    while (__it != __last) {
-        ++__it;
-        ++__n;
-    }
-    return __n;
-}
-template <class _InputIterator>
-inline int distance(const _InputIterator& __first, const _InputIterator& __last)
-{
-    return __distance(__first, __last, input_iterator_tag());
-}
-
-struct _List_iterator_base {
-    _List_node_base* _M_node;
-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
-    _List_iterator_base(const _List_iterator_base& __x) : _M_node(__x._M_node) { }
-    void _M_incr() { _M_node = _M_node->_M_next; }
-    void _M_decr() { _M_node = _M_node->_M_prev; }
-    bool operator==(const _List_iterator_base& __y) const { return _M_node == __y._M_node; }
-    bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
-};
-
-template <class _Tp> struct _Nonconst_traits {
-    typedef _Tp& reference;
-};
-
-template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
-    typedef _List_iterator<_Tp, _Traits> _Self;
-    typedef _List_node<_Tp> _Node;
-    _List_iterator(_List_node_base* __x) : _List_iterator_base(__x) { }
-    _List_iterator(const _Self& __x) : _List_iterator_base(__x._M_node) { }
-    typename _Traits::reference operator*() const { return ((_Node*)_M_node)->_M_data; }
-    _Self& operator++() { this->_M_incr(); return *this; }
-    _Self& operator--() { this->_M_decr(); return *this; }
-};
-
-template <class _Tp, class _Alloc> class _List_base {
-protected:
-    typedef _List_node<_Tp> _Node;
-    _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class list : protected _List_base<_Tp, _Alloc> {
-    typedef _List_base<_Tp, _Alloc> _Base;
-    typedef list<_Tp, _Alloc> _Self;
-public:
-    typedef unsigned int size_type;
-    typedef _List_node<_Tp> _Node;
-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-
-    iterator begin() const { return iterator(this->_M_node._M_data->_M_next); }
-    iterator end() const { return iterator(this->_M_node._M_data); }
-    size_type size() const
-    {
-        size_type __result = distance(begin(), end());
-        return __result;
-    }
-protected:
-    _Node* _M_create_node(const _Tp& __x)
-    {
-        _Node* __p = (_Node*)this->_M_node.allocate(1);
-        _Construct(&__p->_M_data, __x);
-        return __p;
-    }
-public:
-    iterator insert(iterator __position, const _Tp& __x)
-    {
-        _Node* __tmp = _M_create_node(__x);
-        _List_node_base* __n = __position._M_node;
-        _List_node_base* __p = __n->_M_prev;
-        __tmp->_M_next = __n;
-        __tmp->_M_prev = __p;
-        __p->_M_next = __tmp;
-        __n->_M_prev = __tmp;
-        return iterator(__tmp);
-    }
-    void push_front(const _Tp& __x) { insert(begin(), __x); }
-    void push_back(const _Tp& __x) { insert(end(), __x); }
-    iterator erase(iterator __position)
-    {
-        _List_node_base* __next_node = __position._M_node->_M_next;
-        _List_node_base* __prev_node = __position._M_node->_M_prev;
-        _Node* __n = (_Node*)__position._M_node;
-        __prev_node->_M_next = __next_node;
-        __next_node->_M_prev = __prev_node;
-        _Destroy(&__n->_M_data);
-        this->_M_node.deallocate(__n, 1);
-        return iterator(__next_node);
-    }
-};
-}
-
-namespace NParticleEngine {
-class CParticleEmitterList {
-public:
-    typedef std::list<CCountedPointer<CParticleEmitter> > TEmitterList;
-    TEmitterList Active;                                    // +0x00
-    long MaxActiveEmitters;                                 // +0x04
-    bool Insert(CCountedPointer<CParticleEmitter>& emitter);
-};
-
-bool CParticleEmitterList::Insert(CCountedPointer<CParticleEmitter>& emitter)
+// The real body of CParticleEmitterList::Insert (landed 0x00AEB060, NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp), ported
+// onto engine/CParticleEmitterList.h and the shared STLport list: out of line in this TU as in retail (0x00AEB060 precedes the row in
+// the same object), so VC7.1 sees that it keeps neither the counted pointer's address nor its block.
+#pragma auto_inline(off)
+bool NParticleEngine::CParticleEmitterList::Insert(CCountedPointer<CParticleEmitter>& emitter)
 {
     if (Active.size() == 0) {
         Active.push_back(emitter);
         return true;
     }
-    for (TEmitterList::iterator it = Active.begin(); it != Active.end(); ) {
+    for (std::list<CCountedPointer<CParticleEmitter> >::iterator it = Active.begin(); it != Active.end(); ) {
         if ((*it)->IsDead())
             it = Active.erase(it);
         else {
-            if ((*it)->Priority < emitter->Priority) {
+            if ((*it)->GetPriority() < emitter->GetPriority()) {
                 if (it == Active.begin()) {
                     Active.push_front(emitter);
                     return true;
@@ -200,4 +83,52 @@ bool CParticleEmitterList::Insert(CCountedPointer<CParticleEmitter>& emitter)
     }
     return false;
 }
+#pragma auto_inline(on)
+
+NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitterManager::CreateInterpolatedEmitter(const CParticleEmitter* from,
+    const CParticleEmitter* to, float interpolate, const C3DVector& position, const CRightHandedSet& orientation)
+{
+    CParticleEmitter* result = 0;
+    if (from && from->ShouldSpawn(position) && to && to->ShouldSpawn(position)) {
+        CCountedPointer<CParticleEmitter> emitter(from->DatabaseClone());
+        if (ActiveEmitters.Insert(emitter)) {
+            emitter->InterpolateTo(*to, interpolate);
+            emitter->SetPosition(C3DPositionInterpolator(position, position));
+            emitter->SetOrientation(C3DOrientationInterpolator(orientation, orientation));
+            result = emitter.Get();
+        }
+    }
+    return result;
+}
+
+NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitterManager::CreateEmitter(long handle, const C3DVector& position,
+    bool start, const CRightHandedSet& orientation)
+{
+    CParticleEmitter* emitter_template = PEmitterDatabase->GetEmitterTemplate(handle, start);
+    CParticleEmitter* result = 0;
+    if (emitter_template && emitter_template->ShouldSpawn(position) && !emitter_template->Is2DEmitter()) {
+        CCountedPointer<CParticleEmitter> emitter(emitter_template->DatabaseClone());
+        if (ActiveEmitters.Insert(emitter)) {
+            emitter->SetPosition(C3DPositionInterpolator(position, position));
+            emitter->SetOrientation(C3DOrientationInterpolator(orientation, orientation));
+            result = emitter.Get();
+        }
+    }
+    return result;
+}
+
+NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitterManager::Create2DEmitter(long handle, const C2DVector& position,
+    EEngine2DLayer layer, bool start, const CRightHandedSet& orientation)
+{
+    CParticleEmitter* emitter_template = PEmitterDatabase->GetEmitterTemplate(handle, start);
+    CParticleEmitter* result = 0;
+    if (emitter_template && emitter_template->Is2DEmitter()) {
+        CCountedPointer<CParticleEmitter> emitter(emitter_template->DatabaseClone());
+        if (ActiveEmitters.Insert(emitter)) {
+            result = emitter.Get();
+            result->Set2DPosition(position, layer);
+            result->SetOrientation(C3DOrientationInterpolator(orientation, orientation));
+        }
+    }
+    return result;
 }
