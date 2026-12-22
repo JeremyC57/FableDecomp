@@ -4616,12 +4616,6 @@ __imp__GetProcAddress@8	0143fe44	00c4d740
 ??1CAIStateGroupRoot_00c54110@@QAE@XZ	00c6ac50	00c54110
 ??_7CScriptDefinitionManager_00c54110@@6B@	012b89c8	00c54110
 @FableSub_c54170@4	00c6a3d0	00c54170
-?GetProcAddress@CAudioContext@@QAEPAXPBD@Z	00c4d740	00c55980
-?Reset@CScreenEffectPriorityStack@@QAEXJ@Z	00c55b70	00c55c80
-??_7CParticleTypePair_00c55cd0@@6B@	012b8c18	00c55cd0
-?Init@CParticleTypePair_00c55cd0@@QAEXJ@Z	00c55b70	00c55cd0
-?Reset@CAudioContext@@QAEX_N@Z	00c55b70	00c56290
-??1CMixerHandle@@QAE@XZ	00c716c0	00c56370
 __imp__FreeLibrary@4	0143fe3c	00c56370
 ??_7CVtable_012b8ed4@@6B@	012b8ed4	00c57780
 ??_7CActionParamBase_00c577b0@@6B@	012b5868	00c577b0
@@ -8191,9 +8185,6 @@ _salFrameIntToFloatInplace	00c6b5d0	00c546e0
 ?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	00c55270	00c55680
 ?Initialize@CSalRender@@QAEXXZ	00c6e660	00c55680
 _StringCopyWorkerA@12	00c55750	00c56090
-?IsExtensionPresent@CAudioContext@@QAE_NPBD@Z	00c561f0	00c562f0
-?CloseDevice@CAudioContext@@QAEXXZ	00c56290	00c56420
-?DestroyContext@CAudioContext@@QAEXXZ	00c559c0	00c56420
 ?KSDATAFORMAT_SUBTYPE_PCM@@3UGUID@@B	012b8dc0	00c56ec0
 ?CalculateEncodeAlignment@CImaAdpcmCodec@@CIGGG@Z	00c5f000	00c5f070
 ?IsValidImaAdpcmFormat@CImaAdpcmCodec@@SIHPBUima_adpcmwaveformat_tag@@@Z	00c5f110	00c5f9e0
@@ -16677,7 +16668,6 @@ __01forward@24	00ca0ba0	00ca1060
 ??1CV_BordelloScript@NScript@@UAE@XZ	00e46a50	00e46a30
 ??1CV_ExposeMayorScript@NScript@@UAE@XZ	00e7b2e0	00e7b2c0
 ??1CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAE@XZ	00e7f210	00e7f1f0
-??0CAudioContext@@QAE@XZ	00c55cd0	01224bc0
 ??_7?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@6B@	012fb41c	00f26250
 ?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z	009bc120	00f26250
 ??0CFeatDef@@QAE@XZ	00f344c0	00f34330
@@ -18453,12 +18443,6 @@ _mdct_butterflies@12	00c9c400	00c9c620
 ??$fill@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@0ABQAV12@@Z	00c28fc0	00c295b0
 ?_Ufill@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV34@IABQAV34@@Z	00c29580	00c295b0
 ?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ	00c28e50	00c295b0
-?ClearEntryPoints@CAudioContext@@QAEXXZ	00c55c80	00c565f0
-?CreateContext@CAudioContext@@QAE_NXZ	00c55b00	00c565f0
-?GetPreferredDeviceName@CAudioContext@@QAE_NPAD@Z	00c55da0	00c565f0
-?LoadEntryPoints@CAudioContext@@QAE_NXZ	00c55980	00c565f0
-?OpenDevice@CAudioContext@@QAE_NPBD@Z	00c55aa0	00c565f0
-?SupportsEAX3@CAudioContext@@QAE_NXZ	00c562f0	00c565f0
 _StringCatWorkerA@12	00c56090	00c565f0
 __imp__FindClose@4	0143feb4	00c565f0
 __imp__FindFirstFileA@8	0143feb8	00c565f0
@@ -18584,7 +18568,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?Play@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z	00c62530	00c46f90
 ??0CSalRenderPanDelay@@QAE@XZ	00c6ca20	00c55070
 ??0CSalRenderDisable@@QAE@XZ	00c6e760	00c550b0
-??0CUnprovenMixerVolumeControl_00c71420@@QAE@XZ	00c71420	00c55cd0
 ??0CReverbProcessor@@QAE@XZ	00c6a650	00c6afc0
 ?SetupVoice@CVtable_012bedcc@@QAEXPAUSResampleVoice@@MPBUSUnprovenImpulse52@@@Z	00c705b0	00c70750
 ?SetupVoice@CVtable_012bede0@@QAEXPAUSFilteredVoice@@MPBUSUnprovenImpulse52@@@Z	00c70f80	00c71120
@@ -19385,7 +19368,6 @@ _drftb1@20	00c9b9f0	00c9bc30
 ?Refill@PKCBufferedReader@@QAEXXZ	00c4a3b0	00c4b640
 ?ReturnCompletedBuffers@PKCBufferedReader@@QAEXXZ	00c4b060	00c4b640
 ?WaitForSlot@PKCBufferedReader@@QAE_NK@Z	00c4aeb0	00c4b640
-?Release@CAudioContext@@QAEXXZ	00c56420	00c4d9b0
 ?GetAMDModelName@CCpuInfo@@QBEPBDXZ	00c52bb0	00c52e40
 ?GetCentaurModelName@CCpuInfo@@QBEPBDXZ	00c52c90	00c52e40
 ?GetCyrixModelName@CCpuInfo@@QBEPBDXZ	00c52c40	00c52e40
@@ -19491,9 +19473,6 @@ _drftb1@20	00c9b9f0	00c9bc30
 ?SetDirect@C2DAudioObject@@QAEXJ@Z	00c44860	00c4ea30
 ?SetEAXParameters@CLibpkObject1D8@@QAEXABUSAudioEAXParameters@@@Z	00c41e40	00c4ea30
 ?SetRoom@C2DAudioObject@@QAEXJ@Z	00c44880	00c4ea30
-?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z	00c71430	00c56a40
-?InitialiseListener@CAudioContext@@QAEXXZ	00c568f0	00c56a40
-?SetVolume@CAudioMixer@@QAEXM@Z	00c71640	00c56a40
 ?SAL_EAX30_BufferProperties@@3U_GUID@@B	012beea0	00c880a0
 ??5Is32vec4@@QAE?AV0@H@Z	00c7b8b0	00c7baf0
 ??YIs32vec4@@QAEAAV0@ABVI32vec4@@@Z	00c7b870	00c7baf0
@@ -41163,7 +41142,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor_00c47820@T@@QAEXXZ	00c47820	00c47ab0
 ?Dtor_00c47e00@T@@QAEXXZ	00c47e00	00c47e70
 ?Dtor_00c54110@T@@QAEXXZ	00c54110	00c54780
-?Dtor_00c557f0@T@@QAEXXZ	00c557f0	00c55820
 ?Dtor_00c57410@T@@QAEXXZ	00c57410	00c57440
 ?Dtor_00c577b0@T@@QAEXXZ	00c577b0	00c57d60
 ?Dtor_00c5eca0@T@@QAEXXZ	00c5eca0	00c5edf0
@@ -41810,7 +41788,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A	0143bafc	0122add0
 ?g_AutoTinyThunkObject_0143bb14@@3UAutoTinyThunkTarget@@A	0143bb14	0122ade0
 ?g_AutoTinyThunkObject_0143bb34@@3UAutoTinyThunkTarget@@A	0143bb34	0122adf0
-?g_AutoTinyThunkObject_0143bdb0@@3UAutoTinyThunkTarget@@A	0143bdb0	0122ae30
 ?g_CVillageTaskBase_vftable@@3QAXA	0125a830	006582df
 ?g_EmptyCharString@@3QBDB	0129aaf4	005dc020
 ?g_FloatOne@@3MA	0122ded8	008ca950
@@ -41915,7 +41892,6 @@ _ForwardTarget_00c16800	00c16800	00c16890
 _ForwardTarget_00c271e0	00c271e0	00c27540
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
 _ForwardTarget_00c3f030	00c3f030	00c3f680
-_ForwardTarget_00c715d0	00c715d0	00c716c0
 _ForwardTarget_00cb1890	00cb1890	00cb0ca0
 _ForwardTarget_00f25f10	00f25f10	00f25f00
 _Helper	004292c0	004293f2
@@ -41988,7 +41964,7 @@ _sub	004292c0	005925ca
 ??_7T@@6B@	012b4f38	00c33040
 ??_7T@@6B@	012b50c4	00c366d0
 ??_7T@@6B@	012b527c	00c37ec0
-??_7T@@6B@	012b5868	00c557f0
+??_7T@@6B@	012b5868	00c6ac20
 ??_7T@@6B@	012b93d4	00c62e10
 ??_7T@@6B@	012beffc	00c73ea0
 ??_7T@@6B@	01301cd4	00f36c90
@@ -45277,8 +45253,6 @@ _ForwardCall_00c2eba0	00c2eba0	00c2eba0
 ?ForwardToMemberVirtual_00c47a10@T@@QAEXH@Z	00c47a10	00c47a10
 ?GetIntMember_00c48de0@T@@QAEHXZ	00c48de0	00c48de0
 ?GetIntMember_00c4bc00@T@@QAEHXZ	00c4bc00	00c4bc00
-?DoNothing_00c55800@T@@QAEXXZ	00c55800	00c55800
-?DoNothing_00c55810@T@@QAEXXZ	00c55810	00c55810
 ?ReturnConstant_00c57400@T@@QAEHXZ	00c57400	00c57400
 ?DoNothing_00c59240@T@@QAEXXZ	00c59240	00c59240
 ?ForwardToVirtual_00c5d600@T@@QAEXXZ	00c5d600	00c5d600
@@ -47036,7 +47010,6 @@ __imp___onexit	01440170	00401296
 ??1CSalOpenAL@@UAE@XZ	00c56370	00c56370
 ??_7CSalOpenAL@@6B@	012b8c18	00c56370
 ?Release@CSalOpenAL@@UAEXXZ	00c56490	00c56490
-?CloseAndCleanup@CAudioMixer@@QAEXXZ	00c715d0	00c56490
 ??_GCSalOpenAL@@UAEPAXI@Z	00c565d0	00c565d0
 ?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	00c56a40	00c56a40
 ??0CSalMutex@@QAE@XZ	00c5d550	00c5d550
@@ -47528,3 +47501,26 @@ _filter3dGetFilterPair	00c400d0	00c6d150
 _filter44	01443000	00c33770
 _g_pFilterLib	0143bc1c	00c33770
 _g_pFilterLibHeadphones	0143bc20	00c33770
+?UnloadDLL@CSalOpenAL@@QAEXXZ	00c56420	00c4d9b0
+??1CSalHw@@UAE@XZ	00c557f0	00c557f0
+?ProcessStart@CSalHw@@UAEXXZ	00c55800	00c55800
+?ProcessEnd@CSalHw@@UAEXXZ	00c55810	00c55810
+??_GCSalHw@@UAEPAXI@Z	00c55820	00c55820
+?CheckDLL@CSalOpenAL@@AAE_NXZ	00c55980	00c55980
+?DestroyContext@CSalOpenAL@@AAEXXZ	00c559c0	00c559c0
+?OpenDevice@CSalOpenAL@@AAE_NPBD@Z	00c55aa0	00c55aa0
+?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ	00c55b00	00c55b00
+?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z	00c55b70	00c55b70
+?ClearFunctionPointers@CSalOpenAL@@AAEXXZ	00c55c80	00c55c80
+??0CSalOpenAL@@QAE@XZ	00c55cd0	00c55cd0
+??0CSalSysMixerCtrl@@QAE@XZ	00c71420	00c55cd0
+?FindDefaultAudioDevice@CSalOpenAL@@AAE_NPAD@Z	00c55da0	00c55da0
+?IsExtensionPresent@CSalOpenAL@@QAE_NPBD@Z	00c561f0	00c561f0
+?CloseDevice@CSalOpenAL@@AAEXXZ	00c56290	00c56290
+?IsCreativeHW@CSalOpenAL@@AAE_NXZ	00c562f0	00c562f0
+??1CSalSysMixerCtrl@@QAE@XZ	00c716c0	00c56370
+?Release@CSalSysMixerCtrl@@QAEXXZ	00c715d0	00c56490
+?LoadDLL@CSalOpenAL@@QAE_N_N@Z	00c565f0	00c565f0
+?InitializeParameters@CSalOpenAL@@AAEXXZ	00c568f0	00c568f0
+?Create@CSalSysMixerCtrl@@QAE_NPBD@Z	00c71430	00c56a40
+?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z	00c71640	00c56a40

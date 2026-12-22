@@ -1,0 +1,13 @@
+# leaf ??1CSalHw@@UAE@XZ  source_a=yes  
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	y	??_GCCodaObjectBase@@UAEPAXI@Z
+EQ	EQ	00c55b70	a2,b,c	pickany	268	268	n	n	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z
+EQ	EQ	00c55c80	b,c	pickany	65	65	n	n	?ClearFunctionPointers@CSalOpenAL@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCodaObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSalHw@@QAE@XZ
+EQ	EQ	00c55820	b,c	pickany	30	30	n	n	??_GCSalHw@@UAEPAXI@Z
+EQ_AMBIG	EQ	00c55cd0	b,c	strong	147	147	n	n	??0CSalOpenAL@@QAE@XZ
+EQ_AMBIG	NEQ	01216210	c	strong	147	8	n	n	??0CSalOpenAL@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1523
+EQ	EQ	01216218	a2	static	10	-	n	n	__ehhandler$??0CSalOpenAL@@QAE@XZ
+EQ	EQ	00c565d0	b,c	pickany	30	30	n	n	??_GCSalOpenAL@@UAEPAXI@Z

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	64	64	same
+value	0	0	same
+bytes	7d5565c9c540e2008864e54a8fa075644775e797	7d5565c9c540e2008864e54a8fa075644775e797	same
+relocs	2	2	same
+  reloc	+e	type 6	??_C@_06GEDADCOJ@EAXSet?$AA@
+  reloc	+13	type 20	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+IDENTICAL

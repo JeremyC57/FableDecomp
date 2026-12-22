@@ -8,18 +8,5 @@
 //   body in line. No PDB set names it. Was the stand-in ?Process@CAudioContext@@QAEXXZ on a row-local platform model (NFB33 run buf).
 // Callees: kernel32 GetProcAddress (IAT 0x0143FE44) on the module handle +4 (never through alGetProcAddress: an alc entry point); then the
 //   resolved entry point (cdecl) with the context +0x100.
-// Model: engine/CSalOpenAL.h (B's header; opt-in FABLE_RETAIL_CSALOPENAL_RESUME_OUTOFLINE of NFB33 run buf turns B's private inline Resume into a declaration for this row), reached through engine/CSalOpenALVoice.h (RN-NFB30-1).
-#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
-#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
-#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
-#define FABLE_RETAIL_CCODACONTEXT_PROCESS
-#define FABLE_RETAIL_CSALOPENAL_RESUME_OUTOFLINE
-#include "engine/CSalOpenALVoice.h"
-
-void CSalOpenAL::Resume()
-{
-    if (!m_pProcessContext)
-        m_pProcessContext = (void (__cdecl*)(void*))::GetProcAddress(m_hModule, "alcProcessContext");
-    m_pProcessContext(m_pContext);
-    m_bSuspended = false;
-}
+// Unit (GEN5, 2026-12-22, kit GEN_SDK_5): 0x00C4D9B0 needs the body inline, so its object emits this function too, pick-any; the row is that unit.
+#include "../src/compiled/00/c4/CAudioBuffer_Destroy_00c4d9b0.cpp"

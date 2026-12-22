@@ -8,17 +8,5 @@
 //   No PDB set names it. Was the stand-in ?EAXSetListener@CAudioContext@@QAEJKPAXK@Z on a row-local platform model (NFB31 run eaxb).
 // Callees: ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740 (was the stand-in ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z here), then
 //   the resolved entry point (cdecl, five arguments).
-// Model: engine/CSalOpenAL.h (B's header; opt-in FABLE_RETAIL_CSALOPENAL_EAX3SETGLOBAL_OUTOFLINE of NFB31 run eaxb makes the member a declaration for
-//   this row), reached through engine/CSalOpenALVoice.h (RN-NFB30-1: a direct include of engine/CSalOpenAL.h cannot be graded through
-//   a header overlay).
-#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
-#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
-#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
-#define FABLE_RETAIL_CCODACONTEXT_PROCESS
-#define FABLE_RETAIL_CSALOPENAL_EAX3SETGLOBAL_OUTOFLINE
-#include "engine/CSalOpenALVoice.h"
-
-int CSalOpenAL::EAX3SetGlobal(unsigned int property, void* value, unsigned int size)
-{
-    return EAXSetGlobal(&SAL_EAX30_ListenerProperties, property, value, size);
-}
+// Unit (GEN5, 2026-12-22, kit GEN_SDK_5): 0x00C568F0 needs the body inline, so its object emits this function too, pick-any; the row is that unit.
+#include "../src/compiled/00/c5/CAudioContext_InitialiseListener_00c568f0.cpp"

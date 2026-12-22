@@ -1,0 +1,9 @@
+selection	2	2	same
+size	65	65	same
+value	0	0	same
+bytes	0c416e2e35b30b2840066bc48defcfbc6e8da0af	0c416e2e35b30b2840066bc48defcfbc6e8da0af	same
+relocs	3	3	same
+  reloc	+13	type 6	??_C@_0BA@GPEKGKGK@alDeleteBuffers?$AA@
+  reloc	+1a	type 20	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  reloc	+26	type 6	__imp__GetProcAddress@8
+IDENTICAL

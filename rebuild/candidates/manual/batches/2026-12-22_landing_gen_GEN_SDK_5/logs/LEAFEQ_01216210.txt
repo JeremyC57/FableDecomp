@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L353 in HEAD, $L1523 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CParticleTypePair_00c55cd0@@QAE@XZ -> ??0CSalOpenAL@@QAE@XZ
+LEAFEQ_EH map line used: ??0CUnprovenMixerVolumeControl_00c71420@@QAE@XZ -> ??0CSalSysMixerCtrl@@QAE@XZ
+LEAFEQ_EH map line used: ??1CParticleRoot_00c55cd0@@QAE@XZ -> ??1CSalHw@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CParticleTypePair_00c55cd0@@6B@ -> ??_7CSalOpenAL@@6B@
+LEAFEQ_EH map line used: ?Init@CParticleTypePair_00c55cd0@@QAEXJ@Z -> ?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z
+LEAFEQ_EH map line used: __ehhandler$??0CParticleTypePair_00c55cd0@@QAE@XZ -> __ehhandler$??0CSalOpenAL@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 9 in new
+LEAFEQ PASS (--eh: leaf 147 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 6 map lines used)

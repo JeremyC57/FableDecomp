@@ -8,19 +8,5 @@
 //   No PDB set names it. Was the stand-in ?EAXSet@CAudioContext@@QAEJPBXKKPAXK@Z on a row-local platform model (NFB31 run eaxa).
 // Callees: ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740 (was the stand-in ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z here), then
 //   the resolved entry point (cdecl, five arguments).
-// Model: engine/CSalOpenAL.h (B's header; opt-in FABLE_RETAIL_CSALOPENAL_EAXSET_OUTOFLINE of NFB31 run eaxa makes the member a declaration for
-//   this row), reached through engine/CSalOpenALVoice.h (RN-NFB30-1: a direct include of engine/CSalOpenAL.h cannot be graded through
-//   a header overlay).
-#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
-#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
-#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
-#define FABLE_RETAIL_CCODACONTEXT_PROCESS
-#define FABLE_RETAIL_CSALOPENAL_EAXSET_OUTOFLINE
-#include "engine/CSalOpenALVoice.h"
-
-int CSalOpenAL::EAXSet(const GUID* guid, unsigned int property, unsigned int source, void* value, unsigned int size)
-{
-    if (!m_pEAXSet)
-        m_pEAXSet = (int (__cdecl*)(const GUID*, unsigned int, unsigned int, void*, unsigned int))ALGetProcAddress((unsigned char*)"EAXSet");
-    return m_pEAXSet(guid, property, source, value, size);
-}
+// Unit (GEN5, 2026-12-22, kit GEN_SDK_5): 0x00C568F0 needs the body inline, so its object emits this function too, pick-any; the row is that unit.
+#include "../src/compiled/00/c5/CAudioContext_InitialiseListener_00c568f0.cpp"

@@ -1,0 +1,4 @@
+# leaf ?InitialiseListener@CAudioContext@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	69	-	n	n	?DistanceModel@CAudioContext@@QAEXJ@Z
+NOADDR	NOADDR	-	-	strong	84	-	n	n	?Listener3f@CAudioContext@@QAEXJMMM@Z
+NOADDR	NOADDR	-	-	strong	67	-	n	n	?EAXSet@CAudioContext@@QAEJPBU_GUID@@KKPAXK@Z

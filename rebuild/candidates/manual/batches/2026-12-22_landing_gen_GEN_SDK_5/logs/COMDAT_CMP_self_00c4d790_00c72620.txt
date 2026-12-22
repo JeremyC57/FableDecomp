@@ -1,0 +1,8 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	59c81d784eae2da86792078bf8c3a4b2ad6593de	59c81d784eae2da86792078bf8c3a4b2ad6593de	same
+relocs	2	2	same
+  reloc	+e	type 6	??_C@_0BC@KCHOAHOJ@alcSuspendContext?$AA@
+  reloc	+15	type 6	__imp__GetProcAddress@8
+IDENTICAL

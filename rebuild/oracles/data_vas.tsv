@@ -3136,7 +3136,7 @@ va	section	kind	evidence
 0x012B8AB4	.rdata	bound	??_7CSalRenderPanMMX@@6B@ (witness 00c550f0)
 0x012B8AC8	.rdata	bound	??_7CSalRenderDisableMMX@@6B@ (witness 00c55110)
 0x012B8AE0	.rdata	bound	??_7CSalSw3DVoice@@6B@ (witness 00c55130)
-0x012B8C18	.rdata	bound	??_7CParticleTypePair_00c55cd0@@6B@ (witness 00c55cd0)
+0x012B8C18	.rdata	bound	??_7CSalOpenAL@@6B@ (witness 00c56370)
 0x012B8CC8	.rdata	bound	??_7CSalOpenAL3DVoice@@6B@ (witness 00c56860)
 0x012B8D48	.rdata	bound	??_7CSalOpenAL2DVoice@@6B@ (witness 00c56cd0)
 0x012B8D98	.rdata	bound	??_7CSalOutputDsReverb@@6B@ (witness 00c56d30)

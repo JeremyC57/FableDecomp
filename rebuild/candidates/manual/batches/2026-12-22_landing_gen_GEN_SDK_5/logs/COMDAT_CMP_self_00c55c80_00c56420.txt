@@ -1,0 +1,7 @@
+selection	2	2	same
+size	65	65	same
+value	0	0	same
+bytes	e1c8df475890a68cf7e3379457616ca32ba8f5c8	e1c8df475890a68cf7e3379457616ca32ba8f5c8	same
+relocs	1	1	same
+  reloc	+6	type 20	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z
+IDENTICAL

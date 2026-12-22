@@ -1,0 +1,8 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	c22e1cc86958eedbb4ddd2fe12289daa3d803275	c22e1cc86958eedbb4ddd2fe12289daa3d803275	same
+relocs	2	2	same
+  reloc	+e	type 6	??_C@_0BC@JJAEMCJN@alcProcessContext?$AA@
+  reloc	+15	type 6	__imp__GetProcAddress@8
+IDENTICAL

@@ -42832,7 +42832,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56490'
-        Module = 'CVtable_012b8c18'
+        Module = 'CSalOpenAL'
         Source = '00/c5/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00c56490.cpp'
         TestSource = '00/c5/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00c56490_test.cpp'
         PassPattern = 'OK_00c56490'
@@ -82652,9 +82652,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55820'
-        Module = 'CVtable_012b8b50'
+        Module = 'CSalHw'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55820.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55820_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c55820'
     }
     [pscustomobject]@{
@@ -107583,14 +107584,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55800'
-        Module = '_gapscan'
+        Module = 'CSalHw'
         Source = '00/c5/gapscan_sub00c55800_00c55800.cpp'
         TestSource = '00/c5/gapscan_sub00c55800_00c55800_test.cpp'
         PassPattern = 'PASS_00c55800'
     }
     [pscustomobject]@{
         Address = '00c55810'
-        Module = '_gapscan'
+        Module = 'CSalHw'
         Source = '00/c5/gapscan_sub00c55810_00c55810.cpp'
         TestSource = '00/c5/gapscan_sub00c55810_00c55810_test.cpp'
         PassPattern = 'PASS_00c55810'
@@ -122712,9 +122713,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c557f0'
-        Module = '_global'
+        Module = 'CSalHw'
         Source = '00/c5/CBase_CBase_00c557f0.cpp'
         TestSource = '00/c5/CBase_CBase_00c557f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c557f0'
     }
     [pscustomobject]@{
@@ -122782,7 +122784,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c716c0'
-        Module = '_global'
+        Module = 'CSalSysMixerCtrl'
         Source = '00/c7/global_AudioMixerHandleClose_00c716c0.cpp'
         TestSource = '00/c7/global_AudioMixerHandleClose_00c716c0_test.cpp'
         PassPattern = 'PASS_00c716c0'
@@ -191136,7 +191138,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55cd0'
-        Module = '_unattributed'
+        Module = 'CSalOpenAL'
         Source = '00/c5/unattributed_CParticleTypePair00c55cd0ctor_00c55cd0.cpp'
         TestSource = '00/c5/unattributed_CParticleTypePair00c55cd0ctor_00c55cd0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193343,7 +193345,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56370'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_CAudioContext_00c56370.cpp'
         TestSource = '00/c5/CAudioContext_CAudioContext_00c56370_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -202049,7 +202051,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56290'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_CloseDevice_00c56290.cpp'
         TestSource = '00/c5/CAudioContext_CloseDevice_00c56290_test.cpp'
         PassPattern = '00c56290_TEST PASS'
@@ -206187,9 +206189,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55c80'
-        Module = 'CScreenEffectOwner_00c55c80'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CScreenEffectOwner00c55c80_Reset_00c55c80.cpp'
         TestSource = '00/c5/CScreenEffectOwner00c55c80_Reset_00c55c80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c55c80_TEST PASS'
     }
     [pscustomobject]@{
@@ -222943,7 +222946,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c715d0'
-        Module = 'CAudioMixer'
+        Module = 'CSalSysMixerCtrl'
         Source = '00/c7/CAudioMixer_CloseAndCleanup_00c715d0.cpp'
         TestSource = '00/c7/CAudioMixer_CloseAndCleanup_00c715d0_test.cpp'
         PassPattern = '00c715d0_TEST PASS'
@@ -249810,9 +249813,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55b70'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_Reset_00c55b70.cpp'
         TestSource = '00/c5/CAudioContext_Reset_00c55b70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c55b70_TEST PASS'
     }
     [pscustomobject]@{
@@ -258056,7 +258060,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c71430'
-        Module = 'CAudioMixer'
+        Module = 'CSalSysMixerCtrl'
         Source = '00/c7/CAudioMixer_EnumerateAndOpenDevice_00c71430.cpp'
         TestSource = '00/c7/CAudioMixer_EnumerateAndOpenDevice_00c71430_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -307543,16 +307547,17 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55980'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_LoadEntryPoints_00c55980.cpp'
         TestSource = '00/c5/CAudioContext_LoadEntryPoints_00c55980_test.cpp'
         PassPattern = '00c55980_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c559c0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_DestroyContext_00c559c0.cpp'
         TestSource = '00/c5/CAudioContext_DestroyContext_00c559c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c559c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -307560,6 +307565,7 @@ $catalog = @(
         Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_IsDeviceExtensionPresent_00c55a10.cpp'
         TestSource = '00/c5/CAudioContext_IsDeviceExtensionPresent_00c55a10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00c55a10_TEST PASS'
     }
     [pscustomobject]@{
@@ -307567,18 +307573,19 @@ $catalog = @(
         Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_GetDeviceString_00c55a60.cpp'
         TestSource = '00/c5/CAudioContext_GetDeviceString_00c55a60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00c55a60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c55aa0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_OpenDevice_00c55aa0.cpp'
         TestSource = '00/c5/CAudioContext_OpenDevice_00c55aa0_test.cpp'
         PassPattern = '00c55aa0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c55b00'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_CreateContext_00c55b00.cpp'
         TestSource = '00/c5/CAudioContext_CreateContext_00c55b00_test.cpp'
         PassPattern = '00c55b00_TEST PASS'
@@ -307606,21 +307613,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c561f0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_IsExtensionPresent_00c561f0.cpp'
         TestSource = '00/c5/CAudioContext_IsExtensionPresent_00c561f0_test.cpp'
         PassPattern = '00c561f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c562f0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_SupportsEAX3_00c562f0.cpp'
         TestSource = '00/c5/CAudioContext_SupportsEAX3_00c562f0_test.cpp'
         PassPattern = '00c562f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c56420'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_Release_00c56420.cpp'
         TestSource = '00/c5/CAudioContext_Release_00c56420_test.cpp'
         PassPattern = '00c56420_TEST PASS'
@@ -311343,7 +311350,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c71640'
-        Module = 'CAudioMixer'
+        Module = 'CSalSysMixerCtrl'
         Source = '00/c7/CAudioMixer_SetVolume_00c71640.cpp'
         TestSource = '00/c7/CAudioMixer_SetVolume_00c71640_test.cpp'
         PassPattern = '00c71640_TEST PASS'
@@ -359767,7 +359774,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c71420'
-        Module = 'CUnprovenMixerVolumeControl_00c71420'
+        Module = 'CSalSysMixerCtrl'
         Source = '00/c7/CUnprovenMixerVolumeControl00c71420_CUnprovenMixerVolumeControl00c71420_00c71420.cpp'
         TestSource = '00/c7/CUnprovenMixerVolumeControl00c71420_CUnprovenMixerVolumeControl00c71420_00c71420_test.cpp'
         PassPattern = '00c71420_TEST PASS'
@@ -368297,7 +368304,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c568f0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_InitialiseListener_00c568f0.cpp'
         TestSource = '00/c5/CAudioContext_InitialiseListener_00c568f0_test.cpp'
         PassPattern = '00c568f0_TEST PASS'
@@ -368434,7 +368441,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c55da0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_GetPreferredDeviceName_00c55da0.cpp'
         TestSource = '00/c5/CAudioContext_GetPreferredDeviceName_00c55da0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -383771,7 +383778,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c565f0'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_Initialise_00c565f0.cpp'
         TestSource = '00/c5/CAudioContext_Initialise_00c565f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -387595,7 +387602,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c56a40'
-        Module = 'CAudioContext'
+        Module = 'CSalOpenAL'
         Source = '00/c5/CAudioContext_Open_00c56a40.cpp'
         TestSource = '00/c5/CAudioContext_Open_00c56a40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'

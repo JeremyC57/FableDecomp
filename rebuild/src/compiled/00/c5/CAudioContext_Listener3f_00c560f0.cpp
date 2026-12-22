@@ -8,21 +8,5 @@
 //   No PDB set names it. Was the stand-in ?Listener3f@CAudioContext@@QAEXJMMM@Z on a row-local platform model (NFB31 run lst3).
 // Callees: ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740 (was the stand-in ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z here) and
 //   kernel32 GetProcAddress (IAT 0x0143FE44), both through the header's private inline GetALProcAddress.
-// Model: engine/CSalOpenAL.h (B's header; opt-in FABLE_RETAIL_CSALOPENAL_LISTENER_API of NFB31 run lst3 declares the member and names the entry-point
-//   slot), reached through engine/CSalOpenALVoice.h (RN-NFB30-1: a direct include of engine/CSalOpenAL.h cannot be graded through a
-//   header overlay).
-#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
-#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
-#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
-#define FABLE_RETAIL_CCODACONTEXT_PROCESS
-#define FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
-#define FABLE_RETAIL_CSALOPENAL_SOURCE_INLINES
-#define FABLE_RETAIL_CSALOPENAL_LISTENER_API
-#include "engine/CSalOpenALVoice.h"
-
-void CSalOpenAL::Listener3f(int param, float value1, float value2, float value3)
-{
-    if (!m_pListener3f)
-        m_pListener3f = (void (__cdecl*)(int, float, float, float))GetALProcAddress("alListener3f");
-    m_pListener3f(param, value1, value2, value3);
-}
+// Unit (GEN5, 2026-12-22, kit GEN_SDK_5): 0x00C568F0 needs the body inline, so its object emits this function too, pick-any; the row is that unit.
+#include "../src/compiled/00/c5/CAudioContext_InitialiseListener_00c568f0.cpp"

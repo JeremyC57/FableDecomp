@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00c568f0   RELOCATION_MATCH PASS   InitializeParameters
+00c56150   RELOCATION_MATCH PASS   DistanceModel
+
+WINS: 2
+  00c568f0 RELOCATION_MATCH CSalOpenAL::?InitializeParameters@CSalOpenAL@@AAEXXZ
+  00c56150 RELOCATION_MATCH CSalOpenAL::?DistanceModel@CSalOpenAL@@QAEXH@Z
+addr       parity           behav  name
+00c558a0   RELOCATION_MATCH PASS   EAXSet
+00c56250   RELOCATION_MATCH PASS   EAXSetGlobal
+
+WINS: 2
+  00c558a0 RELOCATION_MATCH CSalOpenAL::?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z
+  00c56250 RELOCATION_MATCH CSalOpenAL::?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z
+addr       parity           behav  name
+00c560f0   RELOCATION_MATCH PASS   Listener3f
+00c56590   RELOCATION_MATCH PASS   EAX3SetGlobal
+
+WINS: 2
+  00c560f0 RELOCATION_MATCH CSalOpenAL::?Listener3f@CSalOpenAL@@QAEXHMMM@Z
+  00c56590 RELOCATION_MATCH CSalOpenAL::?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z

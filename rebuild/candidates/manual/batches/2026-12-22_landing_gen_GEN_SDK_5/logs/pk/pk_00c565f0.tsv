@@ -1,0 +1,3 @@
+# leaf ?LoadDLL@CSalOpenAL@@QAE_N_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?StringCchCatA@@YAJPADIPBD@Z
+EQ	EQ	00c56a40	b,c	strong	656	656	n	n	?Create@CSalOpenAL@@UAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z

@@ -1,0 +1,3 @@
+# leaf ?GetPreferredDeviceName@CAudioContext@@QAE_NPAD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?GetDeviceString@CAudioContext@@QAEPBDJ@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?IsDeviceExtensionPresent@CAudioContext@@QAE_NPBD@Z

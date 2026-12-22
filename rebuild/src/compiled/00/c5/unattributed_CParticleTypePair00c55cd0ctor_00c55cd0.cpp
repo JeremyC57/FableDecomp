@@ -1,56 +1,100 @@
-// CParticleTypePair_00c55cd0::CParticleTypePair_00c55cd0() -- EH-framed constructor: the polymorphic root (user destructor, EH state 0) under the own vtable (0x012B8C18), the member at +0x110 built out of line (@ 0x00C71420, trivially destructible), three body zeros (+4, +0x1b4, the byte at +0x10c), an out-of-line initialisation with 1 (@ 0x00C55B70), then more body zeros: nine words at +8..+0x28, +0xfc, +0x1ac and the bytes at +0x104 and +0x1b0
-// Vendor naming wave V1 (one address, one name): 0x00C71420 ??0CUnprovenMixerVolumeControl_00c71420@@QAE@XZ (was ??0CMember_00c55cd0@@QAE@XZ)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C55CD0, oracle length 147 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push ebx ; push esi ; mov esi,ecx ; mov [esp+8],esi ; xor ebx,ebx ; lea ecx,[esi+110h] ; mov [esp+14h],ebx ; mov dword ptr [esi],offset vtable ; call CMember::CMember ; push 1 ; mov ecx,esi ; mov [esi+4],ebx ; mov [esi+1B4h],ebx ; mov [esi+10Ch],bl ; call Init ; mov ecx,[esp+0Ch] ; mov [esi+8],ebx ; ... ; mov [esi+28h],ebx ; mov [esi+0FCh],ebx ; mov [esi+1ACh],ebx ; mov [esi+104h],bl ; mov [esi+1B0h],bl ; mov eax,esi ; pop esi ; pop ebx ; mov fs:[0],ecx ; add esp,10h ; ret
-// All the zero stores are body assignments: the ones after the member constructor call cannot
-// have come from the initialiser list (they would precede the call). The manifest label is propagated; the class is named by address.
-struct CParticleRoot_00c55cd0 {            // the polymorphic root with a user destructor
-    virtual void v00();
-    ~CParticleRoot_00c55cd0() { }
-};
+// CSalOpenAL::CSalOpenAL() -- own table 0x012B8C18, the mixer member, no library loaded, every entry point empty
+// Leaf: ??0CSalOpenAL@@QAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C55CD0.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj ??0CSalOpenAL@@QAE@XZ (the same callees: ??0CSalSysMixerCtrl, ClearALFunctionPointers).
+// Naming (GEN5, 2026-12-22, kit GEN_SDK_5): the self was ??0CParticleTypePair_00c55cd0@@QAE@XZ.
+// Shape: the two bodies before the constructor are those of 0x00C55B70 and 0x00C55C80, which precede it in retail. VC7.1 expands the second and sees that the first cannot
+//   throw, so no EH state is stored after the member constructor.
+#define FABLE_RETAIL_CSALOPENAL_LOAD_DLL
+#define FABLE_RETAIL_CSALOPENAL_DEVICE_API
+#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+#define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+#define FABLE_RETAIL_CSALHW_VIRTUALS
+#define FABLE_RETAIL_CSALHW_ALL_SLOTS
+#define FABLE_RETAIL_CSALOPENAL_DESTRUCTOR
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#include "engine/CSalOpenAL.h"
 
-struct CUnprovenMixerVolumeControl_00c71420 {                  // +0x110, 0x9c bytes, trivially destructible
-    unsigned char _body[0x9c];
-    CUnprovenMixerVolumeControl_00c71420();                    // 0x00C71420
-};
-
-struct CParticleTypePair_00c55cd0 : CParticleRoot_00c55cd0 {   // vtable 0x012B8C18
-    long m_4;
-    long m_8, m_c, m_10, m_14, m_18, m_1c, m_20, m_24, m_28;
-    unsigned char _pad[0xd0];
-    long m_fc;
-    unsigned char _pad2[4];
-    bool m_104;
-    unsigned char _pad3[7];
-    bool m_10c;
-    unsigned char _pad4[3];
-    CUnprovenMixerVolumeControl_00c71420 m_member;             // +0x110
-    long m_1ac;
-    bool m_1b0;
-    unsigned char _pad5[3];
-    long m_1b4;
-    void Init(long mode);                  // 0x00C55B70
-    CParticleTypePair_00c55cd0();
-};
-
-CParticleTypePair_00c55cd0::CParticleTypePair_00c55cd0()
-    : m_member()
+inline void CSalOpenAL::ClearALFunctionPointers(bool all)
 {
-    m_4 = 0;
-    m_1b4 = 0;
-    m_10c = false;
-    Init(1);
-    m_8 = 0;
-    m_c = 0;
-    m_10 = 0;
-    m_14 = 0;
-    m_18 = 0;
-    m_1c = 0;
-    m_20 = 0;
-    m_24 = 0;
-    m_28 = 0;
-    m_fc = 0;
-    m_1ac = 0;
-    m_104 = false;
-    m_1b0 = false;
+    if (all || m_bRouter) {
+        m_pGenBuffers = 0;
+        m_pDeleteBuffers = 0;
+        m_pIsBuffer = 0;
+        m_pBufferData = 0;
+        m_pGetBufferF = 0;
+        m_pGetBufferI = 0;
+        m_pGenSources = 0;
+        m_pDeleteSources = 0;
+        m_pIsSource = 0;
+        m_pSourceF = 0;
+        m_pSourceFv = 0;
+        m_pSource3f = 0;
+        m_pSourceI = 0;
+        m_pGetSourceF = 0;
+        m_pGetSourceFv = 0;
+        m_pGetSourceI = 0;
+        m_pSourcePlay = 0;
+        m_pSourcePlayV = 0;
+        m_pSourcePause = 0;
+        m_pSourcePauseV = 0;
+        m_pSourceStop = 0;
+        m_pSourceStopV = 0;
+        m_pSourceRewind = 0;
+        m_pSourceRewindV = 0;
+        m_pSourceQueueBuffers = 0;
+        m_pSourceUnqueueBuffers = 0;
+        m_pListenerF = 0;
+        m_pListener3f = 0;
+        m_pListenerFv = 0;
+        m_pListenerI = 0;
+        m_pEnable = 0;
+        m_pDisable = 0;
+        m_pIsEnabled = 0;
+        m_pGetBoolean = 0;
+        m_pGetDouble = 0;
+        m_pGetFloat = 0;
+        m_pGetInteger = 0;
+        m_pGetBooleanV = 0;
+        m_pGetDoubleV = 0;
+        m_pGetFloatV = 0;
+        m_pGetIntegerV = 0;
+        m_pGetString = 0;
+        m_pDistanceModel = 0;
+        m_pDopplerFactor = 0;
+        m_pDopplerVelocity = 0;
+        m_pGetError = 0;
+        m_pIsExtensionPresent = 0;
+        m_pGetProcAddress = 0;
+        m_pGetEnumValue = 0;
+        m_pEAXSet = 0;
+        m_pEAXGet = 0;
+    }
+}
+
+inline void CSalOpenAL::ClearFunctionPointers()
+{
+    ClearALFunctionPointers(true);
+    m_pOpenDevice = 0;
+    m_pCreateContext = 0;
+    m_pMakeContextCurrent = 0;
+    m_pCloseDevice = 0;
+    m_pDestroyContext = 0;
+    m_pSuspendContext = 0;
+    m_pProcessContext = 0;
+    m_pIsALCExtensionPresent = 0;
+    m_pGetALCString = 0;
+    m_pDevice = 0;
+    m_strDevice = 0;
+    m_bRouter = false;
+    m_bSuspended = false;
+}
+
+CSalOpenAL::CSalOpenAL()
+{
+    m_hModule = 0;
+    m_nRefCount = 0;
+    m_bTriedToLoad = false;
+    ClearFunctionPointers();
 }

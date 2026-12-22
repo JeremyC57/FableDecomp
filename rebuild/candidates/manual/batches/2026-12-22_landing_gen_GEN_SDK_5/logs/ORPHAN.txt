@@ -1,0 +1,34 @@
+orphan check: 29 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14357 live self addresses added)
+orphan check: 29 symbols lose their last address
+orphan check: 108 landed candidate objects
+orphan check: preprocessor cache 108 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 108 hits, 0 compiled ($S/orphan_cache)
+  ??0CAudioContext@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CParticleTypePair_00c55cd0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CUnprovenMixerVolumeControl_00c71420@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMixerHandle@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CParticleTypePair_00c55cd0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?ClearEntryPoints@CAudioContext@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CloseAndCleanup@CAudioMixer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CloseDevice@CAudioContext@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateContext@CAudioContext@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyContext@CAudioContext@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c55800@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c55810@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c557f0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPreferredDeviceName@CAudioContext@@QAE_NPAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetProcAddress@CAudioContext@@QAEPAXPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CParticleTypePair_00c55cd0@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseListener@CAudioContext@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsExtensionPresent@CAudioContext@@QAE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadEntryPoints@CAudioContext@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OpenDevice@CAudioContext@@QAE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CAudioContext@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CAudioContext@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CScreenEffectOwner_00c55c80@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CScreenEffectPriorityStack@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetVolume@CAudioMixer@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SupportsEAX3@CAudioContext@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_0143bdb0@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c715d0: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	64	64	same
+value	0	0	same
+bytes	e5e035b67652bb2efe318cce67b6c5e2e690a8b7	e5e035b67652bb2efe318cce67b6c5e2e690a8b7	same
+relocs	3	3	same
+  reloc	+e	type 6	??_C@_06GEDADCOJ@EAXSet?$AA@
+  reloc	+13	type 20	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+  reloc	+2f	type 6	?SAL_EAX30_ListenerProperties@@3U_GUID@@B
+IDENTICAL

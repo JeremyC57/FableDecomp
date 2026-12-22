@@ -1,9 +1,16 @@
-// Leaf: ?DoNothing_00c55800@T@@QAEXXZ
-// Name: DoNothing_00c55800 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Empty member hook. __fastcall this=ecx.
-struct T { void DoNothing_00c55800(); };
-void T::DoNothing_00c55800() {}
+// CSalHw::ProcessStart() -- empty; slot 10 of 0x012B8B50
+// Leaf: ?ProcessStart@CSalHw@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C55800.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj ?ProcessStart@CSalHw@@UAEXXZ (slots 1..9 of the table are pure, 10 and 11 are these two, as in the SDK).
+// Naming (GEN5, 2026-12-22, kit GEN_SDK_5): the self was ?DoNothing_00c55800@T@@QAEXXZ.
+#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+#define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+#define FABLE_RETAIL_CSALHW_VIRTUALS
+#define FABLE_RETAIL_CSALHW_ALL_SLOTS
+#define FABLE_RETAIL_CSALOPENAL_LOAD_DLL
+#define FABLE_RETAIL_CSALOPENAL_DEVICE_API
+#include "engine/CSalOpenAL.h"
+
+void CSalHw::ProcessStart()
+{
+}

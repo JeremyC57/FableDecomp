@@ -1,0 +1,38 @@
+orphan check: 34 symbols to census (--symbols)
+orphan check: 118 landed candidate objects
+orphan check: preprocessor cache 118 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 118 hits, 0 compiled ($S/orphan_cache)
+  ??0CSalOpenAL@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSalSysMixerCtrl@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalHw@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalSysMixerCtrl@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalHw@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CheckDLL@CSalOpenAL@@AAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearFunctionPointers@CSalOpenAL@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CloseDevice@CSalOpenAL@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CSalSysMixerCtrl@@QAE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateAndMakeContext@CSalOpenAL@@AAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z: 3 landed objects define or reference it, 3 not cleared
+  ?DestroyContext@CSalOpenAL@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DistanceModel@CSalOpenAL@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z: 8 landed objects define or reference it, 8 not cleared
+  ?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ?FindDefaultAudioDevice@CSalOpenAL@@AAE_NPAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetALCString@CSalOpenAL@@AAEPAEH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetString@CSalOpenAL@@QAEPAEH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitializeParameters@CSalOpenAL@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCreativeHW@CSalOpenAL@@AAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsExtensionPresent@CSalOpenAL@@QAE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Listener3f@CSalOpenAL@@QAEXHMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadDLL@CSalOpenAL@@QAE_N_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OpenDevice@CSalOpenAL@@AAE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessEnd@CSalHw@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessStart@CSalHw@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CSalSysMixerCtrl@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Resume@CSalOpenAL@@AAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Suspend@CSalOpenAL@@AAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?UnloadDLL@CSalOpenAL@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L871 in HEAD, $L1482 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??1CMixerHandle@@QAE@XZ -> ??1CSalSysMixerCtrl@@QAE@XZ
+LEAFEQ_EH map line used: ??1CSalOpenAL@@UAE@XZ -> ??1CSalOpenAL@@UAE@XZ
+LEAFEQ_EH map line used: ?CloseDevice@CAudioContext@@QAEXXZ -> ?CloseDevice@CSalOpenAL@@AAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??1CSalOpenAL@@UAE@XZ -> __ehhandler$??1CSalOpenAL@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 175 bytes, 2 tied and 0 named sections, 76 bytes, 18 relocations, 4 map lines used)

@@ -7,17 +7,5 @@
 //   model (NFB33 run buf).
 // Callees: ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740 when m_bRouter (+0x104) is set, else kernel32 GetProcAddress
 //   (IAT 0x0143FE44) on the module handle +4; then the resolved entry point (cdecl).
-// Model: engine/CSalOpenAL.h (B's header; opt-in FABLE_RETAIL_CSALOPENAL_DELETEBUFFERS_OUTOFLINE of NFB33 run buf turns B's inline DeleteBuffers into a declaration for this row), reached through engine/CSalOpenALVoice.h (RN-NFB30-1).
-#define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
-#define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
-#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
-#define FABLE_RETAIL_CCODACONTEXT_PROCESS
-#define FABLE_RETAIL_CSALOPENAL_DELETEBUFFERS_OUTOFLINE
-#include "engine/CSalOpenALVoice.h"
-
-void CSalOpenAL::DeleteBuffers(unsigned int count, unsigned int* buffers)
-{
-    if (!m_pDeleteBuffers)
-        m_pDeleteBuffers = (void (__cdecl*)(unsigned int, unsigned int*))GetALProcAddress("alDeleteBuffers");
-    m_pDeleteBuffers(count, buffers);
-}
+// Unit (GEN5, 2026-12-22, kit GEN_SDK_5): 0x00C4D9B0 needs the body inline, so its object emits this function too, pick-any; the row is that unit.
+#include "../src/compiled/00/c4/CAudioBuffer_Destroy_00c4d9b0.cpp"

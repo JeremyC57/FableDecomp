@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	00c4d740	split_unknown	->	agree_descriptive	1	?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+MOVE	00c557f0	split_unknown	->	agree_descriptive	1	??1CSalHw@@UAE@XZ
+MOVE	00c55800	generated_linkonly	->	agree_descriptive	1	?ProcessStart@CSalHw@@UAEXXZ
+MOVE	00c55810	generated_linkonly	->	agree_descriptive	1	?ProcessEnd@CSalHw@@UAEXXZ
+MOVE	00c55820	standin	->	agree_descriptive	1	??_GCSalHw@@UAEPAXI@Z
+MOVE	00c55b70	split_unknown	->	agree_descriptive	1	?ClearALFunctionPointers@CSalOpenAL@@AAEX_N@Z
+MOVE	00c55c80	split_unknown	->	agree_descriptive	1	?ClearFunctionPointers@CSalOpenAL@@AAEXXZ
+MOVE	00c55cd0	split_unknown	->	agree_descriptive	1	??0CSalOpenAL@@QAE@XZ
+MOVE	00c56290	agree_unverified	->	agree_descriptive	1	?CloseDevice@CSalOpenAL@@AAEXXZ
+MOVE	00c56420	agree_unverified	->	agree_descriptive	1	?UnloadDLL@CSalOpenAL@@QAEXXZ
+MOVE	00c71420	standin	->	agree_descriptive	1	??0CSalSysMixerCtrl@@QAE@XZ
+MOVE	00c715d0	split_unknown	->	agree_descriptive	1	?Release@CSalSysMixerCtrl@@QAEXXZ
+MOVE	00c716c0	split_unknown	->	agree_descriptive	1	??1CSalSysMixerCtrl@@QAE@XZ
+MOVE	01216210	standin	->	agree_std	1	??0CSalOpenAL@@QAE@XZ
+MOVE	012b8c18	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

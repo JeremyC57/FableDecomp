@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+00c56250.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSet(struct _GUID const *,unsigned int,unsigned int,void *,unsigned int)" (?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z) already defined in 00c558a0.obj
+00c56590.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSet(struct _GUID const *,unsigned int,unsigned int,void *,unsigned int)" (?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z) already defined in 00c558a0.obj
+00c56590.obj : error LNK2005: "public: int __thiscall CSalOpenAL::EAXSetGlobal(struct _GUID const *,unsigned int,void *,unsigned int)" (?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z) already defined in 00c56250.obj
+00c565d0.obj : error LNK2005: "public: virtual __thiscall CSalOpenAL::~CSalOpenAL(void)" (??1CSalOpenAL@@UAE@XZ) already defined in 00c56370.obj
+00c56a40.obj : error LNK2005: "public: bool __thiscall CAudioContext::Initialise(bool)" (?Initialise@CAudioContext@@QAE_N_N@Z) already defined in 00c565f0.obj
+01216210.obj : error LNK2005: "public: __thiscall CParticleTypePair_00c55cd0::CParticleTypePair_00c55cd0(void)" (??0CParticleTypePair_00c55cd0@@QAE@XZ) already defined in 00c55cd0.obj
+01216250.obj : error LNK2005: "public: virtual __thiscall CSalOpenAL::~CSalOpenAL(void)" (??1CSalOpenAL@@UAE@XZ) already defined in 00c56370.obj
+01216258.obj : error LNK2005: "public: virtual __thiscall CSalOpenAL::~CSalOpenAL(void)" (??1CSalOpenAL@@UAE@XZ) already defined in 00c56370.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_gen_GEN_SDK_5\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

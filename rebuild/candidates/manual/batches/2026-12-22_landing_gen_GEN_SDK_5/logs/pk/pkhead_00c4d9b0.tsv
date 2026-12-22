@@ -1,0 +1,5 @@
+# leaf ?Destroy@CAudioBuffer@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?GetError@CAudioContext@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Suspend@CAudioContext@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Process@CAudioContext@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	?DeleteBuffers@CAudioContext@@QAEXJPBK@Z

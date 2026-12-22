@@ -1,54 +1,24 @@
-// CAudioMixer::CloseAndCleanup() -- when a mixer is open: restore the saved control value (if one was captured), close the mixer and forget the handle
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C715D0, 105 bytes (+7 int3), __fastcall, no arguments.
-// Callees: winmm mixerSetControlDetails (IAT 0x014404C8), mixerClose (IAT 0x014404C4).
-// Layout (no PDB class): the HMIXER at +0, the volume control id at +8, the "restore on close" flag at
-// +0x28 and the saved MIXERCONTROLDETAILS_UNSIGNED value at +0x98.
-// Shape: a 0x18-byte MIXERCONTROLDETAILS on the stack (cbStruct 0x18, one channel, no items, 4-byte
-// details pointing at the saved value), passed with MIXER_OBJECTF_HMIXER | MIXER_SETCONTROLDETAILSF_VALUE
-// (0x80000000); the handle loaded for the null test is reused for the first call and re-read for
-// mixerClose. The control id store is scheduled ahead of the pushes.
-typedef unsigned long DWORD;
-typedef struct HMIXER__* HMIXER;
-typedef struct HMIXEROBJ__* HMIXEROBJ;
+// CSalSysMixerCtrl::Release() -- when a mixer is open: put the volume back if a control was bound, close the mixer
+// Leaf: ?Release@CSalSysMixerCtrl@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C715D0.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj ?Release@CSalSysMixerCtrl@@QAEXXZ (105 bytes, the same callees).
+// Naming (GEN5, 2026-12-22, kit GEN_SDK_5): the self was ?CloseAndCleanup@CAudioMixer@@QAEXXZ.
+#include "engine/CSalSysMixerCtrl.h"
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerSetControlDetails(void* mixer, MIXERCONTROLDETAILS* details, unsigned long flags);   // IAT 0x014404C8
+extern "C" __declspec(dllimport) unsigned int __stdcall mixerClose(HMIXER mixer);   // IAT 0x014404C4
 
-struct MIXERCONTROLDETAILS {
-    DWORD cbStruct;
-    DWORD dwControlID;
-    DWORD cChannels;
-    DWORD cMultipleItems;
-    DWORD cbDetails;
-    void* paDetails;
-};
-
-#define MIXER_OBJECTF_HMIXER            0x80000000L
-#define MIXER_SETCONTROLDETAILSF_VALUE  0x00000000L
-
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerSetControlDetails(HMIXEROBJ mixer, MIXERCONTROLDETAILS* details, DWORD flags);
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerClose(HMIXER mixer);
-
-struct CAudioMixer {
-    HMIXER m_hMixer;                       // +0x00
-    DWORD m_04;                            // +0x04
-    DWORD m_volumeControlID;               // +0x08
-    unsigned char _pad_0x0c[0x1c];         // +0x0C
-    bool m_restoreOnClose;                 // +0x28
-    unsigned char _pad_0x29[0x6f];         // +0x29
-    DWORD m_savedVolume;                   // +0x98 MIXERCONTROLDETAILS_UNSIGNED
-    void CloseAndCleanup();
-};
-
-void CAudioMixer::CloseAndCleanup()
+void CSalSysMixerCtrl::Release()
 {
     if (m_hMixer) {
-        if (m_restoreOnClose) {
+        if (m_WaveOutMxc.szName[0]) {
             MIXERCONTROLDETAILS details;
             details.cbStruct = sizeof(details);
-            details.dwControlID = m_volumeControlID;
+            details.dwControlID = m_WaveOutMxc.dwControlID;
             details.cChannels = 1;
             details.cMultipleItems = 0;
-            details.cbDetails = sizeof(DWORD);
-            details.paDetails = &m_savedVolume;
-            mixerSetControlDetails((HMIXEROBJ)m_hMixer, &details, MIXER_OBJECTF_HMIXER | MIXER_SETCONTROLDETAILSF_VALUE);
+            details.cbDetails = sizeof(m_dwWaveVolume);
+            details.paDetails = &m_dwWaveVolume;
+            mixerSetControlDetails(m_hMixer, &details, MIXER_OBJECTF_HMIXER);
         }
         mixerClose(m_hMixer);
         m_hMixer = 0;

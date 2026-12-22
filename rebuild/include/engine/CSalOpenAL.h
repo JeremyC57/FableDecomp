@@ -6,6 +6,11 @@
 #include "engine/CodaPCM.h"
 #include "engine/KernelStreaming.h"
 #endif
+#ifdef FABLE_RETAIL_CSALOPENAL_DEVICE_API
+#include "rebuild_abi.h"
+#include "engine/KernelStreaming.h"
+#include "engine/CSalSysMixerCtrl.h"
+#endif
 #ifdef FABLE_RETAIL_CSALOPENAL_EAX_ERRORS
 // Opt-in (b1208 run 18, rows 0x00C71E10 / 0x00C71E90, CSalOpenALVoice::EAXSet / EAXGet; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26):
 // the OpenAL al.h error codes the voice EAX calls test (retail compares 0xA001 / 0xA003 / 0xA004) and the GameCODA result -3, named by
@@ -38,14 +43,23 @@ public:virtual ~CSalHw();
 // CSalPlatform::CreateReverb calls it through m_pHw (0x00C3E665 `call [eax+18h]`). Define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS with it.
  virtual class CSalBaseReverb* CreateReverb()=0;
 #endif
+#ifdef FABLE_RETAIL_CSALHW_ALL_SLOTS
+// Retail opt-in (GEN5 GEN_SDK_5; default off, add-only; needs FABLE_RETAIL_CSALHW_VIRTUALS, FABLE_RETAIL_CSALOPENAL_CREATE_VOICE and
+// FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS): slots 6..11 in SDK 2.10 order. Retail table 0x012B8B50 holds
+// __purecall in slots 1..9 and the empty ProcessStart 0x00C55800 / ProcessEnd 0x00C55810 in slots 10 / 11, as the SDK's ??_7CSalHw@@6B@.
+#ifndef FABLE_RETAIL_CSALHW_CREATE_REVERB
+ virtual class CSalBaseReverb* CreateReverb()=0;
+#endif
+ virtual void SetHeadroom(int headroom)=0;
+ virtual int EAXSet(const GUID* guid, int property, void* value, int size)=0;
+ virtual int EAXGet(const GUID* guid, int property, void* value, int size)=0;
+ virtual void ProcessStart();
+ virtual void ProcessEnd();
+#endif
 #endif
 };
 #ifdef FABLE_RETAIL_CSALOPENAL_DESTRUCTOR
 inline CSalHw::~CSalHw(){}
-struct CMixerHandle {                                      // the member at +0x110 (catalog Audio_MixerHandle_Close); class not known
- unsigned char _body[8];
- ~CMixerHandle();                                          // 0x00C716C0
-};
 #endif
 // Layout: SDK CSalOpenAL members; native resolver and global object prove +e8/+f0.
 // This retail library version has one extra pointer before those SDK slots.
@@ -77,6 +91,38 @@ public:
 #endif
 #endif
  void* ALGetProcAddress(unsigned char*);
+#ifdef FABLE_RETAIL_CSALOPENAL_LOAD_DLL
+// Opt-in (GEN5 GEN_SDK_5; add-only, default off): SDK 2.10 CODAApi.lib SalOpenAL.obj ?IsLoaded@CSalOpenAL@@QBE_NXZ and ?LoadDLL@CSalOpenAL@@QAEX_N@Z.
+// Retail's LoadDLL 0x00C565F0 returns bool (it sets al on every exit). UnloadDLL 0x00C56420 is retail only: it drops one reference and undoes LoadDLL
+// when the count reaches zero (called by Release 0x00C56490 and by the buffer's Destroy 0x00C4D9B0); its name is descriptive.
+ bool IsLoaded()const{return m_hModule!=0;}
+ bool LoadDLL(bool force);
+ void UnloadDLL();
+#endif
+#ifdef FABLE_RETAIL_CSALOPENAL_DEVICE_API
+// Opt-in (GEN5 GEN_SDK_5, the rows of SalOpenAL.obj that open and close the device and the definition of g_OpenAL 0x01224BC0; default off; not together
+// with FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26): the whole object, 0x1B8 bytes. Method names, access and member names: SDK 2.10 (CODAApi.lib SalOpenAL.obj
+// symbols; the CodeView type record of CODAApiDbg.lib, 0x1AC bytes). Retail has one more entry point (alGetEnumValue, +0xEC) and two more members at the
+// end, so everything from +0xF0 on is four bytes later than in the SDK; the slots +0xE4 / +0xE8 follow retail's name strings (the SDK has them the
+// other way round). The inline bodies are those of the landed out-of-line copies.
+ CSalOpenAL();                                                 // 0x00C55CD0
+ bool IsExtensionPresent(const char* name);                    // 0x00C561F0
+ unsigned char* GetString(int param) {                         // 0x00C561A0
+  if (!m_pGetString)
+   m_pGetString = (unsigned char* (__cdecl*)(int))GetALProcAddress("alGetString");
+  return m_pGetString(param);
+ }
+ void Listener3f(int param, float value1, float value2, float value3) {   // 0x00C560F0
+  if (!m_pListener3f)
+   m_pListener3f = (void (__cdecl*)(int, float, float, float))GetALProcAddress("alListener3f");
+  m_pListener3f(param, value1, value2, value3);
+ }
+ void DistanceModel(int model) {                               // 0x00C56150
+  if (!m_pDistanceModel)
+   m_pDistanceModel = (void (__cdecl*)(int))GetALProcAddress("alDistanceModel");
+  m_pDistanceModel(model);
+ }
+#endif
 #ifdef FABLE_RETAIL_CSALOPENAL_SOURCE_PLAY_PAUSE
 // Opt-in (NFB30 run pause, rows 0x00C72560 / 0x00C727B0; add-only, default off; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26 and
 // FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31 for the two entry-point slots below): SDK 2.10 CODAApi.lib Release SalOpenALVoice.obj
@@ -373,6 +419,109 @@ public:
  int GetEnumValue(unsigned char* name);
 #endif
 private:
+#ifdef FABLE_RETAIL_CSALOPENAL_DEVICE_API
+ bool CheckDLL();                                              // 0x00C55980
+ bool OpenDevice(const char* name);                            // 0x00C55AA0
+ bool CreateAndMakeContext();                                  // 0x00C55B00
+ void DestroyContext();                                        // 0x00C559C0
+ void CloseDevice();                                           // 0x00C56290
+ void ClearFunctionPointers();                                 // 0x00C55C80
+ void ClearALFunctionPointers(bool all);                       // 0x00C55B70
+ bool FindDefaultAudioDevice(char* name);                      // 0x00C55DA0: the SDK's returns the name and takes a bool*, retail's fills the caller's buffer
+ bool IsCreativeHW();                                          // 0x00C562F0
+ void InitializeParameters();                                  // 0x00C568F0
+ bool IsALCExtensionPresent(const char* name) {                // 0x00C55A10
+  if (!m_pIsALCExtensionPresent) {
+   m_pIsALCExtensionPresent = (unsigned char (__cdecl*)(void*, const char*))::GetProcAddress(m_hModule, "alcIsExtensionPresent");
+   if (!m_pIsALCExtensionPresent)
+    return false;
+  }
+  return m_pIsALCExtensionPresent(m_pDevice, name) == 1;
+ }
+ unsigned char* GetALCString(int param) {                      // 0x00C55A60
+  if (!m_pGetALCString)
+   m_pGetALCString = (unsigned char* (__cdecl*)(void*, int))::GetProcAddress(m_hModule, "alcGetString");
+  return m_pGetALCString(m_pDevice, param);
+ }
+ void* GetALProcAddress(const char* name) {
+  if (m_bRouter)
+   return ALGetProcAddress((unsigned char*)name);
+  else
+   return (void*)::GetProcAddress(m_hModule, name);
+ }
+ // Entry points, resolved on first use. A slot that no row calls through is an untyped pointer.
+ HMODULE m_hModule;                                                          // +0x04 OpenAL32.dll or wrap_oal.dll
+ void* (__cdecl* m_pOpenDevice)(const char*);                                // +0x08 "alcOpenDevice"
+ void* (__cdecl* m_pCreateContext)(void*, int*);                             // +0x0C "alcCreateContext"
+ unsigned char (__cdecl* m_pMakeContextCurrent)(void*);                      // +0x10 "alcMakeContextCurrent"
+ void (__cdecl* m_pCloseDevice)(void*);                                      // +0x14 "alcCloseDevice"
+ void (__cdecl* m_pDestroyContext)(void*);                                   // +0x18 "alcDestroyContext"
+ void (__cdecl* m_pSuspendContext)(void*);                                   // +0x1C "alcSuspendContext"
+ void (__cdecl* m_pProcessContext)(void*);                                   // +0x20 "alcProcessContext"
+ unsigned char (__cdecl* m_pIsALCExtensionPresent)(void*, const char*);      // +0x24 "alcIsExtensionPresent"
+ unsigned char* (__cdecl* m_pGetALCString)(void*, int);                      // +0x28 "alcGetString"
+ void* m_pGenBuffers;                                                        // +0x2C
+ void* m_pDeleteBuffers;                                                     // +0x30
+ void* m_pIsBuffer;                                                          // +0x34
+ void* m_pBufferData;                                                        // +0x38
+ void* m_pGetBufferF;                                                        // +0x3C
+ void* m_pGetBufferI;                                                        // +0x40
+ void* m_pGenSources;                                                        // +0x44
+ void* m_pDeleteSources;                                                     // +0x48
+ void* m_pIsSource;                                                          // +0x4C
+ void* m_pSourceF;                                                           // +0x50
+ void* m_pSourceFv;                                                          // +0x54
+ void* m_pSource3f;                                                          // +0x58
+ void* m_pSourceI;                                                           // +0x5C
+ void* m_pGetSourceF;                                                        // +0x60
+ void* m_pGetSourceFv;                                                       // +0x64
+ void* m_pGetSourceI;                                                        // +0x68
+ void* m_pSourcePlay;                                                        // +0x6C
+ void* m_pSourcePlayV;                                                       // +0x70
+ void* m_pSourcePause;                                                       // +0x74
+ void* m_pSourcePauseV;                                                      // +0x78
+ void* m_pSourceStop;                                                        // +0x7C
+ void* m_pSourceStopV;                                                       // +0x80
+ void* m_pSourceRewind;                                                      // +0x84
+ void* m_pSourceRewindV;                                                     // +0x88
+ void* m_pSourceQueueBuffers;                                                // +0x8C
+ void* m_pSourceUnqueueBuffers;                                              // +0x90
+ void* m_pListenerF;                                                         // +0x94
+ void (__cdecl* m_pListener3f)(int, float, float, float);                    // +0x98
+ void* m_pListenerFv;                                                        // +0x9C
+ void* m_pListenerI;                                                         // +0xA0
+ void* m_pEnable;                                                            // +0xA4
+ void* m_pDisable;                                                           // +0xA8
+ void* m_pIsEnabled;                                                         // +0xAC
+ void* m_pGetBoolean;                                                        // +0xB0
+ void* m_pGetDouble;                                                         // +0xB4
+ void* m_pGetFloat;                                                          // +0xB8
+ void* m_pGetInteger;                                                        // +0xBC
+ void* m_pGetBooleanV;                                                       // +0xC0
+ void* m_pGetDoubleV;                                                        // +0xC4
+ void* m_pGetFloatV;                                                         // +0xC8
+ void* m_pGetIntegerV;                                                       // +0xCC
+ unsigned char* (__cdecl* m_pGetString)(int);                                // +0xD0
+ void (__cdecl* m_pDistanceModel)(int);                                      // +0xD4
+ void* m_pDopplerFactor;                                                     // +0xD8
+ void* m_pDopplerVelocity;                                                   // +0xDC
+ void* m_pGetError;                                                          // +0xE0
+ unsigned char (__cdecl* m_pIsExtensionPresent)(unsigned char*);             // +0xE4
+ void* (__cdecl* m_pGetProcAddress)(unsigned char*);                         // +0xE8
+ void* m_pGetEnumValue;                                                      // +0xEC "alGetEnumValue", retail only, name descriptive
+ int (__cdecl* m_pEAXSet)(const GUID*, unsigned int, unsigned int, void*, unsigned int);// +0xF0
+ int (__cdecl* m_pEAXGet)(const GUID*, unsigned int, unsigned int, void*, unsigned int);// +0xF4
+ float m_fHeadroomGain;                                                      // +0xF8
+ void* m_pDevice;                                                            // +0xFC
+ void* m_pContext;                                                           // +0x100
+ bool m_bRouter;                                                             // +0x104 the library resolves its al names through alGetProcAddress
+ unsigned int m_ffUpdate;                                                    // +0x108
+ bool m_bTriedToLoad;                                                        // +0x10C
+ CSalSysMixerCtrl m_SysMixer;                                                // +0x110
+ const char* m_strDevice;                                                    // +0x1AC
+ bool m_bSuspended;                                                          // +0x1B0 retail only, name descriptive
+ int m_nRefCount;                                                            // +0x1B4 retail only, name descriptive
+#else
 #ifdef FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
  // Inferred: the retail buffer reaches the SDK-private Suspend and Resume bodies.
  // Friendship tests that access path while keeping the SDK private API private.
@@ -574,18 +723,7 @@ private:
 #endif
 #else
  void* m_hModule;
-#ifdef FABLE_RETAIL_CSALOPENAL_DESTRUCTOR
-// Opt-in (row 0x00C56370 ??1CSalOpenAL@@UAE@XZ; the default layout branch only): the entry points and members the destructor uses, at
-// the offsets of retail's code; the member names follow the SDK's m_p<Function> (descriptive).
- void* m_pOpenDevice;                                      // +0x08
- void* m_pCreateContext;                                   // +0x0C
- unsigned char (__cdecl* m_pMakeContextCurrent)(void*);    // +0x10 "alcMakeContextCurrent"
- void* m_pCloseDevice;                                     // +0x14
- void (__cdecl* m_pDestroyContext)(void*);                 // +0x18 "alcDestroyContext"
- unsigned char Opaque01c[0xcc];
-#else
  unsigned char Opaque008[0xe0];
-#endif
  void* (__cdecl* m_pGetProcAddress)(unsigned char*);
  unsigned char Opaque0ec[4];
  int (__cdecl* m_pEAXSet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
@@ -593,19 +731,14 @@ private:
  int (__cdecl* m_pEAXGet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
  unsigned char Opaque0f8[0xb8];
 #else
-#ifdef FABLE_RETAIL_CSALOPENAL_DESTRUCTOR
- unsigned char Opaque0f4[8];
- void* m_pDevice;                                          // +0xFC
- void* m_pContext;                                         // +0x100
- unsigned char Opaque104[0x0c];
- CMixerHandle m_mixer;                                     // +0x110
- unsigned char Opaque118[0x98];
-#else
  unsigned char Opaque0f4[0xbc];
 #endif
 #endif
 #endif
 };
+#ifdef FABLE_RETAIL_CSALOPENAL_DEVICE_API
+FABLE_STATIC_ASSERT(sizeof(CSalOpenAL)==0x1B8);
+#endif
 #ifdef FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31
 inline void CSalOpenAL::SourceQueueBuffers(unsigned int source, unsigned int count, unsigned int* buffers) {
  if (!m_pSourceQueueBuffers)

@@ -1,0 +1,4 @@
+  NEW_OK ??_7CCodaObjectBase@@6B@ 012b5868
+  NEW_OK ??_7CSalOpenAL@@6B@ 012b8c18
+  STOP NEW_WRONG ??_7CSalHw@@6B@: ??_7CSalHw@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+VTBETTER 00c55b70 tables compared: HEAD 0 of 0, now 2 of 3; cured or new 2, gone 0, stopping 1

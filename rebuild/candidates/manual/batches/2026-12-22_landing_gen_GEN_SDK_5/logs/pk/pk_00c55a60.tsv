@@ -1,0 +1,3 @@
+# leaf ?GetALCString@CSalOpenAL@@AAEPAEH@Z  source_a=yes  
+EQ	EQ	00c55a10	c	pickany	67	67	n	n	?IsALCExtensionPresent@CSalOpenAL@@AAE_NPBD@Z
+EQ	EQ	00c55da0	b,c	strong	348	348	n	n	?FindDefaultAudioDevice@CSalOpenAL@@AAE_NPAD@Z

@@ -1,0 +1,5 @@
+# leaf ??0CParticleTypePair_00c55cd0@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c557f0	a	pickany	7	7	y	y	??1CParticleRoot_00c55cd0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CParticleRoot_00c55cd0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L353
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CParticleTypePair_00c55cd0@@QAE@XZ

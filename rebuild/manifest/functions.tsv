@@ -47023,24 +47023,24 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c55680	Initialize	CSalSw3DVoice	unknown	undefined	0		0	yes	accepted									
 00c556e0	Create	CSalSw3DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c55750	StringCopyWorkerA	_global	unknown	undefined	0		0	yes	accepted									
-00c557f0	SetMemberConst_00c557f0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CBase_CBase_00c557f0.cpp
-00c55800	sub_00c55800	_global	unknown	undefined	0		0			discovered	gapscan							
-00c55810	sub_00c55810	_global	unknown	undefined	0		0			discovered	gapscan							
-00c55820	vfunc_0	CVtable_012b8b50	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c55820.cpp
+00c557f0	~CSalHw	CSalHw	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CBase_CBase_00c557f0.cpp
+00c55800	ProcessStart	CSalHw	unknown	undefined	0		0			discovered	gapscan							
+00c55810	ProcessEnd	CSalHw	unknown	undefined	0		0			discovered	gapscan							
+00c55820	`scalar deleting destructor'	CSalHw	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c55820.cpp
 00c558a0	EAXSet	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c558f0	EAXGet	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c55940	EAXGetGlobal	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
-00c55980	LoadEntryPoints	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c559c0	DestroyContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c55980	CheckDLL	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c559c0	DestroyContext	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c55a10	IsALCExtensionPresent	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c55a60	GetALCString	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c55aa0	OpenDevice	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c55b00	CreateContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c55b70	Reset	CAudioContext	__thiscall	void	1	CScreenEffectPriorityStack *	1	yes	accepted									
-00c55c80	Reset	CScreenEffectOwner_00c55c80	__thiscall	void	1	CMemoryFile *	1	yes	accepted									
-00c55cd0	pair<NParticleEngine::EPSCType,NParticleEngine::pair<NParticleEngine::EPSCType,NParticleEngine::CComponentInstance>	_global	__thiscall	undefined	1	pair<NParticleEngine::EPSCType,NParticleEngine::CComponentInstance> *	0	yes	accepted									
+00c55aa0	OpenDevice	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c55b00	CreateAndMakeContext	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c55b70	ClearALFunctionPointers	CSalOpenAL	__thiscall	void	1	CScreenEffectPriorityStack *	1	yes	accepted									
+00c55c80	ClearFunctionPointers	CSalOpenAL	__thiscall	void	1	CMemoryFile *	1	yes	accepted									
+00c55cd0	CSalOpenAL	CSalOpenAL	__thiscall	undefined	1	pair<NParticleEngine::EPSCType,NParticleEngine::CComponentInstance> *	0	yes	accepted									
 00c55d70	SetHeadroom	CSalOpenAL	unknown	undefined	0		0			discovered	gapscan							
-00c55da0	GetPreferredDeviceName	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c55da0	FindDefaultAudioDevice	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c55f00	Create_C3DAnimationUtil_00c55f00	_global	unknown	undefined	0		0	yes	accepted									
 00c55f60	EAXGet	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c55fe0	ProcessStart	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
@@ -47050,28 +47050,28 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c560f0	Listener3f	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56150	DistanceModel	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c561a0	GetString	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c561f0	IsExtensionPresent	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c561f0	IsExtensionPresent	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56250	EAXSetGlobal	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
-00c56290	CloseDevice	CAudioContext	__thiscall	void	1	CEngineWaterRenderer *	1	yes	accepted									
-00c562f0	SupportsEAX3	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56370	~CAudioContext	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56420	Release	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56490	vfunc_2	CVtable_012b8c18	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00c56490.cpp
+00c56290	CloseDevice	CSalOpenAL	__thiscall	void	1	CEngineWaterRenderer *	1	yes	accepted									
+00c562f0	IsCreativeHW	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c56370	~CSalOpenAL	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c56420	UnloadDLL	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c56490	Release	CSalOpenAL	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00c56490.cpp
 00c564b0	~CSalOpenALVoice	CSalOpenALVoice	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c564b0.cpp
 00c564c0	CSalOpenAL3DVoice	CSalOpenAL3DVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c564e0	Is3D	CSalOpenAL3DVoice	unknown	undefined	0		0			discovered	gapscan							
 00c564f0	EAXSet	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56590	EAX3SetGlobal	CSalOpenAL	__thiscall	CWaterGenerator *	1	CEngineWaterRenderer *	1	yes	accepted									
 00c565d0	vfunc_0	CVtable_012b8c18	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c565d0.cpp
-00c565f0	Initialise	CAudioContext	unknown	undefined	0		0	yes	accepted									
+00c565f0	LoadDLL	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56810	CSalOpenAL2DVoice	CSalOpenAL2DVoice	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c56830	`scalar deleting destructor'	CSalOpenAL2DVoice	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c56830.cpp
 00c56850	~CSalOpenAL2DVoice	CSalOpenAL2DVoice	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c56850.cpp
 00c56860	Create3DVoice	CSalOpenAL	__fastcall	CScriptDataBase *	0		1	yes	accepted									
 00c568c0	`scalar deleting destructor'	CSalOpenAL3DVoice	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c568c0.cpp
 00c568e0	~CSalOpenAL3DVoice	CSalOpenAL3DVoice	__thiscall	void	1	CParticleEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CParticleEffect_CParticleEffect_00c568e0.cpp
-00c568f0	InitialiseListener	CAudioContext	unknown	undefined	0		0	yes	accepted									
-00c56a40	sub_00c56a40	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+00c568f0	InitializeParameters	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
+00c56a40	Create	CSalOpenAL	unknown	undefined	0		0			discovered	gapscan							
 00c56cd0	Create2DVoice	CSalOpenAL	__fastcall	CScriptDataBase *	0		1	yes	accepted									
 00c56d30	CSalOutputDsReverb	CSalOutputDsReverb	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c56d50	GetMinBufferSamples	CSalOutputDs	unknown	undefined	0		0			discovered	gapscan							
@@ -47628,11 +47628,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c71210	SetParameters	CVtable_012bede0	unknown	undefined	0		0			discovered	gapscan							
 00c71270	Update	CVtable_012bede0	unknown	undefined	0		0			discovered	gapscan							
 00c71400	`scalar deleting destructor'	CVtable_012bede0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c71400.cpp
-00c71420	CUnprovenMixerVolumeControl_00c71420	CUnprovenMixerVolumeControl_00c71420	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted									
-00c71430	EnumerateAndOpenDevice	CAudioMixer	unknown	undefined	0		0	yes	accepted									
-00c715d0	CloseAndCleanup	CAudioMixer	unknown	undefined	0		0	yes	accepted									
-00c71640	SetVolume	CAudioMixer	__fastcall	pair<CSkeletalMorphs::CEntry,float>	2	CEntry *,float *	1	yes	accepted									
-00c716c0	Audio_MixerHandle_Close	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\global_AudioMixerHandleClose_00c716c0.cpp
+00c71420	CSalSysMixerCtrl	CSalSysMixerCtrl	__thiscall	undefined	1	CNavigationLayer *	0	yes	accepted									
+00c71430	Create	CSalSysMixerCtrl	unknown	undefined	0		0	yes	accepted									
+00c715d0	Release	CSalSysMixerCtrl	unknown	undefined	0		0	yes	accepted									
+00c71640	SetWaveOutVolume	CSalSysMixerCtrl	__fastcall	pair<CSkeletalMorphs::CEntry,float>	2	CEntry *,float *	1	yes	accepted									
+00c716c0	~CSalSysMixerCtrl	CSalSysMixerCtrl	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\global_AudioMixerHandleClose_00c716c0.cpp
 00c716c6	waveOutGetDevCapsA	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
 00c716cc	waveOutMessage	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
 00c71710	CAudioContextEAX	CAudioContextEAX	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
