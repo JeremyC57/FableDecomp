@@ -1,0 +1,17 @@
+old_symbol	target
+?clear@CRetailList_CountedPointer@@QAEXXZ	00441140
+??1list_T_00442330@std@@QAE@XZ	00442330
+??1list_T_00443290@std@@QAE@XZ	00443290
+?Clear@List@@QAEXXZ	00592ba7
+?clear@CRetailList_CWideString@@QAEXXZ	005f8b7d
+?clear@CRetailList_CountedPointer@@QAEXXZ	0073e6a0
+??1list_T_00742260@std@@QAE@XZ	00742260
+??1list_T_00743220@std@@QAE@XZ	00743220
+?Clear@List@@QAEXXZ	00a20e10
+?__unguarded_linear_insert@std@@YIXPAU?$pair@KUSRecordInfo@std@@@1@U21@UCKeyPairCompareLess@1@@Z	00a31280
+?CopyBackward_SElement20_00a31480@@YIPAUSElement20@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	00a31480
+?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z	00a33780
+?InsertionSort_00a340f0@@YIXPAUSPair@@0USCompare@@@Z	00a340f0
+?ClearCachedDefs@@YIXXZ	0122ad00
+?ClearCachedDefs@@YIXXZ	0122ad20
+?ClearCachedDefs@@YIXXZ	0122ad40
