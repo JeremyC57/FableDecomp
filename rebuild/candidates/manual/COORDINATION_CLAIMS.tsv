@@ -2574,3 +2574,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00564d50	naming	claimed	B_CTRAITS_V_1: home of std::char_traits<char>::copy goes strong to pick-any (rule 3; builder B4)
 2026-12-22	B	00564d50	naming	released	not edited: four of its five landed emitters have a differing copy (memmove body in stlport/fable_string.h), so the home stays strong until that header is right
 2026-12-22	B	00670d50,0073fcb0,0073fce0,00743d40,00744130,007441a0	naming	claimed	B_ANIMFILTER kits (builder B7); released by A in its message of 2026-12-22 04:05 UTC
+2026-12-22	B	0073e190	naming	claimed	B_ANIMFILTER_4: CAnimFilterOf3Groups' deleting destructor under a made-up name, with 0x0073E0D0 (builder B7)
