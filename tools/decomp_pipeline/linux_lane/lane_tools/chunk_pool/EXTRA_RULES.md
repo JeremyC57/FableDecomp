@@ -1171,6 +1171,14 @@ A user-declared copy constructor never qualifies, and copy assignment is not cov
 0x00592D97 CFadeInFadeOutBase (its default constructor and destructor are user-declared), 0x009F69B0 CInputEventPackage, 0x00F28BA0
 CHeroSoulsWaveDef, 0x006EFF60 CDefendingCombatantInfo::CProng.
 
+**Five reverb rows by name, with the sound library's debug records as proof (owner, 2026-12-22, asked and answered in account B's session).**
+Asked "Should these five reverb functions land in compiler-generated form, with the library's debug version as proof?", the owner answered:
+"Allow all five". The five are 0x00C69870 (destructor) and 0x00C69880, 0x00C698D0, 0x00C6A280, 0x00C75530 (default constructors). For them the
+type records of the GameCODA debug library (`CODAApiDbg.lib`, `FloatReverbEngine.obj`) take the place of the PDB flag in condition 1 and of the
+PDB spelling in condition 4, because no PDB has these classes; the row and the kit cite the record. Conditions 2 (retail bytes: only what the
+compiler's own form stores) and 3 (match) stay. The answer covers these five rows only: any other default constructor, and any other row
+that would use this library as its proof, needs a new question to the owner.
+
 ## 2026-12-19 night owner decision: rule 3 home changes approved at scale (pilot closed at 19 homes)
 **Status (2026-12-20, CONFIRMED for two shapes):** verification at ee6c74d765 (lane_tools/link_first/coordinator/resume2/r3v_evidence/): 17 rule 3 homes, 51 copies all comdat_cmp IDENTICAL, 0 LNK2005 on home symbols in a link without /FORCE:MULTIPLE, helpers removed by /OPT:REF. CONFIRMED at scale: (a) inline + address-of scaffolding helper in the row (10 homes) and (b) the body in a guarded header opt-in + helper (4 homes). The in-class / registration-unit form with no helper (homes 1 and 19) and the Option S thin form (home 4) are allowed too, but each producer's first three kits of those forms go to main for a look before queueing. The shape list in point 1 below was written before this check and named the forms loosely; this paragraph replaces it. ship.sh stops a home-change kit unless step 6b reads every new-self definer as an identical pick-any copy and the README lists the homes. gthin stays on its five-home mini-pilot. Earlier text: **Status: PENDING coordinator verification** (owner, after this was written: "Just be sure before you apply the rule"). No home-change kit outside the granted pilot slots gates until main sends "RULE 3 CONFIRMED". Before confirming, main must:
 (i) land the 9 granted pilot homes (2, 7, 12-18) as ordinary kits and check each one's shape;
