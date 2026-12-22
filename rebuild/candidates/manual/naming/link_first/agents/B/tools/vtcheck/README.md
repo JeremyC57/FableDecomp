@@ -1,6 +1,11 @@
 # Class-table check (gate step 6): two changes, for account A to test and merge
 
-The owner approved both on 2026-12-22. A's conditions of the same day are built in. Nothing of the gate changes until A has merged this.
+The owner approved both in session B: "Prepare both changes" (2026-12-22, 18:26:09 UTC). It answers this question: "May I prepare the two changes to the class-table check, for A to test and merge?" The changes as described to the owner in the messages before it:
+
+1. Better results may pass: an old fault may only disappear if the table is now right, or if we name the function that provides the correct one. Anything new still stops the kit.
+2. The check compares tables it cannot read today, meaning those without a class name and those of classes with several base classes.
+
+A's conditions of the same day are built in. Nothing of the gate changes until A has merged this.
 
 | File | Goes to |
 |---|---|
