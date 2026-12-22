@@ -2759,3 +2759,14 @@ date	account	item	kind	status	note
 2026-12-22	B	0056a370	naming	claimed	B_TREEITER_1: hinted insert_unique, caller of 00565d50 and 005662b0
 2026-12-22	B	00ca6370,00ca9690,00a3b970,00a3b5f0,00a3bdc0,00ca6080,00ca6620,00ca6a30,00ca7620,00ca77f0,00ca8420,00ca8590,00ca9ec0,00caa290,00ca4f40,00cabe00	naming	claimed	B_DSHOW_2: DirectShow class tables, slot rows and parents (sheet DSHOW_MODEL)
 2026-12-22	B	00af29c0,00af29d0,00b1ba10,00b1b810,00afe480,007f5070	naming	claimed	B_VTCURES_1: class tables of the particle components and CTCStockItem (sheet VT_CURES)
+2026-12-22	B	rebuild/include/engine/CBaseVideoRenderer.h	naming	claimed	B_DSHOW_2: add-only opt-in FABLE_RETAIL_STRMBASE_TABLES
+2026-12-22	B	rebuild/include/engine/CTextureRenderer.h	naming	claimed	B_DSHOW_2: add-only opt-in FABLE_RETAIL_STRMBASE_TABLES
+2026-12-22	B	rebuild/include/engine/CBasePin.h	naming	claimed	B_DSHOW_2: add-only opt-in FABLE_RETAIL_STRMBASE_TABLES
+2026-12-22	B	rebuild/include/engine/CBaseOutputPin.h	naming	claimed	B_DSHOW_2: add-only opt-in FABLE_RETAIL_STRMBASE_TABLES
+2026-12-22	B	rebuild/include/engine/CEnumPins.h	naming	claimed	B_DSHOW_2: new header
+2026-12-22	B	rebuild/include/engine/CMemAllocator.h	naming	claimed	B_DSHOW_2: new header
+2026-12-22	B	rebuild/include/engine/CPSCRenderMesh.h	naming	claimed	B_VTCURES_1: new header
+2026-12-22	B	rebuild/include/engine/CPSCDecalRenderer.h	naming	claimed	B_VTCURES_1: add-only opt-ins (sheet VT_CURES)
+2026-12-22	B	rebuild/include/engine/CPSCRenderSprite.h	naming	claimed	B_VTCURES_1: add-only opt-ins (sheet VT_CURES)
+2026-12-22	B	rebuild/include/engine/CTCStockItem.h	naming	claimed	B_VTCURES_1: add-only opt-ins (sheet VT_CURES)
+2026-12-22	B	rebuild/include/engine/CDecal.h	naming	claimed	B_VTCURES_1: add-only opt-ins (sheet VT_CURES)

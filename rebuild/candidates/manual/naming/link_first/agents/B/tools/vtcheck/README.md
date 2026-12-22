@@ -52,3 +52,9 @@ Also done:
 - A kit whose `VT_ACCEPT.tsv` records such a line in `logs/vt_<address>.expected` passes without the record if the table is OK now. Otherwise it stops and shows the slots.
 - `session_kit/vtnortti.py` and `vtmi.py` are no longer needed for these two cases.
 - Many slots of these tables have stand-in names. The cure is to name the row.
+
+# Second patch, proposed: `vendor_names.patch` (not part of what the owner approved; A decides)
+
+The first patch is on FullDecomp (8d2fcbe635). This one changes three lines of `vtgate2.py`. The landed row of a vendor library function has no `// Leaf:` line; its name stands in the `// Vendor-library:` proof line, which `lib_verify.py` proves. vtgate2 reads only the first, so a right name in such a slot was BAD. 53 landed rows have a decorated name there; 30 of them stand in the DirectShow tables.
+
+No slot is exempted: a slot without a known name gets one, and another name stays BAD. The test has two new cases, one a deliberate mistake (39 cases, 0 failed). On 45 objects no table's verdict changes.
