@@ -1,0 +1,8 @@
+00d9ffd0 ??_7?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@6B@ retail table 012d6e5c (stored by the row at +135)
+00d9ffd0 ??_7?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@6B@ retail table 012d6e5c (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@6B@ retail 012d6e5c slots 7 OK notes 0
+  0 OK 00da0130 ??_E?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+  END next dword 00450054 is in .text but no manifest function start (A4.1)
+??_7?$CEntityScriptBinding@VCQ_MinionCampScript@NScript@@@@6B@ retail 012d6d04 slots 2 BAD notes 0
+  RETAIL_LONGER next dword 00d9feb0 is a manifest function start
+GATE2 BAD

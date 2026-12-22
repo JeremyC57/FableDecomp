@@ -1,0 +1,6 @@
+00dc8700 ??_7?$CActiveEntityScript@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@6B@ retail table 012daa38 (stored by the row at +135)
+00dc8700 ??_7?$CActiveEntityScript@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@6B@ retail table 012daa38 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@6B@ retail 012daa38 slots 7 OK notes 0
+  0 OK 00dc8860 ??_E?$CActiveEntityScript@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@6B@ retail 012da390 slots 2 OK notes 0
+GATE2 OK

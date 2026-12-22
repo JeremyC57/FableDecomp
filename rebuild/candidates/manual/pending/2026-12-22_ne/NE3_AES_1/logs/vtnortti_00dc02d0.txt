@@ -1,0 +1,5 @@
+00dc02d0 ??_7?$CActiveEntityScript@VCQ_OakValeBanditRaidScript@NScript@@@@6B@ retail table 012d9f9c (stored by the constructor row 00dc0170 of this kit)
+??_7?$CActiveEntityScript@VCQ_OakValeBanditRaidScript@NScript@@@@6B@ retail 012d9f9c slots 7 OK notes 0
+  0 OK 00dc02d0 ??_E?$CActiveEntityScript@VCQ_OakValeBanditRaidScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_OakValeBanditRaidScript@NScript@@@@6B@ retail 012d9ec0 slots 2 OK notes 0
+GATE2 OK

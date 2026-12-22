@@ -1,0 +1,2 @@
+address	field	old	new
+00da0130	name	CVtable_012d6e5c::`scalar deleting destructor'	CActiveEntityScript<NScript::CQ_MinionCampScript>::`scalar deleting destructor'

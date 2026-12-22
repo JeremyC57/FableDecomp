@@ -1,0 +1,6 @@
+00d7c440 ??_7?$CActiveEntityScript@VCQ_HeroSoulsThunderScript@NScript@@@@6B@ retail table 012d3978 (stored by the constructor row 00d7c2e0 of this kit)
+??_7?$CActiveEntityScript@VCQ_HeroSoulsThunderScript@NScript@@@@6B@ retail 012d3978 slots 7 BAD notes 0
+  0 OK 00d7c440 ??_E?$CActiveEntityScript@VCQ_HeroSoulsThunderScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00d80c00 is a manifest function start
+??_7?$CEntityScriptBinding@VCQ_HeroSoulsThunderScript@NScript@@@@6B@ retail 012d364c slots 2 OK notes 0
+GATE2 BAD

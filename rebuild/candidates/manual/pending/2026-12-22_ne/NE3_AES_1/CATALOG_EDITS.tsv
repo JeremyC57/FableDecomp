@@ -1,0 +1,52 @@
+address	field	old	new	evidence
+00ce1250	Module	CVtable_012c3578	CActiveEntityScript<NScript::CPersonalScript_GlobalThingsScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00d7c440	Module	CVtable_012d3978	CActiveEntityScript<NScript::CQ_HeroSoulsThunderScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00d7fc10	Module	CVtable_012d3fe0	CActiveEntityScript<NScript::CQ_HeroSoulsArenaScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00d82370	Module	CVtable_012d4428	CActiveEntityScript<NScript::CQ_HeroSoulsBriarScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00d84600	Module	CVtable_012d47c0	CActiveEntityScript<NScript::CQ_HeroSoulsMotherScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00d896e0	Module	CVtable_012d4f84	CActiveEntityScript<NScript::CQ_HeroSoulsNostroScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00d8aae0	Module	CVtable_012d5114	CActiveEntityScript<NScript::CQ_HerosOldHouseScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00d91710	Module	CVtable_012d5b70	CActiveEntityScript<NScript::CQ_HobbeCaveScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00d9dac0	Module	CVtable_012d6c44	CActiveEntityScript<NScript::CQ_HobbeToothContestScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00da0130	Module	CVtable_012d6e5c	CActiveEntityScript<NScript::CQ_MinionCampScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00da84b0	Module	CVtable_012d7844	CActiveEntityScript<NScript::CQ_MinionClifftopChaseScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00db8680	Module	CVtable_012d95b0	CActiveEntityScript<NScript::CQ_NewOakValeIntroScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00dc02d0	Module	CVtable_012d9f9c	CActiveEntityScript<NScript::CQ_OakValeBanditRaidScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00dc8860	Module	CVtable_012daa38	CActiveEntityScript<NScript::CQ_OpeningGraveyardSecretPassageScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00dcf8f0	Module	CVtable_012db50c	CActiveEntityScript<NScript::CQ_OrchardFarmRaidScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00dd9460	Module	CVtable_012dc584	CActiveEntityScript<NScript::CQ_PrisonEscapeRescueMotherScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00ddc950	Module	CVtable_012dca80	CActiveEntityScript<NScript::CQ_PrisonRaceScript>	Ego_r.pdb and FableWin.pdb (kit NE3_AES_1)
+00ce0ef0	CompilerFlags	/O2 /Oy /W3	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00ce1250	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d7c2e0	CompilerFlags	/O2 /Oy /W3	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d7c440	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d7fab0	CompilerFlags	/O2 /Oy /W3	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d7fc10	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d82210	CompilerFlags	/O2 /Oy /W3	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d82370	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d844a0	CompilerFlags	/O2 /Oy /W3	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d84600	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d89580	CompilerFlags	/O2 /Oy /W3	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d896e0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d8a960	CompilerFlags	/O2 /Oy /W3	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d8aae0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d915b0	CompilerFlags	/O2 /Oy /W3	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d91710	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d9d930	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d9dac0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00d9ffd0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00da0130	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00da8320	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00da84b0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00db8520	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00db8680	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00dc0170	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00dc02d0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00dc8700	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00dc8860	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00dcf790	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00dcf8f0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00dd9300	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00dd9460	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00ddc7d0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
+00ddc950	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20	retail's ??_G expands the script destructor (48 bytes); without the flag it is 30 bytes (logs/no_flag_check.log); the landed pairs are built with it
