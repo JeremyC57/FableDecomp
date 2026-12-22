@@ -1,0 +1,10 @@
+00c09110	??1CRequest_00c09110@@UAE@XZ	listed: unbooked, unreached
+00c09110	??1CVtable_012b1b40@@UAE@XZ	listed: unbooked, unreached
+00c09860	??1CRequest_00c09110@@UAE@XZ	listed: unbooked, unreached
+00c09860	??1CVtable_012b1b40@@UAE@XZ	listed: unbooked, unreached
+00c44dc0	??1CAmbientVolumeVisitor@@UAE@XZ	listed: unbooked, unreached
+00c44dc0	??1CVtable_012b4150@@UAE@XZ	listed: unbooked, unreached
+01210b1c	??1CRequest_00c09110@@UAE@XZ	listed: unbooked, unreached
+01210b1c	??1CVtable_012b1b40@@UAE@XZ	listed: unbooked, unreached
+01210b24	??1CRequest_00c09110@@UAE@XZ	listed: unbooked, unreached
+01215345	??1CVtable_012b4150@@UAE@XZ	listed: unbooked, unreached

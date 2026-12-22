@@ -1,10 +1,83 @@
-#include <cstdio>
-static float g_d = 0; struct Sc { float G() { return 2.0f; } }; struct O { unsigned char p[0x4c]; Sc s; }; struct V { virtual void v() {} float d; V(float x) : d(x) {} ~V() {} }; struct Tg { virtual void a() {} virtual void b() {} virtual void c() {} virtual void d() {} virtual void e() {} virtual void f() {} virtual void g() {} virtual void h() {} virtual void i() {} virtual void j() {} virtual void Vt(V* v) { g_d = v->d; } }; struct X { O* o; unsigned char p[0x4c]; Tg t; float D() { return 3.0f; } void F() { float s = o->s.G(); V v(D() * s); t.Vt(&v); } };
-static bool Check() { O o; X x; x.o = &o; x.F(); return g_d == 6.0f; }
+#define FABLE_RETAIL_AMBIENT_VOLUME_PASS33
+#define FABLE_RETAIL_AMBIENT_VISITORS_PASS33
+#define FABLE_RETAIL_AMBIENT_GAIN_PASS33
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#define FABLE_RETAIL_AMBIENT_EVENT_PASS32
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#include "libpk/CAmbientEvent.h"
+#include "libpk/CAudioParamBlock.h"
+FABLE_STATIC_ASSERT(offsetof(CAmbientEmitter,Channels)==0x50);
+FABLE_STATIC_ASSERT(sizeof(CAmbientVolumeVisitor)==8);
+FABLE_STATIC_ASSERT(offsetof(CUnprovenListItem_012b4190,Peak)==12);
 
-int main()
-{
-    if (!Check()) { std::printf("00c44dc0_TEST FAIL\n"); return 1; }
-    std::printf("00c44dc0_TEST PASS\n");
+#include <assert.h>
+#include <stdio.h>
+#include <new>
+#include <stdlib.h>
+#include <string.h>
+template<class T> union Storage {
+    double align;
+    unsigned char bytes[sizeof(T)];
+    T* reset() { memset(bytes,0,sizeof(bytes)); return reinterpret_cast<T*>(bytes); }
+};
+typedef CUnprovenListItem_012b4190 Item;
+
+static unsigned next;
+static float gain,level;
+static CAmbientEmitter* emitter;
+static unsigned count;
+float CAmbientCube::GetLevel() const {
+    assert(next==0 && this==&emitter->Zone->Cube);
+    next=1; return level;
+}
+float CAmbientEmitter::GetAdjustedVolume() {
+    assert(next==1 && this==emitter);
+    next=2; return gain;
+}
+CAmbientVolumeVisitor::CAmbientVolumeVisitor(float volume) : Volume(volume) {
+    assert(next==2 && Volume==gain*level);
+    next=3;
+}
+void CAmbientVolumeVisitor::Visit(Item*) { abort(); }
+
+struct Channels {
+    virtual void invalid0() { abort(); }
+    virtual void invalid1() { abort(); }
+    virtual void invalid2() { abort(); }
+    virtual void invalid3() { abort(); }
+    virtual void invalid4() { abort(); }
+    virtual void invalid5() { abort(); }
+    virtual void invalid6() { abort(); }
+    virtual void invalid7() { abort(); }
+    virtual void invalid8() { abort(); }
+    virtual void invalid9() { abort(); }
+
+    virtual void each(void* value) {
+        assert(this==reinterpret_cast<Channels*>(&emitter->Channels) && next==3);
+        CAmbientVolumeVisitor* visitor=static_cast<CAmbientVolumeVisitor*>(value);
+        assert(visitor->Volume==gain*level);
+        ++count;
+        next=4;
+    }
+};
+int main() {
+    Storage<CAmbientEmitter> e;
+    Storage<CAmbientZone> z;
+    emitter=e.reset();
+    emitter->Zone=z.reset();
+    new(&emitter->Channels) Channels;
+    for(unsigned n=0;n<65536;++n) {
+        next=0; gain=(int(n)-32768)*.125f; level=(int(n%19)-9)*.5f;
+        emitter->UpdateVolume();
+        assert(next==4 && count==n+1);
+    }
+    puts("00c44dc0_TEST PASS");
     return 0;
 }

@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 793 landed candidate objects
+orphan check: preprocessor cache 793 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 793 hits, 0 compiled ($S/orphan_cache)
+  ??_GCRequest_00c09110@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CSoundSystem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateVolume@CAmbientEmitter@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z: 11 landed objects define or reference it, 11 not cleared

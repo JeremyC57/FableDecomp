@@ -1,0 +1,9 @@
+# leaf ??_GCRequest_00c09110@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRequest_00c09110@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b1b40@@UAE@XZ
+EQ_AMBIG	EQ	00c09110	b,c	strong	141	141	n	n	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+EQ_AMBIG	NEQ	01210b1c	c	strong	141	8	n	n	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+EQ_AMBIG	NEQ	01210b24	c	strong	141	8	n	n	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2401
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2402
+EQ	EQ	01210b2c	a2	static	10	-	n	n	__ehhandler$?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z

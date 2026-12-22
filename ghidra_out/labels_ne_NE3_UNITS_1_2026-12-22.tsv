@@ -1,0 +1,2 @@
+address	name	evidence
+00a0aa70	CRenderManagerCore::WaitWhileResourceIsBusy	FableWin.pdb and Ego_r.pdb (kit NE3_UNITS_1)

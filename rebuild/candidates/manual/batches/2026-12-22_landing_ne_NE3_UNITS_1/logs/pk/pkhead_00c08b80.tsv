@@ -1,0 +1,4 @@
+# leaf ?Initialize@CDiceHost_00c08b80@@QAEXPAPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L357
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L358
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Initialize@CDiceHost_00c08b80@@QAEXPAPAX@Z

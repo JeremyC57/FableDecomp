@@ -1,3 +1,9 @@
-struct C00a0aa70 { int x; void M(int p0, int p1); };
-// Leaf: ?M@C00a0aa70@@QAEXHH@Z
-void C00a0aa70::M(int p0, int p1){ }
+// Leaf: ?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z
+#define FABLE_RETAIL_CRENDERMANAGERCORE
+#define FABLE_RETAIL_PASS22_CORE_COMPLETE_ORIGINAL_DECLARATION
+#define FABLE_RETAIL_PASS22_CORE_ORIGINAL_BUFFER_ACCESSORS
+#include "engine/CRenderManagerCore.h"
+
+void CRenderManagerCore::WaitWhileResourceIsBusy(IDirect3DResource9*,float)
+{
+}

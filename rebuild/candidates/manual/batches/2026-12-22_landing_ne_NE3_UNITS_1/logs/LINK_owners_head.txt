@@ -1,0 +1,12 @@
+rc=145 LNK2005/LNK1169 lines=11
+01210a5a.obj : error LNK2005: "public: void __thiscall CDiceHost_00c08b80::Initialize(void * *)" (?Initialize@CDiceHost_00c08b80@@QAEXPAPAX@Z) already defined in 00c08b80.obj
+01210a62.obj : error LNK2005: "public: void __thiscall CDiceHost_00c08b80::Initialize(void * *)" (?Initialize@CDiceHost_00c08b80@@QAEXPAPAX@Z) already defined in 00c08b80.obj
+01210a77.obj : error LNK2005: "public: void __thiscall CList_00c08c50::AddActionOnInactive(void *)" (?AddActionOnInactive@CList_00c08c50@@QAEXPAX@Z) already defined in 00c08c50.obj
+01210a7f.obj : error LNK2005: "public: void __thiscall CList_00c08c50::AddActionOnInactive(void *)" (?AddActionOnInactive@CList_00c08c50@@QAEXPAX@Z) already defined in 00c08c50.obj
+01210b1c.obj : error LNK2005: "public: bool __thiscall CInventorySetup_00c09110::Process(void *,void *)" (?Process@CInventorySetup_00c09110@@QAE_NPAX0@Z) already defined in 00c09110.obj
+01210b24.obj : error LNK2005: "public: bool __thiscall CInventorySetup_00c09110::Process(void *,void *)" (?Process@CInventorySetup_00c09110@@QAE_NPAX0@Z) already defined in 00c09110.obj
+01210b5a.obj : error LNK2005: "public: void __thiscall CTCInventoryExperience_00c09270::Refresh(void)" (?Refresh@CTCInventoryExperience_00c09270@@QAEXXZ) already defined in 00c09270.obj
+01211007.obj : error LNK2005: "public: struct CObject_00c0e770 * __thiscall CFactory_00c0e770::Create(void *,void *,void *)" (?Create@CFactory_00c0e770@@QAEPAUCObject_00c0e770@@PAX00@Z) already defined in 00c0e770.obj
+01211793.obj : error LNK2005: "public: long __thiscall CCombatGeometry_00c12d50::ResolveBlock(void *,void *,void *)" (?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z) already defined in 00c12d50.obj
+01215345.obj : error LNK2005: "public: void __thiscall CFireballSpell_00c44dc0::DispatchScaledDamage(void)" (?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ) already defined in 00c44dc0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_UNITS_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

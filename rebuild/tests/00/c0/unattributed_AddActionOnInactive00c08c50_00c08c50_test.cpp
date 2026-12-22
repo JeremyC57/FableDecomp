@@ -1,13 +1,121 @@
-#include <cstdio>
-#include <new>
-static int g_l = 0; struct G {}; static G g_g; static G g_g2; struct L { void* t; long s; L(void* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } };
-struct X; static X* g_o = 0; static void* g_t = 0; static long g_id = 0; static int g_n = 0; struct Ac { unsigned char b[0x18]; Ac(X* l, void* t, long id) { g_o = l; g_t = t; g_id = id; ++g_n; } };
-struct X { unsigned char p[0x60]; Ac* ia; void Add(void* t) { L l(&g_g); if (!ia) ia = new Ac(this, t, 0xAC44); } };
-static bool Check() { X* x = new X; x->ia = 0; int a; x->Add(&a); x->Add(&a); bool ok = g_n == 1 && g_o == x && g_t == &a && g_id == 0xAC44 && x->ia != 0 && g_l == 0; delete x->ia; delete x; return ok; }
+#define FABLE_TEST_LINK_SUBJECT
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#include "libpk/CSoundSystem.h"
+
+static bool observe;
+static unsigned stage;
+static unsigned destroyed;
+inline CLockPair_00c10100::CLockPair_00c10100() {}
+inline CLockPair_00c10100::~CLockPair_00c10100() {}
+inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) {}
+inline CSoundSystem::~CSoundSystem() { ++destroyed; }
+inline PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { assert(allocator==0); }
+inline PKCTRRedblackTree::~PKCTRRedblackTree() { if (observe) assert(stage++==5); }
+inline PKCContainer_00c17b70::~PKCContainer_00c17b70() {}
+inline void CVtable_012b1c98::TransferAllFrom(CSoundList*) { abort(); }
+inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
+inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
+inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
+inline void PKCTRRedblackTree::MorphToTree(void*) { abort(); }
+inline void PKCTRRedblackTree::Reserve(long) { abort(); }
+inline void PKCTRRedblackTree::Add(void*,void*) { abort(); }
+inline void PKCTRRedblackTree::Remove(void*,void*) { abort(); }
+inline void* PKCTRRedblackTree::Find(void*,const void*) { abort(); return 0; }
+inline void* PKCTRRedblackTree::FindByKey(void*,const void*) { abort(); return 0; }
+inline void* PKCTRRedblackTree::GetItemByIndex(long) { abort(); return 0; }
+inline long PKCTRRedblackTree::GetCount() { abort(); return 0; }
+inline void* PKCTRRedblackTree::GetFirst() { abort(); return 0; }
+inline void* PKCTRRedblackTree::GetLast() { abort(); return 0; }
+inline void PKCTRRedblackTree::ForEach(void*) { abort(); }
+inline int PKCContainer_00c17b70::IsArray() { abort(); return 0; }
+inline int PKCContainer_00c17b70::IsTree() { abort(); return 0; }
+inline void PKCContainer_00c17b70::MorphToArray(void*) { abort(); }
+inline void PKCContainer_00c17b70::MorphToTree(void*) { abort(); }
+inline void PKCContainer_00c17b70::Reserve(long) { abort(); }
+inline void PKCContainer_00c17b70::Add(void*,void*) { abort(); }
+inline void PKCContainer_00c17b70::Remove(void*,void*) { abort(); }
+inline void* PKCContainer_00c17b70::Find(void*,const void*) { abort(); return 0; }
+inline void* PKCContainer_00c17b70::FindByKey(void*,const void*) { abort(); return 0; }
+inline void* PKCContainer_00c17b70::GetItemByIndex(long) { abort(); return 0; }
+inline long PKCContainer_00c17b70::GetCount() { abort(); return 0; }
+inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
+inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
+inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
+inline int CVtable_012b1c98::IsEqual(const void*,const void*) const { abort(); return 0; }
+inline int CVtable_012b1c98::IsLess(const void*,const void*) const { abort(); return 0; }
+inline int CVtable_012b1c98::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
+inline int CVtable_012b1c98::IsKeyLess(const void*,const void*) const { abort(); return 0; }
+template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
+template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
+template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
+template<class T> inline void PKCTRList<T>::Remove(T*) { abort(); }
+template<class T> inline void PKCTRList<T>::Add(T*) { abort(); }
+template<class T> inline void PKCTRList<T>::ForEach(void*) { abort(); }
+template<class T> inline T* PKCTRList<T>::GetFirst() { abort(); return 0; }
+template<class T> inline T* PKCTRList<T>::GetLast() { abort(); return 0; }
+template<class T> inline T* PKCTRList<T>::GetItemByIndex(long) { abort(); return 0; }
+template<class T> inline void PKCTRList<T>::Reserve(long) { abort(); }
+template<class T> inline long PKCTRList<T>::GetCount() { abort(); return 0; }
+
+template<class T> static void require(T p) { assert(p!=0); }
+static unsigned entered, made;
+static CSoundSystem* current;
+PKCCriticalSection g_lock_0143bb14;
+inline PKCCriticalSection::PKCCriticalSection() {}
+inline PKCCriticalSection::~PKCCriticalSection() {}
+inline PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* guard)
+{
+    assert(guard==&g_lock_0143bb14 && !entered);
+    entered=1;
+}
+inline PKCProtectionInstance::~PKCProtectionInstance() { assert(entered==1); entered=0; }
+inline void CSoundSystem::Process() { abort(); }
+inline bool CSoundSystem::ExtractMetaData(const unsigned short*, LHA::CBinaryDataWriter&) { abort(); return 0; }
+inline void CSoundSystem::EnableAtmosSystem(const LHA::CInitialiseAtmosOptions&) { abort(); }
+inline LHA::CAtmosSystem* CSoundSystem::GetAtmosSystem() { abort(); return 0; }
+inline LHA::CMusicSystem* CSoundSystem::GetMusicSystem() { abort(); return 0; }
+inline LHA::CEngine* CSoundSystem::GetEngine() { abort(); return 0; }
+inline LHA::CMixer* CSoundSystem::GetMixer() { abort(); return 0; }
+inline LHA::CEventTriggers* CSoundSystem::GetEventTriggers() { abort(); return 0; }
+inline LHA::CCustomDrivers* CSoundSystem::GetCustomDrivers() { abort(); return 0; }
+inline LHA::CBank* CSoundSystem::LoadBank(const unsigned short*, const LHA::CLoadBankOptions&) { abort(); return 0; }
+inline void CSoundSystem::SetBankParsingBufferSize(unsigned int) { abort(); }
+inline LHA::CDebugSystem* CSoundSystem::GetDebugSystem() { abort(); return 0; }
+inline void CSoundSystem::DeleteMe() { abort(); }
+
+static LHA::CInitialiseMusicOptions config;
+inline CSoundPlayer::CSoundPlayer(CSoundSystem* p,const LHA::CInitialiseMusicOptions& options,long rate)
+{
+    if (p) {
+        assert(entered && p==current && &options==&config && rate==44100);
+        ++made;
+    }
+}
+inline CSoundPlayer::~CSoundPlayer() {}
 
 int main()
 {
-    if (!Check()) { std::printf("00c08c50_TEST FAIL\n"); return 1; }
-    std::printf("00c08c50_TEST PASS\n");
+    { PKCProtectionInstance guard(&g_lock_0143bb14); }
+    CSoundPlayer fixture(0,config,0);
+    for (unsigned i=0;i<4096;++i) {
+        CSoundSystem owner(0,0);
+        current=&owner;
+        LHA::CSystem* api=&owner;
+        made=0;
+        owner.Player=0;
+        config.OutputPCMBufferCount=i;
+        api->EnableMusicSystem(config);
+        CSoundPlayer* created=owner.Player;
+        assert(created && made==1 && !entered);
+        ++config.OutputPCMBufferCount;
+        api->EnableMusicSystem(config);
+        assert(created==owner.Player && made==1);
+        delete created;
+        assert(!entered);
+    }
+    puts("00c08c50_TEST PASS 4096");
     return 0;
 }

@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/c0/unattributed_Process00c09110_00c09110_test.cpp: new local class Writer (no shared header)
+NOTE	rebuild/tests/00/c4/unattributed_DispatchScaledDamage00c44dc0_00c44dc0_test.cpp: new local class Channels (no shared header)

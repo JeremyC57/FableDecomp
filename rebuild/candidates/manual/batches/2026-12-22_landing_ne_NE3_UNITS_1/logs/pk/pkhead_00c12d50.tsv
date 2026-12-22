@@ -1,0 +1,4 @@
+# leaf ?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??0CQuery_00c12d50@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L468
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z

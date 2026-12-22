@@ -1,0 +1,24 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14372 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 100 landed candidate objects
+orphan check: preprocessor cache 100 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 100 hits, 0 compiled ($S/orphan_cache)
+  ??0CAction_00c08c50@@QAE@PAUCList_00c08c50@@PAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDamageVisitor_00c44dc0@@QAE@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CObject_00c0e770@@QAE@PAUCFactory_00c0e770@@PAX11@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRequest_00c09110@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCDiceGame_00c08b80@@QAE@PAUCDiceHost_00c08b80@@PAPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b1aa0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b1aa0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddActionOnInactive@CList_00c08c50@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Bind@CQuery_00c12d50@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CFactory_00c0e770@@QAEPAUCObject_00c0e770@@PAX00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Get@CScale_00c44dc0@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDamage@CFireballSpell_00c44dc0@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialize@CDiceHost_00c08b80@@QAEXPAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CInventorySetup_00c09110@@QAE_NPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Rebuild@CTCInventoryExperience_00c09270@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Refresh@CTCInventoryExperience_00c09270@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Resolve@CCombatGeometry_00c12d50@@QAEPAUCHit_00c12d50@@PAX0PAUCQuery_00c12d50@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z: 0 landed objects define or reference it, 0 not cleared

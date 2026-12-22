@@ -1,0 +1,4 @@
+# leaf ?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CDamageVisitor_00c44dc0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L356
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ

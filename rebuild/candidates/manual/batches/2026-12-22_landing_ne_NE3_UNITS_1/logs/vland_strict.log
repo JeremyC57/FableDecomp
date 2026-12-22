@@ -1,0 +1,55 @@
+addr       parity           behav  name
+00a0aa70   MATCH            PASS   WaitWhileResourceIsBusy
+00c09110   WARN STANDIN_LEAF ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z (catalog _global::Setup_ProcessInventory; names another function)
+00c09110   RELOCATION_MATCH PASS   Setup_ProcessInventory
+00c0e770   WARN STANDIN_LEAF ?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z (catalog _global::Alloc; names another function)
+00c0e770   RELOCATION_MATCH PASS   Alloc
+01210a5a   RELOCATION_MATCH PASS   Unwind@01210a5a
+01210a7f   RELOCATION_MATCH PASS   Unwind@01210a7f
+01210b5a   RELOCATION_MATCH PASS   Unwind@01210b5a
+01215345   RELOCATION_MATCH PASS   Unwind@01215345
+
+WINS: 7
+  00a0aa70 MATCH CRenderManagerCore::?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z
+  00c09110 RELOCATION_MATCH _unattributed::?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+  00c0e770 RELOCATION_MATCH _unattributed::?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z
+  01210a5a RELOCATION_MATCH _global::?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+  01210a7f RELOCATION_MATCH _global::?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+  01210b5a RELOCATION_MATCH _global::?Process@CSoundSystem@@UAEXXZ
+  01215345 RELOCATION_MATCH _global::?UpdateVolume@CAmbientEmitter@@QAEXXZ
+addr       parity           behav  name
+00c08b80   WARN STANDIN_LEAF ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z (catalog _global::CTCDiceGame_HandleInitialize; names another function)
+00c08b80   RELOCATION_MATCH PASS   CTCDiceGame_HandleInitialize
+00c09270   RELOCATION_MATCH PASS   Refresh_00c09270
+00c12d50   WARN STANDIN_LEAF ?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z (catalog _global::Combat_ResolveBlockWithGeometry; names another function)
+00c12d50   RELOCATION_MATCH PASS   Combat_ResolveBlockWithGeometry
+01210a62   RELOCATION_MATCH PASS   Unwind@01210a62
+01210b1c   RELOCATION_MATCH PASS   Unwind@01210b1c
+01211007   RELOCATION_MATCH PASS   Unwind@01211007
+
+WINS: 6
+  00c08b80 RELOCATION_MATCH _unattributed::?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+  00c09270 RELOCATION_MATCH _unattributed::?Process@CSoundSystem@@UAEXXZ
+  00c12d50 RELOCATION_MATCH _unattributed::?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z
+  01210a62 RELOCATION_MATCH _global::?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+  01210b1c RELOCATION_MATCH _global::?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+  01211007 RELOCATION_MATCH _global::?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z
+addr       parity           behav  name
+00c08c50   WARN RELOC_NAME: ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z -> 00c16050 labelled 'C3DMeshObject::C3DMeshObject::InitializeWithPhysics'
+00c08c50   WARN STANDIN_LEAF ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z (catalog CList::AddActionOnInactive; names another function)
+00c08c50   RELOCATION_MATCH PASS   AddActionOnInactive
+00c09860   WARN STANDIN_LEAF ??_GCRequest_00c09110@@UAEPAXI@Z (catalog CVtable_012b1aa0::ScalarDeletingDestructor; address-only name)
+00c09860   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c44dc0   WARN RELOC_NAME: ?GetAdjustedVolume@CAmbientEmitter@@QAEMXZ -> 00c44ab0 labelled 'CMouseCursor::Initialize'
+00c44dc0   RELOCATION_MATCH PASS   UpdateVolume
+01210a77   RELOCATION_MATCH PASS   Unwind@01210a77
+01210b24   RELOCATION_MATCH PASS   Unwind@01210b24
+01211793   RELOCATION_MATCH PASS   Unwind@01211793
+
+WINS: 6
+  00c08c50 RELOCATION_MATCH _unattributed::?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+  00c09860 RELOCATION_MATCH CVtable_012b1aa0::??_GCRequest_00c09110@@UAEPAXI@Z
+  00c44dc0 RELOCATION_MATCH _unattributed::?UpdateVolume@CAmbientEmitter@@QAEXXZ
+  01210a77 RELOCATION_MATCH _global::?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+  01210b24 RELOCATION_MATCH _global::?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+  01211793 RELOCATION_MATCH _global::?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z

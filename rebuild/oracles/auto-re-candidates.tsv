@@ -9802,7 +9802,7 @@ address	name	length	bytes
 00a03b90	CInputEvent::GetJoystickButton	5	0fb64108c3
 00a0aa10	CRenderManagerCore::SetMaterial	3	c20800
 00a0aa20	CRenderManagerCore::EnableXBoxShaderConstants	3	c20400
-00a0aa70	_global::Nop_ret8_00a0aa70	3	c20800
+00a0aa70	CRenderManagerCore::WaitWhileResourceIsBusy	3	c20800
 00a0af80	CRenderManagerCore::WaitWhileGPUIsBusy	1	c3
 00a14e40	CNavigatorManager::UpdateNavigationMapArea	3	c20800
 00a23c50	C3DMeshInfo::BeginLoadingTextures	3	c20400

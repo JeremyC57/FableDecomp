@@ -35778,7 +35778,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a0aa20	EnableXBoxShaderConstants	CRenderManagerCore	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\E2_E2_00a0aa20.cpp
 00a0aa30	SetVertexFormat	CRenderManagerCore	__thiscall	void	2	CRenderManagerCore *,ulong	1	yes	accepted									
 00a0aa60	IsRendering	CRenderManagerCore	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CTCInventoryBase_GetCanItemBeQuickAssigned_00a0aa60.cpp
-00a0aa70	Nop_ret8_00a0aa70	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\E2_E2_00a0aa70.cpp
+00a0aa70	WaitWhileResourceIsBusy	CRenderManagerCore	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\E2_E2_00a0aa70.cpp
 00a0aa80	SetAWindow	CRenderManagerCore	__thiscall	void	2	CRenderManagerCore *,C2DBoxF const &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CRenderManagerCore_SetAWindow_00a0aa80.cpp
 00a0aa90	SetAWindow	CRenderManagerCore	__thiscall	void	2	CTCInventoryBase *,C2DBoxI const &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CTCInventoryBase_SetViewport_00a0aa90.cpp
 00a0aaa0	GetCurrentAWindow	CRenderManagerCore	__thiscall	ulong	1	CVertexBufferWin32 *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CVertexBufferWin32_DoSizeof_00a0aaa0.cpp

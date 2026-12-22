@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00c08b80	standin	->	agree_descriptive	1	?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+MOVE	00c08c50	standin	->	agree_descriptive	1	?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+MOVE	00c08d20	split_unknown	->	standin	1	??0CVtable_012b1b40@@QAE@PAX@Z
+MOVE	00c09110	standin	->	agree_descriptive	1	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+MOVE	00c09270	standin	->	agree_descriptive	1	?Process@CSoundSystem@@UAEXXZ
+MOVE	00c0e770	split_unknown	->	agree_descriptive	1	?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z
+MOVE	00c12d50	standin	->	agree_descriptive	1	?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z
+MOVE	00c1e050	split_unknown	->	agree_descriptive	1	??0CMemorySample@@QAE@PAVCScriptHost@@PAXIABUCAudioFormat@@@Z
+MOVE	00c44d80	split_unknown	->	agree_descriptive	1	??0CAmbientVolumeVisitor@@QAE@M@Z
+MOVE	00c44dc0	split_unknown	->	agree_descriptive	1	?UpdateVolume@CAmbientEmitter@@QAEXXZ
+MOVE	00c45940	split_unknown	->	agree_descriptive	1	?GetLevel@CAmbientCube@@QBEMXZ
+MOVE	01210a5a	standin	->	agree_std	1	?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+MOVE	01210a62	standin	->	agree_std	1	?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+MOVE	01210a77	standin	->	agree_std	1	?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+MOVE	01210a7f	standin	->	agree_std	1	?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+MOVE	01210b1c	standin	->	agree_std	1	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+MOVE	01210b24	standin	->	agree_std	1	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+MOVE	01210b5a	standin	->	agree_std	1	?Process@CSoundSystem@@UAEXXZ
+MOVE	01211007	standin	->	agree_std	1	?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z
+MOVE	01211793	standin	->	agree_std	1	?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z
+MOVE	01215345	standin	->	agree_std	1	?UpdateVolume@CAmbientEmitter@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

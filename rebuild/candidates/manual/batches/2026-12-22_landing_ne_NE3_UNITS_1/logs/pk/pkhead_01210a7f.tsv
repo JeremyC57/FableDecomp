@@ -1,0 +1,4 @@
+# leaf ?AddActionOnInactive@CList_00c08c50@@QAEXPAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L343
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L344
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?AddActionOnInactive@CList_00c08c50@@QAEXPAX@Z

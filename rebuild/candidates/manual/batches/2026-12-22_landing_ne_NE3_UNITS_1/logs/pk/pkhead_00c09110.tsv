@@ -1,0 +1,5 @@
+# leaf ?Process@CInventorySetup_00c09110@@QAE_NPAX0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRequest_00c09110@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L360
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L361
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Process@CInventorySetup_00c09110@@QAE_NPAX0@Z

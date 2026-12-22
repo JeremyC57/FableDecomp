@@ -1,0 +1,4 @@
+# leaf ?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ  source_a=yes  EH funclet slice
+EQ	EQ	00c45070	a	pickany	7	7	y	y	??1CDamageVisitor_00c44dc0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L357
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ

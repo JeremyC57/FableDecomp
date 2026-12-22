@@ -69123,7 +69123,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a0aa70'
-        Module = '_global'
+        Module = 'CRenderManagerCore'
         Source = '00/a0/E2_E2_00a0aa70.cpp'
         TestSource = '00/a0/E2_E2_00a0aa70_test.cpp'
         PassPattern = 'OK_00a0aa70'
@@ -140294,6 +140294,7 @@ $catalog = @(
         Module = 'CVtable_012b1aa0'
         Source = '00/c0/CVtable012b1aa0_ScalarDeletingDestructor_00c09860.cpp'
         TestSource = '00/c0/CVtable012b1aa0_ScalarDeletingDestructor_00c09860_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c09860_TEST PASS'
     }
     [pscustomobject]@{
