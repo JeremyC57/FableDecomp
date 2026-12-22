@@ -1,0 +1,5 @@
+symbol	address	reason
+??1PKCHandleBasedMemoryPool@@QAE@XZ	00c287e0	the function itself; the other addresses are its EH unwind funclet rows
+??1PKCHandleBasedMemoryPool@@QAE@XZ	012134a0	EH unwind funclet row that only includes the source of 0x00C287E0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CStackOwner_00c287e0@@QAE@XZ; it makes no binding at its own address
+??1PKCHandleBasedMemoryPool@@QAE@XZ	012134ab	EH unwind funclet row that only includes the source of 0x00C287E0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CStackOwner_00c287e0@@QAE@XZ; it makes no binding at its own address
+??1PKCHandleBasedMemoryPool@@QAE@XZ	012134b9	EH unwind funclet row that only includes the source of 0x00C287E0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CStackOwner_00c287e0@@QAE@XZ; it makes no binding at its own address

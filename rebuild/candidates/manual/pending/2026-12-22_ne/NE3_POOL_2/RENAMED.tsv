@@ -1,0 +1,11 @@
+old_symbol	target
+?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ	00c27e60
+?CreateArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@PAXKPAU2@1@Z	00c27ea0
+?RemoveFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHandleBasedMemoryPoolHeader@@@Z	00c27f50
+?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@PAU2@0@Z	00c27f80
+?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c27fd0@@J@Z	00c27fd0
+?Initialise@CHandleBasedMemoryPool_Methods@@QAEXJJ@Z	00c28240
+?ResizeArea_00c28290@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z	00c28290
+?MergeFreeArea@CLandscapeFreeAreaList_00c282e0@@QAEPAUSFreeArea_00c282e0@@PAU2@@Z	00c282e0
+??1CStackOwner_00c287e0@@QAE@XZ	00c287e0
+??1CBuffer_00c29ca0@@QAE@XZ	00c29ca0

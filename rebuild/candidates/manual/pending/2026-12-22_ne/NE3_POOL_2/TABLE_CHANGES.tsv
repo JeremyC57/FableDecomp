@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	??1CStackOwner_00c287e0@@QAE@XZ	00c287e0	00c22520	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c22520,00c287e0)
+delete	??_7CFailedAllocationHandler@@6B@	012b37fc	00c28ae0	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c28ae0)
+delete	??_7CListener_00c287e0@@6B@	012b37fc	00c287e0	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c287e0)
+delete	??_7CStackOwner_00c287e0@@6B@	012b4098	00c287e0	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c287e0)
+delete	?Cleanup@CStackOwner_00c287e0@@QAEXXZ	00c27e60	00c287e0	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c287e0)
+delete	?CreateArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@PAXKPAU2@1@Z	00c27ea0	00c28240	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c27ea0,00c28240,00c28290)
+delete	?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@H@Z	00c27fd0	00c286f0	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c286f0)
+delete	?Initialise@PKCHandleBasedMemoryPool@@QAE_NKK@Z	00c28240	00c222d0	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c222d0)
+delete	?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	00c27ef0	00c27f80	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c27f80,00c28240,00c28290)
+delete	?MergeBlocks@CLandscapeFreeAreaList_00c282e0@@QAEPAUSFreeArea_00c282e0@@PAU2@0@Z	00c27f80	00c282e0	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c282e0)
+delete	?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ	00c27e60	00c28240	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c27e60,00c28240)
+delete	?RemoveFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	00c27f50	00c27f80	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c27f80)
+delete	?ResizeArea_00c28290@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z	00c28290	00c28290	respell_batch NE3_POOL_2: every binder of this spelling is respelt (00c28290)
+add	?Initialise@PKCHandleBasedMemoryPool@@QAEXKJ@Z	00c28240	00c222d0	respell_batch NE3_POOL_2: the PDB spelling, bound by 00c222d0
+add	??1PKCHandleBasedMemoryPool@@QAE@XZ	00c287e0	00c22520	respell_batch NE3_POOL_2: the PDB spelling, bound by 00c22520
+add	?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ	00c27e60	00c27e60	respell_batch NE3_POOL_2: the PDB spelling, bound by 00c27e60
+add	?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z	00c27f80	00c27f80	respell_batch NE3_POOL_2: the PDB spelling, bound by 00c27f80
+add	??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ	00c29ca0	00c29ca0	respell_batch NE3_POOL_2: the PDB spelling, bound by 00c29ca0

@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+00c29ca0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)

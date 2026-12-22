@@ -1,0 +1,17 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c27e60	HAND	self	self	respell_existing_model	?ReleaseBuffer@PKCHandleBasedMemoryPool@@QAEXXZ	00c27e60,00c28240,00c287e0	
+00c27ea0	HAND	self	self	respell_existing_model	?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z	00c27ea0,00c28240,00c28290	
+00c27ef0	HAND	binding	binding	respell_existing_model	?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	00c27f80,00c28240,00c28290	
+00c27f50	HAND	self	self	respell_existing_model	?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	00c27f50,00c27f80	
+00c27f80	HAND	self	self	respell_existing_model	?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z	00c27f80,00c282e0	
+00c27fd0	HAND	self	self	respell_existing_model	?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z	00c27fd0,00c286f0	
+00c28240	HAND	self	self	respell_existing_model	?Initialise@PKCHandleBasedMemoryPool@@QAEXKJ@Z	00c222d0,00c28240	
+00c28290	HAND	self	self	respell_existing_model	?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z	00c28290	
+00c282e0	HAND	self	self	respell_existing_model	?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z	00c282e0	
+00c287e0	HAND	self	self	respell_existing_model	??1PKCHandleBasedMemoryPool@@QAE@XZ	00c22520,00c287e0	
+012134a0	HAND	self	self	respell_existing_model	??1PKCHandleBasedMemoryPool@@QAE@XZ	012134a0	
+012134ab	HAND	self	self	respell_existing_model	??1PKCHandleBasedMemoryPool@@QAE@XZ	012134ab	
+012134b9	HAND	self	self	respell_existing_model	??1PKCHandleBasedMemoryPool@@QAE@XZ	012134b9	
+00c29ca0	HAND	self	self	respell_existing_model	??1?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ	00c29ca0	
+012b37fc	HAND	binding	binding	respell_existing_model	??_7PKCFailedAllocationHandler@@6B@	00c287e0,00c28ae0	
+012b4098	HAND	binding	binding	respell_existing_model	??_7PKCHandleBasedMemoryPool@@6B@	00c287e0	

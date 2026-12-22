@@ -1,0 +1,3 @@
+symbol	reason
+?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@H@Z	respell_batch: the text census greps `PKCHandleBasedMemoryPool::FindFreeArea`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C27FD0
+?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c27fd0@@J@Z	respell_batch: the text census greps `PKCHandleBasedMemoryPool::FindFreeArea`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C27FD0
