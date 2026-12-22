@@ -343,6 +343,8 @@ def build(a):
     if other: sys.exit('build handles in-place respells of landed rows (and, with --headers, shared headers) only; other changes: %s' % ' '.join(x[3:] for x in other[:5]))
     eqd = header_includers(W, hdrs) if hdrs else set()   # tools02d: the rows a changed header reaches (their preprocessed text differs)
     rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x not in gth_home, x in hth, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first; --hthin: homes after their copies
+    nol = leafless(rows, P_, self_lines(), ent)
+    if nol: sys.exit(NO_LEAF % (len(nol), ' '.join(nol)))
     tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
     tgt_of = collections.defaultdict(set); wit = {}
     for q in tab:
@@ -756,6 +758,25 @@ def build(a):
     left += decl_skip
     assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left)
 
+NO_LEAF = 'OWNERS.tsv: no self, no self_symbols line and no // Leaf: line for %d owner rows (add the // Leaf: line to each source): %s'
+def self_lines():
+    # (P2_VIL_4) an owner reached only by map-only HAND lines has no '#self' in head_pairs.json: its leaf is its unchanged self (self_symbols.tsv)
+    return {q[0]: q[1] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 1}
+def owner_leaf(o, P_, sself, ent, out=''):
+    """the leaf OWNERS.tsv gives an owner whose self the kit does not respell: census self, self_symbols line, or (NE2_STREAMER_1, 2026-12-22: an EH
+    funclet row has no self line) the `// Leaf:` line of its source, the staged one first; '' when it has none of the three"""
+    x = P_.get(o + '#self') or sself.get(o)
+    if x: return x
+    for d in ([os.path.join(out, 'stage', 'rebuild', 'src', 'compiled')] if out else []) + [os.path.join('rebuild', 'src', 'compiled')]:
+        f = os.path.join(d, ent[o]['Source']) if o in ent else ''
+        m = re.search(r'^// Leaf:[ \t]*(\S+)', open(f, encoding='utf-8', errors='replace').read(), re.M) if os.path.isfile(f) else None
+        if m: return m.group(1)
+    return ''
+def leafless(rows, P_, sself, ent):
+    """(GEN_CTR_1, 2026-12-22) the rows that would stop OWNERS.tsv after every proof has run (78 minutes for 1,270 rows): asked before the first compile.
+    A self respell starts from the census self, so a row without one gets no leaf during the proofs either."""
+    return sorted(o for o in rows if not owner_leaf(o, P_, sself, ent))
+
 def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     out = a.out; kid = a.kit_id or os.path.basename(os.path.abspath(out))
     for d in ('stage', 'logs'): os.makedirs(os.path.join(out, d), exist_ok=True)
@@ -773,16 +794,11 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     W = lambda fn, hdr, rows: open(os.path.join(out, fn), 'w').write(hdr + ''.join('\t'.join(r) + '\n' for r in rows))
     W('FILES.tsv', 'staged_path\tsha1\tlines\tscratch_location\tkind\thead_sha1\n', files)
     P_ = json.load(open(os.path.join(out, '_work', 'head_pairs.json')))['pairs']
-    # (P2_VIL_4) an owner reached only by map-only HAND lines has no '#self' in head_pairs.json: its leaf is its unchanged self (self_symbols.tsv)
-    sself = {q[0]: q[1] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 1}
-    # (NE2_STREAMER_1, 2026-12-22) an EH funclet row has no self line: its leaf is the `// Leaf:` line of its source; an owner with none stops the build
-    def srcleaf(o):
-        for d in (os.path.join(out, 'stage', 'rebuild', 'src', 'compiled'), os.path.join('rebuild', 'src', 'compiled')):
-            f = os.path.join(d, ent[o]['Source']) if o in ent else ''
-            m = re.search(r'^// Leaf:[ \t]*(\S+)', open(f, encoding='utf-8', errors='replace').read(), re.M) if os.path.isfile(f) else None
-            if m: return m.group(1)
-        sys.exit('OWNERS.tsv: no self, no self_symbols line and no // Leaf: line for owner ' + o)
-    W('OWNERS.tsv', 'address\tleaf\n', [(o, selfs[o][1] if o in selfs else (P_.get(o + '#self') or sself.get(o) or srcleaf(o))) for o in ok])
+    sself = self_lines()
+    leaf_ = {o: selfs[o][1] if o in selfs else owner_leaf(o, P_, sself, ent, out) for o in ok}
+    nol = sorted(o for o in ok if not leaf_[o])
+    if nol: sys.exit(NO_LEAF % (len(nol), ' '.join(nol)))   # build() asks the same before the proofs (leafless)
+    W('OWNERS.tsv', 'address\tleaf\n', [(o, leaf_[o]) for o in ok])
     W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else ('the call / reference to 0x' + t.upper()) if t else 'a definition inside the object with no retail target (HAND, map only)') + ' (respell_batch)') for x, p, o, t, s in renames])
     W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
     # tools02d: the self line keeps the row's HEAD grade (an objeq-equal respell does not change it; S2_HDRA's MATCH rows), else RELOCATION_MATCH
