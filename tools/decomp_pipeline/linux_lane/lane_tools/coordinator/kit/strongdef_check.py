@@ -170,9 +170,11 @@ else:
     p = os.path.join(kit, 'SELF_SYMBOLS.tsv')
     if os.path.exists(p):
         hs = headself()
+        # (account B, 2026-12-22) every added line counts, also one whose address is no row of the kit (a self-line kit has no owner lines):
+        # its home is a landed object, compiled from the tree below
         for l in open(p, encoding='utf-8', errors='replace').read().splitlines():   # no header line (a kit's SELF_SYMBOLS.tsv)
             q = l.split('\t')
-            if len(q) > 1 and q[1] and q[0].lower() in rows and (q[0].lower(), q[1]) not in hs: newself.append((q[0].lower(), q[1]))
+            if len(q) > 1 and q[1] and re.fullmatch(r'[0-9a-fA-F]{8}', q[0]) and (q[0].lower(), q[1]) not in hs: newself.append((q[0].lower(), q[1]))
 # (tools02g, S2_SELFIX) a selection change: a symbol an owner's HEAD object defined NODUPLICATES (selection 1, or a plain section) that its
 # new object defines pick-any. The landed pick-any copies that used to be a loud LNK2005 against it would now be folded silently, so each
 # one is compared as for a new self: comdat_cmp IDENTICAL passes, DIFFERENT stops unless it is unreferenced, booked as T3 pick-any debt and

@@ -510,7 +510,7 @@ step 6b
 #     (tools02d, S2_CST-2) Each new self of the kit (a SELF_SYMBOLS line HEAD lacks) is also read against its binders (the census callers
 #     of the address, its reloc_bindings rows and the kit's objects; a landed one is compiled when its source or its headers name the
 #     function): a landed caller that defines the new spelling strongly, or a different pick-any copy with no T3 debt line, stops here.
-if [ -n "$rows$owners" ]; then CENSUS_CACHE=${CENSUS_CACHE:-$S/census/cache} python3 $KT/strongdef_check.py $NR $L $rows $owners || stop "strong-definition pre-check: a row object defines another landed row's self, or a landed object defines a new self of the kit, and one side is strong or the pick-any copies differ (an LNK2005 or a silent copy before the link)"; fi
+if [ -n "$rows$owners" ] || [ -s $NR/SELF_SYMBOLS.tsv ]; then CENSUS_CACHE=${CENSUS_CACHE:-$S/census/cache} python3 $KT/strongdef_check.py $NR $L $rows $owners || stop "strong-definition pre-check: a row object defines another landed row's self, or a landed object defines a new self of the kit, and one side is strong or the pick-any copies differ (an LNK2005 or a silent copy before the link)"; fi
 step 7
 # 7. real link against the landed definers
 if [ -n "$rows" ]; then
