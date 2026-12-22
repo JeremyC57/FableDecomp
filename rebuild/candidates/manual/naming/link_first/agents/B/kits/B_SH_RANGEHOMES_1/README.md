@@ -1,11 +1,11 @@
 # B_SH_RANGEHOMES_1: range destructors, list<>::erase and the map<CCharString, EGameAction> tree get their STLport names
 
 Account B link-first kit (B4; sheets LISTERASE, RANGEDESTROY, LIGHTNINGBRANCH, VECTOR_ASSIGN_DEFS). Built with `respell_batch.py prep / build` (hand row edits; `logs/B_SH_RANGEHOMES_1.tsv`, `logs/HAND.tsv`, `logs/edits.patch`).
-Built at 6ddde2cc23. Gated at 9ac0cf0c45.
+Built at 5de3e51e7f. Gated at bc8ee7efb0.
 
 **Problem.** The homes of these STLport functions are landed under stand-in names (`LinkedList_Unlink_and_Free`, `_Destroy_StringRecord14`, `CRetailTree_0046ece7::Copy`, ...). Their callers bind the STLport names, so a link leaves the calls open.
 
-**Fix.** Each home gets the name its callers bind. No shared header is edited.
+**Fix.** Each home gets the name its callers bind. One shared header gets an add-only opt-in, off by default.
 
 | Home | Is now | Evidence |
 |---|---|---|
@@ -21,8 +21,12 @@ Built at 6ddde2cc23. Gated at 9ac0cf0c45.
 
 STLport names are in no PDB set (both PDBs are Dinkumware builds).
 
-**Callers.** The six `list<CIntelligentPointer<T> >::remove` rows 0x0065DDDB 0x0065DE48 0x0065DE8A 0x0065DF0F 0x0065DF94 0x0065E09E change one thing: their local iterator model gets STLport's traits argument, so they bind the `erase` homes by their real names.
+**Callers.** The six `list<CIntelligentPointer<T> >::remove` rows 0x0065DDDB 0x0065DE48 0x0065DE8A 0x0065DF0F 0x0065DF94 0x0065E09E drop their local list, node, iterator and allocator models: each is an explicit
+instantiation of `remove` in stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST, FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE), so they bind the `erase` homes by their real names. The size and frame-pointer pragmas stand after the headers: before them, the headers' plain
+inline functions (_List_iterator_base's constructor, _M_incr, operator!=) would be emitted as copies that differ from retail 0x0041C780, 0x0041C7A0 and 0x0041C7C0.
 0x007F47F0 declares the range destructor 0x004DFC27 instead of defining its own copy. 0x004DFC27 calls `ReleaseData` 0x004D799A (FableWin.pdb) through the inline destructor; the home 0x004D799A keeps its stand-in self until its own kit.
+
+**Shared header.** stlport/fable_containers.h: new opt-in FABLE_RETAIL_STLP_LIST_ERASE_DECL, `list::erase(iterator)` declared only. Only the six `remove` rows set it; without it nothing changes. The header's erase body would be emitted in those rows with 45 bytes against 43 in retail.
 
 **Compiler flags (CATALOG_EDITS.tsv).** 0x0046ECE7 gets /d2inlS20, the flag of its landed sibling 0x00466255 (the same STLport member of the map<long, CCharString> tree): plain size mode leaves `_Construct` and the pair's copy constructor as calls, retail expands both.
 0x0046EC57 gets the flag too. The function matches with and without it; with it the copy of `_M_create_node` in this object is identical to the home 0x0046ECE7. It also loses `#pragma optimize("y", off)`, for the same reason.
@@ -33,10 +37,10 @@ copies that differed from retail at HEAD are equal to retail now: vector<pair>::
 **Definers of the homes outside the kit.** 20 landed copies, each compiled and compared (`logs/definers.txt`): 12 are identical. Seven copies of 0x00429B02 and one of 0x0065DE8A differ, and nothing refers to them; DIFFCOPY_OK.txt.
 
 **Left out.**
-- 0x00450A14 (`__destroy_aux<NSpeechGainManager::CDialogueLayerDef*>`): 0x00472BDD, which account A holds, calls its own differing copy. The two rows have to change in one kit.
 - 0x0065B6DD (CTCVillage::RemoveVillageMember): it emits six std::find copies that differ from retail, and they would get new names. It goes with the find homes 0x0065F4E2 to 0x0065F5AA and the `__find` homes they call.
 
-**Still open: rows that bind these homes under stand-in names.** 0x00655A2E (0x00429B02), 0x0065B6DD (0x004B7CA0), 0x004E1B08 (0x004DBE73), 0x00594BE8 and 0x00594C10 (0x00594697), 0x004E40A0 (0x004DFC27), 0x0047616E (0x00450A3C), 0x004759AD (0x0046ECE7, account A).
+**Still open: rows that bind these homes under stand-in names.** 0x00655A2E (0x00429B02), 0x0065B6DD (0x004B7CA0), 0x004E1B08 (0x004DBE73), 0x00594BE8 and 0x00594C10 (0x00594697), 0x004E40A0 (0x004DFC27), 0x0047616E (0x00450A3C).
+The insert row 0x004759AD binds 0x0046ECE7 by its new name since NE3_SELF_1 (e926a71254), which also did the sibling homes 0x00450A14 and 0x00472BDD.
 At 0x004B7CA0 one table line also stays under the spelling without the traits argument (DEFINER_KEPT.tsv): 0x0071C260 and 0x0076D7B0 still define a copy of `erase` with that name.
 
 **Link order.** These rows are not in LINK_BREAKING_OPEN; a listed home needs each of them:

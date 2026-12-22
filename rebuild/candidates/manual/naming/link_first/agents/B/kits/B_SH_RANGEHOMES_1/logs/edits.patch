@@ -1,3 +1,21 @@
+diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+index 1fb757f4f9..438735944f 100644
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -2371,7 +2371,12 @@ public:
+     // hidden pointer).
+     FABLE_STLP_NOINLINE
+ #endif
+-#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
++#ifdef FABLE_RETAIL_STLP_LIST_ERASE_DECL
++    // Per-TU opt-in (rows 0x0065DDDB / 0x0065DE48 / 0x0065DE8A / 0x0065DF0F / 0x0065DF94 / 0x0065E09E list<CIntelligentPointer<T> >::remove):
++    // STLport 4.6 _list.h erase(iterator), declared only: retail calls each instance out of line (0x0065E073 for CThingMarker, 43 bytes),
++    // and this body in those size-mode TUs would emit a copy of another size (45 bytes).
++    iterator erase(iterator __position);
++#elif defined(FABLE_RETAIL_STLP_VSYNC_LIST)
+     iterator erase(iterator __position) {
+         _List_node_base* __next_node=__position._M_node->_M_next;
+         _List_node_base* __prev_node=__position._M_node->_M_prev;
 diff --git a/rebuild/src/compiled/00/42/global_LinkedListUnlinkandFree_00429b02.cpp b/rebuild/src/compiled/00/42/global_LinkedListUnlinkandFree_00429b02.cpp
 index 219228fc79..6f2f2650d1 100644
 --- a/rebuild/src/compiled/00/42/global_LinkedListUnlinkandFree_00429b02.cpp
@@ -539,143 +557,377 @@ index 3df5dbd86c..28724fae19 100644
 +
 +template void __fastcall std::__destroy_aux<CLongAndItemDef*>(CLongAndItemDef*, CLongAndItemDef*, const std::__false_type&);
 diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065dddb.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065dddb.cpp
-index da1634efa7..2cbe111d51 100644
+index da1634efa7..27eb27446e 100644
 --- a/rebuild/src/compiled/00/65/stdlist_remove_0065dddb.cpp
 +++ b/rebuild/src/compiled/00/65/stdlist_remove_0065dddb.cpp
-@@ -24,7 +24,8 @@ struct _List_node_base {
- template <class _Tp> struct _List_node : public _List_node_base {
-     _Tp _M_data;                                              // +0x08
- };
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065DDB0 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingBuilding;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065DDB0 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
 -template <class _Tp> struct _List_iterator {
-+template <class _Tp> struct _Nonconst_traits { };
-+template <class _Tp, class _Traits> struct _List_iterator {
-     _List_node_base* _M_node;
-     _List_iterator() { }
-     _List_iterator(_List_node_base* __x) : _M_node(__x) { }
-@@ -35,7 +36,7 @@ template <class _Tp> struct _List_iterator {
- };
- template <class _Tp, class _Alloc = allocator<_Tp> > class list {
- public:
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
 -    typedef _List_iterator<_Tp> iterator;
-+    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-     _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
-     iterator begin() { return iterator(_M_node->_M_next); }
-     iterator end() { return iterator(_M_node); }
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065DDB0
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingBuilding > >::remove(const CIntelligentPointer<CThingBuilding >& __val);
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065de48.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065de48.cpp
-index a76973fd29..05ad952e7d 100644
+index a76973fd29..38323f818b 100644
 --- a/rebuild/src/compiled/00/65/stdlist_remove_0065de48.cpp
 +++ b/rebuild/src/compiled/00/65/stdlist_remove_0065de48.cpp
-@@ -24,7 +24,8 @@ struct _List_node_base {
- template <class _Tp> struct _List_node : public _List_node_base {
-     _Tp _M_data;                                              // +0x08
- };
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065DE1D (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingAICreature;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065DE1D is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
 -template <class _Tp> struct _List_iterator {
-+template <class _Tp> struct _Nonconst_traits { };
-+template <class _Tp, class _Traits> struct _List_iterator {
-     _List_node_base* _M_node;
-     _List_iterator() { }
-     _List_iterator(_List_node_base* __x) : _M_node(__x) { }
-@@ -35,7 +36,7 @@ template <class _Tp> struct _List_iterator {
- };
- template <class _Tp, class _Alloc = allocator<_Tp> > class list {
- public:
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
 -    typedef _List_iterator<_Tp> iterator;
-+    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-     _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
-     iterator begin() { return iterator(_M_node->_M_next); }
-     iterator end() { return iterator(_M_node); }
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065DE1D
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingAICreature > >::remove(const CIntelligentPointer<CThingAICreature >& __val);
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065de8a.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065de8a.cpp
-index 66be2915f2..d96ab31b94 100644
+index 66be2915f2..eb8f2efc3b 100644
 --- a/rebuild/src/compiled/00/65/stdlist_remove_0065de8a.cpp
 +++ b/rebuild/src/compiled/00/65/stdlist_remove_0065de8a.cpp
-@@ -24,7 +24,8 @@ struct _List_node_base {
- template <class _Tp> struct _List_node : public _List_node_base {
-     _Tp _M_data;                                              // +0x08
- };
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x004B7CA0 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThing;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x004B7CA0 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
 -template <class _Tp> struct _List_iterator {
-+template <class _Tp> struct _Nonconst_traits { };
-+template <class _Tp, class _Traits> struct _List_iterator {
-     _List_node_base* _M_node;
-     _List_iterator() { }
-     _List_iterator(_List_node_base* __x) : _M_node(__x) { }
-@@ -35,7 +36,7 @@ template <class _Tp> struct _List_iterator {
- };
- template <class _Tp, class _Alloc = allocator<_Tp> > class list {
- public:
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
 -    typedef _List_iterator<_Tp> iterator;
-+    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-     _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
-     iterator begin() { return iterator(_M_node->_M_next); }
-     iterator end() { return iterator(_M_node); }
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x004B7CA0
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThing > >::remove(const CIntelligentPointer<CThing >& __val);
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065df0f.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065df0f.cpp
-index f2a7a2c0a6..eb339bf772 100644
+index f2a7a2c0a6..e21d58d5a4 100644
 --- a/rebuild/src/compiled/00/65/stdlist_remove_0065df0f.cpp
 +++ b/rebuild/src/compiled/00/65/stdlist_remove_0065df0f.cpp
-@@ -24,7 +24,8 @@ struct _List_node_base {
- template <class _Tp> struct _List_node : public _List_node_base {
-     _Tp _M_data;                                              // +0x08
- };
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065DEE4 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065DEE4 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
 -template <class _Tp> struct _List_iterator {
-+template <class _Tp> struct _Nonconst_traits { };
-+template <class _Tp, class _Traits> struct _List_iterator {
-     _List_node_base* _M_node;
-     _List_iterator() { }
-     _List_iterator(_List_node_base* __x) : _M_node(__x) { }
-@@ -35,7 +36,7 @@ template <class _Tp> struct _List_iterator {
- };
- template <class _Tp, class _Alloc = allocator<_Tp> > class list {
- public:
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
 -    typedef _List_iterator<_Tp> iterator;
-+    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-     _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
-     iterator begin() { return iterator(_M_node->_M_next); }
-     iterator end() { return iterator(_M_node); }
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065DEE4
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingObject > >::remove(const CIntelligentPointer<CThingObject >& __val);
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065df94.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065df94.cpp
-index 4ee9c53f34..15b981320a 100644
+index 4ee9c53f34..327771c455 100644
 --- a/rebuild/src/compiled/00/65/stdlist_remove_0065df94.cpp
 +++ b/rebuild/src/compiled/00/65/stdlist_remove_0065df94.cpp
-@@ -24,7 +24,8 @@ struct _List_node_base {
- template <class _Tp> struct _List_node : public _List_node_base {
-     _Tp _M_data;                                              // +0x08
- };
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065DF69 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingTrackNode;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065DF69 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
 -template <class _Tp> struct _List_iterator {
-+template <class _Tp> struct _Nonconst_traits { };
-+template <class _Tp, class _Traits> struct _List_iterator {
-     _List_node_base* _M_node;
-     _List_iterator() { }
-     _List_iterator(_List_node_base* __x) : _M_node(__x) { }
-@@ -35,7 +36,7 @@ template <class _Tp> struct _List_iterator {
- };
- template <class _Tp, class _Alloc = allocator<_Tp> > class list {
- public:
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
 -    typedef _List_iterator<_Tp> iterator;
-+    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-     _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
-     iterator begin() { return iterator(_M_node->_M_next); }
-     iterator end() { return iterator(_M_node); }
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065DF69
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingTrackNode > >::remove(const CIntelligentPointer<CThingTrackNode >& __val);
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/65/stdlist_remove_0065e09e.cpp b/rebuild/src/compiled/00/65/stdlist_remove_0065e09e.cpp
-index 654fbefbb0..7e50f963f0 100644
+index 654fbefbb0..250636138b 100644
 --- a/rebuild/src/compiled/00/65/stdlist_remove_0065e09e.cpp
 +++ b/rebuild/src/compiled/00/65/stdlist_remove_0065e09e.cpp
-@@ -24,7 +24,8 @@ struct _List_node_base {
- template <class _Tp> struct _List_node : public _List_node_base {
-     _Tp _M_data;                                              // +0x08
- };
+@@ -8,49 +8,15 @@
+ //   ??$?8...@@YI_N...), list::erase(iterator) 0x0065E073 (hidden return pointer, `ret 8`).
+ // Shape: STLport 4.6 list<T>::remove -- `if (__val == *__first) erase(__first);` with the successor taken first; the list is the 4-byte
+ //   STLport head-node pointer; the iterator's user copy constructor builds erase's by-value argument in place (`push ecx` then a
+-//   store through esp). Local classes -- Review at landing.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++//   store through esp).
+ class CThingMarker;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_ERASE_DECL            // erase(iterator) 0x0065E073 is called out of line
+ #include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ template <class T> bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b);
+-namespace std {
+-template <class _Tp> class allocator { };
+-struct _List_node_base {
+-    _List_node_base* _M_next;                                 // +0x00
+-    _List_node_base* _M_prev;                                 // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                              // +0x08
+-};
 -template <class _Tp> struct _List_iterator {
-+template <class _Tp> struct _Nonconst_traits { };
-+template <class _Tp, class _Traits> struct _List_iterator {
-     _List_node_base* _M_node;
-     _List_iterator() { }
-     _List_iterator(_List_node_base* __x) : _M_node(__x) { }
-@@ -35,7 +36,7 @@ template <class _Tp> struct _List_iterator {
- };
- template <class _Tp, class _Alloc = allocator<_Tp> > class list {
- public:
+-    _List_node_base* _M_node;
+-    _List_iterator() { }
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }   // STLport's user copy constructor
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
 -    typedef _List_iterator<_Tp> iterator;
-+    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-     _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
-     iterator begin() { return iterator(_M_node->_M_next); }
-     iterator end() { return iterator(_M_node); }
+-    _List_node_base* _M_node;                                 // +0x00: the head (sentinel) node
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    iterator erase(iterator __position);                      // 0x0065E073
+-    void remove(const _Tp& __val)
+-    {
+-        iterator __first = begin();
+-        iterator __last = end();
+-        while (__first != __last) {
+-            iterator __next = __first;
+-            ++__next;
+-            if (__val == *__first) erase(__first);
+-            __first = __next;
+-        }
+-    }
+-};
+-}
++#pragma optimize("y", off)            // set after the headers: the instance is size code with a frame pointer, the headers' plain inline functions stay speed code as in retail
++#pragma optimize("s", on)
+ template void std::list<CIntelligentPointer<CThingMarker > >::remove(const CIntelligentPointer<CThingMarker >& __val);
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/6c/global_DestroyStringRecord14_006c3510.cpp b/rebuild/src/compiled/00/6c/global_DestroyStringRecord14_006c3510.cpp
 index d7ec786fd2..9c9a37884e 100644
 --- a/rebuild/src/compiled/00/6c/global_DestroyStringRecord14_006c3510.cpp
