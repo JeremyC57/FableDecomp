@@ -1,0 +1,3 @@
+Reviewed 2026-12-22 (coordinator, from the full gate's own objects and comdat_cmp outputs):
+- ??0CDefString@@QAE@XZ (0x0042D9D0): the kit's copy is the graded one (retail's bytes). Landed 0x0046B03A, 0x0046B422 and 0x0046B4AB emit a pick-any copy with other bytes (no relocations on either side) under this name at HEAD already.
+- No kit file is in the include closure of those three rows, no section of their objects references their own copy, and the home comes first in catalog order, so the link keeps the home's body. The debt is theirs, not the kit's.
