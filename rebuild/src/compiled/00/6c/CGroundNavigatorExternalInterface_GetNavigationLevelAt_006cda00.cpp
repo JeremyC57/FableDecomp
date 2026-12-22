@@ -1,12 +1,20 @@
-// Forwarder to a member of the Creature-object pointer at this+0x4. VC7.1 tail-calls
-// Leaf: ?GetNavigationLevelAt@CGroundNavigatorExternalInterface_Methods@@QAEXXZ
-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
-#include "engine/CGroundNavigatorExternalInterface.h"  // retyped onto the PDB layout; byte parity re-verified
-#pragma pack(push,1)
-class CThingCreatureBase { public: void Run(); };
-struct CGroundNavigatorExternalInterface_Methods : CGroundNavigatorExternalInterface {
-    void GetNavigationLevelAt();
-};
-#pragma pack(pop)
-void CGroundNavigatorExternalInterface_Methods::GetNavigationLevelAt() { this->Creature->Run(); }
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z); evidence: RTTI vtable slot + PDB name set.
+// CGroundNavigatorExternalInterface::GetNavigationLevelAt(const C3DVector& pos) const -- the creature's navigation level at a position
+// Leaf: ?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006CDA00, 8 bytes: `mov ecx,[ecx+4] ; jmp 0x00661D20` (a tail call that passes the argument on).
+// Vtable: CGroundNavigatorExternalInterface 0x0125EC9C (RTTI), slot 16; Ego_r.pdb and FableWin.pdb have the name.
+// Callee: CThingCreatureBase::GetNavigationLevelAt 0x00661D20.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_VIRTUAL_MODEL
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CGroundNavigatorExternalInterface.h"
+
+long CGroundNavigatorExternalInterface::GetNavigationLevelAt(const C3DVector& pos) const
+{
+    return Creature->GetNavigationLevelAt(pos);
+}

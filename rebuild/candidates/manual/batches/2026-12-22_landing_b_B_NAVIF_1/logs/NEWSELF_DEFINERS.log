@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 6914 landed candidate objects
+orphan check: preprocessor cache 6910 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 6914 hits, 0 compiled ($S/orphan_cache)
+  ?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ: 0 landed objects define or reference it, 0 not cleared

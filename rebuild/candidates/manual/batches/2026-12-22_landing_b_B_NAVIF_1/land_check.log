@@ -1,0 +1,86 @@
+[step 0] 10:39:45 +1s
+[step 0b] 10:39:57 +13s
+[step 0e] 10:40:02 +18s
+header snapshot: 6 staged sources / tests (0 new); HDR_AS_HEAD 4 rows
+[step 1] 10:40:03 +19s
+include_gate: 6 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 11 file(s)
+placeholder_gate: 7 staged files, 0 new placeholder identifiers
+[step 1e] 10:40:06 +22s
+header policy: 6 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 10:40:06 +22s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 5
+[step 2] 10:40:07 +23s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 10:40:08 +24s
+table lines 8 to apply; 0 adds already in the table
+{'delete': 2, 'add': 6} misses 0
+multi-target before 38 after 38 new []
+self_symbols lines added 2 replaced (in-place rows) 3
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 850, now 850; widened or new 0
+respelt selves 5; descriptive lines left on an old spelling 0
+[step 3d] 10:40:09 +25s
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14632 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 15229 landed candidate objects
+orphan check: preprocessor cache 15217 hits, 12 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 15229 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?Clone@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@PAVCGroundNavigatorExternalInterface@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface_Methods@@QBEMJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekNavigatorOrientation@CGroundNavigatorExternalInterface_Methods@@QBE?AVC2DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Run@CThingCreatureBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 10:40:23 +39s
+# residual binders: 0
+[step 4] 10:40:26 +42s
+regrade 5 / 5 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 10:40:39 +55s
+header includers to check 21 via 1 headers
+header equivalence: 21 includers, 1 differ (kit rows only: yes)
+[step 4w] 10:40:45 +61s
+datum witnesses: none
+[step 4p] 10:40:45 +61s
+einit proc anchors: none; einit thunks: none
+[step 5] 10:40:45 +61s
+006cd970 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006cda00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006cda50 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+006cdae0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006ce650 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 0 NOADDR 3 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 1 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 10:40:53 +69s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 10:40:53 +69s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 5 new selves (orphan cache census)
+strong-definition pre-check: 5 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 5 new selves (0 homes define no copy, 0 anonymous-namespace), 20 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 10:41:09 +85s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 10:41:09 +85s
+rename equality 006cd970: OBJEQ_RENAME PASS (1 map lines, 2 sections, 3 symbols)
+rename equality 006cda00: OBJEQ_RENAME PASS (2 map lines, 2 sections, 2 symbols)
+rename equality 006cdae0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 006ce650: OBJEQ_RENAME PASS (2 map lines, 2 sections, 3 symbols)
+[step 7d] 10:41:12 +88s
+leaf equality 006cda50: LEAFEQ PASS (64 bytes, 1 relocations, map 1 lines)
+[step 7b] 10:41:13 +89s
+owner link: 5 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 10:41:14 +90s
+moves 7 expected 7
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 10:41:26 +102s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 10:41:26 +102s
+[step end] 10:41:26 +102s
+steps (s): 0=12 0b=5 0e=1 1=3 1e=0 1b=1 2=1 3=1 3d=14 3b=3 4=13 4b=6 4w=0 4p=0 5=8 6=0 6b=16 7=0 7c=3 7d=1 7b=1 8=12 9=0 10=0 total=102
+KIT_B_NAVIF_1_GATES_PASS

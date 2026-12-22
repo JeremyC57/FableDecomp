@@ -8318,10 +8318,10 @@ address	symbol	status	leaf_given
 006cd9b0	?GetTerrainDesirabilityAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetTerrainDesirabilityAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
 006cd9c0	?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
 006cd9e0	?GetThemeHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetThemeHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
-006cda50	?PeekNavigatorOrientation@CGroundNavigatorExternalInterface_Methods@@QBE?AVC2DVector@@XZ	RELOCATION_MATCH	PeekNavigatorOrientation
+006cda50	?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	RELOCATION_MATCH	?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ
 006cda90	?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	MATCH	?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ
 006cdab0	?PeekNavigatorPosition3D@CGroundNavigatorExternalInterface@@UBE?AVC3DVector@@XZ	MATCH	?PeekNavigatorPosition3D@CGroundNavigatorExternalInterface@@UBE?AVC3DVector@@XZ
-006cdae0	?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface_Methods@@QBEMJ@Z	MATCH	PeekNavigatorMaxSpeed
+006cdae0	?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	MATCH	?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
 006cdb20	?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ	MATCH	?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ
 006cdbd0	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	RELOCATION_MATCH	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
 006cdc20	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	RELOCATION_MATCH	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
@@ -8334,7 +8334,7 @@ address	symbol	status	leaf_given
 006ce2a0	?_M_clear@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXXZ
 006ce2b0	??$_M_allocate_and_copy@PAPBVCThingCreatureBase@@@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEPAPBVCThingCreatureBase@@IPAPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@PAPBVCThingCreatureBase@@@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEPAPBVCThingCreatureBase@@IPAPBV2@0@Z
 006ce530	?push_back@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXABQBVCThingCreatureBase@@@Z	RELOCATION_MATCH	?push_back@
-006ce650	?Clone@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@XZ	RELOCATION_MATCH	Clone
+006ce650	?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ	RELOCATION_MATCH	?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ
 006ce670	??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CGroundNavigatorExternalInterface
 006ce710	?CGroundNavigatorExternalInterface_scalar_deleting_destructor@@YIPAXPAVCGroundNavigatorExternalInterface@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006ce730	??RFrameUpdateThing@?A0x34427934@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RFrameUpdateThing@
@@ -32821,3 +32821,5 @@ address	symbol	status	leaf_given
 00cab770	??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	RELOCATION_MATCH	??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
 00cabae0	??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z	RELOCATION_MATCH	??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z
 00cac570	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	RELOCATION_MATCH	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z
+006cd970	?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z	RELOCATION_MATCH	?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z
+006cda00	?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	RELOCATION_MATCH	?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z

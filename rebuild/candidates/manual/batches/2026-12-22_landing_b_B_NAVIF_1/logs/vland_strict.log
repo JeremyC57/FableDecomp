@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006ce650   RELOCATION_MATCH PASS   Clone
+
+WINS: 1
+  006ce650 RELOCATION_MATCH CGroundNavigatorExternalInterface::?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ
