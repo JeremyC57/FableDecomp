@@ -1,0 +1,70 @@
+action	symbol	target	witness	note
+delete	??1CEmitterVector@@QAE@XZ	004e1b08	004e3ee1	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004e3ee1)
+delete	??1CHitThingVector@@QAE@XZ	004e1b08	007891f8	respell_batch NE3_NR6_B: every binder of this spelling is respelt (007891f8)
+delete	??1CLightningBranchVector@@QAE@XZ	004e40a0	004e769f	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004e769f)
+delete	??1CMember12_004df907@@QAE@XZ	004df907	004e26f1	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004e26f1)
+delete	??1CMemoryFile@@QAE@XZ	00412020	00418c3b	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00418c3b)
+delete	??_7T@@6B@	01288230	008ee900	respell_batch NE3_NR6_B: every binder of this spelling is respelt (008ee900)
+delete	?AutoTinyFinishRead@@YIXPAX0PAD@Z	004da5bd	004df907	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004df907)
+rewitness	?AutoTinyFinishRead_004dbe73@@YIXPAX0PAD@Z	004dbe73	007890c7	respell_batch NE3_NR6_B: the witness is respelt; 1 binders remain
+delete	?AutoTinyFinishRead_004dfc27@@YIXPAX0PAD@Z	004dfc27	004e40a0	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004e40a0)
+delete	?BaseDtor_588240@@YIXPAX@Z	0099a300	004120c0	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004120c0)
+delete	?Begin@CLoader@@QAEXABVCVersion@@H@Z	009f4cf0	00416268	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00416268)
+delete	?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z	00416268	004189c2	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004189c2)
+delete	?BeginOutputSaving@CMainGameComponent@@QAEXABVCWideString@@@Z	0041627f	004189c2	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004189c2)
+delete	?Begin_009f5e10@CLoader@@QAEXABVCVersion@@H@Z	009f5e10	0041627f	respell_batch NE3_NR6_B: every binder of this spelling is respelt (0041627f)
+delete	?CMember_dtor_0045334a@@YIXPAUCMember@@@Z	0045334a	00455cab	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00455cab)
+delete	?CMemoryFile_vtbl@@3PAPBXA	0122e0fc	004120c0	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004120c0)
+delete	?CMeshData_dtor@@YIXPAUCMeshData@@@Z	00a2b630	00a2b610	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00a2b610)
+delete	?CMeshData_dtor_00a2b6f0@@YIXPAUCMeshData@@@Z	00a2b6f0	00a2b6d0	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00a2b6d0)
+delete	?Cleanup_5d72d0@@YIXPAX@Z	009e9390	004120c0	respell_batch NE3_NR6_B: every binder of this spelling is respelt (004120c0)
+rewitness	?Detach_00824830@CTCCarryable@@QAEXI@Z	00824830	0082f310	respell_batch NE3_NR6_B: the witness is respelt; 1 binders remain
+delete	?Dtor@CEngineCamera@@QAEXXZ	00b2aa50	00b31c70	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00b31c70)
+delete	?ForEach_AddDummyObjectName@@YI?AUCAddName@@PBUSDummyObject@@0U1@@Z	00a72f40	00a6d090	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00a6d090)
+delete	?Inner_Process_00450a90@@YIXPAUCInner@@HPAD@Z	00450a90	0045334a	respell_batch NE3_NR6_B: every binder of this spelling is respelt (0045334a)
+delete	?InsertionSort_0081c5f0@@YIXPAUSElement12@@0USCompare@@@Z	0081c5f0	0081d400	respell_batch NE3_NR6_B: every binder of this spelling is respelt (0081d400)
+delete	?Reader_Op@@YIXPAX0PAD@Z	00450a74	00453327	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00453327)
+delete	?Run_00a6d090@Sub@@QAEXXZ	00a6d090	00a11810	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00a11810)
+delete	?Sub_Dtor_00453327@@YIXPAX@Z	00453327	00455899	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00455899)
+delete	?UnguardedInsertionSortAux_0081a9e0@@YIXPAUSElement12@@00USCompare@@@Z	0081a9e0	0081d400	respell_batch NE3_NR6_B: every binder of this spelling is respelt (0081d400)
+delete	?__copy_backward@std@@YIPAU?$pair@KUSPayload8@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z	00819720	0081be80	respell_batch NE3_NR6_B: every binder of this spelling is respelt (0081be80)
+delete	?__unguarded_linear_insert@std@@YIXPAU?$pair@KUSPayload8@@@1@U21@UCKeyPairCompareLess@1@@Z	00819a60	0081be80	respell_batch NE3_NR6_B: every binder of this spelling is respelt (0081be80)
+delete	?ctor@CWideString@@QAEXPBX@Z	0099b720	00412070	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00412070)
+delete	?g_vtbl_CTCInventoryItem@@3PAXA	0122e0fc	00412020	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00412020)
+delete	?reserve@CCharStringVector@@QAEXK@Z	004ba7a0	00a6d090	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00a6d090)
+delete	@BaseOnDie@4	0099a300	00412020	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00412020)
+delete	@SomeCleanup@4	009e9390	00412020	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00412020)
+delete	@SubMemberDtor@4	0099b510	00412020	respell_batch NE3_NR6_B: every binder of this spelling is respelt (00412020)
+add	??1CMemoryFile@@UAE@XZ	00412020	00412020	respell_batch NE3_NR6_B: the PDB spelling, bound by 00412020
+add	?GetPathname@CMemoryFile@@UBE?AVCWideString@@XZ	00412070	00412070	respell_batch NE3_NR6_B: the PDB spelling, bound by 00412070
+add	??_GCMemoryFile@@UAEPAXI@Z	004120c0	004120c0	respell_batch NE3_NR6_B: the PDB spelling, bound by 004120c0
+add	?ValidateDefinitions@CMainGameComponent@@IAEXXZ	00415e84	00415e84	respell_batch NE3_NR6_B: the PDB spelling, bound by 00415e84
+add	?BeginInputSaving@CMainGameComponent@@IAEXABVCWideString@@@Z	00416268	00416268	respell_batch NE3_NR6_B: the PDB spelling, bound by 00416268
+add	?StreamInputsToFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z	009f4cf0	00416268	respell_batch NE3_NR6_B: the PDB spelling, bound by 00416268
+add	?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z	0041627f	0041627f	respell_batch NE3_NR6_B: the PDB spelling, bound by 0041627f
+add	?StreamInputsFromFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z	009f5e10	0041627f	respell_batch NE3_NR6_B: the PDB spelling, bound by 0041627f
+add	??1?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@XZ	00453327	00453327	respell_batch NE3_NR6_B: the PDB spelling, bound by 00453327
+add	??1?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@XZ	0045334a	0045334a	respell_batch NE3_NR6_B: the PDB spelling, bound by 0045334a
+add	??1?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAE@XZ	004df907	004df907	respell_batch NE3_NR6_B: the PDB spelling, bound by 004df907
+add	??1?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@XZ	004e1b08	004e1b08	respell_batch NE3_NR6_B: the PDB spelling, bound by 004e1b08
+add	??1?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@XZ	004e40a0	004e40a0	respell_batch NE3_NR6_B: the PDB spelling, bound by 004e40a0
+add	??_G?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAEPAXI@Z	00655164	00655164	respell_batch NE3_NR6_B: the PDB spelling, bound by 00655164
+add	??_G?$CIntelligentPointer@VCThingTrackNode@@@@UAEPAXI@Z	0065e17c	0065e17c	respell_batch NE3_NR6_B: the PDB spelling, bound by 0065e17c
+add	?IsAppearanceSentEveryRenderFrame@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE_NXZ	0077c7d0	0077c7d0	respell_batch NE3_NR6_B: the PDB spelling, bound by 0077c7d0
+add	??$__unguarded_insertion_sort_aux@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@00V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	0081a9e0	0081a9e0	respell_batch NE3_NR6_B: the PDB spelling, bound by 0081a9e0
+add	??$__linear_insert@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0U10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	0081be80	0081be80	respell_batch NE3_NR6_B: the PDB spelling, bound by 0081be80
+add	??$__insertion_sort@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	0081c5f0	0081d400	respell_batch NE3_NR6_B: the PDB spelling, bound by 0081d400
+add	?clear@?$_Rb_tree@_K_KU?$_Identity@_K@std@@U?$less@_K@2@V?$allocator@_K@2@@std@@QAEXXZ	00824e40	00824e40	respell_batch NE3_NR6_B: the PDB spelling, bound by 00824e40
+add	??1Mass@@UAE@XZ	008ee900	008ee900	respell_batch NE3_NR6_B: the PDB spelling, bound by 008ee900
+add	??_G?$CIntelligentPointer@VCVillageTaskCrowd@@@@UAEPAXI@Z	008feb05	008feb05	respell_batch NE3_NR6_B: the PDB spelling, bound by 008feb05
+add	?GetAllDummyObjectNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00a11810	00a11810	respell_batch NE3_NR6_B: the PDB spelling, bound by 00a11810
+add	?GetAllDummyObjectNames@CPhysicsMesh@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00a6d090	00a11810	respell_batch NE3_NR6_B: the PDB spelling, bound by 00a11810
+add	?_M_leftmost@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@XZ	00a200b0	00a200b0	respell_batch NE3_NR6_B: the PDB spelling, bound by 00a200b0
+add	?IsResourceLoaded@CMeshData@CPhysicsMeshInfo@@UBE_NXZ	00a23ff0	00a23ff0	respell_batch NE3_NR6_B: the PDB spelling, bound by 00a23ff0
+add	??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z	00a2b610	00a2b610	respell_batch NE3_NR6_B: the PDB spelling, bound by 00a2b610
+add	??1CMeshData@CPhysicsMeshInfo@@UAE@XZ	00a2b630	00a2b610	respell_batch NE3_NR6_B: the PDB spelling, bound by 00a2b610
+add	??_GCMeshData@C3DMeshInfo@@UAEPAXI@Z	00a2b6d0	00a2b6d0	respell_batch NE3_NR6_B: the PDB spelling, bound by 00a2b6d0
+add	??1CMeshData@C3DMeshInfo@@UAE@XZ	00a2b6f0	00a2b6d0	respell_batch NE3_NR6_B: the PDB spelling, bound by 00a2b6d0
+add	??0CWaveLoader@@QAE@XZ	00aad110	00aad110	respell_batch NE3_NR6_B: the PDB spelling, bound by 00aad110
+add	??1CEngineCamera@@UAE@XZ	00b2aa50	00b2aa50	respell_batch NE3_NR6_B: the PDB spelling, bound by 00b2aa50
+add	??_GCEngineCamera@@UAEPAXI@Z	00b31c70	00b31c70	respell_batch NE3_NR6_B: the PDB spelling, bound by 00b31c70
