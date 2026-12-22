@@ -1,0 +1,5 @@
+# leaf ??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00742260	b,c	pickany	25	25	n	n	??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ

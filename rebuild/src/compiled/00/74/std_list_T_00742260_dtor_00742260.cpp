@@ -1,19 +1,14 @@
-// std::list<T_00742260>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x0073E6A0) then free the sentinel node
-// Leaf: ??1list_T_00742260@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/74/CActiveFile_OnReadFinished_00742260.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x0073E6A0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00742260, 25 bytes.
-
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_00742260 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x0073E6A0 (_List_base::clear, out of line)
-    ~list_T_00742260();
-};
-}
-std::list_T_00742260::~list_T_00742260()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+// std::_List_base<CCountedPointer<CTCCreatureModeManager::CModeBase>>::~_List_base() -- STLport 4.6 list destructor: clear, then free the header node
+// Leaf: ??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00742260. No caller in retail. 0x00743220 is its byte twin.
+// Name: DESCRIPTIVE. The lower twin over the clear is ~_List_base and the higher one ~list, as in the landed pair 0x00743250 / 0x00743B10.
+// Form: explicit instantiation of the shared template; clear is declared only, as retail calls it.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCCreatureModeManager.h"
+template std::_List_base<CCountedPointer<CTCCreatureModeManager::CModeBase>, std::allocator<CCountedPointer<CTCCreatureModeManager::CModeBase> > >::~_List_base();

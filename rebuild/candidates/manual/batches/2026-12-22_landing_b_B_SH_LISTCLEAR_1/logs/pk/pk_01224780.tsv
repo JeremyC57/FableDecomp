@@ -1,0 +1,5 @@
+# leaf _$E1  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??0?$CDynamicObjectHeap@$0DI@$0BA@@@QAE@_N@Z
+EQ	EQ	00b49640	c	pickany	22	22	n	n	??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ
+NOHOME_EQ	NOHOME_EQ	00b49710	nohome	pickany	43	43	n	y	??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z
+EQ	EQ	0122ad40	a	static	30	30	y	y	_$E2

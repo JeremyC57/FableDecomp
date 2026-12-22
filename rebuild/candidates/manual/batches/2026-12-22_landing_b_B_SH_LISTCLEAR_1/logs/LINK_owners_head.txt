@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+0073e6a0.obj : error LNK2005: "public: void __thiscall CRetailList_CountedPointer::clear(void)" (?clear@CRetailList_CountedPointer@@QAEXXZ) already defined in 00441140.obj
+00a20e10.obj : error LNK2005: "public: void __thiscall List::Clear(void)" (?Clear@List@@QAEXXZ) already defined in 00592ba7.obj
+0122ad20.obj : error LNK2005: "void __fastcall ClearCachedDefs(void)" (?ClearCachedDefs@@YIXXZ) already defined in 0122ad00.obj
+0122ad40.obj : error LNK2005: "void __fastcall ClearCachedDefs(void)" (?ClearCachedDefs@@YIXXZ) already defined in 0122ad00.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_SH_LISTCLEAR_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	00441140	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ
+MOVE	00442330	standin	->	agree_descriptive	1	??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ
+MOVE	00443290	standin	->	agree_descriptive	1	??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ
+MOVE	00592ba7	split_unknown	->	agree_std	1	?clear@?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXXZ
+MOVE	005f8b7d	split_unknown	->	agree_std	1	?clear@?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ
+MOVE	0073e6a0	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXXZ
+MOVE	00742260	standin	->	agree_descriptive	1	??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
+MOVE	00743220	standin	->	agree_descriptive	1	??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
+MOVE	00a20e10	split_unknown	->	agree_std	1	?clear@?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAEXXZ
+MOVE	00a31280	split_unknown	->	agree_std	1	??$__unguarded_linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+MOVE	00a31480	split_unknown	->	agree_std	1	??$__copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00a33780	split_unknown	->	agree_std	1	??$__linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+MOVE	00a340f0	split_unknown	->	agree_std	1	??$__insertion_sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+MOVE	0122ad00	split_unknown	->	agree_std	1	_$E2
+MOVE	0122ad20	split_unknown	->	agree_std	1	_$E2
+MOVE	0122ad40	split_unknown	->	agree_std	1	_$E2
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,42 +1,15 @@
-// std::__unguarded_linear_insert(pair<unsigned long, SRecordInfo>* last, pair<unsigned long, SRecordInfo> val, CKeyPairCompareLess comp) -- insertion-sort inner step without a lower bound check: shift every larger element up one slot and drop the value into the gap
-// Leaf: __unguarded_linear_insert
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31280, 93 bytes (+ int3 padding), `ret 18h` (__fastcall: last in ecx, the
-//   20-byte value and the empty comparator on the stack).
-// Identity: called from the landed __linear_insert 0x00A33780 (which names it) and the 20-byte sort helpers; the
-//   catalog's "std_deque_rotate" is descriptive. Element: STLport pair<unsigned long, SRecordInfo> (20 bytes, the model of
-//   the landed 0x00A33780: a 16-byte second with a memberwise user copy constructor), ordered by the unsigned key (`jb`).
-// Shape: SGI `next = last; --next; while (comp(val, *next)) { *last = *next; last = next; --next; } *last = val;` -- the
-//   key of val stays in edx, the loop is rotated with the next key preloaded (`mov esi,[eax-14h]`), the implicit pair
-//   assignment copies five dwords, and the final store reads val's words from the argument slots.
-namespace std {
-
-struct SRecordInfo {                                   // 16 bytes
-    unsigned long m_a, m_b, m_c, m_d;
-    SRecordInfo(const SRecordInfo& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c), m_d(o.m_d) { }
-};
-
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const pair& p) : first(p.first), second(p.second) { }
-};
-
-typedef pair<unsigned long, SRecordInfo> TEntry;       // 20 bytes
-
-struct CKeyPairCompareLess {                           // CKeyPairCompareLess<unsigned long, SRecordInfo>
-    bool operator()(const TEntry& a, const TEntry& b) const { return a.first < b.first; }
-};
-
-void __fastcall __unguarded_linear_insert(TEntry* last, TEntry val, CKeyPairCompareLess comp)
-{
-    TEntry* next = last;
-    --next;
-    while (comp(val, *next)) {
-        *last = *next;
-        last = next;
-        --next;
-    }
-    *last = val;
-}
-
-}
+// std::__unguarded_linear_insert(last, value, comp) on pair<unsigned long, C3DHelperPoint> with CKeyPairCompareLess -- STLport 4.6: move greater elements up until the slot for value is found
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31280, `__fastcall`. Callers: 0x00A32340 and 0x00A33780.
+// Element: the sort chain of CVectorMap<unsigned long, C3DHelperPoint>.
+// Form: explicit instantiation of the shared template on the real element type.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#include "stlport/fable_containers.h"
+#include "engine/C3DHelperPoint.h"
+#include "engine/CVectorMap.h"
+typedef std::pair<unsigned long, C3DHelperPoint> TElem;
+typedef CKeyPairCompareLess<unsigned long, C3DHelperPoint> TLess;
+template void __fastcall std::__unguarded_linear_insert(TElem*, TElem, TLess);

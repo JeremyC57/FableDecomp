@@ -1,0 +1,34 @@
+addr       parity           behav  name
+00441140   WARN STANDIN_LEAF ?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ (catalog CRetailList_CountedPointer::clear; names another function)
+00441140   RELOCATION_MATCH PASS   clear
+012246e0   WARN RELOC_NAME: _$E2 -> 0122ad00 labelled 'CTCInventoryItem::ClearCachedDefs'
+012246e0   RELOCATION_MATCH PASS   $E1
+0122ad00   RELOCATION_MATCH PASS   ClearCachedDefs
+
+WINS: 3
+  00441140 RELOCATION_MATCH CRetailList_CountedPointer::?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ
+  012246e0 RELOCATION_MATCH StaticInitialization::_$E1
+  0122ad00 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+005953e2   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005953e2   WARN SHARED_HEADER_AVAILABLE CFrontEndManager (engine/CFrontEndManager.h)
+005953e2   WARN RELOC_NAME: ??0?$deque@PAVCComponent@NUISystem@@@std@@QAE@XZ -> 0059b310 labelled 'CGameEvent::AddUBYTE'
+005953e2   RELOCATION_MATCH PASS   CFrontEndManager
+01224730   WARN RELOC_NAME: _$E2 -> 0122ad20 labelled 'CTCInventoryItem::ClearCachedDefs'
+01224730   RELOCATION_MATCH PASS   $E1
+0122ad20   RELOCATION_MATCH PASS   ClearCachedDefs
+
+WINS: 3
+  005953e2 RELOCATION_MATCH NUISystem::CFrontEndManager::??0CFrontEndManager@NUISystem@@QAE@XZ
+  01224730 RELOCATION_MATCH StaticInitialization::_$E1
+  0122ad20 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+0073e6a0   RELOCATION_MATCH PASS   clear
+01224780   WARN RELOC_NAME: _$E2 -> 0122ad40 labelled 'CTCInventoryItem::ClearCachedDefs'
+01224780   RELOCATION_MATCH PASS   $E1
+0122ad40   RELOCATION_MATCH PASS   ClearCachedDefs
+
+WINS: 3
+  0073e6a0 RELOCATION_MATCH CRetailList_CountedPointer::?clear@?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXXZ
+  01224780 RELOCATION_MATCH StaticInitialization::_$E1
+  0122ad40 RELOCATION_MATCH _global::_$E2

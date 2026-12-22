@@ -1,0 +1,20 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14654 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 27108 landed candidate objects
+orphan check: preprocessor cache 27104 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27105 hits, 3 compiled ($S/orphan_cache)
+  ??1list_T_00442330@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00443290@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00742260@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00743220@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearCachedDefs@@YIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SElement20_00a31480@@YIPAUSElement20@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_00a340f0@@YIXPAUSPair@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearInsert_00a33780@@YIXPAUSPair@@0U1@USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward_00a31480@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@std@@YIXPAU?$pair@KUSRecordInfo@std@@@1@U21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert_00a31280@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00442330@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00443290@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00742260@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00743220@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

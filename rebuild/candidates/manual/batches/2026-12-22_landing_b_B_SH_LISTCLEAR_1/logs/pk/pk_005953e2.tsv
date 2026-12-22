@@ -1,0 +1,17 @@
+# leaf ??0CFrontEndManager@NUISystem@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+NEQ	NEQ	0042ab01	b	pickany	18	27	n	n	??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCActionParam@NUISystem@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCDateAndTime@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCCharString@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@PAPAVCComponent@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAE@ABV?$allocator@VCDateAndTime@@@1@PAVCDateAndTime@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAE@ABV?$allocator@VCDateAndTime@@@1@@Z
+EQ	EQ	00414de0	b,c	pickany	15	15	n	n	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	y	??_GCFrontEndManager@NUISystem@@UAEPAXI@Z

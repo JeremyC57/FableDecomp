@@ -1,0 +1,8 @@
+selection	2	2	same
+size	25	5	DIFF
+value	0	0	same
+bytes	84a36bc39a68a14cf179fb164621b464d436ef62	1c6805f0905b4f0651666bbd7d1c393e82239b4c	DIFF
+relocs	2	1	DIFF
+  reloc	+4	type 20	?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ
+  reloc	+10	type 20	_free
+DIFFERENT

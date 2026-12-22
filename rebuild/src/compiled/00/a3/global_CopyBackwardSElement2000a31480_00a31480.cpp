@@ -1,23 +1,16 @@
-// _global::CopyBackward_SElement20_00a31480(SElement20*, SElement20*, SElement20*, SRandomAccessIteratorTag, long*) -- SGI __copy_backward over 20-byte POD elements, returns the moved-back result
-// Leaf: CopyBackward_SElement20_00a31480
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31480, length 89 bytes. No callees.
-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall:
-// first in ecx, last in edx, result + the two tag arguments on the stack, `ret 0Ch`). The signed element count
-// (last - first) / 20 is computed once with the reciprocal multiply, both pointers step back one element per
-// iteration and the 20-byte trivially copyable element is moved as an inline dword block (ebx as the shuttle
-// register, edx/edi as the per-element source/destination). The manifest label
-// (`_Move_backward<pair<unsigned __int64, CPersistInfo>*>`) is propagated across byte-identical bodies of
-// different element sizes, so the element is modelled as an opaque 20-byte record (same shape as the landed
-// 0x00ADAB20).
-struct SElement20 {
-    unsigned char _body[0x14];
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SElement20* __fastcall CopyBackward_SElement20_00a31480(SElement20* first, SElement20* last, SElement20* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
+// std::__copy_backward(first, last, result, const random_access_iterator_tag&, int*) on pair<unsigned long, C3DHelperPoint> with CKeyPairCompareLess -- STLport 4.6: backward copy of a range
+// Leaf: ??$__copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31480, `__fastcall`. Callers: 0x00A33780.
+// Element: the sort chain of CVectorMap<unsigned long, C3DHelperPoint>.
+// Form: explicit instantiation of the shared template on the real element type.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DHelperPoint.h"
+#include "engine/CVectorMap.h"
+typedef std::pair<unsigned long, C3DHelperPoint> TElem;
+typedef CKeyPairCompareLess<unsigned long, C3DHelperPoint> TLess;
+template TElem* __fastcall std::__copy_backward<TElem*, TElem*, int>(TElem*, TElem*, TElem*, const std::random_access_iterator_tag&, int*);

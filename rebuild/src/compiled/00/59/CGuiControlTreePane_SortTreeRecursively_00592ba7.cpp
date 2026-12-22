@@ -1,18 +1,9 @@
-#pragma optimize("s",on)
-// Leaf: ?Clear@List@@QAEXXZ
-// Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
-// __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
-// The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
-struct Node { Node* next; Node* prev; };
-struct List { Node* head; void Clear(); };
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-void List::Clear() {
-    Node* n = this->head->next;
-    while (n != this->head) {
-        Node* cur = n;
-        n = n->next;
-        free(cur);
-    }
-    this->head->next = this->head;
-    this->head->prev = this->head;
-}
+// std::_List_base<NUISystem::CEditBox*>::clear() -- STLport 4.6 list clear: frees every node, then links the header node to itself
+// Leaf: ?clear@?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00592BA7. Callers: 0x00587847, 0x00587A41 (CTCInventory::EditBoxes) and ~_List_base 0x005931F5.
+// Form: explicit instantiation of the shared template on the real element type.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+namespace NUISystem { class CEditBox; }
+template void std::_List_base<NUISystem::CEditBox*, std::allocator<NUISystem::CEditBox*> >::clear();

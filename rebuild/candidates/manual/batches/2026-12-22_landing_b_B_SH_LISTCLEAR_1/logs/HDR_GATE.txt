@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp: new local class _List_base (no shared header)

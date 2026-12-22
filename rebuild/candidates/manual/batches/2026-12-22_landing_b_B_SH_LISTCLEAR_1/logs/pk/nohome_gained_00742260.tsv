@@ -1,0 +1,3 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@2@I@Z

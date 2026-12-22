@@ -1,0 +1,20 @@
+OUTSIDE	0x00443290 new self (pickany) v 0x0064F659 (pickany): ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@V [comdat_cmp DIFFERENT from the home; 0x0064F659's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+SAME	0x00442330 new self (pickany) v 0x0043B570 (pickany): ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPoi [comdat_cmp IDENTICAL]
+SAME	0x00442330 new self (pickany) v 0x00443290 (pickany): ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPoi [comdat_cmp IDENTICAL]
+SAME	0x00442330 new self (pickany) v 0x00443D70 (pickany): ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPoi [comdat_cmp IDENTICAL]
+SAME	0x00442330 new self (pickany) v 0x00444EB0 (pickany): ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPoi [comdat_cmp IDENTICAL]
+SAME	0x00442330 new self (pickany) v 0x00445370 (pickany): ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPoi [comdat_cmp IDENTICAL]
+SAME	0x00443290 new self (pickany) v 0x0043B570 (pickany): ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@V [comdat_cmp IDENTICAL]
+SAME	0x00443290 new self (pickany) v 0x00443D70 (pickany): ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@V [comdat_cmp IDENTICAL]
+SAME	0x00443290 new self (pickany) v 0x00444EB0 (pickany): ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@V [comdat_cmp IDENTICAL]
+SAME	0x00443290 new self (pickany) v 0x00445370 (pickany): ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@V [comdat_cmp IDENTICAL]
+SAME	0x00592BA7 new self (pickany) v 0x00590D32 (pickany): ?clear@?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x00592BA7 new self (pickany) v 0x005931DA (pickany): ?clear@?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x005F8B7D new self (pickany) v 0x005F519F (pickany): ?clear@?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x00742260 new self (pickany) v 0x0073AEA0 (pickany): ??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCMode [comdat_cmp IDENTICAL]
+SAME	0x00742260 new self (pickany) v 0x00743220 (pickany): ??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCMode [comdat_cmp IDENTICAL]
+SAME	0x00743220 new self (pickany) v 0x0073AEA0 (pickany): ??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@C [comdat_cmp IDENTICAL]
+SAME	0x00A31480 new self (pickany) v 0x00A33780 (pickany): ??$__copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABU [comdat_cmp IDENTICAL]
+NOCOPY	0x0122AD00: the home object defines no copy of its new self
+NOCOPY	0x0122AD20: the home object defines no copy of its new self
+NOCOPY	0x0122AD40: the home object defines no copy of its new self

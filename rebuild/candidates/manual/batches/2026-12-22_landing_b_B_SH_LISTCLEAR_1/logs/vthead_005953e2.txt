@@ -1,0 +1,5 @@
+005953e2.obj ??_7CFrontEndManager@NUISystem@@6B@ retail 012521a8 slots 1 BAD notes 0
+  0 OK 0059b641 ??_ECFrontEndManager@NUISystem@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 0059b5c2 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 1 emitted (our table is short)
+GATE2 BAD

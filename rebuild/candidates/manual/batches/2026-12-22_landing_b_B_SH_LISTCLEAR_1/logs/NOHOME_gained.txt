@@ -1,0 +1,38 @@
+00441140	??_G?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEPAXI@Z	listed: unbooked, unreached
+00441140	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@2@I@Z	listed: unbooked, unreached
+00442330	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+00442330	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00442330	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@2@I@Z	listed: unbooked, unreached
+00443290	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+00443290	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00443290	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@2@I@Z	listed: unbooked, unreached
+00592ba7	?deallocate@?$allocator@U?$_List_node@PAVCEditBox@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCEditBox@NUISystem@@@2@I@Z	listed: unbooked, unreached
+005f8b7d	?deallocate@?$allocator@U?$_List_node@VCWideString@@@std@@@std@@QAEXPAU?$_List_node@VCWideString@@@2@I@Z	listed: unbooked, unreached
+0073e6a0	??1?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@XZ	listed: unbooked, unreached
+0073e6a0	??_G?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAEPAXI@Z	listed: unbooked, unreached
+0073e6a0	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@2@I@Z	listed: unbooked, unreached
+00742260	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+00742260	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00742260	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@2@I@Z	listed: unbooked, unreached
+00743220	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+00743220	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00743220	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@2@I@Z	listed: unbooked, unreached
+00a20e10	?deallocate@?$allocator@U?$_List_node@VCWall@@@std@@@std@@QAEXPAU?$_List_node@VCWall@@@2@I@Z	listed: unbooked, unreached
+00a31280	??R?$CKeyPairCompareLess@KVC3DHelperPoint@@@@QBE_NABU?$pair@KVC3DHelperPoint@@@std@@0@Z	listed: unbooked, unreached
+00a33780	??$copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@@std@@YAPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00@Z	listed: unbooked, unreached
+00a33780	??0?$pair@KVC3DHelperPoint@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+00a33780	??0C3DHelperPoint@@QAE@ABV0@@Z	listed: unbooked, unreached
+00a33780	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+00a33780	??0bidirectional_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+00a33780	??0forward_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+00a33780	??0random_access_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+00a33780	??R?$CKeyPairCompareLess@KVC3DHelperPoint@@@@QBE_NABU?$pair@KVC3DHelperPoint@@@std@@0@Z	listed: unbooked, unreached
+00a340f0	??0?$pair@KVC3DHelperPoint@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+00a340f0	??0C3DHelperPoint@@QAE@ABV0@@Z	listed: unbooked, unreached
+00a340f0	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+012246e0	??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z	booked addr EQ (00b496b0, reached)
+01224730	??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z	booked addr EQ (00b496e0, reached)
+01224780	??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z	booked addr EQ (00b49710, reached)
+0122ad00	??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z	listed: unbooked, unreached
+0122ad20	??0?$CDynamicObjectHeap@$0EI@$0BA@@@QAE@_N@Z	listed: unbooked, unreached
+0122ad40	??0?$CDynamicObjectHeap@$0DI@$0BA@@@QAE@_N@Z	listed: unbooked, unreached

@@ -1,0 +1,40 @@
+addr       parity           behav  name
+00442330   WARN STANDIN_LEAF ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ (catalog std::list<T_00442330>::~list; names another function)
+00442330   RELOCATION_MATCH PASS   ~list
+005f8b7d   WARN STANDIN_LEAF ?clear@?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ (catalog CRetailList_CWideString::clear; names another function)
+005f8b7d   RELOCATION_MATCH PASS   clear
+00a20e10   RELOCATION_MATCH PASS   StdList_Clear_00a20e10
+00a33780   RELOCATION_MATCH PASS   __linear_insert
+0122ad20   RELOCATION_MATCH PASS   ClearCachedDefs
+
+WINS: 5
+  00442330 RELOCATION_MATCH std::??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ
+  005f8b7d RELOCATION_MATCH CRetailList_CWideString::?clear@?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ
+  00a20e10 RELOCATION_MATCH _global::?clear@?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAEXXZ
+  00a33780 RELOCATION_MATCH _global::??$__linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+  0122ad20 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+00443290   RELOCATION_MATCH PASS   ~list
+00742260   WARN STANDIN_LEAF ??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ (catalog std::list<T_00742260>::~list; names another function)
+00742260   RELOCATION_MATCH PASS   ~list
+00a31280   MATCH            PASS   __unguarded_linear_insert
+00a340f0   RELOCATION_MATCH PASS   InsertionSort_00a340f0
+0122ad40   RELOCATION_MATCH PASS   ClearCachedDefs
+
+WINS: 5
+  00443290 RELOCATION_MATCH std::??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ
+  00742260 RELOCATION_MATCH std::??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
+  00a31280 MATCH std::??$__unguarded_linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+  00a340f0 RELOCATION_MATCH _global::??$__insertion_sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+  0122ad40 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+00592ba7   RELOCATION_MATCH PASS   StdList_Clear_00592ba7
+00743220   RELOCATION_MATCH PASS   ~list
+00a31480   MATCH            PASS   CopyBackward_SElement20_00a31480
+0122ad00   RELOCATION_MATCH PASS   ClearCachedDefs
+
+WINS: 4
+  00592ba7 RELOCATION_MATCH _global::?clear@?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXXZ
+  00743220 RELOCATION_MATCH std::??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
+  00a31480 MATCH _global::??$__copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0122ad00 RELOCATION_MATCH _global::_$E2

@@ -1,0 +1,3 @@
+012246e0 no-home debt copy changed: ??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+01224730 no-home debt copy changed: ??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z
+01224780 no-home debt copy changed: ??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z

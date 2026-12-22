@@ -1,19 +1,20 @@
-// std::list<T_00443290>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00441140) then free the sentinel node
-// Leaf: ??1list_T_00443290@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/44/CActiveFile_OnReadFinished_00443290.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00441140) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00443290, 25 bytes.
-
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_00443290 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x00441140 (_List_base::clear, out of line)
-    ~list_T_00443290();
-};
-}
-std::list_T_00443290::~list_T_00443290()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+// std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>::~list() -- STLport 4.6 list destructor: clear, then free the header node
+// Leaf: ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00443290. No caller in retail. 0x00442330 is its byte twin.
+// Name: DESCRIPTIVE. The lower twin over the clear is ~_List_base and the higher one ~list, as in the landed pair 0x00743250 / 0x00743B10.
+// Form: explicit instantiation of the shared template; clear is declared only, as retail calls it.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "engine/NPlayerGui_CDrawBase.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
+#include "engine/CCountedPointer.h"
+template std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> > >::~list();

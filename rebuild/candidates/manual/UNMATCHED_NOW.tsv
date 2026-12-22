@@ -36,9 +36,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c3d7b0	CVtable_012b5a80::~CVtable_012b5a80	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c5e420	CVtable_012b90e8::CVtable_012b90e8	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00c5e480	CVtable_012b90ec::CVtable_012b90ec	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
-0122ad00	CTCInventoryItem::ClearCachedDefs	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
-0122ad20	CTCInventoryItem::ClearCachedDefs	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
-0122ad40	CTCInventoryItem::ClearCachedDefs	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00409730	CUserProfileManager::VerifySignature	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1086v1078)	original	1088			
 00409b70	CUserProfileManager::SetDefaultValuesForNewProfile	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1089v1105)	original	1120			
 0040a7f0	CUserProfileManager::ApplyVideoValues	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1925v1941)	original	1952			
