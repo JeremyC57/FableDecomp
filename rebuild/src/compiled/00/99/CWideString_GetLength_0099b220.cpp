@@ -13,7 +13,7 @@ typedef unsigned short wchar_t;
 #define _WCHAR_T_DEFINED
 #endif
 namespace std {
-template <class _CharT> struct char_traits { };
+template <class _CharT> class char_traits { };
 template <class _Tp> class allocator { };
 template <class _CharT, class _Traits, class _Alloc>
 class basic_string {

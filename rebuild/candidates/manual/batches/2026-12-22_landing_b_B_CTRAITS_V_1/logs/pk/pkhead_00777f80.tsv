@@ -1,0 +1,5 @@
+# leaf ?push_back@basic_string@std@@QAEXD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?assign@char_traits@std@@SAXAADABD@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@basic_string@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?_M_construct_null@basic_string@std@@QAEXPAD@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z

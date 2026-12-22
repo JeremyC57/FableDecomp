@@ -39,14 +39,30 @@ extern "C" __declspec(noreturn) void __cdecl abort();                           
 
 namespace std {
 
-template <class _CharT> struct char_traits;
-template <> struct char_traits<char> {
+template <class _CharT> class char_traits;
+template <> class char_traits<char> {
 public:
     typedef char char_type;
     static void assign(char& __c1, const char& __c2) { __c1 = __c2; }
     static unsigned int length(const char* __s) { return strlen(__s); }
+    static char* move(char* __s1, const char* __s2, unsigned int __n)
+    {
+        return (__n == 0 ? __s1 : (char*)memmove(__s1, __s2, __n * sizeof(char)));
+    }
 };
 
+// char_traits<char>::copy, file-local here: its home 0x00564D50 is a strong definition, so a member with a body in this file would define it twice.
+static inline char* __traits_copy(char* __s1, const char* __s2, unsigned int __n)
+{
+    return (__n == 0 ? __s1 : (char*)memcpy(__s1, __s2, __n * sizeof(char)));
+}
+template <class _Iter> inline int distance(const _Iter& __first, const _Iter& __last) { return __last - __first; }
+FABLE_FORCEINLINE void* __ucopy_trivial(const void* __first, const void* __last, void* __result)
+{
+    return (__last == __first) ? __result :
+        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
+        ((const char*)__last - (const char*)__first);
+}
 inline char* uninitialized_copy(const char* __first, const char* __last, char* __result)
 {
     return (char*)__copy_trivial(__first, __last, __result);
@@ -110,6 +126,7 @@ public:
     const _CharT* c_str() const { return this->_M_start; }
 
     size_type size() const { return this->_M_finish - this->_M_start; }
+    size_type capacity() const { return (this->_M_end_of_storage._M_data - this->_M_start) - 1; }
     const _CharT& operator[](size_type __n) const { return *(this->_M_start + __n); }
     void reserve(size_type __res_arg = 0);                                             // 0x00777DB0 (same-TU stand-in below)
     void push_back(_CharT __c)
@@ -121,6 +138,28 @@ public:
         ++this->_M_finish;
     }
     _Self& operator+=(_CharT __c) { push_back(__c); return *this; }
+
+    typedef _CharT* iterator;
+    iterator begin() { return this->_M_start; }
+    iterator end() { return this->_M_finish; }
+    iterator erase(iterator __first, iterator __last)
+    {
+        if (__first != __last) {
+            // The move includes the terminating _CharT().
+            _Traits::move(__first, __last, (this->_M_finish - __last) + 1);
+            _CharT* __new_finish = this->_M_finish - (__last - __first);
+            this->_M_finish = __new_finish;
+        }
+        return __first;
+    }
+private:
+    template <class _ForwardIter>
+    _Self& append(_ForwardIter __first, _ForwardIter __last, const forward_iterator_tag&);   // <const char*> 0x00567D60
+public:
+    template <class _InputIter> _Self& append(_InputIter __first, _InputIter __last)
+    {
+        return append(__first, __last, forward_iterator_tag());
+    }
 
     template <class _ForwardIter>
     void _M_range_initialize(_ForwardIter __f, _ForwardIter __l, const forward_iterator_tag&)
@@ -160,23 +199,54 @@ void basic_string<_CharT, _Traits, _Alloc>::reserve(size_type __res_arg)        
     this->_M_finish = __new_finish;
     this->_M_end_of_storage._M_data = __new_start + __n;
 }
-// Same-TU stand-in for basic_string<char>::assign(const char*, const char*) 0x005693B0 (STLport: copy over the prefix, then
-// erase the tail or append the rest): with a body VC7.1 knows the only escape of the string's address is to its own members,
+// basic_string<char>::assign(const char*, const char*) 0x005693B0, STLport's body (the text of the landed row; the emitted copy is
+// identical to it): with a body VC7.1 knows the only escape of the string's address is to its own members,
 // as retail's LTCG did, so the dead constructor stores go and the storage pointers live in registers.
 template <class _CharT, class _Traits, class _Alloc>
 basic_string<_CharT, _Traits, _Alloc>& basic_string<_CharT, _Traits, _Alloc>::assign(const _CharT* __f, const _CharT* __l)
 {
-    unsigned int __n = __l - __f;
-    if (__n <= size()) {
-        memmove(this->_M_start, __f, __n);
-        this->_M_finish = this->_M_start + __n;
-    } else {
-        if (this->_M_end_of_storage._M_data - this->_M_start <= (int)__n)
-            reserve(__n);
-        memmove(this->_M_start, __f, __n);
-        this->_M_finish = this->_M_start + __n;
+    int __n = __l - __f;
+    if ((size_type)__n <= size()) {
+        __traits_copy(this->_M_start, __f, __n);
+        erase(begin() + __n, end());
     }
-    _M_terminate_string();
+    else {
+        __traits_copy(this->_M_start, __f, size());
+        append(__f + size(), __l);
+    }
+    return *this;
+}
+// 0x00567D60, STLport's body (the text of the landed row): only a visible body tells VC7.1 that assign's call keeps no pointer.
+template <class _CharT, class _Traits, class _Alloc> template <class _ForwardIter>
+basic_string<_CharT, _Traits, _Alloc>& basic_string<_CharT, _Traits, _Alloc>::append(_ForwardIter __first, _ForwardIter __last,
+                                                                                    const forward_iterator_tag&)
+{
+    if (__first != __last) {
+        const size_type __old_size = size();
+        int __n = distance(__first, __last);
+        if ((size_type)__n > this->max_size() || __old_size > this->max_size() - (size_type)__n)
+            this->_M_throw_length_error();
+        if (__old_size + __n > capacity()) {
+            const size_type __len = __old_size + (max)(__old_size, (size_type)__n) + 1;
+            _CharT* __new_start = this->_M_end_of_storage.allocate(__len);
+            _CharT* __new_finish = __new_start;
+            __new_finish = (_CharT*)__ucopy_trivial(this->_M_start, this->_M_finish, __new_start);
+            __new_finish = (_CharT*)__ucopy_trivial(__first, __last, __new_finish);
+            _M_construct_null(__new_finish);
+            this->_M_deallocate_block();
+            this->_M_start = __new_start;
+            this->_M_finish = __new_finish;
+            this->_M_end_of_storage._M_data = __new_start + __len;
+        }
+        else {
+            _ForwardIter __f1 = __first;
+            ++__f1;
+            __ucopy_trivial(__f1, __last, this->_M_finish + 1);
+            _M_construct_null(this->_M_finish + __n);
+            *this->_M_finish = *__first;
+            this->_M_finish += __n;
+        }
+    }
     return *this;
 }
 #pragma auto_inline(on)
@@ -227,7 +297,7 @@ private:
 };
 template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
 public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }          // FableWin: Get
 };
 struct CObjectNode {                                    // STLport list node of CIntelligentPointer<CThing>
     CObjectNode* _M_next;
@@ -267,7 +337,7 @@ void CTCShop::AddSaleItemPlacesFromThing(const CThing* thing)
     if (thing->HasTC(0x21)) {
         const CTCThingOwner* owner = (const CTCThingOwner*)thing->GetTC(0x21);
         for (CObjectNode* node = owner->ObjectList->_M_next; node != owner->ObjectList; node = node->_M_next)
-            AddSaleItemPlacesFromThing(node->_M_data.GetPItem());
+            AddSaleItemPlacesFromThing(node->_M_data.Get());
     }
     if (thing->HasTC(0x5b)) {
         const NGraphicAppearance::CTCGraphicAppearance* appearance =

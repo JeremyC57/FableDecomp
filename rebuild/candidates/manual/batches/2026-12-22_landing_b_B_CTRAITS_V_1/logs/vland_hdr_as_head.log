@@ -1,0 +1,10 @@
+addr       parity           behav  name
+007748e0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007748e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007748e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007748e0   WARN SHARED_HEADER_AVAILABLE CTCThingOwner (engine/CTCThingOwner.h)
+007748e0   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+007748e0   RELOCATION_MATCH PASS   AddSaleItemPlacesFromThing
+
+WINS: 1
+  007748e0 RELOCATION_MATCH CTCShop::?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z

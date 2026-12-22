@@ -1,7 +1,7 @@
 // Link test for 0x0099B220: the source object's CWideString::GetLength counts wide characters (0 for no data).
 #include <cstdio>
 namespace std {
-template <class _CharT> struct char_traits { };
+template <class _CharT> class char_traits { };
 template <class _Tp> class allocator { };
 template <class _CharT, class _Traits, class _Alloc>
 class basic_string {

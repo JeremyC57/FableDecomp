@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00777f80   RELOCATION_MATCH PASS   push_back
+0099b220   MATCH            PASS   GetLength
+
+WINS: 2
+  00777f80 RELOCATION_MATCH std::basic_string<char>::?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z
+  0099b220 MATCH CWideString::?GetLength@CWideString@@QBEJXZ

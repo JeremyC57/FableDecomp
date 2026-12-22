@@ -1,0 +1,7 @@
+selection	2	2	same
+size	84	84	same
+value	0	0	same
+bytes	40cdc1e1ad55fd1f0a3dd12d43955729b1775ea9	40cdc1e1ad55fd1f0a3dd12d43955729b1775ea9	same
+relocs	1	1	same
+  reloc	+36	type 20	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+IDENTICAL

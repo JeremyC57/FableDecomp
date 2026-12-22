@@ -1,0 +1,17 @@
+??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0@Z
+??$append@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD0@Z
+??$distance@PBD@std@@YAHABQBD0@Z
+??0?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+??1?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+??4?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?_M_construct_null@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPAD@Z
+?_M_terminate_string@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+?__ucopy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ
+?c_str@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ
+?capacity@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ
+?end@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ
+?erase@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADPAD0@Z
+?move@?$char_traits@D@std@@SAPADPADPBDI@Z
+?size@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ

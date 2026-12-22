@@ -7955,7 +7955,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?_M_clear@CStringPairVector@@QAEXXZ	007701c0	007704a0
 ??$__push_heap@PAJHJU?$less@J@std@@@std@@YIXPAJHHJU?$less@J@0@@Z	00776750	00776e50
 ?_M_throw_length_error@basic_string@std@@QBEXXZ	00565a30	00777db0
-?reserve@basic_string@std@@QAEXI@Z	00777db0	00777f80
 ??$__adjust_heap@PAJHJU?$less@J@std@@@std@@YIXPAJHHJU?$less@J@0@@Z	00776e50	007781b0
 ??$__make_heap@PAJU?$less@J@std@@JH@std@@YIXPAJ0U?$less@J@0@0PAH@Z	007772f0	007781b0
 ??$sort_heap@PAJU?$less@J@std@@@std@@YIXPAJ0U?$less@J@0@@Z	00777ee0	007781b0
@@ -17781,8 +17780,7 @@ __imp__GetVersion@0	0143fecc	00c73660
 ?PlayCameraSoundThroughObservedThing@?A0xa59f4854@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	00698a30	00698b50
 ?GainToMillibels@@YAMM@Z	00c62fb0	00c677c0
 ?AddSaleItemPlacesFromThing@CTCShop@@QAEXPBVCThing@@@Z	007748e0	007748e0
-?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z	005693b0	007748e0
-?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	00777f80	007748e0
+?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	00777f80	0083ebd0
 ?push_back@CGoodsPlaceVector@CTCShop@@QAEXABUGoodsPlace@2@@Z	00778210	007748e0
 ??4?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAV01@ABV01@@Z	00ad3e30	00ac97d0
 ??A?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAMABK@Z	00ad6420	00ac97d0
@@ -47586,3 +47584,4 @@ _ForwardCall_00616870	00616870	00616870
 ?_M_fill_insert@?$vector@HV?$allocator@H@std@@@std@@QAEXPAHIABH@Z	005686c0	005697c0
 ?DeleteData@?$CCountedPointer@VCLightInfo@CTCLight@@@@SIXPAX@Z	006409a0	00641eb0
 ??F?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@QAEAAU01@XZ	00a7e730	00a819b0
+?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	00777f80	007748e0

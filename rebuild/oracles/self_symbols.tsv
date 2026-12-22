@@ -10287,7 +10287,7 @@ address	symbol	status	leaf_given
 00777a40	??1?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAE@XZ
 00777db0	?reserve@basic_string@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@
 00777ee0	??$_Sort_heap@PAJU?$less@J@std@@@std@@YIXPAJ0U?$less@J@0@@Z	RELOCATION_MATCH	_Sort_heap
-00777f80	?push_back@basic_string@std@@QAEXD@Z	RELOCATION_MATCH	?push_back@
+00777f80	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	RELOCATION_MATCH	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z
 00777fe0	?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@IAEXPAUGoodsPlace@CTCShop@@ABU34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 00778100	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$map@
 007781b0	??$__partial_sort@PAJJU?$less@J@std@@@std@@YIXPAJ000U?$less@J@0@@Z	RELOCATION_MATCH	??$__partial_sort@
