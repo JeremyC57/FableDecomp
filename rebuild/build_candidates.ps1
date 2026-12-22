@@ -18458,7 +18458,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c297a'
-        Module = '_global'
+        Module = 'NInventory::CCategory'
         Source = '00/5c/CLandscapeBackgroundPatch_vectordeletingdestructor_005c297a.cpp'
         TestSource = '00/5c/CLandscapeBackgroundPatch_vectordeletingdestructor_005c297a_test.cpp'
         PassPattern = 'AUTO_TINY_005c297a_TEST PASS'
@@ -50364,7 +50364,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00675770'
-        Module = '_global'
+        Module = 'CArray<CRandomAppearanceMorph::CBodyPartMesh>'
         Source = '00/67/CLandscapeBackgroundPatch_vectordeletingdestructor_00675770.cpp'
         TestSource = '00/67/CLandscapeBackgroundPatch_vectordeletingdestructor_00675770_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00675770_TEST PASS'
@@ -51120,7 +51120,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0076b4d0'
-        Module = '_global'
+        Module = 'std::vector<ParticleAndEndPoints>'
         Source = '00/76/CLandscapeBackgroundPatch_vectordeletingdestructor_0076b4d0.cpp'
         TestSource = '00/76/CLandscapeBackgroundPatch_vectordeletingdestructor_0076b4d0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_0076b4d0_TEST PASS'
@@ -283845,7 +283845,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086ee50'
-        Module = 'CRecordVectorVector_0086ee50'
+        Module = 'std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>>'
         Source = '00/86/CRecordVectorVector0086ee50_resize_0086ee50.cpp'
         TestSource = '00/86/CRecordVectorVector0086ee50_resize_0086ee50_test.cpp'
         PassPattern = '0086ee50_TEST PASS'

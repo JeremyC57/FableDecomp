@@ -1,0 +1,1 @@
+0076b4d0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00675770.obj

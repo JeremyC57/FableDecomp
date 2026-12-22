@@ -1,0 +1,8 @@
+SAME	0x005C297A new self (pickany) v 0x005C2739 (pickany): ??_GCCategory@NInventory@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x005C297A new self (pickany) v 0x005C2A8E (pickany): ??_GCCategory@NInventory@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00675770 new self (pickany) v 0x00675B10 (pickany): ??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0076B4D0 new self (pickany) v 0x007676A0 (pickany): ??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0076B4D0 new self (pickany) v 0x007677E0 (pickany): ??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0076B4D0 new self (pickany) v 0x00768210 (pickany): ??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0076B4D0 new self (pickany) v 0x0076BA70 (pickany): ??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0076B4D0 new self (pickany) v 0x0076BAC0 (pickany): ??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]

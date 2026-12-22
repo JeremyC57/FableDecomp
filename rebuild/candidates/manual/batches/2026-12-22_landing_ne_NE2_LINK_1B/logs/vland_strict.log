@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0086e740   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+0086e740   RELOCATION_MATCH PASS   UninitFillN_CElement12_00675230_0086e740
+
+WINS: 1
+  0086e740 RELOCATION_MATCH _global::??$uninitialized_fill_n@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@IABV1@@Z
+addr       parity           behav  name
+0086ee50   RELOCATION_MATCH PASS   resize
+
+WINS: 1
+  0086ee50 RELOCATION_MATCH std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>>::?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXI@Z

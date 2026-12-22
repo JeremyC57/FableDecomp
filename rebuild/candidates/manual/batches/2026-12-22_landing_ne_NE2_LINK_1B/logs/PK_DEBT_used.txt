@@ -1,0 +1,5 @@
+00675770 pk debt (EXTRA_RULES 2026-11-24): ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ @ 006755a0 object-identical to landed 00675b10's copy
+0086c4d0 pk debt (EXTRA_RULES 2026-11-24): ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ @ 006755a0 object-identical to landed 00675b10's copy
+0086e740 pk debt (EXTRA_RULES 2026-11-24): ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ @ 006755a0 object-identical to landed 00675b10's copy
+0086eca0 pk debt (EXTRA_RULES 2026-11-24): ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ @ 006755a0 object-identical to landed 00675b10's copy
+0086ee50 pk debt (EXTRA_RULES 2026-11-24): ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ @ 006755a0 object-identical to landed 00675b10's copy

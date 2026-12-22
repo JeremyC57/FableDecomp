@@ -1,0 +1,7 @@
+??1CRecordVector_0086ee50@@QAE@XZ	006755a0
+?CLandscapeBackgroundPatch_dtor_006755a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	006755a0
+?CLandscapeBackgroundPatch_dtor_0076b0e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	0076b0e0
+?resize@?$CArray@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@@QAEXKABV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@Z	0086ede0
+?resize@?$CArray@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@@QAEXK@Z	0086ea80
+?resize@CRecordVectorVector_0086ee50@@QAEXI@Z	0086ee50
+?resize@CRecordVectorVector_0086ee50@@QAEXIABUCRecordVector_0086ee50@@@Z	0086ede0

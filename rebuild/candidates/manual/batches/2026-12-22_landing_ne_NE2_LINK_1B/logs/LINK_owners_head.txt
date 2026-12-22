@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+0076b4d0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00675770.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE2_LINK_1B\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

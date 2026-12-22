@@ -1,12 +1,16 @@
+// NInventory::CCategory::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x005C2739, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCCategory@NInventory@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005C297A, 28 bytes, thiscall, `ret 4`. Non-virtual form (the class has no vftable slot for it); compiler-generated.
+// Name: FableWin.pdb has this spelling (object debug/tc_inventory_quests.obj, symbol 412); one PDB set is enough.
+// Callees: ??1CCategory@NInventory@@QAE@XZ 0x005C2739, operator delete 0x00BFE9BC.
+// Was the stand-in ?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z.
+// Fidelity: the helper below is scaffolding, not retail: it destroys an object, so that VC7.1 emits the deleting destructor as a pick-any COMDAT. Never called.
 #pragma optimize("s", on)
-// Leaf: ?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z
-// Naming (NF423 gen, 2026-11-25): the callee 0x005C2739 now binds its PDB spelling ??1CCategory@NInventory@@QAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?AutoTinyScalarDestructor_005c2739@@YIXPAX@Z.
-namespace NInventory { class CCategory { public: ~CCategory(); }; }
-void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+namespace NInventory { class CCategory { public: ~CCategory(); }; }   // destructor declaration only, as before; the members are in engine/CCategory.h
+
+namespace {
+void EmitCCategoryDeletingDestructor(NInventory::CCategory* p)
 {
-    reinterpret_cast<NInventory::CCategory*>(self)->NInventory::CCategory::~CCategory();
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    p->~CCategory();
+}
 }

@@ -1,0 +1,10 @@
+??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ
+??0?$_STLP_alloc_proxy@PAVCBodyPartMesh@CRandomAppearanceMorph@@V12@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@1@PAVCBodyPartMesh@CRandomAppearanceMorph@@@Z
+??0?$_Vector_base@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@1@@Z
+??0?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAE@XZ
+??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@1@@Z
+??1?$_STLP_alloc_proxy@PAVCBodyPartMesh@CRandomAppearanceMorph@@V12@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ
+??1?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAE@XZ
+?deallocate@?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@I@Z

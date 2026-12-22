@@ -1,0 +1,8 @@
+selection	2	2	same
+size	28	64	DIFF
+value	0	0	same
+bytes	2954d45139fdbd42e7c91fd7e0e076019d06a856	ef51b5316b155a2a5619d35905df69ba139455ee	DIFF
+relocs	2	3	DIFF
+  reloc	+4	type 20	??1CCategory@NInventory@@QAE@XZ
+  reloc	+11	type 20	??3@YAXPAX@Z
+DIFFERENT

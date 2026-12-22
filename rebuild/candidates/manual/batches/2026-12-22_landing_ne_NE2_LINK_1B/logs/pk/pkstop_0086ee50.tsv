@@ -1,0 +1,12 @@
+# leaf ?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXI@Z  source_a=yes  
+NEQ	NEQ	006755a0	b	pickany	5	58	n	n	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCBodyPartMesh@CRandomAppearanceMorph@@V12@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCBodyPartMesh@CRandomAppearanceMorph@@V12@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@1@PAVCBodyPartMesh@CRandomAppearanceMorph@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ

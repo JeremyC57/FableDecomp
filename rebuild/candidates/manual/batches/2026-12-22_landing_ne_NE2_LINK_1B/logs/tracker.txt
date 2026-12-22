@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	005c297a	standin	->	agree_pdb	1	??_GCCategory@NInventory@@QAEPAXI@Z
+MOVE	00675770	standin	->	agree_pdb	1	??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z
+MOVE	0076b0e0	split_fixable	->	agree_pdb	1	??1?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAE@XZ
+MOVE	0076b4d0	standin	->	agree_pdb	1	??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z
+MOVE	0086ea80	split_fixable	->	agree_pdb	1	?resize@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXI@Z
+MOVE	0086ede0	split_unknown	->	agree_std	1	?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXIABV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@Z
+MOVE	0086ee50	standin	->	agree_pdb	1	?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

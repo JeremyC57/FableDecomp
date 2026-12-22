@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 35813 landed candidate objects
+orphan check: preprocessor cache 35799 hits, 14 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35806 hits, 7 compiled ($S/orphan_cache)
+  ??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_GCCategory@NInventory@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

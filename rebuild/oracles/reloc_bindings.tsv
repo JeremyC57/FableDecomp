@@ -7143,8 +7143,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?UpdateCombatTimers@CTCCombat@@AAEXXZ	007339e0	00736ae0
 ?UpdateFlourishParticles@CTCCombat@@AAEXXZ	00736760	00736ae0
 ??_7CShoveHaPennyRegionDef@@6B@	0124383c	007d26e0
-??1CRecordVector_0086ee50@@QAE@XZ	006755a0	0086ee50
-?resize@CRecordVectorVector_0086ee50@@QAEXIABUCRecordVector_0086ee50@@@Z	0086ede0	0086ee50
 ??1CInterfaceList@@QAE@XZ	00a61d20	00a61b10
 ?ReleaseAll@CDirectInputDeviceLists_00a61b10@@QAEXXZ	00a61a80	00a61b10
 ??4?$vector@W4EOpinionAttitudeType@@@std@@QAEAAU01@ABU01@@Z	00471e44	0067c720
@@ -12167,9 +12165,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?_Push_heap@@YIXPAU?$pair@JUCSkeletalMorph@@@@JJU1@V?$CKeyPairCompareLess@JUCSkeletalMorph@@@@@Z	0086a7f0	0086b070
 ?GFWriteVectorMapMemDump@@YIXPAVCDataOutputStream@@PBUCTextureMorphMap@@@Z	0086b210	0086b6d0
 ?AddTextureMorph@CRandomAppearanceMorph@@QAEXAAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@@@KABVCTextureMorph@1@@Z	0086bc10	0086bcc0
-??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ	006755a0	0086c4d0
-?resize@?$CArray@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@@QAEXKABV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@Z	0086ede0	0086c4d0
-?resize@?$CArray@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@@QAEXK@Z	0086ea80	0086c4d0
+??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ	006755a0	00675820
 ?_Adjust_heap@@YIXPAU?$pair@JUCSkeletalMorph@@@@JJU1@V?$CKeyPairCompareLess@JUCSkeletalMorph@@@@@Z	0086b070	0086c950
 ?Construct@CTCDInternalMarker@@AAEXABVC3DVector@@@Z	00870b30	00870bb0
 ??0CStringAndCage@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	0069de30	00873160
@@ -41467,9 +41463,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CHoverable_dtor@@YIXPAUCHoverable@@@Z	0055bc30	0055c4a0
 ?CLHFileCompletionCallback_dtor@@YIXPAUCLHFileCompletionCallback@@@Z	0099a300	00add5d0
 ?CLandscapeBackgroundPatch_dtor@@YIXPAVCLandscapeBackgroundPatch@@@Z	00f35b40	00ea5130
-?CLandscapeBackgroundPatch_dtor_006755a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	006755a0	00675770
 ?CLandscapeBackgroundPatch_dtor_00710900@@YIXPAVCLandscapeBackgroundPatch@@@Z	00710900	007108e0
-?CLandscapeBackgroundPatch_dtor_0076b0e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	0076b0e0	0076b4d0
 ?CLandscapeBackgroundPatch_dtor_0099b510@@YIXPAVCLandscapeBackgroundPatch@@@Z	0099b510	004b7630
 ?CLandscapeBackgroundPatch_dtor_00a851e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00a851e0	00a857b0
 ?CLandscapeBackgroundPatch_dtor_00c098d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c098d0	00c09f10
@@ -47513,3 +47507,10 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??_GCPSCManager@NParticleEngine@@QAEPAXI@Z	00aecb60	00aecb60
 ??_GCLocalDetailCacheMap@@QAEPAXI@Z	00b59d10	00b59d10
 ??_GCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAEPAXI@Z	00bfbd20	00bfbd20
+??_GCCategory@NInventory@@QAEPAXI@Z	005c297a	005c297a
+??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	006755a0	00675770
+??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z	00675770	00675770
+??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z	0076b4d0	0076b4d0
+?resize@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXI@Z	0086ea80	0086c4d0
+?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXIABV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@Z	0086ede0	0086c4d0
+?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXI@Z	0086ee50	0086ee50

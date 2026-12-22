@@ -12765,7 +12765,7 @@ address	symbol	status	leaf_given
 0086e880	?push_back@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAEXABVCBodyPartMesh@CRandomAppearanceMorph@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@
 0086e920	?Fill_CElement12_006755e0_0086e920@@YIXPAUCElement12_006755e0@@0ABU1@@Z	RELOCATION_MATCH	Fill_CElement12_006755e0_0086e920
 0086e950	?Copy_CElement12_006755e0_0086e950@@YIPAUCElement12_006755e0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	RELOCATION_MATCH	Copy_CElement12_006755e0_0086e950
-0086ee50	?resize@CRecordVectorVector_0086ee50@@QAEXI@Z	RELOCATION_MATCH	resize
+0086ee50	?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXI@Z
 0086ef60	??$fill@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0ABU10@@Z	MATCH	??$fill@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0ABU10@@Z
 0086eff0	?CopyBackward_SElement12_0086eff0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	CopyBackward_SElement12_0086eff0
 0086f090	??$__unguarded_linear_insert@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@U10@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z	MATCH	??$__unguarded_linear_insert@
@@ -32899,3 +32899,6 @@ address	symbol	status	leaf_given
 00aecb60	??_GCPSCManager@NParticleEngine@@QAEPAXI@Z	RELOCATION_MATCH	??_GCPSCManager@NParticleEngine@@QAEPAXI@Z
 00b59d10	??_GCLocalDetailCacheMap@@QAEPAXI@Z	RELOCATION_MATCH	??_GCLocalDetailCacheMap@@QAEPAXI@Z
 00bfbd20	??_GCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAEPAXI@Z	RELOCATION_MATCH	??_GCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAEPAXI@Z
+005c297a	??_GCCategory@NInventory@@QAEPAXI@Z	RELOCATION_MATCH	??_GCCategory@NInventory@@QAEPAXI@Z
+00675770	??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z
+0076b4d0	??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z

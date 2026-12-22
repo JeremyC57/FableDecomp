@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14592 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 27268 landed candidate objects
+orphan check: preprocessor cache 27235 hits, 33 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27235 hits, 33 compiled ($S/orphan_cache)
+  ??1CRecordVector_0086ee50@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_006755a0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_0076b0e0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CArray@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@@QAEXKABV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CArray@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CRecordVectorVector_0086ee50@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CRecordVectorVector_0086ee50@@QAEXIABUCRecordVector_0086ee50@@@Z: 0 landed objects define or reference it, 0 not cleared

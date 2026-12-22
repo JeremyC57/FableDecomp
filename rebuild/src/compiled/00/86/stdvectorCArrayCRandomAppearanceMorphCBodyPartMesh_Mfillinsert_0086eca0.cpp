@@ -2,7 +2,8 @@
 // Leaf: ?_M_fill_insert@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0086eca0, 300 bytes, thiscall, `ret 0Ch`.
 // Identity (proven): bound ?_M_fill_insert@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@...@Z; its element copy / destructor callees are bound to CArray<CRandomAppearanceMorph::CBodyPartMesh>; Ego_r.pdb CRandomAppearanceMorph::BodyParts is CArray<CArray<CBodyPartMesh> >; caller the resize 0x0086EDE0.
-// Callees: CArray<CBodyPartMesh>::CArray(const CArray&) 0x00675230 and ~CArray 0x006755A0 (both bound), __uninitialized_copy 0x0086E710, __copy_backward 0x0086E770, uninitialized_fill_n 0x0086E740, fill 0x0086E920 (landed under stand-in names), _M_insert_overflow 0x0086EB70 (L003).
+// Callees: CArray<CBodyPartMesh>::CArray(const CArray&) 0x00675230 and std::vector<CBodyPartMesh>::~vector 0x006755A0 (~CArray is inline and adds nothing), __uninitialized_copy 0x0086E710, __copy_backward 0x0086E770, uninitialized_fill_n 0x0086E740, fill 0x0086E920 (landed under stand-in names), _M_insert_overflow 0x0086EB70 (L003).
+// Pick-any: ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ (the wrapper level over ~vector, inlined at every call here; VC7.1 still emits a copy, nothing refers to it. The landed 0x00675B10 emits the same).
 // Shape (family L004, representative 0x0051C920): STLport 4.6 vector.c `_M_fill_insert` verbatim; __x_copy lives in the
 //   frame and is destroyed at the end of the in-place arm; __copy_backward_ptrs is inline over the out-of-line
 //   __copy_backward; the tag-taking helpers (__uninitialized_copy, uninitialized_fill_n, fill) are same-TU
@@ -75,6 +76,7 @@ class vector : protected _Vector_base<_Tp, _Alloc> {
 public:
     typedef unsigned int size_type;
     typedef _Tp* pointer;
+    ~vector() { }
 protected:
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
                             bool __atend = false);                                             // 0x0086EB70
@@ -113,13 +115,10 @@ class CRandomAppearanceMorph {
 public:
     class CBodyPartMesh;
 };
-template <class T> class CArray {                           // retail CArray<T> = 12-byte STLport vector
+namespace std { template <> vector<CRandomAppearanceMorph::CBodyPartMesh>::~vector(); }   // 0x006755A0
+template <class T> class CArray : public std::vector<T> {  // retail CArray<T> = 12-byte STLport vector
 public:
-    T* m_first;
-    T* m_last;
-    T* m_end;
     CArray(const CArray& other);                          // 0x00675230 for CBodyPartMesh
-    ~CArray();                                            // 0x006755A0 for CBodyPartMesh
     CArray& operator=(const CArray& other);
 };
 template void std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh> >::_M_fill_insert(CArray<CRandomAppearanceMorph::CBodyPartMesh>*, unsigned int, const CArray<CRandomAppearanceMorph::CBodyPartMesh>&);

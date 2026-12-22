@@ -1,0 +1,28 @@
+addr       parity           behav  name
+005c297a   WARN SHARED_HEADER_AVAILABLE CCategory (engine/CCategory.h)
+005c297a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0086c4d0   RELOCATION_MATCH PASS   CRandomAppearanceMorph
+
+WINS: 2
+  005c297a RELOCATION_MATCH NInventory::CCategory::??_GCCategory@NInventory@@QAEPAXI@Z
+  0086c4d0 RELOCATION_MATCH CRandomAppearanceMorph::??0CRandomAppearanceMorph@@QAE@XZ
+addr       parity           behav  name
+00675770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0086eca0   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086eca0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0086eca0   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+0086eca0   WARN RELOC_NAME: ??$__uninitialized_copy@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@00ABU__false_type@0@@Z -> 0086e710 labelled '_global::UninitCopy_CElement12_00675230_0086e710'
+0086eca0   WARN RELOC_NAME: ??$uninitialized_fill_n@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@IABV1@@Z -> 0086e740 labelled '_global::UninitFillN_CElement12_00675230_0086e740'
+0086eca0   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 2
+  00675770 RELOCATION_MATCH CArray<CRandomAppearanceMorph::CBodyPartMesh>::??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z
+  0086eca0 RELOCATION_MATCH std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>>::?_M_fill_insert@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEXPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IABV3@@Z
+addr       parity           behav  name
+0076b4d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0086e740   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+0086e740   RELOCATION_MATCH PASS   UninitFillN_CElement12_00675230_0086e740
+
+WINS: 2
+  0076b4d0 RELOCATION_MATCH std::vector<ParticleAndEndPoints>::??_G?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z
+  0086e740 RELOCATION_MATCH _global::??$uninitialized_fill_n@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@IABV1@@Z

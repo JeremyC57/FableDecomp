@@ -11959,7 +11959,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c2831	_M_fill_insert	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
 005c2929	__uninitialized_copy	std	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	5	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 005c2954	__uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
-005c297a	ScalarDeletingDtor_005c297a	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c297a.cpp
+005c297a	`scalar deleting destructor'	NInventory::CCategory	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c297a.cpp
 005c2996	push_back	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
 005c29ce	Reset	CCountedPointer	__thiscall	void	2	CCountedPointer<std::vector<CCharString,std::allocator<CCharString>_>_> *,vector<CCharString,std::allocator<CCharString>_> *	1	yes	accepted									
 005c2a13	resize	CRetailVector_elem20	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted									
@@ -15066,7 +15066,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00675530	_M_clear	std::vector<CRandomAppearanceMorph::CBodyPartMesh,std::allocator<CRandomAppearanceMorph::CBodyPartMesh>>	unknown	undefined	0		0	yes	accepted									
 006755a0	~vector	std::vector	unknown	undefined	0		0	yes	accepted									
 006755e0	operator=	std::vector<CRandomAppearanceMorph::CBodyPartMesh, std::allocator<CRandomAppearanceMorph::CBodyPartMesh>>	unknown	undefined	0		0	yes	accepted									
-00675770	ScalarDeletingDtor_00675770	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CLandscapeBackgroundPatch_vectordeletingdestructor_00675770.cpp
+00675770	`scalar deleting destructor'	CArray<CRandomAppearanceMorph::CBodyPartMesh>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CLandscapeBackgroundPatch_vectordeletingdestructor_00675770.cpp
 00675790	Copy_CElement12_006755e0_00675790	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00675820	UninitCopy_CElement12_00675230_00675820	_global	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00675850	__destroy_aux	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
@@ -20727,7 +20727,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0076b1a0	~CRetailVector_SPairCMember_0099eae020	CRetailVector_SPairCMember_0099eae020	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
 0076b1e0	operator=	std::vector	unknown	undefined	0		0	yes	accepted									
 0076b320	operator=	std::vector<AttackParticleAndEndPoints, std::allocator<AttackParticleAndEndPoints>>	unknown	undefined	0		0	yes	accepted									
-0076b4d0	ScalarDeletingDtor_0076b4d0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\76\CLandscapeBackgroundPatch_vectordeletingdestructor_0076b4d0.cpp
+0076b4d0	`scalar deleting destructor'	std::vector<ParticleAndEndPoints>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\76\CLandscapeBackgroundPatch_vectordeletingdestructor_0076b4d0.cpp
 0076b4f0	`scalar deleting destructor'	std::vector<AttackParticleAndEndPoints, std::allocator<AttackParticleAndEndPoints>>	unknown	undefined	0		0	yes	accepted									
 0076b530	__partial_sort<std::pair<unsigned long,C3DVector>*,std::pair<unsigned long,C3DVector>,NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>::CParticleUpdateCCompareVector<unsigned long>>	std	unknown	undefined	0		0	yes	accepted									
 0076b5d0	__linear_insert	std	unknown	undefined	0		0	yes	accepted									
@@ -26034,7 +26034,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0086eb70	_M_insert_overflow	std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>, std::allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>>>	unknown	undefined	0		0	yes	accepted									
 0086eca0	_M_fill_insert	std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>, std::allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>>>	unknown	undefined	0		0	yes	accepted									
 0086ede0	resize	std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>, std::allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>>>	__thiscall	void	3	vector<CTCInventoryMap::CUIMiniMapMarker,std::allocator<CTCInventoryMap::CUIMiniMapMarker>_> *,uint,CUIMiniMapMarker	1	yes	accepted									
-0086ee50	resize	CRecordVectorVector_0086ee50	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
+0086ee50	resize	std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>>	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 0086ef60	fill<std::pair<EExpressionType,CExpressionSet::CEntry>*,std::pair<EExpressionType,CExpressionSet::CEntry>>	std	__fastcall	void	3	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,pair<unsigned_long,class_CSoundPair> *	1	yes	accepted									
 0086efa0	__copy<std::pair<EExpressionType, CExpressionSet::CEntry> *, std::pair<EExpressionType, CExpressionSet::CEntry> *, int>	std	__fastcall	CGenerationPos *	4	CGenerationPos *,CGenerationPos *,CGenerationPos *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0086eff0	CopyBackward_SElement12_0086eff0	_global	__fastcall	pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *	4	pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
