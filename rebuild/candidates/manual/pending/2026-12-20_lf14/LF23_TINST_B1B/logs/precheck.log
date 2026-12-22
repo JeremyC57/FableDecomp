@@ -1,0 +1,74 @@
+FABLE_ROOT=$S/wt_lf3 GATED_AT=4ab317973c
+/dev/vda        252G   64G  5.8G  92% /
+[step 0] 05:11:56 +2s
+[step 0b] 05:12:10 +16s
+[step 0e] 05:12:10 +16s
+header snapshot: 44 staged sources / tests (0 new); HDR_AS_HEAD 8 rows
+[step 1] 05:12:11 +17s
+include_gate: 44 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 88 file(s)
+placeholder_gate: 44 staged files, 0 new placeholder identifiers
+[step 1e] 05:12:40 +46s
+owner cleanup exception: rebuild/src/compiled/00/71/global_CopyBackwardSSortedItemPtr007108a0_007108a0.cpp: SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+owner cleanup exception: rebuild/src/compiled/00/71/global_CopyBackwardSSortedItemPtr007108a0_007108a0.cpp: SHARED_HEADER_AVAILABLE CAnimSetItPriorityLessThan (engine/CAnimSetItPriorityLessThan.h)
+owner cleanup exception: rebuild/src/compiled/00/71/std_uninitializedfilln_007183e0.cpp: SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+owner cleanup exception: rebuild/src/compiled/00/71/global_CopyBackwardSElement120071ed80_0071ed80.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+owner cleanup exception: rebuild/src/compiled/00/71/global_UninitCopy0071f180_0071f180.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+owner cleanup exception: rebuild/src/compiled/00/77/global_UninitCopyKeyCameraRecord3600776b60_00776b60.cpp: SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+owner cleanup exception: rebuild/src/compiled/00/77/global_UninitCopyKeyCameraRecord3600776b60_00776b60.cpp: SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+owner cleanup exception: rebuild/src/compiled/00/77/std_uninitializedfilln_00776bc0.cpp: SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+owner cleanup exception: rebuild/src/compiled/00/77/std_uninitializedfilln_00776bc0.cpp: SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+owner cleanup exception: rebuild/src/compiled/00/77/global_Find007789d0_007789d0.cpp: SHARED_HEADER_AVAILABLE CTCFamilyMember (engine/CTCFamilyMember.h)
+owner cleanup exception: rebuild/src/compiled/00/78/STL_uninitializedfilln_00786de0.cpp: SHARED_HEADER_AVAILABLE CTCSkeletalMorph (engine/CTCSkeletalMorph.h)
+owner cleanup exception: rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc890.cpp: SHARED_HEADER_AVAILABLE CTCTavernGameCardBase (engine/CTCTavernGameCardBase.h)
+owner cleanup exception: rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc890.cpp: SHARED_HEADER_AVAILABLE CTCTavernGameCardBlackjack (engine/CTCTavernGameCardBlackjack.h)
+owner cleanup exception: rebuild/src/compiled/00/7f/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_007f37e0.cpp: SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
+owner cleanup exception: rebuild/src/compiled/00/7f/global_Find007f7970_007f7970.cpp: SHARED_HEADER_AVAILABLE CTCActivationReceptorBase (engine/CTCActivationReceptorBase.h)
+owner cleanup exception: rebuild/src/compiled/00/7f/global_Find007f7970_007f7970.cpp: SHARED_HEADER_AVAILABLE CTCActivationTrigger (engine/CTCActivationTrigger.h)
+owner cleanup exception: rebuild/src/compiled/00/81/std_uninitializedcopy_00818180.cpp: SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+owner cleanup exception: rebuild/src/compiled/00/81/global_UninitFillNTwoPointerRecord008181e0_008181e0.cpp: SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+owner cleanup exception: rebuild/src/compiled/00/81/std_fillstdpairEHeroMorphTypeCParticleMorphsCEntryst_00819280.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+owner cleanup exception: rebuild/src/compiled/00/81/std_fillstdpairunsignedlongCSkeletalMorphsCEntrystdp_008192b0.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+owner cleanup exception: rebuild/src/compiled/00/81/std_Pushheap_00819c30.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+owner cleanup exception: rebuild/src/compiled/00/81/std_uninitializedfilln_0081a590.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+owner cleanup exception: rebuild/src/compiled/00/86/std_fillstdpairlongCRandomAppearanceMorphCSkeletalMo_0086a3f0.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+owner cleanup exception: rebuild/src/compiled/00/86/std_fillstdpairlongCRandomAppearanceMorphCSkeletalMo_0086a3f0.cpp: SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+owner cleanup exception: rebuild/src/compiled/00/86/std_fillstdpairunsignedlongCRandomAppearanceMorphCTe_0086a4f0.cpp: SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+owner cleanup exception: rebuild/src/compiled/00/86/global_CopySElement120086a530_0086a530.cpp: SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+owner cleanup exception: rebuild/src/compiled/00/86/global_CopyBackwardSElement120086a5c0_0086a5c0.cpp: SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+owner cleanup exception: rebuild/src/compiled/00/86/std_Pushheap_0086a770.cpp: SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+owner cleanup exception: rebuild/src/compiled/00/86/global_UninitCopyPairLongRecord120086abf0_0086abf0.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+owner cleanup exception: rebuild/src/compiled/00/86/global_UninitCopyPairLongRecord120086abf0_0086abf0.cpp: SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+owner cleanup exception: rebuild/src/compiled/00/86/std_fillstdpairEExpressionTypeCExpressionSetCEntryst_0086ef60.cpp: SHARED_HEADER_AVAILABLE CExpressionSet (engine/CExpressionSet.h)
+owner cleanup exception: rebuild/src/compiled/00/cb/CVectorMapunsignedint64_LowerBound_00cb9740.cpp: SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+owner cleanup exception: rebuild/src/compiled/00/cb/CVectorMapunsignedint64_UpperBound_00cb98a0.cpp: SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+owner cleanup exception: rebuild/src/compiled/00/cb/CVectorMapunsignedint64_UpperBound_00cb98a0.cpp: SHARED_HEADER_AVAILABLE CActiveEntityScriptBase (engine/CActiveEntityScriptBase.h)
+owner cleanup exception: rebuild/src/compiled/00/cb/CVectorMapunsignedint64_UpperBound_00cb98a0.cpp: SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+owner cleanup exception: rebuild/src/compiled/00/cb/CVectorMapunsignedint64_UpperBound_00cb98a0.cpp: SHARED_HEADER_AVAILABLE CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+owner cleanup exception: rebuild/src/compiled/00/cb/global_CopyPairUInt64CountedPointer00cbb120_00cbb120.cpp: SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+owner cleanup exception: rebuild/src/compiled/00/cd/STL_destroyaux_00cdb640.cpp: SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+header policy: 44 staged sources / tests, 0 gained warnings, 292 notes (HDR_GATE.txt)
+[step 1b] 05:12:41 +47s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 44
+[step 2] 05:12:42 +48s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 05:12:46 +52s
+table lines 2 to apply; 0 adds already in the table
+{'delete': 2} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 3 replaced (in-place rows) 41
+descriptive lines added/replaced 37 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 875, now 872; widened or new 0
+respelt selves 44; descriptive lines left on an old spelling 0
+[step 3b] 05:12:47 +53s
+# residual binders: 0
+[step 8] 05:13:35 +101s
+moves 45 expected 45
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 05:13:58 +124s
+KIT_LF23_TINST_B1B_PRECHECK_PASS
