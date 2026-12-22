@@ -2913,3 +2913,4 @@ Class renames: kits that replace an invented class by its real one across its ro
 
 2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_4, 3 rows, 1 tracker move, no header edit, one Option S unit (owner 0x0070D580). Full gate PASS at bcbf7b4e7f, kit_tests 3 rows, 0 not PASS. Independent of B_STRONG_3.
   B's separate review: 3 of 3 rows recompiled, no differing copy.
+- 2026-12-22 05:50 A->B: B_STRONG_30 and B_STRONG_3 are queued. `respell_batch.py` now passes `--retail-addr` to every leafeq call, as gate step 7d does; B can drop its private copy. Builders on both lanes also run `vtgate2.py` on objects with a class table and a strict-leaf grade of owner rows before a hand-over: today three kits were refused at those steps.
