@@ -1,0 +1,10 @@
+old_symbol	target
+?M@C00a0aa70@@QAEXHH@Z	00a0aa70
+?Initialize@CDiceHost_00c08b80@@QAEXPAPAX@Z	00c08b80
+?AddActionOnInactive@CList_00c08c50@@QAEXPAX@Z	00c08c50
+?Process@CInventorySetup_00c09110@@QAE_NPAX0@Z	00c09110
+?Refresh@CTCInventoryExperience_00c09270@@QAEXXZ	00c09270
+??_GCVtable_012b1aa0@@UAEPAXI@Z	00c09860
+?Create@CFactory_00c0e770@@QAEPAUCObject_00c0e770@@PAX00@Z	00c0e770
+?ResolveBlock@CCombatGeometry_00c12d50@@QAEJPAX00@Z	00c12d50
+?DispatchScaledDamage@CFireballSpell_00c44dc0@@QAEXXZ	00c44dc0
