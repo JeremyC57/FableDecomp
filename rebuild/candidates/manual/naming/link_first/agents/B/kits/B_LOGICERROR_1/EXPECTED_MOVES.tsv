@@ -1,0 +1,11 @@
+address	from	to
+00c10940	split_fixable	agree_std
+00c109b0	agree_pdb	agree_std
+00c109f0	standin	agree_std
+00c10a10	split_unknown	agree_std
+00c13a00	split_unknown	agree_std
+00c13d20	standin	agree_std
+01211420	standin	agree_std
+012118c0	standin	agree_std
+012b263c	split_unknown	agree_std
+012b2644	split_unknown	agree_std
