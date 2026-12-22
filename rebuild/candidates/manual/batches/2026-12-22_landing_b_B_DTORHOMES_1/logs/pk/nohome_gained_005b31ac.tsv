@@ -1,0 +1,7 @@
+??$_Destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0@Z
+??$__destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAE@XZ
+?deallocate@?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@I@Z

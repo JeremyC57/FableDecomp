@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14513 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 11 landed candidate objects
+orphan check: preprocessor cache 10 hits, 1 preprocessed, 10 hits repeated in full, 0 differ
+orphan check: symbol cache 11 hits, 0 compiled ($S/orphan_cache)
+  ?AutoTinyFinishRead_00450b1b@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_004dd79f@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_004e1c5c@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_005b26e9@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_Helper@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_cb@@YIHPAXHPAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Consume@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Consume_00454404@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?notify@CActiveFile@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_BaseNotify@4: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_Helper_00453607@4: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_PreRead_0065e4d1@4: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_PreRead_0065e535@4: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_PreRead_0065fe38@4: 0 landed objects define or reference it, 0 not cleared
+  @CActiveFile_PreRead_0065fefc@4: 0 landed objects define or reference it, 0 not cleared
+  @Helper_OnRead@4: 0 landed objects define or reference it, 0 not cleared
+  @Helper_OnReadFinished@4: 0 landed objects define or reference it, 0 not cleared

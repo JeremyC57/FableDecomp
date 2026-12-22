@@ -1,0 +1,6 @@
+??$_Destroy@PAU?$pair@KVCSoundPair@@@std@@@std@@YAXPAU?$pair@KVCSoundPair@@@0@0@Z
+??$_Destroy@U?$pair@KVCSoundPair@@@std@@@std@@YAXPAU?$pair@KVCSoundPair@@@0@@Z
+??$__destroy@PAU?$pair@KVCSoundPair@@@std@@U12@@std@@YAXPAU?$pair@KVCSoundPair@@@0@00@Z
+??$__destroy_aux@PAU?$pair@KVCSoundPair@@@std@@@std@@YAXPAU?$pair@KVCSoundPair@@@0@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@KVCSoundPair@@@std@@@std@@QAEXPAU?$pair@KVCSoundPair@@@2@I@Z

@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/46/global_OnReadFinished_00460c33_test.cpp: new local class CTestVector (no shared header)
+NOTE	rebuild/src/compiled/00/cb/CActiveFile_OnReadFinished_00cb01b0.cpp: new local class CAMEvent (no shared header)

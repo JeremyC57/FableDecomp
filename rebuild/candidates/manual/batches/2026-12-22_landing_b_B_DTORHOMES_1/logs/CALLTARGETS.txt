@@ -1,0 +1,9 @@
+stand-in 00450dab -> 00450855 ?clear@?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTr | home self ?CGuiControlTreePane_SortTreeRecursively@@YIXPAUTree@@@Z
+stand-in 004517a4 -> 00450edf ?clear@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainab | home self ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z
+stand-in 004e6dd2 -> 004e1c5c ??$__destroy_aux@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@@std@@Y | home self ?Destroy_range_pair_CAnimationEntry@@YIXPAUpair_ulong_anim@@0PAUalloca
+stand-in 005b31ac -> 005b26e9 ??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$ | home self ?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z
+stand-in 006605fa -> 0065fe38 ?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$alloca | home self ?clear@CRetailList_CValue_0065d574@@QAEXXZ
+stand-in 00660628 -> 0065fe9a ?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$alloc | home self ?clear@CRetailList_CValue_0065d507@@QAEXXZ
+stand-in 0066063f -> 0065fecb ?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$al | home self ?clear@CRetailList_CValue_0065d533@@QAEXXZ
+stand-in 00660656 -> 0065fefc ?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V | home self ?clear@CRetailList_CValue_0065d5cc@@QAEXXZ
+CALLTARGETS B_DTORHOMES_1: 42 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

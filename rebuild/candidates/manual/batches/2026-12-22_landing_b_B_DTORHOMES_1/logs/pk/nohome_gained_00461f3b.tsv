@@ -1,0 +1,7 @@
+??$_Destroy@PAU?$pair@KVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@KVCAnimationEntry@@@0@0@Z
+??$__destroy@PAU?$pair@KVCAnimationEntry@@@std@@U12@@std@@YAXPAU?$pair@KVCAnimationEntry@@@0@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@KVCAnimationEntry@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@KVCAnimationEntry@@@std@@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@2@I@Z

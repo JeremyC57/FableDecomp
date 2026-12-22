@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	00450b1b	split_unknown	->	agree_std	1	??$__destroy_aux@PAVCEnvironmentThemeDef@@@std@@YIXPAVCEnvironmentThemeDef@@0ABU__false_type@0@@Z
+MOVE	00450e92	split_unknown	->	agree_descriptive	1	?clear@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAEXXZ
+MOVE	0045322c	split_unknown	->	split_fixable	2	??1?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAE@XZ
+MOVE	00453483	split_unknown	->	split_fixable	2	??1?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAE@XZ
+MOVE	00453607	split_unknown	->	agree_std	1	?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAEXXZ
+MOVE	00461f3b	split_fixable	->	split_pdb_multi	3	??1?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+MOVE	004dd79f	split_unknown	->	agree_std	1	??$__destroy_aux@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0ABU__false_type@0@@Z
+MOVE	004e34ec	split_fixable	->	split_pdb_multi	3	??1?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+MOVE	004e6dd2	split_fixable	->	agree_pdb	1	??1?$vector@U?$pair@VCHitLocation@NHitLocations@@J@std@@V?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@2@@std@@QAE@XZ
+MOVE	004e787c	split_fixable	->	agree_pdb	1	??1CTextureMorphs@@QAE@XZ
+MOVE	004e78e4	split_fixable	->	agree_pdb	1	??1CSkeletalMorphs@@QAE@XZ
+MOVE	004e794c	split_fixable	->	agree_pdb	1	??1CParticleMorphs@@QAE@XZ
+MOVE	005b31ac	split_fixable	->	agree_pdb	1	??1?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAE@XZ
+MOVE	0065e4d1	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEXXZ
+MOVE	0065e535	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAEXXZ
+MOVE	00cb01b0	split_unknown	->	agree_std	1	??1CAMEvent@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

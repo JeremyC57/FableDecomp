@@ -1,0 +1,7 @@
+??$_Destroy@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@@std@@YAXPAU?$pair@VCHitLocation@NHitLocations@@J@0@0@Z
+??$__destroy@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@U12@@std@@YAXPAU?$pair@VCHitLocation@NHitLocations@@J@0@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@U12@V?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@VCHitLocation@NHitLocations@@J@std@@V?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@std@@QAEXPAU?$pair@VCHitLocation@NHitLocations@@J@2@I@Z
