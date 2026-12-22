@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0055fb80   RELOCATION_MATCH PASS   UpdateTransaction
+
+WINS: 1
+  0055fb80 RELOCATION_MATCH CTCHeroOnlineScoreboard::?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ

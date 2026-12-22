@@ -1,10 +1,38 @@
-// Behaviour test for CTCHeroOnlineScoreboard::GetDecryptedDocument (0x00560BB0): links the row object. Its same-TU TU-mates (EncipherMorsel,
+// Behaviour test for CTCHeroOnlineScoreboard::GetDecryptedDocument (0x00560BB0): compiles the unit's source with the
+// test, because EASY_KEY and MD5 (used by other functions of the unit) have anonymous-namespace names no other object can define. The TU-mates (EncipherMorsel,
 // DecipherMorsel, CryptoMatic, Explode) and the STLport template bodies run for real; the HTTP connection's GetDocumentSize / GetDocument
 // are /alternatename stand-ins that log every call. Each document is the test's own mode-0 encryption of a known text (the reference
 // XTEA / CryptoMatic encoder below, written from the TU's algorithm), so the row must decrypt with the key it is given and split the
 // result at every CRLF. Checked: the return value (-1 with no document, else the vector's total size), the lines appended (the tail after
 // the last CRLF dropped, earlier entries kept), the stand-ins' `this` (the PHttp pointer at +0x0C), the call counts, and that the
 // GetDocument buffer arrives zero-filled in its own malloc block one byte longer than the document (_msize).
+#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+#include <string.h>
+#include <malloc.h>
+namespace { CCharString EASY_KEY((const char*)0, 0); CCharString FABLE_FASTCALL MD5(const CCharString& text) { return text; } }   // not reached
+extern "C" void __cdecl StubNotReached() { puts("FAIL stand-in reached"); exit(1); }   // for what only the other functions of the unit call
+extern "C" void* __fastcall StubStringCtor(void* self, int, const char*, long) { *(void**)self = 0; return self; }   // EASY_KEY, before main
+extern "C" void __fastcall StubStringDtor(void*) { }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StubStringCtor@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StubStringDtor@4")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:?Get@CUserProfileManager@@SIAAV1@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:??1LHHttp2@LHNetworkLib@@QAE@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:??1LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:??0LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:?GFCharStringToInt@@YIJABVCCharString@@@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVCCharString@@_N@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@PBD@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@0@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:?GetAsLowerCase@CCharString@@QBE?AV1@XZ=_StubNotReached")
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>

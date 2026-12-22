@@ -250155,6 +250155,7 @@ $catalog = @(
         Module = 'CTCHeroOnlineScoreboard'
         Source = '00/55/CTCHeroOnlineScoreboard_UpdateTransaction_0055fb80.cpp'
         TestSource = '00/55/CTCHeroOnlineScoreboard_UpdateTransaction_0055fb80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0055fb80_TEST PASS'
     }
     [pscustomobject]@{
@@ -291065,6 +291066,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/55/global_StdEncryptString_0055f090.cpp'
         TestSource = '00/55/global_StdEncryptString_0055f090_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0055f090_TEST PASS'
     }
     [pscustomobject]@{
@@ -291072,6 +291074,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/55/global_StdDecryptString_0055f140.cpp'
         TestSource = '00/55/global_StdDecryptString_0055f140_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0055f140_TEST PASS'
     }
     [pscustomobject]@{

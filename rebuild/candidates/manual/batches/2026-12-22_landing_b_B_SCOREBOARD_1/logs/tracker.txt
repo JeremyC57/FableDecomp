@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00569c50	split_fixable	->	agree_pdb	1	??0LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ
+MOVE	00569d30	split_fixable	->	agree_pdb	1	??1LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ
+MOVE	0083efe0	split_fixable	->	agree_pdb	1	?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ
+MOVE	008405f0	split_fixable	->	agree_pdb	1	?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ
+MOVE	00840740	split_fixable	->	agree_pdb	1	?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ
+MOVE	00840b60	split_fixable	->	agree_pdb	1	?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

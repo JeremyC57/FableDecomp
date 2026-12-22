@@ -40668,7 +40668,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CDefClassBase@@QAE@XZ	0042d9e0	00f28550
 ??0CElement72_00ad0100@@QAE@ABU0@@Z	00ad0100	00ad1a00
 ??0CEngineTextureMorph@@QAE@ABV0@@Z	005bb9fa	005bbc93
-??0CHttpResponse@LHNetworkLib@@QAE@XZ	00569c50	0055fb80
 ??0CMatrix4x4@@QAE@XZ	00987700	00a5cb90
 ??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	008d7c20	0073a0a0
 ??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z	008e1580	00950cf0
@@ -40778,7 +40777,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1CFontManager@@UAE@XZ	009e2d00	009e3560
 ??1CFrontendGameComponent@@UAE@XZ	00495620	00497720
 ??1CGridFractionVisitor@@UAE@XZ	00c37400	00c37410
-??1CHttpResponse@LHNetworkLib@@QAE@XZ	00569d30	0055fb80
 ??1CInputManagerDX@@UAE@XZ	00a5ffd0	00a601e0
 ??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ	00a2cfe0	00a2d710
 ??1CLightningBeam@CTCWillLightning@@QAE@XZ	007a0770	007a4120
@@ -42460,7 +42458,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?OnUseBase@CTCCarriedActionUseBase@@QAEXPAVCThing@@@Z	007eab90	007edfd0
 ?PackedBitMasks@@3PAKA	013979e8	00a62c90
 ?ParseEnum@CSymbolMap@@IAE_NAAVCStringParser@@@Z	009e55a0	009e5ad0
-?ParseResponseLine@LHHttp2@LHNetworkLib@@QAEJPAUCHttpResponse@2@@Z	00840b60	0055fb80
 ?PeekGuiDef@@YIPAUCGuiDef@@XZ	00438570	0065196c
 ?PhaseOne@CQ_SecretPassageScript@NScript@@QAEXXZ	00df06a0	00deff60
 ?PhaseOne@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	00ea1630	00ea1090
@@ -42471,8 +42468,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Read3DVector@CMemoryDataInputStream@@QAE?AVC3DVector@@XZ	009950f0	00a2f2d0
 ?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	00a64230	00a64360
 ?Receive@CTarget@@QAEXJ@Z	00c361f0	00c36c90
-?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAEJXZ	0083efe0	0055fb80
-?ReceiveResponseHeaders@LHHttp2@LHNetworkLib@@QAEJXZ	00840740	0055fb80
 ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z	00c36430	00c36cb0
 ?Receive_00c61f60@CTarget@@QAEXJ@Z	00c61f60	00c44c40
 ?Receive_00c621b0@CTarget@@QAEXJ@Z	00c621b0	00c46f60
@@ -42525,7 +42520,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Save@CThingPhysical@@UAEXAAVCCharString@@@Z	006a4ba0	0083d800
 ?SelectNextCategory@CTCInventoryBase@NInventory@@QAEXXZ	005bdb94	005bddb8
 ?SelectPreviousCategory@CTCInventoryBase@NInventory@@QAEXXZ	005bdc08	005bdd8c
-?SendRequest@LHHttp2@LHNetworkLib@@QAEJXZ	008405f0	0055fb80
 ?SetB@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c41380	00c34010
 ?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c413e0	00c34140
 ?SetCurrentAction@CThingAICreature@@QAE_NPAVCCreatureActionBase@@@Z	006644f0	007ed0a0

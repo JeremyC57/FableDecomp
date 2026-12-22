@@ -1,6 +1,6 @@
 // _global::Explode(std::string& input, const std::string& token, std::vector<std::string>& ret) -- appends every piece of input before a token to ret; returns ret's size
 // Flags: /Gr
-// Leaf: ?Explode@
+// Leaf: ?Explode@?A0x1efd8ca8@@YIHAAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@AAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00560920, 653 bytes, __fastcall (ecx = input, edx = token, [esp+4] = ret), `ret 4`. Grade: RELOCATION_MATCH.
 // Identity: Ego_r.pdb / FableWin.pdb ?Explode@?A0xf010c0d0@@YIHAAV?$basic_string@D..@std@@ABV23@AAV?$vector@..@Z (anonymous namespace;
 //   the PDBs spell Dinkumware's char_traits as a struct, retail STLport 4.6 as a class). Ego_d.pdb locals input, token, ret, startpos, findpos, { newstr }.
@@ -13,40 +13,5 @@
 //   __uninitialized_copy 0x00568E70 -- are __fastcall without a spelling; Explode grades DIFFER(472v653) without /Gr).
 // Text: the landed 0x00563480 file's same-TU text with Ego_d.pdb's names; the morsels' declarations split over two lines as Ego_d's
 //   line table has them (lines 83 / 84, 95 / 96). See the batch README.
-#include "fable_compiler.h"
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
-#define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_STLP_STRING_FIND
-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_SEARCH
-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_EXPLODE
-#define FABLE_RETAIL_STLP_VECTOR
-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
-#define FABLE_RETAIL_SCOPED_PTR
-#define FABLE_RETAIL_LHHTTP2
-#define FABLE_RETAIL_LHHTTP2_SCOREBOARD
-#define FABLE_RETAIL_LHHTTP2_DOCUMENT
-#include "engine/CTCHeroOnlineScoreboard.h"
-#include "stlport/fable_string_bodies.h"
-
-void* __cdecl operator new[](unsigned int);
-void __cdecl operator delete[](void*) throw();
-
-namespace {
-int FABLE_FASTCALL Explode(std::string& input,const std::string& token,std::vector<std::string>& ret)
-{
-    unsigned int startpos=0;
-    unsigned int findpos=0;
-    do {
-        findpos=input.find(token,startpos);
-        if(findpos!=std::string::npos) {
-            std::string newstr=input.substr(startpos,findpos-startpos);
-            ret.push_back(newstr);
-            startpos=findpos+token.length();
-        }
-    } while(findpos!=std::string::npos);
-    return ret.size();
-}
-}
+// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the row is that file. Bytes unchanged.
+#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"

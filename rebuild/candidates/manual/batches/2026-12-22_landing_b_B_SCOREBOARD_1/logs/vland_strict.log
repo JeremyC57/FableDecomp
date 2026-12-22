@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0055e040   MATCH            PASS   EncipherMorsel
+0055f090   RELOCATION_MATCH PASS   StdEncryptString
+00560bb0   RELOCATION_MATCH PASS   GetDecryptedDocument
+
+WINS: 3
+  0055e040 MATCH _global::?EncipherMorsel@?A0x082b92a4@@YIXPAK00@Z
+  0055f090 RELOCATION_MATCH _global::?StdEncryptString@?A0xb3bd509a@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z
+  00560bb0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z
+addr       parity           behav  name
+0055e180   MATCH            PASS   DecipherMorsel
+0055f140   RELOCATION_MATCH PASS   StdDecryptString
+
+WINS: 2
+  0055e180 MATCH _global::?DecipherMorsel@?A0x6704c5dd@@YIXPAK00@Z
+  0055f140 RELOCATION_MATCH _global::?StdDecryptString@?A0xd48d9dc6@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z
+addr       parity           behav  name
+0055e2c0   RELOCATION_MATCH PASS   CryptoMatic
+00560920   RELOCATION_MATCH PASS   Explode
+
+WINS: 2
+  0055e2c0 RELOCATION_MATCH _global::?CryptoMatic@?A0x0941c72e@@YIHPBDPADH0D@Z
+  00560920 RELOCATION_MATCH _global::?Explode@?A0x1efd8ca8@@YIHAAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@AAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z

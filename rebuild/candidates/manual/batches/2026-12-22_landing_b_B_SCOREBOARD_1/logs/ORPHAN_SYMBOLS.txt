@@ -1,0 +1,6 @@
+??0CHttpResponse@LHNetworkLib@@QAE@XZ	00569c50
+??1CHttpResponse@LHNetworkLib@@QAE@XZ	00569d30
+?ParseResponseLine@LHHttp2@LHNetworkLib@@QAEJPAUCHttpResponse@2@@Z	00840b60
+?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAEJXZ	0083efe0
+?ReceiveResponseHeaders@LHHttp2@LHNetworkLib@@QAEJXZ	00840740
+?SendRequest@LHHttp2@LHNetworkLib@@QAEJXZ	008405f0
