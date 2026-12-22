@@ -5454,8 +5454,8 @@ address	symbol	status	leaf_given
 00594a73	?_M_fill_insert@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXPAVCFadeInFadeOutBase@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXPAVCFadeInFadeOutBase@@IABV3@@Z
 00594b8d	??$sort_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z	RELOCATION_MATCH	??$sort_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@
 00594bcd	?GetClassTypeName@CTCInventory@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCInventory@@UBE?AVCCharString@@XZ
-00594be8	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
-00594c10	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+00594be8	??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ
+00594c10	?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXXZ
 00594c33	??$__final_insertion_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z	RELOCATION_MATCH	??$__final_insertion_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z
 00594cd2	??_GCTCInventory@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCInventory@@UAEPAXI@Z
 00594d36	?_M_insert_overflow@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@ABU32@ABU__false_type@2@I_N@Z
@@ -19051,9 +19051,9 @@ address	symbol	status	leaf_given
 00a5ebe0	??_GCShaderResource@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a5ec40	??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z	RELOCATION_MATCH	??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
 00a5ed00	??_GCPixelShaderData@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPixelShaderData
-00a5ee20	?GetDefault@CStreamingFontBankStateBlock_Methods@@QAEXAAVCBankStateBlock@@@Z	MATCH	GetDefault
-00a5ee40	?Set@C@@QAEXAAUP@@@Z	MATCH	Set
-00a5ee70	??_GCBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00a5ee20	?GetDefault@CStreamingFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	MATCH	?GetDefault@CStreamingFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+00a5ee40	?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	MATCH	?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+00a5ee70	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z
 00a5ee90	?CStreamingFontDataBank_GetDataFormatVersion@@YIHXZ	MATCH	GetDataFormatVersion
 00a5eea0	?AdjustUpdateEntries@CStreamingFontDataBank_Methods@@QAEKXZ	RELOCATION_MATCH	AdjustUpdateEntries
 00a5ef10	?GetEnumerationType@CStreamingFontDataBank@@MBE?AVCCharString@@K@Z	RELOCATION_MATCH	GetEnumerationType@CStreamingFontDataBank
@@ -19126,8 +19126,8 @@ address	symbol	status	leaf_given
 00a63140	?DoSizeof@CVertexBufferWin32@@EBEKXZ	MATCH	?DoSizeof@CVertexBufferWin32@@EBEKXZ
 00a63200	?Uninitialise@CVertexBufferWin32@@QAEXXZ	RELOCATION_MATCH	Uninitialise
 00a63240	?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	RELOCATION_MATCH	?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z
-00a632f0	?Set@C@@QAEXAAUP@@@Z	MATCH	Set
-00a63320	??_GCBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00a632f0	?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	MATCH	?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+00a63320	??_GCFontBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFontBankStateBlock@@UAEPAXI@Z
 00a63340	?CFontDataBank_GetDataFormatVersion@@YIHXZ	MATCH	GetDataFormatVersion
 00a63380	?GetEnumerationType@CFontDataBank@@MBE?AVCCharString@@K@Z	RELOCATION_MATCH	GetEnumerationType@CFontDataBank
 00a633a0	?CloseFonts@CFontDataBank@@AAEXXZ	RELOCATION_MATCH	CloseFonts
@@ -33217,3 +33217,4 @@ address	symbol	status	leaf_given
 009cda70	?InternalWriteEntryList@CBankFile@@QAEKAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?InternalWriteEntryList@CBankFile@@QAEKAAVCDataOutputStream@@@Z
 00a8b990	?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z	RELOCATION_MATCH	?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z
 00aca0c0	?RemoveBones@COptimisedMesh@QuadricOptimiserInternals@@UAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	RELOCATION_MATCH	?RemoveBones@COptimisedMesh@QuadricOptimiserInternals@@UAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z
+00a632d0	?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	RELOCATION_MATCH	?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z

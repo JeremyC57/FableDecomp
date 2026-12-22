@@ -1,0 +1,32 @@
+00594be8	??$_Destroy@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0@Z	listed: unbooked, unreached
+00594be8	??$__destroy@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00@Z	listed: unbooked, unreached
+00594be8	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00594be8	??1?$_STLP_alloc_proxy@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+00594be8	??1?$_Vector_base@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+00594be8	??1?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00594be8	?deallocate@?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@QAEXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@I@Z	listed: unbooked, unreached
+00594c10	??$_Destroy@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0@Z	listed: unbooked, unreached
+00594c10	??$__destroy@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00@Z	listed: unbooked, unreached
+00594c10	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00594c10	?deallocate@?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@QAEXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@I@Z	listed: unbooked, unreached
+00a5ee70	??0CStreamingFontBankStateBlock@@QAE@XZ	listed: unbooked, unreached
+00a5ee70	??1CBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00a5ee70	??_GCBankStateBlock@@UAEPAXI@Z	booked addr EQ (009fcca0, reached)
+00a5f290	??0CBankStateBlock@@QAE@XZ	listed: unbooked, unreached
+00a5f290	??1CBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00a5f290	??1CStreamingFontBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00a5f290	??_GCBankStateBlock@@UAEPAXI@Z	booked addr EQ (009fcca0, reached)
+00a63320	??0CFontBankStateBlock@@QAE@XZ	listed: unbooked, unreached
+00a63320	??1CBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00a63320	??_GCBankStateBlock@@UAEPAXI@Z	booked addr EQ (009fcca0, reached)
+00a63630	??0CBankStateBlock@@QAE@XZ	listed: unbooked, unreached
+00a63630	??1CBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00a63630	??_GCBankStateBlock@@UAEPAXI@Z	booked addr EQ (009fcca0, reached)
+00a63630	??1CFontBankStateBlock@@UAE@XZ	listed: unbooked, unreached
+00bdfd80	??1CMovableResource@@UAE@XZ	listed: unbooked, unreached
+00dac4f0	??0CBaseClass@@QAE@ABV0@@Z	listed: unbooked, unreached
+00dac4f0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00dac650	??0CBaseClass@@QAE@ABV0@@Z	listed: unbooked, unreached
+00dac650	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00db2a70	??0CBaseClass@@QAE@ABV0@@Z	listed: unbooked, unreached
+00db2a70	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached

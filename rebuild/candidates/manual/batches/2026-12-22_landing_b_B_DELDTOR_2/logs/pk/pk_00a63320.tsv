@@ -1,0 +1,6 @@
+# leaf ??_GCFontBankStateBlock@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CBankStateBlock@@UAE@XZ
+NOHOME_EQ	NOHOME_EQ	009fcca0	nohome	pickany	31	31	n	y	??_GCBankStateBlock@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFontBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@?A0x845082fe@@YAPAXXZ

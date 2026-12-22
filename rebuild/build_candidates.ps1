@@ -20973,7 +20973,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00594c10'
-        Module = '_global'
+        Module = 'std'
         Source = '00/59/CActiveFile_OnReadFinished_00594c10.cpp'
         TestSource = '00/59/CActiveFile_OnReadFinished_00594c10_test.cpp'
         PassPattern = 'AUTO_TINY_00594c10_TEST PASS'

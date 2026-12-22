@@ -6,30 +6,20 @@
 // Callees (CGameScriptInterface virtuals, retail slot / address; ghidra_out/cgsi_vtable_slots.tsv is 4 rows high here):
 //   EntitySetAsDamageable 516 0x0088EAD0, EntitySetAsKillable 517 0x0088EB30, EntitySetAsToAddToComboMultiplierWhenHit
 //   526 0x0088EBC0, SetWanderCentrePoint 763 0x008A23B0, SetWanderMinDistance 766 0x008A2690, SetWanderMaxDistance 769
-//   0x008A2950, SetScriptingStateGroup 784 0x008A36D0 (CScriptThing BY VALUE: inline CBase vtable 0x01231710 then
+//   0x008A2950, SetScriptingStateGroup 784 0x008A36D0 (CScriptThing BY VALUE: inline CBaseClass vtable 0x01231710 then
 //   CScriptThing vtable 0x01238C8C stored into the argument area, PImp copied with add-ref), EntitySheatheWeapons 506
 //   0x00890BA0; CScriptThing slot 7 GetHomePos() (+0x1c, C3DVector built straight into the argument area).
 // Layout: entity-script base as the landed CNOVI_Theresa::Init 0x00DAC4F0: vptr +0, CGameScriptInterface* +4, Me +8.
 // Naming wave 35: identity reg 00dabbd3 "NOVI_Guard" in 00dabac0; Alloc 00dac580; vtable 012d83c0 slot 2; PDB ?Init@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CNOVI_Guard::Init (wave3/labels_alloc.tsv); PDB ?Init@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Init@CNOVI_Guard@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+// Model (2026-12-22, kit B_DELDTOR_2): CScriptThing is the shared engine/CScriptThing.h with all 79 slots of the table 0x01238C8C (was a local model with a short table). Its empty destructor is inline, so the copies of 0x004AA840 and 0x004AB170 here equal those rows.
 #include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
-struct CBase {                                   // vtable 0x01231710
-    CBase() {}
-    virtual ~CBase();
-    virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
-    virtual C3DVector GetHomePos() const;        // CScriptThing slot 7 (+0x1c) 0x004AA9A0
-};
-struct CScriptThingImp;
-class CScriptThing : public CBase { public:                    // vtable 0x01238C8C, 12 bytes
-    CCountedPointer<CScriptThingImp> PImp;       // +0x04
-    CScriptThing(const CScriptThing& other) : CBase(), PImp(other.PImp) {}
-    virtual ~CScriptThing();
-    virtual C3DVector GetHomePos() const;
-};
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+#include "engine/CBaseClass.h"                          // vtable 0x01231710; ~CBaseClass 0x0099A2E0 (was a row-local struct CBase)
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+#include "engine/CScriptThing.h"                        // vtable 0x01238C8C (was a row-local model with a short table); the implicit copy expands here
+inline CScriptThing::~CScriptThing() { }               // 0x004AA840, inline in retail (the deleting destructor 0x004AB170 expands it)
 #include "engine/CGameScriptInterface.h"
 namespace NScript { class CQ_NewOakValeIntroScript; } using NScript::CQ_NewOakValeIntroScript;
 struct CQ_SunnyvaleMasterData;

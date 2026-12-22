@@ -22,13 +22,10 @@ public:
     ~CCharString();
     const CCharString& operator=(const char* text);           // 0x0099EFE0
 };
-class CStateBlock { public: unsigned char _data[0xc]; };
-class CFontBankStateBlock {                             // vtable 0x0129DA5C
-public:
-    virtual ~CFontBankStateBlock() { }
-    CStateBlock State;                                  // +0x04
-    CFontBankStateBlock() { }
-};
+#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
+#define FABLE_RETAIL_CFONTBANKSTATEBLOCK
+#define FABLE_RETAIL_CFONTBANKSTATEBLOCK_IMPLICIT_DTOR
+#include "engine/CFontBankStateBlock.h"                 // vtable 0x0129DA5C with its four retail slots
 class CFontDataBankEntry;
 #include "engine/CArray.h"
 

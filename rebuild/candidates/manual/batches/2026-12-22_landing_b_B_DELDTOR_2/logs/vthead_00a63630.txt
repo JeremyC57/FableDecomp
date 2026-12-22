@@ -1,0 +1,9 @@
+00a63630.obj ??_7CFontBankStateBlock@@6B@ retail 0129da5c slots 1 BAD notes 0
+  0 OK 00a63320 ??_ECFontBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00a632d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+00a63630.obj ??_7CFontDataBank@@6B@ retail 0129da84 slots 1 BAD notes 1
+  0 BAD 00a63b30 ??_ECFontDataBank@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 009d06f0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 19, 1 emitted (our table is short)
+GATE2 BAD

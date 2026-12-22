@@ -1,0 +1,4 @@
+?AutoTinyFinishRead_00594697@@YIXPAX0PAD@Z	00594697
+?Consume_00594697@@YIXPAX0PAD@Z	00594697
+?GetDefault@CStreamingFontBankStateBlock_Methods@@QAEXAAVCBankStateBlock@@@Z	00a5ee20
+?Set@C@@QAEXAAUP@@@Z	00a5ee40,00a632f0

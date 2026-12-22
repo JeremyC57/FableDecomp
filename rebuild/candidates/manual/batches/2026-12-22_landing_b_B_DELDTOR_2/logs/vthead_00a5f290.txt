@@ -1,0 +1,9 @@
+00a5f290.obj ??_7CStreamingFontBankStateBlock@@6B@ retail 0129d594 slots 1 BAD notes 0
+  0 BAD 00a5ee70 ?Apply@CStreamingFontBankStateBlock@@UAEXXZ want ??_GCStreamingFontBankStateBlock@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00a5ee20 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+00a5f290.obj ??_7CStreamingFontDataBank@@6B@ retail 0129d5cc slots 1 BAD notes 0
+  0 OK 00a5fa30 ??_ECStreamingFontDataBank@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 009d56c0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 19, 1 emitted (our table is short)
+GATE2 BAD

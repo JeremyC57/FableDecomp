@@ -1,6 +1,6 @@
 // CLocalDetailPrimitiveMesh::~CLocalDetailPrimitiveMesh() -- destroy the mesh's CEnginePrimitiveHandle member (+0x6c: tell the primitive it is losing its last handle, drop the counted Data pointer, CBaseClass base), then the CMovableResource base's inline destructor stores its vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDFD80, length 105 bytes.
-// Leaf: ??1CLocalDetailPrimitiveMesh
+// Leaf: ??1CLocalDetailPrimitiveMesh@@UAE@XZ
 // Naming (NF455, r454b): the destructor is virtual, ??1CLocalDetailPrimitiveMesh@@UAE@XZ as both PDB name sets spell it (was ??1CLocalDetailPrimitiveMesh@@QAE@XZ); the class stays
 //   `__declspec(novtable)` here, so the TU emits no vftable or deleting destructor for it and the object is unchanged.
 // Callees: the primitive's virtual slot 3 (+0x0C, with the handle) and slot 1 (+0x04, Destroy on the last
@@ -10,6 +10,7 @@
 // `Data = 0` releasing then storing zero twice, the member destructor releasing again); the mesh class is
 // `__declspec(novtable)` with an empty destructor, so only the base's inline destructor stores a vtable (after
 // the members are destroyed).
+// Model (2026-12-22, kit B_DELDTOR_2): CEnginePrimitiveHandle has one virtual, the destructor, as the table 0x0122F598 (the made-up v001 is gone), and CMovableResource is the shared class.
 #include "fable_compiler.h"
 class CEnginePrimitiveHandle;
 
@@ -55,7 +56,6 @@ public:
 class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598
 public:
     CIVCountedPointer Data;                        // +0x04
-    virtual void v001();
     FABLE_FORCEINLINE ~CEnginePrimitiveHandle()
     {
         if (Data.IsUnique())
@@ -64,10 +64,8 @@ public:
     }
 };
 
-class CMovableResource { public:                          // vtable 0x0129B860
-    virtual void v000();
-    ~CMovableResource() { }
-};
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#include "engine/CMovableResource.h"                      // vtable 0x0129B860; inline empty virtual destructor in slot 0, RelocateData pure
 struct __declspec(novtable) CLocalDetailPrimitiveMesh : CMovableResource {
     unsigned char          _pad04[0x68];
     CEnginePrimitiveHandle m_handle;               // +0x6c

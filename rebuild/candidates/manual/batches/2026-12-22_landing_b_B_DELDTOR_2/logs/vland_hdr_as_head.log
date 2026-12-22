@@ -1,0 +1,43 @@
+addr       parity           behav  name
+00594be8   WARN RELOC_NAME: ??$__destroy_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0ABU__false_type@0@@Z -> 00594697 labelled '_global::ForEachElem0x8__Dest_val_std__allocator__00594697'
+00594be8   WARN STANDIN_LEAF ??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ (catalog std::vector<std::pair<long,CDefPointer<CContextSensitiveItemDef const>>,std::allocator<std::pair<long,CDefPointer<CContextSensitiveItemDef const>>>>::~vector; names another function)
+00594be8   RELOCATION_MATCH PASS   ~vector
+00a5f290   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a5f290   WARN SHARED_HEADER_AVAILABLE CStreamingFontDataBank (engine/CStreamingFontDataBank.h)
+00a5f290   RELOCATION_MATCH PASS   CStreamingFontDataBank
+00a63630   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a63630   WARN SHARED_HEADER_AVAILABLE CFontDataBank (engine/CFontDataBank.h)
+00a63630   RELOCATION_MATCH PASS   CFontDataBank
+00dac650   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00dac650   RELOCATION_MATCH PASS   Init
+
+WINS: 4
+  00594be8 RELOCATION_MATCH std::vector<std::pair<long,CDefPointer<CContextSensitiveItemDef const>>,std::allocator<std::pair<long,CDefPointer<CContextSensitiveItemDef const>>>>::??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ
+  00a5f290 RELOCATION_MATCH CStreamingFontDataBank::??0CStreamingFontDataBank@@QAE@XZ
+  00a63630 RELOCATION_MATCH CFontDataBank::??0CFontDataBank@@QAE@XZ
+  00dac650 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Guard::?Init@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00a5ee20   MATCH            PASS   GetDefault
+00a632d0   MATCH            PASS   GetDefault
+00bdfd80   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00bdfd80   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00bdfd80   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bdfd80   RELOCATION_MATCH PASS   ~CLocalDetailPrimitiveMesh
+00db2a70   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db2a70   RELOCATION_MATCH PASS   Init
+
+WINS: 4
+  00a5ee20 MATCH CStreamingFontBankStateBlock::?GetDefault@CStreamingFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+  00a632d0 MATCH CFontBankStateBlock::?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+  00bdfd80 RELOCATION_MATCH CLocalDetailPrimitiveMesh::??1CLocalDetailPrimitiveMesh@@UAE@XZ
+  00db2a70 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWife::?Init@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00a5ee70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a63320   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dac4f0   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00dac4f0   RELOCATION_MATCH PASS   Init
+
+WINS: 3
+  00a5ee70 RELOCATION_MATCH CStreamingFontBankStateBlock::??_GCStreamingFontBankStateBlock@@UAEPAXI@Z
+  00a63320 RELOCATION_MATCH CFontBankStateBlock::??_GCFontBankStateBlock@@UAEPAXI@Z
+  00dac4f0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Theresa::?Init@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ

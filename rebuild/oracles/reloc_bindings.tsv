@@ -12993,8 +12993,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__destroy_aux@PAVCFlash@NCreatureHitNotification@@@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@0@@Z	004e366b	004e76fd
 ??_G?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@QAEPAXI@Z	004e41a1	004e7772
 ?Consume_0053cc6a@@YIXPAX0PAD@Z	0053cc6a	0053cda0
-?Consume_00594697@@YIXPAX0PAD@Z	00594697	00594be8
-?AutoTinyFinishRead_00594697@@YIXPAX0PAD@Z	00594697	00594c10
 ?AutoTinyFinishRead_005bbdcc@@YIXPAX0PAD@Z	005bbdcc	005bc080
 ??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z	005bc29e	005bc2d7
 ?AutoTinyFinishRead_00440bd0@@YIXPAX0PAD@Z	00440bd0	006568cf
@@ -47598,3 +47596,9 @@ __ehhandler$?PostFinish@CSequenceTrack@@QAEXPAX@Z	01214463	00c363e0
 ??0CUIDef@NUISystem@@QAE@ABV01@@Z	006303c0	006303c0
 ?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z	00a8b990	00a8b990
 ?RemoveBones@COptimisedMesh@QuadricOptimiserInternals@@UAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	00aca0c0	00aca0c0
+?GetDefault@CStreamingFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	00a5ee20	00a5ee20
+?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	00a5ee40	00a5ee40
+??_GCStreamingFontBankStateBlock@@UAEPAXI@Z	00a5ee70	00a5ee70
+?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	00a632d0	00a632d0
+?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	00a632f0	00a632f0
+??_GCFontBankStateBlock@@UAEPAXI@Z	00a63320	00a63320

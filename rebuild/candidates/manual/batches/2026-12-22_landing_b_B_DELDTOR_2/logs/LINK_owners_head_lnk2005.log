@@ -1,0 +1,1 @@
+00a632f0.obj : error LNK2005: "public: void __thiscall C::Set(struct P &)" (?Set@C@@QAEXAAUP@@@Z) already defined in 00a5ee40.obj

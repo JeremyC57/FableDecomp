@@ -2969,7 +2969,7 @@ address	name	length	bytes
 0045d2d1	CRegionDef::`scalar_deleting_destructor'	38	568bf18d4e50e88191ffff8bcee81d30fdfff644240801740756e8cc167a00598bc65ec20400
 006582df	CVillageTaskBase::`scalar_deleting_destructor'	34	568bf1c70630a82501e843213400f644240801740756e8c2665a00598bc65ec20400
 00581353	std::vector<CDefPointer<CTattooDef const>,std::allocator<CDefPointer<CTattooDef const> >>::~vector	35	51568bf18b56048b0e8d44240750e8a5f6ffff8b3685f6740756e8a2d66700595e59c3
-00594c10	_global::StdList_Dtor_00594c10	35	51568bf18b56048b0e8d44240750e874faffff8b3685f6740756e8e59d6600595e59c3
+00594c10	std::vector<std::pair<long,CDefPointer<CContextSensitiveItemDef const>>>::_M_clear	35	51568bf18b56048b0e8d44240750e874faffff8b3685f6740756e8e59d6600595e59c3
 005b31ac	std::vector<CDefPointer<CThingBaseDef const>,std::allocator<CDefPointer<CThingBaseDef const>>>::~vector	35	51568bf18b56048b0e8d44240750e82af5ffff8b3685f6740756e849b86400595e59c3
 005b31ec	std::vector<CDefPointer<const CThingBaseDef> >::_M_clear	35	51568bf18b56048b0e8d44240750e8eaf4ffff8b3685f6740756e809b86400595e59c3
 005bc080	std::vector<std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>,std::allocator<std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>>>::~vector	35	51568bf18b56048b0e8d44240750e839fdffff8b3685f6740756e875296400595e59c3

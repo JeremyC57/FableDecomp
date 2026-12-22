@@ -1,0 +1,7 @@
+# leaf ?Init@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	0099a2f0	b	pickany	9	9	n	n	??0CBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@UCScriptThingImp@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCScriptThingImp@@@@QAE@XZ
+EQ	EQ	004abe90	b,c	pickany	33	33	n	n	??0CScriptThing@@QAE@ABV0@@Z
+NEQ	NEQ	004ab170	c	pickany	30	87	n	y	??_GCScriptThing@@UAEPAXI@Z

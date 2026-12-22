@@ -16,15 +16,30 @@
 #include "engine/CBankStateBlock.h"
 class CFontBankStateBlock : public CBankStateBlock {
 public:
+#ifndef FABLE_RETAIL_CFONTBANKSTATEBLOCK_IMPLICIT_DTOR
     virtual ~CFontBankStateBlock();
+#else
+    // Row 0x00A63320: no destructor declared, so VC7.1 makes the implicit one (FableWin.pdb and Ego_r.pdb type records: compiler-generated); its ??_G then
+    //   stores only the CBankStateBlock vtable, as retail's does. Needs FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR.
+#endif
     virtual void GetDefault(CBankStateBlock& block);                     // slot 1  0x00A632D0
     virtual unsigned long CreateCRC();                                   // slot 2  0x00A63890
 protected:
     virtual void Set(const CBankStateBlock* block);                      // slot 3  0x00A632F0
 public:
+#ifdef FABLE_RETAIL_CFONTBANKSTATEBLOCK_STATE
+    // Opt-in (rows 0x00A632D0 GetDefault, 0x00A632F0 Set): the nested block with its members, Ego_r.pdb type record (size 0xc). Same layout.
+    struct CStateBlock {
+        long FontHeight;                                                 // +0x00
+        long FontWeight;                                                 // +0x04
+        bool Italics;                                                    // +0x08
+    };
+    CStateBlock   State;                                                 // +0x04
+#else
     unsigned char State[0xc];                                        // +0x04 CStateBlock
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CFontBankStateBlock) == 0x10);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CFontBankStateBlock) == 0x10);
 #else
 
 #pragma pack(push, 1)

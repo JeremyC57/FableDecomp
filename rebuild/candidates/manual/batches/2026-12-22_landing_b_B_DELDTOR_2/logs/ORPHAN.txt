@@ -1,0 +1,9 @@
+orphan check: 5 symbols leave the tables; 1 of them are still a landed row's live self (Leaf line, naming_status reader; 14402 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 29021 landed candidate objects
+orphan check: preprocessor cache 29001 hits, 20 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29002 hits, 19 compiled ($S/orphan_cache)
+  ?AutoTinyFinishRead_00594697@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Consume_00594697@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDefault@CStreamingFontBankStateBlock_Methods@@QAEXAAVCBankStateBlock@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set@C@@QAEXAAUP@@@Z: 0 landed objects define or reference it, 0 not cleared
