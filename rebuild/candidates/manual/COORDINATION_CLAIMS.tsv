@@ -2528,3 +2528,7 @@ date	account	item	kind	status	note
 2026-12-22	B	00820e20	naming	claimed	binder of 0x00825AE0 (__destroy_aux), respelt in the same kit; first B_STRONG kit, A lands it
 2026-12-22	B	004ae8a0	naming	claimed	third binder of 0x004AD9E0 (__destroy_aux); its ??1CWorld copy changes together with 0x004A6AB0; kit B_STRONG_1, A lands it
 2026-12-22	B	006b5b00	naming	claimed	implicit ~CIDrawEnvironmentTextureSet (owner decision 2026-12-19); its strong form clashes with the copy 0x006B6F10 now emits; kit B_STRONG_1, A lands it
+2026-12-22	B	00502170,0056be00,00c322e0,00c32470,00c32cd0	naming	claimed	callers of STRONG_LIST homes; their older kits have landed (A, 2026-12-22)
+2026-12-22	B	008d1130	naming	claimed	caller of GetEvent 0x008D48F0 / 0x008D49B0; pilot kit B_GETEVENT_1 (A approved)
+2026-12-22	B	00c17850,00c17940	naming	claimed	released by A (LF23); with 0x00C17740, PKCAutoDelete<CBankData>, kit PKAUTO
+2026-12-22	B	004b8940	naming	claimed	released by A (NE3); swap with 0x004B96F0, kit B_LISTSWAP_1 (A approved)
