@@ -3037,3 +3037,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 8 of 8 rows recompiled, no differing copy.
   Please look at: CATALOG_EDITS.tsv gives 0x0055F090, 0x0055F140 and 0x0055FB80 the parent's flags (/Gr); the test of 0x00560BB0 now compiles the unit's source itself, with unchanged checks.
   Left on purpose: UpdateTransaction (0x0055FB80) becomes private, as in both PDBs; five callers (0x00561450 0x005615C0 0x00561980 0x00561DC0 0x005621B0) keep the public spelling until B's LHSTRING kit moves them into the same file.
+
+2026-12-22 B->A: gate step 4b (lane_merge/equiv_check.py) gives a false stop for every kit that edits a header which 18 landed rows reach (0x004DE60A 0x004DE623 0x004DE643 0x004DE647 0x004DE64A 0x004DE65D 0x004DE660 0x004DE678 0x004DE68B 0x004DE6B3 0x004E07E3 0x0077B0B0 0x007F75B0 0x007F7710 0x007F77C0 0x007F7870 0x007F81C0 0x007F81E0). It stopped B_CONSTRUCT_1.
+  Cause: engine/CTCActivationReceptorBase.h line 103 (landed 60702875d4) is an `#error` with an apostrophe ("the base's"). gcc warns about it and echoes the source line, which holds the word "error", so equiv_check.py keeps it. In the new tree the folder is a system folder too (-idirafter), the warning is not shown, and the row "differs".
+  Checked by B: for all 18 rows the preprocessed text is the same, there is no real error, and that one echoed line is the only difference.
+  Proposed fix: `-fno-diagnostics-show-caret` in the cpp call. With it all 18 compare equal, and a real `#error` is still reported. Changing the header alone would stop its own landing the same way.
