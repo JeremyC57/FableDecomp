@@ -1,0 +1,10 @@
+# leaf ?ReadFromFile@C3DMeshFileUniqueVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULong@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@?$CArray@K@@QAEPAKPAK0@Z
+NEQ	NEQ	00464ace	a	pickany	27	188	y	y	?_M_insert_overflow@?$CArray@K@@QAEXPAKABKABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@?$CArray@K@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$CArray@K@@QAEXABK@Z

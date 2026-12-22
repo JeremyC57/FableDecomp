@@ -1,0 +1,9 @@
+??0?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@QAE@ABVCThingFilter_IsNotList@@ABVCThingFilter_IsWithinArea@@ABUCThingFilter_IsAffectedByObstructions@@@Z
+??0?$CRetailVector@PAVCThingCreatureBase@@@@QAE@XZ
+??0CKeepOutOffSmearedOutLine@@QAE@ABVC3DVector@@0M@Z
+??0CThingFilter_IsAffectedByObstructions@@QAE@XZ
+??0CThingFilter_IsNotList@@QAE@ABU?$CRetailVector@UCIntelligentPointer@@@@@Z
+??0CThingFilter_IsWithinArea@@QAE@ABVC3DVector@@0M_N@Z
+??1?$CRetailVector@PAVCThingCreatureBase@@@@QAE@XZ
+?begin@?$CRetailVector@PAVCThingCreatureBase@@@@QBEPAPAVCThingCreatureBase@@XZ
+?end@?$CRetailVector@PAVCThingCreatureBase@@@@QBEPAPAVCThingCreatureBase@@XZ

@@ -1,6 +1,8 @@
 // std::remove_copy_if(NPlayerTargeting::CTargetPoint* first, NPlayerTargeting::CTargetPoint* last, NPlayerTargeting::CTargetPoint* result, CTargetPointIsNotEnemyOfThing pred) -- copy the target points whose thing is null, flagged dead or an enemy of pred.Thing to result; returns the new end
 // Flags: /Gr
-// Leaf: remove_copy_if
+// Leaf: ??$remove_copy_if@PAUCTargetPoint@NPlayerTargeting@N00807b70@@PAU123@UCTargetPointIsNotEnemyOfThing@3@@N00807b70@@YIPAUCTargetPoint@NPlayerTargeting@0@PAU120@00UCTargetPointIsNotEnemyOfThing@0@@Z
+// Link-first (strong-copy rows, 2026-12-22): 0x0076D2F0 is the static CTCEnemy::AreThingsEnemies (Ego_r.pdb, FableWin.pdb; engine/CTCEnemy.h), where
+//   the row declared one in its own namespace. CThing and CIntelligentPointer come from the shared headers.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe @ 0x00807B70, 167 bytes (/O2). Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50,
 // SetPItem 0x00A01B90, CTCEnemy::AreThingsEnemies 0x0076D2F0 (`__fastcall`, landed label).
@@ -14,29 +16,21 @@
 // `push ecx` slot), result + the 4-byte predicate on the stack (`ret 8`).
 // Label correction: catalog `_Remove_if<CTargetPoint*,CTargetPointIsNotEnemyOfThing>` is the remove_copy_if
 // half (the caller inlines find_if and calls this from the element after the hit).
-namespace N00807b70 {
-struct CThing {                                           // retail flag byte only
-    unsigned char _pad00[0x91];
-    unsigned char Dead : 1;                               // +0x91 bit 0
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                      // +0x04
-    CThing* GetPItem() const;                             // 0x00A01B50
-    void SetPItem(CThing* item);                          // 0x00A01B90
-};
-template <class T> struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        SetPItem(other.GetPItem());
-        return *this;
-    }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CTCENEMY_ARETHINGSENEMIES
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCEnemy.h"
 #include "engine/C3DVector.h"
-struct CTCEnemy {
-    static bool AreThingsEnemies(CThing* a, CThing* b);   // 0x0076D2F0
-};
+namespace N00807b70 {
 namespace NPlayerTargeting {
 struct CTargetPoint {                                     // 0x1c bytes
     CIntelligentPointer<CThing> PThing;                   // +0x00
@@ -50,8 +44,8 @@ struct CTargetPointIsNotEnemyOfThing {                    // _anon_58ED6966::CTa
     CThing* Thing;                                        // +0x0
     bool operator()(const CTargetPoint& tp) const
     {
-        return tp.PThing.GetPItem() != 0 && !tp.PThing.GetPItem()->Dead
-            && !CTCEnemy::AreThingsEnemies(Thing, tp.PThing.GetPItem());
+        return tp.PThing.Get() != 0 && !tp.PThing.Get()->IsDead()
+            && !CTCEnemy::AreThingsEnemies(*Thing, *tp.PThing.Get());
     }
 };
 template <class _InputIter, class _OutputIter, class _Predicate>

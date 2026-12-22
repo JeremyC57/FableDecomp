@@ -1,0 +1,2 @@
+0064a1ae pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 005840a6's copy
+00787e12 pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 005840a6's copy

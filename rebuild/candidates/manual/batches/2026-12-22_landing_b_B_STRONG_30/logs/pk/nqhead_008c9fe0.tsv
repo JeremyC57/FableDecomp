@@ -1,0 +1,4 @@
+00669580	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z
+00669d30	?CalcAndLookup@CSpecialEffectsDef@@QAE_NABVCCharString@@PAJ@Z
+006e0be0	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

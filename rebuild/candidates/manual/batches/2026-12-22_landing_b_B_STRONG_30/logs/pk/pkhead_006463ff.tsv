@@ -1,0 +1,5 @@
+# leaf ?Update@CQuestInfoElementBar@@QAE_NXZ  source_a=yes  
+NEQ	NEQ	0040dce0	a	strong	22	21	y	y	?IS_THING_ALIVE_RAW@@YI_NPBQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@$$CBVCThingPhysical@@@@QBEPBVCThingPhysical@@XZ

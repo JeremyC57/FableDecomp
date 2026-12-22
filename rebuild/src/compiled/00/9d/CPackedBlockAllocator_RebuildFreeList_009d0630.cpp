@@ -1,3 +1,6 @@
+// Leaf: ?RebuildFreeList@CPackedBlockAllocator@@QAEXXZ
+// Link-first (strong-copy rows, 2026-12-22): the growth path is STLport's own vector<unsigned long>::_M_insert_overflow 0x00464ACE from the shared
+//   headers (called out of line), where the row had a stand-in.
 // CPackedBlockAllocator::RebuildFreeList() -- when the free list is empty, collect the index of every active block that still has free slots, then sort the list with the allocator's block comparator
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D0630, length 192 bytes (manifest label correct).
 // Callees: the STLport vector<long> reallocating insert @ 0x00464ACE (push_back's grow path; landed as
@@ -10,41 +13,12 @@
 // final insertion sort -- with a 4-byte comparator that holds the allocator. The block index is
 // address-taken by push_back(const long&), so it is homed in a frame slot each iteration; the comparison
 // against the unsigned block count is unsigned (`jb`).
-#include <new>
-
-struct SScalarTag { SScalarTag() { } };
-
-template<class T1, class T2> inline void Construct(T1* p, const T2& value) { new (p) T1(value); }
-
-struct CRetailVector_dword {
-    long* first;
-    long* last;
-    long* end;
-    void InsertGrow_00464ace(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00464ACE
-    bool empty() const { return first == last; }
-    void push_back(const long& value)
-    {
-        if (last != end) {
-            Construct(last, value);
-            ++last;
-        }
-        else
-            InsertGrow_00464ace(last, value, SScalarTag(), 1, true);
-    }
-};
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the vector growth template (InsertGrow, instantiated in retail's TU): reads the value through its const
-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
-__declspec(noinline) void CRetailVector_dword::InsertGrow_00464ace(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail)
-{
-    long* p = (long*)GrowVectorStorage_s7(this, count);
-    if (p)
-        *p = value;
-    
-}
-#pragma auto_inline(on)
-
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#include "engine/CArray.h"
 class CPackedBlockAllocator;
 
 struct CFreeBlockCompare {                         // orders free-block indices through the allocator
@@ -63,11 +37,11 @@ template<class Size> inline Size Lg(Size n)
     return k;
 }
 
-inline void Sort(long* first, long* last, CFreeBlockCompare comp)
+inline void Sort(unsigned long* first, unsigned long* last, CFreeBlockCompare comp)
 {
     if (first != last) {
-        IntrosortLoop_009d48c0(first, last, (long*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort_009d3ed0(first, last, comp);
+        IntrosortLoop_009d48c0((long*)first, (long*)last, (long*)0, Lg(last - first) * 2, comp);
+        FinalInsertionSort_009d3ed0((long*)first, (long*)last, comp);
     }
 }
 
@@ -84,18 +58,18 @@ public:
     unsigned char       _pad08[0x18];              // +0x08
     CBlock*             Blocks;                    // +0x20
     unsigned char       _pad24[0xbc];              // +0x24
-    CRetailVector_dword FreeBlocks;                // +0xe0
+    std::vector<unsigned long> FreeBlocks;                // +0xe0
     void RebuildFreeList();
 };
 
 void CPackedBlockAllocator::RebuildFreeList()
 {
     if (FreeBlocks.empty()) {
-        for (long i = 0; i < NumBlocks; ++i) {
+        for (unsigned long i = 0; i < NumBlocks; ++i) {
             CBlock& block = Blocks[i];
             if (block.Active && block.NumFreeSlots > 0)
                 FreeBlocks.push_back(i);
         }
-        Sort(FreeBlocks.first, FreeBlocks.last, CFreeBlockCompare(this));
+        Sort(FreeBlocks.begin(), FreeBlocks.end(), CFreeBlockCompare(this));
     }
 }

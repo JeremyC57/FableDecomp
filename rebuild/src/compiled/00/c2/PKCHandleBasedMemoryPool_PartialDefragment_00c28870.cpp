@@ -1,5 +1,6 @@
 // PKCHandleBasedMemoryPool::PartialDefragment(long size) -- make room for `size` bytes without a full defragment: first grow the largest free area by moving its movable neighbours away; then walk the free lists from the largest area's bucket down, trying (at most MaxBlocksToTryOnPartialDefrag) small free areas not tried before: grow each until it fits, remembering the ones that would not grow; 1 when a free area of `size` exists
 // Leaf: ?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+// Link-first (strong-copy rows, 2026-12-22): TestIfAreaIsGrowable 0x00C28120 is declared only; the row's strong second body is gone.
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C28870, 522 bytes, thiscall `ret 4`, EH-framed (state 0: the vector of tried areas).
 //   Callers: Allocate 0x00C28C20 (twice; it binds this spelling). The libpk build of the engine's
@@ -354,31 +355,7 @@ void PKCHandleBasedMemoryPool::UpdateLargestFreeArea()                        //
     LargestFreeArea = 0;
 }
 
-int PKCHandleBasedMemoryPool::TestIfAreaIsGrowable(CHeader* area, long required)   // 0x00C28120
-{
-    char* start = (char*)(area + 1);
-    char* end = start + area->Size + area->Padding;
-    if (end - start >= required)
-        return 1;
-    CHeader* header = area->PrevContiguous;
-    while (header) {
-        if (header->Status != 'N' && (header->Locked || !CanMoveResource(header->Resource, header->Handle)))
-            break;
-        start = (char*)(header + 1);
-        if (end - start >= required)
-            return 1;
-        header = header->PrevContiguous;
-    }
-    header = area->NextContiguous;
-    while (header) {
-        if (header->Status != 'N' && (header->Locked || !CanMoveResource(header->Resource, header->Handle)))
-            break;
-        if ((char*)(header + 1) + header->Size + header->Padding - start >= required)
-            return 1;
-        header = header->NextContiguous;
-    }
-    return 0;
-}
+
 
 int PKCHandleBasedMemoryPool::GrowFreeArea(CHeader*& area)                    // 0x00C286F0
 {

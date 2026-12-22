@@ -1,4 +1,5 @@
-// PKCHandleBasedMemoryPool::TestIfAreaIsGrowable(CHeader*,int) -- test adjacent movable blocks.
+// Leaf: ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z
+// PKCHandleBasedMemoryPool::TestIfAreaIsGrowable(CHeader*,long) -- test adjacent movable blocks.
 // Retail 00c28120,210 bytes. Genuine virtual CanMoveResource native slot1.
 // Actual donor header retained for reference; native virtual slots differ: retail
 // MoveResource at0, CanMoveResource at1; donor slot0 is deleting destructor.
@@ -12,7 +13,7 @@ struct CHeader {
 class PKCHandleBasedMemoryPool { public:
  virtual void MoveResource(void*,int,void*,void*,unsigned int); // native slot0
  virtual int CanMoveResource(void*,int); // native slot1; full EAX tested
- int TestIfAreaIsGrowable(CHeader*,int);
+ int TestIfAreaIsGrowable(CHeader*,long);
  int GrowFreeArea(CHeader*&);
  void RemoveFreeArea(CHeader*); // 00c27f50
  CHeader* FindFreeArea(int); // 00c27fd0
@@ -26,7 +27,7 @@ FABLE_STATIC_ASSERT(offsetof(CHeader,PrevContiguous)==24);
 FABLE_STATIC_ASSERT(offsetof(CHeader,NextContiguous)==28);
 #endif
 
-int PKCHandleBasedMemoryPool::TestIfAreaIsGrowable(CHeader* area,int required) {
+int PKCHandleBasedMemoryPool::TestIfAreaIsGrowable(CHeader* area,long required) {
  char* start=(char*)(area+1);
  char* end=start+area->Size+area->Padding;
  if(end-start>=required)return 1;

@@ -1,5 +1,8 @@
 // NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::Update() -- track the bar's thing: refresh value/max and a red-to-green colour from its health, or re-acquire it by UID once its map's region is the current one
 // Leaf: ?Update@CQuestInfoElementBar@@QAE_NXZ
+// Link-first (strong-copy rows, 2026-12-22): IS_THING_ALIVE is the shared engine/ThingAlive.h template under its PDB name (FableWin.pdb), kept out
+//   of line (_NOINLINE), where the row had a strong same-file stand-in for 0x0040DCE0.
+//   CThing, CThingPhysical and CIntelligentPointer come from the shared headers.
 // Naming wave 18: the global stand-in g_pGame (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail 0x006463FF, 360 bytes, size-optimised TU (#pragma optimize("s"): ebp frame, `leave`, unaligned entry).
@@ -11,47 +14,25 @@
 // Layout: Ego_r.pdb CQuestInfoElementBar shifted by -4 up to ThingUID: Value +0x1C, MaxValue +0x20, MinValue +0x24,
 // Colour +0x28 (B,G,R,A), ThingValid +0x38, PThing +0x39 (unaligned: pack(1)), ThingUID +0x48, ThingMapNumber +0x50.
 // Shape: the current-region call is the LEFT operand of `==` (VC keeps the source order of the compare and calls the
-// right side first); the re-acquired pointer is a named local assigned with operator= (lea/push); a same-TU
-// auto_inline(off) body of the raw IS_THING_ALIVE tells VC the address-taken `thing` does not escape, so it shares
+// right side first); the re-acquired pointer is a named local assigned with operator= (lea/push); the visible
+// IS_THING_ALIVE body tells VC the address-taken `thing` does not escape, so it shares
 // its frame word with the region compare's spill (0xC frame instead of 0x10).
 #pragma optimize("s", on)
-class CThing;
-class CThingPhysical { public:
-    unsigned char _pad00[0x8e];
-    short         MapNumber;                       // +0x8e
-    unsigned char _pad90;
-    unsigned char Flags91;                         // +0x91 (0x20: hidden)
-    unsigned char _pad92[0xb0 - 0x92];
-    float         MaxHealth;                       // +0xb0
-    float         Health;                          // +0xb4
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer(T* item);                  // 0x00655145
-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x00655180
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-bool __fastcall IS_THING_ALIVE(const CIntelligentPointer<CThingPhysical>* p);   // 0x00655D04 (stand-in: the template spelling
-// ??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPhysical@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z draws a /alternatename directive)
-#pragma auto_inline(off)
-bool __fastcall IS_THING_ALIVE_RAW(CThing* const* p)                            // 0x0040DCE0 (same-TU stand-in)
-{
-    const CThingPhysical* thing = (const CThingPhysical*)*p;
-    return thing && !(thing->Flags91 & 1);
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_ITEM_NE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_MAXHEALTH
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingPhysical.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#include "rebuild_abi.h"
+#include "engine/ThingAlive.h"
 class CThingManager { public:
     CThing* GetPThingWithUID(unsigned __int64 uid);  // 0x0051ED80
 };
@@ -96,13 +77,13 @@ struct CQuestInfoElementBar {
 
 bool CQuestInfoElementBar::Update()
 {
-    if (IS_THING_ALIVE((const CIntelligentPointer<CThingPhysical>*)&PThing)) {
-        if (PThing.GetPItem()->Flags91 & 0x20)
+    if (IS_THING_ALIVE(PThing)) {
+        if (PThing.Get()->IsInLimbo())
             return true;
-        ThingMapNumber = PThing.GetPItem()->MapNumber;
-        Value = PThing.GetPItem()->Health;
+        ThingMapNumber = PThing.Get()->GetCurrentMapNumber();
+        Value = PThing.Get()->GetHealth();
         MinValue = 0.0f;
-        MaxValue = PThing.GetPItem()->MaxHealth;
+        MaxValue = PThing.Get()->GetMaxHealth();
         if (MaxValue > MinValue && Value >= MinValue && MaxValue >= Value) {
             float ratio = Value / (MaxValue - MinValue);
             if (ratio > 1.0f)
@@ -116,7 +97,7 @@ bool CQuestInfoElementBar::Update()
         CWorldMap* map = world->GetWorldMap();
         if (map->GetLoadedRegion() == map->GetRegionNumberMapIsIn(ThingMapNumber)) {
             CThing* thing = world->GetThingManager()->GetPThingWithUID(ThingUID);
-            if (IS_THING_ALIVE_RAW(&thing)) {
+            if (IS_THING_ALIVE(thing)) {
                 CIntelligentPointer<const CThingPhysical> found((const CThingPhysical*)thing);
                 PThing = found;
             }

@@ -1,0 +1,6 @@
+??0SScalarTag@@QAE@XZ
+?AllocateOccluderHandle@CEngineOcclusionManager@@QAEKXZ
+?__copy_trivial@@YAPAXPBX0PAX@Z
+?clear@CHandleVector@@QAEXXZ
+?empty@CHandleVector@@QBE_NXZ
+?push_back@CHandleVector@@QAEXABK@Z

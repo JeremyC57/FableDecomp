@@ -3,7 +3,9 @@
 //   and stripifier, the LOD defaults (0, 0.025, 0.04, 0.065; 12.5%, 5 faces; anim match 0.2), no texture bank, group block size 18,
 //   3 bones per vertex, DP3 bump off, a new animation manager observed by this bank, zero unload delays on the animation /
 //   physics / mesh-stats banks, unloadable memory 0, unload delay 5 frames, 64 particle faces, and the static-map flag set
-// Leaf: ??0CMeshDataBank
+// Leaf: ??0CMeshDataBank@@QAE@XZ
+// Link-first (strong-copy rows, 2026-12-22): the growth path is STLport's own vector<unsigned long>::_M_insert_overflow 0x00464ACE from the shared
+//   headers (called out of line), where the row had a stand-in.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A27030, 800 bytes (plain `ret`). Vtable 0x0129CE94 = CMeshDataBank (rtti-vtables).
 // Callees: CBankFile::CBankFile 0x009D5F80, CCharString() 0x0099E4B0, CResourceBank() 0x009FC5F0, malloc 0x00BFEA0E (the
@@ -24,9 +26,12 @@
 //   __true_type user ctor.
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 
-inline void* operator new(unsigned int, void* where) { return where; }
-
-struct __true_type { __true_type() { } };
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#include "stlport/fable_containers.h"
 
 namespace N_009d5f80 { struct CBankFile {
     virtual void v00();
@@ -66,18 +71,6 @@ template <class T> class CArray { public:                  // retail 12 bytes: S
     CArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
 };
 
-struct CULongArray : CArray<unsigned long> {
-    void _M_insert_overflow(unsigned long* position, const unsigned long& x, const __true_type& tag,
-                            unsigned long fillLength, bool atEnd);   // 0x00464ACE
-    void push_back(const unsigned long& x)
-    {
-        if (_M_finish != _M_end_of_storage._M_data) {
-            new (_M_finish) unsigned long(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
 
 // Name fix (agentNF27, 2026-11-12, FAM10 NAME_FIXES): the three members are the shared CCountedPointer<T> and their out-of-line
 //   Resets are FableWin.pdb ?Reset@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAEXPAVC3DQuadricBasedMeshOptimiser@@@Z 0x00A29F50,
@@ -188,7 +181,7 @@ class CMeshDataBank : public CBankFile { public:
     CLipSyncMap                                 LipSyncAnimations;       // +0x3c8
     CGraphicDataBank*                           TextureBank;             // +0x3d4
     bool                                        DP3BumpEnable;           // +0x3d8
-    CULongArray                                 GroupBlockSizes;         // +0x3dc
+    std::vector<unsigned long>                              GroupBlockSizes;         // +0x3dc
     unsigned long                               MaxBonesPerVertex;       // +0x3e8
     unsigned long                               MaxParticleMeshFacesToRepeat; // +0x3ec
     CCountedPointer<C3DQuadricBasedMeshOptimiser> MeshOptimiser;           // +0x3f0

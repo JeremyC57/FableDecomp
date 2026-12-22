@@ -22710,7 +22710,7 @@ address	symbol	status	leaf_given
 00c27fd0	?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c27fd0@@J@Z	MATCH	FindFreeArea
 00c28050	?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ	MATCH	?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ
 00c28080	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ	MATCH	UpdateLargestFreeArea
-00c28120	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@H@Z	MATCH	TestIfAreaIsGrowable
+00c28120	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z	MATCH	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z
 00c28200	?ClearFreeLists@PKCHandleBasedMemoryPool@@QAEXXZ	MATCH	?ClearFreeLists@PKCHandleBasedMemoryPool@@
 00c28240	?Initialise@CHandleBasedMemoryPool_Methods@@QAEXJJ@Z	RELOCATION_MATCH	?Initialise@CHandleBasedMemoryPool_Methods@@
 00c28290	?ResizeArea_00c28290@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z	RELOCATION_MATCH	?ResizeArea_00c28290@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z

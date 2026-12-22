@@ -1,0 +1,4 @@
+0043dbf0	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z
+0076d2f0	?AreThingsEnemies@@YI_NPBVCThing@@0@Z
+0076d4f0	?AreThingsAllies@@YI_NPBVCThing@@0@Z
+00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

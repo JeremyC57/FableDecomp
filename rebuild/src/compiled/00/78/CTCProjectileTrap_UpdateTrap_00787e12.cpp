@@ -1,5 +1,10 @@
 // CTCProjectileTrap::UpdateTrap() -- per-frame trap logic: target the hero when the current target is gone, turn the trap's look component toward the target, then count the idle/shot timers down and fire (or go idle after a full round)
 // Leaf: ?UpdateTrap@CTCProjectileTrap@@MAEXXZ
+// Link-first (strong-copy rows, 2026-12-22): IS_THING_ALIVE is the shared engine/ThingAlive.h template under its PDB name (FableWin.pdb), kept out
+//   of line (_NOINLINE), where the row had strong same-file stand-ins for 0x0040DCE0 and 0x004CC340.
+//   CThing, its component lookup and CIntelligentPointer come from the shared headers.
+// Pick-any: ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z (engine/CThing.h, home 0x004118C0), a frame-pointer copy that nothing in this TU calls;
+//   it is identical to the copy landed 0x005840A6 emits. The home comes first in link order.
 // Plan phase 3 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Naming wave 18: the interface-presence stand-in CComponentBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -18,21 +23,13 @@
 //   SecondsIdle +0x5C (def bodies sit 4 bytes low).
 // Shape: the hero is a named local passed by const reference (frame word [ebp-4]); the assignment goes through the implicit
 //   conversion temporary; the look component is HasTC + the end/hit ternary lookup.
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#include "engine/CVectorMap.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-class CTCBase;
-class C3DVector;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing {
-public:
-    unsigned char    _pad00[0x20];
-    std::bitset<274> UsingComponents;                   // +0x20
-    CInterfaceMap    m_interfaces;                      // +0x44
-    const C3DVector& GetPos() const;                     // 0x004C73D0
-};
+#include "engine/CThing.h"
 class CThingPlayerCreature : public CThing { };
 class CTCLook { public:
     void LookAtPos(const C3DVector& position, long priority);   // 0x00753E90
@@ -52,39 +49,15 @@ class CPlayer { public:
 //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
-class CBaseObject;
-struct CBaseIntelligentPointer {                        // vptr +0x00
-    void* m_pInfo;                                      // +0x04
-    CBaseObject* GetPItem() const;                           // 0x00A01B50
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10 Ego_r/FableWin ??1CBaseIntelligentPointer@@UAE@XZ (virtual)
-};
-template <class T> class CIntelligentPointer;
-template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:
-    CIntelligentPointer(CThing* thing);          // 0x004A96F0
-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x004A9760
-};
-bool __fastcall IS_THING_ALIVE(const CIntelligentPointer<CThing>* pointer);   // 0x004CC340
-bool PointerAliveSink_s7(CThing* item);   // stand-in: the dead-flag test
-#pragma auto_inline(off)
-// Same-TU body of IS_THING_ALIVE<CIntelligentPointer<CThing> > (0x004CC340, __fastcall): reads the pointer only.
-__declspec(noinline) bool __fastcall IS_THING_ALIVE(const CIntelligentPointer<CThing>* pointer)
-{
-    CThing* item = ((CThing*)pointer->GetPItem());
-    if (item == 0)
-        return false;
-    return PointerAliveSink_s7(item);
-}
-#pragma auto_inline(on)
-bool __fastcall IS_THING_ALIVE(CThing* const& thing);  // 0x0040DCE0
-#pragma auto_inline(off)
-// Same-TU body of IS_THING_ALIVE<CThing*> (0x0040DCE0, __fastcall): reads the pointer through its const reference only.
-__declspec(noinline) bool __fastcall IS_THING_ALIVE(CThing* const& thing)
-{
-    if (thing == 0)
-        return false;
-    return PointerAliveSink_s7(thing);
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_ITEM_NE
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#include "rebuild_abi.h"
+#include "engine/ThingAlive.h"
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -134,21 +107,16 @@ void CTCProjectileTrap::UpdateTrap()
 {
     if (!Triggered || !Active)
         return;
-    if (!IS_THING_ALIVE(&PTarget)) {
+    if (!IS_THING_ALIVE(PTarget)) {
         CThing* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
         if (IS_THING_ALIVE(hero))
             PTarget = hero;
     }
-    if (!IS_THING_ALIVE(&PTarget))
+    if (!IS_THING_ALIVE(PTarget))
         return;
-    CThing* thing = ParentThing;
-    if (thing->UsingComponents.test(0x43)) {
-        long key = 0x43;
-        CInterfaceMap* map = &thing->m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)key);
-        CTCLook* look = (CTCLook*)((it == map->end() || 0x43 < it->first) ? map->end() : it)->second;
-        look->LookAtPos(((CThing*)PTarget.GetPItem())->GetPos(), 0x17);
-    }
+    CTCLook* look;
+    if (ParentThing->GetTC(TCI_LOOK, &look))
+        look->LookAtPos(PTarget.Get()->GetPos(), 0x17);
     if (IdleTimer > 0) {
         --IdleTimer;
     } else {

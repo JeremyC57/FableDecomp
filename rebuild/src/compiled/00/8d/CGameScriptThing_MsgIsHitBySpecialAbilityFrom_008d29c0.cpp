@@ -1,5 +1,7 @@
 // CGameScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility heroAbility, const CCharString& name) const -- whether this live thing was hit, during the current script frame interval, by the given special ability (entity event 27) from a live performer whose script name matches (any performer for an empty name)
 // Leaf: ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
+// Link-first (strong-copy rows, 2026-12-22): the call at 0x0040DCE0 is the PDB template IS_THING_ALIVE<CThing*> (engine/ThingAlive.h), declared
+//   only, where the row defined a strong stand-in on CThingNative*.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first); the local's flattened PImp_Data / PImp_Info reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -9,7 +11,7 @@
 //   (`?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z`).
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the component LowerBound 0x004365B0 (TC type 0x42, CTCEntityEvents),
 //   the ability event's performer accessor 0x00810FC0 (out of line: event +8 -> +0x50 intelligent pointer -> GetPItem),
-//   IS_THING_ALIVE<CThing*>(CThing* const&) 0x0040DCE0 (__fastcall, same-TU stand-in), CThing::GetScriptThing 0x004C7E50
+//   IS_THING_ALIVE<CThing*>(CThing* const&) 0x0040DCE0 (__fastcall), CThing::GetScriptThing 0x004C7E50
 //   (by value), CBasicString<char>::operator==(const char*) 0x004115A0 ("" 0x0122D70E), the CCharString compare 0x00411570
 //   (__fastcall, same-TU stand-in), ~CScriptThing 0x004AA840; the static empty CCharString 0x0143E8EC.
 // Layout: engine/CGameScriptThing.h (PThing +0x0c), engine/CTCEntityEvents.h (Events list +0x0c), engine/CSpawnedFuncBase.h
@@ -90,17 +92,8 @@ struct EventBase {
 struct OriginatorEvent : EventBase {
     PointerView POriginator;                            // +0x08
 };
-#pragma auto_inline(off)
-bool __fastcall IS_THING_ALIVE(CThingNative* const& thing)   // 0x0040DCE0 (same-TU stand-in)
-{
-    // HP15 (R502-2): engine/ThingAlive.h's body shape (two returns, as retail 0x0040DCE0), so the copy is EQ there.
-    if (thing != 0) {
-        if (!(thing->LifeFlags & 1))
-            return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
+class CThing;
+template<class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // engine/ThingAlive.h; 0x0040DCE0
 struct CSpecialAbilityEvent : EventBase {               // type 27
     unsigned char _pad08[0x10 - 0x08];
     long          Ability;                              // +0x10 EHeroAbility
@@ -138,7 +131,7 @@ bool CGameScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility heroAbility, co
                 EventBase* e = n->Data;
                 if (e->GetType() == 27 && e->WorldFrame > last && e->WorldFrame <= current) {
                     CSpecialAbilityEvent* ability = static_cast<CSpecialAbilityEvent*>(e);
-                    bool hit = ability->Ability == heroAbility && (name == "" || (IS_THING_ALIVE(reinterpret_cast<CThingNative*>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(ability)->GetPHitBy())) && reinterpret_cast<const CThing*>(reinterpret_cast<CThingNative*>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(ability)->GetPHitBy()))->GetScriptThing().GetName() == name));
+                    bool hit = ability->Ability == heroAbility && (name == "" || (IS_THING_ALIVE(reinterpret_cast<CThing*>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(ability)->GetPHitBy())) && reinterpret_cast<const CThing*>(reinterpret_cast<CThingNative*>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(ability)->GetPHitBy()))->GetScriptThing().GetName() == name));
                     if (hit)
                         return true;
                 }

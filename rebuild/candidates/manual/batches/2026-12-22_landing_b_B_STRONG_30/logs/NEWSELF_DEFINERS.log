@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 9 landed candidate objects
+orphan check: preprocessor cache 9 hits, 0 preprocessed, 9 hits repeated in full, 0 differ
+orphan check: symbol cache 9 hits, 0 compiled ($S/orphan_cache)
+  ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,13 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@PBVCBaseObject@@@Z
+??$GetTC@VCTCStealth@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCStealth@@@Z
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?IsDead@CThing@@QBE_NXZ
+?IsTargetAlive@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

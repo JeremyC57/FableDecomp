@@ -1,0 +1,13 @@
+??$GetInterfaceX@VCTCStealth@@@CThing@@QAE_NPAPAVCTCStealth@@J@Z
+??0C2DVector@@QAE@MM@Z
+??0CCreatureAction_SummonerChargeInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+??0CSoundPair@@QAE@XZ
+??1CCreatureAction_SummonerChargeInto@@UAE@XZ
+??1CCreatureAction_SummonerChargeOutOf@@UAE@XZ
+??_GCCreatureAction_SummonerChargeInto@@UAEPAXI@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CAIStateGroup_SummonerCharge@@QBEPAVCThingCreatureBase@@XZ
+?GetLengthSquared@C2DVector@@QBEMXZ
+?IsTargetAlive@@YA_NABUCIntelligentPointerThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

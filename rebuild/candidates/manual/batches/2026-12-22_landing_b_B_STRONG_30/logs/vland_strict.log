@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009d0630   RELOCATION_MATCH PASS   RebuildFreeList
+
+WINS: 1
+  009d0630 RELOCATION_MATCH CPackedBlockAllocator::?RebuildFreeList@CPackedBlockAllocator@@QAEXXZ

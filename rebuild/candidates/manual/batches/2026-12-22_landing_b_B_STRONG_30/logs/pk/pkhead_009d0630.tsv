@@ -1,0 +1,10 @@
+# leaf ?RebuildFreeList@CPackedBlockAllocator@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CRetailVector_dword@@QBE_NXZ
+NEQ	NEQ	00464ace	a	strong	29	188	y	y	?InsertGrow_00464ace@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CFreeBlockCompare@@QAE@PAVCPackedBlockAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Construct@JJ@@YAXPAJABJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$Lg@H@@YAHH@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@CRetailVector_dword@@QAEXABJ@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	?Sort@@YAXPAJ0UCFreeBlockCompare@@@Z

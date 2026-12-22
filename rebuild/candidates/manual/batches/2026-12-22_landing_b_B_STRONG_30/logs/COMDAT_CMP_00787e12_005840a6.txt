@@ -1,0 +1,7 @@
+selection	2	2	same
+size	12	12	same
+value	0	0	same
+bytes	4e6929f22e68d53cce78cd61fd046a748680089d	4e6929f22e68d53cce78cd61fd046a748680089d	same
+relocs	1	1	same
+  reloc	+8	type 20	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+IDENTICAL

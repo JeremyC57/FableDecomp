@@ -1,0 +1,4 @@
+012134d1.obj : error LNK2005: "public: struct CHeader * __thiscall PKCHandleBasedMemoryPool::FindLargestFreeArea(void)" (?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: void __thiscall PKCHandleBasedMemoryPool::UpdateLargestFreeArea(void)" (?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: int __thiscall PKCHandleBasedMemoryPool::GrowFreeArea(struct CHeader * &)" (?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: int __thiscall PKCHandleBasedMemoryPool::PartialDefragment(long)" (?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z) already defined in 00c28870.obj

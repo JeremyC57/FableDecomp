@@ -1,5 +1,8 @@
 // CAIStateGroup_SummonerLightningAttack::Update() -- with a live target and the summoner free to act: mark the target's stealth as in danger, sheathe any live weapon in the primary slot, turn to face the target, play the lightning-orb-into action, wait out any running action, play the ground-smash out-of action and schedule the next preemptive use from the def's delay; always terminates
 // Leaf: ?Update@CAIStateGroup_SummonerLightningAttack@@UAEXXZ
+// Link-first (strong-copy rows, 2026-12-22): IS_THING_ALIVE is the shared engine/ThingAlive.h template under its PDB name (FableWin.pdb), kept out
+//   of line (_NOINLINE), where the row had a non-template declaration on a local pointer struct.
+//   CThing and its component lookup come from engine/CThing.h; AIAction_LookAtThing 0x0097D6F0 and the converting constructor 0x007C2930 take their PDB names.
 // Name fix (NF96 part 2, q11460): the local CTCStealth declared SetAsInDanger (CThing* source, long status) and bound a stand-in spelling of 0x00747B80;
 //   now the Ego_r.pdb + FableWin.pdb ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z (engine/CTCStealth.h signature;
 //   the reference and the enum push the same words).
@@ -26,58 +29,25 @@
 //   into locals before the GetWorldFrame call.
 // Naming (NF459, r454b unit with 0x008CBF00): the CCreatureAction_SummonerSheatheWeapon constructor takes `CThingCreatureBase&` (PDB spelling ??0CCreatureAction_SummonerSheatheWeapon@@QAE@AAVCThingCreatureBase@@@Z); the construction passes `*p` for `p`, the same pointer, so the object is unchanged but for the callee name.
 #include "fable_compiler.h"
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad54[0x3d];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    template<class T> FABLE_FORCEINLINE bool GetInterfaceX(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterfaceC(T** ppOut, long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
 class CThingCreatureBase : public CThing { public:
-    unsigned char _pad94[0x1c8 - 0x94];
+    unsigned char _pad98[0x1c8 - sizeof(CThing)];
     unsigned char CreatureFlags1c8;             // +0x1c8 bit 1: busy (retail)
     bool IsPerformingAnyAction() const;               // 0x006622A0
 };
-class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_ITEM_NE
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerThing : CBaseIntelligentPointer { };
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {
-    CIntelligentPointerConstThing(const CIntelligentPointerThing& other);   // 0x007C2930
-};
-bool __fastcall IS_THING_ALIVE(const CIntelligentPointerThing& pointer);   // 0x004CC340
-inline bool IsTargetAlive(const CIntelligentPointerThing& p)
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#include "rebuild_abi.h"
+#include "engine/ThingAlive.h"
+inline bool IsTargetAlive(const CIntelligentPointer<CThing>& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
+        if (!((CThing*)p.GetPItem())->IsDead())
             return true;
     }
     return false;
@@ -128,7 +98,7 @@ class CAIBrain { public:
     unsigned char _pad[0x18];
     CThingCreatureBase* PCreature;              // +0x18
 };
-enum EAIActionReturn { };
+#include "engine/fable_ai_action_enums.h"
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();
     CAIBrain* PBrain;                           // +0x04
@@ -142,12 +112,13 @@ protected:
     CWorld& GetWorld() const;                        // 0x008FCFC0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ (Ego_r/FableWin, protected; agentNF16: was GetPWorld)
 public:
     void Terminate();                           protected: // 0x008FCF40
-    EAIActionReturn AIAction_DoNothing(); public:                  // 0x0097E200
-    long AIAction_LookAtThing(long repeat, CIntelligentPointerConstThing thing, long frames, float speed);   // 0x0097D6F0
+    EAIActionReturn AIAction_DoNothing();                         // 0x0097E200
+    EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   // 0x0097D6F0
+public:
     long AIAction_CombatPerformActionAndWait(CCreatureActionBase* action, bool wait);   // 0x0097DA40
 };
 struct CAIStateGroup_SummonerLightningAttack : CAIStateGroupBase {
-    CIntelligentPointerThing PTarget;           // +0x14
+    CIntelligentPointer<CThing> PTarget;           // +0x14
     const CSummonerDef* PDef;                   // +0x1c CDefPointer<const CSummonerDef>
     long NextFrameForPreemptiveUse;             // +0x20
     CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
@@ -158,15 +129,15 @@ void CAIStateGroup_SummonerLightningAttack::Update()
 {
     if (IsTargetAlive(PTarget) && !(GetCreature()->CreatureFlags1c8 & 2)) {
         CTCStealth* stealth;
-        if (((CThing*)PTarget.GetPItem())->GetInterfaceX(&stealth, 0x36))
+        if (((CThing*)PTarget.GetPItem())->GetTC(TCI_STEALTH, &stealth))
             stealth->SetAsInDanger(*GetCreature(), NStealth::DANGER_STATUS_RANGED_COMBAT);
-        CTCCarrying* carrying;
-        if (((const CThing*)GetCreature())->GetInterfaceC(&carrying, 0x46)) {
+        const CTCCarrying* carrying;
+        if (((const CThing*)GetCreature())->PeekTC(TCI_CARRYING, &carrying)) {
             for (;;) {
                 CThing* weapon = carrying->GetThingInPrimarySlot();
                 if (!weapon)
                     break;
-                if (weapon->m_flags91 & 1)
+                if (weapon->IsDead())
                     continue;
                 long result = AIAction_CombatPerformActionAndWait(&CCreatureAction_SummonerSheatheWeapon(*GetCreature()), false);
                 if (result != 1)
@@ -176,7 +147,7 @@ void CAIStateGroup_SummonerLightningAttack::Update()
             }
         }
         if (IsTargetAlive(PTarget)) {
-            if (AIAction_LookAtThing(1, PTarget, 1, 0.013888889f) != 1) {
+            if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PTarget, 1, 0.013888889f) != 1) {
                 if (IS_THING_ALIVE(PTarget)) {
                     CThingCreatureBase* creature = GetCreature();
                     long result = AIAction_CombatPerformActionAndWait(&CCreatureAction_SummonerLightningOrbInto(*creature, *((CThing*)PTarget.GetPItem())), false);

@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	0040dce0	split_fixable	->	agree_pdb	1	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+MOVE	00464ace	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+MOVE	004cc340	split_fixable	->	agree_pdb	1	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+MOVE	00655d04	split_fixable	->	agree_pdb	1	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPhysical@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z
+MOVE	00669d30	split_fixable	->	agree_pdb	1	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+MOVE	0076d2f0	split_fixable	->	agree_pdb	1	?AreThingsEnemies@CTCEnemy@@SI_NABVCThing@@0@Z
+MOVE	007fda80	split_fixable	->	agree_pdb	1	??$_For_each@PAPAVCThingCreatureBase@@VCKeepOutOffSmearedOutLine@@@std@@YI?AVCKeepOutOffSmearedOutLine@@PAPAVCThingCreatureBase@@0V1@@Z
+MOVE	009b4030	split_fixable	->	agree_pdb	1	?reserve@?$vector@KV?$allocator@K@std@@@std@@QAEXI@Z
+MOVE	00b292b0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@IAEXPAPAVCEngineComponent@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	00b59750	split_fixable	->	agree_pdb	1	?SetGlobalComponentPointer@CEngineComponent@@QAEXPAPAX@Z
+MOVE	00c28120	split_unknown	->	agree_descriptive	1	?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

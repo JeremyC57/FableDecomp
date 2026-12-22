@@ -1,0 +1,12 @@
+# leaf ?UpdateAdditionalImpulse@CTCDPhysicalObstruction@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThingFilter_IsNotList@@QAE@ABU?$CRetailVector@UCIntelligentPointer@@@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingFilter_IsWithinArea@@QAE@ABVC3DVector@@0M_N@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CThingFilter_IsAffectedByObstructions@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CKeepOutOffSmearedOutLine@@QAE@ABVC3DVector@@0M@Z
+EQ	EQ	007fda80	a	strong	65	65	y	y	?ForEach@@YI?AVCKeepOutOffSmearedOutLine@@PAPAVCThingCreatureBase@@0V1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@PAVCThingCreatureBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@PAVCThingCreatureBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@PAVCThingCreatureBase@@@@QBEPAPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@PAVCThingCreatureBase@@@@QBEPAPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@QAE@ABVCThingFilter_IsNotList@@ABVCThingFilter_IsWithinArea@@ABUCThingFilter_IsAffectedByObstructions@@@Z
+NEQ	NEQ	007fdb10	a,b	pickany	207	688	y	y	??$GetAllThingsInRoughArea@VCThingCreatureBase@@U?$CRetailVector@PAVCThingCreatureBase@@@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@@CThingSearchTools@@QAEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@AAU?$CRetailVector@PAVCThingCreatureBase@@@@@Z

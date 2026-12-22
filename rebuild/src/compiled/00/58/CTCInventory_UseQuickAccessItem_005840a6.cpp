@@ -1,5 +1,7 @@
 // CTCInventory::UseQuickAccessItem(long) -- uses the item in a quick-access slot: the carried thing if it is that item, else the inventory item
-// Leaf: UseQuickAccessItem
+// Leaf: ?UseQuickAccessItem@CTCInventory@@QAEXJ@Z
+// Link-first (strong-copy rows, 2026-12-22): IS_THING_ALIVE is the shared engine/ThingAlive.h template under its PDB name (FableWin.pdb), kept out
+//   of line (_NOINLINE), where the row had a non-template declaration on CBaseObject*.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed re-padded by-value maps +8.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005840A6, 177 bytes; frame-pointer size TU
@@ -29,7 +31,10 @@ class CTCBase;
 #include "engine/CThing.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-bool __fastcall IS_THING_ALIVE(CBaseObject* const& thing);   // 0x0040DCE0
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#include "rebuild_abi.h"
+#include "engine/ThingAlive.h"
 
 class CTCCarrying { public:                                 // interface type 0x46
 public:

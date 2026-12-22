@@ -1,4 +1,6 @@
 // Leaf: ?UpdateAdditionalImpulse@CTCDPhysicalObstruction@@AAEXXZ
+// Link-first (strong-copy rows, 2026-12-22): 0x007FDA80 is the template std::_For_each (Ego_r.pdb, FableWin.pdb), where the row defined a strong
+//   ForEach. CThing, CThingCreatureBase and CIntelligentPointer come from the shared headers.
 // CTCDPhysicalObstruction::UpdateAdditionalImpulse() -- collect the creatures in the obstruction line's search area that are not on the ignore list, within the line's radius and affected by obstructions, and push each one off the smeared-out line
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FD580, 194 bytes (plain `ret`, 0x44-byte frame).
@@ -26,9 +28,12 @@ class C2DBoxI { public:
     C2DBoxI() { }
 };
 namespace NPhysicsHelpers { C2DBoxI __fastcall GetLineThingSearchArea(const C3DVector& start, const C3DVector& end, float radius); } using NPhysicsHelpers::GetLineThingSearchArea;   // 0x008F58C0 (NF308: PDB scope)
-class CThing;
-class CThingCreatureBase;
-struct CIntelligentPointer { void* vptr; CThing* item; };
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
 template <class T> struct CRetailVector {               // STLport vector (12 bytes)
     T* _M_start;
     T* _M_finish;
@@ -40,8 +45,8 @@ template <class T> struct CRetailVector {               // STLport vector (12 by
 };
 class CThingFilter_IsNotList { public:
     const CRetailVector<const CThing*>*        PNotList;
-    const CRetailVector<CIntelligentPointer>*  PNotList2;
-    CThingFilter_IsNotList(const CRetailVector<CIntelligentPointer>& list) : PNotList(0), PNotList2(&list) { }
+    const CRetailVector<CIntelligentPointer<CThing> >*  PNotList2;
+    CThingFilter_IsNotList(const CRetailVector<CIntelligentPointer<CThing> >& list) : PNotList(0), PNotList2(&list) { }
 };
 class CThingFilter_IsWithinArea { public:
     const C3DVector* StartPos;
@@ -100,16 +105,17 @@ class CKeepOutOffSmearedOutLine { public:
     const C3DVector* EndPos;
     float            Radius;
     CKeepOutOffSmearedOutLine(const C3DVector& start, const C3DVector& end, float radius) : StartPos(&start), EndPos(&end), Radius(radius) { }
-    void operator()(CThingCreatureBase* creature);      // 0x007FD8D0
+    void operator()(CThing* thing) const;              // 0x007FD8D0
 };
-#pragma auto_inline(off)
-CKeepOutOffSmearedOutLine __fastcall ForEach(CThingCreatureBase** first, CThingCreatureBase** last, CKeepOutOffSmearedOutLine f)   // 0x007FDA80
+// std::_For_each as both PDBs spell it (Ego_r.pdb 0x007F8F00): a template that is not declared inline, so the TU calls its own pick-any copy.
+namespace std {
+template <class _InIt, class _Fn1> _Fn1 __fastcall _For_each(_InIt first, _InIt last, _Fn1 func)   // 0x007FDA80
 {
     for (; first != last; ++first)
-        f(*first);
-    return f;
+        func(*first);
+    return func;
 }
-#pragma auto_inline(on)
+}
 class CTCBase
 {
 public:
@@ -129,7 +135,7 @@ class CTCDPhysicalObstruction : public CTCDriverBase { public:
     C3DVector EndPos;                                   // +0x18
     long  LifeTimer;                                    // +0x24
     float Radius;                                       // +0x28
-    CRetailVector<CIntelligentPointer> ThingsToIgnoreObstruction;   // +0x2c
+    CRetailVector<CIntelligentPointer<CThing> > ThingsToIgnoreObstruction;   // +0x2c
     private:
     void UpdateAdditionalImpulse();
     public:
@@ -142,5 +148,5 @@ void CTCDPhysicalObstruction::UpdateAdditionalImpulse()
     C2DBoxI area = GetLineThingSearchArea(StartPos, EndPos, Radius);
     GetThingSearchTools().GetAllThingsInRoughArea<CThingCreatureBase>(area,
         CObstructionFilter(CThingFilter_IsNotList(ThingsToIgnoreObstruction), withinArea, CThingFilter_IsAffectedByObstructions()), creatures);
-    ForEach(creatures.begin(), creatures.end(), CKeepOutOffSmearedOutLine(StartPos, EndPos, Radius));
+    std::_For_each(creatures.begin(), creatures.end(), CKeepOutOffSmearedOutLine(StartPos, EndPos, Radius));
 }

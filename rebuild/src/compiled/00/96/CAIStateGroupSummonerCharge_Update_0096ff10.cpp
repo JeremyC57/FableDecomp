@@ -1,5 +1,8 @@
 // CAIStateGroup_SummonerCharge::Update() -- with a live target: mark its stealth as in danger, start the charge-into action, schedule the next charge frame from the def's delay, then idle while the charge action runs until the target is in reach (or the action ends), then stop any running action and play the charge-strike (live target) or charge-out-of action; always terminates
 // Leaf: ?Update@CAIStateGroup_SummonerCharge@@UAEXXZ
+// Link-first (strong-copy rows, 2026-12-22): IS_THING_ALIVE is the shared engine/ThingAlive.h template under its PDB name (FableWin.pdb), kept out
+//   of line (_NOINLINE), where the row had a non-template declaration on a local pointer struct.
+//   CThing, its component lookup and CTCPhysicsBase come from the shared headers.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
@@ -21,40 +24,17 @@
 //        chains take distinct scratch registers: PBrain ecx, creature eax, PBody edx), but through the inline GetCreature()
 //        accessor at the SetCurrentAction call (the inline-expanded chain leaves eax for the action temp's lea).
 #include "fable_compiler.h"
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_RADIUS_ACCESS
+#include "engine/CTCPhysicsBase.h"
 #include "engine/C3DVector.h"
 class C2DVector { public:
     float x, y;
     C2DVector(float ax, float ay) : x(ax), y(ay) {}
     float GetLengthSquared() const { return x * x + y * y; }
-};
-struct CThingPhysicsBody {
-    unsigned char _pad[0x34];
-    float Radius;                               // +0x34
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad54[0xc];
-    CThingPhysicsBody* PBody;                   // +0x60
-    unsigned char _pad64[0x91 - 0x64];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    const C3DVector& GetPos() const;       // 0x004C73D0
-    template<class T> FABLE_FORCEINLINE bool GetInterfaceX(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
 };
 class CCreatureActionBase;
 struct CCurrentAction {
@@ -63,7 +43,7 @@ struct CCurrentAction {
     long GetActionCode();                       // 0x00692620 (manifest "DrawGetEnvironment" label is propagated)
 };
 class CThingCreatureBase : public CThing { public:
-    unsigned char _pad94[0x100 - 0x94];
+    unsigned char _pad98[0x100 - sizeof(CThing)];
     CCurrentAction* PCurrentAction;             // +0x100
     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
     bool IsPerformingAnyAction() const;               // 0x006622A0
@@ -72,15 +52,17 @@ class CThingCreatureBase : public CThing { public:
     //   StopCurrentAction.
     void FinishCurrentAction();                 // 0x00662650
 };
-class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_ITEM_NE
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerThing : CBaseIntelligentPointer { };
-bool __fastcall IS_THING_ALIVE(const CIntelligentPointerThing& pointer);   // 0x004CC340
-inline bool IsTargetAlive(const CIntelligentPointerThing& p)
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#include "rebuild_abi.h"
+#include "engine/ThingAlive.h"
+inline bool IsTargetAlive(const CIntelligentPointer<CThing>& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
+        if (!((CThing*)p.GetPItem())->IsDead())
             return true;
     }
     return false;
@@ -147,7 +129,7 @@ public:
     long AIAction_CombatPerformActionAndWait(CCreatureActionBase* action, bool wait);   // 0x0097DA40
 };
 struct CAIStateGroup_SummonerCharge : CAIStateGroupBase {
-    CIntelligentPointerThing PTarget;           // +0x14
+    CIntelligentPointer<CThing> PTarget;           // +0x14
     const CSummonerDef* PDef;                   // +0x1c CDefPointer<const CSummonerDef>
     long NextFrameToCharge;                     // +0x20
     CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
@@ -161,7 +143,7 @@ void CAIStateGroup_SummonerCharge::Update()
         return;
     }
     CTCStealth* stealth;
-    if (((CThing*)PTarget.GetPItem())->GetInterfaceX(&stealth, 0x36))
+    if (((CThing*)PTarget.GetPItem())->GetTC(TCI_STEALTH, &stealth))
         stealth->SetAsInDanger(GetCreature(), 3);
     CThingCreatureBase* owner = GetCreature();
     if (!GetCreature()->SetCurrentAction(CCreatureAction_SummonerChargeInto(owner, ((CThing*)PTarget.GetPItem())))) {
@@ -176,7 +158,7 @@ void CAIStateGroup_SummonerCharge::Update()
     bool done = false;
     long actionCode = PBrain->PCreature->PCurrentAction->GetActionCode();
     do {
-        float reach = PBrain->PCreature->PBody->Radius + PDef->ChargeReach;
+        float reach = PBrain->PCreature->GetPhysicsTC()->Radius + PDef->ChargeReach;
         CCurrentAction* action = PBrain->PCreature->PCurrentAction;
         if (IsTargetAlive(PTarget)) {
             if (action == 0 || action->Finished) {

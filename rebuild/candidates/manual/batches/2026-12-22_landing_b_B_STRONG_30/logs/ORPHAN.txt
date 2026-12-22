@@ -1,0 +1,27 @@
+orphan check: 22 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14759 live self addresses added)
+orphan check: 22 symbols lose their last address
+orphan check: 30863 landed candidate objects
+orphan check: preprocessor cache 30862 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30838 hits, 25 compiled ($S/orphan_cache)
+  ??$_M_insert_overflow@USScalarTag@@@CHandleVector@@QAEXPAKABKABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CIntelligentPointerConstThing@@QAE@ABUCIntelligentPointerThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreThingsAllies@@YI_NPBVCThing@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreThingsEnemies@@YI_NPBVCThing@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreThingsEnemies@CTCEnemy@N00807b70@@SI_NPAUCThing@2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalcAndLookup@CSpecialEffectsDef@@QAE_NABVCCharString@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@@YI?AVCKeepOutOffSmearedOutLine@@PAPAVCThingCreatureBase@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IS_THING_ALIVE@@YI_NABQAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IS_THING_ALIVE@@YI_NABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThingPhysical@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IS_THING_ALIVE_RAW@@YI_NPBQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_00464ace@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGlobalPointerAddress@CEngineComponent@@QAEXPAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CArray@K@@QAEXPAKABKABU__true_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEXPAPAVCEngineComponent@@ABQAV3@ABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CEngineComponentVector@@QAEXPAPAVCEngineComponent@@ABQAV2@ABU__true_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CULongArray@@QAEXPAKABKABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@?$CArray@K@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

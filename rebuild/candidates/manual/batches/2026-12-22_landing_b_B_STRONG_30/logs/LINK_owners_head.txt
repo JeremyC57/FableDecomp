@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+012134d1.obj : error LNK2005: "public: struct CHeader * __thiscall PKCHandleBasedMemoryPool::FindLargestFreeArea(void)" (?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: void __thiscall PKCHandleBasedMemoryPool::UpdateLargestFreeArea(void)" (?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: int __thiscall PKCHandleBasedMemoryPool::GrowFreeArea(struct CHeader * &)" (?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: int __thiscall PKCHandleBasedMemoryPool::PartialDefragment(long)" (?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z) already defined in 00c28870.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_STRONG_30\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

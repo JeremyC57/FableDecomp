@@ -1,0 +1,23 @@
+# leaf ?RebuildFreeList@CPackedBlockAllocator@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??$fill_n@PAKIK@std@@YAPAKPAKIABK@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CFreeBlockCompare@@QAE@PAVCPackedBlockAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@KV?$allocator@K@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@KV?$allocator@K@std@@@std@@IAEXPAK00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@K@std@@QAEPAKIPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@K@std@@QAEXPAKI@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$Lg@H@@YAHH@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@KK@std@@YAXPAKABK@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	?Sort@@YAXPAK0UCFreeBlockCompare@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAKK@std@@YAXPAK00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAK@std@@YAXPAK0@Z
+EQ	EQ	0045bce4	b,c	pickany	14	14	n	n	?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ
+EQ	EQ	00464ace	a,a2,b	pickany	188	188	y	y	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+EQ	EQ	005178a0	b	pickany	50	50	n	n	?push_back@?$vector@KV?$allocator@K@std@@@std@@QAEXABK@Z

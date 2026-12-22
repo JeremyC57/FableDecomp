@@ -1,0 +1,5 @@
+00a27030.obj ??_7CMeshDataBank@@6B@ retail 0129ce94 slots 1 BAD notes 0
+  0 BAD 00a2e370 ?v00@CMeshDataBank@@UAEXXZ want ??_GCMeshDataBank@@UAEPAXI@Z
+  RETAIL_LONGER next dword 009d56c0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 21, 1 emitted (our table is short)
+GATE2 BAD

@@ -1,0 +1,6 @@
+HEAD	00787e12 (strong) v 0x00753E90 (strong): ?LookAtPos@CTCLook@@QAEXABVC3DVector@@J@Z
+HEAD	008c9fe0 (strong) v 0x006E0BE0 (strong): ?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+HEAD	00b2a010 (strong) v 0x009E9F40 (strong): ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+HEAD	00c28870 (strong) v 0x00C286F0 (strong): ?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z
+HEAD	00c28870 (strong) v 0x00C28080 (strong): ?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ
+HEAD	00c28870 (pickany) v 0x00C109A0 (strong): ?what@logic_error@std@@UBEPBDXZ

@@ -1,5 +1,7 @@
 // CEnginePrimitiveManagerOcclusionBase::RenderBoundingBox(CEngineInternalPrimitiveOcclusionBase* primitive) -- run the primitive's occlusion test for the current layer: render it directly when occlusion is off; otherwise check last frame's result and, with no test pending, draw its bounding box as a new occlusion test (or mark it visible when the box crosses the near plane), plus the debug box colours
-// Leaf: RenderBoundingBox
+// Leaf: ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAVCEngineInternalPrimitiveOcclusionBase@@@Z
+// Link-first (strong-copy rows, 2026-12-22): the growth path is STLport's own vector<unsigned long>::_M_insert_overflow 0x00464ACE from the shared
+//   headers (called out of line), where the row had a stand-in.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B91140, length 508 bytes (+ int3 padding), `ret 4`.
 // Callees: CEnginePrimitiveOcclusionManager::CheckVisibilityResult 0x00B2F8E0 and the record reset 0x00B2FA40 (manifest
 //   label "CV_BanditTollScript::Init" is wrong: an engine-module member called on the manager global 0x01436E58);
@@ -14,68 +16,24 @@
 //   CIVCountedPointer[2] +0x48. The engine headers keep these as opaque bytes, so they are modelled locally.
 #include "fable_compiler.h"
 extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
-inline void* __cdecl operator new(unsigned int, void* where) { return where; }
 
 class CMatrix3x4 { public:
     float M[12];
 };
 
-struct SScalarTag { SScalarTag() {} };
-
-inline void* __copy_trivial(const void* first, const void* last, void* result)
-{
-    if (first == last)
-        return result;
-    unsigned int bytes = (const char*)last - (const char*)first;
-    return (char*)memmove(result, first, bytes) + bytes;
-}
-
-struct CHandleVector {                            // STLport vector<unsigned long>
-    unsigned long* _M_start;
-    unsigned long* _M_finish;
-    unsigned long* _M_end_of_storage;
-    bool empty() const { return _M_start == _M_finish; }
-    FABLE_FORCEINLINE void clear() { _M_finish = (unsigned long*)__copy_trivial(_M_finish, _M_finish, _M_start); }
-    template <class Tag> void _M_insert_overflow(unsigned long* where, const unsigned long& value, const Tag&, unsigned long count,
-                            bool atEnd);   // 0x00464ACE
-    FABLE_FORCEINLINE void push_back(const unsigned long& value)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) unsigned long(value);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, value, SScalarTag(), 1, true);
-    }
-    FABLE_FORCEINLINE void Add(unsigned long value) { push_back(value); }
-};
-
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);             // 0x00BFEA14
-// Same-TU body of vector<unsigned long>::_M_insert_overflow 0x00464ACE (tag unused).
-template <class Tag> __declspec(noinline) void CHandleVector::_M_insert_overflow(unsigned long* where, const unsigned long& value, const Tag&,
-                                                                               unsigned long count, bool atEnd)
-{
-    unsigned long oldSize = _M_finish - _M_start;
-    unsigned long len = oldSize + (oldSize < count ? count : oldSize);
-    unsigned long* newStart = len ? (unsigned long*)malloc(len * sizeof(unsigned long)) : 0;
-    unsigned long* newFinish = (unsigned long*)__copy_trivial(_M_start, where, newStart);
-    for (; count != 0; --count)
-        *newFinish++ = value;
-    if (!atEnd)
-        newFinish = (unsigned long*)__copy_trivial(where, _M_finish, newFinish);
-    if (_M_start)
-        free(_M_start);
-    _M_start = newStart;
-    _M_finish = newFinish;
-    _M_end_of_storage = newStart + len;
-}
-
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27
+#define FABLE_RETAIL_KRAKEN_PUSH_BACK_PASS31
+#define FABLE_RETAIL_OCCLUSION_HANDLE_CLEAR_PASS30
+#include "engine/CArray.h"
 class CEnginePrimitiveOcclusionInfo { public:
     void*          _vptr;                          // +0x00
     unsigned long  RefCount;                       // +0x04
     long           InvisibleFrames;                // +0x08
-    CHandleVector  OcclusionTestHandles;           // +0x0c
+    CArray<unsigned long> OcclusionTestHandles;           // +0x0c
     bool           Seen;                           // +0x18
     unsigned long  TestFrame;                      // +0x1c
 };

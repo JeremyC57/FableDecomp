@@ -1,0 +1,9 @@
+??$GetInterfaceUncheckedConst@VCTCPerceiveThing@@@CThing@@QBEPAVCTCPerceiveThing@@J@Z
+??0iterator@CRetailThingPointerList@@QAE@ABU01@@Z
+??0iterator@CRetailThingPointerList@@QAE@PAUnode@1@@Z
+??9iterator@CRetailThingPointerList@@QBE_NABU01@@Z
+??Diterator@CRetailThingPointerList@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+??Eiterator@CRetailThingPointerList@@QAEAAU01@XZ
+?HasInterface@CThing@@QBE_NJ@Z
+?begin@CRetailThingPointerList@@QAE?AUiterator@1@XZ
+?end@CRetailThingPointerList@@QAE?AUiterator@1@XZ
