@@ -1,0 +1,26 @@
+action	symbol	target	witness	note
+delete	?Grab_00451a9c@CDisplayManager@@QAEXPAD0@Z	00451a9c	00453554	respell_batch B_OWN_2: every binder of this spelling is respelt (00453554)
+delete	?Handler@CDisplayManager@@QAEXPAD0@Z	004dd1f2	004df84e	respell_batch B_OWN_2: every binder of this spelling is respelt (004df84e)
+delete	?ListNode_AllocateNode_004dd1f2@@YGXK@Z	004db8b3	004dd1f2	respell_batch B_OWN_2: every binder of this spelling is respelt (004dd1f2)
+delete	?ListNode_AllocateNode_004dd405@@YGXK@Z	004dbafc	004dd405	respell_batch B_OWN_2: every binder of this spelling is respelt (004dd405)
+delete	?ListNode_AllocateNode_Variant_O@@YGXK@Z	004512b6	00451a9c	respell_batch B_OWN_2: every binder of this spelling is respelt (00451a9c)
+delete	?Run_0064dfde@Sub@@QAEXXZ	0064dfde	004378b0	respell_batch B_OWN_2: every binder of this spelling is respelt (004378b0)
+delete	?h_00594de2@@YGHHHH@Z	004e6e9e	004e77b6	respell_batch B_OWN_2: every binder of this spelling is respelt (004e77b6)
+delete	?h_00594de2_00594c77@@YGHHHH@Z	00594c77	00594de2	respell_batch B_OWN_2: every binder of this spelling is respelt (00594de2)
+delete	?helper@CDisplayManager@@QAEPAVCTexture@@PAD0@Z	004dd405	004df956	respell_batch B_OWN_2: every binder of this spelling is respelt (004df956)
+add	?SetRegion@CDrawMiniMap@NPlayerGui@@QAEXABVCRegion@@@Z	0064dfde	004378b0	respell_batch B_OWN_2: the PDB spelling, bound by 004378b0
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@M@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@1@@Z	004512b6	004512b6	respell_batch B_OWN_2: the PDB spelling, bound by 004512b6
+add	??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@ABU?$less@W4EDamageAttribute@@@1@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@1@@Z	00451a9c	00451a9c	respell_batch B_OWN_2: the PDB spelling, bound by 00451a9c
+add	??0?$_Rb_tree_base@U?$pair@$$CBJVCDefString@@@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCDefString@@@std@@@1@@Z	004db8b3	004db8b3	respell_batch B_OWN_2: the PDB spelling, bound by 004db8b3
+add	??0?$_Rb_tree_base@U?$pair@$$CBJM@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJM@std@@@1@@Z	004dbafc	004dbafc	respell_batch B_OWN_2: the PDB spelling, bound by 004dbafc
+add	??0?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCDefString@@@std@@@1@@Z	004dd1f2	004dd1f2	respell_batch B_OWN_2: the PDB spelling, bound by 004dd1f2
+add	??0?$_Rb_tree@JU?$pair@$$CBJM@std@@U?$_Select1st@U?$pair@$$CBJM@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJM@std@@@1@@Z	004dd405	004dd405	respell_batch B_OWN_2: the PDB spelling, bound by 004dd405
+add	??0?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@QAE@XZ	004df84e	004df84e	respell_batch B_OWN_2: the PDB spelling, bound by 004df84e
+add	??$partial_sort@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@00V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z	004e77b6	004e77b6	respell_batch B_OWN_2: the PDB spelling, bound by 004e77b6
+add	??$__partial_sort@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@000V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z	004e6e9e	004e77b6	respell_batch B_OWN_2: the PDB spelling, bound by 004e77b6
+add	?GetValue@CIconText@NUISystem@@UAEABVCWideString@@XZ	00543ac0	00543ac0	respell_batch B_OWN_2: the PDB spelling, bound by 00543ac0
+add	?GetFont@CIconText@NUISystem@@UAEAAV?$CCountedPointer@VCFontBank@@@@XZ	00543ad0	00543ad0	respell_batch B_OWN_2: the PDB spelling, bound by 00543ad0
+add	?IsDragged@CDraggable@NUISystem@@UAE_NXZ	0055a330	0055a330	respell_batch B_OWN_2: the PDB spelling, bound by 0055a330
+add	?SetSnapBackIfDroppedNowhere@CDraggable@NUISystem@@UAEX_N@Z	0055a360	0055a360	respell_batch B_OWN_2: the PDB spelling, bound by 0055a360
+add	??$partial_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z	00594de2	00594de2	respell_batch B_OWN_2: the PDB spelling, bound by 00594de2
+add	??$__partial_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@000VCContextSensitivePriorityCompare@@@Z	00594c77	00594de2	respell_batch B_OWN_2: the PDB spelling, bound by 00594de2

@@ -1,0 +1,17 @@
+old_symbol	target
+?Run@T@@QAEXXZ	004378b0
+?ListNode_AllocateNode_Variant_O@@YIPAPAXPAPAXPAX1@Z	004512b6
+?ListNode_Init_O@ListNodeOwner_00451a9c@@QAEPAU1@KK@Z	00451a9c
+?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	00453554
+?Alloc_24ByteStruct_4@@YIPAPAXPAPAXPAX1@Z	004db8b3
+?Alloc_24ByteStruct_9@@YIPAPAXPAPAXPAX1@Z	004dbafc
+?TextureFormat_Handler_03@ListNodeOwner_004dd1f2@@QAEPAU1@KK@Z	004dd1f2
+?TextureFormat_Handler_12@ListNodeOwner_004dd405@@QAEPAU1@KK@Z	004dd405
+?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	004df84e
+?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	004df956
+?fn_00594de2@@YGHHH@Z	004e77b6
+?GetAddr@T@@QAEPAUSub@@XZ	00543ac0
+?GetAddr@T@@QAEPAUSub@@XZ	00543ad0
+?Get@T@@QAEDXZ	0055a330
+?Set@T@@QAEXD@Z	0055a360
+?fn_00594de2@@YGHHH@Z	00594de2
