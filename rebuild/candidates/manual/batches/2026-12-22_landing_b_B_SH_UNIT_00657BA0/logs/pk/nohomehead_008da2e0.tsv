@@ -1,0 +1,9 @@
+??$GetTC@UCTCActiveFlag@@@CThing@@QAEPAUCTCActiveFlag@@J@Z
+??0?$CDefHolder@VCScorpionKingBattleDef@@@@QAE@PAVCScorpionKingBattleDef@@@Z
+??0?$CDefPointer@VCScorpionKingBattleDef@@@@QAE@XZ
+??1?$CDefHolder@VCScorpionKingBattleDef@@@@QAE@XZ
+??C?$CDefHolder@VCScorpionKingBattleDef@@@@QBEPAVCScorpionKingBattleDef@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?HasTC@CThing@@QBE_NJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

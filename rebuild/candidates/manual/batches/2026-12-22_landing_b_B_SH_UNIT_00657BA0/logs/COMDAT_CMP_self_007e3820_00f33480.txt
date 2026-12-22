@@ -1,0 +1,26 @@
+selection	2	2	same
+size	209	209	same
+value	0	0	same
+bytes	1c54db22373bf877db3139c3315bb964eaf04c91	1c54db22373bf877db3139c3315bb964eaf04c91	same
+relocs	20	20	same
+  reloc	+8	type 6	??_C@_01BJJEKLCA@?$CC?$AA@
+  reloc	+14	type 20	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+  reloc	+1b	type 20	??9CCharString@@QBE_NPBD@Z
+  reloc	+26	type 20	??1CCharString@@QAE@XZ
+  reloc	+35	type 6	??_C@_0BN@HEHCNMEL@Unable?5to?5find?5quoted?5string?$AA@
+  reloc	+3a	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+46	type 6	??_C@_01BJJEKLCA@?$CC?$AA@
+  reloc	+4b	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+5c	type 20	?ReadAsStringUntilString@CStringParser@@QAE?AVCCharString@@ABV2@@Z
+  reloc	+66	type 20	?SetString@CDefString@@QAEXABVCCharString@@@Z
+  reloc	+6f	type 20	??1CCharString@@QAE@XZ
+  reloc	+78	type 20	??1CCharString@@QAE@XZ
+  reloc	+7d	type 6	??_C@_01BJJEKLCA@?$CC?$AA@
+  reloc	+89	type 20	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+  reloc	+90	type 20	??9CCharString@@QBE_NPBD@Z
+  reloc	+9b	type 20	??1CCharString@@QAE@XZ
+  reloc	+a6	type 6	??_C@_0BN@LDHBJJKO@Unable?5to?5find?5closing?5quote?$AA@
+  reloc	+af	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+be	type 20	?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z
+  reloc	+c7	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

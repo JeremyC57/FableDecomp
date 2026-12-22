@@ -68017,7 +68017,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b0b0'
-        Module = 'GetAnimFilter'
+        Module = 'SSampleIndexNode'
         Source = '00/c3/GetAnimFilter_GetAnimFilter_00c3b0b0.cpp'
         TestSource = '00/c3/GetAnimFilter_GetAnimFilter_00c3b0b0_test.cpp'
         PassPattern = 'OK_00c3b0b0'
@@ -333692,7 +333692,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b540'
-        Module = 'CUnprovenKeyedList_00c3b540'
+        Module = 'CSampleIndexMap'
         Source = '00/c3/CUnprovenKeyedList00c3b540_IsKeyLess_00c3b540.cpp'
         TestSource = '00/c3/CUnprovenKeyedList00c3b540_IsKeyLess_00c3b540_test.cpp'
         PassPattern = '00c3b540_TEST PASS'
@@ -360153,7 +360153,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b4d0'
-        Module = 'CUnprovenComparisonAdapter_00C3B4D0'
+        Module = 'CSampleIndexMap'
         Source = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualValue_00c3b4d0.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualValue_00c3b4d0_test.cpp'
         PassPattern = '00c3b4d0_TEST PASS'
@@ -360167,7 +360167,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b500'
-        Module = 'CUnprovenComparisonAdapter_00C3B4D0'
+        Module = 'CSampleIndexMap'
         Source = '00/c3/CUnprovenComparisonAdapter00C3B4D0_LessValue_00c3b500.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3B4D0_LessValue_00c3b500_test.cpp'
         PassPattern = '00c3b500_TEST PASS'
@@ -360181,7 +360181,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b520'
-        Module = 'CUnprovenComparisonAdapter_00C3B4D0'
+        Module = 'CSampleIndexMap'
         Source = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualKey_00c3b520.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualKey_00c3b520_test.cpp'
         PassPattern = '00c3b520_TEST PASS'

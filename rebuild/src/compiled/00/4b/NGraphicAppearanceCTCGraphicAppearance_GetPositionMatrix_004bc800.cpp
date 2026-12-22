@@ -19,6 +19,7 @@
 //         MainGraphic.RenderSizeX +0x4C (local, as the landed same-TU 0x004BC670: the shared header keeps the
 //         members opaque -- header debt); C3DMeshObject (Ego_r layout, no shared header): PositionMatrix +0x10,
 //         InversePositionMatrixSetup +0x40.
+// B_SH_UNIT_00657BA0 (2026-12-22): GetRenderPositionForThing (0x004BBF00) is declared in the global anonymous namespace, as both PDBs have it.
 #include "rebuild_abi.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
@@ -72,8 +73,8 @@ public:
     CThing* ParentThing;                                    // +0x04
 };
 
+namespace { C3DVector FABLE_FASTCALL GetRenderPositionForThing(const CThing& thing, float interpolation); }   // 0x004BBF00 (file-static)
 namespace NGraphicAppearance {
-C3DVector FABLE_FASTCALL GetRenderPositionForThing(const CThing& thing, float interpolation);   // 0x004BBF00 (file-static)
 
 class CTCGraphicAppearance : public CTCBase {
 public:

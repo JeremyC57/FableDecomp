@@ -1,0 +1,3 @@
+# leaf ?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@UAEXAAVCPersistContext@@AAVCStringParser@@J@Z  source_a=yes  
+NEQ	NEQ	007e3820	a	strong	26	209	y	y	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@PAVCDefString@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCDefString@@@@QAEAAVCDefString@@J@Z

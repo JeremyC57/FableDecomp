@@ -1,0 +1,6 @@
+# leaf ?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+EQ	EQ	007e3820	a,b,c	pickany	209	209	y	y	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEPAVCDefString@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEAAVCDefString@@I@Z

@@ -1,0 +1,10 @@
+??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z
+?AddMatrix@C3DAnimFileSequenceChunk@@QAEXABVCMatrix3x4@@@Z
+?GetBet@CTCBetting@@QAE?AVCWideString@@XZ
+?GetKey@SSampleIndexNode@@QBEABKXZ
+?IsEqual@CSampleIndexMap@@UBEHPBX0@Z
+?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z
+?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z
+?IsLess@CSampleIndexMap@@UBEHPBX0@Z
+?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z

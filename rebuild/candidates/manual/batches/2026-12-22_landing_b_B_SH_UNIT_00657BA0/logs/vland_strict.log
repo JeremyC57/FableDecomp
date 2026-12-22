@@ -1,0 +1,23 @@
+addr       parity           behav  name
+007e4e30   RELOCATION_MATCH PASS   FrameUpdate
+00c3b4d0   RELOCATION_MATCH PASS   IsEqual
+00c3b540   RELOCATION_MATCH PASS   IsKeyLess
+
+WINS: 3
+  007e4e30 RELOCATION_MATCH CTCBetting::?FrameUpdate@CTCBetting@@UAEXXZ
+  00c3b4d0 RELOCATION_MATCH CSampleIndexMap::?IsEqual@CSampleIndexMap@@UBEHPBX0@Z
+  00c3b540 RELOCATION_MATCH CSampleIndexMap::?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z
+addr       parity           behav  name
+00aaf800   RELOCATION_MATCH PASS   AddMatrix
+00c3b500   RELOCATION_MATCH PASS   IsLess
+
+WINS: 2
+  00aaf800 RELOCATION_MATCH C3DAnimFileSequenceChunk::?AddMatrix@C3DAnimFileSequenceChunk@@QAEXABVCMatrix3x4@@@Z
+  00c3b500 RELOCATION_MATCH CSampleIndexMap::?IsLess@CSampleIndexMap@@UBEHPBX0@Z
+addr       parity           behav  name
+00c3b0b0   MATCH            PASS   GetKey
+00c3b520   RELOCATION_MATCH PASS   IsKeyEqual
+
+WINS: 2
+  00c3b0b0 MATCH SSampleIndexNode::?GetKey@SSampleIndexNode@@QBEABKXZ
+  00c3b520 RELOCATION_MATCH CSampleIndexMap::?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z

@@ -14,6 +14,7 @@
 //        else `!WasRenderedLastFrame()` (the widened `neg al ; sbb eax,eax ; inc eax` tail; the
 //        `? false : true` form gives the 8-bit `sbb al,al ; inc al`).
 // Layout: retail CThing PBaseDef.Object +0x70; retail CThingBaseDef::RenderFadeDistance +0x48 (PDB +0x4C).
+// B_SH_UNIT_00657BA0 (2026-12-22): GetRenderPositionForThing (0x004BBF00) is declared in the global anonymous namespace, as both PDBs have it.
 class CThing;
 
 #include "engine/C3DVector.h"
@@ -48,7 +49,7 @@ public:
     virtual C3DVector GetViewPosition() const;      // slot 8 (+0x20)
 };
 
-C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation);   // 0x004BBF00 (file-static)
+namespace { C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation); }   // 0x004BBF00 (file-static)
 
 namespace NGlobalConsole { extern bool ForcePrimitiveFadeDistance; }   // 0x013B86CA (Ego_d)
 namespace NGlobalConsole { extern long PrimitiveFadeDistance; }   // 0x01375710 (Ego_d)

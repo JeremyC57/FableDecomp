@@ -20,159 +20,72 @@
 // is read into a local once for the flag clear and the IsPerformingAnyAction call.
 // Naming (NF126, 2026-11-20): the local CModeBase stand-in replaced by the shared nested CTCCreatureModeManager::CModeBase
 //   (engine/CTCCreatureModeManager.h, FABLE_RETAIL_CMODEBASE_VIRTUALS).
-#include "fable_compiler.h"
-class CTCBase;
-
-#include "engine/ETCInterfaceType.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CDefPointeeBase { public:
-    virtual void Destroy();                // slot 0
-    virtual void Delete();                 // slot 1 (+0x04)
-    long m_refCount;                       // +0x04
-};
-
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-
-template <class T> struct CDefHolder {     // the def taken out of the out pointer, released when the function returns
-    T* Object;
-    CDefHolder(T* object) : Object(object) { }
-    ~CDefHolder()
-    {
-        if (--Object->m_refCount == 0)
-            Object->Delete();
-    }
-    T* operator->() const { return Object; }
-};
-
-class CScorpionKingBattleDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x40 - 0x08];
-    float         ExhaustedTime;           // +0x40
-};
-
-class CDefClassBase : public CDefPointeeBase { public:
-    bool GetSubDef(CDefPointer<CScorpionKingBattleDef>* out);   // 0x008C5A50
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CScorpionKingBattleDef>* out)
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out->Object = (CScorpionKingBattleDef*)def;
-    return true;
-}
-#pragma auto_inline(on)
-
-struct CPhysicsObject {
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
-    virtual void v040(); virtual void v041(); virtual void v042();
-    virtual void SetPhysicsMode(long mode);   // slot 43 (+0xac)
-};
-
-struct CTCActiveFlag {                     // the type-9 component (as CModeOutOfActionBase::OnDeactivate 0x008D8F30)
-    unsigned char _pad00[0x10];
-    bool          m_active;                // +0x10
-};
-
-class CThing { public:
-    unsigned char   _pad00[0x20];
-    unsigned long   m_presentBits[9];      // +0x20 std::bitset of interface types
-    CInterfaceMap   m_interfaces;          // +0x44
-    unsigned char   _pad54[0xc];
-    CPhysicsObject* PPhysics;              // +0x60
-    unsigned char   _pad64[0x0c];
-    CDefClassBase*  PDef;                  // +0x70
-    unsigned char   _pad74[0xbc - 0x74];
-    unsigned char   m_flagsBC;             // +0xbc
-    FABLE_FORCEINLINE bool HasTC(long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
-            return true;
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        CInterfaceMap::value_type* sel = (it == map->end() || interfaceType < it->first) ? map->end() : it;
-        return (T*)sel->second;
-    }
-};
-
-class CThingCreatureBase : public CThing { public:
-public:
-    bool IsPerformingAnyAction() const;   // 0x006622A0
-};
-
-struct CCreatureController {               // what PCreature's slot 28 is called on
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
-    virtual void ResetCurrentAction(bool immediately);   // slot 28 (+0x70)
-};
-
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-
+// B_SH_UNIT_00657BA0 (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x008C5A50 GetSubDef<CScorpionKingBattleDef> is called by its own name.
+#define FABLE_RETAIL_CTCTARGETED
+#define FABLE_RETAIL_CTHINGPHYSICAL_HITSETTERS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
 #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_PARENTTHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCTargeted.h"
+#include "engine/CDefPointer.h"
+#include "engine/CScorpionKingBattleDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CMainGameComponent.h"
 #include "engine/CTCCreatureModeManager.h"
-
-struct CModeStandBase : CTCCreatureModeManager::CModeBase {        // retail sizeof 0x68
-    unsigned char _stand[0x4c];
-    virtual void OnActivate();                     // 0x008621A0
-};
-
-class CAnimFilterOfGroup { public:                // vtable 0x01267568
-    virtual void v00();
-    void*         Group;                   // +4 (CCharString)
-    unsigned long GroupCRC;                // +8
-};
+#include "engine/CModeStandBase.h"
+#include "engine/CAnimFilterOfGroup.h"
 
 namespace NCreatureMode {
-
-struct CModeScorpionKingExhausted : CModeStandBase {
-    long                  RecoveryCount;   // +0x68
-    CAnimFilterOfGroup    Filter;          // +0x6c
-    CCreatureController*  PCreature;       // +0x78
-    bool                  bRecovering;     // +0x7c
+class CModeScorpionKingExhausted : public CModeStandBase {
+public:
     virtual void OnActivate();
+private:
+    long                RecoveryCount;               // +0x68
+    CAnimFilterOfGroup  Filter;                      // +0x6c
+    CThingCreatureBase* PCreature;                   // +0x78
+    bool                bRecovering;                 // +0x7c
 };
 
 void CModeScorpionKingExhausted::OnActivate()
 {
     CModeStandBase::OnActivate();
-    CDefClassBase* thingDef = ParentThing.PDef;
-    CDefPointer<CScorpionKingBattleDef> out;
-    thingDef->GetSubDef(&out);
-    CDefHolder<CScorpionKingBattleDef> def(out.Object);
-    float exhaustedTime = def->ExhaustedTime;
-    CTCActiveFlag* flag = 0;
-    if (ParentThing.HasTC(9))
-        flag = ParentThing.GetTC<CTCActiveFlag>(9);
-    flag->m_active = false;
-    RecoveryCount = (long)(exhaustedTime * CMainGameComponent::GetConstantFPS());
+    CDefPointer<const CScorpionKingBattleDef> def;
+    GetParentThing().PeekBaseDef().GetSubDef(&def);
+    float exhausted_time = def->UnderGroundTime;
+    CTCTargeted* targeted = 0;
+    GetParentThing().GetTC(TCI_TARGETED, &targeted);
+    targeted->SetTargetable(false);
+    RecoveryCount = (long)(exhausted_time * CMainGameComponent::GetConstantFPS());
     CModeBase::OnActivate();
-    ParentThing.PPhysics->SetPhysicsMode(8);
-    CThingCreatureBase* parent = static_cast<CThingCreatureBase*>(&ParentThing);
-    parent->m_flagsBC &= ~1;
-    if (!parent->IsPerformingAnyAction())
-        PCreature->ResetCurrentAction(false);
+    GetParentThing().GetPhysicsTC()->SetInteractionFlags(8);
+    CThingCreatureBase& creature = static_cast<CThingCreatureBase&>(GetParentThing());
+    creature.SetAsDamageable(false);
+    if (!creature.IsPerformingAnyAction())
+        PCreature->SetAsDrawable(false);
 }
-
 }

@@ -1,0 +1,15 @@
+??$GetInterface@UCTC93@@@CThing@@QAE_NPAPAUCTC93@@J@Z
+??0?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@QAE@XZ
+??0C3DVector@@QAE@MMM@Z
+??1?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?GetCreature@CCombatActionBase@@QBEPAVCThing@@XZ
+?GetDef@CThing@@QBEPAVCDefClassBase@@XZ
+?GetPhysics@CThing@@QBEPAUCPhysicsBody@@XZ
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

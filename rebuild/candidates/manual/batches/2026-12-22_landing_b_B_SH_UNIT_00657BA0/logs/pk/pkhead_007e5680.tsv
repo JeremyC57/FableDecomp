@@ -1,0 +1,7 @@
+# leaf ?DrawPreparePrimitivesForRendering@CTCBetting@@UAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CBettingDef@@QAEXXZ
+NEQ	NEQ	007e5820	a	strong	25	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBettingDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBaseDef@CThingWithDef@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCBettingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCBettingDef@@@@QAE@XZ

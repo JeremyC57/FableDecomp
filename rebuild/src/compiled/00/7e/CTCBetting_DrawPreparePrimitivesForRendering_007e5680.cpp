@@ -1,6 +1,6 @@
 // CTCBetting::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- while betting input is on, draw the bet box and the player's money box at their def positions (screen fractions of the render target)
-// Retry 10b (getsw sweep, FIXES B-15): the base def is read through an inline getter `GetBaseDef()`; the plain member read gives the parked register/scheduling difference.
 // Leaf: ?DrawPreparePrimitivesForRendering@CTCBetting@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+// Retry 10b (getsw sweep, FIXES B-15): the base def is read through an inline getter `GetBaseDef()`; the plain member read gives the parked register/scheduling difference.
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007E5680, 320 bytes, `ret 4`.
 // Callees: CDefClassBase::GetSubDef<CBettingDef> 0x007E5820, CDisplayManager::GetRenderTargetDimensions() 0x009BEDC0 on
@@ -24,8 +24,19 @@
 //   FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW, Ego_r.pdb / FableWin.pdb ?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIX...) on the shared
 //   std::vector<CEnginePrimitiveHandle>, CPlayerGui::PeekGuiDef and CPlayerGuiDef (the width argument is the def's StatBoxGoldGraphic +0x2E8,
 //   both PDBs); was a free DrawStatBoxWithText on a local handle vector.
-#include "fable_compiler.h"
-#include <stddef.h>
+// B_SH_UNIT_00657BA0 (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x007E5820 GetSubDef<CBettingDef> is called by its own name.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CBETTINGDEF
+#define FABLE_RETAIL_CTCBETTING
+#define FABLE_RETAIL_CTCBETTING_GETBET
+#define FABLE_RETAIL_CTCBETTING_DRAWPREPARE
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_GUIMODE
 #define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
@@ -39,99 +50,36 @@
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW
+#define FABLE_RETAIL_CTCAISCRATCHPAD_BETTING
 #include "fable_string.h"
 #include "engine/C2DVector.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CBettingDef.h"
+#include "engine/CDefinitionManager.h"
 #include "engine/CPlayerGui.h"
 #include "engine/CPlayerGuiDef.h"
 #include "engine/NPlayerGui_CStatBar.h"
 #include "engine/Win32Types.h"
 #include "engine/Direct3D9Types.h"
 #include "engine/CDisplayManager.h"
-extern CDisplayManager* GPDisplayManager;      // 0x013B8390
-
-// Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE1D binds ?BettingActive@CTCAIScratchpad@@2_NA (was the descriptive g_bBettingInputEnabled): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCAISCRATCHPAD_BETTING.
-#define CDefPointer CDefPointerHdr   // the row keeps its own models below
-#define CDefClassBase CDefClassBaseHdr
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTCAISCRATCHPAD_BETTING
-#include "engine/ETCInterfaceType.h"
 #include "engine/CTCAIScratchpad.h"
-#undef CDefPointer
-#undef CDefClassBase
-class CEnginePrimitivePrepareInfo;
+#include "engine/CTCBetting.h"
 
-
-class CBettingDef { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long          RefCount;                     // +0x04
-    unsigned char _pad08[0x28 - 0x08];
-    float         BetBoxX;                      // +0x28
-    float         BetBoxY;                      // +0x2c
-    float         MoneyBoxX;                    // +0x30
-    float         MoneyBoxY;                    // +0x34
-    FABLE_FORCEINLINE void Release()
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) {}
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        if (Object)
-            Object->Release();
-    }
-    T* operator->() const { return Object; }
-};
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CBettingDef>* out);   // 0x007E5820
-};
-CBettingDef* FindRef_GetSubDef_0();             // stand-in callee of the stand-in body below
-// Same-TU stand-in for GetSubDef (the real one is out of line in retail; LTCG knew it): it only writes the out pointer,
-// so VC7.1 knows the def pointer's address does not escape the call (the 0x007E4B60 / 0x00702B10 precedent).
-#pragma auto_inline(off)
-bool CDefClassBase::GetSubDef(CDefPointer<CBettingDef>* out)
-{
-    CBettingDef* def = FindRef_GetSubDef_0();
-    if (!def)
-        return false;
-    out->Object = def;
-    return true;
-}
-#pragma auto_inline(on)
-struct CThingWithDef {
-    unsigned char  _pad00[0x70];
-    CDefClassBase* PBaseDef;                    // +0x70
-    CDefClassBase* GetBaseDef() const { return PBaseDef; }
-};
-
-class CTCBetting {
-public:
-    CThingWithDef* ParentThing;                 // +0x04
-    unsigned char  _pad08[0x10 - 0x08];
-    std::vector<CEnginePrimitiveHandle> BetHandles;    // +0x10
-    std::vector<CEnginePrimitiveHandle> MoneyHandles;  // +0x1c
-    CWideString GetBetText();                   // 0x007E50C0
-    CWideString GetPlayersMoney();              // 0x007E5570
-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
-};
+extern CDisplayManager* GPDisplayManager;
 
 void CTCBetting::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
-    CDefPointer<CBettingDef> def;
+    CDefPointer<const CBettingDef> def;
     if (CTCAIScratchpad::BettingActive) {
-        if (ParentThing->GetBaseDef()->GetSubDef(&def)) {
-            CBettingDef* bettingDef = def.Object;
+        if (GetParentThing().PeekBaseDef().GetSubDef(&def)) {
             NPlayerGui::CStatBar::DrawStatBoxWithText(info, BetHandles,
-                                C2DVector(bettingDef->BetBoxX * GPDisplayManager->GetRenderTargetDimensions().X,
-                                          bettingDef->BetBoxY * GPDisplayManager->GetRenderTargetDimensions().Y),
-                                CPlayerGui::PeekGuiDef().StatBoxGoldGraphic, GetBetText(), 0, 0xff, false);
+                                C2DVector(def->BetX * GPDisplayManager->GetRenderTargetDimensions().X,
+                                          def->BetY * GPDisplayManager->GetRenderTargetDimensions().Y),
+                                CPlayerGui::PeekGuiDef().StatBoxGoldGraphic, GetBet(), 0, 0xff, false);
             NPlayerGui::CStatBar::DrawStatBoxWithText(info, MoneyHandles,
-                                C2DVector(bettingDef->MoneyBoxX * GPDisplayManager->GetRenderTargetDimensions().X,
-                                          bettingDef->MoneyBoxY * GPDisplayManager->GetRenderTargetDimensions().Y),
+                                C2DVector(def->MoneyX * GPDisplayManager->GetRenderTargetDimensions().X,
+                                          def->MoneyY * GPDisplayManager->GetRenderTargetDimensions().Y),
                                 CPlayerGui::PeekGuiDef().StatBoxGoldGraphic, GetPlayersMoney(), 0, 0xff, true);
         }
     }
