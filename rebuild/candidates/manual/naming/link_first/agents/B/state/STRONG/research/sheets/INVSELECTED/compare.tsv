@@ -1,0 +1,3 @@
+home	landed_definer	spelling	what_is_known
+005beaf5	005bfd5e	?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	STRONG twice today and the copy calls 005bc988 by name; draft a emits none; draft b emits it once, in the owner
+00440590 00485ff3	005bfd5e	vector<long>::erase, push_back	draft b only: 005bfd5e has no ERASE_RANGE_OUTOFLINE / PUSHBACK_OUTOFLINE, so check that 005beaf5 keeps its 98 bytes there

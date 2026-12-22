@@ -1,0 +1,8 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	004b8050 | ?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ | RELOCATION_MATCH | clear	004b8050 | ?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004b8050 std::list / clear	module / function = the new name read by llvm-undname	label
+rebuild/oracles/reloc_bindings.tsv	?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ | 004b8050 | 007223d0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?clear@CFollowerList@@QAEXXZ | 004b8050 | 006d4d40	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?clear@CThingList@@QAEXXZ | 004b8050 | 00944e80	(stays)	still used by 006ac140
+rebuild/oracles/reloc_bindings.tsv	?clear@CThingPointerList@@QAEXXZ | 004b8050 | 007fc8e0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?ClearList@@YIXPAX@Z | 004b8050 | 0074ab00	-	last binder respelt in this kit

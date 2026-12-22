@@ -1,0 +1,3 @@
+home	landed definer	spelling	what the source or object shows
+00bee7b0	00bef510	??$__copy@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@H@std@@YIPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	not edited; own noinline body, same source text; its operator= is declared only, so the callee name is right too
+00bee7b0	00bef580	??$__copy@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@H@std@@YIPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	not edited; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate

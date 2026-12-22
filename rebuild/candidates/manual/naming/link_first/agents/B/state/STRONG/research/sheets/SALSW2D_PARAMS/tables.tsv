@@ -1,0 +1,8 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c5c980 | ?SpeakerToChannelIndex@@YAJK@Z | RELOCATION_MATCH | ?SpeakerToChannelIndex@@	00c5c980 | ?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c5c980 _global / SpeakerToChannelIndex	module / function = the new name read by llvm-undname	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c5c130 | ?sal_levelToGain@@YAMH@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c5c130 _global / MillibelsToAmplitude_00c5c130	module / function = the new name read by llvm-undname	label
+rebuild/oracles/descriptive_names.tsv	-	00c5c980 | ?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z | one-source:gamecoda-sdk | CODAApiDbg.lib; same basis as 00c54ae0	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c5c130 | ?sal_levelToGain@@YAMH@Z | one-source:gamecoda-sdk | file static of SalSw2DVoice.obj; the copy of the 3D voice unit is 00c54ae0	descriptive name
+kit SELF_MULTI_OK.tsv / OPTION_S.tsv	-	?sal_levelToGain@@YAMH@Z at 00c54ae0 and 00c5c130; thin -> parent 00c5ca60	one static per translation unit

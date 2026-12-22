@@ -1,0 +1,4 @@
+home	landed_definer	spelling	what_is_known
+005947b6	005bf77d	?push_back@?$vector@U?$pair@JJ@std@@...	the unit emits a visible pick-any copy in size mode: compare with the home
+0059400c	005bf77d	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@...	the same
+0042af3c 005c0cfb	005bf77d	GetDef<CThingBaseDef>, GetSubDef<CResurrectionItemDef>	as at HEAD

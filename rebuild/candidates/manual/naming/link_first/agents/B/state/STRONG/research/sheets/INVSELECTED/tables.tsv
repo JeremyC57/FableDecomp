@@ -1,0 +1,2 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/reloc_bindings.tsv	?GetHighlightedItem@CCategory@NInventory@@QBEJXZ\t005bc99c\t005beaf5	?GetSelectedItem@CCategory@NInventory@@QBEJXZ\t005bc99c\t005beaf5

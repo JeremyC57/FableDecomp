@@ -94,3 +94,12 @@ row	sheet	writer	note
 008886e0	BLENDTHEME_2	SR19	edited here, opt-ins only
 00889cb0	BLENDTHEME_2	SR19	replaces sheet BLENDTHEME
 005a94bd	SHOPSTRINGS	SR20	edited here: copy of 005a04f7 and its helpers dropped; also listed (definer, no edit) in HDR_MAPINDEX_3 HDR_STRINGEQ HDR_UITREE PLACEMENT_2 TIMERS_ITERATOR_NEXT TREE_ITER_NE
+00728830	BLEND_ASSIGN	SR18	also edited in UNINIT_2 (__uninitialized_copy declared only): the draft here contains that; let it replace that edit
+00bef2b0	BLEND_ASSIGN	SR18	also edited in HDR_BLENDDESC (copy constructor declared only): the draft here replaces that line; landed notes say the visible bodies are needed
+00beeda0	BLEND_ASSIGN	SR18	also edited in HDR_BLENDDESC: same as 00bef2b0
+00bee420	BLEND_ASSIGN	SR18	edited in HDR_BLENDDESC only; there also respell its call of 006cade0 to vector<CCompositeBlendDesc>::operator=
+00563480	SCORE_PAIR	SR18	not edited here, copies to compare; edited by LHSTRING: compare again after it
+0061a8a0	TESTQUEST	SR18	004aa0d0 and 004adb50 now stand in this sheet as edited rows; both may go before 0061a8a0
+007e92d0	THINGLIST_CLEAR	SR18	edited here; follow row (no edit) in ATEXIT_3
+00c2e960	SUBEVENT	SR18	edited here (owner of three bodies); binder only in LIBPK_BANKRECORDS
+00beeda0	BLEND_ASSIGN	SR18	also "joins" CTCHEROMORPH with the SR7 recipe: one text only, the draft of BLEND_ASSIGN; compare 005ba48a

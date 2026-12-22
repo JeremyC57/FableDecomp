@@ -1,0 +1,7 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00a07900 | ?Init@CRenderStateManager_Methods@@QAEXPAUIDirect3DDevice9@@@Z | RELOCATION_MATCH | Init	00a07900 | ?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a07900 CRenderStateManager / Init	module / function = the new name read by llvm-undname	label
+rebuild/oracles/reloc_bindings.tsv	?SetDefaultRenderStates@CRenderStateManager_Methods@@QAEXXZ | 00a059e0 | 00a07900	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?RenderStateManagerInit@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z | 00a07900 | 00a0a940	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z | 00a07900 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	?RenderStateManagerInit@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z | 00a07900 | 00a0a940	-	last binder respelt; the build does it

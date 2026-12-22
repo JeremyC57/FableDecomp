@@ -32,3 +32,10 @@
 - Not forced, not included: 008405f0 also defines ResetRequest 0083f980 (copy EQUAL) and SendRawData 0083f8b0 (186 bytes, differs: it calls ~LAddress where retail expands it) strongly; 0083fc00 AddHeader is strong in 008400b0 and 00840740 (copy in 00840740 EQUAL).
 
 STATUS: READY TO TRY for part 1 (compile 00777db0, 00777f80, 00840740_partB); part 3 is one deciding trial (00841790); NEEDS RULING for part 2 (may the four copies named above become pick-any debt lines although they are referenced, because their homes come first and today they are strong duplicates? I recommend yes)
+
+## From B_LHSTRING_1 (B6, 2026-12-22): 005672d0, 00568440, 007748e0 wait for part 2
+- Wanted: 005672d0 self `??$_M_range_initialize@PBD@...@@AAEXPBD0ABUforward_iterator_tag@1@@Z` (private; HEAD has QAE). 00568440 (binder) and 007748e0 (defines a pick-any copy under the public spelling, else gate 3d finds an orphan) need one `private:` label each in their own string models; all three grade RELOCATION_MATCH with it. Drafts: /opt/fable_lane/p9_b6/k34/out_rows/{005672d0,00568440,007748e0}.cpp.
+- Basis for "private": STLport's _string.h, the shared stlport/fable_string.h, landed 00563480. No PDB has STLport.
+- Blocked by 0083f650: it emits the same name as a pick-any copy of 101 bytes against the home's 90 (it needs /d2inlS11), and code in the row refers to it, so gate 6b stops ("DIFFERENT and referenced from code").
+- Tried on 0083f650: FABLE_RETAIL_STLP_STRING_CSTR_CTOR_TAGGED (range initialiser declared only): the row no longer matches, 368 bytes against 443. Do not try it again.
+- 0055f710's copy differed too; it is an include row of 00560d00 in B_LHSTRING_1, which ends that.

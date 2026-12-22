@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c2ecd0 | ?IsSubAnimationName@@YIHABVCString@@@Z | RELOCATION_MATCH | IsSubAnimationName	00c2ecd0 | ?IsSubEventName@@YI_NABVCString@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c2ecd0 _global / IsSubAnimationName	module / function = the new name read by llvm-undname	label
+rebuild/oracles/descriptive_names.tsv	-	00c2ecd0 | ?IsSubEventName@@YI_NABVCString@@@Z | descriptive | true when the name is longer than five characters and ends in "_SUB" and one character	descriptive name
