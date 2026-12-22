@@ -1,5 +1,5 @@
 import os,collections
-S='/opt/fable_lane';D=S+'/sr/SR11/'
+S=os.environ['S'];D=S+'/sr/SR11/'
 want=collections.defaultdict(set)
 for l in open(D+'PROPOSALS.tsv').read().split('\n')[1:]:
     p=l.split('\t')
