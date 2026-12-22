@@ -1,0 +1,17 @@
+symbol	address	reason
+??0PKCMailbox@@QAE@PAXJ@Z	00c4bc20	the function itself; the other addresses are its EH unwind funclet rows
+??0PKCMailbox@@QAE@PAXJ@Z	01215e70	EH unwind funclet row that only includes the source of 0x00C4BC20: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??0CScriptEntry_00c4bc20@@QAE@PAX0@Z; it makes no binding at its own address
+??1PKCMailbox@@QAE@XZ	00c4bab0	the function itself; the other addresses are its EH unwind funclet rows
+??1PKCMailbox@@QAE@XZ	01215cb0	EH unwind funclet row that only includes the source of 0x00C4BAB0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CPair_00c4bab0@@QAE@XZ; it makes no binding at its own address
+?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ	00c38410	the function itself; the other addresses are its EH unwind funclet rows
+?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ	01214750	EH unwind funclet row that only includes the source of 0x00C38410: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?Register@CParticleProgram_00c38410@@QAEXXZ; it makes no binding at its own address
+?GetCount@CInstanceFinalMailbox@@QAEJXZ	00c393f0	the function itself; the other addresses are its EH unwind funclet rows
+?GetCount@CInstanceFinalMailbox@@QAEJXZ	01214890	EH unwind funclet row that only includes the source of 0x00C393F0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ; it makes no binding at its own address
+?GetCount@CInstanceFormatMailbox@@QAEJXZ	00c395b0	the function itself; the other addresses are its EH unwind funclet rows
+?GetCount@CInstanceFormatMailbox@@QAEJXZ	012148f0	EH unwind funclet row that only includes the source of 0x00C395B0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ; it makes no binding at its own address
+?GetCount@CInstanceFrameMailbox@@QAEJXZ	00c39770	the function itself; the other addresses are its EH unwind funclet rows
+?GetCount@CInstanceFrameMailbox@@QAEJXZ	01214950	EH unwind funclet row that only includes the source of 0x00C39770: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ; it makes no binding at its own address
+?GetCount@CInstanceStartMailbox@@QAEJXZ	00c39930	the function itself; the other addresses are its EH unwind funclet rows
+?GetCount@CInstanceStartMailbox@@QAEJXZ	012149b0	EH unwind funclet row that only includes the source of 0x00C39930: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ; it makes no binding at its own address
+?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z	00c38600	the function itself; the other addresses are its EH unwind funclet rows
+?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z	0121479c	EH unwind funclet row that only includes the source of 0x00C38600: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?SelectNextEntryByName@CGuiControlTree@@QAEXPAX0@Z; it makes no binding at its own address

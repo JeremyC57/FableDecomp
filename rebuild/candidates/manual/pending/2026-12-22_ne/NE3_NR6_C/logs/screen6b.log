@@ -1,0 +1,35 @@
+scan of NE3_NR6_C in wt_ne3 at 5c504d3c33 15:14:54
+new-self definers (N4_TOOLS3): 9 landed objects outside the kit define 7 of the 38 new selves (orphan cache census)
+strong-definition pre-check: 80 row objects, 8 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 46 new selves (0 homes define no copy, 0 anonymous-namespace), 3618 candidate objects read (17 landed compiled, 0 not compilable), 31 define the self: 29 identical pick-any copies, 1 T3 pick-any debt, 1 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+00c09770 DIFFERS GATE2 BAD
+00c09780 DIFFERS GATE2 BAD
+00c0e580 DIFFERS GATE2 BAD
+00c0e590 DIFFERS GATE2 BAD
+00c14770 DIFFERS GATE2 BAD
+00c14780 DIFFERS GATE2 BAD
+00c15a40 DIFFERS GATE2 BAD
+00c15a50 DIFFERS GATE2 BAD
+00c19f60 DIFFERS GATE2 BAD
+00c19f70 DIFFERS GATE2 BAD
+00c1e0f0 DIFFERS GATE2 BAD
+00c2a2d0 DIFFERS GATE2 BAD
+00c2a2e0 DIFFERS GATE2 BAD
+00c383a0 DIFFERS GATE2 BAD
+00c383b0 DIFFERS GATE2 BAD
+00c38570 DIFFERS GATE2 BAD
+00c73e60 DIFFERS GATE2 BAD
+00c73e70 DIFFERS GATE2 BAD
+0121477f DIFFERS GATE2 BAD
+01214787 DIFFERS GATE2 BAD
+VT NE3_NR6_C objects 33 ok 0 same_as_HEAD 13 differ 20
+00c1e0d0 NO_TEXT
+00c1e0e0 NO_TEXT
+00c1ea50 NO_TEXT
+00c1eaa0 NO_TEXT
+00c1eb10 NO_TEXT
+00c1eb30 NO_TEXT
+00c1ebf0 NO_TEXT
+GATE5 NE3_NR6_C rows 68 leaf_bad 12 reached_new 0 reached_changed 0
+STRONGDEF NE3_NR6_C EXIT 0 15:17:21

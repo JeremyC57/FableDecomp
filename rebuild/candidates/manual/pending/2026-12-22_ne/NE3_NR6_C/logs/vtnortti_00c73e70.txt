@@ -1,0 +1,5 @@
+00c73e70 ??_7IAudioStream@@6B@ retail table 012beffc (stored by the row at +10)
+00c73e70.n.obj ??_7IAudioStream@@6B@ retail 012beffc slots 6 BAD notes 0
+  0 OK 00c73e70 ??_EIAudioStream@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c73f80 is a manifest function start
+GATE2 BAD

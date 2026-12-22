@@ -1,0 +1,1 @@
+0x00C3AAC0: other copy of the home 0x00C4BAB0 ??1PKCMailbox@@QAE@XZ. The row is not in the kit and its object is HEAD's: the copy (19 bytes, no exception frame) is identical to HEAD's. It is unreferenced in its object. The home stands first in catalog order, so the linker keeps the home.

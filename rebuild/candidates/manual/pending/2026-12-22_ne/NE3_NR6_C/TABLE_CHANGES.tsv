@@ -1,0 +1,83 @@
+action	symbol	target	witness	note
+delete	??0?$PKCMailbox@USReadRequest@@@@QAE@PAV?$PKCQueue@USReadRequest@@@@J@Z	00c4bc20	00c4b300	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c4b300)
+rewitness	??1PKCReadRequestQueue@@QAE@XZ	00c4bb00	01215db0	respell_batch NE3_NR6_C: the witness is respelt; 1 binders remain
+delete	??_7CVtable_012b1a64@@6B@	012b1a64	00c09780	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c09780)
+delete	??_7CVtable_012b221c@@6B@	012b221c	00c0e590	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c0e590)
+delete	??_7CVtable_012b27e0@@6B@	012b27e0	00c14780	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c14780)
+delete	??_7CVtable_012b2a40@@6B@	012b2a40	00c15a50	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c15a50)
+delete	??_7CVtable_012b2fb8@@6B@	012b2fb8	00c19f70	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c19f70)
+delete	??_7CVtable_012b53a0@@6B@	012b53a0	00c383b0	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c383b0)
+delete	??_7CVtable_012beffc@@6B@	012beffc	00c73e70	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c73e70)
+delete	??_7T@@6B@	012b1a64	00c09770	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c09770)
+delete	??_7T@@6B@	012b221c	00c0e580	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c0e580)
+delete	??_7T@@6B@	012b27e0	00c14770	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c14770)
+delete	??_7T@@6B@	012b2a40	00c15a40	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c15a40)
+rewitness	??_7T@@6B@	012b2fb8	00c1b990	respell_batch NE3_NR6_C: the witness is respelt; 1 binders remain
+delete	??_7T@@6B@	012b53a0	00c383a0	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c383a0)
+rewitness	??_7T@@6B@	012beffc	00c73ea0	respell_batch NE3_NR6_C: the witness is respelt; 2 binders remain
+delete	?Add@CTarget_00c38410@@QAEXPAUCParticleProgram_00c38410@@@Z	00c2c8f0	00c38410	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c38410)
+delete	?BaseDtor@Base@@QAEXXZ	00c36140	00c2a2d0	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c2a2d0)
+delete	?CLandscapeBackgroundPatch_dtor_00c1e080@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c1e080	00c1e0f0	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c1e0f0)
+delete	?CLandscapeBackgroundPatch_dtor_00c2a2d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2a2d0	00c2a2e0	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c2a2e0)
+delete	?DeleteData@PKCDeferredBank@@QAEXPAVCData_00c14a50@@@Z	00c14a50	00c14f90	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c14a50,00c14f90,00c2c750)
+delete	?Get@CBaseIntelligentPointer_00c16900@@QBEPAVCThing@@XZ	00c16800	00c16900	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c16900)
+delete	?GetMemberAddress_00c38400@T@@QAEPAUSub@@XZ	00c38400	00c38400	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c38400)
+delete	?Remove@CRegistryA_00c14a50@@QAEXPAVCData_00c14a50@@@Z	00c2a640	00c14a50	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c14a50)
+delete	?Remove@CRegistryB_00c14a50@@QAEXPAVCData_00c14a50@@@Z	00c2bc10	00c14a50	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c14a50)
+delete	?ReturnZero_00c2a260@T@@QAEHXZ	00c2a260	00c2a260	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c2a260)
+delete	?Set@CBaseIntelligentPointer_00c168b0@@QAEXPAVCThing@@@Z	00c16820	00c168b0	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c168b0)
+delete	?Set@CBaseIntelligentPointer_00c16900@@QAEXPAVCThing@@@Z	00c16820	00c16900	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c16900)
+delete	?g_vtbl@@3PADA	012b4148	00c2a2d0	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c2a2d0)
+delete	_ForwardTarget_00c2a2d0	00c2a2d0	00c26aa0	respell_batch NE3_NR6_C: every binder of this spelling is respelt (00c26aa0,00c26f00)
+add	??1CSystem@LHA@@UAE@XZ	00c09770	00c09770	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c09770
+add	??_7CSystem@LHA@@6B@	012b1a64	00c09770	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c09770
+add	??_GCSystem@LHA@@UAEPAXI@Z	00c09780	00c09780	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c09780
+add	??1CBank@LHA@@UAE@XZ	00c0e580	00c0e580	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c0e580
+add	??_7CBank@LHA@@6B@	012b221c	00c0e580	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c0e580
+add	??_GCBank@LHA@@UAEPAXI@Z	00c0e590	00c0e590	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c0e590
+add	??1?$CPtrArray@PAUCSample@@@@QAE@XZ	00c0ef40	00c0ef40	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c0ef40
+add	??1?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE@XZ	00c14460	00c14460	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c14460
+add	??1?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE@XZ	00c14490	00c14490	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c14490
+add	??1CAtmosSystem@LHA@@UAE@XZ	00c14770	00c14770	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c14770
+add	??_7CAtmosSystem@LHA@@6B@	012b27e0	00c14770	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c14770
+add	??_GCAtmosSystem@LHA@@UAEPAXI@Z	00c14780	00c14780	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c14780
+add	?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z	00c14a50	00c14a50	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c14a50
+add	?ReleaseOwnerEntries@CResourceRegistry@@QAEXPAX@Z	00c2a640	00c14a50	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c14a50
+add	?DestroyOwnerInstances@CInstanceRegistry@@QAEXPAX@Z	00c2bc10	00c14a50	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c14a50
+add	??1CMusicSystem@LHA@@UAE@XZ	00c15a40	00c15a40	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c15a40
+add	??_7CMusicSystem@LHA@@6B@	012b2a40	00c15a40	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c15a40
+add	??_GCMusicSystem@LHA@@UAEPAXI@Z	00c15a50	00c15a50	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c15a50
+add	?Assign@PKCWideString_00c16820@@QAEXPBG@Z	00c16820	00c168b0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c168b0
+add	?fn_00c16800@@YIHPAURG@@@Z	00c16800	00c16900	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c16900
+add	??1?$PKCAutoDeleteArray@G@@QAE@XZ	00c169a0	00c169a0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c169a0
+add	??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ	00c17910	00c17910	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c17910
+add	??1PKCFileManager@@UAE@XZ	00c19f60	00c19f60	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c19f60
+add	??_GPKCFileManager@@UAEPAXI@Z	00c19f70	00c19f70	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c19f70
+add	??1CMemorySample@@UAE@XZ	00c1e080	00c1e0f0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c1e0f0
+add	??_GCMemorySample@@UAEPAXI@Z	00c1e0f0	00c1e0f0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c1e0f0
+add	??1?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ	00c1e600	00c1e600	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c1e600
+add	??1PKCWorkerThread@@UAE@XZ	00c26aa0	00c26aa0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c26aa0
+add	??1PKCThread@@UAE@XZ	00c2a2d0	00c26aa0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c26aa0
+add	??1PKCStreamWorkerThread@@UAE@XZ	00c26f00	00c26f00	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c26f00
+add	??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ	00c29af0	00c29af0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c29af0
+add	?ProcessNextRequest@PKCThread@@UAEJXZ	00c2a260	00c2a260	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c2a260
+add	??1CClass_00c36140@@QAE@XZ	00c36140	00c2a2d0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c2a2d0
+add	??_7PKCThread@@6B@	012b4148	00c2a2d0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c2a2d0
+add	??_GPKCThread@@UAEPAXI@Z	00c2a2e0	00c2a2e0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c2a2e0
+add	??1?$CPtrArray@PAVCPlaybackEntry@@@@QAE@XZ	00c34d00	00c34d00	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c34d00
+add	??1CChannel@LHA@@UAE@XZ	00c383a0	00c383a0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c383a0
+add	??_7CChannel@LHA@@6B@	012b53a0	00c383a0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c383a0
+add	??_GCChannel@LHA@@UAEPAXI@Z	00c383b0	00c383b0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c383b0
+add	?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ	00c38400	00c38400	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c38400
+add	?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	00c2c8f0	00c38410	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c38410
+add	?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ	00c38410	00c38410	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c38410
+add	?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z	00c38600	00c38600	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c38600
+add	?GetCount@CInstanceFinalMailbox@@QAEJXZ	00c393f0	00c393f0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c393f0
+add	?GetCount@CInstanceFormatMailbox@@QAEJXZ	00c395b0	00c395b0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c395b0
+add	?GetCount@CInstanceFrameMailbox@@QAEJXZ	00c39770	00c39770	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c39770
+add	?GetCount@CInstanceStartMailbox@@QAEJXZ	00c39930	00c39930	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c39930
+add	??1?$PKCStaticQueue@USReadRequest@@@@QAE@XZ	00c4bb00	00c4b270	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c4b270
+add	??0PKCMailbox@@QAE@PAXJ@Z	00c4bc20	00c4b300	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c4b300
+add	??1PKCMailbox@@QAE@XZ	00c4bab0	00c4bab0	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c4bab0
+add	??1IAudioStream@@UAE@XZ	00c73e60	00c73e60	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c73e60
+add	??_GIAudioStream@@UAEPAXI@Z	00c73e70	00c73e70	respell_batch NE3_NR6_C: the PDB spelling, bound by 00c73e70

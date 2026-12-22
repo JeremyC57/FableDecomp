@@ -1,0 +1,25 @@
+Old spelling: _Forward
+Dropped by: 0x00C26AA0 0x00C26F00
+Pattern: _Forward
+Landed rows that match and have no census pairs yet, read from their HEAD objects:
+0x00476212  neither defines nor references it  matching text lines: 2
+0x004AC940  neither defines nor references it  matching text lines: 8
+0x004E1B5D  neither defines nor references it  matching text lines: 2
+0x00674300  neither defines nor references it  matching text lines: 8
+0x006C3E80  neither defines nor references it  matching text lines: 3
+0x0074D600  neither defines nor references it  matching text lines: 8
+0x00799CD0  neither defines nor references it  matching text lines: 2
+0x007AF940  neither defines nor references it  matching text lines: 3
+0x007AFD10  neither defines nor references it  matching text lines: 8
+0x007B99E0  neither defines nor references it  matching text lines: 8
+0x007B6EF0  neither defines nor references it  matching text lines: 8
+0x0081D200  neither defines nor references it  matching text lines: 13
+0x00A54BB0  neither defines nor references it  matching text lines: 8
+0x00A74EA0  neither defines nor references it  matching text lines: 8
+0x00A74940  neither defines nor references it  matching text lines: 5
+0x00A74AC0  neither defines nor references it  matching text lines: 9
+0x00A81690  neither defines nor references it  matching text lines: 8
+0x00AB2E40  neither defines nor references it  matching text lines: 8
+0x00B7CAB0  neither defines nor references it  matching text lines: 8
+0x00BDBB70  neither defines nor references it  matching text lines: 8
+0x00BDB9F0  neither defines nor references it  matching text lines: 8
