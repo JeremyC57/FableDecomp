@@ -1,3 +1,8 @@
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 // CEnvironment::CEnvironment(const CGameDefinitionManager& defs) -- build the environment: priority channels, tick states, theme pallette, spell-effect interface / interpolator and rain-splash pointer; seed the lightning and sunlight values from the environment defs, build the themes, then give each of the six channels a five-entry stack and blend the day theme into both tick states
 // Leaf: ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z
 // Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb, the spelling engine/CEnvironment.h declares (NF533-1); the definitions are a const
@@ -11,7 +16,6 @@
 // Shape: the push_back overflow 0x006B7130 needs a same-TU noinline body that never touches the tag (else the tag keeps the dead defs
 //          arg word live and the induction spill takes a new frame word); scoped_ptr members with inline px(0) ctors give the store order.
 #include <stdlib.h>
-inline void* operator new(size_t, void* where) { return where; }
 void __cdecl operator delete(void* block);                     // 0x00BFE9BC
 #include "engine/C3DVector.h"
 namespace N_0099a2f0 { struct CBaseObject { virtual void v000(); CBaseObject(); }; } using N_0099a2f0::CBaseObject;   // 0x0099A2F0
@@ -45,12 +49,13 @@ struct CEnvironmentThemePriorityStackEntry {
     ~CEnvironmentThemePriorityStackEntry() { if (Start) free(Start); }
     void SetOnlyTheme(long themeID);                           // 0x00887330 (descriptive name shared with the landed 0x00887A30 caller; no PDB name)
 };
+namespace NEnvironmentInternal {
 inline void _Destroy(CEnvironmentThemePriorityStackEntry* first, CEnvironmentThemePriorityStackEntry* last)
 {
     for (; first != last; ++first)
         first->~CEnvironmentThemePriorityStackEntry();
 }
-struct CEnvironmentThemePriorityStack {
+class CEnvironmentThemePriorityStack { public:
     CEnvironmentThemePriorityStackEntry* Start;
     CEnvironmentThemePriorityStackEntry* Finish;
     CEnvironmentThemePriorityStackEntry* End;
@@ -63,51 +68,8 @@ struct CEnvironmentThemePriorityStack {
             free(Start);
     }
 };
-struct __false_type { __false_type() { } };
-struct CPriorityStackArray {
-    CEnvironmentThemePriorityStack* _M_start;
-    CEnvironmentThemePriorityStack* _M_finish;
-    CEnvironmentThemePriorityStack* _M_end_of_storage;
-    CPriorityStackArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    void _M_insert_overflow(CEnvironmentThemePriorityStack* pos, const CEnvironmentThemePriorityStack& x,
-                            const __false_type&, unsigned int fill_len, bool atend);   // 0x006B7130
-    void push_back(const CEnvironmentThemePriorityStack& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) CEnvironmentThemePriorityStack(x);
-            ++_M_finish;
-        }
-        else {
-            __false_type tag;
-            _M_insert_overflow(_M_finish, x, tag, 1, true);
-        }
-    }
-};
-// same-TU stand-in for the overflow insert (0x006B7130): reads the range first, never touches the tag
-#pragma auto_inline(off)
-__declspec(noinline) void CPriorityStackArray::_M_insert_overflow(CEnvironmentThemePriorityStack* pos, const CEnvironmentThemePriorityStack& x,
-                                                                  const __false_type&, unsigned int fill_len, bool atend)
-{
-    CEnvironmentThemePriorityStack* start = _M_start;
-    CEnvironmentThemePriorityStack* finish = _M_finish;
-    unsigned int size = finish - start;
-    unsigned int len = size + (size > fill_len ? size : fill_len);
-    CEnvironmentThemePriorityStack* buffer = (CEnvironmentThemePriorityStack*)malloc(len * sizeof(CEnvironmentThemePriorityStack));
-    CEnvironmentThemePriorityStack* cur = buffer;
-    for (CEnvironmentThemePriorityStack* p = start; p != pos; ++p, ++cur)
-        new (cur) CEnvironmentThemePriorityStack(*p);
-    for (unsigned int n = 0; n < fill_len; ++n, ++cur)
-        new (cur) CEnvironmentThemePriorityStack(x);
-    if (!atend)
-        for (CEnvironmentThemePriorityStack* p = pos; p != finish; ++p, ++cur)
-            new (cur) CEnvironmentThemePriorityStack(*p);
-    if (start)
-        free(start);
-    _M_start = buffer;
-    _M_finish = cur;
-    _M_end_of_storage = buffer + len;
 }
-#pragma auto_inline(on)
+#include "stlport/fable_containers.h"
 struct CVectorRaw {
     void* Start; void* Finish; void* End;
     CVectorRaw() : Start(0), Finish(0), End(0) { }
@@ -169,7 +131,7 @@ class CEnvironment : public CBaseObject { public:
     float DiffuseClampAngle;                                   // +0x40
     bool PassedFirstUpdate;                                    // +0x44
     bool RainEnabled;                                          // +0x45
-    CPriorityStackArray PriorityStackChannels;                 // +0x48
+    std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack> PriorityStackChannels;                 // +0x48
     CEnvironmentGameTickState GameTickState;                   // +0x54
     CEnvironmentGameTickState PrevGameTickState;               // +0xc74
     unsigned char _pad1894[0x54];
@@ -226,8 +188,8 @@ CEnvironment::CEnvironment(const CGameDefinitionManager& defs)
     }
     BuildThemes();
     for (long i = 0; i < 6; ++i) {
-        PriorityStackChannels.push_back(CEnvironmentThemePriorityStack(5));
-        PriorityStackChannels._M_start[i].Start->SetOnlyTheme(0);
+        PriorityStackChannels.push_back(NEnvironmentInternal::CEnvironmentThemePriorityStack(5));
+        PriorityStackChannels[i].Start->SetOnlyTheme(0);
         ThemeSet.Day->GetBlendedTheme(&GameTickState.BlendedTheme[i], 12.0f);
         ThemeSet.Day->GetBlendedTheme(&PrevGameTickState.BlendedTheme[i], 12.0f);
     }

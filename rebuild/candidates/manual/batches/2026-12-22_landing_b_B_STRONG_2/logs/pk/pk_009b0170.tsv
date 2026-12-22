@@ -1,0 +1,23 @@
+# leaf ?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ
+EQ	EQ	009b20d0	a,b	pickany	82	82	y	y	?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z
+EQ	EQ	009b2190	a,b	pickany	82	82	y	y	?UpperBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z
+EQ	EQ	009b1620	a,b,c	pickany	74	74	y	y	??$__copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@@Z
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Update@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@@std@@YAPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0ABU__false_type@0@@Z
+EQ	EQ	00404310	b,c	pickany	46	46	n	n	?GetCRC@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?erase@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@PAU32@0@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?EraseFromKey@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXABK@Z

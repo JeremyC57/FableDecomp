@@ -1,0 +1,4 @@
+# leaf ?GetQuantity@CTCShop@@QBEJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0iterator@CStockMap@@QAE@PAUSStockNode@@@Z
+NEQ	NEQ	00777170	a	strong	73	71	y	y	?find@CStockMap@@QBE?AUiterator@1@ABJ@Z
+EQ	EQ	004fa9a0	c	pickany	58	58	n	n	?GFFloatToLongCeil@@YIJM@Z

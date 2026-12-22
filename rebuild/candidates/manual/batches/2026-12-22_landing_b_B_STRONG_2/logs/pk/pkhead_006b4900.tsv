@@ -1,0 +1,24 @@
+# leaf ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1CEnvironmentThemePriorityStackEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??_GCEnvironmentThemePriorityStackEntry@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CPriorityStackArray@@QAE@XZ
+NEQ	NEQ	006b7130	a	strong	263	286	y	y	?_M_insert_overflow@CPriorityStackArray@@QAEXPAUCEnvironmentThemePriorityStack@@ABU2@ABU__false_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVectorRaw@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEnvironmentThemeResourcePallette@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CEnvironmentSpellEffectInterpolator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$scoped_ptr@VCEnvironmentSpellEffectInterface@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$scoped_ptr@VCEnvironmentSpellEffectInterpolator@@@@QAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	004a9710	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_Destroy@@YAXPAUCEnvironmentThemePriorityStackEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??1CEnvironmentThemePriorityStack@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?push_back@CPriorityStackArray@@QAEXABUCEnvironmentThemePriorityStack@@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CEnvironmentGameTickState@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??_GCEnvironmentSpellEffectInterpolator@@QAEPAXI@Z

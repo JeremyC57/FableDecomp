@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 30435 landed candidate objects
+orphan check: preprocessor cache 30435 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30435 hits, 0 compiled ($S/orphan_cache)
+  ??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Const_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@1@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@PBVCANavQuadTreeNode@@@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Const_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@1@ABQBVCANavQuadTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalculateRouteFromTo@CNavigatorAStar@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructHorizontalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0AAVC2DVector@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructVerticalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0AAVC2DVector@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDaysTillRestock@CTCShop@@QBEJJ@Z: 3 landed objects define or reference it, 3 not cleared
+  ?GetMeshesUsed@CTCHeroAttachableAppearanceModifiers@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPFaction@CFactionManager@@QBEPAVCFaction@@ABVCCharString@@@Z: 8 landed objects define or reference it, 8 not cleared
+  ?GetPFaction@CFactionManager@@QBEPAVCFaction@@K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?MsgOnLevelUnloaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SaveToFile@CANavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@IAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@ABQAV3@ABU__true_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared

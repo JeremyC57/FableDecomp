@@ -10,6 +10,9 @@
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CWORLDMAP
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY
+#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_PLAYER
 #define FABLE_RETAIL_CPLAYERMANAGER
 #define FABLE_RETAIL_CGAMECOMPONENT
@@ -41,14 +44,6 @@ CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound(const ETCInterfaceType& key) c
   if(middle->first<key) {first=middle+1;count-=half+1;} else count=half;
  }
  return first;
-}
-template<> void CThingSearchTools::GetAllLeafThings<CThingMarker,std::list<const CThingMarker*>,CThingFilter_HasTC>(const CThingFilter_HasTC& filter,std::list<const CThingMarker*>& container)const
-{
- const std::list<CClass*>& things=PeekTypeList(CThingMarker::StatGetType());
- for(std::list<CClass*>::const_iterator it=things.begin();it!=things.end();++it) {
-  const CThingMarker* thing=static_cast<const CThingMarker*>(*it);
-  if(thing->IsIncludedInThingScans() && filter(*thing)) container.push_back(thing);
- }
 }
 namespace std {
 template<> void list<pair<const CRegion*,const CRegion*> >::push_back(const pair<const CRegion*,const CRegion*>& value)

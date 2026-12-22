@@ -1,0 +1,8 @@
+# leaf ?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NEQ	NEQ	009b1620	a	strong	32	74	y	y	?__copy@@YIPAUCSubDefPair@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z
+NEQ	NEQ	009b84c0	a	strong	24	82	y	y	?SortSubDefPairs@@YIXPAUCSubDefPair@@0UCKeyPairCompareLess@@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	?Remove@CSubDefInfoMap@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Sort@CSubDefInfoMap@@QAEXXZ

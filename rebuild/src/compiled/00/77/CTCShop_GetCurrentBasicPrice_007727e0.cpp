@@ -10,7 +10,7 @@
 // Callees: CTCBase::GetDefinitionManager 0x006869D0, CDefinitionManager::GetDef<CThingBaseDef> 0x0042AF3C, CDefClassBase::GetSubDef<CShopDef>
 //   0x005130A0 / <CStockItemDef> 0x0059350C, CDefinitionManager::GetPDefFromGlobalIndex 0x009AD9E0, map<long, CShopItem>::find 0x00777170,
 //   CTCShop::FindDefaultStockItem 0x00772250.
-// Bodies seen (all called out of line, as retail): map<long, CShopItem>::find (FABLE_RETAIL_STLP_TREE_CONSTFIND_NOINLINE, the landed
+// Bodies seen (all called out of line, as retail): map<long, CShopItem>::find (FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_NOINLINE, the landed
 //   0x00777170 spelling; this TU's copy grades MATCH there): seeing that find only reads the key lets VC7.1 copy `def` into ebx before
 //   GetPDefFromGlobalIndex and reuse its frame word [ebp+8] for the GFFloatToLongCeil result and `reduction` (0x007728C5..0x007728F6);
 //   declaration-only find keeps def in memory (435v433). GetDef<T> / GetSubDef<T> (CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY,
@@ -37,7 +37,7 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CRESOURCE
 #define FABLE_RETAIL_CSTOCKITEMDEF
-#define FABLE_RETAIL_STLP_TREE_CONSTFIND_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_NOINLINE
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CShopDef.h"

@@ -1,0 +1,17 @@
+# leaf ?MsgOnBoastsMade@CGameScriptInterface@@UBE_NAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??0CMessageList@@QAE@XZ
+NEQ	NEQ	004a9cf0	b	pickany	47	58	n	n	?clear@CMessageList@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CMessageList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMessageEventFilter_CanBeSeenOrHeard@@QAE@JJ@Z
+NEQ	NEQ	006178f0	a	strong	40	127	y	y	?FindAllMessages@CMessageEventManager_Retail@@QAEXABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@AAUCMessageList@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCCharString@@@std@@QAE@XZ
+EQ	EQ	00695250	b,c	pickany	30	30	n	n	??0?$pair@JVCCharString@@@std@@QAE@ABJABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0?$pair@JVCCharString@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??1CMessageList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@U?$pair@JVCCharString@@@std@@U12@@std@@YAXPAU?$pair@JVCCharString@@@0@ABU10@@Z
+EQ	EQ	0074fe50	b	pickany	69	69	n	n	?push_back@?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAEXABU?$pair@JVCCharString@@@2@@Z

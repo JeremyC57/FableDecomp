@@ -1,0 +1,10 @@
+??0C2DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??0SRoutePoint@@QAE@ABU0@@Z
+??0SRoutePoint@@QAE@ABVC2DVector@@ABE@Z
+??0_Nonscalar_ptr_iterator_tag@@QAE@XZ
+??0__true_type@@QAE@XZ
+?__distance@@YAXPAUSWayPointNode@@0AAK@Z
+?erase@CRoutePointVector@@QAEXPAUSRoutePoint@@0@Z
+?push_back@CRoutePointVector@@QAEXABUSRoutePoint@@@Z
+?size@CWayPointList@@QBEKXZ

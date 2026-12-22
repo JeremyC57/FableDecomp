@@ -1,0 +1,11 @@
+??0iterator@?$CResultList@PBVCThingMarker@@@@QAE@PAUSNode@1@@Z
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+?_M_create_node@?$CResultList@PBVCThingMarker@@@@QAEPAUSNode@1@ABQBVCThingMarker@@@Z
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@?$CResultList@PBVCThingMarker@@@@QAE?AUiterator@1@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ
+?insert@?$CResultList@PBVCThingMarker@@@@QAE?AUiterator@1@U21@ABQBVCThingMarker@@@Z
+?push_back@?$CResultList@PBVCThingMarker@@@@QAEXABQBVCThingMarker@@@Z

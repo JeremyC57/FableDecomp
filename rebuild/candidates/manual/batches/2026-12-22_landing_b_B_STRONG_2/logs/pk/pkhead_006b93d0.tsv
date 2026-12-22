@@ -1,0 +1,5 @@
+# leaf ?GetPFaction@CFactionManager@@QAEPAVCFaction@@ABVCCharString@@@Z  source_a=yes  
+NEQ	NEQ	006b8ae0	a	strong	79	82	y	y	?LowerBound@CFactionMap@@QAEPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCFaction@@@@QBEPAVCFaction@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@CFactionMap@@QAEPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?GetPFaction@CFactionManager@@QAEPAVCFaction@@K@Z

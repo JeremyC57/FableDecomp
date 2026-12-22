@@ -1,7 +1,8 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CEngineInternalPrimitiveBase*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@PAVCEngineInternalPrimitiveBase@@V?$allocator@PAVCEngineInternalPrimitiveBase@@@std@@@std@@IAEX
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CEngineInternalPrimitiveRepeatedZSprite*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@IAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@ABQAV3@ABU__true_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAC720, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CEngineInternalPrimitiveBase*`; evidence: the landed CEnginePrimitiveManagerRepeatedZSprites::RenderPrimitive 0x00BABF70 (`vector<CEngineInternalPrimitiveBase*> Primitives`, `_M_insert_overflow @ 0x00BAC720`).
+// Identity: element `CEngineInternalPrimitiveRepeatedZSprite*`: Ego_r.pdb CEnginePrimitiveManagerRepeatedZSprites::PrimitiveSortList (+0x80) is
+//   vector<CEngineInternalPrimitiveRepeatedZSprite*>, the list its RenderPrimitive 0x00BABF70 pushes to; the landed 0x00BAC800 binds this spelling.
 //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
 //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
 //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
@@ -14,7 +15,7 @@ extern "C" void* __cdecl malloc(unsigned int size);                             
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
 
-class CEngineInternalPrimitiveBase;
+class CEngineInternalPrimitiveRepeatedZSprite;
 
 namespace std {
 
@@ -89,6 +90,6 @@ protected:
     }
 };
 
-template void vector<CEngineInternalPrimitiveBase* >::_M_insert_overflow(CEngineInternalPrimitiveBase**, CEngineInternalPrimitiveBase* const&, const __true_type&, unsigned int, bool);
+template void vector<CEngineInternalPrimitiveRepeatedZSprite* >::_M_insert_overflow(CEngineInternalPrimitiveRepeatedZSprite**, CEngineInternalPrimitiveRepeatedZSprite* const&, const __true_type&, unsigned int, bool);
 
 } // namespace std

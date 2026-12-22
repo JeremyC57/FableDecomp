@@ -1,0 +1,6 @@
+# leaf ?GetMeshesUsed@CTCHeroAttachableAppearanceModifiers@@UBEXAAUCMeshInfoVector@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0CMeshInfo@NGraphicAppearance@@QAE@JM_N@Z
+NEQ	NEQ	007091a0	a	strong	18	219	y	y	?_M_insert_overflow@CMeshInfoVector@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@CMeshInfoVector@@QAEXABVCMeshInfo@NGraphicAppearance@@@Z

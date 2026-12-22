@@ -1,0 +1,7 @@
+# leaf ?GetPFaction@CFactionManager@@QBEPAVCFaction@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$allocator@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CCountedPointer@VCFaction@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCFaction@@@@QBEPAVCFaction@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$allocator@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CCountedPointer@VCFaction@@@@@2@XZ
+EQ	EQ	006b8ae0	a,b	pickany	82	82	y	y	?LowerBound@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QBEPBU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QBEPBU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@ABK@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetPFactionByCRC@?A0xf07e5446@@YAP8CFactionManager@@BEPAVCFaction@@K@ZXZ

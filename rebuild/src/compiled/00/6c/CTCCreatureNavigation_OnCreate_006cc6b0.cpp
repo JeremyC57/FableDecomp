@@ -1,5 +1,5 @@
 // CTCCreatureNavigation::OnCreate() -- build the creature's possible navigators from its def's navigator type list (A* or flyer, each created by the world's navigator manager over a ground-navigator view of the creature) and start with the first one
-// Leaf: OnCreate
+// Leaf: ?OnCreate@CTCCreatureNavigation@@UAEXXZ
 //
 // Retail 0x006CC6B0, 321 bytes (plain `ret`).
 // Callees: CTCBase::GetDefinitionManager() const @ 0x006869D0, CDefinitionManager::GetDef<CThingCreatureDef>(long, CDefPointer<const ..>*) const @
@@ -14,10 +14,12 @@
 // release's null test.
 // CThingCreatureDef NavigatorTypes at retail +0xc8 (PDB +0xcc: an earlier 16-byte PDB vector is 12 bytes in retail);
 // the thing manager's navigator manager +0x34; CThing's definition index is the word at +0x8c.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #include <new>
+#include "stlport/fable_containers.h"
 
 enum ENavigatorType { NAVIGATOR_TYPE_NONE = 0, NAVIGATOR_TYPE_ASTAR = 1, NAVIGATOR_TYPE_FLYER = 2 };
-struct __true_type { __true_type() { } };
 
 class CDefPointeeBase { public:
     virtual void v00();
@@ -85,37 +87,6 @@ class CNavigatorAStar { public:
 class CNavigatorFlyer { public:
     static CNavigatorBase* __fastcall Create(CNavigatorManager* manager, CNavigatorExternalInterface* external);   // 0x00A18F70
 };
-struct CNavigatorVector {                               // STLport vector<CNavigatorBase*>
-    CNavigatorBase** _M_start;
-    CNavigatorBase** _M_finish;
-    CNavigatorBase** _M_end_of_storage;
-    bool empty() const { return _M_start == _M_finish; }
-    CNavigatorBase*& front() { return *_M_start; }
-    void _M_insert_overflow(CNavigatorBase** pos, CNavigatorBase* const& x, const __true_type& tag,
-                            unsigned long fillLength, bool atEnd);   // 0x006CD5A0
-    void push_back(CNavigatorBase* x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            if (_M_finish)
-                new (_M_finish) CNavigatorBase*(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1UL, true);
-    }
-};
-
-void* GrowVectorStorage(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the growth template: reads the value only through its const reference and never touches the empty tag.
-void CNavigatorVector::_M_insert_overflow(CNavigatorBase** pos, CNavigatorBase* const& x, const __true_type& tag,
-                                          unsigned long fillLength, bool atEnd)
-{
-    CNavigatorBase** p = (CNavigatorBase**)GrowVectorStorage(this, fillLength);
-    if (p)
-        *p = x;
-}
-#pragma auto_inline(on)
-
 class CTCBase {
 public:
     virtual ~CTCBase();
@@ -129,7 +100,7 @@ protected:
 class CTCCreatureNavigation : public CTCBase {
 public:
     CNavigatorBase*  PNavigator;                        // +0x0c
-    CNavigatorVector PossibleNavigators;                // +0x10
+    std::vector<CNavigatorBase*> PossibleNavigators;                // +0x10
     virtual void OnCreate();                            // Ego_r.pdb ?OnCreate@CTCCreatureNavigation@@UAEXXZ
 };
 

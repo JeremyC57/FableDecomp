@@ -1,0 +1,7 @@
+??$find@PBVCCharString@@V1@@std@@YAPBVCCharString@@PBV1@0ABV1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??8CCharString@@QBE_NABV0@@Z
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEPBVCCharString@@XZ
+?end@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEPBVCCharString@@XZ

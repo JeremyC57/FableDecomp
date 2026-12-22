@@ -5,18 +5,6 @@
 // (GetStockQuantity, node +0x14).
 // Callees: map<long, CShopItem>::find(const long&) @ 0x00777170 (iterator through the hidden pointer, `ret 8`).
 // Layout: retail CTCShop Stock (STLport map<long, CShopItem>; head pointer at +0) +0x34; node {key +0x10, CShopItem +0x14}.
-//
-// Landed inline notes (they annotated the code this port replaced; kept for the record):
-//   Same-TU body of the STLport map::find instantiation 0x00777170 (the landed 0x00772790 model): lower_bound walk from the
-//   root (header +4; left +8, right +0xc) reading the key through its const reference, then the end() test. With the body in
-//   the TU VC7.1 knows the key's address does not escape, so the dead `item` slot and the iterator word are reused by the helper.
-//   the engine's inline-assembly FPU ceiling helper (0x004FA9A0 is its standalone copy): VC7.1 expands the __forceinline body in
-//   place; the by-value parameter and the four locals become frame words, which is why the function carries an ebp frame.
-//   The whole 10-instruction block is asm (the bit compare and the memory decrement included: rasm1 family (b)); the result
-//   is read back by C++ after the block.
-//
-// Body ported onto the shared headers from the Codex pass 33 unit rows/005ac10e/respell/00772720 (naming pass, 2026-12-14). The comments above are the landed
-// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 // CTCShop::GetMaxStock uses the original const map lookup and rounds its stock cap.
 // Leaf: ?GetMaxStock@CTCShop@@QBEJJ@Z
 // Retail: 0x00772720, 101 bytes.
@@ -25,7 +13,7 @@
 #define FABLE_RETAIL_CTCSHOP
 #define FABLE_RETAIL_CTCSHOP_STOCKQUERIES
 #define FABLE_RETAIL_STLP_MAP
-#define FABLE_RETAIL_STLP_TREE_CONSTFIND_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_NOINLINE
 #define FABLE_RETAIL_QUADRIC_INDEX_LOOKUP_PASS32
 #include "engine/CTCShop.h"
 #include "engine/GFFloatToLongCeil.h"

@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp: 1 declarations added to the local model of CMap, which has a shared header

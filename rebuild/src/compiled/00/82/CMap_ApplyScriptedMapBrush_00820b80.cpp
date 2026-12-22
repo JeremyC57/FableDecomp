@@ -1,3 +1,4 @@
+// Leaf: ?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z
 // CMap::ApplyScriptedMapBrush(const CCharString& name, bool overTime) -- queue a scripted map brush as an update area (timer + name) and, when it is applied at once (or its creation time fits in one frame), apply it fully and zero the new area's timer
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -11,6 +12,11 @@
 // Shape: the creation time is a named float parked in the dead `name` argument slot across the GetBrushName call; the update area is a
 // stack temporary pushed with the inline STLport push_back (placement copy, else _M_insert_overflow with the __false_type tag).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "stlport/fable_containers.h"
 class CCharString { public:
     void* PStringData;
     CCharString(const CCharString& other);      // 0x0099EC30
@@ -25,45 +31,6 @@ class CScriptedMapBrush { public:
     const C2DBoxI& GetGameArea() const;         // 0x0082E280
     const CCharString& GetBrushName() const;    // 0x0082E250
 };
-struct CScriptedMapBrushUpdateArea {            // 8 bytes
-    float       Timer;
-    CCharString Name;
-    CScriptedMapBrushUpdateArea(float timer, const CCharString& name) : Timer(timer), Name(name) { }
-    FABLE_FORCEINLINE CScriptedMapBrushUpdateArea(const CScriptedMapBrushUpdateArea& o) : Timer(o.Timer), Name(o.Name) { }
-};
-struct __false_type { __false_type() { } };
-inline void* operator new(unsigned int, void* where) { return where; }
-struct CUpdateAreaVector {                      // STLport vector<CScriptedMapBrushUpdateArea>
-    CScriptedMapBrushUpdateArea* _M_start;
-    CScriptedMapBrushUpdateArea* _M_finish;
-    CScriptedMapBrushUpdateArea* _M_end_of_storage;
-    void _M_insert_overflow(CScriptedMapBrushUpdateArea* position, const CScriptedMapBrushUpdateArea& x, const __false_type&,
-                            unsigned long fill_len, bool atend);   // 0x00826450
-    void push_back(const CScriptedMapBrushUpdateArea& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) CScriptedMapBrushUpdateArea(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-    CScriptedMapBrushUpdateArea& back() { return *(_M_finish - 1); }
-};
-void* FindRef_CUpdateAreaVector__M_insert_overflow_2();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
-// VC7.1 knows the caller's address-taken local does not escape the call.
-#pragma auto_inline(off)
-__declspec(noinline) void CUpdateAreaVector::_M_insert_overflow(CScriptedMapBrushUpdateArea* position, const CScriptedMapBrushUpdateArea& x, const __false_type& p2, unsigned long fill_len, bool atend)
-{
-    void* p = FindRef_CUpdateAreaVector__M_insert_overflow_2();
-    if (!p)
-        return;
-    *(void**)position = p;
-    *(void**)&x = p;
-    
-}
-#pragma auto_inline(on)
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -71,9 +38,15 @@ public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
 class CMap { public:
+    class CScriptedMapBrushUpdateArea { public:  // 8 bytes
+        float       Timer;
+        CCharString Name;
+        CScriptedMapBrushUpdateArea(float timer, const CCharString& name) : Timer(timer), Name(name) { }
+        FABLE_FORCEINLINE CScriptedMapBrushUpdateArea(const CScriptedMapBrushUpdateArea& o) : Timer(o.Timer), Name(o.Name) { }
+    };
     void*             __vftable;                // +0x00
     unsigned char     _pad04[0xc];
-    CUpdateAreaVector ScriptedMapBrushUpdateAreas;   // +0x10
+    std::vector<CScriptedMapBrushUpdateArea> ScriptedMapBrushUpdateAreas;   // +0x10
     CScriptedMapBrush* GetScriptedMapBrush(const CCharString& name);   // 0x0081E960
     void ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush);   // 0x008203A0
     void ApplyScriptedMapBrush(const CCharString& name, bool overTime);

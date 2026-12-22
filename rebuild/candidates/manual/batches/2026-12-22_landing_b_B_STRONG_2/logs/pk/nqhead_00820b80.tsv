@@ -1,0 +1,3 @@
+0081e960	?GetScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVCCharString@@@Z
+008203a0	?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z
+00826450	?_M_insert_overflow@CUpdateAreaVector@@QAEXPAUCScriptedMapBrushUpdateArea@@ABU2@ABU__false_type@@K_N@Z

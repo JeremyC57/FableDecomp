@@ -1,0 +1,12 @@
+# leaf ?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NEQ	NEQ	00a5d4d0	a,b	strong	18	10	y	y	?Initialise@CShaderResource@@QAEXAAVCShaderRenderManager@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	0098dc30	a	strong	18	218	y	y	?_M_insert_overflow@CShaderResourceArray@@QAEXPAV?$CCountedPointer@VCShaderResource@@@@ABV2@ABU__false_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShaderResource@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShaderResource@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+NEQ	NEQ	0098ba10	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCShaderResource@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@CShaderResourceArray@@QAEXABV?$CCountedPointer@VCShaderResource@@@@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VCShaderResource@@@@QAE@PAVCShaderResource@@@Z

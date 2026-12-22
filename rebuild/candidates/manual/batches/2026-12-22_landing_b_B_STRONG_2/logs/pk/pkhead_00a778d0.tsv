@@ -1,0 +1,4 @@
+# leaf ?SaveToFile@CANavQuadTreeNode@@QAEXPAVCDataOutputStream@@AAUCNodeIndexMap@@EABVC2DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CNodeIndexIterator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCNodeIndexIterator@@QBEPAUCNodeIndexMapNode@@XZ
+NEQ	NEQ	00a7f830	a	strong	66	71	y	y	?find@CNodeIndexMap@@QAE?AUCNodeIndexIterator@@ABQAVCANavQuadTreeNode@@@Z

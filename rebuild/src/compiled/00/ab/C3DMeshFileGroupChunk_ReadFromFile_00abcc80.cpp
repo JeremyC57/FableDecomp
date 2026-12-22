@@ -11,11 +11,13 @@
 // Layout: retail C3DMeshFileChunk base is 0x2c bytes (PDB 0x34, landed 0x00AA9BA0 / 0x00ABA170 model), so
 // BoneIndex +0x2c and VertexList +0x30 as a 12-byte STLport vector (PDB header +0x34/+0x38 with a 16-byte CArray);
 // the engine header is not used.
-// Leaf: ReadFromFile@C3DMeshFileGroupChunk
+// Leaf: ?ReadFromFile@C3DMeshFileGroupChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
-inline void* operator new(unsigned int, void* where) { return where; }
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "stlport/fable_containers.h"
 
 class CChunkedFileLoader;
 class CDataInputStream { public:
@@ -53,36 +55,6 @@ class C3DVertexBlend2 { public:
     long VertexIndex;
     float Weight;
 };
-struct __true_type {};
-struct CVertexBlendVector {
-    C3DVertexBlend2* _M_start;
-    C3DVertexBlend2* _M_finish;
-    C3DVertexBlend2* _M_end_of_storage;
-    void _M_insert_overflow(C3DVertexBlend2* pos, const C3DVertexBlend2& x, const __true_type&, unsigned int fillLen, bool atEnd);  // 0x00ABEB40
-    bool empty() const { return _M_start == _M_finish; }
-    C3DVertexBlend2& back() { return *(_M_finish - 1); }
-    void erase(C3DVertexBlend2* first, C3DVertexBlend2* last)
-    {
-        C3DVertexBlend2* dest = first;
-        for (int n = (int)(_M_finish - last); n > 0; --n) {
-            *dest = *last;
-            ++last;
-            ++dest;
-        }
-        _M_finish = dest;
-    }
-    void clear() { erase(_M_start, _M_finish); }
-    void push_back(const C3DVertexBlend2& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) C3DVertexBlend2(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-
 class CChunkedFileSuperChunk { public:
     virtual void v0();
     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
@@ -90,18 +62,10 @@ class CChunkedFileSuperChunk { public:
 };
 class C3DMeshFileGroupChunk : public CChunkedFileSuperChunk { public:
     long BoneIndex;                        // +0x2c (PDB +0x34)
-    CVertexBlendVector VertexList;         // +0x30
+    std::vector<C3DVertexBlend2> VertexList;         // +0x30
     virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);
 };
 
-#pragma auto_inline(off)
-// Same-TU stand-in for the growth path (reads the value only through its const reference, never the tag).
-void CVertexBlendVector::_M_insert_overflow(C3DVertexBlend2* pos, const C3DVertexBlend2& x, const __true_type&, unsigned int fillLen, bool atEnd)
-{
-    if (*(void**)&x != pos)
-        return;
-}
-#pragma auto_inline(on)
 
 void C3DMeshFileGroupChunk::ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader)
 {

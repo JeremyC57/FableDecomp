@@ -101,38 +101,11 @@ namespace NEngineInternal { extern CEngineCamera* GPCamera; }              // 0x
 #include "engine/CEnginePrimitiveRendererSharedData.h"
 namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData; }   // 0x01436E78
 
-struct __true_type { __true_type() {} };
-template <class T> struct CVector {                 // STLport vector<T>
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    void _M_insert_overflow(T* pos, const T& x, const __true_type&, unsigned int n, bool atEnd);   // 0x00BAC720
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            if (_M_finish)
-                *_M_finish = x;
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-
-// Stand-in for the out-of-line STLport _M_insert_overflow @ 0x00BAC720, compiled above the graded function under
-// auto_inline(off) so VC7.1 sees that the value is only read through its reference and the tag never touched (the
-// GOTCHAS retry-10f rule): the push_back temporary then shares the dead `primitive` argument slot with the distance, as
-// in retail. Only RenderPrimitive is graded.
-void GrowPrimitiveList(CEngineInternalPrimitiveBase** pos, CEngineInternalPrimitiveBase* value);
-#pragma auto_inline(off)
-template <> void CVector<CEngineInternalPrimitiveBase*>::_M_insert_overflow(CEngineInternalPrimitiveBase** pos,
-    CEngineInternalPrimitiveBase* const& x, const __true_type&, unsigned int n, bool atEnd)
-{
-    GrowPrimitiveList(pos, x);
-}
-#pragma auto_inline(on)
-
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "stlport/fable_containers.h"
 class CEngineSubPrimitiveChain;
+class CEngineInternalPrimitiveRepeatedZSprite;
 enum ERendered { RENDERED_NOTHING = 0, RENDERED_OCCLUSION = 1, RENDERED_SUB_PRIMITIVES = 2 };
 
 enum EEngineRenderLayer;                           // MS forward enum (int-sized), the PDB layer type
@@ -142,7 +115,7 @@ public:
     void*         SceneList;                        // +0x04
     bool          Enable;                           // +0x08
     unsigned char _pad09[0x80 - 0x09];
-    CVector<CEngineInternalPrimitiveBase*> Primitives;   // +0x80
+    std::vector<CEngineInternalPrimitiveRepeatedZSprite*> PrimitiveSortList;   // +0x80
 };
 
 ERendered CEnginePrimitiveManagerRepeatedZSprites::RenderPrimitive(CEngineInternalPrimitiveBase& primitive, EEngineRenderLayer layer,
@@ -177,6 +150,6 @@ ERendered CEnginePrimitiveManagerRepeatedZSprites::RenderPrimitive(CEngineIntern
     }
 queue:
     primitive.SortDepth = distance - primitive.DepthBias;
-    Primitives.push_back(&primitive);
+    PrimitiveSortList.push_back((CEngineInternalPrimitiveRepeatedZSprite*)&primitive);
     return RENDERED_SUB_PRIMITIVES;
 }

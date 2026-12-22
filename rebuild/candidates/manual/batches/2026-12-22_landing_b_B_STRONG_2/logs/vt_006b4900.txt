@@ -1,0 +1,8 @@
+006b4900.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006b4900.obj ??_7CEnvironment@@6B@ retail 0125d53c slots 2 BAD notes 0
+  0 BAD 006b7360 ?v000@CBaseObject@N_0099a2f0@@UAEXXZ want ?CEnvironment_scalar_deleting_destructor@@YIPAXPAVCEnvironment@@HI@Z
+  1 BAD 006b7350 ?v001@CEnvironment@@UAEXXZ want ?PeekInterpolatedParams@CEnvironment@@EBEABUCIDrawEnvironmentParams@@XZ
+  RETAIL_LONGER next dword 006b7310 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 5, 2 emitted (our table is short)
+GATE2 BAD

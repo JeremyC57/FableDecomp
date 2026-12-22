@@ -1,0 +1,8 @@
+??0?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@XZ
+??0__true_type@@QAE@XZ
+??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+?begin@CNavigatorTypeVector@@QBEPBW4ENavigatorType@@XZ
+?empty@CNavigatorVector@@QBE_NXZ
+?end@CNavigatorTypeVector@@QBEPBW4ENavigatorType@@XZ
+?front@CNavigatorVector@@QAEAAPAVCNavigatorBase@@XZ
+?push_back@CNavigatorVector@@QAEXPAVCNavigatorBase@@@Z

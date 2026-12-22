@@ -1,0 +1,11 @@
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadFloat@CDataInputStream@@QAEMXZ
+?ReadLong@CDataInputStream@@QAEJXZ
+?ReadULong@CDataInputStream@@QAEKXZ
+?ReadUShort@CDataInputStream@@QAEGXZ
+?back@CVertexBlendVector@@QAEAAVC3DVertexBlend2@@XZ
+?clear@CVertexBlendVector@@QAEXXZ
+?empty@CVertexBlendVector@@QBE_NXZ
+?erase@CVertexBlendVector@@QAEXPAVC3DVertexBlend2@@0@Z
+?push_back@CVertexBlendVector@@QAEXABVC3DVertexBlend2@@@Z

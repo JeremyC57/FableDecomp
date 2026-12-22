@@ -1,6 +1,5 @@
 // CFactionManager::GetPFaction(unsigned long hash) const -- look a faction up by its name hash in the faction vector map; null when absent
 // Leaf: ?GetPFaction@CFactionManager@@QBEPAVCFaction@@K@Z
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B93A0, 45 bytes (+ int3 padding), `ret 4` (thiscall).
 // Callers: one site, 0x006DF156.
 // Callees: CVectorMap<unsigned long, CCountedPointer<CFaction> >::LowerBound(const unsigned long&) const @ 0x006B8AE0.
@@ -10,37 +9,28 @@
 // Shape: the inline CVectorMap::Find `it = LowerBound(key); if (it == Last || key < it->first) it = Last;` (the `Last`
 //   load kept in esi, the key re-read from its argument slot), then `it != Last ? it->second.Data : 0`.
 // Label correction: the catalog `CVectorMap_Lookup` is descriptive.
-class CFaction;
-
-#include "engine/CCountedPointer.h"
-
-template <class A, class B> struct pair { A first; B second; };
-
-struct CFactionMap {                                    // CVectorMap<unsigned long, CCountedPointer<CFaction>, CKeyPairCompareLess<..> >
-    typedef pair<unsigned long, CCountedPointer<CFaction> > value_type;
-    value_type* First;                                  // +0x00
-    value_type* Last;                                   // +0x04
-    value_type* EndOfStorage;                           // +0x08
-    const value_type* LowerBound(const unsigned long& key) const;   // 0x006B8AE0
-    const value_type* Find(const unsigned long& key) const
-    {
-        const value_type* it = LowerBound(key);
-        if (it == Last || key < it->first)
-            return Last;
-        return it;
-    }
-};
-
-class CFactionManager {
-public:
-    CFactionMap Factions;                               // +0x00
-    CFaction* GetPFaction(unsigned long hash) const;
-};
-
-CFaction* CFactionManager::GetPFaction(unsigned long hash) const
+// Emission: retail expands this member in the by-name overload 0x006B93D0 and keeps this copy for CTCTrophy::GlobalUpdate, so it is an inline
+//   member of the CFactionManager TU: a pick-any COMDAT here and in the 0x006B93D0 row (rule 3 home, inline body + address helper).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+#define FABLE_RETAIL_CFACTIONMANAGER_BYCRC
+#include "fable_string.h"
+#include "engine/CCRC.h"
+#include "engine/CFactionManager.h"
+inline CFaction* CFactionManager::GetPFaction(unsigned long crc) const
 {
-    const CFactionMap::value_type* it = Factions.Find(hash);
-    if (it != Factions.Last)
+    TFactionMap::const_iterator it = Factions.Find(crc);
+    if (it != Factions.end())
         return it->second.Get();
     return 0;
+}
+namespace {
+// Fidelity: scaffolding, not retail: takes the member's address, so this object emits the inline body as a pick-any COMDAT. The helper is
+// internal to this TU and unreferenced.
+typedef CFaction* (CFactionManager::*GetPFactionByCRC)(unsigned long) const;
+GetPFactionByCRC ReferenceGetPFactionByCRC()
+{
+    return &CFactionManager::GetPFaction;
+}
 }

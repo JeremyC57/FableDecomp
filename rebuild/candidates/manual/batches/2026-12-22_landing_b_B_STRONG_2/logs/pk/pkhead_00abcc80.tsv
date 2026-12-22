@@ -1,0 +1,14 @@
+# leaf ?ReadFromFile@C3DMeshFileGroupChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadLong@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULong@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?ReadUShort@CDataInputStream@@QAEGXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadFloat@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CVertexBlendVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@CVertexBlendVector@@QAEAAVC3DVertexBlend2@@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?erase@CVertexBlendVector@@QAEXPAVC3DVertexBlend2@@0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?clear@CVertexBlendVector@@QAEXXZ
+NEQ	NEQ	00abeb40	a	strong	3	259	y	y	?_M_insert_overflow@CVertexBlendVector@@QAEXPAVC3DVertexBlend2@@ABV2@ABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@CVertexBlendVector@@QAEXABVC3DVertexBlend2@@@Z

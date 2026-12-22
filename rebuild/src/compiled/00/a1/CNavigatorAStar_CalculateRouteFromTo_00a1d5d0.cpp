@@ -1,5 +1,5 @@
 // CNavigatorAStar::CalculateRouteFromTo(const C3DVector& from, const C3DVector& to, vector<pair<C2DVector, unsigned char> >& route) -- interrupt the navigator and run the A* search until it has a complete culled route (or reports 1 = failure), then copy the route's way points (2D position and type) into the caller's vector
-// Leaf: ?CalculateRouteFromTo@CNavigatorAStar@@
+// Leaf: ?CalculateRouteFromTo@CNavigatorAStar@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A1D5D0, 259 bytes (+ int3 padding), `ret 0Ch`.
 // Callees: own virtuals slot 18 Interrupt (+0x48) 0x00A1A150 and slot 3 MoveToPos(const C3DVector&, const C3DVector&,
@@ -11,20 +11,20 @@
 //   9-byte packed {C2DVector, unsigned char} pair.
 // Shape: the search result position is a block-scoped local (the pair temporary reuses its word); the empty iterator
 //   tags land in the dead `to` argument slot; STLport push_back inline with the out-of-line overflow path.
-inline void* operator new(unsigned int, void* where) { return where; }
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#include "rebuild_abi.h"
 class C2DVector { public:
     float X, Y;
     C2DVector(const C2DVector& o) : X(o.X), Y(o.Y) { }
 };
 #include "engine/C3DVector.h"
 #pragma pack(push, 1)
-struct SRoutePoint {                               // std::pair<C2DVector, unsigned char> (9 bytes)
-    C2DVector     first;
-    unsigned char second;
-    SRoutePoint(const C2DVector& a, const unsigned char& b) : first(a), second(b) { }
-};
+#include "stlport/fable_containers.h"
 #pragma pack(pop)
-struct __true_type { __true_type() { } };
+typedef std::pair<C2DVector, unsigned char> SRoutePoint;   // 9 bytes
 struct _Nonscalar_ptr_iterator_tag { _Nonscalar_ptr_iterator_tag() { } };
 SRoutePoint* __fastcall _Move(SRoutePoint* first, SRoutePoint* last, SRoutePoint* dest, const _Nonscalar_ptr_iterator_tag& tag, bool flag);   // 0x008001F0
 void* FindRef_free__Move_1();   // stand-in callee of the stand-in body below
@@ -42,44 +42,7 @@ __declspec(noinline) SRoutePoint* __fastcall _Move(SRoutePoint* first, SRoutePoi
     return 0;
 }
 #pragma auto_inline(on)
-template <class T> struct _STLP_alloc_proxy {     // STLport: the end-of-storage pointer over the allocator
-    T* _M_data;
-};
-struct CRoutePointVector {                         // STLport vector<SRoutePoint>
-    SRoutePoint* _M_start;
-    SRoutePoint* _M_finish;
-    _STLP_alloc_proxy<SRoutePoint> _M_end_of_storage;
-    void reserve(unsigned long n);                 // 0x00800CA0
-    void _M_insert_overflow(SRoutePoint* position, const SRoutePoint& x, const __true_type&, unsigned long fillLen, bool atEnd);   // 0x00800DA0
-    void erase(SRoutePoint* first, SRoutePoint* last)
-    {
-        SRoutePoint* kept = _Move(last, _M_finish, first, _Nonscalar_ptr_iterator_tag(), false);
-        _M_finish = kept;
-    }
-    void push_back(const SRoutePoint& x)
-    {
-        if (_M_finish != _M_end_of_storage._M_data) {
-            if (_M_finish)
-                new (_M_finish) SRoutePoint(x);
-            _M_finish = (SRoutePoint*)((unsigned char*)_M_finish + sizeof(SRoutePoint));
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-void* FindRef_CRoutePointVector__M_insert_overflow_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
-// VC7.1 knows the caller's address-taken local does not escape the call.
-#pragma auto_inline(off)
-__declspec(noinline) void CRoutePointVector::_M_insert_overflow(SRoutePoint* position, const SRoutePoint& x, const __true_type& p2, unsigned long fillLen, bool atEnd)
-{
-    void* p = FindRef_CRoutePointVector__M_insert_overflow_0();
-    if (!p)
-        return;
-    *(void**)position = p;
-    if (*(void**)&x != p)
-        return;
-}
-#pragma auto_inline(on)
+typedef std::vector<SRoutePoint> CRoutePointVector;
 struct SWayPointNode {                             // _List_node<CNavWayPoint>
     SWayPointNode* _M_next;
     SWayPointNode* _M_prev;
@@ -144,7 +107,7 @@ void CNavigatorAStar::CalculateRouteFromTo(const C3DVector& from, const C3DVecto
                 return;
         } while (PartWayThroughAStar || !GotRoute || !Culled);
     }
-    route.erase(route._M_start, route._M_finish);
+    route.erase(route.begin(), route.end());
     route.reserve(Route.size());
     for (SWayPointNode* node = Route._M_node->_M_next; node != Route._M_node; node = node->_M_next)
         route.push_back(SRoutePoint(node->Position, node->Type));

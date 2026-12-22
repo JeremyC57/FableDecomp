@@ -1,0 +1,15 @@
+??$_Construct@V?$CCountedPointer@VCComponent@NUISystem@@@@V1@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@ABV1@@Z
+??$_Destroy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@0@Z
+??$__destroy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@V1@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@00@Z
+??$find@PAKK@std@@YAPAKPAK0ABK@Z
+??$max@I@std@@YAABIABI0@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0__false_type@std@@QAE@XZ
+??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ
+?_M_clear@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@00@Z
+?allocate@?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@IPBX@Z
+?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+?deallocate@?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z
+?end@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+?size@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QBEIXZ

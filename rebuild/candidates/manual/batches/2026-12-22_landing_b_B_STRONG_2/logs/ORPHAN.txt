@@ -1,0 +1,42 @@
+orphan check: 37 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14809 live self addresses added)
+orphan check: 37 symbols lose their last address
+orphan check: 29247 landed candidate objects
+orphan check: preprocessor cache 29237 hits, 10 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29237 hits, 10 compiled ($S/orphan_cache)
+  ??$GetAllLeafThings@VCThingMarker@@U?$CResultList@PBVCThingMarker@@@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAU?$CResultList@PBVCThingMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnvironmentThemePriorityStack@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnvironmentThemePriorityStack@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0Pointer@RetailUI@@QAE@PAUComponent@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalculateRouteFromTo@CNavigatorAStar@@UAEXABVC3DVector@@0AAUCRoutePointVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructHorizontalLine@Table@RetailUI@@QAEXUPointer@2@0ABVC2DVector@@KJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructVerticalLine@Table@RetailUI@@QAEXUPointer@2@0ABVC2DVector@@KJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindAllMessages@CMessageEventManager@@QAEJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@PAU?$list@PAVCMessageEvent@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindAllMessages@CMessageEventManager@@QAEJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@PAU?$list@PAVCMessageEvent@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindAllMessages@CMessageEventManager_Retail@@QAEXABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@AAUCMessageList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDaysTillRestock@CTCShop@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshesUsed@CTCHeroAttachableAppearanceModifiers@@UBEXAAUCMeshInfoVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Grow@ChildrenVector@RetailUI@@QAEXPAUPointer@2@ABU32@ABUTag@2@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CFactionMap@@QAEPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CFactionMap@@QBEPBU?$pair@KV?$CCountedPointer@VCFaction@@@@@@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CSubDefInfoMap@@QAEPAUCSubDefPair@@PBK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MsgOnLevelUnloaded@CGameScriptInterface@@UBE_NAAU?$list@VCCharString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SaveToFile@CANavQuadTreeNode@@QAEXPAVCDataOutputStream@@AAUCNodeIndexMap@@EABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortSubDefPairs@@YIXPAUCSubDefPair@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpperBound@CSubDefInfoMap@@QAEPAUCSubDefPair@@PBK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CVector@PAVCEngineInternalPrimitiveBase@@@@QAEXPAPAVCEngineInternalPrimitiveBase@@ABQAV2@ABU__true_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CMeshInfoVector@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CNavigatorVector@@QAEXPAPAVCNavigatorBase@@ABQAV2@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CPriorityStackArray@@QAEXPAUCEnvironmentThemePriorityStack@@ABU2@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CRoutePointVector@@QAEXPAUSRoutePoint@@ABU2@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CShaderResourceArray@@QAEXPAV?$CCountedPointer@VCShaderResource@@@@ABV2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CUpdateAreaVector@@QAEXPAUCScriptedMapBrushUpdateArea@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CVertexBlendVector@@QAEXPAVC3DVertexBlend2@@ABV2@ABU__true_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Move@@YIPAUSRoutePoint@@PAU1@00ABU_Nonscalar_ptr_iterator_tag@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@@YIPAUCSubDefPair@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__find@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Const_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@2@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CNodeIndexMap@@QAE?AUCNodeIndexIterator@@ABQAVCANavQuadTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CRestockMap@@QAE?AUiterator@1@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CStockMap@@QBE?AUiterator@1@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CActionEventVector@@QAEXABV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@CRoutePointVector@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared

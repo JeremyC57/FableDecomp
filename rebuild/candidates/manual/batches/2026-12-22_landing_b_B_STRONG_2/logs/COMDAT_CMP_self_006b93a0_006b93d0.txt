@@ -1,0 +1,7 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	736408c8bbd317ecf8160a6bbb3b7c03a53907cc	736408c8bbd317ecf8160a6bbb3b7c03a53907cc	same
+relocs	1	1	same
+  reloc	+9	type 20	?LowerBound@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QBEPBU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@ABK@Z
+IDENTICAL

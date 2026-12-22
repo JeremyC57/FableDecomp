@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00429c15	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z
+MOVE	005518e0	agree_unverified	->	agree_pdb	1	?ConstructHorizontalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0AAVC2DVector@@KK@Z
+MOVE	00551bc0	agree_unverified	->	agree_pdb	1	?ConstructVerticalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0AAVC2DVector@@KK@Z
+MOVE	006178f0	split_fixable	->	agree_pdb	1	??$FindAllMessages@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBE?BJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@AAV?$list@PBVCMessageEvent@@V?$allocator@PBVCMessageEvent@@@std@@@std@@@Z
+MOVE	00617970	split_fixable	->	agree_pdb	1	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z
+MOVE	00696fe0	split_fixable	->	agree_pdb	1	?push_back@?$vector@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@V?$allocator@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@Z
+MOVE	006b8ae0	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QBEPBU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@ABK@Z
+MOVE	006b93d0	split_fixable	->	agree_pdb	1	?GetPFaction@CFactionManager@@QBEPAVCFaction@@ABVCCharString@@@Z
+MOVE	006cd5a0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@IAEXPAPAVCNavigatorBase@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	00706c90	rtti_identified	->	agree_pdb	1	?GetMeshesUsed@CTCHeroAttachableAppearanceModifiers@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+MOVE	00772790	split_fixable	->	agree_pdb	1	?GetDaysTillRestock@CTCShop@@QBEJJ@Z
+MOVE	00777170	split_unknown	->	agree_descriptive	1	??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Const_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@1@ABJ@Z
+MOVE	00800da0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@IAEXPAU?$pair@VC2DVector@@E@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00826450	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCScriptedMapBrushUpdateArea@CMap@@V?$allocator@VCScriptedMapBrushUpdateArea@CMap@@@std@@@std@@IAEXPAVCScriptedMapBrushUpdateArea@CMap@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	008883c0	split_fixable	->	agree_pdb	1	??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@J@Z
+MOVE	0089ac80	rtti_identified	->	agree_pdb	1	?MsgOnLevelUnloaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	0098dc30	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCShaderResource@@@@V?$allocator@V?$CCountedPointer@VCShaderResource@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCShaderResource@@@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	009b1620	split_unknown	->	agree_descriptive	1	??$__copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@H@std@@YIPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	009b20d0	split_unknown	->	agree_descriptive	1	?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z
+MOVE	00a1d5d0	rtti_identified	->	agree_pdb	1	?CalculateRouteFromTo@CNavigatorAStar@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z
+MOVE	00bac720	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@IAEXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@ABQAV3@ABU__true_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

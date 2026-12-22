@@ -1,0 +1,13 @@
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_List_iterator@PBVCThingMarker@@U?$_Nonconst_traits@PBVCThingMarker@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+?IsAlive@CThing@@QBE_NXZ
+?StatGetType@CThingMarker@@SIJXZ
+?_M_create_node@?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@IAEPAU?$_List_node@PBVCThingMarker@@@2@ABQBVCThingMarker@@@Z
+?allocate@?$allocator@U?$_List_node@PBVCThingMarker@@@std@@@std@@QAEPAU?$_List_node@PBVCThingMarker@@@2@IPBX@Z
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+?end@?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingMarker@@U?$_Nonconst_traits@PBVCThingMarker@@@std@@@2@XZ
+?insert@?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingMarker@@U?$_Nonconst_traits@PBVCThingMarker@@@std@@@2@U32@ABQBVCThingMarker@@@Z
+?push_back@?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@QAEXABQBVCThingMarker@@@Z

@@ -1,0 +1,13 @@
+# leaf ?OnCreate@CTCCreatureNavigation@@UAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CNavigatorTypeVector@@QBEPBW4ENavigatorType@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CNavigatorTypeVector@@QBEPBW4ENavigatorType@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CNavigatorVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@CNavigatorVector@@QAEAAPAVCNavigatorBase@@XZ
+NEQ	NEQ	006cd5a0	a	strong	29	216	y	y	?_M_insert_overflow@CNavigatorVector@@QAEXPAPAVCNavigatorBase@@ABQAV2@ABU__true_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@XZ
+NEQ	NEQ	0050f360	b,c	pickany	24	27	n	n	??1?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+NEQ	NEQ	00513160	a,b	pickany	33	108	y	y	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?push_back@CNavigatorVector@@QAEXPAVCNavigatorBase@@@Z

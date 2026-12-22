@@ -1,0 +1,12 @@
+# leaf ?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CScriptedMapBrushUpdateArea@@QAE@MABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CScriptedMapBrushUpdateArea@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@CUpdateAreaVector@@QAEAAUCScriptedMapBrushUpdateArea@@XZ
+NEQ	NEQ	00826450	a	strong	24	249	y	y	?_M_insert_overflow@CUpdateAreaVector@@QAEXPAUCScriptedMapBrushUpdateArea@@ABU2@ABU__false_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NEQ	NEQ	0081e960	a,b	strong	20	92	y	y	?GetScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVCCharString@@@Z
+NEQ	NEQ	008203a0	a,b,c	strong	18	997	y	y	?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CScriptedMapBrushUpdateArea@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?push_back@CUpdateAreaVector@@QAEXABUCScriptedMapBrushUpdateArea@@@Z

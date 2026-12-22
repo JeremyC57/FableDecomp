@@ -1,0 +1,1 @@
+00551bc0.obj : error LNK2005: "public: void __thiscall RetailUI::ChildrenVector::Grow(struct RetailUI::Pointer *,struct RetailUI::Pointer const &,struct RetailUI::Tag const &,unsigned long,bool)" (?Grow@ChildrenVector@RetailUI@@QAEXPAUPointer@2@ABU32@ABUTag@2@K_N@Z) already defined in 005518e0.obj

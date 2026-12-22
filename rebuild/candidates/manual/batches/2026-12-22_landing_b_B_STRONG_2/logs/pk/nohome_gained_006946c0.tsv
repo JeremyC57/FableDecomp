@@ -1,0 +1,15 @@
+??$_Construct@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@V1@@std@@YAXPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@ABV1@@Z
+??$_Destroy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@YAXPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@0@Z
+??$_Destroy@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@YAXPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@Z
+??$__destroy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@V1@@std@@YAXPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@00@Z
+??$__destroy_aux@PAVCCharString@@@std@@YIXPAVCCharString@@0ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??_G?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEPAXI@Z
+?Get@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QBEPAVCActionEventBase@NCreatureAction@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetLength@?$CBasicString@D@@QBEKXZ
+?_M_clear@?$vector@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@V?$allocator@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@V?$allocator@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@00@Z
+?allocate@?$allocator@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@QAEPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@IPBX@Z
+?deallocate@?$allocator@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@QAEXPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@I@Z
+?size@?$vector@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@V?$allocator@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@std@@QBEIXZ

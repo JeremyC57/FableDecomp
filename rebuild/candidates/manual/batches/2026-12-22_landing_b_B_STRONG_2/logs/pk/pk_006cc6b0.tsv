@@ -1,0 +1,25 @@
+# leaf ?OnCreate@CTCCreatureNavigation@@UAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CNavigatorTypeVector@@QBEPBW4ENavigatorType@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CNavigatorTypeVector@@QBEPBW4ENavigatorType@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAEAAPAVCNavigatorBase@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@XZ
+NEQ	NEQ	0050f360	b,c	pickany	24	27	n	n	??1?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+NEQ	NEQ	00513160	a,b	pickany	33	108	y	y	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCNavigatorBase@@PAV1@@std@@YAXPAPAVCNavigatorBase@@ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@IAEXPAPAVCNavigatorBase@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCNavigatorBase@@@std@@QAEPAPAVCNavigatorBase@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCNavigatorBase@@@std@@QAEXPAPAVCNavigatorBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCNavigatorBase@@IPAV1@@std@@YAPAPAVCNavigatorBase@@PAPAV1@IABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCNavigatorBase@@@std@@YAXPAPAVCNavigatorBase@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCNavigatorBase@@PAV1@@std@@YAXPAPAVCNavigatorBase@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCNavigatorBase@@@std@@YAXPAPAVCNavigatorBase@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@IAEXXZ
+EQ	EQ	006cd5a0	a,b	pickany	216	216	y	y	?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@IAEXPAPAVCNavigatorBase@@ABQAV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavigatorBase@@@std@@@std@@QAEXABQAVCNavigatorBase@@@Z

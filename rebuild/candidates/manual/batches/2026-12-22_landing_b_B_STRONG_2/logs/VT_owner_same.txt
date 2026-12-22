@@ -1,0 +1,1 @@
+006b4900 (owner) same verdict as its HEAD object

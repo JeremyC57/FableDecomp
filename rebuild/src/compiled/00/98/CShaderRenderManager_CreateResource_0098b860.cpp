@@ -12,8 +12,14 @@
 // (PDB +0x3b8: PDB containers are 4 bytes wider).
 // Shape: `CCountedPointer<T> p(new T); ... return p;` (no NRVO: merged inc/dec copy-out), the inline STLport
 // push_back (placement copy + `add [v+4],8`, else _M_insert_overflow(pos, x, __false_type(), 1, true)).
-// Leaf: CreateResource@CShaderRenderManager
+// Leaf: ?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Count->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
 
 
@@ -37,44 +43,10 @@ __declspec(noinline) void CShaderResource::Initialise(CShaderRenderManager& mana
 }
 #pragma auto_inline(on)
 
-struct __false_type { __false_type() {} };          // empty tag with a user constructor (no byte store)
-inline void* operator new(unsigned int, void* where) { return where; }
-
-struct CShaderResourceArray {                       // retail CArray<CCountedPointer<CShaderResource> > (12 bytes)
-    CCountedPointer<CShaderResource>* m_start;
-    CCountedPointer<CShaderResource>* m_finish;
-    CCountedPointer<CShaderResource>* m_end_of_storage;
-    void _M_insert_overflow(CCountedPointer<CShaderResource>* position, const CCountedPointer<CShaderResource>& x,
-                            const __false_type&, unsigned long fill_len, bool atend);   // 0x0098DC30
-    void push_back(const CCountedPointer<CShaderResource>& x)
-    {
-        if (m_finish != m_end_of_storage) {
-            new (m_finish) CCountedPointer<CShaderResource>(x);
-            ++m_finish;
-        }
-        else
-            _M_insert_overflow(m_finish, x, __false_type(), 1, true);
-    }
-};
-void* FindRef_CShaderResourceArray__M_insert_overflow_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
-// VC7.1 knows the caller's address-taken local does not escape the call.
-#pragma auto_inline(off)
-__declspec(noinline) void CShaderResourceArray::_M_insert_overflow(CCountedPointer<CShaderResource>* position, const CCountedPointer<CShaderResource>& x, const __false_type& p2, unsigned long fill_len, bool atend)
-{
-    void* p = FindRef_CShaderResourceArray__M_insert_overflow_0();
-    if (!p)
-        return;
-    *(void**)position = p;
-    if (*(void**)&x != p)
-        return;
-}
-#pragma auto_inline(on)
-
 class CShaderRenderManager { public:
     void* __vftable;                                // +0x000
     unsigned char _pad004[0x3a4];
-    CShaderResourceArray ResourceManagers;          // +0x3a8
+    std::vector<CCountedPointer<CShaderResource> > ResourceManagers;          // +0x3a8
     CCountedPointer<CShaderResource> CreateResource();
 };
 
