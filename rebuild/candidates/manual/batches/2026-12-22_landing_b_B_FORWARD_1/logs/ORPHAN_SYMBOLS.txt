@@ -1,0 +1,16 @@
+?Notify@SubObject@@QAEXPAX@Z	00a155c0
+?SetQuestPersistentFlagForItems@CCategory@@QAEX_N@Z	005bc7a6
+?SetQuestPersistentFlagForItems@CTCInventoryBase_Retail@@QAEX_N@Z	005bca05
+_ForwardTarget_00558aa0	00558aa0
+_ForwardTarget_005850fd	005850fd
+_ForwardTarget_005bca05	005bca05
+_ForwardTarget_006a4ba0	006a4ba0
+_ForwardTarget_008153c0	008153c0
+_ForwardTarget_0099a300	0099a300
+_ForwardTarget_0099eae0	0099eae0
+_ForwardTarget_00a16eb0	00a16eb0
+_ForwardTarget_00c363e0	00c363e0
+_ForwardTarget_00c3aa40	00c3aa40
+_ForwardTarget_00c46dc0	00c46dc0
+_ForwardTarget_00c4aa30	00c4aa30
+_ForwardTarget_00c4b270	00c4b270

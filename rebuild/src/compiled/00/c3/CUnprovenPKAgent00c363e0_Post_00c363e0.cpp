@@ -1,5 +1,5 @@
-// CUnprovenPKAgent_00c363e0::Post(void*) -- wrap the argument in a CVtable_012b50e4 message and pass its address to the receiver embedded at +0x14 (virtual slot 10)
-// Leaf: ?Post@CUnprovenPKAgent_00c363e0@@QAEXPAX@Z
+// CSequenceTrack::PostFinish(void*) -- wrap the argument in a CVtable_012b50e4 message and pass its address to the receiver embedded at +0x14 (virtual slot 10)
+// Leaf: ?PostFinish@CSequenceTrack@@QAEXPAX@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C363E0, 77 bytes, thiscall, `ret 4`, EH state 0 while the message lives.
 // Identity (descriptive): no binding; its only reference is the tail jump from 0x00C36490 (manifest SteeringAgentList_Constructor; landed as CSequenceTrack::Finish). libpk has no RTTI and no PDB; the message type keeps the name its landed constructor
@@ -19,11 +19,8 @@ struct CUnprovenPKReceiver_00c363e0 {
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void Receive(CVtable_012b50e4* message);             // slot 10 (+0x28)
 };
-struct CUnprovenPKAgent_00c363e0 {
-    unsigned char _pad[0x14];
-    CUnprovenPKReceiver_00c363e0 m_receiver;               // +0x14 (embedded)
-    void Post(void* argument);
-};
+#define FABLE_RETAIL_CSEQUENCETRACK_POSTFINISH
+#include "libpk/CGridCursorOwners.h"
 // Same-TU body of the message constructor (retail 0x00C362D0, landed separately): kept out of line so that the caller
 // sees its register use. Only Post is graded from this file.
 #pragma auto_inline(off)
@@ -32,8 +29,8 @@ CVtable_012b50e4::CVtable_012b50e4(void* first)
 {
 }
 #pragma auto_inline(on)
-void CUnprovenPKAgent_00c363e0::Post(void* argument)
+void CSequenceTrack::PostFinish(void* argument)
 {
     CVtable_012b50e4 message(argument);
-    m_receiver.Receive(&message);
+    ((CUnprovenPKReceiver_00c363e0*)((unsigned char*)this + 0x14))->Receive(&message);   // the receiver embedded at +0x14
 }

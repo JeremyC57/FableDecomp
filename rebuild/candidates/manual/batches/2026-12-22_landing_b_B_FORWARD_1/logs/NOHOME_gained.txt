@@ -1,0 +1,4 @@
+005bca05	??A?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEAAVCCategory@NInventory@@I@Z	listed: unbooked, unreached
+005bca05	?begin@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ	listed: unbooked, unreached
+005bca05	?size@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00a155c0	??0CIsNavigator@@QAE@ABVCNavigatorBase@@@Z	listed: unbooked, unreached

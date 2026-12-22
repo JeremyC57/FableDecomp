@@ -39,6 +39,7 @@ static int RadiusCalls;
 #define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
 #define FABLE_RETAIL_CNAVIGATORMANAGER
 #define FABLE_RETAIL_CNAVIGATORMANAGER_QUEUE_PASS23
+#define FABLE_RETAIL_CNAVIGATORQUEUEMANAGER_REMOVE_DECL
 #define FABLE_RETAIL_CPRIORITYQUEUE_API_PASS23
 #define FABLE_RETAIL_CNAVIGATORASTAR_SEARCH_PASS23
 #define FABLE_RETAIL_C3DVECTOR
@@ -177,6 +178,7 @@ void CNavigatorAStar::CalculateNavigableWidthOfLine(const C3DVector&) { ++width_
 void CNavigatorQueueManager::AddNavigatorToQueue(const CNavigatorBase& nav,bool,float) {
     Navigators.push_back(std::make_pair(1L,&nav));
 }
+void CNavigatorQueueManager::RemoveNavigatorFromQueue(const CNavigatorBase& nav) { Navigators.remove_if(CIsNavigator(nav)); }
 bool CNavigatorQueueManager::IsNavigatorAllowedToCalculateRoute(const CNavigatorBase&) const { return true; }
 float __fastcall GFGet2DDistance(const C2DVector& a,const C2DVector& b) {
     const float x=a.X-b.X, y=a.Y-b.Y;

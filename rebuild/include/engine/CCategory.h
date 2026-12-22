@@ -117,6 +117,11 @@ public:
  // 0x005BD1CF (the def's NumberOfSlots). Declaration only.
  long GetNumberOfSlots() const;                                                                // 0x005BD1CF
 #endif
+#ifdef FABLE_RETAIL_CCATEGORY_SETQUESTPERSISTENT
+ // Opt-in (row 0x005BCA05): Ego_r.pdb (0x0061F5F4) + FableWin.pdb ?SetQuestPersistentFlagForItems@CCategory@NInventory@@QAEX_N@Z, out of line at
+ // 0x005BC7A6. Declaration only.
+ void SetQuestPersistentFlagForItems(bool flag);                                              // 0x005BC7A6
+#endif
 #ifdef FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
  // NF89 opt-in (row 0x0059B740): Ego_r.pdb ?GetCategoryIdentifier@CCategory@NInventory@@QBE?AW4EInventoryCategoryIdentifier@2@XZ (const), out of line
  // at 0x005BD1B3 (the def's CategoryIdentifier); the enum comes from NInventory_CTCInventoryBase.h (same macro, or ORIGINAL_COMPLETE_METHODS_PASS22).

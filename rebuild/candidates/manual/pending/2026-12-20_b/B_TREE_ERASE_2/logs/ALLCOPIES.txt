@@ -1,0 +1,2 @@
+compared 14 IDENTICAL 13 other 1 (defined functions without a landed home: 112 )
+   ??$_Insert@V?$CListIterator@PAVCClass@@@@@?$CList@PAVCClass@@@@QAEXV?$CListIterator@PAVCClass@@@@00Uinput_iterator_tag@std@@@Z 0053caa0 005794c3 DIFFERENT

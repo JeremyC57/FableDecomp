@@ -1,0 +1,5 @@
+stand-in 005bca05 -> 005bc7a6 ?SetQuestPersistentFlagForItems@CCategory@NInventory@@QAEX_N@Z | home self ?SetQuestPersistentFlagForItems@CCategory_Retail@@QAEX_N@Z
+stand-in 00a1ceb0 -> 00a221b0 ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@ | home self ?InsertUnique_CRetailTree_00a221b0@CRetailTree_00a221b0@@QAE?AUSPairIB
+stand-in 00a1ceb0 -> 00a76240 ??4CNavBlockedQuadTreeNode@@QAEABV0@ABV0@@Z | home self ??4CNavBlockedQuadTreeNode_Retail@@QAEAAU0@ABU0@@Z
+stand-in 00a1d290 -> 00a221b0 ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@ | home self ?InsertUnique_CRetailTree_00a221b0@CRetailTree_00a221b0@@QAE?AUSPairIB
+CALLTARGETS B_FORWARD_1: 181 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

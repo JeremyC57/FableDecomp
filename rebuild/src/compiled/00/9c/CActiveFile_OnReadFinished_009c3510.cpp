@@ -1,22 +1,30 @@
-// CActiveFile::OnReadFinished @ 009c3510
-// push esi; mov esi,ecx; mov eax,[esi]; cmp eax,-1; je end;
-// push eax; call [0x143fe30]; mov [esi],-1; end: pop esi; ret
-
-// Import (NF415, 2026-11-25): was `(*g_pCloseSlot)(handle)` through a const pointer to the baked IAT slot 0x0143FE30; the slot is
-//   KERNEL32!CloseHandle (Fable.exe import directory; reloc_bindings __imp__CloseHandle@4 -> 0143fe30). winbase.h BOOL CloseHandle(HANDLE).
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);   // IAT 0x0143FE30
-
-struct CActiveFile
+// CFileInstaller::CActiveFile::OnReadFinished() -- close the source file handle and mark it closed
+// Leaf: ?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009C3510, 25 bytes, thiscall.
+// Name: Ego_r.pdb 0x00B119D0 (25 bytes, the retail size) + FableWin.pdb 0x0304C970; SrcFileHandle is +0x00 of the class.
+// Pick-any: the landed 0x009C53A0 CFileInstaller::ProcessReads defines the member inline, with this text, and its object holds the same copy.
+// Callee: KERNEL32!CloseHandle, IAT 0x0143FE30.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_FILE_INSTALLER_PROCESS_READS
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#include "engine/CFileInstaller.h"
+inline void CFileInstaller::CActiveFile::OnReadFinished()
 {
-    void* handle;   // +0x00
-    void OnReadFinished();
-};
-
-void CActiveFile::OnReadFinished()
-{
-    if (this->handle != (void*)-1)
-    {
-        CloseHandle(this->handle);
-        this->handle = (void*)-1;
+    if (SrcFileHandle != (void*)-1) {
+        CloseHandle(SrcFileHandle);
+        SrcFileHandle = (void*)-1;
     }
+}
+namespace {
+// Fidelity: scaffolding, not retail: taking the address makes VC7.1 emit the inline member as its COMDAT. Never called.
+void (CFileInstaller::CActiveFile::*AddressOfOnReadFinished())()
+{
+    return &CFileInstaller::CActiveFile::OnReadFinished;
+}
 }

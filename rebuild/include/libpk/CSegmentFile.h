@@ -26,6 +26,10 @@ public:
  void Reset();
 #endif
  long Read(void* buffer,long count);
+#ifdef FABLE_RETAIL_CBUFFEREDRANGEREADER_GETPOSITION
+ // Opt-in (rows 0x00C3AA40 / 0x00C2DA10): ReadOffset + RangeStart, out of line. Descriptive name (libpk has no PDB). Declaration only.
+ unsigned long GetPosition() const;                                                           // 0x00C3AA40
+#endif
  unsigned long GetCount() const;
  PKCBufferedReader Reader;
  unsigned long RangeStart,RangeLength,ReadOffset;

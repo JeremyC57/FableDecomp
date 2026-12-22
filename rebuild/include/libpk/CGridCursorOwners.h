@@ -33,6 +33,10 @@ struct CSequenceTrack {
     float Start, End;
     void Play(const C3DVector& position, float duration);
     void Finish(unsigned long index);
+#ifdef FABLE_RETAIL_CSEQUENCETRACK_POSTFINISH
+    // Opt-in (rows 0x00C363E0 / 0x00C36490): Finish's tail callee, out of line. Descriptive name (libpk has no PDB). Declaration only.
+    void PostFinish(void* entry);                                // 0x00C363E0
+#endif
 };
 
 struct CGridFractionVisitor : CGridCursorVisitor {
