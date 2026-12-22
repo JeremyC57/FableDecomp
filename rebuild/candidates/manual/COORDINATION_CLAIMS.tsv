@@ -2699,3 +2699,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00a1a0a0,00a1a7e0,00a1ceb0,00a1d290,00a1e370,00a21640,00a224d0	naming	claimed	B_FORWARD_1: include rows of 00a1cc30 and 00a1cb40
 2026-12-22	B	rebuild/include/engine/CTCCreatureOpinionOfHero.h	naming	claimed	B_DEFDTOR_1: add-only opt-in FABLE_RETAIL_COPINIONSET_COPY_DECL_ONLY
 2026-12-22	B	00475dfa	naming	claimed	B_VECMEMBERS_1: one opt-in line
+2026-12-22	B	0080dc90,00c9dd40,00c9ef70,00c90d60,00c9dd60,00c9e280,00c9ef90,00c2a2a0,00aea9f0,01210e2c	naming	claimed	wrong constants, rows beside DATA_VALUES.tsv (SR30)
