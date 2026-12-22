@@ -1,0 +1,1799 @@
+diff --git a/rebuild/src/compiled/00/6a/CTCCarrying_OnCreate_006a2540.cpp b/rebuild/src/compiled/00/6a/CTCCarrying_OnCreate_006a2540.cpp
+index c0be20b93a..f55fbd11e8 100644
+--- a/rebuild/src/compiled/00/6a/CTCCarrying_OnCreate_006a2540.cpp
++++ b/rebuild/src/compiled/00/6a/CTCCarrying_OnCreate_006a2540.cpp
+@@ -9,149 +9,45 @@
+ //   the comparator by value: modelled `__fastcall`; manifest "Sound_MakePriorityHeap"), the def's virtual slot 1.
+ // Layout = Ego_r.pdb CTCCarrying: CarrySlots (CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess>: retail
+ //   12-byte vector, Compare +0xc, Dirty +0xd) +0x0c; CCarryingDef AvailableCarrySlots (vector<long>) +0x28; CThing PDef +0x70.
+-// Shape: the sub-def is read into a register (ebp) right after GetSubDef and released with a null test at the end (kept
+-//   because the slots are read through the vector SUB-OBJECT `def->AvailableCarrySlots` -- flat first/last members let
+-//   VC7.1 drop the test on the dereferenced register); the loop
+-//   is `for (i = 0; i < size(); ++i)` over the def's vector (`jbe` entry test, the size re-read every pass); each slot goes
+-//   through the inline CVectorMap::Add (an STLport push_back of the pair: placement copy or _M_insert_overflow with the
+-//   __false_type tag, then Dirty = true) with the null pointer temporary built at the call site; then the inline
+-//   SortIfDirty (sort, Dirty = false).
+-// Name fix (PLAN3 S2_SPLIT26M): the self is Ego_r.pdb / FableWin.pdb ?OnCreate@CTCCarrying@@UAEXXZ (release tc_carrying.obj, 379 bytes in
+-//   Ego_r; debug tc_carrying.obj in FableWin), the CTCBase slot-4 override (??_7CTCCarrying@@6B@ 0x012433F4 slot 4 = 0x006A2540,
+-//   rtti-vtables-full.tsv); was the non-virtual ?OnCreate@CTCCarrying@@QAEXXZ. Letters only, in place on the landed model (the member is
+-//   declared virtual after the model's slot-0 placeholder; no layout or byte change). The def side stays as landed: CDefClassBase.h
+-//   forward-declares the template CKeyPairCompareLess<K, V>, which cannot coexist with the non-template CKeyPairCompareLess that the bound
+-//   stand-in callee ?SortCarrySlots@@YIXPAUCCarrySlot@@0UCKeyPairCompareLess@@@Z (0x006A3F20) names, so the GetSubDef<CCarryingDef> home
+-//   0x006A2FA0 waits for the CTCCarrying header port (T3_PORT_QUEUE).
+-#include "fable_compiler.h"
+-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+-class CThing;
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {  // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-public:
+-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { T* item = other.GetPItem(); SetPItem(item); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-struct CCarrySlot {                                     // pair<long, CIntelligentPointer<CThing> > (12 bytes)
+-    long                first;
+-    CIntelligentPointer<CThing> second;
+-    CCarrySlot(const long& slot, const CIntelligentPointer<CThing>& thing) : first(slot), second(thing) { }
+-    CCarrySlot(const CCarrySlot& other) : first(other.first), second(other.second) { }
+-};
+-struct __false_type { __false_type() { } };
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct CCarrySlotVector {                               // STLport vector<CCarrySlot> (12 bytes)
+-    CCarrySlot* _M_start;
+-    CCarrySlot* _M_finish;
+-    CCarrySlot* _M_end_of_storage;
+-    void _M_insert_overflow(CCarrySlot* position, const CCarrySlot& x, const __false_type&, unsigned long fill_len, bool atend);   // 0x006A3A70
+-    void push_back(const CCarrySlot& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) CCarrySlot(x);
+-            ++_M_finish;
+-        } else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
+-    }
+-};
+-struct CKeyPairCompareLess { };
+-void __fastcall SortCarrySlots(CCarrySlot* first, CCarrySlot* last, CKeyPairCompareLess compare);   // 0x006A3F20
+-struct CCarrySlotMap {                                  // CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess>
+-    CCarrySlotVector    Vector;                         // +0x00
+-    CKeyPairCompareLess Compare;                        // +0x0c
+-    bool                Dirty;                          // +0x0d
+-    void Add(const long& key, const CIntelligentPointer<CThing>& value)
+-    {
+-        Vector.push_back(CCarrySlot(key, value));
+-        Dirty = true;
+-    }
+-    void SortIfDirty()
+-    {
+-        if (Dirty) {
+-            SortCarrySlots(Vector._M_start, Vector._M_finish, Compare);
+-            Dirty = false;
+-        }
+-    }
+-};
+-class CDefPointeeBase { public:
+-    virtual void Destroy();                             // slot 0
+-    virtual void Delete();                              // slot 1 (+0x04)
+-    long m_refCount;                                    // +0x04
+-};
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer() : Object(0) { }
+-};
+-template <class T> struct CDefHolder {                  // a counted def reference released at scope end
+-    T* Object;
+-    CDefHolder(T* object) : Object(object) { }
+-    ~CDefHolder()
+-    {
+-        if (Object && DecRefToZero(Object->m_refCount))
+-            Object->Delete();
+-    }
+-    T* operator->() const { return Object; }
+-};
+-struct CLongVector {                                    // STLport vector<long> (12 bytes)
+-    long* _M_start;
+-    long* _M_finish;
+-    long* _M_end_of_storage;
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    const long* begin_() const { return _M_start; }
+-    const long& operator[](unsigned long n) const { return *(begin_() + n); }
+-};
+-class CCarryingDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x28 - 0x08];
+-    CLongVector AvailableCarrySlots;                    // +0x28
+-};
+-class CDefClassBase : public CDefPointeeBase { public:
+-    bool GetSubDef(CDefPointer<CCarryingDef>* out);     // 0x006A2FA0
+-};
+-void* FindDef_CDefClassBase_GetSubDef();       // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 / 0x00744ED0 idiom).
+-#pragma auto_inline(off)
+-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CCarryingDef>* out)
+-{
+-    void* def = FindDef_CDefClassBase_GetSubDef();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CThing { public:
+-    unsigned char  _pad00[0x70];
+-    CDefClassBase* PDef;                                // +0x70
+-};
+-class CTCCarrying { public:
+-    virtual void v00();
+-    CThing* ParentThing;                                // +0x04 (CTCBase)
+-    bool    ToBeRemoved;                                // +0x08
+-    bool    IsInGlobalUpdateTCs;                        // +0x09
+-    CCarrySlotMap CarrySlots;                           // +0x0c
+-    virtual void OnCreate();                            // slot 4, the CTCBase::OnCreate override
+-};
++// Model: the shared engine headers with their opt-ins.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCARRYINGDEF_STATGETTYPENAME
++#define FABLE_RETAIL_CTCCARRYING_MEMBERS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCCARRYING_ONCREATE
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_SHOP_POINTER_COPY_LOCAL
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CCarryingDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++#include "engine/CTCCarrying.h"
+ 
+ void CTCCarrying::OnCreate()
+ {
+-    CDefPointer<CCarryingDef> out;
+-    ParentThing->PDef->GetSubDef(&out);
+-    CDefHolder<CCarryingDef> def(out.Object);
++    CDefPointer<const CCarryingDef> def;
++    ParentThing->PeekBaseDef().GetSubDef(&def);
+     for (unsigned long i = 0; i < def->AvailableCarrySlots.size(); ++i)
+-        CarrySlots.Add(def->AvailableCarrySlots[i], CIntelligentPointer<CThing>(0));
+-    CarrySlots.SortIfDirty();
+-}
+\ No newline at end of file
++        CarrySlots.Insert(def->AvailableCarrySlots[i], CIntelligentPointer<CThing>(0));
++    CarrySlots.Update();
++}
+diff --git a/rebuild/src/compiled/00/72/CTCSmokeGenerator_CreatePositions_00722590.cpp b/rebuild/src/compiled/00/72/CTCSmokeGenerator_CreatePositions_00722590.cpp
+index 9c55bdf896..e74677a247 100644
+--- a/rebuild/src/compiled/00/72/CTCSmokeGenerator_CreatePositions_00722590.cpp
++++ b/rebuild/src/compiled/00/72/CTCSmokeGenerator_CreatePositions_00722590.cpp
+@@ -1,7 +1,5 @@
+-// Leaf: ?CreatePositions@CTCSmokeGenerator@@IAEXXZ
+ // CTCSmokeGenerator::CreatePositions() -- once the owner's graphic appearance has its resources, collect the focus_chimney_01..09 helper points as smoke generation positions (stopping at the first missing one), then take the generation distance from the smoke def and mark the positions created
+-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +4.
++// Leaf: ?CreatePositions@CTCSmokeGenerator@@IAEXXZ
+ // Retail: Fable.exe @ 0x00722590, 432 bytes (plain `ret`).
+ // Callees: LowerBound 0x004365B0 (const overload), CTCGraphicAppearance::IsResourcesLoaded 0x004BE3E0 / GetHelperPoint 0x004C0560,
+ //   CCharString() 0x0099E4B0 / (const char*, long) 0x0099EBF0 / ~ 0x0099EAE0, operator+ 0x0099F570 (__fastcall),
+@@ -11,133 +9,62 @@
+ // Layout: Ego_r.pdb CTCSmokeGenerator with the retail 12-byte vector: GenerationDistance +0x0c, GenerationPositions +0x10,
+ //   PositionsCreated +0x1c; CGenerationPos {C3DVector, CIntelligentPointer<CThing>} 0x14 bytes; CThing TC bitset +0x20
+ //   (0x5b = +0x28 bit 27), interface map +0x44, def class +0x70; the smoke def's distance +0x28.
+-#include "fable_compiler.h"
++// Model: the shared engine headers with their opt-ins.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#define FABLE_RETAIL_CSMOKEGENERATORDEF_SUBDEF
++#define FABLE_RETAIL_CTCSMOKEGENERATOR_GENERATIONPOS_CTOR
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES
++#define FABLE_RETAIL_CCHARSTRING_SPRINTF
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/_quarantine/CSmokeGeneratorDef.h"
++#include "engine/CDefinitionManager.h"
+ #include "engine/C3DVector.h"
+-class CCharString { public:
+-    void* m_data;
+-    CCharString();                                      // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-public:
+-    void __cdecl Sprintf(const char*, ...);   // 0x0099F1F0
+-};
+-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+-extern const CCharString CHIMNEY_FOCUS_START_NAME;              // 0x013BACC0 "focus_chimney_"
+-class CThing;
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C
+-public:
+-    CIntelligentPointer(T* item) { SetPItem(item); }
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/CTCSmokeGenerator.h"
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-struct CGenerationPos {
+-    C3DVector               Position;
+-    CIntelligentPointer<CThing> Thing;
+-    CGenerationPos(const C3DVector& position, CThing* thing) : Position(position), Thing(thing) {}
+-};
+-struct CGenerationPosVector {
+-    CGenerationPos* _M_start; CGenerationPos* _M_finish; CGenerationPos* _M_end_of_storage;
+-    void push_back(const CGenerationPos& pos);         // 0x00723270
+-};
+-namespace NGraphicAppearance {
+-class CTCGraphicAppearance { public:
+-    bool IsResourcesLoaded(bool flag) const;            // 0x004BE3E0 (Ego_r/FableWin QBE)
+-    bool GetHelperPoint(const CCharString& name, long index, unsigned long flags, C3DVector& position, float time) const;   // 0x004C0560 (Ego_r/FableWin ?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z)
+-};
+-}
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CSmokeGeneratorDef { public:
+-    virtual void v00();
+-    virtual void Destroy();
+-    long RefCount;
+-    unsigned char _pad08[0x20];
+-    float GenerationDistance;                           // +0x28
+-};
+-struct CSmokeDefPtr {
+-    CSmokeGeneratorDef* Object;
+-    CSmokeDefPtr() : Object(0) {}
+-    ~CSmokeDefPtr() { if (--Object->RefCount == 0) Object->Destroy(); }
+-};
+-class CDefClassBase { public: bool GetSubDef(CSmokeDefPtr* out); };   // 0x00722D30
+-class CThing {
+-public:
+-    unsigned char _pad00[0x20];
+-    unsigned long TCBits[9];                            // +0x20
+-    CInterfaceMap Interfaces;                           // +0x44
+-    unsigned char _pad54[0x1c];
+-    CDefClassBase* DefClass;                            // +0x70
+-    template <class T> FABLE_FORCEINLINE bool GetInterface(long type, T** out) const
+-    {
+-        if (TCBits[type >> 5] & (1UL << (type & 31))) {
+-            ETCInterfaceType key = (ETCInterfaceType)(type);
+-            const CInterfaceMap* map = &Interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(key);
+-            *out = (T*)(it == map->end() || type < it->first ? map->end() : it)->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CTCSmokeGenerator { public:
+-    void*   __vftable;
+-    CThing* ParentThing;                                // +0x04
+-    unsigned char _pad08[4];
+-    float   GenerationDistance;                         // +0x0c
+-    CGenerationPosVector GenerationPositions;           // +0x10
+-    bool    PositionsCreated;                           // +0x1c
+-    protected:
+-    void CreatePositions();
+-    public:
+-};
++extern const CCharString CHIMNEY_FOCUS_START_NAME;
+ 
+-// R&D I-3 sweep: a same-TU auto_inline(off) GetSubDef (fills only *out) makes the def pointer local non-escaping, so it
+-// reuses the loop's prefix string word and the release keeps the pointer in ecx, as in retail.
+-CSmokeGeneratorDef* FindSmokeGeneratorSubDef(const CDefClassBase* def);
+-#pragma auto_inline(off)
+-bool CDefClassBase::GetSubDef(CSmokeDefPtr* out)
+-{
+-    out->Object = FindSmokeGeneratorSubDef(this);
+-    return out->Object != 0;
+-}
+-#pragma auto_inline(on)
+ void CTCSmokeGenerator::CreatePositions()
+ {
+-    NGraphicAppearance::CTCGraphicAppearance* appearance;
+-    if (!ParentThing->GetInterface(0x5b, &appearance))
++    const NGraphicAppearance::CTCGraphicAppearance* appearance;
++    if (!GetParentThing().PeekTC(TCI_GRAPHIC_APPEARANCE_NEW, &appearance) || !appearance->IsResourcesLoaded(true))
+         return;
+-    if (!appearance->IsResourcesLoaded(true))
+-        return;
+-    for (long i = 1; i < 10; ++i)
+-    {
++    for (long i = 1; i < 10; ++i) {
+         CCharString prefix = CCharString("") + CHIMNEY_FOCUS_START_NAME;
+         CCharString number;
+         if (i < 10)
+             number.Sprintf("0%d", i);
+         else
+             number.Sprintf("%d", i);
+-        CCharString helperName = prefix + number;
++        CCharString helper_name = prefix + number;
+         C3DVector position;
+-        if (!appearance->GetHelperPoint(helperName, 0, 0, position, 1.0f))
++        if (!appearance->GetHelperPoint(helper_name, 0, 0, position, 1.0f))
+             break;
+         GenerationPositions.push_back(CGenerationPos(position, 0));
+     }
+-    CSmokeDefPtr def;
+-    ParentThing->DefClass->GetSubDef(&def);
+-    GenerationDistance = def.Object->GenerationDistance;
++    CDefPointer<const CSmokeGeneratorDef> def;
++    GetParentThing().PeekBaseDef().GetSubDef(&def);
++    GenerationDistance = def->GenerationDistance;
+     PositionsCreated = true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/72/CTCSmokeGenerator_FrameUpdate_00722740.cpp b/rebuild/src/compiled/00/72/CTCSmokeGenerator_FrameUpdate_00722740.cpp
+index b40185d9b0..23dacbfe8d 100644
+--- a/rebuild/src/compiled/00/72/CTCSmokeGenerator_FrameUpdate_00722740.cpp
++++ b/rebuild/src/compiled/00/72/CTCSmokeGenerator_FrameUpdate_00722740.cpp
+@@ -15,6 +15,8 @@
+ //   unused const local each iteration; the def is a CDefPointer for the rest of the if-block (released after the assignment), filled
+ //   through CThing::PeekBaseDef(); the smoke thing goes straight into a CIntelligentPointer<CThing> temporary that is assigned
+ //   (CINTELLIGENTPOINTER_ASSIGN: GetPItem then SetPItem), so VC7.1 homes the new thing in the dead def word.
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -29,6 +31,7 @@
+ #define FABLE_RETAIL_CWORLD
+ #define FABLE_RETAIL_CAIGAMECAMERABASE
+ #define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
++#define FABLE_RETAIL_CSMOKEGENERATORDEF_SUBDEF
+ #include "fable_string.h"
+ #include "engine/C3DVector.h"
+ #include "engine/CThing.h"
+@@ -42,45 +45,8 @@
+ #include "engine/CAIGameCameraBase.h"
+ #include "engine/CTCDParticleEmitter.h"
+ 
+-class CSmokeGeneratorDef : public CSubDefClassBase {                    // RTTI .?AVCSmokeGeneratorDef@@ : CSubDefClassBase
+-public:
+-    static CCharString __fastcall StatGetTypeName() { return CCharString("CSmokeGeneratorDef", -1); }
+-    virtual void Transfer(CPersistContext&);
+-    virtual void Copy(const CDefClassBase*);
+-    virtual unsigned long GetSizeofClass();
+-    float GenerationDistance;                                            // +0x28
+-    long  ParticleEmitter;                                               // +0x2c
+-};
+-// The landed same-TU instantiation 0x00722D30 (its real body), out of line in retail.
+-#pragma auto_inline(off)
+-template <>
+-bool CDefClassBase::GetSubDef<CSmokeGeneratorDef>(CDefPointer<const CSmokeGeneratorDef>* out) const
+-{
+-    const CSubDefInfo* info = GetPSubDefInfo(CSmokeGeneratorDef::StatGetTypeName());
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
+-}
+-#pragma auto_inline(on)
+-
+-class CTCSmokeGenerator : public CTCBase {
+-public:
+-    class CGenerationPos {                                               // 0x14 bytes
+-    public:
+-        C3DVector Pos;                                                   // +0x00
+-        CIntelligentPointer<CThing> PSmoke;                              // +0x0c
+-    };
+-    virtual void FrameUpdate();
+-protected:
+-    void CreatePositions();                                              // 0x00722590
+-public:
+-    float GenerationDistance;                                            // +0x0c
+-    std::vector<CGenerationPos> GenerationPositions;                     // +0x10
+-    bool PositionsCreated;                                               // +0x1c
+-};
++#include "engine/_quarantine/CSmokeGeneratorDef.h"
++#include "engine/CTCSmokeGenerator.h"
+ 
+ void CTCSmokeGenerator::FrameUpdate()
+ {
+diff --git a/rebuild/src/compiled/00/78/CTCTrapBase_FrameUpdate_007888b4.cpp b/rebuild/src/compiled/00/78/CTCTrapBase_FrameUpdate_007888b4.cpp
+index f68ff9dfcc..f8ae7d31c4 100644
+--- a/rebuild/src/compiled/00/78/CTCTrapBase_FrameUpdate_007888b4.cpp
++++ b/rebuild/src/compiled/00/78/CTCTrapBase_FrameUpdate_007888b4.cpp
+@@ -1,13 +1,13 @@
+ // Naming (NF191, 2026-11-20, q4492): the row-local CBaseIntelligentPointer stand-in replaced by the shared engine/CIntelligentPointer.h;
++// Leaf: ?FrameUpdate@CTCTrapBase@@UAEXXZ
+ //   the hit pair's key is CIntelligentPointer<CThing> (pair<CIntelligentPointer<CThing>, long>, as the comment already said), and the
+ //   liveness test is the IS_THING_ALIVE template declaration (the out-of-line instance 0x004CC340): it binds the FableWin.pdb
+ //   ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z (was the stand-in
+ //   ?IS_THING_ALIVE_004cc340@@YI_NABUCBaseIntelligentPointer@@@Z). Other row-local models unchanged.
+ #pragma optimize("s", on)
+ // CTCTrapBase::FrameUpdate() -- advance the trap opener by the owner's update time, age the hit-things list (drop dead or expired entries), update the trigger things and the trigger, then the trap's own update
+-// Leaf: ?FrameUpdate@CTCTrapBase@@UAEXXZ
+ // Retail: Fable.exe @ 0x007888B4, 105 bytes; size TU (unaligned entry, as the landed CTCTrapBase rows): `optimize("s",on)`.
+-// Callees: CTCBase::GetWorld() 0x00686A70; GetUpdateTimeForThing(CThing*, CWorld*) 0x00787C62 (__fastcall, float);
++// Callees: CTCBase::GetWorld() 0x00686A70; GetUpdateTimeForThing(const CThing&, const CWorld&) 0x00787C62 (__fastcall, float);
+ //          CFadeInFadeOutBase::Update(float) 0x00434870 (TrapOpener); IS_THING_ALIVE(const CIntelligentPointer<CThing>&)
+ //          0x004CC340 (__fastcall); vector<pair<CIntelligentPointer<CThing>,long>>::erase(iterator) 0x00789085 (manifest
+ //          label "Vector_PopBack_CBodyPartMesh" is wrong); CTCTrapBase::UpdateTriggerThings 0x007881AD (walks the +0x2c
+@@ -23,7 +23,7 @@ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ template <class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);   // 0x004CC340
+-float __fastcall GetUpdateTimeForThing(CThing* thing, CWorld* world);   // 0x00787C62
++namespace { float __fastcall GetUpdateTimeForThing(const CThing& thing, const CWorld& world); }   // 0x00787C62 (file-local in the PDB)
+ 
+ struct SHitThing {                                      // pair<CIntelligentPointer<CThing>, long>
+     CIntelligentPointer<CThing> first;
+@@ -73,7 +73,7 @@ class CTCTrapBase : public CTCBase { public:
+ void CTCTrapBase::FrameUpdate()
+ {
+     CThing* thing = ParentThing;
+-    TrapOpener.Update(GetUpdateTimeForThing(thing, (&GetWorld())));
++    TrapOpener.Update(GetUpdateTimeForThing(*thing, GetWorld()));
+     for (SHitThing* it = HitThings.begin(); it != HitThings.end(); ) {
+         if (it->second != 0 && IS_THING_ALIVE(it->first)) {
+             --it->second;
+diff --git a/rebuild/src/compiled/00/80/CTCDExplosion_CreateStaticExplosion_0080d0b0.cpp b/rebuild/src/compiled/00/80/CTCDExplosion_CreateStaticExplosion_0080d0b0.cpp
+index 799c1b41c8..1172186371 100644
+--- a/rebuild/src/compiled/00/80/CTCDExplosion_CreateStaticExplosion_0080d0b0.cpp
++++ b/rebuild/src/compiled/00/80/CTCDExplosion_CreateStaticExplosion_0080d0b0.cpp
+@@ -52,8 +52,8 @@ class CExplosionDef { public:
+     bool  ShakeCamera;                                       // +0x66
+     long  ShakeStrength;                                     // +0x68
+     long  ShakeDuration;                                     // +0x6c
+-    float GetEmitterSpacing(float radius) const;             // 0x0080C190
+ };
++namespace { float __fastcall GetExplosionEffectInterpolate(const CExplosionDef& def, float radius); }   // 0x0080C190 (file-local in Ego_r.pdb)
+ // NF158 (q4754): 0x00AEAAF0 is Ego_r.pdb / FableWin.pdb ?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ
+ //   (free __fastcall in NParticleEngine, reference return; the declaration of engine/CParticleEmitterManager.h, which this row cannot
+ //   include because it models C3DVector locally); was the stand-in static CParticleEmitterManager::Get() (a local class model, dropped).
+@@ -113,7 +113,7 @@ void CTCDExplosion::CreateStaticExplosion()
+         C3DVector direction = EndPos - StartPos;
+         if (direction.MagnitudeSquared() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO)
+             direction.AccurateNormalise();
+-        float spacing = PExplosionDef->GetEmitterSpacing(radius);
++        float spacing = GetExplosionEffectInterpolate(*PExplosionDef, radius);
+         for (long i = 0; i != count; ++i) {
+             C3DVector pos = StartPos + direction * (float)i * radius;
+             CThing* emitter = CTCDParticleEmitter::Create(PExplosionDef->EmitterDefIndex, PExplosionDef->EmitterParam, spacing, pos, false);
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_Update_00853ba0.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_Update_00853ba0.cpp
+index b0f77c7029..69e0b0e3a6 100644
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_Update_00853ba0.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_Update_00853ba0.cpp
+@@ -1,25 +1,63 @@
+-// 00853ba0 NCameraModes::CScriptModuleUseLamp::Update
+-// Flags: /O2 /Oy /W3
+-// Leaf: Update
++// NCameraModes::CScriptModuleUseLamp::Update() -- move the camera of the lamp mode around the thing's focal position
++// Leaf: ?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00853BA0.
+ // Shape: Height is copied into a z-only offset vector before the angle (retail loads +0x78 first and keeps it on the x87 stack
+ //   across the sin/cos block); the focal query takes GetPItem() into a local CThing* so the appearance load goes straight to ecx.
++// Model: the shared engine headers with their opt-ins.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_INITIALISE_SCALE
++#define FABLE_RETAIL_C3DVECTOR_INITIALISE_ADD
++#define FABLE_RETAIL_MATH_TRIG_TWO_PI
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_ACCESSORS
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_SETPOSITION_INLINE
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_VIEWOCCLUDED_INLINE
++#define FABLE_RETAIL_PCMOUSELOOK_PASS24
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_LOOKAROUND
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_WORLDHEIGHT_GETTERS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#include <math.h>
+ #include "fable_compiler.h"
+ #include <math.h>
++#include "engine/C3DVector.h"
++#include "engine/GFSin.h"
++#include "engine/GFCos.h"
++#include "engine/CThing.h"
++#include "engine/CThingGameObject.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#include "engine/CUserProfileManager.h"
++#include "engine/CGameCameraManager.h"
++#include "engine/NCameraModes_CRotateAround.h"
++#include "engine/ThingAlive.h"
++#include "engine/NCameraModes_CScriptModuleUseLamp.h"
+ #pragma intrinsic(sin,cos)
+-extern const double TWO_PI;   // 0x0124F2B8 (established spelling, naming wave 13)
++extern const double TWO_PI;   // 0x0124F2B8
+ namespace NCameraModes {
+-// Layout: camera pointer+38, intelligent handles8 at54/5c; Origin64, scalar phases70/74/78 and deltas7c/80/84, AxisX88/AxisY94; pointer vptr0/link4.
+-struct C3DVector{float x,y,z;C3DVector(){}FABLE_FORCEINLINE C3DVector(float a,float b,float c):x(a),y(b),z(c){}FABLE_FORCEINLINE C3DVector(const C3DVector&p):x(p.x),y(p.y),z(p.z){}FABLE_FORCEINLINE C3DVector&operator+=(const C3DVector&b){x+=b.x;y+=b.y;z+=b.z;return *this;}FABLE_FORCEINLINE C3DVector operator*(float a)const{C3DVector r;r.x=x*a;r.y=y*a;r.z=z*a;return r;}FABLE_FORCEINLINE C3DVector operator+(const C3DVector&b)const{C3DVector r;r.x=x+b.x;r.y=y+b.y;r.z=z+b.z;return r;}};
+-struct CCharString{void*PStringData;};
+-extern const CCharString g_helperCameraFocal_013bac4c,g_helperFocal_013bac48;
+-struct CTCGraphicAppearance{bool GetHelperPoint(const CCharString&,int,unsigned,C3DVector&,float)const;C3DVector GetFocalPos(float)const;C3DVector GetCameraFocalPos(float)const;};
+-__declspec(noinline) C3DVector CTCGraphicAppearance::GetCameraFocalPos(float time)const{C3DVector pos;if(GetHelperPoint(g_helperCameraFocal_013bac4c,0,4,pos,time))return pos;if(GetHelperPoint(g_helperFocal_013bac48,0,4,pos,time))return pos;return GetFocalPos(time);}
+-
+-struct CThing{char pad[0x64];CTCGraphicAppearance*appearance;char gap[0x29];unsigned char dead;};
+-struct LinkNode{CThing*object;unsigned refs;};
+-struct CBaseIntelligentPointer{LinkNode*link;CBaseIntelligentPointer():link(0){}virtual ~CBaseIntelligentPointer(){if(link&&!--link->refs&&!link->object)delete link;}__declspec(noinline) CThing*GetPItem(){if(!link)return 0;if(link->object)return link->object;LinkNode*p=link;link=0;if(!--p->refs)delete p;return 0;}};
+-struct Camera{char pad[0x10];C3DVector focal;char gap[0x38];C3DVector position;};
+-// Layout: RTTI verifies NCameraModes::CScriptModuleUseLamp; scalar Theta70/Rad74/Height78 and delta7c/80/84, AxisX88/AxisY94 per Ego_r160-byte layout.
+-struct CScriptModuleUseLamp{char pad[0x38];Camera*camera;char gap[0x18];CBaseIntelligentPointer target,owner;C3DVector Origin;float Theta,Rad,Height,DeltaTheta,DeltaRad,DeltaHeight;C3DVector AxisX,AxisY;void Update();};
+-void CScriptModuleUseLamp::Update(){if(!owner.GetPItem()||(owner.GetPItem()->dead&1))return;if(!target.GetPItem()||(target.GetPItem()->dead&1))return;{C3DVector heightOffset(0,0,Height);C3DVector*dest=&camera->position;double scale=TWO_PI;double angle=Theta*scale;C3DVector pos=(AxisX*(float)sin(angle)+AxisY*(float)cos(angle))*Rad+Origin;pos.z+=heightOffset.z;Theta=DeltaTheta+Theta;Rad=DeltaRad+Rad;Height=DeltaHeight+Height;*dest=pos;}{CThing* thing=target.GetPItem();C3DVector focal=thing->appearance->GetCameraFocalPos(1.0f);camera->focal=focal;}}
+-}
+\ No newline at end of file
++void CScriptModuleUseLamp::Update()
++{
++    if (IS_THING_ALIVE(PLamp) && IS_THING_ALIVE(PCreature)) {
++        {
++            C3DVector height_offset(0.0f, 0.0f, Height);
++            double scale = TWO_PI;
++            double angle = Theta * scale;
++            C3DVector pos = (AxisX * (float)sin(angle) + AxisY * (float)cos(angle)) * Rad + Origin;
++            pos.Z += height_offset.Z;
++            Theta = DeltaTheta + Theta;
++            Rad = DeltaRad + Rad;
++            Height = DeltaHeight + Height;
++            GetOwner().SetPosition(pos);
++        }
++        C3DVector focal_pos = PCreature->GetTCGraphicAppearance()->GetCameraFocalPos(1.0f);
++        GetOwner().SetObservedPos(focal_pos);
++    }
++}
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionHobbeSpellcasterFire_PerformAction_008c9c80.cpp b/rebuild/src/compiled/00/8c/CCreatureActionHobbeSpellcasterFire_PerformAction_008c9c80.cpp
+index 6926e52699..705c900f0c 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionHobbeSpellcasterFire_PerformAction_008c9c80.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionHobbeSpellcasterFire_PerformAction_008c9c80.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?PerformAction@CCreatureAction_HobbeSpellcasterFire@@UAEXXZ
+ // CCreatureAction_HobbeSpellcasterFire::PerformAction() -- fires the projectile through the base PerformAction, then attaches the "FIRE_EFFECT" to the creature's staff
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C9C80, length 64 bytes. Vtable slot 3 (PerformAction).
+ // Callees: CCreatureAction_GenericFireProjectileWeapon::PerformAction @ 0x008BF280 (direct base call), CCharString::CCharString
+@@ -15,7 +16,7 @@ class CCharString { public:                        // one pointer; the default l
+     ~CCharString();                         // 0x0099EAE0
+ };
+ 
+-CThing* __fastcall AttachEffectToStaff(CThingCreatureBase* creature, const CCharString& effectName);   // 0x008C9A40
++namespace { CThing* __fastcall AttachEffectToStaff(CThingCreatureBase& creature, const CCharString& effectName); }   // 0x008C9A40 (file-local in Ego_r.pdb)
+ 
+ class CBaseObject;
+ class CBaseObjectPointer;
+@@ -48,5 +49,5 @@ class CCreatureAction_HobbeSpellcasterFire : public CCreatureAction_GenericFireP
+ void CCreatureAction_HobbeSpellcasterFire::PerformAction()
+ {
+     CCreatureAction_GenericFireProjectileWeapon::PerformAction();
+-    AttachEffectToStaff(PCreature.GetPItem(), "FIRE_EFFECT");
++    AttachEffectToStaff(*PCreature.GetPItem(), "FIRE_EFFECT");
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupLookAtInterestingThings_Update_009195d0.cpp b/rebuild/src/compiled/00/91/CAIStateGroupLookAtInterestingThings_Update_009195d0.cpp
+index 98bba6a1d6..94b55d24ce 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupLookAtInterestingThings_Update_009195d0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupLookAtInterestingThings_Update_009195d0.cpp
+@@ -1,6 +1,5 @@
+-// Leaf: ?Update@CAIStateGroup_LookAtInterestingThings@@MAEXXZ
+ // CAIStateGroup_LookAtInterestingThings::Update() -- pick an interesting thing; while it exists walk to within 6 units of it (avoiding dynamic obstacles as the creature's navigation def says), then keep looking at it until the look ends; an unreachable thing loses its interest component (0xb3); the group terminates when done
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ?Update@CAIStateGroup_LookAtInterestingThings@@MAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009195D0, length 429 bytes (+ int3 padding), plain `ret` (virtual), `and esp,-8`
+ // frame for the 8-byte intelligent pointer.
+ // Callees: CAIStateGroup_LookAtInterestingThings::FindInterestingThing @ 0x00919240, CBaseIntelligentPointer ctor @ 0x00A01B10 /
+@@ -10,114 +9,69 @@
+ // CThing::RemoveTC @ 0x004C9840, the def's virtual slot 1 (release).
+ // Prototypes: FableWin.pdb ?AIAction_MoveToPosProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@
+ // MAA_NW4EMovementType@@_N44PBVCThing@@4M@Z and ?AIAction_LookAtPos@...@@W4EAIActionRepeat@@VC3DVector@@JM@Z.
+-// Shape: GetSubDef is a same-TU auto_inline(off) stand-in (accepted precedent 0x00961FB0 / 0x0092C070) so the def stays in
+-// edi and its count release is inline at each exit (null test only where the def was never dereferenced); the def class is
+-// held in a local before the call; the look loop uses `== 4 continue; break` so it is not rotated.
+ // Layout: CCreatureNavigationDef AvoidDynamicObstacles +0x34 (Ego_r.pdb), count at +4; CThing PhysicsTC +0x70 (retail).
+ // Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_LookAtPos 0x0097D580 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, long, float) (?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z, Ego_r.pdb / FableWin.pdb).
+-enum EAIActionRepeat;                         // MS forward enum
+-enum EAIActionReturn;                         // MS forward enum
+-#include "engine/C3DVector.h"
+-class CCreatureNavigationDef { public:
+-    virtual void v00();
+-    virtual void DeleteThis();                  // slot 1
+-    long RefCount;                              // +0x04
+-    unsigned char _pad08[0x34 - 8];
+-    bool AvoidDynamicObstacles;                 // +0x34
+-    void Release() { if (--RefCount == 0) DeleteThis(); }
+-};
+-struct CDefPointerNavigation {                  // CDefPointer<const CCreatureNavigationDef>
+-    CCreatureNavigationDef* m_p;
+-    CDefPointerNavigation() : m_p(0) { }
+-    ~CDefPointerNavigation() { if (m_p) m_p->Release(); }
+-    CCreatureNavigationDef* operator->() const { return m_p; }
+-};
+-class CDefClassBase { public:
+-    bool GetSubDef(CDefPointerNavigation* out) const;   // 0x006CD2F0 (GetSubDef<CCreatureNavigationDef>)
+-};
+-#pragma auto_inline(off)
+-long TmplSink(const void* self, long key);      // stand-in: the callee's own work (outside the graded bytes)
+-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointerNavigation* out) const
+-{
+-    CCreatureNavigationDef* old = out->m_p;
+-    out->m_p = (CCreatureNavigationDef*)TmplSink(this, (long)old);
+-    return out->m_p != 0;
+-}
+-#pragma auto_inline(on)
+-enum ETCInterfaceType { };
+-class CThing { public:
+-    unsigned char _pad0[0x70];
+-    CDefClassBase* PhysicsTC;                   // +0x70
+-    unsigned char _pad74[0x91 - 0x74];
+-    unsigned char m_flags91;                    // +0x91 bit 0: Dead
+-    const C3DVector& GetPos() const;             // 0x004C73D0
+-    void RemoveTC(ETCInterfaceType interfaceType);          // 0x004C9840
+-};
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // <CThing>: vtable 0x01238C6C
+-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-
+-public:
+-    T* GetPItem() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
+-public:
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+-};
+-inline bool IsThingAlive(const CIntelligentPointer<CThing>& thing) { return thing.GetPItem() != 0 && !(thing.GetPItem()->m_flags91 & 1); }
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-// NF51 (round 7): the AI state-group base comes from the shared engine/CAIStateGroupBase.h (was a local CAIStateGroupBase model
+-// with long / bool* / CThing* parameters): the callee 0x0097E890 is the protected
+-// ?AIAction_MoveToPosProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@MAA_NW4EMovementType@@_N44PBVCThing@@4M@Z
+-// (Ego_r.pdb / FableWin.pdb; header _MEMBERS + _AIACTIONS + _MOVETOPOSPROXIMITY) with the Ego_r enums of engine/fable_ai_action_enums.h;
+-// AIAction_LookAtPos 0x0097D580 is the header's protected member (_MEALACTIONS, both PDBs).
++// Model: the shared engine headers with their opt-ins.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_SUBDEF_BASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MOVETOPOSPROXIMITY
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
++#define FABLE_RETAIL_FIND_INTERESTING
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CCreatureNavigationDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/C3DVector.h"
+ #include "engine/fable_ai_action_enums.h"
++#include "engine/CThingAICreature.h"
++#include "engine/ThingAlive.h"
+ #include "engine/CAIStateGroupBase.h"
+-
+-struct CAIStateGroup_LookAtInterestingThings : CAIStateGroupBase {
+-    CThing* GetCreature() const { return PBrain->PCreature; }   // (the row's helper, moved here from its local base model)
+-    long FrameToLook;                           // +0x14
+-private:
+-    CThing* FindInterestingThing();             // 0x00919240 Ego_r/FableWin ?FindInterestingThing@CAIStateGroup_LookAtInterestingThings@@AAEPAVCThing@@XZ (private)
+-public:
+-    protected:
+-    virtual void Update();
+-    public:
+-};
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroup_LookAtInterestingThings.h"
+ 
+ void CAIStateGroup_LookAtInterestingThings::Update()
+ {
+     CIntelligentPointer<CThing> thing(FindInterestingThing());
+-    if (!IsThingAlive(thing))
++    if (!IS_THING_ALIVE(thing))
+         return;
+-    CDefPointerNavigation navigationDef;
+-    CDefClassBase* defClass = GetCreature()->PhysicsTC;
+-    defClass->GetSubDef(&navigationDef);
++    CDefPointer<const CCreatureNavigationDef> navigation_def;
++    GetCreature().PeekBaseDef().GetSubDef(&navigation_def);
+     bool arrived;
+     for (;;) {
+         if (thing.GetPItem() == 0) {
+             Terminate();
+             return;
+         }
+-        CThing* target = thing.GetPItem();
+-        long result = AIAction_MoveToPosProximity(ACTION_REPEAT_CALLBACK, target->GetPos(), 6.0f, arrived, AI_MOVEMENT_WALKING, true, false,
+-                                                  navigationDef->AvoidDynamicObstacles, 0, true, 0.0f);
++        long result = AIAction_MoveToPosProximity(ACTION_REPEAT_CALLBACK, thing->GetPos(), 6.0f, arrived, AI_MOVEMENT_WALKING, true, false,
++                                                  navigation_def->AvoidDynamicObstacles, 0, true, 0.0f);
+         if (result == 4)
+             continue;
+         if (result == 2) {
+@@ -126,14 +80,13 @@ void CAIStateGroup_LookAtInterestingThings::Update()
+                     Terminate();
+                     return;
+                 }
+-                CThing* target = thing.GetPItem();
+-                if (AIAction_LookAtPos((EAIActionRepeat)(2), target->GetPos(), 0x11, 0.0027777f) == 4)
++                if (AIAction_LookAtPos((EAIActionRepeat)2, thing->GetPos(), 0x11, 0.0027777f) == 4)
+                     continue;
+                 break;
+             }
+         } else if (result == 3)
+-            thing.GetPItem()->RemoveTC((ETCInterfaceType)(0xb3));
++            thing->RemoveTC((ETCInterfaceType)0xb3);
+         Terminate();
+         return;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupMinionWander_Update_0092c070.cpp b/rebuild/src/compiled/00/92/CAIStateGroupMinionWander_Update_0092c070.cpp
+index 7c02054733..602d44372d 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionWander_Update_0092c070.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionWander_Update_0092c070.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_MinionWander::Update() -- wander loop: wander and idle; when the creature has strayed out of its wander circle (the scratchpad centre and max distance for state 4, else its start position and 10) walk back, then idle; repeat while DoNothing keeps running
++// Leaf: ?Update@CAIStateGroup_MinionWander@@UAEXXZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0092C070, length 491 bytes (+ int3 padding).
+@@ -11,138 +12,79 @@
+ // it (no null test on the paths that already read AvoidDynamicObstacles); the state-4 centre comes from a by-value getter
+ // (temporary copy) chosen against the copied start position; `reached` is a function-scope bool assigned false inside the
+ // move arm (an initialised block local is stored after the address lea instead of after the first push).
+-// Layout: no engine header for CTCAIScratchpad or CCreatureNavigationDef; members named from Ego_r.pdb (WanderCentrePoint
++// Layout: members named from Ego_r.pdb (WanderCentrePoint
+ // +0x14, WanderMaxDistance +0x24, ScriptingStateGroup +0x38; AvoidDynamicObstacles +0x34).
+-#include "fable_compiler.h"
+-class CTCBase;
+-
+-#include "engine/C3DVector.h"
+-
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CCreatureNavigationDef { public:
+-    virtual void v00();
+-    virtual void DeleteThis();                  // slot 1
+-    long RefCount;                              // +0x04
+-    unsigned char _pad08[0x2c];
+-    bool AvoidDynamicObstacles;                 // +0x34
+-    void Release() { if (--RefCount == 0) DeleteThis(); }
+-};
+-
+-struct CDefPointerNav {
+-    CCreatureNavigationDef* m_p;
+-    CDefPointerNav() : m_p(0) { }
+-};
+-
+-struct CNavDefHolder {
+-    CCreatureNavigationDef* p;
+-    CNavDefHolder(CCreatureNavigationDef* d) : p(d) { }
+-    ~CNavDefHolder() { if (p) p->Release(); }
+-};
+-
+-class CDefClassBase { public:
+-    bool GetSubDef(CDefPointerNav* out);        // 0x006CD2F0 (GetSubDef<CCreatureNavigationDef>)
+-};
+-
+-class CThing { public:
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad54[0x1c];
+-    CDefClassBase* PhysicsTC;                   // +0x70
+-    const C3DVector& GetPos() const;       // 0x004C73D0
+-    unsigned char HasTC(long interfaceType) const { return (unsigned char)((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1); }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        const unsigned char& present = HasTC(interfaceType);
+-        if (present) {
+-            long type = interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-        }
+-        return present != 0;
+-    }
+-};
+-
+-class CTCAIScratchpad { public:                        // interface 0xAA
+-    unsigned char _pad[0x14];
+-    C3DVector WanderCentrePoint;                // +0x14
+-    float WanderMinDistance;                    // +0x20
+-    float WanderMaxDistance;                    // +0x24
+-    unsigned char _pad28[0x10];
+-    long ScriptingStateGroup;                   // +0x38
+-    C3DVector GetWanderCentrePoint() const { return WanderCentrePoint; }
+-};
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CThingBuilding;
+-// NF51 (round 7): the AI state-group base comes from the shared engine/CAIStateGroupBase.h (was a local CAIStateGroupBase model
+-// with long / bool* / CThing* parameters): the callee 0x0097E890 is the protected
+-// ?AIAction_MoveToPosProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@MAA_NW4EMovementType@@_N44PBVCThing@@4M@Z
+-// (Ego_r.pdb / FableWin.pdb; header _MEMBERS + _AIACTIONS + _MOVETOPOSPROXIMITY) with the Ego_r enums of engine/fable_ai_action_enums.h
+-// (replace the local empty enum EAIActionReturn); AIAction_MinionWander 0x0097F870 is the header's protected
+-// ?AIAction_MinionWander@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EMovementType@@PAVCThingBuilding@@@Z (_MINIONWANDER) and
+-// AIAction_MinionIdle 0x0097FA00 is ?AIAction_MinionIdle@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ (both PDBs; overlay opt-in _MINIONIDLE).
++// Model: the shared engine headers with their opt-ins.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_SUBDEF_BASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MOVETOPOSPROXIMITY
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MINIONIDLE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MINIONWANDER
++#define FABLE_RETAIL_CAISTATEGROUP_MINIONWANDER
++#define FABLE_RETAIL_CTCAISCRATCHPAD_GETWANDERCENTREPOINT
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CCreatureNavigationDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/C3DVector.h"
+ #include "engine/fable_ai_action_enums.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CTCAIScratchpad.h"
+ #include "engine/CAIStateGroupBase.h"
+-
+-#pragma auto_inline(off)
+-long TmplSink(const void* self, long key);      // stand-in: the callee's own work (outside the graded bytes)
+-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointerNav* out)
+-{
+-    CCreatureNavigationDef* old = out->m_p;
+-    out->m_p = (CCreatureNavigationDef*)TmplSink(this, (long)old);
+-    return out->m_p != 0;
+-}
+-#pragma auto_inline(on)
+-
+-struct CAIStateGroup_MinionWander : CAIStateGroupBase {
+-    virtual void Update();
+-};
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroup_MinionWander.h"
+ 
+ void CAIStateGroup_MinionWander::Update()
+ {
+-    CThing* creature = PBrain->PCreature;
+     CTCAIScratchpad* scratchpad;
+-    creature->GetInterface(&scratchpad, 0xaa);
+-    CDefPointerNav navDef;
+-    creature->PhysicsTC->GetSubDef(&navDef);
+-    C3DVector start = PBrain->PCreature->GetPos();
+-    CNavDefHolder def(navDef.m_p);
++    GetCreature().GetTC(&scratchpad);
++    CDefPointer<const CCreatureNavigationDef> navigation_def;
++    GetCreature().PeekBaseDef().GetSubDef(&navigation_def);
++    C3DVector start = GetCreature().GetPos();
+     bool reached;
+     do {
+         if (AIAction_MinionWander(AI_MOVEMENT_WALKING, 0) != 2)
+             return;
+         if (AIAction_MinionIdle() != 2)
+             return;
+-        C3DVector centre = scratchpad->ScriptingStateGroup == 4 ? scratchpad->GetWanderCentrePoint() : start;
+-        float radius = scratchpad->ScriptingStateGroup == 4 ? scratchpad->WanderMaxDistance : 10.0f;
+-        float distSq;
++        C3DVector centre = scratchpad->ScriptingStateGroup == ESSG_WANDER_NEAR ? scratchpad->GetWanderCentrePoint() : start;
++        float radius = scratchpad->ScriptingStateGroup == ESSG_WANDER_NEAR ? scratchpad->WanderMaxDistance : 10.0f;
++        float distance_squared;
+         {
+-            const C3DVector& pos = PBrain->PCreature->GetPos();
++            const C3DVector& pos = GetCreature().GetPos();
+             float dx = pos.X - centre.X;
+             float dy = pos.Y - centre.Y;
+-            distSq = dy * dy + dx * dx;
++            distance_squared = dy * dy + dx * dx;
+         }
+-        float radiusSq = radius * radius;
+-        if (!(distSq < radiusSq)) {
++        float radius_squared = radius * radius;
++        if (!(distance_squared < radius_squared)) {
+             reached = false;
+-            if (AIAction_MoveToPosProximity(ACTION_REPEAT_UNTIL_FINISHED, centre, radius, reached, AI_MOVEMENT_WALKING, true, false, def.p->AvoidDynamicObstacles, 0, true, 0.0f) != 2) {
++            if (AIAction_MoveToPosProximity(ACTION_REPEAT_UNTIL_FINISHED, centre, radius, reached, AI_MOVEMENT_WALKING, true, false, navigation_def->AvoidDynamicObstacles, 0, true, 0.0f) != 2) {
+                 Terminate();
+                 return;
+             }
+@@ -152,4 +94,4 @@ void CAIStateGroup_MinionWander::Update()
+             }
+         }
+     } while (AIAction_DoNothing() == 4);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ad/CRetailTreeIterator_Increment_00adac30.cpp b/rebuild/src/compiled/00/ad/CRetailTreeIterator_Increment_00adac30.cpp
+index a6c0a64903..cc8f5c52ab 100644
+--- a/rebuild/src/compiled/00/ad/CRetailTreeIterator_Increment_00adac30.cpp
++++ b/rebuild/src/compiled/00/ad/CRetailTreeIterator_Increment_00adac30.cpp
+@@ -1,35 +1,20 @@
+-// CRetailTreeIterator::Increment() -- red-black tree iterator operator++: successor node
++// std::_Rb_tree_iterator<pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >::operator++() -- step to the successor node
++// Leaf: ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ADAC30, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+ // Retail bytes:  mov eax,ecx ; mov edx,[eax] ; mov ecx,[edx+0Ch] ; test ecx,ecx ; je P ; (descend left from the right child) ; mov [eax],ecx ; ret ; P: push esi ; mov esi,[edx+4] ; (climb while node is its parent's right) ; cmp [edx+0Ch],esi ; je K ; mov [eax],esi ; pop esi ; ret ; K: mov [eax],edx ; pop esi ; ret
+ // Dinkumware-shaped `_Inc` on the retail node {flag, parent, left, right, value}: a node with a
+ // right child goes to the leftmost node of that subtree; otherwise it climbs while it is its
+ // parent's right child and steps to that parent unless it already is the node's right child (the
+ // end() case). Returns `*this`. Byte-identical per instantiation; this is the copy at this
+ // address. One of 48 bodies of this shape.
+-struct CRetailTreeIterator {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* current;
+-    CRetailTreeIterator& Increment();
+-};
+-
+-CRetailTreeIterator& CRetailTreeIterator::Increment()
+-{
+-    node* p = current;
+-    if (p->right) {                       // descend: leftmost node of the right subtree (one variable, no helper)
+-        p = p->right;
+-        while (p->left)
+-            p = p->left;
+-    }
+-    else {
+-        node* q;
+-        while (p == (q = p->parent)->right)
+-            p = q;
+-        if (p->right != q)
+-            p = q;
+-    }
+-    current = p;
+-    return *this;
+-}
+\ No newline at end of file
++// Model: the shared engine headers with their opt-ins.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE
++#define FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_PASS30
++#define FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_CGROUPINFO
++#include "engine/CVertexGroupBlockOptimiser.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++template std::_Rb_tree_iterator<std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo>, std::_Nonconst_traits<std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> > >& std::_Rb_tree_iterator<std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo>, std::_Nonconst_traits<std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> > >::operator++();
+diff --git a/rebuild/src/compiled/00/ad/STL_insertunique_00adba40.cpp b/rebuild/src/compiled/00/ad/STL_insertunique_00adba40.cpp
+index 96810faedd..7d9c8840a3 100644
+--- a/rebuild/src/compiled/00/ad/STL_insertunique_00adba40.cpp
++++ b/rebuild/src/compiled/00/ad/STL_insertunique_00adba40.cpp
+@@ -1,93 +1,19 @@
+-// 00adba40 std::_Rb_tree::insert_unique
+-// Flags: /O2 /Oy /W3
+-// Leaf: ?insert_unique@_Rb_tree@RecutTree_00adba40@@QAE?AU_Rb_tree_iterator@2@U32@ABU?$pair@IUCGroupInfo@CVertexGroupBlockOptimiser@RecutTree_00adba40@@@std@2@@Z
+-#include "fable_compiler.h"
+-#include <stdlib.h>
+-#include <new>
+-namespace RecutTree_00adba40 {
+-struct CVertexGroupBlockOptimiser{struct CGroupInfo{unsigned Count;long BlockIndex;CGroupInfo():Count(0),BlockIndex(-1){}};};
+-
+-// Layout: actual mapped value from allocator/caller evidence in ROW; key16, mapped20.
+-namespace std {template<class T>struct less{FABLE_FORCEINLINE bool operator()(const T&a,const T&b)const{return a<b;}};template<class A,class B>struct pair {A first;B second;pair(){}pair(const A& a):first(a),second(){}pair(const A&a,const B&b):first(a),second(b){}pair(const pair&o):first(o.first),second(o.second){}};}
+-typedef std::pair<unsigned,CVertexGroupBlockOptimiser::CGroupInfo> value_type;
+-// Layout: retail node colour +0,parent +4,left +8,right +12,key +16; tree header +0,count +4.
+-struct _Rb_tree_node {unsigned char Colour;unsigned char Pad[3];_Rb_tree_node* Parent;_Rb_tree_node* Left;_Rb_tree_node* Right;unsigned Key;CVertexGroupBlockOptimiser::CGroupInfo Mapped;};
+-struct _Rb_tree_base_iterator{_Rb_tree_node*Node;};
+-struct _Rb_tree_iterator: _Rb_tree_base_iterator {
+- FABLE_FORCEINLINE _Rb_tree_iterator(){}
+- FABLE_FORCEINLINE _Rb_tree_iterator(_Rb_tree_node*p){Node=p;}
+- FABLE_FORCEINLINE _Rb_tree_iterator(const _Rb_tree_iterator&o){Node=o.Node;}
+- void _M_increment(); void _M_decrement();
+-};
+-__declspec(noinline) void _Rb_tree_iterator::_M_increment(){if(Node->Right){Node=Node->Right;while(Node->Left)Node=Node->Left;}else{_Rb_tree_node* p=Node->Parent;while(Node==p->Right){Node=p;p=p->Parent;}if(Node->Right!=p)Node=p;}}
+-__declspec(noinline) void _Rb_tree_iterator::_M_decrement(){if(Node->Colour==0 && Node->Parent->Parent==Node){Node=Node->Right;return;}if(Node->Left){Node=Node->Left;while(Node->Right)Node=Node->Right;}else{_Rb_tree_node* p=Node->Parent;while(Node==p->Left){Node=p;p=p->Parent;}Node=p;}}
+-typedef std::pair<_Rb_tree_iterator,bool> _Rb_tree_insert_result;
+-class _Rb_tree {
+-public:
+- _Rb_tree_node* Header;unsigned Count;std::less<unsigned> _M_key_compare;
+-private:
+- _Rb_tree_iterator _M_insert(_Rb_tree_node*,_Rb_tree_node*,const value_type&, _Rb_tree_node*);
+-public:
+- _Rb_tree_insert_result insert_unique(const value_type&);
+- _Rb_tree_iterator insert_unique(_Rb_tree_iterator,const value_type&);
+-};
+-void _Rb_global_rebalance(_Rb_tree_node*,_Rb_tree_node*&);
+-__declspec(noinline) _Rb_tree_iterator _Rb_tree::_M_insert(_Rb_tree_node*x,_Rb_tree_node*parent,const value_type&value,_Rb_tree_node*forceRight){bool left=parent==Header||(!forceRight&&(x||value.first<parent->Key));_Rb_tree_node*n=(_Rb_tree_node*)malloc(sizeof(_Rb_tree_node));n->Key=value.first;new(&n->Mapped) CVertexGroupBlockOptimiser::CGroupInfo(value.second);n->Parent=parent;n->Left=n->Right=0;if(left){parent->Left=n;if(parent==Header){Header->Parent=n;Header->Right=n;}else if(parent==Header->Left)Header->Left=n;}else{parent->Right=n;if(parent==Header->Right)Header->Right=n;}_Rb_global_rebalance(n,Header->Parent);++Count;return _Rb_tree_iterator(n);}
+-__declspec(noinline) _Rb_tree_insert_result _Rb_tree::insert_unique(const value_type& value){_Rb_tree_node* p=Header;_Rb_tree_node* n=Header->Parent;while(n){p=n;if(value.first<n->Key)n=n->Left;else if(n->Key<value.first)n=n->Right;else{_Rb_tree_insert_result r;r.first.Node=n;r.second=false;return r;}}_Rb_tree_insert_result r;r.first=_M_insert(0,p,value,0);r.second=true;return r;}
+-_Rb_tree_iterator _Rb_tree::insert_unique(_Rb_tree_iterator position,const value_type& value){
+- if(position.Node==Header->Left){
+-  if(Count<=0)
+-   return insert_unique(value).first;
+-  if(_M_key_compare(value.first,position.Node->Key))
+-   return _M_insert(position.Node,position.Node,value,0);
+-  else{
+-   bool comp_pos_v=_M_key_compare(position.Node->Key,value.first);
+-   if(comp_pos_v==false)
+-    return position;
+-   _Rb_tree_iterator after=position;
+-   after._M_increment();
+-   if(after.Node==Header)
+-    return _M_insert(0,position.Node,value,position.Node);
+-   if(_M_key_compare(value.first,after.Node->Key)){
+-    if(position.Node->Right==0)
+-     return _M_insert(0,position.Node,value,position.Node);
+-    else
+-     return _M_insert(after.Node,after.Node,value,0);
+-   }else{
+-    return insert_unique(value).first;
+-   }
+-  }
+- }else if(position.Node==Header){
+-  if(_M_key_compare(Header->Right->Key,value.first))
+-   return _M_insert(0,Header->Right,value,position.Node);
+-  else
+-   return insert_unique(value).first;
+- }else{
+-  _Rb_tree_iterator before=position;
+-  before._M_decrement();
+-  bool comp_v_pos=_M_key_compare(value.first,position.Node->Key);
+-  if(comp_v_pos&&_M_key_compare(before.Node->Key,value.first)){
+-   if(before.Node->Right==0)
+-    return _M_insert(0,before.Node,value,before.Node);
+-   else
+-    return _M_insert(position.Node,position.Node,value,0);
+-  }else{
+-   _Rb_tree_iterator after=position;
+-   after._M_increment();
+-   bool comp_pos_v=!comp_v_pos;
+-   if(!comp_v_pos)comp_pos_v=_M_key_compare(position.Node->Key,value.first);
+-   if((!comp_v_pos)&&comp_pos_v&&(after.Node==Header||_M_key_compare(value.first,after.Node->Key))){
+-    if(position.Node->Right==0)
+-     return _M_insert(0,position.Node,value,position.Node);
+-    else
+-     return _M_insert(after.Node,after.Node,value,0);
+-   }else{
+-    if(comp_v_pos==comp_pos_v)
+-     return position;
+-    else
+-     return insert_unique(value).first;
+-   }
+-  }
+- }
+-}
+-}
+\ No newline at end of file
++// std::map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> tree: insert_unique(iterator hint, const value_type&) -- insert next to the hint when the key fits there, else by a search from the root
++// Leaf: ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00ADBA40.
++// Model: the shared engine headers with their opt-ins.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
++#define FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_PASS30
++#define FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_CGROUPINFO
++#define FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_CGROUPINFO_BODY
++#include "engine/CVertexGroupBlockOptimiser.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++typedef std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> CGroupPair;
++typedef std::_Rb_tree<unsigned long, CGroupPair, std::_Select1st<CGroupPair>, std::less<unsigned long>, std::allocator<CGroupPair> > CGroupTree;
++template CGroupTree::iterator CGroupTree::insert_unique(CGroupTree::iterator, const CGroupPair&);
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp
+index 459f1e5a5e..8efe52a545 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp
+@@ -18,171 +18,54 @@
+ //   first. (2) the insert position is `--it; Active.insert(it, emitter);` (the walk pointer itself steps back, `mov esi,[esi+4]`,
+ //   then the by-value iterator is built in the argument slot); building iterator(it->_M_prev) loads into ecx. The first push_back
+ //   is expanded inline, the last one calls the COMDAT (VC7.1's own per-site choice); erase inlines CCountedPointer's destructor.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_CPARTICLEEMITTER_CREATE2D
++#define FABLE_RETAIL_CPARTICLEEMITTER_KILL
++#define FABLE_RETAIL_CPARTICLEEMITTER_GETPRIORITY
++#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
++#define FABLE_RETAIL_CPARTICLEEMITTERLIST_INSERT
++#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATE2D
++#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATEEMITTERS
++#define FABLE_RETAIL_CPARTICLEEMITTER_SHOULDSPAWN
++#define FABLE_RETAIL_CPARTICLEEMITTER_INTERPOLATETO
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR
++#define FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE
++#include "engine/C2DVector.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/C3DOrientationInterpolator.h"
++#include "engine/C3DPositionInterpolator.h"
+ #include "engine/CCountedPointer.h"
+-extern "C" void* __cdecl malloc(unsigned int size);                     // 0x00BFEA0E
+-extern "C" void __cdecl free(void* p);                                  // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
++#include "engine/CParticleEmitter.h"
++#include "engine/CParticleEmitterManager.h"
++#include "engine/CParticleEmitterDatabase.h"
+ namespace NParticleEngine {
+-class CParticleEmitter {
+-public:
+-    unsigned char  _pad00[0x40];
+-    unsigned short Priority : 3;                    // +0x40
+-    unsigned short IsScreenDisplacement : 1;
+-    unsigned short ReadZBuffer : 1;
+-    unsigned short Dead : 1;
+-    unsigned short ParticleCreationDisabled : 1;
+-    unsigned short ContinuousEmitter : 1;
+-    unsigned short Initialised : 1;
+-    unsigned short _bits9 : 7;
+-    bool IsDead() const { return Dead; }
+-};
+-}
+-
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-struct input_iterator_tag { };
+-template <class _InputIterator>
+-inline int __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+-{
+-    int __n = 0;
+-    _InputIterator __it(__first);
+-    while (__it != __last) {
+-        ++__it;
+-        ++__n;
+-    }
+-    return __n;
+-}
+-template <class _InputIterator>
+-inline int distance(const _InputIterator& __first, const _InputIterator& __last)
+-{
+-    return __distance(__first, __last, input_iterator_tag());
+-}
+-
+-struct _List_iterator_base {
+-    _List_node_base* _M_node;
+-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator_base(const _List_iterator_base& __x) : _M_node(__x._M_node) { }
+-    void _M_incr() { _M_node = _M_node->_M_next; }
+-    void _M_decr() { _M_node = _M_node->_M_prev; }
+-    bool operator==(const _List_iterator_base& __y) const { return _M_node == __y._M_node; }
+-    bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _Tp> struct _Nonconst_traits {
+-    typedef _Tp& reference;
+-};
+-
+-template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
+-    typedef _List_iterator<_Tp, _Traits> _Self;
+-    typedef _List_node<_Tp> _Node;
+-    _List_iterator(_List_node_base* __x) : _List_iterator_base(__x) { }
+-    _List_iterator(const _Self& __x) : _List_iterator_base(__x._M_node) { }
+-    typename _Traits::reference operator*() const { return ((_Node*)_M_node)->_M_data; }
+-    _Self& operator++() { this->_M_incr(); return *this; }
+-    _Self& operator--() { this->_M_decr(); return *this; }
+-};
+-
+-template <class _Tp, class _Alloc> class _List_base {
+-protected:
+-    typedef _List_node<_Tp> _Node;
+-    _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class list : protected _List_base<_Tp, _Alloc> {
+-    typedef _List_base<_Tp, _Alloc> _Base;
+-    typedef list<_Tp, _Alloc> _Self;
+-public:
+-    typedef unsigned int size_type;
+-    typedef _List_node<_Tp> _Node;
+-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+-
+-    iterator begin() const { return iterator(this->_M_node._M_data->_M_next); }
+-    iterator end() const { return iterator(this->_M_node._M_data); }
+-    size_type size() const
+-    {
+-        size_type __result = distance(begin(), end());
+-        return __result;
+-    }
+-protected:
+-    _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = (_Node*)this->_M_node.allocate(1);
+-        _Construct(&__p->_M_data, __x);
+-        return __p;
+-    }
+-public:
+-    iterator insert(iterator __position, const _Tp& __x)
+-    {
+-        _Node* __tmp = _M_create_node(__x);
+-        _List_node_base* __n = __position._M_node;
+-        _List_node_base* __p = __n->_M_prev;
+-        __tmp->_M_next = __n;
+-        __tmp->_M_prev = __p;
+-        __p->_M_next = __tmp;
+-        __n->_M_prev = __tmp;
+-        return iterator(__tmp);
+-    }
+-    void push_front(const _Tp& __x) { insert(begin(), __x); }
+-    void push_back(const _Tp& __x) { insert(end(), __x); }
+-    iterator erase(iterator __position)
+-    {
+-        _List_node_base* __next_node = __position._M_node->_M_next;
+-        _List_node_base* __prev_node = __position._M_node->_M_prev;
+-        _Node* __n = (_Node*)__position._M_node;
+-        __prev_node->_M_next = __next_node;
+-        __next_node->_M_prev = __prev_node;
+-        _Destroy(&__n->_M_data);
+-        this->_M_node.deallocate(__n, 1);
+-        return iterator(__next_node);
+-    }
+-};
++extern CCountedPointer<CParticleEmitterDatabase> PEmitterDatabase;      // 0x013D2E14 (the name the landed Initialise 0x00AEBE20 binds)
+ }
+ 
+-namespace NParticleEngine {
+-class CParticleEmitterList {
+-public:
+-    typedef std::list<CCountedPointer<CParticleEmitter> > TEmitterList;
+-    TEmitterList Active;                                    // +0x00
+-    long MaxActiveEmitters;                                 // +0x04
+-    bool Insert(CCountedPointer<CParticleEmitter>& emitter);
+-};
+-
+-bool CParticleEmitterList::Insert(CCountedPointer<CParticleEmitter>& emitter)
++// The real body of CParticleEmitterList::Insert (landed 0x00AEB060, NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp), ported
++// onto engine/CParticleEmitterList.h and the shared STLport list: out of line in this TU as in retail (0x00AEB060 precedes the row in
++// the same object), so VC7.1 sees that it keeps neither the counted pointer's address nor its block.
++#pragma auto_inline(off)
++bool NParticleEngine::CParticleEmitterList::Insert(CCountedPointer<CParticleEmitter>& emitter)
+ {
+     if (Active.size() == 0) {
+         Active.push_back(emitter);
+         return true;
+     }
+-    for (TEmitterList::iterator it = Active.begin(); it != Active.end(); ) {
++    for (std::list<CCountedPointer<CParticleEmitter> >::iterator it = Active.begin(); it != Active.end(); ) {
+         if ((*it)->IsDead())
+             it = Active.erase(it);
+         else {
+-            if ((*it)->Priority < emitter->Priority) {
++            if ((*it)->GetPriority() < emitter->GetPriority()) {
+                 if (it == Active.begin()) {
+                     Active.push_front(emitter);
+                     return true;
+@@ -200,4 +83,52 @@ bool CParticleEmitterList::Insert(CCountedPointer<CParticleEmitter>& emitter)
+     }
+     return false;
+ }
++#pragma auto_inline(on)
++
++NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitterManager::CreateInterpolatedEmitter(const CParticleEmitter* from,
++    const CParticleEmitter* to, float interpolate, const C3DVector& position, const CRightHandedSet& orientation)
++{
++    CParticleEmitter* result = 0;
++    if (from && from->ShouldSpawn(position) && to && to->ShouldSpawn(position)) {
++        CCountedPointer<CParticleEmitter> emitter(from->DatabaseClone());
++        if (ActiveEmitters.Insert(emitter)) {
++            emitter->InterpolateTo(*to, interpolate);
++            emitter->SetPosition(C3DPositionInterpolator(position, position));
++            emitter->SetOrientation(C3DOrientationInterpolator(orientation, orientation));
++            result = emitter.Get();
++        }
++    }
++    return result;
++}
++
++NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitterManager::CreateEmitter(long handle, const C3DVector& position,
++    bool start, const CRightHandedSet& orientation)
++{
++    CParticleEmitter* emitter_template = PEmitterDatabase->GetEmitterTemplate(handle, start);
++    CParticleEmitter* result = 0;
++    if (emitter_template && emitter_template->ShouldSpawn(position) && !emitter_template->Is2DEmitter()) {
++        CCountedPointer<CParticleEmitter> emitter(emitter_template->DatabaseClone());
++        if (ActiveEmitters.Insert(emitter)) {
++            emitter->SetPosition(C3DPositionInterpolator(position, position));
++            emitter->SetOrientation(C3DOrientationInterpolator(orientation, orientation));
++            result = emitter.Get();
++        }
++    }
++    return result;
++}
++
++NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitterManager::Create2DEmitter(long handle, const C2DVector& position,
++    EEngine2DLayer layer, bool start, const CRightHandedSet& orientation)
++{
++    CParticleEmitter* emitter_template = PEmitterDatabase->GetEmitterTemplate(handle, start);
++    CParticleEmitter* result = 0;
++    if (emitter_template && emitter_template->Is2DEmitter()) {
++        CCountedPointer<CParticleEmitter> emitter(emitter_template->DatabaseClone());
++        if (ActiveEmitters.Insert(emitter)) {
++            result = emitter.Get();
++            result->Set2DPosition(position, layer);
++            result->SetOrientation(C3DOrientationInterpolator(orientation, orientation));
++        }
++    }
++    return result;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_Create2DEmitter_00aeb790.cpp b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_Create2DEmitter_00aeb790.cpp
+index 263d97616a..92dcd8c57f 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_Create2DEmitter_00aeb790.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_Create2DEmitter_00aeb790.cpp
+@@ -9,78 +9,5 @@
+ //   CCountedPointer<CParticleEmitter>(CParticleEmitter*) 0x00AE9450 (called COMDAT), CParticleEmitterList::Insert 0x00AEB060,
+ //   C3DOrientationInterpolator ctor 0x005508D0, ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC (the inline counted release).
+ // Layout: the manager starts with its CParticleEmitterList (Insert takes `this`); CParticleEmitter Emitter2D = bit 11 of +0x40.
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_CPARTICLEEMITTER
+-#define FABLE_RETAIL_CPARTICLEEMITTER_CREATE2D
+-#define FABLE_RETAIL_CPARTICLEEMITTER_KILL
+-#define FABLE_RETAIL_CPARTICLEEMITTER_GETPRIORITY
+-#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+-#define FABLE_RETAIL_CPARTICLEEMITTERLIST_INSERT
+-#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATE2D
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR
+-#define FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE
+-#include "engine/C2DVector.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CRightHandedSet.h"
+-#include "engine/C3DOrientationInterpolator.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CParticleEmitter.h"
+-#include "engine/CParticleEmitterManager.h"
+-#include "engine/CParticleEmitterDatabase.h"
+-namespace NParticleEngine {
+-extern CCountedPointer<CParticleEmitterDatabase> PEmitterDatabase;      // 0x013D2E14 (the name the landed Initialise 0x00AEBE20 binds)
+-}
+-
+-// The real body of CParticleEmitterList::Insert (landed 0x00AEB060, NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp), ported
+-// onto engine/CParticleEmitterList.h and the shared STLport list: out of line in this TU as in retail (0x00AEB060 precedes the row in
+-// the same object), so VC7.1 sees that it keeps neither the counted pointer's address nor its block.
+-#pragma auto_inline(off)
+-bool NParticleEngine::CParticleEmitterList::Insert(CCountedPointer<CParticleEmitter>& emitter)
+-{
+-    if (Active.size() == 0) {
+-        Active.push_back(emitter);
+-        return true;
+-    }
+-    for (std::list<CCountedPointer<CParticleEmitter> >::iterator it = Active.begin(); it != Active.end(); ) {
+-        if ((*it)->IsDead())
+-            it = Active.erase(it);
+-        else {
+-            if ((*it)->GetPriority() < emitter->GetPriority()) {
+-                if (it == Active.begin()) {
+-                    Active.push_front(emitter);
+-                    return true;
+-                }
+-                --it;
+-                Active.insert(it, emitter);
+-                return true;
+-            }
+-            ++it;
+-        }
+-    }
+-    if ((long)Active.size() < MaxActiveEmitters) {
+-        Active.push_back(emitter);
+-        return true;
+-    }
+-    return false;
+-}
+-#pragma auto_inline(on)
+-
+-NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitterManager::Create2DEmitter(long handle, const C2DVector& position,
+-    EEngine2DLayer layer, bool start, const CRightHandedSet& orientation)
+-{
+-    CParticleEmitter* emitter_template = PEmitterDatabase->GetEmitterTemplate(handle, start);
+-    CParticleEmitter* result = 0;
+-    if (emitter_template && emitter_template->Is2DEmitter()) {
+-        CCountedPointer<CParticleEmitter> emitter(emitter_template->DatabaseClone());
+-        if (ActiveEmitters.Insert(emitter)) {
+-            result = emitter.Get();
+-            result->Set2DPosition(position, layer);
+-            result->SetOrientation(C3DOrientationInterpolator(orientation, orientation));
+-        }
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// TU: this function is one of the functions of the row 0x00AEB060 unit, included below with no code of its own (Option S thin row).
++#include "../src/compiled/00/ae/NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp"
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_CreateEmitter_00aeb6d0.cpp b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_CreateEmitter_00aeb6d0.cpp
+index 267a63002d..8efa04389b 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_CreateEmitter_00aeb6d0.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_CreateEmitter_00aeb6d0.cpp
+@@ -18,120 +18,5 @@
+ // The three tests are one && chain (nested ifs duplicate the null-template epilogue). The counted pointer's ctor/dtor
+ // and Insert have same-TU read-only stand-in bodies, so the local does not escape: the clone is read through
+ // operator-> after the position interpolator temporary is built and kept in esi for both setters and the result.
+-class C2DVector { public: float X, Y; };
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;                                  // +0x00
+-    C3DVector Forward;                             // +0x0c
+-};
+-enum EEngine2DLayer { ENGINE_2D_LAYER_DEFAULT = 0 };
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class C3DPositionInterpolator : public CBaseClass { public:      // 0x1c bytes
+-    C3DVector Start;                               // +0x04
+-    C3DVector End;                                 // +0x10
+-    C3DPositionInterpolator(const C3DVector& start, const C3DVector& end);                  // 0x006AF570
+-};
+-class C3DOrientationInterpolator : public CBaseClass { public:   // 0x34 bytes
+-    CRightHandedSet Start;                         // +0x04
+-    CRightHandedSet End;                           // +0x1c
+-    C3DOrientationInterpolator(const CRightHandedSet& start, const CRightHandedSet& end);   // 0x005508D0
+-};
+-
+-namespace NParticleEngine {
+-// CParticleEmitter at retail offsets: the ushort flag word at +0x40 (Emitter2D is bit 11).
+-class CParticleEmitter { public:
+-    void*          m_vtable;                       // +0x00
+-    unsigned char  m_base04[0x3c];                 // +0x04 .. +0x3f
+-    unsigned short Priority : 3;                   // +0x40
+-    unsigned short IsScreenDisplacement : 1;
+-    unsigned short ReadZBuffer : 1;
+-    unsigned short Dead : 1;
+-    unsigned short ParticleCreationDisabled : 1;
+-    unsigned short ContinuousEmitter : 1;
+-    unsigned short Initialised : 1;
+-    unsigned short WaitingToSleep : 1;
+-    unsigned short Sleeping : 1;
+-    unsigned short Emitter2D : 1;                  // bit 11
+-    bool Is2D() const { return Emitter2D; }
+-    bool ShouldSpawn(const C3DVector& position) const;                                    // 0x00AECF90
+-    CParticleEmitter* DatabaseClone() const;                                              // 0x00AF0650
+-    void InterpolateTo(CParticleEmitter* target, float interpolate);                // 0x00AED600
+-    void Set2DPosition(const C2DVector* position, EEngine2DLayer layer);            // 0x00AED090
+-    void SetPosition(const C3DPositionInterpolator& position);                      // 0x00AEDDC0
+-    void SetOrientation(const C3DOrientationInterpolator& orientation);             // 0x00AEDE60
+-};
+-}
+-typedef NParticleEngine::CParticleEmitter CEmitter;
+-
+-struct SCountBlock;
+-
+-#define FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE
+-#include "engine/CCountedPointer.h"
+-#include "engine/CParticleEmitterDatabase.h"
+-namespace NParticleEngine {
+-extern CCountedPointer<CParticleEmitterDatabase> PEmitterDatabase;   // 0x013D2E14
+-}
+-struct CEmitterPointer {                           // CCountedPointer<CParticleEmitter>
+-    CEmitter*    Object;
+-    SCountBlock* Block;
+-    CEmitterPointer(CEmitter* object);             // 0x00AE9450
+-    ~CEmitterPointer();                            // 0x00AE94A0
+-    CEmitter* operator->() const { return Object; }
+-};
+-
+-struct CParticleEmitterList {
+-    unsigned char _list[4];                        // +0x00 STLport list<CEmitterPointer>
+-    long          MaxActiveEmitters;               // +0x04
+-    bool Insert(CEmitterPointer& emitter);         // 0x00AEB060
+-};
+-
+-// Same-TU read-only stand-in bodies (the real ones are out of line in retail): they take the counted pointer's fields
+-// by value, so VC7.1 knows the local's address does not escape and keeps the emitter in a register after the first
+-// operator-> (loaded after the interpolator temporary, as retail).
+-SCountBlock* MakeBlock_CEmitterPointer_0(CEmitter* object);
+-void ReleaseBlock_CEmitterPointer_0(CEmitter* object, SCountBlock* block);
+-bool InsertEmitter_CParticleEmitterList_0(CParticleEmitterList* list, CEmitter* object, SCountBlock* block);
+-#pragma auto_inline(off)
+-__declspec(noinline) CEmitterPointer::CEmitterPointer(CEmitter* object)
+-{
+-    Object = object;
+-    Block = MakeBlock_CEmitterPointer_0(object);
+-}
+-__declspec(noinline) CEmitterPointer::~CEmitterPointer()
+-{
+-    ReleaseBlock_CEmitterPointer_0(Object, Block);
+-}
+-__declspec(noinline) bool CParticleEmitterList::Insert(CEmitterPointer& emitter)
+-{
+-    return InsertEmitter_CParticleEmitterList_0(this, emitter.Object, emitter.Block);
+-}
+-#pragma auto_inline(on)
+-
+-namespace NParticleEngine {                        // NF173 q11967: the existing local model in its Ego_r.pdb namespace (in place)
+-class CParticleEmitterManager { public:
+-    CParticleEmitterList ActiveEmitters;           // +0x0000
+-    CEmitter* CreateEmitter(long handle, const C3DVector& position, bool flag, const CRightHandedSet& orientation);
+-};
+-}
+-
+-CEmitter* NParticleEngine::CParticleEmitterManager::CreateEmitter(long handle, const C3DVector& position, bool flag, const CRightHandedSet& orientation)
+-{
+-    CEmitter* result;
+-    CEmitter* emitterTemplate = NParticleEngine::PEmitterDatabase->GetEmitterTemplate(handle, flag);
+-    result = 0;
+-    if (emitterTemplate && emitterTemplate->ShouldSpawn(position) && !emitterTemplate->Is2D()) {
+-        CEmitterPointer emitter(emitterTemplate->DatabaseClone());
+-        if (ActiveEmitters.Insert(emitter)) {
+-            emitter->SetPosition(C3DPositionInterpolator(position, position));
+-            emitter->SetOrientation(C3DOrientationInterpolator(orientation, orientation));
+-            result = emitter.Object;
+-        }
+-    }
+-    return result;
+-}
+-// Naming (NF504 item 3a, F503-1): the stand-in static ?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A (and its stand-in
+-//   CEmitterDatabasePointer / global CParticleEmitterDatabase models) respelled onto the datum's PDB name
+-//   ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A (0x013D2E14; NF503 t2 unit
+-//   0x012244B0 / 0x0122AB70 defines it) through engine/CCountedPointer.h and engine/CParticleEmitterDatabase.h (opt-in GETEMITTERTEMPLATE,
+-//   the 0x00AEB790 form): GetEmitterTemplate now binds its PDB name ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z.
++// TU: this function is one of the functions of the row 0x00AEB060 unit, included below with no code of its own (Option S thin row).
++#include "../src/compiled/00/ae/NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp"
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_CreateInterpolatedEmitter_00aeb600.cpp b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_CreateInterpolatedEmitter_00aeb600.cpp
+index dd8ace4235..23c355a022 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_CreateInterpolatedEmitter_00aeb600.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_CreateInterpolatedEmitter_00aeb600.cpp
+@@ -12,119 +12,5 @@
+ // Shape: the TU model of the landed sibling 0x00AEB6D0 CreateEmitter, copied verbatim (its same-TU read-only stand-in bodies
+ //   for the counted pointer's ctor/dtor and Insert tell VC7.1 the local does not escape, so the clone is read once into esi
+ //   after Insert, as retail). Without them (chunk 754 tries a-i) VC loaded it through ecx and copied it to esi.
+-class C2DVector { public: float X, Y; };
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;                                  // +0x00
+-    C3DVector Forward;                             // +0x0c
+-};
+-enum EEngine2DLayer { ENGINE_2D_LAYER_DEFAULT = 0 };
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class C3DPositionInterpolator : public CBaseClass { public:      // 0x1c bytes
+-    C3DVector Start;                               // +0x04
+-    C3DVector End;                                 // +0x10
+-    C3DPositionInterpolator(const C3DVector& start, const C3DVector& end);                  // 0x006AF570
+-};
+-class C3DOrientationInterpolator : public CBaseClass { public:   // 0x34 bytes
+-    CRightHandedSet Start;                         // +0x04
+-    CRightHandedSet End;                           // +0x1c
+-    C3DOrientationInterpolator(const CRightHandedSet& start, const CRightHandedSet& end);   // 0x005508D0
+-};
+-
+-namespace NParticleEngine {
+-// CParticleEmitter at retail offsets: the ushort flag word at +0x40 (Emitter2D is bit 11).
+-class CParticleEmitter { public:
+-    void*          m_vtable;                       // +0x00
+-    unsigned char  m_base04[0x3c];                 // +0x04 .. +0x3f
+-    unsigned short Priority : 3;                   // +0x40
+-    unsigned short IsScreenDisplacement : 1;
+-    unsigned short ReadZBuffer : 1;
+-    unsigned short Dead : 1;
+-    unsigned short ParticleCreationDisabled : 1;
+-    unsigned short ContinuousEmitter : 1;
+-    unsigned short Initialised : 1;
+-    unsigned short WaitingToSleep : 1;
+-    unsigned short Sleeping : 1;
+-    unsigned short Emitter2D : 1;                  // bit 11
+-    bool Is2D() const { return Emitter2D; }
+-    bool ShouldSpawn(const C3DVector& position) const;                                    // 0x00AECF90
+-    CParticleEmitter* DatabaseClone() const;                                              // 0x00AF0650
+-    void InterpolateTo(const CParticleEmitter& target, float interpolate);                // 0x00AED600
+-    void Set2DPosition(const C2DVector* position, EEngine2DLayer layer);            // 0x00AED090
+-    void SetPosition(const C3DPositionInterpolator& position);                      // 0x00AEDDC0
+-    void SetOrientation(const C3DOrientationInterpolator& orientation);             // 0x00AEDE60
+-};
+-}
+-typedef NParticleEngine::CParticleEmitter CEmitter;
+-
+-struct SCountBlock;
+-
+-struct CParticleEmitterDatabase {
+-    CEmitter* GetEmitterTemplate(long handle, long index);   // 0x00AE89E0
+-};
+-struct CEmitterDatabasePointer {                   // static CCountedPointer<CParticleEmitterDatabase>
+-    CParticleEmitterDatabase* Object;
+-    SCountBlock*              Block;
+-    CParticleEmitterDatabase* operator->() const { return Object; }
+-};
+-extern CEmitterDatabasePointer g_ParticleEmitterDatabase;   // 0x013D2E14
+-struct CEmitterPointer {                           // CCountedPointer<CParticleEmitter>
+-    CEmitter*    Object;
+-    SCountBlock* Block;
+-    CEmitterPointer(CEmitter* object);             // 0x00AE9450
+-    ~CEmitterPointer();                            // 0x00AE94A0
+-    CEmitter* operator->() const { return Object; }
+-};
+-
+-struct CParticleEmitterList {
+-    unsigned char _list[4];                        // +0x00 STLport list<CEmitterPointer>
+-    long          MaxActiveEmitters;               // +0x04
+-    bool Insert(CEmitterPointer& emitter);         // 0x00AEB060
+-};
+-
+-// Same-TU read-only stand-in bodies (the real ones are out of line in retail): they take the counted pointer's fields
+-// by value, so VC7.1 knows the local's address does not escape and keeps the emitter in a register after the first
+-// operator-> (loaded after the interpolator temporary, as retail).
+-SCountBlock* MakeBlock_CEmitterPointer_0(CEmitter* object);
+-void ReleaseBlock_CEmitterPointer_0(CEmitter* object, SCountBlock* block);
+-bool InsertEmitter_CParticleEmitterList_0(CParticleEmitterList* list, CEmitter* object, SCountBlock* block);
+-#pragma auto_inline(off)
+-__declspec(noinline) CEmitterPointer::CEmitterPointer(CEmitter* object)
+-{
+-    Object = object;
+-    Block = MakeBlock_CEmitterPointer_0(object);
+-}
+-__declspec(noinline) CEmitterPointer::~CEmitterPointer()
+-{
+-    ReleaseBlock_CEmitterPointer_0(Object, Block);
+-}
+-__declspec(noinline) bool CParticleEmitterList::Insert(CEmitterPointer& emitter)
+-{
+-    return InsertEmitter_CParticleEmitterList_0(this, emitter.Object, emitter.Block);
+-}
+-#pragma auto_inline(on)
+-
+-namespace NParticleEngine {
+-class CParticleEmitterManager {
+-public:
+-    CParticleEmitterList ActiveEmitters;           // +0x0000
+-    CParticleEmitter* CreateInterpolatedEmitter(const CParticleEmitter* from, const CParticleEmitter* to, float interpolate,
+-                                                const C3DVector& position, const CRightHandedSet& orientation);
+-};
+-CParticleEmitter* CParticleEmitterManager::CreateInterpolatedEmitter(const CParticleEmitter* from, const CParticleEmitter* to,
+-    float interpolate, const C3DVector& position, const CRightHandedSet& orientation)
+-{
+-    CParticleEmitter* result = 0;
+-    if (from && from->ShouldSpawn(position) && to && to->ShouldSpawn(position)) {
+-        CEmitterPointer emitter(from->DatabaseClone());
+-        if (ActiveEmitters.Insert(emitter)) {
+-            emitter->InterpolateTo(*to, interpolate);
+-            emitter->SetPosition(C3DPositionInterpolator(position, position));
+-            emitter->SetOrientation(C3DOrientationInterpolator(orientation, orientation));
+-            result = emitter.Object;
+-        }
+-    }
+-    return result;
+-}
+-}
+\ No newline at end of file
++// TU: this function is one of the functions of the row 0x00AEB060 unit, included below with no code of its own (Option S thin row).
++#include "../src/compiled/00/ae/NParticleEngineCParticleEmitterList_Insert_00aeb060.cpp"

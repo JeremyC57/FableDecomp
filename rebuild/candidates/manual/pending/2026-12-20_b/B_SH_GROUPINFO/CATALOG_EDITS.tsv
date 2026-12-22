@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+00adac30	Module	CRetailTreeIterator	std::_Rb_tree_iterator<std::pair<const unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> >	CVertexGroupBlockOptimiser::CGroupInfo in Ego_r.pdb and FableWin.pdb; caller 0x00AD94F0 CVertexGroupBlockOptimiser::FindBestStartingBlock
