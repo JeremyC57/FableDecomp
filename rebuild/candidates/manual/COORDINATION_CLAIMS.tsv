@@ -2645,3 +2645,4 @@ date	account	item	kind	status	note
 2026-12-22	B	0065dddb,0065de48,0065df0f,0065df94,0065e09e	naming	claimed	B_SH_RANGEHOMES_1, sheet LISTERASE
 2026-12-22	B	00c17940	naming	released	to A for NE3_NR6_C (A asked 2026-12-22 11:35); B changes it again later in sheet PKAUTO
 2026-12-22	B	008da2e0	naming	claimed	B_GETSUBDEF_1; A asked, last wrong caller of 0x008C5A50
+2026-12-22	B	008da2e0,00736590	naming	released	no edit needed: 008da2e0 is right on FullDecomp since B_SH_UNIT_00657BA0; 00736590 binds 008e7040 by its PDB name at HEAD
