@@ -1,0 +1,35 @@
+addr       parity           behav  name
+004378b0   RELOCATION_MATCH PASS   SetMiniMapRegion
+004db8b3   RELOCATION_MATCH PASS   _Rb_tree_base
+004dd405   RELOCATION_MATCH PASS   _Rb_tree
+00543ad0   MATCH            PASS   GetFont
+00594de2   RELOCATION_MATCH PASS   partial_sort
+
+WINS: 5
+  004378b0 RELOCATION_MATCH CPlayerGui::?SetMiniMapRegion@CPlayerGui@@QAEXABVCRegion@@@Z
+  004db8b3 RELOCATION_MATCH std::_Rb_tree_base<std::pair<long const, CDefString>, std::allocator<std::pair<long const, CDefString>>>::??0?$_Rb_tree_base@U?$pair@$$CBJVCDefString@@@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCDefString@@@std@@@1@@Z
+  004dd405 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float>>, std::less<long>, std::allocator<std::pair<long const, float>>>::??0?$_Rb_tree@JU?$pair@$$CBJM@std@@U?$_Select1st@U?$pair@$$CBJM@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJM@std@@@1@@Z
+  00543ad0 MATCH NUISystem::CIconText::?GetFont@CIconText@NUISystem@@UAEAAV?$CCountedPointer@VCFontBank@@@@XZ
+  00594de2 RELOCATION_MATCH std::??$partial_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z
+addr       parity           behav  name
+004512b6   RELOCATION_MATCH PASS   _Rb_tree_base
+004dbafc   RELOCATION_MATCH PASS   _Rb_tree_base
+004e77b6   RELOCATION_MATCH PASS   partial_sort
+0055a330   MATCH            PASS   IsDragged
+
+WINS: 4
+  004512b6 RELOCATION_MATCH std::_Rb_tree_base<std::pair<EDamageAttribute const, float>, std::allocator<std::pair<EDamageAttribute const, float>>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@M@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@1@@Z
+  004dbafc RELOCATION_MATCH std::_Rb_tree_base<std::pair<long const, float>, std::allocator<std::pair<long const, float>>>::??0?$_Rb_tree_base@U?$pair@$$CBJM@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJM@std@@@1@@Z
+  004e77b6 RELOCATION_MATCH std::??$partial_sort@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@00V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z
+  0055a330 MATCH NUISystem::CDraggable::?IsDragged@CDraggable@NUISystem@@UAE_NXZ
+addr       parity           behav  name
+00451a9c   RELOCATION_MATCH PASS   _Rb_tree
+004dd1f2   RELOCATION_MATCH PASS   _Rb_tree
+00543ac0   MATCH            PASS   GetValue
+0055a360   MATCH            PASS   SetSnapBackIfDroppedNowhere
+
+WINS: 4
+  00451a9c RELOCATION_MATCH std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, float>, std::_Select1st<std::pair<EDamageAttribute const, float>>, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, float>>>::??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@ABU?$less@W4EDamageAttribute@@@1@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@1@@Z
+  004dd1f2 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CDefString>, std::_Select1st<std::pair<long const, CDefString>>, std::less<long>, std::allocator<std::pair<long const, CDefString>>>::??0?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCDefString@@@std@@@1@@Z
+  00543ac0 MATCH NUISystem::CIconText::?GetValue@CIconText@NUISystem@@UAEABVCWideString@@XZ
+  0055a360 MATCH NUISystem::CDraggable::?SetSnapBackIfDroppedNowhere@CDraggable@NUISystem@@UAEX_N@Z

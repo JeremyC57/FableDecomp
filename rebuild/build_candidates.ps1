@@ -36075,9 +36075,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00594de2'
-        Module = '_global'
+        Module = 'std'
         Source = '00/59/global_ConstructString_00594de2.cpp'
         TestSource = '00/59/global_ConstructString_00594de2_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00594de2_TEST PASS'
     }
     [pscustomobject]@{
@@ -62100,7 +62101,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df84e'
-        Module = '_global'
+        Module = 'std::map<long, CDefString, std::less<long>, std::allocator<std::pair<long const, CDefString>>>'
         Source = '00/4d/global_CopyBackBufferToTexture_004df84e.cpp'
         TestSource = '00/4d/global_CopyBackBufferToTexture_004df84e_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -62121,7 +62122,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df956'
-        Module = '_global'
+        Module = 'std::map<long, float, std::less<long>, std::allocator<std::pair<long const, float>>>'
         Source = '00/4d/global_CopyBackBufferToTexture_004df956.cpp'
         TestSource = '00/4d/global_CopyBackBufferToTexture_004df956_test.cpp'
         PassPattern = 'PASS_CopyBackBufferToTexture'
@@ -74997,7 +74998,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004378b0'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378b0.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378b0_test.cpp'
         PassPattern = 'PASS_004378b0'
@@ -92527,9 +92528,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e77b6'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4e/global_ConstructString_004e77b6.cpp'
         TestSource = '00/4e/global_ConstructString_004e77b6_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_004e77b6'
     }
     [pscustomobject]@{
@@ -94072,7 +94074,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453554'
-        Module = 'map<EDamageAttribute,float>'
+        Module = 'std::map<EDamageAttribute, float, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, float>>>'
         Source = '00/45/mapEDamageAttributefloat_map_00453554.cpp'
         TestSource = '00/45/mapEDamageAttributefloat_map_00453554_test.cpp'
         PassPattern = 'PASS_00453554'
@@ -97651,14 +97653,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00543ac0'
-        Module = '_gapscan'
+        Module = 'NUISystem::CIconText'
         Source = '00/54/gapscan_sub00543ac0_00543ac0.cpp'
         TestSource = '00/54/gapscan_sub00543ac0_00543ac0_test.cpp'
         PassPattern = 'PASS_00543ac0'
     }
     [pscustomobject]@{
         Address = '00543ad0'
-        Module = '_gapscan'
+        Module = 'NUISystem::CIconText'
         Source = '00/54/gapscan_sub00543ad0_00543ad0.cpp'
         TestSource = '00/54/gapscan_sub00543ad0_00543ad0_test.cpp'
         PassPattern = 'PASS_00543ad0'
@@ -97945,14 +97947,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055a330'
-        Module = '_gapscan'
+        Module = 'NUISystem::CDraggable'
         Source = '00/55/gapscan_sub0055a330_0055a330.cpp'
         TestSource = '00/55/gapscan_sub0055a330_0055a330_test.cpp'
         PassPattern = 'PASS_0055a330'
     }
     [pscustomobject]@{
         Address = '0055a360'
-        Module = '_gapscan'
+        Module = 'NUISystem::CDraggable'
         Source = '00/55/gapscan_sub0055a360_0055a360.cpp'
         TestSource = '00/55/gapscan_sub0055a360_0055a360_test.cpp'
         PassPattern = 'PASS_0055a360'
@@ -123521,7 +123523,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004512b6'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EDamageAttribute const, float>, std::allocator<std::pair<EDamageAttribute const, float>>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantO_004512b6.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantO_004512b6_test.cpp'
         PassPattern = 'LISTNODE_O_PASS'
@@ -124026,7 +124028,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451a9c'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, float>, std::_Select1st<std::pair<EDamageAttribute const, float>>, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, float>>>'
         Source = '00/45/global_ListNodeInitO_00451a9c.cpp'
         TestSource = '00/45/global_ListNodeInitO_00451a9c_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
@@ -124744,7 +124746,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db8b3'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<long const, CDefString>, std::allocator<std::pair<long const, CDefString>>>'
         Source = '00/4d/global_Alloc24ByteStruct4_004db8b3.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct4_004db8b3_test.cpp'
         PassPattern = 'ALLOC22_004db8b3_PASS'
@@ -124807,7 +124809,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbafc'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<long const, float>, std::allocator<std::pair<long const, float>>>'
         Source = '00/4d/global_Alloc24ByteStruct9_004dbafc.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct9_004dbafc_test.cpp'
         PassPattern = 'ALLOC22_004dbafc_PASS'
@@ -125241,7 +125243,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd1f2'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CDefString>, std::_Select1st<std::pair<long const, CDefString>>, std::less<long>, std::allocator<std::pair<long const, CDefString>>>'
         Source = '00/4d/global_TextureFormatHandler03_004dd1f2.cpp'
         TestSource = '00/4d/global_TextureFormatHandler03_004dd1f2_test.cpp'
         PassPattern = 'LISTINIT_004dd1f2_PASS'
@@ -125304,7 +125306,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd405'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float>>, std::less<long>, std::allocator<std::pair<long const, float>>>'
         Source = '00/4d/global_TextureFormatHandler12_004dd405.cpp'
         TestSource = '00/4d/global_TextureFormatHandler12_004dd405_test.cpp'
         PassPattern = 'LISTINIT_004dd405_PASS'

@@ -1,0 +1,24 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14416 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 31944 landed candidate objects
+orphan check: preprocessor cache 31912 hits, 32 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31934 hits, 10 compiled ($S/orphan_cache)
+  ?Alloc_24ByteStruct_4@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_24ByteStruct_9@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@T@@QAEDXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAddr@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Grab_00451a9c@CDisplayManager@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Handler@CDisplayManager@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd1f2@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd405@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_O@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_O@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_Init_O@ListNodeOwner_00451a9c@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run_0064dfde@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Set@T@@QAEXD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_03@ListNodeOwner_004dd1f2@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_12@ListNodeOwner_004dd405@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_00594de2@@YGHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h_00594de2@@YGHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h_00594de2_00594c77@@YGHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?helper@CDisplayManager@@QAEPAVCTexture@@PAD0@Z: 0 landed objects define or reference it, 0 not cleared

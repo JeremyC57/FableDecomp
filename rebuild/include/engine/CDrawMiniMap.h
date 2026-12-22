@@ -88,6 +88,11 @@ public:
     // UpdateMiniMapMarkers' tail jump through PDrawMiniMap (+0x160). Declaration only; no layout change.
     void UpdateMarkers(bool);                                            // 0x00643E9A
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_SETREGION
+    // Opt-in (row 0x004378B0 CPlayerGui::SetMiniMapRegion): Ego_r.pdb / FableWin.pdb ?SetRegion@CDrawMiniMap@NPlayerGui@@QAEXABVCRegion@@@Z,
+    // out of line in retail at 0x0064DFDE (landed). Declaration only; no layout change.
+    void SetRegion(const ::CRegion&);                                    // 0x0064DFDE; engine/CPlayerGui.h (class CRegion) stands before this header
+#endif
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
     // Opt-in (CX1, row 0x00643EA2): Ego_r.pdb 0x00686D8C / FableWin.pdb ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ (out of line,
     // retail 0x00643EA2, between UpdateMarkers 0x00643E9A and CDrawAutoPickups::Update 0x00643EB1). Declaration only.

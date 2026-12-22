@@ -1,0 +1,7 @@
+selection	2	2	same
+size	22	27	DIFF
+value	0	0	same
+bytes	8ee25f4e48581e884240fc1d49718cc006ecda94	d49a4dc83aa0f416faef3b8911ee5ca5b2166f80	DIFF
+relocs	1	1	DIFF
+  reloc	+9	type 20	_malloc
+DIFFERENT

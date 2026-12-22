@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00453554   RELOCATION_MATCH PASS   map
+
+WINS: 1
+  00453554 RELOCATION_MATCH std::map<EDamageAttribute, float, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, float>>>::??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ
+addr       parity           behav  name
+004df84e   RELOCATION_MATCH PASS   map
+
+WINS: 1
+  004df84e RELOCATION_MATCH std::map<long, CDefString, std::less<long>, std::allocator<std::pair<long const, CDefString>>>::??0?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@QAE@XZ
+addr       parity           behav  name
+004df956   RELOCATION_MATCH PASS   map
+
+WINS: 1
+  004df956 RELOCATION_MATCH std::map<long, float, std::less<long>, std::allocator<std::pair<long const, float>>>::??0?$map@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@XZ

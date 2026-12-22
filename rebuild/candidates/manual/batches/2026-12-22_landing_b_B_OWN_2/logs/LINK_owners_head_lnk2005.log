@@ -1,0 +1,3 @@
+004df956.obj : error LNK2005: "public: class CTexture * __thiscall CDisplayManager::CopyBackBufferToTexture(void)" (?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ) already defined in 00453554.obj
+00543ad0.obj : error LNK2005: "public: struct Sub * __thiscall T::GetAddr(void)" (?GetAddr@T@@QAEPAUSub@@XZ) already defined in 00543ac0.obj
+00594de2.obj : error LNK2005: "int __stdcall fn_00594de2(int,int)" (?fn_00594de2@@YGHHH@Z) already defined in 004e77b6.obj
