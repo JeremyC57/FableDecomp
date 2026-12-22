@@ -1,6 +1,6 @@
 # PRIMITIVEHANDLE_DTOR: ~CEnginePrimitiveHandle 0041c4a0 and its copies
 
-Nothing here was compiled. READ = seen in objects, sources or retail bytes. INFERRED = follows from them, to be confirmed by the first compile.
+Written by reading; since then every draft was compiled with one.py and every leaf is RELOCATION_MATCH (sheet PRIMITIVEHANDLE_LOCAL_2, section 3). READ = seen in objects, sources or retail bytes. INFERRED = follows from them, to be confirmed by the first compile.
 Objects read: p9_b7/defobj (508 rows; a row outside that scan is not covered). Per row: rows.tsv. All definers: definers.tsv.
 
 ## Can 0041c4a0 stay strong? Yes, for the two tree rows (part 1)
@@ -42,5 +42,5 @@ deletes twice, 11 behave like the home).
 - Tests: none of the ten rows' tests includes the row source or names an object file (READ), so no test edit is drafted.
 
 ## STATUS
-Drafts for 12 rows, header.patch, edits.patch (dry run on wt_coord clean). Not compiled, not gated. Apply header.patch before part 3; parts 1 and 2 stand alone.
+Drafts for 12 rows, header.patch, edits.patch (dry run on wt_coord clean). Compiled, not gated. Apply header.patch before part 3; parts 1 and 2 stand alone.
 CHECKED AT 11b723c571e283829eec86ac9782dfb4a99f7f02

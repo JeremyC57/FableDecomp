@@ -28,16 +28,16 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 | B_FORWARD_1 | FWD_GAME, FWD_LIGHTNING (after RANGEHOMES_1), LIBPK_REGIONKEY / SEGMENTREADER / SEQUENCETRACK | 27 | B6 | |
 | B_TREE_ERASE_1 | TREE_ERASE_1 + 005797fa | 22 | B7 | building |
 | B_OWN_1 | OWNNAMES_SINGLETON, CTXDEF_PAIR (61 blocks) | 22 | B7 | trials match |
-| B_TREE_ERASE_3 | 0042fe07 00430046 004301f3 + nine definers + 004e35d4 004e4108 (sheet PRIMITIVEHANDLE_DTOR) | 14 | B7 | ready |
+| B_TREE_ERASE_3 | 0042fe07 00430046 004301f3 + nine definers + 004e35d4 004e4108 (sheet PRIMITIVEHANDLE_DTOR) + 004308f0 | 15 | B7 | ready |
 | B_TREE_ERASE_2 | TREE_ERASE_2, TREE_ERASE_4 without 005794c3 | 26 | B7 | |
 | B_DEFDTOR_1 | DEFDTOR_1, DEFDTOR_2 | ~30 | B7 | |
 | B_TREEITER_1 | TREEITER_1 | 26 | B4 | |
 | B_TREE_BOUNDS_1 | TREE_BOUNDS, TREE_BOUNDS_2 (10 rows; the name of 00513420 in TREE_BOUNDS was corrected 15:10, read the sheet again) | 31 | B6 | |
-| B_SCRIPT_SLOTS_1 | SCRIPT_SLOTS (grants given) | 21 | B7, after VECMEMBERS | |
-| B_OWN_2 | MAPCTOR_3, SHORT_HOMES_29, 2 of CODA_DTORS | 19 | B7 | |
+| B_SCRIPT_SLOTS_1 | SCRIPT_SLOTS (grants given) | 21 | B7, waits for the owner (class tables without type descriptors) | |
+| B_OWN_2 | MAPCTOR_3, SHORT_HOMES_29, 2 of CODA_DTORS | 17 | B7 | |
 | B_DATAVALUES_1 | DATA_VALUES_1 without 009a25d0 and 006d7e10 | 27 | B4, after VECCLEAR_1 | |
 | B_SH_TREEIT_2 | eight ++ homes and their eight insert_unique callers | 16 | B4, after DATAVALUES_1 | |
-| B_DATAVALUES_2 | DATA_VALUES_2 (without the 14 text-only rows) + 009a25d0 (needs leafeq_per_offset.patch on FullDecomp) + 006d7e10 with FIND_POINTER_PAIR | ~25 | free, first | |
+| B_DATAVALUES_2 | DATA_VALUES_2 (without the 14 text-only rows) + 009a25d0 (needs leafeq_per_offset.patch on FullDecomp) + 006d7e10 with FIND_POINTER_PAIR | ~25 | B4, after TREEITER_1 | |
 | B_CALLTARGETS_1 | CALL_TARGETS_1 (without 005359a0; 0074b770 from alt/, no header edit) + EXPLOSION_2 + CARRAYUSHORT_COPY (2) + home 0074fae0 with 0074f900 | ~24 | free, second | |
 | B_CALLTARGETS_2 | THING_PEEKWORLD (8) + HOLYSITE + POINTER_OWNERS + QUESTBOAST_COPY (1) | ~20 | free, third | |
 | B_PRIMHANDLE_1 | PRIMITIVEHANDLE_DTOR: the ten rows with a differing copy (header opt-in claimed; thin rows 00645292 0064546f 00643cda re-checked); 0041c4a0 stays strong | 10 | free | |
@@ -48,7 +48,8 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 | B_SOUNDPARAMS_1 | SOUNDPARAMS_GET (12 getters / setters; the 8 callers optional) | 12 | free | |
 | B_SALREVERB_1 | SALREVERB (10 rows, header opt-ins claimed; 00c6ac50 in written form) | 11 | B4 | |
 | B_REVERB_1 | REVERB_DSPMODULE (with 00c77650 00c77590 00c77470; claimed) | 29 | free | |
-| B_DELDTOR_1 | OWNNAMES_DELDTOR_1 + the definers its homes need | ~26 | B6 | |
+| B_DELDTOR_1 | nine rows with a table verdict OK or HEAD: 00415d10 00419300 004174f1 0044c3ee 0067c2f0 0067c330 0067c350 0067f570 00678760 | 9 | B6 | |
+| B_DELDTOR_3 | the 18 held rows + 00be65a0 00be8dc0 00be63f0 00be8db0 00be5ca0; after GEN5 has landed the 14 HIT_1 slots and 00bdf6d0; no VT_ACCEPT line before the owner decides on VT_QUESTION.md | 23 | B6, waits | |
 | B_DELDTOR_2 | OWNNAMES_DELDTOR_2 without 00a3e290 00a3f9c0 00a3f9e0 00a3ef00 (A, GEN5) + SET_EWEAPONCLASS (00739760, 00453e1a) + its definers + 005f9f14 005f9f37 005f4b30 005f64dd 0064db2b 00594be8 00594c10 | ~14 | B6 | |
 | B_STLHOMES_1 | STLHOMES_1, LIST_EHEROABILITY_CLEAR, LIPSYNC_DELETEDATA, PAIR_CCHARSTRING_DTOR, MEMBERDTOR, DESTROY_PAIR_1 | 24 | B7 (21 + blocks) | |
 | B_VECMEMBERS_1 | VEC_MEMBERS_27 (27 blocks; 00448380 and 00454b4c first) | 22 | B7 | |
@@ -76,3 +77,7 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - 17:10 (22nd): 00c73ea0 00c88890 go back into B_OWN_2 as out-of-line user-declared destructors with their real class names on the shared libpk header, no home change (A, 17:07: all three source forms give the same 7 bytes). README says the bytes do not show whether retail declared them.
 - 17:35 (22nd): 00739760 is settled (sheet SET_EWEAPONCLASS, no header edit): goes into B_DELDTOR_2 with 00453e1a. 0045358b is ~set<EWeaponClass>, a 5-byte function no row covers (manifest-gaps.tsv). Later: 004549b2 needs its own name; its ??_G copy in 00739760 differs.
 - 17:35 (22nd), from A: the played link takes only the home's definition of a name that has a home, so a differing copy hurts only where the name has no home (private per object). Such copies are worth repairing too.
+- 17:58 (22nd): B_DSHOW_1 stopped at gate step 6 on 00a3bd00 (its table verdict loses one line). No accept line: B4 tries a smaller edit, else 00a3bd00 and 00caaac0 leave the kit. Cases for the owner: p9_b6/k42/VT_QUESTION.md, p9_b4/VT_QUESTION.md. Later: the five CTextureRenderer tables of 00a3bd00 hold __purecall where retail has CBaseRenderer functions.
+- 18:00 (22nd): B_DSHOW_1 = 23 rows; 00a3bd00 and 00caaac0 are open (with the owner's list of VT_QUESTION.md).
+- 18:02 (22nd): 00c73ea0 00c88890 are out of B_OWN_2 again: their table verdict changes only by the class name (libpk has no type descriptors), which would need an accept line. On the owner's list (p9_b7/VT_QUESTION.md). SALREVERB_1 will meet the same.
+- Low priority: 005cacb9 keeps a 77-byte copy of erase(const key&) (home 005cc31b, 73 bytes).
