@@ -2704,3 +2704,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00827e40	naming	claimed	B_DATAVALUES_2, released by A 16:34
 2026-12-22	B	rebuild/include/engine/CPersonalScript_GlobalThingsScript.h	naming	claimed	B_SCRIPT_SLOTS_1: add-only opt-in FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_OVERRIDES
 2026-12-22	B	rebuild/include/engine/CV_TravellingHeroesScript.h	naming	claimed	B_SCRIPT_SLOTS_1: add-only opt-in FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_SNOWTROLL_CTOR
+2026-12-22	B	004dce57,004df1cc,005359a0,00715a70,0074b770,0080eb40,00918150,009438f0,00a5dde0,00a5dee0,00a5e4d0,00a5e830,00a3bd00	naming	claimed	CALL_TARGETS rows (job from A) and one DirectShow row
