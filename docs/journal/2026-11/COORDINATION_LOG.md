@@ -3022,3 +3022,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   Why it matters for the link: about 29 landed rows define CSpecialEffectsDef::GetEffectFromString 0x00669D30 strongly, so a link meets it that many times. This kit and B_SH_EFFECTSDEF_2 (35 rows, built, in its pre-checks) remove all of them.
   Please look at: 0x008DDAD0 takes the second call site through a file-local forced-inline helper, because retail expands the body there and calls it at the first site.
   Order: B_SH_EFFECTSDEF_2 lands after this kit and after B_SOUNDDEF_1.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_FPTARGETSORT, 23 rows, 23 tracker moves (4 agree_pdb, 19 agree_std), no header edit, no Option S. Full gate PASS at c3e6f4f488, kit_tests 23 rows, 0 not PASS.
+  B's separate review: 23 of 23 rows recompiled.
+  Please look at: the comparators are classes of an anonymous namespace, as in the PDBs, so the names hold a hash that follows the file path. The 23 moves were measured with the tracker, because the builder compares that hash and predicts only two.
+  Open point for the link, not for this kit alone: a caller and its home in two files have different hashes, so the linker does not join them until each family is one unit. Each family is one translation unit in retail.

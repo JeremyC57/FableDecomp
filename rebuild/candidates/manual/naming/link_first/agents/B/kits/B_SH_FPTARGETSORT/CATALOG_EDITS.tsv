@@ -1,0 +1,6 @@
+address	field	old	new	evidence
+00748760	Module	CCompare_FurthestFromInitPos2D	std	an STLport helper (README)
+00749740	Module	_global	std	an STLport helper (README)
+008074a0	Module	_global	std	an STLport helper (README)
+00808bd0	Module	_global	std	an STLport helper (README)
+00808db0	Module	_global	std	an STLport helper (README)

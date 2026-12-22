@@ -1,0 +1,1 @@
+No edited row emits a pick-any copy whose name is the self of a landed row outside the kit.
