@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	0042b467	split_unknown	->	agree_std	1	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@ABVCCharString@@@Z
+MOVE	0042bef2	split_unknown	->	agree_std	1	?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z
+MOVE	004509d9	split_unknown	->	agree_pdb	1	??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z
+MOVE	00666850	agree_unverified	->	agree_pdb	1	?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z
+MOVE	00cd22c0	split_fixable	->	agree_pdb	1	??_G?$pair@$$CBHVCCharString@@@std@@QAEPAXI@Z
+MOVE	00cd3211	split_unknown	->	agree_std	1	??1?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@XZ
+MOVE	00cd3c8b	split_fixable	->	agree_pdb	1	??1?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

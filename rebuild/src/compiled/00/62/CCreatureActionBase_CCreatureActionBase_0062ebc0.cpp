@@ -20,6 +20,8 @@
 #define FABLE_RETAIL_STLP_LIST_CTORS_PASS22
 #define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #include "engine/CThingCreatureBase.h"
 #include "engine/CMeleeCombatAbilityDef.h"
 #include "engine/CCombatActionBase.h"

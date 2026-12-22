@@ -1,0 +1,4 @@
+00693ef0.obj ??_7CCreatureActionBase@@6B@ retail 01259d24 slots 2 BAD notes 0
+  0 OK 0062ed20 ??_ECCreatureActionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00692db0 is a manifest function start
+GATE2 BAD

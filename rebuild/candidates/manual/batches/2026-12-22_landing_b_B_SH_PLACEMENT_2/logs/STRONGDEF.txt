@@ -1,0 +1,35 @@
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x00463334 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x00463334's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x00490BE0 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x00490BE0's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x004FE510 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x004FE510's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x00603000 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x00603000's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x0064A639 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x0064A639's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x006E3780 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x006E3780's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x006E77F0 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x006E77F0's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x007329E0 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x007329E0's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x0082BA00 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x0082BA00's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x0082BE60 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x0082BE60's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+OUTSIDE	0x0042BEF2 new self (pickany) v 0x0098B390 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp DIFFERENT from the home; 0x0098B390's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]
+SAME	0x0042BEF2 new self (pickany) v 0x0041E6D3 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0042BEF2 new self (pickany) v 0x005BEB57 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0042BEF2 new self (pickany) v 0x0064A9C8 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0042BEF2 new self (pickany) v 0x00666850 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0042BEF2 new self (pickany) v 0x0098A9A0 (pickany): ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x004509D9 new self (pickany) v 0x00451B4B (pickany): ??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x004509D9 new self (pickany) v 0x00453607 (pickany): ??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x004509D9 new self (pickany) v 0x00466152 (pickany): ??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00451B4B new self (pickany) v 0x00453607 (pickany): ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$le [comdat_cmp IDENTICAL]
+SAME	0x00451B4B new self (pickany) v 0x00466152 (pickany): ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$le [comdat_cmp IDENTICAL]
+SAME	0x00453607 new self (pickany) v 0x00466152 (pickany): ?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@ [comdat_cmp IDENTICAL]
+SAME	0x00CD22C0 new self (pickany) v 0x00CD29F0 (pickany): ??_G?$pair@$$CBHVCCharString@@@std@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00CD2DDC new self (pickany) v 0x00CBFB7D (pickany): ?clear@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@ [comdat_cmp IDENTICAL]
+SAME	0x00CD3211 new self (pickany) v 0x00CBFB7D (pickany): ??1?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@ [comdat_cmp IDENTICAL]
+HEAD	00666850 (strong) v 0x00485815 (pickany): ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+HEAD	00cbfb7d (pickany) v 0x00CD2AE2 (strong): ??0CScreenFilterSThingByPass@@QAE@ABU0@@Z
+HEAD	00cbfb7d (pickany) v 0x00905330 (strong): ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+HEAD	00cbfb7d (strong) v 0x00CBFACA (strong): ?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@
+HEAD	00cbfb7d (strong) v 0x00CBF9DE (strong): ?CSFindThing@@YI?AVCScriptThing@@ABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThin
+HEAD	00cbfb7d (strong) v 0x00CBF050 (strong): ?CutsceneMacro_ReadLightScene@@YIXAAVCCharString@@0PAE11@Z
+HEAD	00cbfb7d (strong) v 0x00CBEB7E (strong): ?IsCutsceneSkipped@@YI_NXZ
+HEAD	00cbfb7d (strong) v 0x00CBEE0C (strong): ?IsFalse@@YI_NABVCCharString@@@Z
+HEAD	00cbfb7d (strong) v 0x00CBEE5E (strong): ?IsNull@@YI_NABVCCharString@@@Z
+HEAD	00cbfb7d (strong) v 0x00CBEDBA (strong): ?IsTrue@@YI_NABVCCharString@@@Z

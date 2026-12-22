@@ -109,19 +109,17 @@ template <class _Tp, class _Alloc>
 class _Rb_tree_base {
 public:
     typedef _Rb_tree_node<_Tp> _Node;
-    ~_Rb_tree_base()
-    {
-        if (_M_header._M_data != 0)
-            _M_header.deallocate(_M_header._M_data, 1);
-    }
     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
 };
 
-template <class _Key, class _Value, class _Compare, class _Alloc>
+template <class _Pair> struct _Select1st;
+template <class _Key, class _Tp, class _Compare, class _Alloc> class map;
+template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
 class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
 public:
     typedef _Rb_tree_node<_Value>* _Link_type;
-    ~_Rb_tree() { clear(); }
+    template <class _K, class _T, class _C, class _A> friend class map;   // the inline bodies are in map below, so that this object holds no speed copy of the clears
+                                                                          // 0x00453607 and 0x0043027A and of the tree destructor 0x004302CD
     protected:
     _Rb_tree_node_base*& _M_root() const { return this->_M_header._M_data->_M_parent; }
     public:
@@ -134,16 +132,6 @@ public:
     private:
     void _M_erase(_Link_type __x);
     public:
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase((_Link_type)_M_root());
-            _M_leftmost() = this->_M_header._M_data;
-            _M_root() = 0;
-            _M_rightmost() = this->_M_header._M_data;
-            _M_node_count = 0;
-        }
-    }
     unsigned int _M_node_count;
     _Compare _M_key_compare;
 };
@@ -152,8 +140,23 @@ template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = all
 class map {
 public:
     typedef pair<const _Key, _Tp> value_type;
-    void clear() { _M_t.clear(); }
-    _Rb_tree<_Key, value_type, _Compare, _Alloc> _M_t;
+    void clear()
+    {
+        if (_M_t._M_node_count != 0) {
+            _M_t._M_erase((_Rb_tree_node<value_type>*)_M_t._M_root());
+            _M_t._M_leftmost() = _M_t._M_header._M_data;
+            _M_t._M_root() = 0;
+            _M_t._M_rightmost() = _M_t._M_header._M_data;
+            _M_t._M_node_count = 0;
+        }
+    }
+    ~map()
+    {
+        clear();
+        if (_M_t._M_header._M_data != 0)
+            _M_t._M_header.deallocate(_M_t._M_header._M_data, 1);
+    }
+    _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _M_t;
 };
 
 template <class _Tp, class _Alloc = allocator<_Tp> >

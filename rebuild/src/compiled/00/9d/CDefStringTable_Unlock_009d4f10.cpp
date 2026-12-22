@@ -1,5 +1,5 @@
 // CDefStringTable::Unlock() -- leave the locked state: unless read-only, rebuild the name -> offset map from the string blob (each record: a 4-byte header, the characters and their terminator) and clear Locked
-// Leaf: Unlock
+// Leaf: ?Unlock@CDefStringTable@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D4F10, length 119 bytes.
 // Callees: CMemoryDataOutputStream::PeekData @ 0x00995E70 and ::GetLength @ 0x00994B40 on the stream at +0xc (the manifest's
 // "CCreatureActionBase::GetFramesRemaining" for 0x00994B40 is propagated), CCharString::CCharString(const char*, long)
@@ -10,21 +10,9 @@
 // Shape: the two flag tests are early-outs; the stream sub-object is addressed once (`lea esi,[edi+0Ch]`); the blob base
 // and size are fetched before the rotated `offset < size` loop (unsigned); each record's name is a scoped CCharString built
 // at blob + offset + 4, its length read through the null-case-first accessor for the `+ 5` step.
-class CCharStringData { public:
-    const char*   m_pChars;                         // +0x00
-    unsigned long m_length;                         // +0x04
-};
-class CCharString { public:
-    CCharStringData* m_pStringData;
-    CCharString(const char* text, long length);     // 0x0099EBF0
-    ~CCharString();                                 // 0x0099EAE0
-    unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
-};
-
-struct CStringOffsetMap {                           // map<CCharString, long> (STLport, 12 bytes)
-    unsigned char _tree[0xc];
-    long& operator[](const CCharString& key);       // 0x00519230
-};
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 
 class CMemoryDataOutputStream { public:
     unsigned long GetLength() const;                        // 0x00994B40 ?GetLength@CMemoryDataOutputStream@@QBEKXZ (Ego_r / FableWin.pdb; naming wave 20)
@@ -32,7 +20,7 @@ class CMemoryDataOutputStream { public:
 };
 
 struct CDefStringTable {
-    CStringOffsetMap        StringMap;              // +0x00
+    std::map<CCharString, long> StringMap;            // +0x00
     CMemoryDataOutputStream StringStream;           // +0x0c (24 bytes)
     unsigned char           _stream[0x18 - sizeof(CMemoryDataOutputStream)];
     unsigned long           StringCount;            // +0x24

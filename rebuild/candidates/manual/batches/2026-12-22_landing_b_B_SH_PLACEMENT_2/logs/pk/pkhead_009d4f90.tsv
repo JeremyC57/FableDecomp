@@ -1,0 +1,4 @@
+# leaf ?AddString@CDefStringTable@@QAEJABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?WriteULong@CMemoryDataOutputStream@@QAEXK@Z

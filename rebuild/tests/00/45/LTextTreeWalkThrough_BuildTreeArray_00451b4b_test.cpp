@@ -1,69 +1,55 @@
+// Behaviour test for 0x00451B4B std::_Rb_tree<long, pair<const long, CCharString>, ...>::_M_erase: the right subtree by recursion, the left one by iteration;
+// every node's value is destroyed once and its block freed once, without rebalancing.
 #include <cstdio>
 #include <cstdlib>
 
 static int g_destroyCount = 0;
 static int g_freeCount = 0;
 
-struct CInner {
-    int marker;
-    void Destroy(int flag);
+struct CMapValue {                                  // pair<const long, CCharString>
+    long key;
+    void* text;
+    void Destroy() { ++g_destroyCount; }
 };
 
-struct CTextTreeNode {
-    char pad0[8];
-    CTextTreeNode* next;    // +0x8
-    CTextTreeNode* child;   // +0xc
-    CInner inner;           // +0x10
+struct CTreeNode {
+    char color;
+    CTreeNode* parent;                              // +0x04
+    CTreeNode* left;                                // +0x08
+    CTreeNode* right;                               // +0x0c
+    CMapValue value;                                // +0x10
 };
 
-extern "C" void __cdecl FreeTreeNode(void* p);
+static void FreeTreeNode(void* p) { ++g_freeCount; std::free(p); }
 
-class LTextTreeWalkThrough {
-public:
-    void BuildTreeArray(CTextTreeNode* node);
-};
-
-void CInner::Destroy(int flag) {
-    (void)flag;
-    g_destroyCount++;
-}
-
-extern "C" void __cdecl FreeTreeNode(void* p) {
-    g_freeCount++;
-    std::free(p);
-}
-
-void LTextTreeWalkThrough::BuildTreeArray(CTextTreeNode* node)
-{
-    while (node) {
-        this->BuildTreeArray(node->child);
-        CTextTreeNode* nxt = node->next;
-        node->inner.Destroy(0);
-        FreeTreeNode(node);
-        node = nxt;
+struct CStringTree {
+    void _M_erase(CTreeNode* x)
+    {
+        while (x != 0) {
+            _M_erase(x->right);
+            CTreeNode* y = x->left;
+            x->value.Destroy();
+            FreeTreeNode(x);
+            x = y;
+        }
     }
-}
+};
 
-static CTextTreeNode* mk(CTextTreeNode* next, CTextTreeNode* child) {
-    CTextTreeNode* n = (CTextTreeNode*)std::calloc(1, sizeof(CTextTreeNode));
-    n->next = next;
-    n->child = child;
+static CTreeNode* mk(CTreeNode* left, CTreeNode* right)
+{
+    CTreeNode* n = (CTreeNode*)std::calloc(1, sizeof(CTreeNode));
+    n->left = left;
+    n->right = right;
     return n;
 }
 
-int main() {
-    // Build a small tree:
-    //   root -> next -> (null)
-    //   root has child -> grandchild
-    // Total nodes: root, sibling, child, grandchild = 4
-    CTextTreeNode* grandchild = mk(0, 0);
-    CTextTreeNode* child = mk(0, grandchild);
-    CTextTreeNode* sibling = mk(0, 0);
-    CTextTreeNode* root = mk(sibling, child);
+int main()
+{
+    CStringTree tree;
+    tree._M_erase(0);
+    if (g_freeCount != 0 || g_destroyCount != 0) { std::printf("FAIL empty\n"); return 1; }
 
-    LTextTreeWalkThrough walker;
-    walker.BuildTreeArray(root);
-
+    tree._M_erase(mk(mk(0, 0), mk(0, mk(0, 0))));   // root, a left child, a right child with a right child of its own
     if (g_freeCount == 4 && g_destroyCount == 4) {
         std::printf("LTextTreeWalkThrough_00451b4b_TEST PASS\n");
         return 0;

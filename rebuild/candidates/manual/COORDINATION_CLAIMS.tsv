@@ -2656,3 +2656,5 @@ date	account	item	kind	status	note
 2026-12-22	B	00591b7f	naming	claimed	B_SH_RANGEHOMES_1: differing copy of 00594697
 2026-12-22	B	00450a14	naming	released	offered to A for NE3_SELF_1: it has to change together with 00472bdd; source in link_first/agents/B/handover/00450a14
 2026-12-22	B	00c56370	naming	released	to A for NE3_NR6_D (with 00c3c840); B changes it again later in sheet SAL_SYSMIXERCTRL
+2026-12-22	B	00674520	naming	claimed	B_SH_VECOVF_POD
+2026-12-22	B	0092e810	naming	claimed	B_LINK_ROWBUGS_1, same wrong copy as 0092e7e0

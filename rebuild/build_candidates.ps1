@@ -3541,7 +3541,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451b4b'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>, std::allocator<std::pair<long const, CCharString>>>'
         Source = '00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b.cpp'
         TestSource = '00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b_test.cpp'
         PassPattern = 'LTextTreeWalkThrough_00451b4b_TEST PASS'
@@ -3600,7 +3600,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004509d9'
-        Module = '_global'
+        Module = 'std::pair<long const,CCharString>'
         Source = '00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509d9.cpp'
         TestSource = '00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509d9_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_004509d9_TEST PASS'
@@ -4097,7 +4097,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453607'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>, std::allocator<std::pair<long const, CCharString>>>'
         Source = '00/45/CTCCarryable_OnKill_00453607.cpp'
         TestSource = '00/45/CTCCarryable_OnKill_00453607_test.cpp'
         PassPattern = 'CTCCarryable_00453607_TEST PASS'
@@ -43767,7 +43767,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd3211'
-        Module = 'std::_Rb_tree<long,pair<long const ,CCharString>,_Select1st<pair<long const ,CCharString> >,less<long>,allocator<pair<long const ,CCharString> > >'
+        Module = 'std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString>>, std::less<int>, std::allocator<std::pair<int const, CCharString>>>'
         Source = '00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_Rbtree_00cd3211.cpp'
         TestSource = '00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_Rbtree_00cd3211_test.cpp'
         PassPattern = '00cd3211_TEST PASS'
@@ -48442,7 +48442,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd3625'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625.cpp'
         TestSource = '00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625_test.cpp'
         PassPattern = 'DESTROY_RANGE_OK'
@@ -84479,7 +84479,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd2ddc'
-        Module = 'std::_Rb_tree<long,pair<long const ,CCharString>,_Select1st<pair<long const ,CCharString> >,less<long>,allocator<pair<long const ,CCharString> > >'
+        Module = 'std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString>>, std::less<int>, std::allocator<std::pair<int const, CCharString>>>'
         Source = '00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_clear_00cd2ddc.cpp'
         TestSource = '00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_clear_00cd2ddc_test.cpp'
         PassPattern = '00cd2ddc_TEST PASS'
@@ -91670,7 +91670,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd22c0'
-        Module = '_global'
+        Module = 'std::pair<int const,CCharString>'
         Source = '00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22c0.cpp'
         TestSource = '00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22c0_test.cpp'
         PassPattern = 'PASS_00cd22c0'
@@ -93704,7 +93704,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042bef2'
-        Module = 'CRegion'
+        Module = 'std::map<CCharString,long>'
         Source = '00/42/CRegion_SetMiniMapRegionExitTextOffsetX_0042bef2.cpp'
         TestSource = '00/42/CRegion_SetMiniMapRegionExitTextOffsetX_0042bef2_test.cpp'
         PassPattern = 'PASS_0042bef2'
@@ -248821,7 +248821,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00666850'
-        Module = 'CThingPlayerCreature'
+        Module = 'CThingCreatureBase'
         Source = '00/66/CThingPlayerCreature_vfunc71_00666850.cpp'
         TestSource = '00/66/CThingPlayerCreature_vfunc71_00666850_test.cpp'
         PassPattern = '00666850_TEST PASS'
@@ -310231,7 +310231,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd29f0'
-        Module = '_Rb_tree'
+        Module = 'std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString>>, std::less<int>, std::allocator<std::pair<int const, CCharString>>>'
         Source = '00/cd/Rbtree_Merase_00cd29f0.cpp'
         TestSource = '00/cd/Rbtree_Merase_00cd29f0_test.cpp'
         PassPattern = '00cd29f0_TEST PASS'

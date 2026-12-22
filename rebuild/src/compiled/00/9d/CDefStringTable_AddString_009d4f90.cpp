@@ -1,5 +1,5 @@
 // CDefStringTable::AddString(const CCharString& text) -- return the stream offset of a string in the table, appending it (CRC word + NUL-terminated text) and recording it in the map when new; empty strings give -1
-// Leaf: AddString
+// Leaf: ?AddString@CDefStringTable@@QAEJABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D4F90, length 204 bytes (+ int3 padding), `ret 4`.
 // Callees: CDefStringTable::Unlock @ 0x009D4F10, the STLport map<CCharString,long> find (node result) @ 0x0042B467,
 // CMemoryDataOutputStream size getter @ 0x00994B40 (`last - first`, catalog "CCreatureActionBase::GetFramesRemaining", a
@@ -15,16 +15,12 @@
 // the end); the CRC call's arguments come from two null-first CCharString accessors (length evaluated first, then the
 // text with the "" fallback); the CRC is written through an inlined WriteULong whose parameter is homed in the dead
 // `text` argument slot; the shared-string path returns the node's value straight from the find result.
-class CCharStringData { public:
-    char* Text;                                    // +0x00
-    long Length;                                   // +0x04
-};
-extern const char g_emptyString[];                 // 0x0129AAF4 ""
-class CCharString { public:
-    CCharStringData* PStringData;
-    long GetLength() const { return PStringData == 0 ? 0 : PStringData->Length; }
-    const char* GetPString() const { return PStringData == 0 ? g_emptyString : PStringData->Text; }
-};
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+typedef std::map<CCharString, long> CStringMap;
 class CCRC {
 public:
     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
@@ -58,21 +54,6 @@ private: public:                   // 0x18 bytes, vtable 0x0129A788
     void WriteULong(unsigned long value) { Write(&value, 4); }
 };
 
-struct SStringNode {
-    long Color;
-    SStringNode* Parent;
-    SStringNode* Left;
-    SStringNode* Right;
-    CCharString Key;                               // +0x10
-    long Offset;                                   // +0x14
-};
-struct CStringMap {                                // STLport map<CCharString, long>
-    SStringNode* Header;                           // +0x00
-    unsigned long NodeCount;                       // +0x04
-    unsigned long Compare;                         // +0x08
-    SStringNode* find(const CCharString& key);     // 0x0042B467
-    long& operator[](const CCharString& key);      // 0x00519230
-};
 
 extern unsigned char* g_pDefStringTableData;       // 0x013CA824
 
@@ -96,15 +77,15 @@ long CDefStringTable::AddString(const CCharString& text)
         return -1;
     if (Locked)
         Unlock();
-    SStringNode* node = StringMap.find(text);
-    if (node != StringMap.Header) {
+    CStringMap::iterator node = StringMap.find(text);
+    if (node != StringMap.end()) {
         ++SharedCount;
-        return node->Offset;
+        return node->second;
     }
     if (((CMemoryDataOutputStream*)&StringStream)->GetLength() == 0)
         reinterpret_cast<CDataOutputStream*>(&(StringStream))->WriteRepeatedByte(0, 4);
     long offset = ((CMemoryDataOutputStream*)&StringStream)->GetLength();
-    StringStream.WriteULong(CCRC::Calc(0, text.GetPString(), text.GetLength()));
+    StringStream.WriteULong(CCRC::Calc(0, text.GetAsCharArray(), text.GetLength()));
     StringStream.WriteNullTerminatedString(text);
     StringMap[text] = offset;
     ++StringCount;
