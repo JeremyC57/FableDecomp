@@ -1,0 +1,3 @@
+symbol	reason
+?CComponent_SetParentColour@@YIXPAUCComponent@@@Z	respell_batch: the text census greps `?::?`, which also matches 2 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00411980
+??RCIsFreeHopscotchBoard@@QAE_NPAUCThing_Retail@@@Z	respell_batch: the text census greps `CIsFreeHopscotchBoard::operator`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00941BE0
