@@ -2688,3 +2688,4 @@ date	account	item	kind	status	note
 2026-12-22	B	004ee23f,0064dd9a,00cbfb7d	naming	claimed	B_VECCLEAR_1: one opt-in line each
 2026-12-22	B	004cb640	naming	claimed	B_OWN_1: __push_heap
 2026-12-22	B	00c77470	naming	claimed	REVERB_DSPMODULE slot 3 group
+2026-12-22	B	rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearance.h	naming	claimed	B_SH_TREEIT_1: add-only opt-in FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PUBLIC
