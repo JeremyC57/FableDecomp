@@ -1,0 +1,15 @@
+rc=145 LNK2005/LNK1169 lines=14
+00c154a0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c153f0.obj
+00c24990.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c153f0.obj
+00c24b90.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c153f0.obj
+00c2f9d0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c153f0.obj
+00c2fc20.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c153f0.obj
+00c47880.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c153f0.obj
+01211ad0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CEvent>::ForEach(void *)" (?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z) already defined in 00c153a0.obj
+01211af0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CEventScript>::ForEach(void *)" (?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z) already defined in 00c15450.obj
+01213050.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CSoundEventEntry>::ForEach(void *)" (?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z) already defined in 00c24940.obj
+01213090.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CStreamBuffer>::ForEach(void *)" (?ForEach@?$PKCTRList@UCStreamBuffer@@@@UAEXPAX@Z) already defined in 00c24b40.obj
+01213d10.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct SSampleHeader>::ForEach(void *)" (?ForEach@?$PKCTRList@USSampleHeader@@@@UAEXPAX@Z) already defined in 00c2f980.obj
+01213d60.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct SDriverRecord>::ForEach(void *)" (?ForEach@?$PKCTRList@USDriverRecord@@@@UAEXPAX@Z) already defined in 00c2fbd0.obj
+012156d0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CAmbientTrigger>::ForEach(void *)" (?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z) already defined in 00c47830.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_gen_GEN_GDP_B\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

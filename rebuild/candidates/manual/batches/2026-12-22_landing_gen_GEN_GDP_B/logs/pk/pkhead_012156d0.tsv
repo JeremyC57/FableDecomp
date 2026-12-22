@@ -1,0 +1,5 @@
+# leaf ?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CParam_012b7ee8@@QAE@PAX@Z
+EQ	EQ	00c47880	a	pickany	7	7	y	y	??1CParam_012b7ee8@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L446
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z

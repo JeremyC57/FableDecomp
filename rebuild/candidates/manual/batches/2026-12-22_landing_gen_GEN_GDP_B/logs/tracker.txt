@@ -1,0 +1,32 @@
+moves 29 expected 29
+
+MOVE	00c153f0	split_unknown	->	agree_descriptive	1	??1?$PKCTRItemAdapter@UCEvent@@@@UAE@XZ
+MOVE	00c15400	generated_linkonly	->	agree_descriptive	1	?Visit@?$PKCTRItemAdapter@UCEvent@@@@UAEXPAX@Z
+MOVE	00c15420	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z
+MOVE	00c154a0	split_unknown	->	agree_descriptive	1	??1?$PKCTRItemAdapter@VCEventScript@@@@UAE@XZ
+MOVE	00c154b0	generated_linkonly	->	agree_descriptive	1	?Visit@?$PKCTRItemAdapter@VCEventScript@@@@UAEXPAX@Z
+MOVE	00c154d0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z
+MOVE	00c24990	split_unknown	->	agree_descriptive	1	??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ
+MOVE	00c249a0	generated_linkonly	->	agree_descriptive	1	?Visit@?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEXPAX@Z
+MOVE	00c249c0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z
+MOVE	00c24b90	split_unknown	->	agree_descriptive	1	??1?$PKCTRItemAdapter@UCStreamBuffer@@@@UAE@XZ
+MOVE	00c24ba0	generated_linkonly	->	agree_descriptive	1	?Visit@?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEXPAX@Z
+MOVE	00c24bc0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEPAXI@Z
+MOVE	00c2f9d0	split_unknown	->	agree_descriptive	1	??1?$PKCTRItemAdapter@USSampleHeader@@@@UAE@XZ
+MOVE	00c2f9e0	generated_linkonly	->	agree_descriptive	1	?Visit@?$PKCTRItemAdapter@USSampleHeader@@@@UAEXPAX@Z
+MOVE	00c2fa00	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRItemAdapter@USSampleHeader@@@@UAEPAXI@Z
+MOVE	00c2fc20	split_unknown	->	agree_descriptive	1	??1?$PKCTRItemAdapter@USDriverRecord@@@@UAE@XZ
+MOVE	00c2fc30	generated_linkonly	->	agree_descriptive	1	?Visit@?$PKCTRItemAdapter@USDriverRecord@@@@UAEXPAX@Z
+MOVE	00c2fc50	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRItemAdapter@USDriverRecord@@@@UAEPAXI@Z
+MOVE	00c47880	split_unknown	->	agree_descriptive	1	??1?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAE@XZ
+MOVE	00c47890	generated_linkonly	->	agree_descriptive	1	?Visit@?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEXPAX@Z
+MOVE	00c478b0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEPAXI@Z
+MOVE	012b1c90	split_unknown	->	standin	1	
+MOVE	012b28c8	standin	->	agree_unverified	1	
+MOVE	012b28d0	standin	->	agree_unverified	1	
+MOVE	012b3ba0	standin	->	agree_unverified	1	
+MOVE	012b3bf0	standin	->	agree_unverified	1	
+MOVE	012b4a58	standin	->	agree_unverified	1	
+MOVE	012b4a60	standin	->	agree_unverified	1	
+MOVE	012b7ee8	standin	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

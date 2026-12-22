@@ -1,0 +1,79 @@
+addr       parity           behav  name
+00c153a0   RELOCATION_MATCH PASS   Call_00c153a0
+00c15420   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c154b0   MATCH            PASS   Visit
+00c24990   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c24b40   RELOCATION_MATCH PASS   Call_00c24b40
+00c24bc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2f9e0   MATCH            PASS   Visit
+00c2fc20   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c47830   RELOCATION_MATCH PASS   Call_00c47830
+00c478b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01213050   RELOCATION_MATCH PASS   Unwind@01213050
+01213d60   RELOCATION_MATCH PASS   Unwind@01213d60
+
+WINS: 12
+  00c153a0 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z
+  00c15420 RELOCATION_MATCH CVtable_012b2888::??_G?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z
+  00c154b0 MATCH _gapscan::?Visit@?$PKCTRItemAdapter@VCEventScript@@@@UAEXPAX@Z
+  00c24990 RELOCATION_MATCH _global::??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ
+  00c24b40 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@UCStreamBuffer@@@@UAEXPAX@Z
+  00c24bc0 RELOCATION_MATCH CVtable_012b3ba8::??_G?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEPAXI@Z
+  00c2f9e0 MATCH _gapscan::?Visit@?$PKCTRItemAdapter@USSampleHeader@@@@UAEXPAX@Z
+  00c2fc20 RELOCATION_MATCH _global::??1?$PKCTRItemAdapter@USDriverRecord@@@@UAE@XZ
+  00c47830 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z
+  00c478b0 RELOCATION_MATCH CVtable_012b7ea8::??_G?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEPAXI@Z
+  01213050 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z
+  01213d60 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@USDriverRecord@@@@UAEXPAX@Z
+addr       parity           behav  name
+00c153f0   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c15450   RELOCATION_MATCH PASS   Call_00c15450
+00c154d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c249a0   MATCH            PASS   Visit
+00c24b90   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c2f980   RELOCATION_MATCH PASS   Call_00c2f980
+00c2fa00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2fc30   MATCH            PASS   Visit
+00c47880   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+01211ad0   RELOCATION_MATCH PASS   Unwind@01211ad0
+01213090   RELOCATION_MATCH PASS   Unwind@01213090
+012156d0   RELOCATION_MATCH PASS   Unwind@012156d0
+
+WINS: 12
+  00c153f0 RELOCATION_MATCH _global::??1?$PKCTRItemAdapter@UCEvent@@@@UAE@XZ
+  00c15450 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  00c154d0 RELOCATION_MATCH CVtable_012b2888::??_G?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z
+  00c249a0 MATCH _gapscan::?Visit@?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEXPAX@Z
+  00c24b90 RELOCATION_MATCH _global::??1?$PKCTRItemAdapter@UCStreamBuffer@@@@UAE@XZ
+  00c2f980 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@USSampleHeader@@@@UAEXPAX@Z
+  00c2fa00 RELOCATION_MATCH CVtable_012b4a18::??_G?$PKCTRItemAdapter@USSampleHeader@@@@UAEPAXI@Z
+  00c2fc30 MATCH _gapscan::?Visit@?$PKCTRItemAdapter@USDriverRecord@@@@UAEXPAX@Z
+  00c47880 RELOCATION_MATCH _global::??1?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAE@XZ
+  01211ad0 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z
+  01213090 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@UCStreamBuffer@@@@UAEXPAX@Z
+  012156d0 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z
+addr       parity           behav  name
+00c15400   MATCH            PASS   Visit
+00c154a0   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c24940   RELOCATION_MATCH PASS   Call_00c24940
+00c249c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c24ba0   MATCH            PASS   Visit
+00c2f9d0   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c2fbd0   RELOCATION_MATCH PASS   Call_00c2fbd0
+00c2fc50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c47890   MATCH            PASS   Visit
+01211af0   RELOCATION_MATCH PASS   Unwind@01211af0
+01213d10   RELOCATION_MATCH PASS   Unwind@01213d10
+
+WINS: 11
+  00c15400 MATCH _gapscan::?Visit@?$PKCTRItemAdapter@UCEvent@@@@UAEXPAX@Z
+  00c154a0 RELOCATION_MATCH _global::??1?$PKCTRItemAdapter@VCEventScript@@@@UAE@XZ
+  00c24940 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z
+  00c249c0 RELOCATION_MATCH CVtable_012b3b58::??_G?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z
+  00c24ba0 MATCH _gapscan::?Visit@?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEXPAX@Z
+  00c2f9d0 RELOCATION_MATCH _global::??1?$PKCTRItemAdapter@USSampleHeader@@@@UAE@XZ
+  00c2fbd0 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@USDriverRecord@@@@UAEXPAX@Z
+  00c2fc50 RELOCATION_MATCH CVtable_012b4a18::??_G?$PKCTRItemAdapter@USDriverRecord@@@@UAEPAXI@Z
+  00c47890 MATCH _gapscan::?Visit@?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEXPAX@Z
+  01211af0 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z
+  01213d10 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@USSampleHeader@@@@UAEXPAX@Z

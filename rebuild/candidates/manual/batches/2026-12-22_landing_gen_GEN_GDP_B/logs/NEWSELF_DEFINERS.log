@@ -1,0 +1,25 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 848 landed candidate objects
+orphan check: preprocessor cache 848 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 848 hits, 0 compiled ($S/orphan_cache)
+  ??1?$PKCTRItemAdapter@UCEvent@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRItemAdapter@UCStreamBuffer@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRItemAdapter@USDriverRecord@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRItemAdapter@USSampleHeader@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRItemAdapter@VCEventScript@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRItemAdapter@USDriverRecord@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRItemAdapter@USSampleHeader@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@?$PKCTRItemAdapter@UCEvent@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@?$PKCTRItemAdapter@USDriverRecord@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@?$PKCTRItemAdapter@USSampleHeader@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@?$PKCTRItemAdapter@VCEventScript@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared

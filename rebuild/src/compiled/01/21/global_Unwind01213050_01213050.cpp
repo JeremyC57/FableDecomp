@@ -5,4 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213050, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Leaf: ?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c2/unattributed_Call00c24940_00c24940.cpp"

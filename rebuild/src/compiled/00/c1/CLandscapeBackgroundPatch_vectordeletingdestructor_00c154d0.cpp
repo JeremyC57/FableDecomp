@@ -1,13 +1,12 @@
-// Leaf: ?ScalarDeletingDestructor_00c154d0@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c154d0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B28D0 (slot 1); no landed row names that table's class; class not determinable.
-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
-struct T { void Dtor_00c154a0(); void* ScalarDeletingDestructor_00c154d0(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c154d0(unsigned flags) {
-    this->Dtor_00c154a0();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// PKCTRItemAdapter<CEventScript>::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C154A0, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_G?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C154D0, 30 bytes, thiscall `ret 4`.
+// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): slot 1 of vtable 0x012B28D0, the adapter that the landed PKCTRList<CEventScript>::ForEach 0x00C15450 builds; the item type is that of the ForEach.
+// Shape: the explicit instantiation emits the vtable and with it this function; /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+// Naming (GEN5, 2026-12-22, kit GEN_GDP_B): the self was ?ScalarDeletingDestructor_00c154d0@T@@QAEPAXI@Z.
+#define FABLE_RETAIL_ITEM_ADAPTERS
+#include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
+
+class CEventScript;           // the item type: that of the landed PKCTRList<CEventScript>::ForEach 0x00C15450, which stores the table 0x012B28D0
+template struct PKCTRItemAdapter<CEventScript>;

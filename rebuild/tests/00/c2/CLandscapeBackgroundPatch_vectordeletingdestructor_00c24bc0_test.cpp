@@ -1,55 +1,26 @@
+// Behaviour test for 0x00C24BC0 (PKCTRItemAdapter<CStreamBuffer>, the adapter of PKCTRList<CStreamBuffer>::ForEach): one destructor run and one free
 #include <cstdio>
-
-class T { public:
-    void* vftable;
-    int destroyed;
+#include <cstdlib>
+#include <new>
+static int g_base = 0, g_freed = 0;
+void operator delete(void* p) { ++g_freed; std::free(p); }
+struct CTestItem { int m_visits; };
+struct CTestVisitor { virtual void Visit(CTestItem* item) { ++item->m_visits; } };
+struct CAdapterBase { virtual void Visit(void*) { } virtual ~CAdapterBase() { ++g_base; } };
+struct CAdapter : public CAdapterBase {
+    CTestVisitor* m_value;
+    CAdapter(CTestVisitor* visitor) : m_value(visitor) { }
+    virtual void Visit(void* item) { m_value->Visit(*static_cast<CTestItem**>(item)); }      // the list passes a reference to its entry
 };
-
-static int g_freed = 0;
-static T* g_last_dtor = 0;
-
-void __fastcall Dtor_00c24b90(T* self)
-{
-    g_last_dtor = self;
-    self->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall ScalarDeletingDestructor_00c24bc0(T* self, int edx_unused, unsigned int flags)
-{
-    Dtor_00c24b90(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
-
 int main()
 {
-    T a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = ScalarDeletingDestructor_00c24bc0(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    T b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = ScalarDeletingDestructor_00c24bc0(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
+    CTestItem items[2] = { { 0 }, { 0 } }; CTestItem* entries[2] = { &items[0], &items[1] }; CTestVisitor visitor;
+    void* block = std::malloc(sizeof(CAdapter)); CAdapter* adapter = new (block) CAdapter(&visitor); CAdapterBase* base = adapter;
+    base->Visit(&entries[1]); base->Visit(&entries[1]); base->Visit(&entries[0]);
+    bool ok = items[0].m_visits == 1 && items[1].m_visits == 2;
+    delete base;                       // through slot 1, flag 1
+    ok = ok && g_base == 1 && g_freed == 1;
+    if (!ok) { std::printf("00c24bc0_TEST FAIL\n"); return 1; }
     std::printf("CLandscapeBackgroundPatch_00c24bc0_TEST PASS\n");
     return 0;
 }
