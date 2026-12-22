@@ -3280,3 +3280,10 @@ B's own review: 14 of 14 rows recompiled and match, 35 references with 0 BAD and
 16 rows: eight functions of the DirectShow base classes under their SDK names, and ilog2 of libvorbis as one file static per file, as in retail. Gate `KIT_B_DSHOW_1_GATES_PASS` at c23ea59218, 8 expected moves; two rows leave agree_pdb because their old name (CTexture::Uninitialise) is that of the byte twin 0x009F9F70. No shared header edited, no class table in any object.
 One flag change: 0x00CA17A0 gets /Gr, the flag of its unit 0x00CA17C0 and of the whole library in `vendor_libs.tsv` (libvorbis-1.0.1).
 B's own review: 16 of 16 rows recompiled and match, 55 references with 0 BAD and 0 BAD VALUE, no differing copy. Five small row-local library classes are listed in the README with their reasons.
+
+## 2026-12-22, B: B_PRIMHANDLE_1 handed over (repairs wrong behaviour)
+
+19 rows whose objects held wrong copies of ~CEnginePrimitiveHandle, of its deleting destructor and, in part, a class table with two slots where retail has one. In 0x0057CDB5, 0x00BFBBC0 and 0x00BFBC80 the copy of the destructor released nothing; in 0x009C8890 the copies of `Release` deleted the object twice. Gate `KIT_B_PRIMHANDLE_1_GATES_PASS` at 2bab7dbe30; one add-only opt-in in engine/CEnginePrimitiveHandle.h.
+One expected move goes down: 0x00B1FFC0 split_unknown to split_fixable. Its own name is proven now (it was a guess), while its only caller 0x00B1FFA0 keeps a private name until B_VTCURES_1.
+B's own review: 19 of 19 rows recompiled and match, 495 references with 0 BAD and 0 BAD VALUE; no row gains a differing copy.
+0x00442350, 0x00651B04 and 0x00652FA4 lose eleven differing copies and keep the others they have at HEAD.
