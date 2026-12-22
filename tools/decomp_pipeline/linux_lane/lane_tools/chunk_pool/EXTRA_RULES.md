@@ -1846,3 +1846,13 @@ Applies where nothing in retail refers to either twin. It amends the LF15 rule "
 - Families that pass (20): 0047c6a0 004ae490 005286d0 00567980 00569a80 0056d440 005e1f30 006196d0 00696970 00738eb0 00792300 00797840 00869bb0 0098d120 009aa7c0 009aa880 009b40f0 009d3e80 009d8460 00bd8a10 (named by their `_M_erase`).
 - Held, because condition 2 fails (4): 006efc30 00824830 00824870 00b97580.
 - Lists are not covered. 0x0075F6C0 keeps its landed name, and 0x007193A0 / 0x007196B0 are not swapped on order alone.
+
+## 2026-12-22 owner decision: linking and building the game comes first, final naming waits
+- Owner, asked whether the about 1,750 unresearched invented classes should wait until the link-blocking names are done: "yes because i want to have the code at a point where linking and building the game is possible, the final naming
+  after that can wait". And: "the final naming past the link breaking work is basically just cosmetic so that it is easier to read and edit the code for modders in the future".
+- Order of work in every lane: rows that are open in `link_first/LINK_BREAKING_OPEN.part*.tsv` (groups 1 to 3) first. A row that only improves a name is taken only when a link-breaking row needs it in the same kit.
+- The naming rules do not change: a proven name is never replaced by a made-up one, and a needed new name is a created one marked descriptive or `generated:link-only`.
+- The class research of 2026-12-22 (RC1 to RC3) covered the 134 link-breaking classes. The others are not researched now.
+- The tracker's open count is an upper bound: `link-only` self renames (GEN_SO_P1, 53 rows; GEN_SO_2, 16 rows) and Q1 link-fix rows clear a link item and stay open in it. The measure for this goal is a new full-link probe
+  (`link_first/probe/README.md`); the last one is of 2026-12-19.
+
