@@ -1,0 +1,3 @@
+address	field	old	new	evidence
+005b149f	Module	_global	std	an STLport helper (README)
+00720810	Module	CRetailVector_DefPointer	std::vector<CDefPointer<const CThingBaseDef> >	an STLport vector member (README)

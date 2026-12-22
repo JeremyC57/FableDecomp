@@ -1,0 +1,10 @@
+old_symbol	target
+?UninitFillN_IVCountedPointer_005b149f@@YIPAUSIVCountedPointer_005b149f@@PAU1@IABU1@ABU__false_type@@@Z	005b149f
+?_M_clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXXZ	005b31ec
+?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z	005b3275
+?GetTattooThings@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@Z	0071de20
+?__uninitialized_copy@std@@YIPAUSColouredRecord18@FableCopy_00720270@@PBU23@0PAU23@ABU__false_type@@@Z	00720270
+?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	00720310
+?erase@CRetailVector_DefPointer@@QAEPAUCDefPointer@@PAU2@@Z	00720810
+?clear@CDefPointerVector@@QAEXXZ	00721600
+??4back_insert_iterator@@QAEAAU0@ABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	00721d30
