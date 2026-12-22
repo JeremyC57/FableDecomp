@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00436900	B6	self	self	hand_port	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ	00436900	
+0044b970	B6	self	self	hand_port	??1?$_List_base@W4EPlayerMode@@V?$allocator@W4EPlayerMode@@@std@@@std@@QAE@XZ	0044b970	
+0048ca60	B6	self	self	hand_port	??1?$_List_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	0048ca60	
+0055c300	B6	self	self	hand_port	??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ	0055c300	
+00615420	B6	self	self	hand_port	??1?$_List_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ	00615420	
+00729900	B6	self	self	hand_port	??1?$_List_base@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ	00729900	
+00a376a0	B6	self	self	hand_port	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ	00a376a0	
+00af6710	B6	self	self	hand_port	??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ	00af6710	
+00af6770	B6	self	self	hand_port	??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ	00af6770	
+01228e50	B6	self	self	hand_port	_$E2	01228e50	
+00436900	B6	binder	binder	hand_port	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ	00437040	
+0044b970	B6	binder	binder	hand_port	??1?$_List_base@W4EPlayerMode@@V?$allocator@W4EPlayerMode@@@std@@@std@@QAE@XZ	00488020	
+0055c300	B6	binder	binder	hand_port	??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ	0055bf10,01228e50	
+0055c4c0	B6	binder	binder	hand_port	??0?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@ABV01@@Z	0055bf10	
+0099eae0	B6	binder	binder	hand_port	??1CCharString@@QAE@XZ	00a379c0	
+00a376a0	B6	binder	binder	hand_port	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ	00a37360,00a377a0,00a379c0	
+00af6710	B6	binder	binder	hand_port	??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ	00af5900	
+00af6770	B6	binder	binder	hand_port	??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ	00af5900	
+013b8ad4	B6	binder	binder	hand_port	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A	0055bf10,01228e50	

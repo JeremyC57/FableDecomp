@@ -1,0 +1,10 @@
+address	field	old	new
+00436900	name	_global::StdList_Clear_00436900	std::_List_base<CIEngine*>::~_List_base
+0044b970	name	_global::StdList_Clear_0044b970	std::_List_base<EPlayerMode>::~_List_base
+0055c300	name	_global::StdList_Clear_0055c300	std::_List_base<NUISystem::CHoverable*>::~_List_base
+00615420	name	_global::StdList_Clear_00615420	std::_List_base<CThingBuilding const*>::~_List_base
+00729900	name	_global::StdList_Clear_00729900	std::_List_base<CTCCreatureExpression::CExpressionState>::~_List_base
+00a376a0	name	_global::StdList_Clear_00a376a0	std::_List_base<CClass*>::~_List_base
+00af6710	name	_global::StdList_Clear_00af6710	std::_List_base<NParticleEngine::CParticle*>::~_List_base
+00af6770	name	_global::StdList_Clear_00af6770	std::_List_base<NParticleEngine::CDecal*>::~_List_base
+01228e50	name	_global::Static_SortTreeRecursively_on_013b8ad4_01228e50	NUISystem::CHoverable::`dynamic atexit destructor for 'GAlreadyHovered'`
