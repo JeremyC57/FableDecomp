@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?CGroundNavigatorExternalInterface_dtor@@YIXPAVCGroundNavigatorExternalInterface@@@Z	006cdd50	006ce710	respell_batch B_NAVIF_2: every binder of this spelling is respelt (006ce710)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureNavigationDef@@@@@Z	006cd2f0	006cd890	respell_batch B_NAVIF_2: every binder of this spelling is respelt (006cd890)
+rewitness	?g_registeredObstacles@@3UCObstaclesList@@A	013d2834	006cdd50	respell_batch B_NAVIF_2: the witness is respelt; 1 binders remain
+add	??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z	006ce710	006ce710	respell_batch B_NAVIF_2: the PDB spelling, bound by 006ce710
