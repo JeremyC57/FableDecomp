@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """catalog_edits.py KIT_DIR [ROOT]: gate step 1b. Edits of landed rows' catalog entries, and library records that a kit retires.
-CATALOG_EDITS.tsv  (address field old new)  build_candidates.ps1: the HEAD value must be OLD. OLD `-`: the field is absent and is added.
+CATALOG_EDITS.tsv  (address field old new)  build_candidates.ps1: the HEAD value must be OLD. OLD `-`: the field is absent and is added (before PassPattern, else last).
                    NEW `-`: the field is removed; only a Grade `toolchain_library` can go, when the row turns into compiled C++.
 LIBSIG_RETIRE.tsv  (address symbol reason)  library_signatures.tsv: the one record of that address and symbol goes. The row must not be
                    (or no longer be) graded toolchain_library, so a library row can never lose its proof record.
@@ -27,7 +27,8 @@ def edit(t, L):
         a, f, old, new = r['address'].lower(), r['field'], r['old'], r['new']; s, e, nl = block(t, a); blk = t[s:e]; cur = field(blk, f)
         if old == '-':
             assert cur is None, (a, f, 'present at HEAD'); assert new != '-', (a, f, 'nothing to do')
-            i = blk.index('        PassPattern'); blk = blk[:i] + f"        {f} = '{new}'" + nl + blk[i:]
+            i = blk.find('        PassPattern'); i = len(blk) if i < 0 else i   # a library row has no PassPattern: the field goes last
+            blk = blk[:i] + f"        {f} = '{new}'" + nl + blk[i:]
         else:
             assert cur and cur.group(1) == old, (a, f, cur.group(1) if cur else None)
             if new == '-':
