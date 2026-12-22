@@ -15,17 +15,14 @@
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
 #define FABLE_RETAIL_CDECAL
-#define FABLE_RETAIL_CDECAL_CLEARPARENTHANDLE
+#define FABLE_RETAIL_CDECAL_CLEAR
+#define FABLE_RETAIL_CDECAL_CLEARPARENTHANDLE_ERASE
 #include "engine/CDecal.h"
 
-void NParticleEngine::CDecal::ClearParentHandle(long group)
-{
-    if (ParentHandleList.size() > group) {
-        ParentHandleList[group].Clear();
-        // clear(), spelled as the erase it is: retail keeps a different (size-optimised) copy of vector<long>::clear at 0x00485D1A.
-        CArray<long>& ids = PrimIDList[group];
-        ids.erase(ids.begin(), ids.end());
-    }
+namespace {   // Fidelity: scaffolding, not retail (emits the header's inline body as the pick-any COMDAT its callers' copies are; never called)
+typedef void (NParticleEngine::CDecal::*ClearParentHandlePtr)(long);
+ClearParentHandlePtr AddressOfClearParentHandle() { return &NParticleEngine::CDecal::ClearParentHandle; }
 }

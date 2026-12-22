@@ -1,5 +1,6 @@
 address	from	to
 006b5aa0	split_unknown	agree_std
+006c7fe0	split_unknown	agree_descriptive
 006c8610	split_unknown	agree_std
 006c9de0	standin	agree_pdb
 007b5310	standin	agree_pdb

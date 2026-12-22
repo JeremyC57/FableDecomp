@@ -15,6 +15,7 @@
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
 #define FABLE_RETAIL_CMATRIX3X4
 #define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
@@ -24,15 +25,11 @@
 #define FABLE_RETAIL_SCOPED_PTR_RESET
 #define FABLE_RETAIL_CQUATERNION_PARTICLE_UPDATE
 #define FABLE_RETAIL_C3DVECTOR_PACKED
-#define FABLE_RETAIL_CPARTICLE_CLEARPARENTHANDLE
+#define FABLE_RETAIL_CPARTICLE_CLEARPARTICLE
+#define FABLE_RETAIL_CPARTICLE_CLEARPARENTHANDLE_ERASE
 #include "engine/CParticle.h"
 
-void NParticleEngine::CParticle::ClearParentHandle(long group)
-{
-    if (ParentHandleList.size() > group) {
-        ParentHandleList[group].Clear();
-        // clear(), spelled as the erase it is: retail keeps a different (size-optimised) copy of vector<long>::clear at 0x00485D1A.
-        CArray<long>& ids = PrimIDList[group];
-        ids.erase(ids.begin(), ids.end());
-    }
+namespace {   // Fidelity: scaffolding, not retail (emits the header's inline body as the pick-any COMDAT its callers' copies are; never called)
+typedef void (NParticleEngine::CParticle::*ClearParentHandlePtr)(long);
+ClearParentHandlePtr AddressOfClearParentHandle() { return &NParticleEngine::CParticle::ClearParentHandle; }
 }

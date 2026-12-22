@@ -155,11 +155,6 @@ public:
     // This row defines the original public method out of line; earlier opt-ins are unchanged.
     void ClearAll();
 #endif
-#ifdef FABLE_RETAIL_CPARTICLE_CLEARPARENTHANDLE
-    // Opt-in (row 0x00AF70D0): ?ClearParentHandle@CParticle@NParticleEngine@@QAEXJ@Z (FableWin.pdb), the out-of-line copy: clears entry `group` of
-    // ParentHandleList (+0x90) and of PrimIDList (+0x84). Declaration only; not with the inline body below.
-    void ClearParentHandle(long group);
-#endif
 #ifdef FABLE_RETAIL_CPARTICLE_CLEARPARTICLE
     // Opt-in (row 0x00AF5090 CParticleSystem::ClearParticle): FableWin.pdb accessors, inline in retail (debug COMDATs 0x02F18DA0..
     // 0x02F18ED0, same instruction counts as the CDecal twins of FABLE_RETAIL_CDECAL_CLEAR): ?GetParentHandle@CParticle@NParticleEngine@@
@@ -183,9 +178,17 @@ public:
         return false;
     }
 #endif
+#ifdef FABLE_RETAIL_CPARTICLE_CLEARPARENTHANDLE_ERASE
+    // Nested opt-in (kit NE3_BODY_1, row 0x00AF70D0, the out-of-line copy): clear() written as the erase it is, so that the row emits no speed-form copy
+    // of vector<long>::clear, whose retail home 0x00485D1A is the size form. Same bytes as the body below.
+    FABLE_FORCEINLINE void ClearParentHandle(long group) {
+        if (ParentHandleList.size() > group) { ParentHandleList[group].Clear(); CArray<long>& ids = PrimIDList[group]; ids.erase(ids.begin(), ids.end()); }
+    }
+#else
     FABLE_FORCEINLINE void ClearParentHandle(long group) {
         if (ParentHandleList.size() > group) { ParentHandleList[group].Clear(); PrimIDList[group].clear(); }
     }
+#endif
     void ClearAll() { ParentHandleList.clear(); PrimIDList.clear(); }
 #endif
 private:

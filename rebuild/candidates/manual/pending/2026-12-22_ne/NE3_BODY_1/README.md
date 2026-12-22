@@ -1,6 +1,6 @@
 # NE3_BODY_1: 10 bodies on their real classes (vector erase, one destructor, Resize, ClearParentHandle)
 
-10 rows, 12 tracker moves: 6 split_unknown -> agree_std, 6 standin -> agree_pdb (0 descriptive lines, 0 placement lines).
+10 rows, 13 tracker moves: 6 split_unknown -> agree_std, 6 standin -> agree_pdb, 1 split_unknown -> agree_descriptive (0 descriptive lines, 0 placement lines).
 
 **Problem.** The rows carried a propagated label (`CTCInventoryItem::OnDie`), a row-local class or a stand-in vector. No other row is changed.
 
@@ -13,8 +13,13 @@
 - NParticleEngine::CParticle / CDecal::ClearParentHandle (2): the two member vectors sit at the Ego_r.pdb offsets of each class.
 - Two callees outside the kit move too, 0x006C8610 and 0x00F34580: their own names were right, and the kit respells their last wrong caller.
 
-**Edit.** Five shared headers get one guarded opt-in each, no layout change: four for the rows, CCrimeWaitingForBribe.h (default constructor, FableWin.pdb), CDecal.h and CParticle.h
-(declaration of the out-of-line copy), CFeatDef.h (the destructor left implicit; compgen=1 in both PDBs). A fifth, CVertexStreamFormat.h, declares the destructor for the test of 0x00A5E650.
+**Edit.** Five shared headers get one guarded opt-in each, no layout change: CCrimeWaitingForBribe.h (default constructor, FableWin.pdb), CFeatDef.h (the
+destructor left implicit; compgen=1 in both PDBs), CVertexStreamFormat.h (declares the destructor for the test of 0x00A5E650), CParticle.h and CDecal.h (below).
+
+**Pick-any homes.** 0x00AF70D0 and 0x00AF7170 are the inline ClearParentHandle bodies of the shared headers, emitted by an address helper (GOTCHAS nf86 / nf88), because the landed
+0x00AF5090 and 0x00AF5430 emit the same functions as pick-any copies. comdat_cmp: IDENTICAL for both pairs. A nested opt-in spells the inner clear() as its
+erase, so the rows add no speed-form copy of vector<long>::clear (home 0x00485D1A is the size form). All 12 + 11 landed users of the two headers compile to the same objects.
+The first version of this kit defined both strongly and was taken back before landing.
 
 **Tests.** One replaced: the test of 0x00A5E650 linked the row under its old class CTCInventoryItem. The new one makes the same checks on CVertexStreamFormat.
 The others are unchanged.
@@ -31,6 +36,16 @@ The others are unchanged.
 | 0x00AF70D0 | proven | `?ClearParentHandle@CParticle@NParticleEngine@@QAEXJ@Z` | uses PrimIDList at +0x84 and ParentHandleList at +0x90, matching the Ego_r.pdb layout of CParticle |
 | 0x00AF7170 | proven | `?ClearParentHandle@CDecal@NParticleEngine@@QAEXJ@Z` | uses PrimIDList at +0x5c and ParentHandleList at +0x68, matching the Ego_r.pdb layout of CDecal |
 | 0x00F349B0 | proven | `?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z` | RTTI class table 0x01301c54 slot 1; same class table in Ego_r.pdb gives this method, aligned on the nearest landed PDB-named slots |
+
+**Copies.** Every draft object was checked for pick-any copies that differ from their retail home, with the corrected check (pk.sh from 2026-12-22 02:40 UTC on, which names the row's own function): 10 rows, none new.
+
+**Definers.** The ten new selves were compared with every landed object that defines one of them (gate step 3d's definer census, before the build): two landed copies (00af5430, 00af5090), both identical to the kit's.
+
+**Move prediction corrected after the build.** One, checked by hand; the build's own tracker records (base.json, after.json) then agree with the list.
+- 0x006C7FE0 -> agree_descriptive (not predicted): self_symbols.tsv and descriptive_names.tsv hold its vector `erase` name at HEAD (basis one-source); the last made-up binding, `COpinionDeedRecordVector::erase` in 0x006C9DE0, goes with this kit.
+
+**Residual names.** `CRetailVector_pod8::erase` stays in the text of eight other landed rows (own definitions or comments). Checked by compiling all 28 rows that
+name it: none binds the old spelling (logs/residual_pod8_erase.txt; one hand-written RESIDUAL_OK.tsv line).
 
 ## Landing
 - Queue subject: `land: Ten vector, destructor, Resize and particle bodies take their real classes and names, 12 tracker moves (kit NE3_BODY_1)`

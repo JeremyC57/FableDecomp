@@ -2,3 +2,13 @@ address	head_leaf	new_leaf	map_old	map_new
 00c34050	?Enable2DSceneRenderingOnAcceptingObject@@YGXPAVCRenderTarget@@_N@Z	_CODA_3DSourceSetMaxDistance@8	?Enable2DSceneRendering@CRenderTarget@@QAEX_N@Z	?SetMaxDistance@CCoda3DSource@@QAEXM@Z
 00c34180	?SetHeadTurnStatesOnAcceptingObject@@YGXPAUCLookTarget@@JJ@Z	_CODA_3DSourceSetConeAngles@12	?SetHeadTurnState@CLookTarget@@QAEXJ@Z	?SetConeInner@CCoda3DSource@@QAEXI@Z
 00c34180	?SetHeadTurnStatesOnAcceptingObject@@YGXPAUCLookTarget@@JJ@Z	_CODA_3DSourceSetConeAngles@12	?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z	?SetConeOuter@CCoda3DSource@@QAEXI@Z
+00c41440	?SetFloat17C@CLibpkObject1D8@@QAEXM@Z	?SetMaxDistance@CCoda3DSource@@QAEXM@Z
+00c41470	?SetFloat180@CLibpkObject1D8@@QAEXM@Z	?SetMinDistance@CCoda3DSource@@QAEXM@Z
+00c414a0	?SetFloat184@CLibpkObject1D8@@QAEXM@Z	?SetRefDistance@CCoda3DSource@@QAEXM@Z
+00c414d0	?SetFloat188@CLibpkObject1D8@@QAEXM@Z	?SetRolloff@CCoda3DSource@@QAEXM@Z
+00c41500	?SetFloat18C@CLibpkObject1D8@@QAEXM@Z	?SetDoppler@CCoda3DSource@@QAEXM@Z
+00c41530	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	?SetConeInner@CCoda3DSource@@QAEXI@Z
+00c41550	?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z	?SetConeOuter@CCoda3DSource@@QAEXI@Z
+00c41570	?SetFloat198@CLibpkObject1D8@@QAEXM@Z	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z
+00c415a0	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	?SetDirect@CCoda3DSource@@QAEXH@Z
+00c415c0	?SetWord1A0@CLibpkObject1D8@@QAEXJ@Z	?SetDirectHF@CCoda3DSource@@QAEXH@Z
