@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABUCThingFilter_All@@AAUCThingVector@@@Z	007197c0	007c04a0	respell_batch B_SOUNDDEF_1: every binder of this spelling is respelt (007c04a0)
+delete	?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCThingVector@@@Z	00725f10	007c04a0	respell_batch B_SOUNDDEF_1: every binder of this spelling is respelt (007c04a0)
+delete	?GetPotentialCriteriaStrings@CTCSoundPlayer@@QAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0066bc10	0066bdf0	respell_batch B_SOUNDDEF_1: every binder of this spelling is respelt (0066bdf0)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAUCSoundDefPtr@@@Z	0065f604	007c04a0	respell_batch B_SOUNDDEF_1: every binder of this spelling is respelt (007c04a0)
+rewitness	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	0065f604	008c1f70	respell_batch B_SOUNDDEF_1: the witness is respelt; 1 binders remain
+delete	?GetSubDef@CThingCreatureDef@@QAE_NPAV?$CDefPointer@UCCreatureSoundSubDef@@@@@Z	0065f604	00665f90	respell_batch B_SOUNDDEF_1: every binder of this spelling is respelt (00665f90)
+delete	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@UCSoundPlayerDef@@@@@Z	0065f604	0066b040	respell_batch B_SOUNDDEF_1: every binder of this spelling is respelt (0066b040)
+delete	?PlaySound@CTCAI@@QAEXABEABVCSoundInit@@JJ@Z	0066ace0	007c04a0	respell_batch B_SOUNDDEF_1: every binder of this spelling is respelt (007c04a0)
+delete	?RemoveDependentThing@CTCDependentThings@@QAEXPAVCThing@@@Z	0071a940	006e0be0	respell_batch B_SOUNDDEF_1: every binder of this spelling is respelt (006e0be0)
+add	?SetParticleAsAttached@CTCParticleAttachmentTracker@@QAEXAAVCThing@@@Z	0071a940	006e0be0	respell_batch B_SOUNDDEF_1: the PDB spelling, bound by 006e0be0
+add	?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ	007c04a0	007c04a0	respell_batch B_SOUNDDEF_1: the PDB spelling, bound by 007c04a0

@@ -1,0 +1,14 @@
+address	leaf
+0065f604	??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z
+00665f90	?PlayCreatureContinuousSounds@CThingCreatureBase@@IAEXXZ
+0066b040	?OnInitialActivate@CTCSoundPlayer@@UAEXXZ
+0066bc10	?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+0066bd00	?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z
+0066bdf0	?PlayUnattachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@ABVC3DVector@@_N2@Z
+00698a30	?PlayCameraSoundThroughObservedThing@?A0xc2881aef@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z
+006e0be0	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+00730a00	?PlaySoundW@CTCDoor_Methods@@QAEXABVCCharString@@@Z
+00779ef0	?OnInitialActivate@CTCDExperienceOrb@@UAEXXZ
+0077a180	?OnCollected@CTCDExperienceOrb@@QAEXAAVCThing@@@Z
+007c04a0	?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+008643a0	?Talk@NCreatureAI@@YIXAAVCThingAICreature@@AAVCThingCreatureBase@@ABVCCharString@@_N3@Z
