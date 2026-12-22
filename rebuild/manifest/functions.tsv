@@ -48552,7 +48552,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cb0940	AMGetWideString	_global	unknown	undefined	0		0	yes	accepted									
 00cb09a0	WaitDispatchingMessages	_global	unknown	undefined	0		0	yes	accepted									
 00cb0bc0	AmGetLastErrorToHResult	_global	unknown	undefined	0		0	yes	accepted									
-00cb0c10	timeSetEvent	WINMM.DLL	__stdcall	MMRESULT	5	UINT,UINT,LPTIMECALLBACK,DWORD_PTR,UINT	1	yes	accepted									
+00cb0c10	CompatibleTimeSetEvent	_global	__stdcall	MMRESULT	5	UINT,UINT,LPTIMECALLBACK,DWORD_PTR,UINT	1	yes	accepted									
 00cb0ca0	TailJmp__CEngineLandscapePatch_00cb1890_00cb0ca0	_global	__thiscall	void	1	CEngineLandscapePatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00cb0ca0.cpp
 00cb0d20	~CWorkerThread_00cb0d20	CWorkerThread_00cb0d20	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
 00cb0d80	InitialThreadProc	CAMThread	unknown	undefined	0		0			discovered	gapscan							

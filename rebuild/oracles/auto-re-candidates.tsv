@@ -51913,7 +51913,7 @@ address	name	length	bytes
 00bfeff2	D3DX9_25.DLL::D3DXCreateVolumeTexture	6	ff25d4054401
 00bfeff8	DINPUT8.DLL::DirectInput8Create	6	ff253cfc4301
 00c003ec	WSOCK32.DLL::#151	6	ff2560054401
-00cb0c10	WINMM.DLL::timeSetEvent	6	ff25a4044401
+00cb0c10	_global::CompatibleTimeSetEvent	6	ff25a4044401
 00cb551c	IMM32.DLL::ImmGetCandidateListA	6	ff25b0fc4301
 00cb5522	IMM32.DLL::ImmGetCompositionStringA	6	ff25f0fc4301
 00cb5528	IMM32.DLL::ImmGetIMEFileNameA	6	ff25b4fc4301

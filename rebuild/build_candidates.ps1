@@ -365996,7 +365996,8 @@ $catalog = @(
         Address = '00cb0c10'
         Module = '_global'
         Source = '00/cb/global_timeSetEvent_00cb0c10.cpp'
-        Grade = 'toolchain_library'
+        TestSource = '00/cb/global_CompatibleTimeSetEvent_00cb0c10_test.cpp'
+        PassPattern = '00cb0c10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00cb551c'

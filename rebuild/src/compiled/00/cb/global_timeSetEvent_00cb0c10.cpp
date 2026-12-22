@@ -1,11 +1,17 @@
-// timeSetEvent import thunk: linker-synthesised from an import-library record, not Fable source (grade toolchain_library).
-// Toolchain-library: winmm.lib(WINMM.dll) _timeSetEvent@20 -- 6 bytes verified against Fable.exe 0x00CB0C10
-//
-// Retail 0x00CB0C10 is `jmp dword ptr [__imp__timeSetEvent@20]` (FF 25 A4 04 44 01). The IAT slot 0x014404A4 is
-// WINMM.dll!timeSetEvent in the retail import directory. The import library is the Platform SDK winmm.lib (named
-// from the WinDDK 3790.1830 lib/wnet/i386 copy); its member `WINMM.dll` that defines _timeSetEvent@20 is a short
-// import record (CODE, NAME_UNDECORATE): the linker emits this thunk for it whenever a caller references
-// _timeSetEvent@20 rather than __imp__timeSetEvent@20.
-// The build links winmm.lib for these bytes; nothing here is compiled and there is no body to write.
-// Proof: python3 tools/decomp_pipeline/libsig/lib_verify.py 00cb0c10 -> MATCH;
-// oracle row in rebuild/oracles/library_signatures.tsv; docs/pipeline/LIBRARY_SIGNATURES.md.
+// CompatibleTimeSetEvent(UINT uDelay, UINT uResolution, LPTIMECALLBACK lpTimeProc, DWORD_PTR dwUser, UINT fuEvent) -- DirectShow BaseClasses
+//   wxutil.cpp: forward to timeSetEvent (the WINVER >= 0x0501 block that adds TIME_KILL_SYNCHRONOUS is not in retail's build)
+// Leaf: ?CompatibleTimeSetEvent@@YGIIIP6GXIIKKK@ZKI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB0C10, 6 bytes: jmp dword ptr [0x014404A4] (WINMM.dll!timeSetEvent), a tail jump.
+// Name: DirectX SDK (summer 2004) BaseClasses/wxutil.cpp + wxutil.h. The only caller, CBaseRenderer::SendEndOfStream 0x00CA6F90, is
+//   renbase.cpp, which calls CompatibleTimeSetEvent at that place. The row stood as the linker's import thunk of timeSetEvent; that thunk is
+//   0x00F3FE0A, in the linker's run of thunks, and a symbol has one definition. This one is padded with int3 to 16 bytes among the other
+//   wxutil.cpp functions (0x00CB0160 .. 0x00CB0E90).
+typedef void (__stdcall* LPTIMECALLBACK)(unsigned int, unsigned int, unsigned long, unsigned long, unsigned long);
+extern "C" __declspec(dllimport) unsigned int __stdcall timeSetEvent(unsigned int uDelay, unsigned int uResolution, LPTIMECALLBACK lpTimeProc,
+                                                                     unsigned long dwUser, unsigned int fuEvent);   // IAT 0x014404A4
+
+unsigned int __stdcall CompatibleTimeSetEvent(unsigned int uDelay, unsigned int uResolution, LPTIMECALLBACK lpTimeProc, unsigned long dwUser,
+                                              unsigned int fuEvent)
+{
+    return timeSetEvent(uDelay, uResolution, lpTimeProc, dwUser, fuEvent);
+}

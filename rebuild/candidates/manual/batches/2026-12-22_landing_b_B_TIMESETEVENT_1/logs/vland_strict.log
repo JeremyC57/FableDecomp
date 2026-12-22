@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00cb0c10   RELOCATION_MATCH PASS   CompatibleTimeSetEvent
+
+WINS: 1
+  00cb0c10 RELOCATION_MATCH _global::?CompatibleTimeSetEvent@@YGIIIP6GXIIKKK@ZKI@Z
+addr       parity           behav  name
+00ca6f90   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00ca6f90   RELOCATION_MATCH PASS   SendEndOfStream
+
+WINS: 1
+  00ca6f90 RELOCATION_MATCH CBaseRenderer::?SendEndOfStream@CBaseRenderer@@UAEJXZ
