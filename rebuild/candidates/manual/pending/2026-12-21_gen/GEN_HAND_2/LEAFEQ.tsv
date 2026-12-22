@@ -1,0 +1,17 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c10730	??1T@@QAE@XZ	??1CCollectFreeMatchesA@@UAE@XZ	??_7T@@6B@	??_7CItemVisitor@@6B@
+00c10740	??_GCVtable_012b260c@@UAEPAXI@Z	??_GCItemVisitor@@UAEPAXI@Z	??_7CVtable_012b260c@@6B@	??_7CItemVisitor@@6B@
+00c10760	??1T@@QAE@XZ	??1CCollectFreeMatchesB@@UAE@XZ	??_7T@@6B@	??_7CItemVisitor@@6B@
+00c10770	??1T@@QAE@XZ	??1CCollectAllItems@@UAE@XZ	??_7T@@6B@	??_7CItemVisitor@@6B@
+00c2a620	??0CNavigatorStateMessage@@QAE@E@Z	??0CNavigatorStateMessage@@QAE@E@Z
+00c2abd0	??1T@@QAE@XZ	??1CGridCursorUpdateVisitor@@UAE@XZ	??_7T@@6B@	??_7CVtable_012b4158@@6B@
+00c3a700	?Transfer@@YIPAXPAX@Z	??0CInstanceFinalChannel@@QAE@XZ	?Transfer@CThingNoiseSub@@QAEXPAXH@Z	??0CScriptEntry_00c39290@@QAE@PAX0@Z
+00c3a700	?Transfer@@YIPAXPAX@Z	??0CInstanceFinalChannel@@QAE@XZ	?CThingNoiseDef_baseTransfer@@YIXPAX@Z	??0CUnprovenBase_00c39d30@@QAE@XZ
+00c3a720	?Transfer@@YIPAXPAX@Z	??0CInstanceFormatChannel@@QAE@XZ	?Transfer_00c39450@CThingNoiseSub@@QAEXPAXH@Z	??0CScriptEntry_00c39450@@QAE@PAX0@Z
+00c3a720	?Transfer@@YIPAXPAX@Z	??0CInstanceFormatChannel@@QAE@XZ	?CThingNoiseDef_baseTransfer_00c39f10@@YIXPAX@Z	??0CSlotTable_00c39f10@@QAE@XZ
+00c3a740	?CThingNoiseDef_Transfer@@YIPAVCThingNoiseDef@@PAV1@PAVCPersistContext@@@Z	??0CInstanceFrameChannel@@QAE@XZ	?M@SubObj@@QAEXPAVCThingNoiseDef@@H@Z	??0CScriptEntry_00c39610@@QAE@PAX0@Z
+00c3a740	?CThingNoiseDef_Transfer@@YIPAVCThingNoiseDef@@PAV1@PAVCPersistContext@@@Z	??0CInstanceFrameChannel@@QAE@XZ	?BaseChain@@YIXPAVCThingNoiseDef@@@Z	??0CSlotTable_00c3a110@@QAE@XZ
+00c3a760	?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	??0CInstanceStartChannel@@QAE@XZ	?DoIt@CThingNoiseMember@@QAEXPAXH@Z	??0CScriptEntry_00c397d0@@QAE@PAX0@Z
+00c3a760	?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	??0CInstanceStartChannel@@QAE@XZ	?Transfer@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	??0CSlotTable_00c3a310@@QAE@XZ
+00c3a780	?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	??0CInstanceStopChannel@@QAE@XZ	?DoIt_00c39990@CThingNoiseMember@@QAEXPAXH@Z	??0CScriptEntry_00c39990@@QAE@PAX0@Z
+00c3a780	?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	??0CInstanceStopChannel@@QAE@XZ	?Transfer_00c3a520@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	??0CUnprovenBase_00c3a520@@QAE@XZ

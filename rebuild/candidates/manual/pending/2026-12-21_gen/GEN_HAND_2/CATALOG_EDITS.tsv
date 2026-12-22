@@ -1,0 +1,7 @@
+address	field	old	new	evidence
+00c3a700	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the row is now the unit of 0x00C39130 (Option S), which is built with /EHsc (its body has an EH frame)
+00c3a720	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the row is now the unit of 0x00C39130 (Option S), which is built with /EHsc (its body has an EH frame)
+00c3a740	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the row is now the unit of 0x00C39130 (Option S), which is built with /EHsc (its body has an EH frame)
+00c3a760	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the row is now the unit of 0x00C39130 (Option S), which is built with /EHsc (its body has an EH frame)
+00c3a780	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the row is now the unit of 0x00C39130 (Option S), which is built with /EHsc (its body has an EH frame)
+00c2a620	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the row is now the unit of 0x00C2A7A0 (Option S), which is built with /EHsc (its body has an EH frame)
