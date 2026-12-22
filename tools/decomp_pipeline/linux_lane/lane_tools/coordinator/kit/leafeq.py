@@ -16,6 +16,8 @@ target spelling changes AND whose addend changes is accepted when the pair (old 
 both relocations are DIR32 / DIR32NB at the same offset, each spelling resolves to exactly one retail address in BINDINGS.tsv
 (reloc_bindings.tsv), retail(old) + addend(old) == retail(new) + addend(new), and the bytes outside those 4-byte addend fields are equal.
 Each accepted relocation prints a `LEAFEQ_DATA_ADDEND ...` line before PASS. Anything else stays a FAIL.
+(B, 2026-12-22) A map line may carry a third column, the hex offset of one relocation: it holds for that relocation only and only between
+two `__real@` constants, for a row where one wrong constant becomes two right ones. An offset where HEAD does not name the old constant is a FAIL.
 The new spelling's PDB evidence and the RELOCATION_MATCH-before-and-after condition are checked by the gate and the README, not here."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # coordinator/objeq_rename.py (shared kit tools)
@@ -28,11 +30,15 @@ while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend'):
     else: daddr = (sys.argv[2], sys.argv[3]); del sys.argv[1:4]
 h, n, hl, nl = sys.argv[1:5]
 hl, nl = N(hl), N(nl)
-mp = {hl: nl}
+mp = {hl: nl}; at = {}
 if len(sys.argv) > 5:
     for l in open(sys.argv[5]).read().splitlines():
         q = l.split('\t')
-        if len(q) > 1 and q[0] != 'old': mp[N(q[0])] = N(q[1])
+        if len(q) > 1 and q[0] != 'old':
+            if len(q) > 2 and q[2]:
+                assert q[0].startswith('__real@') and q[1].startswith('__real@'), 'a per-offset map line is for __real@ constants only: ' + l
+                at[int(q[2], 16)] = (q[0], q[1])
+            else: mp[N(q[0])] = N(q[1])
 def leafsec(path, leaf):
     secs, syms = coff(path)
     d = [s for s in syms.values() if N(s['name']) == leaf and s['sec'] > 0]
@@ -46,7 +52,9 @@ ALIGN = 0x00F00000
 def align(ch):
     c = (ch & ALIGN) >> 20
     return 1 << (c - 1) if c else 16          # 0: no alignment flag in the object (the linker default, 16 bytes)
-hr2 = [(o, t, mp.get(x, x)) for o, t, x in hr]
+hr2 = [(o, t, at[o][1] if o in at and at[o][0] == x else mp.get(x, x)) for o, t, x in hr]
+unused = [o for o in at if not any(q == o and x == at[o][0] for q, _, x in hr)]
+if unused: bad.append('per-offset map lines that name no relocation of HEAD: ' + ' '.join('+0x%x' % o for o in unused))
 relok = hr2 == nr
 dacc = []
 if not relok and daddr and len(hr) == len(nr) and hs['size'] == ns['size'] and hs['ch'] == ns['ch']:
@@ -87,5 +95,5 @@ if accept and not bad: print(accept)
 if not bad:
     for d in dacc: print(d)
 for b in bad: print(b)
-print('LEAFEQ', 'FAIL' if bad else 'PASS', f'({hs["size"]} bytes, {len(hr)} relocations, map {len(mp)} lines)')
+print('LEAFEQ', 'FAIL' if bad else 'PASS', f'({hs["size"]} bytes, {len(hr)} relocations, map {len(mp) + len(at)} lines)')
 sys.exit(1 if bad else 0)
