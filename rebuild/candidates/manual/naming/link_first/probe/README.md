@@ -1,9 +1,21 @@
-# Link probe data (2026-12-18/19)
+# Link probe data (2026-12-18 to 2026-12-22)
 
 Outputs of the full-link probes that the link-first queue (`../LINK_BREAKING_OPEN.part*.tsv`) was built from. Write-up: `docs/journal/2026-12/2026-12-18_full_link_probe.md`.
 
 - `link_probe/`: first probe (2026-12-18). It has `REPORT.md`, unresolved externals before and after the alias table, duplicates (LNK4006), wrong bindings, the v2 alias response file, and summaries.
-- `link_probe2/`: the probe caught up at c5f33c0efc (1,593 rows recompiled, 0 failures). It holds the coff-only analysis: unresolved, wrong bindings, duplicates, the alias table and dropped aliases, the vftable alias table, and the run logs. The queue refresh `d74c788952` was cut from it.
+- `link_probe2/`: the current probe (2026-12-22, snapshot 60702875d4, all 55,599 objects compiled again, 0 failures, census stale 0). It holds the coff-only analysis: unresolved, wrong bindings, duplicates, the alias table and dropped aliases, the vftable alias table, the summary. `for_account_B.tsv` is the part of the findings whose rows account B has claimed, plus the 106 anonymous-namespace names with several candidates. Earlier numbers (2026-12-19, c5f33c0efc) are in the git history of these files. The queue refresh `d74c788952` was cut from the 2026-12-19 probe.
+
+| | 2026-12-19 | 2026-12-22 |
+|---|---|---|
+| unique unresolved names (before the alias table) | 16,957 | 16,008 |
+| of them spelled differently at caller and definition | 8,529 | 7,797 |
+| functions with no code | 5 | 0 |
+| data with no definition (.data / .rdata) | 1,348 / 270 | 1,337 / 268 |
+| one strong name, several addresses | 384 | 198 |
+| one strong name, several objects, one address | 2,940 | 2,907 |
+| wrong bindings, unique pairs (without copies that differ) | 2,516 | 1,864 |
+| alias table lines | 8,659 | 7,921 |
+
 - `link_chunk/`: the earlier link-chunk classification (CLASSIFY, PROVE_D2, DUPCHECK, D2/D3 copies, decision plans and per-producer handoff lists). See its `REPORT.md`.
 
 Large files are split into `NAME.partN.ext` (kept under 400 KB); join them with `cat NAME.part*.ext`.

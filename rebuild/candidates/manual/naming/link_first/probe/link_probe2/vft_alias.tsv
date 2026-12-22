@@ -110,7 +110,6 @@ alias	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	007e743
 alias	?EventScanStart@CJoystick@@UAEXXZ	009e4230	?EventScanStart@CJoystick@@MBE_NPAVCInputEventScanInfo@@PAVCInputEvent@@@Z
 alias	?FinishAction@CCreatureActionHeroJump@@UAEXXZ	0085baf0	@CCreatureActionHeroJump_FinishAction@4
 alias	?FinishAction@CCreatureAction_BanditKingUnstuck@@UAEXXZ	0099a400	?Validate@CBaseObject@@UBEXXZ
-alias	?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	0087e840	?FinishAction@CCreatureAction_Die@@UAEXXZ
 alias	?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ	008ec210	_CCreatureAction_UndeadIdleUnderground_FinishAction
 alias	?FrameStart@CEngineEnvironment@@UAEXXZ	00b8c830	?FrameStart@CEngineEnvironment@@UAEXABVCEngineComponentParams@@@Z
 alias	?FrameUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXXZ	008d6770	_CModeExplosiveForcePushed_FrameUpdate
@@ -120,16 +119,15 @@ alias	?GetActionName@CActionDoCreatureAction@NTCScriptedControl@@UBE?AVCCharStri
 alias	?GetActionSpeedParameter@CCreatureActionBase@@UBEMXZ	00692c30	?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ
 alias	?GetAlignment@CDiskFileWin32@@UBEJXZ	00401660	?GetAlignment@CAFile@@UBEJXZ
 alias	?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath@@UBEJXZ	0087fe60	?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath_Methods@@QAEHXZ
-alias	?GetAtmosphereIndexAt@CGameMapInterface@@UAEIMM@Z	00a3f900	?GetFlagsAt@CGameMapInterface@@UAEJMM@Z
 alias	?GetBlockHeight@CMyAtmosMap@CAtmosProcess@@UAEMABVC2DCoordI@@@Z	006b15c0	?GetBlockHeight@CMyAtmosMap@@UAEMABVC2DCoordI@@@Z
 alias	?GetBlockValue@CMyAtmosMap@CAtmosProcess@@UAEJABVC2DCoordI@@@Z	006b1580	?GetBlockValue@CMyAtmosMap@@UAEJABVC2DCoordI@@@Z
 alias	?GetBoundingBoxTransform@CEngineInternalPrimitiveStaticMesh@@UAE_NAAVCMatrix3x4@@@Z	00b9d980	?CEngineInternalPrimitiveStaticMesh_GetBoundingBoxTransform@@YI_NPAVCEngineInternalPrimitiveStaticMesh@@HAAVCMatrix3x4@@@Z
 ambiguous	?GetChunkInfo@CChunkedFileSuperChunk@@UBE?AVCCharString@@XZ	00aa75f0,00aa96b0,00aa9910,00ab9c30,00aba390,00abadd0,00abae50,00ac62b0	
 no_self	?GetClassTypeName@CTCCarriedActionUseBase@@UBE?AVCCharString@@XZ	00bfea08	
 no_self	?GetClassTypeName@CTCSoundAtmosphere@@UBE?AVCCharString@@XZ	00bfea08	
-alias	?GetCount@?$CPersistContext_TransferableVector@VCCharString@@@@UAEJXZ	0049b060	?Size@T@@QAEHXZ
-alias	?GetCount@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@UAEJXZ	007b4010	?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ
-alias	?GetCount@?$CPersistContext_TransferableVector@VCDefIndex@@@@UAEJXZ	0074cd90	?Size@T@@QAEHXZ
+alias	?GetCount@?$CPersistContext_TransferableVector@VCCharString@@@@UAEJXZ	0049b060	?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ
+alias	?GetCount@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@UAEJXZ	007b4010	?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ
+alias	?GetCount@?$CPersistContext_TransferableVector@VCDefIndex@@@@UAEJXZ	0074cd90	?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ
 no_self	?GetCount@CPersistContext_TransferableVectorGenericType@@UAEJXZ	00bfea08	
 alias	?GetCurrentScriptPriority@CScriptThing@@UBEJXZ	004aaaa0	?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ
 alias	?GetCurrentStateGroupType@CScriptThing@@UBEJXZ	004aaa90	?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
@@ -139,8 +137,6 @@ alias	?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ	00987cf0	?GetName_Unknow
 alias	?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ	00987cf0	?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
 alias	?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ	00987cf0	?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
 ambiguous	?GetDefault@CGraphicBankStateBlock@@UAEXAAUCBankStateBlock@@@Z	009fcef0,00a00920	
-alias	?GetEventType@CEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UBEJXZ	0085a450	?GetType@CEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UBE?AW4EEventType@2@XZ
-alias	?GetEventType@CEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UBEJXZ	0085a430	?GetType@CEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UBE?AW4EEventType@2@XZ
 ambiguous	?GetFadeDistance@CEngineInternalPrimitiveBase@@UBE?AVCEngineFadeDistance@@XZ	00b3a990,00beb5c0	
 alias	?GetFontMaxHeight@CStaticFontBank@@UBEMXZ	00ab7a50	?GetFontMaxHeight@@YIMPAUCStaticFontBank@@@Z
 alias	?GetFontMaxHeight@CStreamingFontBank@@UBEMXZ	009a0ea0	?CStreamingFontBank_GetFontMaxHeight@@YIMPAUCStreamingFontBank@@@Z
@@ -222,15 +218,11 @@ alias	?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrim
 alias	?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bacd10	?CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z
 alias	?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df3d4	?CObstacleNavigatorExternalInterface_GetTerrainHeightAt@@YGMPAX@Z
 alias	?GetThing@CScriptThing@@UBEPAVCThing@@XZ	004aaa60	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
-alias	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	00bca100	?Get@T@@QAEHXZ
-alias	?GetTotalBytesAllocated@CEngineVertexBufferPool@@UBEJXZ	00bca100	?Get@T@@QAEHXZ
+alias	?GetTotalBytesAllocated@CEngineVertexBufferPool@@UBEJXZ	00bca100	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ
 alias	?GetType@C3DAnimationState@@UBEJXZ	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ
 alias	?GetType@C3DAnimationStateAlpha@@UBEJXZ	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ
 alias	?GetType@C3DAnimationStateBase@@UBEJXZ	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ
 ambiguous	?GetType@CAnimComponentBase@@UBEJXZ	005df680,005df740,005df7d0,005df880,005df920,005dfe80,00bfea08	
-no_self	?GetType@CEventBase@NEntityEvents@@UBE?AW4EEventType@2@XZ	00bfea08	
-alias	?GetType@CEventMoralityChanged@NEntityEvents@@UBEJXZ	0057a535	?GetType@CEventMoralityChanged@NEntityEvents@@UBE?AW4EEventType@2@XZ
-alias	?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ	0084fd10	?Get@T@@QAEHXZ
 alias	?GetType@CSBCAgents@@UAE?AW4ESB_TYPE@CSB@@XZ	00a20910	?CSBCAgents_GetType@@YIHXZ
 alias	?GetType@CSBCCorridor@@UAE?AW4ESB_TYPE@CSB@@XZ	00a21f90	?CSBCCorridor_GetType@@YIHXZ
 alias	?GetType@CSBGoal@@UAE?AW4ESB_TYPE@CSB@@XZ	00a20860	?CSBGoal_GetType@@YIHXZ
@@ -292,7 +284,6 @@ alias	?OnAnimationLoaded@CCombatActionBase@@UAEXXZ	00859ef0	?OnAnimationLoaded@C
 alias	?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ	008bedc0	?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon_Methods@@QAEXXZ
 no_self	?OnAppearanceDraw@CAGraphicAppearanceComponent@NGraphicAppearance@@UAEXXZ	00bfea08	
 alias	?OnDeactivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ	008da690	?OnDeactivate@ModeScreamer@@QAEXXZ
-alias	?OnDie@CThingPhysical@@MAEXXZ	006a4cf0	_Forward
 alias	?OnFileReadBegin@CThreadedFileCallback@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	009bdc00	?OnFileReadBegin@CThreadedFileCallback@@QAE_NHH@Z
 alias	?OnFileReadBegin@CXMVPlayer@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	009bdc00	?OnFileReadBegin@CThreadedFileCallback@@QAE_NHH@Z
 alias	?OnFileReadCompletion@CThreadedFileCallback@@UAEX_N@Z	009bdc10	?OnFileReadCompletion@CThreadedFileCallback@@QAEXH@Z
@@ -342,13 +333,8 @@ alias	?RenderPrimitive@CEnginePrimitive2DViewportManager@@UAE?AW4ERendered@@AAVC
 alias	?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	00bacc50	?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager_Methods@@QAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4ELayer@@AAVCEngineSubPrimitiveChain@@@Z
 alias	?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z	00bdf6d0	?RenderUpdate@CLocalDetailPrimitiveBase@@QAEXHHHHH@Z
 ambiguous	?Reset@CSB@@UAEXXZ	00a19ce0,00a19cf0	
-alias	?Reset@CSubComponentBase@NCameraModes@@UAEXXZ	0084fbf0	?Hook@T@@QAEXXZ
 alias	?ResetDebugMemoryInUse@CParentDefClassBase@@UAEXXZ	009fbf10	?ResetDebugMemoryInUse@CResource@@UAEXXZ
-alias	?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z	006c9de0	?Resize@CPersistContext_TransferableVector@@UAEXK@Z
-alias	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z	006d4aa0	?Resize@CPersistContext_TransferableVector@@UAEXK@Z
 alias	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXJ@Z	00412c10	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@QAEXJ@Z
-alias	?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z	0049b860	?Resize@CPersistContext_TransferableVector@@UAEXK@Z
-alias	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	005c2a5c	?ClearEntry@CSoundPairTable_005c2a5c@@QAEXJ@Z
 alias	?SaveToFile@CNavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a77d60	?SaveToFile@CNavQuadTreeNode@@UBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z
 alias	?Seek@CDiskFileWin32@@UAEXJ@Z	0099abf0	?SetPosition@CDiskFileWin32@@UAEXJ@Z
 alias	?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z	00b6ccf0	?SetBridgeVertexBufferSize@CLandscapePatchTesselator_Methods@@QAEXJ@Z
@@ -359,13 +345,10 @@ ambiguous	?SetDefaultValue@CAnimComponentBase@@UAEXXZ	005db1c0,005db250,005db450
 alias	?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z	00b6d6a0	?SetEffectQuality@CEngineWaterRenderer@@QAE_NPBUCEffectQualitySettings_00b6d6a0@@@Z
 alias	?SetHasInputFocus@CKeyboard@@UAEX_N@Z	00a66ac0	?CKeyboard_SetHasInputFocus@@YGXH@Z
 alias	?SetHasInputFocus@CMouse@@UAEX_N@Z	00a673a0	?CMouse_SetHasInputFocus@@YGXH@Z
-alias	?SetHeight@CIMEFont@NUISystem@@UAEXI@Z	00404940	?Set@T@@QAEXH@Z
 alias	?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z	00697c10	?AssignTarget_00697c10@CGameCameraManager@@QAEXPAVCBaseObject@@@Z
-alias	?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ	0049b060	?Size@T@@QAEHXZ
 alias	?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z	00af29c0	?StartUpdate@CPSCBase@@QAEXH@Z
 alias	?Transfer@CAreaOfEffectAttackDef@@UAEXAAVCPersistContext@@@Z	004e3f7b	?CAreaOfEffectAttackDef_Transfer@@YIXPAVCCameraManagerSetDef@@PAXPAVCPersistContext@@@Z
 alias	?Transfer@CBalverineBattleDef@@UAEXAAVCPersistContext@@@Z	004e3c24	?CBalverineBattleDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z
-alias	?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z	004de772	?Transfer@S@@QAEXPAVCPersistContext@@@Z
 alias	?Transfer@CCreatureNavigationDef@@UAEXAAVCPersistContext@@@Z	004dd9fe	?CCreatureNavigationDef_Transfer@@YIXPAVCCarrySlotDef@@PAXPAVCPersistContext@@@Z
 alias	?Transfer@CExplosiveTrailDef@@UAEXAAVCPersistContext@@@Z	00453178	?Transfer@CExplosiveTrailDefPersist@@QAEXAAVCPersistContext@@@Z
 alias	?Transfer@CGiftDef@@UAEXAAVCPersistContext@@@Z	004de545	?CGiftDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
@@ -381,7 +364,6 @@ alias	?Transfer@CTavernDef@@UAEXAAVCPersistContext@@@Z	004de9f3	?Transfer@CTaver
 alias	?Transfer@CTeleporterDef@@UAEXAAVCPersistContext@@@Z	004def0f	?CTeleporterDef_Transfer@@YIXPAVCTCNoiseDef@@PAXPAVCPersistContext@@@Z
 alias	?Transfer@CThunderBattleDef@@UAEXAAVCPersistContext@@@Z	004e38e4	?CThunderBattleDef_Transfer@@YIXPAVCCameraManagerSetDef@@PAXPAVCPersistContext@@@Z
 alias	?Transfer@CTimeAppearanceFadeDef@@UAEXAAVCPersistContext@@@Z	004de50c	?CTimeAppearanceFadeDef_Transfer@@YIXPAVCCarrySlotDef@@PAXPAVCPersistContext@@@Z
-alias	?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z	004e39a2	?Transfer@S@@QAEXPAVCPersistContext@@@Z
 ambiguous	?TransferBinaryIn@CAnimComponentBase@@UAEXAAVCDataInputStream@@@Z	005db8d0,005dba80,005dbe30,005dbed0,005dbf50,00bfea08	
 alias	?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset@@UAEXAAVCMemoryDataInputStream@@@Z	005dbda0	?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset_Methods@@QAEXAAVCMemoryDataInputStream@@@Z
 alias	?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@@Z	005dbe30	?Cons_val@OuterAlloc@@QAEXPAUPair@@PBU2@@Z
@@ -389,10 +371,10 @@ alias	?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMe
 alias	?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z	006ff040	?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z
 ambiguous	?TransferBinaryOut@CAnimComponentBase@@UBEXAAVCDataOutputStream@@@Z	005db1e0,005db280,005db520,005db590,005db5f0,00bfea08	
 no_self	?TransferBinaryOut@CReactionMatch@@UBEXAAVCDataOutputStream@@@Z	00bfea08	
-alias	?TransferIn@?$CPersistContext_TransferableComponent@F@@UAEXXZ	004cbd30	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z
+alias	?TransferIn@?$CPersistContext_TransferableComponent@F@@UAEXXZ	004cbd30	?TransferOut@?$CPersistContext_TransferableComponent@F@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 alias	?TransferIn@?$CPersistContext_TransferableComponent@H@@UAEXXZ	004b8680	?TransferOut@?$CPersistContext_TransferableComponent@W4ENumAcceptedBoasts@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 alias	?TransferIn@?$CPersistContext_TransferableComponent@J@@UAEXXZ	0040e910	?TransferOut@?$CPersistContext_TransferableComponent@J@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
-alias	?TransferIn@?$CPersistContext_TransferableComponent@N@@UAEXXZ	004aa410	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z
+alias	?TransferIn@?$CPersistContext_TransferableComponent@N@@UAEXXZ	004aa410	?TransferOut@?$CPersistContext_TransferableComponent@N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 alias	?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXXZ	006c7c30	?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z
 alias	?TransferIn@?$CPersistContext_TransferableComponent@VC2DVector@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	00800400	?TransferIn@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z
 alias	?TransferIn@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXXZ	00800430	?TransferOut@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z
@@ -404,23 +386,13 @@ alias	?TransferIn@?$CPersistContext_TransferableComponent@VCOpinionTransientOffs
 alias	?TransferIn@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@UAEXXZ	006859b0	?TransferOut@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z
 alias	?TransferIn@?$CPersistContext_TransferableComponent@VCRGBColour@@@@UAEXXZ	006421f0	?TransferOut@?$CPersistContext_TransferableComponent@VCRGBColour@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 alias	?TransferIn@?$CPersistContext_TransferableComponent@VCWideString@@@@UAEXXZ	0040e800	?TransferOut@?$CPersistContext_TransferableComponent@VCWideString@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
-alias	?TransferIn@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@UAEXXZ	007b41a0	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
+alias	?TransferIn@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@UAEXXZ	007b41a0	?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 alias	?TransferIn@?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@UAEXXZ	0057f95e	?CPersistContext_TransferableComponent_TransferOut@@YIXPAUCPersistContext_TransferableComponent@@HPAVCPersistContext@@PAVCCharString@@@Z
 alias	?TransferIn@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@UAEXXZ	007ad7d0	?TransferOut@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z
-alias	?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	006d4180	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
-alias	?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00411250	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
-alias	?TransferIn@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	0049b070	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
-alias	?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00580159	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
-alias	?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	005c20d8	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
 no_self	?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ	00bfea08	
 alias	?TransferOut@?$CPersistContext_TransferableComponent@H@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	004b8680	?TransferOut@?$CPersistContext_TransferableComponent@W4ENumAcceptedBoasts@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 alias	?TransferOut@?$CPersistContext_TransferableComponent@VC2DVector@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	00800430	?TransferOut@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z
 alias	?TransferOut@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	006859b0	?TransferOut@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z
-alias	?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	006d3810	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z
-alias	?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0040f9d0	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z
-alias	?TransferOut@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0049b0b0	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z
-alias	?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	0057f754	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z
-alias	?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	005c0e41	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z
 alias	?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ	00a42a80	?UnloadResource@CLipSyncDataBankEntry_CData@@QAE_NXZ
 alias	?UnloadResource@CGroupEntry@NGameText@@UAE_NXZ	009c7eb0	?UnloadResource@CGroupEntry@@QAE_NXZ
 alias	?UnloadResource@CParentDefClassBase@@UAE_NXZ	009ace90	?UnloadResource@CDefClassBase@@UAE_NXZ
@@ -1378,7 +1350,6 @@ alias	?v00@CAIBrain@@UAEXXZ	0088cf00	?CAIBrain_scalar_deleting_destructor@@YIPAX
 alias	?v00@CAICreatureWillPowerIndicatorDef@@UAEXXZ	004d928e	??_GCAICreatureWillPowerIndicatorDef@@UAEPAXI@Z
 ambiguous	?v00@CAIGameCameraBase@@UAEXXZ	006fdd60,00bfea08	
 ambiguous	?v00@CAIStateGroupBase@@UAEXXZ	008ffd1e,008ffed8,00900a51	
-alias	?v00@CAIStateGroupBase_00c3cf40@@UAEXXZ	00902f9d	?CAIStateGroup_CreatureUseCoverBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z
 alias	?v00@CAIStateGroup_AvoidRegionExit@@UAEXXZ	00901e69	??_GCAIStateGroup_AvoidRegionExit@@UAEPAXI@Z
 alias	?v00@CAIStateGroup_BanditGossip@@UAEXXZ	008fee6d	??_GCAIStateGroup_BanditGossip@@UAEPAXI@Z
 alias	?v00@CAIStateGroup_BanditPlayDice@@UAEXXZ	00901cb7	??_GCAIStateGroup_BanditPlayDice@@UAEPAXI@Z
@@ -1478,7 +1449,7 @@ no_self	?v00@CBase@NHeroStatModifierEvent@@UAEXXZ	00bfea08
 ambiguous	?v00@CBaseClass@@UAEXXZ	004371f0,0099a490	
 ambiguous	?v00@CBaseClassNonCopyable@@UAEXXZ	00437070,00485420,00bdf740	
 ambiguous	?v00@CBaseIntelligentPointer@@UAEXXZ	0048a4f0,004a9710,004d6931,0050f3a0,0065d7ba,00a01c50	
-ambiguous	?v00@CBaseObject@@UAEXXZ	006e7bd0,0099a4d0	
+alias	?v00@CBaseObject@@UAEXXZ	006e7bd0	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
 alias	?v00@CBase_00a02db0@@UAEXXZ	00a14b40	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z
 alias	?v00@CBasicShape@NShape@@UAEXXZ	00765b10	?ScalarDeletingDestructor@CBasicShape@@QAEPAXI@Z
 alias	?v00@CBedDef@@UAEXXZ	004da809	?CBedDef_scalar_deleting_destructor@@YIPAXPAVCBedDef@@HI@Z
@@ -1581,7 +1552,6 @@ alias	?v00@CCreatureAction_BuildUpPhysicalShieldSpell@@UAEXXZ	008bdde0	??_GCCrea
 alias	?v00@CCreatureAction_BuildUpTimeSpell@@UAEXXZ	008cece0	??_GCCreatureAction_BuildUpTimeSpell@@UAEPAXI@Z
 alias	?v00@CCreatureAction_BuildUpUnholyPowerSpell@@UAEXXZ	008be230	??_GCCreatureAction_BuildUpUnholyPowerSpell@@UAEPAXI@Z
 alias	?v00@CCreatureAction_BuildUpWillEnflameSpell@@UAEXXZ	008bdd80	??_GCCreatureAction_BuildUpWillEnflameSpell@@UAEPAXI@Z
-alias	?v00@CCreatureAction_BuildUpWillLightningSpell@@UAEXXZ	008be090	??_GCCreatureAction_BuildUpWillLightningSpell@@UAEPAXI@Z
 alias	?v00@CCreatureAction_BuildUpWillSummonSpell@@UAEXXZ	008be030	??_GCCreatureAction_BuildUpWillSummonSpell@@UAEPAXI@Z
 alias	?v00@CCreatureAction_BuildWillForceSpell@@UAEXXZ	008bdd20	??_GCCreatureAction_BuildWillForceSpell@@UAEPAXI@Z
 alias	?v00@CCreatureAction_BuildWillTurncoatSpell@@UAEXXZ	008bde60	??_GCCreatureAction_BuildWillTurncoatSpell@@UAEPAXI@Z
@@ -1868,17 +1838,14 @@ alias	?v00@CEngineVSConstantLayoutRepeatedMesh@@UAEXXZ	00bdb220	?ScalarDeletingD
 alias	?v00@CEngineWorldMap@@UAEXXZ	00b44440	?ScalarDeletingDestructor@CEngineWorldMap@@QAEPAXI@Z
 alias	?v00@CEnvironmentBase@@UAEXXZ	00b8cfd0	?ScalarDeletingDestructor@CEngineEnvironment@@QAEPAXI@Z
 target_not_a_row	?v00@CEnvironmentThemeDef@@UAEXXZ	696e694d	
-alias	?v00@CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UAEXXZ	0087dd70	??_GCEventBase@@UAEPAXI@Z
 ambiguous	?v00@CEventBase@NEntityEvents@@UAEXXZ	0057a502,006a07a0,00811c30,0084b0d0	
 alias	?v00@CEventChildHurtGoToMother@NEntityEvents@@UAEXXZ	00915720	??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z
 alias	?v00@CEventCutSceneAnimEvent@NEntityEvents@@UAEXXZ	006957e0	??_GCEventCutSceneAnimEvent@NEntityEvents@@UAEPAXI@Z
 alias	?v00@CEventExpressionPerformedTo@NEntityEvents@@UAEXXZ	0084b670	?CEventExpressionPerformedTo_scalar_deleting_destructor@@YIPAXPAUCEventExpressionPerformedTo@@HI@Z
 alias	?v00@CEventHitBase@NEntityEvents@@UAEXXZ	00811c30	??_GCEventHitBase@NEntityEvents@@UAEPAXI@Z
 alias	?v00@CEventHitBySpecialAbility@NEntityEvents@@UAEXXZ	00812320	?CEventHitBySpecialAbility_scalar_deleting_destructor@@YIPAXPAUCEventHitBySpecialAbility@@HI@Z
-alias	?v00@CEventHitThing@NEntityEvents@@UAEXXZ	00811d10	??_GCEventBase_Derived_00811d10@@UAEPAXI@Z
-alias	?v00@CEventPerformedSpecialAbility@NEntityEvents@@UAEXXZ	00811ef0	??_GCEventBase@@UAEPAXI@Z
-alias	?v00@CEventReceivedItemInInventory@NEntityEvents@@UAEXXZ	005c0754	??_GCEventBase@@UAEPAXI@Z
-alias	?v00@CEventReceivedMoney@NEntityEvents@@UAEXXZ	0084ae50	??_GCEventBase_Derived_0084ae50@@UAEPAXI@Z
+alias	?v00@CEventHitThing@NEntityEvents@@UAEXXZ	00811d10	??_GCEventHitThing@NEntityEvents@@UAEPAXI@Z
+alias	?v00@CEventReceivedMoney@NEntityEvents@@UAEXXZ	0084ae50	??_GCEventReceivedMoney@NEntityEvents@@UAEPAXI@Z
 alias	?v00@CEventVillagerInteraction@NEntityEvents@@UAEXXZ	009825a0	?CEventVillagerInteraction_scalar_deleting_destructor@@YIPAXPAUCEventVillagerInteraction@@HI@Z
 alias	?v00@CExplodingObjectDef@@UAEXXZ	004d80c2	??_GCExplodingObjectDef@@UAEPAXI@Z
 alias	?v00@CExplosiveTrailDef@@UAEXXZ	0045011b	??_GCExplosiveTrailDef@@UAEPAXI@Z
@@ -1900,7 +1867,7 @@ alias	?v00@CGameCameraBase@@UAEXXZ	006fdd60	?Update@CGameCameraBase@@UAEXXZ
 alias	?v00@CGameScriptThing@@UAEXXZ	008cfdf0	?GetName@CGameScriptThing@@UBEABVCCharString@@XZ
 alias	?v00@CGiftDef@@UAEXXZ	004d856b	??_GCGiftDef@@UAEPAXI@Z
 alias	?v00@CGoldDef@@UAEXXZ	004d8ee9	??_GCGoldDef@@UAEPAXI@Z
-alias	?v00@CGraphicBankStateBlock@@UAEXXZ	00a00920	??_GCBankStateBlock@@UAEPAXI@Z
+alias	?v00@CGraphicBankStateBlock@@UAEXXZ	00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z
 alias	?v00@CGroundNavigatorExternalInterface@@UAEXXZ	006cddf0	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
 alias	?v00@CGuardDef@@UAEXXZ	004d8a10	??_GCGuardDef@@UAEPAXI@Z
 alias	?v00@CGuildMasterDef@@UAEXXZ	0045008f	??_GCGuildMasterDef@@UAEPAXI@Z
@@ -2071,7 +2038,7 @@ alias	?v00@CScriptModuleUseLamp@NCameraModes@@UAEXXZ	00854540	??_GCScriptModuleU
 alias	?v00@CScriptThing@@UAEXXZ	004ab170	??_GCScriptThing@@UAEPAXI@Z
 alias	?v00@CScriptedControl@NCameraModes@@UAEXXZ	0069e700	?CScriptedControl_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 target_not_a_row	?v00@CScriptedMapBrush@@UAEXXZ	01346efc	
-alias	?v00@CShaderBankStateBlock@@UAEXXZ	00a61f70	??_GCBankStateBlock@@UAEPAXI@Z
+alias	?v00@CShaderBankStateBlock@@UAEXXZ	00a61f70	??_GCShaderBankStateBlock@@UAEPAXI@Z
 ambiguous	?v00@CShaderBase@@UAEXXZ	00987d10,009c1ae0	
 target_not_a_row	?v00@CShaderConstantRange@@UAEXXZ	01355198	
 alias	?v00@CShaderDataBank@@UAEXXZ	00a62860	??_GCShaderDataBank@@UAEPAXI@Z
@@ -2129,10 +2096,6 @@ alias	?v00@CTCActionUseSwitch@@UAEXXZ	004dc5ab	??_GCTCActionUseSwitch@@UAEPAXI@Z
 alias	?v00@CTCActionUseTorch@@UAEXXZ	004dbfaf	??_GCTCActionUseTorch@@UAEPAXI@Z
 alias	?v00@CTCActionUseWallMount@@UAEXXZ	004dcc0b	??_GCTCActionUseWallMount@@UAEPAXI@Z
 alias	?v00@CTCActionUseWindow@@UAEXXZ	004dc1d8	??_GCTCActionUseWindow@@UAEPAXI@Z
-alias	?v00@CTCActivationReceptorBase@@UAEXXZ	007f7a50	?ScalarDeletingDestructor@CTCActivationReceptorBase@@QAEPAXI@Z
-alias	?v00@CTCActivationReceptorChest@@UAEXXZ	004e080b	?CTCActivationReceptorChest_ScalarDeletingDestructor@@YIPAXPAXHI@Z
-alias	?v00@CTCActivationReceptorDoor@@UAEXXZ	004e08ab	?CTCActivationReceptorDoor_ScalarDeletingDestructor@@YIPAXPAXHI@Z
-alias	?v00@CTCActivationReceptorRelay@@UAEXXZ	004e08e4	?CTCActivationReceptorRelay_ScalarDeletingDestructor@@YIPAXPAXHI@Z
 alias	?v00@CTCAmbientBird@@UAEXXZ	004d9305	?CTCAmbientBird_ScalarDeletingDestructor@@YIPAXPAXHI@Z
 alias	?v00@CTCAnimationComplex@@UAEXXZ	0070bb80	??_GCTCAnimationComplex@@UAEPAXI@Z
 ambiguous	?v00@CTCBase@@UAEXXZ	004d95cf,004dbf76,004e75bd,00687050,006d4730,0070bb80,0072a730,00784ce0,007874c0,0079bdf0,007a50f0,007b06c0,007e0db0	
@@ -2267,12 +2230,10 @@ alias	?v00@CUIDef@NUISystem@@UAEXXZ	00631510	??_GCUIDef@NUISystem@@UAEPAXI@Z
 alias	?v00@CVertexBufferBase@@UAEXXZ	009e2b20	??_GCVertexBufferBase@@UAEPAXI@Z
 alias	?v00@CVertexShader@@UAEXXZ	009c1ae0	??_GCVertexShader@@UAEPAXI@Z
 alias	?v00@CVertexShaderConstantLayoutEmpty@@UAEXXZ	009e1850	??_GCVertexShaderConstantLayoutEmpty@@UAEPAXI@Z
-alias	?v00@CView3DBase@NDisplayView@@UAEXXZ	0069e830	?Hook@T@@QAEXXZ
-alias	?v00@CView3DThirdPerson@NDisplayView@@UAEXXZ	0069e830	?Hook@T@@QAEXXZ
+alias	?v00@CView3DBase@NDisplayView@@UAEXXZ	0069e830	?OnUninit@CViewBase@NDisplayView@@UAEXXZ
+alias	?v00@CView3DThirdPerson@NDisplayView@@UAEXXZ	0069e830	?OnUninit@CViewBase@NDisplayView@@UAEXXZ
 alias	?v00@CVillageDef@@UAEXXZ	004e2154	?CVillageDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
 alias	?v00@CVillageMemberDef@@UAEXXZ	004da7d1	?CVillageMemberDef_scalar_deleting_destructor@@YIPAXPAVCVillageMemberDef@@HI@Z
-no_self	?v00@CVillageTaskBase@@UAEXXZ	00bfea08	
-alias	?v00@CVillageTaskCarryCrate@@UAEXXZ	0065efd8	??_GCVillageTaskCarryCrate@@UAEPAXI@Z
 alias	?v00@CVillageTaskPatrol@@UAEXXZ	0065eea0	??_GCVillageTaskPatrol@@UAEPAXI@Z
 alias	?v00@CWADBank@@UAEXXZ	0050f070	?CWADBank_scalar_deleting_destructor@@YIPAXPAVCWADBank@@HI@Z
 alias	?v00@CWallMountEffectsDef@@UAEXXZ	004d90ea	??_GCWallMountEffectsDef@@UAEPAXI@Z
@@ -2325,7 +2286,7 @@ alias	?v01@CCreatureActionBase@@UAEXXZ	0099a400	?Validate@CBaseObject@@UBEXXZ
 alias	?v01@CCreatureAction_SummonerFlameSlice@@UAEXXZ	0099a400	?Validate@CBaseObject@@UBEXXZ
 alias	?v01@CEngineCamera@@UAEXXZ	00b28c20	?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z
 alias	?v01@CFileManager@LHA@@UAEXXZ	00aab7a0	?CreateFile1@CLHFileManager@@UAEPAVCLHFile@@PBD@Z
-alias	?v01@CMessageOnPickup@NTCMessages@@UAEXXZ	005d8cb0	?Get@T@@QAEHXZ
+alias	?v01@CMessageOnPickup@NTCMessages@@UAEXXZ	005d8cb0	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ
 alias	?v01@CProgressDisplay@@UAEXXZ	00499aa0	?StartProgress@CProgressDisplay@@UAEX_N00000@Z
 alias	?v01@CScriptThing@@UAEXXZ	004aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ
 alias	?v01@CScriptThing@@UBEXXZ	004aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ
