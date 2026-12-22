@@ -1,0 +1,16 @@
+address	leaf
+006a2540	?OnCreate@CTCCarrying@@UAEXXZ
+00722590	?CreatePositions@CTCSmokeGenerator@@IAEXXZ
+00722740	?FrameUpdate@CTCSmokeGenerator@@UAEXXZ
+007888b4	?FrameUpdate@CTCTrapBase@@UAEXXZ
+0080d0b0	?CreateStaticExplosion@CTCDExplosion@@AAEXXZ
+00853ba0	?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ
+008c9c80	?PerformAction@CCreatureAction_HobbeSpellcasterFire@@UAEXXZ
+009195d0	?Update@CAIStateGroup_LookAtInterestingThings@@MAEXXZ
+0092c070	?Update@CAIStateGroup_MinionWander@@UAEXXZ
+00adac30	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ
+00adba40	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z
+00aeb060	?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
+00aeb600	?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@0MABVC3DVector@@ABVCRightHandedSet@@@Z
+00aeb6d0	?CreateEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z
+00aeb790	?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z
