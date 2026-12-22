@@ -1,0 +1,7 @@
+00450e3a	??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z
+00485d1a	?clear@?$vector@JV?$allocator@J@std@@@std@@QAEXXZ
+00485ff3	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+006b67a0	??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z
+00724e30	?reserve@?$vector@MV?$allocator@M@std@@@std@@QAEXI@Z
+00889cb0	?reserve@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEXI@Z
+0088a180	?_M_fill_insert@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@IABV34@@Z

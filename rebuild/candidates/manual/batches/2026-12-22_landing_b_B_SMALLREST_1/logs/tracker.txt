@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00433227	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCCharString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	00433273	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCCharString@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	0043336a	split_unknown	->	agree_std	1	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z
+MOVE	0049b8d0	split_fixable	->	agree_pdb	1	??$TransferVector@VCCharString@@@CPersistContext@@QAEXPBDAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	005b406d	split_fixable	->	agree_pdb	1	?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

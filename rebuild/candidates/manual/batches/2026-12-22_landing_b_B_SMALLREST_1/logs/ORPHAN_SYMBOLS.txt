@@ -1,0 +1,5 @@
+??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAU?$vector@VCCharString@@@@@Z	0049b8d0
+?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCCharString@@@@@Z	00433273
+?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCCharString@@@@@Z	00433227
+?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z	005b406d
+?erase@?$vector@VCCharString@@@@QAEPAVCCharString@@PAV2@0@Z	0043336a

@@ -1,0 +1,86 @@
+[step 0] 12:35:49 +1s
+[step 0b] 12:35:59 +11s
+[step 0e] 12:36:03 +15s
+header snapshot: 5 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 12:36:04 +16s
+include_gate: 5 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 10 file(s)
+placeholder_gate: 5 staged files, 0 new placeholder identifiers
+[step 1e] 12:36:07 +19s
+header policy: 5 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 12:36:08 +20s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 5
+[step 2] 12:36:08 +20s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 12:36:09 +21s
+table lines 3 to apply; 0 adds already in the table
+{'delete': 3} misses 0
+multi-target before 37 after 37 new []
+self_symbols lines added 3 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 837, now 837; widened or new 0
+respelt selves 5; descriptive lines left on an old spelling 0
+[step 3d] 12:36:10 +22s
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14597 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 30756 landed candidate objects
+orphan check: preprocessor cache 30750 hits, 6 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30750 hits, 6 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAU?$vector@VCCharString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCCharString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCCharString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@VCCharString@@@@QAEPAVCCharString@@PAV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 12:36:33 +45s
+# residual binders: 0
+[step 4] 12:36:34 +46s
+regrade 5 / 5 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 12:36:46 +58s
+[step 4w] 12:36:46 +58s
+datum witnesses: none
+[step 4p] 12:36:46 +58s
+einit proc anchors: none; einit thunks: none
+[step 5] 12:36:46 +58s
+0049b8d0 pk debt (EXTRA_RULES 2026-11-24): ?clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ @ 00485fe8 object-identical to landed 00b33390's copy
+0049b8d0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+005b406d no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+008884d0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+008886e0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+00889cb0 no-home pick-any copies gained 42: booked and graded EQ 0, listed (unbooked, unreached) 42, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 76 NOADDR 270 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 9; PK_DEBT copies object-identical to the landed emitter's: 1)
+no-home pick-any copies gained: 0 stopping, 63 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 12:37:01 +73s
+vtgate2: 1 objects with a vftable, 1 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 12:37:02 +74s
+new-self definers (N4_TOOLS3): 17 landed objects outside the kit define 3 of the 7 new selves (orphan cache census)
+strong-definition pre-check: 5 row objects, 78 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 2 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 71 candidate objects read (43 landed compiled, 0 not compilable), 24 define the self: 24 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 12:37:52 +124s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 12:37:52 +124s
+[step 7d] 12:37:53 +125s
+leaf equality 0049b8d0: LEAFEQ PASS (188 bytes, 14 relocations, map 10 lines)
+leaf equality 005b406d: LEAFEQ PASS (121 bytes, 5 relocations, map 1 lines)
+leaf equality 008884d0: LEAFEQ PASS (514 bytes, 12 relocations, map 1 lines)
+leaf equality 008886e0: LEAFEQ PASS (727 bytes, 20 relocations, map 1 lines)
+leaf equality 00889cb0: LEAFEQ PASS (230 bytes, 5 relocations, map 1 lines)
+[step 7b] 12:37:56 +128s
+owner link: 5 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=2; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=4; LNK2005 symbols or definers gained 0
+[step 8] 12:37:57 +129s
+moves 5 expected 5
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 2
+[step 9] 12:38:08 +140s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 12:38:09 +140s
+[step end] 12:38:09 +141s
+steps (s): 0=10 0b=4 0e=1 1=3 1e=1 1b=0 2=1 3=1 3d=23 3b=1 4=12 4b=0 4w=0 4p=0 5=15 6=1 6b=50 7=0 7c=1 7d=3 7b=1 8=11 9=0 10=1 total=141
+KIT_B_SMALLREST_1_GATES_PASS

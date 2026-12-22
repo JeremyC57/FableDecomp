@@ -1,0 +1,10 @@
+addr       parity           behav  name
+008884d0   RELOCATION_MATCH PASS   GetLevelTheme
+
+WINS: 1
+  008884d0 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::?GetLevelTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXAAVCBlendedEnvironmentTheme@2@MABVCEnvironmentThemeResourcePallette@2@@Z
+addr       parity           behav  name
+008886e0   RELOCATION_MATCH PASS   BlendInLevel
+
+WINS: 1
+  008886e0 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::?BlendInLevel@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@ABV32@MABVCEnvironmentThemeResourcePallette@2@@Z

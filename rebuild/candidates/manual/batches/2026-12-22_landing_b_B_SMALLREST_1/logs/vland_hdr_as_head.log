@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0049b8d0   RELOCATION_MATCH PASS   TransferVector<CCharString>
+
+WINS: 1
+  0049b8d0 RELOCATION_MATCH CPersistContext::??$TransferVector@VCCharString@@@CPersistContext@@QAEXPBDAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+addr       parity           behav  name
+005b406d   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+005b406d   RELOCATION_MATCH PASS   SetThingAsWearingSelectedClothes
+
+WINS: 1
+  005b406d RELOCATION_MATCH CTCInventoryClothing::?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z
+addr       parity           behav  name
+00889cb0   RELOCATION_MATCH PASS   reserve
+
+WINS: 1
+  00889cb0 RELOCATION_MATCH std::vector::?reserve@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEXI@Z

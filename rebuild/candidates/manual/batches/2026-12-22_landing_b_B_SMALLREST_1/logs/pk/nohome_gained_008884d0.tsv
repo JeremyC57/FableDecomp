@@ -1,0 +1,5 @@
+??$_M_allocate_and_copy@PAM@?$vector@MV?$allocator@M@std@@@std@@QAEPAMIPAM0@Z
+??$_M_allocate_and_copy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@IPAV23@0@Z
+??$__copy_backward_ptrs@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+?capacity@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ
+?capacity@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QBEIXZ

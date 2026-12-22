@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 28711 landed candidate objects
+orphan check: preprocessor cache 28707 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28711 hits, 0 compiled ($S/orphan_cache)
+  ??$TransferVector@VCCharString@@@CPersistContext@@QAEXPBDAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z: 18 landed objects define or reference it, 18 not cleared
+  ??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z: 16 landed objects define or reference it, 16 not cleared
+  ??$__uninitialized_copy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?BlendInLevel@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@ABV32@MABVCEnvironmentThemeResourcePallette@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetLevelTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXAAVCBlendedEnvironmentTheme@2@MABVCEnvironmentThemeResourcePallette@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?reserve@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

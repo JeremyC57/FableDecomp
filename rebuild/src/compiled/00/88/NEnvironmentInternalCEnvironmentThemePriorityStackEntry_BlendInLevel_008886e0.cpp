@@ -1,5 +1,5 @@
 // NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::BlendInLevel(CBlendedEnvironmentTheme& result, const CBlendedEnvironmentTheme& base, float time_of_day, const CEnvironmentThemeResourcePallette& theme_palette) const -- a base weight near 1 copies the base theme; near 0 with one level theme takes that theme's blend from the palette; otherwise blends the base (when it has weight) and every level theme by their weights
-// Inline-budget: the sibling GetLevelTheme 0x008884D0's scoped header controls (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE, FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE) keep vector::resize 0x0088A520 and the range destroy 0x006B67A0 out of line, as retail calls them.
+// Inline-budget: the sibling GetLevelTheme 0x008884D0's scoped header controls (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE, FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL) keep vector::resize 0x0088A520 and the range destroy 0x006B67A0 out of line, as retail calls them.
 // Leaf: ?BlendInLevel@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@ABV32@MABVCEnvironmentThemeResourcePallette@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008886E0, 727 bytes (+ int3 padding), thiscall `ret 10h`, no EH frame.
 // Callees: the implicit CBlendedEnvironmentTheme::operator= 0x006B5DF0, CEnvironmentThemeSetDay::GetBlendedTheme 0x00888260 (through
@@ -12,9 +12,15 @@
 //   FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_ASSIGN). The port alone fixed the prior draft's esi/ecx swap in the array teardown.
 //   Thresholds: 0x01278090 = 0.9990234375f, 0x01278080 = 0.0009765625f (read from Fable.exe).
 // Flags: /Gr
-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CRGBFLOATCOLOUR_WEIGHTED
 #define FABLE_RETAIL_BLENDED_WEIGHTED

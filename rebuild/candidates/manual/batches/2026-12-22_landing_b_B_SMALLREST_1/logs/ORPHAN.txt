@@ -1,0 +1,10 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14597 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 30756 landed candidate objects
+orphan check: preprocessor cache 30750 hits, 6 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30750 hits, 6 compiled ($S/orphan_cache)
+  ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAU?$vector@VCCharString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCCharString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCCharString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@VCCharString@@@@QAEPAVCCharString@@PAV2@0@Z: 0 landed objects define or reference it, 0 not cleared

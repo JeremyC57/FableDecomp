@@ -1,0 +1,20 @@
+selection	2	2	same
+size	188	188	same
+value	0	0	same
+bytes	57669d4bd22782ca39d99f71767443bf926be4af	57669d4bd22782ca39d99f71767443bf926be4af	same
+relocs	14	14	same
+  reloc	+d	type 20	?CheckCRC@CPersistContext@@IAEXPBD@Z
+  reloc	+17	type 6	$L@+a8
+  reloc	+27	type 20	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z
+  reloc	+3b	type 20	??$GFSerialiseVectorBinaryOut@VCCharString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  reloc	+4f	type 20	??$GFSerialiseVectorBinaryIn@VCCharString@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  reloc	+6f	type 6	??_7?$CPersistContext_TransferableVector@VCCharString@@@@6B@
+  reloc	+74	type 20	?TransferVectorSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z
+  reloc	+90	type 6	??_7?$CPersistContext_TransferableVector@VCCharString@@@@6B@
+  reloc	+99	type 20	?TransferVectorLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z
+  reloc	+a8	type 6	$L@+80
+  reloc	+ac	type 6	$L@+5b
+  reloc	+b0	type 6	$L@+47
+  reloc	+b4	type 6	$L@+33
+  reloc	+b8	type 6	$L@+1b
+IDENTICAL

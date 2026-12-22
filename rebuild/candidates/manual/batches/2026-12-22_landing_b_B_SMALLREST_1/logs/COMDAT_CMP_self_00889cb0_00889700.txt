@@ -1,0 +1,7 @@
+selection	2	2	same
+size	52	52	same
+value	0	0	same
+bytes	ad41b2c8b0c35aab6a8a9e5dd3d97e45e8533b76	ad41b2c8b0c35aab6a8a9e5dd3d97e45e8533b76	same
+relocs	1	1	same
+  reloc	+18	type 20	??0CBlendedEnvironmentTheme@NEnvironmentInternal@@QAE@ABV01@@Z
+IDENTICAL
