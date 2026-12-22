@@ -87,7 +87,7 @@ These need code or build work, not names (probe section 7):
 ## LINK_OWN_NAMES.tsv (2026-12-22): the naming work that still blocks a correct link
 
 695 landed rows that something in the link needs by name, while their name does not lead to them alone (most share it with other rows).
-From the played link of snapshot 60702875d4 (`gen/check_link.py`), against the names on FullDecomp at 14:45; 137 rows respelt since are out.
+From the played link of snapshot 60702875d4 (`gen/check_link.py`), against the names on FullDecomp at 14:27; 137 rows respelt since are out.
 `open_names` = names nobody defines that mean this row; `table_slots` = class tables that cannot be written because a slot is this row;
 `wrong_uses` = uses that retail sends here and the link sends elsewhere (the linker does not report them). Sorted by the sum.
 Of the rows that share a name at most one can have it right: that one keeps it, the others take their own. When the row listed here is the
