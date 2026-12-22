@@ -2854,3 +2854,6 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CSalHrtf.h	naming	claimed	B_LINKREPAIR_1: add-only opt-in FABLE_RETAIL_FILTER3D
 2026-12-22	B	rebuild/include/engine/SalMacroFx.h	naming	claimed	B_LINKREPAIR_1: new header, the three tables of SalMacroFx.obj
 2026-12-22	B	009f20b0,009f2310,009f2390,009f2400,009f2450,009f2500,009f2610,009f2920	naming	claimed	B_LINKREPAIR_2: rows that bind CMemoryAllocator::AllocatorInfo
+2026-12-22	B	rebuild/include/engine/CMemoryAllocator.h	naming	claimed	B_LINKREPAIR_2: replaces the wrong global g_AllocatorInfo by the static member AllocatorInfo; opt-in _STATISTICS
+2026-12-22	B	rebuild/include/engine/CRangeCompressor.h	naming	claimed	B_LINKREPAIR_2: add-only opt-in for its private statics
+2026-12-22	B	rebuild/include/stlport/fable_containers.h	naming	claimed	B_LINKREPAIR_2: add-only opt-in FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS

@@ -1,0 +1,7 @@
+home	landed definer	spelling	what the source shows
+0046496f	00f3a710	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	HEAD 58 bytes, wrong -> draft 52, equal
+00464931	00f3a710	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	HEAD 87 bytes, wrong -> draft 62, equal
+0046496f 00464931	00f3a5d0	same two	HEAD none (local CArray) -> draft both, equal
+0046496f 0045bc09 00464931	00f3a890	erase, operator=, resize of vector<unsigned long>	wrong at HEAD and in the draft (open)
+00f3a270 00f3a5d0 00f3a710	00f3a890	CalcMemoryNeededBitCompressed, TestRangeBias, TestRedundantBitStrip	strong, equal at HEAD and in the draft
+0041cce4 007304c0 0090dfb0 0090e4a0 005cc447	0090d030	see B_ANIMFILTER	wrong at HEAD and in the draft
