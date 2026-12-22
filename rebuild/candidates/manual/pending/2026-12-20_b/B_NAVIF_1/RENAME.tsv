@@ -1,0 +1,8 @@
+old	new	address	note
+?CGroundNavigatorExternalInterface_FindPosZAt@@YIMPAVCGroundNavigatorExternalInterface@@PAXABVC3DVector@@_N@Z	?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z	006cd970	the self (respell_batch)
+?GetNavigationLevelAt@CGroundNavigatorExternalInterface_Methods@@QAEXXZ	?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	006cda00	the self (respell_batch)
+?Run@CThingCreatureBase@@QAEXXZ	?GetNavigationLevelAt@CThingCreatureBase@@QBEJABVC3DVector@@@Z	006cda00	the call / reference to 0x00661D20 (respell_batch)
+?PeekNavigatorOrientation@CGroundNavigatorExternalInterface_Methods@@QBE?AVC2DVector@@XZ	?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	006cda50	the self (respell_batch)
+?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface_Methods@@QBEMJ@Z	?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	006cdae0	the self (respell_batch)
+?Clone@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@XZ	?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ	006ce650	the self (respell_batch)
+?Construct@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@PAVCGroundNavigatorExternalInterface@@@Z	??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z	006ce650	the call / reference to 0x006CE670 (respell_batch)

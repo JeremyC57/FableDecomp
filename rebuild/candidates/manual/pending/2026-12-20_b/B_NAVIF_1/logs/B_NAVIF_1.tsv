@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006cd970	B6	self	self	hand_port	?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z	006cd970	
+006cda00	B6	self	self	hand_port	?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	006cda00	
+006cda50	B6	self	self	hand_port	?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	006cda50	
+006cdae0	B6	self	self	hand_port	?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	006cdae0	
+006ce650	B6	self	self	hand_port	?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ	006ce650	
+00661d20	B6	binder	binder	hand_port	?GetNavigationLevelAt@CThingCreatureBase@@QBEJABVC3DVector@@@Z	006cda00	
+006ce670	B6	binder	binder	hand_port	??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z	006ce650	
