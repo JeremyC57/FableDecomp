@@ -1,0 +1,15 @@
+scan of NE3_CODA_ENV_1 in wt_ne3 at d6648a2c35 19:41:13
+object of 00c40750 from the draft
+object of 00c40800 from the draft
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 9 new selves (orphan cache census)
+strong-definition pre-check: 15 row objects, 6 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 11 new selves (0 homes define no copy, 0 anonymous-namespace), 150 candidate objects read (2 landed compiled, 0 not compilable), 6 define the self: 6 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+00c33100 DIFFERS GATE2 BAD
+00c3cec0 DIFFERS GATE2 BAD
+00c3dde0 DIFFERS GATE2 BAD
+01214f60 DIFFERS GATE2 BAD
+01215040 DIFFERS GATE2 BAD
+VT NE3_CODA_ENV_1 objects 6 ok 0 same_as_HEAD 1 differ 5
+GATE5 NE3_CODA_ENV_1 rows 15 leaf_bad 0 reached_new 0 reached_changed 0
+STRONGDEF NE3_CODA_ENV_1 EXIT 0 19:41:56

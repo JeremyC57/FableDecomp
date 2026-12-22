@@ -1,0 +1,16 @@
+address	leaf
+00c1c230	??1CAudioResources@@QAE@XZ
+00c33100	??3CCodaObjectBase@@SAXPAX@Z
+00c33990	_CODA_EnvironmentRelease@4
+00c3cec0	??1CCodaEnvironment@@UAE@XZ
+00c3d0f0	??_ECCodaEnvironment@@UAEPAXI@Z
+00c3d6a0	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z
+00c3dde0	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+00c3e730	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z
+00c40830	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z
+00c4e3c0	?ApplyListenerProperties@CEAXManager@@QAEHPBU_EAXLISTENERPROPERTIES@@@Z
+00c52980	?SetListenerProperty@CEAXManager@@QAEJPBXKPAXK@Z
+01214f60	??1CCodaEnvironment@@UAE@XZ
+01215040	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+00c40750	?Create@CCodaEnvironment@@QAEHXZ
+00c40800	?Release@CCodaEnvironment@@QAEXXZ

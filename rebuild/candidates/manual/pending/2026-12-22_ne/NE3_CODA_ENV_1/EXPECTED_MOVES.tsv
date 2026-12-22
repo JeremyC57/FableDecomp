@@ -1,0 +1,12 @@
+address	from	to
+00c33990	standin	agree_descriptive
+00c3cec0	split_unknown	agree_descriptive
+00c3d6a0	split_unknown	agree_descriptive
+00c3dde0	split_unknown	agree_descriptive
+00c3e730	split_unknown	agree_descriptive
+00c40750	split_unknown	agree_descriptive
+00c40800	split_unknown	agree_descriptive
+00c40830	split_unknown	agree_descriptive
+00c40d10	split_unknown	agree_unverified
+01214f60	agree_unverified	agree_std
+01215040	agree_unverified	agree_std
