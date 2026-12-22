@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+0065d639	_global	IS_THING_DEAD<CThingAICreature*>	IsThingAlive_ptr_0065d639	_global
+004942c3	std::vector<CSubtitleRenderer::CEmbeddedHighlight, std::allocator<CSubtitleRenderer::CEmbeddedHighlight> >	push_back	PushBack_CElement20_00493617_004942c3	_global
+00987700	CMatrix4x4	CMatrix4x4	ReturnParam_Identity_00987700	_global
