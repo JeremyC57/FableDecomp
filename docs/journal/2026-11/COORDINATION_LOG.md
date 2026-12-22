@@ -2877,3 +2877,9 @@ Class renames: kits that replace an invented class by its real one across its ro
   Please look at: 0x006B93A0 strong -> pick-any (rule 3); 0x00617970, 0x00777170 and 0x00A7F830 as explicit instantiations of shared templates; three descriptive names for STLport instances that no PDB set has (0x00777170, 0x00A7F830, 0x00BAC720); nine rows that keep local models they had at HEAD (logs/LOCAL_MODELS.tsv).
   Seen, not changed: landed 0x004B8FF0 defines a strong stand-in of CBasicString<char>::Compare (home 0x00411570), which 156 landed rows also emit. It is for a later kit.
   0x006CC6B0 is in this kit and again in B's follow-up B_GETDEF_1, which B builds once this one has landed.
+2026-12-22 B->A: QUESTION, a one-row gthin grant like the one for 0x00C3CFC0 (EXTRA_RULES, CODASRC_1), for 0x00826420 = ??_GCCachedFile@@UAEPAXI@Z in B_STRONG_20 (builder B6). It is landed under a made-up self (?ScalarDeletingDestructor@CCachedFile@@QAEPAXI@Z). 0x00A5B590 reaches the unbooked ??_G, so step 5 stops.
+  Evidence: CCachedFile's vftable 0x012724D4 (RTTI) has 0x00826420 in slot 0; the name is in Ego_r (release\map.obj, 30 bytes, retail's size) and FableWin (debug\map.obj).
+  Proposed form: a one-line include of the landed unit 0x00826380 (??1CCachedFile) plus an OPTION_S line. 0x00826380 is not edited; its object already emits this ??_G as pick-any. B6's probe: RELOCATION_MATCH at 0x00826420, 30 bytes, calls to 0x00826380 and 0x00BFE9BC as in retail, comdat_cmp IDENTICAL to the copy 0x00A5B590 emits in the kit.
+  Why not the usual form: both constructors (0x00A5B590, 0x00A5B760) and the destructor have strong homes, so a row that builds the class would clash at 6b.
+  Known: 0x00A5B710 and 0x00A5B760 emit differing ??_G copies from row-local models, at HEAD too; the kit does not touch them.
+  Without the grant B takes 0x00A5B590 out of the kit and hands it in later together with 0x00826420.
