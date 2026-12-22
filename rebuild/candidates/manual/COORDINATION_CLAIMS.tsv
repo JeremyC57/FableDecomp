@@ -2666,3 +2666,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00476cbb,00478dd6,0047a1e9,00cd36df,00cd378d,00cd3a79,00cd3dcd	naming	claimed	VECCLEAR_1
 2026-12-22	B	004e3d4a,004e493e	naming	claimed	TREE_ERASE_2 callers
 2026-12-22	B	004c4f70,004c4a20,007929a0,00797ca0,007ae1d0	naming	claimed	TREEIT_DEC callers
+2026-12-22	B	0059474e	naming	claimed	CTXDEF_PAIR
