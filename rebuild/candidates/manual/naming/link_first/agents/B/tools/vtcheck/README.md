@@ -38,7 +38,8 @@ Also done:
 - Old against new on 92 objects of our lanes: the 114 tables the old tool could read give the same lines. Of the 85 it could not, 18 are OK, 57 are BAD and 10 still have no binding.
 - Step 6, cut out of the patched `land_check.sh`, on 29 real pairs: 22 pass, and 7 DirectShow rows stop. Their tables hold empty or stand-in slots that "check by hand" had hidden.
 
-Not done: a whole gate run with the patched script.
+- Step 6 with a table that left the object (0x004317D0, two tables): stops without `VT_GONE.tsv`; passes with it, after the gate compiled the two named landed rows and read their tables.
+- A whole gate run with the patched script, on B_DELDTOR_1: `KIT_B_DELDTOR_1_GATES_PASS`, 212 s, step 6 takes 9 s for nine rows. All nine were plain OK, so that run did not use the new comparison.
 
 ## What to expect
 
