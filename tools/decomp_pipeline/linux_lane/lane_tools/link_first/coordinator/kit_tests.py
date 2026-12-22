@@ -1,6 +1,7 @@
 """kit_tests.py KIT [addr...]: run the behaviour test of every row of a built kit as the landing gate does (verify_and_land.behaviour_of: test alone, then linked with the row object).
 The staged sources, tests and headers are read from the kit's stage/ through a copy of the include tree; the worktree is not changed. The pre-check does not run tests.
-Env S (scratch lane root) and W (a clean worktree that holds rebuild/tests). Keep the output as <kit>/logs/kit_tests.log; ship.sh asks for it (one-gate kits). Written by NE2, 2026-12-22."""
+Env S (scratch lane root) and W (a clean worktree that holds rebuild/tests). Keep the output as <kit>/logs/kit_tests.log; ship.sh asks for it (one-gate kits). Written by NE2, 2026-12-22;
+the same day corrected: tests now see the staged headers and sources (FABLE_HDR_OVERLAY)."""
 import sys,os,re,subprocess,shutil
 from pathlib import Path
 S,W=os.environ['S'],os.environ['W']; K=sys.argv[1]; only=set(sys.argv[2:]); os.chdir(W); sys.path[:0]=[W+'/tools/decomp_pipeline']; a_=sys.argv; sys.argv=['x']; import verify_and_land as V; sys.argv=a_
@@ -14,7 +15,9 @@ V.run_tool=_rt
 KD=S+'/codex_review/kits/'+K; T=Path(S+'/kit_tests/'+K+'.'+str(os.getpid())); shutil.rmtree(T,ignore_errors=True); (T/'w').mkdir(parents=True)
 shutil.copytree('rebuild/include',T/'rebuild/include')
 if os.path.isdir(KD+'/stage/rebuild/include'): shutil.copytree(KD+'/stage/rebuild/include',T/'rebuild/include',dirs_exist_ok=True)
-PS=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); LT='tools/decomp_pipeline/linux_lane/lane_tools/'; e=V.env(); bad=0
+PS=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); LT='tools/decomp_pipeline/linux_lane/lane_tools/'; bad=0
+os.environ['FABLE_HDR_OVERLAY']=str(T/'rebuild/include'); e=V.env()   # the copy is searched before rebuild/include, also for ../src (a '/I/unix/path' switch does not survive tool_args under Wine)
+assert T.name in e['INCLUDE'].split(';')[1],e['INCLUDE']
 rows=[r for r in open(KD+'/rows.txt').read().split() if not only or r in only]
 def f(k,p):
     q=KD+'/stage/rebuild/'+k+'/'+p; return q if os.path.exists(q) else 'rebuild/'+k+'/'+p
@@ -25,7 +28,7 @@ for a in rows:
     s=T/'rebuild/src/compiled'/g('Source'); o=T/'w'/(a+'.obj'); fl=[x for x in g('CompilerFlags').split() if x not in('/O2','/Oy','/W3')]
     r=subprocess.run(['timeout','200','nice','-n','10','python3','-I',LT+'c32x/fx/cc.py',str(s),str(o),'-I'+str(T/'rebuild/include')]+fl,capture_output=True,text=True)
     if not o.exists(): print(a,'ROW_COMPILE_FAIL',(r.stdout+r.stderr)[-300:]); bad+=1; continue
-    t=open(f('tests',g('TestSource'))).read(); old=V.cl; V.cl=lambda x,y,old=old:old(x[:-1]+['/I'+str(T/'rebuild/include')]+x[-1:],y)
-    res=V.behaviour_of(t,a,g('PassPattern'),T/'w',e,o); V.cl=old; print(a,res,flush=True); bad+=res!='PASS'
+    t=open(f('tests',g('TestSource'))).read()
+    res=V.behaviour_of(t,a,g('PassPattern'),T/'w',e,o); print(a,res,flush=True); bad+=res!='PASS'
 shutil.rmtree(T,ignore_errors=True)
 print('KIT_TESTS',K,len(rows),'rows,',bad,'not PASS')
