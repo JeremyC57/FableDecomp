@@ -57,6 +57,10 @@ public:
 #endif
 #ifdef FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31
     void GetAllHelperPointNames(std::vector<CCharString>& names) const;
+#ifdef FABLE_RETAIL_CPHYSICSMESH_GETALLDUMMYOBJECTNAMES
+    // Opt-in (row 0x00A6D090): Ego_r.pdb / FableWin.pdb ?GetAllDummyObjectNames@CPhysicsMesh@@QBEXAAV?$vector@VCCharString@@...@Z. Declaration only.
+    void GetAllDummyObjectNames(std::vector<CCharString>& names) const;     // 0x00A6D090
+#endif
 #ifdef FABLE_RETAIL_CPHYSICSMESH_HELPER_POSITION_PASS33
     // The native mesh-object transform calls this mesh-space lookup at 0x00A6C9C0.
     C3DVector GetHelperPointPositionStatic(const CCharString& name, long index) const;

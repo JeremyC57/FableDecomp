@@ -1,6 +1,6 @@
 // CTCLightningNode::~CTCLightningNode() -- destroy the lightning node component: the LightningBranches vector, the PDef def pointer (released and cleared), the three intelligent pointers, then ~CTCBase
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E769F, length 64 bytes (the plain `??1`).
-// Leaf: ??1CTCLightningNode
+// Leaf: ??1CTCLightningNode@@UAE@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Callees: the vector<CCountedPointer<CLightningBranch>> destructor @ 0x004E40A0 (out of line; manifest label
 // "CActiveFile::OnReadFinished" propagated), the def's virtual slot 1 (Destroy, when its count drops to zero),
@@ -29,6 +29,10 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "stlport/fable_containers.h"
 
 
 struct CDefBase {                                  // counted def: vptr, count at +4
@@ -54,21 +58,15 @@ struct CLightningDefPointer {                      // CDefPointer<CLightningDef 
     }
 };
 
-struct CLightningBranchVector {                    // STLport vector<CCountedPointer<CLightningBranch>>
-    CLightningBranchPointer* _M_start;
-    CLightningBranchPointer* _M_finish;
-    CLightningBranchPointer* _M_end_of_storage;
-    CLightningBranchVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CLightningBranchVector();                     // 0x004E40A0
-};
 
 class CTCLightningNode : public CTCBase { public:
+    class CLightningBranch;
     CIntelligentPointer<CThing>       PParent;            // +0x0c
     CIntelligentPointer<const CThing> PSourceOfFaction;   // +0x14
     CIntelligentPointer<CThing>       PSourceOfHit;       // +0x1c
     CLightningDefPointer              PDef;               // +0x24
     long                              Timer;              // +0x28
-    CLightningBranchVector            LightningBranches;  // +0x2c
+    std::vector<CCountedPointer<CLightningBranch> > LightningBranches;  // +0x2c
     CTCLightningNode(CThing* owner) : CTCBase(owner), Timer(0) { }
     virtual void v01();
 };

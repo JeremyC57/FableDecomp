@@ -1,13 +1,18 @@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+// CIntelligentPointer<CVillageTaskCrowd>::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit destructor
+//   (a call of the out-of-line ~CBaseIntelligentPointer), then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_G?$CIntelligentPointer@VCVillageTaskCrowd@@@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008FEB05, thiscall, `ret 4`.
+// Name: slot 0 of the vftable 0x0128B0B8, whose RTTI type descriptor is .?AV?$CIntelligentPointer@VCVillageTaskCrowd@@@@.
+// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10, operator delete 0x00BFE9BC. Form of the landed 0x00945D60.
 #pragma optimize("s", on)
-class CBaseObject;
-class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-void* __fastcall CIntelligentPointer_ScalarDeletingDestructor(void* pointer, int, unsigned int flags)
+class CVillageTaskCrowd;
+namespace {
+// Fidelity: scaffolding, not retail: constructing one makes VC7.1 emit this instantiation's vftable and its scalar deleting destructor (the
+// row's leaf). Internal to this TU; never called.
+void EmitIntelligentPointerDeletingDestructor()
 {
-    ((CBaseIntelligentPointer*)(pointer))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    if (flags & 1)
-        operator delete(pointer);
-    return pointer;
+    delete new CIntelligentPointer<CVillageTaskCrowd>;
+}
 }

@@ -1,0 +1,9 @@
+rc=145 LNK2005/LNK1169 lines=8
+0041627f.obj : error LNK2005: "void __stdcall BeginInputLoading(int)" (?BeginInputLoading@@YGXH@Z) already defined in 00416268.obj
+0045334a.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00453327.obj
+004e1b08.obj : error LNK2005: "void __fastcall OnReadFinished(struct AutoTinyActiveFile *)" (?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) already defined in 004df907.obj
+004e40a0.obj : error LNK2005: "void __fastcall OnReadFinished(struct AutoTinyActiveFile *)" (?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) already defined in 004df907.obj
+0065e17c.obj : error LNK2005: "void * __fastcall CIntelligentPointer_ScalarDeletingDestructor(void *,int,unsigned int)" (?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00655164.obj
+008feb05.obj : error LNK2005: "void * __fastcall CIntelligentPointer_ScalarDeletingDestructor(void *,int,unsigned int)" (?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00655164.obj
+00a2b6d0.obj : error LNK2005: "void * __fastcall CMeshData_scalar_deleting_destructor(struct CMeshData *,int,unsigned int)" (?CMeshData_scalar_deleting_destructor@@YIPAXPAUCMeshData@@HI@Z) already defined in 00a2b610.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_NR6_B\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

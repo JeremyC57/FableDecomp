@@ -1,18 +1,13 @@
-#pragma optimize("s",on)
-// Leaf: OnReadFinished
-struct CInner;
-extern void __fastcall Inner_Process_00450a90(CInner* self, int arg, char* out);
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+// std::vector<CEngineLocalDetailLayerDef>::~vector() -- destroy the elements, free the block
+// Leaf: ??1?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045334A, 35 bytes.
+// Identity: its only caller, the deleting destructor of CEngineLocalDetailGeneratorDef 0x00455CAB (vftable 0x01233674), destroys the member Layers at +0x3C (Ego_r.pdb) with it.
+// Form of the landed 0x004DFA35.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+#include "engine/CEngineLocalDetailLayerDef.h"
+#pragma optimize("s", on)
 
-struct CActiveFile {
-    CInner* p;   /* +0x0 */
-    int     arg; /* +0x4 */
-};
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
-{
-    char local;
-    Inner_Process_00450a90(self->p, self->arg, &local);
-    if (self->p != 0)
-        free(self->p);
-}
+template std::vector<CEngineLocalDetailLayerDef >::~vector();

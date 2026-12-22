@@ -1,0 +1,5 @@
+# leaf ?GetAllDummyObjectNames@CPhysicsMesh@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VC3DDummyObject@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VC3DDummyObject@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAE@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z

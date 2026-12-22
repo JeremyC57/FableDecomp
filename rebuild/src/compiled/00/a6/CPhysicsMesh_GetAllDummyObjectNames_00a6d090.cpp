@@ -1,4 +1,5 @@
 // CPhysicsMesh::GetAllDummyObjectNames(std::vector<CCharString>& names) const -- reserve room for every dummy object (56-byte {name, object} records of the DummyObjects map at +0x20) and append each one's name through a for_each functor
+// Leaf: ?GetAllDummyObjectNames@CPhysicsMesh@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6D090, length 65 bytes.
 // Identity: Ego_r.pdb `?GetAllDummyObjectNames@CPhysicsMesh@@QBEXAAV?$vector@VCCharString@@...@Z`;
 // retail CPhysicsMesh keeps the PDB member order with 12-byte vectors (DummyObjects at +0x20).
@@ -10,32 +11,30 @@
 // times 0x92492493 plus the difference, `sar edx,5` (= / 56); the discarded functor result is
 // homed in the dead `names` argument slot (`lea ecx,[esp+14h]`), which needs the functor to have a
 // user constructor (hidden-pointer return) and no user copy constructor (pushed as a plain dword).
-class CCharString { public: void* m_pData; };
-struct SDummyObject {                              // pair<CCharString, C3DDummyObject>, 56 bytes
-    CCharString   m_name;                          // +0x00
-    unsigned char m_object[0x34];                  // C3DDummyObject
-};
-struct CCharStringVector {
-    CCharString* m_pFirst;
-    CCharString* m_pLast;
-    CCharString* m_pEnd;
-    void reserve(unsigned long count);             // 0x004BA7A0
-};
-struct CAddName {
-    CCharStringVector* m_pNames;
-    CAddName(CCharStringVector& names) : m_pNames(&names) { }
-};
-CAddName __fastcall ForEach_AddDummyObjectName(const SDummyObject* first, const SDummyObject* last, CAddName f);   // 0x00A72F40
+// Model: the shared engine/CPhysicsMesh.h, form of the twin 0x00A6D050.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATION
+#define FABLE_RETAIL_PHYSICS_MESH_FILE_MAPS_PASS29
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_CCHARSTRING_SUBSTRING
+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31
+#define FABLE_RETAIL_CPAIR_TO_SINGLE_FIRST_PASS33
+#define FABLE_RETAIL_CPHYSICSMESH_GETALLDUMMYOBJECTNAMES
+#include "engine/CPhysicsMesh.h"
+namespace std {
+template<class I,class Function> Function __fastcall for_each(I first,I last,Function function);
+}
 
-class CPhysicsMesh { public:
-    unsigned char       _pad00[0x20];
-    SDummyObject*       m_pDummyObjectsFirst;      // +0x20 (DummyObjects)
-    SDummyObject*       m_pDummyObjectsLast;       // +0x24
-    void GetAllDummyObjectNames(CCharStringVector& names) const;
-};
-
-void CPhysicsMesh::GetAllDummyObjectNames(CCharStringVector& names) const
+void CPhysicsMesh::GetAllDummyObjectNames(std::vector<CCharString>& names) const
 {
-    names.reserve(m_pDummyObjectsLast - m_pDummyObjectsFirst);
-    ForEach_AddDummyObjectName(m_pDummyObjectsFirst, m_pDummyObjectsLast, CAddName(names));
+    names.reserve(DummyObjects.size());
+    std::for_each(DummyObjects.begin(),DummyObjects.end(),CPairToSingleFirst<std::vector<CCharString> >(names));
 }

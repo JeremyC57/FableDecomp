@@ -1,0 +1,15 @@
+??$_Destroy@PAVCEngineLocalDetailLayerDef@@@std@@YAXPAVCEngineLocalDetailLayerDef@@0@Z
+??$_Destroy@VCEngineLocalDetailLayerDef@@@std@@YAXPAVCEngineLocalDetailLayerDef@@@Z
+??$__destroy@PAVCEngineLocalDetailLayerDef@@V1@@std@@YAXPAVCEngineLocalDetailLayerDef@@00@Z
+??$__destroy_aux@PAVCEngineLocalDetailLayerDef@@@std@@YAXPAVCEngineLocalDetailLayerDef@@0ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@PAVCEngineLocalDetailLayerDef@@V1@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@ABV?$allocator@VCEngineLocalDetailLayerDef@@@1@PAVCEngineLocalDetailLayerDef@@@Z
+??0?$_Vector_base@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@ABV?$allocator@VCEngineLocalDetailLayerDef@@@1@@Z
+??0?$allocator@VCEngineLocalDetailLayerDef@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCEngineLocalDetailLayerDef@@@std@@QAE@XZ
+??0?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@ABV?$allocator@VCEngineLocalDetailLayerDef@@@1@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCEngineLocalDetailLayerDef@@V1@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCEngineLocalDetailLayerDef@@@std@@QAE@XZ
+??_GCEngineLocalDetailGeneratorDef@@UAEPAXI@Z
+?deallocate@?$allocator@VCEngineLocalDetailLayerDef@@@std@@QAEXPAVCEngineLocalDetailLayerDef@@I@Z

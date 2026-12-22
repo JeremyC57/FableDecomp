@@ -1,0 +1,12 @@
+selection	2	2	same
+size	67	30	DIFF
+value	0	0	same
+bytes	70e9da3b9fbc56338149807dd5fdd16e940bc34d	6cfd6ed8ca1781a2ec278bd19e31575b7b8d2012	DIFF
+relocs	6	2	DIFF
+  reloc	+5	type 6	??_7CMemoryFile@@6B@
+  reloc	+a	type 20	?Close@CMemoryFile@@UAEXXZ
+  reloc	+12	type 20	??1CWideString@@QAE@XZ
+  reloc	+1f	type 20	_free
+  reloc	+29	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+36	type 20	??3@YAXPAX@Z
+DIFFERENT

@@ -33,6 +33,11 @@ public:
  // the CAGraphicAppearanceComponent slot override (empty: `ret 4`). Declaration only: an override of the base slot, no new slot, no layout change.
  virtual void GetMeshesUsed(std::vector<CMeshInfo>&) const;
 #endif
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_ISSENTEVERYFRAME
+ // Opt-in (row 0x0077C7D0): Ego_r.pdb / FableWin.pdb ?IsAppearanceSentEveryRenderFrame@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE_NXZ, the
+ // CAGraphicAppearanceComponent slot-4 override. Declaration only: no new slot, no layout change.
+ virtual bool IsAppearanceSentEveryRenderFrame();                          // 4 0x0077C7D0
+#endif
 protected:
  float GetInterpolatedAnimStage(float)const;
  float RotationAmountPerFrame,RotationAngle,OldRotationAngle,AnimStage,LastAnimStage,AnimSpeed;

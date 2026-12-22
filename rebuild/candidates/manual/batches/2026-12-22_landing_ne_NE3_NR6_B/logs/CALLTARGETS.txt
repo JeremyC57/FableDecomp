@@ -1,0 +1,10 @@
+stand-in 004189c2 -> 004ae9c0 ?Start@CNetworkClient@@QAEXXZ | home self ?M@C004ae9c0@@QAEXXZ
+stand-in 004189c2 -> 0098e1b0 ?GFFrameHook@@YIXXZ | home self ?M@C0098e1b0@@QAEXXZ
+stand-in 004189c2 -> 009f8c10 ?Update@CSystemObjectF8@@QAEXXZ | home self ?M@C009f8c10@@QAEXXZ
+stand-in 004189c2 -> 009ac9e0 ?Tick@CSingleton44C6B0@@QAEXJ@Z | home self ?M@C009ac9e0@@QAEXH@Z
+stand-in 004e26f1 -> 004dd3ee ??1CMember16_004dd3ee@@QAE@XZ | home self ?OnReadFinished_9@@YIXPAUCActiveFile@@@Z
+stand-in 004e26f1 -> 004dd3ee ??1CMember16_004dd3ee@@QAE@XZ | home self ?OnReadFinished_9@@YIXPAUCActiveFile@@@Z
+stand-in 004e3ee1 -> 00686830 ??1CTCBase@@QAE@XZ | home self ??1CTCBase@@UAE@XZ
+stand-in 00b2aa50 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b31700 -> 009ebd90 ?push_back@CLongArray@@QAEXABJ@Z | home self ?PushBack_dword_009ebd90@CRetailVector_dword@@QAEXABJ@Z
+CALLTARGETS NE3_NR6_B: 162 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

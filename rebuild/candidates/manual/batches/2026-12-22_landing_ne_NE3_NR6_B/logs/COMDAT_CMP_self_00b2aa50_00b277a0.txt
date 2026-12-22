@@ -1,0 +1,8 @@
+selection	2	2	same
+size	30	30	same
+value	0	0	same
+bytes	ceffc9d06119b3b01771db77eec4a06068527b01	ceffc9d06119b3b01771db77eec4a06068527b01	same
+relocs	2	2	same
+  reloc	+f	type 20	_free
+  reloc	+1a	type 20	??1CEngineComponent@@UAE@XZ
+IDENTICAL

@@ -1,0 +1,4 @@
+# leaf ??1CMeshData@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefPointer_00a2b6f0@@QAE@XZ
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z

@@ -3,7 +3,7 @@
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail 0x004189C2, 438 bytes, `ret 4` after `leave`. PDB ?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z.
 // Callees: the client's empty 0x004AE9C0, __fastcall GFGetTime 0x009E1BC0, GetCurrentGameTime 0x00416231, the two
-//   event-package starters 0x00416268 / 0x0041627F (both labelled BeginInputLoading; the second is the saving one),
+//   input-file starters 0x00416268 (BeginInputSaving) / 0x0041627F (BeginInputLoading; Ego_r.pdb, FableWin.pdb),
 //   CDisplayManager::ChangePresentationInterval(bool, long, bool) 0x009BFF10 (manager 0x013B8390), CWorld slot 13
 //   (+0x34, the world map), the world map's current-region index 0x004FB150 (label "DrawGetEnvironment" is wrong:
 //   it returns +0x9c) and GetRegion 0x004FC180, CUserProfileManager::Get 0x0040D2A0 / Apply 0x0040BC80, the display
@@ -136,10 +136,9 @@ class CMainGameComponent : public CGameComponent {
     CGameComponent*    NextComponentToRun;         // +0x161C4
     protected: double GetCurrentGameTime() const; public:                   // 0x00416231
     protected:
-    void BeginInputLoading(const CWideString& name);
+    void BeginInputSaving(const CWideString& name);    // 0x00416268
+    void BeginInputLoading(const CWideString& name);   // 0x0041627F
     public:
-   // 0x00416268
-    void BeginOutputSaving(const CWideString& name);   // 0x0041627F
     void UpdateForcedTickSpeed();                  // 0x00417747
     void UpdateRegular();                          // 0x004162B5
     protected: void UpdateAverageFrameDuration(double duration); public:         // 0x00416202
@@ -155,9 +154,9 @@ bool CMainGameComponent::Run(CGameComponent** next)
     Quit = false;
     LastRenderFrameStartTime = GetCurrentGameTime();
     if (g_LoadEventPackages)
-        BeginInputLoading(GInputFileName);
+        BeginInputSaving(GInputFileName);
     else if (g_SaveEventPackages)
-        BeginOutputSaving(GInputFileName);
+        BeginInputLoading(GInputFileName);
     if (g_PresentationInterval)
         GPDisplayManager->ChangePresentationInterval(g_PresentationInterval, 1, true);
     else {

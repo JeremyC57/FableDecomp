@@ -1,0 +1,6 @@
+??0CRefPointer@@QAE@ABU0@@Z
+??1CRefPointer@@QAE@XZ
+?AddRef@CRefCounted@@QAEXXZ
+?Get@CMemoryAllocator@@SIPAV1@XZ
+?GetPointer@CRegion@@QBE?AUCRefPointer@@XZ
+?Release@CRefCounted@@QAEXXZ

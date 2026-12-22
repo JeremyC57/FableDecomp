@@ -1,0 +1,5 @@
+includer	004120c0	rebuild/src/compiled/00/41/CMemoryFile_scalardeletingdestructor_004120c0.cpp	../src/compiled/00/41/CMemoryFile_CMemoryFile_00412020.cpp	rebuild/src/compiled/00/41/CMemoryFile_CMemoryFile_00412020.cpp	carried
+includer	00a2b6d0	rebuild/src/compiled/00/a2/C3DMeshInfoCMeshData_scalardeletingdestructor_00a2b6d0.cpp	../src/compiled/00/a2/CMeshData_CMeshData_00a2b6f0.cpp	rebuild/src/compiled/00/a2/CMeshData_CMeshData_00a2b6f0.cpp	carried
+includer	00b2aa50	rebuild/src/compiled/00/b2/CTCInventoryItem_OnDie_00b2aa50.cpp	../src/compiled/00/b3/CEngineCamera_CEngineCamera_00b31700.cpp	rebuild/src/compiled/00/b3/CEngineCamera_CEngineCamera_00b31700.cpp	carried
+includer	00b31c70	rebuild/src/compiled/00/b3/CEngineCamera_scalardeletingdestructor_00b31c70.cpp	../src/compiled/00/b3/CEngineCamera_CEngineCamera_00b31700.cpp	rebuild/src/compiled/00/b3/CEngineCamera_CEngineCamera_00b31700.cpp	carried
+include_gate: 42 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 5 src/compiled include(s) checked in 93 file(s)

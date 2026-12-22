@@ -1,0 +1,8 @@
+00455876 no-home debt copy changed: ??$_Destroy@PAVCLensFlareElementDef@@@std@@YAXPAVCLensFlareElementDef@@0@Z
+00455876 no-home debt copy changed: ??$__destroy@PAVCLensFlareElementDef@@V1@@std@@YAXPAVCLensFlareElementDef@@00@Z
+00455876 no-home debt copy changed: ??_GCSkyDef@@UAEPAXI@Z
+00455876 no-home debt copy changed: ?deallocate@?$allocator@VCLensFlareElementDef@@@std@@QAEXPAVCLensFlareElementDef@@I@Z
+00455c8a no-home debt copy changed: ??$_Destroy@PAVCEngineLocalDetailLayerDef@@@std@@YAXPAVCEngineLocalDetailLayerDef@@0@Z
+00455c8a no-home debt copy changed: ??$__destroy@PAVCEngineLocalDetailLayerDef@@V1@@std@@YAXPAVCEngineLocalDetailLayerDef@@00@Z
+00455c8a no-home debt copy changed: ??_GCEngineLocalDetailGeneratorDef@@UAEPAXI@Z
+00455c8a no-home debt copy changed: ?deallocate@?$allocator@VCEngineLocalDetailLayerDef@@@std@@QAEXPAVCEngineLocalDetailLayerDef@@I@Z

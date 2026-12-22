@@ -1,0 +1,11 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	033c1e03ede39119aa2d32386c15cc75c05fa60f	033c1e03ede39119aa2d32386c15cc75c05fa60f	same
+relocs	5	5	same
+  reloc	+5	type 6	??_7CMemoryFile@@6B@
+  reloc	+a	type 20	?Close@CMemoryFile@@UAEXXZ
+  reloc	+12	type 20	??1CWideString@@QAE@XZ
+  reloc	+1f	type 20	_free
+  reloc	+2a	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+IDENTICAL

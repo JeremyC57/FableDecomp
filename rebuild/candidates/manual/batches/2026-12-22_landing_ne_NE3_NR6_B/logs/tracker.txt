@@ -1,0 +1,46 @@
+moves 43 expected 43
+
+MOVE	00412020	split_unknown	->	agree_pdb	1	??1CMemoryFile@@UAE@XZ
+MOVE	00412070	rtti_identified	->	agree_pdb	1	?GetPathname@CMemoryFile@@UBE?AVCWideString@@XZ
+MOVE	004120c0	rtti_identified	->	agree_pdb	1	??_GCMemoryFile@@UAEPAXI@Z
+MOVE	00415e84	standin	->	agree_descriptive	1	?ValidateDefinitions@CMainGameComponent@@IAEXXZ
+MOVE	00416268	split_fixable	->	agree_pdb	1	?BeginInputSaving@CMainGameComponent@@IAEXABVCWideString@@@Z
+MOVE	0041627f	split_unknown	->	agree_pdb	1	?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z
+MOVE	00450a90	split_unknown	->	agree_std	1	??$__destroy_aux@PAVCEngineLocalDetailLayerDef@@@std@@YIXPAVCEngineLocalDetailLayerDef@@0ABU__false_type@0@@Z
+MOVE	00453327	split_unknown	->	agree_pdb	1	??1?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@XZ
+MOVE	0045334a	split_unknown	->	agree_pdb	1	??1?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@XZ
+MOVE	004ba7a0	split_fixable	->	agree_pdb	1	?reserve@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z
+MOVE	004df907	split_unknown	->	agree_pdb	1	??1?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAE@XZ
+MOVE	004dfc27	split_unknown	->	agree_std	1	??$__destroy_aux@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YIXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@0ABU__false_type@0@@Z
+MOVE	004e1b08	split_unknown	->	agree_pdb	1	??1?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@XZ
+MOVE	004e40a0	split_unknown	->	agree_pdb	1	??1?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@XZ
+MOVE	00655164	standin	->	agree_pdb	1	??_G?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAEPAXI@Z
+MOVE	0065e17c	standin	->	agree_pdb	1	??_G?$CIntelligentPointer@VCThingTrackNode@@@@UAEPAXI@Z
+MOVE	0077c7d0	standin	->	agree_pdb	1	?IsAppearanceSentEveryRenderFrame@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE_NXZ
+MOVE	00819720	split_unknown	->	agree_descriptive	1	??$__copy_backward@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00819a60	split_unknown	->	agree_std	1	??$__unguarded_linear_insert@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@U10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+MOVE	0081a9e0	split_unknown	->	agree_std	1	??$__unguarded_insertion_sort_aux@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@00V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+MOVE	0081be80	standin	->	agree_std	1	??$__linear_insert@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0U10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+MOVE	0081c5f0	split_unknown	->	agree_std	1	??$__insertion_sort@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+MOVE	0081d400	split_unknown	->	agree_std	1	??$__final_insertion_sort@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+MOVE	00824e40	standin	->	agree_descriptive	1	?clear@?$_Rb_tree@_K_KU?$_Identity@_K@std@@U?$less@_K@2@V?$allocator@_K@2@@std@@QAEXXZ
+MOVE	008ee900	standin	->	agree_pdb	1	??1Mass@@UAE@XZ
+MOVE	008feb05	standin	->	agree_pdb	1	??_G?$CIntelligentPointer@VCVillageTaskCrowd@@@@UAEPAXI@Z
+MOVE	009e9390	split_fixable	->	agree_pdb	1	?Close@CMemoryFile@@UAEXXZ
+MOVE	009f4cf0	split_fixable	->	agree_pdb	1	?StreamInputsToFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z
+MOVE	009f5e10	split_fixable	->	agree_pdb	1	?StreamInputsFromFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z
+MOVE	00a11810	standin	->	agree_pdb	1	?GetAllDummyObjectNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	00a200b0	standin	->	agree_descriptive	1	?_M_leftmost@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@XZ
+MOVE	00a23ff0	standin	->	agree_pdb	1	?IsResourceLoaded@CMeshData@CPhysicsMeshInfo@@UBE_NXZ
+MOVE	00a2b610	standin	->	agree_pdb	1	??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z
+MOVE	00a2b630	split_fixable	->	agree_pdb	1	??1CMeshData@CPhysicsMeshInfo@@UAE@XZ
+MOVE	00a2b6d0	standin	->	agree_pdb	1	??_GCMeshData@C3DMeshInfo@@UAEPAXI@Z
+MOVE	00a2b6f0	split_unknown	->	agree_pdb	1	??1CMeshData@C3DMeshInfo@@UAE@XZ
+MOVE	00a6d090	split_unknown	->	agree_pdb	1	?GetAllDummyObjectNames@CPhysicsMesh@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	00a72f40	split_unknown	->	agree_std	1	??$for_each@PBU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@@std@@YI?AV?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@PBU?$pair@VCCharString@@VC3DDummyObject@@@0@0V1@@Z
+MOVE	00aad110	standin	->	agree_pdb	1	??0CWaveLoader@@QAE@XZ
+MOVE	00b2aa50	split_unknown	->	agree_pdb	1	??1CEngineCamera@@UAE@XZ
+MOVE	00b31c70	rtti_identified	->	agree_pdb	1	??_GCEngineCamera@@UAEPAXI@Z
+MOVE	0122e0fc	split_fixable	->	agree_pdb	1	
+MOVE	01288230	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -6,33 +6,22 @@
 // construct the camera.
 // Callees: CEngineComponent::CEngineComponent 0x00B59710 (vptr, a dword, two flags), retail vector<long>
 // push_back 0x009EBD90, free 0x00BFEA14.
-// Layout: engine/CEngineCamera.h is the PDB layout, where DebugScript (a CArray) is 16 bytes; the retail
-// array is 12 (first/last/end), so CurrentDebugScriptElement and DebugScriptRunning sit at +0x214/+0x218
-// instead of +0x218/+0x21C -- the class is modelled locally for that reason.
+// Layout: engine/CEngineCamera.h (retail branch): the DebugScript array is 12 bytes, CurrentDebugScriptElement and DebugScriptRunning
+// sit at +0x214 / +0x218. The unit also holds the class's implicit destructor (0x00B2AA50) and its deleting destructor (0x00B31C70).
 // Shape: the embedded CEngineCameraDesc and the DebugScript array have inline constructors (the byte at
 // desc+0x68 and the three array words are stored right after the vtable); the scalar defaults are body
 // assignments in source order (both viewport overrides -1, the camera/window pointers, the debug state).
 // The flag branch holds a local array (three zero words at [esp+0Ch]) filled by eight `push_back(3)`
 // calls -- the constant temporary is re-stored every iteration in the dead flag argument slot -- and its
 // inline destructor frees the storage when it is non-null.
+#define FABLE_RETAIL_CENGINECAMERA_POSITION
+#define FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECAMERADESC_DEFAULT_CTOR_PASS26
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCHARSTRING
 #include <stdlib.h>
-
-class CEngineComponent { public:                          // vtable 0x012A2544
-    virtual void v00();
-    long GlobalPointerAddress;                                      // +0x04
-    bool m_enabled;                                // +0x08
-    bool KeepAlive;                                      // +0x09
-    CEngineComponent();                            // 0x00B59710
-};
-
-class CCamera;
-class C2DBoxF;
-
-struct CEngineCameraDesc {                         // 0x6C bytes
-    unsigned char m_data[0x68];
-    bool m_valid;                                  // +0x68
-    CEngineCameraDesc() : m_valid(false) {}
-};
+#include "fable_string.h"
+#include "engine/CEngineCamera.h"
 
 struct CLongArray {                                // retail vector<long>: first / last / end of storage
     long* m_pFirst;
@@ -41,28 +30,6 @@ struct CLongArray {                                // retail vector<long>: first
     CLongArray() : m_pFirst(0), m_pLast(0), m_pEnd(0) {}
     ~CLongArray() { if (m_pFirst) free(m_pFirst); }
     void push_back(const long& value);             // 0x009EBD90
-};
-
-struct CDebugScriptArray {                         // CArray<CEngineCamera::CDebugScriptElement>, retail 12 bytes
-    void* m_pFirst;
-    void* m_pLast;
-    void* m_pEnd;
-    CDebugScriptArray() : m_pFirst(0), m_pLast(0), m_pEnd(0) {}
-};
-
-class CEngineCamera : public CEngineComponent { public:
-    CCamera* GameCamera;                           // +0x0C
-    C2DBoxF* GameWindow;                           // +0x10
-    CEngineCameraDesc CameraDesc;                  // +0x14
-    unsigned char m_transforms[0x180];             // +0x80 view/inverse/projection matrices, look vector, frustum planes
-    long ConsoleOverrideViewPortWidth;             // +0x200
-    long ConsoleOverrideViewPortHeight;            // +0x204
-    CDebugScriptArray DebugScript;                 // +0x208
-    long CurrentDebugScriptElement;                // +0x214
-    bool DebugScriptRunning;                       // +0x218
-    double DebugScriptElementStartTime;            // +0x220
-    virtual void v01();
-    CEngineCamera(bool buildDebugScript);
 };
 
 CEngineCamera::CEngineCamera(bool buildDebugScript)

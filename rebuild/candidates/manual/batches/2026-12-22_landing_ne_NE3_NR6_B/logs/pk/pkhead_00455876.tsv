@@ -1,0 +1,17 @@
+# leaf ??0CSkyDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCLensFlareElementDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCLensFlareElementDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCLensFlareElementDef@@V1@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCLensFlareElementDef@@@std@@QAEXPAVCLensFlareElementDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCLensFlareElementDef@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCLensFlareElementDef@@@std@@YAXPAVCLensFlareElementDef@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCLensFlareElementDef@@V1@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@ABV?$allocator@VCLensFlareElementDef@@@1@PAVCLensFlareElementDef@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCLensFlareElementDef@@@std@@YAXPAVCLensFlareElementDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@ABV?$allocator@VCLensFlareElementDef@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCLensFlareElementDef@@V1@@std@@YAXPAVCLensFlareElementDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@ABV?$allocator@VCLensFlareElementDef@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCLensFlareElementDef@@@std@@YAXPAVCLensFlareElementDef@@0@Z
+NEQ	NEQ	00453327	b,c	pickany	50	35	n	y	??1?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	00455899	nohome	pickany	40	38	n	y	??_GCSkyDef@@UAEPAXI@Z

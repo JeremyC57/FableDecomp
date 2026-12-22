@@ -137,6 +137,13 @@ public:
  // ?SetHasInputFocus@CInputManager@@QAEX_N@Z, out of line at 0x009F4E20 (landed). Declaration only; no layout change.
  void SetHasInputFocus(bool hasFocus);                                                                 // 0x009F4E20
 #endif
+#ifdef FABLE_RETAIL_CINPUTMANAGER_STREAMINPUTS
+public:
+ // Opt-in (rows 0x00416268, 0x0041627F): Ego_r.pdb / FableWin.pdb ?StreamInputsToFile@ / ?StreamInputsFromFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z.
+ // Declarations only; no layout change.
+ void StreamInputsToFile(const class CVersion& version, const class CWideString& file_name);           // 0x009F4CF0
+ void StreamInputsFromFile(const class CVersion& version, const class CWideString& file_name);         // 0x009F5E10
+#endif
 };
 FABLE_STATIC_ASSERT_AT(60, sizeof(CInputManager) == 0x80);
 #ifdef FABLE_RETAIL_CINPUTMANAGER_JOYSTICKQUEUE

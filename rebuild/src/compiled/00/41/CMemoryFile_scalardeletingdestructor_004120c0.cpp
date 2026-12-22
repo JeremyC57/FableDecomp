@@ -1,28 +1,6 @@
-class CMemoryFile { public:
-    void* vptr;      // +0x0
-    char pad4[0x0C]; // +0x4 .. +0x10
-    void* member10;  // +0x10
-    char pad14[0x0C];// +0x14 .. +0x20
-    char Pathname; // +0x20 CWideString (destructed via ecx=esi+0x20; retail STLport layout: CArray 0xc puts Opened at +0x1c)
-};
-
-extern const void* CMemoryFile_vtbl[];
-extern void __fastcall Cleanup_5d72d0(void* file);
-class CWideString { public:
-    ~CWideString();   // 0x0099B510 (Ego_r.pdb ??1CWideString@@QAE@XZ)
-};
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-extern void __fastcall BaseDtor_588240(void* file);
-
-void* __fastcall CMemoryFile_scalar_deleting_destructor(CMemoryFile* file, void* /*edx*/, unsigned int flags)
-{
-    file->vptr = (void*)CMemoryFile_vtbl;
-    Cleanup_5d72d0(file);
-    ((CWideString*)(&file->Pathname))->~CWideString();
-    if (file->member10)
-        free(file->member10);
-    BaseDtor_588240(file);
-    if (flags & 1)
-        operator delete(file);
-    return file;
-}
+// CMemoryFile::`scalar deleting destructor'(unsigned int) -- run the destructor, then operator delete when bit 0 of the flags is set
+// Leaf: ??_GCMemoryFile@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004120C0.
+// Name: slot 0 of the class table 0x0122E0FC; the class is that of the destructor 0x00412020 (RTTI .?AVCMemoryFile@@). Compiler-generated: the copy of that unit.
+// Pick-any: ??1CAFile@@UAE@XZ, unreferenced, the copy of 0x00401F30 (a jump to ~CBaseClassNonCopyable); PK_DEBT.tsv books it.
+#include "../src/compiled/00/41/CMemoryFile_CMemoryFile_00412020.cpp"

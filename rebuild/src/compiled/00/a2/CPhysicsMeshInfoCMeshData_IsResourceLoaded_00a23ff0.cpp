@@ -1,26 +1,51 @@
-// CClass_00a23ff0::vfunc_4() -- the target at +0x1c's predicate @ 0x009D54E0 (tail-called), or 1 when there is no target
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A23FF0, oracle length 15 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov ecx, dword ptr [ecx + 0x1c] ; test ecx, ecx ; je 0xa23ffc ; jmp 0x9d54e0 ; mov al, 1 ; ret 
-// Tiny-body shape `QueryTarget` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-class CBankFileAsyncData { public:
-public:
-    bool IsFinished() const;   // 0x009D54E0
-};
+// CPhysicsMeshInfo::CMeshData::IsResourceLoaded() const -- the file data's IsFinished, or true when there is no file data
+// Leaf: ?IsResourceLoaded@CMeshData@CPhysicsMeshInfo@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A23FF0, 15 bytes; tail call.
+// Name: slot 4 of the RTTI class table 0x0129CD78 (CPhysicsMeshInfo::CMeshData), in no other table; Ego_r.pdb and FableWin.pdb list the function.
+// Callee: CBankFileAsyncData::IsFinished 0x009D54E0 on FileData (+0x1C, Ego_r.pdb). Class model as in the landed destructor 0x00A2B630 (no shared header declares the nested class).
+// The option set of the landed row 0x00A26D40, which CMeshDataBank needs before it is a complete type.
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CMESHDATABANK
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CMESHDATABANK_CTOR
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
+#define FABLE_RETAIL_C3DMESHINFO_RESET
+#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
+#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
+#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
+#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+#define FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
+#include "engine/CMeshDataBank.h"
+#include "engine/C3DMeshInfo.h"
+#include "engine/C3DAnimationInfo.h"
+#include "engine/CPhysicsMeshInfo.h"
+#include "engine/CBankFileDataTypeCount.h"
 
-struct CClass_00a23ff0 {
-    unsigned char _pad[0x1c];
-    CBankFileAsyncData* m_pTarget;                    // +0x1c
-    bool vfunc_4();
-};
-
-bool CClass_00a23ff0::vfunc_4()
+bool CPhysicsMeshInfo::CMeshData::IsResourceLoaded() const
 {
-    if (m_pTarget)
-        return m_pTarget->IsFinished();
+    if (!FileData.IsNull())
+        return FileData->IsFinished();
     return true;
 }

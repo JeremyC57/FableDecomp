@@ -1,37 +1,10 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::_Rb_tree<unsigned __int64, unsigned __int64, _Identity<unsigned __int64>, ..>::clear() -- STLport 4.6 _tree.h
+// Leaf: ?clear@?$_Rb_tree@_K_KU?$_Identity@_K@std@@U?$less@_K@2@V?$allocator@_K@2@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00824E40.
+// Name (descriptive): the clear body of the tree whose _M_erase is 0x00824830 (CScriptedMapBrush's ThingsToDelete / ThingsToAdd,
+//   set<unsigned __int64>). Its byte-identical twin 0x0082F310 is taken as set::clear: the lower address is the tree's, as in the landed
+//   ~_Rb_tree / ~map pairs. No caller in retail.
+#define FABLE_RETAIL_STLP_TREE_MERASE_NOINLINE
+#include "stlport/fable_map.h"
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_00824830(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_00824830(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+template void std::_Rb_tree<unsigned __int64, unsigned __int64, std::_Identity<unsigned __int64>, std::less<unsigned __int64>, std::allocator<unsigned __int64> >::clear();

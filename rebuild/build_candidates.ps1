@@ -4034,14 +4034,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453327'
-        Module = '_global'
+        Module = 'std::vector<CLensFlareElementDef>'
         Source = '00/45/CActiveFile_OnReadFinished_00453327.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_00453327_test.cpp'
         PassPattern = 'CActiveFile_00453327_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0045334a'
-        Module = '_global'
+        Module = 'std::vector<CEngineLocalDetailLayerDef>'
         Source = '00/45/CActiveFile_OnReadFinished_0045334a.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_0045334a_test.cpp'
         PassPattern = 'CActiveFile_0045334a_TEST PASS'
@@ -17533,7 +17533,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df907'
-        Module = '_global'
+        Module = 'std::vector<CShopItemDef>'
         Source = '00/4d/CActiveFile_OnReadFinished_004df907.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004df907_test.cpp'
         PassPattern = 'AUTO_TINY_004df907_TEST PASS'
@@ -17575,7 +17575,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e1b08'
-        Module = '_global'
+        Module = 'std::vector<std::pair<CIntelligentPointer<CThing>, long>>'
         Source = '00/4e/CActiveFile_OnReadFinished_004e1b08.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004e1b08_test.cpp'
         PassPattern = 'AUTO_TINY_004e1b08_TEST PASS'
@@ -17596,7 +17596,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e40a0'
-        Module = '_global'
+        Module = 'std::vector<CCountedPointer<CTCLightningNode::CLightningBranch>>'
         Source = '00/4e/CActiveFile_OnReadFinished_004e40a0.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004e40a0_test.cpp'
         PassPattern = 'AUTO_TINY_004e40a0_TEST PASS'
@@ -105650,7 +105650,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a11810'
-        Module = '_gapscan'
+        Module = 'CPhysicsMeshObject'
         Source = '00/a1/gapscan_sub00a11810_00a11810.cpp'
         TestSource = '00/a1/gapscan_sub00a11810_00a11810_test.cpp'
         PassPattern = 'PASS_00a11810'
@@ -115929,7 +115929,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aad110'
-        Module = '_gapscan'
+        Module = 'CWaveLoader'
         Source = '00/aa/gapscan_sub00aad110_00aad110.cpp'
         TestSource = '00/aa/gapscan_sub00aad110_00aad110_test.cpp'
         PassPattern = 'PASS_00aad110'
@@ -118204,7 +118204,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008ee900'
-        Module = '_gapscan'
+        Module = 'Mass'
         Source = '00/8e/gapscan_sub008ee900_008ee900.cpp'
         TestSource = '00/8e/gapscan_sub008ee900_008ee900_test.cpp'
         PassPattern = 'PASS_008ee900'

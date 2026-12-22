@@ -100,6 +100,18 @@ public:
     static long FABLE_FASTCALL ConvertSecondsToWF(float);
 #endif
 
+#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_VALIDATEDEFINITIONS
+protected:
+    // Opt-in (row 0x00415E84): Ego_r.pdb / FableWin.pdb ?ValidateDefinitions@CMainGameComponent@@IAEXXZ, empty in retail. Declaration only.
+    void ValidateDefinitions();                                             // 0x00415E84
+#endif
+#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INPUTRECORDING
+protected:
+    // Opt-in (rows 0x00416268, 0x0041627F): Ego_r.pdb / FableWin.pdb ?BeginInputSaving@ / ?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z.
+    // Declarations only.
+    void BeginInputSaving(const class CWideString& file_name);              // 0x00416268
+    void BeginInputLoading(const class CWideString& file_name);             // 0x0041627F
+#endif
 #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INIT_PASS30
 protected:
     // FableWin and Ego_r declarations, called out of line by the native Init.

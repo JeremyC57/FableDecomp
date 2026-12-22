@@ -2271,8 +2271,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004532c3	~vector<CQuickAccessItemButtonGuiDef>	std::vector<CQuickAccessItemButtonGuiDef>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_004532c3.cpp
 004532e6	~vector<CAbilityButtonGuiDef>	std::vector<CAbilityButtonGuiDef>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_004532e6.cpp
 00453309	map	std::map<T_00453309>	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CDisplayManager_CopyBackBufferToTexture_00453309.cpp
-00453327	StdList_Dtor_00453327	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_00453327.cpp
-0045334a	StdList_Dtor_0045334a	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_0045334a.cpp
+00453327	~vector<CLensFlareElementDef>	std::vector<CLensFlareElementDef>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_00453327.cpp
+0045334a	~vector<CEngineLocalDetailLayerDef>	std::vector<CEngineLocalDetailLayerDef>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActiveFile_OnReadFinished_0045334a.cpp
 0045336d	map	std::map<T_0045336d>	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CDisplayManager_CopyBackBufferToTexture_0045336d.cpp
 0045338b	map	std::map<ECombatCreatureType,long,std::less<ECombatCreatureType>,std::allocator<std::pair<ECombatCreatureType const,long>>>	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CDisplayManager_CopyBackBufferToTexture_0045338b.cpp
 004533c5	map	std::map<unsigned long,long,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CDisplayManager_CopyBackBufferToTexture_004533c5.cpp
@@ -7236,7 +7236,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004df8ad	map	std::map<EObjectAugmentationType,CDefString,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CDefString>>>	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CDisplayManager_CopyBackBufferToTexture_004df8ad.cpp
 004df8cb	CopyBackBufferToTexture	CDisplayManager	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_CopyBackBufferToTexture_004df8cb.cpp
 004df8e9	CopyBackBufferToTexture	CDisplayManager	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_CopyBackBufferToTexture_004df8e9.cpp
-004df907	StdList_Dtor_004df907	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CActiveFile_OnReadFinished_004df907.cpp
+004df907	~vector<CShopItemDef>	std::vector<CShopItemDef>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CActiveFile_OnReadFinished_004df907.cpp
 004df92a	map	std::map<T_004df92a>	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CDisplayManager_CopyBackBufferToTexture_004df92a.cpp
 004df956	CopyBackBufferToTexture	CDisplayManager	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_CopyBackBufferToTexture_004df956.cpp
 004df974	map	std::map<T_004df974>	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CDisplayManager_CopyBackBufferToTexture_004df974.cpp
@@ -7486,7 +7486,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e1a59	Copy	CHasNameDef	__thiscall	void	2	CHasNameDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CHasNameDef_Copy_004e1a59.cpp
 004e1a5e	operator=	CHasNameDef	unknown	undefined	0		0	yes	accepted									
 004e1aaf	~vector	std::vector<NPlayerTargeting::CTargetPoint>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004e1aaf.cpp
-004e1b08	StdList_Dtor_004e1b08	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004e1b08.cpp
+004e1b08	~vector<std::pair<CIntelligentPointer<CThing>, long>>	std::vector<std::pair<CIntelligentPointer<CThing>, long>>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004e1b08.cpp
 004e1b5d	erase	std::vector	unknown	undefined	0		0	yes	accepted									
 004e1bbb	StdList_Dtor_004e1bbb	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004e1bbb.cpp
 004e1bd2	clear	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CGroupMemberData>, std::_Select1st<std::pair<unsigned __int64 const, CGroupMemberData>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CGroupMemberData>>>	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CTCCarryable_OnKill_004e1bd2.cpp
@@ -7690,7 +7690,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e4029	`scalar_deleting_destructor'	CTCDExplosiveTrail	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e4029.cpp
 004e4045	~CTCDExplosiveTrail	CTCDExplosiveTrail	__thiscall	void	1	CTCTargetingBase *	1	yes	accepted									
 004e4082	CopyBackBufferToTexture	CDisplayManager	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\global_CopyBackBufferToTexture_004e4082.cpp
-004e40a0	StdList_Dtor_004e40a0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004e40a0.cpp
+004e40a0	~vector<CCountedPointer<CTCLightningNode::CLightningBranch>>	std::vector<CCountedPointer<CTCLightningNode::CLightningBranch>>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004e40a0.cpp
 004e40c3	push_back	std::vector	unknown	undefined	0		0	yes	accepted									
 004e4108	OnKill	CTCCarryable	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CTCCarryable_OnKill_004e4108.cpp
 004e415d	__final_insertion_sort	std	__fastcall	void	3	CThing * *,CThing * *,CThingCompare_BestForTargeting2	1	yes	accepted									
@@ -29677,7 +29677,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008ee790	GetBlendedSwordHitEffect	CMaterialDef	__thiscall	bool	6	CMaterialDef *,long,float,long *,long *,float *	1	yes	accepted									
 008ee850	_M_find	std::_Rb_tree<CUnprovenKey_008ee850, CUnprovenValue_008ee850, CUnprovenKeyOfValue_008ee850, std::less<CUnprovenKey_008ee850>, std::allocator<CUnprovenValue_008ee850>>	unknown	undefined	0		0			discovered	gapscan							
 008ee890	find	std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet>>, std::less<long>, std::allocator<std::pair<long const, CBlendedParticleEffectSet>>>	unknown	undefined	0		0	yes	accepted									
-008ee900	sub_008ee900	_global	unknown	undefined	0		0			discovered	gapscan							
+008ee900	~Mass	Mass	unknown	undefined	0		0			discovered	gapscan							
 008ee910	ScalarDeletingDestructor	Mass	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008ee9b0	Mass	Mass	__thiscall	undefined	1	CResource *	0	yes	accepted									
 008eea30	GetVel	Mass	__thiscall	C2DVector	2	Mass *,C2DVector	1	yes	accepted									
@@ -35968,7 +35968,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a11750	GetNoHelperPoints	CPhysicsMeshObject	unknown	undefined	0		0			discovered	gapscan							
 00a11760	GetHelperPointPositionStatic	CPhysicsMeshObject	unknown	undefined	0		0	yes	accepted									
 00a11800	GetNoDummyObjects	CPhysicsMeshObject	unknown	undefined	0		0			discovered	gapscan							
-00a11810	sub_00a11810	_global	unknown	undefined	0		0			discovered	gapscan							
+00a11810	GetAllDummyObjectNames	CPhysicsMeshObject	unknown	undefined	0		0			discovered	gapscan							
 00a11820	GetAllHelperPointNames	CPhysicsMeshObject	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a1\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00a11820.cpp
 00a11ae0	GetBoundingBoxCentre	CPhysicsMeshObject	__thiscall	C3DVector	1	CPhysicsMeshObject *	1	yes	accepted									
 00a11ba0	GetBoundingBoxZEdge	CPhysicsMeshObject	__thiscall	bool	2	CEngineInternalPrimitiveParticleLine *,C3DVector *	1	yes	accepted									
@@ -39074,7 +39074,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aad060	vfunc_1	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00aad090	vfunc_3	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00aad0d0	`scalar_deleting_destructor'	CSoundReceiverLH	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CLandscapeBackgroundPatch_vectordeletingdestructor_00aad0d0.cpp
-00aad110	sub_00aad110	_global	unknown	undefined	0		0			discovered	gapscan							
+00aad110	CWaveLoader	CWaveLoader	unknown	undefined	0		0			discovered	gapscan							
 00aad150	SaveWaveFile	CWaveLoader	__thiscall	void	3	CWaveLoader *,CWaveFile *,CDataOutputStream *	1	yes	accepted									
 00aad340	ConvertSamplingRate	CWaveFile	__thiscall	void	2	CWaveFile *,ulong	1	yes	accepted									
 00aad5d0	ConvertToMono	CWaveFile	__thiscall	void	1	CWaveFile *	1	yes	accepted									

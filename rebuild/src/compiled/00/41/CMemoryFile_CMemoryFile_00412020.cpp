@@ -1,24 +1,23 @@
-extern void* g_vtbl_CTCInventoryItem;
-extern "C" void __fastcall SomeCleanup(void* self);
-extern "C" void __fastcall SubMemberDtor(void* sub);
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-extern "C" void __fastcall BaseOnDie(void* self);
+// CMemoryFile::~CMemoryFile() -- close the file, then the members and the base (Ego_r.pdb)
+// Leaf: ??1CMemoryFile@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00412020.
+// Identity: stores the vftable 0x0122E0FC (RTTI .?AVCMemoryFile@@), calls CMemoryFile::Close 0x009E9390, destroys Pathname (+0x20) with
+//   ~CWideString 0x0099B510, frees DataBuffer (+0x10), and ends in ~CBaseClassNonCopyable 0x0099A300.
+// Pick-any: ??1CAFile@@UAE@XZ, unreferenced, the copy of 0x00401F30 (a jump to ~CBaseClassNonCopyable); PK_DEBT.tsv books it.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CMEMORYFILE
+#include "fable_string.h"
+#include "engine/CMemoryFile.h"
 
-class CTCInventoryItem { public:
-    void* vtbl;      // +0x00
-    char pad0[0x0C]; // +0x04..0x0F
-    void* PInventory;     // +0x10
-    char pad1[0x0C]; // +0x14..0x1F
-    char sub20[0x04];// +0x20
-};
-
-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
+#pragma inline_depth(0)
+namespace {
+// Fidelity: scaffolding, not retail: calls the class's inline destructor, so that this file emits it as a pick-any copy, as every other unit does.
+void DestroyCMemoryFile(CMemoryFile* object)
 {
-    self->vtbl = &g_vtbl_CTCInventoryItem;
-    SomeCleanup(self);
-    SubMemberDtor(&self->sub20);
-    if (self->PInventory) {
-        free(self->PInventory);
-    }
-    BaseOnDie(self);
+    object->CMemoryFile::~CMemoryFile();
 }
+}
+#pragma inline_depth()

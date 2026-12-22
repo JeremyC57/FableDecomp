@@ -1,0 +1,91 @@
+addr       parity           behav  name
+00412020   RELOCATION_MATCH PASS   ~CMemoryFile
+004189c2   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CNetworkClient (engine/CNetworkClient.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CRoughFrameCounter (engine/CRoughFrameCounter.h)
+004189c2   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004189c2   WARN RELOC_NAME: ?Start@CNetworkClient@@QAEXXZ -> 004ae9c0 labelled '_global::Nop_ret0_004ae9c0'
+004189c2   WARN RELOC_NAME: ?BeginInputSaving@CMainGameComponent@@IAEXABVCWideString@@@Z -> 00416268 labelled 'CMainGameComponent::BeginInputLoading'
+004189c2   WARN RELOC_NAME: ?GFFrameHook@@YIXXZ -> 0098e1b0 labelled '_global::Nop_ret0_0098e1b0'
+004189c2   WARN RELOC_NAME: ?Update@CSystemObjectF8@@QAEXXZ -> 009f8c10 labelled '_global::Nop_ret0_009f8c10'
+004189c2   WARN RELOC_NAME: ?UpdateAverageFrameDuration@CMainGameComponent@@IAEXN@Z -> 00416202 labelled 'CEngineSubPrimitiveBase::operator_new'
+004189c2   WARN RELOC_NAME: ?Tick@CSingleton44C6B0@@QAEXJ@Z -> 009ac9e0 labelled '_global::Nop_ret4_009ac9e0'
+004189c2   RELOCATION_MATCH PASS   Run
+0045334a   RELOCATION_MATCH PASS   ~vector<CEngineLocalDetailLayerDef>
+004e3ee1   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e3ee1   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e3ee1   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004e3ee1   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+004e3ee1   RELOCATION_MATCH PASS   ~CTCDExplosion
+00819a60   MATCH            PASS   __unguarded_linear_insert
+00a23ff0   RELOCATION_MATCH PASS   IsResourceLoaded
+00b2aa50   RELOCATION_MATCH PASS   ~CEngineCamera
+00a2b6d0   WARN STANDIN_LEAF ??_GCMeshData@C3DMeshInfo@@UAEPAXI@Z (catalog C3DMeshInfo::CMeshData::`scalar_deleting_destructor'; names another function)
+00a2b6d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 8
+  00412020 RELOCATION_MATCH CMemoryFile::??1CMemoryFile@@UAE@XZ
+  004189c2 RELOCATION_MATCH CMainGameComponent::?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z
+  0045334a RELOCATION_MATCH std::vector<CEngineLocalDetailLayerDef>::??1?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@XZ
+  004e3ee1 RELOCATION_MATCH CTCDExplosion::??1CTCDExplosion@@QAE@XZ
+  00819a60 MATCH std::??$__unguarded_linear_insert@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@U10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+  00a23ff0 RELOCATION_MATCH CPhysicsMeshInfo::CMeshData::?IsResourceLoaded@CMeshData@CPhysicsMeshInfo@@UBE_NXZ
+  00b2aa50 RELOCATION_MATCH CEngineCamera::??1CEngineCamera@@UAE@XZ
+  00a2b6d0 RELOCATION_MATCH C3DMeshInfo::CMeshData::??_GCMeshData@C3DMeshInfo@@UAEPAXI@Z
+addr       parity           behav  name
+00412070   RELOCATION_MATCH PASS   GetPathname
+00418c3b   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CMemoryFile (engine/CMemoryFile.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CBinaryFileDataWriter (engine/CBinaryFileDataWriter.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00418c3b   RELOCATION_MATCH PASS   GenerateMetFilesFromLugFiles
+00455876   WARN SHARED_HEADER_AVAILABLE CSkyDef (engine/CSkyDef.h)
+00455876   RELOCATION_MATCH PASS   CSkyDef
+004e769f   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e769f   WARN SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
+004e769f   RELOCATION_MATCH PASS   ~CTCLightningNode
+0081a9e0   MATCH            PASS   __unguarded_insertion_sort_aux
+00a2b6f0   RELOCATION_MATCH PASS   ~CMeshData
+00b31700   RELOCATION_MATCH PASS   CEngineCamera
+
+WINS: 7
+  00412070 RELOCATION_MATCH CMemoryFile::?GetPathname@CMemoryFile@@UBE?AVCWideString@@XZ
+  00418c3b RELOCATION_MATCH CMainGameComponent::?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ
+  00455876 RELOCATION_MATCH CSkyDef::??0CSkyDef@@QAE@XZ
+  004e769f RELOCATION_MATCH CTCLightningNode::??1CTCLightningNode@@UAE@XZ
+  0081a9e0 MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@00V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+  00a2b6f0 RELOCATION_MATCH CMeshData::??1CMeshData@C3DMeshInfo@@UAE@XZ
+  00b31700 RELOCATION_MATCH CEngineCamera::??0CEngineCamera@@QAE@_N@Z
+addr       parity           behav  name
+004120c0   WARN STANDIN_LEAF ??_GCMemoryFile@@UAEPAXI@Z (catalog CMemoryFile::`scalar_deleting_destructor'; names another function)
+004120c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00453327   RELOCATION_MATCH PASS   ~vector<CLensFlareElementDef>
+004e26f1   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e26f1   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e26f1   WARN RELOC_NAME: ??1CMember16_004dd3ee@@QAE@XZ -> 004dd3ee labelled '_global::StdList_Dtor_004dd3ee'
+004e26f1   RELOCATION_MATCH PASS   ~CDefPointeeBase_Derived_004e26f1
+007891f8   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007891f8   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007891f8   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+007891f8   RELOCATION_MATCH PASS   ~CTCTrapBase
+00824e40   RELOCATION_MATCH PASS   RbTree_Clear_00824e40
+00a6d090   RELOCATION_MATCH PASS   GetAllDummyObjectNames
+00b31c70   WARN STANDIN_LEAF ??_GCEngineCamera@@UAEPAXI@Z (catalog CEngineCamera::`scalar_deleting_destructor'; names another function)
+00b31c70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  004120c0 RELOCATION_MATCH CMemoryFile::??_GCMemoryFile@@UAEPAXI@Z
+  00453327 RELOCATION_MATCH std::vector<CLensFlareElementDef>::??1?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@XZ
+  004e26f1 RELOCATION_MATCH CDefPointeeBase_Derived_004e26f1::??1CDefPointeeBase_Derived_004e26f1@@UAE@XZ
+  007891f8 RELOCATION_MATCH CTCTrapBase::??1CTCTrapBase@@UAE@XZ
+  00824e40 RELOCATION_MATCH _global::?clear@?$_Rb_tree@_K_KU?$_Identity@_K@std@@U?$less@_K@2@V?$allocator@_K@2@@std@@QAEXXZ
+  00a6d090 RELOCATION_MATCH CPhysicsMesh::?GetAllDummyObjectNames@CPhysicsMesh@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  00b31c70 RELOCATION_MATCH CEngineCamera::??_GCEngineCamera@@UAEPAXI@Z

@@ -1,3 +1,4 @@
+// Leaf: ?CEngineLocalDetailGeneratorDef_scalar_deleting_destructor@@YIPAXPAVCEngineLocalDetailGeneratorDef@@HI@Z
 #pragma optimize("s",on)
 #include <new>
 
@@ -5,11 +6,12 @@
 //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
 //   operator= 0x00431ED0).
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE      // the member vector's destructor is called
 #include "engine/CParentDefClassBase.h"
+#include "stlport/fable_containers.h"
 class CEngineLocalDetailGeneratorDef;
 
-struct CMember { void __fastcall dtor(); };
-extern void __fastcall CMember_dtor_0045334a(CMember* def);
+class CEngineLocalDetailLayerDef;
 
 class CEngineLocalDetailGeneratorDef { public:
   char pad[0x3c];
@@ -17,7 +19,8 @@ class CEngineLocalDetailGeneratorDef { public:
 
 void* __fastcall CEngineLocalDetailGeneratorDef_scalar_deleting_destructor(CEngineLocalDetailGeneratorDef* def, int /*edx*/, unsigned int flags)
 {
-  CMember_dtor_0045334a((CMember*)((char*)def + 0x3c));
+  typedef std::vector<CEngineLocalDetailLayerDef> CLayers;
+  ((CLayers*)((char*)def + 0x3c))->std::vector<CEngineLocalDetailLayerDef>::~vector();   // Layers
   ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
   if (flags & 1) {
     ::operator delete(def);

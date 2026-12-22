@@ -39,6 +39,12 @@ public:
     long GetNoDummyObjects(const CCharString& name) const;              // 0x00A11800
 private:
 #endif
+#ifdef FABLE_RETAIL_CPHYSICSMESHOBJECT_GETALLDUMMYOBJECTNAMES
+    // Opt-in (row 0x00A11810): Ego_r.pdb / FableWin.pdb ?GetAllDummyObjectNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@...@Z. Declaration only.
+public:
+    void GetAllDummyObjectNames(std::vector<CCharString>& names) const;     // 0x00A11810
+private:
+#endif
 #ifdef FABLE_RETAIL_CPHYSICSMESHOBJECT_MATRIX
     // Chunk 756 (row 0x00A11C20): the member's Ego_r.pdb type (CMatrix3x4, same offset and size).
     CMatrix3x4 PositionMatrix;

@@ -39,9 +39,9 @@ CWideString __fastcall GetSoundDir();           // 0x0041A2B0 (L"Data\\Sound\\";
 }
 enum FileAccessType { FILE_ACCESS_2 = 2 };
 class CMemoryFile { public:                            // retail 0x24 bytes (PDB 0x28: the CArray is 12 bytes in retail)
-    long _body[9];
+    long _body[8];                              // after the vptr
     CMemoryFile(const CWideString& path, FileAccessType mode, unsigned long flags);   // 0x009E97B0 (Ego_r + FableWin ??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z)
-    ~CMemoryFile();                             // 0x00412020
+    virtual ~CMemoryFile();                             // 0x00412020
     void DumpToFile();                          // 0x009E9330
 };
 struct CBinaryFileDataWriter {                  // vtable 0x0122ED7C

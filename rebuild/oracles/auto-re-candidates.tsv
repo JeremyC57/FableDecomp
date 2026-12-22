@@ -567,8 +567,8 @@ address	name	length	bytes
 0045322c	_global::StdList_Dtor_0045322c	35	51568bf18b56048b0e8d44240750e8d5d7ffff8b3685f6740756e8c9b77a00595e59c3
 004532c3	std::vector<CQuickAccessItemButtonGuiDef>::~vector<CQuickAccessItemButtonGuiDef>	35	51568bf18b56048b0e8d44240750e866d7ffff8b3685f6740756e832b77a00595e59c3
 004532e6	std::vector<CAbilityButtonGuiDef>::~vector<CAbilityButtonGuiDef>	35	51568bf18b56048b0e8d44240750e85fd7ffff8b3685f6740756e80fb77a00595e59c3
-00453327	_global::StdList_Dtor_00453327	35	51568bf18b56048b0e8d44240750e83ad7ffff8b3685f6740756e8ceb67a00595e59c3
-0045334a	_global::StdList_Dtor_0045334a	35	51568bf18b56048b0e8d44240750e833d7ffff8b3685f6740756e8abb67a00595e59c3
+00453327	std::vector<CLensFlareElementDef>::~vector<CLensFlareElementDef>	35	51568bf18b56048b0e8d44240750e83ad7ffff8b3685f6740756e8ceb67a00595e59c3
+0045334a	std::vector<CEngineLocalDetailLayerDef>::~vector<CEngineLocalDetailLayerDef>	35	51568bf18b56048b0e8d44240750e833d7ffff8b3685f6740756e8abb67a00595e59c3
 004533e3	std::vector<CAppearanceModifierScalingDef,std::allocator<CAppearanceModifierScalingDef>>::~vector	35	51568bf18b56048b0e8d44240750e8bcd6ffff8b3685f6740756e812b67a00595e59c3
 00453406	std::vector<CAbilityTrackDef,std::allocator<CAbilityTrackDef>>::~vector	35	51568bf18b56048b0e8d44240750e8b5d6ffff8b3685f6740756e8efb57a00595e59c3
 00453483	_global::StdList_Dtor_00453483	35	51568bf18b56048b0e8d44240750e854d6ffff8b3685f6740756e872b57a00595e59c3
@@ -2479,16 +2479,16 @@ address	name	length	bytes
 004786ac	_global::StdList_Dtor_004786ac	35	51568bf18b56048b0e8d44240750e80f84fdff8b3685f6740756e849637800595e59c3
 004940e3	_global::StdList_Dtor_004940e3	35	51568bf18b56048b0e8d44240750e8aacafaff8b3685f6740756e812a97600595e59c3
 004df88a	std::vector<class_CIntelligentPointer<class_CThing_const>,_class_std::allocator<class_CIntelligentPointer<class_CThing_const>>>::~vector<class_CIntelligentPointer<class_CThing_const>,_class_std::allocator<class_CIntelligentPointer<class_CThing_const>>>	35	51568bf18b56048b0e8d44240750e804adffff8b3685f6740756e86bf17100595e59c3
-004df907	_global::StdList_Dtor_004df907	35	51568bf18b56048b0e8d44240750e8a3acffff8b3685f6740756e8eef07100595e59c3
+004df907	std::vector<CShopItemDef>::~vector<CShopItemDef>	35	51568bf18b56048b0e8d44240750e8a3acffff8b3685f6740756e8eef07100595e59c3
 004df9cc	std::vector<CPrizeScoreDef>::~vector	35	51568bf18b56048b0e8d44240750e803acffff8b3685f6740756e829f07100595e59c3
 004df9ef	std::vector<CShoveHaPennyRegionDef>::~vector	35	51568bf18b56048b0e8d44240750e8fcabffff8b3685f6740756e806f07100595e59c3
 004dfa12	std::vector<CCardPositionsDef,std::allocator<CCardPositionsDef>>::~vector	35	51568bf18b56048b0e8d44240750e8f5abffff8b3685f6740756e8e3ef7100595e59c3
 004dfa66	std::vector::~vector	35	51568bf18b56048b0e8d44240750e8dcabffff8b3685f6740756e88fef7100595e59c3
 004e1aaf	std::vector<NPlayerTargeting::CTargetPoint>::~vector	35	51568bf18b56048b0e8d44240750e896a3ffff8b3685f6740756e846cf7100595e59c3
-004e1b08	_global::StdList_Dtor_004e1b08	35	51568bf18b56048b0e8d44240750e858a3ffff8b3685f6740756e8edce7100595e59c3
+004e1b08	std::vector<std::pair<CIntelligentPointer<CThing>, long>>::~vector<std::pair<CIntelligentPointer<CThing>, long>>	35	51568bf18b56048b0e8d44240750e858a3ffff8b3685f6740756e8edce7100595e59c3
 004e34b2	std::vector<std::pair<long, CCharString>, std::allocator<std::pair<long, CCharString>>>::~vector	35	51568bf18b56048b0e8d44240750e8bda2ffff8b3685f6740756e843b57100595e59c3
 004e34ec	CVectorMap<long,CIntelligentPointer<CThing>,CKeyPairCompareLess<long,CIntelligentPointer<CThing>>>::~CVectorMap	35	51568bf18b56048b0e8d44240750e8a0a2ffff8b3685f6740756e809b57100595e59c3
-004e40a0	_global::StdList_Dtor_004e40a0	35	51568bf18b56048b0e8d44240750e874bbffff8b3685f6740756e855a97100595e59c3
+004e40a0	std::vector<CCountedPointer<CTCLightningNode::CLightningBranch>>::~vector<CCountedPointer<CTCLightningNode::CLightningBranch>>	35	51568bf18b56048b0e8d44240750e874bbffff8b3685f6740756e855a97100595e59c3
 004e6dd2	std::vector<std::pair<NHitLocations::CHitLocation,long>,std::allocator<std::pair<NHitLocations::CHitLocation,long>>>::~vector	35	51568bf18b56048b0e8d44240750e877aeffff8b3685f6740756e8237c7100595e59c3
 004e76fd	std::vector<NCreatureHitNotification::CFlash,std::allocator<NCreatureHitNotification::CFlash>>::~vector	35	51568bf18b56048b0e8d44240750e85bbfffff8b3685f6740756e8f8727100595e59c3
 004e81c1	std::vector<CAttackHistoryCombo>::~vector	35	51568bf18b56048b0e8d44240750e8ecbfffff8b3685f6740756e834687100595e59c3
@@ -15999,7 +15999,7 @@ address	name	length	bytes
 00a0bde0	CSoundBankLH::vfunc_10	4	8a411cc3
 00a11750	CPhysicsMeshObject::GetNoHelperPoints	8	8b4904e948ae0500
 00a11800	CPhysicsMeshObject::GetNoDummyObjects	8	8b4904e9e8ad0500
-00a11810	sub_00a11810	8	8b4904e978b80500
+00a11810	CPhysicsMeshObject::GetAllDummyObjectNames	8	8b4904e978b80500
 00a16270	CCountedPointer<CNavQuadTree>::DeleteData	11	85c974068b016a01ff10c3
 00a281b0	CCountedPointer<C3DAnimationManager>::DeleteData	11	85c974068b016a01ff10c3
 00a281e0	CCountedPointer<C3DMesh2>::DeleteData	11	85c974068b016a01ff10c3
@@ -17456,7 +17456,7 @@ address	name	length	bytes
 007443e0	sub_007443e0	11	8bc18b4c24048908c20400
 007a6bc0	sub_007a6bc0	3	8b01c3
 009c1220	boost::scoped_ptr<CRenderManager>::get	3	8b01c3
-00aad110	sub_00aad110	3	8bc1c3
+00aad110	CWaveLoader::CWaveLoader	3	8bc1c3
 00c09bc0	PKCTRList<CListItem>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c09bd0	PKCTRList<CListItem>::MorphToTree	12	8bc18b48048b1150ff520cc3
 00c09e40	sub_00c09e40	12	8bc18b48048b1150ff5208c3
@@ -17768,7 +17768,7 @@ address	name	length	bytes
 00581928	sub_00581928	4	6a2758c3
 005dfc70	sub_005dfc70	11	8bc18b4c24088908c20800
 0067f560	NHitLocations::CPhysicalPrimitiveBase::~CPhysicalPrimitiveBase	7	c7017cb92501c3
-008ee900	sub_008ee900	7	c70130822801c3
+008ee900	Mass::~Mass	7	c70130822801c3
 0040fb60	CPersistContext_TransferableVector<ETutorialCategory>::Size	12	8b49048b41042b01c1f802c3
 0045a113	NUISystem::CUILocaleGraphicsDef::GetSizeofClass	4	6a5858c3
 00466426	NSpeechGainManager::CDialogueLayerDef::GetSizeofClass	4	6a4058c3

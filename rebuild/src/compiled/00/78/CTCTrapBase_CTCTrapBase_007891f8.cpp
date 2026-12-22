@@ -1,7 +1,7 @@
 // CTCTrapBase::~CTCTrapBase() -- releases the trap def, destroys the trigger/immune/hit containers and the obstruction pointer, then ~CTCBase (tail jump)
 #include "fable_compiler.h"
 #pragma optimize("s", on)
-// Leaf: ??1CTCTrapBase
+// Leaf: ??1CTCTrapBase@@UAE@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007891F8, length 64 bytes. Called from the deleting destructors
 // 0x007894B7 (CTCTrapBase, vtable 0x0126B7FC slot 0), 0x007894D3 (CTCMeleeTrap, 0x0126B884) and 0x007894EF
@@ -49,21 +49,13 @@ struct CDefPointer {                         // CDefPointer<const CTrapDef>
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "stlport/fable_containers.h"
 
 
-struct CHitThingVector {                     // retail vector<pair<CIntelligentPointer<CThing>,long> >: first, last, end
-    void* first;
-    void* last;
-    void* end;
-    ~CHitThingVector();                      // 0x004E1B08
-};
+typedef std::vector<std::pair<CIntelligentPointer<CThing>, long> > CHitThingVector;   // 12 bytes; ~vector 0x004E1B08
 
-struct CThingPointerVector {                 // retail vector<CIntelligentPointer<CThing> >: first, last, end
-    void* first;
-    void* last;
-    void* end;
-    ~CThingPointerVector();                  // 0x004406D0
-};
+typedef std::vector<CIntelligentPointer<CThing> > CThingPointerVector;   // 12 bytes; ~vector 0x004406D0
 
 class CFadeInFadeOutBase { public:                  // 0x1c bytes, trivially destructible here
     unsigned char _body[0x1c];

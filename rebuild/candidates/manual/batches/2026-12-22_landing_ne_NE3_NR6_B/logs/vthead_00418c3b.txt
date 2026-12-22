@@ -1,0 +1,3 @@
+00418c3b.obj ??_7CBinaryFileDataWriter@@6B@ retail 0122ed7c slots 1 BAD notes 0
+  0 BAD 00418ef7 ?Write@CBinaryFileDataWriter@@UAEXPBXJ@Z want ?Write@CBinaryFileDataWriter@@UAE_NPBXK@Z
+GATE2 BAD

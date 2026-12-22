@@ -39,18 +39,7 @@ public:
 private:
     CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> > Morphs;
 };
-class CSkeletalMorphs {
-public:
-    class CEntry {
-    public:
-        CDefString MorphName;                           // +0x00
-        short Priority;                                 // +0x04
-        bool SupressesLowerMorphs;                      // +0x06 (PDB spelling)
-    };
-    bool GetAllMorphsOfType(unsigned long type, std::vector<CEntry>& entries) const;                // 0x0081AE50
-private:
-    CVectorMap<unsigned long, CEntry, CKeyPairCompareLess<unsigned long, CEntry> > Morphs;
-};
+#include "engine/CSkeletalMorphs.h"
 enum EMeshLocationPoint { MESH_LOCATION_NONE, MESH_LOCATION_POS, MESH_LOCATION_DUMMY, MESH_LOCATION_HELPER };
 class CParticleMorphs {
 public:
@@ -81,9 +70,9 @@ public:
     CParticleMorphs ParticleMorphs;                     // +0x48
     CParticleMorphs IdleParticleMorphs;                 // +0x58
 };
-FABLE_STATIC_ASSERT(sizeof(CTextureMorphEntry) == 0x14);
-FABLE_STATIC_ASSERT(sizeof(CParticleMorphs::CEntry) == 0x24);
-FABLE_STATIC_ASSERT(sizeof(CHeroMorphDef) == 0x68);
+FABLE_STATIC_ASSERT_AT(84, sizeof(CTextureMorphEntry) == 0x14);
+FABLE_STATIC_ASSERT_AT(85, sizeof(CParticleMorphs::CEntry) == 0x24);
+FABLE_STATIC_ASSERT_AT(86, sizeof(CHeroMorphDef) == 0x68);
 class CTCHeroMorph : public CTCAppearanceMorphBase {
 public:
     class CTextureLayer {
@@ -117,8 +106,8 @@ private:
     float Strength, Berserk, Will, Skill, Age, Morality, Fatness, Tan;                              // +0x40
     bool Teenager;                                                                                  // +0x60
 };
-FABLE_STATIC_ASSERT(sizeof(CTCHeroMorph::CTextureLayer) == 0x14);
-FABLE_STATIC_ASSERT(sizeof(CTCHeroMorph) == 0x64);
+FABLE_STATIC_ASSERT_AT(120, sizeof(CTCHeroMorph::CTextureLayer) == 0x14);
+FABLE_STATIC_ASSERT_AT(121, sizeof(CTCHeroMorph) == 0x64);
 #ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
 // Nested opt-in (rows 0x00721A50 0x0071D3B0 0x0071DBD0 0x0071DE80): STLport's __uninitialized_copy (0x00720270) and __uninitialized_fill_n
 // (0x00720310) of the texture-layer pair, visible and out of line. Fidelity: scaffolding, not retail: retail expands CCompositeBlendDesc's

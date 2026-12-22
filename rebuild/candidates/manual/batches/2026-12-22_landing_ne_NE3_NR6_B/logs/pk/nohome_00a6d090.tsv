@@ -1,0 +1,4 @@
+??0?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAE@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+?begin@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VC3DDummyObject@@@2@XZ
+?end@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VC3DDummyObject@@@2@XZ
+?size@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@QBEIXZ

@@ -23,9 +23,13 @@ public:
         unsigned short BitsPerSample;       // +0x0e
         CWaveFormatHeader() : FormatTag(0) { }
     };
+#ifdef FABLE_RETAIL_CWAVELOADER_CTOR_DECL
+    CWaveLoader();                                                          // 0x00AAD110 (the out-of-line copy; opt-in of its own row)
+#else
     CWaveLoader() { }
+#endif
     CCountedPointer<CWaveFile> LoadWaveFile(CDataInputStream& stream);     // 0x00AAD650
     void SaveWaveFile(const CWaveFile& wave, CDataOutputStream& output);   // 0x00AAD150
 };
-FABLE_STATIC_ASSERT(sizeof(CWaveLoader::CWaveFormatHeader) == 0x10);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CWaveLoader::CWaveFormatHeader) == 0x10);
 #endif

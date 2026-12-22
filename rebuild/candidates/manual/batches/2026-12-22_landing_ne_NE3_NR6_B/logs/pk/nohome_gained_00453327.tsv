@@ -1,0 +1,7 @@
+??$_Destroy@PAVCLensFlareElementDef@@@std@@YAXPAVCLensFlareElementDef@@0@Z
+??$__destroy@PAVCLensFlareElementDef@@V1@@std@@YAXPAVCLensFlareElementDef@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCLensFlareElementDef@@V1@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCLensFlareElementDef@@@std@@QAE@XZ
+?deallocate@?$allocator@VCLensFlareElementDef@@@std@@QAEXPAVCLensFlareElementDef@@I@Z

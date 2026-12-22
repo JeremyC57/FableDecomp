@@ -1,0 +1,7 @@
+??$_Destroy@PAVCEngineLocalDetailLayerDef@@@std@@YAXPAVCEngineLocalDetailLayerDef@@0@Z
+??$__destroy@PAVCEngineLocalDetailLayerDef@@V1@@std@@YAXPAVCEngineLocalDetailLayerDef@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCEngineLocalDetailLayerDef@@V1@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCEngineLocalDetailLayerDef@@@std@@QAE@XZ
+?deallocate@?$allocator@VCEngineLocalDetailLayerDef@@@std@@QAEXPAVCEngineLocalDetailLayerDef@@I@Z

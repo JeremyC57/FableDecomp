@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/4e/CTCLightningNode_CTCLightningNode_004e769f.cpp: 1 declarations added to the local model of CTCLightningNode, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/CMeshData_CMeshData_00a2b6f0.cpp: new local class Emit (no shared header)

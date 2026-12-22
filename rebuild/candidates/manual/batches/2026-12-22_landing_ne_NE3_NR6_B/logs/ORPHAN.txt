@@ -1,0 +1,50 @@
+orphan check: 45 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14516 live self addresses added)
+orphan check: 45 symbols lose their last address
+orphan check: 32061 landed candidate objects
+orphan check: preprocessor cache 32044 hits, 17 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32044 hits, 17 compiled ($S/orphan_cache)
+  ??$__unguarded_linear_insert@PAU?$pair@KVCSoundPair@@@std@@U12@V?$CKeyPairCompareLess@KVCSoundPair@@@@@std@@YIXPAU?$pair@KVCSoundPair@@@0@U10@V?$CKeyPairCompareLess@KVCSoundPair@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CEmitterVector@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CHitThingVector@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLightningBranchVector@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMember12_004df907@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMemoryFile@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Advance@T@@QAEPADXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_004dfc27@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BaseDtor_588240@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Begin@CLoader@@QAEXABVCVersion@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BeginInputLoading@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BeginOutputSaving@CMainGameComponent@@QAEXABVCWideString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Begin_009f5e10@CLoader@@QAEXABVCVersion@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMember_dtor_0045334a@@YIXPAUCMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMemoryFile_GetPathname@@YIPAVCWideString@@PBVCMemoryFile@@PAXPAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMemoryFile_scalar_deleting_destructor@@YIPAXPAVCMemoryFile@@PAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMemoryFile_vtbl@@3PAPBXA: 0 landed objects define or reference it, 0 not cleared
+  ?CMeshData_dtor@@YIXPAUCMeshData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMeshData_dtor_00a2b6f0@@YIXPAUCMeshData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMeshData_scalar_deleting_destructor@@YIPAXPAUCMeshData@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup_5d72d0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineCamera@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_SElement12_0081d400@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach_AddDummyObjectName@@YI?AUCAddName@@PBUSDummyObject@@0U1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllDummyObjectNames@CPhysicsMesh@@QBEXAAUCCharStringVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Inner_Process_00450a90@@YIXPAUCInner@@HPAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_0081c5f0@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reader_Op@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run_00a6d090@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineCamera@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Self@T@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sub_Dtor_00453327@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_0081a9e0@@YIXPAUSElement12@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@std@@YIPAU?$pair@KUSPayload8@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@std@@YIXPAU?$pair@KUSPayload8@@@1@0U21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@std@@YIXPAU?$pair@KUSPayload8@@@1@U21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ctor@CWideString@@QAEXPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_vtbl_CTCInventoryItem@@3PAXA: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@CCharStringVector@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_4@CClass_00a23ff0@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  @BaseOnDie@4: 0 landed objects define or reference it, 0 not cleared
+  @SomeCleanup@4: 0 landed objects define or reference it, 0 not cleared
+  @SubMemberDtor@4: 0 landed objects define or reference it, 0 not cleared

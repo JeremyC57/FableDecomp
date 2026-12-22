@@ -1,32 +1,22 @@
-// CMeshData::~CMeshData() -- release the def pointer at +0x18, then the four def pointers of the array +8..+0x14 in reverse order (each: the pointee's reference count at +4 decremented, Delete (slot 1) at zero, the pointer cleared), then the CIVCountedPointeeBase base's inline destructor stores its vtable (0x012354D0)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2B6F0, length 80 bytes.
-// Leaf: ??1CMeshData@@QAE@XZ
-// Shape: a non-virtual destructor in a polymorphic class, `this` in edi, the array destroyed by a count-down loop (esi stepping back by 4, ebx the count), `ret`.
-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
-    virtual void Destroy(int flags);
-    virtual void Delete();                         // slot 1
-    unsigned long IVRefCount;                      // +0x04
-    ~CIVCountedPointeeBase() { }                   // inline: the vtable store
-};
-struct CDefPointer_00a2b6f0 {                      // 4 bytes: a counted pointee
-    CIVCountedPointeeBase* m_pObject;
-    ~CDefPointer_00a2b6f0()
-    {
-        CIVCountedPointeeBase* object = m_pObject;
-        if (object) {
-            if (--object->IVRefCount == 0)
-                object->Delete();
-            m_pObject = 0;
-        }
-    }
-};
+// C3DMeshInfo::CMeshData::~CMeshData() -- release MeshStats, then the four LODMeshes in reverse order; the base stores its table
+// Leaf: ??1CMeshData@C3DMeshInfo@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A2B6F0.
+// Identity: the deleting destructor 0x00A2B6D0 in slot 0 of the RTTI class table 0x0129CDD0 (C3DMeshInfo::CMeshData) calls it; compiler-generated (Ego_r.pdb members LODMeshes +0x08, MeshStats +0x18).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CGRAPHICDATABANK_BANKFILE
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
+#include "fable_string.h"
+#include "engine/CIVCountedPointer.h"
+#include "engine/C3DMeshLODInfo.h"
+#include "engine/C3DMeshInfo.h"
 
-struct __declspec(novtable) CMeshData : CIVCountedPointeeBase {   // no vtable store of its own: only the base's inline destructor stores one
-    CDefPointer_00a2b6f0 m_lods[4];                // +0x08
-    CDefPointer_00a2b6f0 m_pSkeleton;              // +0x18
-    ~CMeshData();
-};
-
-CMeshData::~CMeshData()
-{
+namespace {   // Fidelity: scaffolding, not retail: the instance makes VC7.1 emit the class table with the compiler-generated destructors; never called
+template <class Data> struct Emit { static void One(Data* data) { new Data; data->Data::~Data(); } };
 }
+template struct Emit<C3DMeshInfo::CMeshData>;

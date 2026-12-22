@@ -1,0 +1,59 @@
+addr       parity           behav  name
+00415e84   MATCH            PASS   sub_00415e84
+00455899   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004df907   RELOCATION_MATCH PASS   ~vector<CShopItemDef>
+00655164   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAEPAXI@Z (catalog CIntelligentPointer<CThingPhysical const>::`scalar_deleting_destructor'; names another function)
+00655164   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0081be80   RELOCATION_MATCH PASS   __linear_insert
+008feb05   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCVillageTaskCrowd@@@@UAEPAXI@Z (catalog CIntelligentPointer<CVillageTaskCrowd>::`scalar_deleting_destructor'; names another function)
+008feb05   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a2b610   WARN STANDIN_LEAF ??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z (catalog CPhysicsMeshInfo::CMeshData::`scalar_deleting_destructor'; names another function)
+00a2b610   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  00415e84 MATCH _gapscan::?ValidateDefinitions@CMainGameComponent@@IAEXXZ
+  00455899 RELOCATION_MATCH CSkyDef::?CSkyDef_scalar_deleting_destructor@@YIPAXPAVCSkyDef@@HI@Z
+  004df907 RELOCATION_MATCH std::vector<CShopItemDef>::??1?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAE@XZ
+  00655164 RELOCATION_MATCH CIntelligentPointer<CThingPhysical const>::??_G?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAEPAXI@Z
+  0081be80 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0U10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+  008feb05 RELOCATION_MATCH CIntelligentPointer<CVillageTaskCrowd>::??_G?$CIntelligentPointer@VCVillageTaskCrowd@@@@UAEPAXI@Z
+  00a2b610 RELOCATION_MATCH CPhysicsMeshInfo::CMeshData::??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z
+addr       parity           behav  name
+00416268   WARN STANDIN_LEAF ?BeginInputSaving@CMainGameComponent@@IAEXABVCWideString@@@Z (catalog CMainGameComponent::BeginInputLoading; names another function)
+00416268   RELOCATION_MATCH PASS   BeginInputLoading
+00455c8a   RELOCATION_MATCH PASS   CEngineLocalDetailGeneratorDef
+004e1b08   WARN RELOC_NAME: ??$__destroy_aux@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0ABU__false_type@0@@Z -> 004dbe73 labelled '_global::ForEachElem0xc__CBaseIntelligentPointer_004dbe73'
+004e1b08   RELOCATION_MATCH PASS   pair<CIntelligentPointer<CThing>, long>>
+0065e17c   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCThingTrackNode@@@@UAEPAXI@Z (catalog CIntelligentPointer<CThingTrackNode>::`scalar_deleting_destructor'; names another function)
+0065e17c   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0081d400   RELOCATION_MATCH PASS   FinalInsertionSort_SElement12_0081d400
+00a11810   RELOCATION_MATCH PASS   GetAllDummyObjectNames
+00a2b6d0   WARN STANDIN_LEAF ??_GCMeshData@C3DMeshInfo@@UAEPAXI@Z (catalog C3DMeshInfo::CMeshData::`scalar_deleting_destructor'; names another function)
+00a2b6d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  00416268 RELOCATION_MATCH CMainGameComponent::?BeginInputSaving@CMainGameComponent@@IAEXABVCWideString@@@Z
+  00455c8a RELOCATION_MATCH CEngineLocalDetailGeneratorDef::??0CEngineLocalDetailGeneratorDef@@QAE@XZ
+  004e1b08 RELOCATION_MATCH std::vector<std::pair<CIntelligentPointer<CThing>, long>>::??1?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@XZ
+  0065e17c RELOCATION_MATCH CIntelligentPointer<CThingTrackNode>::??_G?$CIntelligentPointer@VCThingTrackNode@@@@UAEPAXI@Z
+  0081d400 RELOCATION_MATCH _global::??$__final_insertion_sort@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+  00a11810 RELOCATION_MATCH CPhysicsMeshObject::?GetAllDummyObjectNames@CPhysicsMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  00a2b6d0 RELOCATION_MATCH C3DMeshInfo::CMeshData::??_GCMeshData@C3DMeshInfo@@UAEPAXI@Z
+addr       parity           behav  name
+0041627f   RELOCATION_MATCH PASS   BeginInputLoading
+00455cab   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e40a0   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YIXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@0ABU__false_type@0@@Z -> 004dfc27 labelled '_global::ForEachElem0x8__Dest_val_std__allocator__004dfc27'
+004e40a0   RELOCATION_MATCH PASS   CLightningBranch>>
+0077c7d0   MATCH            PASS   vfunc_4
+008ee900   RELOCATION_MATCH PASS   ~Mass
+00a200b0   MATCH            PASS   sub_00a200b0
+00aad110   MATCH            PASS   CWaveLoader
+
+WINS: 7
+  0041627f RELOCATION_MATCH CMainGameComponent::?BeginInputLoading@CMainGameComponent@@IAEXABVCWideString@@@Z
+  00455cab RELOCATION_MATCH CEngineLocalDetailGeneratorDef::?CEngineLocalDetailGeneratorDef_scalar_deleting_destructor@@YIPAXPAVCEngineLocalDetailGeneratorDef@@HI@Z
+  004e40a0 RELOCATION_MATCH std::vector<CCountedPointer<CTCLightningNode::CLightningBranch>>::??1?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@XZ
+  0077c7d0 MATCH _gapscan::?IsAppearanceSentEveryRenderFrame@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE_NXZ
+  008ee900 RELOCATION_MATCH Mass::??1Mass@@UAE@XZ
+  00a200b0 MATCH _gapscan::?_M_leftmost@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@XZ
+  00aad110 MATCH CWaveLoader::??0CWaveLoader@@QAE@XZ

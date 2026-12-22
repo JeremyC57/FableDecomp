@@ -1,0 +1,7 @@
+??$_Destroy@PAVCShopItemDef@@@std@@YAXPAVCShopItemDef@@0@Z
+??$__destroy@PAVCShopItemDef@@V1@@std@@YAXPAVCShopItemDef@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCShopItemDef@@V1@V?$allocator@VCShopItemDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCShopItemDef@@@std@@QAE@XZ
+?deallocate@?$allocator@VCShopItemDef@@@std@@QAEXPAVCShopItemDef@@I@Z
