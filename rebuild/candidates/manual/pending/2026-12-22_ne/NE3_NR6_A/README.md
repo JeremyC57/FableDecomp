@@ -88,3 +88,6 @@ The STLport rows take their types from stlport/fable_containers.h and stlport/fa
 ## Landing
 - Queue subject: `land: STLport instances of the NR6 list take their names with their callers, 55 tracker moves (kit NE3_NR6_A)`
 - Body: `find, __find, __copy, __copy_ptrs, map and list members, GFSerialiseVectorBinaryIn and resize instances of the UI, persist and log-book units; the callers bind them by the same names.`
+
+**Booked copy (PK_DEBT.tsv, 2026-12-22).** 0x0042D131 held a 37-byte copy of `CCharString::operator<` from its local string model. On the shared fable_string.h the copy has 39 bytes. Neither equals 0x009E6530 (108 bytes), the address the tables give for the name.
+comdat_cmp finds the new copy IDENTICAL to the one in landed 0x009A80B0, which uses the same opt-ins.
