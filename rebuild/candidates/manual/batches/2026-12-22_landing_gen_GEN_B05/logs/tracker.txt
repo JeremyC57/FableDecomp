@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	008ebe80	standin	->	generated_linkonly	1	?Construct_008ebe80@T@@QAEPAU1@H@Z
+MOVE	009fd130	standin	->	generated_linkonly	1	?SetCharMember_009fd130@T@@QAEXD@Z
+MOVE	00a8dee0	standin	->	generated_linkonly	1	?DoNothing_00a8dee0@T@@QAEXH@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

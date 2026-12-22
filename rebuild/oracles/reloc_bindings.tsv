@@ -47266,3 +47266,6 @@ _ForwardCall_00c2eba0	00c2eba0	00c2eba0
 ?GetIntMember_00c888d0@T@@QAEHXZ	00c888d0	00c888d0
 ?GetIntMember_00c888e0@T@@QAEHXZ	00c888e0	00c888e0
 ?GetIntMember_00c88a40@T@@QAEHXZ	00c88a40	00c88a40
+?Construct_008ebe80@T@@QAEPAU1@H@Z	008ebe80	008ebe80
+?SetCharMember_009fd130@T@@QAEXD@Z	009fd130	009fd130
+?DoNothing_00a8dee0@T@@QAEXH@Z	00a8dee0	00a8dee0

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008ebe80   MATCH            PASS   sub_008ebe80
+009fd130   MATCH            PASS   sub_009fd130
+00a8dee0   MATCH            PASS   sub_00a8dee0
+
+WINS: 3
+  008ebe80 MATCH _gapscan::?Construct_008ebe80@T@@QAEPAU1@H@Z
+  009fd130 MATCH _gapscan::?SetCharMember_009fd130@T@@QAEXD@Z
+  00a8dee0 MATCH _gapscan::?DoNothing_00a8dee0@T@@QAEXH@Z

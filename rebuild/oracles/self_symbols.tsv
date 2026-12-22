@@ -15027,7 +15027,7 @@ address	symbol	status	leaf_given
 008ebc90	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForVelocity@23@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForVelocity@23@ABUrandom_access_iterator_tag@0@@Z
 008ebdb0	??0list_T_0x8_008ebdb0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_008ebdb0@std@@
 008ebdd0	?DeleteData@?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@SIXPAX@Z
-008ebe80	?Init@T@@QAEPAU1@H@Z	MATCH	sub_008ebe80
+008ebe80	?Construct_008ebe80@T@@QAEPAU1@H@Z	MATCH	?Construct_008ebe80@T@@QAEPAU1@H@Z
 008ebff0	??0list_T_0x8_008ebff0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_008ebff0@std@@
 008ec050	??_GCModeHoverBase@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeHoverBase@NCreatureMode@@UAEPAXI@Z
 008ec070	?_M_insert_overflow@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@IAEXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV345@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@IAEXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV345@ABU__false_type@2@I_N@Z
@@ -18119,7 +18119,7 @@ address	symbol	status	leaf_given
 009fd0b0	?GetDataFormatVersion@CGraphicDataBank@@MAEKXZ	MATCH	?GetDataFormatVersion@CGraphicDataBank@@MAEKXZ
 009fd0c0	?ChangeScene@CGraphicDataBank@@QAEXXZ	RELOCATION_MATCH	ChangeScene
 009fd0f0	?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z	MATCH	?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z
-009fd130	?Set@T@@QAEXD@Z	MATCH	sub_009fd130
+009fd130	?SetCharMember_009fd130@T@@QAEXD@Z	MATCH	?SetCharMember_009fd130@T@@QAEXD@Z
 009fd1e0	?Save@CGraphicHeader@@QAEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	Save
 009fd2b0	?GetTextureType@CGraphicDataBank@@ABE?AW4ETextureType@1@ABVCGraphicHeader@1@_N@Z	RELOCATION_MATCH	?GetTextureType@CGraphicDataBank@@ABE?AW4ETextureType@1@ABVCGraphicHeader@1@_N@Z
 009fd3f0	?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ	MATCH	?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ
@@ -19554,7 +19554,7 @@ address	symbol	status	leaf_given
 00a8d9f0	?Reset@CCountedPointer_00a8d7c0@@QAEXPAX@Z	RELOCATION_MATCH	?Reset@CCountedPointer_00a8d7c0@@QAEXPAX@Z
 00a8db30	??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z
 00a8ddc0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z
-00a8dee0	?Hook@T@@QAEXH@Z	MATCH	sub_00a8dee0
+00a8dee0	?DoNothing_00a8dee0@T@@QAEXH@Z	MATCH	?DoNothing_00a8dee0@T@@QAEXH@Z
 00a8e040	?C3DMeshStripifier_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a8e5c0	?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXABVC3DMesh2@@@Z	MATCH	CalculateTextureChangeFlags
 00a8e6c0	?SaveBinary@CBaseBlock@N3DPrimitive@@QAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	SaveBinary
