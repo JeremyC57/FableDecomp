@@ -1,0 +1,1246 @@
+diff --git a/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp b/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp
+index 4020bd865d..b4b121c5cd 100644
+--- a/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp
++++ b/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp
+@@ -1,5 +1,5 @@
+ // CCompare_FurthestFromInitPos2D::Median(CThing* const& a, CThing* const& b, CThing* const& c, CCompare_FurthestFromInitPos2D comp) -- SGI `__median` of three thing pointers under the "furthest from initial position (2D)" ordering
+-// Leaf: __median
++// Leaf: ??$__median@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00748760, 132 bytes.
+ // Callees: CCompare_FurthestFromInitPos2D::operator()(CThing*, CThing*) 0x007483E0 (out of line, __fastcall).
+ //
+@@ -9,27 +9,34 @@
+ // the two dereferenced pointers and calls the functor's out-of-line operator() with ecx = &comp (the
+ // argument slot). Returns a pointer to the median element (`ret 8`). The comparator carries state
+ // (it is not empty: `lea ecx,[esp+1Ch]` is its own slot), modelled as one word.
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+ class CThing;
+ 
+-struct CCompare_FurthestFromInitPos2D {
+-    long m_reference;                       // comparator state (4-byte functor)
+-    bool operator()(CThing* a, CThing* b) const;   // 0x007483E0
++namespace {
++class CCompare_FurthestFromInitPos2D { public:
++    bool operator()(const CThing* a, const CThing* b) const;   // 0x007483E0
+ };
++}
+ 
+-CThing* const* __fastcall __median(CThing* const& a, CThing* const& b, CThing* const& c, CCompare_FurthestFromInitPos2D comp)
++namespace std {
++template <class _Tp, class _Compare>
++const _Tp& __fastcall __median(const _Tp& a, const _Tp& b, const _Tp& c, _Compare comp)
+ {
+     if (comp(a, b)) {
+         if (comp(b, c))
+-            return &b;
++            return b;
+         else if (comp(a, c))
+-            return &c;
++            return c;
+         else
+-            return &a;
++            return a;
+     } else if (comp(a, c)) {
+-        return &a;
++        return a;
+     } else if (comp(b, c)) {
+-        return &c;
++        return c;
+     } else {
+-        return &b;
++        return b;
+     }
+-}
+\ No newline at end of file
++}
++
++template const CThing* const& __fastcall __median(const CThing* const&, const CThing* const&, const CThing* const&, CCompare_FurthestFromInitPos2D);
++}
+diff --git a/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp b/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp
+index 1bc2ba4fae..5ae9828411 100644
+--- a/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp
++++ b/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp
+@@ -1,6 +1,6 @@
+ // CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const -- sort predicate: live creatures first, then the one further (2D, squared) from its initial position
+ // Grade: RELOCATION_MATCH -- the 2D offset is a 12-byte vector (X, Y, Z with Z never written: retail used a C3DVector-sized temporary) and its length is accumulated `r = Y*Y; r += X*X` (retail squares Y first)
+-// Leaf: CCompare_FurthestFromInitPos2D
++// Leaf: ??RCCompare_FurthestFromInitPos2D@?A0x
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007483E0, 233 bytes (240 with padding), `ret 8`.
+ // Callees: CThing::GetPos 0x004C73D0 (const C3DVector&; manifest "CVertexBufferWin32::DoSizeof" is propagated).
+@@ -9,6 +9,7 @@
+ // Shape: an inline creature cast `c = 0; if (t && (t->flags & 8)) c = t;` per argument; the alive tests are
+ //   `!alive(a) && !alive(b) -> false`, `!alive(a) -> false`, `!alive(b) -> true`; the 2D offsets are C2DVector
+ //   temporaries (the first spilled across the second GetPos call), squared as X*X + Y*Y and compared `>`.
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace and takes const CThing*, as in both PDBs. Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class C2DVector { public:
+@@ -36,7 +37,7 @@ class CThingCreatureBase : public CThing { public:
+     }
+ };
+ 
+-inline CThingCreatureBase* AsCreature(CThing* thing)
++inline CThingCreatureBase* AsCreature(const CThing* thing)
+ {
+     CThingCreatureBase* creature = 0;
+     if (thing && (thing->m_flags6c & 8))
+@@ -49,11 +50,13 @@ inline bool IsAlive(const CThing* thing)
+     return thing && !(thing->m_flags91 & 1);
+ }
+ 
+-struct CCompare_FurthestFromInitPos2D {
+-    bool operator()(CThing* a, CThing* b) const;
++namespace {
++class CCompare_FurthestFromInitPos2D { public:
++    bool operator()(const CThing* a, const CThing* b) const;
+ };
++}
+ 
+-bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
++bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
+ {
+     if (a == b)
+         return false;
+@@ -70,4 +73,4 @@ bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/74/STL_adjustheap_00748c90.cpp b/rebuild/src/compiled/00/74/STL_adjustheap_00748c90.cpp
+index e6f620cee7..e9062ac59d 100644
+--- a/rebuild/src/compiled/00/74/STL_adjustheap_00748c90.cpp
++++ b/rebuild/src/compiled/00/74/STL_adjustheap_00748c90.cpp
+@@ -1,5 +1,5 @@
+ // std::__adjust_heap(CThing** first, int holeIndex, int len, CThing* val, CCompare_FurthestFromInitPos2D comp) -- sift a hole down through the children the predicate orders last, then push the value back up
+-// Leaf: __adjust_heap
++// Leaf: ??$__adjust_heap@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00748C90, 115 bytes, `ret 0Ch` (link-time __fastcall: first in ecx, holeIndex in
+ //   edx, then len, the value and the comparator on the stack).
+ // Callees: CCompare_FurthestFromInitPos2D::operator()(CThing*, CThing*) const @ 0x007483E0 (landed),
+@@ -11,19 +11,24 @@
+ // Shape: STLport `__adjust_heap`: topIndex is homed in the `push ecx` word; the predicate runs on the comparator
+ //   argument slot (`lea ecx,[esp+28h]`) with the two child pointers pushed right to left; `dec esi` picks the left child;
+ //   the tail passes the value and the comparator dword straight from their argument slots to __push_heap.
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+ class CThing;
+ 
+-struct CCompare_FurthestFromInitPos2D {
+-    bool operator()(CThing* a, CThing* b) const;              // 0x007483E0
++namespace {
++class CCompare_FurthestFromInitPos2D { public:
++    bool operator()(const CThing* a, const CThing* b) const;              // 0x007483E0
+ };
++}
+ 
+ namespace std {
+-void __fastcall __push_heap(CThing** first, int holeIndex, int topIndex, CThing* val, CCompare_FurthestFromInitPos2D comp);   // 0x00748880
++template <class RandomAccessIter, class Distance, class T, class Compare>
++void __fastcall __push_heap(RandomAccessIter first, Distance holeIndex, Distance topIndex, T val, Compare comp);   // 0x00748880
+ 
+-void __fastcall __adjust_heap(CThing** first, int holeIndex, int len, CThing* val, CCompare_FurthestFromInitPos2D comp)
++template <class RandomAccessIter, class Distance, class T, class Compare>
++void __fastcall __adjust_heap(RandomAccessIter first, Distance holeIndex, Distance len, T val, Compare comp)
+ {
+-    int topIndex = holeIndex;
+-    int secondChild = 2 * holeIndex + 2;
++    Distance topIndex = holeIndex;
++    Distance secondChild = 2 * holeIndex + 2;
+     while (secondChild < len) {
+         if (comp(*(first + secondChild), *(first + (secondChild - 1))))
+             secondChild--;
+@@ -37,4 +42,6 @@ void __fastcall __adjust_heap(CThing** first, int holeIndex, int len, CThing* va
+     }
+     __push_heap(first, holeIndex, topIndex, val, comp);
+ }
+-}
+\ No newline at end of file
++
++template void __fastcall __adjust_heap(const CThing**, int, int, const CThing*, CCompare_FurthestFromInitPos2D);
++}
+diff --git a/rebuild/src/compiled/00/74/STL_insertionsort_00749170.cpp b/rebuild/src/compiled/00/74/STL_insertionsort_00749170.cpp
+index e14ce97fea..0c4711d048 100644
+--- a/rebuild/src/compiled/00/74/STL_insertionsort_00749170.cpp
++++ b/rebuild/src/compiled/00/74/STL_insertionsort_00749170.cpp
+@@ -1,5 +1,5 @@
+ // std::__insertion_sort(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp) -- insertion sort of thing pointers: a value ordered before the first shifts the run up with memmove, anything else goes through the unguarded insert
+-// Leaf: __insertion_sort
++// Leaf: ??$__insertion_sort@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00749170, 113 bytes, `ret 4` (link-time __fastcall: first in ecx, last in
+ //   edx, the comparator on the stack).
+@@ -17,6 +17,7 @@
+ //   __linear_insert only folds onto the argument slot when the comparator's operator() body is compiled EARLIER in the
+ //   TU (retail 0x007483E0 is part of this sort TU; its landed body is reproduced below under `auto_inline(off)`); with
+ //   an external declaration VC7.1 copies the empty functor into a second frame slot (125v113).
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+ 
+ #include "engine/C3DVector.h"
+@@ -46,7 +47,7 @@ class CThingCreatureBase : public CThing { public:
+     }
+ };
+ 
+-inline CThingCreatureBase* AsCreature(CThing* thing)
++inline CThingCreatureBase* AsCreature(const CThing* thing)
+ {
+     CThingCreatureBase* creature = 0;
+     if (thing && (thing->m_flags6c & 8))
+@@ -59,12 +60,14 @@ inline bool IsAlive(const CThing* thing)
+     return thing && !(thing->m_flags91 & 1);
+ }
+ 
+-struct CCompare_FurthestFromInitPos2D {
+-    bool operator()(CThing* a, CThing* b) const;
++namespace {
++class CCompare_FurthestFromInitPos2D { public:
++    bool operator()(const CThing* a, const CThing* b) const;
+ };
++}
+ 
+ #pragma auto_inline(off)
+-bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
++bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
+ {
+     if (a == b)
+         return false;
+@@ -91,12 +94,14 @@ inline void* __copy_trivial_backward(const void* first, const void* last, void*
+     return (num > 0) ? memmove((char*)result - num, first, num) : result;
+ }
+ 
+-inline CThing** copy_backward(CThing** first, CThing** last, CThing** result)
++template <class RandomAccessIter>
++inline RandomAccessIter copy_backward(RandomAccessIter first, RandomAccessIter last, RandomAccessIter result)
+ {
+-    return (CThing**)__copy_trivial_backward(first, last, result);
++    return (RandomAccessIter)__copy_trivial_backward(first, last, result);
+ }
+ 
+-void __fastcall __unguarded_linear_insert(CThing** last, CThing* val, CCompare_FurthestFromInitPos2D comp);   // 0x00748810
++template <class RandomAccessIter, class T, class Compare>
++void __fastcall __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp);   // 0x00748810
+ 
+ template <class RandomAccessIter, class T, class Compare>
+ inline void __linear_insert(RandomAccessIter first, RandomAccessIter last, T*, Compare comp)
+@@ -110,11 +115,16 @@ inline void __linear_insert(RandomAccessIter first, RandomAccessIter last, T*, C
+         __unguarded_linear_insert(last, val, comp);
+ }
+ 
+-void __fastcall __insertion_sort(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp)
++template <class T> inline T* __value_type(T*) { return (T*)0; }
++
++template <class RandomAccessIter, class Compare>
++void __fastcall __insertion_sort(RandomAccessIter first, RandomAccessIter last, Compare comp)
+ {
+     if (first == last)
+         return;
+-    for (CThing** i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, (CThing**)0, comp);
++    for (RandomAccessIter i = first + 1; i != last; ++i)
++        __linear_insert(first, i, __value_type(first), comp);
++}
++
++template void __fastcall __insertion_sort(const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/74/STL_partialsort_00749530.cpp b/rebuild/src/compiled/00/74/STL_partialsort_00749530.cpp
+index 73f82b2e87..8473da3a04 100644
+--- a/rebuild/src/compiled/00/74/STL_partialsort_00749530.cpp
++++ b/rebuild/src/compiled/00/74/STL_partialsort_00749530.cpp
+@@ -1,5 +1,5 @@
+ // std::__partial_sort(CThing** first, CThing** middle, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp) -- heap-select the thing pointers the predicate orders first into [first, middle) and sort them
+-// Leaf: __partial_sort
++// Leaf: ??$__partial_sort@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00749530, 104 bytes, `ret 0Ch` (link-time __fastcall: first in ecx, middle in edx,
+ //   then last, the value-type tag pointer and the comparator on the stack).
+@@ -16,6 +16,7 @@
+ //   only stays in ebp (with `last` re-read from its slot) when the comparator's operator() body is compiled EARLIER in
+ //   the TU (retail 0x007483E0 is part of this sort TU; its landed body is reproduced below under `auto_inline(off)`);
+ //   with an external declaration VC7.1 keeps `last` in ebp and re-reads the comparator (108v104).
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class C2DVector { public:
+@@ -43,7 +44,7 @@ class CThingCreatureBase : public CThing { public:
+     }
+ };
+ 
+-inline CThingCreatureBase* AsCreature(CThing* thing)
++inline CThingCreatureBase* AsCreature(const CThing* thing)
+ {
+     CThingCreatureBase* creature = 0;
+     if (thing && (thing->m_flags6c & 8))
+@@ -56,12 +57,14 @@ inline bool IsAlive(const CThing* thing)
+     return thing && !(thing->m_flags91 & 1);
+ }
+ 
+-struct CCompare_FurthestFromInitPos2D {
+-    bool operator()(CThing* a, CThing* b) const;
++namespace {
++class CCompare_FurthestFromInitPos2D { public:
++    bool operator()(const CThing* a, const CThing* b) const;
+ };
++}
+ 
+ #pragma auto_inline(off)
+-bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
++bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
+ {
+     if (a == b)
+         return false;
+@@ -82,13 +85,19 @@ bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
+ #pragma auto_inline(on)
+ 
+ namespace std {
+-void __fastcall __make_heap(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp, CThing**, int*);          // 0x00749050
+-void __fastcall __adjust_heap(CThing** first, int holeIndex, int len, CThing* val, CCompare_FurthestFromInitPos2D comp);  // 0x00748C90
+-void __fastcall sort_heap(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp);                            // 0x00749390
++template <class RandomAccessIter, class Compare, class T, class Distance>
++void __fastcall __make_heap(RandomAccessIter first, RandomAccessIter last, Compare comp, T*, Distance*);          // 0x00749050
++template <class RandomAccessIter, class Distance, class T, class Compare>
++void __fastcall __adjust_heap(RandomAccessIter first, Distance holeIndex, Distance len, T val, Compare comp);  // 0x00748C90
++template <class RandomAccessIter, class Compare>
++void __fastcall sort_heap(RandomAccessIter first, RandomAccessIter last, Compare comp);                            // 0x00749390
++
++template <class T> inline T* __value_type(T*) { return (T*)0; }
+ 
+-inline void make_heap(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp)
++template <class RandomAccessIter, class Compare>
++inline void make_heap(RandomAccessIter first, RandomAccessIter last, Compare comp)
+ {
+-    __make_heap(first, last, comp, (CThing**)0, (int*)0);
++    __make_heap(first, last, comp, __value_type(first), (int*)0);
+ }
+ 
+ template <class RandomAccessIter, class T, class Compare, class Distance>
+@@ -98,12 +107,15 @@ inline void __pop_heap(RandomAccessIter first, RandomAccessIter last, RandomAcce
+     __adjust_heap(first, Distance(0), Distance(last - first), val, comp);
+ }
+ 
+-void __fastcall __partial_sort(CThing** first, CThing** middle, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp)
++template <class RandomAccessIter, class T, class Compare>
++void __fastcall __partial_sort(RandomAccessIter first, RandomAccessIter middle, RandomAccessIter last, T*, Compare comp)
+ {
+     make_heap(first, middle, comp);
+-    for (CThing** i = middle; i < last; ++i)
++    for (RandomAccessIter i = middle; i < last; ++i)
+         if (comp(*i, *first))
+-            __pop_heap(first, middle, i, *i, comp, (int*)0);
++            __pop_heap(first, middle, i, T(*i), comp, (int*)0);
+     sort_heap(first, middle, comp);
+ }
+-}
+\ No newline at end of file
++
++template void __fastcall __partial_sort(const CThing**, const CThing**, const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
++}
+diff --git a/rebuild/src/compiled/00/74/STL_unguardedinsertionsortaux_00748c10.cpp b/rebuild/src/compiled/00/74/STL_unguardedinsertionsortaux_00748c10.cpp
+index 21ddb97fbf..719a009b6d 100644
+--- a/rebuild/src/compiled/00/74/STL_unguardedinsertionsortaux_00748c10.cpp
++++ b/rebuild/src/compiled/00/74/STL_unguardedinsertionsortaux_00748c10.cpp
+@@ -1,5 +1,5 @@
+ // std::__unguarded_insertion_sort_aux(CThing** first, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp) -- insertion-sort pass with no lower-bound test over thing pointers ordered by the "furthest from initial position (2D)" predicate
+-// Leaf: __unguarded_insertion_sort_aux
++// Leaf: ??$__unguarded_insertion_sort_aux@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00748C10, 96 bytes, `ret 8` (link-time __fastcall: first in ecx, last in edx, the
+ //   value-type tag pointer and the comparator on the stack).
+@@ -16,6 +16,7 @@
+ //   (retail 0x007483E0 is part of this sort TU): its landed body is reproduced below, ahead of this function, under
+ //   `auto_inline(off)`. With an external declaration VC7.1 byte-copies the empty functor into a separate slot (100v96),
+ //   and a by-reference comparator calls through the argument slot (96v96).
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class C2DVector { public:
+@@ -43,7 +44,7 @@ class CThingCreatureBase : public CThing { public:
+     }
+ };
+ 
+-inline CThingCreatureBase* AsCreature(CThing* thing)
++inline CThingCreatureBase* AsCreature(const CThing* thing)
+ {
+     CThingCreatureBase* creature = 0;
+     if (thing && (thing->m_flags6c & 8))
+@@ -56,12 +57,14 @@ inline bool IsAlive(const CThing* thing)
+     return thing && !(thing->m_flags91 & 1);
+ }
+ 
+-struct CCompare_FurthestFromInitPos2D {
+-    bool operator()(CThing* a, CThing* b) const;
++namespace {
++class CCompare_FurthestFromInitPos2D { public:
++    bool operator()(const CThing* a, const CThing* b) const;
+ };
++}
+ 
+ #pragma auto_inline(off)
+-bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
++bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
+ {
+     if (a == b)
+         return false;
+@@ -95,9 +98,12 @@ inline void __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp
+     *last = val;
+ }
+ 
+-void __fastcall __unguarded_insertion_sort_aux(CThing** first, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp)
++template <class RandomAccessIter, class T, class Compare>
++void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, T*, Compare comp)
+ {
+-    for (CThing** i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, *i, comp);
++    for (RandomAccessIter i = first; i != last; ++i)
++        __unguarded_linear_insert(i, T(*i), comp);
++}
++
++template void __fastcall __unguarded_insertion_sort_aux(const CThing**, const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/74/global_SortSElement400749740_00749740.cpp b/rebuild/src/compiled/00/74/global_SortSElement400749740_00749740.cpp
+index 1c24dea952..893a41a405 100644
+--- a/rebuild/src/compiled/00/74/global_SortSElement400749740_00749740.cpp
++++ b/rebuild/src/compiled/00/74/global_SortSElement400749740_00749740.cpp
+@@ -1,48 +1,60 @@
+ // SGI sort<SElement4*, Compare>(4-byte elements) -- introsort loop @ 0x007496B0 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00749740, oracle length 112 bytes.
++// Leaf: ??$sort@PAPBVCThing@@VCCompare_FurthestFromInitPos2D@?A0x
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 4) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x40] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+ // SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+ // (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+ // `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
+ // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 12 bodies of this shape.
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++// std::sort<const CThing**, CCompare_FurthestFromInitPos2D>(first, last, comp) -- order the danger things by distance from the initial position
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00749740, oracle length 112 bytes.
++// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 4) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x40] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
++// Shape: STLport 4.6 sort(first, last, comp): __introsort_loop to depth 2 * __lg(n), then __final_insertion_sort expanded in place
++//   (threshold 16). /Gr algorithm unit: __fastcall, the comparator by value on the stack.
+ #include "fable_compiler.h"
+-struct SElement4 {
+-    unsigned char _body[0x4];
++class CThing;
++namespace {
++class CCompare_FurthestFromInitPos2D {                      // Ego_r.pdb, file-local in the CTCStealth unit (empty)
++public:
++    bool operator()(const CThing* a, const CThing* b) const;   // 0x007483E0
+ };
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
++}
++namespace std {
++template <class _Tp> inline _Tp* __value_type(_Tp*) { return (_Tp*)0; }
++template <class _Size> inline _Size __lg(_Size __n)
+ {
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
++    _Size __k;
++    for (__k = 0; __n != 1; __n >>= 1)
++        ++__k;
++    return __k;
+ }
+-
+-void __fastcall IntrosortLoop_007496b0(SElement4* first, SElement4* last, SElement4* valueType, long depthLimit, SCompare comp);   // 0x007496B0
+-void __fastcall InsertionSort_00749170(SElement4* first, SElement4* last, SCompare comp);   // 0x00749170
+-void __fastcall UnguardedInsertionSortAux_00748c10(SElement4* first, SElement4* last, SElement4* valueType, SCompare comp);   // 0x00748C10
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement4* first, SElement4* last, SCompare comp)
++template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
++void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit, _Compare __comp);   // 0x007496B0
++template <class _RandomAccessIter, class _Compare>
++void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp);   // 0x00749170
++template <class _RandomAccessIter, class _Tp, class _Compare>
++void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Compare __comp);   // 0x00748C10
++template <class _RandomAccessIter, class _Compare>
++FABLE_FORCEINLINE void __final_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+ {
+-    if (last - first > 16) {
+-        InsertionSort_00749170(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00748c10(first + 16, last, (SElement4*)0, comp);
++    if (__last - __first > 16) {                       // __stl_threshold
++        __insertion_sort(__first, __first + 16, __comp);
++        __unguarded_insertion_sort_aux(__first + 16, __last, __value_type(__first), __comp);
+     }
+     else
+-        InsertionSort_00749170(first, last, comp);
++        __insertion_sort(__first, __last, __comp);
+ }
+-void __fastcall Sort_SElement4_00749740(SElement4* first, SElement4* last, SCompare comp)
++template <class _RandomAccessIter, class _Compare>
++void __fastcall sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+ {
+-    if (first != last) {
+-        IntrosortLoop_007496b0(first, last, (SElement4*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
++    if (__first != __last) {
++        __introsort_loop(__first, __last, __value_type(__first), __lg(__last - __first) * 2, __comp);
++        __final_insertion_sort(__first, __last, __comp);
+     }
+-}
+\ No newline at end of file
++}
++template void __fastcall sort(const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
++}
+diff --git a/rebuild/src/compiled/00/74/std_pushheap_00748880.cpp b/rebuild/src/compiled/00/74/std_pushheap_00748880.cpp
+index 7905cceae5..7ff1611719 100644
+--- a/rebuild/src/compiled/00/74/std_pushheap_00748880.cpp
++++ b/rebuild/src/compiled/00/74/std_pushheap_00748880.cpp
+@@ -8,9 +8,12 @@
+ //   *(first + hole) = val;` (SGI `hole > top`, signed divides by 2 through cdq/sub/sar).
+ class CThing;
+ // The landed 0x007483E0 predicate (an empty functor: one argument dword).
+-struct CCompare_FurthestFromInitPos2D {
+-    bool operator()(CThing* a, CThing* b) const;          // 0x007483E0
++// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++namespace {
++class CCompare_FurthestFromInitPos2D { public:
++    bool operator()(const CThing* a, const CThing* b) const;          // 0x007483E0
+ };
++}
+ typedef CCompare_FurthestFromInitPos2D TComp;
+ 
+ namespace std {
+@@ -26,5 +29,5 @@ void __fastcall __push_heap(_RandomAccessIterator __first, _Distance __holeIndex
+     }
+     *(__first + __holeIndex) = __val;
+ }
+-template void __fastcall __push_heap<CThing**, int, CThing*, TComp>(CThing**, int, int, CThing*, TComp);
+-} // namespace std
+\ No newline at end of file
++template void __fastcall __push_heap<const CThing**, int, const CThing*, TComp>(const CThing**, int, int, const CThing*, TComp);
++} // namespace std
+diff --git a/rebuild/src/compiled/00/80/STL_finalinsertionsort_00809e40.cpp b/rebuild/src/compiled/00/80/STL_finalinsertionsort_00809e40.cpp
+index da78730427..f1aae0354e 100644
+--- a/rebuild/src/compiled/00/80/STL_finalinsertionsort_00809e40.cpp
++++ b/rebuild/src/compiled/00/80/STL_finalinsertionsort_00809e40.cpp
+@@ -13,6 +13,7 @@
+ //   __unguarded_insertion_sort(first + 16, last, comp); } else __insertion_sort(first, last, comp);` -- both arms open
+ //   with the same comparator copy, so VC7.1 hoists its ten dwords above the branch and stores the CompareInXYPlane byte
+ //   per arm (bl / dl).
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class CVectorCompare_BestForTargeting { public:
+@@ -35,7 +36,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ 
+ namespace {
+-struct CCompareTargetedPositionsForFirstPersonTargeting {
++class CCompareTargetedPositionsForFirstPersonTargeting { public:
+     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
+     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+     {
+@@ -65,4 +66,4 @@ void __fastcall __final_insertion_sort(_RandomAccessIter __first, _RandomAccessI
+ 
+ template void __fastcall __final_insertion_sort(pair<C3DVector, long>*, pair<C3DVector, long>*,
+                                                 CCompareTargetedPositionsForFirstPersonTargeting);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/80/STL_insertionsort_00809590.cpp b/rebuild/src/compiled/00/80/STL_insertionsort_00809590.cpp
+index 3f4f62ec28..097270732e 100644
+--- a/rebuild/src/compiled/00/80/STL_insertionsort_00809590.cpp
++++ b/rebuild/src/compiled/00/80/STL_insertionsort_00809590.cpp
+@@ -1,5 +1,5 @@
+ // std::__insertion_sort(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport insertion sort over the first-person targeting (position, index) pairs with the 0x2C-byte comparator passed by value: every element after the first goes through the out-of-line __linear_insert(first, i, *i, comp)
+-// Leaf: __insertion_sort
++// Leaf: ??$__insertion_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00809590, 159 bytes, `ret 2Ch` (__fastcall: first in ecx, last in edx, the
+ // 0x2C-byte comparator by value on the stack -- the SGI/STLport algorithm TUs are /Gr).
+@@ -12,34 +12,33 @@
+ // Shape: arguments are built right to left, both in the argument area: the comparator first -- its implicit memberwise
+ // copy (C3DVector has a user copy constructor, so ten direct dword moves re-read from the comparator slot each pass and
+ // the bool byte, hoisted once into bl; the three pad bytes are not copied) -- then STLport's explicit pair copy of `*i`.
+-#include "engine/C3DVector.h"
+-
+-struct PairVectorLong {                                // std::pair<C3DVector, long>, 16 bytes
+-    C3DVector first;                                   // +0x00
+-    long      second;                                  // +0x0C
+-    PairVectorLong(const PairVectorLong& o) : first(o.first), second(o.second) { }
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
++#include "stlport/fable_containers.h"
++#include "engine/CVectorCompare_BestForTargeting.h"
++namespace {
++class CCompareTargetedPositionsForFirstPersonTargeting {
++public:
++    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
++    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
++    {
++        return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
++    }
+ };
+-
+-class CVectorCompare_BestForTargeting { public:               // Ego_r.pdb, 0x2C bytes (implicit memberwise copy)
+-    C3DVector AnchorPos;                               // +0x00
+-    C3DVector PreferredLine;                           // +0x0C
+-    float     AngleCompare;                            // +0x18
+-    float     SqrDistCompare;                          // +0x1C
+-    float     OverrideShortDistanceFactor;             // +0x20
+-    float     OverrideShortDistanceFalloff;            // +0x24
+-    bool      CompareInXYPlane;                        // +0x28
+-};
+-
+-struct CCompareTargetedPositionsForFirstPersonTargeting {   // anonymous namespace in retail, 0x2C bytes
+-    CVectorCompare_BestForTargeting VectorCompare;     // +0x00
+-};
+-
+-void __fastcall __linear_insert(PairVectorLong* first, PairVectorLong* last, PairVectorLong value, CCompareTargetedPositionsForFirstPersonTargeting comp);   // 0x00808AA0
+-
+-void __fastcall __insertion_sort(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp)
++}
++typedef std::pair<C3DVector, long> TElem;
++typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
++namespace std {
++template <class _RandomAccessIter, class _Tp, class _Compare>
++void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x00808AA0
++template <class _RandomAccessIter, class _Compare>
++void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+ {
+-    if (first == last)
++    if (__first == __last)
+         return;
+-    for (PairVectorLong* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, *i, comp);
+-}
+\ No newline at end of file
++    for (_RandomAccessIter __i = __first + 1; __i != __last; ++__i)
++        __linear_insert(__first, __i, *__i, __comp);
++}
++template void __fastcall __insertion_sort(TElem*, TElem*, TLess);
++}
+diff --git a/rebuild/src/compiled/00/80/STL_makeheap_00808cf0.cpp b/rebuild/src/compiled/00/80/STL_makeheap_00808cf0.cpp
+index 7f746da48c..55cdd753d1 100644
+--- a/rebuild/src/compiled/00/80/STL_makeheap_00808cf0.cpp
++++ b/rebuild/src/compiled/00/80/STL_makeheap_00808cf0.cpp
+@@ -13,6 +13,7 @@
+ //   __adjust_heap(first, parent, len, _Tp(*(first + parent)), comp); if (parent == 0) return; parent--; }` -- the
+ //   comparator copied memberwise into its argument slot (ten dwords and the CompareInXYPlane byte), then the value via
+ //   STLport's explicit pair copy constructor through the strength-reduced `first + parent` pointer (+8).
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class CVectorCompare_BestForTargeting { public:
+@@ -35,7 +36,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ 
+ namespace {
+-struct CCompareTargetedPositionsForFirstPersonTargeting {
++class CCompareTargetedPositionsForFirstPersonTargeting { public:
+     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
+     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+     {
+@@ -67,4 +68,4 @@ void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator
+ 
+ template void __fastcall __make_heap(pair<C3DVector, long>*, pair<C3DVector, long>*, CCompareTargetedPositionsForFirstPersonTargeting,
+                                      pair<C3DVector, long>*, int*);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/80/STL_makeheap_008097d0.cpp b/rebuild/src/compiled/00/80/STL_makeheap_008097d0.cpp
+index 5d4634251d..9a55bcd656 100644
+--- a/rebuild/src/compiled/00/80/STL_makeheap_008097d0.cpp
++++ b/rebuild/src/compiled/00/80/STL_makeheap_008097d0.cpp
+@@ -12,6 +12,7 @@
+ // Shape: STLport `__make_heap(first, last, comp, _STLP_VALUE_TYPE(first, ..), _STLP_DISTANCE_TYPE(first, ..))` --
+ //   the two null type pointers pushed first, then the comparator copied memberwise into its slot (ten dwords and the
+ //   CompareInXYPlane byte through cl).
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class CVectorCompare_BestForTargeting { public:
+@@ -34,7 +35,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ 
+ namespace {
+-struct CCompareTargetedPositionsForFirstPersonTargeting {
++class CCompareTargetedPositionsForFirstPersonTargeting { public:
+     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
+     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+     {
+@@ -57,4 +58,4 @@ void __fastcall make_heap(_RandomAccessIterator __first, _RandomAccessIterator _
+ }
+ 
+ template void __fastcall make_heap(pair<C3DVector, long>*, pair<C3DVector, long>*, CCompareTargetedPositionsForFirstPersonTargeting);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/80/STL_partialsort_0080b1a0.cpp b/rebuild/src/compiled/00/80/STL_partialsort_0080b1a0.cpp
+index b53256674a..d8837a7b09 100644
+--- a/rebuild/src/compiled/00/80/STL_partialsort_0080b1a0.cpp
++++ b/rebuild/src/compiled/00/80/STL_partialsort_0080b1a0.cpp
+@@ -12,6 +12,7 @@
+ // Shape: STLport `__partial_sort(first, middle, last, _STLP_VALUE_TYPE(first, ..), comp)` -- the comparator copied
+ //   memberwise into its slot first (ten dwords and the CompareInXYPlane byte through cl), then the null type pointer
+ //   and last.
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class CVectorCompare_BestForTargeting { public:
+@@ -34,7 +35,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ 
+ namespace {
+-struct CCompareTargetedPositionsForFirstPersonTargeting {
++class CCompareTargetedPositionsForFirstPersonTargeting { public:
+     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
+     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+     {
+@@ -58,4 +59,4 @@ void __fastcall partial_sort(_RandomAccessIter __first, _RandomAccessIter __midd
+ 
+ template void __fastcall partial_sort(pair<C3DVector, long>*, pair<C3DVector, long>*, pair<C3DVector, long>*,
+                                       CCompareTargetedPositionsForFirstPersonTargeting);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/80/STL_popheap_00809840.cpp b/rebuild/src/compiled/00/80/STL_popheap_00809840.cpp
+index 0f4a3216fe..d6790c2320 100644
+--- a/rebuild/src/compiled/00/80/STL_popheap_00809840.cpp
++++ b/rebuild/src/compiled/00/80/STL_popheap_00809840.cpp
+@@ -1,5 +1,5 @@
+ // std::pop_heap(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- SGI/STLport front end: forwards the range and the 0x2C-byte comparator to __pop_heap_aux(first, last, (T*)0, comp)
+-// Leaf: pop_heap
++// Leaf: ??$pop_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00809840, 97 bytes, `ret 2Ch` (__fastcall: first in ecx, last in edx --
+ // passed through untouched --, the 0x2C-byte comparator by value on the stack; the SGI/STLport algorithm TUs are /Gr).
+@@ -13,31 +13,30 @@
+ // -- the models of the landed TU neighbour 0x008074A0 and of 0x00809590.
+ // Shape: arguments right to left: the comparator's implicit memberwise copy is built in the argument area (`sub esp,2Ch
+ // ; mov eax,esp`, ten dword moves and the bool byte), then the null value-type pointer is pushed (`push 0`).
+-#include "engine/C3DVector.h"
+-
+-struct PairVectorLong {                                // std::pair<C3DVector, long>, 16 bytes
+-    C3DVector first;                                   // +0x00
+-    long      second;                                  // +0x0C
+-    PairVectorLong(const PairVectorLong& o) : first(o.first), second(o.second) { }
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
++#include "stlport/fable_containers.h"
++#include "engine/CVectorCompare_BestForTargeting.h"
++namespace {
++class CCompareTargetedPositionsForFirstPersonTargeting {
++public:
++    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
++    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
++    {
++        return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
++    }
+ };
+-
+-class CVectorCompare_BestForTargeting { public:               // Ego_r.pdb, 0x2C bytes (implicit memberwise copy)
+-    C3DVector AnchorPos;                               // +0x00
+-    C3DVector PreferredLine;                           // +0x0C
+-    float     AngleCompare;                            // +0x18
+-    float     SqrDistCompare;                          // +0x1C
+-    float     OverrideShortDistanceFactor;             // +0x20
+-    float     OverrideShortDistanceFalloff;            // +0x24
+-    bool      CompareInXYPlane;                        // +0x28
+-};
+-
+-struct CCompareTargetedPositionsForFirstPersonTargeting {   // anonymous namespace in retail, 0x2C bytes
+-    CVectorCompare_BestForTargeting VectorCompare;     // +0x00
+-};
+-
+-void __fastcall __pop_heap_aux(PairVectorLong* first, PairVectorLong* last, PairVectorLong* valueType, CCompareTargetedPositionsForFirstPersonTargeting comp);   // 0x00808DB0
+-
+-void __fastcall pop_heap(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp)
++}
++typedef std::pair<C3DVector, long> TElem;
++typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
++namespace std {
++template <class _RandomAccessIterator, class _Tp, class _Compare>
++void __fastcall __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp);   // 0x00808DB0
++template <class _RandomAccessIterator, class _Compare>
++void __fastcall pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+ {
+-    __pop_heap_aux(first, last, (PairVectorLong*)0, comp);
+-}
+\ No newline at end of file
++    __pop_heap_aux(__first, __last, (TElem*)0, __comp);
++}
++template void __fastcall pop_heap(TElem*, TElem*, TLess);
++}
+diff --git a/rebuild/src/compiled/00/80/STL_sort_0080b900.cpp b/rebuild/src/compiled/00/80/STL_sort_0080b900.cpp
+index 5f16e23bbd..20626f97ab 100644
+--- a/rebuild/src/compiled/00/80/STL_sort_0080b900.cpp
++++ b/rebuild/src/compiled/00/80/STL_sort_0080b900.cpp
+@@ -13,6 +13,7 @@
+ // Shape: STLport `if (first != last) { __introsort_loop(first, last, _STLP_VALUE_TYPE(first, ..), __lg(last - first)
+ //   * 2, comp); __final_insertion_sort(first, last, comp); }` -- each comparator copy memberwise (the
+ //   CompareInXYPlane byte hoisted into bl), `__lg` inlined as the shift-count loop.
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class CVectorCompare_BestForTargeting { public:
+@@ -35,7 +36,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ 
+ namespace {
+-struct CCompareTargetedPositionsForFirstPersonTargeting {
++class CCompareTargetedPositionsForFirstPersonTargeting { public:
+     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
+     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+     {
+@@ -70,4 +71,4 @@ void __fastcall sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compa
+ }
+ 
+ template void __fastcall sort(pair<C3DVector, long>*, pair<C3DVector, long>*, CCompareTargetedPositionsForFirstPersonTargeting);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/80/STL_unguardedinsertionsort_00808a30.cpp b/rebuild/src/compiled/00/80/STL_unguardedinsertionsort_00808a30.cpp
+index 843c756eb5..da093cabe4 100644
+--- a/rebuild/src/compiled/00/80/STL_unguardedinsertionsort_00808a30.cpp
++++ b/rebuild/src/compiled/00/80/STL_unguardedinsertionsort_00808a30.cpp
+@@ -1,5 +1,5 @@
+ // std::__unguarded_insertion_sort(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- SGI/STLport front end: forwards the range and the 0x2C-byte comparator to __unguarded_insertion_sort_aux(first, last, (T*)0, comp)
+-// Leaf: __unguarded_insertion_sort
++// Leaf: ??$__unguarded_insertion_sort@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00808A30, 97 bytes, `ret 2Ch` (__fastcall: first in ecx, last in edx --
+ // passed through untouched --, the 0x2C-byte comparator by value on the stack; the SGI/STLport algorithm TUs are /Gr).
+@@ -12,13 +12,16 @@
+ // -- the models of the landed TU neighbour 0x008074A0 and of 0x00809590.
+ // Shape: arguments right to left: the comparator's implicit memberwise copy is built in the argument area (`sub esp,2Ch
+ // ; mov eax,esp`, ten dword moves and the bool byte), then the null value-type pointer is pushed (`push 0`).
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+-struct PairVectorLong {                                // std::pair<C3DVector, long>, 16 bytes
+-    C3DVector first;                                   // +0x00
+-    long      second;                                  // +0x0C
+-    PairVectorLong(const PairVectorLong& o) : first(o.first), second(o.second) { }
++namespace std {
++template <class _T1, class _T2> struct pair {          // 16 bytes for <C3DVector, long>
++    _T1 first;                                         // +0x00
++    _T2 second;                                        // +0x0C
++    pair(const pair& __o) : first(__o.first), second(__o.second) { }   // STLport's explicit copy constructor
+ };
++}
+ 
+ class CVectorCompare_BestForTargeting { public:               // Ego_r.pdb, 0x2C bytes (implicit memberwise copy)
+     C3DVector AnchorPos;                               // +0x00
+@@ -30,13 +33,20 @@ class CVectorCompare_BestForTargeting { public:               // Ego_r.pdb, 0x2C
+     bool      CompareInXYPlane;                        // +0x28
+ };
+ 
+-struct CCompareTargetedPositionsForFirstPersonTargeting {   // anonymous namespace in retail, 0x2C bytes
++namespace {
++class CCompareTargetedPositionsForFirstPersonTargeting { public:   // 0x2C bytes; class key V in Ego_r.pdb and FableWin.pdb
+     CVectorCompare_BestForTargeting VectorCompare;     // +0x00
+ };
++}
+ 
+-void __fastcall __unguarded_insertion_sort_aux(PairVectorLong* first, PairVectorLong* last, PairVectorLong* valueType, CCompareTargetedPositionsForFirstPersonTargeting comp);   // 0x00808120
++namespace std {
++template <class _RandomAccessIter, class _Tp, class _Compare>
++void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter first, _RandomAccessIter last, _Tp* valueType, _Compare comp);   // 0x00808120
+ 
+-void __fastcall __unguarded_insertion_sort(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp)
++template <class _RandomAccessIter, class _Compare>
++void __fastcall __unguarded_insertion_sort(_RandomAccessIter first, _RandomAccessIter last, _Compare comp)
+ {
+-    __unguarded_insertion_sort_aux(first, last, (PairVectorLong*)0, comp);
+-}
+\ No newline at end of file
++    __unguarded_insertion_sort_aux(first, last, (pair<C3DVector, long>*)0, comp);
++}
++template void __fastcall __unguarded_insertion_sort(pair<C3DVector, long>*, pair<C3DVector, long>*, CCompareTargetedPositionsForFirstPersonTargeting);
++}
+diff --git a/rebuild/src/compiled/00/80/STL_unguardedinsertionsortaux_00808120.cpp b/rebuild/src/compiled/00/80/STL_unguardedinsertionsortaux_00808120.cpp
+index e48eb63e8e..dc66beefc0 100644
+--- a/rebuild/src/compiled/00/80/STL_unguardedinsertionsortaux_00808120.cpp
++++ b/rebuild/src/compiled/00/80/STL_unguardedinsertionsortaux_00808120.cpp
+@@ -12,6 +12,7 @@
+ //   copied memberwise into its argument slot first (ten dwords and the CompareInXYPlane byte, hoisted into bl: the
+ //   engine C3DVector's user copy constructor makes the implicit copies non-trivial), then the value through STLport's
+ //   explicit pair copy constructor (four dwords).
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class CVectorCompare_BestForTargeting { public:
+@@ -34,7 +35,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ 
+ namespace {
+-struct CCompareTargetedPositionsForFirstPersonTargeting {
++class CCompareTargetedPositionsForFirstPersonTargeting { public:
+     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
+     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+     {
+@@ -56,4 +57,4 @@ void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _Rando
+ 
+ template void __fastcall __unguarded_insertion_sort_aux(pair<C3DVector, long>*, pair<C3DVector, long>*, pair<C3DVector, long>*,
+                                                         CCompareTargetedPositionsForFirstPersonTargeting);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/80/global_UnguardedLinearInsertPairVectorLong008074a0_008074a0.cpp b/rebuild/src/compiled/00/80/global_UnguardedLinearInsertPairVectorLong008074a0_008074a0.cpp
+index a069648051..2c9d06e07b 100644
+--- a/rebuild/src/compiled/00/80/global_UnguardedLinearInsertPairVectorLong008074a0_008074a0.cpp
++++ b/rebuild/src/compiled/00/80/global_UnguardedLinearInsertPairVectorLong008074a0_008074a0.cpp
+@@ -1,5 +1,5 @@
+ // _global::UnguardedLinearInsert_PairVectorLong_008074a0(pair<C3DVector,long>*, pair<C3DVector,long>, CCompareTargetedPositionsForFirstPersonTargeting) -- SGI __unguarded_linear_insert for the first-person targeting position sort
+-// Leaf: UnguardedLinearInsert_PairVectorLong_008074a0
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008074A0, length 119 bytes (+ int3 padding).
+ // Identity: the manifest's `_Copy_backward<CWaterSeaGenerator::CVertexDef*>` label is propagated and wrong -- the body
+@@ -13,35 +13,34 @@
+ // (`fstp [esp+8]`), then `fcomp ; fnstsw ; test ah,5 ; jp` is `a > b`. The pair's implicit operator= copies four
+ // dwords through a pointer register (`mov ecx,esi`); the final `*last = val` reloads the value from its argument slot.
+ // Callees: CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector&) @ 0x007F9660 (x2 per step).
+-#include "engine/C3DVector.h"
+-
+-struct PairVectorLong {                // std::pair<C3DVector, long>, 16 bytes
+-    C3DVector first;                   // +0x00
+-    long      second;                  // +0x0C
+-};
+-
+-class CVectorCompare_BestForTargeting { public:
+-    unsigned char _body[0x2c];
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
++#include "stlport/fable_containers.h"
++#include "engine/CVectorCompare_BestForTargeting.h"
++namespace {
++class CCompareTargetedPositionsForFirstPersonTargeting {
+ public:
+-    float GetCompareValueForPoint(const C3DVector&) const;   // 0x007F9660
+-};
+-
+-struct CCompareTargetedPositionsForFirstPersonTargeting {      // anonymous namespace in retail, 0x2c bytes
+-    CVectorCompare_BestForTargeting VectorCompare;             // +0x00
+-    bool operator()(const PairVectorLong& a, const PairVectorLong& b)
++    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
++    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+     {
+         return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
+     }
+ };
+-
+-void __fastcall UnguardedLinearInsert_PairVectorLong_008074a0(PairVectorLong* last, PairVectorLong val, CCompareTargetedPositionsForFirstPersonTargeting comp)
++}
++typedef std::pair<C3DVector, long> TElem;
++typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
++namespace std {
++template <class _RandomAccessIter, class _Tp, class _Compare>
++void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
+ {
+-    PairVectorLong* next = last;
+-    --next;
+-    while (comp(val, *next)) {
+-        *last = *next;
+-        last = next;
+-        --next;
++    _RandomAccessIter __next = __last;
++    --__next;
++    while (__comp(__val, *__next)) {
++        *__last = *__next;
++        __last = __next;
++        --__next;
+     }
+-    *last = val;
+-}
+\ No newline at end of file
++    *__last = __val;
++}
++template void __fastcall __unguarded_linear_insert(TElem*, TElem, TLess);
++}
+diff --git a/rebuild/src/compiled/00/80/global_popheap_00808bd0.cpp b/rebuild/src/compiled/00/80/global_popheap_00808bd0.cpp
+index 3110d3ef3d..4fb6ab9a19 100644
+--- a/rebuild/src/compiled/00/80/global_popheap_00808bd0.cpp
++++ b/rebuild/src/compiled/00/80/global_popheap_00808bd0.cpp
+@@ -1,5 +1,5 @@
+ // _global::__pop_heap(PairVectorLong* first, PairVectorLong* last, PairVectorLong* result, PairVectorLong value, CCompareTargetedPositionsForFirstPersonTargeting comp, long*) -- SGI pop_heap core for the first-person targeting position heap: *result = *first, then sift `value` down from the root
+-// Leaf: __pop_heap
++// Leaf: ??$__pop_heap@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00808BD0, length 165 bytes, `ret 44h` (result, the 16-byte value, the 0x2c-byte
+ //   comparator and the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+@@ -13,34 +13,32 @@
+ //   value are rebuilt in the argument area member by member through ecx (C3DVector has a memberwise user copy constructor,
+ //   so the implicit copy constructors of the comparator and STLport's explicit pair copy constructor are memberwise; the
+ //   trailing bool goes through cl); the count is `(last - first) >> 4`.
+-#include "engine/C3DVector.h"
+-
+-struct PairVectorLong {                                // std::pair<C3DVector, long>, 16 bytes
+-    C3DVector first;                                   // +0x00
+-    long      second;                                  // +0x0c
+-    PairVectorLong(const PairVectorLong& other) : first(other.first), second(other.second) { }
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
++#include "stlport/fable_containers.h"
++#include "engine/CVectorCompare_BestForTargeting.h"
++namespace {
++class CCompareTargetedPositionsForFirstPersonTargeting {
++public:
++    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
++    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
++    {
++        return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
++    }
+ };
+-
+-class CVectorCompare_BestForTargeting { public:               // 0x2c bytes (Ego_r.pdb, matches retail)
+-    C3DVector AnchorPos;                               // +0x00
+-    C3DVector PreferredLine;                           // +0x0c
+-    float     AngleCompare;                            // +0x18
+-    float     SqrDistCompare;                          // +0x1c
+-    float     OverrideShortDistanceFactor;             // +0x20
+-    float     OverrideShortDistanceFalloff;            // +0x24
+-    bool      CompareInXYPlane;                        // +0x28
+-};
+-
+-struct CCompareTargetedPositionsForFirstPersonTargeting {      // anonymous namespace in retail, 0x2c bytes
+-    CVectorCompare_BestForTargeting VectorCompare;             // +0x00
+-};
+-
+-void __fastcall __adjust_heap(PairVectorLong* first, long holeIndex, long len, PairVectorLong value,
+-                              CCompareTargetedPositionsForFirstPersonTargeting comp);   // 0x008082C0
+-
+-void __fastcall __pop_heap(PairVectorLong* first, PairVectorLong* last, PairVectorLong* result, PairVectorLong value,
+-                           CCompareTargetedPositionsForFirstPersonTargeting comp, long*)
++}
++typedef std::pair<C3DVector, long> TElem;
++typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
++namespace std {
++template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
++void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val, _Compare __comp);   // 0x008082C0
++template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
++void __fastcall __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result, _Tp __val,
++                           _Compare __comp, _Distance*)
+ {
+-    *result = *first;
+-    __adjust_heap(first, 0, long(last - first), value, comp);
+-}
+\ No newline at end of file
++    *__result = *__first;
++    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
++}
++template void __fastcall __pop_heap(TElem*, TElem*, TElem*, TElem, TLess, int*);
++}
+diff --git a/rebuild/src/compiled/00/80/global_popheapaux_00808db0.cpp b/rebuild/src/compiled/00/80/global_popheapaux_00808db0.cpp
+index c903654ca9..f943a652c9 100644
+--- a/rebuild/src/compiled/00/80/global_popheapaux_00808db0.cpp
++++ b/rebuild/src/compiled/00/80/global_popheapaux_00808db0.cpp
+@@ -1,5 +1,5 @@
+ // _global::__pop_heap_aux(PairVectorLong* first, PairVectorLong* last, PairVectorLong*, CCompareTargetedPositionsForFirstPersonTargeting comp) -- SGI pop_heap front end for the first-person targeting position heap: move the back element out and sift
+-// Leaf: __pop_heap_aux
++// Leaf: ??$__pop_heap_aux@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00808DB0, length 129 bytes (+ int3 padding), `ret 30h` (the unused T* and the
+ //   0x2c-byte comparator on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+@@ -11,33 +11,31 @@
+ // Shape: arguments right to left: the null distance pointer (`push 0`), the comparator copied member by member into the
+ //   argument area (trailing bool through cl), the element copy built in place from *(last - 1) by STLport's explicit pair copy
+ //   constructor, then result = last - 1 pushed and also passed in edx, first in ecx.
+-#include "engine/C3DVector.h"
+-
+-struct PairVectorLong {                                // std::pair<C3DVector, long>, 16 bytes
+-    C3DVector first;                                   // +0x00
+-    long      second;                                  // +0x0c
+-    PairVectorLong(const PairVectorLong& other) : first(other.first), second(other.second) { }
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
++#include "stlport/fable_containers.h"
++#include "engine/CVectorCompare_BestForTargeting.h"
++namespace {
++class CCompareTargetedPositionsForFirstPersonTargeting {
++public:
++    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
++    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
++    {
++        return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
++    }
+ };
+-
+-class CVectorCompare_BestForTargeting { public:               // 0x2c bytes (Ego_r.pdb, matches retail)
+-    C3DVector AnchorPos;                               // +0x00
+-    C3DVector PreferredLine;                           // +0x0c
+-    float     AngleCompare;                            // +0x18
+-    float     SqrDistCompare;                          // +0x1c
+-    float     OverrideShortDistanceFactor;             // +0x20
+-    float     OverrideShortDistanceFalloff;            // +0x24
+-    bool      CompareInXYPlane;                        // +0x28
+-};
+-
+-struct CCompareTargetedPositionsForFirstPersonTargeting {      // anonymous namespace in retail, 0x2c bytes
+-    CVectorCompare_BestForTargeting VectorCompare;             // +0x00
+-};
+-
+-void __fastcall __pop_heap(PairVectorLong* first, PairVectorLong* last, PairVectorLong* result, PairVectorLong value,
+-                           CCompareTargetedPositionsForFirstPersonTargeting comp, long* distance);   // 0x00808BD0
+-
+-void __fastcall __pop_heap_aux(PairVectorLong* first, PairVectorLong* last, PairVectorLong*,
+-                               CCompareTargetedPositionsForFirstPersonTargeting comp)
++}
++typedef std::pair<C3DVector, long> TElem;
++typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
++namespace std {
++template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
++void __fastcall __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result, _Tp __val,
++                           _Compare __comp, _Distance*);   // 0x00808BD0
++template <class _RandomAccessIterator, class _Tp, class _Compare>
++void __fastcall __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp)
+ {
+-    __pop_heap(first, last - 1, last - 1, PairVectorLong(*(last - 1)), comp, (long*)0);
+-}
+\ No newline at end of file
++    __pop_heap(__first, __last - 1, __last - 1, _Tp(*(__last - 1)), __comp, (int*)0);
++}
++template void __fastcall __pop_heap_aux(TElem*, TElem*, TElem*, TLess);
++}
+diff --git a/rebuild/src/compiled/00/80/std_introsortloop_0080b620.cpp b/rebuild/src/compiled/00/80/std_introsortloop_0080b620.cpp
+index fa200557e3..f3e685ef12 100644
+--- a/rebuild/src/compiled/00/80/std_introsortloop_0080b620.cpp
++++ b/rebuild/src/compiled/00/80/std_introsortloop_0080b620.cpp
+@@ -13,6 +13,7 @@
+ //   first) / 2), *(last - 1), comp)), comp); __introsort_loop(cut, last, (_Tp*)0, depth_limit, comp); last = cut; }`
+ //   -- each by-value comparator is copied memberwise (ten dwords and the CompareInXYPlane byte, cached in bl), the pivot
+ //   is copy-constructed in its argument slot from the median's reference.
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
+ #include "engine/C3DVector.h"
+ 
+ class CVectorCompare_BestForTargeting { public:                   // Ego_r.pdb, 0x2c bytes
+@@ -35,7 +36,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ 
+ namespace {
+-struct CCompareTargetedPositionsForFirstPersonTargeting {  // Ego_r.pdb, 0x2c bytes
++class CCompareTargetedPositionsForFirstPersonTargeting { public:  // Ego_r.pdb, 0x2c bytes
+     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
+     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+     {
+@@ -78,4 +79,4 @@ void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __
+ 
+ template void __fastcall __introsort_loop(TargetedPosition*, TargetedPosition*, TargetedPosition*, int,
+                                           CCompareTargetedPositionsForFirstPersonTargeting);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/80/std_partialsort_0080ac10.cpp b/rebuild/src/compiled/00/80/std_partialsort_0080ac10.cpp
+index 54855e5611..baa2823dda 100644
+--- a/rebuild/src/compiled/00/80/std_partialsort_0080ac10.cpp
++++ b/rebuild/src/compiled/00/80/std_partialsort_0080ac10.cpp
+@@ -12,6 +12,7 @@
+ //   __pop_heap(first, middle, i, _Tp(*i), comp, (int*)0); sort_heap(first, middle, comp);` -- the comparator inline
+ //   (`aValue > bValue` over two GetCompareValueForPoint calls, the first result spilled to the `push ecx` word), every
+ //   by-value comparator copied memberwise (CompareInXYPlane cached in bl), the pair temporary built in its slot.
++// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
+ extern "C" double __cdecl sqrt(double x);
+ #pragma intrinsic(sqrt)
+ 
+@@ -62,7 +63,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ 
+ namespace {
+-struct CCompareTargetedPositionsForFirstPersonTargeting {  // Ego_r.pdb, 0x2c bytes
++class CCompareTargetedPositionsForFirstPersonTargeting { public:  // Ego_r.pdb, 0x2c bytes
+     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
+     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+     {
+@@ -96,4 +97,4 @@ void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __mi
+ 
+ template void __fastcall __partial_sort(TargetedPosition*, TargetedPosition*, TargetedPosition*, TargetedPosition*,
+                                         CCompareTargetedPositionsForFirstPersonTargeting);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/80/std_sortheap_0080a3f0.cpp b/rebuild/src/compiled/00/80/std_sortheap_0080a3f0.cpp
+index b046efb54d..9ffd766c4a 100644
+--- a/rebuild/src/compiled/00/80/std_sortheap_0080a3f0.cpp
++++ b/rebuild/src/compiled/00/80/std_sortheap_0080a3f0.cpp
+@@ -1,5 +1,5 @@
+ // std::sort_heap(SVectorLongPair* first, SVectorLongPair* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- heap sort of (C3DVector, long) first-person target positions under the 44-byte position comparator: pop the root to the back until one element remains
+-// Leaf: sort_heap
++// Leaf: ??$sort_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080A3F0, length 143 bytes (+ int3 padding), `ret 2Ch`.
+ // Identity: the catalog label `_Sort_heap<pair<long,CDefPointer<CContextSensitiveItemDef const>>*,
+@@ -13,34 +13,36 @@
+ // Shape: the 0x007FA980 shape -- `while (last - first > 1) pop_heap(first, last--, comp)` with pop_heap inline;
+ // the comparator copy is member by member (ten dwords, the CompareInXYPlane byte from a bl hoisted out of the
+ // loop) because C3DVector has a user copy constructor; then `push 0` for the value-type pointer.
+-#include "engine/C3DVector.h"
+-class CVectorCompare_BestForTargeting { public:        // Ego_r.pdb, 44 bytes
+-    C3DVector AnchorPos;                        // +0x00
+-    C3DVector PreferredLine;                    // +0x0c
+-    float     AngleCompare;                     // +0x18
+-    float     SqrDistCompare;                   // +0x1c
+-    float     OverrideShortDistanceFactor;      // +0x20
+-    float     OverrideShortDistanceFalloff;     // +0x24
+-    bool      CompareInXYPlane;                 // +0x28
++// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
++#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
++#include "stlport/fable_containers.h"
++#include "engine/CVectorCompare_BestForTargeting.h"
++namespace {
++class CCompareTargetedPositionsForFirstPersonTargeting {
++public:
++    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
++    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
++    {
++        return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
++    }
+ };
+-struct CCompareTargetedPositionsForFirstPersonTargeting {   // Ego_r.pdb, 44 bytes (anonymous namespace)
+-    CVectorCompare_BestForTargeting VectorCompare;          // +0x00
+-};
+-struct SVectorLongPair {                        // std::pair<C3DVector, long> (16 bytes)
+-    C3DVector first;                            // +0x00
+-    long      second;                           // +0x0c
+-};
+-
+-void __fastcall __pop_heap_aux(SVectorLongPair* first, SVectorLongPair* last, SVectorLongPair*,
+-                               CCompareTargetedPositionsForFirstPersonTargeting comp);   // 0x00808DB0
+-
+-inline void pop_heap(SVectorLongPair* first, SVectorLongPair* last, CCompareTargetedPositionsForFirstPersonTargeting comp)
++}
++typedef std::pair<C3DVector, long> TElem;
++typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
++namespace std {
++template <class _RandomAccessIterator, class _Tp, class _Compare>
++void __fastcall __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp);   // 0x00808DB0
++template <class _RandomAccessIterator, class _Compare>
++inline void pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+ {
+-    __pop_heap_aux(first, last, (SVectorLongPair*)0, comp);
++    __pop_heap_aux(__first, __last, (TElem*)0, __comp);
+ }
+-
+-void __fastcall sort_heap(SVectorLongPair* first, SVectorLongPair* last, CCompareTargetedPositionsForFirstPersonTargeting comp)
++template <class _RandomAccessIterator, class _Compare>
++void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+ {
+-    while (last - first > 1)
+-        pop_heap(first, last--, comp);
+-}
+\ No newline at end of file
++    while (__last - __first > 1)
++        pop_heap(__first, __last--, __comp);
++}
++template void __fastcall sort_heap(TElem*, TElem*, TLess);
++}
