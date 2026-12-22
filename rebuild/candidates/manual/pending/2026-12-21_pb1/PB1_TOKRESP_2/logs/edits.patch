@@ -1,0 +1,126 @@
+diff --git a/rebuild/src/compiled/00/b9/CSkeletalMorphResourceManager_UnloadBoneConfigs_00b93df0.cpp b/rebuild/src/compiled/00/b9/CSkeletalMorphResourceManager_UnloadBoneConfigs_00b93df0.cpp
+index 63fd974e7d..aa26304f11 100644
+--- a/rebuild/src/compiled/00/b9/CSkeletalMorphResourceManager_UnloadBoneConfigs_00b93df0.cpp
++++ b/rebuild/src/compiled/00/b9/CSkeletalMorphResourceManager_UnloadBoneConfigs_00b93df0.cpp
+@@ -1,9 +1,16 @@
+-// CSkeletalMorphResourceManager::UnloadBoneConfigs() -- clears the bone-config tree (STLport _Rb_tree::clear inlined: erase from the root, header links reset, count zeroed) and resets the three-word record at +0x38 to a default-constructed one
++// CEngineScene::ResetRenderLists() -- clears the bone-config tree (STLport _Rb_tree::clear inlined: erase from the root, header links reset, count zeroed) and resets the three-word record at +0x38 to a default-constructed one
++// Leaf: ?ResetRenderLists@CEngineScene@@QAEXXZ
++// Cleanup: the token respell names this row's local class model CEngineScene, which has a shared header (engine/CEngineScene.h);
++//   owner decision b8b2bf130d 'allow, mark for cleanup', listed in LOCAL_MODEL_CLEANUP.tsv. Port onto the shared header later.
++// Name fix (PB1, kit PB1_TOKRESP_2): self respelt by token rename from ?UnloadBoneConfigs@CSkeletalMorphResourceManager@@QAEXXZ to
++//   ?ResetRenderLists@CEngineScene@@QAEXXZ, the spelling the landed caller 0x00B32820 binds here.
++//   ?UnloadBoneConfigs@CSkeletalMorphResourceManager@@QAEXXZ is proven at 0x006C35E0 (agree_pdb), so here it is a propagated label; the
++//   symbol map has only a CAND ?ResetStats@CEngineScene@@QAEXXZ. Neither is proven here: the cheaper edit takes the caller-bound spelling
++//   (candidates: ResetRenderLists / ResetStats on CEngineScene). Rename-only: the object is bit-identical apart from the symbol name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B93DF0, length 73 bytes.
+-// Leaf: UnloadBoneConfigs
+ // Callees: _Rb_tree<...>::_M_erase(_Rb_tree_node*) @ 0x00B95EE0 (`__fastcall` on the tree, the root pushed).
+-// Layout: the PDB (Ego_r) CSkeletalMorphResourceManager is 20 bytes (a CachedMorphs map at +4) and does not match the
+-// retail body; members here are at the retail offsets: an STLport map {header node, node count, comparator} at +0x2c
++// Layout: the old label's class (Ego_r CSkeletalMorphResourceManager, 20 bytes, a CachedMorphs map at +4) does not match the
++// retail body, and CEngineScene's PDB layout is not claimed here; members are at the retail offsets: an STLport map {header node, node count, comparator} at +0x2c
+ // (node base: colour +0, parent +4, left +8, right +0xc) and a three-word record at +0x38.
+ // Shape: `if (_M_node_count != 0)` with the tree's address in esi, the header re-read for every link store
+ // (leftmost = header, root = 0, rightmost = header), then the record assigned from a default-constructed temporary:
+@@ -43,15 +50,15 @@ struct SBoneConfigRecord {                      // three words, all cleared by t
+     SBoneConfigRecord() : m_first(0), m_second(0), m_third(0) { }
+ };
+ 
+-class CSkeletalMorphResourceManager { public:
++class CEngineScene { public:
+     unsigned char     _pad00[0x2c];
+     CBoneConfigTree   m_boneConfigs;            // +0x2c
+     SBoneConfigRecord m_boneConfigRecord;       // +0x38
+-    void UnloadBoneConfigs();
++    void ResetRenderLists();
+ };
+ 
+-void CSkeletalMorphResourceManager::UnloadBoneConfigs()
++void CEngineScene::ResetRenderLists()
+ {
+     m_boneConfigs.clear();
+     m_boneConfigRecord = SBoneConfigRecord();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bd/CLandscapeBackgroundLoadTask_ReleaseFileBlockLoad_00bdc000.cpp b/rebuild/src/compiled/00/bd/CLandscapeBackgroundLoadTask_ReleaseFileBlockLoad_00bdc000.cpp
+index 4c23f7471e..66d1e5a412 100644
+--- a/rebuild/src/compiled/00/bd/CLandscapeBackgroundLoadTask_ReleaseFileBlockLoad_00bdc000.cpp
++++ b/rebuild/src/compiled/00/bd/CLandscapeBackgroundLoadTask_ReleaseFileBlockLoad_00bdc000.cpp
+@@ -1,4 +1,13 @@
+-// CLandscapeBackgroundLoadTask::ReleaseFileBlockLoad  @ 0x00bdc000
++// CEngineLandscapeMap::ReleaseFileBlockLoad  @ 0x00bdc000
++// Leaf: ?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ
++// Cleanup: the token respell names this row's local class model CEngineLandscapeMap, which has a shared header
++//   (engine/CEngineLandscapeMap.h); owner decision b8b2bf130d 'allow, mark for cleanup', listed in LOCAL_MODEL_CLEANUP.tsv. Port onto
++//   the shared header later.
++// Name fix (PB1, kit PB1_TOKRESP_2): self respelt by token rename from ?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ to
++//   ?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ, the spelling the landed caller 0x00BDC180 binds here.
++//   ?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ is proven at 0x00BF6410 (agree_pdb), so here it is a propagated label; no PDB
++//   or map name for this address: the cheaper edit takes the caller-bound spelling (other candidate: none). Rename-only: the object is bit-
++//   identical apart from the symbol name.
+ 
+ class CEngineStaticMapFileBlockManager
+ { public:
+@@ -6,7 +15,7 @@ public:
+     void ReleaseRequest(long);   // 0x00BE0400
+ };
+ 
+-struct CLandscapeBackgroundLoadTask
++struct CEngineLandscapeMap
+ {
+ 	char pad00[0x20];
+ 	CEngineStaticMapFileBlockManager* manager;   // +0x20
+@@ -18,11 +27,11 @@ struct CLandscapeBackgroundLoadTask
+ 	void ReleaseFileBlockLoad();
+ };
+ 
+-void CLandscapeBackgroundLoadTask::ReleaseFileBlockLoad()
++void CEngineLandscapeMap::ReleaseFileBlockLoad()
+ {
+ 	if (this->loaded)
+ 	{
+ 		this->manager->ReleaseRequest(this->fileHandle);
+ 		this->loaded = 0;
+ 	}
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320.cpp b/rebuild/src/compiled/00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320.cpp
+index ed993205bd..207f57ddde 100644
+--- a/rebuild/src/compiled/00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320.cpp
++++ b/rebuild/src/compiled/00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320.cpp
+@@ -1,4 +1,9 @@
+-// CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager() -- the base, a cleared generation at +0x10, two float ranges (1..10 and 0..0) at +0x14 / +0x1c built out of line, cleared words at +0x24 / +0x28, four 1.0f factors at +0x2c..+0x38, two cleared shorts at +0x3c / +0x3e
++// COcclusion_00c21ba0::COcclusion_00c21ba0() -- the base, a cleared generation at +0x10, two float ranges (1..10 and 0..0) at +0x14 / +0x1c built out of line, cleared words at +0x24 / +0x28, four 1.0f factors at +0x2c..+0x38, two cleared shorts at +0x3c / +0x3e
++// Leaf: ??0COcclusion_00c21ba0@@QAE@XZ
++// Name fix (PB1, kit PB1_TOKRESP_2): self respelt by token rename from ??0CEnginePrimitiveOcclusionManager@@QAE@XZ to
++//   ??0COcclusion_00c21ba0@@QAE@XZ, the spelling the landed caller 0x00C21BA0 binds here. ??0CEnginePrimitiveOcclusionManager@@QAE@XZ is
++//   proven at 0x00B2F760 (agree_pdb), so here it is a propagated label; no PDB or map name for this address: the cheaper edit takes the
++//   caller-bound spelling. Rename-only: the object is bit-identical apart from the symbol name.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C34320, length 76 bytes.
+ // Callees: the base constructor @ 0x00C20390 (the manifest label "CNavigationLayer" is propagated), the range constructor @ 0x00C1BD20 twice (two floats: the
+ // label "CDateAndTime" is propagated; it stores the pair). Shape: no vtable store (`__declspec(novtable)`), 1.0f lives in ebx (pushed for the first range and stored four times), the zero register in edi
+@@ -15,7 +20,7 @@ struct SFloatRange_00c1bd20 {                      // 8 bytes
+     SFloatRange_00c1bd20(float min, float max);    // 0x00C1BD20
+ };
+ 
+-struct __declspec(novtable) CEnginePrimitiveOcclusionManager : COcclusionBase_00c20390 {   // no vtable store of its own in retail
++struct __declspec(novtable) COcclusion_00c21ba0 : COcclusionBase_00c20390 {   // no vtable store of its own in retail
+     long                 m_generation;             // +0x10
+     SFloatRange_00c1bd20 m_distanceRange;          // +0x14
+     SFloatRange_00c1bd20 m_fadeRange;              // +0x1c
+@@ -27,10 +32,10 @@ struct __declspec(novtable) CEnginePrimitiveOcclusionManager : COcclusionBase_00
+     float                m_factor3;                // +0x38
+     short                m_countA;                 // +0x3c
+     short                m_countB;                 // +0x3e
+-    CEnginePrimitiveOcclusionManager();
++    COcclusion_00c21ba0();
+ };
+ 
+-CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager()
++COcclusion_00c21ba0::COcclusion_00c21ba0()
+     : COcclusionBase_00c20390()
+     , m_generation(0)
+     , m_distanceRange(1.0f, 10.0f)
