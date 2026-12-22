@@ -1814,7 +1814,7 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
   2. the names that still block linking;
   3. the other classes of the research lists (NR NAME_FIXES, about 45 in all).
 - Owner, right after: "if there any un researched, then do the research via the swarm first". Count at census 41: 2,319 invented class names with a row that is not settled (3,655 rows). About 440 have an automatic answer or a
-  name to check (RTTI, a `_Methods` / `_Retail` suffix on a PDB class, DirectShow, template functions that are no class). 135 of the others break the link: they are researched first (`link_first/agents/RC/`,
+  name to check (RTTI, a `_Methods` / `_Retail` suffix on a PDB class, DirectShow, template functions that are no class). 134 of the others break the link: they are researched first (`link_first/agents/RC/`,
   brief `prompts/2026-12-22_RC_class_research.md`). The rest, about 1,900, only affects names: the coordinator brings the first wave's yield to the owner before it starts.
 - Still not covered: a created name for a stand-in class without evidence (`T` and kin), and the 79 PKCTRList rows with a placeholder item type.
 
