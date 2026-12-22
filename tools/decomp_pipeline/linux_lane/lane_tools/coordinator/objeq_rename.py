@@ -4,7 +4,7 @@ under a rename"). RENAME.tsv columns: old_symbol new_symbol [anything]; a header
 SIMULTANEOUSLY (a swap A<->B is one map), and only to whole symbol names, never to substrings.
 
 PASS (exit 0) only when, with the map applied to the HEAD object's names:
-  1. the two symbol tables hold the same multiset of (name, storage class, defined-or-undefined, section name, value) for every
+  1. the two symbol tables hold the same multiset of (name, storage class, defined-or-undefined, section name and place, value) for every
      symbol but the `.file` / debug / section-name entries;
   2. every section that is not debug (.debug$*, .drectve kept) has the same name, characteristics, raw bytes and size;
   3. every relocation of those sections is equal: (offset, type, target symbol name after the map);
@@ -51,13 +51,21 @@ def main(h, n, mp):
     m = load_map(mp); bad = []
     hs, hy = coff(h); ns, ny = coff(n)
     def keep(s): return not s['name'].startswith('.') and s['cls'] not in (103,) and s['name'] != '@comp.id' and s['name'] != '@feat.00'
-    def secname(secs, k): return secs[k - 1]['name'] if 0 < k <= len(secs) else ('UND' if k == 0 else str(k))
+    # A symbol's section is its name and its place among the compared sections: many functions sit in `.text` and every EH table in `.xdata$x`, so the name
+    # alone would accept two such symbols that changed places (found 2026-12-22 by a negative test on swapped $T tables).
+    def places(secs):
+        out, k = {}, 0
+        for i, s in enumerate(secs, 1):
+            if s['name'].startswith('.debug'): out[i] = s['name']
+            else: out[i] = f"{s['name']}#{k}"; k += 1
+        return out
+    def secname(pl, k): return pl.get(k, 'UND' if k == 0 else str(k))
     def tab(secs, syms, mapped):
-        out = []
+        out, pl = [], places(secs)
         for s in syms.values():
             if not keep(s): continue
             nm = N(s['name']); nm = m.get(nm, nm) if mapped else nm
-            out.append((nm, s['cls'], 'def' if s['sec'] > 0 else ('und' if s['sec'] == 0 else 'abs'), secname(secs, s['sec']), s['value'] if s['sec'] > 0 else 0))
+            out.append((nm, s['cls'], 'def' if s['sec'] > 0 else ('und' if s['sec'] == 0 else 'abs'), secname(pl, s['sec']), s['value'] if s['sec'] > 0 else 0))
         return sorted(out)
     th, tn = tab(hs, hy, True), tab(ns, ny, False)
     if th != tn:

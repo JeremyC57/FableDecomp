@@ -1,0 +1,10 @@
+address	field	old	new
+00458504	name	CTCInventoryItem::OnDie	CAttackPatternDef::~CAttackPatternDef
+00457b56	name	CSpecialAbilitiesFireballSpellDef::`scalar_deleting_destructor'	CSpecialAbilitiesFireballSpellDef::`scalar deleting destructor'
+00457e5b	name	CSpecialAbilitiesBurntEffectDef::`scalar_deleting_destructor'	CSpecialAbilitiesBurntEffectDef::`scalar deleting destructor'
+004584e8	name	CAttackPatternDef::`scalar_deleting_destructor'	CAttackPatternDef::`scalar deleting destructor'
+004e080b	name	CTCActivationReceptorChest::`scalar_deleting_destructor'	CTCActivationReceptorChest::`scalar deleting destructor'
+004e0844	name	CTCActivationReceptorCreatureGenerator::`scalar_deleting_destructor'	CTCActivationReceptorCreatureGenerator::`scalar deleting destructor'
+004e08ab	name	CTCActivationReceptorDoor::`scalar_deleting_destructor'	CTCActivationReceptorDoor::`scalar deleting destructor'
+004e08e4	name	CTCActivationReceptorRelay::`scalar_deleting_destructor'	CTCActivationReceptorRelay::`scalar deleting destructor'
+007f7a50	name	CTCActivationReceptorBase::`scalar_deleting_destructor'	CTCActivationReceptorBase::`scalar deleting destructor'
