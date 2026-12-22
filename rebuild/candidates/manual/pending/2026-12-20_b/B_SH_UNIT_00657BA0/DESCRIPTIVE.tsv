@@ -1,0 +1,7 @@
+action	address	symbol	basis	note
+delete	007e50c0	?GetBetText@CTCBetting@@QAE?AVCWideString@@XZ	retired	was:?GetBetText@CTCBetting@@QAE?AVCWideString@@XZ
+add	00c3b0b0	?GetKey@SSampleIndexNode@@QBEABKXZ	one-source:libpk/CBankProcessor.h	libpk descriptive name (vendor rule); no PDB / RTTI name found
+replace	00c3b4d0	?IsEqual@CSampleIndexMap@@UBEHPBX0@Z	one-source:libpk/CBankProcessor.h	libpk descriptive name (vendor rule); no PDB / RTTI name found was:?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z
+replace	00c3b500	?IsLess@CSampleIndexMap@@UBEHPBX0@Z	one-source:libpk/CBankProcessor.h	libpk descriptive name (vendor rule); no PDB / RTTI name found was:?LessValue@CSampleIndexComparator@@UAEHPBX0@Z
+replace	00c3b520	?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z	one-source:libpk/CBankProcessor.h	libpk descriptive name (vendor rule); no PDB / RTTI name found was:?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z
+add	00c3b540	?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z	one-source:libpk/CBankProcessor.h	libpk descriptive name (vendor rule); no PDB / RTTI name found

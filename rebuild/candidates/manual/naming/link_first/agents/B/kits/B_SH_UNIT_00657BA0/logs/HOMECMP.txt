@@ -1,0 +1,17 @@
+Pick-any copies in the edited rows whose name is the self of a landed row outside the kit, each compared with the home's object (comdat_cmp.py; the first emitter listed is the one compared).
+Columns: home, selection in the home, result, symbol, emitters.
+Notes on the DIFFERENT lines:
+- 004159E0 (0x007E4E30) and 004C31E0 (0x004BC800): only the selection differs, the home is strong; both rows hold the pick-any copy at HEAD already.
+00405c10 P IDENTICAL ??2@YAPAXIPAX@Z 00aaf800,00aaf850
+00410de0 P IDENTICAL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z 008c44b0,008c4680,008da2e0
+004159e0 C1 DIFFERENT ?AddUBYTE@CGameEvent@@QAEXE@Z 007e4e30
+0041be70 P IDENTICAL ?Clear@CEnginePrimitiveHandle@@QAEXXZ 007e4e30
+00485033 P IDENTICAL ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ 007e4e30,007e50c0,007e5680,008c44b0,008c4680,008da2e0
+0048550c P IDENTICAL ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ 007e4e30,007e50c0,007e5680,008c44b0,008c4680,008da2e0
+004a96f0 P IDENTICAL ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z 008c44b0
+004a9760 P IDENTICAL ??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z 008c44b0
+004c31e0 C1 DIFFERENT ??0C3DMeshObject@@QAE@XZ 004bc800
+004c3250 U IDENTICAL ??_GC3DMeshObject@@UAEPAXI@Z 004bc800
+007e5820 P IDENTICAL ??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z 007e4e30,007e50c0,007e5680
+00aafca0 P IDENTICAL ??$_M_allocate_and_copy@PBVCMatrix3x4@@@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@ 00aaf850
+00aafd90 P IDENTICAL ?reserve@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QAEXI@Z 00aaf850

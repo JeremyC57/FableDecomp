@@ -1,0 +1,22 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004bbf00	B6	binder	binder	hand_port	?GetRenderPositionForThing@?A0x389bc638@@YI?AVC3DVector@@ABVCThing@@M@Z	004bd2e0	
+004bbf00	B6	binder	binder	hand_port	?GetRenderPositionForThing@?A0xb1259d39@@YI?AVC3DVector@@ABVCThing@@M@Z	004bc670	
+004bbf00	B6	binder	binder	hand_port	?GetRenderPositionForThing@?A0xddd5b166@@YI?AVC3DVector@@ABVCThing@@M@Z	004bc800	
+007e3820	B6	binder	binder	hand_port	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z	00f33480	
+007e3820	B6	self	self	hand_port	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z	007e3820	
+007e50c0	B6	binder	binder	hand_port	?GetBet@CTCBetting@@QAE?AVCWideString@@XZ	007e5680	
+007e50c0	B6	self	self	hand_port	?GetBet@CTCBetting@@QAE?AVCWideString@@XZ	007e50c0	
+007e5820	B6	binder	binder	hand_port	??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z	007e50c0,007e5680	
+008c5a50	B6	binder	binder	hand_port	??$GetSubDef@VCScorpionKingBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCScorpionKingBattleDef@@@@@Z	008c44b0,008c4680,008da2e0	
+00aa8830	B6	binder	binder	hand_port	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aaf850	
+00aaf800	B6	self	self	hand_port	?AddMatrix@C3DAnimFileSequenceChunk@@QAEXABVCMatrix3x4@@@Z	00aaf800	
+00aafd10	B6	binder	binder	hand_port	?erase@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QAEPAVCMatrix3x4@@PAV3@0@Z	00aaf850	
+00aafd90	B6	binder	binder	hand_port	?reserve@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QAEXI@Z	00aaf850	
+00aafe50	B6	binder	binder	hand_port	?_M_insert_overflow@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@IAEXPAVCMatrix3x4@@ABV3@ABU__false_type@2@I_N@Z	00aaf800,00aaf850	
+00c3b0b0	B6	binder	binder	hand_port	?GetKey@SSampleIndexNode@@QBEABKXZ	00c3b4d0,00c3b500,00c3b520,00c3b540	
+00c3b0b0	B6	self	self	hand_port	?GetKey@SSampleIndexNode@@QBEABKXZ	00c3b0b0	
+00c3b4d0	B6	self	self	hand_port	?IsEqual@CSampleIndexMap@@UBEHPBX0@Z	00c3b4d0	
+00c3b500	B6	self	self	hand_port	?IsLess@CSampleIndexMap@@UBEHPBX0@Z	00c3b500	
+00c3b520	B6	self	self	hand_port	?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z	00c3b520	
+00c3b540	B6	self	self	hand_port	?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z	00c3b540	
+00f33480	B6	self	self	hand_port	?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	00f33480	
