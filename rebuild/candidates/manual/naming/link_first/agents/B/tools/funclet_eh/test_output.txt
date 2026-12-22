@@ -1,0 +1,132 @@
+== test_leafeq_eh.py -v
+test_a_name_the_map_does_not_give (__main__.Compare.test_a_name_the_map_does_not_give) ... ok
+test_a_tied_section_missing (__main__.Compare.test_a_tied_section_missing) ... ok
+test_alignment (__main__.Compare.test_alignment) ... ok
+test_another_handler_in_the_table (__main__.Compare.test_another_handler_in_the_table) ... ok
+test_another_unwind_state (__main__.Compare.test_another_unwind_state) ... ok
+test_funclet_calls_another_destructor (__main__.Compare.test_funclet_calls_another_destructor) ... ok
+test_handler (__main__.Compare.test_handler) ... ok
+test_label_outside_the_group (__main__.Compare.test_label_outside_the_group) ... ok
+test_leaf_missing (__main__.Compare.test_leaf_missing) ... ok
+test_no_funclet_at_the_offset (__main__.Compare.test_no_funclet_at_the_offset) ... ok
+test_no_other_option (__main__.Compare.test_no_other_option) ... ok
+test_no_text_x_at_head (__main__.Compare.test_no_text_x_at_head) ... ok
+test_one_byte_in_a_funclet (__main__.Compare.test_one_byte_in_a_funclet) ... ok
+test_one_funclet_missing (__main__.Compare.test_one_funclet_missing) ... ok
+test_pick_any_against_strong (__main__.Compare.test_pick_any_against_strong) ... ok
+test_plain_function (__main__.Compare.test_plain_function) ... ok
+test_plain_leafeq_does_not_read_the_funclet (__main__.Compare.test_plain_leafeq_does_not_read_the_funclet) ... ok
+test_text_x_tied_to_another_function (__main__.Compare.test_text_x_tied_to_another_function) ... ok
+test_two_funclets_in_another_order (__main__.Compare.test_two_funclets_in_another_order) ... ok
+test_two_labels_changed_places (__main__.Compare.test_two_labels_changed_places) ... ok
+test_two_tied_sections_swapped (__main__.Compare.test_two_tied_sections_swapped) ... ok
+test_unit_passes (__main__.Compare.test_unit_passes) ... ok
+test_a_line_for_another_row (__main__.HomeChange.test_a_line_for_another_row) ... ok
+test_a_line_in_the_wrong_direction (__main__.HomeChange.test_a_line_in_the_wrong_direction) ... ok
+test_a_parent_that_is_no_kit_row (__main__.HomeChange.test_a_parent_that_is_no_kit_row) ... ok
+test_a_parent_without_a_line (__main__.HomeChange.test_a_parent_without_a_line) ... ok
+test_a_row_the_file_may_not_hold (__main__.HomeChange.test_a_row_the_file_may_not_hold) ... ok
+test_accepted (__main__.HomeChange.test_accepted) ... ok
+test_another_selection (__main__.HomeChange.test_another_selection) ... ok
+test_everything_else_has_to_be_equal (__main__.HomeChange.test_everything_else_has_to_be_equal) ... ok
+test_gate_measures_every_line (__main__.HomeChange.test_gate_measures_every_line) ... ok
+test_gate_needs_a_clean_strongdef (__main__.HomeChange.test_gate_needs_a_clean_strongdef) ... ok
+test_malformed (__main__.HomeChange.test_malformed) ... ok
+test_options (__main__.HomeChange.test_options) ... ok
+test_a_unit_that_was_whole_at_head (__main__.Key.test_a_unit_that_was_whole_at_head) ... ok
+test_command (__main__.Key.test_command)
+test_no_offset (__main__.Key.test_no_offset) ... ok
+test_not_only_an_include (__main__.Key.test_not_only_an_include) ... ok
+test_parent_in_neither (__main__.Key.test_parent_in_neither) ... ok
+test_parent_in_the_thin_column (__main__.Key.test_parent_in_the_thin_column) ... ok
+test_parent_in_the_unit_column (__main__.Key.test_parent_in_the_unit_column) ... ok
+test_the_parent_differs (__main__.Key.test_the_parent_differs) ... ok
+test_the_parents_name (__main__.Key.test_the_parents_name) ... ok
+test_the_rows_own_line_does_not_count (__main__.Key.test_the_rows_own_line_does_not_count) ... ok
+test_which_rows_are_funclet_rows (__main__.Key.test_which_rows_are_funclet_rows) ... ok
+test_one_rule_in_builder_and_gate (__main__.Plan.test_one_rule_in_builder_and_gate) ... ok
+test_plan (__main__.Plan.test_plan) ... ok
+test_refusals (__main__.Plan.test_refusals) ... ok
+OK
+
+== the other tests of naming_batch, at HEAD and with the patch
+HEAD  test_decl_route.py: OK
+HEAD  test_flags_none.py: test_flags_none: OK
+HEAD  test_funclet_comments.py: test_funclet_comments: OK
+HEAD  test_kit_sources.py: OK
+HEAD  test_leaf_named.py: OK
+HEAD  test_leafeq_cap_lmap.py: OK
+HEAD  test_leafless.py: PASS (8 checks)
+HEAD  test_owner_move.py: OK
+HEAD  test_pk_debt_flag.py: OK
+HEAD  test_static_self.py: OK
+patch  test_decl_route.py: OK
+patch  test_flags_none.py: test_flags_none: OK
+patch  test_funclet_comments.py: test_funclet_comments: OK
+patch  test_kit_sources.py: OK
+patch  test_leaf_named.py: OK
+patch  test_leafeq_cap_lmap.py: OK
+patch  test_leafless.py: PASS (8 checks)
+patch  test_owner_move.py: OK
+patch  test_pk_debt_flag.py: OK
+patch  test_static_self.py: OK
+
+== leafeq.py --eh: every landed funclet row under the rows of B_REVERB_3A (HEAD object against the draft's object). KEY: the rule keeps the row in step 7c
+012164e0 of 00c698d0 +0x0 LEAFEQ PASS (--eh: leaf 84 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 6 map lines used)
+    LEAFEQ_EH HOME_CHANGE 00c698d0 NODUPLICATES -> ANY (EXTRA_RULES 2026-12-22, five reverb rows)
+01216500 of 00c69930 +0x0 LEAFEQ PASS (--eh: leaf 82 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 4 map lines used)
+01216520 of 00c69990 +0x0 LEAFEQ PASS (--eh: leaf 82 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 4 map lines used)
+01216540 of 00c6a280 +0x0 LEAFEQ PASS (--eh: leaf 89 bytes, 2 tied and 0 named sections, 54 bytes, 14 relocations, 7 map lines used)
+    LEAFEQ_EH HOME_CHANGE 00c6a280 NODUPLICATES -> ANY (EXTRA_RULES 2026-12-22, five reverb rows)
+01216560 of 00c6a2e0 +0x0 LEAFEQ PASS (--eh: leaf 86 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 4 map lines used)
+01216580 of 00c6a340 +0x0 LEAFEQ PASS (--eh: leaf 109 bytes, 2 tied and 0 named sections, 84 bytes, 17 relocations, 5 map lines used)
+01216588 of 00c6a340 +0x8 LEAFEQ PASS (--eh: leaf 109 bytes, 2 tied and 0 named sections, 84 bytes, 17 relocations, 5 map lines used)
+012165b0 of 00c6a650 +0x0 LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 20 map lines used)
+012165b8 of 00c6a650 +0x8 LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 20 map lines used)
+012165c3 of 00c6a650 +0x13 LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 20 map lines used)
+012165ce of 00c6a650 +0x1e LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 20 map lines used)
+012165dc of 00c6a650 +0x2c LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 20 map lines used)
+012165ea of 00c6a650 +0x3a LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 20 map lines used)
+012165f8 of 00c6a650 +0x48 LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 20 map lines used)
+01216606 of 00c6a650 +0x56 LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 20 map lines used)
+0121661e of 00c6a650 +0x6e LEAFEQ PASS (--eh: leaf 304 bytes, 2 tied and 0 named sections, 234 bytes, 43 relocations, 20 map lines used)
+01216640 of 00c6a780 +0x0 LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+01216648 of 00c6a780 +0x8 LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+01216653 of 00c6a780 +0x13 LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+0121665e of 00c6a780 +0x1e LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+0121666c of 00c6a780 +0x2c LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+0121667a of 00c6a780 +0x3a LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+01216688 of 00c6a780 +0x48 LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+01216696 of 00c6a780 +0x56 LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+012166ae of 00c6a780 +0x6e LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+012166bc of 00c6a780 +0x7c LEAFEQ PASS (--eh: leaf 294 bytes, 2 tied and 0 named sections, 256 bytes, 47 relocations, 17 map lines used)
+012166e0 00c6ae90 KEY EH funclet row: its parent 0x00c6ae90 is no thin row and no unit of OPTION_S.tsv; the row stays in step 7c
+012166e0 of 00c6ae90 +0x0 LEAFEQ PASS (--eh: leaf 90 bytes, 2 tied and 0 named sections, 82 bytes, 14 relocations, 6 map lines used)
+012166ee 00c6ae90 KEY EH funclet row: its parent 0x00c6ae90 is no thin row and no unit of OPTION_S.tsv; the row stays in step 7c
+012166ee of 00c6ae90 +0xe LEAFEQ PASS (--eh: leaf 90 bytes, 2 tied and 0 named sections, 82 bytes, 14 relocations, 6 map lines used)
+01216710 00c6afc0 KEY EH funclet row: its parent 0x00c6afc0 is no thin row and no unit of OPTION_S.tsv; the row stays in step 7c
+01216710 of 00c6afc0 +0x0 LEAFEQ PASS (--eh: leaf 143 bytes, 2 tied and 0 named sections, 60 bytes, 12 relocations, 5 map lines used)
+012167f0 of 00c75530 +0x0 LEAFEQ PASS (--eh: leaf 84 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 6 map lines used)
+    LEAFEQ_EH HOME_CHANGE 00c75530 NODUPLICATES -> ANY (EXTRA_RULES 2026-12-22, five reverb rows)
+01216810 of 00c75980 +0x0 LEAFEQ PASS (--eh: leaf 127 bytes, 2 tied and 0 named sections, 84 bytes, 20 relocations, 9 map lines used)
+01216818 of 00c75980 +0x8 LEAFEQ PASS (--eh: leaf 127 bytes, 2 tied and 0 named sections, 84 bytes, 20 relocations, 9 map lines used)
+{'PASS': 32, 'key': 3}
+
+== home_change.py on the five rows
+HOME_CHANGE 00c69870 NODUPLICATES -> ANY, as measured (EXTRA_RULES 2026-12-22, five reverb rows)
+HOME_CHANGE 00c69880 NODUPLICATES -> ANY, as measured (EXTRA_RULES 2026-12-22, five reverb rows)
+HOME_CHANGE 00c698d0 NODUPLICATES -> ANY, as measured (EXTRA_RULES 2026-12-22, five reverb rows)
+HOME_CHANGE 00c6a280 NODUPLICATES -> ANY, as measured (EXTRA_RULES 2026-12-22, five reverb rows)
+HOME_CHANGE 00c75530 NODUPLICATES -> ANY, as measured (EXTRA_RULES 2026-12-22, five reverb rows)
+
+== leafeq.py --eh: every 23rd landed funclet row against itself
+{'PASS': 60}
+
+== plain leafeq.py on 362 LEAFEQ rows of built kits, HEAD's tool against the patched one
+22 kits
+362	HEAD with itself	PASS	same
+362	another leaf	FAIL	same
+362	as built	PASS	same
+164	without the map	FAIL	same
+198	without the map	PASS	same
+different 0
