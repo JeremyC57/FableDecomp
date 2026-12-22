@@ -2750,3 +2750,4 @@ date	account	item	kind	status	note
 2026-12-22	B	009d80a0	naming	claimed	B_DELDTOR_3: deleting destructor of CBankFileAsyncData and its thunk
 2026-12-22	B	rebuild/include/engine/CThreadedFileCallback.h	naming	claimed	B_DELDTOR_3: add-only opt-in FABLE_RETAIL_CTHREADEDFILECALLBACK_COMPGEN_DTOR
 2026-12-22	B	009d8180	naming	claimed	B_DELDTOR_3: freed by A 18:22
+2026-12-22	B	009bdc00,009bdc10,009bdc30,009d5d30	naming	claimed	B_DELDTOR_3: slots of CThreadedFileCallback and the CBankFileAsyncData constructor
