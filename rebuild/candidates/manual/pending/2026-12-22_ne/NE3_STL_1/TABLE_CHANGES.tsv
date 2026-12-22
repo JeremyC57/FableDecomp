@@ -1,0 +1,97 @@
+action	symbol	target	witness	note
+delete	??$_Destroy@U__false_type@std@@@std@@YIXPAVCAbilityButtonGuiDef@@0ABU__false_type@0@@Z	00450a58	0046f06a	respell_batch NE3_STL_1: every binder of this spelling is respelt (0046f06a)
+delete	??0?$_STLP_alloc_proxy@PAU?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JVCCharString@@@std@@@1@PAU?$pair@JVCCharString@@@1@@Z	0074f4b0	00ce1af0	respell_batch NE3_STL_1: every binder of this spelling is respelt (00ce1af0)
+delete	??0?$deque@PAVCComponent@NUISystem@@@std@@QAE@XZ	0059b310	005953e2	respell_batch NE3_STL_1: every binder of this spelling is respelt (005953e2)
+delete	??0CBuildingList@@QAE@ABUCEmptyAllocator@@@Z	0065f1ad	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CCrateTaskList@@QAE@ABUCEmptyAllocator@@@Z	0065f2ca	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CCrimeMap@@QAE@XZ	00581114	0057cdb5	respell_batch NE3_STL_1: every binder of this spelling is respelt (0057cdb5)
+delete	??0CCropTaskList@@QAE@ABUCEmptyAllocator@@@Z	0065f294	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CHornTaskList@@QAE@ABUCEmptyAllocator@@@Z	0065f25e	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CMarkerList@@QAE@ABUCEmptyAllocator@@@Z	0065f2e5	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CMarriageList@@QAE@ABUCMarriageAllocator@@@Z	0057fda2	0057cdb5	respell_batch NE3_STL_1: every binder of this spelling is respelt (0057cdb5)
+delete	??0CMorphHandleMap@@QAE@XZ	004e76df	004e7cc3	respell_batch NE3_STL_1: every binder of this spelling is respelt (004e7cc3)
+delete	??0CObjectList@@QAE@ABUCEmptyAllocator@@@Z	0065f1df	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CPatrolTaskList@@QAE@ABUCEmptyAllocator@@@Z	0065f279	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CSetTextInfoQueue@@QAE@XZ	00494168	0049166e	respell_batch NE3_STL_1: every binder of this spelling is respelt (0049166e)
+delete	??0CSweepTaskList@@QAE@ABUCEmptyAllocator@@@Z	0065f2af	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CTorchTaskList@@QAE@ABUCEmptyAllocator@@@Z	0065f243	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CTrackNodeList@@QAE@ABUCEmptyAllocator@@@Z	0065f211	0065b400	respell_batch NE3_STL_1: every binder of this spelling is respelt (0065b400)
+delete	??0CWeaponTrailMap@@QAE@XZ	004df8cb	004e2612	respell_batch NE3_STL_1: every binder of this spelling is respelt (004e2612)
+delete	??1CAbilityButtonGuiDefVector@@QAE@XZ	004532e6	00459e46	respell_batch NE3_STL_1: every binder of this spelling is respelt (00459e46)
+delete	??1CListMember_00a21250@@QAE@XZ	00a21250	00a22330	respell_batch NE3_STL_1: every binder of this spelling is respelt (00a22330)
+delete	??1CMember_0052e1e0@@QAE@XZ	0052e1e0	0052e2f0	respell_batch NE3_STL_1: every binder of this spelling is respelt (0052e2f0)
+delete	??1CQuickAccessItemButtonGuiDefVector@@QAE@XZ	004532c3	00459e46	respell_batch NE3_STL_1: every binder of this spelling is respelt (00459e46)
+delete	??1CRetailMapPrerequisites@@QAE@XZ	004dd118	004e2365	respell_batch NE3_STL_1: every binder of this spelling is respelt (004e2365)
+delete	??Eiterator@?$CRetailMap@KV?$CCountedPointer@VC3DAnimation2@@@@@@QAEAAV01@XZ	00a29e70	00a25a70	respell_batch NE3_STL_1: every binder of this spelling is respelt (00a25a70)
+delete	?AllocateCopy@?$Vector@VCQuickAccessItemButtonGuiDef@@@@QAEPAVCQuickAccessItemButtonGuiDef@@IPBV2@0@Z	0046f020	0046ed15	respell_batch NE3_STL_1: every binder of this spelling is respelt (0046ed15)
+delete	?AutoTinyFinishRead_005f939f@@YIXPAX0PAD@Z	005f939f	005f9f14	respell_batch NE3_STL_1: every binder of this spelling is respelt (005f9f14,005f9f37)
+delete	?CActiveFile_call1@@YIXPAXHPAD@Z	00450a3c	0046ee0a	respell_batch NE3_STL_1: every binder of this spelling is respelt (0046ee0a)
+delete	?CanUnload@CAnimationData@@QAE_NXZ	00a25a70	00a25ae0	respell_batch NE3_STL_1: every binder of this spelling is respelt (00a25a70,00a25ae0)
+delete	?Copy@?$Vector@VCQuickAccessItemButtonGuiDef@@@@SIPAVCQuickAccessItemButtonGuiDef@@PBV2@0PAV2@ABUEmptyTag@@@Z	0046efb8	0046ed15	respell_batch NE3_STL_1: every binder of this spelling is respelt (0046ed15)
+delete	?CopyBackBuffer_Blit@@YGXPAD0@Z	005805e3	00581114	respell_batch NE3_STL_1: every binder of this spelling is respelt (00581114)
+delete	?DestroyRange@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABUEmptyTag@@@Z	00450a3c	0046ed15	respell_batch NE3_STL_1: every binder of this spelling is respelt (0046ed15)
+delete	?Dispose@?$Vector@VCQuickAccessItemButtonGuiDef@@@@QAEXXZ	0046ee0a	0046ed15	respell_batch NE3_STL_1: every binder of this spelling is respelt (0046ed15)
+delete	?Dtor_005f861e@CFlash@@QAEXH@Z	005f861e	005f939f	respell_batch NE3_STL_1: every binder of this spelling is respelt (005f939f)
+delete	?Erase@CRetailTree_erase0052dca0@@QAEXPAUnode@1@@Z	0052dca0	0052e050	respell_batch NE3_STL_1: every binder of this spelling is respelt (0052e050,0052e1e0)
+delete	?Handler@@YIXPAX0PAD@Z	00450a3c	004532c3	respell_batch NE3_STL_1: every binder of this spelling is respelt (004532c3)
+delete	?Helper592f92@@YGHH@Z	0042a82b	0042b402	respell_batch NE3_STL_1: every binder of this spelling is respelt (0042b402,0042b6dc)
+delete	?Helper@CDisplayManager@@QAEXPAD0@Z	004dd170	004e76df	respell_batch NE3_STL_1: every binder of this spelling is respelt (004e76df)
+delete	?Helper@CGameEvent@@QAEXPAXH@Z	00493bf4	00494168	respell_batch NE3_STL_1: every binder of this spelling is respelt (00494168)
+delete	?Helper_004dd342@CDisplayManager@@QAEXPAD0@Z	004dd342	004df8cb	respell_batch NE3_STL_1: every binder of this spelling is respelt (004df8cb)
+delete	?Helper_0059aef9@CGameEvent@@QAEXPAXH@Z	0059aef9	0059b310	respell_batch NE3_STL_1: every binder of this spelling is respelt (0059b310)
+delete	?Helper_4db748@@YIXPAUCActiveFile@@@Z	004db748	004dd118	respell_batch NE3_STL_1: every binder of this spelling is respelt (004dd118)
+delete	?Inner_Process@@YIXPAUCInner@@HPAD@Z	00450a58	004532e6	respell_batch NE3_STL_1: every binder of this spelling is respelt (004532e6)
+delete	?Reset@CMarriageList@@QAEXXZ	0057f58e	0057cdb5	respell_batch NE3_STL_1: every binder of this spelling is respelt (0057cdb5)
+delete	?_M_allocate_and_copy@?$vector@VCAbilityButtonGuiDef@@@std@@IAEPAVCAbilityButtonGuiDef@@IPAV3@0@Z	0046f4a4	0046f06a	respell_batch NE3_STL_1: every binder of this spelling is respelt (0046f06a)
+delete	?_M_clear@?$vector@VCAbilityButtonGuiDef@@@std@@IAEXXZ	0046f191	0046f06a	respell_batch NE3_STL_1: every binder of this spelling is respelt (0046f06a)
+delete	?_M_clear@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEXXZ	0046f191	00476816	respell_batch NE3_STL_1: every binder of this spelling is respelt (00476816)
+delete	?clear@list_T_0057fdbd@std@@QAEXXZ	0057f58e	0057fdbd	respell_batch NE3_STL_1: every binder of this spelling is respelt (0057fdbd)
+delete	?erase_006553d0@MyList@@QAE?AUListIt@@U2@@Z	006553d0	00655a86	respell_batch NE3_STL_1: every binder of this spelling is respelt (00655a86)
+delete	?erase_006553fd@MyList@@QAE?AUListIt@@U2@@Z	006553fd	00655aa4	respell_batch NE3_STL_1: every binder of this spelling is respelt (00655aa4)
+delete	?find@CStateMap@NUISystem@@QAE?AUiterator@12@ABK@Z	0042b402	0052ceb0	respell_batch NE3_STL_1: every binder of this spelling is respelt (0052ceb0,0052cf10)
+delete	?find@CStateMap@NUISystem@@QBE?AUiterator@12@ABK@Z	0052d6b0	0052cee0	respell_batch NE3_STL_1: every binder of this spelling is respelt (0052cee0)
+delete	?pop_front@CRetailList_AutoPickup@NPlayerGui@@QAEXXZ	00655aa4	00646dbd	respell_batch NE3_STL_1: every binder of this spelling is respelt (00646dbd)
+delete	?pop_front@CUpdateList@CMultiStatBar@NPlayerGui@@QAEXXZ	00655a86	00646c44	respell_batch NE3_STL_1: every binder of this spelling is respelt (00646c44)
+delete	@sub_first@12	00450a58	0046f191	respell_batch NE3_STL_1: every binder of this spelling is respelt (0046f191)
+add	??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@ABK@Z	0042a82b	0042a82b	respell_batch NE3_STL_1: the PDB spelling, bound by 0042a82b
+add	?find@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z	0042b402	0042b402	respell_batch NE3_STL_1: the PDB spelling, bound by 0042b402
+add	??$__destroy_aux@PAVCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z	00450a3c	004532c3	respell_batch NE3_STL_1: the PDB spelling, bound by 004532c3
+add	??1?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAE@XZ	004532c3	004532c3	respell_batch NE3_STL_1: the PDB spelling, bound by 004532c3
+add	??1?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAE@XZ	004532e6	004532e6	respell_batch NE3_STL_1: the PDB spelling, bound by 004532e6
+add	??$__copy_ptrs@PBVCQuickAccessItemButtonGuiDef@@PAV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PBV1@0PAV1@ABU__false_type@0@@Z	0046efb8	0046ed15	respell_batch NE3_STL_1: the PDB spelling, bound by 0046ed15
+add	??$_M_allocate_and_copy@PBVCQuickAccessItemButtonGuiDef@@@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@IAEPAVCQuickAccessItemButtonGuiDef@@IPBV2@0@Z	0046f020	0046ed15	respell_batch NE3_STL_1: the PDB spelling, bound by 0046ed15
+add	?_M_clear@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@IAEXXZ	0046f191	0046f06a	respell_batch NE3_STL_1: the PDB spelling, bound by 0046f06a
+add	??$_M_allocate_and_copy@PBVCAbilityButtonGuiDef@@@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@IAEPAVCAbilityButtonGuiDef@@IPBV2@0@Z	0046f4a4	0046f06a	respell_batch NE3_STL_1: the PDB spelling, bound by 0046f06a
+add	??0?$queue@VCSetTextInfo@CSubtitleRenderer@@V?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@QAE@XZ	00494168	0049166e	respell_batch NE3_STL_1: the PDB spelling, bound by 0049166e
+add	??0?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QAE@ABV?$allocator@VCSetTextInfo@CSubtitleRenderer@@@1@I@Z	00493bf4	00494168	respell_batch NE3_STL_1: the PDB spelling, bound by 00494168
+add	??1?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ	004dd118	004dd118	respell_batch NE3_STL_1: the PDB spelling, bound by 004dd118
+add	??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@1@@Z	004dd342	004df8cb	respell_batch NE3_STL_1: the PDB spelling, bound by 004df8cb
+add	??0?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@QAE@XZ	004df8cb	004df8cb	respell_batch NE3_STL_1: the PDB spelling, bound by 004df8cb
+add	??0?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@1@@Z	004dd170	004e76df	respell_batch NE3_STL_1: the PDB spelling, bound by 004e76df
+add	??0?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE@XZ	004e76df	004e76df	respell_batch NE3_STL_1: the PDB spelling, bound by 004e76df
+add	?find@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Const_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z	0052d6b0	0052cee0	respell_batch NE3_STL_1: the PDB spelling, bound by 0052cee0
+add	??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ	0052e1e0	0052e1e0	respell_batch NE3_STL_1: the PDB spelling, bound by 0052e1e0
+add	??0?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z	0057fda2	0057cdb5	respell_batch NE3_STL_1: the PDB spelling, bound by 0057cdb5
+add	??0?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAE@XZ	00581114	0057cdb5	respell_batch NE3_STL_1: the PDB spelling, bound by 0057cdb5
+add	??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@1@@Z	005805e3	00581114	respell_batch NE3_STL_1: the PDB spelling, bound by 00581114
+add	??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAE@XZ	0059b310	005953e2	respell_batch NE3_STL_1: the PDB spelling, bound by 005953e2
+add	??_G?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEPAXI@Z	005f861e	005f939f	respell_batch NE3_STL_1: the PDB spelling, bound by 005f939f
+add	?pop_front@?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	00655a86	00646c44	respell_batch NE3_STL_1: the PDB spelling, bound by 00646c44
+add	?pop_front@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXXZ	00655aa4	00646dbd	respell_batch NE3_STL_1: the PDB spelling, bound by 00646dbd
+add	?erase@?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VCStatUpdate@CMultiStatBar@NPlayerGui@@U?$_Nonconst_traits@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@2@U32@@Z	006553d0	00655a86	respell_batch NE3_STL_1: the PDB spelling, bound by 00655a86
+add	?erase@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@U?$_Nonconst_traits@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@U32@@Z	006553fd	00655aa4	respell_batch NE3_STL_1: the PDB spelling, bound by 00655aa4
+add	??0?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@1@@Z	0065f1ad	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@1@@Z	0065f1df	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@1@@Z	0065f211	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@1@@Z	0065f243	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@1@@Z	0065f25e	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@1@@Z	0065f279	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@1@@Z	0065f294	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@1@@Z	0065f2af	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@1@@Z	0065f2ca	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@1@@Z	0065f2e5	0065b400	respell_batch NE3_STL_1: the PDB spelling, bound by 0065b400
+add	??0?$_STLP_alloc_proxy@PAU?$pair@JVCCharString@@@std@@U12@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JVCCharString@@@std@@@1@PAU?$pair@JVCCharString@@@1@@Z	0074f4b0	0074f4b0	respell_batch NE3_STL_1: the PDB spelling, bound by 0074f4b0
+add	??1?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAE@XZ	00a21250	00a21250	respell_batch NE3_STL_1: the PDB spelling, bound by 00a21250
+add	?CanUnload@CAnimationData@C3DAnimationInfo@@QBE_NXZ	00a25a70	00a25a70	respell_batch NE3_STL_1: the PDB spelling, bound by 00a25a70
+add	??E?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Const_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAEAAU01@XZ	00a29e70	00a25a70	respell_batch NE3_STL_1: the PDB spelling, bound by 00a25a70
+add	?UnloadResource@CAnimationData@C3DAnimationInfo@@UAE_NXZ	00a25ae0	00a25ae0	respell_batch NE3_STL_1: the PDB spelling, bound by 00a25ae0

@@ -1,0 +1,3 @@
+address	field	old	new
+004532c3	name	_global::StdList_Dtor_004532c3	std::vector<CQuickAccessItemButtonGuiDef>::~vector<CQuickAccessItemButtonGuiDef>
+004532e6	name	_global::StdList_Dtor_004532e6	std::vector<CAbilityButtonGuiDef>::~vector<CAbilityButtonGuiDef>

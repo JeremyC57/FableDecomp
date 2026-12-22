@@ -1,0 +1,37 @@
+pre-check at 68f5a52fce
+[step 0] 12:23:14 +1s
+[step 0b] 12:23:43 +30s
+[step 0e] 12:23:49 +36s
+header snapshot: 64 staged sources / tests (0 new); HDR_AS_HEAD 30 rows
+[step 1] 12:23:52 +39s
+include_gate: 64 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 123 file(s)
+placeholder_gate: 65 staged files, 0 new placeholder identifiers
+[step 1e] 12:24:43 +90s
+header policy: 64 staged sources / tests, 0 gained warnings, 18 notes (HDR_GATE.txt)
+[step 1b] 12:24:45 +92s
+catalog edits 2
+oracle edits 2
+rows: 0; owners: 61
+[step 2] 12:24:46 +93s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 2 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 12:24:52 +99s
+table lines 96 to apply; 0 adds already in the table
+{'delete': 54, 'add': 42} misses 0
+multi-target before 37 after 37 new []
+self_symbols lines added 4 replaced (in-place rows) 34
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 837, now 832; widened or new 0
+respelt selves 38; descriptive lines left on an old spelling 0
+no-home bookings added 1 (already present 0 )
+[step 3b] 12:24:54 +101s
+# residual binders: 0
+[step 8] 12:26:28 +195s
+moves 47 expected 47
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 12:26:51 +218s
+KIT_NE3_STL_1_PRECHECK_PASS

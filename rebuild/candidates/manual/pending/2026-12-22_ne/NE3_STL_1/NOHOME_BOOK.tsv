@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??1?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAE@XZ	addr:00756ab0	NE3_STL_1	the map member of CTCHeroRememberCrimes: its deleting destructor 0x00756CC0 (slot 0 of the class table 0x0126980C that 0x007555F0 stores) calls 0x00756AB0 on the member at +0x0C; that row has a stand-in name until kit NE3_TREE_1; grades EQ there
