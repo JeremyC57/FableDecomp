@@ -1,0 +1,65 @@
+[step 0] 03:41:24 +4s
+[step 0b] 03:42:00 +40s
+[step 0e] 03:42:00 +40s
+header snapshot: 6 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 03:42:02 +42s
+include_gate: 6 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 12 file(s)
+placeholder_gate: 6 staged files, 0 new placeholder identifiers
+[step 1e] 03:42:12 +52s
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDraw2DText (engine/NPlayerGui_CDraw2DText.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawCombatMultiplier (engine/NPlayerGui_CDrawCombatMultiplier.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawExperience (engine/NPlayerGui_CDrawExperience.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawFishingGame (engine/NPlayerGui_CDrawFishingGame.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawGuildSeal (engine/NPlayerGui_CDrawGuildSeal.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawHealth (engine/NPlayerGui_CDrawHealth.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawLetterBoxBlackBars (engine/NPlayerGui_CDrawLetterBoxBlackBars.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawMeleeActionButtonEffects (engine/NPlayerGui_CDrawMeleeActionButtonEffects.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawPerceivers (engine/NPlayerGui_CDrawPerceivers.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawProjectileTargetingCentre (engine/NPlayerGui_CDrawProjectileTargetingCentre.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawReceivedItems (engine/NPlayerGui_CDrawReceivedItems.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawScriptScreenText (engine/NPlayerGui_CDrawScriptScreenText.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawSpiritScores (engine/NPlayerGui_CDrawSpiritScores.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawSpiritsHealth (engine/NPlayerGui_CDrawSpiritsHealth.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawStamina (engine/NPlayerGui_CDrawStamina.h)
+owner cleanup exception: rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp: SHARED_HEADER_AVAILABLE CDrawTargetInfo (engine/NPlayerGui_CDrawTargetInfo.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CCreatureAction_PlayIntoLoopOutOfAnimation (engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+owner cleanup exception: rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp: SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+owner cleanup exception: rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp: SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+owner cleanup exception: rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp: SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+owner cleanup exception: rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp: SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+header policy: 6 staged sources / tests, 0 gained warnings, 60 notes (HDR_GATE.txt)
+[step 1b] 03:42:14 +54s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 6
+[step 2] 03:42:15 +55s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 03:42:19 +59s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 6
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 877, now 877; widened or new 0
+respelt selves 6; descriptive lines left on an old spelling 0
+[step 3b] 03:42:20 +60s
+# residual binders: 0
+[step 8] 03:42:33 +73s
+moves 5 expected 5
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 03:43:13 +113s
+KIT_PB1_HDRHOME_3_PRECHECK_PASS

@@ -1,0 +1,774 @@
+diff --git a/rebuild/src/compiled/00/41/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0041bf60.cpp b/rebuild/src/compiled/00/41/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0041bf60.cpp
+index fe436bb74a..9e49210742 100644
+--- a/rebuild/src/compiled/00/41/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0041bf60.cpp
++++ b/rebuild/src/compiled/00/41/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0041bf60.cpp
+@@ -1,44 +1,81 @@
+ // Names are from Ego_r.pdb CEnginePrimitive2DSprite and CEnginePrimitiveThemeChannelDesc,
++// Leaf: ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z
++// Name fix (PB1, kit PB1_HDRHOME_3): self respelt from ??0CEnginePrimitive2DSprite@@QAE@_KPBVC2DBoxF@@KPAXKKMMEEEEKPBVC2DVector@@3@Z to
++//   the Ego_r.pdb + FableWin.pdb spelling ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBl
++//   endMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z that the landed caller(s) already bind (wrong binding: they bound a non-row
++//   pick-any copy). The row emits the body from the copy owner 0x0041AFA0's own declarations as the pick-any COMDAT through the address-of
++//   helper (rule-3 inline + address-of home); comdat_cmp IDENTICAL to 0x0041AFA0's copy, grade MATCH.
+ // corroborated by landed006558CE. TextureFrame groups the adjacent BankIndex/Frame words;
+ // texture overloads clear them. The position overload represents ClipBox as two equal points.
+ // CEnginePrimitive2DSprite::CEnginePrimitive2DSprite -- initializes sprite wrapper metadata, box, blend parameters, and UV vectors; retail 0x0041bf60 length 0xa7. The shared internal sprite header is a distinct renderer object (0x8c); local wrapper fields follow constructor stores.
+-class C2DBoxF { public: float left, top, right, bottom; };
+-class C2DVector { public: float x, y; };
+-class CEnginePrimitiveThemeChannelDesc { public: unsigned char ChannelIndex0, ChannelIndex1, ChannelBlendFactor, Pad; CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) {} };
+-struct CSpriteTextureFrame { unsigned long BankIndex, Frame; void Reset() { BankIndex=0; Frame=0; } };
+-struct CEnginePrimitive2DSprite {
+-    unsigned long Type;
+-    unsigned long InterpolationSet;
+-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;
+-    C2DBoxF ClipBox;
+-    unsigned long Layer;
+-    CSpriteTextureFrame TextureFrame;
+-    float StartAngle, EndAngle;
+-    unsigned long BlendMode;
+-    unsigned char Colour[4];
+-    unsigned char ClipBoxIsPos;
+-    unsigned long Flags;
+-    void* Texture;
+-    C2DVector UVOffsetsStart, UVOffsetsEnd;
+-    CEnginePrimitive2DSprite(unsigned __int64 unused, const C2DBoxF* box, unsigned long layer,
+-        void* texture, unsigned long blend, unsigned long interpolation,
+-        float angleStart, float angleEnd, unsigned char c0, unsigned char c1,
+-        unsigned char c2, unsigned char c3, unsigned long param,
+-        const C2DVector* uvStart, const C2DVector* uvEnd);
+-};
+-CEnginePrimitive2DSprite::CEnginePrimitive2DSprite(unsigned __int64 unused, const C2DBoxF* box, unsigned long layer,
+-        void* texture, unsigned long blend, unsigned long interpolation,
+-        float angleStart, float angleEnd, unsigned char c0, unsigned char c1,
+-        unsigned char c2, unsigned char c3, unsigned long param,
+-        const C2DVector* uvStart, const C2DVector* uvEnd) : Type(0x22), InterpolationSet(interpolation) {
+-    (void)unused;
++#include "fable_compiler.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DBOXF_COPY
++#define FABLE_RETAIL_C2DBOXF_EXTENTS
++#define FABLE_RETAIL_C2DBOXF_MOVE
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CUIDEF
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_FORCEINLINE_CLEAR
++#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_INCLUDE_PASS23
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_LAYER_ENUM_FROM_CMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_BOX_CTOR_BODY
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_TEXTURE_BOX_CTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
++#define FABLE_RETAIL_CGRAPHICFRAME_RELEASEDATA
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_TOUCHFRAME
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETBANK_DIRECT
++#define FABLE_RETAIL_CRESOURCEBANK_CURRENTFRAME_DIRECT
++#define FABLE_RETAIL_CFRAMEDATA_ISLOADING
++#define FABLE_RETAIL_CFRAMEDATA_ISLOADING_ISNULL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
++#define FABLE_RETAIL_CMANAGEDTEXTURE_TOUCHTEXTURE_GET
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_CTOR
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_BEGINLOADING
++#define FABLE_RETAIL_CGRAPHICINFO_SPRITE
++#define FABLE_RETAIL_CGRAPHICINFO_PASS22_SPRITE
++#define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHIC
++#define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHICINFOFRAME
++#define FABLE_RETAIL_CTEXTURE
++#include "fable_string.h"
++#include "engine/C2DVector.h"
++#include "engine/C2DExtentsF.h"
++#include "engine/C2DBoxF.h"
++#include "engine/CRGBColour.h"
++#include "engine/NUISystem_CSprite.h"
++#include "engine/CCountedPointer.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/CIEngine.h"
++#include "engine/CEnginePrimitive2DSprite.h"
++#include "engine/CGraphicInfo.h"
++#include "engine/GFFloatToLongNear.h"
+ 
+-    ClipBox.left=box->left; ClipBox.top=box->top; ClipBox.right=box->right; ClipBox.bottom=box->bottom;
+-    Layer=layer;
+-    StartAngle=angleStart; EndAngle=angleEnd; BlendMode=blend;
+-
+-    TextureFrame.Reset();
+-    Colour[2]=c1; Colour[1]=c2; Colour[0]=c3; Colour[3]=c0;
+-    ClipBoxIsPos=0; Flags=param; Texture=texture;
+-    UVOffsetsStart=*uvStart; UVOffsetsEnd=*uvEnd;
++namespace {
++// Construction scaffolding (rule 3 home helper): the out-of-line construction makes VC7.1 emit the inline constructor's COMDAT
++//   in this unit (retail 0x0041BF60 is that out-of-line copy); file-local, never called.
++#pragma inline_depth(0)
++CEnginePrimitive2DSprite* ConstructOne(unsigned __int64 a0, const C2DBoxF& a1, EEngine2DLayer a2, CTexture& a3, EEnginePrimitiveBlendMode a4, EEngineInterpolationSet a5, float a6, float a7, unsigned char a8, unsigned char a9, unsigned char a10, unsigned char a11, unsigned long a12, const C2DVector& a13, const C2DVector& a14)
++{
++    return new CEnginePrimitive2DSprite(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14);
++}
++#pragma inline_depth()
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/41/global_InitFlagsField426_004159a0.cpp b/rebuild/src/compiled/00/41/global_InitFlagsField426_004159a0.cpp
+index c139a5340b..3dcbd716b1 100644
+--- a/rebuild/src/compiled/00/41/global_InitFlagsField426_004159a0.cpp
++++ b/rebuild/src/compiled/00/41/global_InitFlagsField426_004159a0.cpp
+@@ -1,13 +1,47 @@
+-struct T {
+-  char pad0[4];
+-  unsigned char f4;
+-  char pad5[0x26-5];
+-  unsigned char f26;
+-  T* InitFlags_Field4_26();
+-};
++// Leaf: ??0CGameEvent@@QAE@XZ
++// Name fix (PB1, kit PB1_HDRHOME_3): self respelt from ?InitFlags_Field4_26@T@@QAEPAU1@XZ to the Ego_r.pdb + FableWin.pdb spelling
++//   ??0CGameEvent@@QAE@XZ that the landed caller(s) already bind (wrong binding: they bound a non-row pick-any copy). The row emits the body
++//   from the copy owner 0x00416E78's own declarations as the pick-any COMDAT through the address-of helper (rule-3 inline + address-of
++//   home); comdat_cmp IDENTICAL to 0x00416E78's copy, grade MATCH.
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_ADDGAMEEVENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_EVENTISSYSTEMEVENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PROCESSEVENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PPLAYERINTERFACE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_EVENTPACKAGES
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_EDITOR
++#define FABLE_RETAIL_CNETWORKCLIENT_UPDATE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CSYSTEMMANAGER
++#define FABLE_RETAIL_CSYSTEMMANAGER_APPACTIVE
++#define FABLE_RETAIL_CINPUTMANAGER_UPDATECHECKSUM
++#define FABLE_RETAIL_CCHECKSUM_CTOR_THREE
++#define FABLE_RETAIL_CGAMEEVENT_DEFAULT_CONSTRUCTOR_PASS26
++#define FABLE_RETAIL_EXPRESSION_FRAME
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDISKFILEWIN32
++#include "engine/CChecksum.h"
++#include "engine/CInputManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CGameEvent.h"
++#include "engine/CCamera.h"
++#include "engine/CAIGameCameraBase.h"
++#include "engine/CWorld.h"
++#include "engine/CSystemManager.h"
++#include "engine/CGamePlayerInterface.h"
++extern CInputManager* GPInputManager;
+ 
+-T* T::InitFlags_Field4_26() {
+-  this->f4 = 0xff;
+-  this->f26 = 0;
+-  return this;
++namespace {
++// Construction scaffolding (rule 3 home helper): the out-of-line construction makes VC7.1 emit the inline constructor's COMDAT
++//   in this unit (retail 0x004159A0 is that out-of-line copy); file-local, never called.
++#pragma inline_depth(0)
++CGameEvent* ConstructOne()
++{
++    return new CGameEvent();
++}
++#pragma inline_depth()
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp b/rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp
+index b823ffc5ee..35d6578d2b 100644
+--- a/rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp
++++ b/rebuild/src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp
+@@ -1,42 +1,181 @@
+ // Names are from Ego_r.pdb CEnginePrimitive2DSprite and CEnginePrimitiveThemeChannelDesc,
++// Leaf: ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
++// Cleanup: carries the copy owner's row-local model of CDraw2DText, CDrawAbilityButtons, CDrawCombatMultiplier, CDrawExperience,
++//   CDrawFishingGame, CDrawGuildSeal, CDrawHealth, CDrawLetterBoxBlackBars, CDrawMeleeActionButtonEffects, CDrawPerceivers,
++//   CDrawProjectileTargetingCentre, CDrawQuickAccessIcons, CDrawReceivedItems, CDrawScriptScreenText, CDrawSpiritScores,
++//   CDrawSpiritsHealth, CDrawStamina, CDrawTargetInfo (shared headers exist; owner decision b8b2bf130d 'allow, mark for cleanup';
++//   listed in LOCAL_MODEL_CLEANUP.tsv).
++// Name fix (PB1, kit PB1_HDRHOME_3): self respelt from ??0CEnginePrimitive2DSprite@@QAE@_KPBVC2DVector@@KPAXKKMMEEEEK11@Z to the Ego_r.pdb
++//   + FableWin.pdb spelling ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4E
++//   EngineInterpolationSet@@MMEEEEK11@Z that the landed caller(s) already bind (wrong binding: they bound a non-row pick-any copy). The row
++//   emits the body from the copy owner 0x00439070's own declarations as the pick-any COMDAT through the address-of helper (rule-3 inline +
++//   address-of home); comdat_cmp IDENTICAL to 0x00439070's copy, grade MATCH.
+ // corroborated by landed006558CE. TextureFrame groups the adjacent BankIndex/Frame words;
+ // texture overloads clear them. The position overload represents ClipBox as two equal points.
+ // CEnginePrimitive2DSprite::CEnginePrimitive2DSprite -- initializes sprite wrapper metadata, box, blend parameters, and UV vectors; retail 0x0043fa20 length 0xa7. The shared internal sprite header is a distinct renderer object (0x8c); local wrapper fields follow constructor stores.
+-class C2DBoxF { public: float left, top, right, bottom; };
+-class C2DVector { public: float x, y; };
+-class CEnginePrimitiveThemeChannelDesc { public: unsigned char ChannelIndex0, ChannelIndex1, ChannelBlendFactor, Pad; CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) {} };
+-struct CSpriteTextureFrame { unsigned long BankIndex, Frame; void Reset() { BankIndex=0; Frame=0; } };
+-struct CEnginePrimitive2DSprite {
+-    unsigned long Type;
+-    unsigned long InterpolationSet;
+-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;
+-    C2DVector ClipBoxStart, ClipBoxEnd;
+-    unsigned long Layer;
+-    CSpriteTextureFrame TextureFrame;
+-    float StartAngle, EndAngle;
+-    unsigned long BlendMode;
+-    unsigned char Colour[4];
+-    unsigned char ClipBoxIsPos;
+-    unsigned long Flags;
+-    void* Texture;
+-    C2DVector UVOffsetsStart, UVOffsetsEnd;
+-    CEnginePrimitive2DSprite(unsigned __int64 unused, const C2DVector* basis, unsigned long layer,
+-        void* texture, unsigned long blend, unsigned long interpolation,
+-        float angleStart, float angleEnd, unsigned char c0, unsigned char c1,
+-        unsigned char c2, unsigned char c3, unsigned long param,
+-        const C2DVector* uvStart, const C2DVector* uvEnd);
+-};
+-CEnginePrimitive2DSprite::CEnginePrimitive2DSprite(unsigned __int64 unused, const C2DVector* basis, unsigned long layer,
+-        void* texture, unsigned long blend, unsigned long interpolation,
+-        float angleStart, float angleEnd, unsigned char c0, unsigned char c1,
+-        unsigned char c2, unsigned char c3, unsigned long param,
+-        const C2DVector* uvStart, const C2DVector* uvEnd) : Type(0x22), InterpolationSet(interpolation) {
+-    (void)unused;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_STLP_MEM_FUN_PTR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_CHILD
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_CPLAYERMANAGER_ISMULTIPLAYERGAMEACTIVE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
++#define FABLE_RETAIL_CDISPLAYENGINE_SETGAMMARAMP
++#define FABLE_RETAIL_CDISPLAYENGINE_ISLETTERBOXMODE
++#define FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT
++#define FABLE_RETAIL_CDISPLAYENGINE_ISSCREENFULLYFADEDOUT
++#define FABLE_RETAIL_CFADEINFADEOUTBASE_FADE
++#define FABLE_RETAIL_CFADEINFADEOUTBASE_ISACTIVE
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CPLAYERGUI_CTOR
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_CPLAYERGUI_CRIME
++#define FABLE_RETAIL_CPLAYERGUI_DRAWPREPAREPRIMITIVES
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CSUBTITLERENDERER
++#define FABLE_RETAIL_CSUBTITLERENDERER_DRAWPREPAREPRIMITIVES
++#define FABLE_RETAIL_CSUBTITLERENDERER_INCUTSCENE
++#define FABLE_RETAIL_CSUBTITLERENDERER_BUTTONGRAPHICS
++#define FABLE_RETAIL_CSUBTITLERENDERER_ISFLAGSET
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_TEXTURE_POS_CTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_TEXTURE_POS_CTOR_BODY
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBFLOATCOLOUR
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DBOXF_CORNERS
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CTEXTURE_WATERDYNAMIC
++#define FABLE_RETAIL_CTEXTURE_GETWIDTH
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_GAMMA
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_UPDATEINPUT
++#define FABLE_RETAIL_CWORLD_GAMESCRIPTINTERFACE
++#define FABLE_RETAIL_CTCQUICKACCESSMENU_DEACTIVATE
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_SETASDRAWING
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_CLASS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWNPCNAME_DRAW
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWHIGHLIGHTINGTARGETINGCURSOR_CLEAR
++#define FABLE_RETAIL_CDRAWQUESTINFO_MINIGAMETYPE
++#define FABLE_RETAIL_CDRAWQUESTINFO_DRAW
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "stlport/fable_algorithm.h"
++#include "engine/C2DVector.h"
++#include "engine/CRGBColour.h"
++#include "engine/CRGBFloatColour.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/ThingAlive.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCQuickAccessMenu.h"
++#include "engine/CTCVolumeContainmentTracker.h"
++#include "engine/CPlayer.h"
++#include "engine/CPlayerManager.h"
++#include "engine/EPlayerMode.h"
++#include "engine/CUserProfileManager.h"
++#include "engine/CInterpolationInfo.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CGameScriptInterface.h"
++#include "engine/CWorld.h"
++#include "engine/CFadeInFadeOutBase.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CDisplayEngine.h"
++#include "engine/CIEngine.h"
++#include "engine/CEnginePrimitivePrepareInfo.h"
++#include "engine/CEnginePrimitive2DSprite.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CTexture.h"
++#include "engine/NPlayerGui_CDrawBase.h"
++#include "engine/NPlayerGui_CStatBar.h"
++#include "engine/NPlayerGui_CCrimeStatBar.h"
++#include "engine/NPlayerGui_CDrawDamage.h"
++#include "engine/NPlayerGui_CDrawNPCName.h"
++#include "engine/NPlayerGui_CDrawQuestInfo.h"
++#include "engine/NPlayerGui_CDrawHighlightingTargetingCursor.h"
++#include "engine/NPlayerGui_CDrawSpiritTargetingCursor.h"
++#include "engine/CDrawMiniMap.h"
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWSTATUPDATES                
++#include "engine/NPlayerGui_CDrawStatUpdates.h"
++float __fastcall GFVXToAX(float x);
++float __fastcall GFVYToAY(float y);
++extern double VIRTUAL_SCREEN_WIDTH;
++extern double VIRTUAL_SCREEN_HEIGHT;
++namespace NPlayerGui {
++class CDrawHealth : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); void ClearEffects(); };
++class CDrawStamina : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); void ClearEffects(); };
++class CDrawCombatMultiplier : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawSpiritsHealth : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawScreenFade : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawMoney : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawRenown : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawMorality : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawExperience : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawCrime : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawReceivedItems : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawFishingGame : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawAutoPickups : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawPerceivers : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawGuildSeal : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawQuickAccessIcons : public CDrawBase { public: virtual void Draw(const CEnginePrimitivePrepareInfo& info); void ClearEffects(); };
++class CDrawScriptScreenText : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawTargetInfo : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawWorldTime : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawAbilityButtons : public CDrawBase { public: virtual void Draw(const CEnginePrimitivePrepareInfo& info); void ClearEffects(); };
++class CDrawLetterBoxBlackBars : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawProjectileTargetingCentre : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawMeleeActionButtonEffects : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); void ClearEffects(); };
++class CDrawSpiritScores : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDraw2DText : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++class CDrawMouseCursor : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };
++}
++using namespace NPlayerGui;
++static long GNumberOfTimesDrawPreparePrimitivesForEngineHasBeenCalledBeforeUseProfileGammaShouldBeApplied;
+ 
+-    ClipBoxStart=*basis; ClipBoxEnd=*basis;
+-    Layer=layer; TextureFrame.Reset();
+-    StartAngle=angleStart; EndAngle=angleEnd; BlendMode=blend;
+-    Colour[2]=c1; Colour[1]=c2; Colour[0]=c3; Colour[3]=c0;
+-    ClipBoxIsPos=1; Flags=param; Texture=texture;
+-    UVOffsetsStart=*uvStart; UVOffsetsEnd=*uvEnd;
+-}
+\ No newline at end of file
++namespace {
++// Construction scaffolding (rule 3 home helper): the out-of-line construction makes VC7.1 emit the inline constructor's COMDAT
++//   in this unit (retail 0x0043FA20 is that out-of-line copy); file-local, never called.
++#pragma inline_depth(0)
++CEnginePrimitive2DSprite* ConstructOne(unsigned __int64 a0, const C2DVector& a1, EEngine2DLayer a2, CTexture& a3, EEnginePrimitiveBlendMode a4, EEngineInterpolationSet a5, float a6, float a7, unsigned char a8, unsigned char a9, unsigned char a10, unsigned char a11, unsigned long a12, const C2DVector& a13, const C2DVector& a14)
++{
++    return new CEnginePrimitive2DSprite(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14);
++}
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp b/rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp
+index 05fc29bb97..124038d90a 100644
+--- a/rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp
++++ b/rebuild/src/compiled/00/57/unattributed_CAggregate0057a545_0057a545.cpp
+@@ -1,5 +1,10 @@
+ // CAggregate_0057a545::~CAggregate_0057a545() -- implicit destructor: members at +0xc0, +0xbc destroyed out of line, the +0 member by tail call
+-// Leaf: ??1CAggregate_0057a545@
++// Leaf: ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ
++// Name fix (PB1, kit PB1_HDRHOME_3): self respelt from ??1CAggregate_0057a545@@QAE@XZ to the Ego_r.pdb + FableWin.pdb spelling
++//   ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ that the landed caller(s) already bind (wrong binding: they bound a non-row pick-
++//   any copy). The row emits the body from the copy owner 0x0057B783's own declarations as the pick-any COMDAT through the address-of helper
++//   (rule-3 inline + address-of home); comdat_cmp IDENTICAL to 0x0057B783's copy, grade RELOCATION_MATCH.
++// Cleanup: carries the copy owner's row-local model of CCreatureActionBase, CCreatureAction_PlayIntoLoopOutOfAnimation, CThingCreatureBase, CThingPlayerCreature, CPlayer, CTCHeroOnlineScoreboard, CTCHeroOpinionDeedLog, CHeroStatsDef, CGameDefinitionManager, CWorld, CMainGameComponent, CTCBase, CTCHeroStats (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
+ // Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A545, oracle length 33 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -11,23 +16,98 @@
+ // destructor (@ 0x00693EF0) is reached by tail call. Member types are named from the destructor
+ // labels when unique, else by the destructor address. The manifest label (`_Dest_val<...>` /
+ // `~CSymbolInfo>_>`) is propagated. One of 19 bodies of this shape.
+-class CCreatureActionBase { public:   // CCreatureActionBase (Ego_r.pdb ??1CCreatureActionBase@@UAE@XZ; was stand-in CPhysicsMeshInfo, naming wave 15)
+-    virtual ~CCreatureActionBase();                            // 0x00693EF0
++class CTCBase;
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#include "engine/CVectorMap.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#include "engine/CThing.h"
++typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++#include "engine/C3DVector.h"
++class CCreatureActionBase { public:
++    virtual ~CCreatureActionBase();    
++    unsigned char _body[0xA4];
+ };
+-
+-class CCharString { public:
+-    unsigned char _body[0x4];
+-    ~CCharString();                            // 0x0099EAE0
++class CThingCreatureBase;
++class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase { public:
++    unsigned char _anim[0x14];
++    CCharString   LoopAnimName;                       
++    CCharString   OutOfAnimName;                      
++    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& creature, const CCharString& into,
++        const CCharString& loop, const CCharString& outOf, float loopTime, bool b, long c, long d);    
++};
++class CThingCreatureBase : public CThing { public:
++    bool IsFreeToPerformAction(const CCreatureActionBase& action) const;    
++    bool SetCurrentAction(const CCreatureActionBase& action);         
++};
++class CThingPlayerCreature : public CThingCreatureBase { public:};
++class CPlayer { public:
++    CThingPlayerCreature* GetPControlledCreature() const;    
++};
++#include "engine/CPlayerManager.h"
++class CTCHeroOnlineScoreboard { public:
++    enum EOnlineScoreboardActivity { };    
++    void UpdateScoreForActivity(EOnlineScoreboardActivity activity, float score, bool onlyIfBetter);   
++};
++class CThingAICreature;
++class CFaction;
++#include "engine/EOpinionDeedType.h"
++enum EOpinionPostDeedType { };
++class CTCHeroOpinionDeedLog { public:
++    long PostDeed(EOpinionDeedType type, const C3DVector& position, const CThing* thing, CThingAICreature* creature,
++                  EOpinionPostDeedType postType, bool b1, bool b2, const CFaction* faction, bool b3, long l1);    
++};
++class CHeroStatsDef { public:
++    unsigned char _pad_0x00[0x8C];
++    long          MinVomitSeconds;                    
++    long          MaxVomitSeconds;                    
++    unsigned char _pad_0x94[0x8];
++    float         DrunkennessPerVomitSecond;          
++};
++class CGameDefinitionManager { public:
++    unsigned char  _pad_0x00[0xDC];
++    CHeroStatsDef* PHeroStatsDef;                     
++};
++unsigned long __fastcall GFRandom(unsigned long range, unsigned long* seed);
++class CWorld { public: static long __fastcall GetFrame(); };
++class CMainGameComponent {
++protected:
++    static long ConstantFPS;                              
++public:
++    static long __fastcall GetConstantFPS() { return ConstantFPS; }    
++};
++class CTCBase
++{
++protected:
++    const CGameDefinitionManager& GetDefinitionManager() const;    
++    unsigned long* GetPWorldSeed() const;    
++    const CPlayerManager& PeekPlayerManager() const;    
+ };
++class CTCHeroStats : public CTCBase { public:
++    void*         __vftable;                          
++    CThing*       ParentThing;                        
++    unsigned char _pad_0x008[0xE4];
++    long          NumberOfVomits;                     
++    unsigned char _pad_0x0f0[0xAC];
++    float         Drunkenness;                        
++    float         BeerReservoir;                      
++    float         DrinkAffectMultiplier;              
++    float         DrinkAffectMultiplierMultiplier;    
++    long          FrameToVomit;                       
++    long          DeedHandle;                         
++    long          FrameEndVomit;                      
+ 
+-struct CAggregate_0057a545 {
+-    CCreatureActionBase m_first;            // +0 (its destructor is the tail call)
+-    unsigned char _gap0[0xb8];
+-    CCharString m_bc;            // +0xbc
+-    CCharString m_c0;            // +0xc0
+-    ~CAggregate_0057a545();
++    const CHeroStatsDef* GetHeroStatsDef() const { return GetDefinitionManager().PHeroStatsDef; }
++    void Vomit();
+ };
+ 
+-CAggregate_0057a545::~CAggregate_0057a545()
++namespace {
++// Destruction scaffolding (rule 3 home helper): the out-of-line destructor call makes VC7.1 emit the inline destructor's COMDAT
++//   in this unit (retail 0x0057A545 is that out-of-line copy); file-local, never called.
++#pragma inline_depth(0)
++void DestroyOne(CCreatureAction_PlayIntoLoopOutOfAnimation* p)
+ {
++    p->CCreatureAction_PlayIntoLoopOutOfAnimation::~CCreatureAction_PlayIntoLoopOutOfAnimation();
++}
++#pragma inline_depth()
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp b/rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp
+index d5e0539474..4bbc67c838 100644
+--- a/rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp
++++ b/rebuild/src/compiled/00/63/CPlane_CPlane_0063ec80.cpp
+@@ -1,2 +1,40 @@
+-struct C0063ec80 { int x; C0063ec80* M(); };
+-C0063ec80* C0063ec80::M(){ return this; }
+\ No newline at end of file
++// Leaf: ??0CPlane@@QAE@XZ
++// Name fix (PB1, kit PB1_HDRHOME_3): self respelt from ?M@C0063ec80@@QAEPAU1@XZ to the FableWin.pdb spelling ??0CPlane@@QAE@XZ that the
++//   landed caller(s) already bind (wrong binding: they bound a non-row pick-any copy). The row emits the body from the copy owner
++//   0x0063BBC0's own declarations as the pick-any COMDAT through the address-of helper (rule-3 inline + address-of home); comdat_cmp
++//   IDENTICAL to 0x0063BBC0's copy, grade MATCH.
++// Cleanup: carries the copy owner's row-local model of C2DBoxI, CPlane, CWorldMap (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
++#include "fable_compiler.h"
++extern unsigned long GFastOneOverSqrtTable[128];
++#include "engine/C3DVector.h"
++class C2DBoxI
++{ public:
++    long TLX;
++    long TLY;
++    long BRX;
++    long BRY;
++};
++class CPlane
++{ public:
++    C3DVector Normal;
++    float     Distance;
++    bool Initialise(const C3DVector& a, const C3DVector& b, const C3DVector& c);                        
++    bool GetIntersectionWithLine(const C3DVector& point, const C3DVector& direction, C3DVector* out) const;  
++};
++class CWorldMap
++{
++public:
++    virtual ~CWorldMap();
++    void ClipLinePointsToMapBox(const C2DBoxI& box, C3DVector& point, C3DVector& towards) const;
++};
++
++namespace {
++// Construction scaffolding (rule 3 home helper): the out-of-line construction makes VC7.1 emit the inline constructor's COMDAT
++//   in this unit (retail 0x0063EC80 is that out-of-line copy); file-local, never called.
++#pragma inline_depth(0)
++CPlane* ConstructOne()
++{
++    return new CPlane();
++}
++#pragma inline_depth()
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/78/CFirePoint_CFirePoint_00781200.cpp b/rebuild/src/compiled/00/78/CFirePoint_CFirePoint_00781200.cpp
+index 608c545b1b..f16e5b0310 100644
+--- a/rebuild/src/compiled/00/78/CFirePoint_CFirePoint_00781200.cpp
++++ b/rebuild/src/compiled/00/78/CFirePoint_CFirePoint_00781200.cpp
+@@ -1,4 +1,9 @@
+ // CFirePoint::CFirePoint(CThing* parentThing, const CCharString& helperName, long helperIndex, long effectIndex, long resistance) -- copy the helper name, store the indices, resistance and parent, clear Burning and FireDamageAfterFrame, construct the two effect pointers
++// Leaf: ??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z
++// Name fix (PB1, kit PB1_HDRHOME_3): self respelt from ??0CFirePoint@@QAE@PAVCThing@@ABVCCharString@@JJJ@Z to the FableWin.pdb spelling
++//   ??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z that the landed caller(s) already bind (wrong binding: they bound a non-row
++//   pick-any copy). The row emits the body from the copy owner 0x007808B0's own declarations as the pick-any COMDAT through the address-of
++//   helper (rule-3 inline + address-of home); comdat_cmp IDENTICAL to 0x007808B0's copy, grade RELOCATION_MATCH.
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00781200, length 89 bytes (+ int3 padding).
+ // Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30 (out of line: fable_string.h
+@@ -12,39 +17,135 @@
+ // "CTCAvoidRegionExit::CTCAvoidRegionExit" is propagated.
+ // Shape: the init list in declaration order; VC interleaves the argument loads with the stores and
+ // shares one `xor eax,eax` between Burning and FireDamageAfterFrame.
+-class CThing;
+-class CBaseObject;
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);                  // 0x0099EC30
+-};
+-
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_CDEFSTRING_EQ_CHARSTRING
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
++#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_NOINLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_CDEFSTRING_FORCEINLINE_GETSTRING
++#define FABLE_RETAIL_CDEFSTRING_FORCEINLINE_FORWARDER
++#define FABLE_RETAIL_FLAMMABLE_INIT_FIRE_POINTS_PASS29
++#define FABLE_RETAIL_CTCFLAMMABLE_FRAMEUPDATE
++#define FABLE_RETAIL_CTCFLAMMABLE_FIREPOINTS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-struct CFirePoint {
+-    CCharString         HelperName;                         // +0x00
+-    long                HelperIndex;                        // +0x04
+-    long                EffectIndex;                        // +0x08
+-    long                Resistance;                         // +0x0c
+-    bool                Burning;                            // +0x10
+-    long                FireDamageAfterFrame;               // +0x14
+-    CThing*             PParentThing;                       // +0x18
+-    CIntelligentPointer<CThing> PEffect;                            // +0x1c
+-    CIntelligentPointer<CThing> PSingeEffect;                       // +0x24
+-    CFirePoint(CThing* parentThing, const CCharString& helperName, long helperIndex, long effectIndex, long resistance);
+-};
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRING
++#define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES
++#define FABLE_RETAIL_ASSERT_DEAD_ARM
++#include "fable_assert.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CDefString.h"
++#include "engine/CArray.h"
++#include "stlport/fable_map.h"
++#include "engine/NFire_CFirePoint.h"
++#include "engine/CFlammableDef.h"
++#include "engine/CTCFlammable.h"
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
++#ifdef _MSC_VER
++#endif
++namespace std {
++typedef pair<const CCharString,long> EffectStringMapValue;
++typedef _Rb_tree<CCharString,EffectStringMapValue,_Select1st<EffectStringMapValue>,
++                 less<CCharString>,allocator<EffectStringMapValue> > EffectStringMapTree;
++template<> inline void EffectStringMapTree::clear() {
++      if(_M_node_count!=0) {
++        _M_erase(static_cast<_Link_type>(this->_M_header._M_data->_M_parent));
++        this->_M_header._M_data->_M_left=this->_M_header._M_data;
++        this->_M_header._M_data->_M_parent=0;
++        this->_M_header._M_data->_M_right=this->_M_header._M_data;
++        _M_node_count=0;
++      }
++    }
++template<> inline EffectStringMapTree::~_Rb_tree() { clear(); }
++template<> template<> inline _Rb_tree_node<EffectStringMapValue>*
++EffectStringMapTree::_M_find<CCharString>(const CCharString& key) const
++{
++    _Link_type y=this->_M_header._M_data;
++    _Link_type x=_M_root();
++    while (x!=0) {
++        if (!_M_key_compare(_S_key(x),key)) { y=x; x=_S_left(x); }
++        else x=_S_right(x);
++    }
++    if (y==this->_M_header._M_data || _M_key_compare(key,_S_key(y)))
++        y=this->_M_header._M_data;
++    return y;
++}
++}
++#ifdef _MSC_VER
++#endif
++#ifdef _MSC_VER
++#endif
++#ifdef _MSC_VER
++#endif
++namespace std {
++template<> FABLE_FORCEINLINE CDefString* FABLE_FASTCALL __uninitialized_fill_n(CDefString* first,unsigned int n,const CDefString& x,const __false_type&) { CDefString* cur=first;for(;n>0;--n,++cur) _Construct(&*cur,x);return cur; }
++template<> FABLE_FORCEINLINE CDefString* FABLE_FASTCALL __uninitialized_copy(CDefString* first,CDefString* last,CDefString* result,const __false_type&) { CDefString* cur=result;for(;first!=last;++first,++cur) _Construct(&*cur,*first);return cur; }
++template<> FABLE_FORCEINLINE CDefString* allocator<CDefString>::allocate(size_t n,const void*) { return n ? static_cast<CDefString*>(malloc(n*sizeof(CDefString))) : 0; }
++template<> inline void vector<CDefString>::_M_insert_overflow(iterator position,const CDefString& x,const __false_type&,size_type fillLength,bool atEnd) {
++    const size_type oldSize=size();const size_type len=oldSize+(max)(oldSize,fillLength);
++    CDefString* newStart=this->_M_end_of_storage.allocate(len);CDefString* newFinish=newStart;
++    newFinish=__uninitialized_copy(this->_M_start,position,newStart,__false_type());
++    if(fillLength==1) {_Construct(newFinish,x);++newFinish;}
++    else newFinish=__uninitialized_fill_n(newFinish,fillLength,x,__false_type());
++    if(!atEnd) newFinish=__uninitialized_copy(position,this->_M_finish,newFinish,__false_type());
++    _M_clear();_M_set(newStart,newFinish,newStart+len);
++}
++}
++#ifdef _MSC_VER
++#endif
++inline void CFlammableDef::GetAllFireHelpers(std::vector<CDefString>& helper_points) const
++{
++    if(false) {} else for (CFireEffectCreationSet::TContainmentMap::const_iterator it=EffectCreationSet.ContainmentMap.begin(); it!=EffectCreationSet.ContainmentMap.end(); ++it)
++        helper_points.push_back((*it).first);
++}
++inline NFire::CFirePoint::CFirePoint(CThing& parent_thing, const CCharString& helper_name, long helper_index, long effect, long fire_resistance)
++    : HelperName(helper_name), HelperIndex(helper_index), EffectIndex(effect), Resistance(fire_resistance),
++      Burning(false), FireDamageAfterFrame(0), PParentThing(&parent_thing)
++{
++}
++inline bool CFlammableDef::GetEffectAtHelperPoint(const CCharString& name,long& effect) const
++{
++    CFireEffectCreationSet::TContainmentMap::const_iterator it;
++    if(false) {} else for(it=EffectCreationSet.ContainmentMap.begin();it!=EffectCreationSet.ContainmentMap.end();++it) {
++        if(it->first == name) {
++            effect=it->second;
++            return true;
++        }
++    }
++    return false;
++}
++inline bool CFlammableDef::GetEffectAtHelperPoint(CDefString name, long& effect) const
++{
++    CFireEffectCreationSet::TContainmentMap::const_iterator it = EffectCreationSet.ContainmentMap.find(name);
++    if (it != EffectCreationSet.ContainmentMap.end()) {
++        effect = it->second;
++        return true;
++    }
++    return false;
++}
+ 
+-CFirePoint::CFirePoint(CThing* parentThing, const CCharString& helperName, long helperIndex, long effectIndex, long resistance)
+-    : HelperName(helperName)
+-    , HelperIndex(helperIndex)
+-    , EffectIndex(effectIndex)
+-    , Resistance(resistance)
+-    , Burning(false)
+-    , FireDamageAfterFrame(0)
+-    , PParentThing(parentThing)
++namespace {
++// Construction scaffolding (rule 3 home helper): the out-of-line construction makes VC7.1 emit the inline constructor's COMDAT
++//   in this unit (retail 0x00781200 is that out-of-line copy); file-local, never called.
++#pragma inline_depth(0)
++NFire::CFirePoint* ConstructOne(CThing& a0, const CCharString& a1, long a2, long a3, long a4)
+ {
++    return new NFire::CFirePoint(a0, a1, a2, a3, a4);
++}
++#pragma inline_depth()
+ }
+\ No newline at end of file
