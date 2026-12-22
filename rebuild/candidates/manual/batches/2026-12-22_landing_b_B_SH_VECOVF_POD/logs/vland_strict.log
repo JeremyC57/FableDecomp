@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00437a30   RELOCATION_MATCH PASS   FlashQuickAccessDPadIcon
+00673760   MATCH            PASS   __copy_ptrs
+00737190   MATCH            PASS   __uninitialized_copy
+00a73530   RELOCATION_MATCH PASS   push_back
+
+WINS: 4
+  00437a30 RELOCATION_MATCH CPlayerGui::?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z
+  00673760 MATCH std::??$__copy_ptrs@PBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+  00737190 MATCH std::??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABU__false_type@0@@Z
+  00a73530 RELOCATION_MATCH std::vector::?push_back@?$vector@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VC3DMeshVolume@@@2@@Z
+addr       parity           behav  name
+005819a7   MATCH            PASS   UseQuickAccessExpressionInCutscene
+00697b60   RELOCATION_MATCH PASS   SetLeftStickLookAroundVector
+0084e390   RELOCATION_MATCH PASS   AddPoint
+
+WINS: 3
+  005819a7 MATCH CTCInventory::?UseQuickAccessExpressionInCutscene@CTCInventory@@QAEXJ@Z
+  00697b60 RELOCATION_MATCH CGameCameraManager::?SetLeftStickLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z
+  0084e390 RELOCATION_MATCH C3DFrustrum::?AddPoint@C3DFrustrum@?A0x373e82fb@@QAEXABVC3DVector@@M@Z
+addr       parity           behav  name
+00643fe4   MATCH            PASS   ToggleFlash
+00736640   RELOCATION_MATCH PASS   AddMeleeFlourishAbility
+008e6fb0   MATCH            PASS   __find
+
+WINS: 3
+  00643fe4 MATCH CDrawQuickAccessIcons::?ToggleFlash@CDrawQuickAccessIcons@NPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z
+  00736640 RELOCATION_MATCH CTCCombat::?AddMeleeFlourishAbility@CTCCombat@@QAEXJ@Z
+  008e6fb0 MATCH std::??$__find@PBW4EWeaponClass@@W41@@std@@YIPBW4EWeaponClass@@PBW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z

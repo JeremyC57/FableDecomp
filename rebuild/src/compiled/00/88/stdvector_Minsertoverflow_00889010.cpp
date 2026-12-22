@@ -1,7 +1,8 @@
 // std::vector::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd) -- Grow storage and copy the prefix, inserted values and suffix.
-// Leaf: ?_M_insert_overflow@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABU345@ABU__false_type@2@I_N@Z
+// Leaf: ?_M_insert_overflow@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@IAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABU345@ABU__false_type@2@I_N@Z
 // Identity: proven; Own SetThemeWeight00886d70 constructs ThemeID/Weight/LockWeight; PDB nested struct and CArray<type>; helper885ca0/885ce0.
 // Layout:12-byte POD element, real STLport vector12. Nested outer names provide only type scope, no outer fields touched.
+// B_SH_VECOVF_POD (2026-12-22): _M_insert_overflow is a protected member of STLport's vector, as the callers bind it. Bytes unchanged.
 #include "fable_compiler.h"
 #include <new>
 #include <stdlib.h>
@@ -20,6 +21,10 @@ template<class Input,class Output>__declspec(noinline) Output __fastcall __unini
 template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
 template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
 template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
+#ifndef _MSC_VER
+#else
+protected:   // STLport 4.6 _vector.h: a protected member
+#endif
 void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
 const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
 T* start=length?(T*)malloc(length*sizeof(T)):0;

@@ -1,0 +1,7 @@
+# leaf ?AddStringKeyedChunk@C3DAnimFile@@QAEXABVCCharString@@ABUSNamedChunk@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DAnimFileRootChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0SNamedChunk@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1SNamedChunk@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??1SKeyedChunk@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0SKeyedChunk@@QAE@ABVCCharString@@ABUSNamedChunk@@@Z

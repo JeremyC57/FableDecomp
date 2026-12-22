@@ -1,0 +1,4 @@
+# leaf ?Destroy_00738c20@@YIXPAUCCountedPointer@@0J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CObject@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_GCCountedPointer@@QAEPAXI@Z

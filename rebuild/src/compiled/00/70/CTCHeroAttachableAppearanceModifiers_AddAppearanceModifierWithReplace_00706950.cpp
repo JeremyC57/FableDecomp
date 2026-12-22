@@ -2,7 +2,7 @@
 // already covers its body areas; a type-0 modifier posts the cover-change messages (0x39/0x3A/0x3B) for its head, torso and
 // leg areas; stamps the frame
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00706950, 444 bytes (+ int3 padding), `ret 4`.
-// Leaf: AddAppearanceModifierWithReplace
+// Leaf: ?AddAppearanceModifierWithReplace@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -15,7 +15,11 @@
 // read `mov ecx,[eax+60h]` just before the call (an inline `GetWorld().MessageEventManager->AddMessage(...)` pushes first).
 // Layout: local model like the twin -- engine/CTCHeroAttachableAppearanceModifiers.h carries the 16-byte PDB containers;
 // retail CAppearanceModifierDef body-area bits +0x40, type +0x50.
-#include <new>
+// B_SH_VECOVF_POD (2026-12-22): the vector is the shared STLport one, so the growth call binds the home by its name. Bytes unchanged.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 
 template<class T> class CDefPointer {
 public:
@@ -81,30 +85,6 @@ public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
 
-struct CModifierEntry {                             // CTCHeroAttachableAppearanceModifiers::CModifierEntry (8 bytes)
-    long DefIndex;                                  // +0x00 global def index
-    bool Active;                                    // +0x04
-    CModifierEntry(long defIndex, bool active) : DefIndex(defIndex), Active(active) {}
-};
-
-struct __true_type { __true_type() {} };           // empty tag with a user constructor (no byte store)
-
-template <class T> struct CRetailVector {           // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    void _M_insert_overflow(T* position, const T& x, const __true_type&, unsigned long fill_len, bool atend);   // 0x00708E40
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-
 class CThing;
 class CTCBase { public:
     virtual ~CTCBase();                                           // slot 0 (0x00686830)
@@ -115,6 +95,11 @@ protected:
 };
 class CTCHeroAttachableAppearanceModifiers : public CTCBase {
 public:
+    class CModifierEntry { public:                  // 8 bytes, as in engine/CTCHeroAttachableAppearanceModifiers.h
+        long DefIndex;                              // +0x00 global def index
+        bool Rendered;                              // +0x04
+        CModifierEntry(long defIndex, bool rendered) : DefIndex(defIndex), Rendered(rendered) {}
+    };
     CThing* ParentThing;                            // +0x04 (CTCBase)
     unsigned char _pad08[0x10 - 0x08];
     unsigned long FrameLastChanged;                 // +0x10
@@ -122,29 +107,11 @@ public:
     unsigned char RecreatePrimitives : 1;
     unsigned char AppearanceModifiersLoaded : 1;
     unsigned char _pad15[0x30 - 0x15];
-    CRetailVector< CRetailVector<CModifierEntry> > AppearanceModifiers;   // +0x30
+    std::vector<std::vector<CModifierEntry> > AppearanceModifiers;   // +0x30
     void RemoveAppearanceModifiersCoveringBodyArea(unsigned long bodyAreas, long type);   // 0x007066A0
     void AddAppearanceModifierWithReplace(long defIndex);
 };
 
-void* AllocateStorage_00708e40(unsigned long bytes);
-#pragma auto_inline(off)
-template <class T>
-__declspec(noinline) void CRetailVector<T>::_M_insert_overflow(T* position, const T& x, const __true_type&, unsigned long fill_len, bool atend)
-{
-    unsigned long oldSize = (unsigned long)(_M_finish - _M_start);
-    unsigned long len = oldSize + (oldSize > fill_len ? oldSize : fill_len);
-    T* newStart = (T*)AllocateStorage_00708e40(len * sizeof(T));
-    T* out = newStart;
-    for (T* it = _M_start; it != position; ++it, ++out)
-        new (out) T(*it);
-    for (unsigned long i = 0; i < fill_len; ++i, ++out)
-        new (out) T(x);
-    _M_start = newStart;
-    _M_finish = out;
-    _M_end_of_storage = newStart + len;
-}
-#pragma auto_inline(on)
 void* FindDef_0042b040(long index);
 void* FindSubDef_0057ff92(const void* def);
 #pragma auto_inline(off)
@@ -174,7 +141,7 @@ void CTCHeroAttachableAppearanceModifiers::AddAppearanceModifierWithReplace(long
     if (GetDefinitionManager().GetDef(defIndex, &thingOut) && thingOut.Object->GetSubDef(&appearanceOut)) {
         const CAppearanceModifierDef* appearance = appearanceOut.Object;
         RemoveAppearanceModifiersCoveringBodyArea(appearance->BodyAreasCovered, appearance->Type);
-        AppearanceModifiers._M_start[appearance->Type].push_back(CModifierEntry(defIndex, true));
+        AppearanceModifiers[appearance->Type].push_back(CModifierEntry(defIndex, true));
         Changed = true;
         if (appearance->Type == 0) {
             if (appearance->BodyAreasCovered & 0x10) {

@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00437a30	split_unknown	->	split_fixable	2	?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z
+MOVE	005479a0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@IAEXPAU?$pair@KM@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	005819a7	split_unknown	->	agree_pdb	1	?UseQuickAccessExpressionInCutscene@CTCInventory@@QAEXJ@Z
+MOVE	00640670	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@IAEXPAVC2DBoxI@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00643fe4	split_unknown	->	agree_pdb	1	?ToggleFlash@CDrawQuickAccessIcons@NPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z
+MOVE	00673760	split_unknown	->	agree_std	1	??$__copy_ptrs@PBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+MOVE	00697b60	split_unknown	->	agree_pdb	1	?SetLeftStickLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z
+MOVE	00708e40	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@IAEXPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	00733180	split_unknown	->	agree_pdb	1	?IsInMeleeAsAttacked@CTCCombat@@QBE_NXZ
+MOVE	00737190	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00758720	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@IU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+MOVE	00759570	agree_descriptive	->	agree_pdb	1	?Insert@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXABW4EBodyLocation@@ABVCEntry@CWoundMorphs@@@Z
+MOVE	007ffab0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@W4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@_N@std@@@2@@std@@IAEXPAU?$pair@W4EClothingSuitPart@@_N@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	0084cf60	split_fixable	->	agree_pdb	1	?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z
+MOVE	0084f5e0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@M@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	008e6fb0	split_unknown	->	agree_std	1	??$__find@PBW4EWeaponClass@@W41@@std@@YIPBW4EWeaponClass@@PBW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z
+MOVE	008e7040	split_fixable	->	agree_pdb	1	?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z
+MOVE	00a72dd0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DMeshVolume@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00a73530	split_unknown	->	agree_std	1	?push_back@?$vector@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VC3DMeshVolume@@@2@@Z
+MOVE	00a73840	agree_descriptive	->	agree_pdb	1	?Insert@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEXABVCCharString@@ABVC3DMeshVolume@@@Z
+MOVE	00f380e0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@UCScratchPool@CGPUScratchBufferTextureManager@@V?$allocator@UCScratchPool@CGPUScratchBufferTextureManager@@@std@@@std@@IAEXPAUCScratchPool@CGPUScratchBufferTextureManager@@ABU34@ABU__false_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

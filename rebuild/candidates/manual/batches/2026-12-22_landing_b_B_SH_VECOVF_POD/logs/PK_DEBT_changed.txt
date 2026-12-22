@@ -1,0 +1,3 @@
+00736640 no-home debt copy changed: ??$_Destroy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0@Z
+00736640 no-home debt copy changed: ??$__destroy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@00@Z
+00736640 no-home debt copy changed: ?_M_clear@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@@std@@IAEXXZ

@@ -1,0 +1,23 @@
+# leaf ?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?allocate@?$__malloc_alloc_allocate@$0A@@std@@SIPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?deallocate@?$__malloc_alloc@$0A@@std@@SIXPAXI@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$max@I@std@@YIABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@QAEPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??$_Construct@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V1@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+EQ	EQ	00737190	a,b,c	pickany	45	45	y	y	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_G?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??$_Destroy@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+EQ	EQ	00738c20	a,b,c	pickany	50	50	y	y	??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$__destroy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V1@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$_Destroy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@@std@@IAEXXZ

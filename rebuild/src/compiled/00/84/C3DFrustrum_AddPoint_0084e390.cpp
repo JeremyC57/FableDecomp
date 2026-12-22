@@ -1,5 +1,5 @@
 // C3DFrustrum::AddPoint(const C3DVector&, float) -- appends a (point, weight) pair to the frustum's point vector (STLport push_back: copy-construct in place, or reallocate through the out-of-line insert-overflow)
-// Leaf: ?AddPoint@C3DFrustrum@
+// Leaf: ?AddPoint@C3DFrustrum@?A0x373e82fb@@QAEXABVC3DVector@@M@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Grade: RELOCATION_MATCH (near-miss retry agent901) -- a same-TU noinline _M_insert_overflow body (0x0084F5E0 stand-in with the STLport reallocation shape, tag unnamed) homes the __true_type in the dead weight slot and copy-propagates the weight
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0084E390, 111 bytes, `ret 8`.
@@ -15,65 +15,14 @@
 // Shape: the pair temporary is built in the frame from the point and the weight; push_back compares finish against the
 //   end of storage, placement-constructs (null-checked) and bumps finish by 0x10; the in-place copy re-reads the weight
 //   from its argument slot (the temporary's second is known to equal it).
-#include <new>
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-extern "C" void __cdecl free(void* p);                // 0x00BFEA14
-
+// B_SH_VECOVF_POD (2026-12-22): the vector is the shared STLport one, so the growth call binds the home by its name. Bytes unchanged.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
-
-struct __true_type { __true_type() { } };
-
-namespace std {
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b) : first(a), second(b) { }
-};
-
-template <class T> struct _STLP_alloc_proxy { T _M_data; };
-
-template <class T> class vector {                        // STLport vector: start / finish / end of storage
-public:
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage._M_data) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-    void _M_insert_overflow(T* pos, const T& x, const __true_type&, unsigned int fill_len, bool atend);   // 0x0084F5E0
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*> _M_end_of_storage;
-};
-
-// _M_insert_overflow @ 0x0084F5E0: a same-TU stand-in with the STLport reallocation shape (GOTCHAS empty-tag rule: the
-// callee that receives the empty __true_type gets a body, never inlined, the tag unnamed) -- VC7.1 then homes the tag
-// in the dead weight slot and copies the weight from its argument slot as retail.
-#pragma auto_inline(off)
-template <class T>
-__declspec(noinline) void vector<T>::_M_insert_overflow(T* pos, const T& x, const __true_type&, unsigned int fill_len, bool atend)
-{
-    unsigned int old_size = _M_finish - _M_start;
-    unsigned int len = old_size + (old_size > fill_len ? old_size : fill_len);
-    T* new_start = (T*)malloc(len * sizeof(T));
-    T* new_finish = new_start;
-    for (T* p = _M_start; p != pos; ++p, ++new_finish)
-        new (new_finish) T(*p);
-    for (unsigned int i = 0; i < fill_len; ++i, ++new_finish)
-        new (new_finish) T(x);
-    if (!atend)
-        for (T* p = pos; p != _M_finish; ++p, ++new_finish)
-            new (new_finish) T(*p);
-    if (_M_start)
-        free(_M_start);
-    _M_start = new_start;
-    _M_finish = new_finish;
-    _M_end_of_storage._M_data = new_start + len;
-}
-#pragma auto_inline(on)
-}
 
 namespace {
 class C3DFrustrum {

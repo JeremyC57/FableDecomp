@@ -115,6 +115,12 @@ private:
 // Draw reads original private PStatUpdates and Alpha directly in retail00646f67.
 friend class NPlayerGui::CDrawExperience;
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_FLASHDPADICON
+    // Add-only opt-in (row 0x00437A30): Ego_r.pdb / FableWin.pdb ?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z. Declaration only.
+public:
+    void FlashQuickAccessDPadIcon(EXboxControllerButton button, bool flash);
+private:
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_SCREENSHOTMESSAGE
 public:
     // Retail opt-in (wf19, row 0x0055D180): Ego_r.pdb / FableWin.pdb ?ShowScreenshotMessage / ?HideScreenshotMessage /

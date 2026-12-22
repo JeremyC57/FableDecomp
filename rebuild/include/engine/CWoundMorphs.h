@@ -28,6 +28,10 @@ public:
         float PermanentScarStrength;
     };
     void TransferBinaryIn(CMemoryDataInputStream&);
+#ifdef FABLE_RETAIL_CWOUNDMORPHS_ADD
+    // Add-only opt-in (row 0x007577F0): ?Add@CWoundMorphs@@QAEXAAVCEntry@1@@Z. Declaration only.
+    void Add(CEntry& entry);
+#endif
     void TransferBinaryOut(CDataOutputStream&) const;
 #ifdef FABLE_RETAIL_CPERSIST_ORIGINAL_CLASS_TYPES_PASS22
 protected:

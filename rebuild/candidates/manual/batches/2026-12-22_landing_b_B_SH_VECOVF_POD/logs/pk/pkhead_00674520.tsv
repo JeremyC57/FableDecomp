@@ -1,0 +1,16 @@
+# leaf ??4?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?capacity@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@QAEPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@QAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@I@Z
+NEQ	NEQ	00673760	a,b,c	pickany	68	60	y	y	??$__copy_ptrs@PBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YAXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YAXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Construct@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@@std@@YAXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YAXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0@Z
+EQ	EQ	00673d30	a,b,c	pickany	57	57	y	y	??$__uninitialized_copy@PBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?_M_allocate_and_copy@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@IAEPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@IPBU32@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@IAEXXZ

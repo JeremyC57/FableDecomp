@@ -1,0 +1,8 @@
+# leaf ?AddPoint@C3DFrustrum@?A0x99cf88ba@@QAEXABVC3DVector@@M@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0?$pair@VC3DVector@@M@std@@QAE@ABVC3DVector@@ABM@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0?$pair@VC3DVector@@M@std@@QAE@ABU01@@Z
+NEQ	NEQ	0084f5e0	a	pickany	387	209	y	y	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@M@std@@@std@@QAEXPAU?$pair@VC3DVector@@M@2@ABU32@ABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?push_back@?$vector@U?$pair@VC3DVector@@M@std@@@std@@QAEXABU?$pair@VC3DVector@@M@2@@Z

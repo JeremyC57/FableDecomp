@@ -1,0 +1,16 @@
+# leaf ?GetDataFromDef@CSwappingStateComponent@NUISystem@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CSwappingStateComponentDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@K@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@K@@QBEABKK@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@M@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@M@@QBEABMK@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CDefPointer@UCSwappingStateComponentDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCSwappingStateComponentDef@@@@QBEPAUCSwappingStateComponentDef@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@KM@@QAE@ABKABM@Z
+NEQ	NEQ	005479a0	a	pickany	35	259	y	y	?_M_insert_overflow@?$vector@U?$pair@KM@@@@QAEXPAU?$pair@KM@@ABU2@ABU__true_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@U?$pair@KM@@@@YAXPAU?$pair@KM@@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@?$vector@U?$pair@KM@@@@QAEXABU?$pair@KM@@@Z

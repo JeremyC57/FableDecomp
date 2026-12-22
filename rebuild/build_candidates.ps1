@@ -76013,7 +76013,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00697b60'
-        Module = '_global'
+        Module = 'CGameCameraManager'
         Source = '00/69/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00697b60.cpp'
         TestSource = '00/69/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00697b60_test.cpp'
         PassPattern = 'PASS_00697b60'
@@ -76160,7 +76160,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00733180'
-        Module = '_global'
+        Module = 'CTCCombat'
         Source = '00/73/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00733180.cpp'
         TestSource = '00/73/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00733180_test.cpp'
         PassPattern = 'PASS_00733180'
@@ -77221,7 +77221,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00437a30'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437a30.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437a30_test.cpp'
         PassPattern = 'PASS_00437a30'
@@ -120638,7 +120638,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005819a7'
-        Module = '_global'
+        Module = 'CTCInventory'
         Source = '00/58/global_E2_005819a7.cpp'
         TestSource = '00/58/global_E2_005819a7_test.cpp'
         PassPattern = 'PASS_005819a7'
@@ -160331,7 +160331,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e6fb0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/8e/global_Find008e6fb0_008e6fb0.cpp'
         TestSource = '00/8e/global_Find008e6fb0_008e6fb0_test.cpp'
         PassPattern = '008e6fb0_TEST PASS'
@@ -179862,7 +179862,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00737190'
-        Module = '_global'
+        Module = 'std'
         Source = '00/73/global_UninitCopy00737190_00737190.cpp'
         TestSource = '00/73/global_UninitCopy00737190_00737190_test.cpp'
         PassPattern = '00737190_TEST PASS'
@@ -180052,7 +180052,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00738c20'
-        Module = '_global'
+        Module = 'std'
         Source = '00/73/global_Destroy00738c20_00738c20.cpp'
         TestSource = '00/73/global_Destroy00738c20_00738c20_test.cpp'
         PassPattern = '00738c20_TEST PASS'
@@ -221381,7 +221381,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a73840'
-        Module = 'C3DAnimFile'
+        Module = 'CVectorMap'
         Source = '00/a7/C3DAnimFile_AddStringKeyedChunk_00a73840.cpp'
         TestSource = '00/a7/C3DAnimFile_AddStringKeyedChunk_00a73840_test.cpp'
         PassPattern = '00a73840_TEST PASS'
@@ -294409,7 +294409,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00759570'
-        Module = 'CVectorMap_WoundMorphs'
+        Module = 'CVectorMap'
         Source = '00/75/CVectorMapWoundMorphs_Add_00759570.cpp'
         TestSource = '00/75/CVectorMapWoundMorphs_Add_00759570_test.cpp'
         PassPattern = '00759570_TEST PASS'

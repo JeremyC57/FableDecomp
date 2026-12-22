@@ -1,0 +1,36 @@
+orphan check: 31 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14563 live self addresses added)
+orphan check: 31 symbols lose their last address
+orphan check: 32130 landed candidate objects
+orphan check: preprocessor cache 31555 hits, 575 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32106 hits, 24 compiled ($S/orphan_cache)
+  ??$__copy_ptrs@PBUSRecord44@@PAU1@@std@@YIPAUSRecord44@@PBU1@0PAU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@IABU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@@QAEXABW4EBodyLocation@@ABVCEntry@CWoundMorphs@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddStringKeyedChunk@C3DAnimFile@@QAEXABVCCharString@@ABUSNamedChunk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanFlourish@CTCCombat@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_00738c20@@YIXPAUCCountedPointer@@0J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_008e6fb0@@YIPAJPAJ0ABJUCIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWeaponClass@CTCWeapon@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsAbilityValid@CMeleeCombatAbilityDef@@QAE_NPAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run_00643fe4@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Run_0084cf60@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetFirstPersonLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_00737190@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UseQuickAccessItemInCutscene@CTCInventory@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy@FableIVVector_00739bc0@@YIXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CRetailVector@UCModifierEntry@@@@QAEXPAUCModifierEntry@@ABU2@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CRetailVector@UCScratchPool@CGPUScratchBufferTextureManager@@@@QAEXPAUCScratchPool@CGPUScratchBufferTextureManager@@ABU23@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CRetailVector@V?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@@QAEXPAV?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@ABV23@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$CIVCountedPointer@VCIVCountedPointeeBase@@@FableIVVector_00739bc0@@@FableIVVector_00739bc0@@QAEXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@KM@@@@QAEXPAU?$pair@KM@@ABU2@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@M@std@@@std@@QAEXPAU?$pair@VC3DVector@@M@2@ABU32@ABU__true_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@W4EClothingSuitPart@@_N@std@@@std@@QAEXPAU?$pair@W4EClothingSuitPart@@_N@2@ABU32@ABU__false_type@2@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UCThemeWeight@@@@QAEXPAUCThemeWeight@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@V?$pair@VCCharString@@USNamedChunk@@@std@@@std@@QAEXPAV?$pair@VCCharString@@USNamedChunk@@@2@ABV32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VC2DBoxI@@@std@@QAEXPAVC2DBoxI@@ABV3@ABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@FableIVVector_00739bc0@@YIPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@PBU21@0PAU21@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_00643fe4@@YIXPAUDF@@HHD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@V?$pair@VCCharString@@USNamedChunk@@@std@@@std@@QAEXABV?$pair@VCCharString@@USNamedChunk@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back_00a73530@CKeyedChunkVector@@QAEXABUSKeyedChunk@@@Z: 0 landed objects define or reference it, 0 not cleared

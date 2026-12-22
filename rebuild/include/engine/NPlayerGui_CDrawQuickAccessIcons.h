@@ -20,6 +20,10 @@ public:
     CDrawQuickAccessIcons(CPlayerGui&, std::vector<CDrawBase*>&);
     virtual void ClearPrimitivesIfNecessary();
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_TOGGLEFLASH
+    // Add-only opt-in (rows 0x00643FE4, 0x00437A30): Ego_r.pdb / FableWin.pdb ?ToggleFlash@CDrawQuickAccessIcons@NPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z. Declaration only.
+    void ToggleFlash(EXboxControllerButton button, bool flash);
+#endif
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_HP15_DECLS
     // HP15 opt-in (2026-11-29, RHP7-6 / RHP12-3): add-only, non-virtual, both PDB sets: ?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z
     // (the CPlayerGui::ToggleQuickAccessCharge 0x00437A10 forward's callee). Declaration only.

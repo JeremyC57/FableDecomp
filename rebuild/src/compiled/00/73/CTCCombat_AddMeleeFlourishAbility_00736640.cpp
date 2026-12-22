@@ -15,6 +15,7 @@
 // 0x00737F80 ??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z (was a
 // GetDef_00737f80 stand-in), 0x00739BC0 the STLport vector member (was ?_M_insert_overflow@CDefPointerVector@@..), 0x00736590 the
 // private AAE spelling (was QAE).
+// B_SH_VECOVF_POD (2026-12-22): the copies of 0x00739BC0, 0x00737190 and 0x00738C20 that this file emits now equal their homes (their settings as in 0x00736590). Bytes unchanged.
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -36,9 +37,15 @@
 #define FABLE_RETAIL_CTCCOMBAT
 #define FABLE_RETAIL_CTCCOMBAT_FLOURISH
 #define FABLE_RETAIL_CTCCOMBAT_ABILITYLIST
+#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CDefClassBase.h"
+#include "engine/CMeleeCombatAbilityDef.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CTCCombat.h"
 

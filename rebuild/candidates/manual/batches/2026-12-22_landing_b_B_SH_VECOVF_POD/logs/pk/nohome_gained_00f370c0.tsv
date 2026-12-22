@@ -1,0 +1,15 @@
+??$_Construct@UCScratchPool@CGPUScratchBufferTextureManager@@U12@@std@@YAXPAUCScratchPool@CGPUScratchBufferTextureManager@@ABU12@@Z
+??$_Destroy@PAUCScratchPool@CGPUScratchBufferTextureManager@@@std@@YAXPAUCScratchPool@CGPUScratchBufferTextureManager@@0@Z
+??$_Destroy@UCScratchPool@CGPUScratchBufferTextureManager@@@std@@YAXPAUCScratchPool@CGPUScratchBufferTextureManager@@@Z
+??$__destroy@PAUCScratchPool@CGPUScratchBufferTextureManager@@U12@@std@@YAXPAUCScratchPool@CGPUScratchBufferTextureManager@@00@Z
+??$__destroy_aux@PAUCScratchPool@CGPUScratchBufferTextureManager@@@std@@YAXPAUCScratchPool@CGPUScratchBufferTextureManager@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAUCScratchPool@CGPUScratchBufferTextureManager@@PAU12@@std@@YAPAUCScratchPool@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAUCScratchPool@CGPUScratchBufferTextureManager@@IU12@@std@@YAPAUCScratchPool@CGPUScratchBufferTextureManager@@PAU12@IABU12@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@UCScratchPool@CGPUScratchBufferTextureManager@@V?$allocator@UCScratchPool@CGPUScratchBufferTextureManager@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@UCScratchPool@CGPUScratchBufferTextureManager@@V?$allocator@UCScratchPool@CGPUScratchBufferTextureManager@@@std@@@std@@IAEXPAUCScratchPool@CGPUScratchBufferTextureManager@@00@Z
+?allocate@?$allocator@UCScratchPool@CGPUScratchBufferTextureManager@@@std@@QAEPAUCScratchPool@CGPUScratchBufferTextureManager@@IPBX@Z
+?deallocate@?$allocator@UCScratchPool@CGPUScratchBufferTextureManager@@@std@@QAEXPAUCScratchPool@CGPUScratchBufferTextureManager@@I@Z
+?push_back@?$vector@UCScratchPool@CGPUScratchBufferTextureManager@@V?$allocator@UCScratchPool@CGPUScratchBufferTextureManager@@@std@@@std@@QAEXABUCScratchPool@CGPUScratchBufferTextureManager@@@Z
+?size@?$vector@UCScratchPool@CGPUScratchBufferTextureManager@@V?$allocator@UCScratchPool@CGPUScratchBufferTextureManager@@@std@@@std@@QBEIXZ

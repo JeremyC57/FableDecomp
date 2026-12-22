@@ -1,0 +1,10 @@
+selection	2	2	same
+size	245	245	same
+value	0	0	same
+bytes	4c436c8ac41fad5fd1ecea955fd58313953cb791	4c436c8ac41fad5fd1ecea955fd58313953cb791	same
+relocs	4	4	same
+  reloc	+36	type 20	_malloc
+  reloc	+b9	type 20	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+ca	type 20	??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z
+  reloc	+d6	type 20	_free
+IDENTICAL

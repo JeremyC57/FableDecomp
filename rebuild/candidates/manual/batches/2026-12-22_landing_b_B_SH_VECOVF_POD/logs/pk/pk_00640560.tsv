@@ -1,0 +1,5 @@
+# leaf ?AddChangedArea@CEngineManager@@QAEXABVC2DBoxI@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VC2DBoxI@@V1@@std@@YAXPAVC2DBoxI@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?push_back@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEXABVC2DBoxI@@@Z

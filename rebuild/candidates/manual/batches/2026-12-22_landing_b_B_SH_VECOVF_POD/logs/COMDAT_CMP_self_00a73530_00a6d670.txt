@@ -1,0 +1,9 @@
+selection	2	2	same
+size	105	105	same
+value	0	0	same
+bytes	a33d4f0cb3d5b05ca086957bfb6e85d781a027d0	a33d4f0cb3d5b05ca086957bfb6e85d781a027d0	same
+relocs	3	3	same
+  reloc	+1b	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+29	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+60	type 20	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DMeshVolume@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

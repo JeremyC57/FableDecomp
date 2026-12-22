@@ -18,76 +18,12 @@
 //   that needs (1) STLport's explicit memberwise pair copy constructor (the implicit one copies two dwords) and
 //   (2) a same-TU stand-in body of _M_insert_overflow compiled above the caller under `auto_inline(off)` (the
 //   GOTCHAS callee-knowledge technique; it is not the graded function).
-inline void* operator new(unsigned int, void* p) { return p; }
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (MSVCR71 import)
-extern "C" void __cdecl free(void* p);                // 0x00BFEA14 (MSVCR71 import)
-
-enum EClothingSuitPart { CLOTHING_SUIT_PART_NONE };
-
-namespace std {
-struct __false_type { __false_type() {} };
-
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) {}
-    pair(const pair& __o) : first(__o.first), second(__o.second) {}   // STLport's explicit copy constructor
-};
-template <class _T1, class _T2> inline pair<_T1, _T2> make_pair(const _T1& __x, const _T2& __y)
-{
-    return pair<_T1, _T2>(__x, __y);
-}
-
-template <class _Tp> class vector {
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned long __fill_len,
-                            bool __atend);  // 0x007FFAB0
-    void push_back(const _Tp& __x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) _Tp(__x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, __x, __false_type(), 1UL, true);
-    }
-};
-
-// Same-TU stand-in for _M_insert_overflow 0x007FFAB0 (retail holds it 0x210 bytes below this function; LTCG let
-// retail see that it only reads x): STLport 4.x body with the malloc/free allocator, compiled out of line above the
-// caller so VC7.1 knows the pushed element is not written by the call.
-#pragma auto_inline(off)
-template <class _Tp>
-__declspec(noinline) void vector<_Tp>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&,
-                                                         unsigned long __fill_len, bool __atend)
-{
-    const unsigned long __old_size = _M_finish - _M_start;
-    const unsigned long __len = __old_size + (__old_size < __fill_len ? __fill_len : __old_size);
-    _Tp* __new_start = __len ? (_Tp*)malloc(__len * sizeof(_Tp)) : 0;
-    _Tp* __new_finish = __new_start;
-    for (_Tp* __p = _M_start; __p != __position; ++__p, ++__new_finish)
-        new (__new_finish) _Tp(*__p);
-    if (__fill_len == 1) {
-        new (__new_finish) _Tp(__x);
-        ++__new_finish;
-    } else {
-        for (unsigned long __n = __fill_len; __n > 0; --__n, ++__new_finish)
-            new (__new_finish) _Tp(__x);
-    }
-    if (!__atend)
-        for (_Tp* __q = __position; __q != _M_finish; ++__q, ++__new_finish)
-            new (__new_finish) _Tp(*__q);
-    if (_M_start)
-        free(_M_start);
-    _M_start = __new_start;
-    _M_finish = __new_finish;
-    _M_end_of_storage = __new_start + __len;
-}
-#pragma auto_inline(on)
-}
+// B_SH_VECOVF_POD (2026-12-22): the vector is the shared STLport one, so the growth call binds the home by its name. Bytes unchanged.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/EClothingSuitPart.h"
 
 struct SSuitPartNode {                               // STLport _Rb_tree_node<pair<const EClothingSuitPart, long> >
     long           _M_color;

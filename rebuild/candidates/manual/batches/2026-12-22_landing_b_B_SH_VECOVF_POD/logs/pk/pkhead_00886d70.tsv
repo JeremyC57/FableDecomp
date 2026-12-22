@@ -1,0 +1,8 @@
+# leaf ?SetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CThemeWeight@@QAE@JM_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@UCThemeWeight@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@UCThemeWeight@@@@QAEAAUCThemeWeight@@K@Z
+NEQ	NEQ	00889010	a	pickany	32	219	y	y	?_M_insert_overflow@?$vector@UCThemeWeight@@@@QAEXPAUCThemeWeight@@ABU2@ABU__false_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$vector@UCThemeWeight@@@@QAEXABUCThemeWeight@@@Z

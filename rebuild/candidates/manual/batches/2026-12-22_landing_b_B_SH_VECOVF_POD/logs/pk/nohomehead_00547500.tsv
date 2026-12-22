@@ -1,0 +1,13 @@
+??$_Construct@U?$pair@KM@@@@YAXPAU?$pair@KM@@ABU0@@Z
+??0?$pair@KM@@QAE@ABKABM@Z
+??0__true_type@@QAE@XZ
+??1?$CDefPointer@UCSwappingStateComponentDef@@@@QAE@XZ
+??A?$vector@K@@QBEABKK@Z
+??A?$vector@M@@QBEABMK@Z
+??C?$CDefPointer@UCSwappingStateComponentDef@@@@QBEPAUCSwappingStateComponentDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CSwappingStateComponentDef@@QAEXXZ
+?push_back@?$vector@U?$pair@KM@@@@QAEXABU?$pair@KM@@@Z
+?size@?$vector@K@@QBEKXZ
+?size@?$vector@M@@QBEKXZ

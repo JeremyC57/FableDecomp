@@ -1,41 +1,11 @@
-// std::find<long*> -- Dinkumware `_Find`: four-way unrolled scan with a switch on the remainder (4-byte elements)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008E6FB0, oracle length 112 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; mov ecx,edx ; push ebx ; sub ecx,eax ; push esi ; sar ecx,4 ; test ecx,ecx ; push edi ; mov edi,[esp+10h] ; jle T ; mov esi,[edi] ; L: cmp [eax],esi ; je F ; (three more compare/advance steps) ; add eax,4 ; dec ecx ; test ecx,ecx ; jg L ; T: mov ecx,edx ; sub ecx,eax ; sar ecx,2 ; dec ecx ; je C1 ; dec ecx ; je C2 ; dec ecx ; jne D ; (case 3, 2, 1 compares) ; D: mov eax,edx ; F: pop edi ; pop esi ; pop ebx ; ret 8
-// The retail Dinkumware `find` for 4-byte scalar elements (__fastcall: first in ecx, last in
-// edx, the value by reference on the stack; `ret 8` also pops an unused tag): a loop over groups
-// of four comparisons (the value cached in a register) followed by a `switch` on the 0..3
-// remaining elements. Written out by hand because the DDK headers are a different revision.
-// One of 23 bodies of this shape.
-struct CIteratorTag { };
-
-long* __fastcall Find_008e6fb0(long* first, long* last, const long& value, CIteratorTag tag)
-{
-    long count;
-    for (count = (last - first) >> 2; 0 < count; --count) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-    case 0:
-    default:
-        break;
-    }
-    return last;
-}
+// std::__find(first, last, value, random_access_iterator_tag) for const EWeaponClass* -- STLport 4.6: four-way unrolled scan with a switch on the remainder
+// Leaf: ??$__find@PBW4EWeaponClass@@W41@@std@@YIPBW4EWeaponClass@@PBW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008E6FB0, 112 bytes. Fastcall: first in ecx, last in edx, the value by reference and the unused tag on the stack (`ret 8`).
+// Caller: CMeleeCombatAbilityDef::IsAbilityValid 0x008E7040, a const member, on its ValidWeaponClasses vector: begin() of a const vector gives const EWeaponClass*.
+// B_SH_VECOVF_POD (2026-12-22): the body is the shared stlport/fable_containers.h one, instantiated on the real element type; the row-local model is gone. Bytes unchanged.
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/EWeaponClass.h"
+namespace std { template const EWeaponClass* FABLE_FASTCALL __find<const EWeaponClass*,EWeaponClass>(const EWeaponClass*,const EWeaponClass*,const EWeaponClass&,const random_access_iterator_tag&); }

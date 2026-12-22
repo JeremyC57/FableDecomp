@@ -1,0 +1,7 @@
+# leaf ?AddScratchPool@CGPUScratchBufferTextureManager@@QAEJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?Allocate@CMemoryAllocator@@SIPAXKK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@UCScratchPool@CGPUScratchBufferTextureManager@@@@QBEJXZ
+NEQ	NEQ	00f380e0	a	pickany	35	259	y	y	?_M_insert_overflow@?$CRetailVector@UCScratchPool@CGPUScratchBufferTextureManager@@@@QAEXPAUCScratchPool@CGPUScratchBufferTextureManager@@ABU23@ABU__true_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@?$CRetailVector@UCScratchPool@CGPUScratchBufferTextureManager@@@@QAEXABUCScratchPool@CGPUScratchBufferTextureManager@@@Z

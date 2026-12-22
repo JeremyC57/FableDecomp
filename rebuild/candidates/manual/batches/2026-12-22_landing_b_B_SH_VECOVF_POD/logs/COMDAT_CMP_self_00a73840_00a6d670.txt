@@ -1,0 +1,12 @@
+selection	2	2	same
+size	151	151	same
+value	0	0	same
+bytes	7820d46ba7fa6d0d7792580ee0a76ce3235c6091	7820d46ba7fa6d0d7792580ee0a76ce3235c6091	same
+relocs	6	6	same
+  reloc	+11	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+1f	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+3f	type 20	?push_back@?$vector@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VC3DMeshVolume@@@2@@Z
+  reloc	+62	type 20	??3@YAXPAX@Z
+  reloc	+7e	type 20	??1CCharString@@QAE@XZ
+  reloc	+87	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

@@ -91,6 +91,10 @@ private:
     bool IsObservedThingInMelee() const;                                 // 0x006994F0
 public:
 #endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_SETLEFTSTICKLOOKAROUND
+    // Add-only opt-in (row 0x00697B60): Ego_r.pdb / FableWin.pdb ?SetLeftStickLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z. Declaration only.
+    void SetLeftStickLookAroundVector(const C2DVector& vector);
+#endif
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_REMOVECOMBATCAMERAMODE
     // Opt-in (row 0x0069A920): both PDBs' ?RemoveCombatCameraMode@CGameCameraManager@@QAEXXZ. Declaration only.
     void RemoveCombatCameraMode();

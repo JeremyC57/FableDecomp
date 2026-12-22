@@ -1,0 +1,17 @@
+# leaf ?OnCreate@CTCDHeroSuit@@UAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CSuitPartConstIterator@@QAE@PBUSSuitPartNode@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CSuitPartConstIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCSuitPartConstIterator@@QBEPBUSSuitPartNode@@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_increment@CSuitPartConstIterator@@SAPBUSSuitPartNode@@PBU2@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??ECSuitPartConstIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CSuitPartMap@@QBE?AUCSuitPartConstIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CSuitPartMap@@QBE?AUCSuitPartConstIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroSuitDef@@@@QBEPAVCHeroSuitDef@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@W4EClothingSuitPart@@_N@std@@QAE@ABU01@@Z
+NEQ	NEQ	007ffab0	a	pickany	248	264	y	y	?_M_insert_overflow@?$vector@U?$pair@W4EClothingSuitPart@@_N@std@@@std@@QAEXPAU?$pair@W4EClothingSuitPart@@_N@2@ABU32@ABU__false_type@2@K_N@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@W4EClothingSuitPart@@_N@std@@QAE@ABW4EClothingSuitPart@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@?$vector@U?$pair@W4EClothingSuitPart@@_N@std@@@std@@QAEXABU?$pair@W4EClothingSuitPart@@_N@2@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$make_pair@W4EClothingSuitPart@@_N@std@@YA?AU?$pair@W4EClothingSuitPart@@_N@0@ABW4EClothingSuitPart@@AB_N@Z

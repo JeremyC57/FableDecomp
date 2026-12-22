@@ -1,0 +1,17 @@
+SAME	0x00673760 new self (pickany) v 0x00674520 (pickany): ??$__copy_ptrs@PBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@ [comdat_cmp IDENTICAL]
+SAME	0x00737190 new self (pickany) v 0x00736590 (pickany): ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMe [comdat_cmp IDENTICAL]
+SAME	0x00737190 new self (pickany) v 0x00736640 (pickany): ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMe [comdat_cmp IDENTICAL]
+SAME	0x00737190 new self (pickany) v 0x00739BC0 (pickany): ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMe [comdat_cmp IDENTICAL]
+SAME	0x00738C20 new self (pickany) v 0x00736590 (pickany): ??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAb [comdat_cmp IDENTICAL]
+SAME	0x00738C20 new self (pickany) v 0x00736640 (pickany): ??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAb [comdat_cmp IDENTICAL]
+SAME	0x00738C20 new self (pickany) v 0x00739BC0 (pickany): ??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAb [comdat_cmp IDENTICAL]
+SAME	0x00739BC0 new self (pickany) v 0x00736590 (pickany): ?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCM [comdat_cmp IDENTICAL]
+SAME	0x00739BC0 new self (pickany) v 0x00736640 (pickany): ?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCM [comdat_cmp IDENTICAL]
+SAME	0x00759570 new self (pickany) v 0x007577F0 (pickany): ?Insert@?$CVectorMap@W4EBodyLocation@@VCEntry@CWoundMorphs@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CW [comdat_cmp IDENTICAL]
+SAME	0x00889010 new self (pickany) v 0x00886D70 (pickany): ?_M_insert_overflow@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$alloca [comdat_cmp IDENTICAL]
+SAME	0x008E6FB0 new self (pickany) v 0x008E7040 (pickany): ??$__find@PBW4EWeaponClass@@W41@@std@@YIPBW4EWeaponClass@@PBW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A73530 new self (pickany) v 0x00A6D670 (pickany): ?push_back@?$vector@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DMeshVol [comdat_cmp IDENTICAL]
+SAME	0x00A73840 new self (pickany) v 0x00A6D670 (pickany): ?Insert@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QA [comdat_cmp IDENTICAL]
+HEAD	00706880 (pickany) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+HEAD	00706950 (pickany) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+HEAD	008e7040 (strong) v 0x0040DCE0 (pickany): ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z

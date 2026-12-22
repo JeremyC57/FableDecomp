@@ -1,0 +1,16 @@
+??$_Construct@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YAXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABU123@@Z
+??$_Destroy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@YAXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0@Z
+??$_Destroy@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@YAXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@Z
+??$__destroy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YAXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@00@Z
+??$__destroy_aux@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@YAXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAE@JM_N@Z
+??0__false_type@std@@QAE@XZ
+??A?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEAAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@I@Z
+?_M_clear@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@IAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@00@Z
+?allocate@?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@QAEPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IPBX@Z
+?begin@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@XZ
+?deallocate@?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@QAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@I@Z
+?push_back@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXABUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@Z
+?size@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QBEIXZ

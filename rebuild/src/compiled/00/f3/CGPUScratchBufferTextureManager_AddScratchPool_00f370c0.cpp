@@ -1,6 +1,6 @@
 // CGPUScratchBufferTextureManager::AddScratchPool(long size) -- append a scratch memory pool (a global-allocator
 // buffer of `size` bytes when rendering headless, else an empty pool) and return its index
-// Leaf: AddScratchPool
+// Leaf: ?AddScratchPool@CGPUScratchBufferTextureManager@@QAEJJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F370C0, length 166 bytes (padded to 176), `ret 4`.
 // Callees: CMemoryAllocator::Create @ 0x009F2870, CMemoryAllocator::EnterSynchronisation @ 0x009F2000, CMemoryAllocator::InternalAllocate
 // @ 0x009F2A40 (alignment/flags 9), CMemoryAllocator::LeaveSynchronisation @ 0x009F2010, the STLport vector<CScratchPool>
@@ -15,41 +15,14 @@
 // (Ego_r.pdb / FableWin.pdb ?Allocate@CMemoryAllocator@@SIPAXKK@Z, inline in release): ?Create@CMemoryAllocator@@KIXXZ 0x009F2870, the protected
 // statics ?EnterSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2000 / ?LeaveSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2010 (both PDBs),
 // PMemoryAllocator 0x013CAA90 and InternalAllocate 0x009F2A40, as the landed 0x009A3640 binds them.
+// B_SH_VECOVF_POD (2026-12-22): the vector is the shared STLport one, so the growth call binds the home by its name. Bytes unchanged.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 #include "engine/CMemoryAllocator.h"
 
 extern char g_HeadlessRendering;                    // 0x0143E968
-
-struct __true_type { __true_type() {} };
-inline void* operator new(unsigned int, void* where) { return where; }
-
-template <class T> struct CRetailVector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    long size() const { return _M_finish - _M_start; }
-    void _M_insert_overflow(T* position, const T& x, const __true_type&, unsigned long fillLength, bool atEnd);   // 0x00F380E0
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
-template <class T>
-__declspec(noinline) void CRetailVector<T>::_M_insert_overflow(T* position, const T& x, const __true_type& p2, unsigned long fillLength, bool atEnd)
-{
-    T* p = (T*)GrowVectorStorage_s7(this, fillLength);
-    if (p)
-        *p = x;
-    
-}
-#pragma auto_inline(on)
 
 class CGPUScratchBufferTextureManager {
 public:
@@ -59,7 +32,7 @@ public:
     };
     virtual ~CGPUScratchBufferTextureManager();
     unsigned char _pad04[0x18];
-    CRetailVector<CScratchPool> ScratchPools;       // +0x1C
+    std::vector<CScratchPool> ScratchPools;       // +0x1C
     long AddScratchPool(long size);
 };
 

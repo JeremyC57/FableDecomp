@@ -1,0 +1,14 @@
+??$make_pair@W4EClothingSuitPart@@_N@std@@YA?AU?$pair@W4EClothingSuitPart@@_N@0@ABW4EClothingSuitPart@@AB_N@Z
+??0?$pair@W4EClothingSuitPart@@_N@std@@QAE@ABU01@@Z
+??0?$pair@W4EClothingSuitPart@@_N@std@@QAE@ABW4EClothingSuitPart@@AB_N@Z
+??0CSuitPartConstIterator@@QAE@PBUSSuitPartNode@@@Z
+??0__false_type@std@@QAE@XZ
+??9CSuitPartConstIterator@@QBE_NABU0@@Z
+??C?$CDefPointer@$$CBVCHeroSuitDef@@@@QBEPAVCHeroSuitDef@@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+??CCSuitPartConstIterator@@QBEPBUSSuitPartNode@@XZ
+??ECSuitPartConstIterator@@QAEAAU0@XZ
+?_M_increment@CSuitPartConstIterator@@SAPBUSSuitPartNode@@PBU2@@Z
+?begin@CSuitPartMap@@QBE?AUCSuitPartConstIterator@@XZ
+?end@CSuitPartMap@@QBE?AUCSuitPartConstIterator@@XZ
+?push_back@?$vector@U?$pair@W4EClothingSuitPart@@_N@std@@@std@@QAEXABU?$pair@W4EClothingSuitPart@@_N@2@@Z

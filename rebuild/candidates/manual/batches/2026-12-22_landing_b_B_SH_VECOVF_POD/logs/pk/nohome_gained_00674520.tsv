@@ -1,0 +1,6 @@
+??$_M_allocate_and_copy@PBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QAEPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@1@IPBU21@0@Z
+??$__copy@PBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__destroy@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@@std@@YAXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@00@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

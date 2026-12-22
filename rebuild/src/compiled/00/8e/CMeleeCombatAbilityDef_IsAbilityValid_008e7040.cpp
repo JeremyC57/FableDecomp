@@ -1,26 +1,33 @@
-// CMeleeCombatAbilityDef::IsAbilityValid(CThingCreatureBase* creature) -- the hero's combo multiplier is inside the
+// CMeleeCombatAbilityDef::IsAbilityValid(const CThing& thing) const -- the hero's combo multiplier is inside the
 //   def's bounds (-1 = unbounded), the hero meets the stats package, the creature is flagged (bit 3 at +0x6c), carries
 //   and fights (TCs 0x46 / 0x30, and for a flourish is in melee and the second combat test holds), its primary-slot
 //   weapon class (0 without a live weapon) is one of the valid classes, and every attacker has the flourish animation
-// Leaf: ?IsAbilityValid@CMeleeCombatAbilityDef@@QAE_NPAVCThingCreatureBase@@@Z
+// Leaf: ?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z
 // Retail: Fable.exe @ 0x008E7040, 588 bytes plus 4 padding bytes, `ret 4`, no frame pointer.
 // Callees: CVectorMap LowerBound const 0x004365B0, the hero TC's combo multiplier 0x006D6570, CHeroAbilityStatPackage
 //   IsMetBy 0x00851B50, CTCCombat 0x00733190 / 0x00733180, CTCCarrying::GetThingInPrimarySlot 0x006A1440,
-//   IS_THING_ALIVE<CThing*> 0x0040DCE0, CTCWeapon::GetWeaponClass 0x005DA7F0, std::find<long*> 0x008E6FB0,
+//   IS_THING_ALIVE<CThing*> 0x0040DCE0, CTCWeapon::GetWeaponClass 0x005DA7F0, std::__find<const EWeaponClass*, EWeaponClass> 0x008E6FB0,
 //   CDefString::GetString 0x00415D70 / operator CCharString 0x00415DD0, ~CCharString 0x0099EAE0, GetCombatManager
 //   0x00661EC0, CCombatManager::GetCombatantInfo 0x006E9360, the attacker iterator ++ 0x006EF790,
 //   GetCombatAnimationSet 0x00663260, CAnimationSet::AnimExists 0x005DC2E0; CAnimFilterNoGroup vtable 0x0122FFDC
 //   (base 0x0122FFCC).
 // Layout: Ego_r.pdb CMeleeCombatAbilityDef less 4 from Flourish on: FlourishAnimName +0x40, Flourish +0x48,
 //   ValidWeaponClasses +0x50 (12-byte vector), StatsNeeded +0x68, ComboMultiplierLowerBound +0x74, UpperBound +0x78.
+// B_SH_VECOVF_POD (2026-12-22): the row takes its PDB signature (const CThing&, const). Callee 0x00733180 is CTCCombat::IsInMeleeAsAttacked (was CanFlourish, which is in no PDB); the weapon classes are a std::vector. Bytes unchanged.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#define FABLE_RETAIL_STLP_FIND_FORWARDER_FORCEINLINE
+#define FABLE_RETAIL_STLP_VECTOR
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/EWeaponClass.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #include "fable_string.h"
 #include "engine/CDefString.h"
 #pragma optimize("t", on)
 #pragma optimize("y", on)
-void StandInSink(void* p, unsigned long n);
 #include "engine/ETCInterfaceType.h"
 class CTCBase;
 #include "engine/CVectorMap.h"
@@ -49,7 +56,7 @@ class CThing { public:
 bool IsThingAliveImpl(const CThing* thing);
 #pragma auto_inline(off)
 // Same-TU read-only stand-ins for out-of-line retail callees that receive a local's address (IS_THING_ALIVE<CThing*>
-// 0x0040DCE0 and std::find<long*> 0x008E6FB0): the address does not escape, so
+// 0x0040DCE0 and std::__find<const EWeaponClass*, EWeaponClass> 0x008E6FB0): the address does not escape, so
 // VC7.1 can reuse the dead argument slot as retail does.
 template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
 template <> bool __fastcall IS_THING_ALIVE<CThing*>(CThing* const& thing)
@@ -108,34 +115,30 @@ class CTCHeroStats { public: long GetComboMultiplier() const; };   // 0x006D6570
 class CTCCarrying { public: CThing* GetThingInPrimarySlot() const; };   // 0x006A1440
 class CTCCombat { public:
     bool IsInMelee() const;                              // 0x00733190
-    bool CanFlourish() const;                            // 0x00733180
+    bool IsInMeleeAsAttacked() const;                            // 0x00733180
 };
-class CTCWeapon { public: long GetWeaponClass() const; };       // 0x005DA7F0
+class CTCWeapon { public: EWeaponClass GetWeaponClass() const; };       // 0x005DA7F0
 class CHeroAbilityStatPackage { public:
     unsigned char _body[0xc];
     bool IsMetBy(const CTCHeroStats* stats) const;       // 0x00851B50
 };
-struct CIteratorTag { CIteratorTag() { } };
-__declspec(noinline) long* __fastcall find(long* first, long* last, const long& value, const CIteratorTag&) { StandInSink((void*)first, (unsigned long)value); return last; }   // 0x008E6FB0
-
 class CMeleeCombatAbilityDef { public:
     unsigned char           _pad00[0x40];
     CDefString              FlourishAnimName;            // +0x40
     CDefString              FlourishResponseAnimName;    // +0x44
     bool                    Flourish;                    // +0x48
     unsigned char           _pad49[0x50 - 0x49];
-    long*                   ValidWeaponClasses_start;    // +0x50
-    long*                   ValidWeaponClasses_finish;   // +0x54
-    long*                   ValidWeaponClasses_end;      // +0x58
+    std::vector<EWeaponClass> ValidWeaponClasses;        // +0x50
     unsigned char           _pad5c[0x68 - 0x5c];
     CHeroAbilityStatPackage StatsNeeded;                 // +0x68
     long                    ComboMultiplierLowerBound;   // +0x74
     long                    ComboMultiplierUpperBound;   // +0x78
-    bool IsAbilityValid(CThingCreatureBase* creature);
+    bool IsAbilityValid(const CThing& thing) const;
 };
 
-bool CMeleeCombatAbilityDef::IsAbilityValid(CThingCreatureBase* creature)
+bool CMeleeCombatAbilityDef::IsAbilityValid(const CThing& thing) const
 {
+    const CThingCreatureBase* creature = static_cast<const CThingCreatureBase*>(&thing);
     CTCHeroStats* stats;
     if (creature->GetInterface(&stats, 0x68)) {
         long multiplier = stats->GetComboMultiplier();
@@ -156,18 +159,17 @@ bool CMeleeCombatAbilityDef::IsAbilityValid(CThingCreatureBase* creature)
         if (Flourish) {
             if (!combat->IsInMelee())
                 goto fail;
-            if (!combat->CanFlourish())
+            if (!combat->IsInMeleeAsAttacked())
                 goto fail;
         }
         CThing* weapon = carrying->GetThingInPrimarySlot();
-        long weaponClass = 0;
+        EWeaponClass weaponClass = WC_UNARMED;
         if (IS_THING_ALIVE<CThing*>(weapon)) {
             CTCWeapon* tc;
             if (weapon->GetInterface(&tc, 0x48))
                 weaponClass = tc->GetWeaponClass();
         }
-        long* last = ValidWeaponClasses_finish;
-        if (find(ValidWeaponClasses_start, last, weaponClass, CIteratorTag()) == last)
+        if (std::find(ValidWeaponClasses.begin(), ValidWeaponClasses.end(), weaponClass) == ValidWeaponClasses.end())
             goto fail;
         if (FlourishAnimName.GetString().GetLength() != 0) {
             CCombatantInfo* info = creature->GetCombatManager()->GetCombatantInfo(creature);

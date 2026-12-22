@@ -74,6 +74,10 @@ public:
  // (public; out of line in retail at 0x00733210, already bound by that spelling; the row calls it on its TCI_COMBAT component). Declaration only.
  void ResetComboChainPos();                                              // 0x00733210
 #endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_ISINMELEEASATTACKED
+ // Add-only opt-in (row 0x00733180): Ego_r.pdb / FableWin.pdb ?IsInMeleeAsAttacked@CTCCombat@@QBE_NXZ, between IsInMeleeAsAttacker and IsInMelee. Declaration only.
+ bool IsInMeleeAsAttacked() const;
+#endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_ISINMELEE
  // Nested opt-in (chunk 2009, row 0x00745120 CTCPerceiveThing::UpdateLineOfSight): Ego_r.pdb 0x0074B330 ?IsInMelee@CTCCombat@@QBE_NXZ, out of
  // line in retail at 0x00733190 (mov ecx,[ecx+24h] ; jmp: ParentCreature; Ego_r order IsInMeleeAsAttacker 0x0074B310 / IsInMeleeAsAttacked

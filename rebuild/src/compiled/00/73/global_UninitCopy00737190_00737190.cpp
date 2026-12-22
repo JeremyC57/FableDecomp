@@ -1,25 +1,22 @@
-// _Uninit_copy<T*> -- placement-copy [first, last) to dest (4-byte counted-pointer elements, allocator by value), return the advanced destination
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00737190, oracle length 45 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  cmp ecx,edx ; mov eax,[dest] ; je R ; push esi ; (alignment pad) ; L: test eax,eax ; je N ; <copy 4 bytes [ecx] -> [eax] ; addref> ; N: add ecx,0x4 ; add eax,0x4 ; cmp ecx,edx ; jne L ; pop esi ; R: ret 8
-// Dinkumware `_Uninit_copy` for a 4-byte element: each copy is a placement new -- VC emits the null
-// check on the placement address -- from the source range; the allocator rides along by value
-// (a 1-byte class in a 4-byte slot). The element is a counted pointer whose copy constructor bumps the block's reference count when the block is present.
-// The speed TU pads the loop head. Fastcall: first in ecx, last in edx. The manifest label is propagated; the element type is modelled by size. One of 7 bodies of this shape.
-#include <new>
-
-struct SCountBlock { long m_a; long m_references; };
-struct SElement {                          // counted pointer: the copy bumps the block's count at +4
-    SCountBlock* m_pCount;
-    SElement(const SElement& other) : m_pCount(other.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
-};
-struct CRetailAllocator { };
-
-SElement* __fastcall UninitCopy_00737190(const SElement* first, const SElement* last, SElement* dest, CRetailAllocator allocator)
-{
-    for (; first != last; ++first, ++dest)
-        new (dest) SElement(*first);
-    return dest;
-}
+// std::__uninitialized_copy for CDefPointer<const CMeleeCombatAbilityDef> ranges -- STLport 4.6: placement-copy [first, last) to result and return the advanced destination
+// Leaf: ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00737190, 45 bytes. The copy constructor bumps the reference count when the object is present. Fastcall: first in ecx, last in edx.
+// Element: CTCCombat's ability lists; caller _M_insert_overflow 0x00739BC0.
+// B_SH_VECOVF_POD (2026-12-22): the body is the shared stlport/fable_containers.h one, instantiated on the real element type; the row-local model is gone. Bytes unchanged.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+// Leaf: ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABU__false_type@0@@Z
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_MALLOC_ALLOC_ALLOCATE
+#define FABLE_RETAIL_STLP_MALLOC_ALLOC_DEALLOCATE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+#include "engine/CMeleeCombatAbilityDef.h"
+typedef CDefPointer<const CMeleeCombatAbilityDef> AbilityPtr;
+template AbilityPtr* FABLE_FASTCALL std::__uninitialized_copy<AbilityPtr*, AbilityPtr*>(AbilityPtr*, AbilityPtr*, AbilityPtr*, const std::__false_type&);

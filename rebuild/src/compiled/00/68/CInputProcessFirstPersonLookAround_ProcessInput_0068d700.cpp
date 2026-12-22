@@ -10,6 +10,7 @@
 // Model: as the sibling CInputProcessCameraLookAround::ProcessInput 0x0068D790 (agent 143): the vector is an
 // uninitialised frame local, the camera source is read into a local BEFORE the null-initialised out-pointer (which VC
 // homes in the dead `event` argument slot). `v.x += v.x` gives `fadd st(0),st(0)`.
+// B_SH_VECOVF_POD (2026-12-22): callee 0x00697B60 is CGameCameraManager::SetLeftStickLookAroundVector (Ego_r.pdb / FableWin.pdb). Bytes unchanged.
 class CInputEvent;
 class CProcessedInput;
 class C2DVector { public:
@@ -20,7 +21,7 @@ namespace { void __fastcall PreProcessStickVector(C2DVector& stick); }   // 0x00
 //   spellings): 0x00A03B40 GetEventType -> GetType.
 #include "engine/CInputEvent.h"
 class CGameCameraManager { public:
-    void SetFirstPersonLookAroundVector(const C2DVector& look);   // 0x00697B60
+    void SetLeftStickLookAroundVector(const C2DVector& look);   // 0x00697B60
 };
 class CAIGameCameraBase { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -64,6 +65,6 @@ void CInputProcessFirstPersonLookAround::ProcessInput(const CInputEvent& event, 
     CAIGameCameraBase* source = World->GetCurrentGameCamera();
     CGameCameraManager* camera = 0;
     source->GetCameraManager(&camera);
-    camera->SetFirstPersonLookAroundVector(look);
+    camera->SetLeftStickLookAroundVector(look);
 }
 // Naming (CX1 link-first, 2026-12-19): callee 0x0068D5F0 is the file-static `PreProcessStickVector(C2DVector&)` of this translation unit (Ego_r.pdb + FableWin.pdb ?PreProcessStickVector@?A0xc5e6a41b@@YIXAAVC2DVector@@@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking a pointer; same bytes).
