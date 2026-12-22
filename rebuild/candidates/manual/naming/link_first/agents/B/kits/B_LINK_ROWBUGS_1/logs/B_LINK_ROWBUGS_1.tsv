@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0143fe18	B7	binder	binder	hand_port	__imp__GetSystemTime@4	0055d180	
+01440170	B7	binder	binder	hand_port	__imp___onexit	00401296	
+0143e990	B7	binder	binder	hand_port	___onexitend	00401296	
+0143e9a0	B7	binder	binder	hand_port	___onexitbegin	00401296	
+0143ffdc	B7	binder	binder	hand_port	__imp___mbsstr	00c0ce50	
+00c3c360	B7	binder	binder	hand_port	_CodaMalloc	00c4d340	

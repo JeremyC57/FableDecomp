@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00ab3810	?AddDataElement@CVertexStreamFormat@@QAEXKW4EVertexStreamDataType@@@Z	?AddDataElement@CVertexStreamFormat@@QAEXKW4EVertexStreamDataType@@@Z
+00c48f80	??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z	??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z
+00c4d340	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	??2CMaster_00c4d340@@SAPAXI@Z	_CodaMalloc
+00c591f0	??0CMixBuffer@@QAE@XZ	??0CMixBuffer@@QAE@XZ
