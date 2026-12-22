@@ -1,0 +1,18 @@
+# leaf ?_M_clear@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CArray@VC3DVector@@@@@std@@QAEXPAV?$CArray@VC3DVector@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VC3DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z
+EQ	EQ	004dcfbb	b,c	pickany	14	14	n	n	??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VC3DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_G?$CArray@VC3DVector@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Destroy@V?$CArray@VC3DVector@@@@@std@@YAXPAV?$CArray@VC3DVector@@@@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__destroy_aux@PAV?$CArray@VC3DVector@@@@@std@@YAXPAV?$CArray@VC3DVector@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__destroy@PAV?$CArray@VC3DVector@@@@V1@@std@@YAXPAV?$CArray@VC3DVector@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Destroy@PAV?$CArray@VC3DVector@@@@@std@@YAXPAV?$CArray@VC3DVector@@@@0@Z

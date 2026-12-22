@@ -1,0 +1,10 @@
+00788b96.obj : error LNK2005: "public: struct CRetailAllocator_12::element * __thiscall CRetailAllocator_12::allocate(unsigned long,void const *)" (?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z) already defined in 005b9ef3.obj
+007b48e0.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 00680d80.obj
+007dc930.obj : error LNK2005: "public: __thiscall CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12(void)" (??1CRetailVector_SBufferEntry12@@QAE@XZ) already defined in 00765ad0.obj
+009b4b40.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 00680d80.obj
+00afe6b0.obj : error LNK2005: "public: __thiscall CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12(void)" (??1CRetailVector_SBufferEntry12@@QAE@XZ) already defined in 00765ad0.obj
+00bcda90.obj : error LNK2005: "public: __thiscall CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12(void)" (??1CRetailVector_SBufferEntry12@@QAE@XZ) already defined in 00765ad0.obj
+00f26d70.obj : error LNK2005: "public: __thiscall CRetailVector_poly0x38::~CRetailVector_poly0x38(void)" (??1CRetailVector_poly0x38@@QAE@XZ) already defined in 00f25ac0.obj
+00f28e00.obj : error LNK2005: "public: struct T * __thiscall T::Init(int,int)" (?Init@T@@QAEPAU1@HH@Z) already defined in 00f285c0.obj
+00f351e0.obj : error LNK2005: "public: struct T * __thiscall T::Init(int,int)" (?Init@T@@QAEPAU1@HH@Z) already defined in 00f285c0.obj
+00f359e0.obj : error LNK2005: "public: struct T * __thiscall T::Init(int,int)" (?Init@T@@QAEPAU1@HH@Z) already defined in 00f285c0.obj

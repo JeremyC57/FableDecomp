@@ -1,0 +1,20 @@
+moves 17 expected 17
+
+MOVE	005b9ef3	split_unknown	->	agree_descriptive	1	?allocate@?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@QAEPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@IPBX@Z
+MOVE	00680d80	split_unknown	->	agree_descriptive	1	?erase@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAEPAU?$pair@W4EReactionSpeechType@@J@2@PAU32@0@Z
+MOVE	0069cdb0	split_unknown	->	agree_descriptive	1	??1?$_List_base@U?$pair@VC3DVector@@VCRGBColour@@@std@@V?$allocator@U?$pair@VC3DVector@@VCRGBColour@@@std@@@2@@std@@QAE@XZ
+MOVE	006efe80	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PBV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+MOVE	00765ad0	split_unknown	->	agree_descriptive	1	?_M_clear@?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@std@@IAEXXZ
+MOVE	00788b96	split_unknown	->	agree_descriptive	1	?allocate@?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@IPBX@Z
+MOVE	00788c87	split_unknown	->	agree_descriptive	1	??$fill_n@PAPAVCThingGameObject@@IPAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@IABQAV1@@Z
+MOVE	007dc930	split_unknown	->	agree_descriptive	1	?_M_clear@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXXZ
+MOVE	009b4b40	split_unknown	->	agree_descriptive	1	?erase@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@PAU32@0@Z
+MOVE	00afe6b0	split_unknown	->	agree_descriptive	1	?_M_clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXXZ
+MOVE	00bcda90	split_unknown	->	agree_descriptive	1	?_M_clear@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@IAEXXZ
+MOVE	00f25ac0	split_unknown	->	agree_descriptive	1	?_M_clear@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEXXZ
+MOVE	00f26d70	split_unknown	->	agree_descriptive	1	?_M_clear@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXXZ
+MOVE	00f285c0	split_unknown	->	agree_descriptive	1	??0?$_STLP_alloc_proxy@PAVCArenaCreatureDef@@V1@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaCreatureDef@@@1@PAVCArenaCreatureDef@@@Z
+MOVE	00f28e00	split_unknown	->	agree_descriptive	1	??0?$_STLP_alloc_proxy@PAVCHeroSoulsCreatureDef@@V1@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsCreatureDef@@@1@PAVCHeroSoulsCreatureDef@@@Z
+MOVE	00f351e0	split_unknown	->	agree_descriptive	1	??0?$_STLP_alloc_proxy@PAVCArenaWaveDef@@V1@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaWaveDef@@@1@PAVCArenaWaveDef@@@Z
+MOVE	00f359e0	split_unknown	->	agree_descriptive	1	??0?$_STLP_alloc_proxy@PAVCHeroSoulsWaveDef@@V1@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsWaveDef@@@1@PAVCHeroSoulsWaveDef@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

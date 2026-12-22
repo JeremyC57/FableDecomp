@@ -1,45 +1,13 @@
-#include "rebuild_abi.h"
-// Leaf: SortTreeRecursively
+// Leaf: ??1?$_List_base@U?$pair@VC3DVector@@VCRGBColour@@@std@@V?$allocator@U?$pair@VC3DVector@@VCRGBColour@@@std@@@2@@std@@QAE@XZ
+// Name fix (PB1, kit PB1_TINST_1): self respelt from ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z to
+//   ??1?$_List_base@U?$pair@VC3DVector@@VCRGBColour@@@std@@V?$allocator@U?$pair@VC3DVector@@VCRGBColour@@@std@@@2@@std@@QAE@XZ, the
+//   STLport 4.6.2 member spelling over the element type the caller fixes (no PDB set names it at this address; descriptive_names
+//   line), which the landed caller(s) already bind (wrong binding). The body is the shared STLport header's, emitted by an explicit
+//   instantiation (grade RELOCATION_MATCH at HEAD probe); the row-local model is retired.
+#include "engine/C3DVector.h"
+#include "fable_string.h"
+#include "engine/CRGBColour.h"
+#include "stlport/fable_containers.h"
 
-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
-// __fastcall (modeled as __fastcall this-only), void return.
-//
-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
-// deleting every node until it loops back to the head, resets the head to
-// the empty (self-referential) state, then frees the head node itself.
-// Callee 0x7c8114 is operator delete.
-
-class TreeNode
-{ public:
-    TreeNode* next;   // +0x0
-    TreeNode* prev;   // +0x4
-};
-
-struct TreeList
-{
-    TreeNode* head;   // +0x0
-};
-
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
-{
-    TreeNode* head = thisptr->head;   // mov eax,[edi]
-    TreeNode* cur = head->next;       // mov esi,[eax]
-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
-    {
-        TreeNode* n = cur;            // mov eax,esi
-        cur = cur->next;              // mov esi,[esi]
-        free(n);    // push eax / call
-    }
-
-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
-
-    TreeNode* h = thisptr->head;      // mov edi,[edi]
-    if (h != 0)                       // test edi,edi / je
-    {
-        free(h);    // push edi / call
-    }
-}
+// Explicit instantiation of the shared-header template: emits the pick-any COMDAT retail 0x0069CDB0 is.
+template std::_List_base<std::pair<C3DVector, CRGBColour>, std::allocator<std::pair<C3DVector, CRGBColour> > >::~_List_base();

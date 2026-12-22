@@ -1,0 +1,52 @@
+addr       parity           behav  name
+005b9ef3   RELOCATION_MATCH PASS   allocate
+0066ec31   MATCH            PASS   FillN_dword_0066ec31
+00680d80   MATCH            PASS   erase
+0069cdb0   RELOCATION_MATCH PASS   StdList_Clear_0069cdb0
+006efe80   WARN STANDIN_LEAF ??$__uninitialized_copy@PBV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PBV1@0PAV1@ABU__false_type@0@@Z (catalog std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>; names another function)
+006efe80   MATCH            PASS   pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+00765ad0   WARN STANDIN_LEAF ?_M_clear@?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@std@@IAEXXZ (catalog CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12; names another function)
+00765ad0   RELOCATION_MATCH PASS   ~CRetailVector_SBufferEntry12
+00788b96   RELOCATION_MATCH PASS   allocate
+00788c87   MATCH            PASS   FillN_dword_00788c87
+007b48e0   MATCH            PASS   erase
+007dc930   WARN STANDIN_LEAF ?_M_clear@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXXZ (catalog CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12; names another function)
+007dc930   RELOCATION_MATCH PASS   ~CRetailVector_SBufferEntry12
+009b4b40   MATCH            PASS   erase
+00afe6b0   WARN STANDIN_LEAF ?_M_clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXXZ (catalog CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12; names another function)
+00afe6b0   RELOCATION_MATCH PASS   ~CRetailVector_SBufferEntry12
+00bcda90   WARN STANDIN_LEAF ?_M_clear@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@IAEXXZ (catalog CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12; names another function)
+00bcda90   RELOCATION_MATCH PASS   ~CRetailVector_SBufferEntry12
+00f25ac0   WARN STANDIN_LEAF ?_M_clear@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEXXZ (catalog CRetailVector_poly0x38::~CRetailVector_poly0x38; names another function)
+00f25ac0   RELOCATION_MATCH PASS   ~CRetailVector_poly0x38
+00f26d70   WARN STANDIN_LEAF ?_M_clear@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXXZ (catalog CRetailVector_poly0x38::~CRetailVector_poly0x38; names another function)
+00f26d70   RELOCATION_MATCH PASS   ~CRetailVector_poly0x38
+00f285c0   WARN STANDIN_LEAF ??0?$_STLP_alloc_proxy@PAVCArenaCreatureDef@@V1@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaCreatureDef@@@1@PAVCArenaCreatureDef@@@Z (catalog __EH_epilog3; names another function)
+00f285c0   MATCH            PASS   __EH_epilog3
+00f28e00   WARN STANDIN_LEAF ??0?$_STLP_alloc_proxy@PAVCHeroSoulsCreatureDef@@V1@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsCreatureDef@@@1@PAVCHeroSoulsCreatureDef@@@Z (catalog __EH_epilog3; names another function)
+00f28e00   MATCH            PASS   __EH_epilog3
+00f351e0   WARN STANDIN_LEAF ??0?$_STLP_alloc_proxy@PAVCArenaWaveDef@@V1@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaWaveDef@@@1@PAVCArenaWaveDef@@@Z (catalog __EH_epilog3; names another function)
+00f351e0   MATCH            PASS   __EH_epilog3
+00f359e0   WARN STANDIN_LEAF ??0?$_STLP_alloc_proxy@PAVCHeroSoulsWaveDef@@V1@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsWaveDef@@@1@PAVCHeroSoulsWaveDef@@@Z (catalog __EH_epilog3; names another function)
+00f359e0   MATCH            PASS   __EH_epilog3
+
+WINS: 19
+  005b9ef3 RELOCATION_MATCH CRetailAllocator_12::?allocate@?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@QAEPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@IPBX@Z
+  0066ec31 MATCH _global::??$fill_n@PAPBVCBase@NHeroInformationScreens@@IPBV12@@std@@YIPAPBVCBase@NHeroInformationScreens@@PAPBV12@IABQBV12@@Z
+  00680d80 MATCH CRetailVector_pod8::?erase@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAEPAU?$pair@W4EReactionSpeechType@@J@2@PAU32@0@Z
+  0069cdb0 RELOCATION_MATCH _global::??1?$_List_base@U?$pair@VC3DVector@@VCRGBColour@@@std@@V?$allocator@U?$pair@VC3DVector@@VCRGBColour@@@std@@@2@@std@@QAE@XZ
+  006efe80 MATCH _Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::??$__uninitialized_copy@PBV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00765ad0 RELOCATION_MATCH CRetailVector_SBufferEntry12::?_M_clear@?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@std@@IAEXXZ
+  00788b96 RELOCATION_MATCH CRetailAllocator_12::?allocate@?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@IPBX@Z
+  00788c87 MATCH _global::??$fill_n@PAPAVCThingGameObject@@IPAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@IABQAV1@@Z
+  007b48e0 MATCH CRetailVector_pod8::?erase@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEPAVCCrimeWaitingForBribe@@PAV3@0@Z
+  007dc930 RELOCATION_MATCH CRetailVector_SBufferEntry12::?_M_clear@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXXZ
+  009b4b40 MATCH CRetailVector_pod8::?erase@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@PAU32@0@Z
+  00afe6b0 RELOCATION_MATCH CRetailVector_SBufferEntry12::?_M_clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXXZ
+  00bcda90 RELOCATION_MATCH CRetailVector_SBufferEntry12::?_M_clear@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@IAEXXZ
+  00f25ac0 RELOCATION_MATCH CRetailVector_poly0x38::?_M_clear@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEXXZ
+  00f26d70 RELOCATION_MATCH CRetailVector_poly0x38::?_M_clear@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXXZ
+  00f285c0 MATCH _global::??0?$_STLP_alloc_proxy@PAVCArenaCreatureDef@@V1@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaCreatureDef@@@1@PAVCArenaCreatureDef@@@Z
+  00f28e00 MATCH _global::??0?$_STLP_alloc_proxy@PAVCHeroSoulsCreatureDef@@V1@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsCreatureDef@@@1@PAVCHeroSoulsCreatureDef@@@Z
+  00f351e0 MATCH _global::??0?$_STLP_alloc_proxy@PAVCArenaWaveDef@@V1@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaWaveDef@@@1@PAVCArenaWaveDef@@@Z
+  00f359e0 MATCH _global::??0?$_STLP_alloc_proxy@PAVCHeroSoulsWaveDef@@V1@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsWaveDef@@@1@PAVCHeroSoulsWaveDef@@@Z

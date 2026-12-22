@@ -1,0 +1,16 @@
+??$_Destroy@PAPAVCCard@@@std@@YAXPAPAVCCard@@0@Z
+??$_Destroy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@0@Z
+??$_Destroy@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@@Z
+??$__destroy@PAPAVCCard@@PAV1@@std@@YAXPAPAVCCard@@00@Z
+??$__destroy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V12@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@00@Z
+??$__destroy_aux@PAPAVCCard@@@std@@YAXPAPAVCCard@@0ABU__true_type@0@@Z
+??$__destroy_aux@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@std@@YAXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCCard@@PAV1@V?$allocator@PAVCCard@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCCard@@@std@@QAE@XZ
+??1?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@XZ
+??_G?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEPAXI@Z
+?deallocate@?$allocator@PAVCCard@@@std@@QAEXPAPAVCCard@@I@Z
+?deallocate@?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@std@@QAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@I@Z

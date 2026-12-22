@@ -1,0 +1,10 @@
+??$_Destroy@PAVCCrimeWaitingForBribe@@@std@@YAXPAVCCrimeWaitingForBribe@@0@Z
+??$_Destroy@VCCrimeWaitingForBribe@@@std@@YAXPAVCCrimeWaitingForBribe@@@Z
+??$__copy@PAVCCrimeWaitingForBribe@@PAV1@H@std@@YIPAVCCrimeWaitingForBribe@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVCCrimeWaitingForBribe@@PAV1@@std@@YAPAVCCrimeWaitingForBribe@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVCCrimeWaitingForBribe@@V1@@std@@YAXPAVCCrimeWaitingForBribe@@00@Z
+??$__destroy_aux@PAVCCrimeWaitingForBribe@@@std@@YAXPAVCCrimeWaitingForBribe@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
