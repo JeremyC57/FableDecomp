@@ -1,0 +1,642 @@
+name	class	reason	retail_address	name_of_that_row_at_HEAD	held_by	users	first_users	users_held_by	state_at_HEAD	detail
+??$CopyHolySites@USThingListIterator@@U?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@@@YI?AU?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@USThingListIterator@@0U0@@Z	a_split_multi_target	contradiction	0048d5c0 004adcb0	??$CopyFlaggedThings@U?$_List_iterator@PAVCThing@@@std@@V?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@2@@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@U?$_List_iterator@PAVCThing@@@1@0V01@@Z | ??$CopyIfFlagSet@U_ThingListIterator@@U_ThingBackInsertIterator@@@@YI?AU_ThingBackInsertIterator@@U_ThingListIterator@@0U0@@Z	B	2	00488b20 004a0940	-	open	
+??$__copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z		private	0086dc50	??$__copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	-	0			open; rows with this name: 0086dc50	
+??$__copy@PAVCCharString@@PAV1@H@std@@YIPAVCCharString@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z		private			-	0			open; rows with this name: 008aac10	
+??$__copy@PAVCWideString@@PAV1@H@std@@YIPAVCWideString@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z		private	0040e290	??$__copy@PAVCWideString@@PAV1@H@std@@YIPAVCWideString@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	-	1	0059ae20	-	open; rows with this name: 0040e290	
+??$__destroy_aux@PAVC3DVertex2@@@std@@YIXPAVC3DVertex2@@0ABU__false_type@0@@Z	d_function_no_table_from_other_tu_function	no_address			-	2	00a91640 00a92900	-	open	
+??$__unguarded_insertion_sort_aux@PAU?$pair@KVCSoundPair@@@std@@U12@V?$CKeyPairCompareLess@KVCSoundPair@@@@@std@@YIXPAU?$pair@KVCSoundPair@@@0@00V?$CKeyPairCompareLess@KVCSoundPair@@@@@Z		private	00470d77	??$__unguarded_insertion_sort_aux@PAU?$pair@KVCSoundPair@@@std@@U12@V?$CKeyPairCompareLess@KVCSoundPair@@@@@std@@YIXPAU?$pair@KVCSoundPair@@@0@00V?$CKeyPairCompareLess@KVCSoundPair@@@@@Z	-	1	00470d36	-	open; rows with this name: 00470d77	
+??$__uninitialized_copy@PBU?$pair@JVCWideString@@@std@@PAU12@@std@@YIPAU?$pair@JVCWideString@@@0@PBU10@0PAU10@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	0056a680	-	open	
+??$copy_backward@PAPAUCHeader@@PAPAU1@@std@@YAPAPAUCHeader@@PAPAU1@00@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00c28870	B	open	
+??$fill@PAPAUCHeader@@PAU1@@std@@YAXPAPAUCHeader@@0ABQAU1@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00c28870	B	open	
+??$sort@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YAXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	d_function_no_table_from_other_tu_function	no_address			-	2	007a1b20 007f2dc0	-	open	
+??$sort@PAU?$pair@KVC3DVector@@@std@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YAXPAU?$pair@KVC3DVector@@@0@0V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	d_function_no_table_from_other_tu_function	no_address			-	2	007a1b20 007f2dc0	-	open	
+??$uninitialized_copy@PBVCTestQuest@@PAV1@@std@@YAPAVCTestQuest@@PBV1@0PAV1@@Z	d_function_no_table_from_other_tu_function	no_address			-	2	0061a9d0 0061aa80	B	open	
+??0?$CArray@E@X_0052bff0@@QAE@ABU01@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	0052bff0	B	open	
+??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z		private	00654d58	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	B	1	0087ff30	-	open; rows with this name: 00654d58 007c2930 0090dea0 00910bb0 00911600 00926660 00930d20 00935500 00935a40 00936860	
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z		private	004a9730	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	-	19	005c2086 006562e7 0065be6c 0065f0fa 0065ffca 006a07a0 00788617 00788d68	- B NE3 PB1	open; rows with this name: 004a9730 006a2ba0 0080dec0 0080e1a0	
+??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@QAE@XZ	d_data_symbol	no_address			-	1	004ae3b0	NE3	open	
+??0?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00443e20	NE3	open	
+??0?$list@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAE@XZ	d_data_symbol	no_address			-	1	0048d390	-	open	
+??0?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0048d390	-	open	
+??0?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00a175a0	-	open	
+??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z		private			-	1	00594b59	B	open; rows with this name: 005f8578	
+??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z		private	009d2a40	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z	B	0			open; rows with this name: 009d2a40	
+??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00be25f0	-	open	
+??0CAnimFilterOfGroup@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	008c37c0	-	open	
+??0CBaseIntelligentPointer@@QAE@XZ		private	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	B	1709	0044a5a0 0044aa60 0044bc10 00487af0 00487b80 00487c20 00487cf0 004888c0	- B LF1 NE3 PB1	open; rows with this name: 00a01b10 00c35170	
+??0CChunkedFileChunk@@IAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	3	00aa49f0 00aa7250 00aa72a0	-	open	
+??0CChunkedFileChunk@@QAE@XZ	defined	differs_only			-	3	00a9d360 00abecb0 00abee10	-	open	
+??0CChunkedFileSuperChunk@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	2	00abedd0 00abee50	-	open	
+??0CClassFactory@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00a175a0	-	open	
+??0CClickable@NUISystem@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00558d30	-	open	
+??0CComponent@NUISystem@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0052d770	-	open	
+??0CCreatureActionBase@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	2	006df8c0 00855100	-	open	
+??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z	d_function_no_table_from_other_tu_function	no_address			-	1	008c9580	-	open	
+??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@AAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00953470	-	open	
+??0CDefinitionManager@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00cd4330	-	open	
+??0CDynamicObjectHeapBase@@QAE@_N@Z	d_function_no_table_from_other_tu_function	no_address			-	3	00af8a70 00af8ca0 00b49710	-	open	
+??0CEngineInternalPrimitiveMeshBase@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00bd9250	-	open	
+??0CEntityScriptBase@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00ed7db0	-	open	
+??0CFireEffectCreationSet@@QAE@XZ		private	004e0a05	??0CFireEffectCreationSet@@QAE@XZ	B	2	004e2869 004e59e1	-	open; rows with this name: 004e0a05	
+??0CList@NUISystem@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0054da70	-	open	
+??0CMapwhoLevelInfo@NThingMap@@QAE@ABV01@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	0085d180	-	open	
+??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	008e31a0	B	open	
+??0CModeStandBase@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	008c37c0	-	open	
+??0CSkeletalMorphArray@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	007874c0	-	open	
+??0CSprite@@QAE@PAX@Z	d_function_no_table_from_other_tu_function	no_address			-	1	0055c8d0	-	open	
+??0CSprite@NUISystem@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0054c360	-	open	
+??0CTCActionUseBase@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	004dc03d	-	open	
+??0CTCShop@@QAE@PAVCThing@@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	007783f0	-	open	
+??0CTCTavernTable@@QAE@PAVCThing@@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	007b9d30	-	open	
+??0CUnprovenBackendAudioSource_00C331A0@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00c33330	GEN5	open	
+??0CUnprovenMember_00f25cb0@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00f25cb0	-	open	
+??0PerCreatureInfo@@QAE@ABU0@@Z	a_split_multi_target	contradiction	0078e4a0 00793a80	??0SIcicleRecord_0078e4a0@@QAE@ABU0@@Z | ??0SIcicleRecord_00793a80@@QAE@ABU0@@Z	-	2	007934f0 00798330	PB1	open	
+??0exception@@QAE@ABQBD@Z	c_crt_lib	no_address			-	1	00ab3810	-	open	
+??1?$CArray@E@X_0052bff0@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0052bff0	B	open	
+??1?$CArray@VCSkeletalMorph@CRandomAppearanceMorph@@@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0086c4d0	LF2	open	
+??1?$CArray@VCTextureMorph@CRandomAppearanceMorph@@@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0086c4d0	LF2	open	
+??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ	defined	differs_only			-	1	005e2c20	B	open	
+??1?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAE@XZ	defined	differs_only			-	1	00af1e90	-	open	
+??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	defined	differs_only	0066c000	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	-	2	006fbd10 006fc2d0	-	closed: new home 0066c000	
+??1?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address	00a21250	??1?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAE@XZ	NE3	1	00a21f50	GEN5	closed: new home 00a21250	
+??1?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAE@XZ	defined	no_address			-	2	00767da0 008f7bd0	-	open	
+??1?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAE@XZ	defined	no_address			-	1	00a85cc0	-	open	
+??1?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00a3c1a0	-	open	
+??1C3DClothPrimitive@@QAE@XZ	d_function_no_table_from_deleting_dtor	no_address			-	1	00a91640	-	open	
+??1C3DOrientationInterpolator@@UAE@XZ	defined	one_fact	0099a2e0	??1CBaseClass@@UAE@XZ	-	3	004c3d30 00bd6b90 00bd6df0	-	open	3 unreadable uses stay, no copy with retail's bytes, read in one object
+??1CAIStateGroup_NymphFloatAround@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	0090059c	-	open	
+??1CAIStateGroup_ScorpionKing@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00903177	-	open	
+??1CAIStateGroup_Thunder@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	009018b8	-	open	
+??1CActiveEntityScript@ArenaBinding@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00f1cb50	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00d7c2e0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d7c2e0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00d7fab0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d7fab0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00d82210@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d82210	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00d844a0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d844a0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00d89580@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d89580	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00d8a960@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d8a960	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00d915b0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d915b0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00d9d930@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d9d930	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00d9ffd0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d9ffd0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00da8320@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00da8320	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00db8520@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00db8520	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00dc0170@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00dc0170	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00dc8700@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00dc8700	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00dcf790@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00dcf790	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00dd9300@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00dd9300	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00ddc7d0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00ddc7d0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00ddeee0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00ddeee0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00dec5b0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00dec5b0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00def220@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00def220	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00df3550@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00df3550	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00df4a50@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00df4a50	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00dfc100@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00dfc100	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00e05170@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00e05170	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00efad80@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00efad80	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00efb9c0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00efb9c0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00efbf80@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00efbf80	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00efda90@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00efda90	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00eff5c0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00eff5c0	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00f01150@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00f01150	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00f01d20@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00f01d20	NE3	open	
+??1CActiveEntityScript@EntityScriptBinding_00f09b10@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00f09b10	NE3	open	
+??1CActiveEntityScript@HenchmenBinding@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00efa210	NE3	open	
+??1CActiveEntityScriptBase@ExternalRetry_00ce0ef0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00ce0ef0	NE3	open	
+??1CAllocator@LHA@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00a3ef00	GEN5	open	
+??1CBase@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	3	0076a3b0 0076abe0 0076bb70	-	open	
+??1CBase_009fc550@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	004f9df8	-	open	
+??1CBase_00c1c810@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00c39130	NE3	open	
+??1CCharStringData@X_004fe630@@QAE@XZ	d_function_no_table_from_deleting_dtor	no_address			-	1	004fe630	B	open	
+??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ	a_split	contradiction	0066a4f0 0066a510	 | ?DestroyMembers@CObject_0066a510@@QAEXXZ	-	3	00667450 006f5c10 00867990	-	open	
+??1CCreatureAction_BanditKingStuckGetHit@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	008c9930	-	open	
+??1CCreatureAction_BattleChargeMiss@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	008cf190	-	open	
+??1CCreatureAction_MagicBlast@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00982150	-	open	
+??1CCreatureAction_PickUpGoods@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00916710	-	open	
+??1CDefClassBase@@UAE@XZ	defined	differs_only			-	3	004eac30 004eaf7e 007d2370	-	open	
+??1CEngineInternalPrimitiveBase@@UAE@XZ	defined	differs_only			-	2	00b3a910 00b3acd0	- GEN5	open	
+??1CEngineInternalPrimitiveNative@@UAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	2	00b9ab30 00baba70	-	open	
+??1CEngineInternalPrimitiveSprite@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00bae160	GEN5	open	
+??1CEngineTextureMorphSet@@QAE@XZ	defined	one_fact	005bc0d3		-	1	005bc29e	-	open	1 unreadable uses stay, no copy with retail's bytes, read in one object
+??1CEntityScriptRoot@@UAE@XZ	d_function_no_table_from_deleting_dtor	no_address			-	3	00cdeb40 00cdec30 00cded90	-	open	
+??1CFileManager@LHA@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00a3ef00	GEN5	open	
+??1CGameflowScript@NScript@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	2	00ce6cb0 00cef950	-	open	
+??1CIVCountedBase@@UAE@XZ	d_function_no_table_from_deleting_dtor	no_address			-	1	00a6da40	-	open	
+??1CMediaPosition@@UAE@XZ		vendor			-	0			open	
+??1CMember_00c34b30@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00c34b30	NE3	open	
+??1CMember_00c34dd0@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00c34dd0	NE3	open	
+??1CMember_00ca7a20@@QAE@XZ	a_split_multi_target	contradiction	00ca7a10 00cb1890	??1?$CGenericList@VCBasePin@@@@QAE@XZ | 	NE3	1	00ca7a20	LF2	open	
+??1CModeSitChair@NCreatureMode@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	0073fea0	-	open	
+??1CModeSitChairBored@NCreatureMode@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	009380e0	-	open	
+??1CModeSitChairSleeping@NCreatureMode@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	009381b0	-	open	
+??1CModeSitFloor@NCreatureMode@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	0093b1d0	B	open	
+??1CNodeList_00cb0f10@@QAE@XZ	a_split_multi_target	contradiction	00cb0ca0 00cb1890	??1?$CGenericList@VCMsg@@@@QAE@XZ | 	-	1	00cb0f10	NE3	open	
+??1CQ_HeroSoulsGuildmasterScript@NScript@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d84b50	-	open	
+??1CQ_HeroSoulsThunderScript@NScript@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00d7acb0	NE3	open	
+??1CQ_OakValeBanditRaidScript@NScript@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	2	00dbf190 00dc24e0	-	open	
+??1CQ_TraderConflictEvilScript@NScript@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	2	00df5c90 00dfa020	-	open	
+??1CQ_UndeadRisingScript@NScript@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	2	00e0afe0 00e0e760	-	open	
+??1CReactionMatch@@UAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	3	00677760 006782b0 00678760	- GEN5	open	
+??1CReactionMatch_MRPyramidRetail@@UAE@XZ	d_function_no_table_from_deleting_dtor	no_address			-	1	00677760	GEN5	open	
+??1CReactionMatch_MoralityRenownBlob@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00677760	GEN5	open	
+??1CRetailList_node0x10@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	3	0121f3f0 0121f410 0121f490	-	open	
+??1CRetailList_node0x20@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121e3f0	-	open	
+??1CRetailList_node0xc@@QAE@XZ	d_function_no_table_from_static_init	contradiction	0055c300 0090b750	??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ | ?dtor_0090b750@@YIXPAUTreeList@@@Z	- B	2	0121a6d0 01221840	-	open	
+??1CRetailTree_node0x14@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	01223d40	-	open	
+??1CRetailTree_node0x18@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	2	0121ae40 0121f430	-	open	
+??1CRetailTree_node0x1c@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121e070	-	open	
+??1CRetailTree_node0x20@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	2	0121f1a0 0121f1e0	-	open	
+??1CRetailTree_node0x28@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	012240c0	-	open	
+??1CScriptBaseNative@@UAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00ed76e0	-	open	
+??1CScriptModuleGoToLookAt@NCameraModes@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00715a70	B	open	
+??1CScriptThingConstructorView@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00ed76e0	-	open	
+??1CShopDef@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	004e06c3	-	open	
+??1CStatBar@NPlayerGui@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	0065431d	-	open	
+??1CStatBase@NPlayerGui@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	2	0064cc11 0065431d	- PB1	open	
+??1CStatic_012288d0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	01219eb0	-	open	
+??1CStatic_012289b0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121a040	-	open	
+??1CStatic_01228a50@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121a110	-	open	
+??1CStatic_01228b70@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121a360	-	open	
+??1CStatic_01228c60@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121a420	-	open	
+??1CStatic_01228ca0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121a430	-	open	
+??1CStatic_01228f14@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121a8b5	-	open	
+??1CStatic_01229030@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121ae20	-	open	
+??1CStatic_01229060@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121ae30	-	open	
+??1CStatic_01229120@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121ae80	-	open	
+??1CStatic_01229210@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121dfb0	-	open	
+??1CStatic_01229340@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121e0b0	-	open	
+??1CStatic_01229400@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121e180	-	open	
+??1CStatic_012294f0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121e3e0	-	open	
+??1CStatic_01229530@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121e410	-	open	
+??1CStatic_01229560@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121e440	-	open	
+??1CStatic_012295a0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121e450	-	open	
+??1CStatic_01229990@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121ec80	-	open	
+??1CStatic_01229a10@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121ed80	-	open	
+??1CStatic_01229ab0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	0121ee20	-	open	
+??1CStatic_0122a660@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	01223ef0	-	open	
+??1CStatic_0122a6c0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	01224070	-	open	
+??1CStatic_0122a890@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	012241b0	-	open	
+??1CStatic_0122a9a0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	01224240	-	open	
+??1CStatic_0122aa00@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	01224290	-	open	
+??1CStatic_0122aa80@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	01224310	-	open	
+??1CStatic_0122aab0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	012243c0	-	open	
+??1CStatic_0122aaf0@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	01224420	-	open	
+??1CStatic_0122ac30@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	012244e0	-	open	
+??1CStatic_0122ad80@@QAE@XZ	d_function_no_table_from_static_init	differs_only			-	1	012248d0	-	open	
+??1CSubDefClassBase@@UAE@XZ	defined	contradiction	004e0d7e 004e2de7	??1CBossDef@@UAE@XZ | 	-	8	0044c1dc 0044c3aa 0045647d 004d5eca 004de8c2 004e0860 004e1195 004ebba3	- NE3 PB1	open	
+??1CTCCameraPointShapeActivationBase@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	2	004d3a73 004d3af4	-	open	
+??1CTCTrespasser@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	007bae00	-	open	
+??1CUnprovenBase_00c39d30@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00c39d30	GEN5	open	
+??1CUnprovenBase_00c3a520@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00c3a520	GEN5	open	
+??1CVertexShaderConstructorView@@UAE@XZ	d_function_no_table_from_deleting_dtor	differs_only			-	1	00a63020	-	open	
+??1CVillageTask@@UAE@XZ	d_function_no_table_from_deleting_dtor	no_address			-	3	0065ed08 0065edba 0065eeff	-	open	
+??1Inner_0052c150@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0052c150	B	open	
+??1Inner_0086e3b0@@QAE@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0086e3b0	B	open	
+??1ScriptMethods@@UAE@XZ	defined	differs_only			-	1	00d408b0	-	open	
+??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z	defined	differs_only			-	1	005e2c20	B	open	
+??4?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	d_function_no_table_from_other_tu_function	differs_only	00721d30	??4?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	B	1	00768210	-	closed: new home 00721d30	
+??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z		private	00827f80	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z	B	0			open; rows with this name: 00448380 00827f80	
+??4CEnvironmentThemePriorityStackEntry@N00889da0@@QAEAAU01@ABU01@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00889da0	-	open	
+??4CLongVector@N_005290e0@@QAEAAU01@ABU01@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	0052c300	B	open	
+??4CVertexStreamFormat@@QAEAAV0@ABV0@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00a5e9c0	-	open	
+??4Element@N00ad54f0@@QAEAAU01@ABU01@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00ad54f0	-	open	
+??4SVector@@QAEAAU0@ABU0@@Z	a_split_multi_target	contradiction	00888ee0 00a5e4d0	??4?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@QAEAAV01@ABV01@@Z | ??4?$vector@USElement8@@V?$allocator@USElement8@@@std@@@std@@QAEAAV01@ABV01@@Z	- B	2	008893d0 00a5e830	B	open	
+??RCIsFirstElementEqualTo@?A0xdec9850b@@QBE_NABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z	d_anon_namespace_cross_tu	differs_only			-	1	0080e2f0	B	open	
+??RCTargetPointIsNotEnemyOfThing@?A0x93a6f5ff@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	d_anon_namespace_cross_tu	differs_only			-	1	00804020	-	open	
+??RCThingFilter_IsInTargetingRangeAndFOV@?A0x93a6f5ff@@QBE_NABVCThing@@@Z	d_anon_namespace_cross_tu	no_address			-	1	00804020	-	open	
+??RCThingFilter_IsTargetableBehind@?A0x93a6f5ff@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	d_anon_namespace_cross_tu	no_address			-	1	00804020	-	open	
+??RCThingFilter_IsValidTargetForPlayerCreature@?A0x93a6f5ff@@QBE_NABVCThing@@@Z	d_anon_namespace_cross_tu	no_address			-	1	00804020	-	open	
+??RCThingFilter_ShotFiredByThing@?A0xd2e44119@@QBE_NABVCThing@@@Z	d_anon_namespace_cross_tu	no_address			-	1	00803d60	-	open	
+??RCThingFilter_ViableProjectileAimingTarget@?A0xd2e44119@@QBE_NABVCThing@@@Z	d_anon_namespace_cross_tu	no_address			-	1	00803d60	-	open	
+??RCompare_00a71a40@@QBE_NABU?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@0@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00a71a40	-	open	
+??_GCCharString@@QAEPAXI@Z		private			-	0			open; rows with this name: 004133a0 004509f8 004b75e0 004b77e0 006f8fa0 0073d7a0 0077e0a0 009a9940 00a3f730 00a6e570 00cd22a4	
+??_GCWideString@@QAEPAXI@Z		private	0040ec50	??_GCWideString@@QAEPAXI@Z	-	0			open; rows with this name: 0040ec50 0043dd40 0043f960 004852d1 005d8135 00a606f0	
+?Active@CBasePin@@UAEJXZ	d_function_no_table_from_vftable_rtti	no_address			-	3	00ca6170 00ca6180 00ca6190	-	open	
+?AddRef@CMemAllocator@@UAGKXZ	d_function_no_table_from_vftable_rtti	contradiction	00caa480 00cacd00	 | ?NonDelegatingAddRef@CUnknown@@UAGKXZ	-	2	00caa410 00cac9d0	-	open	
+?Allocate@CCharString@NErase005dcf70@@QAEPAUCCharStringData@2@PBDH@Z	d_function_no_table_from_other_tu_function	no_address			-	1	005dcf70	-	open	
+?AppendThing@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXPAVCThing@@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	007cf110	-	open	
+?ApplyFilterOrder2_quad@CReverbFnsSSE@@QAEXPAMPBMPAPAMPAPAVCFloatFilterParams@@I@Z	c_crt_lib	target	00c88e60		-	1	00c75ce0	-	open	library function that no library of the link gives
+?CODA@@3VCCodaContext@@A	b_missing_data_data	data	0143bb58		-	24	00c335c0 00c33690 00c35dd0 00c35e30 00c3c5d0 00c3da00 00c3da60 00c3db80	-	open	
+?CSimpleMemoryPool_vtbl@@3QAXA	b_missing_data_rdata	data	012b95c4		-	1	00c6ad70	LF2	open	
+?ClearColour@CXMVPlayer@@0VCRGBColour@@A	b_missing_data_data	data	013961e0		-	1	0042ec7c	-	open	
+?ConstructEntry@@YAXPAUSSymbolEntry@@ABU1@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	0052c300	B	open	
+?ConstructString@@YI_NPAVCWideString@@J@Z	d_function_no_table_from_other_tu_function	no_address			-	1	0041cfb2	-	open	
+?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A	b_missing_data_data	data	013b8b40		-	1	00591b7f	B	open	
+?ContextSensitivePreferredItems@CTCInventory@@2UCContextSensitiveItemVector@@A	b_missing_data_data	data	013b8b40		-	1	0058502d	-	open	
+?ContextSensitivePreferredItems@CTCInventory@@2UCPreferredItemVector@@A	b_missing_data_data	data	013b8b40		-	1	005829cd	-	open	
+?CopyTriangles@@YIPAVC3DTriangle2@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00abd280	-	open	
+?CopyTrianglesBackward@@YIPAVC3DTriangle2@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00abd280	-	open	
+?CreateNewInstance@CLoadLog@@QAEPAUSInstanceEntry@@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00c16ce0	-	open	
+?CurrentSetting@X_00c3f110@@3IA	b_missing_data_data	data	0139ca04		-	1	00c3f110	-	open	
+?DEFAULT_CAMERA_MODE_DEF@?A0xa03634ec@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	d_anon_namespace_cross_tu	data	013ba8d8		-	1	0069a2a0	-	open	
+?DELTA_NOTIONAL_ZERO@@3MB	b_missing_data_rdata	data	0129ba3c		-	386	00407cd0 0040ed10 0040fa20 004184bd 0042e3ee 004348d0 00435530 00437ae0	- B LF1 NE3	open	
+?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	b_missing_data_data	data	01380104		-	1	006e11f0	-	open	
+?Device@X_00c3f110@@3PAXA	b_missing_data_data	data	0139c9f4		-	1	00c3f110	-	open	
+?DirtyDiscError@CThreadedFileManager@@0_NA	b_missing_data_data	data	013bc868		-	1	0098e320	-	open	
+?DrawImeIndicator@@YIXXZ	a_split	target	00cb2f80		-	3	00cb2f80 00cb38e0 00cb48a0	- NE3	open	the row's name is not external in its object
+?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB	b_missing_data_rdata	data	0126deac		-	1	00948880	-	open	
+?Empty@NErase005dcf70@@3QBDB	b_missing_data_rdata	data	0129aaf4		-	1	005dcf70	-	open	
+?EmptyString@X_009eb590@@3QBDB	b_missing_data_rdata	data	0129aaf4		-	1	009eb590	-	open	
+?EndOfStream@CBasePin@@UAGJXZ	d_function_no_table_from_vftable_rtti	no_address			-	3	00ca6170 00ca6180 00ca6190	-	open	
+?FillEntry@@YIXPAVCBankFile@@PAUCBankData@@KPAVCLoadLog@@@Z	d_function_no_table_from_other_tu_function	no_address			-	2	00c16ce0 00c174a0	-	open	
+?FillTriangles@@YIXPAVC3DTriangle2@@0ABV1@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00abd280	-	open	
+?FindRef_0067c8b0@@YAPAXXZ	d_function_no_table_from_other_tu_function	differs_only			-	1	0067cc50	B	open	
+?FindRef_CEntryVector_InsertOverflow_0@@YAPAXXZ	d_function_no_table_from_other_tu_function	differs_only			-	1	005e3620	B	open	
+?FindRef_CTCCombat@@YAPAXXZ	d_function_no_table_from_other_tu_function	differs_only			-	1	007363a0	B	open	
+?FindRef_free_Find_2@@YAPAXXZ	d_function_no_table_from_other_tu_function	no_address			-	1	006d6870	-	open	
+?FindRef_free__Destroy_0@@YAPAXXZ	d_function_no_table_from_other_tu_function	differs_only			-	1	00cbc850	B	open	
+?FindRef_free__Move_1@@YAPAXXZ	d_function_no_table_from_other_tu_function	no_address			-	1	00a1d5d0	B	open	
+?FindSubDef_CDefClassBase_GetSubDef@@YAPAXPBVCDefClassBase@@@Z	d_function_no_table_from_other_tu_function	differs_only			-	2	007b7140 008f3020	-	open	
+?FindSwitchDef@@YAPAXJ@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	0083cc10	B	open	
+?Find_006e67a0@@YAPAV?$CIntelligentPointer@VCThing@@@@PAV1@0PBQBVCThing@@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	006e58a0	B	open	
+?Find_AbilityPointer@@YAPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@0PBVCDefPointeeBase@@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	007366c0	B	open	
+?FirstSearchThing@@YAPAVCThing@@XZ	d_function_no_table_from_other_tu_function	differs_only			-	1	005fbd90	B	open	
+?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A	b_missing_data_data	data	013ca79c		-	6	00402510 00415070 0042ec7c 009cf3a0 009d56c0 00b3cb30	- B	open	
+?GFontTextureCache@?A0x97dd1f34@@3VCTexture@@A	d_anon_namespace_cross_tu	data	013c5a80		-	1	009a23e0	-	open	
+?GFontTextureCache@?A0xcfe0522b@@3VCTexture@@A	d_anon_namespace_cross_tu	data	013c5a80		-	1	009a3640	-	open	
+?GFontTextureCache@?A0xf7c51d07@@3VCTexture@@A	d_anon_namespace_cross_tu	data	013c5a80		-	1	009a25d0	-	open	
+?GOpinionDeedDefinitionNames@@3PAPBDA	b_missing_data_data	data	0137fbc0		-	1	006c5a80	-	open	
+?Get@CGameJoystickManager@@SIPAV1@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	0041cfb2	-	open	
+?GetActivePadIndex@CGameJoystickManager@@QAEJXZ	d_function_no_table_from_other_tu_function	no_address			-	1	0041cfb2	-	open	
+?GetAllocatorRequirements@CBaseInputPin@@UAGJPAUALLOCATOR_PROPERTIES@@@Z	d_function_no_table_from_vftable_rtti	no_address			-	3	00ca6170 00ca6180 00ca6190	-	open	
+?GetD3DIndexBuffer@CIndexBuffer@@QBEPAUIDirect3DIndexBuffer9@@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00b67510	-	open	
+?GetD3DVertexBuffer@CVertexBufferWin32@@QBEPAUIDirect3DVertexBuffer9@@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00b67510	-	open	
+?GetHomePos@CBase@@UBE?AVC3DVector@@XZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00dac650	-	open	
+?GetReadingWindowOrientation@@YGXK@Z	a_split	target	00cb3420		-	2	00cb3420 00cb4340	NE3	open	the row's name is not external in its object
+?GetSizeofClass@CUIStateDef@NUISystem@@UAEKXZ	d_function_no_table_from_vftable_rtti	shifted	00625150	?GetSizeofClass@CUIStateDef@NUISystem@@UAEKXZ	-	1	00625160	-	closed: new home 00625150	wrong length
+?GetStride@CVertexBufferWin32@@QBEKXZ	d_function_no_table_from_other_tu_function	no_address			-	1	00b67510	-	open	
+?GossipInteractions@@3PAPBDA	b_missing_data_data	data	0138c408		-	1	0090d030	B	open	
+?GrowArrayStorage@@YAPAXK@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	009b05f0	B	open	
+?GrowByteVector_s7@@YAXPAUCArrayUChar@@E@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	009e99c0	B	open	
+?GrowSequenceVector@@YAPAXPAXK@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	006ec4f0	B	open	
+?GrowVectorStorage_s7@@YAPAXPAXK@Z	d_function_no_table_from_other_tu_function	differs_only			-	21	00547500 00680a40 006aee40 006eb8a0 006ec380 00727c20 00778b30 007e1990	- B	open	
+?GrowVectorStorage_s7@std@@YAPAXPAXK@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00bdef40	-	open	
+?Inactive@CBaseInputPin@@UAEJXZ	d_function_no_table_from_vftable_rtti	no_address			-	3	00ca6170 00ca6180 00ca6190	-	open	
+?InsertOverflow_0049c370@@YAXPAPAPBVCThing@@00PAPBV1@ABQBV1@K_N@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00877c40	B	open	
+?InsertOverflow_004adb50@@YAXPAPAVCTestQuest@@00PAV1@ABV1@K_N@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	0061a8a0	B	open	
+?InsertOverflow_004ba640@@YAXPAUCRegionVector@@PAPBVCRegion@@PBQBV2@I_N@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	004b3860	B	open	
+?InsertOverflow_00889010@@YAXPAX0PBXK_N@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00886d70	-	open	
+?InsertOverflow_008f0450@@YAXPAUCCoinVector@@PAVCoin@@PBV2@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	008efa00	B	open	
+?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B	b_missing_data_data	data	0137dad8		-	176	00435530 00436500 00436d60 0049be90 0049c490 0050a650 00518130 00518340	- B	open	
+?LibraryStateBlockFunctions@CRenderManager2D@@0PAPAVCStateBlockFunctionBase@@A	b_missing_data_data	data	01396510		-	2	009d9c80 009da9f0	-	open	
+?LineCollisionAround4Square@CWorldMap@@1QBVC2DCoordI@@B	b_missing_data_data	data	0137b730		-	4	0063b750 0063b7f0 0063d0a0 0063d4a0	-	open	
+?Lookup_CSpecialEffectsDef_GetEffectFromString@@YAJPBXABVCCharString@@@Z	d_function_no_table_from_other_tu_function	no_address			-	18	007317d0 007f0b10 007fb6a0 007fb870 007fbb00 007fbe50 0080f5e0 0080f870	- B NE3	open	
+?NPCAttitudes@@3PAJA	b_missing_data_data	data	0143e928		-	4	00cdba10 00cdc070 00e7c010 00e7c8e0	- NE3	open	
+?NearSink_b@@YAJPBXJ@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00cb8960	B	open	
+?NearSink_s7_0@@YAJPBXJ@Z	d_function_no_table_from_other_tu_function	differs_only			-	9	005b413d 006ed8c0 007e9360 007e93c0 007e9410 00936a60 00965210 00965f30	- B	open	
+?NewListNode_s7@@YAPAXK@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	004b1670	-	open	
+?NextSearchThing@@YAPAVCThing@@PAV1@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	005fbd90	B	open	
+?NullChar@CCharString@@2DB	b_missing_data_rdata	data	0129aaf4		-	1	00501d30	B	open	
+?OnPostDeviceReset@CGameComponent_Concrete@@UAE_NXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00415940	GEN5	open	
+?OnPreDeviceReset@CGameComponent_Concrete@@UAE_NXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00415940	GEN5	open	
+?OnUnhovered@CClickable@NUISystem@@MAEXXZ	a_split	contradiction	0053d970 0054dcc0 00557880 0055aef0	?OnUnhovered@CMenuEntry@NUISystem@@MAEXXZ | ?OnUnhovered@CFrontEndButton@NUISystem@@MAEXXZ | ?OnUnhovered@CKeyRedefiner@NUISystem@@MAEXXZ | ?OnUnhovered@CClickable_Retail@@QAEXXZ	-	19	0053dfe0 0053e4e0 0053e8c0 0053e8d0 0053e8e0 0054ded0 0054e1a0 0054e1b0	-	open	
+?Override_004298f3@CFirstBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	2	0042983f 00429847	-	open	
+?Override_004298f3@CSecondBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	2	0042983f 00429847	-	open	
+?Override_0042990f@CFirstBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	2	0042984f 00429857	-	open	
+?Override_0042990f@CSecondBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	2	0042984f 00429857	-	open	
+?Override_0042992b@CFirstBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	2	0042982f 00429837	-	open	
+?Override_0042992b@CSecondBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	2	0042982f 00429837	-	open	
+?Override_009d8180@CFirstBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	009d80a0	B	open	
+?Override_009d8180@CSecondBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	009d80a0	B	open	
+?Override_00a555c0@CFirstBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00a55400	B	open	
+?Override_00a555c0@CSecondBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00a55400	B	open	
+?Override_00b38d10@CFirstBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00b38cc0	B	open	
+?Override_00b38d10@CSecondBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00b38cc0	B	open	
+?Override_00b4a4a0@CFirstBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00b4a480	-	open	
+?Override_00b4a4a0@CSecondBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00b4a480	-	open	
+?Override_00b866a0@CFirstBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00b86510	B	open	
+?Override_00b866a0@CSecondBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00b86510	B	open	
+?Override_00bdaf60@CFirstBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00bdaec0	-	open	
+?Override_00bdaf60@CSecondBase@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00bdaec0	-	open	
+?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	b_missing_data_data	data	013caa38		-	2	009e9f90 009ea060	-	open	
+?PassesFilter@@YA_NABVCThingFilter_HasTC@@PAVCThing@@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	005fbd90	B	open	
+?PeekSearchCandidate@@YAPAVCThing@@XZ	d_function_no_table_from_other_tu_function	differs_only			-	1	005fd1d0	B	open	
+?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z	a_split	contradiction	0052e830 00540e10 005467f0 0054e280 00555cf0 0055c6f0	?ProcessEvent@C0052e830@@QAEXH@Z | ?ProcessEvent@CDynamicList@@QAEXH@Z | ?ProcessEvent@CZoomingComponent@NUISystem@@UAEXW4EEvent@2@@Z | ?ProcessEvent@CFrontEndScreen@NUISystem@@UAEXW4EEvent@2@@Z | ?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z | 	-	62	0041c680 0041c690 0041c6a0 0041c6b0 0041c6c0 0041c6d0 0041c6e0 0041c6f0	-	open	
+?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z	a_split	contradiction	00558d90 0055b9d0	 | ?CHoverable_ProcessEvent@@YIXPAXHH@Z	-	5	00558d90 00558ec0 0055ad60 0055c1f0 0055c200	-	open	
+?ProngAssign@@YAXPAVCProng@CDefendingCombatantInfo@@ABV12@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	006f3c20	B	open	
+?ProngCopyConstruct@@YAXPAVCProng@CDefendingCombatantInfo@@ABV12@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	006f3c20	B	open	
+?QueryInterface@CMemAllocator@@UAGJPBXPAPAX@Z	d_function_no_table_from_vftable_rtti	contradiction	00ca9d70 00caa470	?NonDelegatingQueryInterface@CBaseAllocator@@UAGJABU_GUID@@PAPAX@Z | 	-	2	00caa410 00cac9d0	-	open	
+?ReadMetadataData@@YIPAUCBankData@@PAX@Z	d_function_no_table_from_other_tu_function	no_address			-	2	00c16f00 00c17640	- B	open	
+?Reallocate@CHandleVector@@QAEXK@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00c28ae0	LF2	open	
+?RegisteredTCs@CTCBase@@0V?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@A	b_missing_data_data	data	013ba89c		-	4	004ee23f 00686f10 00686f60 00686fa0	- PB1	open	
+?Release@CCreatureAction_SummonerFlameSlice@@UAEXXZ	d_function_no_table_from_vftable_rtti	contradiction	00692850 00c5d610	?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ | ?Close@CWaveOutDevice@@UAEXXZ	-	1	00c5d790	NE3	open	
+?Release@CMemAllocator@@UAGKXZ	d_function_no_table_from_vftable_rtti	contradiction	00caa490 00cacd20	 | ?NonDelegatingRelease@CUnknown@@UAGKXZ	-	2	00caa410 00cac9d0	-	open	
+?ReleaseDecalPrimitives@NParticleEngine@@YAXPAVCParticleSystem@1@PAVCDecal@1@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00af5770	B	open	
+?ReleaseDef_s7@@YAXPAX@Z	d_function_no_table_from_other_tu_function	differs_only			-	12	00449d90 005b413d 005b5be6 005bf654 005ee3b3 005fb7e0 00665510 00730a00	- B	open	
+?RenderingEnabled@NParticleEngine@@3_NA	b_missing_data_data	data	0139950c		-	1	00aeb990	-	open	
+?Run@CGameComponent_Concrete@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00415940	GEN5	open	
+?SameScriptThing_s7@@YI_NPBX0@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	008a80f0	B	open	
+?SameString_s7@@YI_NPBX0@Z	d_function_no_table_from_other_tu_function	no_address			-	1	004b1670	-	open	
+?Scale_01230a5c@@3MB	b_missing_data_rdata	data	01230a5c		-	1	00c2e2b0	-	open	
+?SetAsMRU@CResource@@QAEXXZ	d_function_no_table_from_other_tu_function	no_address			-	1	00ba48f0	-	open	
+?SetAsSubString@CCharString@@QAEXPBDJ@Z		private	0099ef40	?SetAsSubString@CCharString@@QAEXPBDJ@Z	-	2	009b99c0 009b9fc0	-	open; rows with this name: 0099ef40 009a0880	
+?Shutdown@CGameComponent_Concrete@@UAEXXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00415940	GEN5	open	
+?SortExpressionPairs@@YIXPAUSExpressionPair@@0USExpressionCompare@@@Z	a_split_multi_target	contradiction	0081e030 008701d0	?Sort_SElement24_0081e030@@YIXPAUSElement24@@0USCompare@@@Z | ?Sort_SElement12_008701d0@@YIXPAUSElement12@@0USCompare@@@Z	B GEN5	2	0081b300 0086f680	- GEN5	open	
+?StackTop@MicroThread@@3PAEA	b_missing_data_data	data	013ca8a0		-	1	009d87f0	-	open	
+?StatGetInterfaceType@CTCNoise@@SI?AW4ETCInterfaceType@@XZ	d_function_no_table_from_other_tu_function	no_address			-	1	00744fb0	-	open	
+?StringCount@NErase005dcf70@@3HA	d_data_symbol	data	013bd800		-	1	005dcf70	-	open	
+?StringInstances@NManager00820e20@@3HA	d_data_symbol	differs_only			-	1	00820e20	B	open	
+?SuspendableProcess@CSpawnedFuncPhase3@@UAEXXZ	d_function_no_table_from_vftable_rtti	contradiction	00d16780 00e39100	 | ?SuspendableProcess@?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEXXZ	-	3	00d167c0 00d16bb0 00e38f80	-	open	
+?TIME_TO_LEAVE_BETWEEN_SPEAKING@?A0x3d2abf54@@3JB	d_anon_namespace_cross_tu	data	013bb730		-	1	0094b740	-	open	
+?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xb5db9a0a@@3JB	d_anon_namespace_cross_tu	data	013bb714		-	1	0093dfc0	-	open	
+?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xc80c9a13@@3JB	d_anon_namespace_cross_tu	data	013bc3a4		-	1	0096eb40	-	open	
+?TWO_PI@@3NB	b_missing_data_rdata	data	0124f2b8		-	21	00697f80 006e94d0 007348c0 0074a5d0 0074e140 00787ae0 00803540 0080d300	- B	open	
+?TextureTransformStates@@3QBJB	b_missing_data_data	data	0139703c		-	1	00a0b280	-	open	
+?ThrowOutOfRange@@YAXXZ	d_function_no_table_from_other_tu_function	differs_only			-	1	006594bb	-	open	
+?TmplSink_s7_0@@YAJPBXJ@Z	d_function_no_table_from_other_tu_function	no_address			-	8	005b413d 005b5be6 005bf654 005fb7e0 006ed8c0 007e9360 007e93c0 007e9410	- B	open	
+?TmplSink_s7_1@@YAJPBXJ@Z	d_function_no_table_from_other_tu_function	no_address			-	10	005b413d 005b5be6 005bf654 00665510 006ed8c0 00730a00 00744d00 0090ee20	- B	open	
+?TmplSink_s7_2@@YAJPBXJ@Z	d_function_no_table_from_other_tu_function	no_address			-	2	005b413d 005b5be6	- B	open	
+?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	defined	contradiction	0040fe60 006148a0	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z | 	B	1	00619620	-	open	
+?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z	defined	one_fact	0086f590	?TransferBinaryOut@?$CRecordVector@USRecord12@@@@QBEXAAVCDataOutputStream@@@Z	GEN5	1	00675e20	-	open	2 unreadable uses stay, no copy with retail's bytes, read in one object
+?UnInitialise@CGraphicFrame@@QAEXXZ		private	00a00b90	?UnInitialise@CGraphicFrame@@QAEXXZ	B	2	009fe440 009fe6c0	-	open; rows with this name: 0041c150 00a00b90	
+?Uninitialise@CTexture@@QAEXXZ		private	009f9f70		-	69	0041bb00 0041bd80 0041e6d3 0043a570 0043b570 00495620 00496070 00499d90	- B LF1 LF2 PB1	open; rows with this name: 00caa6e0 00cacd60	
+?UninitializedCopyTriangles@@YIPAVC3DTriangle2@@PAV1@00ABU__false_type@@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00abd280	-	open	
+?UninitializedFillTriangles@@YIPAVC3DTriangle2@@PAV1@KABV1@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00abd280	-	open	
+?UnitSet@@3QBVC3DVector@@B	b_missing_data_data	data	013893ac		-	3	008fac30 008faf70 008fc050	-	open	
+?Update@CAIStateGroup_MinionSleep@@UAEXXZ	a_split	target	0092da20	?Update@CAIStateGroup_MinionSleep@@UAEXXZ	B	1	00901f0d	-	open; rows with this name: 0092da20	the row's name is not external in its object
+?_Construct@N0085ebb0@@YAXPAUElement@1@ABU21@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	0085ebb0	-	open	
+?_Construct@N0086e5c0@@YAXPAUElement@1@ABU21@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	0086e5c0	B	open	
+?_Construct@N00ad54f0@@YAXPAUElement@1@ABU21@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00ad54f0	-	open	
+?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z		private	005b26e9		-	1	007223d0	-	open	
+?_M_decrement@_Rb_tree_base_iterator@std@@QAEXXZ	defined	one_fact	00b2e5e0		-	1	00b2f130	-	open	2 unreadable uses stay, no copy with retail's bytes, read in one object
+?_M_erase@?$_Rb_tree@UCUnprovenKey_004c6af0@@UCUnprovenValue_004c6af0@@UCUnprovenKeyOfValue_004c6af0@@U?$less@UCUnprovenKey_004c6af0@@@std@@V?$allocator@UCUnprovenValue_004c6af0@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_004c6af0@@@2@@Z	d_data_symbol	no_address			-	1	004c6af0	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_00510da0@@UCUnprovenValue_00510da0@@UCUnprovenKeyOfValue_00510da0@@U?$less@UCUnprovenKey_00510da0@@@std@@V?$allocator@UCUnprovenValue_00510da0@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_00510da0@@@2@@Z	d_data_symbol	no_address			-	1	005159a0	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_00527950@@UCUnprovenValue_00527950@@UCUnprovenKeyOfValue_00527950@@U?$less@UCUnprovenKey_00527950@@@std@@V?$allocator@UCUnprovenValue_00527950@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_00527950@@@2@@Z	d_data_symbol	no_address			-	1	00529ea0	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_006db5a0@@UCUnprovenValue_006db5a0@@UCUnprovenKeyOfValue_006db5a0@@U?$less@UCUnprovenKey_006db5a0@@@std@@V?$allocator@UCUnprovenValue_006db5a0@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_006db5a0@@@2@@Z	d_data_symbol	no_address			-	1	006db5a0	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_006db730@@UCUnprovenValue_006db730@@UCUnprovenKeyOfValue_006db730@@U?$less@UCUnprovenKey_006db730@@@std@@V?$allocator@UCUnprovenValue_006db730@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_006db730@@@2@@Z	d_data_symbol	no_address			-	1	006db730	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_006db770@@UCUnprovenValue_006db770@@UCUnprovenKeyOfValue_006db770@@U?$less@UCUnprovenKey_006db770@@@std@@V?$allocator@UCUnprovenValue_006db770@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_006db770@@@2@@Z	d_data_symbol	no_address			-	1	006db770	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_006e7030@@UCUnprovenValue_006e7030@@UCUnprovenKeyOfValue_006e7030@@U?$less@UCUnprovenKey_006e7030@@@std@@V?$allocator@UCUnprovenValue_006e7030@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_006e7030@@@2@@Z	d_data_symbol	no_address			-	1	006e7030	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_007e8fe0@@UCUnprovenValue_007e8fe0@@UCUnprovenKeyOfValue_007e8fe0@@U?$less@UCUnprovenKey_007e8fe0@@@std@@V?$allocator@UCUnprovenValue_007e8fe0@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_007e8fe0@@@2@@Z	d_data_symbol	no_address			-	1	007e9cc0	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_00817280@@UCUnprovenValue_00817280@@UCUnprovenKeyOfValue_00817280@@U?$less@UCUnprovenKey_00817280@@@std@@V?$allocator@UCUnprovenValue_00817280@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_00817280@@@2@@Z	d_data_symbol	no_address			-	1	00817f70	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_0082f710@@UCUnprovenValue_0082f710@@UCUnprovenKeyOfValue_0082f710@@U?$less@UCUnprovenKey_0082f710@@@std@@V?$allocator@UCUnprovenValue_0082f710@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_0082f710@@@2@@Z	d_data_symbol	no_address			-	1	0082f710	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_008834f0@@UCUnprovenValue_008834f0@@UCUnprovenKeyOfValue_008834f0@@U?$less@UCUnprovenKey_008834f0@@@std@@V?$allocator@UCUnprovenValue_008834f0@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_008834f0@@@2@@Z	d_data_symbol	no_address			-	1	00884620	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_008afcc0@@UCUnprovenValue_008afcc0@@UCUnprovenKeyOfValue_008afcc0@@U?$less@UCUnprovenKey_008afcc0@@@std@@V?$allocator@UCUnprovenValue_008afcc0@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_008afcc0@@@2@@Z	d_data_symbol	no_address			-	1	008afcc0	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_008b1d40@@UCUnprovenValue_008b1d40@@UCUnprovenKeyOfValue_008b1d40@@U?$less@UCUnprovenKey_008b1d40@@@std@@V?$allocator@UCUnprovenValue_008b1d40@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_008b1d40@@@2@@Z	d_data_symbol	no_address			-	1	008b2c20	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_008b1d80@@UCUnprovenValue_008b1d80@@UCUnprovenKeyOfValue_008b1d80@@U?$less@UCUnprovenKey_008b1d80@@@std@@V?$allocator@UCUnprovenValue_008b1d80@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_008b1d80@@@2@@Z	d_data_symbol	no_address			-	1	008b2cb0	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_008b1dc0@@UCUnprovenValue_008b1dc0@@UCUnprovenKeyOfValue_008b1dc0@@U?$less@UCUnprovenKey_008b1dc0@@@std@@V?$allocator@UCUnprovenValue_008b1dc0@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_008b1dc0@@@2@@Z	d_data_symbol	no_address			-	1	008b2d40	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_009d3890@@UCUnprovenValue_009d3890@@UCUnprovenKeyOfValue_009d3890@@U?$less@UCUnprovenKey_009d3890@@@std@@V?$allocator@UCUnprovenValue_009d3890@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_009d3890@@@2@@Z	d_data_symbol	no_address			-	1	009d3890	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_009d3e80@@UCUnprovenValue_009d3e80@@UCUnprovenKeyOfValue_009d3e80@@U?$less@UCUnprovenKey_009d3e80@@@std@@V?$allocator@UCUnprovenValue_009d3e80@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_009d3e80@@@2@@Z	d_data_symbol	no_address			-	1	009d46d0	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_009d7e10@@UCUnprovenValue_009d7e10@@UCUnprovenKeyOfValue_009d7e10@@U?$less@UCUnprovenKey_009d7e10@@@std@@V?$allocator@UCUnprovenValue_009d7e10@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_009d7e10@@@2@@Z	d_data_symbol	no_address			-	1	009d7e10	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_009d8460@@UCUnprovenValue_009d8460@@UCUnprovenKeyOfValue_009d8460@@U?$less@UCUnprovenKey_009d8460@@@std@@V?$allocator@UCUnprovenValue_009d8460@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_009d8460@@@2@@Z	d_data_symbol	no_address			-	1	009d8530	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_00a39510@@UCUnprovenValue_00a39510@@UCUnprovenKeyOfValue_00a39510@@U?$less@UCUnprovenKey_00a39510@@@std@@V?$allocator@UCUnprovenValue_00a39510@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_00a39510@@@2@@Z	d_data_symbol	no_address			-	1	00a39510	-	open	
+?_M_erase@?$_Rb_tree@UCUnprovenKey_00b97fc0@@UCUnprovenValue_00b97fc0@@UCUnprovenKeyOfValue_00b97fc0@@U?$less@UCUnprovenKey_00b97fc0@@@std@@V?$allocator@UCUnprovenValue_00b97fc0@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_00b97fc0@@@2@@Z	d_data_symbol	no_address			-	1	00b97fc0	-	open	
+?_M_erase@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCWideString@@@2@@Z	d_data_symbol	no_address			-	1	009ac380	-	open	
+?_M_fill_insert@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAEXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@IABU32@@Z	d_data_symbol	no_address			-	1	00bef580	-	open	
+?_M_fill_insert@?$vector@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@QAEXPAUCResourcePage@CGPUScratchBufferTextureManager@@IABU34@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00f386d0	-	open	
+?_M_fill_insert@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXPAVC2DLineF@@IABV3@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	00514eb0	-	open	
+?_M_fill_insert@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEXPAVCEngineTextureDecal@@IABV3@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	0070b1c0	-	open	
+?_M_fill_insert@?$vector@VCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@@std@@@std@@QAEXPAVCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@IABV345@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	0086e110	-	open	
+?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00476024	-	open	
+?_M_grow_storage@std@@YAPAXPAXI@Z	d_function_no_table_from_other_tu_function	differs_only			-	1	00b262c0	-	open	
+?_M_lower_bound@?$map@VCCharString@@KU?$less@VCCharString@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z	a_split_multi_target	contradiction	0042ad34 00cd2884	?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@ABVCCharString@@@Z | ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair	B	2	0042d131 00cd39b1	B NE3	open	
+?_M_range_initialize@CBasicStringW@@QAEXPBG0ABUforward_iterator_tag@@@Z	d_function_no_table_from_other_tu_function	no_address			-	3	0099be70 0099bf30 0099bff0	-	open	
+?_NullString@@3PAUCStringData@@A	b_missing_data_data	data	0139c8fc		-	5	00c0b910 00c0b9f0 00c0ba40 00c0c0c0 00c0dab0	-	open	
+?_Push_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	a_split_multi_target	contradiction	004cb640 004cfd80	??$__push_heap@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@HU12@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@HHU10@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z | 	-	2	004cbed0 004d04f0	B NE3	open	
+?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z		private	0041c7e0	?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	-	3	0042a34e 0042ce7a 0053cb9b	-	open; rows with this name: 0041c7e0	
+?_afxPchNil@@3PADA	b_missing_data_data	data	0139c900		-	182	00c08880 00c08d40 00c09920 00c099f0 00c0a250 00c0a300 00c0ad10 00c0b910	- B GEN5 LF2 NE3	open	
+?_vorbis_pack_comment@oggpack_buffer@@QAEHPAUvorbis_comment@@@Z	a_split	target	00c8e790	__vorbis_pack_comment@8	B	1	00c8ea70	-	open	the row's name is not external in its object
+?c_dfDIKeyboard@@3QBEB	b_missing_data_rdata	data	012ae004		-	1	00ab64e0	-	open	
+?f0@CEnginePrimitiveTypeInfoDerived_00ca4f40@@UAEXXZ	d_vslot_placeholder	no_address			-	1	00ca4f40	-	open	
+?f1@CEnginePrimitiveTypeInfoDerived_00ca4f40@@UAEXXZ	d_vslot_placeholder	no_address			-	1	00ca4f40	-	open	
+?f2@CEnginePrimitiveTypeInfoDerived_00ca4f40@@UAEXXZ	d_vslot_placeholder	no_address			-	1	00ca4f40	-	open	
+?f3@CEnginePrimitiveTypeInfoDerived_00ca4f40@@UAEXXZ	d_vslot_placeholder	no_address			-	1	00ca4f40	-	open	
+?find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Const_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@ABK@Z	d_data_symbol	no_address			-	1	009913d0	-	open	
+?find@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@M@std@@U?$_Select1st@U?$pair@QAVCThing@@M@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@QAVCThing@@M@std@@U?$_Const_traits@U?$pair@QAVCThing@@M@std@@@2@@2@ABQAVCThing@@@Z	d_data_symbol	no_address			-	1	007ea1a0	-	open	
+?gSkinIME@@3UIMEUI_APPEARANCE@@A	b_missing_data_data	data	013ac708		-	7	00cb2820 00cb2880 00cb2d20 00cb2e20 00cb2f80 00cb38e0 00cb48a0	- NE3	open	
+?gTolerance_0129ba3c@?A0xa4a59cd6@@3MB	d_anon_namespace_cross_tu	data	0129ba3c		-	1	006d73d0	-	open	
+?g_01388a7c@@3JA	b_missing_data_data	data	01388a7c		-	2	0121f780 0121f7a0	-	open	
+?g_013ac74c@@3JA	b_missing_data_data	data	013ac74c		-	1	01224c40	-	open	
+?g_9e9fb0@@3PAUGI2@@A	b_missing_data_data	data	013caa38		-	1	009e9fb0	-	open	
+?g_AllocatorAlignment@@3KA	b_missing_data_data	data	013d28d4		-	1	00a64db0	-	open	
+?g_AllocatorAlignmentShift@@3KA	b_missing_data_data	data	013d28d8		-	1	00a64db0	-	open	
+?g_AllocatorInfo@@3PAUCAllocatorInfo@@A	b_missing_data_data	data	01396868		-	8	009f20b0 009f2310 009f2390 009f2400 009f2450 009f2500 009f2610 009f2920	-	open	
+?g_AudioClockRate@@3_JA	b_missing_data_data	data	0139ca20		-	5	00c5b250 00c71f10 00c720c0 00c72130 00c72200	-	open	
+?g_AutoTinyReverseLoopObjects_013bab40@@3PAUAutoTinyReverseLoopTarget@@A	b_missing_data_data	data	013bab40		-	1	01229480	-	open	
+?g_AutoTinyReverseLoopObjects_013baeb0@@3PAUAutoTinyReverseLoopTarget@@A	b_missing_data_data	data	013baeb0		-	1	01229e20	-	open	
+?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	b_missing_data_data	data	013bb768		-	1	0122a460	-	open	
+?g_BankFileManager@@3VCBankFileManager@@A	b_missing_data_data	data	013ca79c		-	2	009d06f0 00b3b8e0	-	open	
+?g_BlockNeighbourOffsets@@3QBVC2DCoordI@@B	b_missing_data_data	data	01385978		-	2	0063e3c0 007243c0	-	open	
+?g_CCharStringEmptyText@@3PADA	b_missing_data_rdata	data	0129aaf4		-	1	004fb880	-	open	
+?g_CaretInfo@@3UCompStringAttribute@@A	b_missing_data_data	data	0143cd2c		-	7	00cb2820 00cb2860 00cb2880 00cb2f80 00cb38e0 00cb48a0 00cb5180	- NE3	open	
+?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A	b_missing_data_data	data	013ca828		-	1	005dcf70	-	open	
+?g_DefaultAnimComponents@@3VCAnimComponentMap@@A	b_missing_data_data	data	013b8c30		-	7	005e0300 00669cb0 00738980 0085ad30 00867f60 00867fe0 008c7b30	-	open	
+?g_DirectionFilterTable_012b5e10@@3QBGB	b_missing_data_rdata	data	012b5e10		-	1	00c3ff90	-	open	
+?g_EmptyWideString@@3PAGA	d_data_symbol	data	0129a8e0		-	3	0099be70 0099bf30 0099bff0	-	open	
+?g_EvasionSampleOffsets@@3QBVC3DVector@@B	b_missing_data_data	data	013893ac		-	2	008faa80 008fadb0	- B	open	
+?g_FireheartMarkerNames@@3PAY03VCCharString@@A	b_missing_data_data	data	013baeb0		-	1	007e78e0	-	open	
+?g_ForceModelPotentialSampleOffsets@@3PAVC3DVector@@A	b_missing_data_data	data	013893ac		-	1	008fbb90	-	open	
+?g_FrameDataVtable@@3PAPAXA	b_missing_data_rdata	data	0129c89c		-	1	009fe380	-	open	
+?g_GlowConfigurations_0139a580@@3PAVCGlowConfiguration_0139a580@@A	b_missing_data_data	data	0139a580		-	1	00b5ebf0	-	open	
+?g_OpenAL@@3VCSalOpenAL@@A	b_missing_data_data	data	0143bdb0		-	26	00c4dc40 00c4de00 00c4e1b0 00c57800 00c579c0 00c57af0 00c57b60 00c57c90	- LF2	open	
+?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A	b_missing_data_rdata	data	0129ba40		-	1	009bfb30	-	open	
+?g_PotentialFieldSampleOffsets@@3PAVC3DVector@@A	b_missing_data_data	data	01385d24		-	2	00876ca0 00876e10	-	open	
+?g_ProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	b_missing_data_data	data	013caa38		-	2	009e9ef0 009e9f40	-	open	
+?g_QuadIndices_0139a6d0@@3QBGB	b_missing_data_data	data	0139a6d0		-	1	00b61690	-	open	
+?g_QuadIndices_0139ab0c@@3QBGB	b_missing_data_data	data	0139ab0c		-	1	00b88bc0	-	open	
+?g_RangeCompressorByteMasks@@3QBKB	b_missing_data_data	data	013ac944		-	5	00f39ed0 00f3a2e0 00f3a5d0 00f3a710 00f3a890	-	open	
+?g_SalCaps@@3U_CCAPS@@A	b_missing_data_data	data	0139c988		-	22	00c3d710 00c3db80 00c3f800 00c3f9d0 00c3fd20 00c41060 00c43d30 00c4d070	- NE3	open	
+?g_StreamingFontCacheBufferData2@?A0x69d7c68f@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A	d_anon_namespace_cross_tu	data	013c7ac8		-	1	009a1140	-	open	
+?g_StreamingFontCacheBufferData@?A0x69d7c68f@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A	d_anon_namespace_cross_tu	data	013c5a98		-	1	009a1140	-	open	
+?g_TradeTypeCategories@@3PAUCTradeTypeCategory@@A	b_missing_data_data	data	0137ccdc		-	5	0059b6f4 0059c6b0 0059c6dd 0059c710 0059c747	-	open	
+?g_TrainableAbilityTable@@3PAUSTrainableEntry@@A	b_missing_data_data	data	0137c960		-	1	0056e674	-	open	
+?g_TrainableStatTable@@3PAUSTrainableEntry@@A	b_missing_data_data	data	0137c8e8		-	1	0056e632	-	open	
+?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A	b_missing_data_data	data	0139c988		-	1	00c448a0	-	open	
+?g_UnprovenAudioConfig_0139C9A0@@3UCUnprovenAudioConfiguration24@@A	b_missing_data_data	data	0139c9a0		-	1	00c418c0	-	open	
+?g_UnprovenAudioConfig_0139C9B8@@3UCUnprovenAudioConfiguration24@@A	b_missing_data_data	data	0139c9b8		-	1	00c448a0	-	open	
+?g_UnprovenAudioConfig_0139C9D0@@3UCUnprovenAudioConfiguration24@@A	b_missing_data_data	data	0139c9d0		-	1	00c418c0	-	open	
+?g_UnprovenAudioCount_0139C9FC@@3IA	b_missing_data_data	data	0139c9fc		-	2	00c418c0 00c448a0	-	open	
+?g_anchor_01443000@@3UCAnchor_01443000@@A	d_other_target	data	01443000		-	1	00c33770	-	open	
+?g_aszIndicator@@3PAPBGA	b_missing_data_data	data	013ac74c		-	3	00cb21a0 00cb2f80 00cb37a0	- NE3	open	
+?g_audioFlags@@3KA	b_missing_data_data	data	0139c9fc		-	1	00c43910	-	open	
+?g_audioSystem@@3UCAudioSystem@@A	b_missing_data_data	data	0143bb58		-	7	00c334d0 00c33590 00c336f0 00c33dc0 00c35990 00c35a10 00c35ec0	-	open	
+?g_audioSystem@@3VCAudioSystem@@A	b_missing_data_data	data	0143bb58		-	5	00c3dde0 00c42dd0 00c43390 00c44460 00c449c0	- NE3	open	
+?g_bankFileManager@@3UCBankFileManager@@A	b_missing_data_data	data	013ca79c		-	2	009cb960 009d9a30	-	open	
+?g_boxTriangleIndices@@3PAGA	b_missing_data_data	data	0139b488		-	1	00bb8090	-	open	
+?g_defBlockCache@@3USDefBlockCache@@A	b_missing_data_data	data	0138e190		-	1	009ad5f0	-	open	
+?g_defaultWord_0139c9b8@@3KA	b_missing_data_data	data	0139c9b8		-	1	00c3e260	-	open	
+?g_defaultWord_0139c9d0@@3KA	b_missing_data_data	data	0139c9d0		-	1	00c3e260	-	open	
+?g_defaultWord_0139c9f4@@3KA	b_missing_data_data	data	0139c9f4		-	1	00c3e260	-	open	
+?g_emptyString@@3PADA	b_missing_data_rdata	data	0129aaf4		-	1	009ecb70	-	open	
+?g_emptyWideString@@3PAGA	b_missing_data_rdata	data	0129a8e0		-	1	0099b070	-	open	
+?g_firePointToleranceSquared@@3MB	b_missing_data_rdata	data	0129531c		-	1	0095d070	-	open	
+?g_frequencyTable@@3PAY0BP@EA	b_missing_data_rdata	data	012b9610		-	2	00c6bdc0 00c6be60	-	open	
+?g_nextInstanceId@@3KA	b_missing_data_data	data	0143bb44		-	1	00c30840	-	open	
+?g_nextMessageSerial@@3JA	b_missing_data_data	data	0143bb44		-	1	00c307e0	-	open	
+?g_nodePool_0143bc00@@3UCNodePool_00c3cde0@@A	b_missing_data_data	data	0143bc00		-	1	00c3cde0	NE3	open	
+?g_objectPool_0143bc00@@3UCObjectPool_0143bc00@@A	b_missing_data_data	data	0143bc00		-	1	00c3cd00	-	open	
+?g_pEngineGlobals_01436ea8@@3PAUCEngineGlobals@@A	b_missing_data_data	data	01436ea8		-	1	00bde860	-	open	
+?g_pointer_013caa38@@3UCCountedPointerStatic@@A	b_missing_data_data	data	013caa38		-	1	0122a890	-	open	
+?g_record_0139c988@@3USRecord_00c4d340@@A	b_missing_data_data	data	0139c988		-	1	00c4d340	-	open	
+?g_slaveClass_0139ca38@@3UCSlaveClass_00c4c8b0@@A	b_missing_data_data	data	0139ca38		-	2	00c4c8b0 00c4cab0	NE3	open	
+?g_slot_0143bc00@@3UCSlot_00c3cb30@@A	b_missing_data_data	data	0143bc00		-	1	00c3d160	NE3	open	
+?g_speakerCount@@3JA	b_missing_data_data	data	0139ca04		-	1	00c448d0	-	open	
+?g_speakerMask@@3KA	b_missing_data_data	data	0139ca08		-	1	00c448d0	-	open	
+?g_storyGestures@@3PAPBDA	b_missing_data_data	data	0138ccf0		-	1	00942920	B	open	
+?g_subAllocators_01396880@@3PAUSAllocatorEntry_009f2450@@A	b_missing_data_data	data	01396880		-	2	009f2550 009f2660	-	open	
+?g_szCouldNotLoadFromFile@@3QBDB	d_data_symbol	data	012b2d44		-	2	00c16ce0 00c174a0	-	open	
+?g_szEmpty@@3QBDB	b_missing_data_rdata	data	0129aaf4		-	1	004380a0	-	open	
+?g_three@@3MA	b_missing_data_rdata	data	0122ded4		-	1	0092b800	-	open	
+?g_voiceCaps@@3PAUSVoiceCaps@@A	b_missing_data_data	data	0139c988		-	2	00c43910 00c449c0	-	open	
+?g_vtbl_c25a20@@3HA	b_missing_data_rdata	data	012b3fa0		-	1	00c25a20	-	open	
+?insert@?$CList@PAVCClass@@@@QAE?AV?$CListIterator@PAVCClass@@@@V2@ABQAVCClass@@@Z	a_split_multi_target	contradiction	0042ab33 0053ca7b	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z | ?std_list_node_insert@@YGPAPAUInsertNode_0053ca7b@@PAPAU1@PAU1@K@Z	-	2	0053caa0 005794c3	B	open	
+?m_asStep@CImaAdpcmCodec@@0QBFB	b_missing_data_rdata	data	012b91c0		-	4	00c5f3b0 00c5f4e0 00c5f6a0 00c5f7f0	-	open	
+?m_bHasMMX@CSalCpuInfo@@0_NA	b_missing_data_data	data	0143bc7a		-	1	00c3f9d0	NE3	open	
+?m_bHasSSE2@CSalCpuInfo@@0_NA	b_missing_data_data	data	0143bc7d		-	1	00c3f9d0	NE3	open	
+?m_bInitialized@CSalCpuInfo@@0_NA	b_missing_data_data	data	0143bc78		-	1	00c3f9d0	NE3	open	
+?m_ffSourceCommit@CCodaEnvironment@@0IA	b_missing_data_data	data	0143bc28		-	1	00c3d470	-	open	
+?mask@@3QBKB	b_missing_data_data	data	0139ddb8		-	4	00c90fc0 00c910c0 00c913a0 00c915a0	-	open	
+?push_back@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	007b3760	-	open	
+?push_back@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z	d_function_no_table_from_other_tu_function	no_address			-	1	007b3760	-	open	
+?resize@CExpressionPairVector@@QAEXKABUSExpressionPair@@@Z	a_split_multi_target	contradiction	0081d920 00870040	 | 	-	2	0081b300 0086f680	- GEN5	open	
+?s_NoGroupAnimFilter_01382438@@3VCAnimFilterNoGroup@@A	b_missing_data_data	data	01382438		-	1	00739e50	-	open	
+?s_pSharedTable@CVtable_012BF050@@2PAXA	b_missing_data_data	data	0143ccdc		-	1	00c74480	LF2	open	
+?s_refCount@CVtable_012BF050@@2JA	b_missing_data_data	data	0143cce0		-	1	00c74480	LF2	open	
+?v001@CBase@@UAEXXZ	d_vslot_placeholder	shifted	004aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ	-	1	00dac650	-	open	wrong length
+?v002@CBase@@UAEXXZ	d_vslot_placeholder	shifted	004aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	-	1	00dac650	-	open	wrong length
+?v003@CBase@@UAEXXZ	d_vslot_placeholder	shifted	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	-	1	00dac650	-	open	wrong length
+?v004@CBase@@UAEXXZ	d_vslot_placeholder	shifted	004aa930	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z	-	1	00dac650	-	open	wrong length
+?v005@CBase@@UAEXXZ	d_vslot_placeholder	shifted	004aa940	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ	-	1	00dac650	-	open	wrong length
+?v006@CBase@@UAEXXZ	d_vslot_placeholder	shifted	004aa980	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ	-	1	00dac650	-	open	wrong length
+?v00@C3DAnimationUtil@@UAEXXZ	d_vslot_placeholder	contradiction	00c3d910 00c3f690 00c3f7d0 00c57440	 |  |  | ?ScalarDeletingDestructor_00c57440@T@@QAEPAXI@Z	GEN5	4	00c3d970 00c3f660 00c3f7b0 00c573e0	NE3 PB1	open	
+?v00@CAIStateGroup_MinionSleep@@UAEXXZ	d_vslot_placeholder	shifted	008febc5	??_GCAIStateGroup_MinionSleep@@UAEPAXI@Z	-	1	008febb3	-	open	wrong length
+?v00@CActionBase_00c5d790@@UAEXXZ	d_vslot_placeholder	contradiction	006f81a0 00c3c840 00c5da40	 | ??_GCCodaObjectBase@@UAEPAXI@Z | 	-	1	00c5d790	NE3	open	
+?v00@CActionParam_00c32ba0@@UAEXXZ	d_vslot_placeholder	shifted	00c32130	?GetIntMember_00c32130@T@@QAEHXZ	GEN5	1	00c32ba0	GEN5	open	wrong length
+?v00@CAnimComponentCombatComboChain_Base@@UAEXXZ	d_vslot_placeholder	no_address			-	1	005df6d0	-	open	
+?v00@CAnimComponentCombatRecoil_Base@@UAEXXZ	d_vslot_placeholder	no_address			-	1	005df710	-	open	
+?v00@CAnimComponentDelayTime_Base@@UAEXXZ	d_vslot_placeholder	no_address			-	1	005df650	-	open	
+?v00@CAnimComponentSetCreatureMode_Base@@UAEXXZ	d_vslot_placeholder	no_address			-	1	005df840	-	open	
+?v00@CAnimComponentTransitionInTime_Base@@UAEXXZ	d_vslot_placeholder	no_address			-	1	005df610	-	open	
+?v00@CBankFileBase_00c4f220@@UAEXXZ	d_vslot_placeholder	contradiction	009d47a0 00c3c840 00c4f200	??_GCBankFile@@UAEPAXI@Z | ??_GCCodaObjectBase@@UAEPAXI@Z | ??_GCCodaEAX@@UAEPAXI@Z	- NE3	1	00c4f220	NE3	open	
+?v00@CBase@@UAEXXZ	d_vslot_placeholder	contradiction	006e1ad0 009d6fa0	?ScalarDeletingDestructor@CParticleUpdateParamDesc@@QAEPAXI@Z | ??_GCBankFileAsyncEntry@@UAEPAXI@Z	GEN5	4	0076a3b0 0076abe0 0076bb70 009d58d0	-	open	
+?v00@CBase@FableCopy_006e1f80@@UAEXXZ	d_vslot_placeholder	no_address			-	1	006e1f80	LF1	open	
+?v00@CBaseIntelligentPointer@@UAEXXZ	d_vslot_placeholder	contradiction	0044aa60 0048a4d0 0048a4f0 004a9710 004d6915 004d6931 0050f3a0 0065d7ba 00a01c50 00c35180	 |  |  |  |  |  |  | ??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z |  | ?ReturnConstant_00c35180@T@@QAEHXZ	- NE3	11	00730070 0079fe90 007a0310 00902233 0091c080 00935530 0094bad0 0094cb40	- NE3	open	
+?v00@CBaseIntelligentPointerCtor@@UAEXXZ	d_vslot_placeholder	contradiction	0048a4f0 004d6915 0065d7ba	 |  | ??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	-	8	0090fb60 00937d20 00937f70 0094e6b0 00956b00 009575c0 0095e350 0096f180	-	open	
+?v00@CBase_0056e0e0@@UAEXXZ	d_vslot_placeholder	shifted	0069de00		-	2	0069e6b0 008734c0	GEN5	open	wrong length
+?v00@CBase_00a02db0@@UAEXXZ	d_vslot_placeholder	shifted	00a14b40	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z	-	1	00a14b40	-	open	wrong length
+?v00@CBase_00c426e0@@UAEXXZ	d_vslot_placeholder	shifted	00c34710	??_GCVtable_012b4f9c@@UAEPAXI@Z	-	1	00c34710	-	open	wrong length
+?v00@CCardPositionsDef@@UAEXXZ	d_vslot_placeholder	shifted	004ebe96	?CCardPositionsDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	1	004f9df8	-	open	wrong length
+?v00@CClickVisitor_00c102b0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c10790	 | ?CallSlot3_00c10790@@YGXPAUIObject@@@Z	- GEN5	1	00c102b0	NE3	open	
+?v00@CContainerRoot_00c364a0@@UAEXXZ	d_vslot_placeholder	shifted	00c36a10	?PKCTRList_IsEqual_00c36a10@@YG_NPAUT@@0@Z	GEN5	1	00c364a0	GEN5	open	wrong length
+?v00@CContainerRoot_00c37c90@@UAEXXZ	d_vslot_placeholder	shifted	00c381c0	?PKCTRList_IsEqual_00c381c0@@YG_NPAUT@@0@Z	GEN5	1	00c37c90	GEN5	open	wrong length
+?v00@CCreatureAction_SummonerFlameSlice@@UAEXXZ	d_vslot_placeholder	shifted	006f81a0		-	3	006f5b50 006f89f0 008cbca0	-	open	wrong length
+?v00@CCreaturePointer@@UAEXXZ	d_vslot_placeholder	shifted	004d6915		-	4	00666090 00693c70 007a09b0 00835c20	-	open	wrong length
+?v00@CDefBase_00c0edf0@@UAEXXZ	d_vslot_placeholder	shifted	00c0e970		-	1	00c0edf0	GEN5	open	wrong length
+?v00@CEngineStateBlock@@UAEXXZ	d_vslot_placeholder	no_address			-	1	00b28bc0	-	open	
+?v00@CEntityScriptRoot@@UAEXXZ	d_vslot_placeholder	no_address			-	1	00d2d7b0	-	open	
+?v00@CFailedAllocationHandler@@UAEXXZ	d_vslot_placeholder	contradiction	009d5140 009fc700 00c21dc0	??_GCFailedAllocationHandler@@UAEPAXI@Z |  | ??_GPKCFailedAllocationHandler@@UAEPAXI@Z	- LF2	2	009fc5c0 00c28ae0	- LF2	open	
+?v00@CFileVisitor@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c22d90 00c22dd0	 |  | 	-	3	00c21f50 00c21fa0 00c21ff0	NE3	open	
+?v00@CFireEffectCreationSet@@UAEXXZ	d_vslot_placeholder	contradiction	004e0a32 00c5d5b0	?CFireEffectCreationSet_ScalarDeletingDestructor@@YIPAXPAXHI@Z | ??_GCSalMutex@@UAEPAXI@Z	- NE3	2	004e0a05 00c5d550	B NE3	open	
+?v00@CHolderBase_00c185b0@@UAEXXZ	d_vslot_placeholder	shifted	00c186d0	?IsArray@PKCTRMorphable@@UAEHXZ	-	1	00c185b0	GEN5	open	wrong length
+?v00@CIntelligentPointer@@UAEXXZ	d_vslot_placeholder	contradiction	0044aa60 0048a4f0 004a9710 004d6915 004d6931 0065d7ba 00668c50 0069baf0 00701ad0 00718020 008bd570	 |  |  |  |  | ??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z | ??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z |  |  |  | 	-	121	00487b80 004ab270 004cbfb0 0056e2f0 005ed440 0062ef60 0062efe0 0062f060	- B	open	
+?v00@CIntelligentPointerConstCreature@@UAEXXZ	d_vslot_placeholder	no_address			-	1	0097fbe0	-	open	
+?v00@CIntelligentPointerCreature@@UAEXXZ	d_vslot_placeholder	contradiction	004a9710 004d6915 004d6931	 |  | 	-	29	0078e820 008c7fd0 008d8120 008d81f0 008e78c0 0091c3d0 00929820 0092e950	- B	open	
+?v00@CIntelligentPointerTarget@@UAEXXZ	d_vslot_placeholder	no_address			-	2	00911630 00954690	-	open	
+?v00@CLockedRoot_00c5d5b0@@UAEXXZ	d_vslot_placeholder	shifted	00c5d5b0	??_GCSalMutex@@UAEPAXI@Z	NE3	1	00c5d5b0	NE3	open	wrong length
+?v00@CMeshBase_00c16050@@UAEXXZ	d_vslot_placeholder	shifted	00c162c0	?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z	GEN5	1	00c16050	-	open	wrong length
+?v00@CModeBaseRoot_00739ee0@@UAEXXZ	d_vslot_placeholder	shifted	00739ee0		-	1	00739ee0	-	open	wrong length
+?v00@CNavigatorStateMessage@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2a470	 | ?Visit@CGridCursorUpdateVisitor@@UAEXPAUCGridCursor@@@Z	-	2	00c2a620 00c2a7a0	GEN5	open	
+?v00@CObserverBase_0052e2f0@@UAEXXZ	d_vslot_placeholder	shifted	0052e2f0		-	1	0052e2f0	-	open	wrong length
+?v00@CParam_012b1b70@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c088c0	 | ?Visit@CParam_012b1b70@@UAEXPAX@Z	- NE3	1	00c091a0	NE3	open	
+?v00@CParam_012b1c88@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c0a120	 | ?Visit@?$PKCTRItemAdapter@UCListItem@@@@UAEXPAX@Z	- GEN5	1	00c0a0a0	GEN5	open	
+?v00@CParam_012b1d44@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c0a410	 | ?Visit@?$PKCTRItemAdapter@VCScriptHost@@@@UAEXPAX@Z	- GEN5	1	00c0a3b0	GEN5	open	
+?v00@CParam_012b2348@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c0f540	 | ?Visit@?$PKCTRItemAdapter@UCBufferedSample@@@@UAEXPAX@Z	- GEN5	1	00c0f4e0	GEN5	open	
+?v00@CParam_012b2398@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c0f740	 | ?Visit@?$PKCTRItemAdapter@UCDriver@@@@UAEXPAX@Z	- GEN5	1	00c0f6e0	GEN5	open	
+?v00@CParam_012b23e8@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c0f940	 | ?Visit@?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEXPAX@Z	- GEN5	1	00c0f8e0	GEN5	open	
+?v00@CParam_012b2438@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c0fb40	 | ?Visit@?$PKCTRItemAdapter@UCDriverGroup@@@@UAEXPAX@Z	- GEN5	1	00c0fae0	GEN5	open	
+?v00@CParam_012b283c@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c14d70	 | ?sub_00c14d70@CClass_00c14d70@@UAEXPAUCObject_00c2cb80@@@Z	-	1	00c14d80	-	open	
+?v00@CParam_012b28c8@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c15400	 | ?Visit@?$PKCTRItemAdapter@UCEvent@@@@UAEXPAX@Z	- GEN5	1	00c153a0	GEN5	open	
+?v00@CParam_012b28d0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c154b0	 | ?Visit@?$PKCTRItemAdapter@VCEventScript@@@@UAEXPAX@Z	- GEN5	1	00c15450	GEN5	open	
+?v00@CParam_012b3aac@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c24380	 | ?Visit@?$PKCTRItemAdapter@VCPooledResource@@@@UAEXPAX@Z	- GEN5	1	00c24320	GEN5	open	
+?v00@CParam_012b3ab4@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c24430	 | ?Visit@?$PKCTRItemAdapter@VCSoundControl@@@@UAEXPAX@Z	- GEN5	1	00c243d0	GEN5	open	
+?v00@CParam_012b3abc@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c244e0	 | ?Visit@?$PKCTRItemAdapter@UCSoundEvent@@@@UAEXPAX@Z	- GEN5	1	00c24480	GEN5	open	
+?v00@CParam_012b3ba0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c249a0	 | ?Visit@?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEXPAX@Z	- GEN5	1	00c24940	GEN5	open	
+?v00@CParam_012b3bf0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c24ba0	 | ?Visit@?$PKCTRItemAdapter@UCStreamBuffer@@@@UAEXPAX@Z	- GEN5	1	00c24b40	GEN5	open	
+?v00@CParam_012b4168@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2a450	 | ?Visit@CSoundResourceResetVisitor@@UAEXPAUCSoundResource@@@Z	-	1	00c2a700	GEN5	open	
+?v00@CParam_012b4170@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2a460	 | ?Visit@CSoundResourceUpdateVisitor@@UAEXPAUCSoundResource@@@Z	-	1	00c2a750	GEN5	open	
+?v00@CParam_012b4250@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2b090	 | ?Visit@?$PKCTRItemAdapter@UCSoundResource@@@@UAEXPAX@Z	- GEN5	1	00c2b030	GEN5	open	
+?v00@CParam_012b4258@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2b130	 | ?Visit@?$PKCTRItemAdapter@UCResourceEntry@@@@UAEXPAX@Z	- GEN5	1	00c2b0d0	GEN5	open	
+?v00@CParam_012b4260@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2b1e0	 | ?Visit@?$PKCTRItemAdapter@UCGridCursor@@@@UAEXPAX@Z	- GEN5	1	00c2b180	GEN5	open	
+?v00@CParam_012b44b0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2baa0	 | ?Invoke@CEmitterDeactivateVisitor@@UAEXPAX@Z	-	1	00c2bca0	GEN5	open	
+?v00@CParam_012b4508@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2c130	 | ?Visit@?$PKCTRItemAdapter@VCSoundEmitter@@@@UAEXPAX@Z	- GEN5	1	00c2c0d0	GEN5	open	
+?v00@CParam_012b4664@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2c740	 | ?sub_00c2c740@CClass_00c2c740@@UAEXPAUCObject_00c38550@@@Z	-	1	00c2cb80	-	open	
+?v00@CParam_012b4780@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2de50	 | ?Visit@?$PKCTRItemAdapter@UCSegment@@@@UAEXPAX@Z	- GEN5	1	00c2ddf0	GEN5	open	
+?v00@CParam_012b4a58@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2f9e0	 | ?Visit@?$PKCTRItemAdapter@USSampleHeader@@@@UAEXPAX@Z	- GEN5	1	00c2f980	GEN5	open	
+?v00@CParam_012b4a60@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2fc30	 | ?Visit@?$PKCTRItemAdapter@USDriverRecord@@@@UAEXPAX@Z	- GEN5	1	00c2fbd0	GEN5	open	
+?v00@CParam_012b4a68@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2fe80	 | ?Visit@?$PKCTRItemAdapter@UCEventRecord@@@@UAEXPAX@Z	- GEN5	1	00c2fe20	GEN5	open	
+?v00@CParam_012b4c70@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c30c40	 | ?Visit@?$PKCTRItemAdapter@UCLoadMessage@@@@UAEXPAX@Z	- GEN5	1	00c30be0	GEN5	open	
+?v00@CParam_012b50d4@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c36230	 | ?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z	-	1	00c36340	GEN5	open	
+?v00@CParam_012b50dc@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c36240	 | ?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z	-	1	00c36390	GEN5	open	
+?v00@CParam_012b5130@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c36920	 | ?Visit@?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAEXPAX@Z	- GEN5	1	00c368c0	GEN5	open	
+?v00@CParam_012b51c8@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c36c80	 | ?Visit@CGridRestartVisitor@@UAEXPAX@Z	- GEN5	1	00c36db0	GEN5	open	
+?v00@CParam_012b51d8@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c36ca0	 | ?Visit@CGridEndVisitor@@UAEXPAX@Z	- GEN5	1	00c36e50	GEN5	open	
+?v00@CParam_012b52d8@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c380d0	 | ?Visit@?$PKCTRItemAdapter@VCAmbientSource@@@@UAEXPAX@Z	- GEN5	1	00c38070	GEN5	open	
+?v00@CParam_012b5528@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c3ae50	 | ?Visit@?$PKCTRItemAdapter@USDriverIndexNode@@@@UAEXPAX@Z	- GEN5	1	00c3adf0	GEN5	open	
+?v00@CParam_012b5600@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c3b3e0	 | ?Visit@?$PKCTRItemAdapter@USSampleIndexNode@@@@UAEXPAX@Z	- GEN5	1	00c3b380	GEN5	open	
+?v00@CParam_012b7c08@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c45280	 | ?Visit@?$PKCTRItemAdapter@VCAmbientEvent@@@@UAEXPAX@Z	- GEN5	1	00c45220	GEN5	open	
+?v00@CParam_012b7da8@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c46b50	 | ?Visit@?$PKCTRItemAdapter@USRegionNode@@@@UAEXPAX@Z	- GEN5	1	00c46af0	GEN5	open	
+?v00@CParam_012b7ee8@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c47890	 | ?Visit@?$PKCTRItemAdapter@VCAmbientTrigger@@@@UAEXPAX@Z	- GEN5	1	00c47830	GEN5	open	
+?v00@CParam_012b7ef0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c47940	 | ?Visit@?$PKCTRItemAdapter@VCAmbientChannel@@@@UAEXPAX@Z	- GEN5	1	00c478e0	GEN5	open	
+?v00@CPersistContext_TransferableSubComponentBase@@UAEXXZ	d_vslot_placeholder	no_address			-	1	00455f3c	-	open	
+?v00@CPixelShaderDataBase@@UAEXXZ	d_vslot_placeholder	contradiction	00a5ed00 00bfea08 00c186d0	??_GCPixelShaderData@@UAEPAXI@Z |  | ?IsArray@PKCTRMorphable@@UAEHXZ	-	1	00c17b10	GEN5	open	
+?v00@CReleaseVisitor_00c102b0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c107c0	 | ?CallSlot3_00c107c0@@YGXPAUIObject@@@Z	- GEN5	1	00c102b0	NE3	open	
+?v00@CReleasingRoot_00cab120@@UAEXXZ	d_vslot_placeholder	shifted	00ca7bb0		-	1	00cab120	-	open	wrong length
+?v00@CRootA_00c0edf0@@UAEXXZ	d_vslot_placeholder	shifted	00c0fc90	?PKCTRList_IsEqual_00c0fc90@@YG_NPAUT@@0@Z	GEN5	1	00c0edf0	GEN5	open	wrong length
+?v00@CRootB_00c0edf0@@UAEXXZ	d_vslot_placeholder	shifted	00c0f660	?PKCTRList_IsEqual_00c0f660@@YG_NPAX0@Z	GEN5	1	00c0edf0	GEN5	open	wrong length
+?v00@CRootC_00c0edf0@@UAEXXZ	d_vslot_placeholder	shifted	00c0f860	?PKCTRList_IsEqual_00c0f860@@YG_NPAUT@@0@Z	GEN5	1	00c0edf0	GEN5	open	wrong length
+?v00@CRootD_00c0edf0@@UAEXXZ	d_vslot_placeholder	shifted	00c0fa60	?PKCTRList_IsEqual_00c0fa60@@YG_NPAUT@@0@Z	GEN5	1	00c0edf0	GEN5	open	wrong length
+?v00@CRoot_00c44eb0@@UAEXXZ	d_vslot_placeholder	shifted	00c454b0	?PKCTRList_IsEqual_00c454b0@@YG_NPAX0@Z	GEN5	1	00c44eb0	GEN5	open	wrong length
+?v00@CScriptDefinitionManager@@UAEXXZ	d_vslot_placeholder	shifted	00cd4330		-	1	00cd3f00	-	open	wrong length
+?v00@CScriptDefinitionManagerBase@@UAEXXZ	d_vslot_placeholder	shifted	00c33330		-	1	00c331a0	GEN5	open	wrong length
+?v00@CScriptVisitor_00c308a0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c307d0	 | ?DoNothing_00c307d0@T@@QAEXH@Z	- NE3	1	00c308a0	NE3	open	
+?v00@CSliderVisitor_00c37bf0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c37970	 | ?Visit@CAmbientSourceUpdateVisitor@@UAEXPAVCAmbientSource@@@Z	-	1	00c37bf0	GEN5	open	
+?v00@CTCBase@@UAEXXZ	d_vslot_placeholder	contradiction	004d95cf 004dbf76 004e75bd 00687050 006d4730 0070bb80 0072a730 00784ce0 007874c0 0079bdf0 007a50f0 007b06c0 007e0db0	?CTCObstacle_ScalarDeletingDestructor@@YIPAXPAXHI@Z | ?CTCActionUseBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z | ?CTCCreatureGroup_ScalarDeletingDestructor@@YIPAXPAXHI@Z | ??_GCTCBase@@UAEPAXI@Z | ?CTCWife_scalar_deleting_destructor@@YIPAXPAVCTCWife@@HI@Z | ??_GCTCAnimationComplex@@UAEPAXI@Z | ??_GCTCActionUseBuyOrSteal@@UAEPAXI@Z | ?ScalarDeletingDestructor@CTCCreatureGroupBoastingCrowd@@QAEPAXI@	- GEN5	11	004d95eb 006cf1d0 0070bb80 0072a630 0072a730 00784b30 007874c0 0079bdf0	-	open	
+?v00@CTCFishingSpotBase_00c3cb30@@UAEXXZ	d_vslot_placeholder	contradiction	007b06c0 00c3c840 00c3cbb0	??_GCTCFishingSpot@@UAEPAXI@Z | ??_GCCodaObjectBase@@UAEPAXI@Z | ??_GCCodaContext@@UAEPAXI@Z	- NE3	1	00c3cb30	NE3	open	
+?v00@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ	d_vslot_placeholder	shifted	007e1aa0	?CTCGraphicAppearanceMultipleStaticMeshes_scalar_deleting_destructor@@YIPAXPAUCTCGraphicAppearanceMultipleStaticMeshes@@HI@Z	-	1	007e14c0	-	open	wrong length
+?v00@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	d_vslot_placeholder	shifted	007a6df0	?ScalarDeletingDestructor@CTCGraphicAppearanceReplaceableMesh@@QAEPAXI@Z	-	1	007a66a0	-	open	wrong length
+?v00@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ	d_vslot_placeholder	shifted	0077c7e0		-	1	0077c3e0	-	open	wrong length
+?v00@CTCInventoryTrade@@UAEXXZ	d_vslot_placeholder	shifted	005b320f	?CTCInventoryTrade_ScalarDeletingDestructor@@YIPAXPAXHI@Z	-	1	0059eb0c	-	open	wrong length
+?v00@CTCRandomAppearanceMorph@@UAEXXZ	d_vslot_placeholder	shifted	00728590	?ScalarDeletingDestructor@CTCRandomAppearanceMorph@@QAEPAXI@Z	-	1	00728000	-	open	wrong length
+?v00@CTorrentVisitor_00c0ea70@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c0efe0	 | 	-	1	00c0ea70	GEN5	open	
+?v00@CUIStateDef@@UAEXXZ	d_vslot_placeholder	shifted	00625160	??_GCUIStateDef@NUISystem@@UAEPAXI@Z	-	2	006250b0 00630350	-	open	wrong length
+?v00@CUndoBase_00c3d7d0@@UAEXXZ	d_vslot_placeholder	shifted	00c3cbb0	??_GCCodaContext@@UAEPAXI@Z	NE3	1	00c3d7d0	NE3	open	wrong length
+?v00@CVtable_012b44b8@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2bab0	 | ?Invoke@CEmitterCreateEntryVisitor@@UAEXPAX@Z	-	2	00c2bc60 00c2bcf0	GEN5	open	
+?v00@CVtable_012b44c0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c2bad0	 | ?Invoke@CEmitterDestroyEntryVisitor@@UAEXPAX@Z	-	2	00c2bc80 00c2bd40	GEN5	open	
+?v00@CVtable_012b50e4@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c36250	 | ?Visit@CEmitterAddCellVisitor@@UAEXPAVCAmbientEmitter@@@Z	-	2	00c362d0 00c363e0	GEN5	open	
+?v00@CVtable_012b51d0@@UAEXXZ	d_vslot_placeholder	contradiction	00bfea08 00c36c90	 | ?Visit@CGridBeginVisitor@@UAEXPAX@Z	-	2	00c36d60 00c36e00	-	open	
+?v00@CVtable_012b9584@@UAEXXZ	d_vslot_placeholder	contradiction	00c53ae0 00c698b0	??_GCReverbConstants@@UAEPAXI@Z | 	NE3	1	00c6afc0	-	open	
+?v00@CVtable_012c3224_Root@@UAEXXZ	d_vslot_placeholder	no_address			-	1	00def6a0	-	open	
+?v00@PKCTRRedblackTreeBase_00c18b20@@UAEXXZ	d_vslot_placeholder	shifted	00c18a40	?ReturnZero_00c18a40@T@@QAEHXZ	GEN5	1	00c194f0	GEN5	open	wrong length
+?v01@?$CIntelligentPointer@VCThing@@@@UAEXXZ	d_vslot_placeholder	no_address			-	2	008073d0 0094cb40	-	open	
+?v01@CCreatureAction_SummonerFlameSlice@@UAEXXZ	d_vslot_placeholder	contradiction	0099a400 00c5d5f0	 | 	-	1	00c5d790	NE3	open	
+?v01@CIntelligentPointerConstCreature@@UAEXXZ	d_vslot_placeholder	no_address			-	1	007ddf90	-	open	
+?v01@CIntelligentPointerThing@@UAEXXZ	d_vslot_placeholder	no_address			-	3	006dff30 00784b30 007ddf90	-	open	
+?v02@CCreatureAction_SummonerFlameSlice@@UAEXXZ	d_vslot_placeholder	contradiction	00692db0 00c5d600	?EditUpdate@CCreatureActionBase@@UAEXM@Z | ?ForwardToVirtual_00c5d600@T@@QAEXXZ	- GEN5	1	00c5d790	NE3	open	
+?v03@CCreatureAction_SummonerFlameSlice@@UAEXXZ	d_vslot_placeholder	contradiction	008cafa0 00c5d7f0	?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ | ?Initialize@CAudioWaveOut@@QAE_NKK@Z	-	1	00c5d790	NE3	open	
+?v04@CCreatureAction_SummonerFlameSlice@@UAEXXZ	d_vslot_placeholder	contradiction	008cad10 00c572c0	 | ?CreateReverbBuffer@CSalOutput@@UAE_NI@Z	-	1	00c5d790	NE3	open	
+?what@exception@@UBEPBDXZ	d_function_no_table_from_vftable_rtti	no_address			-	1	00ab3810	-	open	
+@LACING_ADJUST@4	a_split	no_address	00c9cb60	?Math_ComputeByteChunkCount@@YIHH@Z	-	4	00c9cb40 00c9cc60 00c9cff0 00c9da80	-	open	
+@swd_findbest@4	d_c_symbol_no_table	differs_only			-	1	00c071b0	-	open	
+_ATH	b_missing_data_data	data	0139de60		-	2	00c91ab0 00c92660	-	open	
+_CLSID_TF_LangBarMgr	b_missing_data_rdata	data	012c0c74		-	1	00cb3570	-	open	
+_FLOOR1_fromdB_LOOKUP	b_missing_data_data	data	013abe28		-	2	00ca1e80 00ca3420	-	open	
+_IID_IPinFlowControl		no alias line			-	0			open	
+_IID_ITfLangBarMgr	b_missing_data_rdata	data	012c0ff4		-	1	00cb3570	-	open	
+_ScaleGlobalIntToInt64_0066fab0_Scale	b_missing_data_data	data	0137ea24		-	1	0066fab0	-	open	
+__fetch_and_process_packet@16	a_split	differs_only	00c8a540		-	28	00c89c10 00c89c80 00c89cb0 00c89d70 00c89e80 00c8a0a0 00c8a1d0 00c8a4b0	- NE3	open	
+__floor_P	b_missing_data_data	data	013a3dc8		-	9	00c8dfb0 00c8e2e0 00c8e580 00c8e880 00c8f200 00c8f5f0 00c8f650 00c8ff00	-	open	
+__imp__GetLocalTime@4	c_import	data	0143fe18		-	1	0055d180	-	open	
+__imp__strstr	c_import	data	0143ffdc		-	1	00c0ce50	-	open	
+__mapping_P	b_missing_data_data	data	013a3ddc		-	6	00c8dfb0 00c8e2e0 00c8e580 00c8e880 00c8eda0 00c90cb0	-	open	
+__ov_getlap@20	a_split	target	00c8c240		-	5	00c8bf90 00c8c240 00c8c3e0 00c8c580 00c8c730	- NE3	open	the row's name is not external in its object
+__residue_P	b_missing_data_data	data	013a3dd0		-	10	00c8dfb0 00c8e2e0 00c8e580 00c8e880 00c8f200 00c8f5f0 00c8f650 00c8ff00	- B	open	
+_bark_noise_hybridmp@24	a_split	target	00c931d0		-	2	00c931d0 00c93c40	NE3	open	the row's name is not external in its object
+_c_dfDIJoystick	b_missing_data_rdata	data	012ae20c		-	1	00ab6b10	-	open	
+_c_dfDIMouse	b_missing_data_rdata	data	012adbf4		-	1	00ab5710	-	open	
+_c_dfDIMouse2	b_missing_data_rdata	data	012addfc		-	1	00ab5710	-	open	
+_fable_operator_delete	d_c_symbol_no_table	no_address			-	1	004549b2	NE3	open	
+_local_book_besterror@8	a_split	target	00ca02b0		-	2	00ca02b0 00ca0620	NE3	open	the row's name is not external in its object
+_mdct_butterflies	defined	no_address			-	1	00c9c500	-	open	
+_mdct_butterfly_32	a_split	no_address	00c9c000		-	6	00c9c000 00c9c1e0 00c9c2f0 00c9c400 00c9c620 00c9c870	NE3	open	
+_mdct_butterfly_first	a_split	no_address	00c9c1e0		-	6	00c9c000 00c9c1e0 00c9c2f0 00c9c400 00c9c620 00c9c870	NE3	open	
+_mdct_butterfly_generic	d_c_symbol_no_table	no_address			-	1	00c9c1e0	NE3	open	
+_static_bl_desc	b_missing_data_data	data	0139c8d8		-	16	00c03ee0 00c03f50 00c04020 00c04260 00c04340 00c04850 00c04b70 00c05040	-	open	
+_timeSetEvent@20	c_crt_lib	target	00cb0c10		-	1	00ca6f90	-	open	library function that no library of the link gives
+_vwin	b_missing_data_data	data	013abd90		-	2	00c9ea70 00c9ea80	-	open	

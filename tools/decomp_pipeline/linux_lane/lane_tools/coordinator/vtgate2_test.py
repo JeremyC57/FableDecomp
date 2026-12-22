@@ -98,6 +98,10 @@ try:
         r=run(obj([(a[0],b[1]),(b[0],a[1])]),tree(lambda x: x.replace(a[0]+'\t%08x'%a[2],a[0]+'\t@').replace(b[0]+'\t%08x'%b[2],b[0]+'\t%08x'%a[2]).replace(a[0]+'\t@',a[0]+'\t%08x'%b[2])))
         chk('MISTAKE the two tables of the class exchanged, slots included',isbad(r,'BAD no base '),r)
     chk('a class with several bases was found',done==1,'')
+    # 3b. slots whose landed row is a vendor library function: the name stands in its proof line, not in a Leaf line (0x00CA6340 0x00CA6350 0x00CA6360)
+    V='??_7CBaseRenderer@@6BIAMovieSetup@@@'; vs=['?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z','?AddRef@CBaseFilter@@W3AGKXZ','?Release@CBaseFilter@@W3AGKXZ',NM['00caaea0'],NM['00caaf10']]
+    r=run(obj([(V,vs)])); chk('slots of vendor library rows, named by their proof lines: OK',good(r),r)
+    r=run(obj([(V,[vs[0],vs[2],vs[1]]+vs[3:])])); chk('MISTAKE two of them exchanged',isbad(r,'  1 BAD 00ca6350') and '  2 BAD 00ca6360' in r and vs[1] in r,r)
     # 4. vtbetter
     def tab(s,st,va='01000000',k=2,bl=()): return '%s'%s+(' retail %s slots %d %s notes 0'%(va,k,st) if st in ('OK','BAD') else ' '+st)+''.join('\n  '+x for x in bl)
     def out(*t): return '\n'.join(list(t)+['GATE2 '+('OK' if all(' OK notes' in x.split('\n')[0] for x in t) else 'BAD')])+'\n'
