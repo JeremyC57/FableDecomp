@@ -1,0 +1,8 @@
+address	leaf
+00405bc0	?__copy_trivial_backward@std@@YIPAXPBX0PAX@Z
+00560bb0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z
+00567560	??0?$vector@DV?$allocator@D@std@@@std@@QAE@IABDABV?$allocator@D@1@@Z
+009ccb20	?WritePadding@CBankFile_Retail@@QAEXK@Z
+00a5b590	??0CCachedFile@@QAE@J@Z
+00ac85d0	?CollapseSegments@COptimisedPrimitive@@QAEXM@Z
+00826420	??_GCCachedFile@@UAEPAXI@Z

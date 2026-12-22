@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+00405bc0	?__copy_trivial_backward@std@@YIPAXPBX0PAX@Z	?__copy_trivial_backward@std@@YIPAXPBX0PAX@Z
+00560bb0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z
+00567560	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z	??0?$vector@DV?$allocator@D@std@@@std@@QAE@IABDABV?$allocator@D@1@@Z
+009ccb20	?WritePadding@CBankFile_Retail@@QAEXK@Z	?WritePadding@CBankFile_Retail@@QAEXK@Z	??0CByteArray@@QAE@KABEABUCRetailAllocator@@@Z	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z
+00a5b590	??0CCachedFile@@QAE@J@Z	??0CCachedFile@@QAE@J@Z	??0CByteArray@@QAE@KABEABUSAllocator@@@Z	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z
+00ac85d0	?CollapseSegments@COptimisedPrimitive@@QAEXM@Z	?CollapseSegments@COptimisedPrimitive@@QAEXM@Z	??0CByteArray@@QAE@KABEABUSAllocator@@@Z	??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z
+00826420	?ScalarDeletingDestructor@CCachedFile@@QAEPAXI@Z	??_GCCachedFile@@UAEPAXI@Z	?Dtor@CCachedFile@@QAEXXZ	??1CCachedFile@@UAE@XZ

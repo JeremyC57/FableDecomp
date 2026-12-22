@@ -2955,3 +2955,9 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_21, 17 rows, 16 tracker moves, no header edit, no Option S. Full gate PASS at c53b176674, kit_tests 17 rows, 0 not PASS; step 6b counts 17 definers, 17 identical.
   B's separate review: 17 of 17 rows recompiled. Differing pick-any copies: five in 0x007BDD77 and one in 0x00580194, all six there at HEAD too (README, "Differing copies").
   Please look at: 0x007BE7EA and 0x00A6B620 turn from strong to pick-any; four rows get real self names (0x007E1EB0, 0x0057ADB8, 0x007BD2A7, 0x00A6AAA0, each in both PDBs).
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_VECFILL_1, 7 rows, 4 tracker moves, no header edit, Option S for one row. Full gate PASS at 61ffd082fe, kit_tests 7 rows, 0 not PASS.
+  B's separate review: 7 of 7 rows recompiled.
+  Please look at: step 6b counts 40 definers, 38 identical. The other two are copies of 0x00826420 (??_GCCachedFile) in landed 0x00A5B710 and 0x00A5B760, there at HEAD and not touched by the kit; DIFFCOPY_OK.txt has the reason.
+  0x00826420 is the one row A granted on 2026-12-22 04:22 UTC (thin deleting-destructor row of 0x00826380), with one PK_DEBT line for a ~CAFile copy that 0x00826380 emits at HEAD.
+  0x00405BC0 (std::__copy_trivial_backward) turns from strong to pick-any; all 41 landed copies are identical.
