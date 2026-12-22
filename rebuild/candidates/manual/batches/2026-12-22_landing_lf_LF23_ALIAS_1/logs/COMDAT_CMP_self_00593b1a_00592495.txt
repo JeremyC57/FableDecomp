@@ -1,0 +1,7 @@
+selection	2	2	same
+size	37	37	same
+value	0	0	same
+bytes	d7e609623cd9c62b9af1a1d4e1f40df414627851	d7e609623cd9c62b9af1a1d4e1f40df414627851	same
+relocs	1	1	same
+  reloc	+5	type 20	?_M_create_node@?$list@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@ABU?$pair@PAVCComponent@NUISystem@@PAV12@@2@@Z
+IDENTICAL

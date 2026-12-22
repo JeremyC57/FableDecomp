@@ -1,0 +1,9 @@
+# leaf ??1?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAPAVCComponent@NUISystem@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@PAPAVCComponent@NUISystem@@@std@@QAEXPAPAPAVCComponent@NUISystem@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?buffer_size@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAPAVCComponent@NUISystem@@PAPAV12@V?$allocator@PAPAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@IPAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+EQ	EQ	0059aa64	a,b	pickany	33	33	y	y	?_M_destroy_nodes@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAPAVCComponent@NUISystem@@0@Z

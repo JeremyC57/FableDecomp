@@ -1,0 +1,6 @@
+??0?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABU01@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?_M_create_node@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@2@@Z
+?allocate@?$allocator@U?$_List_node@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@std@@@std@@QAEPAU?$_List_node@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@IPBX@Z

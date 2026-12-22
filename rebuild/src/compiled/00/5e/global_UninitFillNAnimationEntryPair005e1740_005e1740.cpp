@@ -1,53 +1,159 @@
-// _global::UninitFillN_AnimationEntryPair_005e1740(CAnimationEntryPair* first, unsigned int n, const CAnimationEntryPair& x, const __false_type&) -- STLport __uninitialized_fill_n<pair<unsigned long, CAnimationEntry>*>: copy-construct n keyed animation entries (add a reference to the component map), return first + n
-// Leaf: UninitFillN_AnimationEntryPair_005e1740
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E1740, length 69 bytes (+11 int3 pad), `ret 8`.
-// Callers: 0x005E189A (0x005E1820's neighbour region: the landed std::fill<pair<unsigned long, CAnimationEntry>*> 0x005E1820
-//   is the assignment counterpart of this element), 0x005E3296 (landed vector<Element>::_M_insert_overflow 0x005E31F0,
-//   20-byte element with the counted pointer last) and 0x005E33C3 (resize 0x005E32F0).
-// Identity: the catalog label `_Uninit_fill_n<pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>*, ...>` is
-//   propagated. Types from Ego_r.pdb as the landed 0x005E1820: CAnimationEntry (16 bytes) = BankIndex +0, AnimName
-//   CDefString +4, GroupName CDefString +8, Components CIVCountedPointer<CAnimComponentMap> +0xC (count at +4 of the map);
-//   the pair is 20 bytes (first +0, second +4).
-// Shape: STLport 4.x `__uninitialized_fill_n(first, n, x, const __false_type&)`, `__fastcall` (first in ecx -> eax as `cur`,
-//   n in edx -> ecx counted down, &x on the stack -> edx loaded once). STLport pair's memberwise user copy constructor over
-//   a member whose implicit copy is non-trivial keeps a second induction register at &second + 8 (`lea esi,[eax+0Ch]`,
-//   GOTCHAS 00769000); the key, BankIndex and the two one-word CDefStrings, then `P(x.P) { if (P) ++P->m_count; }`;
-//   placement-new null test.
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
-
-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
-
-class CAnimComponentMap { public:                      // CIVCountedPointeeBase-derived: vptr, intrusive count
-    void* __vftable;                            // +0x00
-    long  m_count;                              // +0x04
+// struct std::pair<unsigned long, class CAnimationEntry> * __fastcall std::__uninitialized_fill_n<struct std::pair<unsigned long, class CAnimationEntry> *, unsigned int, struct std::pair<unsigned long, 
+// Leaf: ??$__uninitialized_fill_n@PAU?$pair@KVCAnimationEntry@@@std@@IU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E1740; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x005E32F0 () binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?UninitFillN_AnimationEntryPair_005e1740@@YIPAUCAnimationEntryPair@@PAU1@IABU1@ABU__false_type@@@Z.
+// Model: the caller 0x005E32F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
+// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
+#include "fable_compiler.h"
+inline void* operator new(unsigned int, void* __p) throw() { return __p; }
+class CAnimComponentMap { public:                                  
+    virtual void v00();
+    virtual void Delete();                                  
+    long IVRefCount;                                        
 };
-
-struct CIVCountedPointer_CAnimComponentMap {    // CIVCountedPointer<CAnimComponentMap>
-    CAnimComponentMap* Object;
-    CIVCountedPointer_CAnimComponentMap(const CIVCountedPointer_CAnimComponentMap& x) : Object(x.Object) { if (Object) ++Object->m_count; }
+template <class T> class CIVCountedPointer { public:               
+    T* Object;
+    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+    {
+        if (Object)
+            ++Object->IVRefCount;
+    }
+    FABLE_FORCEINLINE void Release()
+    {
+        T* object = Object;
+        if (object) {
+            if (--object->IVRefCount == 0)
+                object->Delete();
+            Object = 0;
+        }
+    }
+    ~CIVCountedPointer() { Release(); }
+    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+    {
+        if (Object != other.Object) {
+            Release();
+            Object = other.Object;
+            if (Object)
+                ++Object->IVRefCount;
+        }
+        return *this;
+    }
 };
-
-class CDefString { public:                             // one word (Ego_r.pdb: TablePos)
-    long TablePos;                              // +0x00
+class CDefString { public:                                         
+    long TablePos;                                          
 };
-
-class CAnimationEntry { public:                        // 16 bytes
-    long                                BankIndex;     // +0x00
-    CDefString                          AnimName;      // +0x04
-    CDefString                          GroupName;     // +0x08
-    CIVCountedPointer_CAnimComponentMap Components;    // +0x0C
+class CAnimationEntry { public:                                    
+    long                                 BankIndex;         
+    CDefString                           AnimName;          
+    CDefString                           GroupName;         
+    CIVCountedPointer<CAnimComponentMap> Components;        
 };
-
-struct CAnimationEntryPair {                    // std::pair<unsigned long, CAnimationEntry>, 20 bytes
-    unsigned long   first;                      // +0x00
-    CAnimationEntry second;                     // +0x04
-    CAnimationEntryPair(const CAnimationEntryPair& o) : first(o.first), second(o.second) { }
+namespace std {
+template <class _T1, class _T2> struct pair {               
+    _T1 first;
+    _T2 second;
+    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
 };
-
-CAnimationEntryPair* __fastcall UninitFillN_AnimationEntryPair_005e1740(CAnimationEntryPair* first, unsigned int n, const CAnimationEntryPair& x, const __false_type&)
-{
-    CAnimationEntryPair* cur = first;
-    for (; n > 0; --n, ++cur)
-        new (cur) CAnimationEntryPair(x);
-    return cur;
+struct __false_type { __false_type() { } };
+struct random_access_iterator_tag { random_access_iterator_tag() { } };
+template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+#pragma auto_inline(off)
+template <class _InputIter, class _ForwardIter>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+{                                                                                  
+    _ForwardIter __cur = __result;
+    for (; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
 }
+template <class _ForwardIter, class _Size, class _Tp>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+{                                                                                  
+    _ForwardIter __cur = __first;
+    for (; __n > 0; --__n, ++__cur)
+        _Construct(&*__cur, __x);
+    return __cur;
+}
+template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
+{                                                                                  
+    for (_Distance __n = __last - __first; __n > 0; --__n)
+        *--__result = *--__last;
+    return __result;
+}
+template <class _ForwardIter, class _Tp>
+__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+{                                                                                  
+    for (; __first != __last; ++__first)
+        *__first = __val;
+}
+#pragma auto_inline(on)
+template <class _ForwardIter, class _Size, class _Tp>
+FABLE_FORCEINLINE _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+{
+    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+}
+template <class _Tp>
+FABLE_FORCEINLINE _Tp* __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+{
+    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
+template <class _Tp> class allocator {
+public:
+    allocator() { }
+};
+template <class _Value, class _Tp, class _MaybeReboundAlloc>
+class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+public:
+    _Value _M_data;
+};
+template <class _Tp, class _Alloc> class _Vector_base {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+};
+template <class _Tp, class _Alloc = allocator<_Tp> >
+class vector : protected _Vector_base<_Tp, _Alloc> {
+public:
+    typedef unsigned int size_type;
+    typedef _Tp* pointer;
+    typedef __false_type _TrivialAss;
+    typedef __false_type _IsPODType;
+    protected:
+    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+                            bool __atend = false);                                
+    public:
+    void _M_fill_insert(pointer __position, size_type __n, const _Tp& __x);
+};
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, const _Tp& __x)
+{
+    if (__n != 0) {
+        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
+            _Tp __x_copy = __x;
+            const size_type __elems_after = this->_M_finish - __position;
+            pointer __old_finish = this->_M_finish;
+            if (__elems_after > __n) {
+                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, _IsPODType());
+                this->_M_finish += __n;
+                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, _TrivialAss());
+                fill(__position, __position + __n, __x_copy);
+            } else {
+                uninitialized_fill_n(this->_M_finish, __n - __elems_after, __x_copy);
+                this->_M_finish += __n - __elems_after;
+                __uninitialized_copy(__position, __old_finish, this->_M_finish, _IsPODType());
+                this->_M_finish += __elems_after;
+                fill(__position, __old_finish, __x_copy);
+            }
+        } else
+            _M_insert_overflow(__position, __x, _IsPODType(), __n);
+    }
+}
+}
+
+template std::pair<unsigned long, CAnimationEntry> * __fastcall std::__uninitialized_fill_n<std::pair<unsigned long, CAnimationEntry> *, unsigned int, std::pair<unsigned long, CAnimationEntry> >(std::pair<unsigned long, CAnimationEntry> *, unsigned int, std::pair<unsigned long, CAnimationEntry> const &, std::__false_type const &);

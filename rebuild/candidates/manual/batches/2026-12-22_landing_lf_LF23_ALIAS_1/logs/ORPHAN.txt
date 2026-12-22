@@ -1,0 +1,28 @@
+orphan check: 23 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14733 live self addresses added)
+orphan check: 23 symbols lose their last address
+orphan check: 160 landed candidate objects
+orphan check: preprocessor cache 160 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 160 hits, 0 compiled ($S/orphan_cache)
+  ?AllocateInsertNode_00593ade@@YGPAUInsertNode_00593ade@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateInsertNode_00593b1a@@YGPAUInsertNode_00593b1a@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_helper_004dba39@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCarryable_OnKill@@YIXPAUList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeBuffer@CPointerArrayOwner_0059ac77@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeChunk@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeElements@@YGXPAPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeNode@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeNode_00450747@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeNode_00450828@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_Create@@YGPAPAUInsertNode_00593b1a@@PAPAU1@PAU1@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_8@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseThing@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_AnimationEntryPair_005e1740@@YIPAUCAnimationEntryPair@@PAU1@IABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpperBound_CVectorMap_00447ce0@CVectorMap_00447ce0@@QAEPAUSEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CTextureVector@@QAEPAVCTexture@@PAV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?freeNode@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?freefn@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?helper_4dd383@@YGXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  @FableIsAlive_65d55f@4: 0 landed objects define or reference it, 0 not cleared
+  @OnReadFinished_2@4: 0 landed objects define or reference it, 0 not cleared
+  @helper_4db795@4: 0 landed objects define or reference it, 0 not cleared
+  _Freer@4: 0 landed objects define or reference it, 0 not cleared

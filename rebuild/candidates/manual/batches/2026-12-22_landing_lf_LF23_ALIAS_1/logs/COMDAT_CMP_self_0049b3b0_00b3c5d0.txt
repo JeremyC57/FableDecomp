@@ -1,0 +1,8 @@
+selection	2	2	same
+size	104	104	same
+value	0	0	same
+bytes	019385a298fded4473ebd1117348ae4a15a16520	019385a298fded4473ebd1117348ae4a15a16520	same
+relocs	2	2	same
+  reloc	+27	type 20	??4CTexture@@QAEABV0@ABV0@@Z
+  reloc	+43	type 20	?Uninitialise@CTexture@@QAEXXZ
+IDENTICAL

@@ -1,0 +1,7 @@
+??1?$_STLP_alloc_proxy@IPAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAPAVCComponent@NUISystem@@PAPAV12@V?$allocator@PAPAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$allocator@PAPAVCComponent@NUISystem@@@std@@QAE@XZ
+??1?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ
+?buffer_size@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@SAIXZ
+?deallocate@?$allocator@PAPAVCComponent@NUISystem@@@std@@QAEXPAPAPAVCComponent@NUISystem@@I@Z
+?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z

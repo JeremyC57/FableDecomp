@@ -1,31 +1,17 @@
-// CPointerArrayOwner_0059ac77::FreeBuffer() -- free the owned pointer elements, then the block itself
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059AC77, oracle length 40 bytes.
-// Callees: the element freeing loop @ 0x0059AA64 (`__stdcall`-shaped: ret 8, frees every non-null pointer in [first, last)),
-//          free @ 0x00BFEA14 (__cdecl, `pop ecx`).  Size-optimised translation unit (`#pragma optimize("s", on)`).
-//
-// Retail bytes:  push esi ; mov esi,ecx ; cmp dword ptr [esi+20h],0 ; je E ; mov eax,[esi+1Ch] ; add eax,4 ; push eax ; push dword ptr [esi+0Ch] ; call FreeElements ;
-//                mov esi,[esi+20h] ; test esi,esi ; je E ; push esi ; call free ; pop ecx ; E: pop esi ; ret
-// The same shape as the landed CBankFileAsyncData::FreeBuffer bodies (0x0040F470 ..) built for size:
-// the argument is pushed straight from memory and the free's argument popped into ecx.  The
-// element range is [m_pElements, m_pElementsEnd + 4) -- one past the stored end pointer.
+// public: __thiscall std::_Deque_base<class NUISystem::CComponent *, class std::allocator<class NUISystem::CComponent *>>::~_Deque_base<class NUISystem::CComponent *, class std::allocator<class NUISyste
+// Leaf: ??1?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059AC77; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x005954AD (NUISystem::CFrontEndManager::~CFrontEndManager) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?FreeBuffer@CPointerArrayOwner_0059ac77@@QAEXXZ.
+// Model: the caller 0x005954AD's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
+#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
+#define FABLE_RETAIL_COBSERVER_DESTRUCTOR
+#define FABLE_RETAIL_CMANAGER_CLEAR
+#include "engine/CFrontEndManager.h"
+#include "engine/NUISystem_CManager.h"
+
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void* block);                                  // 0x00BFEA14
-void __stdcall FreeElements(void** first, void** last);                      // 0x0059AA64
-
-struct CPointerArrayOwner_0059ac77 {
-    unsigned char _pad[0x0c];
-    void** m_pElements;        // +0x0c
-    unsigned char _pad2[0x0c];
-    void** m_pElementsEnd;     // +0x1c
-    void*  m_pBlock;           // +0x20
-    void FreeBuffer();         // 0x0059AC77
-};
-
-void CPointerArrayOwner_0059ac77::FreeBuffer()
-{
-    if (m_pBlock != 0) {
-        FreeElements(m_pElements, m_pElementsEnd + 1);
-        if (m_pBlock != 0)
-            free(m_pBlock);
-    }
-}
+template  std::_Deque_base<NUISystem::CComponent *, std::allocator<NUISystem::CComponent *> >::~_Deque_base<NUISystem::CComponent *, std::allocator<NUISystem::CComponent *> >();

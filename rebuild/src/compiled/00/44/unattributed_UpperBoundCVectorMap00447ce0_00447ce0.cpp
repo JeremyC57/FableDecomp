@@ -1,39 +1,25 @@
-// CVectorMap_00447ce0::UpperBound(const long&) -- binary search for the first 12-byte entry whose signed dword key at +0 is greater than the key
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00447CE0, oracle length 82 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,[ecx] ; mov ecx,[ecx+4] ; sub ecx,esi ; mov eax,magic ; imul ecx ; sar edx,k ; mov ecx,edx ; shr ecx,1Fh ; add ecx,edx ; test ecx,ecx ; jle R ; mov eax,[key] ; push ebx ; push edi ; mov edi,[eax] ; L: mov eax,ecx ; cdq ; sub eax,edx ; sar eax,1 ; lea edx,[eax*N] ; mov ebx,[esi+edx*4] ; cmp edi,ebx ; lea edx,[esi+edx*4] ; jl H ; lea esi,[edx+0xc] ; or edx,-1 ; sub edx,eax ; add ecx,edx ; jmp T ; H: mov ecx,eax ; T: test ecx,ecx ; jg L ; pop edi ; pop ebx ; R: mov eax,esi ; pop esi ; ret 4
-// Dinkumware `upper_bound` over the map's contiguous 12-byte entries (count = byte span divided
-// by 12 through the multiply-by-reciprocal idiom): halve the count, and unless the key is less
-// than the middle entry's key step past the middle (`count -= half + 1`), else keep the lower
-// half; the key reference is read once. The negated comparison puts the advance in the
-// fall-through block. The manifest label is propagated; the entry's payload is opaque. One of
-// 8 bodies of this shape.
-struct SEntry {
-    long m_key;                            // +0 signed key
-    unsigned char _payload[0xc - 4];
-};
+// public: struct std::pair<enum EGameAction, class CCountedPointer<class CInputTypeBase const>> const * __thiscall CVectorMap<enum EGameAction, class CCountedPointer<class CInputTypeBase const>, class C
+// Leaf: ?UpperBound@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QBEPBU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@ABW4EGameAction@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00447CE0; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x00446D10 (CGamePlayerInterface::IsControlInputSharedBetweenGameActions) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?UpperBound_CVectorMap_00447ce0@CVectorMap_00447ce0@@QAEPAUSEntry@@ABJ@Z.
+// Model: the caller 0x00446D10's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
+#define FABLE_RETAIL_SHARED_CONTROLS_PASS29
+#define FABLE_RETAIL_COMBAT_INPUT_PASS26
+#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CVECTORMAP_INLINE_CONST_LOWERBOUND
+#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
+#include "engine/EGameAction.h"
+#include "engine/CInputTypeBase.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CVectorMap.h"
+#include "engine/CGamePlayerInterface.h"
 
-struct CVectorMap_00447ce0 {
-    SEntry* m_begin;
-    SEntry* m_end;
-    SEntry* UpperBound_CVectorMap_00447ce0(const long& key);
-};
-
-SEntry* CVectorMap_00447ce0::UpperBound_CVectorMap_00447ce0(const long& key)
-{
-    SEntry* first = m_begin;
-    long count = m_end - m_begin;
-    while (0 < count) {
-        long half = count / 2;
-        SEntry* mid = first + half;
-        if (!(key < mid->m_key)) {
-            first = ++mid;
-            count -= half + 1;
-        }
-        else
-            count = half;
-    }
-    return first;
-}
+template std::pair<EGameAction, CCountedPointer<CInputTypeBase const> > const * CVectorMap<EGameAction, CCountedPointer<CInputTypeBase const>, CKeyPairCompareLess<EGameAction, CCountedPointer<CInputTypeBase const> > >::UpperBound(EGameAction const &) const;

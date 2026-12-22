@@ -1,0 +1,8 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	7b26d3a975e0c9a114ee50fa3498e648a3cc4d18	7b26d3a975e0c9a114ee50fa3498e648a3cc4d18	same
+relocs	2	2	same
+  reloc	+14	type 20	?_M_destroy_nodes@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAPAVCComponent@NUISystem@@0@Z
+  reloc	+21	type 20	_free
+IDENTICAL

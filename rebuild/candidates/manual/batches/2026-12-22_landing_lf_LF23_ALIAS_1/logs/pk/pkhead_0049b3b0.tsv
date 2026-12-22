@@ -1,0 +1,8 @@
+# leaf ?erase@CTextureVector@@QAEPAVCTexture@@PAV2@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCTexture@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??$__copy@PAVCTexture@@PAV1@H@@YAPAVCTexture@@PAV0@00ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?copy@@YAPAVCTexture@@PAV1@00@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?_Destroy@@YAXPAVCTexture@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?_Destroy@@YAXPAVCTexture@@0@Z

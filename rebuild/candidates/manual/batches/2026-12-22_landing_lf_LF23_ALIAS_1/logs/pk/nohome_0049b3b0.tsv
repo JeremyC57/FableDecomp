@@ -1,0 +1,11 @@
+??$_Destroy@PAVCTexture@@@std@@YAXPAVCTexture@@0@Z
+??$_Destroy@VCTexture@@@std@@YAXPAVCTexture@@@Z
+??$__copy_ptrs@PAVCTexture@@PAV1@@std@@YAPAVCTexture@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVCTexture@@V1@@std@@YAXPAVCTexture@@00@Z
+??$__destroy_aux@PAVCTexture@@@std@@YAXPAVCTexture@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1CTexture@@QAE@XZ
+??_GCTexture@@QAEPAXI@Z

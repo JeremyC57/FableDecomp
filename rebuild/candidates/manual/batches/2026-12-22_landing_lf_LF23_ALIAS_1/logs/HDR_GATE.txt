@@ -1,0 +1,8 @@
+NOTE	rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp: new local class CBlendedParticleEffectSet (no shared header)
+NOTE	rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp: gains SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h): owner cleanup exception (LOCAL_MODEL_CLEANUP.tsv)
+NOTE	rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp: new local class _STLP_alloc_proxy (no shared header)
+NOTE	rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp: new local class _Vector_base (no shared header)
+NOTE	rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp: new local class allocator (no shared header)
+NOTE	rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp: new local class pair (no shared header)
+NOTE	rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp: new local class random_access_iterator_tag (no shared header)
+NOTE	rebuild/src/compiled/00/5e/global_UninitFillNAnimationEntryPair005e1740_005e1740.cpp: new local class vector (no shared header)

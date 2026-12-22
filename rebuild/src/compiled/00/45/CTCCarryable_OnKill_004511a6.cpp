@@ -1,25 +1,15 @@
-#pragma optimize("s",on)
-// Leaf: OnKill
-struct Node {
-    Node* v0;     // +0
-    int   v4;     // +4
-    Node* v8;     // +8
-    Node* vc;     // +0xc
-};
-struct List {
-    Node* head;   // +0
-    int   node;   // +4
-};
-extern void __stdcall FreeNode(int p);
+// public: void __thiscall std::_Rb_tree<enum EOpinionAttitudeType, struct std::pair<enum EOpinionAttitudeType const, bool>, struct std::_Select1st<struct std::pair<enum EOpinionAttitudeType const, bool>
+// Leaf: ?clear@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004511A6; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_ALIAS_1; best evidence, one source): the retail caller 0x0045E694 (public: class std::_Rb_tree<enum EOpinionAttitudeType, struct std::pair<enum EOpinionAttit) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?CTCCarryable_OnKill@@YIXPAUList@@@Z.
+// Model: the caller 0x0045E694's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
+#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
+#include "stlport/fable_map.h"
+#include "engine/EOpinionAttitudeType.h"
 
-void __fastcall CTCCarryable_OnKill(List* self)
-{
-    if (self->node) {
-        Node* n = self->head;
-        FreeNode(n->v4);
-        self->head->v8 = self->head;
-        self->head->v4 &= 0;
-        self->head->vc = self->head;
-        self->node &= 0;
-    }
-}
+#pragma optimize("s", on)
+template void std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool> >, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, bool> > >::clear();
