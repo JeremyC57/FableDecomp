@@ -1,5 +1,0 @@
-symbol	reason
-?insert@CIteratorVector@@QAEXPAUCPrimitiveIterator@@KABU2@@Z	respell_batch: the text census greps `CIteratorVector::insert`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BBD950
-_Forward	respell_batch: the text census greps `?::?`, which also matches 2005 other landed rows and 821 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00616870
-@Is_94b330@8	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0094B330
-?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	respell_batch: the text census greps `CRetailVector_pod8::erase`, which also matches 25 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BBD7B0
