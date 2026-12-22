@@ -2800,3 +2800,5 @@ date	account	item	kind	status	note
 2026-12-22	B	00938db0	naming	claimed	B_CALLTARGETS_1: twin of 009438f0
 2026-12-22	B	004786cf	naming	claimed	B_VECCLEAR_1: copy of ??_GCAbilityTrackDef
 2026-12-22	B	00c21f30,00c133d0	naming	released	to A: NE3_EVENT_SET_1
+2026-12-22	B	rebuild/include/engine/CTCActivationReceptorBase.h	naming	claimed	B_CALLTARGETS_2: add-only opt-in FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ADDTRIGGER
+2026-12-22	B	00a5dee0	naming	released	B_CALLTARGETS_1: its present name is right, no edit needed
