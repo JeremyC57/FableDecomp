@@ -17,7 +17,7 @@ generator, and plays the link (check_link.py) to see which definition every name
             evidence for that is worked out again (decide() of gen_data.py)
   gaps      such a word that belongs to no name and to no string must be zero
 Prints one line per check and the first errors; writes errors.tsv and notes.tsv (variables of other objects with several retail addresses or another
-first value, which no alias of gen_data.py leads to). Exit 1 on an error."""
+first value, which no alias of gen_data.py leads to: object that supplies it, name, what, retail addresses, uses as object@address). Exit 1 on an error."""
 import argparse
 import bisect
 import collections
@@ -114,8 +114,10 @@ def judge(state, data, alias):
     for x, w, add, t, u, o in uses_:
         by, y = C.bind(x, {x: w} if w else None)
         R.append((by or "", y, add, t, u, o))
-        if y.startswith("??_7"):
-            (tables if x == y else through)[y].add(t)
+        if y.startswith("??_7") and x == y:
+            tables[y].add(t)
+        elif x != y:
+            through[y].add(t)
     # one distance per section: the most frequent one is taken, the others are errors
     votes = collections.defaultdict(collections.Counter)
     for by, x, add, t, u, o in R:
@@ -148,7 +150,7 @@ def judge(state, data, alias):
             most[x] = max(most[x], add)
     n["names without a readable use"] = len(set(mine) - set(read))
     for x, ts in through.items():
-        if x in led:
+        if x in led and x.startswith("??_7"):
             own_ = tables[x] or G["written"].get(x) or {G["rtti"].get(U.rtti.expand(x))} - {None}
             n["tables behind an alias"] += 1
             if not own_:
@@ -166,16 +168,19 @@ def judge(state, data, alias):
             continue
         n["object variables"] += 1
         w = D.width(b, s)
-        t = min(ts)
         own += [(y, y + w, x) for y in ts]
         d = b.data(s[1])[s[2]:s[2] + w] if s[1] > 0 and b.secs[s[1] - 1][9] & 0x40 else b"\0" * w
         m = {i for ra, _, rt in (b.relocs(s[1]) if s[1] > 0 else ()) for i in range(ra - s[2], ra - s[2] + 4)}
-        r = [(pe.read(t + i, 1) or b"\0")[0] for i in range(w)]
-        bad = "several retail addresses" if len(ts) > 1 else "another first value than retail" if any(i not in m and r[i] != d[i] for i in range(w)) else ""
+        differ = [y for y in sorted(ts) if any(i not in m and (pe.read(y + i, 1) or b"\0")[0] != d[i] for i in range(w))]
+        if D.CONSTANT.match(x):                          # read only and named after its value: only the value counts
+            n["compiler constants with several retail addresses"] += len(ts) > 1
+            ts = set(differ or ts)
+        bad = "another first value than retail" if differ and (len(ts) == 1 or D.CONSTANT.match(x)) else "several retail addresses" if len(ts) > 1 and not D.CONSTANT.match(x) else ""
         if bad:
             n["object variables with " + bad] += 1
-            notes.append((o, x, bad, " ".join("%08x" % y for y in sorted(ts))))
-            if x in led:
+            who = sorted({"%s@%08x" % (z, u) for by, y, add, t, u, z in R if (by, y) == (o, x) and t in ts})
+            notes.append((o, x, bad, " ".join("%08x" % y for y in sorted(ts)), " ".join(who)))
+            if x in led and (not D.CONSTANT.match(x) or ts & through[x]):
                 err("object", x, o, bad + " " + " ".join("%08x" % y for y in sorted(ts)))
     own.sort()
     for x, (k, v) in mine.items():
@@ -183,14 +188,17 @@ def judge(state, data, alias):
         if i >= 0 and own[i][0] <= base[k] + v < own[i][1]:
             err("double", x, "%08x lies on %s of an object" % (base[k] + v, own[i][2]))
     # which words belong to which name, and what they must be
-    member, form, known, same = collections.defaultdict(list), {}, {}, collections.defaultdict(int)
+    member, form, known, raw, same = collections.defaultdict(list), {}, {}, {}, collections.defaultdict(int)
     for x, at_ in mine.items():
         same[at_] = max(same[at_], facts.size(x) or 0)
     for x, (k, v) in mine.items():
         form[x] = facts.form(x, most[x], read[x])
         ty, z = D.named_type(x)
         cls = {p.classes[z] for p in facts.pdbs if z in p.classes} if ty == "class" else set()
-        known[x] = facts.size(x) or (z if ty == "number" else 0) or (min(cls) if cls else 0) or same[(k, v)] or (4 if form[x] == "pointer" else 0)
+        end = min([base[k] + y for kk, y in mine.values() if kk == k and y > v] + [base[k] + size[k]])
+        if body[k] and not facts.size(x):
+            raw[x] = D.vertex_table(pe, x, base[k] + v, end) or D.plain_bytes(pe, facts.bytes_class(x, read[x]), base[k] + v, end - base[k] - v)
+        known[x] = facts.size(x) or raw.get(x) or (z if ty == "number" else 0) or (min(cls) if cls else 0) or same[(k, v)] or (4 if form[x] == "pointer" else 0)
         for w in range(v & ~3, v + max(known[x], most[x] + 1), 4) if body[k] else ():
             member[(k, w)].append(x)
 
@@ -198,6 +206,8 @@ def judge(state, data, alias):
         """what the evidence says about a word: {True}, {False}, or something else"""
         ns = member[(k, w)]
         ns = [x for x in ns if facts.size(x)] or ns if len(ns) > 1 else ns
+        if any(raw.get(x) for x in ns):                  # a vertex table, or a class of plain bytes
+            return {False}
         return {D.decide(x, w - mine[x][1], facts, form[x], w - mine[x][1] < max(known[x], most[x] + 1), pe.read(base[k] + w, 4))[0] for x in ns} - {None}
     strings = set()
     for k in base:

@@ -10,7 +10,8 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `lkcommon.py` | readers: the exe and its import table, COFF objects, which object holds which row |
 | `uses.py` | every use of a name at a place with a known retail address, and the address retail holds there |
 | `gen_implibs.py` (`implib.py`) | import libraries: takes the ones on disk, writes the missing ones from retail's import table |
-| `gen_vendor_objs.py` | vendor objects (CODA, LZO, zlib) behind names no library defines; written only when `lib_verify.py` says MATCH |
+| `gen_vendor_objs.py` | vendor objects (CODA, LZO, zlib) behind names no library defines; written only when `lib_verify.py` says MATCH; `--stubs`: the vendor objects behind a list of landed stubs, cut down to exactly these names |
+| `test_vendor.py` | `--stubs` on rows whose source is on disk, and a changed byte that must keep every object out |
 | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
 | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
 | `gen_cut.py` | build-only object copies in which a name with a home row keeps only that row's definition, and the tables no object has right, written from the exe |
@@ -81,7 +82,8 @@ python3 $G/gen_data.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --uses $OUT/
   --open $OUT/link/open.tsv --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt $LOOSE $PDB --out $OUT/data
 DATA="--objdir $LP/obj --objs $OUT/data/objs.txt --alias $OUT/data/alias.rsp --libnames $OUT/check/names.tsv"
 python3 $G/check_data.py $COMMON $DATA $LOOSE $PDB --data $OUT/data/data.obj --out $OUT/check_data
-python3 $G/test_data.py --link $FABLE_VC71/bin/link.exe --work <work folder> <the arguments of check_data.py>
+python3 $G/test_data.py --link $FABLE_VC71/bin/link.exe --work <work folder> <the arguments of check_data.py> \
+  -- <the arguments of gen_data.py without --exe and --out>            # without them its last test, on an altered exe, does not run
 python3 $G/check_link.py $COMMON $DATA $LOOSE --dropped $OUT/dropped/dropped.tsv --out $OUT/link_data                     # the new open names
 ```
 

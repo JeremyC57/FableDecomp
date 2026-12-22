@@ -10,17 +10,19 @@ Address     what retail holds at every readable use of the name, one address. A 
             more different bytes) as in the PDB's exe.
 Not made    a name at the start of a virtual table becomes an alias of its `??_7` name; a name at the address of a variable that an
             object defines (one external name; several copies only if they are pick-any copies with the same bytes) becomes an alias of
-            that variable, if its size and first value fit retail.
+            that variable, if its size and first value fit retail. The variable must have one address in retail, unless it is a constant that
+            the compiler makes and names after its value (__real@, __xmm@, __mask@): those are read only and one is as good as another.
 Layout      one section per retail section (.rdata, .data, .bss = the part of .data that is not stored in the exe), every name at retail's
             distance from the others: members, elements and shared addresses need no special care.
 Size        a PDB variable (all PDBs agree; also of another name at the address), a class with its PDB size, a basic type in the name, a pointer
-            that a landed row declares, or `layout`: up to the next known variable, when that lies behind the largest offset the code uses.
+            that a landed row declares, the end marker of a table of D3DVERTEXELEMENT9 ({0xFF,0,17,0,0,0}), a class that a landed row declares
+            as nothing but N bytes (if the next name stands N bytes on, or all bytes are 0 or 1), or `layout`: up to the next known variable, when that lies behind the largest offset the code uses.
 Words       a word of a name whose value lies inside the image is an address or a number. The relocation table of the PDB's exe decides
             where every PDB has the variable with one size: a word it lists is an address; one it does not list is a number, if that exe
             holds the same value there. Else the type in the name decides; `T*` and `T[]` have one spelling, so there the declaration
             in a landed row, an offset the code uses or the PDB tells which. A layout size may reach past the end of the variable: behind the
             last offset the code uses the type does not make a word a number, and an address must be the start of something with a name or of a
-            string. A name with an undecided word, or with an address of something that has no name in the link, is not made.
+            string. The words of the vertex tables and byte classes are numbers. A name with an undecided word, or with an address of something that has no name in the link, is not made.
 Gaps        words between the names keep retail's value, unless it lies inside the image: those are zero and listed (gaps.tsv).
 
 Writes data.obj, alias.rsp and objs.txt (those of --cut plus the new ones), names.tsv (name, result, address, section, size, size from, facts,
@@ -108,6 +110,28 @@ def named_type(n):
     return None, None
 
 
+CONSTANT = re.compile(r"__(real|xmm|ymm|mask)@")
+
+
+def vertex_table(pe, n, x, end):
+    """bytes of a D3DVERTEXELEMENT9 table up to and with its end marker, which must come before `end`; None if there is none. An entry
+    before it has a stream below 16 and a type below 17 (D3DDECLTYPE_UNUSED)"""
+    if not n.endswith("@@3QBU_D3DVERTEXELEMENT9@@B"):
+        return None
+    for k in range(0, min(end - x, 65 * 8) - 7, 8):
+        stream, off, ty, method, use, i = struct.unpack("<HHBBBB", pe.read(x + k, 8))
+        if (stream, off, ty, method, use, i) == (0xFF, 0, 17, 0, 0, 0):
+            return k + 8
+        if stream > 15 or ty > 16:
+            return None
+    return None
+
+
+def plain_bytes(pe, b, x, gap):
+    """b, the declared size of a class of plain bytes at x, if the next name stands exactly b bytes on or every byte is 0 or 1; else 0"""
+    return b if b and (gap == b or gap > b and len(pe.read(x, b)) == b and set(pe.read(x, b)) <= {0, 1}) else 0
+
+
 class Facts:
     """what the PDBs say about the open names"""
 
@@ -119,6 +143,17 @@ class Facts:
                 self.src[kv["Address"].lower()] = kv["Source"]
         self.pdbs = [pdbdata.Pdb(p) for p in pdbs]
         self.exe, self.of = (pdbdata.Exe(exe, self.pdbs[-1]) if exe else None), {}
+
+    def bytes_class(self, n, read):
+        """N, if every landed row that uses the name and declares its class says `struct T { unsigned char x[N]; };`"""
+        k, c = named_type(n)
+        got = set()
+        for o in sorted(set(read) & set(self.src)) if k == "class" and c and "::" not in c else ():
+            t = re.sub(r"//.*|/\*.*?\*/", "", open(self.base + self.src[o], encoding="utf-8", errors="replace").read())
+            for m in re.finditer(r"\b(?:struct|class)\s+" + re.escape(c) + r"\b\s*(?::[^{;]*)?\{([^}]*)\}", t):
+                y = re.fullmatch(r"\s*(?:public\s*:)?\s*(?:unsigned\s+|signed\s+)?char\s+\w+\s*\[\s*(\d+|0x[0-9a-fA-F]+)\s*\]\s*;\s*", m.group(1))
+                got.add(int(y.group(1), 0) if y else None)
+        return next(iter(got)) if len(got) == 1 else None
 
     def var(self, n):
         """[per PDB {(section, offset): (sizes, kinds)}] by the exact public name and the plain name"""
@@ -324,6 +359,7 @@ def main():
         return all(i in m or d[i] == r[i] for i in range(size))
 
     # one decision per name
+    rowset, plainwords = set(L.read_rows(a.rows)), set()  # plainwords: names whose words are all numbers
     res, why, to, span = {}, {}, {}, {}
 
     def put(n, r, w=""):
@@ -334,7 +370,7 @@ def main():
             put(n, "open", f"address in {pe.region(x)}")
         elif unread[n] and not fact[n]:
             put(n, "open", f"{unread[n]} unreadable uses stay and no second fact")
-        elif x in stored and pe.region(pe.u32(x) or 0) == ".text":
+        elif x in stored and "%08x" % (pe.u32(x) or 0) in rowset:
             to[n] = table.get(x)
             put(n, "alias" if to[n] else "open", "table" if to[n] else "start of a virtual table that has no usable name in the link")
         elif x in own:
@@ -345,7 +381,7 @@ def main():
                 put(n, "open", "variables with different names in objects")
             elif len(v) > 1 and (any(sel.get((y[0], y[1])) != "2" for y in v) or len({(y[3], y[6]) for y in v}) > 1):
                 put(n, "open", "several copies that are not pick-any copies of one size")
-            elif len(places[v[0][1]]) > 1:
+            elif len(places[v[0][1]]) > 1 and not CONSTANT.match(v[0][1]):
                 put(n, "open", "retail has the variable of the object at several addresses")
             elif v[0][3] <= most[n] or (facts.size(n) or 0) > v[0][3]:
                 put(n, "open", "the variable of the object is too small")
@@ -353,7 +389,7 @@ def main():
                 put(n, "open", "the variable of the object has another first value")
             else:
                 to[n] = v[0][1]
-                put(n, "alias", "variable of an object" if len(v) == 1 else "pick-any variable of %d objects" % len(v))
+                put(n, "alias", "constant that the compiler makes" if CONSTANT.match(to[n]) else "variable of an object" if len(v) == 1 else "pick-any variable of %d objects" % len(v))
         elif i >= 0 and x < owned[i][1]:
             put(n, "open", "inside a variable that an object defines")
         else:
@@ -368,6 +404,14 @@ def main():
                 s, src = next(iter(pdbsize[x])), "PDB variable, other name"
             if not s and (forms[n] == "pointer" or k == "pointer" and forms[n] != "array" and n[n.index("@@") + 3:n.index("@@") + 5] == "P6"):
                 s, src = 4, "pointer"
+            if not s and vertex_table(pe, n, x, after(x)):
+                s, src = vertex_table(pe, n, x, after(x)), "end marker"
+                plainwords.add(n)
+            if not s:
+                b = plain_bytes(pe, facts.bytes_class(n, read[n]), x, after(x) - x)
+                if b:
+                    s, src = b, "declared bytes"
+                    plainwords.add(n)
             if not s:
                 s, src = after(x) - x, "layout"
             j = bisect.bisect_right(owned, (x, 1 << 40))
@@ -389,7 +433,8 @@ def main():
     for w, ns in cover.items():
         if len(ns) > 1:                                  # a type from a PDB counts before one from a name alone
             ns = [n for n in ns if span[n][2] == "PDB variable"] or ns
-        d = [decide(n, w - N[n], facts, forms[n], span[n][2] != "layout" or w - N[n] <= most[n], pe.read(w, 4)) for n in ns]
+        d = [(False, span[n][2]) if n in plainwords and w >= N[n] else
+             decide(n, w - N[n], facts, forms[n], span[n][2] != "layout" or w - N[n] <= most[n], pe.read(w, 4)) for n in ns]
         yes = {v for v, _ in d if v is not None}
         word[w] = (next(iter(yes)) if len(yes) == 1 else None, next((y for v, y in d if v is not None), "") if len(yes) < 2 else "names disagree")
     loose = lambda w: all(span[n][2] == "layout" and w - N[n] > most[n] for n in cover[w])
