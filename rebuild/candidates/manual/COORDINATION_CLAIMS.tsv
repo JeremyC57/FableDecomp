@@ -2702,3 +2702,5 @@ date	account	item	kind	status	note
 2026-12-22	B	0080dc90,00c9dd40,00c9ef70,00c90d60,00c9dd60,00c9e280,00c9ef90,00c2a2a0,00aea9f0,01210e2c	naming	claimed	wrong constants, rows beside DATA_VALUES.tsv (SR30)
 2026-12-22	B	rebuild/include/engine/CTCInventoryExperience.h	naming	claimed	B_VECMEMBERS_1: add-only opt-in FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
 2026-12-22	B	00827e40	naming	claimed	B_DATAVALUES_2, released by A 16:34
+2026-12-22	B	rebuild/include/engine/CPersonalScript_GlobalThingsScript.h	naming	claimed	B_SCRIPT_SLOTS_1: add-only opt-in FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_OVERRIDES
+2026-12-22	B	rebuild/include/engine/CV_TravellingHeroesScript.h	naming	claimed	B_SCRIPT_SLOTS_1: add-only opt-in FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_SNOWTROLL_CTOR
