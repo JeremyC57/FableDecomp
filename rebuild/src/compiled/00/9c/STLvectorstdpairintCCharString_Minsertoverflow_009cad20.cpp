@@ -1,49 +1,22 @@
-// 009cad20 std::vector<std::pair<int,CCharString>>::_M_insert_overflow
+// std::vector<NGameText::CTextTag >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
+// Leaf: ?_M_insert_overflow@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@IAEXPAVCTextTag@NGameText@@ABV34@ABU__false_type@2@I_N@Z
 // Flags: /Gr
-// Leaf: ?_M_insert_overflow@?$vector@U?$pair@HVCCharString@@@FableVector_009cad20@@@FableVector_009cad20@@QAEXPAU?$pair@HVCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z
 // Layout: vector3 pointers; pair stride8 and CCharString at+4 from ctor99ec30 indexed access.
-#include "fable_compiler.h"
-extern "C" void* __cdecl malloc(unsigned int);
-extern "C" void __cdecl free(void*);
-inline void* operator new(unsigned int,void* p){return p;}
-namespace FableVector_009cad20 {
-struct __false_type {__false_type(){}};
-// Layout: CCharString header absent; retail ctor0099ec30, dtor0099eae0, single pointer.
-} // (hoisted to global scope: naming wave 22, the PDB CCharString)
-class CCharString { public:void* data;CCharString():data(0){} CCharString(const CCharString&);~CCharString();CCharString& operator=(const CCharString&);};
-namespace FableVector_009cad20 {
-template<class K,class V> struct pair {K first;V second;pair(){} FABLE_FORCEINLINE pair(const pair& o):first(o.first),second(o.second){}};
-typedef pair<int,CCharString> CKeyStringPair;
-// Layout: retail STL vector object uses three contiguous pointer words at+0,+4,+8.
-template<class T> struct vector {
- T* start;T* finish;T* end;
- unsigned int Size()const{return finish-start;}
- void Clear();
- void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool);
-};
-#pragma auto_inline(off)
-__declspec(noinline) CKeyStringPair* __fastcall __uninitialized_copy(const CKeyStringPair* first,const CKeyStringPair* last,CKeyStringPair* out,const __false_type&) {
- for(;first!=last;++first,++out)if(out)new(out)CKeyStringPair(*first);
- return out;
-}
-__declspec(noinline) CKeyStringPair* __fastcall __uninitialized_fill_n(CKeyStringPair* out,unsigned int count,const CKeyStringPair& value,const __false_type&) {
- for(;count;--count,++out)if(out)new(out)CKeyStringPair(value);
- return out;
-}
-__declspec(noinline) void __fastcall _Destroy(CKeyStringPair* first,CKeyStringPair* last,const __false_type&) {
- for(;first!=last;++first)first->~CKeyStringPair();
-}
-#pragma auto_inline(on)
-template<class T> FABLE_FORCEINLINE const T& max(const T&a,const T&b){return a<b?b:a;}
-template<class T> void vector<T>::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd) {
- const unsigned int oldSize=Size();const unsigned int length=oldSize+max(oldSize,count);
- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
- T* newFinish=__uninitialized_copy(start,position,newStart,__false_type());
- if(count==1){new(newFinish)T(value);++newFinish;}
- else newFinish=__uninitialized_fill_n(newFinish,count,value,__false_type());
- if(!atEnd)newFinish=__uninitialized_copy(position,finish,newFinish,__false_type());
- T* oldEnd=finish;for(T* i=start;i!=oldEnd;++i)i->second.~CCharString();if(start)free(start);
- start=newStart;finish=newFinish;end=newStart+length;
-}
-template void vector<CKeyStringPair>::_M_insert_overflow(CKeyStringPair*,const CKeyStringPair&,const __false_type&,unsigned int,bool);
-}
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STRING_MEMTRACKING_PASS26
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
+#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
+#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
+#define FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "fable_string.h"
+#include "engine/NGameText_CDataBank.h"
+#include "stlport/fable_containers.h"
+template void std::vector<NGameText::CTextTag >::_M_insert_overflow(NGameText::CTextTag*, const NGameText::CTextTag&, const std::__false_type&, unsigned int, bool);

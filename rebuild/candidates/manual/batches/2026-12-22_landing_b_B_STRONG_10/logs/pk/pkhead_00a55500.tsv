@@ -1,0 +1,11 @@
+# leaf ?reserve@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@J@2@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$pair@VCCharString@@J@std@@@std@@QAEPAU?$pair@VCCharString@@J@2@I@Z
+EQ	EQ	0050b7b0	b	pickany	27	27	n	n	??0?$pair@VCCharString@@J@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$_Construct@U?$pair@VCCharString@@J@std@@U12@@std@@YAXPAU?$pair@VCCharString@@J@0@ABU10@@Z
+NEQ	NEQ	006fb1c0	a	pickany	61	52	y	y	??$__uninitialized_copy@PBU?$pair@VCCharString@@J@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@J@0@PBU10@0PAU10@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?_M_allocate_and_copy@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEPAU?$pair@VCCharString@@J@2@IPBU32@0@Z

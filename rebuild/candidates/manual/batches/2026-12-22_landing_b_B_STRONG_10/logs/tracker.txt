@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	006fb1c0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAU?$pair@VCCharString@@M@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@00ABU__false_type@0@@Z
+MOVE	006fb200	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@M@std@@IU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@IABU10@ABU__false_type@0@@Z
+MOVE	006fbe60	split_unknown	->	agree_std	1	?_M_clear@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@IAEXXZ
+MOVE	0086ab10	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@@std@@YIPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@00ABU__false_type@0@@Z
+MOVE	0086ab50	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@IV123@@std@@YIPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@IABV123@ABU__false_type@0@@Z
+MOVE	0086d370	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@std@@@std@@IAEXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV345@ABU__false_type@2@I_N@Z
+MOVE	009c9cc0	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCTextTag@NGameText@@IV12@@std@@YIPAVCTextTag@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z
+MOVE	009ca190	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCTextTag@NGameText@@PAV12@@std@@YIPAVCTextTag@NGameText@@PAV12@00ABU__false_type@0@@Z
+MOVE	009ca530	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCDataBankGroupEntry@NGameText@@PAV12@@std@@YIPAVCDataBankGroupEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
+MOVE	009cac00	split_unknown	->	agree_std	1	??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z
+MOVE	009cad20	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@IAEXPAVCTextTag@NGameText@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	009cb5c0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankGroupEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	009ee0a0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PAV1@00ABU__false_type@0@@Z
+MOVE	009ee100	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCGenericVar@@IV1@@std@@YIPAVCGenericVar@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	009efa50	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@IAEXPAVCGenericVar@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00a55500	split_pdb_multi	->	agree_pdb	1	?reserve@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

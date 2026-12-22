@@ -1,0 +1,7 @@
+# leaf ??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCGroupEntry@NGameText@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCGroupEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDataBankGroupEntry@NGameText@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_GCDataBankGroupEntry@NGameText@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Destroy@VCDataBankGroupEntry@NGameText@@@std@@YAXPAVCDataBankGroupEntry@NGameText@@@Z

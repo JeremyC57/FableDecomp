@@ -1,0 +1,13 @@
+selection	2	2	same
+size	248	248	same
+value	0	0	same
+bytes	8f5c992da87451007bfd785301d4bfff20c552d1	8f5c992da87451007bfd785301d4bfff20c552d1	same
+relocs	7	7	same
+  reloc	+36	type 20	_malloc
+  reloc	+5e	type 20	??$__uninitialized_copy@PAU?$pair@VCCharString@@M@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+75	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+93	type 20	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@M@std@@IU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@IABU10@ABU__false_type@0@@Z
+  reloc	+ad	type 20	??$__uninitialized_copy@PAU?$pair@VCCharString@@M@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+c3	type 20	??1CCharString@@QAE@XZ
+  reloc	+d6	type 20	_free
+IDENTICAL

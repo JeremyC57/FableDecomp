@@ -52,14 +52,17 @@ struct __false_type { __false_type() { } };     // user constructor: the tag tem
 
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 
-template <class _Tp> class vector                    // STLport vector<_Tp, allocator<_Tp> >, 12 bytes
+template <class _Tp> class allocator { };
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector   // STLport vector, 12 bytes
 {
 public:
     _Tp* _M_start;                                   // +0x00
     _Tp* _M_finish;                                  // +0x04
     _Tp* _M_end_of_storage;                          // +0x08
 
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);
+protected:
+    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);   // 0x0086D370
+public:
     void push_back(const _Tp& __x)
     {
         if (this->_M_finish != this->_M_end_of_storage) {

@@ -6941,9 +6941,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?SetAsSubString@CWideString@@QAEXPBGJ@Z	0099b770	009979e0
 ?GetAsCharArray@CWideString@@QBEPBGXZ	0099af10	009979e0
 ??0CCharString@N009efa50@@QAE@ABU01@@Z	0099ec30	009efa50
-??_7Element@N009efa50@@6B@	0129c3e4	009efa50
-?__uninitialized_copy@N009efa50@@YIPAUElement@1@PAU21@00ABU__false_type@1@@Z	009ee0a0	009efa50
-?__uninitialized_fill_n@N009efa50@@YIPAUElement@1@PAU21@IABU21@ABU__false_type@1@@Z	009ee100	009efa50
 ??$__copy_backward@UElement@N00ad54f0@@@N00ad54f0@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@@Z	00ad19c0	00ad54f0
 ??$fill@UElement@N00ad54f0@@@N00ad54f0@@YIXPAUElement@0@0ABU10@@Z	00ad04a0	00ad54f0
 ??$_M_insert_overflow@U__false_type@N00ad54f0@@@?$vector@UElement@N00ad54f0@@@N00ad54f0@@QAEXPAUElement@1@ABU21@ABU__false_type@1@I_N@Z	00ad4100	00ad54f0
@@ -8074,7 +8071,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?LowerBound@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEPBU?$SVectorMapPair@JVCSkeletalMorph@CRandomAppearanceMorph@@@@ABJ@Z	0086a930	0086a9d0
 ?UpperBound@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEPBU?$SVectorMapPair@JVCSkeletalMorph@CRandomAppearanceMorph@@@@ABJ@Z	0086a980	0086a9d0
 ??$__unguarded_linear_insert@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@U10@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z	0086a6e0	0086af60
-?_M_insert_overflow@?$vector@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@std@@QAEXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV345@ABU__false_type@2@I_N@Z	0086d370	0086b900
 ??$sort@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z	0086dd80	0086bb60
 ??0CDefString@@QAE@ABVCCharString@@@Z	009d5060	0086bb60
 ?_M_insert_overflow@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@ABU32@ABU__false_type@2@I_N@Z	0086cc50	0086bb60
@@ -12755,11 +12751,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetViewport@CDisplayManagerBackScreenView@@QAEXABVC2DBoxI@@@Z	009bef80	009bf220
 ??0CCompressorZlib@@QAE@ABV0@@Z	009c7060	009c72b0
 ??0CTextEntry@NGameText@@QAE@AAU?$CountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	009c8250	009c8340
-?_Destroy@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU_Allocator_tag@@@Z	009cac00	009c8660
 ?_Destroy@@YIXPAVCDataBankTextEntry@NGameText@@0ABU_Allocator_tag@@@Z	009cabc0	009c8660
-?_Destroy@FableIVVector_009cb5c0@@YIXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@0ABU__false_type@1@@Z	009cac00	009cb5c0
-?__uninitialized_copy@FableIVVector_009cb5c0@@YIPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@PBU21@0PAU21@ABU__false_type@1@@Z	009ca530	009cb5c0
-?_M_insert_overflow@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@QAEXPAVCDataBankGroupEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z	009cb5c0	009cb790
 ?AddAlpha@SubMember@@QAEXPAVC3DAnimationStateAlpha@@@Z	0099ec30	009cb910
 ?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	0099a5a0	009cbc50
 ?AddSymbolDirty@CSymbolMap@@QAEXABVCCharString@@0J@Z	009e54e0	009cc530
@@ -14491,7 +14483,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??$fill@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@U12@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0ABU10@@Z	0086a4f0	0086ceb0
 ??$uninitialized_fill_n@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@IU12@@std@@YIPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PAU10@IABU10@@Z	0086adc0	0086ceb0
 ?_M_insert_overflow@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@IAEXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@ABU32@ABU__false_type@2@I_N@Z	0086cb30	0086ceb0
-?_M_insert_overflow@?$vector@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@std@@@std@@QAEXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV345@ABU__false_type@2@I_N@Z	0086d370	0086d7d0
 ??$__copy@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@PAU12@H@std@@YIPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	0086a530	0086d900
 ??$__copy_backward@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@H@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0086d5a0	0086d960
 ??$__copy_backward@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@H@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0086e770	0086e900
@@ -17862,14 +17853,8 @@ _crc_table	012af780	00c059d0
 ?partial_sort@std@@YIXPAU?$pair@VCCharString@@UCRegisteredTCInfo@std@@@1@00UCKeyPairCompareLess@1@@Z	004e77b6	004e823b
 ?__uninitialized_copy@FableVector_00569450@@YIPAU?$pair@HVCWideString@@@1@PBU21@0PAU21@ABU__false_type@1@@Z	00565400	00569450
 ?__uninitialized_fill_n@FableVector_00569450@@YIPAU?$pair@HVCWideString@@@1@PAU21@IABU21@ABU__false_type@1@@Z	00565440	00569450
-?__uninitialized_copy@FableVector_006fc130@@YIPAU?$pair@VCCharString@@H@1@PBU21@0PAU21@ABU__false_type@1@@Z	006fb1c0	006fc130
-?__uninitialized_fill_n@FableVector_006fc130@@YIPAU?$pair@VCCharString@@H@1@PAU21@IABU21@ABU__false_type@1@@Z	006fb200	006fc130
 ??$__uninitialized_copy@PAU?$pair@JVCCharString@@@std@@PAU12@@std@@YIPAU?$pair@JVCCharString@@@0@PAU10@00ABU__false_type@0@@Z	0074f4f0	0074fce0
 ??$__uninitialized_fill_n@PAU?$pair@JVCCharString@@@std@@IU12@@std@@YIPAU?$pair@JVCCharString@@@0@PAU10@IABU10@ABU__false_type@0@@Z	0074f530	0074fce0
-?__uninitialized_copy@FableVector_0086d370@@YIPAU?$pair@VCCharString@@H@1@PBU21@0PAU21@ABU__false_type@1@@Z	0086ab10	0086d370
-?__uninitialized_fill_n@FableVector_0086d370@@YIPAU?$pair@VCCharString@@H@1@PAU21@IABU21@ABU__false_type@1@@Z	0086ab50	0086d370
-?__uninitialized_copy@FableVector_009cad20@@YIPAU?$pair@HVCCharString@@@1@PBU21@0PAU21@ABU__false_type@1@@Z	009ca190	009cad20
-?__uninitialized_fill_n@FableVector_009cad20@@YIPAU?$pair@HVCCharString@@@1@PAU21@IABU21@ABU__false_type@1@@Z	009c9cc0	009cad20
 ?find@CStringSectionMap@CodeSections@@QAEPAU_Rb_tree_node@2@ABVCCharString@@@Z	009d2dd0	009f03b0
 ?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z	00485f3a	00b67ec0
 ??0CString@@QAE@XZ	00c08880	00c0b200
@@ -22909,8 +22894,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?Uninitialise@CShaderRenderManager@@QAEXXZ	0098a7a0	0098abf0
 ?Destroy_009f6e00@@YIXPAVCInputEventPackage@@0ABUSAllocatorTag@@@Z	009f6e00	009f5c80
 ?_Move@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABUSMoveTag@@_N@Z	00a46460	00a45410
-??$__uninitialized_copy@PBU?$pair@VCCharString@@J@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@J@0@PBU10@0PAU10@ABU__false_type@0@@Z	006fb1c0	00a55500
-?_M_clear@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXXZ	006fbe60	00a55500
 ?FreeData@C3DPrimitive2@@QAEXXZ	00a901e0	00a90790
 ?RemoveAllSubChunks@CChunkedFileSuperChunk_Retail@@QAEXXZ	00aa8400	00aa8490
 ??1COptimisedVertex@QuadricOptimiserInternals@@QAE@XZ	00ad7400	00ad84d0
@@ -32405,7 +32388,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z	009d5200	00502170
 ?g_WADBuildLevels@@3_NA	0137545a	00502170
 ??0CVideoSys@@QAE@XZ	00a3bc70	00547c90
-?_M_insert_overflow@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@M@2@ABU32@ABU__false_type@2@I_N@Z	006fc130	006fcc80
 ??8CDateAndTime@@QBE_NABV0@@Z	009e9ad0	0071d3b0
 ??ACBankMap@@QAEAAUCBankEntry@@ABVCCharString@@@Z	00721640	0071d3b0
 ?CreateAlphaChannel@CTCHeroMorph@@ABEXAAVCTexture@@0@Z	0071bcd0	0071d3b0
@@ -47586,3 +47568,15 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	008abf80	00894aa0
 ??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	008abff0	00894aa0
 ?_M_insert_overflow@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@IAEXPAPAVCHeader@CHandleBasedMemoryPool@@ABQAV34@ABU__true_type@2@I_N@Z	00a03780	00a038c0
+??$__uninitialized_copy@PAU?$pair@VCCharString@@M@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@00ABU__false_type@0@@Z	006fb1c0	006fb1c0
+??$__uninitialized_fill_n@PAU?$pair@VCCharString@@M@std@@IU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@IABU10@ABU__false_type@0@@Z	006fb200	006fb200
+?_M_insert_overflow@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@M@2@ABU32@ABU__false_type@2@I_N@Z	006fc130	006fc130
+??$__uninitialized_copy@PAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@@std@@YIPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@00ABU__false_type@0@@Z	0086ab10	0086ab10
+??$__uninitialized_fill_n@PAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@IV123@@std@@YIPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@IABV123@ABU__false_type@0@@Z	0086ab50	0086ab50
+?_M_insert_overflow@?$vector@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@std@@@std@@IAEXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV345@ABU__false_type@2@I_N@Z	0086d370	0086b900
+??$__uninitialized_fill_n@PAVCTextTag@NGameText@@IV12@@std@@YIPAVCTextTag@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z	009c9cc0	009c9cc0
+??$__uninitialized_copy@PAVCDataBankGroupEntry@NGameText@@PAV12@@std@@YIPAVCDataBankGroupEntry@NGameText@@PAV12@00ABU__false_type@0@@Z	009ca530	009ca530
+?_M_insert_overflow@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankGroupEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z	009cb5c0	009cb5c0
+??$__uninitialized_copy@PAVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PAV1@00ABU__false_type@0@@Z	009ee0a0	009ee0a0
+??$__uninitialized_fill_n@PAVCGenericVar@@IV1@@std@@YIPAVCGenericVar@@PAV1@IABV1@ABU__false_type@0@@Z	009ee100	009ee100
+?_M_clear@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@IAEXXZ	006fbe60	00a55500

@@ -1,0 +1,10 @@
+# leaf ?_M_insert_overflow@?$vector@UElement@N009efa50@@@N009efa50@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@N009efa50@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??0Element@N009efa50@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	?_Construct@N009efa50@@YAXPAUElement@1@ABU21@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?_Destroy@N009efa50@@YAXPAUElement@1@@Z
+NEQ	NEQ	009ee0a0	a	strong	95	86	y	y	?__uninitialized_copy@N009efa50@@YIPAUElement@1@PAU21@00ABU__false_type@1@@Z
+EQ	EQ	009ee100	a	strong	82	82	y	y	?__uninitialized_fill_n@N009efa50@@YIPAUElement@1@PAU21@IABU21@ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Max@I@N009efa50@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$DestroyStorage@UElement@N009efa50@@@N009efa50@@YAXPAUElement@0@0@Z

@@ -1,0 +1,40 @@
+addr       parity           behav  name
+006fc520   RELOCATION_MATCH PASS   push_back
+0086d7d0   RELOCATION_MATCH PASS   push_back
+009cb5c0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCDataBankGroupEntry@NGameText@@PAV12@@std@@YIPAVCDataBankGroupEntry@NGameText@@PAV12@00ABU__false_type@0@@Z -> 009ca530 labelled '_global::UninitCopy_009ca530'
+009cb5c0   WARN RELOC_NAME: ??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z -> 009cac00 labelled '_global::Destroy_009cac00'
+009cb5c0   RELOCATION_MATCH PASS   _M_insert_overflow
+009ee100   RELOCATION_MATCH PASS   UninitFillN_CGenericVar_009ee100
+
+WINS: 4
+  006fc520 RELOCATION_MATCH std::vector<std::pair<CCharString, float>>::?push_back@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXABU?$pair@VCCharString@@M@2@@Z
+  0086d7d0 RELOCATION_MATCH std::vector<CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph>::?push_back@?$vector@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@std@@@std@@QAEXABVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@@Z
+  009cb5c0 RELOCATION_MATCH std::?_M_insert_overflow@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankGroupEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z
+  009ee100 RELOCATION_MATCH _global::??$__uninitialized_fill_n@PAVCGenericVar@@IV1@@std@@YIPAVCGenericVar@@PAV1@IABV1@ABU__false_type@0@@Z
+addr       parity           behav  name
+006fcc80   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+006fcc80   RELOCATION_MATCH PASS   operator()
+009c8660   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009c8660   WARN RELOC_NAME: ?_Destroy@@YIXPAVCDataBankTextEntry@NGameText@@0ABU_Allocator_tag@@@Z -> 009cabc0 labelled 'std::__destroy_aux<NGameText::CDataBankTextEntry *>'
+009c8660   WARN RELOC_NAME: ?__copy@@YIPAVCDataBankGroupEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z -> 009ca6c0 labelled '_global::_Move<CDefPointer<CMeleeCombatAbilityDef_const_>*,CDefPointer<class_CMeleeCombatAbilityDef_const_>*>'
+009c8660   WARN RELOC_NAME: ??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z -> 009cac00 labelled '_global::Destroy_009cac00'
+009c8660   RELOCATION_MATCH PASS   CloseTextAndGroups
+009cb790   RELOCATION_MATCH PASS   push_back
+
+WINS: 3
+  006fcc80 RELOCATION_MATCH NAnimationEvents::CFillEvents::??RCFillEvents@NAnimationEvents@@QAEXABVCEvent@1@@Z
+  009c8660 RELOCATION_MATCH NGameText::CDataBank::?CloseTextAndGroups@CDataBank@NGameText@@IAEXXZ
+  009cb790 RELOCATION_MATCH std::vector::?push_back@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameText@@@std@@@std@@QAEXABVCDataBankGroupEntry@NGameText@@@Z
+addr       parity           behav  name
+0086b900   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0086b900   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+0086b900   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0086b900   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086b900   RELOCATION_MATCH PASS   AddSkeletalMorphToMorphSet
+009cac00   MATCH            PASS   Destroy_009cac00
+009ee0a0   RELOCATION_MATCH PASS   __uninitialized_copy<CGenericVar const *, CGenericVar *>
+
+WINS: 3
+  0086b900 RELOCATION_MATCH CRandomAppearanceMorph::?AddSkeletalMorphToMorphSet@CRandomAppearanceMorph@@IBEXAAKABVCSkeletalMorph@1@AAVCMorphSet@1@@Z
+  009cac00 MATCH _global::??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z
+  009ee0a0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PAV1@00ABU__false_type@0@@Z

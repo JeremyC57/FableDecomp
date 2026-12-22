@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/86/CRandomAppearanceMorph_AddSkeletalMorphToMorphSet_0086b900.cpp: new local class allocator (no shared header)
+NOTE	rebuild/src/compiled/00/9c/NGameTextCDataBank_CloseTextAndGroups_009c8660.cpp: new local class __false_type (no shared header)
