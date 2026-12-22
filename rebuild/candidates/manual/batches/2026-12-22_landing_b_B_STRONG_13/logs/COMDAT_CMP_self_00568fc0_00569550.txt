@@ -1,0 +1,15 @@
+selection	2	2	same
+size	264	264	same
+value	0	0	same
+bytes	53f30bd60ee548f051d8a0486bbaca0487db2538	53f30bd60ee548f051d8a0486bbaca0487db2538	same
+relocs	9	9	same
+  reloc	+32	type 20	_malloc
+  reloc	+5a	type 20	??$__uninitialized_copy@PAVCActivity@CTCHeroOnlineScoreboard@@PAV12@@std@@YIPAVCActivity@CTCHeroOnlineScoreboard@@PAV12@00ABU__false_type@0@@Z
+  reloc	+75	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+81	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+8d	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+b3	type 20	??$__uninitialized_fill_n@PAVCActivity@CTCHeroOnlineScoreboard@@IV12@@std@@YIPAVCActivity@CTCHeroOnlineScoreboard@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+cf	type 20	??$__uninitialized_copy@PAVCActivity@CTCHeroOnlineScoreboard@@PAV12@@std@@YIPAVCActivity@CTCHeroOnlineScoreboard@@PAV12@00ABU__false_type@0@@Z
+  reloc	+e0	type 20	??$__destroy_aux@PAVCActivity@CTCHeroOnlineScoreboard@@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@0ABU__false_type@0@@Z
+  reloc	+ec	type 20	_free
+IDENTICAL

@@ -1,0 +1,19 @@
+# leaf ?_M_insert_overflow@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@IAEXPAVCActivity@CTCHeroOnlineScoreboard@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@IAEXPAVCActivity@CTCHeroOnlineScoreboard@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@QAEPAVCActivity@CTCHeroOnlineScoreboard@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@QAEXPAVCActivity@CTCHeroOnlineScoreboard@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$max@I@std@@YIABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??0CActivity@CTCHeroOnlineScoreboard@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CActivity@CTCHeroOnlineScoreboard@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Construct@VCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@ABV12@@Z
+EQ	EQ	005657c0	a,b,c	pickany	78	78	y	y	??$__uninitialized_fill_n@PAVCActivity@CTCHeroOnlineScoreboard@@IV12@@std@@YIPAVCActivity@CTCHeroOnlineScoreboard@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??_GCActivity@CTCHeroOnlineScoreboard@@QAEPAXI@Z
+EQ	EQ	00566430	a,b,c	pickany	82	82	y	y	??$__uninitialized_copy@PAVCActivity@CTCHeroOnlineScoreboard@@PAV12@@std@@YIPAVCActivity@CTCHeroOnlineScoreboard@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??$_Destroy@VCActivity@CTCHeroOnlineScoreboard@@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@@Z
+EQ	EQ	00567350	a,b	pickany	51	51	y	y	??$__destroy_aux@PAVCActivity@CTCHeroOnlineScoreboard@@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$__destroy@PAVCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@00@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$_Destroy@PAVCActivity@CTCHeroOnlineScoreboard@@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@IAEXXZ

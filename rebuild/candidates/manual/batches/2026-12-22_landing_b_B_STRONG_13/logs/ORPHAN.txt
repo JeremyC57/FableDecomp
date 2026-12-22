@@ -1,0 +1,58 @@
+orphan check: 53 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14726 live self addresses added)
+orphan check: 53 symbols lose their last address
+orphan check: 33383 landed candidate objects
+orphan check: preprocessor cache 33376 hits, 7 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33376 hits, 7 compiled ($S/orphan_cache)
+  ??$__copy_backward@UElement@N00569550@@@N00569550@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__destroy_aux@UCActivity@@@@YIXPAUCActivity@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@PAU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@UElement@N00569550@@@N00569550@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@IU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@IABU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAUCContextSensitiveItem@@IU1@@std@@YIPAUCContextSensitiveItem@@PAU1@IABU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@UElement@N00569550@@@N00569550@@YIPAUElement@0@PAU10@IABU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@UElement@N00569550@@@N00569550@@YIXPAUElement@0@0ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement16_0057f092@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHeroMarriageInfo@@YIPAUMI@@PAU1@HPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAUElement_00568fc0@@0ABUTag_00568fc0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fill_CHeroMarriageInfo@@YIXPAVCHeroMarriageInfo@@0PBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@?$Vector_00568fc0@UElement_00568fc0@@@@QAEXPAUElement_00568fc0@@ABU2@ABUTag_00568fc0@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement16_0057f092@@QAEXPAUCElement16_0057f092@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement16_0057f092_00581132@CRetailVector_CElement16_0057f092@@QAEXABUCElement16_0057f092@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement16_0057f092_0057f658@@YIPAUCElement16_0057f092@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CFadeInFadeOutBase_00593851@@YIPAVCFadeInFadeOutBase@@PAV1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CHeroMarriageInfo_0057f24e@@YIPAVCHeroMarriageInfo@@PAV1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_PairU64ActiveEntityScript_00cba3e0@@YIPAUSEntityScriptEntry@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_SRecord1C_00b8eed0@@YIPAUSRecord1C@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CElement16_0057f092_0057f683@@YIPAUCElement16_0057f092@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CFadeInFadeOutBase_00592fd5@@YIPAVCFadeInFadeOutBase@@PAV1@KABV1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CHeroMarriageInfo_0057f2d1@@YIPAVCHeroMarriageInfo@@PAV1@KABV1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_SPairInt64CountedPointer_00cba420@@YIPAUSPairInt64CountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedCopy@@YIPAUElement_00568fc0@@PBU1@0PAU1@ABUTag_00568fc0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedFill@@YIPAUElement_00568fc0@@PAU1@IABU1@ABUTag_00568fc0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Copy_backward@@YIPAVCHeroMarriageInfo@@PAV1@000U_Nonscalar_ptr_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy@@YIXPAUSEntityScriptEntry@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@UElement@N00569550@@@N00569550@@QAEXPAUElement@2@IABU32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCFadeInFadeOutBase@@@std@@QAEXPAVCFadeInFadeOutBase@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@PBVCRegion@@VC3DVector@@@std@@@std@@QAEXPAU?$pair@PBVCRegion@@VC3DVector@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UCContextSensitiveItem@@@std@@QAEXPAUCContextSensitiveItem@@ABU3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UElement@N00569550@@@N00569550@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCFadeInFadeOutBase@@@std@@QAEXPAVCFadeInFadeOutBase@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCHeroMarriageInfo@@@std@@QAEXPAVCHeroMarriageInfo@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CActiveEntityScriptVector@@QAEXPAUSEntityScriptEntry@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@std@@YIPAVCFadeInFadeOutBase@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@std@@YIPAVCHeroMarriageInfo@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@@YIPAUSEntityScriptEntry@@PAU1@00ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAU?$pair@PBVCRegion@@VC3DVector@@@1@PBU21@0PAU21@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAUCContextSensitiveItem@@PBU2@0PAU2@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAVCFadeInFadeOutBase@@PAV2@00ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAVCFadeInFadeOutBase@@PBV2@0PAV2@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAVCHeroMarriageInfo@@PAV2@00ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@@YIPAUSEntityScriptEntry@@PAU1@KABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@std@@YIPAU?$pair@PBVCRegion@@VC3DVector@@@1@PAU21@IABU21@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@std@@YIPAUCContextSensitiveItem@@PAU2@IABU2@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@std@@YIPAVCFadeInFadeOutBase@@PAV2@IABV2@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@std@@YIPAVCHeroMarriageInfo@@PAV2@IABV2@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?allocate@?$allocator@UCContextSensitiveItem@@@std@@QAEPAUCContextSensitiveItem@@IPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fill@std@@YIXPAVCFadeInFadeOutBase@@0ABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fill@std@@YIXPAVCHeroMarriageInfo@@0ABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@UCContextSensitiveItem@@@std@@QAEXABUCContextSensitiveItem@@@Z: 0 landed objects define or reference it, 0 not cleared

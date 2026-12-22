@@ -1,0 +1,4 @@
+# leaf ??$__uninitialized_copy@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0057a3a2	a,b,c	pickany	43	43	y	y	??0CHeroMarriageInfo@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@VCHeroMarriageInfo@@V1@@std@@YAXPAVCHeroMarriageInfo@@ABV1@@Z

@@ -1,26 +1,12 @@
-#pragma optimize("s",on)
-// _Uninit_fill_n<CHeroMarriageInfo*> -- placement-copy `count` copies of value from first (24-byte elements, copy ctor @ 0x0057A3A2), return the advanced pointer
+// std::__uninitialized_fill_n for CHeroMarriageInfo -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
+// Leaf: ??$__uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@IABV1@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057F2D1, oracle length 38 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call CHeroMarriageInfo::CHeroMarriageInfo(const CHeroMarriageInfo&) ; S: add esi,0x18 ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
-// the value reference on the stack, then the by-value allocator): copy-constructs `count` elements in place with
-// placement new (hence the null test on the destination) through the out-of-line copy
-// constructor @ 0x0057A3A2 and returns the advanced destination. `ret 8` pops the value
-// reference and the unused allocator. The element type is named from the copy constructor's label when
-// unique. One of 26 bodies.
-#include <new>
-
-class CHeroMarriageInfo { public:
-    unsigned char _body[0x18];
-    CHeroMarriageInfo(const CHeroMarriageInfo& other);           // 0x0057A3A2
-};
-struct CRetailAllocator { };
-CHeroMarriageInfo* __fastcall UninitFillN_CHeroMarriageInfo_0057f2d1(CHeroMarriageInfo* first, unsigned long count, const CHeroMarriageInfo& value, CRetailAllocator allocator)
-{
-    for (; 0 < count; --count, ++first)
-        new (first) CHeroMarriageInfo(value);
-    return first;
-}
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CHEROMARRIAGEINFO_STATE
+#define FABLE_RETAIL_CHEROMARRIAGEINFO_COPY_CTOR_BODY
+#pragma optimize("s", on)
+#include "stlport/fable_containers.h"
+#include "engine/CHeroMarriageInfo.h"
+template CHeroMarriageInfo* __fastcall std::__uninitialized_fill_n(CHeroMarriageInfo*, unsigned int, const CHeroMarriageInfo&, const std::__false_type&);

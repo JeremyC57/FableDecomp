@@ -1,0 +1,5 @@
+# leaf ?OnScriptedEntityDeactivated@CScriptBase@@QAEX_KAAVCScriptThing@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@XZ
+NEQ	NEQ	00cb9840	a,b	strong	19	89	y	y	?LowerBound@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@AB_K@Z
+NEQ	NEQ	00cb83d0	a,b,c	strong	24	103	y	y	?SaveEntityScript@CScriptBase@@IAEX_KAAVCActiveEntityScriptBase@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?find@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@AB_K@Z

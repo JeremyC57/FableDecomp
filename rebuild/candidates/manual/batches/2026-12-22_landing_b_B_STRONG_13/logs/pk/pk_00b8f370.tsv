@@ -1,0 +1,18 @@
+# leaf ?_M_insert_overflow@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@IAEXPAUCOccluderFlareEntry@CEngineOcclusionManager@@ABU34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@IAEXPAUCOccluderFlareEntry@CEngineOcclusionManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@QAEPAUCOccluderFlareEntry@CEngineOcclusionManager@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@QAEXPAUCOccluderFlareEntry@CEngineOcclusionManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0COccluderFlareEntry@CEngineOcclusionManager@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$_Construct@UCOccluderFlareEntry@CEngineOcclusionManager@@U12@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@ABU12@@Z
+EQ	EQ	00b8e930	a,b,c	pickany	70	70	y	y	??$__uninitialized_fill_n@PAUCOccluderFlareEntry@CEngineOcclusionManager@@IU12@@std@@YIPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@IABU12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAUCOccluderFlareEntry@CEngineOcclusionManager@@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@0ABU__false_type@0@@Z
+EQ	EQ	00b8eed0	a,b,c	pickany	74	74	y	y	??$__uninitialized_copy@PAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@@std@@YIPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAUCOccluderFlareEntry@CEngineOcclusionManager@@U12@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAUCOccluderFlareEntry@CEngineOcclusionManager@@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@IAEXXZ

@@ -1,0 +1,5 @@
+# leaf ??$__uninitialized_fill_n@PAUCOccluderFlareEntry@CEngineOcclusionManager@@IU12@@std@@YIPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@IABU12@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0COccluderFlareEntry@CEngineOcclusionManager@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$_Construct@UCOccluderFlareEntry@CEngineOcclusionManager@@U12@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@ABU12@@Z

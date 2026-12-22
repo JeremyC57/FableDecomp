@@ -1,55 +1,33 @@
-// behaviour test for 0x00b8e930 (std::__uninitialized_fill_n over 28-byte camera-tag entries)
+// behaviour test for 0x00B8E930: links the row's object
 #include <stdio.h>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-static int g_stringCopies = 0, g_stringAssigns = 0;
-#include <new>
-enum EConversationProtagonist { CONVERSATION_PROTAGONIST_NONE };
-enum EConversationCameraPosition { CONVERSATION_CAMERA_POSITION_NONE };
-enum EConversationCameraFocus { CONVERSATION_CAMERA_FOCUS_NONE };
-enum EConversationCameraZoomType { CONVERSATION_CAMERA_ZOOM_NONE };
-enum EConversationCameraView { CONVERSATION_CAMERA_VIEW_NONE };
-struct SCameraTagEntry {                        // pair<float, CSubtitledMessage::CCameraTag> flattened, 28 bytes
-    float                       Time;                   // +0x00 (pair.first)
-    EConversationProtagonist    CameraPositionPerson;   // +0x04
-    EConversationCameraPosition CameraPosition;         // +0x08
-    EConversationProtagonist    CameraFocusPerson;      // +0x0C
-    EConversationCameraFocus    CameraFocusPosition;    // +0x10
-    EConversationCameraZoomType CameraZoomType;         // +0x14
-    EConversationCameraView     CameraView;             // +0x18
-    SCameraTagEntry(const SCameraTagEntry& o)
-        : Time(o.Time), CameraPositionPerson(o.CameraPositionPerson), CameraPosition(o.CameraPosition),
-          CameraFocusPerson(o.CameraFocusPerson), CameraFocusPosition(o.CameraFocusPosition),
-          CameraZoomType(o.CameraZoomType), CameraView(o.CameraView) {}
-};
-struct __false_type { __false_type() {} };
-namespace std {
-template <class ForwardIter, class Size, class T>
-ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
-{
-    ForwardIter cur = first;
-    for (; n > 0; --n, ++cur)
-        new (cur) T(x);
-    return cur;
-}
-template SCameraTagEntry* __fastcall __uninitialized_fill_n(SCameraTagEntry*, unsigned int, const SCameraTagEntry&, const __false_type&);
-}
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
+#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_MEMBERS
+#define FABLE_RETAIL_CVERTEXSHADER
+#include "stlport/fable_containers.h"
+#include "engine/CEngineOcclusionManager.h"
 
+typedef CEngineOcclusionManager::COccluderFlareEntry T;
+extern template CEngineOcclusionManager::COccluderFlareEntry* __fastcall std::__uninitialized_fill_n(CEngineOcclusionManager::COccluderFlareEntry*, unsigned int, const CEngineOcclusionManager::COccluderFlareEntry&, const std::__false_type&);   // the row; not instantiated here
+static bool same(const T& a, const T& b)
+{
+    return a.Position.X == b.Position.X && a.Position.Y == b.Position.Y && a.Position.Z == b.Position.Z && a.Radius == b.Radius && a.CircleSegments == b.CircleSegments
+        && a.MaxPixelCount == b.MaxPixelCount && a.OccluderHandle == b.OccluderHandle;
+}
+static void set(T& t, float x, float y, float z, float r, unsigned long c, unsigned long p, unsigned long h)
+{
+    t.Position.X = x; t.Position.Y = y; t.Position.Z = z; t.Radius = r; t.CircleSegments = c; t.MaxPixelCount = p; t.OccluderHandle = h;
+}
 int main()
 {
-    static double raw[64];
-    SCameraTagEntry* p = (SCameraTagEntry*)raw;
-    p[2].CameraView = (EConversationCameraView)-1;
-    static double xs[16];
-    SCameraTagEntry& x = *(SCameraTagEntry*)xs;
-    x.Time = 1.5f; x.CameraPositionPerson = (EConversationProtagonist)1; x.CameraPosition = (EConversationCameraPosition)2;
-    x.CameraFocusPerson = (EConversationProtagonist)3; x.CameraFocusPosition = (EConversationCameraFocus)4;
-    x.CameraZoomType = (EConversationCameraZoomType)5; x.CameraView = (EConversationCameraView)6;
-    __false_type tag;
-    SCameraTagEntry* e = std::__uninitialized_fill_n(p, 2u, x, tag);
-    int ok = e == p + 2 && p[0].Time == 1.5f && p[0].CameraView == 6 && p[1].CameraFocusPosition == 4 && p[1].CameraPositionPerson == 1
-          && p[2].CameraView == -1 && std::__uninitialized_fill_n(p, 0u, x, tag) == p;
+    T x, old, dst[3];
+    set(x, 1.5f, 2.5f, 3.5f, 4.5f, 5, 6, 7); set(old, 9.0f, 9.0f, 9.0f, 9.0f, 9, 9, 9);
+    for (int i = 0; i < 3; ++i) dst[i] = old;
+    std::__false_type tag;
+    bool ok = std::__uninitialized_fill_n(&dst[0], 0u, x, tag) == dst && same(dst[0], old);           // n == 0 writes nothing
+    if (std::__uninitialized_fill_n(&dst[0], 2u, x, tag) != dst + 2) ok = false;
+    if (!same(dst[0], x) || !same(dst[1], x) || !same(dst[2], old)) ok = false;
     if (!ok) { printf("00b8e930_TEST FAIL\n"); return 1; }
     printf("00b8e930_TEST PASS\n");
     return 0;

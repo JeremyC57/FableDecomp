@@ -1,0 +1,7 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	ac84dd7c71604deabcd575d78b71b440af39e646	ac84dd7c71604deabcd575d78b71b440af39e646	same
+relocs	1	1	same
+  reloc	+15	type 20	??0?$pair@PBVCRegion@@VC3DVector@@@std@@QAE@ABU01@@Z
+IDENTICAL

@@ -1,0 +1,21 @@
+# leaf ??1CTCHeroOnlineScoreboard@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	00565530	b,c	pickany	30	30	n	n	??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$CAllocProxy@PAUSListNodeBase@@@@QAEXPAUSListNodeBase@@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$CMap@$0BM@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$CMap@$0BI@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$CMap@$0CA@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$CAllocProxy@PAUSRbTreeNodeBase@@@@QAEXPAUSRbTreeNodeBase@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$CAllocProxy@PAVCActivity@CTCHeroOnlineScoreboard@@@@QAEXPAVCActivity@CTCHeroOnlineScoreboard@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CHttpScopedPtr@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CList@$0BM@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CList@$0BE@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CTreeBase@$0BM@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CTreeBase@$0BI@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorBase@VCActivity@CTCHeroOnlineScoreboard@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CTreeBase@$0CA@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1?$CMap@$0BM@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1?$CMap@$0BI@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@VCActivity@CTCHeroOnlineScoreboard@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1?$CMap@$0CA@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCTCHeroOnlineScoreboard@@UAEPAXI@Z

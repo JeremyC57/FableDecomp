@@ -1,0 +1,7 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	790625d90f11b7a0dfa208946926e0d5d636ef8d	790625d90f11b7a0dfa208946926e0d5d636ef8d	same
+relocs	1	1	same
+  reloc	+15	type 20	??0CFadeInFadeOutBase@@QAE@ABV0@@Z
+IDENTICAL

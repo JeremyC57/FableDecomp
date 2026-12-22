@@ -1,0 +1,5 @@
+# leaf ??$__uninitialized_copy@PAU?$pair@PBVCRegion@@VC3DVector@@@std@@PAU12@@std@@YIPAU?$pair@PBVCRegion@@VC3DVector@@@0@PAU10@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	0057f092	a,b	pickany	31	31	y	y	??0?$pair@PBVCRegion@@VC3DVector@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@U?$pair@PBVCRegion@@VC3DVector@@@std@@U12@@std@@YAXPAU?$pair@PBVCRegion@@VC3DVector@@@0@ABU10@@Z

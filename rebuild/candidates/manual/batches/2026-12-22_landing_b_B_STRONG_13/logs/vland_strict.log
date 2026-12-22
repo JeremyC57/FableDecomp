@@ -1,0 +1,51 @@
+addr       parity           behav  name
+00566430   RELOCATION_MATCH PASS   __uninitialized_copy
+0057a3a2   MATCH            PASS   CHeroMarriageInfo
+00580a7b   WARN RELOC_NAME: ??$__uninitialized_copy@PAU?$pair@PBVCRegion@@VC3DVector@@@std@@PAU12@@std@@YIPAU?$pair@PBVCRegion@@VC3DVector@@@0@PAU10@00ABU__false_type@0@@Z -> 0057f658 labelled '_global::UninitCopy_CElement16_0057f092_0057f658'
+00580a7b   WARN RELOC_NAME: ??0?$pair@PBVCRegion@@VC3DVector@@@std@@QAE@ABU01@@Z -> 0057f092 labelled 'NPlayerGui::GFToScreen'
+00580a7b   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAU?$pair@PBVCRegion@@VC3DVector@@@std@@IU12@@std@@YIPAU?$pair@PBVCRegion@@VC3DVector@@@0@PAU10@IABU10@ABU__false_type@0@@Z -> 0057f683 labelled '_global::UninitFillN_CElement16_0057f092_0057f683'
+00580a7b   RELOCATION_MATCH PASS   _M_insert_overflow
+005924f4   MATCH            PASS   __uninitialized_fill_n<CContextSensitiveItem*, unsigned int, CContextSensitiveItem>
+00b8e930   MATCH            PASS   __uninitialized_fill_n
+00cbc850   WARN RELOC_NAME: ??$__uninitialized_copy@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PAU10@00ABU__false_type@0@@Z -> 00cba3e0 labelled '_global::UninitCopy_PairU64ActiveEntityScript_00cba3e0'
+00cbc850   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@IU12@@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z -> 00cba420 labelled '_global::UninitFillN_SPairInt64CountedPointer_00cba420'
+00cbc850   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 6
+  00566430 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCActivity@CTCHeroOnlineScoreboard@@PAV12@@std@@YIPAVCActivity@CTCHeroOnlineScoreboard@@PAV12@00ABU__false_type@0@@Z
+  0057a3a2 MATCH CHeroMarriageInfo::??0CHeroMarriageInfo@@QAE@ABV0@@Z
+  00580a7b RELOCATION_MATCH std::vector<CHousePosition>::?_M_insert_overflow@?$vector@U?$pair@PBVCRegion@@VC3DVector@@@std@@V?$allocator@U?$pair@PBVCRegion@@VC3DVector@@@std@@@2@@std@@IAEXPAU?$pair@PBVCRegion@@VC3DVector@@@2@ABU32@ABU__false_type@2@I_N@Z
+  005924f4 MATCH std::??$__uninitialized_fill_n@PAVCContextSensitiveItem@CTCInventory@@IV12@@std@@YIPAVCContextSensitiveItem@CTCInventory@@PAV12@IABV12@ABU__false_type@0@@Z
+  00b8e930 MATCH std::??$__uninitialized_fill_n@PAUCOccluderFlareEntry@CEngineOcclusionManager@@IU12@@std@@YIPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@IABU12@ABU__false_type@0@@Z
+  00cbc850 RELOCATION_MATCH CActiveEntityScriptVector::?_M_insert_overflow@?$vector@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@IAEXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+00568fc0   RELOCATION_MATCH PASS   InsertGrow_00568fc0
+0057f658   WARN RELOC_NAME: ??0?$pair@PBVCRegion@@VC3DVector@@@std@@QAE@ABU01@@Z -> 0057f092 labelled 'NPlayerGui::GFToScreen'
+0057f658   RELOCATION_MATCH PASS   UninitCopy_CElement16_0057f092_0057f658
+00581132   WARN RELOC_NAME: ??0?$pair@PBVCRegion@@VC3DVector@@@std@@QAE@ABU01@@Z -> 0057f092 labelled 'NPlayerGui::GFToScreen'
+00581132   RELOCATION_MATCH PASS   PushBack_CElement16_0057f092_00581132
+00593f39   RELOCATION_MATCH PASS   _M_insert_overflow
+00b8eed0   MATCH            PASS   UninitCopy_SRecord1C_00b8eed0
+
+WINS: 5
+  00568fc0 RELOCATION_MATCH STL::Vector16_quest16::?_M_insert_overflow@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@IAEXPAVCActivity@CTCHeroOnlineScoreboard@@ABV34@ABU__false_type@2@I_N@Z
+  0057f658 RELOCATION_MATCH _global::??$__uninitialized_copy@PAU?$pair@PBVCRegion@@VC3DVector@@@std@@PAU12@@std@@YIPAU?$pair@PBVCRegion@@VC3DVector@@@0@PAU10@00ABU__false_type@0@@Z
+  00581132 RELOCATION_MATCH _global::?push_back@?$vector@U?$pair@PBVCRegion@@VC3DVector@@@std@@V?$allocator@U?$pair@PBVCRegion@@VC3DVector@@@std@@@2@@std@@QAEXABU?$pair@PBVCRegion@@VC3DVector@@@2@@Z
+  00593f39 RELOCATION_MATCH std::vector<CContextSensitiveItem>::?_M_insert_overflow@?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@IAEXPAVCContextSensitiveItem@CTCInventory@@ABV34@ABU__false_type@2@I_N@Z
+  00b8eed0 MATCH _global::??$__uninitialized_copy@PAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@@std@@YIPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@00ABU__false_type@0@@Z
+addr       parity           behav  name
+00569550   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@IAEXPAVCActivity@CTCHeroOnlineScoreboard@@ABV34@ABU__false_type@2@I_N@Z -> 00568fc0 labelled 'STL::Vector16_quest16::InsertGrow_00568fc0'
+00569550   WARN STANDIN_LEAF ?_M_fill_insert@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXPAVCActivity@CTCHeroOnlineScoreboard@@IABV34@@Z (catalog std::vector_QuestPair_::std::vector_QuestPair_::resize_with_fill; names another function)
+00569550   RELOCATION_MATCH PASS   resize_with_fill
+0057f683   WARN RELOC_NAME: ??0?$pair@PBVCRegion@@VC3DVector@@@std@@QAE@ABU01@@Z -> 0057f092 labelled 'NPlayerGui::GFToScreen'
+0057f683   RELOCATION_MATCH PASS   UninitFillN_CElement16_0057f092_0057f683
+005924d0   MATCH            PASS   __uninitialized_copy
+00594782   RELOCATION_MATCH PASS   push_back
+00cba3e0   MATCH            PASS   UninitCopy_PairU64ActiveEntityScript_00cba3e0
+
+WINS: 5
+  00569550 RELOCATION_MATCH std::vector_QuestPair_::?_M_fill_insert@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXPAVCActivity@CTCHeroOnlineScoreboard@@IABV34@@Z
+  0057f683 RELOCATION_MATCH _global::??$__uninitialized_fill_n@PAU?$pair@PBVCRegion@@VC3DVector@@@std@@IU12@@std@@YIPAU?$pair@PBVCRegion@@VC3DVector@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  005924d0 MATCH std::??$__uninitialized_copy@PAVCContextSensitiveItem@CTCInventory@@PAV12@@std@@YIPAVCContextSensitiveItem@CTCInventory@@PAV12@00ABU__false_type@0@@Z
+  00594782 RELOCATION_MATCH std::vector<CContextSensitiveItem>::?push_back@?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@QAEXABVCContextSensitiveItem@CTCInventory@@@Z
+  00cba3e0 MATCH _global::??$__uninitialized_copy@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PAU10@00ABU__false_type@0@@Z

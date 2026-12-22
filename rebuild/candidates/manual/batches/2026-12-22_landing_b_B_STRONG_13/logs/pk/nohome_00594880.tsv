@@ -1,0 +1,14 @@
+??$_Construct@VCFadeInFadeOutBase@@V1@@std@@YAXPAVCFadeInFadeOutBase@@ABV1@@Z
+??$_Destroy@PAVCFadeInFadeOutBase@@@std@@YAXPAVCFadeInFadeOutBase@@0@Z
+??$_Destroy@VCFadeInFadeOutBase@@@std@@YAXPAVCFadeInFadeOutBase@@@Z
+??$__destroy@PAVCFadeInFadeOutBase@@V1@@std@@YAXPAVCFadeInFadeOutBase@@00@Z
+??$__destroy_aux@PAVCFadeInFadeOutBase@@@std@@YAXPAVCFadeInFadeOutBase@@0ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CRGBColour@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?Initialise@CRGBColour@@QAEXEEEE@Z
+?_M_clear@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@IAEXPAVCFadeInFadeOutBase@@00@Z
+?allocate@?$allocator@VCFadeInFadeOutBase@@@std@@QAEPAVCFadeInFadeOutBase@@IPBX@Z
+?deallocate@?$allocator@VCFadeInFadeOutBase@@@std@@QAEXPAVCFadeInFadeOutBase@@I@Z
+?size@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QBEIXZ

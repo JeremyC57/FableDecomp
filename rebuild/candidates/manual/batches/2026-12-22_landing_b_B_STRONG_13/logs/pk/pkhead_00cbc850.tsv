@@ -1,0 +1,15 @@
+# leaf ?_M_insert_overflow@CActiveEntityScriptVector@@QAEXPAUSEntityScriptEntry@@ABU2@ABU__false_type@@K_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointer_CActiveEntityScriptBase@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0SEntityScriptEntry@@QAE@ABU0@@Z
+NEQ	NEQ	00cba3e0	a	strong	32	62	y	y	?__uninitialized_copy@@YIPAUSEntityScriptEntry@@PAU1@00ABU__false_type@@@Z
+NEQ	NEQ	00cba420	a	strong	26	58	y	y	?__uninitialized_fill_n@@YIPAUSEntityScriptEntry@@PAU1@KABU1@ABU__false_type@@@Z
+NEQ	NEQ	00cbb1b0	a	strong	24	77	y	y	?_Destroy@@YIXPAUSEntityScriptEntry@@0ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CActiveEntityScriptVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?allocate@CActiveEntityScriptVector@@SAPAUSEntityScriptEntry@@K@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@CActiveEntityScriptVector@@SAXPAUSEntityScriptEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@CActiveEntityScriptVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@CActiveEntityScriptVector@@QAEXPAUSEntityScriptEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@K@@YAABKABK0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Construct@USEntityScriptEntry@@@@YAXPAUSEntityScriptEntry@@ABU0@@Z

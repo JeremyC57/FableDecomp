@@ -1,0 +1,7 @@
+00580a7b no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00580a7b no-home debt copy changed: ?allocate@?$allocator@U?$pair@PBVCRegion@@VC3DVector@@@std@@@std@@QAEPAU?$pair@PBVCRegion@@VC3DVector@@@2@IPBX@Z
+00580a7b no-home debt copy changed: ?deallocate@?$allocator@U?$pair@PBVCRegion@@VC3DVector@@@std@@@std@@QAEXPAU?$pair@PBVCRegion@@VC3DVector@@@2@I@Z
+00593f39 no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00594880 no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00594880 no-home debt copy changed: ?allocate@?$allocator@VCFadeInFadeOutBase@@@std@@QAEPAVCFadeInFadeOutBase@@IPBX@Z
+00594880 no-home debt copy changed: ?deallocate@?$allocator@VCFadeInFadeOutBase@@@std@@QAEXPAVCFadeInFadeOutBase@@I@Z

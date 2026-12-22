@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00594a73.obj : error LNK2005: "class CFadeInFadeOutBase * __fastcall std::__uninitialized_fill_n(class CFadeInFadeOutBase *,unsigned int,class CFadeInFadeOutBase const &,struct std::__false_type const &)" (?__uninitialized_fill_n@std@@YIPAVCFadeInFadeOutBase@@PAV2@IABV2@ABU__false_type@1@@Z) already defined in 00594880.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_STRONG_13\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

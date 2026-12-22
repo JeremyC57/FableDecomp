@@ -1,5 +1,5 @@
 // CTCHeroOnlineScoreboard::~CTCHeroOnlineScoreboard() -- unregister from the global TC list, then destroy the members in reverse (downloaded clan scoreboard map, clan member list, selected clan, clan list, session id, activity table, local scoreboard and picture cache maps, the HTTP connection), then the CTCBase base
-// Leaf: ??1CTCHeroOnlineScoreboard
+// Leaf: ??1CTCHeroOnlineScoreboard@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00562FF0, 320 bytes, `ret`. Called from the deleting destructor 0x0056A743; vtable 0x0124DB34
 //   (CTCHeroOnlineScoreboard, rtti-vtables.tsv).
 // Label correction: catalogued as ~CPatchTesselationEdgeStrip (propagated); the vtable store pins CTCHeroOnlineScoreboard.
@@ -26,8 +26,11 @@ class CWideString { public:
     ~CWideString();                                     // 0x0099B510
 };
 
+namespace std {
 struct __false_type { __false_type() {} };
-template <class T> void __fastcall __destroy_aux(T* first, T* last, const __false_type&);   // 0x00567350 for CActivity
+template <class _ForwardIterator>
+void __fastcall __destroy_aux(_ForwardIterator first, _ForwardIterator last, const __false_type&);   // 0x00567350 for CActivity*
+}
 
 template <class P> struct CAllocProxy {                 // STLport _STLP_alloc_proxy<P, ...> over an empty allocator
     P _M_data;
@@ -40,7 +43,7 @@ template <class T> struct CVectorBase {                 // STLport _Vector_base,
     ~CVectorBase() { _M_end_of_storage.deallocate(_M_start); }
 };
 template <class T> struct vector : CVectorBase<T> {
-    ~vector() { __destroy_aux(this->_M_start, this->_M_finish, __false_type()); }
+    ~vector() { std::__destroy_aux(this->_M_start, this->_M_finish, std::__false_type()); }
 };
 
 struct SRbTreeNodeBase {                                // STLport _Rb_tree_node_base
@@ -104,9 +107,9 @@ class CTCBase { public:
 };
 
 struct CComponent;
-struct CActivity { unsigned char _body[0x10]; };
 
 class CTCHeroOnlineScoreboard : public CTCBase { public:              // vtable 0x0124DB34
+    class CActivity { unsigned char _body[0x10]; };
     CHttpScopedPtr    PHttp;                            // +0x0c
     CMap<0x1c>        PictureCache;                     // +0x10 map<long, CCountedPointer<CTexture> >
     CMap<0x18>        LocalScoreboard;                  // +0x1c map<EOnlineScoreboardActivity, float>

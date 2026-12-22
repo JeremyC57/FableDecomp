@@ -1,0 +1,15 @@
+??$_Construct@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@U12@@std@@YAXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@ABU10@@Z
+??$_Destroy@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YAXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0@Z
+??$_Destroy@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YAXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@@Z
+??$__destroy@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@U12@@std@@YAXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@00@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@XZ
+??1?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAE@XZ
+??_G?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAEPAXI@Z
+?_M_clear@?$vector@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@IAEXXZ
+?_M_set@?$vector@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@IAEXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@2@00@Z
+?allocate@?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@QAEPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@2@IPBX@Z
+?deallocate@?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@QAEXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@2@I@Z
+?size@?$vector@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@QBEIXZ

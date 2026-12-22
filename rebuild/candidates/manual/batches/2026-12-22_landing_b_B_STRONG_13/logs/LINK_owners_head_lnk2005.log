@@ -1,0 +1,1 @@
+00594a73.obj : error LNK2005: "class CFadeInFadeOutBase * __fastcall std::__uninitialized_fill_n(class CFadeInFadeOutBase *,unsigned int,class CFadeInFadeOutBase const &,struct std::__false_type const &)" (?__uninitialized_fill_n@std@@YIPAVCFadeInFadeOutBase@@PAV2@IABV2@ABU__false_type@1@@Z) already defined in 00594880.obj

@@ -1,38 +1,36 @@
-#include <cstdio>
-#include <new>
+// behaviour test for 0x00B8EED0: links the row's object
+#include <stdio.h>
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
+#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_MEMBERS
+#define FABLE_RETAIL_CVERTEXSHADER
+#include "stlport/fable_containers.h"
+#include "engine/CEngineOcclusionManager.h"
 
-struct SRecord1C {
-    long m_00;
-    long m_04;
-    long m_08;
-    long m_0c;
-    long m_10;
-    long m_14;
-    long m_18;
-    SRecord1C() { m_00 = 0; m_04 = 0; m_08 = 0; m_0c = 0; m_10 = 0; m_14 = 0; m_18 = 0; }
-    SRecord1C(const SRecord1C& o) : m_00(o.m_00), m_04(o.m_04), m_08(o.m_08), m_0c(o.m_0c), m_10(o.m_10), m_14(o.m_14), m_18(o.m_18) { }
-};
-struct __false_type { __false_type() { } };
-
-static SRecord1C* UninitCopy(const SRecord1C* first, const SRecord1C* last, SRecord1C* result, const __false_type&)
+typedef CEngineOcclusionManager::COccluderFlareEntry T;
+extern template CEngineOcclusionManager::COccluderFlareEntry* __fastcall std::__uninitialized_copy(CEngineOcclusionManager::COccluderFlareEntry*, CEngineOcclusionManager::COccluderFlareEntry*, CEngineOcclusionManager::COccluderFlareEntry*, const std::__false_type&);   // the row; not instantiated here
+static void set(T& t, int i)
 {
-    SRecord1C* cur = result;
-    for (; first != last; ++first, ++cur)
-        new (cur) SRecord1C(*first);
-    return cur;
+    t.Position.X = i + 1.0f; t.Position.Y = i + 2.0f; t.Position.Z = i + 3.0f; t.Radius = i + 4.0f;
+    t.CircleSegments = i + 5; t.MaxPixelCount = i + 6; t.OccluderHandle = i + 7;
 }
-
+static bool same(const T& t, int i)
+{
+    return t.Position.X == i + 1.0f && t.Position.Y == i + 2.0f && t.Position.Z == i + 3.0f && t.Radius == i + 4.0f && t.CircleSegments == (unsigned long)(i + 5)
+        && t.MaxPixelCount == (unsigned long)(i + 6) && t.OccluderHandle == (unsigned long)(i + 7);
+}
 int main()
 {
-    SRecord1C src[3], dst[4];
-    for (int i = 0; i < 3; ++i) { src[i].m_00 = i * 100 + 1; src[i].m_04 = i * 100 + 2; src[i].m_08 = i * 100 + 3; src[i].m_0c = i * 100 + 4; src[i].m_10 = i * 100 + 5; src[i].m_14 = i * 100 + 6; src[i].m_18 = i * 100 + 7; }
-    __false_type tag;
-    SRecord1C* r = UninitCopy(src, src + 3, dst, tag);
-    bool ok = r == dst + 3;
-    for (int i = 0; i < 3; ++i) if (dst[i].m_00 != i * 100 + 1 || dst[i].m_04 != i * 100 + 2 || dst[i].m_08 != i * 100 + 3 || dst[i].m_0c != i * 100 + 4 || dst[i].m_10 != i * 100 + 5 || dst[i].m_14 != i * 100 + 6 || dst[i].m_18 != i * 100 + 7) ok = false;
-    if (dst[3].m_00 != 0 || dst[3].m_18 != 0) ok = false;
-    if (UninitCopy(src, src, dst + 2, tag) != dst + 2) ok = false;
-    if (!ok) { std::printf("00b8eed0_TEST FAIL\n"); return 1; }
-    std::printf("00b8eed0_TEST PASS\n");
+    T src[3], dst[4];
+    for (int i = 0; i < 3; ++i) set(src[i], i * 100);
+    for (int j = 0; j < 4; ++j) set(dst[j], 5000);
+    std::__false_type tag;
+    bool ok = std::__uninitialized_copy(&src[0], &src[0] + 3, &dst[0], tag) == dst + 3;
+    for (int k = 0; k < 3; ++k) if (!same(dst[k], k * 100) || !same(src[k], k * 100)) ok = false;
+    if (!same(dst[3], 5000)) ok = false;                                                              // nothing past the end
+    if (std::__uninitialized_copy(&src[0], &src[0], &dst[2], tag) != dst + 2 || !same(dst[2], 200)) ok = false;   // empty range
+    if (!ok) { printf("00b8eed0_TEST FAIL\n"); return 1; }
+    printf("00b8eed0_TEST PASS\n");
     return 0;
 }

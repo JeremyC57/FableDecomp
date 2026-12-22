@@ -1,0 +1,6 @@
+00405c10	??2@YAPAXIPAX@Z
+0057a3a2	??0CHeroMarriageInfo@@QAE@ABV0@@Z
+0057f24e	?__uninitialized_copy@std@@YIPAVCHeroMarriageInfo@@PAV2@00ABU__false_type@1@@Z
+0057f279	?fill@std@@YIXPAVCHeroMarriageInfo@@0ABV2@@Z
+0057f2d1	?__uninitialized_fill_n@std@@YIPAVCHeroMarriageInfo@@PAV2@IABV2@ABU__false_type@1@@Z
+0057f338	?__copy_backward@std@@YIPAVCHeroMarriageInfo@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z

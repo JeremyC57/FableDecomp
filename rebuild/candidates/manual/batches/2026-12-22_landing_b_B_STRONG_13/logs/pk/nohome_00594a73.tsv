@@ -1,0 +1,9 @@
+??$_Construct@VCFadeInFadeOutBase@@V1@@std@@YAXPAVCFadeInFadeOutBase@@ABV1@@Z
+??$__copy_backward_ptrs@PAVCFadeInFadeOutBase@@PAV1@@std@@YAPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z
+??$uninitialized_fill_n@PAVCFadeInFadeOutBase@@IV1@@std@@YAPAVCFadeInFadeOutBase@@PAV1@IABV1@@Z
+??0CRGBColour@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?Initialise@CRGBColour@@QAEXEEEE@Z

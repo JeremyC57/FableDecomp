@@ -1,0 +1,12 @@
+# leaf ?_M_insert_overflow@?$vector@VCFadeInFadeOutBase@@@std@@QAEXPAVCFadeInFadeOutBase@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NEQ	NEQ	00593851	a	strong	46	43	y	y	?__uninitialized_copy@std@@YIPAVCFadeInFadeOutBase@@PBV2@0PAV2@ABU__false_type@1@@Z
+NEQ	NEQ	00592fd5	a	strong	41	38	y	y	?__uninitialized_fill_n@std@@YIPAVCFadeInFadeOutBase@@PAV2@IABV2@ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCFadeInFadeOutBase@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@VCFadeInFadeOutBase@@@std@@QAEXPAVCFadeInFadeOutBase@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCFadeInFadeOutBase@@@std@@QAEPAVCFadeInFadeOutBase@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?deallocate@?$allocator@VCFadeInFadeOutBase@@@std@@QAEXPAVCFadeInFadeOutBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Copy_Construct@VCFadeInFadeOutBase@@V1@@std@@YAXPAVCFadeInFadeOutBase@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCFadeInFadeOutBase@@@std@@QAEXXZ

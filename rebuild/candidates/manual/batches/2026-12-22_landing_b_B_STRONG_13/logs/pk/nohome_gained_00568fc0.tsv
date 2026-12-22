@@ -1,0 +1,14 @@
+??$_Construct@VCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@ABV12@@Z
+??$_Destroy@PAVCActivity@CTCHeroOnlineScoreboard@@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@0@Z
+??$_Destroy@VCActivity@CTCHeroOnlineScoreboard@@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@@Z
+??$__destroy@PAVCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@00@Z
+??$max@I@std@@YIABIABI0@Z
+??0CActivity@CTCHeroOnlineScoreboard@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??1CActivity@CTCHeroOnlineScoreboard@@QAE@XZ
+??_GCActivity@CTCHeroOnlineScoreboard@@QAEPAXI@Z
+?_M_clear@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@IAEXPAVCActivity@CTCHeroOnlineScoreboard@@00@Z
+?allocate@?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@QAEPAVCActivity@CTCHeroOnlineScoreboard@@IPBX@Z
+?deallocate@?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@QAEXPAVCActivity@CTCHeroOnlineScoreboard@@I@Z
+?size@?$vector@VCActivity@CTCHeroOnlineScoreboard@@V?$allocator@VCActivity@CTCHeroOnlineScoreboard@@@std@@@std@@QBEIXZ

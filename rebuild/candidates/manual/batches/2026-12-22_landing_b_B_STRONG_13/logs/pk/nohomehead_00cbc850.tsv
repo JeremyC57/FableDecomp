@@ -1,0 +1,10 @@
+??$_Construct@USEntityScriptEntry@@@@YAXPAUSEntityScriptEntry@@ABU0@@Z
+??$max@K@@YAABKABK0@Z
+??0CCountedPointer_CActiveEntityScriptBase@@QAE@ABU0@@Z
+??0SEntityScriptEntry@@QAE@ABU0@@Z
+??0__false_type@@QAE@XZ
+?_M_clear@CActiveEntityScriptVector@@QAEXXZ
+?_M_set@CActiveEntityScriptVector@@QAEXPAUSEntityScriptEntry@@00@Z
+?allocate@CActiveEntityScriptVector@@SAPAUSEntityScriptEntry@@K@Z
+?deallocate@CActiveEntityScriptVector@@SAXPAUSEntityScriptEntry@@@Z
+?size@CActiveEntityScriptVector@@QBEKXZ

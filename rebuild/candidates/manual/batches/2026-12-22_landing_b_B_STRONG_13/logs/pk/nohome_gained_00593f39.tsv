@@ -1,0 +1,10 @@
+??$_Construct@VCContextSensitiveItem@CTCInventory@@V12@@std@@YAXPAVCContextSensitiveItem@CTCInventory@@ABV12@@Z
+??$_Destroy@PAVCContextSensitiveItem@CTCInventory@@@std@@YAXPAVCContextSensitiveItem@CTCInventory@@0@Z
+??$_Destroy@VCContextSensitiveItem@CTCInventory@@@std@@YAXPAVCContextSensitiveItem@CTCInventory@@@Z
+??$__destroy@PAVCContextSensitiveItem@CTCInventory@@V12@@std@@YAXPAVCContextSensitiveItem@CTCInventory@@00@Z
+??$__destroy_aux@PAVCContextSensitiveItem@CTCInventory@@@std@@YAXPAVCContextSensitiveItem@CTCInventory@@0ABU__false_type@0@@Z
+?_M_clear@?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@IAEXPAVCContextSensitiveItem@CTCInventory@@00@Z
+?deallocate@?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@QAEXPAVCContextSensitiveItem@CTCInventory@@I@Z
+?size@?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@QBEIXZ
+??$max@I@std@@YAABIABI0@Z

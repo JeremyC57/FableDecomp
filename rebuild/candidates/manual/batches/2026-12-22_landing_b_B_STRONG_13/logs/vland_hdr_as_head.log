@@ -1,0 +1,53 @@
+addr       parity           behav  name
+00562ff0   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+00562ff0   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+00562ff0   WARN SHARED_HEADER_AVAILABLE LHHttp2 (engine/LHHttp2.h)
+00562ff0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00562ff0   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+00562ff0   WARN RELOC_NAME: ?_M_erase@?$CMap@$0BI@@@QAEXPAUSRbTreeNodeBase@@@Z -> 00566110 labelled '_unattributed::FreeTree_CTreeOwner_00566110'
+00562ff0   RELOCATION_MATCH PASS   ~CTCHeroOnlineScoreboard
+00580928   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z -> 0057f24e labelled '_global::UninitCopy_CHeroMarriageInfo_0057f24e'
+00580928   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@IABV1@ABU__false_type@0@@Z -> 0057f2d1 labelled '_global::UninitFillN_CHeroMarriageInfo_0057f2d1'
+00580928   RELOCATION_MATCH PASS   _M_fill_insert
+00592d97   MATCH            PASS   CFadeInFadeOutBase
+00594880   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z -> 00593851 labelled '_global::UninitCopy_CFadeInFadeOutBase_00593851'
+00594880   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCFadeInFadeOutBase@@IV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@IABV1@ABU__false_type@0@@Z -> 00592fd5 labelled '_global::UninitFillN_CFadeInFadeOutBase_00592fd5'
+00594880   RELOCATION_MATCH PASS   _M_insert_overflow
+00cb88b0   WARN RELOC_NAME: ?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z -> 00f359f0 labelled '_global::SetMember_byte0x28_00f359f0'
+00cb88b0   RELOCATION_MATCH PASS   OnScriptedEntityDeactivated
+
+WINS: 5
+  00562ff0 RELOCATION_MATCH CTCHeroOnlineScoreboard::??1CTCHeroOnlineScoreboard@@UAE@XZ
+  00580928 RELOCATION_MATCH std::vector<CHeroMarriageInfo>::?_M_fill_insert@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXPAVCHeroMarriageInfo@@IABV3@@Z
+  00592d97 MATCH CFadeInFadeOutBase::??0CFadeInFadeOutBase@@QAE@ABV0@@Z
+  00594880 RELOCATION_MATCH std::vector<CFadeInFadeOutBase>::?_M_insert_overflow@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@IAEXPAVCFadeInFadeOutBase@@ABV3@ABU__false_type@2@I_N@Z
+  00cb88b0 RELOCATION_MATCH CScriptBase::?OnScriptedEntityDeactivated@CScriptBase@@QAEX_KAAVCScriptThing@@_N@Z
+addr       parity           behav  name
+0057f24e   RELOCATION_MATCH PASS   UninitCopy_CHeroMarriageInfo_0057f24e
+0059264a   WARN STANDIN_LEAF ??$fill@PAVCFadeInFadeOutBase@@V1@@std@@YIXPAVCFadeInFadeOutBase@@0ABV1@@Z (catalog std::_Fill<CHeroMarriageInfo*,CHeroMarriageInfo>; names another function)
+0059264a   MATCH            PASS   _Fill<CHeroMarriageInfo*,CHeroMarriageInfo>
+00592fd5   RELOCATION_MATCH PASS   UninitFillN_CFadeInFadeOutBase_00592fd5
+00594a73   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z -> 00593851 labelled '_global::UninitCopy_CFadeInFadeOutBase_00593851'
+00594a73   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCFadeInFadeOutBase@@IV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@IABV1@ABU__false_type@0@@Z -> 00592fd5 labelled '_global::UninitFillN_CFadeInFadeOutBase_00592fd5'
+00594a73   RELOCATION_MATCH PASS   _M_fill_insert
+00cba420   MATCH            PASS   UninitFillN_SPairInt64CountedPointer_00cba420
+
+WINS: 5
+  0057f24e RELOCATION_MATCH _global::??$__uninitialized_copy@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z
+  0059264a MATCH _global::??$fill@PAVCFadeInFadeOutBase@@V1@@std@@YIXPAVCFadeInFadeOutBase@@0ABV1@@Z
+  00592fd5 RELOCATION_MATCH _global::??$__uninitialized_fill_n@PAVCFadeInFadeOutBase@@IV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@IABV1@ABU__false_type@0@@Z
+  00594a73 RELOCATION_MATCH std::vector<CFadeInFadeOutBase>::?_M_fill_insert@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXPAVCFadeInFadeOutBase@@IABV3@@Z
+  00cba420 MATCH _global::??$__uninitialized_fill_n@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@IU12@@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+addr       parity           behav  name
+0057f2d1   RELOCATION_MATCH PASS   UninitFillN_CHeroMarriageInfo_0057f2d1
+005927ab   WARN STANDIN_LEAF ??$__copy_backward@PAVCFadeInFadeOutBase@@PAV1@H@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z (catalog std::_Copy_backward<CHeroMarriageInfo*,CHeroMarriageInfo*>; names another function)
+005927ab   MATCH            PASS   _Copy_backward<CHeroMarriageInfo*,CHeroMarriageInfo*>
+00593851   RELOCATION_MATCH PASS   UninitCopy_CFadeInFadeOutBase_00593851
+00b8f370   WARN RELOC_NAME: ??$__uninitialized_copy@PAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@@std@@YIPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@00ABU__false_type@0@@Z -> 00b8eed0 labelled '_global::UninitCopy_SRecord1C_00b8eed0'
+00b8f370   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 4
+  0057f2d1 RELOCATION_MATCH _global::??$__uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+  005927ab MATCH _global::??$__copy_backward@PAVCFadeInFadeOutBase@@PAV1@H@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00593851 RELOCATION_MATCH _global::??$__uninitialized_copy@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z
+  00b8f370 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@IAEXPAUCOccluderFlareEntry@CEngineOcclusionManager@@ABU34@ABU__false_type@2@I_N@Z

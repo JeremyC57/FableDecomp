@@ -1,35 +1,36 @@
-// std::__uninitialized_copy(const SRecord0C* first, const SRecord0C* last, SRecord0C* result, const __false_type&) -- a 12-byte plain record: block-copy three dwords per element (`movsd` x3), return the end
-// Leaf: ?__uninitialized_copy@std@@YIPAUSRecord0C@FableCopy_005924d0@@PBU23@0PAU23@ABU__false_type@@@Z
+// std::__uninitialized_copy for CTCInventory::CContextSensitiveItem -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
+// Leaf: ??$__uninitialized_copy@PAVCContextSensitiveItem@CTCInventory@@PAV12@@std@@YIPAVCContextSensitiveItem@CTCInventory@@PAV12@00ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005924D0, length 36 bytes, `ret 8`.
 // Element: a 12-byte POD of three dwords; its implicit copy is a block copy, which the size-optimised TU emits
 // as `mov esi,ecx ; mov edi,eax ; movsd ; movsd ; movsd` (the /O2 build copies through ebx instead). The record's
 // class is not established (callers 0x00593F39): descriptive name.
 // Size TU: no loop-head alignment and the movsd block copy -- `#pragma optimize("s", on)`.
 // Byte twin: 0x005790C3 (separate COMDAT copy; distinct element namespace keeps one symbol per address).
-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
-// null-tests the destination, the advanced result is returned in eax.
-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST
 #pragma optimize("s", on)
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __false_type { __false_type() { } };
-namespace FableCopy_005924d0 {
-struct SRecord0C {                                      // 12-byte plain record
-    long m_word0;
-    long m_word4;
-    long m_word8;
-};
-}
-namespace std {
-FableCopy_005924d0::SRecord0C* __fastcall __uninitialized_copy(const FableCopy_005924d0::SRecord0C* first, const FableCopy_005924d0::SRecord0C* last,
-    FableCopy_005924d0::SRecord0C* result, const __false_type&)
-{
-    FableCopy_005924d0::SRecord0C* cur = result;
-    for (; first != last; ++first, ++cur)
-        new ((void*)cur) FableCopy_005924d0::SRecord0C(*first);
-    return cur;
-}
-}
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CRGBColour.h"
+#include "engine/CDefPointer.h"
+#include "engine/CFadeInFadeOutBase.h"
+#include "engine/CTCInventory.h"
+template CTCInventory::CContextSensitiveItem* __fastcall std::__uninitialized_copy(CTCInventory::CContextSensitiveItem*, CTCInventory::CContextSensitiveItem*, CTCInventory::CContextSensitiveItem*, const std::__false_type&);

@@ -1,0 +1,6 @@
+# leaf ??$__uninitialized_copy@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PAU10@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@XZ
+EQ	EQ	00cb9c20	b,c	pickany	37	37	n	n	??0?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Construct@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@U12@@std@@YAXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@ABU10@@Z

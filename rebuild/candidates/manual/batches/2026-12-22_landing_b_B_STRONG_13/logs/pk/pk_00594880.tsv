@@ -1,0 +1,19 @@
+# leaf ?_M_insert_overflow@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@IAEXPAVCFadeInFadeOutBase@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@IAEXPAVCFadeInFadeOutBase@@00@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@VCFadeInFadeOutBase@@@std@@QAEPAVCFadeInFadeOutBase@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCFadeInFadeOutBase@@@std@@QAEXPAVCFadeInFadeOutBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCFadeInFadeOutBase@@@std@@YAXPAVCFadeInFadeOutBase@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+EQ	EQ	00592d97	a,a2,b,c	pickany	84	84	y	y	??0CFadeInFadeOutBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCFadeInFadeOutBase@@@std@@YAXPAVCFadeInFadeOutBase@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@VCFadeInFadeOutBase@@V1@@std@@YAXPAVCFadeInFadeOutBase@@ABV1@@Z
+EQ	EQ	00592fd5	a,b,c	pickany	38	38	y	y	??$__uninitialized_fill_n@PAVCFadeInFadeOutBase@@IV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCFadeInFadeOutBase@@V1@@std@@YAXPAVCFadeInFadeOutBase@@00@Z
+EQ	EQ	00593851	a,b,c	pickany	43	43	y	y	??$__uninitialized_copy@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCFadeInFadeOutBase@@@std@@YAXPAVCFadeInFadeOutBase@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@IAEXXZ

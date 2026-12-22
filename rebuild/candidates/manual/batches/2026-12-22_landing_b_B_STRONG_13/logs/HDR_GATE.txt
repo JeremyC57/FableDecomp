@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_CTCHeroOnlineScoreboard_00562ff0.cpp: 1 declarations added to the local model of CTCHeroOnlineScoreboard, which has a shared header
+NOTE	rebuild/tests/00/59/CFadeInFadeOutBase_CFadeInFadeOutBase_00592d97_test.cpp: 1 declarations added to the local model of CFadeInFadeOutBase, which has a shared header

@@ -1,0 +1,6 @@
+# leaf ??$__uninitialized_copy@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+EQ	EQ	00592d97	a,b,c	pickany	84	84	y	y	??0CFadeInFadeOutBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@VCFadeInFadeOutBase@@V1@@std@@YAXPAVCFadeInFadeOutBase@@ABV1@@Z

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	09e67318286ea6cdff8132576179378aeb2ac003	09e67318286ea6cdff8132576179378aeb2ac003	same
+relocs	1	1	same
+  reloc	+15	type 20	??0CHeroMarriageInfo@@QAE@ABV0@@Z
+IDENTICAL
