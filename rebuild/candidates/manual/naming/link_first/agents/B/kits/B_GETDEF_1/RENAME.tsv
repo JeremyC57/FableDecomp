@@ -1,0 +1,6 @@
+old	new	address	note
+?GetDef_00513160@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	00513160	the self (respell_batch)
+??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z	??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z	006cc6b0	the call / reference to 0x006CD890 (respell_batch)
+??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z	??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z	006cd890	the self (respell_batch)
+?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z	00cde280	the self (respell_batch)
+?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z	??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z	00ec2240	the call / reference to 0x00CDE280 (respell_batch)

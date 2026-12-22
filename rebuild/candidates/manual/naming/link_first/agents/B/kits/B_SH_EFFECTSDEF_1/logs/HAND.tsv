@@ -1,0 +1,3 @@
+owner	old	new	target
+0080fad0	?FrameUpdate@CTCNymph@@UAEXXZ	?FrameUpdate@CTCNymph@@UAEXXZ	0080fad0
+008ddad0	?CreateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	?CreateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	008ddad0

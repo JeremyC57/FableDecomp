@@ -1,0 +1,3 @@
+symbol	reason
+?FrameUpdate@CTCNymph@@UAEXXZ	respell_batch: the text census greps `CTCNymph::FrameUpdate`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0080FAD0
+?CreateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	respell_batch: the text census greps `CModeThunderLightningStorm::CreateLightningBeams`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008DDAD0

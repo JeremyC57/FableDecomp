@@ -1,0 +1,729 @@
+diff --git a/rebuild/src/compiled/00/51/CDefinitionManager_GetDef00513160_00513160.cpp b/rebuild/src/compiled/00/51/CDefinitionManager_GetDef00513160_00513160.cpp
+index d36de52308..01fe2f1ae2 100644
+--- a/rebuild/src/compiled/00/51/CDefinitionManager_GetDef00513160_00513160.cpp
++++ b/rebuild/src/compiled/00/51/CDefinitionManager_GetDef00513160_00513160.cpp
+@@ -1,4 +1,5 @@
+ // CDefinitionManager::GetDef<T>(long, CDefPointer&) -- GetPDefFromGlobalIndex @ 0x009AD9E0 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false
++// Leaf: ??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00513160, oracle length 108 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -14,69 +15,18 @@
+ // ref-count base's two inline accessors (decrement, then test the count): the adjusted base
+ // pointer is materialised once for both (`add eax,4`), the stored value is forwarded to the
+ // test and the def is kept in ecx for the virtual call. The manifest
+-// label names one instantiation; the def type is opaque. One of 46 bodies of this shape.
+-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
++// label names one instantiation; the def type is CThingCreatureDef. One of 46 bodies of this shape.
++// B_GETDEF_1 (2026-12-22): an explicit instantiation of the shared header body; the def type is CThingCreatureDef (FableWin.pdb has this spelling, fifteen landed callers bind it). Bytes unchanged.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++class CThingCreatureDef;
+ 
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-};
+-
+-struct CDefBase : CDefVirtual, CRefCounted {
+-    void Release()                         // inlined into CDefPointer::operator=
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-    void ReleaseTemporary()                // inlined into ~CDefPointer
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-
+-class CDefClassBase;
+-template <class T> class CDefPointer { public:
+-    CDefBase* m_p;
+-    CDefPointer() { }
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->ReleaseTemporary();
+-    }
+-    CDefPointer& operator=(const CDefPointer& other)   // inlined by the speed TU
+-    {
+-        if (m_p != other.m_p) {
+-            if (m_p) {
+-                m_p->Release();
+-                m_p = 0;
+-            }
+-            m_p = other.m_p;
+-            if (m_p)
+-                ++m_p->m_count;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CDefinitionManager { public:
+-    CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (hidden result pointer)
+-    bool GetDef_00513160(long index, CDefPointer<const CDefClassBase>& out);
+-};
+-
+-bool CDefinitionManager::GetDef_00513160(long index, CDefPointer<const CDefClassBase>& out)
+-{
+-    if (index <= 0)
+-        return false;
+-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+-    if (def.m_p) {
+-        out = def;
+-        return true;
+-    }
+-    return false;
+-}
+\ No newline at end of file
++template bool CDefinitionManager::GetDef<CThingCreatureDef>(long, CDefPointer<const CThingCreatureDef>*) const;
+diff --git a/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cd890.cpp b/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cd890.cpp
+index 72216b0334..d21e6d2b0e 100644
+--- a/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cd890.cpp
++++ b/rebuild/src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cd890.cpp
+@@ -1,5 +1,5 @@
+-// CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase* creature) -- the ground navigator's view of a creature: register the creature's navigation obstacle record in the global obstacle list (once), then take the radius from the creature's CCreatureNavigationDef sub-def, padded by 0.1 for creatures of kind 2
+-// Leaf: ??0CGroundNavigatorExternalInterface
++// CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase& creature) -- the ground navigator's view of a creature: register the creature's navigation obstacle record in the global obstacle list (once), then take the radius from the creature's CCreatureNavigationDef sub-def, padded by 0.1 for creatures of kind 2
++// Leaf: ??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006CD890, 221 bytes, `ret 4`.
+ // Callees: the component-map LowerBound @ 0x0040F020 (kind 7), malloc @ 0x00BFEA0E (the 12-byte list node),
+ //   CDefClassBase::GetSubDef<CCreatureNavigationDef>(CDefPointer*) @ 0x006CD2F0 (on the creature's def, +0x70), the
+@@ -14,6 +14,7 @@
+ //   the sub-def out pointer is zeroed after the def fetch, then copied into a holder whose destructor releases it with
+ //   no null test (`dec [ecx+4] ; jne`), so the def stays in ecx for the radius read; the radius stays on the FPU for
+ //   the conditional 0.1 pad.
++// B_GETDEF_1 (2026-12-22): the constructor takes CThingCreatureBase&, as in Ego_r.pdb and FableWin.pdb. Bytes unchanged.
+ #include "fable_compiler.h"
+ #include <new>
+ static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+@@ -129,12 +130,12 @@ class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { p
+         return 0;
+     }
+     virtual void v00();
+-    CGroundNavigatorExternalInterface(CThingCreatureBase* creature);
++    CGroundNavigatorExternalInterface(CThingCreatureBase& creature);
+     virtual ~CGroundNavigatorExternalInterface();
+ };
+ 
+-CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase* creature)
+-    : Creature(creature), Radius(0.0f)
++CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase& creature)
++    : Creature(&creature), Radius(0.0f)
+ {
+     CNavigatorObstacles* obstacles = GetPNavigatorObstacles();
+     _List_node* sentinel = g_registeredObstacles._M_node;
+@@ -158,4 +159,4 @@ CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreat
+         if (Creature->m_navigatorKind == 2)
+             Radius += 0.1f;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp b/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp
+index 6209e3ceb2..bd4d8a39bf 100644
+--- a/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp
++++ b/rebuild/src/compiled/00/6c/CTCCreatureNavigation_OnCreate_006cc6b0.cpp
+@@ -14,24 +14,30 @@
+ // release's null test.
+ // CThingCreatureDef NavigatorTypes at retail +0xc8 (PDB +0xcc: an earlier 16-byte PDB vector is 12 bytes in retail);
+ // the thing manager's navigator manager +0x34; CThing's definition index is the word at +0x8c.
++// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and stand-in body of GetDef<CThingCreatureDef>(long) (0x00513160) are gone; the shared headers give the same copy as the home. The navigator constructor 0x006CD890 takes a reference, as in both PDBs. Leaf unchanged.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+ #include <new>
+ #include "stlport/fable_containers.h"
+ 
++#include "fable_string.h"
++class CThing;
++class CTCBase;
++#include "engine/CDefPointer.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
+ enum ENavigatorType { NAVIGATOR_TYPE_NONE = 0, NAVIGATOR_TYPE_ASTAR = 1, NAVIGATOR_TYPE_FLYER = 2 };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy() const;                       // slot 1
+-    mutable long m_refCount;                            // +0x04
+-};
+-template <class T> class CDefPointer { public:
+-    CDefPointeeBase* Object;                            // the pointee as its base (engine/CDefPointer.h)
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Destroy(); }
+-    T* operator->() const { return static_cast<T*>(Object); }
+-};
+ struct CNavigatorTypeVector {                           // STLport vector<ENavigatorType>
+     ENavigatorType* _M_start;
+     ENavigatorType* _M_finish;
+@@ -39,27 +45,10 @@ struct CNavigatorTypeVector {                           // STLport vector<ENavig
+     const ENavigatorType* begin() const { return _M_start; }
+     const ENavigatorType* end() const { return _M_finish; }
+ };
+-class CThingCreatureDef : public CDefPointeeBase { public:
+-    unsigned char        _pad08[0xc8 - 0x08];
++class CThingCreatureDef : public CDefClassBase { public:
++    unsigned char        _pad08[0xc8 - sizeof(CDefClassBase)];
+     CNavigatorTypeVector NavigatorTypes;                // +0xc8
+ };
+-class CDefinitionManager { public:
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x00513160 GetDef<CThingCreatureDef> (FableWin template)
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
+-void* FindDef(long index);
+-#pragma auto_inline(off)
+-// Same-TU stand-in for the out-of-line GetDef template: it writes the out pointer only inline.
+-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
+-{
+-    void* def = FindDef(index);
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+ class CThing { public:
+     unsigned char  _pad00[0x8c];
+     unsigned short DefIndex;                            // +0x8c
+@@ -77,7 +66,7 @@ class CNavigatorExternalInterface { public:
+ class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { public:
+     CThingCreatureBase* Creature;                       // +0x04
+     float               Radius;                         // +0x08
+-    CGroundNavigatorExternalInterface(CThingCreatureBase* creature);   // 0x006CD890
++    CGroundNavigatorExternalInterface(CThingCreatureBase& creature);   // 0x006CD890
+     ~CGroundNavigatorExternalInterface();               // 0x006CDD50
+ };
+ class CNavigatorBase;
+@@ -114,17 +103,17 @@ void CTCCreatureNavigation::OnCreate()
+         case NAVIGATOR_TYPE_ASTAR: {
+             CThingCreatureBase* creature = (CThingCreatureBase*)ParentThing;
+             CNavigatorManager* manager = GetThingManager().NavigatorManager;
+-            PossibleNavigators.push_back(CNavigatorAStar::Create(manager, &CGroundNavigatorExternalInterface(creature)));
++            PossibleNavigators.push_back(CNavigatorAStar::Create(manager, &CGroundNavigatorExternalInterface(*creature)));
+             break;
+         }
+         case NAVIGATOR_TYPE_FLYER: {
+             CThingCreatureBase* creature = (CThingCreatureBase*)ParentThing;
+             CNavigatorManager* manager = GetThingManager().NavigatorManager;
+-            PossibleNavigators.push_back(CNavigatorFlyer::Create(manager, &CGroundNavigatorExternalInterface(creature)));
++            PossibleNavigators.push_back(CNavigatorFlyer::Create(manager, &CGroundNavigatorExternalInterface(*creature)));
+             break;
+         }
+         }
+     }
+     if (!PossibleNavigators.empty())
+         PNavigator = PossibleNavigators.front();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/83/CThingDeadCreature_WorldUpdate_00836260.cpp b/rebuild/src/compiled/00/83/CThingDeadCreature_WorldUpdate_00836260.cpp
+index 8c766ab810..25900d57eb 100644
+--- a/rebuild/src/compiled/00/83/CThingDeadCreature_WorldUpdate_00836260.cpp
++++ b/rebuild/src/compiled/00/83/CThingDeadCreature_WorldUpdate_00836260.cpp
+@@ -25,61 +25,25 @@
+ //   +0xc / +0xd.
+ // Shape: the first def read is an inline PeekDefinition (the CDefPointer temporary released before the float load);
+ //   GetDef and GetTCDriver get same-TU noinline stand-ins that only write their out slot.
++// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and stand-in body of GetDef<CThingCreatureDef>(long) (0x00513160) are gone; the shared headers give the same copy as the home. Leaf unchanged.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#include "fable_string.h"
+ #include "engine/C3DVector.h"
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-struct CDefVirtual {
+-    virtual void v000();
+-    virtual void DestroyDef();                          // slot 1 (+4)
+-};
+-struct CRefCounted {
+-    long m_refCount;
+-};
+-class CDefPointeeBase : public CDefVirtual, public CRefCounted { public:
+-    void ReleaseDef()
+-    {
+-        if (--m_refCount == 0)
+-            DestroyDef();
+-    }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template<class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* m_pObject;
+-    CDefPointer() : m_pObject(0) { }
+-    ~CDefPointer()
+-    {
+-        if (m_pObject)
+-            m_pObject->ReleaseDef();
+-    }
+-    typename CDefNonConst<T>::Type& operator*() const { return *m_pObject; }
+-};
+-class CThingCreatureDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x88 - 0x08];
+-    float NumSecondsToPersistOnDeath;                   // +0x88
+-    unsigned char _pad8c[0x144 - 0x8c];
+-    long DeadBodyDecayEffect;                           // +0x144
+-};
+-class CDefinitionManager { public:
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x00513160 GetDef<CThingCreatureDef> (Ego_r.pdb member template)
+-};
+-void* FindDef_CDefinitionManager_GetDef_6260();
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingCreatureDef>(long index, CDefPointer<const CThingCreatureDef>* out) const
+-{
+-    void* def = FindDef_CDefinitionManager_GetDef_6260();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
++#include "engine/CThingCreatureDef.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+ class CTCBase;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+@@ -187,7 +151,7 @@ public:
+     const CThingCreatureDef& PeekDefinitionInline() const
+     {
+         CDefPointer<const CThingCreatureDef> def;
+-        const_cast<CDefinitionManager*>(reinterpret_cast<const CDefinitionManager*>(&reinterpret_cast<const CThing*>(this)->PeekDefinitionManager()))->GetDef(m_defGlobalIndex, &def);
++        PeekDefinitionManager().GetDef(m_defGlobalIndex, &def);
+         return *def;
+     }
+     virtual bool WorldUpdate();                         // ?WorldUpdate@CThingDeadCreature@@UAE_NXZ (Ego_r / FableWin)
+@@ -233,4 +197,4 @@ bool CThingDeadCreature::WorldUpdate()
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_CreateCreatureOnEntity_00894500.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_CreateCreatureOnEntity_00894500.cpp
+index 0b0dbf67e9..1b05701edc 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_CreateCreatureOnEntity_00894500.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_CreateCreatureOnEntity_00894500.cpp
+@@ -2,16 +2,24 @@
+ // Leaf: ?CreateCreatureOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Flags:
+-#define FABLE_RETAIL_NSCRIPT
++// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and stand-in body of GetDef<CThingCreatureDef>(long) (0x00513160) are gone; the shared headers give the same copy as the home. Leaf unchanged.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_NSCRIPT
++#include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+ #include "engine/CGameScriptInterface.h"
+ #include "engine/CDefPointer.h"
+ #include "engine/CDefClassBase.h"
+-#define CDefinitionManager CDefinitionManagerFields
+-#include "engine/CDefinitionManager.h"
+-#undef CDefinitionManager
+ #define CTCBase CTCBaseFields
+ #include "engine/CTCBase.h"
+ #undef CTCBase
+@@ -22,8 +30,8 @@
+ #include "engine/_quarantine/CThing.h"
+ #undef CThing
+ #include "engine/_quarantine/CThingCreatureDef.h"
+-class CCharStringData;
+-class CCharString{protected:CCharStringData*PStringData;public:CCharString(const char*,long=-1);CCharString(const CCharString&);~CCharString();const CCharString&operator=(const CCharString&);};
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
+ #include "engine/C3DVector.h"
+ class CRightHandedSet;
+ inline CScriptThing::CScriptThing(){}
+@@ -112,15 +120,12 @@ public:virtual CRightHandedSet GetRHSet(float)const;
+ // Layout: shared native CThing prefix and original const script conversion.
+ class CThing:public CThingFields{public:CScriptThing GetScriptThing()const;CTCPhysicsBase*GetPhysicsTC(){return PhysicsTC;}const CTCPhysicsBase*GetPhysicsTC()const{return PhysicsTC;}};
+ class CThingPhysical:public CThing{};class CThingGameObject:public CThingPhysical{};class CThingCreatureBase:public CThingGameObject{};
+-class CDefinitionManager:public CDefinitionManagerFields{public:long GetDefGlobalIndexFromName(const CCharString&)const;CDefPointer<const CDefClassBase>GetPDefFromGlobalIndex(long)const;template<class T>bool GetDef(long,CDefPointer<const T>*)const;};
+-class CGameDefinitionManager:public CDefinitionManager{};
+ class CThingBuilding;
+ // Layout: original28-byte init fields and exact six-parameter constructor; native004facd0 proves arg6 Drawable.
+ class CThingAICreatureInit{public:CThingPhysical*OriginalThing,*PreviousThing;CCharString ScriptName,OverridingBrainName;bool PlayerCharacter,Drawable,PlaceAtEndOfList,EnableCreatureAutoPlacing;CThingBuilding*HomeBuilding,*WorkBuilding;
+  CThingAICreatureInit(CThingPhysical*original=0,CThingPhysical*previous=0,bool player=false,const CCharString&script=CCharString(""),const CCharString&brain=CCharString(""),bool drawable=true):OriginalThing(original),PreviousThing(previous),ScriptName(script),OverridingBrainName(brain),PlayerCharacter(player),Drawable(drawable),PlaceAtEndOfList(true),EnableCreatureAutoPlacing(false),HomeBuilding(0),WorkBuilding(0){}
+ };
+ class CThingAICreature:public CThingCreatureBase{public:static CThingAICreature*__fastcall Create(long,const C3DVector&,long,const CThingAICreatureInit&);};
+-template<class T>__declspec(noinline)bool CDefinitionManager::GetDef(long index,CDefPointer<const T>*out)const{if(index<=0)return false;CDefPointer<const CDefClassBase>value=GetPDefFromGlobalIndex(index);if(value.IsNull())return false;out->SetDynamicCast(value);return true;}
+ CScriptThing CGameScriptInterface::CreateCreatureOnEntity(const CCharString&defName,const CScriptThing&entity,const CCharString&scriptName)const{
+  CScriptThing result;
+  if(entity.IsAlive()){
+@@ -135,4 +140,4 @@ CScriptThing CGameScriptInterface::CreateCreatureOnEntity(const CCharString&defN
+   CDefPointeeBase*object=def.InternalGetObject();if(object->Release()==0)object->Delete();def.Object=0;
+  }
+  return result;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_TurnCreatureInto_0089f4a0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_TurnCreatureInto_0089f4a0.cpp
+index d2a9b9d37d..55fb96eca1 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_TurnCreatureInto_0089f4a0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_TurnCreatureInto_0089f4a0.cpp
+@@ -27,11 +27,20 @@
+ //   the player GUI singleton 0x013B8790 is read through CPlayerGui::Get() (?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@..; was
+ //   the stand-in global g_pPlayerGui). The local CCharString model is now fable_string.h (needed by the manager header); the other
+ //   local models are pre-existing.
++// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and stand-in body of GetDef<CThingCreatureDef>(long) (0x00513160) are gone; the shared headers give the same copy as the home. Leaf unchanged.
+ #include "fable_compiler.h"
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/C3DVector.h"
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+ #include "fable_string.h"
++void __cdecl operator delete(void* p);                  // 0x00BFE9BC
++#include "engine/C3DVector.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ #include "engine/CCountedPointer.h"
+ class CThing;
+@@ -42,51 +51,10 @@ class CThing;
+ inline CScriptThing::CScriptThing() {}
+ inline CScriptThing::~CScriptThing() {}
+ inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+-struct CDefVirtual {
+-    virtual void v000();
+-    virtual void DestroyDef();                          // slot 1 (+4)
+-};
+-struct CRefCounted {
+-    long m_refCount;
+-};
+-class CDefPointeeBase : public CDefVirtual, public CRefCounted { public:
+-    void ReleaseDef()
+-    {
+-        if (--m_refCount == 0)
+-            DestroyDef();
+-    }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template<class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* m_pObject;
+-    CDefPointer() : m_pObject(0) { }
+-    ~CDefPointer()
+-    {
+-        if (m_pObject)
+-            m_pObject->ReleaseDef();
+-    }
+-};
+-class CThingCreatureDef : public CDefPointeeBase { public: };
+-class CDefinitionManager { public:   // the PDB base the accessor belongs to (empty here: offset 0)
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x00513160 GetDef<CThingCreatureDef> (Ego_r.pdb member template)
+-    long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410 (Ego_r.pdb CDefinitionManager, const)
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-};
+-void* FindDef_CGameDefinitionManager_GetDef_F4A0();
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingCreatureDef>(long index, CDefPointer<const CThingCreatureDef>* out) const
+-{
+-    void* def = FindDef_CGameDefinitionManager_GetDef_F4A0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
++#include "engine/CThingCreatureDef.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
+ class CTCBase;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+@@ -229,4 +197,4 @@ CScriptThing CGameScriptInterface::TurnCreatureInto(const CScriptThing& thing, c
+         }
+     }
+     return result;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/cd/CDefinitionManager_GetDef00cde280_00cde280.cpp b/rebuild/src/compiled/00/cd/CDefinitionManager_GetDef00cde280_00cde280.cpp
+index ef1992129a..f72111ab00 100644
+--- a/rebuild/src/compiled/00/cd/CDefinitionManager_GetDef00cde280_00cde280.cpp
++++ b/rebuild/src/compiled/00/cd/CDefinitionManager_GetDef00cde280_00cde280.cpp
+@@ -1,4 +1,5 @@
+ // CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer&) -- GetPDefFromInstantiationName @ 0x009ADA40 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false
++// Leaf: ??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CDE280, oracle length 104 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -14,70 +15,20 @@
+ // ref-count base's two inline accessors (decrement, then test the count): the adjusted base
+ // pointer is materialised once for both (`add eax,4`), the stored value is forwarded to the
+ // test and the def is kept in ecx for the virtual call. The manifest
+-// label names one instantiation; the def type is opaque. One of 14 bodies of this shape.
++// label names one instantiation; the def type is CRegionScriptDef. One of 14 bodies of this shape.
+ // Name fix (agentNF6 2026-11-10): CDefinitionManager::GetPDefFromInstantiationName 0x009ADA40 is ?GetPDefFromInstantiationName@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@@Z (Ego_r.pdb / FableWin.pdb; const, returns the class template CDefPointer<const CDefClassBase>). The row's own GetDef<T> identity (one of the 42 PDB GetDef-by-name instantiations) is still unresolved.
++// B_GETDEF_1 (2026-12-22): an explicit instantiation of the shared header body; the def type is CRegionScriptDef (Ego_r.pdb and FableWin.pdb have the by-name GetDef for it). Bytes unchanged.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+ #include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
+ 
+-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
++class CRegionScriptDef;
+ 
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-};
+-
+-struct CDefBase : CDefVirtual, CRefCounted {
+-    void Release()                         // inlined into CDefPointer::operator=
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-    void ReleaseTemporary()                // inlined into ~CDefPointer
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-
+-class CDefClassBase;
+-template <class T> class CDefPointer { public:   // CDefPointer<T> (Ego_r.pdb / FableWin.pdb class template)
+-    CDefBase* m_p;
+-    CDefPointer() { }
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->ReleaseTemporary();
+-    }
+-    CDefPointer& operator=(const CDefPointer& other)   // inlined by the speed TU
+-    {
+-        if (m_p != other.m_p) {
+-            if (m_p) {
+-                m_p->Release();
+-                m_p = 0;
+-            }
+-            m_p = other.m_p;
+-            if (m_p)
+-                ++m_p->m_count;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CDefinitionManager { public:
+-    CDefPointer<const CDefClassBase> GetPDefFromInstantiationName(const CCharString& name) const;   // 0x009ADA40 (hidden result pointer)
+-    bool GetDef_00cde280(const CCharString& name, CDefPointer<const CDefClassBase>& out);
+-};
+-
+-bool CDefinitionManager::GetDef_00cde280(const CCharString& name, CDefPointer<const CDefClassBase>& out)
+-{
+-    CDefPointer<const CDefClassBase> def = GetPDefFromInstantiationName(name);
+-    if (def.m_p) {
+-        out = def;
+-        return true;
+-    }
+-    return false;
+-}
+\ No newline at end of file
++template bool CDefinitionManager::GetDef<CRegionScriptDef>(const CCharString&, CDefPointer<const CRegionScriptDef>*) const;
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_ProcessAlbionPopulationSim_00ec2240.cpp b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_ProcessAlbionPopulationSim_00ec2240.cpp
+index f31cc486bf..40753834f2 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_ProcessAlbionPopulationSim_00ec2240.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_ProcessAlbionPopulationSim_00ec2240.cpp
+@@ -8,7 +8,7 @@
+ //   following calls as retail does; declared extern they are reloaded after every call), GFGetPDefinitionManager
+ //   0x00CD3EF0, GetPDefFromInstantiationName 0x009ADA40, SetCurrentPopulationRegionFromRegionName 0x00EC2520 (the
+ //   manifest's CScriptBase_ProcessAlbionPopulationSim_Filter), IsActiveThreadTerminating 0x00CB7940; Game slots 7
+-//   NewScriptFrame, 22 MsgOnRegionLoaded, 284 IsQuestActive. The def's type name is not recovered (MaxPopulation[3] +0x3c).
++//   NewScriptFrame, 22 MsgOnRegionLoaded, 284 IsQuestActive. The def is CRegionScriptDef (RandomBanditMax, RandomVillagerMax, RandomGuardMax).
+ // Layout (retail = Ego_r.pdb - 0x14): Game +0x40, HighDetailSimulationActive +0x58, PopulationSim[3] +0x78.
+ // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
+ //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+@@ -19,6 +19,7 @@
+ // LF8 (link-first, Compare_00411570 family D): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
+ //   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
+ //   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
++// B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and strong copy of 0x00CDE280 are gone; the row binds GetDef<CRegionScriptDef>(name) through the shared headers. Leaf unchanged.
+ //   The text equality uses the existing forced-inline CBasicString<char>::operator==(const char*) (FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+ //   with FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27, the 0x00E4FB8F form): the plain inline body is called out of line here, where
+ //   retail expands it (`call Compare ; neg ; sbb ; inc`). The object's pick-any copies of Compare and of ??8?$CBasicString@D@@QBE_NPBD@Z
+@@ -31,70 +32,18 @@
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+ #include "fable_string.h"
+ CCharString __fastcall operator+(const CCharString& a, const CCharString& b);   // 0x0099F570
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                                 // slot 1
+-};
+-struct CRefCounted {                                        // second base: the count sits at +4 behind the vptr
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-struct CDefBase : CDefVirtual, CRefCounted {
+-    void Release()
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-    void ReleaseTemporary()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-class CRegionDef : public CDefBase { public:                              // the REGION_<name> def (type name not recovered)
+-    unsigned char _pad08[0x3c - 0x08];
+-    long MaxPopulation[3];                                  // +0x3c bandits / villagers / guards
+-};
+-struct CDefPointer {
+-    CRegionDef* m_p;
+-    CDefPointer() : m_p(0) { }
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->Release();
+-    }
+-    CDefPointer& operator=(const CDefPointer& other)
+-    {
+-        if (m_p != other.m_p) {
+-            if (m_p) {
+-                m_p->Release();
+-                m_p = 0;
+-            }
+-            m_p = other.m_p;
+-            if (m_p)
+-                ++m_p->m_count;
+-        }
+-        return *this;
+-    }
+-    CRegionDef* operator->() const { return m_p; }
+-};
+-class CDefinitionManager { public:
+-    CDefPointer GetPDefFromInstantiationName(const CCharString& name);   // 0x009ADA40 (hidden result pointer)
+-    bool GetDef_00cde280(const CCharString& name, CDefPointer& out);   // 0x00CDE280 (body below: the template's header definition)
+-};
+-#pragma auto_inline(off)
+-bool CDefinitionManager::GetDef_00cde280(const CCharString& name, CDefPointer& out)
+-{
+-    CDefPointer def = GetPDefFromInstantiationName(name);
+-    if (def.m_p) {
+-        out = def;
+-        return true;
+-    }
+-    return false;
+-}
+-#pragma auto_inline(on)
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#include "engine/CDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CRegionScriptDef.h"
++#include "engine/CDefinitionManager.h"
+ CDefinitionManager* GFGetPDefinitionManager();              // 0x00CD3EF0
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+@@ -143,15 +92,15 @@ void NScript::CV_RandomPopulationSimScript::ProcessAlbionPopulationSim()
+                 }
+             }
+             HighDetailSimulationActive = false;
+-            CDefPointer def;
++            CDefPointer<const CRegionScriptDef> def;
+             CCharString defName = CCharString("REGION_") + CCharString(region).GetAsUpperCase();
+-            if (!bountyHuntRegion && GFGetPDefinitionManager()->GetDef_00cde280(defName, def)) {
++            if (!bountyHuntRegion && GFGetPDefinitionManager()->GetDef(defName, &def)) {
+                 if (IsActiveThreadTerminating())
+                     return;
+                 SetCurrentPopulationRegionFromRegionName(region);
+-                PopulationSim[0].MaxPopulation = def->MaxPopulation[0];
+-                PopulationSim[1].MaxPopulation = def->MaxPopulation[1];
+-                PopulationSim[2].MaxPopulation = def->MaxPopulation[2];
++                PopulationSim[0].MaxPopulation = def->RandomVillagerMax;
++                PopulationSim[1].MaxPopulation = def->RandomGuardMax;
++                PopulationSim[2].MaxPopulation = def->RandomBanditMax;
+                 if (PopulationSim[0].MaxPopulation == 0 && PopulationSim[1].MaxPopulation == 0 && PopulationSim[2].MaxPopulation == 0) {
+                     if (IsActiveThreadTerminating())
+                         return;
+@@ -165,4 +114,4 @@ void NScript::CV_RandomPopulationSimScript::ProcessAlbionPopulationSim()
+         }
+         Game->NewScriptFrame();
+     }
+-}
+\ No newline at end of file
++}
