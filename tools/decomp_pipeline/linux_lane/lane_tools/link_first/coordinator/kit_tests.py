@@ -15,6 +15,8 @@ V.run_tool=_rt
 KD=S+'/codex_review/kits/'+K; T=Path(S+'/kit_tests/'+K+'.'+str(os.getpid())); shutil.rmtree(T,ignore_errors=True); (T/'w').mkdir(parents=True)
 shutil.copytree('rebuild/include',T/'rebuild/include')
 if os.path.isdir(KD+'/stage/rebuild/include'): shutil.copytree(KD+'/stage/rebuild/include',T/'rebuild/include',dirs_exist_ok=True)
+# (NE3, 2026-12-22) the staged tests too: an include-only funclet test (`#include "../tests/..."`) must read the parent's staged test, as in the landed tree
+if os.path.isdir(KD+'/stage/rebuild/tests'): shutil.copytree(KD+'/stage/rebuild/tests',T/'rebuild/tests',dirs_exist_ok=True)
 PS=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); LT='tools/decomp_pipeline/linux_lane/lane_tools/'; bad=0
 os.environ['FABLE_HDR_OVERLAY']=str(T/'rebuild/include'); e=V.env()   # the copy is searched before rebuild/include, also for ../src (a '/I/unix/path' switch does not survive tool_args under Wine)
 assert T.name in e['INCLUDE'].split(';')[1],e['INCLUDE']
