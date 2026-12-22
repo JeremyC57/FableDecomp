@@ -1,0 +1,10 @@
+old	new	address	note
+??2IRenderer_00c3e640@@SAPAXI@Z	_CodaMalloc	00c3e640	the call / reference to 0x00C3C360 (respell_batch)
+?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	00c3e640	the self (respell_batch)
+??0IRenderer_00c3e640@@QAE@XZ	??0CSalSwReverb@@QAE@XZ	00c3e640	the call / reference to 0x00C54090 (respell_batch)
+__ehhandler$?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	__ehhandler$?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	00c3e640	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?CreateEffect@CManager_00c3e730@@QAEJPAPAX@Z	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	00c40750	the call / reference to 0x00C3E640 (respell_batch)
+__ehhandler$?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	__ehhandler$?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	01215100	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	01215100	the self (respell_batch)
+??2IRenderer_00c3e640@@SAPAXI@Z	_CodaMalloc	01215100	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??0IRenderer_00c3e640@@QAE@XZ	??0CSalSwReverb@@QAE@XZ	01215100	a definition inside the object with no retail target (HAND, map only) (respell_batch)

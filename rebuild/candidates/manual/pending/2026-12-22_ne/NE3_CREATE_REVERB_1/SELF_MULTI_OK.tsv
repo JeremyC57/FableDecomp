@@ -1,0 +1,3 @@
+symbol	address	reason
+?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	00c3e640	the function itself; the other addresses are its EH unwind funclet rows
+?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	01215100	EH unwind funclet row that only includes the source of 0x00C3E640: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z; it makes no binding at its own address

@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??0IRenderer_00c3e640@@QAE@XZ	00c54090	00c3e640	respell_batch NE3_CREATE_REVERB_1: every binder of this spelling is respelt (00c3e640)
+delete	??2IRenderer_00c3e640@@SAPAXI@Z	00c3c360	00c3e640	respell_batch NE3_CREATE_REVERB_1: every binder of this spelling is respelt (00c3e640)
+delete	?CreateEffect@CManager_00c3e730@@QAEJPAPAX@Z	00c3e640	00c40750	respell_batch NE3_CREATE_REVERB_1: every binder of this spelling is respelt (00c40750)
+add	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	00c3e640	00c3e640	respell_batch NE3_CREATE_REVERB_1: the PDB spelling, bound by 00c3e640
+add	??0CSalSwReverb@@QAE@XZ	00c54090	00c3e640	respell_batch NE3_CREATE_REVERB_1: the PDB spelling, bound by 00c3e640
