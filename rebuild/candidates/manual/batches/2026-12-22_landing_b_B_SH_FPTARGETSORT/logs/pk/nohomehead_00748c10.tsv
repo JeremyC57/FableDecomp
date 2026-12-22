@@ -1,0 +1,6 @@
+??$__unguarded_linear_insert@PAPAVCThing@@PAV1@UCCompare_FurthestFromInitPos2D@@@std@@YAXPAPAVCThing@@PAV1@UCCompare_FurthestFromInitPos2D@@@Z
+??0C2DVector@@QAE@MM@Z
+?AsCreature@@YAPAVCThingCreatureBase@@PAVCThing@@@Z
+?GetLengthSquared@C2DVector@@QBEMXZ
+?GetOffsetFromInitialPos2D@CThingCreatureBase@@QBE?AVC2DVector@@XZ
+?IsAlive@@YA_NPBVCThing@@@Z

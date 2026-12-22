@@ -1,0 +1,10 @@
+# leaf ?__insertion_sort@std@@YIXPAPAVCThing@@0UCCompare_FurthestFromInitPos2D@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?GetLengthSquared@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?GetOffsetFromInitialPos2D@CThingCreatureBase@@QBE?AVC2DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?AsCreature@@YAPAVCThingCreatureBase@@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?IsAlive@@YA_NPBVCThing@@@Z
+EQ	EQ	007483e0	a	strong	235	235	y	y	??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?copy_backward@std@@YAPAPAVCThing@@PAPAV2@00@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??$__linear_insert@PAPAVCThing@@PAV1@UCCompare_FurthestFromInitPos2D@@@std@@YAXPAPAVCThing@@00UCCompare_FurthestFromInitPos2D@@@Z

@@ -1,0 +1,7 @@
+??$__pop_heap@PAPAVCThing@@PAV1@UCCompare_FurthestFromInitPos2D@@H@std@@YAXPAPAVCThing@@00PAV1@UCCompare_FurthestFromInitPos2D@@PAH@Z
+??0C2DVector@@QAE@MM@Z
+?AsCreature@@YAPAVCThingCreatureBase@@PAVCThing@@@Z
+?GetLengthSquared@C2DVector@@QBEMXZ
+?GetOffsetFromInitialPos2D@CThingCreatureBase@@QBE?AVC2DVector@@XZ
+?IsAlive@@YA_NPBVCThing@@@Z
+?make_heap@std@@YAXPAPAVCThing@@0UCCompare_FurthestFromInitPos2D@@@Z

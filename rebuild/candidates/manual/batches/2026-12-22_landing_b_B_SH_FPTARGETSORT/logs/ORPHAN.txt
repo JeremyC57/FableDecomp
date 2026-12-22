@@ -1,0 +1,48 @@
+orphan check: 42 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14634 live self addresses added)
+orphan check: 42 symbols lose their last address
+orphan check: operator ??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z: 15 class-token rows, 15 define or spell it (preprocessed text)
+orphan check: 29000 landed candidate objects
+orphan check: preprocessor cache 28975 hits, 25 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28983 hits, 17 compiled ($S/orphan_cache)
+  ??$__adjust_heap@PAU?$pair@VC3DVector@@J@std@@HU12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__final_insertion_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__insertion_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__introsort_loop@PAU?$pair@VC3DVector@@J@std@@U12@HUCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00HUCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__make_heap@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@U12@H@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__median@U?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIABU?$pair@VC3DVector@@J@0@ABU10@00UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__partial_sort@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@000UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__pop_heap@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@H@std@@YIXPAU?$pair@VC3DVector@@J@0@00U10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__push_heap@PAPAVCThing@@HPAV1@UCCompare_FurthestFromInitPos2D@@@std@@YIXPAPAVCThing@@HHPAV1@UCCompare_FurthestFromInitPos2D@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_insertion_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_insertion_sort_aux@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@U10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_partition@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIPAU?$pair@VC3DVector@@J@0@PAU10@0U10@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$make_heap@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$partial_sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort_heap@PAU?$pair@VC3DVector@@J@std@@UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0UCCompareTargetedPositionsForFirstPersonTargeting@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_00749170@@YIXPAUSElement4@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_007496b0@@YIXPAUSElement4@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement4_00749740@@YIXPAUSElement4@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_00748c10@@YIXPAUSElement4@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedLinearInsert_PairVectorLong_008074a0@@YIXPAUPairVectorLong@@U1@UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@@YIXPAUPairVectorLong@@JJU1@UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@std@@YIXPAPAVCThing@@HHPAV2@UCCompare_FurthestFromInitPos2D@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__insertion_sort@@YIXPAUPairVectorLong@@0UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__insertion_sort@std@@YIXPAPAVCThing@@0UCCompare_FurthestFromInitPos2D@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@@YIXPAUPairVectorLong@@0U1@UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__make_heap@std@@YIXPAPAVCThing@@0UCCompare_FurthestFromInitPos2D@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__median@@YIPBQAVCThing@@ABQAV1@00UCCompare_FurthestFromInitPos2D@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__partial_sort@std@@YIXPAPAVCThing@@000UCCompare_FurthestFromInitPos2D@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAUPairVectorLong@@00U1@UCCompareTargetedPositionsForFirstPersonTargeting@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap_aux@@YIXPAUPairVectorLong@@00UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap_aux@@YIXPAUSVectorLongPair@@00UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__push_heap@std@@YIXPAPAVCThing@@HHPAV2@UCCompare_FurthestFromInitPos2D@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort@@YIXPAUPairVectorLong@@0UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort_aux@@YIXPAUPairVectorLong@@00UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort_aux@std@@YIXPAPAVCThing@@00UCCompare_FurthestFromInitPos2D@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@std@@YIXPAPAVCThing@@PAV2@UCCompare_FurthestFromInitPos2D@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?pop_heap@@YIXPAUPairVectorLong@@0UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort_heap@@YIXPAUSVectorLongPair@@0UCCompareTargetedPositionsForFirstPersonTargeting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort_heap@std@@YIXPAPAVCThing@@0UCCompare_FurthestFromInitPos2D@@@Z: 0 landed objects define or reference it, 0 not cleared

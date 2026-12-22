@@ -1,5 +1,5 @@
 // std::__insertion_sort(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp) -- insertion sort of thing pointers: a value ordered before the first shifts the run up with memmove, anything else goes through the unguarded insert
-// Leaf: __insertion_sort
+// Leaf: ??$__insertion_sort@PAPBVCThing@@VCCompare_FurthestFromInitPos2D@?A0xbb72cb81@@@std@@YIXPAPBVCThing@@0VCCompare_FurthestFromInitPos2D@?A0xbb72cb81@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00749170, 113 bytes, `ret 4` (link-time __fastcall: first in ecx, last in
 //   edx, the comparator on the stack).
@@ -17,6 +17,7 @@
 //   __linear_insert only folds onto the argument slot when the comparator's operator() body is compiled EARLIER in the
 //   TU (retail 0x007483E0 is part of this sort TU; its landed body is reproduced below under `auto_inline(off)`); with
 //   an external declaration VC7.1 copies the empty functor into a second frame slot (125v113).
+// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
 extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
 
 #include "engine/C3DVector.h"
@@ -46,7 +47,7 @@ class CThingCreatureBase : public CThing { public:
     }
 };
 
-inline CThingCreatureBase* AsCreature(CThing* thing)
+inline CThingCreatureBase* AsCreature(const CThing* thing)
 {
     CThingCreatureBase* creature = 0;
     if (thing && (thing->m_flags6c & 8))
@@ -59,12 +60,14 @@ inline bool IsAlive(const CThing* thing)
     return thing && !(thing->m_flags91 & 1);
 }
 
-struct CCompare_FurthestFromInitPos2D {
-    bool operator()(CThing* a, CThing* b) const;
+namespace {
+class CCompare_FurthestFromInitPos2D { public:
+    bool operator()(const CThing* a, const CThing* b) const;
 };
+}
 
 #pragma auto_inline(off)
-bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
+bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
 {
     if (a == b)
         return false;
@@ -91,12 +94,14 @@ inline void* __copy_trivial_backward(const void* first, const void* last, void* 
     return (num > 0) ? memmove((char*)result - num, first, num) : result;
 }
 
-inline CThing** copy_backward(CThing** first, CThing** last, CThing** result)
+template <class RandomAccessIter>
+inline RandomAccessIter copy_backward(RandomAccessIter first, RandomAccessIter last, RandomAccessIter result)
 {
-    return (CThing**)__copy_trivial_backward(first, last, result);
+    return (RandomAccessIter)__copy_trivial_backward(first, last, result);
 }
 
-void __fastcall __unguarded_linear_insert(CThing** last, CThing* val, CCompare_FurthestFromInitPos2D comp);   // 0x00748810
+template <class RandomAccessIter, class T, class Compare>
+void __fastcall __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp);   // 0x00748810
 
 template <class RandomAccessIter, class T, class Compare>
 inline void __linear_insert(RandomAccessIter first, RandomAccessIter last, T*, Compare comp)
@@ -110,11 +115,16 @@ inline void __linear_insert(RandomAccessIter first, RandomAccessIter last, T*, C
         __unguarded_linear_insert(last, val, comp);
 }
 
-void __fastcall __insertion_sort(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp)
+template <class T> inline T* __value_type(T*) { return (T*)0; }
+
+template <class RandomAccessIter, class Compare>
+void __fastcall __insertion_sort(RandomAccessIter first, RandomAccessIter last, Compare comp)
 {
     if (first == last)
         return;
-    for (CThing** i = first + 1; i != last; ++i)
-        __linear_insert(first, i, (CThing**)0, comp);
+    for (RandomAccessIter i = first + 1; i != last; ++i)
+        __linear_insert(first, i, __value_type(first), comp);
 }
+
+template void __fastcall __insertion_sort(const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
 }

@@ -1,5 +1,5 @@
 // std::__unguarded_insertion_sort_aux(CThing** first, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp) -- insertion-sort pass with no lower-bound test over thing pointers ordered by the "furthest from initial position (2D)" predicate
-// Leaf: __unguarded_insertion_sort_aux
+// Leaf: ??$__unguarded_insertion_sort_aux@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0xfa32ad08@@@std@@YIXPAPBVCThing@@00VCCompare_FurthestFromInitPos2D@?A0xfa32ad08@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00748C10, 96 bytes, `ret 8` (link-time __fastcall: first in ecx, last in edx, the
 //   value-type tag pointer and the comparator on the stack).
@@ -16,6 +16,7 @@
 //   (retail 0x007483E0 is part of this sort TU): its landed body is reproduced below, ahead of this function, under
 //   `auto_inline(off)`. With an external declaration VC7.1 byte-copies the empty functor into a separate slot (100v96),
 //   and a by-reference comparator calls through the argument slot (96v96).
+// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
 #include "engine/C3DVector.h"
 
 class C2DVector { public:
@@ -43,7 +44,7 @@ class CThingCreatureBase : public CThing { public:
     }
 };
 
-inline CThingCreatureBase* AsCreature(CThing* thing)
+inline CThingCreatureBase* AsCreature(const CThing* thing)
 {
     CThingCreatureBase* creature = 0;
     if (thing && (thing->m_flags6c & 8))
@@ -56,12 +57,14 @@ inline bool IsAlive(const CThing* thing)
     return thing && !(thing->m_flags91 & 1);
 }
 
-struct CCompare_FurthestFromInitPos2D {
-    bool operator()(CThing* a, CThing* b) const;
+namespace {
+class CCompare_FurthestFromInitPos2D { public:
+    bool operator()(const CThing* a, const CThing* b) const;
 };
+}
 
 #pragma auto_inline(off)
-bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
+bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
 {
     if (a == b)
         return false;
@@ -95,9 +98,12 @@ inline void __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp
     *last = val;
 }
 
-void __fastcall __unguarded_insertion_sort_aux(CThing** first, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp)
+template <class RandomAccessIter, class T, class Compare>
+void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, T*, Compare comp)
 {
-    for (CThing** i = first; i != last; ++i)
-        __unguarded_linear_insert(i, *i, comp);
+    for (RandomAccessIter i = first; i != last; ++i)
+        __unguarded_linear_insert(i, T(*i), comp);
 }
+
+template void __fastcall __unguarded_insertion_sort_aux(const CThing**, const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
 }

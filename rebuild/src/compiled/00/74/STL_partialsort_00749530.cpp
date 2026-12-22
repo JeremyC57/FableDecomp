@@ -1,5 +1,5 @@
 // std::__partial_sort(CThing** first, CThing** middle, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp) -- heap-select the thing pointers the predicate orders first into [first, middle) and sort them
-// Leaf: __partial_sort
+// Leaf: ??$__partial_sort@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0x6c4e8a20@@@std@@YIXPAPBVCThing@@000VCCompare_FurthestFromInitPos2D@?A0x6c4e8a20@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00749530, 104 bytes, `ret 0Ch` (link-time __fastcall: first in ecx, middle in edx,
 //   then last, the value-type tag pointer and the comparator on the stack).
@@ -16,6 +16,7 @@
 //   only stays in ebp (with `last` re-read from its slot) when the comparator's operator() body is compiled EARLIER in
 //   the TU (retail 0x007483E0 is part of this sort TU; its landed body is reproduced below under `auto_inline(off)`);
 //   with an external declaration VC7.1 keeps `last` in ebp and re-reads the comparator (108v104).
+// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
 #include "engine/C3DVector.h"
 
 class C2DVector { public:
@@ -43,7 +44,7 @@ class CThingCreatureBase : public CThing { public:
     }
 };
 
-inline CThingCreatureBase* AsCreature(CThing* thing)
+inline CThingCreatureBase* AsCreature(const CThing* thing)
 {
     CThingCreatureBase* creature = 0;
     if (thing && (thing->m_flags6c & 8))
@@ -56,12 +57,14 @@ inline bool IsAlive(const CThing* thing)
     return thing && !(thing->m_flags91 & 1);
 }
 
-struct CCompare_FurthestFromInitPos2D {
-    bool operator()(CThing* a, CThing* b) const;
+namespace {
+class CCompare_FurthestFromInitPos2D { public:
+    bool operator()(const CThing* a, const CThing* b) const;
 };
+}
 
 #pragma auto_inline(off)
-bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
+bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
 {
     if (a == b)
         return false;
@@ -82,13 +85,19 @@ bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
 #pragma auto_inline(on)
 
 namespace std {
-void __fastcall __make_heap(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp, CThing**, int*);          // 0x00749050
-void __fastcall __adjust_heap(CThing** first, int holeIndex, int len, CThing* val, CCompare_FurthestFromInitPos2D comp);  // 0x00748C90
-void __fastcall sort_heap(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp);                            // 0x00749390
+template <class RandomAccessIter, class Compare, class T, class Distance>
+void __fastcall __make_heap(RandomAccessIter first, RandomAccessIter last, Compare comp, T*, Distance*);          // 0x00749050
+template <class RandomAccessIter, class Distance, class T, class Compare>
+void __fastcall __adjust_heap(RandomAccessIter first, Distance holeIndex, Distance len, T val, Compare comp);  // 0x00748C90
+template <class RandomAccessIter, class Compare>
+void __fastcall sort_heap(RandomAccessIter first, RandomAccessIter last, Compare comp);                            // 0x00749390
 
-inline void make_heap(CThing** first, CThing** last, CCompare_FurthestFromInitPos2D comp)
+template <class T> inline T* __value_type(T*) { return (T*)0; }
+
+template <class RandomAccessIter, class Compare>
+inline void make_heap(RandomAccessIter first, RandomAccessIter last, Compare comp)
 {
-    __make_heap(first, last, comp, (CThing**)0, (int*)0);
+    __make_heap(first, last, comp, __value_type(first), (int*)0);
 }
 
 template <class RandomAccessIter, class T, class Compare, class Distance>
@@ -98,12 +107,15 @@ inline void __pop_heap(RandomAccessIter first, RandomAccessIter last, RandomAcce
     __adjust_heap(first, Distance(0), Distance(last - first), val, comp);
 }
 
-void __fastcall __partial_sort(CThing** first, CThing** middle, CThing** last, CThing**, CCompare_FurthestFromInitPos2D comp)
+template <class RandomAccessIter, class T, class Compare>
+void __fastcall __partial_sort(RandomAccessIter first, RandomAccessIter middle, RandomAccessIter last, T*, Compare comp)
 {
     make_heap(first, middle, comp);
-    for (CThing** i = middle; i < last; ++i)
+    for (RandomAccessIter i = middle; i < last; ++i)
         if (comp(*i, *first))
-            __pop_heap(first, middle, i, *i, comp, (int*)0);
+            __pop_heap(first, middle, i, T(*i), comp, (int*)0);
     sort_heap(first, middle, comp);
 }
+
+template void __fastcall __partial_sort(const CThing**, const CThing**, const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
 }

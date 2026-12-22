@@ -1,5 +1,5 @@
 // _global::__pop_heap_aux(PairVectorLong* first, PairVectorLong* last, PairVectorLong*, CCompareTargetedPositionsForFirstPersonTargeting comp) -- SGI pop_heap front end for the first-person targeting position heap: move the back element out and sift
-// Leaf: __pop_heap_aux
+// Leaf: ??$__pop_heap_aux@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2c2d7e99@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2c2d7e99@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00808DB0, length 129 bytes (+ int3 padding), `ret 30h` (the unused T* and the
 //   0x2c-byte comparator on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
@@ -11,33 +11,31 @@
 // Shape: arguments right to left: the null distance pointer (`push 0`), the comparator copied member by member into the
 //   argument area (trailing bool through cl), the element copy built in place from *(last - 1) by STLport's explicit pair copy
 //   constructor, then result = last - 1 pushed and also passed in edx, first in ecx.
-#include "engine/C3DVector.h"
-
-struct PairVectorLong {                                // std::pair<C3DVector, long>, 16 bytes
-    C3DVector first;                                   // +0x00
-    long      second;                                  // +0x0c
-    PairVectorLong(const PairVectorLong& other) : first(other.first), second(other.second) { }
+// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#include "stlport/fable_containers.h"
+#include "engine/CVectorCompare_BestForTargeting.h"
+namespace {
+class CCompareTargetedPositionsForFirstPersonTargeting {
+public:
+    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
+    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+    {
+        return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
+    }
 };
-
-class CVectorCompare_BestForTargeting { public:               // 0x2c bytes (Ego_r.pdb, matches retail)
-    C3DVector AnchorPos;                               // +0x00
-    C3DVector PreferredLine;                           // +0x0c
-    float     AngleCompare;                            // +0x18
-    float     SqrDistCompare;                          // +0x1c
-    float     OverrideShortDistanceFactor;             // +0x20
-    float     OverrideShortDistanceFalloff;            // +0x24
-    bool      CompareInXYPlane;                        // +0x28
-};
-
-struct CCompareTargetedPositionsForFirstPersonTargeting {      // anonymous namespace in retail, 0x2c bytes
-    CVectorCompare_BestForTargeting VectorCompare;             // +0x00
-};
-
-void __fastcall __pop_heap(PairVectorLong* first, PairVectorLong* last, PairVectorLong* result, PairVectorLong value,
-                           CCompareTargetedPositionsForFirstPersonTargeting comp, long* distance);   // 0x00808BD0
-
-void __fastcall __pop_heap_aux(PairVectorLong* first, PairVectorLong* last, PairVectorLong*,
-                               CCompareTargetedPositionsForFirstPersonTargeting comp)
+}
+typedef std::pair<C3DVector, long> TElem;
+typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
+namespace std {
+template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
+void __fastcall __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result, _Tp __val,
+                           _Compare __comp, _Distance*);   // 0x00808BD0
+template <class _RandomAccessIterator, class _Tp, class _Compare>
+void __fastcall __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp)
 {
-    __pop_heap(first, last - 1, last - 1, PairVectorLong(*(last - 1)), comp, (long*)0);
+    __pop_heap(__first, __last - 1, __last - 1, _Tp(*(__last - 1)), __comp, (int*)0);
+}
+template void __fastcall __pop_heap_aux(TElem*, TElem*, TElem*, TLess);
 }

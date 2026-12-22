@@ -1,5 +1,5 @@
 // std::__final_insertion_sort(pair<C3DVector, long>* first, pair<C3DVector, long>* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport introsort finish for the first-person targeting positions: a guarded insertion sort of the first 16 then an unguarded one of the rest (or one guarded pass when 16 or fewer)
-// Leaf: ??$__final_insertion_sort@
+// Leaf: ??$__final_insertion_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x44c56aeb@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x44c56aeb@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00809E40, 223 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
 //   last in edx), the 0x2c-byte comparator by value, `ret 2Ch`.
@@ -13,6 +13,7 @@
 //   __unguarded_insertion_sort(first + 16, last, comp); } else __insertion_sort(first, last, comp);` -- both arms open
 //   with the same comparator copy, so VC7.1 hoists its ten dwords above the branch and stores the CompareInXYPlane byte
 //   per arm (bl / dl).
+// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
 #include "engine/C3DVector.h"
 
 class CVectorCompare_BestForTargeting { public:
@@ -35,7 +36,7 @@ template <class _T1, class _T2> struct pair {
 }
 
 namespace {
-struct CCompareTargetedPositionsForFirstPersonTargeting {
+class CCompareTargetedPositionsForFirstPersonTargeting { public:
     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
     {

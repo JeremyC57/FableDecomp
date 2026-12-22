@@ -1,0 +1,5 @@
+# leaf ?__pop_heap_aux@@YIXPAUPairVectorLong@@00UCCompareTargetedPositionsForFirstPersonTargeting@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0PairVectorLong@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??0CVectorCompare_BestForTargeting@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??0CCompareTargetedPositionsForFirstPersonTargeting@@QAE@ABU0@@Z

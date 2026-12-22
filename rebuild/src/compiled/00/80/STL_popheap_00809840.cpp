@@ -1,5 +1,5 @@
 // std::pop_heap(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- SGI/STLport front end: forwards the range and the 0x2C-byte comparator to __pop_heap_aux(first, last, (T*)0, comp)
-// Leaf: pop_heap
+// Leaf: ??$pop_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xd24fd367@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0xd24fd367@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00809840, 97 bytes, `ret 2Ch` (__fastcall: first in ecx, last in edx --
 // passed through untouched --, the 0x2C-byte comparator by value on the stack; the SGI/STLport algorithm TUs are /Gr).
@@ -13,31 +13,30 @@
 // -- the models of the landed TU neighbour 0x008074A0 and of 0x00809590.
 // Shape: arguments right to left: the comparator's implicit memberwise copy is built in the argument area (`sub esp,2Ch
 // ; mov eax,esp`, ten dword moves and the bool byte), then the null value-type pointer is pushed (`push 0`).
-#include "engine/C3DVector.h"
-
-struct PairVectorLong {                                // std::pair<C3DVector, long>, 16 bytes
-    C3DVector first;                                   // +0x00
-    long      second;                                  // +0x0C
-    PairVectorLong(const PairVectorLong& o) : first(o.first), second(o.second) { }
+// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#include "stlport/fable_containers.h"
+#include "engine/CVectorCompare_BestForTargeting.h"
+namespace {
+class CCompareTargetedPositionsForFirstPersonTargeting {
+public:
+    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
+    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+    {
+        return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
+    }
 };
-
-class CVectorCompare_BestForTargeting { public:               // Ego_r.pdb, 0x2C bytes (implicit memberwise copy)
-    C3DVector AnchorPos;                               // +0x00
-    C3DVector PreferredLine;                           // +0x0C
-    float     AngleCompare;                            // +0x18
-    float     SqrDistCompare;                          // +0x1C
-    float     OverrideShortDistanceFactor;             // +0x20
-    float     OverrideShortDistanceFalloff;            // +0x24
-    bool      CompareInXYPlane;                        // +0x28
-};
-
-struct CCompareTargetedPositionsForFirstPersonTargeting {   // anonymous namespace in retail, 0x2C bytes
-    CVectorCompare_BestForTargeting VectorCompare;     // +0x00
-};
-
-void __fastcall __pop_heap_aux(PairVectorLong* first, PairVectorLong* last, PairVectorLong* valueType, CCompareTargetedPositionsForFirstPersonTargeting comp);   // 0x00808DB0
-
-void __fastcall pop_heap(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp)
+}
+typedef std::pair<C3DVector, long> TElem;
+typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
+namespace std {
+template <class _RandomAccessIterator, class _Tp, class _Compare>
+void __fastcall __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp);   // 0x00808DB0
+template <class _RandomAccessIterator, class _Compare>
+void __fastcall pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
 {
-    __pop_heap_aux(first, last, (PairVectorLong*)0, comp);
+    __pop_heap_aux(__first, __last, (TElem*)0, __comp);
+}
+template void __fastcall pop_heap(TElem*, TElem*, TLess);
 }

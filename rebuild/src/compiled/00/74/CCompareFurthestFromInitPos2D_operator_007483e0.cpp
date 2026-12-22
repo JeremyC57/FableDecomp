@@ -1,6 +1,6 @@
 // CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const -- sort predicate: live creatures first, then the one further (2D, squared) from its initial position
 // Grade: RELOCATION_MATCH -- the 2D offset is a 12-byte vector (X, Y, Z with Z never written: retail used a C3DVector-sized temporary) and its length is accumulated `r = Y*Y; r += X*X` (retail squares Y first)
-// Leaf: CCompare_FurthestFromInitPos2D
+// Leaf: ??RCCompare_FurthestFromInitPos2D@?A0x2ef1eb00@@QBE_NPBVCThing@@0@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007483E0, 233 bytes (240 with padding), `ret 8`.
 // Callees: CThing::GetPos 0x004C73D0 (const C3DVector&; manifest "CVertexBufferWin32::DoSizeof" is propagated).
@@ -9,6 +9,7 @@
 // Shape: an inline creature cast `c = 0; if (t && (t->flags & 8)) c = t;` per argument; the alive tests are
 //   `!alive(a) && !alive(b) -> false`, `!alive(a) -> false`, `!alive(b) -> true`; the 2D offsets are C2DVector
 //   temporaries (the first spilled across the second GetPos call), squared as X*X + Y*Y and compared `>`.
+// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace and takes const CThing*, as in both PDBs. Bytes unchanged.
 #include "engine/C3DVector.h"
 
 class C2DVector { public:
@@ -36,7 +37,7 @@ class CThingCreatureBase : public CThing { public:
     }
 };
 
-inline CThingCreatureBase* AsCreature(CThing* thing)
+inline CThingCreatureBase* AsCreature(const CThing* thing)
 {
     CThingCreatureBase* creature = 0;
     if (thing && (thing->m_flags6c & 8))
@@ -49,11 +50,13 @@ inline bool IsAlive(const CThing* thing)
     return thing && !(thing->m_flags91 & 1);
 }
 
-struct CCompare_FurthestFromInitPos2D {
-    bool operator()(CThing* a, CThing* b) const;
+namespace {
+class CCompare_FurthestFromInitPos2D { public:
+    bool operator()(const CThing* a, const CThing* b) const;
 };
+}
 
-bool CCompare_FurthestFromInitPos2D::operator()(CThing* a, CThing* b) const
+bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
 {
     if (a == b)
         return false;

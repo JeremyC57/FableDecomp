@@ -1,5 +1,5 @@
 // std::__insertion_sort(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport insertion sort over the first-person targeting (position, index) pairs with the 0x2C-byte comparator passed by value: every element after the first goes through the out-of-line __linear_insert(first, i, *i, comp)
-// Leaf: __insertion_sort
+// Leaf: ??$__insertion_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3369463d@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3369463d@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00809590, 159 bytes, `ret 2Ch` (__fastcall: first in ecx, last in edx, the
 // 0x2C-byte comparator by value on the stack -- the SGI/STLport algorithm TUs are /Gr).
@@ -12,34 +12,33 @@
 // Shape: arguments are built right to left, both in the argument area: the comparator first -- its implicit memberwise
 // copy (C3DVector has a user copy constructor, so ten direct dword moves re-read from the comparator slot each pass and
 // the bool byte, hoisted once into bl; the three pad bytes are not copied) -- then STLport's explicit pair copy of `*i`.
-#include "engine/C3DVector.h"
-
-struct PairVectorLong {                                // std::pair<C3DVector, long>, 16 bytes
-    C3DVector first;                                   // +0x00
-    long      second;                                  // +0x0C
-    PairVectorLong(const PairVectorLong& o) : first(o.first), second(o.second) { }
+// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#include "stlport/fable_containers.h"
+#include "engine/CVectorCompare_BestForTargeting.h"
+namespace {
+class CCompareTargetedPositionsForFirstPersonTargeting {
+public:
+    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
+    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
+    {
+        return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
+    }
 };
-
-class CVectorCompare_BestForTargeting { public:               // Ego_r.pdb, 0x2C bytes (implicit memberwise copy)
-    C3DVector AnchorPos;                               // +0x00
-    C3DVector PreferredLine;                           // +0x0C
-    float     AngleCompare;                            // +0x18
-    float     SqrDistCompare;                          // +0x1C
-    float     OverrideShortDistanceFactor;             // +0x20
-    float     OverrideShortDistanceFalloff;            // +0x24
-    bool      CompareInXYPlane;                        // +0x28
-};
-
-struct CCompareTargetedPositionsForFirstPersonTargeting {   // anonymous namespace in retail, 0x2C bytes
-    CVectorCompare_BestForTargeting VectorCompare;     // +0x00
-};
-
-void __fastcall __linear_insert(PairVectorLong* first, PairVectorLong* last, PairVectorLong value, CCompareTargetedPositionsForFirstPersonTargeting comp);   // 0x00808AA0
-
-void __fastcall __insertion_sort(PairVectorLong* first, PairVectorLong* last, CCompareTargetedPositionsForFirstPersonTargeting comp)
+}
+typedef std::pair<C3DVector, long> TElem;
+typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
+namespace std {
+template <class _RandomAccessIter, class _Tp, class _Compare>
+void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x00808AA0
+template <class _RandomAccessIter, class _Compare>
+void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
 {
-    if (first == last)
+    if (__first == __last)
         return;
-    for (PairVectorLong* i = first + 1; i != last; ++i)
-        __linear_insert(first, i, *i, comp);
+    for (_RandomAccessIter __i = __first + 1; __i != __last; ++__i)
+        __linear_insert(__first, __i, *__i, __comp);
+}
+template void __fastcall __insertion_sort(TElem*, TElem*, TLess);
 }

@@ -1,5 +1,5 @@
 // _global::UnguardedLinearInsert_PairVectorLong_008074a0(pair<C3DVector,long>*, pair<C3DVector,long>, CCompareTargetedPositionsForFirstPersonTargeting) -- SGI __unguarded_linear_insert for the first-person targeting position sort
-// Leaf: UnguardedLinearInsert_PairVectorLong_008074a0
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x02fab400@@@std@@YIXPAU?$pair@VC3DVector@@J@0@U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x02fab400@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008074A0, length 119 bytes (+ int3 padding).
 // Identity: the manifest's `_Copy_backward<CWaterSeaGenerator::CVertexDef*>` label is propagated and wrong -- the body
@@ -13,35 +13,34 @@
 // (`fstp [esp+8]`), then `fcomp ; fnstsw ; test ah,5 ; jp` is `a > b`. The pair's implicit operator= copies four
 // dwords through a pointer register (`mov ecx,esi`); the final `*last = val` reloads the value from its argument slot.
 // Callees: CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector&) @ 0x007F9660 (x2 per step).
-#include "engine/C3DVector.h"
-
-struct PairVectorLong {                // std::pair<C3DVector, long>, 16 bytes
-    C3DVector first;                   // +0x00
-    long      second;                  // +0x0C
-};
-
-class CVectorCompare_BestForTargeting { public:
-    unsigned char _body[0x2c];
+// B_SH_FPTARGETSORT (2026-12-22): the row-local pair and comparator are std::pair<C3DVector, long> and the class of the anonymous namespace, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
+#include "stlport/fable_containers.h"
+#include "engine/CVectorCompare_BestForTargeting.h"
+namespace {
+class CCompareTargetedPositionsForFirstPersonTargeting {
 public:
-    float GetCompareValueForPoint(const C3DVector&) const;   // 0x007F9660
-};
-
-struct CCompareTargetedPositionsForFirstPersonTargeting {      // anonymous namespace in retail, 0x2c bytes
-    CVectorCompare_BestForTargeting VectorCompare;             // +0x00
-    bool operator()(const PairVectorLong& a, const PairVectorLong& b)
+    CVectorCompare_BestForTargeting VectorCompare;         // +0x00, 0x2C bytes
+    bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
     {
         return VectorCompare.GetCompareValueForPoint(a.first) > VectorCompare.GetCompareValueForPoint(b.first);
     }
 };
-
-void __fastcall UnguardedLinearInsert_PairVectorLong_008074a0(PairVectorLong* last, PairVectorLong val, CCompareTargetedPositionsForFirstPersonTargeting comp)
+}
+typedef std::pair<C3DVector, long> TElem;
+typedef CCompareTargetedPositionsForFirstPersonTargeting TLess;
+namespace std {
+template <class _RandomAccessIter, class _Tp, class _Compare>
+void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
 {
-    PairVectorLong* next = last;
-    --next;
-    while (comp(val, *next)) {
-        *last = *next;
-        last = next;
-        --next;
+    _RandomAccessIter __next = __last;
+    --__next;
+    while (__comp(__val, *__next)) {
+        *__last = *__next;
+        __last = __next;
+        --__next;
     }
-    *last = val;
+    *__last = __val;
+}
+template void __fastcall __unguarded_linear_insert(TElem*, TElem, TLess);
 }

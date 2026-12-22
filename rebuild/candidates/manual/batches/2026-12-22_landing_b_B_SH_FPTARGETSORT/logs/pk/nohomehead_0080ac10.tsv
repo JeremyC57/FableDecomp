@@ -1,0 +1,12 @@
+??0?$pair@VC3DVector@@J@std@@QAE@ABU01@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0CCompareTargetedPositionsForFirstPersonTargeting@?A0xaeee5b8b@@QAE@ABU01@@Z
+??0CVectorCompare_BestForTargeting@@QAE@ABV0@@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??RCCompareTargetedPositionsForFirstPersonTargeting@?A0xaeee5b8b@@QBE_NABU?$pair@VC3DVector@@J@std@@0@Z
+??XC3DVector@@QAEABV0@M@Z
+?Dot@C3DVector@@QBE?BMABV1@@Z
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?sqrt@@YAMM@Z
+_sqrtf

@@ -1,0 +1,5 @@
+??0C2DVector@@QAE@MM@Z
+?AsCreature@@YAPAVCThingCreatureBase@@PAVCThing@@@Z
+?GetLengthSquared@C2DVector@@QBEMXZ
+?GetOffsetFromInitialPos2D@CThingCreatureBase@@QBE?AVC2DVector@@XZ
+?IsAlive@@YA_NPBVCThing@@@Z

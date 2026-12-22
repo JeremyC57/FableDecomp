@@ -1,0 +1,70 @@
+addr       parity           behav  name
+007483e0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+007483e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007483e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007483e0   WARN STANDIN_LEAF ??RCCompare_FurthestFromInitPos2D@?A0x2cb54434@@QBE_NPBVCThing@@0@Z (catalog CCompare_FurthestFromInitPos2D::operator; names another function)
+007483e0   RELOCATION_MATCH PASS   operator
+00749530   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00749530   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00749530   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00749530   RELOCATION_MATCH PASS   __partial_sort
+00808a30   WARN SHARED_HEADER_AVAILABLE CVectorCompare_BestForTargeting (engine/CVectorCompare_BestForTargeting.h)
+00808a30   RELOCATION_MATCH PASS   __unguarded_insertion_sort
+00808db0   RELOCATION_MATCH PASS   __pop_heap_aux
+00809840   RELOCATION_MATCH PASS   pop_heap
+0080ac10   WARN SHARED_HEADER_AVAILABLE CVectorCompare_BestForTargeting (engine/CVectorCompare_BestForTargeting.h)
+0080ac10   RELOCATION_MATCH PASS   __partial_sort
+0080b900   WARN SHARED_HEADER_AVAILABLE CVectorCompare_BestForTargeting (engine/CVectorCompare_BestForTargeting.h)
+0080b900   RELOCATION_MATCH PASS   sort
+
+WINS: 7
+  007483e0 RELOCATION_MATCH CCompare_FurthestFromInitPos2D::??RCCompare_FurthestFromInitPos2D@?A0x2ef1eb00@@QBE_NPBVCThing@@0@Z
+  00749530 RELOCATION_MATCH std::??$__partial_sort@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0x6c4e8a20@@@std@@YIXPAPBVCThing@@000VCCompare_FurthestFromInitPos2D@?A0x6c4e8a20@@@Z
+  00808a30 RELOCATION_MATCH std::??$__unguarded_insertion_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x73f02787@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x73f02787@@@Z
+  00808db0 RELOCATION_MATCH std::??$__pop_heap_aux@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2c2d7e99@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2c2d7e99@@@Z
+  00809840 RELOCATION_MATCH std::??$pop_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xd24fd367@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0xd24fd367@@@Z
+  0080ac10 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x470a47cf@@@std@@YIXPAU?$pair@VC3DVector@@J@0@000VCCompareTargetedPositionsForFirstPersonTargeting@?A0x470a47cf@@@Z
+  0080b900 RELOCATION_MATCH std::??$sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x20c3f093@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x20c3f093@@@Z
+addr       parity           behav  name
+00748c10   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00748c10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00748c10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00748c10   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+008074a0   RELOCATION_MATCH PASS   __unguarded_linear_insert
+00808bd0   RELOCATION_MATCH PASS   __pop_heap
+00809590   RELOCATION_MATCH PASS   __insertion_sort
+00809e40   WARN SHARED_HEADER_AVAILABLE CVectorCompare_BestForTargeting (engine/CVectorCompare_BestForTargeting.h)
+00809e40   RELOCATION_MATCH PASS   __final_insertion_sort
+0080b1a0   WARN SHARED_HEADER_AVAILABLE CVectorCompare_BestForTargeting (engine/CVectorCompare_BestForTargeting.h)
+0080b1a0   RELOCATION_MATCH PASS   partial_sort
+
+WINS: 6
+  00748c10 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0xfa32ad08@@@std@@YIXPAPBVCThing@@00VCCompare_FurthestFromInitPos2D@?A0xfa32ad08@@@Z
+  008074a0 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x02fab400@@@std@@YIXPAU?$pair@VC3DVector@@J@0@U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x02fab400@@@Z
+  00808bd0 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x7d379cc8@@H@std@@YIXPAU?$pair@VC3DVector@@J@0@00U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x7d379cc8@@PAH@Z
+  00809590 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3369463d@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3369463d@@@Z
+  00809e40 RELOCATION_MATCH std::??$__final_insertion_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x44c56aeb@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x44c56aeb@@@Z
+  0080b1a0 RELOCATION_MATCH std::??$partial_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xf6a51f4e@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0xf6a51f4e@@@Z
+addr       parity           behav  name
+00749170   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00749170   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00749170   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00749170   WARN RELOC_NAME: ??$__unguarded_linear_insert@PAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0xb93664b5@@@std@@YIXPAPBVCThing@@PBV1@VCCompare_FurthestFromInitPos2D@?A0xb93664b5@@@Z -> 00748810 labelled '_global::Vector_InsertSorted_Item'
+00749170   RELOCATION_MATCH PASS   __insertion_sort
+00808120   WARN SHARED_HEADER_AVAILABLE CVectorCompare_BestForTargeting (engine/CVectorCompare_BestForTargeting.h)
+00808120   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+00808cf0   WARN SHARED_HEADER_AVAILABLE CVectorCompare_BestForTargeting (engine/CVectorCompare_BestForTargeting.h)
+00808cf0   RELOCATION_MATCH PASS   __make_heap
+008097d0   WARN SHARED_HEADER_AVAILABLE CVectorCompare_BestForTargeting (engine/CVectorCompare_BestForTargeting.h)
+008097d0   RELOCATION_MATCH PASS   make_heap
+0080a3f0   RELOCATION_MATCH PASS   sort_heap
+0080b620   WARN SHARED_HEADER_AVAILABLE CVectorCompare_BestForTargeting (engine/CVectorCompare_BestForTargeting.h)
+0080b620   RELOCATION_MATCH PASS   __introsort_loop
+
+WINS: 6
+  00749170 RELOCATION_MATCH std::??$__insertion_sort@PAPBVCThing@@VCCompare_FurthestFromInitPos2D@?A0xbb72cb81@@@std@@YIXPAPBVCThing@@0VCCompare_FurthestFromInitPos2D@?A0xbb72cb81@@@Z
+  00808120 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x64deb2ed@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0x64deb2ed@@@Z
+  00808cf0 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2604635f@@U12@H@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2604635f@@0PAH@Z
+  008097d0 RELOCATION_MATCH std::??$make_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2661d3cd@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2661d3cd@@@Z
+  0080a3f0 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x8be9afa8@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x8be9afa8@@@Z
+  0080b620 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@VC3DVector@@J@std@@U12@HVCCompareTargetedPositionsForFirstPersonTargeting@?A0x2f5ee5a0@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00HVCCompareTargetedPositionsForFirstPersonTargeting@?A0x2f5ee5a0@@@Z

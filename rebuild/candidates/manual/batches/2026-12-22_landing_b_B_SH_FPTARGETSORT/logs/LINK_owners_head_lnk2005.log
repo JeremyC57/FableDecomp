@@ -1,0 +1,3 @@
+00748c10.obj : error LNK2005: "public: bool __thiscall CCompare_FurthestFromInitPos2D::operator()(class CThing *,class CThing *)const " (??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z) already defined in 007483e0.obj
+00749170.obj : error LNK2005: "public: bool __thiscall CCompare_FurthestFromInitPos2D::operator()(class CThing *,class CThing *)const " (??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z) already defined in 007483e0.obj
+00749530.obj : error LNK2005: "public: bool __thiscall CCompare_FurthestFromInitPos2D::operator()(class CThing *,class CThing *)const " (??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z) already defined in 007483e0.obj

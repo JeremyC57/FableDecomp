@@ -1,5 +1,5 @@
 // std::__introsort_loop(pair<C3DVector,long>* first, pair<C3DVector,long>* last, pair<C3DVector,long>*, int depth_limit, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport introsort recursion of the first-person targeting positions: partition around the median of three, recurse on the right part, loop on the left; partial_sort fallback when the depth runs out
-// Leaf: ??$__introsort_loop@
+// Leaf: ??$__introsort_loop@PAU?$pair@VC3DVector@@J@std@@U12@HVCCompareTargetedPositionsForFirstPersonTargeting@?A0x2f5ee5a0@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00HVCCompareTargetedPositionsForFirstPersonTargeting@?A0x2f5ee5a0@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0080B620, 492 bytes, /Gr `__fastcall` (first ecx, last edx; the value-type
 //   pointer, the depth limit and the 0x2c-byte comparator by value on the stack, `ret 34h`).
@@ -13,6 +13,7 @@
 //   first) / 2), *(last - 1), comp)), comp); __introsort_loop(cut, last, (_Tp*)0, depth_limit, comp); last = cut; }`
 //   -- each by-value comparator is copied memberwise (ten dwords and the CompareInXYPlane byte, cached in bl), the pivot
 //   is copy-constructed in its argument slot from the median's reference.
+// B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
 #include "engine/C3DVector.h"
 
 class CVectorCompare_BestForTargeting { public:                   // Ego_r.pdb, 0x2c bytes
@@ -35,7 +36,7 @@ template <class _T1, class _T2> struct pair {
 }
 
 namespace {
-struct CCompareTargetedPositionsForFirstPersonTargeting {  // Ego_r.pdb, 0x2c bytes
+class CCompareTargetedPositionsForFirstPersonTargeting { public:  // Ego_r.pdb, 0x2c bytes
     CVectorCompare_BestForTargeting VectorCompare;         // +0x00
     bool operator()(const std::pair<C3DVector, long>& a, const std::pair<C3DVector, long>& b) const
     {

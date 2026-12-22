@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/74/global_SortSElement400749740_00749740.cpp: new local class CCompare_FurthestFromInitPos2D (no shared header)
+NOTE	rebuild/src/compiled/00/80/STL_unguardedinsertionsort_00808a30.cpp: new local class pair (no shared header)

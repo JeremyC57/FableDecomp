@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00748760   RELOCATION_MATCH PASS   __median
+00749740   RELOCATION_MATCH PASS   sort
+
+WINS: 2
+  00748760 RELOCATION_MATCH std::??$__median@PBVCThing@@VCCompare_FurthestFromInitPos2D@?A0x2a1f4d89@@@std@@YIABQBVCThing@@ABQBV1@00VCCompare_FurthestFromInitPos2D@?A0x2a1f4d89@@@Z
+  00749740 RELOCATION_MATCH std::??$sort@PAPBVCThing@@VCCompare_FurthestFromInitPos2D@?A0xc209db61@@@std@@YIXPAPBVCThing@@0VCCompare_FurthestFromInitPos2D@?A0xc209db61@@@Z
+addr       parity           behav  name
+00748880   RELOCATION_MATCH PASS   __push_heap
+
+WINS: 1
+  00748880 RELOCATION_MATCH std::??$__push_heap@PAPBVCThing@@HPBV1@VCCompare_FurthestFromInitPos2D@?A0x4500e106@@@std@@YIXPAPBVCThing@@HHPBV1@VCCompare_FurthestFromInitPos2D@?A0x4500e106@@@Z
+addr       parity           behav  name
+00748c90   RELOCATION_MATCH PASS   __adjust_heap
+
+WINS: 1
+  00748c90 RELOCATION_MATCH std::??$__adjust_heap@PAPBVCThing@@HPBV1@VCCompare_FurthestFromInitPos2D@?A0xbace7c20@@@std@@YIXPAPBVCThing@@HHPBV1@VCCompare_FurthestFromInitPos2D@?A0xbace7c20@@@Z
