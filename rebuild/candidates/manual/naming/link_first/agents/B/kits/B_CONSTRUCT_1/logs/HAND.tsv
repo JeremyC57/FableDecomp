@@ -1,0 +1,5 @@
+owner	old	new	target
+00f27bc0	?_M_clear@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEXXZ	?_M_clear@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXXZ	00f27d10
+00f27bc0	?__copy_ptrs@N00f27bc0@@YIPAUCHeroSoulsWaveDef@1@PBU21@0PAU21@ABU__false_type@1@@Z	??$__copy_ptrs@PBVCHeroSoulsWaveDef@@PAV1@@std@@YIPAVCHeroSoulsWaveDef@@PBV1@0PAV1@ABU__false_type@0@@Z	00f27da0
+0076f700	??0CCharString@FableCopy_0076f700@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	0099ec30
+0076eb00	??2@YAPAXIPAX@Z	??2@YAPAXIPAX@Z	-

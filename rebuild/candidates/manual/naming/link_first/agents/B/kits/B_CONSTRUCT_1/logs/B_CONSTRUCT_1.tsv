@@ -1,0 +1,14 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0076f700	B4CON	self	self	hand_port	??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00ABU__false_type@0@@Z	0076f700	
+007701c0	B4CON	self	self	hand_port	?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ	007701c0	
+007704a0	B4CON	self	self	hand_port	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V1@@2@ABU32@ABU__false_type@2@I_N@Z	007704a0	
+00f26e60	B4CON	self	self	hand_port	??0?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV01@@Z	00f26e60	
+00f27bc0	B4CON	self	self	hand_port	??4?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEAAV01@ABV01@@Z	00f27bc0	
+00f27d50	B4CON	self	self	hand_port	??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z	00f27d50	
+0076f700	B4CON	binder	binder	hand_port	??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00ABU__false_type@0@@Z	007704a0	
+0076f740	B4CON	binder	binder	hand_port	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V1@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@IABU10@ABU__false_type@0@@Z	007704a0	
+007701c0	B4CON	binder	binder	hand_port	?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ	007704a0	
+009f6fe0	B4CON	binder	binder	hand_port	?push_back@?$vector@VCInputEventPackage@@V?$allocator@VCInputEventPackage@@@std@@@std@@QAEXABVCInputEventPackage@@@Z	009f5d70	
+00f26ec0	B4CON	binder	binder	hand_port	??0?$_Vector_base@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@IABV?$allocator@VCHeroSoulsWaveDef@@@1@@Z	00f26e60	
+00f26f00	B4CON	binder	binder	hand_port	??$_Construct@VCHeroSoulsWaveDef@@V1@@std@@YIXPAVCHeroSoulsWaveDef@@ABV1@@Z	00f27bc0,00f27d50,00f26e60	
+00f27d50	B4CON	binder	binder	hand_port	??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z	00f27bc0	

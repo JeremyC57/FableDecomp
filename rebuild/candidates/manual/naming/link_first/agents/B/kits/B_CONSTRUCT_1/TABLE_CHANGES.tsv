@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	??0CRetailVectorBase_CClanMember@@QAE@KABUCRetailAllocator@@@Z	00f26ec0	00f26e60	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (00f26e60)
+delete	?ConstructCopy_CClanMember@@YIXPAUCClanMember@@ABU1@@Z	00f26f00	00f26e60	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (00f26e60)
+delete	?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z	00f26f00	00f27bc0	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (00f27bc0,00f27d50)
+delete	?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEPAUCHeroSoulsWaveDef@2@IPAU32@0@Z	00f27d50	00f27bc0	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (00f27bc0,00f27d50)
+delete	?_M_clear@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEXXZ	00f27d10	00f27bc0	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (00f27bc0)
+delete	?_M_clear@CStringPairVector@@QAEXXZ	007701c0	007704a0	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (007704a0)
+delete	?__copy_ptrs@N00f27bc0@@YIPAUCHeroSoulsWaveDef@1@PBU21@0PAU21@ABU__false_type@1@@Z	00f27da0	00f27bc0	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (00f27bc0)
+delete	?__uninitialized_copy@@YIPAU?$pair@VCCharString@@V1@@@PAU1@00ABU__false_type@@@Z	0076f700	007704a0	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (007704a0)
+delete	?__uninitialized_fill_n@@YIPAU?$pair@VCCharString@@V1@@@PAU1@IABU1@ABU__false_type@@@Z	0076f740	007704a0	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (007704a0)
+delete	?push_back@CInputEventPackageVector@@QAEXABVCInputEventPackage@@@Z	009f6fe0	009f5d70	respell_batch B_CONSTRUCT_1: every binder of this spelling is respelt (009f5d70)
+add	??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00ABU__false_type@0@@Z	0076f700	0076f700	respell_batch B_CONSTRUCT_1: the PDB spelling, bound by 0076f700
+add	?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ	007701c0	007701c0	respell_batch B_CONSTRUCT_1: the PDB spelling, bound by 007701c0
+add	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V1@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@IABU10@ABU__false_type@0@@Z	0076f740	007704a0	respell_batch B_CONSTRUCT_1: the PDB spelling, bound by 007704a0
+add	??0?$_Vector_base@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@IABV?$allocator@VCHeroSoulsWaveDef@@@1@@Z	00f26ec0	00f26e60	respell_batch B_CONSTRUCT_1: the PDB spelling, bound by 00f26e60
+add	??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z	00f27d50	00f27bc0	respell_batch B_CONSTRUCT_1: the PDB spelling, bound by 00f27bc0
+add	?_M_clear@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXXZ	00f27d10	00f27bc0	respell_batch B_CONSTRUCT_1: the PDB spelling, bound by 00f27bc0
+add	??$__copy_ptrs@PBVCHeroSoulsWaveDef@@PAV1@@std@@YIPAVCHeroSoulsWaveDef@@PBV1@0PAV1@ABU__false_type@0@@Z	00f27da0	00f27bc0	respell_batch B_CONSTRUCT_1: the PDB spelling, bound by 00f27bc0
