@@ -1,0 +1,1372 @@
+diff --git a/rebuild/include/engine/CBankFile.h b/rebuild/include/engine/CBankFile.h
+index d4f678888e..b001164690 100644
+--- a/rebuild/include/engine/CBankFile.h
++++ b/rebuild/include/engine/CBankFile.h
+@@ -500,6 +500,13 @@ public:
+     unsigned long Align(unsigned long n) const { return (n + Alignment - 1) / Alignment * Alignment; }
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CBANKFILE_WRITEDATA
++    // Opt-in (rows 0x009CD330 / 0x009D1320): Ego_r.pdb 0x00B1B120 / FableWin.pdb 0x02F991C0
++    // ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z (private). Declaration only.
++private:
++    void WriteData(unsigned long position, class CDataInputStream& source, unsigned long size, unsigned long padding);   // 0x009CD330
++public:
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/include/engine/CFrontEndManager.h b/rebuild/include/engine/CFrontEndManager.h
+index 17d6e36e09..618f539edc 100644
+--- a/rebuild/include/engine/CFrontEndManager.h
++++ b/rebuild/include/engine/CFrontEndManager.h
+@@ -84,6 +84,12 @@ protected:
+  void GotoProfileMenu();                                                                                 // 0x00597B20
+  void DoPressStart();                                                                                    // 0x00599D5C
+ #endif
++#ifdef FABLE_RETAIL_CFRONTENDMANAGER_SETMAINMENUDEFNAME
++ // Opt-in (row 0x00595A06): Ego_r.pdb 0x00601C5E / FableWin.pdb ?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z
++ // (protected). Declaration only.
++protected:
++ void SetMainMenuDefName(const CCharString&);                                                            // 0x00595A06
++#endif
+ protected:
+  CWideString MediaPlayerErrorString;
+  std::list<CActionParam*> UIActionParams;
+diff --git a/rebuild/src/compiled/00/43/global_GFSerialiseVectorBinaryOutCCharString_00433227.cpp b/rebuild/src/compiled/00/43/global_GFSerialiseVectorBinaryOutCCharString_00433227.cpp
+index 33469d5297..b96223ac15 100644
+--- a/rebuild/src/compiled/00/43/global_GFSerialiseVectorBinaryOutCCharString_00433227.cpp
++++ b/rebuild/src/compiled/00/43/global_GFSerialiseVectorBinaryOutCCharString_00433227.cpp
+@@ -8,43 +8,22 @@
+ // stream.WriteNullTerminatedString(v[i]) (0x00995AE0), with a `long` index against the saved count.
+ // Layout: STLport vector (12 bytes), CCharString one pointer.
+ // Shape: size TU with frame pointers (`push ebp / mov ebp,esp`, `leave`, unaligned entry; the stream spilled to [ebp-4]).
++// Model: the shared headers; shared template body FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT; the CCharString writer specialised here with the PDB const reference.
++// Pick-any: ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@I@Z (home 0x00429A79) is emitted here but not referenced; the copy is the one the landed 0x00433273 emits (PK_DEBT).
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
+-class CCharStringData;
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString();                                       // 0x0099E4B0
+-    ~CCharString();                                      // 0x0099EAE0
+-};
+-class CDataOutputStream {
+-public:
+-    void WriteNullTerminatedString(const CCharString& s);   // 0x00995AE0
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
+-namespace std {
+-template <class T> class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-    T& operator[](unsigned int n) { return _M_start[n]; }
+-};
+-}
+-template <class T> class CPersistTraits;
+-template <> class CPersistTraits<CCharString> {
+-public:
+-    CCharString DefaultValue;
+-    void TransferBinaryOut(CDataOutputStream& stream, const CCharString& value) { stream.WriteNullTerminatedString(value); }
+-};
+-template <class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& v)
+-{
+-    CPersistTraits<T> traits;
+-    const long count = v.size();
+-    stream.WriteSLONG(count);
+-    for (long i = 0; i < count; ++i)
+-        traits.TransferBinaryOut(stream, v[i]);
+-}
+-template void __fastcall GFSerialiseVectorBinaryOut<CCharString>(CDataOutputStream&, std::vector<CCharString>&);
+\ No newline at end of file
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_EMPTY_DTOR
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
++#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT
++#include "fable_string.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
++
++template<> inline void CPersistTraits<CCharString>::TransferBinaryOut(CDataOutputStream& stream, const CCharString& value) { stream.WriteNullTerminatedString(value); }
++
++template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<CCharString>(CDataOutputStream&, std::vector<CCharString, std::allocator<CCharString> >&);
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_SetMainMenuDefName_00595a06.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_SetMainMenuDefName_00595a06.cpp
+index fca5b66bfd..4247c2a230 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_SetMainMenuDefName_00595a06.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_SetMainMenuDefName_00595a06.cpp
+@@ -1,5 +1,5 @@
+ // NUISystem::CFrontEndManager::SetMainMenuDefName(const CCharString&) -- replace the main-menu screen component when its definition name changes, creating and activating it if absent
+-// Leaf: ?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z (Ego_r.pdb 0x00601C5E, protected; modelled public)
++// Leaf: ?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z
+ // Retail: Fable.exe @ 0x00595A06, 211 bytes, `ret 4`.
+ // Body: if m_mapScreens[0] (map::operator[] 0x0059B5D7): if m_mapScreens[0]->GetDefName() (slot 84, CCharString by value)
+ // != name (CCharString::operator!= 0x0099E900; temporary destroyed by ~CCharString 0x0099EAE0): delete m_mapScreens[0]
+@@ -9,62 +9,32 @@
+ // Layout: m_mapScreens +0x54 (as the matched 0x00597B20 / 0x0059686D). Slot names 43/84 not recovered from the PDB;
+ // slot 84 is a 0-arg method returning CCharString by value (hidden return pointer), slot 43 a 0-arg void.
+ // Opt: size TU (unaligned entry) with a frame pointer.
++// Model: the shared headers; CComponent slot 43 is Initialise, slot 84 GetName (engine/NUISystem_CComponent.h); define set of the landed 0x00596763.
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
+-class CCharString {
+-public:
+-    void* PData;
+-    ~CCharString();                                      // 0x0099EAE0
+-    bool operator!=(const CCharString& other) const;     // 0x0099E900
+-};
+-namespace std {
+-template <class T> struct less { };                              // NF35: STLport 4.6 map takes four template arguments
+-template <class T1, class T2> struct pair { };                   //   (?$map@..U?$less@..@std@@V?$allocator@U?$pair@$$CB..@std@@@5@@std@@,
+-template <class T> class allocator { };                          //   Ego_r/FableWin + stlport/fable_map.h); declarations only
+-template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map {
+-public:
+-    void* _body[3];
+-    V& operator[](const K& key);                         // 0x0059B5D7 for <FRONTEND_SCREEN, CComponent*>
+-};
+-}
+-enum FRONTEND_SCREEN { FRONTEND_SCREEN_MAIN_MENU = 0 };
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
++#define FABLE_RETAIL_CFRONTENDMANAGER_SETMAINMENUDEFNAME
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_deque.h"
++#include "fable_string.h"
++#include "engine/CFrontEndManager.h"
++#include "engine/NUISystem_CManager.h"
++
+ namespace NUISystem {
+-class CComponent {
+-public:
+-    virtual ~CComponent();                               // slot 0
+-    virtual void _v001(); virtual void _v002(); virtual void _v003(); virtual void _v004(); virtual void _v005(); virtual void _v006();
+-    virtual void _v007(); virtual void _v008(); virtual void _v009(); virtual void _v010(); virtual void _v011(); virtual void _v012();
+-    virtual void _v013(); virtual void _v014(); virtual void _v015(); virtual void _v016(); virtual void _v017(); virtual void _v018();
+-    virtual void _v019(); virtual void _v020(); virtual void _v021(); virtual void _v022(); virtual void _v023(); virtual void _v024();
+-    virtual void _v025(); virtual void _v026(); virtual void _v027(); virtual void _v028(); virtual void _v029(); virtual void _v030();
+-    virtual void _v031(); virtual void _v032(); virtual void _v033(); virtual void _v034(); virtual void _v035(); virtual void _v036();
+-    virtual void _v037(); virtual void _v038(); virtual void _v039(); virtual void _v040(); virtual void _v041(); virtual void _v042();
+-    virtual void Activate();                             // slot 43 (+0xac)
+-    virtual void _v044(); virtual void _v045(); virtual void _v046(); virtual void _v047(); virtual void _v048(); virtual void _v049();
+-    virtual void _v050(); virtual void _v051(); virtual void _v052(); virtual void _v053(); virtual void _v054(); virtual void _v055();
+-    virtual void _v056(); virtual void _v057(); virtual void _v058(); virtual void _v059(); virtual void _v060(); virtual void _v061();
+-    virtual void _v062(); virtual void _v063(); virtual void _v064(); virtual void _v065(); virtual void _v066(); virtual void _v067();
+-    virtual void _v068(); virtual void _v069(); virtual void _v070(); virtual void _v071(); virtual void _v072(); virtual void _v073();
+-    virtual void _v074(); virtual void _v075(); virtual void _v076(); virtual void _v077(); virtual void _v078(); virtual void _v079();
+-    virtual void _v080(); virtual void _v081(); virtual void _v082(); virtual void _v083();
+-    virtual CCharString GetDefName() const;              // slot 84 (+0x150)
+-};
+-class CManager {
+-public:
+-    CComponent* CreateComponent(const CCharString& defName, bool frontEnd);   // 0x0041DB1D
+-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2
+-};
+-class CFrontEndManager {
+-public:
+-    unsigned char                          _pad00[0x54];
+-    std::map<FRONTEND_SCREEN, CComponent*> m_mapScreens;     // +0x54
+-    void SetMainMenuDefName(const CCharString& name);
+-};
+ void CFrontEndManager::SetMainMenuDefName(const CCharString& name)
+ {
+     if (m_mapScreens[FRONTEND_SCREEN_MAIN_MENU])
+     {
+-        if (m_mapScreens[FRONTEND_SCREEN_MAIN_MENU]->GetDefName() != name)
++        if (m_mapScreens[FRONTEND_SCREEN_MAIN_MENU]->GetName() != name)
+         {
+             delete m_mapScreens[FRONTEND_SCREEN_MAIN_MENU];
+             m_mapScreens[FRONTEND_SCREEN_MAIN_MENU] = 0;
+@@ -73,7 +43,7 @@ void CFrontEndManager::SetMainMenuDefName(const CCharString& name)
+     if (!m_mapScreens[FRONTEND_SCREEN_MAIN_MENU])
+     {
+         m_mapScreens[FRONTEND_SCREEN_MAIN_MENU] = CManager::GetInstance()->CreateComponent(name, false);
+-        m_mapScreens[FRONTEND_SCREEN_MAIN_MENU]->Activate();
++        m_mapScreens[FRONTEND_SCREEN_MAIN_MENU]->Initialise();
+     }
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6c/CTCFadeOutAndIn_UpdateFadingThings_006c3e80.cpp b/rebuild/src/compiled/00/6c/CTCFadeOutAndIn_UpdateFadingThings_006c3e80.cpp
+index a5f43a48c0..d67281458f 100644
+--- a/rebuild/src/compiled/00/6c/CTCFadeOutAndIn_UpdateFadingThings_006c3e80.cpp
++++ b/rebuild/src/compiled/00/6c/CTCFadeOutAndIn_UpdateFadingThings_006c3e80.cpp
+@@ -53,13 +53,13 @@ template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+ template <class _Tp> void __fastcall _Construct(_Tp* __p, const _Tp& __val);                  // 0x004AA030
+ 
+ template <class _InputIter, class _Predicate>
+-_InputIter __fastcall find_if(_InputIter __first, _InputIter __last, _Predicate __pred,
++_InputIter __fastcall __find_if(_InputIter __first, _InputIter __last, _Predicate __pred,
+                               const random_access_iterator_tag&);                               // 0x006C4270
+ 
+ template <class _InputIter, class _Predicate>
+ inline _InputIter find_if(_InputIter __first, _InputIter __last, _Predicate __pred)
+ {
+-    return find_if(__first, __last, __pred, random_access_iterator_tag());
++    return __find_if(__first, __last, __pred, random_access_iterator_tag());
+ }
+ 
+ template <class _InputIter, class _OutputIter, class _Predicate>
+@@ -163,7 +163,7 @@ public:
+     long FramesLeftForFade;                             // +0x14
+     std::vector<CIntelligentPointer<CThing> > FadingThings;   // +0x18
+     private: void AddCarriedThingsOfThingToFadeList(const CThing& thing); public:   // 0x006C3CA0
+-    void UpdateFadingThings();
++    private: void UpdateFadingThings(); public:
+ };
+ 
+ void CTCFadeOutAndIn::UpdateFadingThings()
+diff --git a/rebuild/src/compiled/00/70/CReactionMatchSphere_Match_00700400.cpp b/rebuild/src/compiled/00/70/CReactionMatchSphere_Match_00700400.cpp
+index fdfaa54b6d..6702511ab4 100644
+--- a/rebuild/src/compiled/00/70/CReactionMatchSphere_Match_00700400.cpp
++++ b/rebuild/src/compiled/00/70/CReactionMatchSphere_Match_00700400.cpp
+@@ -4,8 +4,7 @@
+ // PDB: ?Match@CReactionMatch_Sphere@@UAEMABVCOpinionSet@@@Z. Callees: none (float pool 0x0122DED8 = 1.0f,
+ // 0x0122DEDC = 0.0f).
+ // Layout: retail offsets as in the landed TransferBinaryIn 0x00701990 / TransferBinaryOut 0x007003A0 (retail CArray<T>
+-// is three pointers, so COpinionSet Centre is +0x08..+0x13 and SqRadius +0x14; engine/CReactionMatch_Sphere.h has
+-// the PDB's +0x18, hence the local model).
++// is three pointers, so COpinionSet Centre is +0x08..+0x13 and SqRadius +0x14).
+ // Shape: the squared distance over the five opinion axes is an inline COpinionSet helper with a plain
+ // `for (i < 5)` loop from a 0.0f sum: VC7.1 unrolls it completely and folds the leading `0 + d*d` (hence the
+ // `fmulp` first axis), the per-axis difference staying live until `fstp st(0)`. Written out by hand the last
+@@ -13,28 +12,26 @@
+ // the literal bounds become frame temporaries (1.0f and 0.0f stored up front), the value is the expression
+ // itself (`fst` into the dead argument slot; a named result local gives `fstp ; fld`), and the returned
+ // reference is loaded with `lea eax ; fld [eax]`.
++// Model: the shared headers; the polymorphic class of engine/CReactionMatch_Sphere.h; define set of its landed user 0x00678760.
+ #include "fable_compiler.h"
+-struct CArrayFloat {                                     // retail CArray<float>: begin/end/capacity
+-    float* m_begin; float* m_end; float* m_capacity;
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CLASS
++#include "fable_string.h"
++#include "engine/CTCCreatureOpinionOfHero.h"
++#include "engine/CReactionMatch_Sphere.h"
+ 
+-class COpinionSet { public:
+-    CArrayFloat OpinionValues;                           // +0x00
+-    FABLE_FORCEINLINE float GetSqDistance(const COpinionSet& other) const
+-    {
+-        float sqDistance = 0.0f;
+-        for (long i = 0; i < 5; ++i) {
+-            float d = OpinionValues.m_begin[i] - other.OpinionValues.m_begin[i];
+-            sqDistance += d * d;
+-        }
+-        return sqDistance;
++static FABLE_FORCEINLINE float GetSqDistance(const COpinionSet& a, const COpinionSet& b)
++{
++    float sqDistance = 0.0f;
++    for (long i = 0; i < 5; ++i) {
++        float d = a.OpinionValues[i] - b.OpinionValues[i];
++        sqDistance += d * d;
+     }
+-};
+-
+-class CReactionMatch { public:
+-    void* __vftable;                                     // +0x00
+-    long  ReactionType;                                  // +0x04 EOpinionReactionType
+-};
++    return sqDistance;
++}
+ 
+ static FABLE_FORCEINLINE const float& Clamp(const float& value, const float& lo, const float& hi)
+ {
+@@ -43,13 +40,7 @@ static FABLE_FORCEINLINE const float& Clamp(const float& value, const float& lo,
+     return value;
+ }
+ 
+-struct CReactionMatch_Sphere : CReactionMatch {
+-    COpinionSet Centre;                                  // +0x08
+-    float       SqRadius;                                // +0x14
+-    float Match(const COpinionSet& opinions);
+-};
+-
+ float CReactionMatch_Sphere::Match(const COpinionSet& opinions)
+ {
+-    return Clamp(1.0f - opinions.GetSqDistance(Centre) / SqRadius, 0.0f, 1.0f);
+-}
+\ No newline at end of file
++    return Clamp(1.0f - GetSqDistance(opinions, Centre) / SqRadius, 0.0f, 1.0f);
++}
+diff --git a/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformPosition_0075c420.cpp b/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformPosition_0075c420.cpp
+index 2022b256c9..87e81f3a3a 100644
+--- a/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformPosition_0075c420.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformPosition_0075c420.cpp
+@@ -9,61 +9,5 @@
+ // the class is packed; UsingRelativeCoords +0x3A, UsingRelativeOrientation +0x3B.
+ // Shape: the origin defaults to a zero vector (immediate float zeros) copied from the argument when given; the delta to the base
+ // is a local that the rotated vector is assigned back into (dword copy from the call's hidden result); the sum is built member by member into the result.
+-// Fix (retry 10): TransformVector (0x0075C280, same TU, C3DVector by hidden pointer) has a same-TU stand-in body; with only
+-// the declaration VC7.1 scheduled the result's word copies differently around the first fadd.
+-#include "engine/C3DVector.h"
+-class CRightHandedSet;
+-#pragma pack(push, 1)
+-class CTCCameraPointDefinitionBase {
+-public:
+-    virtual void v00();
+-    void*   ParentThing;                        // +0x04
+-    bool    ToBeRemoved;                        // +0x08
+-    bool    IsInGlobalUpdateTCs;                // +0x09
+-    unsigned char _pad0a[2];
+-    bool    CutInto;                            // +0x0c
+-    bool    CutOutOf;                           // +0x0d
+-    bool    TestAngleBeforeActivation;          // +0x0e
+-    unsigned char _pad0f;
+-    float   FOV;                                // +0x10
+-    bool    SelfTerminate;                      // +0x14
+-    bool    HeroIsSubject;                      // +0x15
+-    C3DVector CoordBase;                        // +0x16
+-    unsigned char CoordAxis[0x3a - 0x22];       // +0x22 CRightHandedSet
+-    bool    UsingRelativeCoords;                // +0x3a
+-    bool    UsingRelativeOrientation;           // +0x3b
+-    bool    Activated;                          // +0x3c
+-protected:
+-    C3DVector TransformPosition(const C3DVector& position, const C3DVector* origin, const CRightHandedSet* axes) const;
+-public:
+-protected:
+-    C3DVector TransformVector(const C3DVector&, const CRightHandedSet*) const;   // 0x0075C280
+-};
+-#pragma pack(pop)
+-
+-float RotateComponent_s7(const void* axes, float x, float y, float z, long row);   // stand-in: one row of the rotation
+-#pragma auto_inline(off)
+-// Same-TU stand-in for TransformVector (0x0075C280): unchanged when the orientation is not relative, otherwise each
+-// component rotated by the axes (the row products done outside the graded bytes); reads the vector through its const
+-// reference and writes only the hidden result.
+-__declspec(noinline) C3DVector CTCCameraPointDefinitionBase::TransformVector(const C3DVector& vector, const CRightHandedSet* axes) const
+-{
+-    if (!UsingRelativeOrientation)
+-        return vector;
+-    float x = RotateComponent_s7(axes, vector.X, vector.Y, vector.Z, 0);
+-    float y = RotateComponent_s7(axes, vector.X, vector.Y, vector.Z, 1);
+-    float z = RotateComponent_s7(axes, vector.X, vector.Y, vector.Z, 2);
+-    return C3DVector(x, y, z);
+-}
+-#pragma auto_inline(on)
+-C3DVector CTCCameraPointDefinitionBase::TransformPosition(const C3DVector& position, const C3DVector* origin, const CRightHandedSet* axes) const
+-{
+-    if (!UsingRelativeCoords)
+-        return position;
+-    C3DVector offset(0.0f, 0.0f, 0.0f);
+-    if (origin)
+-        offset = *origin;
+-    C3DVector local = position - CoordBase;
+-    local = TransformVector(local, axes);
+-    return local + offset;
+-}
+\ No newline at end of file
++// Model: the shared headers; Option S thin row: the body is in the owner 0x0075C280, included below; no code of its own.
++#include "../src/compiled/00/75/CTCCameraPointDefinitionBase_TransformVector_0075c280.cpp"
+diff --git a/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformVector_0075c280.cpp b/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformVector_0075c280.cpp
+index 3d448dba24..052e095e47 100644
+--- a/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformVector_0075c280.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformVector_0075c280.cpp
+@@ -11,48 +11,32 @@
+ //   "dead default load"; the copy from the argument is a full 6-dword copy); the first flat vector is a copy of the set's
+ //   forward with Z cleared, the second the (x, y, 0) constructor; the dot product is written Z + X + Y (VC7.1 emits it as
+ //   Y, X, add, Z, add); the sign test is the Z of from x to.
++// Model: the shared headers; owner of the two-row unit: this file also holds TransformPosition 0x0075C420 (Option S).
+ extern "C" double __cdecl acos(double);
+ #pragma intrinsic(acos)
+ 
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_TRANSFORM
+ #include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;                                            // +0x00
+-    C3DVector Forward;                                       // +0x0c
+-};
+-
+-#pragma pack(push, 1)
+-class CTCCameraPointDefinitionBase {
+-public:
+-    void*           __vftable;                               // +0x00
+-    unsigned char   _pad04[0x0c - 0x04];
+-    bool            CutInto;                                 // +0x0c
+-    bool            CutOutOf;                                // +0x0d
+-    bool            TestAngleBeforeActivation;               // +0x0e
+-    unsigned char   _pad0f;
+-    float           FOV;                                     // +0x10
+-    bool            SelfTerminate;                           // +0x14
+-    bool            HeroIsSubject;                           // +0x15
+-    C3DVector       CoordBase;                               // +0x16
+-    CRightHandedSet CoordAxis;                               // +0x22
+-    bool            UsingRelativeCoords;                     // +0x3a
+-    bool            UsingRelativeOrientation;                // +0x3b
+-    bool            Activated;                               // +0x3c
+-    C3DVector TransformVector(const C3DVector& v, const CRightHandedSet* axes) const;
+-};
+-#pragma pack(pop)
++#include "engine/CRightHandedSet.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCameraPointGeneralCase.h"
+ 
++// The header keeps CoordBase (+0x16) and CoordAxis (+0x22) as bytes, because they are unaligned: read here through their PDB types.
+ C3DVector CTCCameraPointDefinitionBase::TransformVector(const C3DVector& v, const CRightHandedSet* axes) const
+ {
+     if (!UsingRelativeOrientation)
+         return v;
+     C3DVector result = v;
+-    CRightHandedSet set = CoordAxis;
++    CRightHandedSet set = *reinterpret_cast<const CRightHandedSet*>(CoordAxis);
+     if (axes)
+         set = *axes;
+-    C3DVector from = set.Forward;
++    C3DVector from = set.GetForward();
+     from.Z = 0.0f;
+     from.AccurateNormalise();
+-    C3DVector to(CoordAxis.Forward.X, CoordAxis.Forward.Y, 0.0f);
++    C3DVector to(reinterpret_cast<const CRightHandedSet*>(CoordAxis)->GetForward().X,
++                 reinterpret_cast<const CRightHandedSet*>(CoordAxis)->GetForward().Y, 0.0f);
+     to.AccurateNormalise();
+     float dot = from.Z * to.Z + from.X * to.X + from.Y * to.Y;
+     if (dot < -1.0f)
+@@ -65,4 +49,17 @@ C3DVector CTCCameraPointDefinitionBase::TransformVector(const C3DVector& v, cons
+         sign = -1.0f;
+     result.Rotate(C3DVector(0.0f, 0.0f, 1.0f), sign * angle);
+     return result;
+-}
+\ No newline at end of file
++}
++
++// 0x0075C420 (thin row: rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_TransformPosition_0075c420.cpp)
++C3DVector CTCCameraPointDefinitionBase::TransformPosition(const C3DVector& position, const C3DVector* origin, const CRightHandedSet* axes) const
++{
++    if (!UsingRelativeCoords)
++        return position;
++    C3DVector offset(0.0f, 0.0f, 0.0f);
++    if (origin)
++        offset = *origin;
++    C3DVector local = position - *reinterpret_cast<const C3DVector*>(CoordBase);
++    local = TransformVector(local, axes);
++    return local + offset;
++}
+diff --git a/rebuild/src/compiled/00/77/stdvectorlistCWeaponTrailEntry_resize_00770d60.cpp b/rebuild/src/compiled/00/77/stdvectorlistCWeaponTrailEntry_resize_00770d60.cpp
+index 8a6f305c4e..973b1bd6ac 100644
+--- a/rebuild/src/compiled/00/77/stdvectorlistCWeaponTrailEntry_resize_00770d60.cpp
++++ b/rebuild/src/compiled/00/77/stdvectorlistCWeaponTrailEntry_resize_00770d60.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<list<CWeaponTrailEntry> >::resize(unsigned int new_size) -- STLport resize of the per-weapon trail-list vector: build an empty list, then erase the surplus lists or append copies of the empty list up to new_size
+-// Leaf: ?resize@
++// Leaf: ?resize@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00770D60, 112 bytes, thiscall `ret 4`.
+ // Callees: malloc @ 0x00BFEA0E (the default list's 0x24-byte sentinel), vector::erase(iterator, iterator) @ 0x00770790,
+ //   vector::_M_fill_insert(iterator, size_type, const list&) @ 0x00770990, list::~list() @ 0x004DB5BB (the ICF-shared
+@@ -13,82 +13,19 @@
+ //   both paths. The default list constructor initialises only the proxy's allocator base: STLport's `_M_node(__a, 0)`
+ //   leaves a `mov [esp+0Ch],0` before the malloc (the local's address escapes to the out-of-line callees, so VC7.1
+ //   keeps the store), which retail does not have.
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-
+-class CEnginePrimitiveWeaponTrail {
+-public:
+-    class CWeaponTrailEntry {                             // 28 bytes: two C3DVectors and a float
+-    public:
+-        float Data[7];
+-    };
+-};
+-
+-namespace std {
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a) : _MaybeReboundAlloc(__a) { }
+-};
+-
+-template <class _Tp> class list {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
+-    list() : _M_node(allocator<_Node>())
+-    {
+-        _List_node_base* __n = _M_node.allocate(1);
+-        __n->_M_next = __n;
+-        __n->_M_prev = __n;
+-        _M_node._M_data = __n;
+-    }
+-    ~list();                                         // 0x004DB5BB
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Tp* iterator;
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    iterator erase(iterator __first, iterator __last);                             // 0x00770790
+-    void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);           // 0x00770990
+-    void insert(iterator __pos, size_type __n, const _Tp& __x) { _M_fill_insert(__pos, __n, __x); }
+-    void resize(size_type __new_size, const _Tp& __x)
+-    {
+-        if (__new_size < size())
+-            erase(begin() + __new_size, end());
+-        else
+-            insert(end(), __new_size - size(), __x);
+-    }
+-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-};
+-
+-}
+-
+-template void std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >::resize(unsigned int);
+\ No newline at end of file
++// Model: the shared headers; explicit instantiation of the shared STLport vector; the list constructor without the null store (0x0067BFB0 opt-in).
++// Pick-any: ?clear@?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXXZ (home 0x004DA1A4) is emitted here but not referenced; the copy is the one the landed 0x00770990 emits (PK_DEBT).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_BASE_CTOR_NO_NULL_STORE
++#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#include "fable_string.h"
++#include "engine/CEnginePrimitiveWeaponTrail.h"
++#include "stlport/fable_containers.h"
++
++template void std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_WriteEntryData_009cd330.cpp b/rebuild/src/compiled/00/9c/CBankFile_WriteEntryData_009cd330.cpp
+index 6799e8048f..8b190b1760 100644
+--- a/rebuild/src/compiled/00/9c/CBankFile_WriteEntryData_009cd330.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_WriteEntryData_009cd330.cpp
+@@ -1,5 +1,5 @@
+-// CBankFile::WriteEntryData(unsigned long position, CDataInputStream& source, unsigned long size, unsigned long padding) -- make the bank file writable, seek to the entry's position, copy `size` bytes from the source stream into it through a file output stream, then write the zero padding
+-// Leaf: WriteEntryData
++// CBankFile::WriteData(unsigned long position, CDataInputStream& source, unsigned long size, unsigned long padding) -- make the bank file writable, seek to the entry's position, copy `size` bytes from the source stream into it through a file output stream, then write the zero padding
++// Leaf: ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009CD330, 144 bytes, __fastcall, ret 10h. Called from 0x009D15BB.
+ // The catalog label (CBankFile::MakeWritable) names the inlined first part (the landed MakeWritable() 0x009CBF90).
+ // Callees: CDiskFile virtual slots 7 (GetPosition), 2 (Close), 1 (Open), 5 (Seek); CFileDataOutputStream::
+@@ -10,64 +10,44 @@
+ // Shape: MakeWritable() inlined, then the seek through the counted pointer (re-read), the output stream as a
+ // 12-byte local built on the disk file, the copy, the padding (out of line) and the stream's destructor.
+ // No exception frame: the TU is built without /EHsc.
+-class CWideString;
++// Model: the shared headers; the PDB name is ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z (Ego_r 0x00B1B120, FableWin 0x02F991C0; private): the only CBankFile member with these parameters; WritePadding = 0x009CCB20.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDATAINPUTSTREAM_COPYTO
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
++#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
++#define FABLE_RETAIL_CBANKFILE_WRITEDATA
++#include <string.h>
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CAFile.h"
++#include "engine/CDiskFileWin32.h"
++#include "engine/CDataInputStream.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
++#include "engine/CArray.h"
++#include "engine/CPackedUIntArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CBankFile.h"
+ 
+-class CAFile { public:                               // the bank's file object (CCountedPointer<CDiskFileWin32>, a CAFile)
+-    virtual void v00();
+-    virtual void Open(const CWideString& filename, unsigned long mode, unsigned long share);   // slot 1 (+0x04)
+-    virtual void Close();                                                                       // slot 2 (+0x08)
+-    virtual void v03();
+-    virtual void Write(const void* data, unsigned long size, unsigned long flags);              // slot 4 (+0x10)
+-    virtual void Seek(unsigned long position);                                                  // slot 5 (+0x14)
+-    virtual void v06();
+-    virtual unsigned long GetPosition();                                                        // slot 7 (+0x1c)
+-};
+-
+-class CFileDataOutputStream {
+-public:
+-    void* m_name;                                   // +0x04 CCharString
+-    CAFile* m_pFile;                                // +0x08
+-    CFileDataOutputStream(CAFile& file);            // 0x00994400 (Ego_r / FableWin ??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z)
+-    virtual ~CFileDataOutputStream();               // 0x00994430 (Ego_r / FableWin ??1CFileDataOutputStream@@UAE@XZ)
+-};
+-
+-class CDataInputStream {
+-public:
+-    void CopyTo(CFileDataOutputStream& out, unsigned long size);   // 0x009964E0
+-};
+-
+-struct CBankFile_Retail {                        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
+-    void*                     __vftable;            // +0x00
+-    unsigned long             Size;                 // +0x04
+-    unsigned char             _arrays[0x70];        // +0x08 Symbols .. PackedValid
+-    unsigned long             OpenFlags;            // +0x78
+-    CAFile*                   BankFile_Data;        // +0x7c CCountedPointer<CDiskFileWin32>::Data
+-    void*                     BankFile_Info;        // +0x80
+-    void*                     Filename_PStringData; // +0x84 CWideString
+-    void*                     BankHandle_PStringData; // +0x88 CCharString
+-    bool                      RetailMode;           // +0x8c
+-    bool                      ReadOnly;             // +0x8d
+-    bool                      WrittenToFile;        // +0x8e
+-    bool                      Solid;                // +0x8f
+-    void MakeWritable()                             // 0x009CBF90 (landed)
+-    {
+-        if (!WrittenToFile) {
+-            unsigned long position = BankFile_Data->GetPosition();
+-            BankFile_Data->Close();
+-            BankFile_Data->Open(*(const CWideString*)&Filename_PStringData, 2, 4);
+-            BankFile_Data->Seek(position);
+-            WrittenToFile = true;
+-        }
+-    }
+-    void WriteZeros(unsigned long count);           // 0x009CCB20
+-    void WriteEntryData(unsigned long position, CDataInputStream& source, unsigned long size, unsigned long padding);
+-};
+-
+-void CBankFile_Retail::WriteEntryData(unsigned long position, CDataInputStream& source, unsigned long size, unsigned long padding)
++void CBankFile::WriteData(unsigned long position, CDataInputStream& source, unsigned long size, unsigned long padding)
+ {
+     MakeWritable();
+-    BankFile_Data->Seek(position);
+-    CFileDataOutputStream out(*BankFile_Data);
++    BankFile->SetPosition(position);
++    CFileDataOutputStream out(*BankFile);
+     source.CopyTo(out, size);
+-    WriteZeros(padding);
+-}
+\ No newline at end of file
++    WritePadding(padding);
++}
+diff --git a/rebuild/src/compiled/00/9d/CBankFile_UpdateEntry_009d1320.cpp b/rebuild/src/compiled/00/9d/CBankFile_UpdateEntry_009d1320.cpp
+index fca99da613..d50bf95c02 100644
+--- a/rebuild/src/compiled/00/9d/CBankFile_UpdateEntry_009d1320.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFile_UpdateEntry_009d1320.cpp
+@@ -7,175 +7,76 @@
+ //          CChecksumCacheFile::GetChecksum @ 0x00A60FB0, CRC32TAB @ 0x0129A168, malloc @ 0x00BFEA0E / free
+ //          @ 0x00BFEA14 (CArray<char> storage), CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0,
+ //          operator delete[] @ 0x00BFEB1C / new[] @ 0x00BFEB22 (inlined SetInfo, landed 0x009CC6F0),
+-//          InternalResizeEntryData @ 0x009D1260, WriteEntryData @ 0x009CD330, virtual NotifyEntryUpdated (slot 13, +0x34).
++//          InternalResizeEntryData @ 0x009D1260, WriteData @ 0x009CD330, virtual NotifyEntryUpdated (slot 13, +0x34).
+ // Layout: CBankFile Checksums +0x14, RuntimeData +0x20, UpdateData +0x2c, PackedDataOffset +0x38, PackedDataType +0x58,
+ //          Alignment +0x98, ChecksumCache +0xf8; CBankFileEntryUpdateData InfoSize +0x04, InfoBuffer +0x08,
+ //          Filenames +0x0c/+0x10 (CSmallVector<CCharString,8>), RequiresUpdate +0x14 (three pad bytes after the count).
+-// Shape: `Align(dataSize)` is a named local computed before the WriteEntryData statement (so the padding is simple and
++// Shape: `Align(dataSize)` is a named local computed before the WriteData statement (so the padding is simple and
+ //          the GetEntryDataOffset call-argument is evaluated first: dataSize/index land in edi/ebx, the div/imul run
+ //          before the IsPacked test); the CArray<char>(n, value) constructor fills through a local `first` pointer
+ //          and derives _M_finish from it (STLport uninitialized_fill_n), which keeps the start in edx across the
+ //          inline memset instead of reloading it from the frame.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* p);                // 0x00BFEA14
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-extern "C" void* __cdecl memset(void* dest, int value, unsigned int bytes);
+-#pragma intrinsic(memcpy, memset)
++// Model: the shared headers; members of CBankFile / CBankFileEntryUpdateData; CCRC::Calc and CRC32TAB as in the landed CBankFile::Update 0x009CEC60; WriteData is the PDB name of 0x009CD330.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
++#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
++#define FABLE_RETAIL_CBANKFILE_WRITEDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYWRITE
++#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
++#define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
++#define FABLE_RETAIL_CBANKFILE_READENTRIES_PASS26      // CBankFileEntryUpdateData::SetInfo inline (its landed copy: 0x009CC6F0)
++#define FABLE_RETAIL_CCRC_BANK_STATEMENTS_PASS27
++#define FABLE_RETAIL_CRC32TAB_PASS29
++#define FABLE_RETAIL_STLP_FILL_CHAR
+ void __cdecl operator delete[](void* block);          // 0x00BFEB1C
+ void* __cdecl operator new[](unsigned int size);      // 0x00BFEB22
+-// NF479 (Codex pass 29 name fixes): the CRC-32 table at 0x0129A168 is the global ?CRC32TAB@@3QBKB (raw Ego_r / FableWin / Ego_d PDB publics).
+-extern const unsigned long CRC32TAB[256];             // 0x0129A168 (was g_crc32Table)
+-class CWideString { public:
+-    void* PStringData;
+-    ~CWideString();                                    // 0x0099B510
+-};
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);             // 0x0099EC30
+-    ~CCharString();                                    // 0x0099EAE0
+-    CWideString ToWideString() const;                  // 0x0099E480
+-};
+-class CDataInputStream { public:
+-    void* __vftable;
+-    unsigned long StreamPos;                            // +0x04
+-    long StreamSize;                                    // +0x08
+-    const unsigned char* CurrentSourcePtr;              // +0x0c
+-    unsigned long SourceChunkStreamPos;                 // +0x10
+-    long SourceChunkBytesRemaining;                     // +0x14
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 p) { return p >= 0 && p <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* dst, long size) {
+-        if (size <= 0) return;
+-        __int64 np = (__int64)(StreamPos + size);
+-        if (!IsValidPosition(np)) return;
+-        if (size <= SourceChunkBytesRemaining) {
+-            memcpy(dst, CurrentSourcePtr, size); CurrentSourcePtr += size; SourceChunkBytesRemaining -= size; StreamPos += size;
+-        } else ReadWithSrcChunkOverflow((unsigned char*)dst, size);
+-    }
+-private:
+-    void ReadWithSrcChunkOverflow(unsigned char*, long);   // 0x00993CA0
+-};
+-struct CByteVector {                                   // CArray<char> (STLport vector, 12 bytes)
+-    char* _M_start;
+-    char* _M_finish;
+-    char* _M_end_of_storage;
+-    FABLE_FORCEINLINE CByteVector(unsigned long n, char value) : _M_start(0), _M_finish(0), _M_end_of_storage(0)
+-    {
+-        _M_start = n != 0 ? (char*)malloc(n) : 0;
+-        _M_end_of_storage = _M_start + n;
+-        char* first = _M_start;
+-        memset(first, value, n);
+-        _M_finish = first + n;
+-    }
+-    ~CByteVector() { if (_M_start) free(_M_start); }
+-    long GetCount() const { return _M_finish - _M_start; }
+-    char* GetData() { return _M_finish - _M_start != 0 ? _M_start : (char*)this; }
+-    const char* GetData() const { return _M_finish - _M_start != 0 ? _M_start : (const char*)this; }
+-};
+-class CBankFileEntryUpdateData { public:
+-    unsigned long StateBlockCRC;                       // +0x00
+-    unsigned long InfoSize;                            // +0x04
+-    char*         InfoBuffer;                          // +0x08
+-    CCharString*  Filenames_Start;                     // +0x0c CSmallVector<CCharString,8>
+-    signed char   Filenames_Size;                      // +0x10
+-    unsigned char _pad11[3];
+-    bool          RequiresUpdate;                      // +0x14
+-    bool          Exists;                              // +0x15
+-    void SetInfo(const CByteVector& info)              // 0x009CC6F0 (landed), inlined
+-    {
+-        if (InfoBuffer != 0) {
+-            delete[] InfoBuffer;
+-            InfoBuffer = 0;
+-        }
+-        InfoSize = 0;
+-        InfoSize = info.GetCount();
+-        if (InfoSize != 0) {
+-            InfoBuffer = new char[InfoSize];
+-            memcpy(InfoBuffer, info.GetData(), InfoSize);
+-        }
+-    }
+-};
+-struct CRuntimeData {
+-    unsigned long DataOffset;
+-    unsigned long DataSize;
+-    unsigned char DataType;
+-    bool          Valid;
+-    unsigned char _pad[2];
+-};
+-struct CPackedUIntArray {
+-    unsigned long  m_bitsPerValue;
+-    unsigned long* m_pData;
+-    unsigned long  m_count;
+-    unsigned long  m_capacity;
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return m_pData != 0; }
+-};
++#include <string.h>
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CAFile.h"
++#include "engine/CDiskFileWin32.h"
++#include "engine/CDataInputStream.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
+ #include "engine/CArray.h"
+-struct CChecksumCacheFile {
+-    unsigned long GetChecksum(const CWideString& path);   // 0x00A60FB0
+-};
+-struct CBankFile_Retail {
+-                                                    // +0x00 vptr
+-    unsigned long             Size;                 // +0x04
+-    CArray<void*>             Symbols;              // +0x08
+-    CArray<unsigned long>     Checksums;            // +0x14
+-    CArray<CRuntimeData>      RuntimeData;          // +0x20
+-    CArray<CBankFileEntryUpdateData*> UpdateData;   // +0x2c
+-    CPackedUIntArray          PackedDataOffset;     // +0x38
+-    CPackedUIntArray          PackedDataSize;       // +0x48
+-    CPackedUIntArray          PackedDataType;       // +0x58
+-    CPackedUIntArray          PackedValid;          // +0x68
+-    unsigned char             _pad78[0x98 - 0x78];
+-    unsigned long             Alignment;            // +0x98
+-    unsigned char             _pad9c[0xf8 - 0x9c];
+-    CChecksumCacheFile        ChecksumCache;        // +0xf8
+-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06();
+-    virtual void s07(); virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11(); virtual void s12();
+-    virtual void NotifyEntryUpdated(unsigned long type, unsigned long index, const CByteVector& info);   // slot 13 (+0x34)
+-    virtual void s14(); virtual void s15(); virtual void s16();
+-    virtual bool IsDiskFile(unsigned long type, unsigned long fileIndex);   // slot 17 (+0x44)
+-    unsigned long GetEntryDataOffset(unsigned long index) const
+-    {
+-        if (PackedDataOffset.IsPacked())
+-            return PackedDataOffset[index - 1];
+-        return RuntimeData[index].DataOffset;
+-    }
+-    unsigned long GetEntryDataType(unsigned long index) const
+-    {
+-        if (PackedDataType.IsPacked())
+-            return PackedDataType[index - 1];
+-        return RuntimeData[index].DataType;
+-    }
+-    unsigned long Align(unsigned long size) const { return (size + Alignment - 1) / Alignment * Alignment; }
+-    void WriteEntryData(unsigned long position, CDataInputStream& source, unsigned long size, unsigned long padding);   // 0x009CD330
+-    void UpdateEntry(unsigned long index, CDataInputStream& data, unsigned long dataSize, CDataInputStream& info, unsigned long infoSize, bool computeChecksum);
+-};
++#include "engine/CPackedUIntArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CBankFile.h"
++#include "engine/CCRC.h"
+ 
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+-//   0x009D1260 ?InternalResizeEntryData@CBankFile@@QAEXKK@Z (was ?InternalResizeEntryData@CBankFile_Retail@@QAEXKK@Z)
+-class CBankFile { public: void InternalResizeEntryData(unsigned long, unsigned long); };
+-void CBankFile_Retail::UpdateEntry(unsigned long index, CDataInputStream& data, unsigned long dataSize, CDataInputStream& info, unsigned long infoSize, bool computeChecksum)
++void CBankFile::UpdateEntry(unsigned long index, CDataInputStream& data, unsigned long data_size, CDataInputStream& info, unsigned long info_size, bool force)
+ {
+     CBankFileEntryUpdateData* update = UpdateData[index];
+     unsigned long type = GetEntryDataType(index);
+     unsigned long checksum = 0;
+-    for (unsigned long i = 0; i < (unsigned long)update->Filenames_Size; ++i) {
+-        if (computeChecksum && IsDiskFile(type, i)) {
+-            CCharString filename = update->Filenames_Start[i];
++    for (unsigned long i = 0; i < update->GetFileCount(); ++i) {
++        if (force && IsDiskFile(type, i)) {
++            CCharString filename = update->GetFilename(i);
+             unsigned long crc = ChecksumCache.GetChecksum(filename.ToWideString());
+-            const unsigned char* bytes = (const unsigned char*)&crc;
+-            for (unsigned long b = 0; b < sizeof(crc); ++b)
+-                checksum = CRC32TAB[bytes[b] ^ (checksum & 0xff)] ^ (checksum >> 8);
++            checksum = CCRC::Calc(checksum, &crc, sizeof(crc));
+         }
+     }
+     Checksums[index] = checksum;
+-    CByteVector infoBytes(infoSize, 0);
+-    info.Read(infoBytes.GetData(), infoSize);
+-    update->SetInfo(infoBytes);
+-    reinterpret_cast<CBankFile*>(this)->InternalResizeEntryData(index, dataSize);
+-    unsigned long aligned = Align(dataSize);
+-    WriteEntryData(GetEntryDataOffset(index), data, dataSize, aligned - dataSize);
++    CArray<char> info_bytes(info_size, 0);
++    info.Read(info_bytes.GetAsCArray(), info_size);
++    update->SetInfo(info_bytes);
++    InternalResizeEntryData(index, data_size);
++    unsigned long aligned = Align(data_size);
++    WriteData(GetEntryDataOffset(index), data, data_size, aligned - data_size);
+     update->RequiresUpdate = false;
+-    NotifyEntryUpdated(type, index, infoBytes);
+-}
+\ No newline at end of file
++    NotifyEntryUpdated(type, index, info_bytes);
++}
+diff --git a/rebuild/src/compiled/00/a0/CRenderManagerCore_SetPerspectiveTransform_00a0b320.cpp b/rebuild/src/compiled/00/a0/CRenderManagerCore_SetPerspectiveTransform_00a0b320.cpp
+index 9f08674c53..ad33e64f02 100644
+--- a/rebuild/src/compiled/00/a0/CRenderManagerCore_SetPerspectiveTransform_00a0b320.cpp
++++ b/rebuild/src/compiled/00/a0/CRenderManagerCore_SetPerspectiveTransform_00a0b320.cpp
+@@ -8,71 +8,17 @@
+ // SetD3DMatrix(D3DMATRIX&, 16 floats) fills a stack D3DMATRIX whose constant entries are immediate stores scheduled
+ // between the x87 ops; _43 = (nearDepth - farDepth) * nearPlane * farPlane / (farPlane - nearPlane) is a named float
+ // local kept on the FPU stack for _33 = nearDepth - _43 / nearPlane, _34 = 1.
++// Model: the shared headers; define set and SetD3DMatrix (private inline member) of the landed sibling 0x00A0B140.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CRENDERMANAGERCORE
++#define FABLE_RETAIL_PASS22_CORE_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_CORE_ORIGINAL_BUFFER_ACCESSORS
++#define FABLE_RETAIL_WORLD_MATRIX_PASS33
++#include "engine/CMatrix3x4.h"
+ #include "engine/CRenderManagerCore.h"
+ 
+-// d3d9.h is not on the verifier include path, so the IDirect3DDevice9 vtable is declared locally
+-// (COM methods are __stdcall with `this` pushed; unnamed slots are placeholders).
+-struct IDirect3DDevice9 {
+-    virtual void __stdcall v00(); virtual void __stdcall v04(); virtual void __stdcall v08(); virtual void __stdcall v0c();
+-    virtual void __stdcall v10(); virtual void __stdcall v14(); virtual void __stdcall v18(); virtual void __stdcall v1c();
+-    virtual void __stdcall v20(); virtual void __stdcall v24(); virtual void __stdcall v28(); virtual void __stdcall v2c();
+-    virtual void __stdcall v30(); virtual void __stdcall v34(); virtual void __stdcall v38(); virtual void __stdcall v3c();
+-    virtual void __stdcall v40(); virtual void __stdcall v44(); virtual void __stdcall v48(); virtual void __stdcall v4c();
+-    virtual void __stdcall v50(); virtual void __stdcall v54(); virtual void __stdcall v58(); virtual void __stdcall v5c();
+-    virtual void __stdcall v60(); virtual void __stdcall v64(); virtual void __stdcall v68(); virtual void __stdcall v6c();
+-    virtual void __stdcall v70(); virtual void __stdcall v74(); virtual void __stdcall v78(); virtual void __stdcall v7c();
+-    virtual void __stdcall v80(); virtual void __stdcall v84(); virtual void __stdcall v88(); virtual void __stdcall v8c();
+-    virtual void __stdcall v90(); virtual void __stdcall v94(); virtual void __stdcall v98(); virtual void __stdcall v9c();
+-    virtual void __stdcall va0(); virtual void __stdcall va4(); virtual void __stdcall va8(); virtual void __stdcall vac();
+-    virtual long __stdcall SetTransform(long state, const void* matrix);   // slot 44 (+0xB0)
+-    virtual void __stdcall vb4(); virtual void __stdcall vb8(); virtual void __stdcall vbc(); virtual void __stdcall vc0();
+-    virtual void __stdcall vc4(); virtual void __stdcall vc8(); virtual void __stdcall vcc(); virtual void __stdcall vd0();
+-    virtual void __stdcall vd4(); virtual void __stdcall vd8(); virtual void __stdcall vdc(); virtual void __stdcall ve0();
+-    virtual long __stdcall SetRenderState(long state, unsigned long value);   // slot 57 (+0xE4)
+-    virtual void __stdcall ve8(); virtual void __stdcall vec(); virtual void __stdcall vf0(); virtual void __stdcall vf4();
+-    virtual void __stdcall vf8(); virtual void __stdcall vfc(); virtual void __stdcall v100();
+-    virtual long __stdcall SetTexture(unsigned long stage, IDirect3DBaseTexture9* texture);   // slot 65 (+0x104)
+-    virtual void __stdcall v108();
+-    virtual long __stdcall SetTextureStageState(unsigned long stage, long type, unsigned long value);   // slot 67 (+0x10C)
+-    virtual void __stdcall v110();
+-    virtual long __stdcall SetSamplerState(unsigned long sampler, long type, unsigned long value);   // slot 69 (+0x114)
+-    virtual void __stdcall v118(); virtual void __stdcall v11c(); virtual void __stdcall v120(); virtual void __stdcall v124();
+-    virtual void __stdcall v128(); virtual void __stdcall v12c(); virtual void __stdcall v130(); virtual void __stdcall v134();
+-    virtual void __stdcall v138(); virtual void __stdcall v13c(); virtual void __stdcall v140();
+-    virtual long __stdcall DrawPrimitive(long primitiveType, unsigned long startVertex, unsigned long primitiveCount);   // slot 81 (+0x144)
+-    virtual long __stdcall DrawIndexedPrimitive(long primitiveType, long baseVertexIndex, unsigned long minVertexIndex, unsigned long numVertices, unsigned long startIndex, unsigned long primitiveCount);   // slot 82 (+0x148)
+-    virtual long __stdcall DrawPrimitiveUP(long primitiveType, unsigned long primitiveCount, const void* vertices, unsigned long stride);   // slot 83 (+0x14C)
+-    virtual long __stdcall DrawIndexedPrimitiveUP(long primitiveType, unsigned long minVertexIndex, unsigned long numVertices, unsigned long primitiveCount, const void* indices, long indexFormat, const void* vertices, unsigned long stride);   // slot 84 (+0x150)
+-    virtual void __stdcall v154(); virtual void __stdcall v158(); virtual void __stdcall v15c(); virtual void __stdcall v160();
+-    virtual void __stdcall v164(); virtual void __stdcall v168(); virtual void __stdcall v16c(); virtual void __stdcall v170();
+-    virtual void __stdcall v174(); virtual void __stdcall v178(); virtual void __stdcall v17c(); virtual void __stdcall v180();
+-    virtual void __stdcall v184(); virtual void __stdcall v188(); virtual void __stdcall v18c();
+-    virtual long __stdcall SetStreamSource(unsigned long stream, void* data, unsigned long offset, unsigned long stride);   // slot 100 (+0x190)
+-};
+-
+-struct _D3DMATRIX {
+-    float _11, _12, _13, _14;
+-    float _21, _22, _23, _24;
+-    float _31, _32, _33, _34;
+-    float _41, _42, _43, _44;
+-};
+-
+-struct CRenderManagerCore_Methods : CRenderManagerCore {
+-    // PDB: private ?SetD3DMatrix@CRenderManagerCore@@AAEXAAU_D3DMATRIX@@MMMMMMMMMMMMMMMM@Z, inlined here.
+-    void SetD3DMatrix(_D3DMATRIX& m, float m11, float m12, float m13, float m14,
+-                      float m21, float m22, float m23, float m24,
+-                      float m31, float m32, float m33, float m34,
+-                      float m41, float m42, float m43, float m44)
+-    {
+-        m._11 = m11; m._12 = m12; m._13 = m13; m._14 = m14;
+-        m._21 = m21; m._22 = m22; m._23 = m23; m._24 = m24;
+-        m._31 = m31; m._32 = m32; m._33 = m33; m._34 = m34;
+-        m._41 = m41; m._42 = m42; m._43 = m43; m._44 = m44;
+-    }
+-    void SetPerspectiveTransform(float nearPlane, float farPlane, float nearDepth, float farDepth);
+-};
+-
+-void CRenderManagerCore_Methods::SetPerspectiveTransform(float nearPlane, float farPlane, float nearDepth, float farDepth)
++void CRenderManagerCore::SetPerspectiveTransform(float nearPlane, float farPlane, float nearDepth, float farDepth)
+ {
+     float depthOffset = (nearDepth - farDepth) * nearPlane * farPlane / (farPlane - nearPlane);
+     _D3DMATRIX d3dMatrix;
+@@ -81,4 +27,4 @@ void CRenderManagerCore_Methods::SetPerspectiveTransform(float nearPlane, float
+                             0.0f, 0.0f, nearDepth - depthOffset / nearPlane, 1.0f,
+                             0.0f, 0.0f, depthOffset, 0.0f);
+     PD3DDevice->SetTransform(3 /* D3DTS_PROJECTION */, &d3dMatrix);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_MoveResource_00a62f30.cpp b/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_MoveResource_00a62f30.cpp
+index f385ec46f6..94793dc8a0 100644
+--- a/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_MoveResource_00a62f30.cpp
++++ b/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_MoveResource_00a62f30.cpp
+@@ -2,21 +2,17 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A62F30, length 64 bytes.
+ // Leaf: ?MoveResource@CMovableResourceMemoryPool@@MAEXPAXJ00K@Z
+ // Shape: the three memmove arguments in ebx/esi/edi, the resource read after the call, `ret 14h`.
++// Model: the shared headers; slot 1 of CMovableResource is RelocateData (engine/CMovableResource.h).
++#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
++#define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResourceMemoryPool.h"
++#include "engine/CMovableResource.h"
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int size);
+ 
+-class CMovableResource { public:
+-    virtual void v000();
+-    virtual void OnMoved(long reason, void* source, void* destination, unsigned long size);   // slot 1 (+0x04)
+-};
+-
+-class CMovableResourceMemoryPool { public:
+-    virtual void v000();
+-    virtual void MoveResource(void* resource, long reason, void* source, void* destination, unsigned long size);
+-};
+-
+ void CMovableResourceMemoryPool::MoveResource(void* resource, long reason, void* source, void* destination, unsigned long size)
+ {
+     memmove(destination, source, size);
+     if (resource)
+-        ((CMovableResource*)resource)->OnMoved(reason, source, destination, size);
+-}
+\ No newline at end of file
++        ((CMovableResource*)resource)->RelocateData(reason, source, destination, size);
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_AddNavigableNodeNeighbouringSwitchableNodeToRegi_00a76010.cpp b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_AddNavigableNodeNeighbouringSwitchableNodeToRegi_00a76010.cpp
+index f14d830a93..638b350222 100644
+--- a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_AddNavigableNodeNeighbouringSwitchableNodeToRegi_00a76010.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_AddNavigableNodeNeighbouringSwitchableNodeToRegi_00a76010.cpp
+@@ -2,42 +2,26 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A76010, length 80 bytes.
+ // Leaf: ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+ // Shape: the region in ebx, the list in edi, `this` in esi, the first three results merged into one `mov al,1` exit, the fourth call's al returned directly, `ret 8`.
+-class CNavRegion;
+-struct CNavNodeList;
+-class CANavQuadTreeNode { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual bool MakeRegion(const CNavRegion* region, CNavNodeList& list);   // slot 12 (+0x30)
+-    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion* region, CNavNodeList& list);   // slot 13 (+0x34)
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void SetNeighbour(long side, CANavQuadTreeNode* neighbour);   // slot 17 (+0x44)
+-    virtual void CalculateChildrenNeighbours();   // slot 18 (+0x48)
+-};
+-class CNavQuadTreeNode : public CANavQuadTreeNode { public:
+-    unsigned char      _pad04[0xc];
+-    CANavQuadTreeNode* m_pChildren[4];             // +0x10
+-    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion* region, CNavNodeList& list);
+-};
++// Model: the shared headers; children 0..3 are TLNode, TRNode, BLNode, BRNode.
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_CANAVQUADTREENODE_GENERATOR_CTOR
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CANAVQUADTREENODE_FRIENDNODE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CNavQuadTreeNode.h"
+ 
+-bool CNavQuadTreeNode::AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion* region, CNavNodeList& list)
++bool CNavQuadTreeNode::AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion* region, std::list<CANavQuadTreeNode*>& list)
+ {
+-    if (m_pChildren[0]->AddNavigableNodeNeighbouringSwitchableNodeToRegion(region, list))
++    if (TLNode->AddNavigableNodeNeighbouringSwitchableNodeToRegion(region, list))
+         return true;
+-    if (m_pChildren[1]->AddNavigableNodeNeighbouringSwitchableNodeToRegion(region, list))
++    if (TRNode->AddNavigableNodeNeighbouringSwitchableNodeToRegion(region, list))
+         return true;
+-    if (m_pChildren[2]->AddNavigableNodeNeighbouringSwitchableNodeToRegion(region, list))
++    if (BLNode->AddNavigableNodeNeighbouringSwitchableNodeToRegion(region, list))
+         return true;
+-    return m_pChildren[3]->AddNavigableNodeNeighbouringSwitchableNodeToRegion(region, list);
+-}
+\ No newline at end of file
++    return BRNode->AddNavigableNodeNeighbouringSwitchableNodeToRegion(region, list);
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CalculateChildrenNeighbours_00a75da0.cpp b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CalculateChildrenNeighbours_00a75da0.cpp
+index bf99b42a8c..66848c4de8 100644
+--- a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CalculateChildrenNeighbours_00a75da0.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CalculateChildrenNeighbours_00a75da0.cpp
+@@ -2,43 +2,27 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A75DA0, length 96 bytes.
+ // Leaf: ?CalculateChildrenNeighbours@CNavQuadTreeNode@@MAEXXZ
+ // Shape: `this` in esi, each child and its vtable reloaded per call, `ret`.
+-class CNavRegion;
+-struct CNavNodeList;
+-class CANavQuadTreeNode { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual bool MakeRegion(const CNavRegion* region, CNavNodeList& list);   // slot 12 (+0x30)
+-    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion* region, CNavNodeList& list);   // slot 13 (+0x34)
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void SetNeighbour(long side, CANavQuadTreeNode* neighbour);   // slot 17 (+0x44)
+-    virtual void CalculateChildrenNeighbours();   // slot 18 (+0x48)
+-};
+-class CNavQuadTreeNode : public CANavQuadTreeNode { public:
+-    unsigned char      _pad04[0xc];
+-    CANavQuadTreeNode* m_pChildren[4];             // +0x10
+-    virtual void CalculateChildrenNeighbours();
+-};
++// Model: the shared headers; children 0..3 are TLNode, TRNode, BLNode, BRNode; slot 17 is SetUpNeighbours.
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_CANAVQUADTREENODE_GENERATOR_CTOR
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CANAVQUADTREENODE_FRIENDNODE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CNavQuadTreeNode.h"
+ 
+ void CNavQuadTreeNode::CalculateChildrenNeighbours()
+ {
+-    m_pChildren[0]->CalculateChildrenNeighbours();
+-    m_pChildren[1]->CalculateChildrenNeighbours();
+-    m_pChildren[2]->CalculateChildrenNeighbours();
+-    m_pChildren[3]->CalculateChildrenNeighbours();
+-    m_pChildren[0]->SetNeighbour(2, m_pChildren[1]);
+-    m_pChildren[1]->SetNeighbour(0, m_pChildren[3]);
+-    m_pChildren[3]->SetNeighbour(3, m_pChildren[2]);
+-    m_pChildren[2]->SetNeighbour(1, m_pChildren[0]);
+-}
+\ No newline at end of file
++    TLNode->CalculateChildrenNeighbours();
++    TRNode->CalculateChildrenNeighbours();
++    BLNode->CalculateChildrenNeighbours();
++    BRNode->CalculateChildrenNeighbours();
++    TLNode->SetUpNeighbours((ENavQuadTreeNeighbours)2, TRNode);
++    TRNode->SetUpNeighbours((ENavQuadTreeNeighbours)0, BRNode);
++    BRNode->SetUpNeighbours((ENavQuadTreeNeighbours)3, BLNode);
++    BLNode->SetUpNeighbours((ENavQuadTreeNeighbours)1, TLNode);
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_MakeRegion_00a75fc0.cpp b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_MakeRegion_00a75fc0.cpp
+index 8eec97f821..a900aec722 100644
+--- a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_MakeRegion_00a75fc0.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_MakeRegion_00a75fc0.cpp
+@@ -2,42 +2,26 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A75FC0, length 80 bytes.
+ // Leaf: ?MakeRegion@CNavQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+ // Shape: the region in ebx, the list in edi, `this` in esi, the first three results merged into one `mov al,1` exit, the fourth call's al returned directly, `ret 8`.
+-class CNavRegion;
+-struct CNavNodeList;
+-class CANavQuadTreeNode { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual bool MakeRegion(const CNavRegion* region, CNavNodeList& list);   // slot 12 (+0x30)
+-    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion* region, CNavNodeList& list);   // slot 13 (+0x34)
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void SetNeighbour(long side, CANavQuadTreeNode* neighbour);   // slot 17 (+0x44)
+-    virtual void CalculateChildrenNeighbours();   // slot 18 (+0x48)
+-};
+-class CNavQuadTreeNode : public CANavQuadTreeNode { public:
+-    unsigned char      _pad04[0xc];
+-    CANavQuadTreeNode* m_pChildren[4];             // +0x10
+-    virtual bool MakeRegion(const CNavRegion* region, CNavNodeList& list);
+-};
++// Model: the shared headers; children 0..3 are TLNode, TRNode, BLNode, BRNode.
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_CANAVQUADTREENODE_GENERATOR_CTOR
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CANAVQUADTREENODE_FRIENDNODE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/CNavQuadTreeNode.h"
+ 
+-bool CNavQuadTreeNode::MakeRegion(const CNavRegion* region, CNavNodeList& list)
++bool CNavQuadTreeNode::MakeRegion(const CNavRegion* region, std::list<CANavQuadTreeNode*>& list)
+ {
+-    if (m_pChildren[0]->MakeRegion(region, list))
++    if (TLNode->MakeRegion(region, list))
+         return true;
+-    if (m_pChildren[1]->MakeRegion(region, list))
++    if (TRNode->MakeRegion(region, list))
+         return true;
+-    if (m_pChildren[2]->MakeRegion(region, list))
++    if (BLNode->MakeRegion(region, list))
+         return true;
+-    return m_pChildren[3]->MakeRegion(region, list);
+-}
+\ No newline at end of file
++    return BRNode->MakeRegion(region, list);
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_SaveToFile_00a77d60.cpp b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_SaveToFile_00a77d60.cpp
+index 1c6e9b4b00..5373cb7c48 100644
+--- a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_SaveToFile_00a77d60.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_SaveToFile_00a77d60.cpp
+@@ -10,80 +10,50 @@
+ // Shape: four sibling blocks, each with a named find iterator (re-read from its frame slot) and the index local, then
+ //   four explicit child saves; four explicit find/Write statements and four explicit child saves; the find key binds to the child member
+ //   itself, so VC keeps the member addresses (spilled into the dead argument slots) for the second run.
+-class C2DVector { public: float X, Y; };
+-class CAFile {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void Write(const void* data, unsigned long size, bool async);   // slot 4 (+0x10)
+-};
+-class CANavQuadTreeNode;
+-namespace std {
+-template <class T> struct less { };
+-template <class T> struct allocator { };
+-template <class A, class B> struct pair { A first; B second; };
+-template <class K, class V, class C, class A> class map {
+-public:
+-    struct node { unsigned char color; unsigned char _pad[3]; node* parent; node* left; node* right; pair<const K, V> value; };
+-    struct const_iterator {
+-        node* _M_node;
+-        const_iterator(node* n) : _M_node(n) { }
+-        const pair<const K, V>* operator->() const { return &_M_node->value; }
+-    };
+-    const_iterator find(const K& key) const;     // 0x00A7F830
+-    node* _M_header;
+-    unsigned long _M_node_count;
+-};
+-}
+-typedef std::map<const CANavQuadTreeNode*, long, std::less<const CANavQuadTreeNode*>, std::allocator<std::pair<const CANavQuadTreeNode* const, long> > > CNodeIndexMap;
+-
+-class CANavQuadTreeNode {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void v18(); virtual void v19(); virtual void v20();
+-    virtual void SaveToFile(CAFile& file, const CNodeIndexMap& nodeIndices, bool flag, const C2DVector& position) const;   // slot 21 (+0x54), base 0x00A778D0
+-    C2DVector     Position;                         // +0x04
+-    unsigned char QuadTreeLevel;                    // +0x0c
+-    unsigned char NavLayer;                         // +0x0d
+-    bool          LeafNode;                         // +0x0e
+-    bool          Blocked;                          // +0x0f
+-};
+-class CNavQuadTreeNode : public CANavQuadTreeNode {
+-public:
+-    const CANavQuadTreeNode* TLNode;                // +0x10
+-    const CANavQuadTreeNode* TRNode;                // +0x14
+-    const CANavQuadTreeNode* BLNode;                // +0x18
+-    const CANavQuadTreeNode* BRNode;                // +0x1c
+-    virtual void SaveToFile(CAFile& file, const CNodeIndexMap& nodeIndices, bool flag, const C2DVector& position) const;
+-};
++// Model: the shared headers; map and tree find as in the landed base body 0x00A778D0; parameter names of that row.
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_CNAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_CANAVQUADTREENODE_GENERATOR_CTOR
++#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
++#define FABLE_RETAIL_CANAVQUADTREENODE_FRIENDNODE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_NOINLINE
++#include "fable_string.h"
++#include "engine/CAFile.h"
++#include "engine/CNavQuadTreeNode.h"
+ 
+-void CNavQuadTreeNode::SaveToFile(CAFile& file, const CNodeIndexMap& nodeIndices, bool flag, const C2DVector& position) const
++void CNavQuadTreeNode::SaveToFile(CAFile& file, const std::map<const CANavQuadTreeNode*, long>& index_table, bool node_flag, const C2DVector& origin) const
+ {
+-    CANavQuadTreeNode::SaveToFile(file, nodeIndices, flag, position);
++    CANavQuadTreeNode::SaveToFile(file, index_table, node_flag, origin);
+     long index;
+     {
+-        CNodeIndexMap::const_iterator it = nodeIndices.find(TLNode);
++        std::map<const CANavQuadTreeNode*, long>::const_iterator it = index_table.find(TLNode);
+         index = it->second;
+-        file.Write(&index, 4, false);
++        file.Write(&index, 4, 0);
+     }
+     {
+-        CNodeIndexMap::const_iterator it = nodeIndices.find(TRNode);
++        std::map<const CANavQuadTreeNode*, long>::const_iterator it = index_table.find(TRNode);
+         index = it->second;
+-        file.Write(&index, 4, false);
++        file.Write(&index, 4, 0);
+     }
+     {
+-        CNodeIndexMap::const_iterator it = nodeIndices.find(BLNode);
++        std::map<const CANavQuadTreeNode*, long>::const_iterator it = index_table.find(BLNode);
+         index = it->second;
+-        file.Write(&index, 4, false);
++        file.Write(&index, 4, 0);
+     }
+     {
+-        CNodeIndexMap::const_iterator it = nodeIndices.find(BRNode);
++        std::map<const CANavQuadTreeNode*, long>::const_iterator it = index_table.find(BRNode);
+         index = it->second;
+-        file.Write(&index, 4, false);
++        file.Write(&index, 4, 0);
+     }
+-    TLNode->SaveToFile(file, nodeIndices, false, position);
+-    TRNode->SaveToFile(file, nodeIndices, false, position);
+-    BLNode->SaveToFile(file, nodeIndices, false, position);
+-    BRNode->SaveToFile(file, nodeIndices, false, position);
+-}
+\ No newline at end of file
++    TLNode->SaveToFile(file, index_table, false, origin);
++    TRNode->SaveToFile(file, index_table, false, origin);
++    BLNode->SaveToFile(file, index_table, false, origin);
++    BRNode->SaveToFile(file, index_table, false, origin);
++}
