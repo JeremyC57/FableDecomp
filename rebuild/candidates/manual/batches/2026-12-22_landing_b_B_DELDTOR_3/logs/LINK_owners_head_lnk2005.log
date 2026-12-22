@@ -1,0 +1,6 @@
+009d5d30.obj : error LNK2005: "public: __thiscall CThreadedFileCallback::CThreadedFileCallback(void)" (??0CThreadedFileCallback@@QAE@XZ) already defined in 009bdbe0.obj
+009d5df0.obj : error LNK2005: "public: __thiscall CThreadedFileCallback::CThreadedFileCallback(void)" (??0CThreadedFileCallback@@QAE@XZ) already defined in 009bdbe0.obj
+00add1c0.obj : error LNK2005: "public: __thiscall CThreadedFileCallback::CThreadedFileCallback(void)" (??0CThreadedFileCallback@@QAE@XZ) already defined in 009bdbe0.obj
+00add240.obj : error LNK2005: "public: __thiscall CThreadedFileCallback::CThreadedFileCallback(void)" (??0CThreadedFileCallback@@QAE@XZ) already defined in 009bdbe0.obj
+00d9f6c0.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d85b40.obj
+00d9f6c0.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d85b40.obj

@@ -1,0 +1,27 @@
+# leaf ??_GCCombatAbilityBlockingData@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CCombatAbilityData@@UAE@XZ
+EQ	EQ	0044c45b	b,c	pickany	3	3	n	y	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ
+EQ	EQ	0044c45e	b	pickany	29	29	n	y	??_GCCombatAbilityData@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@W4EWeaponClass@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@W4EWeaponClass@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?_M_empty_initialize@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAEXPAU?$_Rb_tree_node@W4EWeaponClass@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAEPAU?$_Rb_tree_node@W4EWeaponClass@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@W4EWeaponClass@@@std@@U12@V?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@W4EWeaponClass@@@std@@U12@V?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@1@PAU?$_Rb_tree_node@W4EWeaponClass@@@1@@Z
+EQ	EQ	00450930	a2,b	pickany	45	45	n	y	?_M_erase@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@AAEXPAU?$_Rb_tree_node@W4EWeaponClass@@@2@@Z
+EQ	EQ	004512da	a2,b,c	pickany	41	41	n	y	?clear@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ
+EQ	EQ	00451303	a2	pickany	22	22	n	n	??0?$_Rb_tree_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@ABV?$allocator@W4EWeaponClass@@@1@@Z
+EQ	EQ	00451b07	a2,b,c	pickany	23	23	n	y	??1?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+EQ	EQ	00451add	a2,b	pickany	42	42	n	n	??0?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABU?$less@W4EWeaponClass@@@1@ABV?$allocator@W4EWeaponClass@@@1@@Z
+NOHOME_EQ	NOHOME_EQ	0045358b	nohome	pickany	5	-	n	n	??1?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+EQ	EQ	00453e1a	a,b	pickany	19	19	y	y	??1CCombatAbilityBlockingData@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyOne@?A0xeb44979b@@YAXAAVCCombatAbilityBlockingData@@@Z
+EQ	EQ	00453572	a2,b	pickany	25	25	n	n	??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+EQ	EQ	00453de0	b,c	strong	54	54	n	n	??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z
+EQ	EQ	00453e16	b,c	pickany	4	4	n	n	?GetCombatAbilityDataType@CCombatAbilityBlockingData@@UBE?AW4ECombatAbilityDataType@@XZ

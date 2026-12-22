@@ -104,6 +104,24 @@ public:
 public:
     virtual bool CanRelocateData(long) const;
 #endif
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH_VIRTUALS
+    // Opt-in (row 0x00BE6090): the destructor and the overrides of the retail vftable 0x012A803C, PDB spellings (Ego_r.pdb + FableWin.pdb; IsPatch
+    // FableWin.pdb, private there). Use with the two sub-node base opt-ins (IsPatch, slots 5 to 8) and not with the RTTI_DECLS opt-in above.
+public:
+    virtual ~CLandscapeBackgroundPatch();                                // slot 0 through 0x00BE8E60; body 0x00BE6090
+    virtual void RelocateData(long, void*, void*, long);                 // slot 1 0x00BE65A0
+    virtual bool CanRelocateData(long) const;                            // slot 2 0x00BE5E50
+    virtual void UpdateTesselation();                                    // slot 5 0x00BE61B0
+    virtual void InvalidateEdge(long, long, long, LANDSCAPE_EDGE_STRIP_SIDE);   // slot 6 0x00BE63F0
+    void InvalidateEdge(LANDSCAPE_EDGE_STRIP_SIDE);                       // 0x00BE5CA0, not virtual
+    virtual void OnPostRelocation();                                     // slot 7 0x00BE5D80
+    virtual void OnPostParentRelocation(CLandscapeBackgroundTreeNode*);  // slot 8 0x00BE8DB0
+    // ??3CLandscapeBackgroundPatch@@SIXPAX@Z (Ego_r.pdb + FableWin.pdb), inline in retail: 0x00BE8E60 gives the block back to the landscape memory
+    // manager. The row includes engine/CEngineLandscapeMemoryManager.h and engine/CEngineLandscapeRenderer.h (_GPLANDSCAPERENDERER) first.
+    static void FABLE_FASTCALL operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+private:
+    virtual bool IsPatch();                                              // slot 4 0x00BE8DC0
+#endif
 };
 
 FABLE_STATIC_ASSERT_AT(76, sizeof(CLandscapeBackgroundPatch) == 0x11C);

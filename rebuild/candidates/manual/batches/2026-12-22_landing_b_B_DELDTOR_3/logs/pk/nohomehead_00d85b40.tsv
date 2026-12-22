@@ -1,0 +1,11 @@
+??0?$CCountedPointer@UCScriptThingImpl@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@X@@QAE@XZ
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??0CScriptThing@@QAE@ABV0@UInlineCopy@0@@Z
+??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+??1?$CCountedPointer@X@@QAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+??4CTimer@@QAEAAV0@J@Z
+??_GCBase@@UAEPAXI@Z
+?GetTime@CTimer@@QBEJXZ

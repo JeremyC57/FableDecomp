@@ -1,0 +1,5 @@
+# leaf ??_GCLHFileCompletionCallback@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThreadedFileCallback@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThreadedFileCallback@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	34	-	n	n	??0CLHFileCompletionCallback@@QAE@PAX0@Z
+EQ	EQ	009bdc30	b,c	pickany	30	30	n	n	??_GCThreadedFileCallback@@UAEPAXI@Z

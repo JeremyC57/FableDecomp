@@ -35,6 +35,7 @@
 #define FABLE_RETAIL_STLP_SET_RANGE
 #define FABLE_RETAIL_STLP_VECTOR_RANGE_CTOR
 #define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE             // kit B_DELDTOR_3: the tree's clear() 0x004512DA stays a call, so the copy of ~_Rb_tree equals 0x00451B07
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "stlport/fable_map.h"

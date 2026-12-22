@@ -1,0 +1,11 @@
+stand-in 00453de0 -> 00453572 ??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4 | home self ?map@map_T_00453572@std@@QAEPAU12@XZ
+stand-in 00465c54 -> 00452b4d ??$Transfer@VCCombatAbilityData@@@CPersistContext@@QAEXAAVCCombatAbili | home self ?CScrollingComponent_ChangeState@@YIXPAUCScrollingComponent@@PAXPAUIVi
+stand-in 00465c54 -> 00465e44 ??$_M_range_initialize@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_ | home self ??$_M_range_initialize@U?$_Rb_tree_iterator@W4EWeaponClass@@@std@@@?$v
+stand-in 00465c54 -> 00463f3c ??$TransferVector@W4EWeaponClass@@@CPersistContext@@QAEXAAV?$vector@W4 | home self ?TransferBinary_00463f3c@CPersistContext@@QAEXPAUSValue@@@Z
+stand-in 00465c54 -> 00463f3c ??$TransferVector@W4EWeaponClass@@@CPersistContext@@QAEXAAV?$vector@W4 | home self ?TransferBinary_00463f3c@CPersistContext@@QAEXPAUSValue@@@Z
+stand-in 00465c54 -> 00451add ??0?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U | home self ?CList_Initialize@ListNodeOwner_00451add@@QAEPAU1@KK@Z
+stand-in 009d61f0 -> 00a62980 ?Lock@CCriticalSectionLock@@QAEXXZ | home self ?Lock@CCriticalSectionLock_Methods@@QAEXXZ
+stand-in 009d80a0 -> 009d8180 ??_ECBankFileAsyncData@@UAEPAXI@Z | home self ??_GCBankFileAsyncData@@UAEPAXI@Z
+stand-in 00be65a0 -> 00bfd3b0 ?OnPostRelocation@CEngineWaterBackgroundSubPatch@@QAEXXZ | home self ?OnPostRelocation@CEngineWaterBackgroundSubPatch_OnPostRelocation@@QAE
+stand-in 00d9f6c0 -> 00d9fd80 ?PhaseMe@CFadeinSummoner@CQ_MinionCampScript@NScript@@QAEXXZ | home self ?PhaseMe@CFadeinSummoner@@QAEXXZ
+CALLTARGETS B_DELDTOR_3: 282 references, 0 BAD, 0 BAD VALUE, 10 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

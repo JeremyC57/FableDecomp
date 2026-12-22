@@ -18,7 +18,9 @@ public:
 #ifdef FABLE_RETAIL_CTCCOMBAT_ISTOBLOCK_PASS30
  bool CanBlockWithWeaponClass(EWeaponClass) const;
 #endif
+#ifndef FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_COMPGEN_DTOR
  virtual ~CCombatAbilityBlockingData(){}
+#endif  // opt-in (row 0x00453E1A): the destructor is compiler-generated in Ego_r.pdb, FableWin.pdb and Ego_d.pdb, so it stores no class table of its own
  float BlockAngle;bool BlockCanBeBroken;bool ForceRecoilWhenBlocking;
  std::set<EWeaponClass> ValidBlockWeaponTypes;
 private:EWeaponClass WeaponClass;

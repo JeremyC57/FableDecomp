@@ -1,0 +1,3 @@
+# leaf ??1CCombatAbilityBlockingData@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CCombatAbilityData@@UAE@XZ
+NEQ	NEQ	0044c45e	b	pickany	31	29	n	y	??_GCCombatAbilityData@@UAEPAXI@Z

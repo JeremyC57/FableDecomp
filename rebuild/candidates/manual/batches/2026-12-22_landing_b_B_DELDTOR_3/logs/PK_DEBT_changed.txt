@@ -1,0 +1,7 @@
+009d5d30 no-home debt copy changed: ??1CThreadedFileCallback@@UAE@XZ
+009d5df0 no-home debt copy changed: ??1CThreadedFileCallback@@UAE@XZ
+00d1fa00 no-home debt copy changed: ??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+00d1fa00 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00d85b40 no-home debt copy changed: ??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+00d85b40 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00d9f6c0 no-home debt copy changed: ??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z

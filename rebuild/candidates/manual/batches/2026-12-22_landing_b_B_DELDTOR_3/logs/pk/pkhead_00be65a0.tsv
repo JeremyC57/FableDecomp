@@ -1,0 +1,6 @@
+# leaf ?RelocateData@CLandscapeBackgroundPatch_RelocateData@@QAEXJPAX0J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetEdgeStrips@CLandscapeBackgroundPatch_RelocateData@@QAEPAVCPatchTesselationEdgeStrip@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$RelocatePointer@VCEngineWaterBackgroundSubPatch@@@@YAXAAPAVCEngineWaterBackgroundSubPatch@@PAX1@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$RelocatePointer@VCIndexBuffer@@@@YAXAAPAVCIndexBuffer@@PAX1@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$RelocatePointer@VCVertexBufferWin32@@@@YAXAAPAVCVertexBufferWin32@@PAX1@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$RelocatePointer@VCTexture@@@@YAXAAPAVCTexture@@PAX1@Z

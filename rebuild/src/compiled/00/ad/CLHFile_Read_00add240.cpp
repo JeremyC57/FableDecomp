@@ -1,5 +1,5 @@
 // CLHFile::Read(unsigned long block, unsigned long blockCount, unsigned long reserved, void* buffer, void* userData, LHA::CFileReadCallback* callback) -- queue an asynchronous block read of the open threaded file, completing through a one-shot CLHFileCompletionCallback
-// Leaf: ?Read@CLHFile@@
+// Leaf: ?Read@CLHFile@@UAE_NKKKPAX0PAVCFileReadCallback@LHA@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADD240, 0xED bytes (+ int3 padding), thiscall, `ret 18h`, returns true when
 // the read was queued.
@@ -17,9 +17,9 @@
 // desc.FilePos = GetBlockSize() * block; desc.PDst = buffer; desc.Size = GetBlockSize() * blockCount;
 // desc.QueueWhenFinished = false; desc.Priority = m_bIsWMA ? 4-word : 3-word (if/else); m_pFile->AddObject(desc);
 // return true; } return false;` -- VC7.1 duplicates the queue-and-return tail into both priority arms.
-enum EThreadedFilePriority { THREADED_FILE_PRIORITY_DEFAULT = 3 };
-
-class CThreadedFileCallback;
+// Model (2026-12-22, kit B_DELDTOR_3): CThreadedFileCallback is the shared engine/CThreadedFileCallback.h with a compiler-generated destructor, so this copy of its deleting destructor equals 0x009BDC30.
+#define FABLE_RETAIL_CTHREADEDFILECALLBACK_COMPGEN_DTOR   // compiler-generated in Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+#include "engine/CThreadedFileCallback.h"              // class table 0x0129B388; CBaseClassNonCopyable() 0x0099A2F0, ~CBaseClassNonCopyable 0x0099A300
 
 class CThreadedFileObjectDesc {                             // FableWin.pdb, 0x18 bytes
 public:
@@ -30,7 +30,7 @@ public:
     bool                   QueueWhenFinished;               // +0x10
     EThreadedFilePriority  Priority;                        // +0x14
     CThreadedFileObjectDesc()
-        : PDst(0), FilePos(0), Size(0), PCallback(0), QueueWhenFinished(true), Priority(THREADED_FILE_PRIORITY_DEFAULT) { }
+        : PDst(0), FilePos(0), Size(0), PCallback(0), QueueWhenFinished(true), Priority(THREADED_FILE_PRIORITY_NORMAL) { }
 };
 
 class CThreadedFile {                                       // FableWin.pdb, 0x1C bytes
@@ -64,24 +64,6 @@ public:
     virtual ~CFile() { }                                    // slot 4
 };
 }
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-class CBaseClassNonCopyable : public CBaseClass {
-protected:
-    CBaseClassNonCopyable();                                // 0x0099A2F0
-private:
-    CBaseClassNonCopyable(const CBaseClassNonCopyable&);
-    CBaseClassNonCopyable& operator=(const CBaseClassNonCopyable&);
-};
-
-class CThreadedFileCallback : public CBaseClassNonCopyable {
-public:
-    CThreadedFileCallback() { }
-    virtual ~CThreadedFileCallback();
-    virtual bool OnFileReadBegin(void** buffer, EThreadedFilePriority priority);
-    virtual void OnFileReadCompletion(bool success);
-};
 
 class CLHFileCompletionCallback : public CThreadedFileCallback {   // vtable 0x0129F084, 0xC bytes
 public:
