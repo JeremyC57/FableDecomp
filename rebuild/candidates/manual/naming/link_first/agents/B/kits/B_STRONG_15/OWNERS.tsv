@@ -1,0 +1,12 @@
+address	leaf
+0075d940	?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z
+0075daa0	?IsLeafCriteriaMet@CTCCameraPointBuilding@@UAE_NXZ
+00a9b030	?FindFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ
+00a9b0c0	?FindNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z
+00a9b460	?CountVertices@C3DMeshFileRootChunk@@QBEKXZ
+00a9b550	?CountTriangles@C3DMeshFileRootChunk@@QBEKXZ
+00c3ab20	?GetKey@SDriverIndexNode@@QBEABKXZ
+00c3af40	?IsEqual@CDriverIndexList@@UBEHPBX0@Z
+00c3af70	?IsLess@CDriverIndexList@@UBEHPBX0@Z
+00c3af90	?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z
+00c3afb0	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z

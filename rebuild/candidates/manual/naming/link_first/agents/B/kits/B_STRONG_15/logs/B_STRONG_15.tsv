@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0075d940	B4S15	self	self	hand_port	?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z	0075d940	
+00c3ab20	B4S15	self	self	hand_port	?GetKey@SDriverIndexNode@@QBEABKXZ	00c3ab20	
+00c3af40	B4S15	self	self	hand_port	?IsEqual@CDriverIndexList@@UBEHPBX0@Z	00c3af40	
+00c3af70	B4S15	self	self	hand_port	?IsLess@CDriverIndexList@@UBEHPBX0@Z	00c3af70	
+00c3af90	B4S15	self	self	hand_port	?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z	00c3af90	
+00c3afb0	B4S15	self	self	hand_port	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z	00c3afb0	
+0075d940	B4S15	binder	binder	hand_port	?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z	0075daa0	
+00a9b030	B4S15	binder	binder	hand_port	?FindFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ	00a9b460,00a9b550	
+00a9b0c0	B4S15	binder	binder	hand_port	?FindNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z	00a9b460,00a9b550	
+00c3ab20	B4S15	binder	binder	hand_port	?GetKey@SDriverIndexNode@@QBEABKXZ	00c3af40,00c3af70,00c3af90,00c3afb0	
