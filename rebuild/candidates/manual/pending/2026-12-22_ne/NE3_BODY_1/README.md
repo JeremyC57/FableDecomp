@@ -50,3 +50,5 @@ name it: none binds the old spelling (logs/residual_pod8_erase.txt; one hand-wri
 ## Landing
 - Queue subject: `land: Ten vector, destructor, Resize and particle bodies take their real classes and names, 12 tracker moves (kit NE3_BODY_1)`
 - Body: `Four vector erase instances, a compiler-generated destructor, three Resize overrides and two ClearParentHandle bodies move from stand-in models to the shared headers.`
+
+**One more expected move, added before landing (2026-12-22).** 007b48e0 split_unknown -> agree_descriptive: its home has the right name since PB1_TINST landed, so this kit removes the last old spelling.

@@ -3,6 +3,7 @@ address	from	to
 006c7fe0	split_unknown	agree_descriptive
 006c8610	split_unknown	agree_std
 006c9de0	standin	agree_pdb
+007b48e0	split_unknown	agree_descriptive
 007b5310	standin	agree_pdb
 00a39550	split_unknown	agree_std
 00a5e650	standin	agree_pdb

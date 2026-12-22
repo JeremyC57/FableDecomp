@@ -35,3 +35,5 @@ as an old name. The name does not change, so that line is removed; otherwise the
 - Independent of B_STRONG_3; either order works.
 - Queue subject: `land: CAnimSet::SetAsFinished turns pick-any and CAnimateThing::GetAllCombinationAnims takes its PDB name, 3 rows, 1 tracker move`
 - Body: `Link-first group 2 (account B, B5, fourth B_STRONG kit). 0x00668A50 uses engine/CAnimSet.h and emits its inline SetAsFinished pick-any, identical to both landed copies. SetMainAnim and GetAllCombinationAnims, one object in both PDBs, become one unit (Option S, owner 0x0070D580). Leaves unchanged, no header edit. Built at 11851dc076.`
+
+**One more expected move, added before landing (2026-12-22).** 0066c3f0 split_unknown -> agree_std: B_STRONG_3 is before this kit in the queue, so this kit lands second and takes the move.
