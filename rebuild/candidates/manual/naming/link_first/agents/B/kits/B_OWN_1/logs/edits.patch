@@ -1,0 +1,1868 @@
+diff --git a/rebuild/include/engine/CAppearanceModifierGraphics.h b/rebuild/include/engine/CAppearanceModifierGraphics.h
+index d55f478a62..5ced64516b 100644
+--- a/rebuild/include/engine/CAppearanceModifierGraphics.h
++++ b/rebuild/include/engine/CAppearanceModifierGraphics.h
+@@ -6,6 +6,12 @@
+ #include "engine/EHeroMorphType.h"
+ class CAppearanceModifierGraphics {
+ public:
++#ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_LIFETIME
++    // Opt-in (rows 0x0046FECE / 0x0046FEDB): FableWin.pdb ??0CAppearanceModifierGraphics@@QAE@XZ / ??1CAppearanceModifierGraphics@@QAE@XZ,
++    // out of line in retail (called by CPersistContext::Transfer<CAppearanceModifierGraphics> 0x0046FE40). Declarations only, no layout change.
++    CAppearanceModifierGraphics();                                       // 0x0046FECE
++    ~CAppearanceModifierGraphics();                                      // 0x0046FEDB
++#endif
+ #ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_ASSIGN
+     CAppearanceModifierGraphics& operator=(const CAppearanceModifierGraphics&);
+ #endif
+diff --git a/rebuild/src/compiled/00/43/CTBaseSingleton_ScalarDeletingDestructor_004360f0.cpp b/rebuild/src/compiled/00/43/CTBaseSingleton_ScalarDeletingDestructor_004360f0.cpp
+index 487cd0aab4..424fe9f6f6 100644
+--- a/rebuild/src/compiled/00/43/CTBaseSingleton_ScalarDeletingDestructor_004360f0.cpp
++++ b/rebuild/src/compiled/00/43/CTBaseSingleton_ScalarDeletingDestructor_004360f0.cpp
+@@ -1,26 +1,25 @@
+-// CTBaseSingleton::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCTBaseSingleton@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004360F0, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CTBaseSingleton::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CTBaseSingleton() {}`: it
+-// restores the class's vtable (0x0123156C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CTBaseSingleton {
+-    virtual ~CTBaseSingleton() { }
+-};
++// CTBaseSingleton<CEngineManager>::`scalar deleting destructor'(unsigned int flags) -- the inline empty destructor (restores the class's
++//   vtable), then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004360F0, 31 bytes, thiscall `ret 4`; slot 0 of ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ 0x0123156C
++//   (its RTTI type name is .?AV?$CTBaseSingleton@VCEngineManager@@@@).
++// Name: Ego_r.pdb ??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z (0x00428F40); FableWin.pdb lists the ??_E alias (0x018F2250).
++//   Callee: operator delete 0x00BFE9BC.
++// Respell (link-first, LINK_OWN_NAMES): was ??_GCTBaseSingleton@@UAEPAXI@Z, a deleting destructor of a row-local non-template
++//   `struct CTBaseSingleton` that four rows shared. Same form as the landed row 0x009C5B60 (CTBaseSingleton<CFileInstaller>).
++#define FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32
++#include <new>
++#include "engine/CTBaseSingleton.h"
++class CEngineManager;
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail: a TU-internal class whose implicit constructor runs the singleton base's inline protected constructor
++// (its vtable store), so this object emits ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ and with it this deleting destructor as pick-any
++// COMDATs (GOTCHAS nf86 / nf88; retail's 0x004360F0 is that copy). Internal to this TU; never called.
++struct __declspec(novtable) ProbeCEngineManagerSingleton : CTBaseSingleton<CEngineManager> {
++};
++void ReferenceCEngineManagerSingletonVtable(void* where)
+ {
+-    return new CTBaseSingleton;
++    new (where) ProbeCEngineManagerSingleton;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/CAppearanceModifierGraphics_CAppearanceModifierGraphics_0046fedb.cpp b/rebuild/src/compiled/00/46/CAppearanceModifierGraphics_CAppearanceModifierGraphics_0046fedb.cpp
+index 052da07fd4..7871a3a583 100644
+--- a/rebuild/src/compiled/00/46/CAppearanceModifierGraphics_CAppearanceModifierGraphics_0046fedb.cpp
++++ b/rebuild/src/compiled/00/46/CAppearanceModifierGraphics_CAppearanceModifierGraphics_0046fedb.cpp
+@@ -1,16 +1,15 @@
+-#include "rebuild_abi.h"
+-// Leaf: OnReadFinished
+-
+-struct CActiveFile {
+-    void* field0;
+-};
+-
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall OnReadFinished_0046fedb(CActiveFile* thisptr)
++// CAppearanceModifierGraphics::~CAppearanceModifierGraphics() -- free the Graphics array's buffer
++// Leaf: ??1CAppearanceModifierGraphics@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046FEDB, 14 bytes, thiscall. Sole caller 0x0046FE80 in the landed
++//   CPersistContext::Transfer<CAppearanceModifierGraphics> 0x0046FE40. Callee: free 0x00BFEA14.
++// Name: FableWin.pdb ??1CAppearanceModifierGraphics@@QAE@XZ (0x01937C63); the landed caller binds this spelling.
++// Respell (link-first): was the free __fastcall stand-in OnReadFinished_0046fedb(CActiveFile*).
++// Form: the implicit destructor (the class has one member, CArray<CEntry> Graphics); 0x0045641A emits the same body for its member.
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#include "engine/CAppearanceModifierGraphics.h"
++#pragma optimize("s", on)
++// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
++void DestroyCAppearanceModifierGraphics(CAppearanceModifierGraphics* graphics)
+ {
+-    void* p = thisptr->field0;
+-    if (p) {
+-        free(p);
+-    }
+-}
+\ No newline at end of file
++    graphics->CAppearanceModifierGraphics::~CAppearanceModifierGraphics();
++}
+diff --git a/rebuild/src/compiled/00/46/CIndexBuffer_CIndexBuffer_0046fece.cpp b/rebuild/src/compiled/00/46/CIndexBuffer_CIndexBuffer_0046fece.cpp
+index 5634037c8d..5abe73000b 100644
+--- a/rebuild/src/compiled/00/46/CIndexBuffer_CIndexBuffer_0046fece.cpp
++++ b/rebuild/src/compiled/00/46/CIndexBuffer_CIndexBuffer_0046fece.cpp
+@@ -1,15 +1,14 @@
+-// CIndexBuffer ctor @ 0x0046fece
+-// 8bc1 mov eax,ecx ; 33c9 xor ecx,ecx ; 8908 mov [eax],ecx ;
+-// 894804 mov [eax+4],ecx ; 894808 mov [eax+8],ecx ; c3 ret
+-class CIndexBuffer { public:
+-    void* a;
+-    void* b;
+-    void* c;
+-    CIndexBuffer();
+-};
+-
+-CIndexBuffer::CIndexBuffer() {
+-    a = 0;
+-    b = 0;
+-    c = 0;
+-}
+\ No newline at end of file
++// CAppearanceModifierGraphics::CAppearanceModifierGraphics() -- an empty Graphics array (its three pointers zeroed); returns this
++// Leaf: ??0CAppearanceModifierGraphics@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046FECE, 13 bytes, thiscall. Sole caller 0x0046FE56 in the landed
++//   CPersistContext::Transfer<CAppearanceModifierGraphics> 0x0046FE40 (the traits object's 12-byte DefaultVal).
++// Name: FableWin.pdb ??0CAppearanceModifierGraphics@@QAE@XZ (0x01937898); the landed caller binds this spelling. Ego_r.pdb layout:
++//   CAppearanceModifierGraphics = { CArray<CEntry> Graphics }, 12 bytes in retail.
++// Respell (link-first, LINK_OWN_NAMES): was ??0CIndexBuffer@@QAE@XZ on a row-local three-word class; that name is 0x00AC1EC0's.
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_APPEARANCE_MODIFIER_LIFETIME
++#include "engine/CAppearanceModifierGraphics.h"
++#pragma optimize("s", on)
++CAppearanceModifierGraphics::CAppearanceModifierGraphics()
++{
++}
+diff --git a/rebuild/src/compiled/00/4a/CTBaseSingleton_ScalarDeletingDestructor_004a7d00.cpp b/rebuild/src/compiled/00/4a/CTBaseSingleton_ScalarDeletingDestructor_004a7d00.cpp
+index 75e07560eb..0493c594a0 100644
+--- a/rebuild/src/compiled/00/4a/CTBaseSingleton_ScalarDeletingDestructor_004a7d00.cpp
++++ b/rebuild/src/compiled/00/4a/CTBaseSingleton_ScalarDeletingDestructor_004a7d00.cpp
+@@ -1,26 +1,25 @@
+-// CTBaseSingleton::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCTBaseSingleton@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004A7D00, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CTBaseSingleton::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CTBaseSingleton() {}`: it
+-// restores the class's vtable (0x01238C50, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CTBaseSingleton {
+-    virtual ~CTBaseSingleton() { }
+-};
++// CTBaseSingleton<CSkeletalMorphResourceManager>::`scalar deleting destructor'(unsigned int flags) -- the inline empty destructor (restores the class's
++//   vtable), then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_G?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004A7D00, 31 bytes, thiscall `ret 4`; slot 0 of ??_7?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@6B@ 0x01238C50
++//   (its RTTI type name is .?AV?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@).
++// Name: FableWin.pdb ??_G?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAEPAXI@Z (0x01B56390); Ego_r.pdb lists the ??_E alias (0x004B1E70).
++//   Callee: operator delete 0x00BFE9BC.
++// Respell (link-first, LINK_OWN_NAMES): was ??_GCTBaseSingleton@@UAEPAXI@Z, a deleting destructor of a row-local non-template
++//   `struct CTBaseSingleton` that four rows shared. Same form as the landed row 0x009C5B60 (CTBaseSingleton<CFileInstaller>).
++#define FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32
++#include <new>
++#include "engine/CTBaseSingleton.h"
++class CSkeletalMorphResourceManager;
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail: a TU-internal class whose implicit constructor runs the singleton base's inline protected constructor
++// (its vtable store), so this object emits ??_7?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@6B@ and with it this deleting destructor as pick-any
++// COMDATs (GOTCHAS nf86 / nf88; retail's 0x004A7D00 is that copy). Internal to this TU; never called.
++struct __declspec(novtable) ProbeCSkeletalMorphResourceManagerSingleton : CTBaseSingleton<CSkeletalMorphResourceManager> {
++};
++void ReferenceCSkeletalMorphResourceManagerSingletonVtable(void* where)
+ {
+-    return new CTBaseSingleton;
++    new (where) ProbeCSkeletalMorphResourceManagerSingleton;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4c/global_Adjustheap_004cbed0.cpp b/rebuild/src/compiled/00/4c/global_Adjustheap_004cbed0.cpp
+index a415cebcfc..61381eaa76 100644
+--- a/rebuild/src/compiled/00/4c/global_Adjustheap_004cbed0.cpp
++++ b/rebuild/src/compiled/00/4c/global_Adjustheap_004cbed0.cpp
+@@ -1,39 +1,15 @@
+-// _global::_Adjust_heap(SPair*, long, long, SPair, SLess) -- Dinkumware heap sift-down for 8-byte (long key, dword value) pairs, then _Push_heap @ 0x004CB640
++// std::__adjust_heap(first, holeIndex, len, val, comp) over pair<ETCInterfaceType, CTCBase*>*
++// Leaf: ??$__adjust_heap@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@HU12@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@HHU10@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z
+ // Flags: /Gr
+-// Leaf: _Adjust_heap
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004cbed0, 106 bytes (+ int3 padding).
+-// Callee: 0x004CB640 _Push_heap (same instantiation).  Caller: 0x004CD130 sort_heap (landed),
+-// which passes first in ecx, hole in edx (link-time __fastcall), then bottom, the pair by value
+-// (8 bytes, built in its slot by the user copy constructor) and the empty comparator (4-byte slot).
+-// Shape: VC7.1 <algorithm> `_Adjust_heap`: walk the hole down to the larger child while
+-// `idx = 2*idx+2 < bottom` (`lea eax,[eax+eax+2]`), take the only child at the bottom, then push
+-// the saved value back up from `top`.  The comparison is a SIGNED dword `jge`, so the key is a
+-// long, not a float as the propagated label pair<float,EConversationAttitude> says.
+-struct SPair {
+-    long m_first;
+-    unsigned long m_second;
+-    SPair(const SPair& other) : m_first(other.m_first), m_second(other.m_second) { }
+-};
+-
+-struct SLess {
+-    char m_tag;
+-    bool operator()(const SPair& a, const SPair& b) const { return a.m_first < b.m_first; }
+-};
+-
+-void __fastcall _Push_heap(SPair* first, long hole, long top, SPair value, SLess pred);   // 0x004CB640
+-
+-void __fastcall _Adjust_heap(SPair* first, long hole, long bottom, SPair value, SLess pred)
+-{
+-    long top = hole;
+-    long idx = 2 * hole + 2;
+-    for (; idx < bottom; idx = 2 * idx + 2) {
+-        if (pred(first[idx], first[idx - 1]))
+-            --idx;
+-        first[hole] = first[idx], hole = idx;
+-    }
+-    if (idx == bottom) {
+-        first[hole] = first[idx - 1];
+-        hole = idx - 1;
+-    }
+-    _Push_heap(first, hole, top, value, pred);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004CBED0, 106 bytes (+ int3 padding), speed TU.
++// Identity: its callers are the landed __make_heap 0x004CC740, sort_heap 0x004CD130 and __partial_sort 0x004CD370 of CVectorMap<ETCInterfaceType, CTCBase*>. Callee: __push_heap 0x004CB640.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x0071FF00.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#include "engine/ETCInterfaceType.h"
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++class CTCBase;
++typedef std::pair<ETCInterfaceType, CTCBase*> CInterfacePair;
++typedef CKeyPairCompareLess<ETCInterfaceType, CTCBase*> CInterfacePairLess;
++template void __fastcall std::__adjust_heap<CInterfacePair*, int, CInterfacePair, CInterfacePairLess>(CInterfacePair*, int, int, CInterfacePair, CInterfacePairLess);
+diff --git a/rebuild/src/compiled/00/4c/global_Pushheap_004cb640.cpp b/rebuild/src/compiled/00/4c/global_Pushheap_004cb640.cpp
+index b53f7d4b96..92641ec2a6 100644
+--- a/rebuild/src/compiled/00/4c/global_Pushheap_004cb640.cpp
++++ b/rebuild/src/compiled/00/4c/global_Pushheap_004cb640.cpp
+@@ -1,33 +1,15 @@
+-// _global::_Push_heap(SPair*, long, long, SPair, SLess) -- heap sift-up for 8-byte (long key, dword value) pairs
+-// Leaf: _Push_heap
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CB640, 79 bytes, `ret 0x10`.  No callees.
+-// Called by the landed _Adjust_heap @ 0x004CBED0 (same instantiation; its model is reused here).
+-// Label correction: the propagated pair<float,EConversationAttitude> label is wrong -- the compare is
+-// a SIGNED dword `cmp [parent],ebx ; jge` (value.first loaded once into ebx), so the key is a long.
+-// Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the pair by value
+-// (8 bytes) and the empty comparator (4 + 8 + 4 = 0x10).  Moves are two dword copies; the drop
+-// stores ebx and the value's second word.  Byte twin of 0x00680460.
+-// Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
+-namespace N004cb640 {
+-struct SPair {
+-    long m_first;
+-    unsigned long m_second;
+-    SPair(const SPair& other) : m_first(other.m_first), m_second(other.m_second) { }
+-};
+-
+-struct SLess {
+-    char m_tag;
+-    bool operator()(const SPair& a, const SPair& b) const { return a.m_first < b.m_first; }
+-};
+-
+-void __fastcall _Push_heap(SPair* first, long hole, long top, SPair value, SLess comp)
+-{
+-    long parent = (hole - 1) / 2;
+-    while (hole > top && comp(first[parent], value)) {
+-        first[hole] = first[parent];
+-        hole = parent;
+-        parent = (hole - 1) / 2;
+-    }
+-    first[hole] = value;
+-}
+-}
+\ No newline at end of file
++// std::__push_heap(first, holeIndex, topIndex, val, comp) over pair<ETCInterfaceType, CTCBase*>*
++// Leaf: ??$__push_heap@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@HU12@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@HHU10@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004CB640, 79 bytes, `__fastcall`, `ret 10h` (val and the empty comparator on the stack), speed TU. No callees.
++// Identity: the only caller is __adjust_heap 0x004CBED0 of the same instance (CVectorMap<ETCInterfaceType, CTCBase*>).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template.
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP                        // defines the convention macro of the heap members
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#include "engine/ETCInterfaceType.h"
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++class CTCBase;
++typedef std::pair<ETCInterfaceType, CTCBase*> CInterfacePair;
++typedef CKeyPairCompareLess<ETCInterfaceType, CTCBase*> CInterfacePairLess;
++template void __fastcall std::__push_heap<CInterfacePair*, int, CInterfacePair, CInterfacePairLess>(CInterfacePair*, int, int, CInterfacePair, CInterfacePairLess);
+diff --git a/rebuild/src/compiled/00/4e/CIndexBuffer_CIndexBuffer_004ea2ae.cpp b/rebuild/src/compiled/00/4e/CIndexBuffer_CIndexBuffer_004ea2ae.cpp
+index 0862ee5238..4c746ab9c8 100644
+--- a/rebuild/src/compiled/00/4e/CIndexBuffer_CIndexBuffer_004ea2ae.cpp
++++ b/rebuild/src/compiled/00/4e/CIndexBuffer_CIndexBuffer_004ea2ae.cpp
+@@ -1,12 +1,19 @@
+-class CIndexBuffer { public:
+-    unsigned int m_field0;
+-    unsigned int m_field4;
+-    unsigned int m_field8;
+-    CIndexBuffer();
+-};
+-CIndexBuffer::CIndexBuffer()
+-{
+-    m_field0 = 0;
+-    m_field4 = 0;
+-    m_field8 = 0;
+-}
+\ No newline at end of file
++// CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::CPersistTraits() -- an empty DefaultVal (the array's three pointers zeroed); returns this
++// Leaf: ??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004EA2AE, 13 bytes, thiscall. Sole caller 0x004EA234 in the landed
++//   CPersistContext::Transfer<NGraphicAppearance::CReplaceableMeshes> 0x004EA21E (its traits object, destroyed by the landed 0x004EA2BB).
++// Name: FableWin.pdb ??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ (0x01C125FF, directly before the destructor
++//   0x01C12618, the order retail has at 0x004EA2AE / 0x004EA2BB); the landed caller binds this spelling.
++// Respell (link-first, LINK_OWN_NAMES): was ??0CIndexBuffer@@QAE@XZ on a row-local three-word class; that name is 0x00AC1EC0's.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CREPLACEABLEMESHDEF_PASS22
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "fable_string.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CReplaceableMeshDef.h"
++#pragma optimize("s", on)
++template CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::CPersistTraits();
+diff --git a/rebuild/src/compiled/00/59/global_PushBackCElement800592dfb00594e15_00594e15.cpp b/rebuild/src/compiled/00/59/global_PushBackCElement800592dfb00594e15_00594e15.cpp
+index d4141d264c..340bbb5829 100644
+--- a/rebuild/src/compiled/00/59/global_PushBackCElement800592dfb00594e15_00594e15.cpp
++++ b/rebuild/src/compiled/00/59/global_PushBackCElement800592dfb00594e15_00594e15.cpp
+@@ -1,40 +1,18 @@
+-#pragma optimize("s",on)
+-// CRetailVector_CElement8_00592dfb::push_back(const CElement8_00592dfb*) -- placement-copy at `last` when there is room (8-byte elements, copy ctor @ 0x00592DFB), else InsertGrow @ 0x00594D36
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00594E15, oracle length 56 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement8_00592dfb::CElement8_00592dfb(const CElement8_00592dfb&) ; S: add dword ptr [esi+4],0x8 ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
+-// Retail vector push_back for 8-byte elements {first, last, end}: with spare capacity the element
+-// is copy-constructed in place at `last` (placement new, hence the null test) through the
+-// out-of-line copy constructor @ 0x00592DFB and `last` advances; when full, the reallocating
+-// insert @ 0x00594D36 is called for one element with `noTail` set. Its third argument is a
+-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
+-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
+-// The element type is named from the copy constructor's label when unique. One of 12 bodies.
+-#include <new>
+-
+-struct CElement8_00592dfb {
+-    unsigned char _body[0x8];
+-    CElement8_00592dfb(const CElement8_00592dfb& other);           // 0x00592DFB
+-};
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
+-
+-struct CRetailVector_CElement8_00592dfb {
+-    CElement8_00592dfb* first;
+-    CElement8_00592dfb* last;
+-    CElement8_00592dfb* end;
+-    void InsertGrow(CElement8_00592dfb* where, const CElement8_00592dfb& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00594D36
+-    void PushBack_CElement8_00592dfb_00594e15(const CElement8_00592dfb& value);
+-};
+-
+-void CRetailVector_CElement8_00592dfb::PushBack_CElement8_00592dfb_00594e15(const CElement8_00592dfb& value)
+-{
+-    if (last != end) {
+-        new (last) CElement8_00592dfb(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++// std::vector<pair<long, CDefPointer<const CContextSensitiveItemDef> > >::push_back(const value_type& x)
++// Leaf: ?push_back@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAEXABU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00594E15, 56 bytes, size TU (unaligned entry).
++// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template.
++// Callees: the pair copy constructor 0x00592DFB, _M_insert_overflow 0x00594D36. Callers: 0x00591B7F, twice.
++// The opt-ins are those of 0x00594D36, so that the copy of _M_insert_overflow emitted here is the same as its home.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#pragma optimize("s", on)
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
++template void std::vector<CPriorityDefPair>::push_back(const CPriorityDefPair&);
+diff --git a/rebuild/src/compiled/00/59/global_UninitCopyCElement800592dfb00593800_00593800.cpp b/rebuild/src/compiled/00/59/global_UninitCopyCElement800592dfb00593800_00593800.cpp
+index 93d81ca7dc..3b8902901e 100644
+--- a/rebuild/src/compiled/00/59/global_UninitCopyCElement800592dfb00593800_00593800.cpp
++++ b/rebuild/src/compiled/00/59/global_UninitCopyCElement800592dfb00593800_00593800.cpp
+@@ -1,28 +1,14 @@
+-#pragma optimize("s",on)
+-// _Uninit_copy<CElement8_00592dfb*> -- placement-copy [first, last) to dest (8-byte elements, copy ctor @ 0x00592DFB)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00593800, oracle length 43 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CElement8_00592dfb::CElement8_00592dfb(const CElement8_00592dfb&) ; S: add esi,8 ; add edi,8 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
+-// dest on the stack): copy-constructs every element in place with placement new (hence the null
+-// test on the destination) through the out-of-line copy constructor @ 0x00592DFB and returns
+-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
+-// type is named from the copy constructor's label when unique. One of 21 bodies.
+-#include <new>
+-
+-struct CElement8_00592dfb {
+-    unsigned char _body[0x8];
+-    CElement8_00592dfb(const CElement8_00592dfb& other);           // 0x00592DFB
+-};
+-
+-struct CRetailAllocator { };
+-
+-CElement8_00592dfb* __fastcall UninitCopy_CElement8_00592dfb_00593800(CElement8_00592dfb* first, CElement8_00592dfb* last, CElement8_00592dfb* dest, CRetailAllocator allocator)
+-{
+-    CElement8_00592dfb* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
+-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
+-        new (d) CElement8_00592dfb(*first);
+-    return d;
+-}
+\ No newline at end of file
++// std::__uninitialized_copy(first, last, result, const __false_type&) over pair<long, CDefPointer<const CContextSensitiveItemDef> >*
++// Leaf: ??$__uninitialized_copy@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00593800, 43 bytes, size TU (unaligned entry).
++// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#pragma optimize("s", on)
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
++template CPriorityDefPair* __fastcall std::__uninitialized_copy(CPriorityDefPair*, CPriorityDefPair*, CPriorityDefPair*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/59/global_UninitFillNCElement800592dfb0059382b_0059382b.cpp b/rebuild/src/compiled/00/59/global_UninitFillNCElement800592dfb0059382b_0059382b.cpp
+index d62b247ecf..1221efa378 100644
+--- a/rebuild/src/compiled/00/59/global_UninitFillNCElement800592dfb0059382b_0059382b.cpp
++++ b/rebuild/src/compiled/00/59/global_UninitFillNCElement800592dfb0059382b_0059382b.cpp
+@@ -1,26 +1,14 @@
+-#pragma optimize("s",on)
+-// _Uninit_fill_n<CElement8_00592dfb*> -- placement-copy `count` copies of value from first (8-byte elements, copy ctor @ 0x00592DFB), return the advanced pointer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059382B, oracle length 38 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call CElement8_00592dfb::CElement8_00592dfb(const CElement8_00592dfb&) ; S: add esi,0x8 ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// the value reference on the stack, then the by-value allocator): copy-constructs `count` elements in place with
+-// placement new (hence the null test on the destination) through the out-of-line copy
+-// constructor @ 0x00592DFB and returns the advanced destination. `ret 8` pops the value
+-// reference and the unused allocator. The element type is named from the copy constructor's label when
+-// unique. One of 26 bodies.
+-#include <new>
+-
+-struct CElement8_00592dfb {
+-    unsigned char _body[0x8];
+-    CElement8_00592dfb(const CElement8_00592dfb& other);           // 0x00592DFB
+-};
+-struct CRetailAllocator { };
+-CElement8_00592dfb* __fastcall UninitFillN_CElement8_00592dfb_0059382b(CElement8_00592dfb* first, unsigned long count, const CElement8_00592dfb& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) CElement8_00592dfb(value);
+-    return first;
+-}
+\ No newline at end of file
++// std::__uninitialized_fill_n(first, n, x, const __false_type&) over pair<long, CDefPointer<const CContextSensitiveItemDef> >*
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@IU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0059382B, 38 bytes, size TU (unaligned entry).
++// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#pragma optimize("s", on)
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
++template CPriorityDefPair* __fastcall std::__uninitialized_fill_n(CPriorityDefPair*, unsigned int, const CPriorityDefPair&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33.cpp b/rebuild/src/compiled/00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33.cpp
+index d9e6ffa8ad..948097bb1b 100644
+--- a/rebuild/src/compiled/00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33.cpp
++++ b/rebuild/src/compiled/00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33.cpp
+@@ -1,39 +1,15 @@
+-#pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-
+-// 0x004711f5  make_heap<CThing**,CThingCompare_BestForTargeting2>
+-// __fastcall(first(ecx), last(edx), comp(stack)) -> void, ret 4
+-//
+-// Retail is the MSVC _Make_heap threshold-split: if the (byte) range rounded
+-// down to a multiple of the 8-byte element size exceeds 0x80 (16 elements),
+-// recurse on the first 16-element prefix then adjust-down the remainder;
+-// otherwise build the whole heap in one shot.
+-
+-struct CThingHeapElem { char _[8]; };  // 8-byte element (and ~7 / +0x80 stride)
+-
+-// fn1: make_heap over [first,last)      __fastcall(first, last, comp)
+-extern void FABLE_FASTCALL heap_build_44_00594b59(CThingHeapElem* first,
+-                                         CThingHeapElem* last,
+-                                         void* comp);
+-// fn2: adjust-down builder              __fastcall(first, last, int, comp)
+-// (ecx=first, edx=last, then push 0, push comp)
+-extern void FABLE_FASTCALL heap_adjust_45_00593e10(CThingHeapElem* first,
+-                                          CThingHeapElem* last,
+-                                          int hole,
+-                                          void* comp);
+-
+-void FABLE_FASTCALL make_heap_004711f5(CThingHeapElem* first,
+-                                       CThingHeapElem* last,
+-                                       void* comp)
+-{
+-    if ((fable_i32)(((fable_u32)((char*)last - (char*)first)) & 0xfffffff8u) > 0x80)
+-    {
+-        CThingHeapElem* mid = (CThingHeapElem*)((char*)first + 0x80);
+-        heap_build_44_00594b59(first, mid, comp);
+-        heap_adjust_45_00593e10(mid, last, 0, comp);
+-    }
+-    else
+-    {
+-        heap_build_44_00594b59(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// std::__final_insertion_sort(first, last, comp) over pair<long, CDefPointer<const CContextSensitiveItemDef> >*
++// Leaf: ??$__final_insertion_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00594C33, 68 bytes, size TU (unaligned entry).
++// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template.
++// Callees: __insertion_sort 0x00594B59 (twice), __unguarded_insertion_sort_aux 0x00593E10.
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#pragma optimize("s", on)
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++#include "engine/CContextSensitivePriorityCompare.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
++template void __fastcall std::__final_insertion_sort(CPriorityDefPair*, CPriorityDefPair*, CContextSensitivePriorityCompare);
+diff --git a/rebuild/src/compiled/00/59/global_popheapaux_0059474e.cpp b/rebuild/src/compiled/00/59/global_popheapaux_0059474e.cpp
+index 54e62dd14e..beae753fbd 100644
+--- a/rebuild/src/compiled/00/59/global_popheapaux_0059474e.cpp
++++ b/rebuild/src/compiled/00/59/global_popheapaux_0059474e.cpp
+@@ -1,40 +1,15 @@
+-// _global::__pop_heap_aux(SAbilityEntry*, SAbilityEntry*, SAbilityEntry*, SAbilityEntryLess) -- SGI pop_heap front end: move the back element out and sift
+-// Leaf: __pop_heap_aux
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059474E, length 38 bytes (a /Os module: unaligned entry, no
+-// padding; the SGI algorithm TUs are compiled with /Gr, so every free template function is __fastcall).
+-// Callees: pair<long, CDefPointer<const CHeroAbilityDef> >'s copy constructor @ 0x00592DFB (copies the long,
+-// copies the def pointer and add-refs it; manifest "_Pair_base<long,CDefPointer<CHeroAbilityDef const>>"),
+-// __pop_heap @ 0x005946B2 (`*result = *first`, then __adjust_heap; the manifest's
+-// "swap<CTCBase::CRegisteredTCInfo>" is a propagated name).
+-// Identity: the manifest label "CTCActionUseBuyHouse::OnCreate" is propagated and wrong: this is the SGI
+-//   __pop_heap_aux(first, last, T*, comp) { __pop_heap(first, last - 1, last - 1, T(*(last - 1)), comp,
+-//                                                      __DISTANCE_TYPE(first)); }
+-// instantiated for an 8-byte {long, CDefPointer<const CHeroAbilityDef>} element with an empty comparator.
+-//
+-// Shape: `ret 8` = first in ecx, last in edx, the unused T* and the by-value comparator on the stack.
+-// Arguments right to left: the null distance pointer, the comparator's slot (`push dword ptr [esp+14h]`),
+-// the element COPY built in the argument area by its user copy constructor (`push ecx ; push ecx ;
+-// mov ecx,esp`), then result = last - 1 (esi, also passed in edx) and first in ecx. No element
+-// destructor runs here: a by-value class argument is destroyed by the callee.
++// std::__pop_heap_aux(first, last, T*, comp) over pair<long, CDefPointer<const CContextSensitiveItemDef> >*
++// Leaf: ??$__pop_heap_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0059474E, 38 bytes, size TU (unaligned entry).
++// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template.
++// Callees: the pair copy constructor 0x00592DFB (by-value argument), __pop_heap 0x005946B2.
++#define FABLE_RETAIL_STLP_POP_HEAP_AUX_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
+ #pragma optimize("s", on)
+-
+-class CHeroAbilityDef;
+-
+-struct SAbilityEntry {                          // pair<long, CDefPointer<const CHeroAbilityDef> >
+-    long                   first;
+-    const CHeroAbilityDef* second;
+-    SAbilityEntry(const SAbilityEntry& other);  // 0x00592DFB
+-    ~SAbilityEntry();
+-};
+-
+-struct SAbilityEntryLess {                      // the empty comparator, passed by value
+-    SAbilityEntryLess() { }
+-};
+-
+-void __fastcall __pop_heap(SAbilityEntry* first, SAbilityEntry* last, SAbilityEntry* result,
+-                           SAbilityEntry value, SAbilityEntryLess comp, long* distance);   // 0x005946B2
+-
+-void __fastcall __pop_heap_aux(SAbilityEntry* first, SAbilityEntry* last, SAbilityEntry*, SAbilityEntryLess comp)
+-{
+-    __pop_heap(first, last - 1, last - 1, SAbilityEntry(*(last - 1)), comp, (long*)0);
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++#include "engine/CContextSensitivePriorityCompare.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
++template void __fastcall std::__pop_heap_aux(CPriorityDefPair*, CPriorityDefPair*, CPriorityDefPair*, CContextSensitivePriorityCompare);
+diff --git a/rebuild/src/compiled/00/59/std_insertionsort_00594b59.cpp b/rebuild/src/compiled/00/59/std_insertionsort_00594b59.cpp
+index 718117a7ce..f5634c51e5 100644
+--- a/rebuild/src/compiled/00/59/std_insertionsort_00594b59.cpp
++++ b/rebuild/src/compiled/00/59/std_insertionsort_00594b59.cpp
+@@ -1,37 +1,15 @@
+-// std::__insertion_sort(std::pair<long, CDefPointer<const CHeroAbilityDef> >* first, std::pair<long, CDefPointer<const CHeroAbilityDef> >* last, SAbilityEntryLess comp) -- guarded insertion sort of {id, hero-ability def pointer} pairs
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00594B59, length 52 bytes (unaligned entry: a size-optimised TU).
+-// Leaf: __insertion_sort
+-// Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. Its callers 0x00594C51 /
+-// 0x00594C6E sit in the `__final_insertion_sort` of the same TU, so this is STLport `__insertion_sort(first, last,
+-// comp)`: return on an empty range, then `__linear_insert(first, i, _Tp(*i), comp)` @ 0x00594946 for i = first+1 ..
+-// last (`ret 0Ch` = 8-byte value + comparator). The value's copy constructor is out of line @ 0x00592DFB (manifest:
+-// `_Pair_base<long, CDefPointer<CHeroAbilityDef const> >` copy constructor -- it copies the key and the def pointer and
+-// adds a reference at the def's +4), which names the element.
+-// Convention: LTCG register form -- first in ecx, last in edx, the 4-byte empty comparator on the stack (`ret 4`).
+-// Callees: pair copy constructor @ 0x00592DFB, std::__linear_insert @ 0x00594946.
+-// Pragma: optimize("s") -- `push dword ptr [esp+10h]`, `push ecx ; push ecx` for the 8-byte slot and the loop entered
+-// by a jump to its bottom test.
++// std::__insertion_sort(first, last, comp) over pair<long, CDefPointer<const CContextSensitiveItemDef> >*
++// Leaf: ??$__insertion_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00594B59, 52 bytes, size TU (unaligned entry).
++// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template.
++// Callees: the pair copy constructor 0x00592DFB, __linear_insert 0x00594946.
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_DEF_CLASS_BASE
+ #pragma optimize("s", on)
+-class CHeroAbilityDef;
+-template <class T> class CDefPointer { public:
+-    T* m_pDef;                              // +0x00 (the def's reference count sits at its +4)
+-};
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair& other);                // 0x00592DFB (out of line in this TU)
+-};
+-}
+-typedef std::pair<long, CDefPointer<const CHeroAbilityDef> > SAbilityEntry;
+-struct SAbilityEntryLess { };               // empty comparator
+-namespace std {
+-void __fastcall __linear_insert(SAbilityEntry* first, SAbilityEntry* last, SAbilityEntry val, SAbilityEntryLess comp);   // 0x00594946
+-void __fastcall __insertion_sort(SAbilityEntry* first, SAbilityEntry* last, SAbilityEntryLess comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SAbilityEntry* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, SAbilityEntry(*i), comp);
+-}
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++#include "engine/CContextSensitivePriorityCompare.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
++template void __fastcall std::__insertion_sort(CPriorityDefPair*, CPriorityDefPair*, CContextSensitivePriorityCompare);
+diff --git a/rebuild/src/compiled/00/59/stdpairlongCDefPointerconstCHeroAbilityDef_pair_00592dfb.cpp b/rebuild/src/compiled/00/59/stdpairlongCDefPointerconstCHeroAbilityDef_pair_00592dfb.cpp
+index 399cd873bd..91312082f0 100644
+--- a/rebuild/src/compiled/00/59/stdpairlongCDefPointerconstCHeroAbilityDef_pair_00592dfb.cpp
++++ b/rebuild/src/compiled/00/59/stdpairlongCDefPointerconstCHeroAbilityDef_pair_00592dfb.cpp
+@@ -1,37 +1,12 @@
+-// std::pair<long,CDefPointer<const CHeroAbilityDef> >::pair(const pair& other) -- copy the long key and the def pointer, add-referencing the def
+-// Leaf: ??0?$pair
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00592DFB, length 26 bytes (`ret 4`, unaligned: a /Os module).
+-// Identity: the element copy constructor of the hero-ability heap; the landed __pop_heap_aux 0x0059474E builds its
+-//   by-value argument through this function (`push ecx ; push ecx ; mov ecx,esp ; call 0x00592DFB`), and 15 call sites in
+-//   the 0x00593xxx-0x00594xxx heap/sort helpers use it. Byte-identical twin: 0x005F8578.
+-// Layout: pair = { long first +0 ; CDefPointer<const CHeroAbilityDef> second +4 }; the def pointer is one raw pointer to a
+-//   counted def object whose reference count sits at +4 (CDefPointeeBase: vptr +0, count +4).
+-// Shape: STLport's pair has an explicit memberwise copy constructor; the inline CDefPointer copy constructor stores the
+-//   pointer before the null test (`test edx,edx ; mov [eax+4],edx ; je`) and add-refs with `inc dword ptr [edx+4]`.
+-//   `this` stays in eax (`mov eax,ecx` first: the constructor returns it), so no register is saved.
+-class CDefPointeeBase { public:                    // counted def object: vptr, reference count at +4
+-    virtual void v00();
+-    virtual void Destroy();                 // slot 1
+-    mutable long m_refCount;                // +0x04 (mutable: const defs are add-ref'd)
+-};
+-
+-class CHeroAbilityDef : public CDefPointeeBase { public: };
+-
+-template <class T> class CDefPointer { public:
+-    T* Object;                              // +0x00
+-    CDefPointer(const CDefPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->m_refCount;
+-    }
+-};
+-
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair& other) : first(other.first), second(other.second) { }
+-};
+-}
+-
+-template struct std::pair<long, CDefPointer<const CHeroAbilityDef> >;
+\ No newline at end of file
++// std::pair<long, CDefPointer<const CContextSensitiveItemDef> >::pair(const pair& other) -- copy the priority and the def pointer, add-referencing the def
++// Leaf: ??0?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@ABU01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00592DFB, 26 bytes, size TU (unaligned entry).
++// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#pragma optimize("s", on)
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
++template CPriorityDefPair::pair(const CPriorityDefPair&);
+diff --git a/rebuild/src/compiled/00/59/stdvectorCPriorityDefPair_Minsertoverflow_00594d36.cpp b/rebuild/src/compiled/00/59/stdvectorCPriorityDefPair_Minsertoverflow_00594d36.cpp
+index bf8caf3147..9c6064e810 100644
+--- a/rebuild/src/compiled/00/59/stdvectorCPriorityDefPair_Minsertoverflow_00594d36.cpp
++++ b/rebuild/src/compiled/00/59/stdvectorCPriorityDefPair_Minsertoverflow_00594d36.cpp
+@@ -1,124 +1,17 @@
+-// std::vector<CPriorityDefPair>::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, unsigned int fill_len, bool atend) -- grow the (priority, item def) pair vector and insert fill_len copies of x
+-// Leaf: _M_insert_overflow
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00594D36, 172 bytes, `ret 14h`.
+-// Element: std::pair<long, CDefPointer<const CContextSensitiveItemDef> > (8 bytes; the Ego_r.pdb sort/heap
+-// instantiations' element) with out-of-line copy ctor 0x00592DFB and destructor 0x005930F3. Only caller: its
+-// push_back @ 0x00594E15 (called at 0x00591C6E / 0x00591CFE in the CTCInventory TU).
+-// Callees: malloc @ 0x00BFEA0E (the inline allocate), __uninitialized_copy(first, last, result, const __false_type&)
+-// @ 0x00593800 and __uninitialized_fill_n(first, n, x, const __false_type&) @ 0x0059382B (both `/Gr` `__fastcall`),
+-// vector::_M_clear() @ 0x00594C10 (out of line here: `_Destroy(_M_start, _M_finish)` through 0x00594697, then free).
+-// Label: the catalog "Vector_Reallocate_PairAbilityDef" is propagated (0x00592DFB's manifest label names a
+-// CHeroAbilityDef pair, an ICF-folded twin): the body is STLport 4.x `_M_insert_overflow` for a class element, the same
+-// template as 0x00594880 (this chunk): len = old_size + (max)(old_size, fill_len) through the const-reference max,
+-// new_start in the old-size frame word, copy the head, `_Copy_Construct` one element (the placement null test around
+-// the copy-ctor call) or fill_n several, copy the tail unless `atend`, `_M_clear()` (the destructor is non-trivial,
+-// so it stays a call) and `_M_set`. Every empty tag lives in the high byte of the `atend` slot (`lea eax,[ebp+1Bh]`),
+-// which needs the helpers' bodies visible (same-TU stand-ins below).
+-// Shape: frame-pointer size TU: `optimize("y", off)` + `optimize("s", on)`.
+-#include "fable_compiler.h"
+-#pragma optimize("y", off)
++// std::vector<pair<long, CDefPointer<const CContextSensitiveItemDef> > >::_M_insert_overflow(position, x, const __false_type&, fill_len, atend)
++// Leaf: ?_M_insert_overflow@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@ABU32@ABU__false_type@2@I_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00594D36, 172 bytes, size TU (unaligned entry).
++// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template.
++// Callees: __uninitialized_copy 0x00593800, __uninitialized_fill_n 0x0059382B, _M_clear 0x00594C10, the pair copy constructor 0x00592DFB. Only caller: push_back 0x00594E15.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-#include <new>
+-
+-extern "C" void* __cdecl malloc(size_t size);       // 0x00BFEA0E
+-
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
+ class CContextSensitiveItemDef;
+-
+-template <class T> class CDefPointer {
+-public:
+-    T* PDef;                                         // the reference-counted def (released by ~pair 0x005930F3)
+-};
+-
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const pair& other);                         // 0x00592DFB
+-    ~pair();                                         // 0x005930F3
+-};
+-}
+-
+ typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-// Same-TU stand-ins for the out-of-line helpers (their STLport bodies, tags unnamed and untouched): with them
+-// visible VC7.1 homes every empty tag over the dead `atend` byte, as retail.
+-#pragma auto_inline(off)
+-CPriorityDefPair* __fastcall __uninitialized_copy(const CPriorityDefPair* __first, const CPriorityDefPair* __last,
+-                                                  CPriorityDefPair* __result, const __false_type&)     // 0x00593800
+-{
+-    CPriorityDefPair* __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        new (__cur) CPriorityDefPair(*__first);
+-    return __cur;
+-}
+-CPriorityDefPair* __fastcall __uninitialized_fill_n(CPriorityDefPair* __first, size_t __n, const CPriorityDefPair& __x,
+-                                                    const __false_type&)                               // 0x0059382B
+-{
+-    for (; __n > 0; --__n, ++__first)
+-        new (__first) CPriorityDefPair(__x);
+-    return __first;
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Tp> FABLE_FORCEINLINE const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Copy_Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp> struct allocator {
+-    FABLE_FORCEINLINE _Tp* allocate(size_t __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> class vector {
+-public:
+-    typedef _Tp* pointer;
+-    _Tp*                                                _M_start;             // +0x00
+-    _Tp*                                                _M_finish;            // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, allocator<_Tp> >       _M_end_of_storage;    // +0x08
+-    size_t size() const { return size_t(_M_finish - _M_start); }
+-    void _M_clear();                                                          // 0x00594C10
+-    FABLE_FORCEINLINE void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        _M_start = __s;
+-        _M_finish = __f;
+-        _M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_t __fill_len,
+-                            bool __atend = false);
+-};
+-
+-template <class _Tp>
+-void vector<_Tp>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_t __fill_len,
+-                                     bool __atend)
+-{
+-    const size_t __old_size = size();
+-    const size_t __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    pointer __new_start = _M_end_of_storage.allocate(__len);
+-    pointer __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(_M_start, __position, __new_start, __false_type());
+-    if (__fill_len == 1) {
+-        _Copy_Construct(__new_finish, __x);
+-        ++__new_finish;
+-    }
+-    else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        __new_finish = __uninitialized_copy(__position, _M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-
+-template void vector<CPriorityDefPair>::_M_insert_overflow(CPriorityDefPair*, const CPriorityDefPair&, const __false_type&,
+-                                                           size_t, bool);
+-
+-}
+\ No newline at end of file
++template void std::vector<CPriorityDefPair>::_M_insert_overflow(CPriorityDefPair*, const CPriorityDefPair&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b.cpp b/rebuild/src/compiled/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b.cpp
+index 1bd61b1b86..4f62ea54f5 100644
+--- a/rebuild/src/compiled/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b.cpp
++++ b/rebuild/src/compiled/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b.cpp
+@@ -1,39 +1,11 @@
+-#pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-
+-// 0x004711f5  make_heap<CThing**,CThingCompare_BestForTargeting2>
+-// __fastcall(first(ecx), last(edx), comp(stack)) -> void, ret 4
+-//
+-// Retail is the MSVC _Make_heap threshold-split: if the (byte) range rounded
+-// down to a multiple of the 8-byte element size exceeds 0x80 (16 elements),
+-// recurse on the first 16-element prefix then adjust-down the remainder;
+-// otherwise build the whole heap in one shot.
+-
+-struct CThingHeapElem { char _[8]; };  // 8-byte element (and ~7 / +0x80 stride)
+-
+-// fn1: make_heap over [first,last)      __fastcall(first, last, comp)
+-extern void FABLE_FASTCALL heap_build_44_005f9cde(CThingHeapElem* first,
+-                                         CThingHeapElem* last,
+-                                         void* comp);
+-// fn2: adjust-down builder              __fastcall(first, last, int, comp)
+-// (ecx=first, edx=last, then push 0, push comp)
+-extern void FABLE_FASTCALL heap_adjust_45_005f85ab(CThingHeapElem* first,
+-                                          CThingHeapElem* last,
+-                                          int hole,
+-                                          void* comp);
+-
+-void FABLE_FASTCALL make_heap_004711f5(CThingHeapElem* first,
+-                                       CThingHeapElem* last,
+-                                       void* comp)
+-{
+-    if ((fable_i32)(((fable_u32)((char*)last - (char*)first)) & 0xfffffff8u) > 0x80)
+-    {
+-        CThingHeapElem* mid = (CThingHeapElem*)((char*)first + 0x80);
+-        heap_build_44_005f9cde(first, mid, comp);
+-        heap_adjust_45_005f85ab(mid, last, 0, comp);
+-    }
+-    else
+-    {
+-        heap_build_44_005f9cde(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// std::__final_insertion_sort(first, last, comp) over pair<long, EHeroAbility>*
++// Leaf: ??$__final_insertion_sort@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005FA03B, 68 bytes, size TU (unaligned entry).
++// Identity: its only caller is the landed std::sort 0x005FA3DD of this element. Callees: __insertion_sort 0x005F9CDE (twice), __unguarded_insertion_sort_aux 0x005F85AB.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004E415D / 0x004DFD60.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#include "engine/EHeroAbility.h"
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++template void __fastcall std::__final_insertion_sort(std::pair<long,EHeroAbility>*, std::pair<long,EHeroAbility>*, CKeyPairCompareLess<long,EHeroAbility>);
+diff --git a/rebuild/src/compiled/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f.cpp b/rebuild/src/compiled/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f.cpp
+index 5a82b2b520..a78134ed96 100644
+--- a/rebuild/src/compiled/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f.cpp
++++ b/rebuild/src/compiled/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f.cpp
+@@ -1,39 +1,10 @@
+-#pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-
+-// 0x004711f5  make_heap<CThing**,CThingCompare_BestForTargeting2>
+-// __fastcall(first(ecx), last(edx), comp(stack)) -> void, ret 4
+-//
+-// Retail is the MSVC _Make_heap threshold-split: if the (byte) range rounded
+-// down to a multiple of the 8-byte element size exceeds 0x80 (16 elements),
+-// recurse on the first 16-element prefix then adjust-down the remainder;
+-// otherwise build the whole heap in one shot.
+-
+-struct CThingHeapElem { char _[8]; };  // 8-byte element (and ~7 / +0x80 stride)
+-
+-// fn1: make_heap over [first,last)      __fastcall(first, last, comp)
+-extern void FABLE_FASTCALL heap_build_44_005f9d16(CThingHeapElem* first,
+-                                         CThingHeapElem* last,
+-                                         void* comp);
+-// fn2: adjust-down builder              __fastcall(first, last, int, comp)
+-// (ecx=first, edx=last, then push 0, push comp)
+-extern void FABLE_FASTCALL heap_adjust_45_005f85f1(CThingHeapElem* first,
+-                                          CThingHeapElem* last,
+-                                          int hole,
+-                                          void* comp);
+-
+-void FABLE_FASTCALL make_heap_004711f5(CThingHeapElem* first,
+-                                       CThingHeapElem* last,
+-                                       void* comp)
+-{
+-    if ((fable_i32)(((fable_u32)((char*)last - (char*)first)) & 0xfffffff8u) > 0x80)
+-    {
+-        CThingHeapElem* mid = (CThingHeapElem*)((char*)first + 0x80);
+-        heap_build_44_005f9d16(first, mid, comp);
+-        heap_adjust_45_005f85f1(mid, last, 0, comp);
+-    }
+-    else
+-    {
+-        heap_build_44_005f9d16(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// std::__final_insertion_sort(first, last, comp) over pair<long, long>*
++// Leaf: ??$__final_insertion_sort@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005FA07F, 68 bytes, size TU (unaligned entry).
++// Identity: its only caller is the landed std::sort 0x005FA41F of this element. Callees: __insertion_sort 0x005F9D16 (twice), __unguarded_insertion_sort_aux 0x005F85F1.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004E415D / 0x004DFD60.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++template void __fastcall std::__final_insertion_sort(std::pair<long,long>*, std::pair<long,long>*, CKeyPairCompareLess<long,long>);
+diff --git a/rebuild/src/compiled/00/5f/std_unguardedinsertionsortaux_005f85ab.cpp b/rebuild/src/compiled/00/5f/std_unguardedinsertionsortaux_005f85ab.cpp
+index 90ade39c4c..0fd721ba1e 100644
+--- a/rebuild/src/compiled/00/5f/std_unguardedinsertionsortaux_005f85ab.cpp
++++ b/rebuild/src/compiled/00/5f/std_unguardedinsertionsortaux_005f85ab.cpp
+@@ -1,34 +1,11 @@
+-// std::__unguarded_insertion_sort_aux(SKeyEntryA* first, SKeyEntryA* last, SKeyEntryA*, SKeyEntryALess comp) -- unguarded insertion sort of 8-byte {long key, word} pairs ordered by key
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F85AB, length 45 bytes (unaligned entry: a size-optimised TU).
+-// Leaf: __unguarded_insertion_sort_aux
+-// Label correction: the catalog "_Destroy_range<std::allocator<std::pair<unsigned long, CAnimationEntry>>>" is
+-// propagated (CAnimationEntry is 16 bytes; these elements are 8). Its caller 0x005FA068 is STLport
+-// `__final_insertion_sort` (`and eax,-8 ; cmp eax,80h` = 16 elements of 8 bytes; it pushes the null value-type pointer
+-// `push 0` and the comparator), so this is `__unguarded_insertion_sort_aux(first, last, _Tp*, comp)`: for every element
+-// `__unguarded_linear_insert(i, _Tp(*i), comp)` @ 0x005F7CD0 (it shifts while `val.first < prev.first`, signed, `ret 0Ch`).
+-// Byte-identical twin of 0x005F85F1 (another instantiation of the same template); the element and comparator classes
+-// are not identified, so they are modelled as a pair<long, long> and an empty key comparator.
+-// Convention: LTCG register form -- first in ecx, last in edx; the value-type pointer and the 4-byte empty comparator on
+-// the stack (`ret 8`).
+-// Callees: std::__unguarded_linear_insert @ 0x005F7CD0.
+-// Pragma: optimize("s") -- the loop is entered by a jump to its bottom test, the comparator is pushed straight from
+-// memory and the 8-byte argument slot is made by `push ecx ; push ecx`; the STLport pair's memberwise user copy
+-// constructor builds the value in that slot through eax.
++// std::__unguarded_insertion_sort_aux(first, last, T*, comp) over pair<long, EHeroAbility>*
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@JW4EHeroAbility@@@std@@U12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@00V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005F85AB, 45 bytes, size TU (unaligned entry).
++// Identity: called only by __final_insertion_sort 0x005FA03B; calls the landed __unguarded_linear_insert 0x005F7CD0 of this element. Twin of 0x005F85F1 (pair<long, long>).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004E415D / 0x004DFD60.
+ #pragma optimize("s", on)
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair& o) : first(o.first), second(o.second) { }
+-};
+-}
+-typedef std::pair<long, long> SKeyEntryA;
+-struct SKeyEntryALess { };              // empty comparator: orders by `first`
+-namespace std {
+-void __fastcall __unguarded_linear_insert(SKeyEntryA* last, SKeyEntryA val, SKeyEntryALess comp);   // 0x005F7CD0
+-void __fastcall __unguarded_insertion_sort_aux(SKeyEntryA* first, SKeyEntryA* last, SKeyEntryA*, SKeyEntryALess comp)
+-{
+-    for (SKeyEntryA* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, SKeyEntryA(*i), comp);
+-}
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#include "engine/EHeroAbility.h"
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++template void __fastcall std::__unguarded_insertion_sort_aux(std::pair<long,EHeroAbility>*, std::pair<long,EHeroAbility>*, std::pair<long,EHeroAbility>*, CKeyPairCompareLess<long,EHeroAbility>);
+diff --git a/rebuild/src/compiled/00/5f/std_unguardedinsertionsortaux_005f85f1.cpp b/rebuild/src/compiled/00/5f/std_unguardedinsertionsortaux_005f85f1.cpp
+index ecec121729..27b9a85bb9 100644
+--- a/rebuild/src/compiled/00/5f/std_unguardedinsertionsortaux_005f85f1.cpp
++++ b/rebuild/src/compiled/00/5f/std_unguardedinsertionsortaux_005f85f1.cpp
+@@ -1,34 +1,10 @@
+-// std::__unguarded_insertion_sort_aux(SKeyEntryB* first, SKeyEntryB* last, SKeyEntryB*, SKeyEntryBLess comp) -- unguarded insertion sort of 8-byte {long key, word} pairs ordered by key
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F85F1, length 45 bytes (unaligned entry: a size-optimised TU).
+-// Leaf: __unguarded_insertion_sort_aux
+-// Label correction: the catalog "_Destroy_range<std::allocator<std::pair<unsigned long, CAnimationEntry>>>" is
+-// propagated (CAnimationEntry is 16 bytes; these elements are 8). Its caller 0x005FA0AC is STLport
+-// `__final_insertion_sort` (`and eax,-8 ; cmp eax,80h` = 16 elements of 8 bytes; it pushes the null value-type pointer
+-// `push 0` and the comparator), so this is `__unguarded_insertion_sort_aux(first, last, _Tp*, comp)`: for every element
+-// `__unguarded_linear_insert(i, _Tp(*i), comp)` @ 0x005F7D15 (it shifts while `val.first < prev.first`, signed, `ret 0Ch`).
+-// Byte-identical twin of 0x005F85AB (another instantiation of the same template); the element and comparator classes
+-// are not identified, so they are modelled as a pair<long, long> and an empty key comparator.
+-// Convention: LTCG register form -- first in ecx, last in edx; the value-type pointer and the 4-byte empty comparator on
+-// the stack (`ret 8`).
+-// Callees: std::__unguarded_linear_insert @ 0x005F7D15.
+-// Pragma: optimize("s") -- the loop is entered by a jump to its bottom test, the comparator is pushed straight from
+-// memory and the 8-byte argument slot is made by `push ecx ; push ecx`; the STLport pair's memberwise user copy
+-// constructor builds the value in that slot through eax.
++// std::__unguarded_insertion_sort_aux(first, last, T*, comp) over pair<long, long>*
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@JJ@std@@U12@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@00V?$CKeyPairCompareLess@JJ@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005F85F1, 45 bytes, size TU (unaligned entry).
++// Identity: called only by __final_insertion_sort 0x005FA07F. Twin of 0x005F85AB (pair<long, EHeroAbility>).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004E415D / 0x004DFD60.
+ #pragma optimize("s", on)
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair& o) : first(o.first), second(o.second) { }
+-};
+-}
+-typedef std::pair<long, long> SKeyEntryB;
+-struct SKeyEntryBLess { };              // empty comparator: orders by `first`
+-namespace std {
+-void __fastcall __unguarded_linear_insert(SKeyEntryB* last, SKeyEntryB val, SKeyEntryBLess comp);   // 0x005F7D15
+-void __fastcall __unguarded_insertion_sort_aux(SKeyEntryB* first, SKeyEntryB* last, SKeyEntryB*, SKeyEntryBLess comp)
+-{
+-    for (SKeyEntryB* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, SKeyEntryB(*i), comp);
+-}
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++template void __fastcall std::__unguarded_insertion_sort_aux(std::pair<long,long>*, std::pair<long,long>*, std::pair<long,long>*, CKeyPairCompareLess<long,long>);
+diff --git a/rebuild/src/compiled/00/66/CPackedUIntArray_CPackedUIntArray_0066c000.cpp b/rebuild/src/compiled/00/66/CPackedUIntArray_CPackedUIntArray_0066c000.cpp
+index 7402a0d29c..2953307e88 100644
+--- a/rebuild/src/compiled/00/66/CPackedUIntArray_CPackedUIntArray_0066c000.cpp
++++ b/rebuild/src/compiled/00/66/CPackedUIntArray_CPackedUIntArray_0066c000.cpp
+@@ -1,21 +1,11 @@
+-// CPackedUIntArray::~CPackedUIntArray() -- releases the packed word buffer with delete[] and clears the buffer pointer and the element count
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C000, length 29 bytes.
+-// Callees: operator delete[] @ 0x00BFEB1C.
+-// Shape: `push [esi] ; call delete[] ; add esp,4` is `delete[] m_pData` on a scalar element type (no
+-// count cookie, no destructor iterator), then two immediate zero stores in declaration order. Only
+-// the first two words are touched, so this body is a two-word {buffer, count} array; the full
+-// CPackedUIntArray destructor at 0x00A629D0 also clears +8/+0xc. The label is propagated over the
+-// byte-identical twin at 0x0066C150 (no direct callers of either).
+-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it)
+-struct CPackedUIntArray {
+-    unsigned long* m_pData;                 // +0x00 packed words (new[])
+-    unsigned long  m_count;                 // +0x04
+-    ~CPackedUIntArray();
+-};
+-
+-CPackedUIntArray::~CPackedUIntArray()
+-{
+-    delete[] m_pData;
+-    m_pData = 0;
+-    m_count = 0;
+-}
+\ No newline at end of file
++// CSmallVector<NAnimationEvents::CEvent, 32>::~CSmallVector() -- release the event block with delete[] and clear the pointer and the size
++// Leaf: ??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066C000, 29 bytes, thiscall. Callee: operator delete[] 0x00BFEB1C.
++// Name: FableWin.pdb ??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ (0x01E80A10), in the CTCSoundPlayer run of that build as here:
++//   the only user of the element in this TU is CTCSoundPlayer::PlayAllSoundEvents 0x0066B370, which expands the same body at 0x0066BA15 on its
++//   local CSmallVector<NAnimationEvents::CEvent, 32>. Neighbours: 8-byte element index 0x0066C140 and end() 0x0066C170 (sizeof CEvent = 8).
++//   No caller: retail keeps the out-of-line copy of the member this TU expands.
++// Respell (link-first, LINK_OWN_NAMES): was ??1CPackedUIntArray@@QAE@XZ on a row-local two-word class; that name is 0x00A62AC0's.
++#include "engine/CSmallVector.h"
++#include "engine/NAnimationEvents_CEvent.h"
++template CSmallVector<NAnimationEvents::CEvent, 32>::~CSmallVector();
+diff --git a/rebuild/src/compiled/00/66/CPackedUIntArray_CPackedUIntArray_0066c150.cpp b/rebuild/src/compiled/00/66/CPackedUIntArray_CPackedUIntArray_0066c150.cpp
+index 948dad2f51..c9a6f5b8b1 100644
+--- a/rebuild/src/compiled/00/66/CPackedUIntArray_CPackedUIntArray_0066c150.cpp
++++ b/rebuild/src/compiled/00/66/CPackedUIntArray_CPackedUIntArray_0066c150.cpp
+@@ -1,21 +1,13 @@
+-// CPackedUIntArray::~CPackedUIntArray() -- releases the packed word buffer with delete[] and clears the buffer pointer and the element count
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C150, length 29 bytes.
+-// Callees: operator delete[] @ 0x00BFEB1C.
+-// Shape: `push [esi] ; call delete[] ; add esp,4` is `delete[] m_pData` on a scalar element type (no
+-// count cookie, no destructor iterator), then two immediate zero stores in declaration order. Only
+-// the first two words are touched, so this body is a two-word {buffer, count} array; the full
+-// CPackedUIntArray destructor at 0x00A629D0 also clears +8/+0xc. The label is propagated over the
+-// byte-identical twin at 0x0066C000 (no direct callers of either).
+-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it)
+-struct CPackedUIntArray {
+-    unsigned long* m_pData;                 // +0x00 packed words (new[])
+-    unsigned long  m_count;                 // +0x04
+-    ~CPackedUIntArray();
+-};
+-
+-CPackedUIntArray::~CPackedUIntArray()
+-{
+-    delete[] m_pData;
+-    m_pData = 0;
+-    m_count = 0;
+-}
+\ No newline at end of file
++// CSmallVector<NAnimationEvents::CEvent, 32>::Clear() -- release the event block with delete[] and clear the pointer and the size
++// Leaf: ?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066C150, 29 bytes, thiscall. Callee: operator delete[] 0x00BFEB1C.
++// Name: FableWin.pdb ?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ (0x01E80B50), in the CTCSoundPlayer run of that build as here.
++//   Two equal bodies, 0x0066C000 and 0x0066C150; FableWin has the destructor (0x01E80A10) before begin / end and Clear after them, and
++//   retail has 0x0066C000 before and 0x0066C150 after the subobject accessors, so this one is Clear (placement by order).
++//   No caller: retail keeps the out-of-line copy of the member this TU expands.
++// Respell (link-first, LINK_OWN_NAMES): was ??1CPackedUIntArray@@QAE@XZ on a row-local two-word class; that name is 0x00A62AC0's.
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
++#include "engine/CSmallVector.h"
++#include "engine/NAnimationEvents_CEvent.h"
++template void CSmallVector<NAnimationEvents::CEvent, 32>::Clear();
+diff --git a/rebuild/src/compiled/00/9e/CTBaseSingleton_ScalarDeletingDestructor_009edb70.cpp b/rebuild/src/compiled/00/9e/CTBaseSingleton_ScalarDeletingDestructor_009edb70.cpp
+index f1c373e746..638586bf33 100644
+--- a/rebuild/src/compiled/00/9e/CTBaseSingleton_ScalarDeletingDestructor_009edb70.cpp
++++ b/rebuild/src/compiled/00/9e/CTBaseSingleton_ScalarDeletingDestructor_009edb70.cpp
+@@ -1,26 +1,25 @@
+-// CTBaseSingleton::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCTBaseSingleton@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EDB70, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CTBaseSingleton::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CTBaseSingleton() {}`: it
+-// restores the class's vtable (0x0129C44C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CTBaseSingleton {
+-    virtual ~CTBaseSingleton() { }
+-};
++// CTBaseSingleton<CConsole>::`scalar deleting destructor'(unsigned int flags) -- the inline empty destructor (restores the class's
++//   vtable), then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EDB70, 31 bytes, thiscall `ret 4`; slot 0 of ??_7?$CTBaseSingleton@VCConsole@@@@6B@ 0x0129C44C
++//   (its RTTI type name is .?AV?$CTBaseSingleton@VCConsole@@@@).
++// Name: Ego_d ??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z; Ego_r.pdb (0x00B41800) and FableWin.pdb list the ??_E alias.
++//   Callee: operator delete 0x00BFE9BC.
++// Respell (link-first, LINK_OWN_NAMES): was ??_GCTBaseSingleton@@UAEPAXI@Z, a deleting destructor of a row-local non-template
++//   `struct CTBaseSingleton` that four rows shared. Same form as the landed row 0x009C5B60 (CTBaseSingleton<CFileInstaller>).
++#define FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32
++#include <new>
++#include "engine/CTBaseSingleton.h"
++class CConsole;
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail: a TU-internal class whose implicit constructor runs the singleton base's inline protected constructor
++// (its vtable store), so this object emits ??_7?$CTBaseSingleton@VCConsole@@@@6B@ and with it this deleting destructor as pick-any
++// COMDATs (GOTCHAS nf86 / nf88; retail's 0x009EDB70 is that copy). Internal to this TU; never called.
++struct __declspec(novtable) ProbeCConsoleSingleton : CTBaseSingleton<CConsole> {
++};
++void ReferenceCConsoleSingletonVtable(void* where)
+ {
+-    return new CTBaseSingleton;
++    new (where) ProbeCConsoleSingleton;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9f/CTBaseSingleton_ScalarDeletingDestructor_009f0710.cpp b/rebuild/src/compiled/00/9f/CTBaseSingleton_ScalarDeletingDestructor_009f0710.cpp
+index c806c2b00f..4f441fc13b 100644
+--- a/rebuild/src/compiled/00/9f/CTBaseSingleton_ScalarDeletingDestructor_009f0710.cpp
++++ b/rebuild/src/compiled/00/9f/CTBaseSingleton_ScalarDeletingDestructor_009f0710.cpp
+@@ -1,26 +1,25 @@
+-// CTBaseSingleton::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCTBaseSingleton@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F0710, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CTBaseSingleton::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CTBaseSingleton() {}`: it
+-// restores the class's vtable (0x0129C75C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CTBaseSingleton {
+-    virtual ~CTBaseSingleton() { }
+-};
++// CTBaseSingleton<CCodeSectionManager>::`scalar deleting destructor'(unsigned int flags) -- the inline empty destructor (restores the class's
++//   vtable), then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_G?$CTBaseSingleton@VCCodeSectionManager@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009F0710, 31 bytes, thiscall `ret 4`; slot 0 of ??_7?$CTBaseSingleton@VCCodeSectionManager@@@@6B@ 0x0129C75C
++//   (its RTTI type name is .?AV?$CTBaseSingleton@VCCodeSectionManager@@@@).
++// Name: Ego_r.pdb ??_G?$CTBaseSingleton@VCCodeSectionManager@@@@UAEPAXI@Z (0x00B42AA0); FableWin.pdb lists the ??_E alias (0x03168BD0).
++//   Callee: operator delete 0x00BFE9BC.
++// Respell (link-first, LINK_OWN_NAMES): was ??_GCTBaseSingleton@@UAEPAXI@Z, a deleting destructor of a row-local non-template
++//   `struct CTBaseSingleton` that four rows shared. Same form as the landed row 0x009C5B60 (CTBaseSingleton<CFileInstaller>).
++#define FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32
++#include <new>
++#include "engine/CTBaseSingleton.h"
++class CCodeSectionManager;
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail: a TU-internal class whose implicit constructor runs the singleton base's inline protected constructor
++// (its vtable store), so this object emits ??_7?$CTBaseSingleton@VCCodeSectionManager@@@@6B@ and with it this deleting destructor as pick-any
++// COMDATs (GOTCHAS nf86 / nf88; retail's 0x009F0710 is that copy). Internal to this TU; never called.
++struct __declspec(novtable) ProbeCCodeSectionManagerSingleton : CTBaseSingleton<CCodeSectionManager> {
++};
++void ReferenceCCodeSectionManagerSingletonVtable(void* where)
+ {
+-    return new CTBaseSingleton;
++    new (where) ProbeCCodeSectionManagerSingleton;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/46/CAppearanceModifierGraphics_CAppearanceModifierGraphics_0046fedb_test.cpp b/rebuild/tests/00/46/CAppearanceModifierGraphics_CAppearanceModifierGraphics_0046fedb_test.cpp
+index fe09c18bb5..31698fbcdb 100644
+--- a/rebuild/tests/00/46/CAppearanceModifierGraphics_CAppearanceModifierGraphics_0046fedb_test.cpp
++++ b/rebuild/tests/00/46/CAppearanceModifierGraphics_CAppearanceModifierGraphics_0046fedb_test.cpp
+@@ -1,39 +1,28 @@
+-#include "rebuild_abi.h"
++// Calls the row 0x0046FEDB: a buffer is freed once, an empty array frees nothing.
+ #include <stdio.h>
+-
+-struct CActiveFile {
+-    void* field0;
+-};
+-
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_APPEARANCE_MODIFIER_LIFETIME
++#include "engine/CAppearanceModifierGraphics.h"
+ static int g_freed = 0;
+ static void* g_last = 0;
+-
+-extern void __fastcall OnReadFinished_0046fedb(CActiveFile* thisptr);
+-
+ static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
+ extern "C" void __cdecl free(void* p)
+ {
+     if (!g_free_hook) return;
+-    g_freed = 1;
++    ++g_freed;
+     g_last = p;
+ }
+-
++union Storage { void* words[3]; };
+ int main()
+ {
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+     int dummy = 0;
+-    CActiveFile a;
+-    a.field0 = &dummy;
+-    OnReadFinished_0046fedb(&a);
+-
+-    CActiveFile b;
+-    b.field0 = 0;
+-    OnReadFinished_0046fedb(&b);
+-
+-    if (g_freed == 1 && g_last == &dummy) {
+-        printf("PASS_0046fedb\n");
+-    } else {
+-        printf("FAIL\n");
+-    }
+-    return 0;
+-}
+\ No newline at end of file
++    Storage full = { { &dummy, 0, 0 } };
++    Storage empty = { { 0, 0, 0 } };
++    g_free_hook = 1;
++    ((CAppearanceModifierGraphics*)&full)->~CAppearanceModifierGraphics();
++    ((CAppearanceModifierGraphics*)&empty)->~CAppearanceModifierGraphics();
++    g_free_hook = 0;
++    bool ok = g_freed == 1 && g_last == &dummy;
++    printf(ok ? "PASS_0046fedb\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/46/CIndexBuffer_CIndexBuffer_0046fece_test.cpp b/rebuild/tests/00/46/CIndexBuffer_CIndexBuffer_0046fece_test.cpp
+index df0fbbc3a0..9dabdc176d 100644
+--- a/rebuild/tests/00/46/CIndexBuffer_CIndexBuffer_0046fece_test.cpp
++++ b/rebuild/tests/00/46/CIndexBuffer_CIndexBuffer_0046fece_test.cpp
+@@ -1,35 +1,15 @@
+-// Behaviour test for CIndexBuffer ctor @ 0x0046fece
++// Calls the row 0x0046FECE on storage filled with a pattern: the three words of the empty array become 0.
+ #include <stdio.h>
+ #include <new>
+-
+-class CIndexBuffer { public:
+-    void* a;
+-    void* b;
+-    void* c;
+-    CIndexBuffer();
+-};
+-
+-CIndexBuffer::CIndexBuffer() {
+-    a = 0;
+-    b = 0;
+-    c = 0;
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_APPEARANCE_MODIFIER_LIFETIME
++#include "engine/CAppearanceModifierGraphics.h"
++union Storage { void* words[3]; };
++int main()
++{
++    Storage s = { { (void*)0xDEADBEEF, (void*)0xCAFEBABE, (void*)0x12345678 } };
++    CAppearanceModifierGraphics* p = new (&s) CAppearanceModifierGraphics;
++    bool ok = (void*)p == (void*)&s && s.words[0] == 0 && s.words[1] == 0 && s.words[2] == 0;
++    printf(ok ? "OK_0x0046fece\n" : "FAIL\n");
++    return ok ? 0 : 1;
+ }
+-
+-int main() {
+-    // Raw storage pre-filled with garbage so a no-op ctor would fail the test.
+-    void* raw[3];
+-    raw[0] = (void*)0xDEADBEEF;
+-    raw[1] = (void*)0xCAFEBABE;
+-    raw[2] = (void*)0x12345678;
+-
+-    // Placement-new invokes the ctor with this=ecx (__fastcall / __fastcall).
+-    CIndexBuffer* p = new (raw) CIndexBuffer;
+-
+-    if (p->a == 0 && p->b == 0 && p->c == 0 &&
+-        raw[0] == 0 && raw[1] == 0 && raw[2] == 0) {
+-        printf("OK_0x0046fece\n");
+-        return 0;
+-    }
+-    printf("FAIL a=%p b=%p c=%p\n", p->a, p->b, p->c);
+-    return 1;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/4e/CIndexBuffer_CIndexBuffer_004ea2ae_test.cpp b/rebuild/tests/00/4e/CIndexBuffer_CIndexBuffer_004ea2ae_test.cpp
+index 98f5b5476d..a530804aa6 100644
+--- a/rebuild/tests/00/4e/CIndexBuffer_CIndexBuffer_004ea2ae_test.cpp
++++ b/rebuild/tests/00/4e/CIndexBuffer_CIndexBuffer_004ea2ae_test.cpp
+@@ -1,47 +1,24 @@
++// Calls the row 0x004EA2AE on storage filled with a pattern: the three words of the empty DefaultVal become 0.
+ #include <stdio.h>
+-
+-class CIndexBuffer { public:
+-    unsigned int m_field0;
+-    unsigned int m_field4;
+-    unsigned int m_field8;
+-};
+-
+-// Standalone transcription of the ctor under test (this=ecx via __fastcall,
+-// returns this in eax). Same body the source_cpp ctor lowers to.
+-__declspec(naked) void __fastcall CIndexBuffer_ctor()
+-{
+-    __asm {
+-        mov eax, ecx
+-        xor ecx, ecx
+-        mov [eax], ecx
+-        mov [eax+4], ecx
+-        mov [eax+8], ecx
+-        ret
+-    }
+-}
+-
++#include <new>
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CREPLACEABLEMESHDEF_PASS22
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "fable_string.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CReplaceableMeshDef.h"
++template <> CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::CPersistTraits();   // the row
++union Storage { unsigned long words[3]; };
+ int main()
+ {
+-    CIndexBuffer obj;
+-    obj.m_field0 = 0xDEADBEEF;
+-    obj.m_field4 = 0xCAFEBABE;
+-    obj.m_field8 = 0x12345678;
+-
+-    void* self = &obj;
+-    void* result = 0;
+-
+-    __asm {
+-        mov ecx, self
+-        call CIndexBuffer_ctor
+-        mov result, eax
+-    }
+-
+-    if (obj.m_field0 != 0) { printf("FAIL field0=%08x\n", obj.m_field0); return 1; }
+-    if (obj.m_field4 != 0) { printf("FAIL field4=%08x\n", obj.m_field4); return 1; }
+-    if (obj.m_field8 != 0) { printf("FAIL field8=%08x\n", obj.m_field8); return 1; }
+-    if (result != self)    { printf("FAIL ret mismatch\n"); return 1; }
+-
+-    printf("OK_0x004ea2ae field0=%u field4=%u field8=%u ret==this\n",
+-           obj.m_field0, obj.m_field4, obj.m_field8);
+-    return 0;
+-}
+\ No newline at end of file
++    Storage s = { { 0xDEADBEEF, 0xCAFEBABE, 0x12345678 } };
++    void* p = new (&s) CPersistTraits<NGraphicAppearance::CReplaceableMeshes>;
++    bool ok = p == (void*)&s && s.words[0] == 0 && s.words[1] == 0 && s.words[2] == 0;
++    // the storage is left as it is: the array is empty
++    printf(ok ? "OK_0x004ea2ae\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33_test.cpp b/rebuild/tests/00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33_test.cpp
+index ca63a4119d..c9975576e3 100644
+--- a/rebuild/tests/00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33_test.cpp
++++ b/rebuild/tests/00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33_test.cpp
+@@ -1,43 +1,58 @@
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++#include "engine/CContextSensitivePriorityCompare.h"
+ #include <cstdio>
+-#include "rebuild_abi.h"
+ 
+-struct CThingHeapElem { char _[8]; };
+-
+-extern void FABLE_FASTCALL heap_build_44_00594b59(CThingHeapElem*, CThingHeapElem*, void*);
+-extern void FABLE_FASTCALL heap_adjust_45_00593e10(CThingHeapElem*, CThingHeapElem*, int, void*);
+-void FABLE_FASTCALL make_heap_004711f5(CThingHeapElem*, CThingHeapElem*, void*);
+-
+-static int g_build_calls = 0;
+-static int g_adjust_calls = 0;
+-static CThingHeapElem* g_last_build_first = 0;
+-static CThingHeapElem* g_last_build_last  = 0;
+-
+-void FABLE_FASTCALL heap_build_44_00594b59(CThingHeapElem* f, CThingHeapElem* l, void*) {
+-    g_build_calls++; g_last_build_first = f; g_last_build_last = l;
++// The row's instance of std::__final_insertion_sort is declared only, so the calls below go to the row. Its two callees are defined here and record
++// their arguments.
++namespace std {
++template<class I, class C> void __fastcall __final_insertion_sort(I first, I last, C comp);
++template<class I, class C> void __fastcall __insertion_sort(I first, I last, C comp);
++template<class I, class T, class C> void __fastcall __unguarded_insertion_sort_aux(I first, I last, T*, C comp);
++}
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CElement;
++typedef CContextSensitivePriorityCompare CCompare;
++
++static int g_sort_calls = 0;
++static int g_aux_calls = 0;
++static CElement* g_sort_first = 0;
++static CElement* g_sort_last = 0;
++static CElement* g_aux_first = 0;
++static CElement* g_aux_last = 0;
++static CElement* g_aux_tag = (CElement*)1;
++
++namespace std {
++template<> void __fastcall __insertion_sort(CElement* first, CElement* last, CCompare)                          // 0x00594B59
++{
++    g_sort_calls++; g_sort_first = first; g_sort_last = last;
++}
++template<> void __fastcall __unguarded_insertion_sort_aux(CElement* first, CElement* last, CElement* tag, CCompare)   // 0x00593E10
++{
++    g_aux_calls++; g_aux_first = first; g_aux_last = last; g_aux_tag = tag;
+ }
+-void FABLE_FASTCALL heap_adjust_45_00593e10(CThingHeapElem*, CThingHeapElem*, int, void*) {
+-    g_adjust_calls++;
+ }
+ 
+-int main() {
+-    CThingHeapElem buf[64];  // 512 bytes
++int main()
++{
++    static char buf[64 * 8];
++    CElement* e = (CElement*)buf;
++    int size_ok = (sizeof(CElement) == 8);
+ 
+-    // Small range: 16 elements = 128 bytes -> rounded==0x80, NOT > 0x80 -> else path
+-    make_heap_004711f5(&buf[0], &buf[16], (void*)0x1234);
+-    int small_ok = (g_build_calls == 1 && g_adjust_calls == 0 &&
+-                    g_last_build_first == &buf[0] && g_last_build_last == &buf[16]);
++    // 16 elements: one guarded sort over the whole range
++    std::__final_insertion_sort(e, e + 16, CCompare());
++    int small_ok = (g_sort_calls == 1 && g_aux_calls == 0 && g_sort_first == e && g_sort_last == e + 16);
+ 
+-    // Large range: 17 elements = 136 bytes rounded -> 0x88 > 0x80 -> split path
+-    g_build_calls = 0; g_adjust_calls = 0;
+-    make_heap_004711f5(&buf[0], &buf[17], (void*)0x1234);
+-    int big_ok = (g_build_calls == 1 && g_adjust_calls == 1 &&
+-                  g_last_build_first == &buf[0] &&
+-                  g_last_build_last == (CThingHeapElem*)((char*)&buf[0] + 0x80));
++    // 17 elements: guarded sort of the first 16, unguarded sort of the rest
++    g_sort_calls = 0; g_aux_calls = 0;
++    std::__final_insertion_sort(e, e + 17, CCompare());
++    int big_ok = (g_sort_calls == 1 && g_aux_calls == 1 && g_sort_first == e && g_sort_last == e + 16
++                  && g_aux_first == e + 16 && g_aux_last == e + 17 && g_aux_tag == 0);
+ 
+-    if (small_ok && big_ok) {
++    if (size_ok && small_ok && big_ok)
+         printf("PASS_004711f5_OK\n");
+-    } else {
+-        printf("FAIL small=%d big=%d\n", small_ok, big_ok);
+-    }
++    else
++        printf("FAIL_00594c33 size=%d small=%d big=%d\n", size_ok, small_ok, big_ok);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b_test.cpp b/rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b_test.cpp
+index 9a40e04632..43af9b62a1 100644
+--- a/rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b_test.cpp
++++ b/rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b_test.cpp
+@@ -1,43 +1,56 @@
+ #include <cstdio>
+-#include "rebuild_abi.h"
+ 
+-struct CThingHeapElem { char _[8]; };
+-
+-extern void FABLE_FASTCALL heap_build_44_005f9cde(CThingHeapElem*, CThingHeapElem*, void*);
+-extern void FABLE_FASTCALL heap_adjust_45_005f85ab(CThingHeapElem*, CThingHeapElem*, int, void*);
+-void FABLE_FASTCALL make_heap_004711f5(CThingHeapElem*, CThingHeapElem*, void*);
+-
+-static int g_build_calls = 0;
+-static int g_adjust_calls = 0;
+-static CThingHeapElem* g_last_build_first = 0;
+-static CThingHeapElem* g_last_build_last  = 0;
+-
+-void FABLE_FASTCALL heap_build_44_005f9cde(CThingHeapElem* f, CThingHeapElem* l, void*) {
+-    g_build_calls++; g_last_build_first = f; g_last_build_last = l;
++// The row's instance of std::__final_insertion_sort is declared only, so the calls below go to the row. Its two callees are defined here and record
++// their arguments. Only the names and sizes of the types count.
++namespace std {
++template<class T1, class T2> struct pair { T1 first; T2 second; };
++template<class I, class C> void __fastcall __final_insertion_sort(I first, I last, C comp);
++template<class I, class C> void __fastcall __insertion_sort(I first, I last, C comp);
++template<class I, class T, class C> void __fastcall __unguarded_insertion_sort_aux(I first, I last, T*, C comp);
++}
++enum EHeroAbility { HERO_ABILITY_NONE };
++template<class K, class V> class CKeyPairCompareLess { };
++typedef std::pair<long, EHeroAbility> CElement;
++typedef CKeyPairCompareLess<long, EHeroAbility> CCompare;
++
++static int g_sort_calls = 0;
++static int g_aux_calls = 0;
++static CElement* g_sort_first = 0;
++static CElement* g_sort_last = 0;
++static CElement* g_aux_first = 0;
++static CElement* g_aux_last = 0;
++static CElement* g_aux_tag = (CElement*)1;
++
++namespace std {
++template<> void __fastcall __insertion_sort(CElement* first, CElement* last, CCompare)                          // 0x005F9CDE
++{
++    g_sort_calls++; g_sort_first = first; g_sort_last = last;
++}
++template<> void __fastcall __unguarded_insertion_sort_aux(CElement* first, CElement* last, CElement* tag, CCompare)   // 0x005F85AB
++{
++    g_aux_calls++; g_aux_first = first; g_aux_last = last; g_aux_tag = tag;
+ }
+-void FABLE_FASTCALL heap_adjust_45_005f85ab(CThingHeapElem*, CThingHeapElem*, int, void*) {
+-    g_adjust_calls++;
+ }
+ 
+-int main() {
+-    CThingHeapElem buf[64];  // 512 bytes
++int main()
++{
++    static char buf[64 * 8];
++    CElement* e = (CElement*)buf;
++    int size_ok = (sizeof(CElement) == 8);
+ 
+-    // Small range: 16 elements = 128 bytes -> rounded==0x80, NOT > 0x80 -> else path
+-    make_heap_004711f5(&buf[0], &buf[16], (void*)0x1234);
+-    int small_ok = (g_build_calls == 1 && g_adjust_calls == 0 &&
+-                    g_last_build_first == &buf[0] && g_last_build_last == &buf[16]);
++    // 16 elements: one guarded sort over the whole range
++    std::__final_insertion_sort(e, e + 16, CCompare());
++    int small_ok = (g_sort_calls == 1 && g_aux_calls == 0 && g_sort_first == e && g_sort_last == e + 16);
+ 
+-    // Large range: 17 elements = 136 bytes rounded -> 0x88 > 0x80 -> split path
+-    g_build_calls = 0; g_adjust_calls = 0;
+-    make_heap_004711f5(&buf[0], &buf[17], (void*)0x1234);
+-    int big_ok = (g_build_calls == 1 && g_adjust_calls == 1 &&
+-                  g_last_build_first == &buf[0] &&
+-                  g_last_build_last == (CThingHeapElem*)((char*)&buf[0] + 0x80));
++    // 17 elements: guarded sort of the first 16, unguarded sort of the rest
++    g_sort_calls = 0; g_aux_calls = 0;
++    std::__final_insertion_sort(e, e + 17, CCompare());
++    int big_ok = (g_sort_calls == 1 && g_aux_calls == 1 && g_sort_first == e && g_sort_last == e + 16
++                  && g_aux_first == e + 16 && g_aux_last == e + 17 && g_aux_tag == 0);
+ 
+-    if (small_ok && big_ok) {
++    if (size_ok && small_ok && big_ok)
+         printf("PASS_004711f5_OK\n");
+-    } else {
+-        printf("FAIL small=%d big=%d\n", small_ok, big_ok);
+-    }
++    else
++        printf("FAIL_005fa03b size=%d small=%d big=%d\n", size_ok, small_ok, big_ok);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f_test.cpp b/rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f_test.cpp
+index 09ec268290..ffbd9cc35a 100644
+--- a/rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f_test.cpp
++++ b/rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f_test.cpp
+@@ -1,43 +1,55 @@
+ #include <cstdio>
+-#include "rebuild_abi.h"
+ 
+-struct CThingHeapElem { char _[8]; };
+-
+-extern void FABLE_FASTCALL heap_build_44_005f9d16(CThingHeapElem*, CThingHeapElem*, void*);
+-extern void FABLE_FASTCALL heap_adjust_45_005f85f1(CThingHeapElem*, CThingHeapElem*, int, void*);
+-void FABLE_FASTCALL make_heap_004711f5(CThingHeapElem*, CThingHeapElem*, void*);
+-
+-static int g_build_calls = 0;
+-static int g_adjust_calls = 0;
+-static CThingHeapElem* g_last_build_first = 0;
+-static CThingHeapElem* g_last_build_last  = 0;
+-
+-void FABLE_FASTCALL heap_build_44_005f9d16(CThingHeapElem* f, CThingHeapElem* l, void*) {
+-    g_build_calls++; g_last_build_first = f; g_last_build_last = l;
++// The row's instance of std::__final_insertion_sort is declared only, so the calls below go to the row. Its two callees are defined here and record
++// their arguments. Only the names and sizes of the types count.
++namespace std {
++template<class T1, class T2> struct pair { T1 first; T2 second; };
++template<class I, class C> void __fastcall __final_insertion_sort(I first, I last, C comp);
++template<class I, class C> void __fastcall __insertion_sort(I first, I last, C comp);
++template<class I, class T, class C> void __fastcall __unguarded_insertion_sort_aux(I first, I last, T*, C comp);
++}
++template<class K, class V> class CKeyPairCompareLess { };
++typedef std::pair<long, long> CElement;
++typedef CKeyPairCompareLess<long, long> CCompare;
++
++static int g_sort_calls = 0;
++static int g_aux_calls = 0;
++static CElement* g_sort_first = 0;
++static CElement* g_sort_last = 0;
++static CElement* g_aux_first = 0;
++static CElement* g_aux_last = 0;
++static CElement* g_aux_tag = (CElement*)1;
++
++namespace std {
++template<> void __fastcall __insertion_sort(CElement* first, CElement* last, CCompare)                          // 0x005F9D16
++{
++    g_sort_calls++; g_sort_first = first; g_sort_last = last;
++}
++template<> void __fastcall __unguarded_insertion_sort_aux(CElement* first, CElement* last, CElement* tag, CCompare)   // 0x005F85F1
++{
++    g_aux_calls++; g_aux_first = first; g_aux_last = last; g_aux_tag = tag;
+ }
+-void FABLE_FASTCALL heap_adjust_45_005f85f1(CThingHeapElem*, CThingHeapElem*, int, void*) {
+-    g_adjust_calls++;
+ }
+ 
+-int main() {
+-    CThingHeapElem buf[64];  // 512 bytes
++int main()
++{
++    static char buf[64 * 8];
++    CElement* e = (CElement*)buf;
++    int size_ok = (sizeof(CElement) == 8);
+ 
+-    // Small range: 16 elements = 128 bytes -> rounded==0x80, NOT > 0x80 -> else path
+-    make_heap_004711f5(&buf[0], &buf[16], (void*)0x1234);
+-    int small_ok = (g_build_calls == 1 && g_adjust_calls == 0 &&
+-                    g_last_build_first == &buf[0] && g_last_build_last == &buf[16]);
++    // 16 elements: one guarded sort over the whole range
++    std::__final_insertion_sort(e, e + 16, CCompare());
++    int small_ok = (g_sort_calls == 1 && g_aux_calls == 0 && g_sort_first == e && g_sort_last == e + 16);
+ 
+-    // Large range: 17 elements = 136 bytes rounded -> 0x88 > 0x80 -> split path
+-    g_build_calls = 0; g_adjust_calls = 0;
+-    make_heap_004711f5(&buf[0], &buf[17], (void*)0x1234);
+-    int big_ok = (g_build_calls == 1 && g_adjust_calls == 1 &&
+-                  g_last_build_first == &buf[0] &&
+-                  g_last_build_last == (CThingHeapElem*)((char*)&buf[0] + 0x80));
++    // 17 elements: guarded sort of the first 16, unguarded sort of the rest
++    g_sort_calls = 0; g_aux_calls = 0;
++    std::__final_insertion_sort(e, e + 17, CCompare());
++    int big_ok = (g_sort_calls == 1 && g_aux_calls == 1 && g_sort_first == e && g_sort_last == e + 16
++                  && g_aux_first == e + 16 && g_aux_last == e + 17 && g_aux_tag == 0);
+ 
+-    if (small_ok && big_ok) {
++    if (size_ok && small_ok && big_ok)
+         printf("PASS_004711f5_OK\n");
+-    } else {
+-        printf("FAIL small=%d big=%d\n", small_ok, big_ok);
+-    }
++    else
++        printf("FAIL_005fa07f size=%d small=%d big=%d\n", size_ok, small_ok, big_ok);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c000_test.cpp b/rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c000_test.cpp
+index 62d111eeba..e2f2299512 100644
+--- a/rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c000_test.cpp
++++ b/rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c000_test.cpp
+@@ -1,32 +1,27 @@
++// Row 0x0066C000, release by the destructor: the event block is released, the pointer and the size are cleared; a second call on the empty vector does no harm.
+ #include <cstdio>
+-
+-// CPackedUIntArray destructor (0066c000): delete[] the word buffer, then clear the pointer and the count.
+-struct CPackedUIntArray {
+-    unsigned long* m_pData;
+-    unsigned long  m_count;
+-    ~CPackedUIntArray();
++#include <new>
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
++#include "engine/CSmallVector.h"
++#include "engine/NAnimationEvents_CEvent.h"
++struct Probe : CSmallVector<NAnimationEvents::CEvent, 32> {
++    void Fill(long n) { Allocate(n); }
++    void CallClear() { Clear(); }
++    bool Empty() const { return Start == 0 && Size == 0; }
++    void Run() { typedef CSmallVector<NAnimationEvents::CEvent, 32> Base; ((Base*)this)->~CSmallVector(); }
+ };
+-CPackedUIntArray::~CPackedUIntArray()
+-{
+-    delete[] m_pData;
+-    m_pData = 0;
+-    m_count = 0;
+-}
+-
+ int main()
+ {
+-    CPackedUIntArray* a = new CPackedUIntArray;
+-    a->m_pData = new unsigned long[4];
+-    a->m_count = 4;
+-    a->~CPackedUIntArray();
+-    bool ok = a->m_pData == 0 && a->m_count == 0;
+-    a->~CPackedUIntArray();                     // delete[] of the cleared null buffer is harmless
+-    ok = ok && a->m_pData == 0;
+-    operator delete(a);
+-    if (!ok) {
+-        std::printf("0066c000_TEST FAIL\n");
+-        return 1;
+-    }
+-    std::printf("0066c000_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Probe* v = (Probe*)operator new(sizeof(Probe));
++    new (v) Probe;
++    v->Fill(4);
++    bool ok = !v->Empty();
++    v->Run();
++    ok = ok && v->Empty();
++    v->Run();
++    ok = ok && v->Empty();
++    operator delete(v);
++    std::printf(ok ? "0066c000_TEST PASS\n" : "0066c000_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c150_test.cpp b/rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c150_test.cpp
+index c5070fa595..0a1797742f 100644
+--- a/rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c150_test.cpp
++++ b/rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c150_test.cpp
+@@ -1,32 +1,27 @@
++// Row 0x0066C150, release by Clear: the event block is released, the pointer and the size are cleared; a second call on the empty vector does no harm.
+ #include <cstdio>
+-
+-// CPackedUIntArray destructor (0066c150): delete[] the word buffer, then clear the pointer and the count.
+-struct CPackedUIntArray {
+-    unsigned long* m_pData;
+-    unsigned long  m_count;
+-    ~CPackedUIntArray();
++#include <new>
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
++#include "engine/CSmallVector.h"
++#include "engine/NAnimationEvents_CEvent.h"
++struct Probe : CSmallVector<NAnimationEvents::CEvent, 32> {
++    void Fill(long n) { Allocate(n); }
++    void CallClear() { Clear(); }
++    bool Empty() const { return Start == 0 && Size == 0; }
++    void Run() { Clear(); }
+ };
+-CPackedUIntArray::~CPackedUIntArray()
+-{
+-    delete[] m_pData;
+-    m_pData = 0;
+-    m_count = 0;
+-}
+-
+ int main()
+ {
+-    CPackedUIntArray* a = new CPackedUIntArray;
+-    a->m_pData = new unsigned long[4];
+-    a->m_count = 4;
+-    a->~CPackedUIntArray();
+-    bool ok = a->m_pData == 0 && a->m_count == 0;
+-    a->~CPackedUIntArray();                     // delete[] of the cleared null buffer is harmless
+-    ok = ok && a->m_pData == 0;
+-    operator delete(a);
+-    if (!ok) {
+-        std::printf("0066c150_TEST FAIL\n");
+-        return 1;
+-    }
+-    std::printf("0066c150_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Probe* v = (Probe*)operator new(sizeof(Probe));
++    new (v) Probe;
++    v->Fill(4);
++    bool ok = !v->Empty();
++    v->Run();
++    ok = ok && v->Empty();
++    v->Run();
++    ok = ok && v->Empty();
++    operator delete(v);
++    std::printf(ok ? "0066c150_TEST PASS\n" : "0066c150_TEST FAIL\n");
++    return ok ? 0 : 1;
++}

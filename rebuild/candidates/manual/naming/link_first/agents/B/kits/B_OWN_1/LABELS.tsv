@@ -1,0 +1,24 @@
+address	name	evidence
+004360f0	CTBaseSingleton<CEngineManager>::`scalar deleting destructor'	Ego_r.pdb; slot 0 of 0x0123156C, whose RTTI names the class
+004a7d00	CTBaseSingleton<CSkeletalMorphResourceManager>::`scalar deleting destructor'	FableWin.pdb; slot 0 of 0x01238C50, whose RTTI names the class
+009edb70	CTBaseSingleton<CConsole>::`scalar deleting destructor'	Ego_d; slot 0 of 0x0129C44C, whose RTTI names the class
+009f0710	CTBaseSingleton<CCodeSectionManager>::`scalar deleting destructor'	Ego_r.pdb; slot 0 of 0x0129C75C, whose RTTI names the class
+0046fece	CAppearanceModifierGraphics::CAppearanceModifierGraphics	FableWin.pdb; the only caller 0x0046FE40 binds it
+0046fedb	CAppearanceModifierGraphics::~CAppearanceModifierGraphics	FableWin.pdb; the only caller 0x0046FE40 binds it
+004ea2ae	CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::CPersistTraits	FableWin.pdb; the only caller 0x004EA21E binds it
+0066c000	CSmallVector<NAnimationEvents::CEvent, 32>::~CSmallVector	FableWin.pdb, CTCSoundPlayer unit order
+0066c150	CSmallVector<NAnimationEvents::CEvent, 32>::Clear	FableWin.pdb, CTCSoundPlayer unit order
+00592dfb	std::pair<long, CDefPointer<const CContextSensitiveItemDef> >::pair	the landed rows of the sort chain (0x00594946 and others) and 0x00591B7F bind this address under this spelling
+00593800	std::__uninitialized_copy	STLport 4.6 _uninitialized.h; its callers 0x00594D36 and 0x00591B7F call it on this element
+0059382b	std::__uninitialized_fill_n	STLport 4.6 _uninitialized.h; its callers 0x00594D36 and 0x00591B7F call it on this element
+00594d36	std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >::_M_insert_overflow	STLport 4.6 _vector.h; the only caller is push_back 0x00594E15 of this vector
+00594e15	std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >::push_back	the landed caller 0x00591B7F (CTCInventory::UpdateContextSensitiveItems) binds this address under this spelling
+0059474e	std::__pop_heap_aux	the landed caller 0x00594B8D (sort_heap) binds this address under this spelling
+00594b59	std::__insertion_sort	STLport 4.6 _algo.c; called only by __final_insertion_sort 0x00594C33, twice; calls the landed __linear_insert 0x00594946 of this element
+00594c33	std::__final_insertion_sort	the landed caller 0x00594ED4 (std::sort) binds this address under this spelling
+005fa03b	std::__final_insertion_sort	the landed caller 0x005FA3DD (std::sort) binds this address under this spelling
+005fa07f	std::__final_insertion_sort	the landed caller 0x005FA41F (std::sort) binds this address under this spelling
+005f85ab	std::__unguarded_insertion_sort_aux	STLport 4.6 _algo.c; called only by 0x005FA03B; calls the landed __unguarded_linear_insert 0x005F7CD0 of this element
+005f85f1	std::__unguarded_insertion_sort_aux	STLport 4.6 _algo.c; called only by __final_insertion_sort 0x005FA07F of this element
+004cbed0	std::__adjust_heap	the landed callers 0x004CC740, 0x004CD130 and 0x004CD370 bind this address under this spelling
+004cb640	std::__push_heap	STLport 4.6 _heap.c; the only caller is __adjust_heap 0x004CBED0 of the same pair and comparator
