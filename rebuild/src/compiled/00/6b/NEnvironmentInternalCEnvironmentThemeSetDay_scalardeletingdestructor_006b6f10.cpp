@@ -10,38 +10,45 @@
 // Callees: std::__destroy_aux<NEnvironmentInternal::CBlendedEnvironmentTheme*> @ 0x006B67A0 (`__fastcall` first/last, the empty __false_type tag by reference,
 //   homed on the flags argument's slot: `lea eax,[esp+8]`), free 0x00BFEA14 (the null-tested
 //   ~_Vector_base deallocate), operator delete 0x00BFE9BC.
-// Layout: local models (no engine header for these classes); STLport 4.6 vector = 12 bytes.
+// Layout: engine/CEnvironmentThemeResourcePallette.h, engine/CBlendedEnvironmentTheme.h; STLport 4.6 vector = 12 bytes.
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 void operator delete(void* block);                      // 0x00BFE9BC
 
-#include "engine/CArray.h"
-
-namespace NEnvironmentInternal {
-class CBlendedEnvironmentTheme {                      // 0x1F4 bytes in retail (TimeOfDay, Colours[19], Scalers[30], TextureSets[3])
-public:
-    unsigned char Data[0x1F4];
-    ~CBlendedEnvironmentTheme();
-};
-}
-namespace NEnvironmentInternal {
-class CEnvironmentThemeSetDay {                        // 12 bytes in retail (Ego_r.pdb: one member)
-public:
-    CArray<CBlendedEnvironmentTheme> Themes;            // +0x0
-};
-}
-
-// Same-TU stand-in for the out-of-line __destroy_aux 0x006B67A0: a plain function above the caller under auto_inline(off)
-// that never touches the tag, so VC7.1 homes the empty tag temporary on the live flags slot as retail does (a declared-only
-// callee opens a `push ecx` frame word; a template stand-in is inlined despite the pragma -- GOTCHAS 2026-10-20).
-namespace std {
-#pragma auto_inline(off)
-void __fastcall __destroy_aux(NEnvironmentInternal::CBlendedEnvironmentTheme* __first, NEnvironmentInternal::CBlendedEnvironmentTheme* __last, const __false_type&)
-{
-    for (; __first != __last; ++__first)
-        _Destroy(__first);
-}
-#pragma auto_inline(on)
-}
+// The out-of-line __destroy_aux 0x006B67A0 is the shared STLport template (fable_containers.h, FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL):
+// its body stays visible, so VC7.1 homes the empty tag temporary on the live flags slot as retail does.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30
+#define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
+#define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30
+#define FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
+#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_ASSIGN
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "engine/CEnvironmentThemeDaySetDef.h"
+#include "engine/CEnvironmentThemeResourcePallette.h"
+#include "engine/CGameDefinitionManager.h"
 
 // __destroy_aux<CEnvironmentThemeSetDay*> (retail 0x006B6FF0, CArray<CEnvironmentThemeSetDay> DaySets): the explicit
 // destructor call that emits the COMDAT.

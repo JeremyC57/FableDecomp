@@ -9,61 +9,18 @@
 // Callees: std::__destroy_aux<AttackParticleAndEndPoints*> @ 0x0076A2A0 (`__fastcall` first/last, the empty __false_type tag by reference,
 //   homed on the flags argument's slot: `lea eax,[esp+8]`), free 0x00BFEA14 (the null-tested
 //   ~_Vector_base deallocate), operator delete 0x00BFE9BC.
-// Layout: local models (no engine header for these classes); STLport 4.6 vector = 12 bytes.
+// Layout: engine/AttackParticleAndEndPoints.h (24 bytes); STLport 4.6 vector = 12 bytes.
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 void operator delete(void* block);                      // 0x00BFE9BC
 
-namespace std {
-struct __false_type { __false_type() { } };
-template <class _Tp> class allocator {
-public:
-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
-};
-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _Tp _M_data;
-};
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-template <class _ForwardIter>
-void __fastcall __destroy_aux(_ForwardIter __first, _ForwardIter __last, const __false_type&);   // out of line
-template <class _ForwardIter> inline void _Destroy(_ForwardIter __first, _ForwardIter __last)
-{
-    __destroy_aux(__first, __last, __false_type());
-}
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Tp* _M_start;                                      // +0x0
-    _Tp* _M_finish;                                     // +0x4
-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;  // +0x8
-    ~_Vector_base()
-    {
-        if (_M_start != 0)
-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
-    }
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
-};
-}   // namespace std
-
-struct AttackParticleAndEndPoints {                    // 0x18 bytes: two CCharStrings, two words, CIntelligentPointer<CThing> +0x10
-    unsigned char Data[0x18];
-    ~AttackParticleAndEndPoints();
-};
-
-// Same-TU stand-in for the out-of-line __destroy_aux 0x0076A2A0: a plain function above the caller under auto_inline(off)
-// that never touches the tag, so VC7.1 homes the empty tag temporary on the live flags slot as retail does (a declared-only
-// callee opens a `push ecx` frame word; a template stand-in is inlined despite the pragma -- GOTCHAS 2026-10-20).
-namespace std {
-#pragma auto_inline(off)
-void __fastcall __destroy_aux(AttackParticleAndEndPoints* __first, AttackParticleAndEndPoints* __last, const __false_type&)
-{
-    for (; __first != __last; ++__first)
-        _Destroy(__first);
-}
-#pragma auto_inline(on)
-}
+// The out-of-line __destroy_aux 0x0076A2A0 is the shared STLport template (fable_containers.h, FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL):
+// its body stays visible, so VC7.1 homes the empty tag temporary on the live flags slot as retail does.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_string.h"
+#include "engine/AttackParticleAndEndPoints.h"
+#include "stlport/fable_containers.h"
 
 // __destroy_aux<vector<AttackParticleAndEndPoints>*> (CTCObjectAugmentations::AttackParticleEffects is a vector of these):
 // the explicit destructor call that emits the COMDAT.

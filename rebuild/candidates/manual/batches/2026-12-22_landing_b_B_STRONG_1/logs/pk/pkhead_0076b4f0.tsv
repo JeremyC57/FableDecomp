@@ -1,0 +1,10 @@
+# leaf ??_G?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEXPAUAttackParticleAndEndPoints@@I@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GAttackParticleAndEndPoints@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@UAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@@Z
+NEQ	NEQ	0076a2a0	a	strong	35	51	y	y	?__destroy_aux@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAUAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?DestroyAttackParticleVector_0076b4f0@@YAXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@Z

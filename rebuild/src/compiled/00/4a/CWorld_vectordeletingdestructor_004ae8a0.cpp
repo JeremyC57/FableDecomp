@@ -10,6 +10,7 @@
 // TU: the CWorld vtables (and so the thunk) are emitted wherever CWorld's ctor or dtor is defined; the body below is the landed
 //   CWorld::~CWorld 0x004A6AB0 source (rebuild/src/compiled/00/4a/NHeroInformationScreensCBase_CBase_004a6ab0.cpp, graded there, not
 //   here). Only the thunk is this row.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // std::__destroy_aux declared (0x004AD9E0)
 #define CWorld CWorldPdb
 #include "engine/CWorld.h"
 #undef CWorld
@@ -205,8 +206,8 @@ class CNavigatorManager : public CBaseClass { public: virtual ~CNavigatorManager
 class CCombatManager : public CBaseClass { public: virtual ~CCombatManager(); };
 class CThingManager : public CBaseClass { public: virtual ~CThingManager(); };
 class CFaction;
-struct CCountedData { CFaction* Data; CCPPointerInfo* Info; };
-struct CFactionPair { unsigned long Key; CCountedData Value; };
+#include "stlport/fable_containers.h"
+typedef std::pair<unsigned long, CCountedPointer<CFaction> > CFactionPair;
 struct CFactionVectorMap {
     CFactionPair* Start; CFactionPair* Finish; CFactionPair* Limit;
     unsigned char Compare; unsigned char Dirty; unsigned char _pad0e[2];
@@ -232,7 +233,6 @@ class CSystemManager { public: unsigned char _pad00[0x74]; CCountedPointer<CMesh
 CSystemManager* __fastcall GFGetSystemManager(); // 0x009A4EC0
 class C3DAnimationManager { public: virtual ~C3DAnimationManager(); };
 
-void __fastcall DestroyFactionRange(CFactionPair*,CFactionPair*,CAllocator&);
 // Name fix (NF569, as 0x004A6AB0's source; agentNF54 there): PGameTimeManager / PBulletTimeManager / PScriptConversationManager are
 //   boost::scoped_ptr<CGameTimeManager> / <CBulletTimeManager> / <CScriptConversationManager> (Ego_r.pdb member types; engine/CWorld.h types
 //   them so) on the shared boost/scoped_ptr.h, whose inline destructor calls boost::checked_delete<T> out of line as __fastcall (opt-in
@@ -251,8 +251,7 @@ template<> struct CScopedPtr<CFactionManager> {
     ~CScopedPtr() {
         if (Ptr) {
             CFactionManager* object=Ptr;
-            CAllocator allocator;
-            DestroyFactionRange(object->Factions.Start,object->Factions.Finish,allocator);
+            std::__destroy_aux(object->Factions.Start,object->Factions.Finish,std::__false_type());
             if (object->Factions.Start) {
                 free(object->Factions.Start);
             }

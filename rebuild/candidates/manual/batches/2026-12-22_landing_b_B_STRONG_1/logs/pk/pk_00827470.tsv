@@ -1,0 +1,18 @@
+# leaf ??_GCCachedVolumes@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@QAEXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@2@I@Z
+EQ	EQ	00824480	c	pickany	53	53	n	n	??1?$CCountedPointer@VCContainmentVolume@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@U12@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??_G?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??$_Destroy@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@@Z
+EQ	EQ	00825ae0	a,b	pickany	77	77	y	y	??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CArray@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CCachedVolumes@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	50	-	n	n	?DeleteCachedVolumes_00827470@@YAXPAVCCachedVolumes@@@Z

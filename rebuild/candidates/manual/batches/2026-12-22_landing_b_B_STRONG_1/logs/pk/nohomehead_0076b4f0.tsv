@@ -1,0 +1,7 @@
+??$_Destroy@PAUAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@0@Z
+??$_Destroy@UAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_Vector_base@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??1?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??_GAttackParticleAndEndPoints@@QAEPAXI@Z
+?deallocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEXPAUAttackParticleAndEndPoints@@I@Z

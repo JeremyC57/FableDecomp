@@ -1,0 +1,12 @@
+??$_Destroy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YAXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0@Z
+??$_Destroy@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YAXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@Z
+??$__destroy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@V12@@std@@YAXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@V12@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAE@XZ
+??1?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@QAE@XZ
+??1?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAE@XZ
+??1CEnvironmentThemeSetDay@NEnvironmentInternal@@QAE@XZ
+??_GCBlendedEnvironmentTheme@NEnvironmentInternal@@QAEPAXI@Z
+?deallocate@?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@QAEXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@I@Z

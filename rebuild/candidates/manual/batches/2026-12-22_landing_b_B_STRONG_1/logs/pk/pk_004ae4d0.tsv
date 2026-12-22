@@ -1,0 +1,18 @@
+# leaf ??_GCFactionManager@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@QAEXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCFaction@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$allocator@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$allocator@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??_G?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??$_Destroy@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@YAXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@@Z
+EQ	EQ	004ad9e0	a,b	pickany	77	77	y	y	??$__destroy_aux@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@@std@@YAXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@YAXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$allocator@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CArray@U?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CFactionManager@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	50	-	n	n	?DeleteFactionManager_004ae4d0@@YAXPAVCFactionManager@@@Z

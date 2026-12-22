@@ -1,0 +1,14 @@
+??$_Destroy@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0@Z
+??$_Destroy@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@@Z
+??$__destroy@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@@QAE@XZ
+??1?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@U12@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@QAE@XZ
+??1?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAE@XZ
+??1?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAE@XZ
+??1CCachedVolumes@@QAE@XZ
+??_G?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAEPAXI@Z
+?deallocate@?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@QAEXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@2@I@Z

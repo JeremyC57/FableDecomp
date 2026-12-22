@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15008 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 28047 landed candidate objects
+orphan check: preprocessor cache 28047 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28047 hits, 0 compiled ($S/orphan_cache)
+  ??$_Destroy@U__false_type@NManager00820e20@@@NManager00820e20@@YIXPAUCachedEntry@0@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyFactionRange@@YIXPAUCFactionPair@@0AAUCAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@1@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@1@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@1@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared

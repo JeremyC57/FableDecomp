@@ -1,0 +1,8 @@
+004ae8a0.obj ??_7CIDrawWorld@@6B@ retail 01238b78 slots 4 BAD notes 0
+  0 BAD 00bfea08 ?DrawGetProceduralTexture@CIDrawWorld@@UBEPBVCProceduralTexture@@XZ want ;__purecall
+  1 BAD 00bfea08 ?DrawGetEnvironment@CIDrawWorld@@UBEPBVCIDrawEnvironment@@XZ want ;__purecall
+  2 BAD 00bfea08 ?DrawGetWorldMap@CIDrawWorld@@UBEPBVCIDrawWorldMap@@XZ want ;__purecall
+  3 OK 0049c920 ??_ECIDrawWorld@@UAEPAXI@Z ??_G bytes EQ (31)
+??_7CWorld@@6BCBaseClassNonCopyable@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CWorld@@6BCIDrawWorld@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

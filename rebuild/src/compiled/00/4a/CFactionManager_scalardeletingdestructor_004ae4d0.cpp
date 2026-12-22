@@ -11,31 +11,16 @@
 // Callees: std::__destroy_aux<std::pair<unsigned long, CCountedPointer<CFaction> >*> @ 0x004AD9E0 (`__fastcall` first/last, the empty __false_type tag by reference,
 //   homed on the flags argument's slot: `lea eax,[esp+8]`), free 0x00BFEA14 (the null-tested
 //   ~_Vector_base deallocate), operator delete 0x00BFE9BC.
-// Layout: local models (no engine header for these classes); STLport 4.6 vector = 12 bytes.
+// Layout: engine/CFactionManager.h (Ego_r.pdb: one member, CVectorMap Factions); STLport 4.6 vector = 12 bytes.
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 void operator delete(void* block);                      // 0x00BFE9BC
 
-#include "engine/CVectorMap.h"
-
-class CFaction;
-#include "engine/CCountedPointer.h"
-class CFactionManager {                               // 16 bytes in retail (Ego_r.pdb: one member)
-public:
-    CVectorMap<unsigned long, CCountedPointer<CFaction>, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction> > > Factions;   // +0x0
-};
-
-// Same-TU stand-in for the out-of-line __destroy_aux 0x004AD9E0: a plain function above the caller under auto_inline(off)
-// that never touches the tag, so VC7.1 homes the empty tag temporary on the live flags slot as retail does (a declared-only
-// callee opens a `push ecx` frame word; a template stand-in is inlined despite the pragma -- GOTCHAS 2026-10-20).
-namespace std {
-#pragma auto_inline(off)
-void __fastcall __destroy_aux(std::pair<unsigned long, CCountedPointer<CFaction> >* __first, std::pair<unsigned long, CCountedPointer<CFaction> >* __last, const __false_type&)
-{
-    for (; __first != __last; ++__first)
-        _Destroy(__first);
-}
-#pragma auto_inline(on)
-}
+// The out-of-line __destroy_aux 0x004AD9E0 is the shared STLport template (fable_containers.h, FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL):
+// its body stays visible, so VC7.1 homes the empty tag temporary on the live flags slot as retail does.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CFactionManager.h"
 
 // scoped_ptr<CFactionManager>::~scoped_ptr / reset (CWorld::PFactionManager): the delete that emits the COMDAT.
 void DeleteFactionManager_004ae4d0(CFactionManager* p) { delete p; }

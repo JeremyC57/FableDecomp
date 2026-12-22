@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	004ad9e0	split_unknown	->	agree_std	1	??$__destroy_aux@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0ABU__false_type@0@@Z
+MOVE	00519050	split_unknown	->	agree_std	1	??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0ABU__false_type@0@@Z
+MOVE	006b67a0	split_unknown	->	agree_std	1	??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z
+MOVE	0076a2a0	split_unknown	->	agree_std	1	??$__destroy_aux@PAUAttackParticleAndEndPoints@@@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__false_type@0@@Z
+MOVE	00825ae0	split_unknown	->	agree_std	1	??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0ABU__false_type@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
