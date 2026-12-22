@@ -1,0 +1,1 @@
+01215100.obj : error LNK2005: "public: long __thiscall CAIStateGroupBase_00c3e640::InitializeRenderer(struct IRenderer_00c3e640 * *)" (?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z) already defined in 00c3e640.obj

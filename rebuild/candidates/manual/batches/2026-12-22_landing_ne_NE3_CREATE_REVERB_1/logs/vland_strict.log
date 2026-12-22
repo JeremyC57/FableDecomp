@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c3e640   WARN RELOC_NAME: ??0CSalSwReverb@@QAE@XZ -> 00c54090 labelled '_unattributed::CAIStateGroupBase_00c54090'
+00c3e640   WARN STANDIN_LEAF ?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z (catalog CAIStateGroupBase::CAIStateGroupBase::InitializeRendererAndStateGroup; names another function)
+00c3e640   RELOCATION_MATCH PASS   InitializeRendererAndStateGroup
+
+WINS: 1
+  00c3e640 RELOCATION_MATCH CAIStateGroupBase::?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z
+addr       parity           behav  name
+00c40750   WARN RELOC_NAME: ?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z -> 00c3e640 labelled 'CAIStateGroupBase::CAIStateGroupBase::InitializeRendererAndStateGroup'
+00c40750   WARN STANDIN_LEAF ?Create@CCodaEnvironment@@QAEHXZ (catalog CEffectOwner_00c40750::Reset; names another function)
+00c40750   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  00c40750 RELOCATION_MATCH CEffectOwner_00c40750::?Create@CCodaEnvironment@@QAEHXZ
+addr       parity           behav  name
+01215100   RELOCATION_MATCH PASS   Unwind@01215100
+
+WINS: 1
+  01215100 RELOCATION_MATCH _global::?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z

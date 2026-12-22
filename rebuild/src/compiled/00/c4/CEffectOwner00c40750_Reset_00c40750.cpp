@@ -6,17 +6,15 @@
 #define FABLE_RETAIL_CCODACONTEXT_LIFETIME
 #define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
 #define FABLE_RETAIL_CCODAENVIRONMENT_LIFETIME
+#define FABLE_RETAIL_CSALPLATFORM_REVERB_EAX
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_REVERB
 #include "engine/CodaEnvironment.h"
 #include "engine/CCodaContext.h"
-
-class CSalReverb;
-struct CManager_00c3e730 {                              // CSalPlatform; the landed row 0x00C3E640 still has this owner for CreateReverb
-    long CreateEffect(void** handle);                   // 0x00C3E640
-};
+#include "engine/CSalPlatform.h"
 
 int CCodaEnvironment::Create()
 {
-    int error = ((CManager_00c3e730&)CODA.GetSal()).CreateEffect((void**)&m_pReverb);
+    int error = CODA.GetSal().CreateReverb(&m_pReverb);
     if (error)
         return error;
     CENVIRONMENT& p = m_Params;

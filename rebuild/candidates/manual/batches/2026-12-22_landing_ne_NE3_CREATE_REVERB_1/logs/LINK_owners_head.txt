@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+01215100.obj : error LNK2005: "public: long __thiscall CAIStateGroupBase_00c3e640::InitializeRenderer(struct IRenderer_00c3e640 * *)" (?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z) already defined in 00c3e640.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_CREATE_REVERB_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

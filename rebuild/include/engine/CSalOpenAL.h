@@ -32,6 +32,12 @@ public:virtual ~CSalHw();
  virtual void SetCaps()=0;
  virtual class CSalVoice* Create2DVoice()=0;
  virtual class CSalVoice* Create3DVoice()=0;
+#ifdef FABLE_RETAIL_CSALHW_CREATE_REVERB
+// Opt-in (NE3_CREATE_REVERB_1, row 0x00C3E640; add-only, default off; needs FABLE_RETAIL_CSALHW_VIRTUALS): slot 6, the override of which is
+// ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ (SDK 2.10 CODAApi.lib SalOpenAL.obj; retail 0x00C55F00 in slot 6 of 0x012B8C18).
+// CSalPlatform::CreateReverb calls it through m_pHw (0x00C3E665 `call [eax+18h]`). Define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS with it.
+ virtual class CSalBaseReverb* CreateReverb()=0;
+#endif
 #endif
 };
 #ifdef FABLE_RETAIL_CSALOPENAL_DESTRUCTOR

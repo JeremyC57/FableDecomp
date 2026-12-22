@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00c3e640	split_unknown	->	agree_descriptive	1	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z
+MOVE	01215100	standin	->	agree_std	1	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

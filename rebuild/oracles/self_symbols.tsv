@@ -23308,7 +23308,7 @@ address	symbol	status	leaf_given
 00c3e370	?CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ	MATCH	?CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
 00c3e520	??0CSalPlatform@@QAE@XZ	RELOCATION_MATCH	??0CSalPlatform@@QAE@XZ
 00c3e580	?Release@CSalPlatform@@UAEXXZ	RELOCATION_MATCH	?Release@CSalPlatform@@UAEXXZ
-00c3e640	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	RELOCATION_MATCH	InitializeRendererAndStateGroup
+00c3e640	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	RELOCATION_MATCH	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z
 00c3e730	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z	MATCH	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z
 00c3e760	?BeginFrame@CAudioDevice_00c3e760@@QAE_NXZ	RELOCATION_MATCH	?BeginFrame@CAudioDevice_00c3e760@@
 00c3e800	?UpdateMeters@CAudioDevice_00c3e800@@QAEXXZ	RELOCATION_MATCH	?UpdateMeters@CAudioDevice_00c3e800@@
@@ -26504,7 +26504,7 @@ address	symbol	status	leaf_given
 012150d3	??1CAudioPlatform@@UAE@XZ	RELOCATION_MATCH	Unwind@012150d3
 012150de	??1CAudioPlatform@@UAE@XZ	RELOCATION_MATCH	Unwind@012150de
 012150e9	??1CAudioPlatform@@UAE@XZ	RELOCATION_MATCH	Unwind@012150e9
-01215100	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	RELOCATION_MATCH	Unwind@01215100
+01215100	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	RELOCATION_MATCH	Unwind@01215100
 01215120	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ	RELOCATION_MATCH	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ
 01215140	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	RELOCATION_MATCH	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
 0121514b	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	RELOCATION_MATCH	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z

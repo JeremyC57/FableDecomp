@@ -128,6 +128,11 @@ public:
  // Retail opt-in (rows 0x00C3E730, 0x00C3EBA0; default off): SDK 2.10 ?ReleaseReverb@ and ?HasEAXHardwareSupport@CSalPlatform@@.
  void ReleaseReverb(CSalReverb* pReverb);
  bool HasEAXHardwareSupport() const;
+#ifdef FABLE_RETAIL_CSALPLATFORM_CREATE_REVERB
+ // Nested opt-in (NE3_CREATE_REVERB_1, rows 0x00C3E640, 0x00C40750; default off): SDK 2.10 CODAApi.lib SalPlatform.obj
+ // ?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z, the counterpart of ReleaseReverb.
+ int CreateReverb(CSalReverb** ppReverb);
+#endif
 #endif
  void ProcessXtc();
  int ProcessOutput();

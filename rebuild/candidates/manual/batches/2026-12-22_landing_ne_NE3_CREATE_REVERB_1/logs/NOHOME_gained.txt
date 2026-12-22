@@ -1,0 +1,2 @@
+00c3e640	??2CCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+01215100	??2CCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached

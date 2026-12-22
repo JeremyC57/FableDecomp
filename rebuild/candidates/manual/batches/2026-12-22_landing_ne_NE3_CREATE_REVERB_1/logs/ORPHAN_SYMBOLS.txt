@@ -1,0 +1,4 @@
+??0IRenderer_00c3e640@@QAE@XZ	00c54090
+??2IRenderer_00c3e640@@SAPAXI@Z	00c3c360
+?CreateEffect@CManager_00c3e730@@QAEJPAPAX@Z	00c3e640
+?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	00c3e640,01215100

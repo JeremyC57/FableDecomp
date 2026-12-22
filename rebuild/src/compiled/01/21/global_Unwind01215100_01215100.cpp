@@ -5,4 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215100, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Leaf: ?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c3/CAIStateGroupBase_InitializeRenderer00c3e640_00c3e640.cpp"

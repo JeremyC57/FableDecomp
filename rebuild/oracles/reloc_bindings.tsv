@@ -4565,8 +4565,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?g_defaultWord_0139c9b8@@3KA	0139c9b8	00c3e260
 ?g_defaultWord_0139c9d0@@3KA	0139c9d0	00c3e260
 ?g_defaultWord_0139c9f4@@3KA	0139c9f4	00c3e260
-??0IRenderer_00c3e640@@QAE@XZ	00c54090	00c3e640
-??2IRenderer_00c3e640@@SAPAXI@Z	00c3c360	00c3e640
 ??0CGroupB_00c3ee10@@QAE@XZ	00c573e0	00c3ee10
 ?Allocate_00c3ee10@@YAPAXI@Z	00c3c360	00c3ee10
 ??0CLimiter@@QAE@XZ	00c59570	00c3efa0
@@ -5119,7 +5117,6 @@ __wcsupr	00f3fb8a	00557a10
 ?IsActionRunning@CTCScriptedControl@@QBE_NABVCCharString@@@Z	00712d70	009040f0
 ??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1111@Z	00903590	00904af0
 ??0CActionDoCreatureAction@NTCScriptedControl@@QAE@ABVCCreatureActionBase@@@Z	00713140	00904f60
-?CreateEffect@CManager_00c3e730@@QAEJPAPAX@Z	00c3e640	00c40750
 ?RemovePredicate@CSpawnedFuncBase@@QAEXXZ	00f35a30	00cb7950
 ?TestPredicate@CSpawnedFuncBase@@QBE_NXZ	00f35a00	00cb7950
 ?push_back@CBindingVector@@QAEXABUSBindingEntry@@@Z	00cbd310	00cb8230
@@ -47590,3 +47587,5 @@ _CODA_EnvironmentRelease@4	00c33990	00c1c230
 ?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z	00c12d50	00c12d50
 ?GetAdjustedVolume@CAmbientEmitter@@QAEMXZ	00c44ab0	00c44dc0
 ??0CAmbientVolumeVisitor@@QAE@M@Z	00c44d80	00c44dc0
+?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	00c3e640	00c3e640
+??0CSalSwReverb@@QAE@XZ	00c54090	00c3e640
