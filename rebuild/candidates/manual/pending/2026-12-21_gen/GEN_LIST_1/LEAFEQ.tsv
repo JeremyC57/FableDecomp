@@ -1,0 +1,35 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c09890	??_GCVtable_012b1ab0@@UAEPAXI@Z	??_GCTypedListBase@@UAEPAXI@Z	??_7CVtable_012b1ab0@@6B@	??_7CTypedListBase@@6B@
+00c0efa0	??1T@@QAE@XZ	??1?$PKCTRList@UCDriverGroup@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c0f490	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c0efa0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@UCDriverGroup@@@@UAE@XZ
+00c2acc0	??1T@@QAE@XZ	??1?$PKCTRList@UCGridCursor@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c2b010	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRList@UCGridCursor@@@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c2acc0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@UCGridCursor@@@@UAE@XZ
+00c2bf90	??1T@@QAE@XZ	??1?$PKCTRList@VCSoundEmitter@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c2c0a0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRList@VCSoundEmitter@@@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c2bf90@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@VCSoundEmitter@@@@UAE@XZ
+00c2da20	??0CSegmentFile@@QAE@PAXK@Z	??0CSegmentFile@@QAE@PAXK@Z
+00c2dbe0	??1CSegmentFile@@QAE@XZ	??1CSegmentFile@@QAE@XZ
+00c2dcc0	??1T@@QAE@XZ	??1?$PKCTRList@UCSegment@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c2ddc0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRList@UCSegment@@@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c2dcc0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@UCSegment@@@@UAE@XZ
+00c2dde0	??1?$PKCTRList@UCSegment@@@@UAE@XZ	??1?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+00c2df40	?Equal@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z	?IsEqual@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2df60	?Less@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z	?IsLess@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2df80	?EqualToKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z	?IsKeyEqual@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2dfa0	?LessThanKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z	?IsKeyLess@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2dfc0	??_G?$PKCTRList@UCSegment@@@@UAEPAXI@Z	??_G?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAXI@Z	??1?$PKCTRList@UCSegment@@@@UAE@XZ	??1?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+00c2dfe0	??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z	??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z
+00c2e030	??1CSegmentList@@UAE@XZ	??1CSegmentList@@UAE@XZ
+00c2e080	??_GCSegmentList@@UAEPAXI@Z	??_GCSegmentList@@UAEPAXI@Z
+00c36790	??1T@@QAE@XZ	??1?$PKCTRList@VCAmbientEmitter@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c36890	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRList@VCAmbientEmitter@@@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c36790@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@VCAmbientEmitter@@@@UAE@XZ
+00c37f40	??1T@@QAE@XZ	??1?$PKCTRList@VCAmbientSource@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c38040	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRList@VCAmbientSource@@@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c37f40@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@VCAmbientSource@@@@UAE@XZ
+00c450f0	??1T@@QAE@XZ	??1?$PKCTRList@VCAmbientEvent@@@@UAE@XZ	??_7T@@6B@	??_7CTypedListBase@@6B@
+00c451f0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRList@VCAmbientEvent@@@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c450f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1?$PKCTRList@VCAmbientEvent@@@@UAE@XZ
+01213b60	??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z	??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z	??1?$PKCTRList@UCSegment@@@@UAE@XZ	??1?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+01213b80	??1CSegmentList@@UAE@XZ	??1CSegmentList@@UAE@XZ	??1?$PKCTRList@UCSegment@@@@UAE@XZ	??1?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+01213ba0	??0CSegmentFile@@QAE@PAXK@Z	??0CSegmentFile@@QAE@PAXK@Z
+01213ba8	??0CSegmentFile@@QAE@PAXK@Z	??0CSegmentFile@@QAE@PAXK@Z	??1?$PKCTRList@UCSegment@@@@UAE@XZ	??1?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+01213bb0	??0CSegmentFile@@QAE@PAXK@Z	??0CSegmentFile@@QAE@PAXK@Z
+01213bc8	??1CSegmentFile@@QAE@XZ	??1CSegmentFile@@QAE@XZ
+01213bd0	??1CSegmentFile@@QAE@XZ	??1CSegmentFile@@QAE@XZ
+01213bde	??1CSegmentFile@@QAE@XZ	??1CSegmentFile@@QAE@XZ	??1?$PKCTRList@UCSegment@@@@UAE@XZ	??1?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
