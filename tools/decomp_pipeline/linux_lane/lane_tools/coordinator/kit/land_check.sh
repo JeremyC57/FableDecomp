@@ -477,11 +477,12 @@ step 6
   timeout 600 python3 $LC/vtgate2.py $o > $L/vt_$a.txt 2>&1; v=$(tail -1 $L/vt_$a.txt); echo "$a $v" >> $L/VT.txt
   if [ "$v" != "GATE2 OK" ] && [[ " $owners " == *" $a "* ]]; then   # an owner: the verdict must be its HEAD object's, line for line
     timeout 600 python3 $LC/vtgate2.py $L/own_head/$a.obj > $L/vthead_$a.txt 2>&1
-    if diff <(grep -vE '^\s*[0-9]+ OK ' $L/vt_$a.txt | sed 's/^[0-9a-f]*\.obj //') <(grep -vE '^\s*[0-9]+ OK ' $L/vthead_$a.txt | sed 's/^[0-9a-f]*\.obj //') > /dev/null; then
+    # the ?A0x hash of an anonymous namespace follows the compile path (lv against own_head): masked on both sides (account B, 2026-12-22)
+    if diff <(grep -vE '^\s*[0-9]+ OK ' $L/vt_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') <(grep -vE '^\s*[0-9]+ OK ' $L/vthead_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') > /dev/null; then
     echo "$a (owner) same verdict as its HEAD object" >> $L/VT_owner_same.txt; v="GATE2 OK"; sed -i "\$s/.*/$a GATE2 OK (owner: HEAD verdict unchanged)/" $L/VT.txt
     else grep -qP "^$a\t" $NR/VT_ACCEPT.tsv 2>/dev/null || stop "vtgate2 owner $a differs from its HEAD verdict"; fi; fi   # (advisor kits) a differing owner verdict may still be the one VT_ACCEPT records
   if [ "$v" != "GATE2 OK" ]; then grep -qP "^$a\t" $NR/VT_ACCEPT.tsv 2>/dev/null || stop "vtgate2 $a: $v"
-    diff <(grep -vE '^\s*[0-9]+ OK ' $L/vt_$a.txt | sed 's/^[0-9a-f]*\.obj //') <(grep -vE '^\s*[0-9]+ OK ' $NR/logs/vt_$a.expected | sed 's/^[0-9a-f]*\.obj //') > /dev/null || stop "vtgate2 $a differs from the recorded verdict"; fi; done
+    diff <(grep -vE '^\s*[0-9]+ OK ' $L/vt_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') <(grep -vE '^\s*[0-9]+ OK ' $NR/logs/vt_$a.expected | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') > /dev/null || stop "vtgate2 $a differs from the recorded verdict"; fi; done
 echo "vtgate2: $(grep -c . $L/VT.txt) objects with a vftable, $(grep -c 'GATE2 OK' $L/VT.txt) OK, $(grep -vc 'GATE2 OK' $L/VT.txt) as recorded in VT_ACCEPT.tsv"
 # onetu ADDR... : the objects of these rows, one per translation unit. An Option S thin row (OPTION_S.tsv: thin parent) compiles its parent's whole
 # unit, so of a parent and its thin rows only one object enters a link (the parent's own when it is in the list, else the first thin row's;

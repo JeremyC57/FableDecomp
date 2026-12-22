@@ -91,7 +91,15 @@ def retail_vft(mangled):
     # tools02e (S2_SPS-5): a struct's type descriptor is .?AU<mangled> (CStackEntry, CRadialBlurEntry, CScreenFilterEntry ...), a class's .?AV
     out=[]
     for pre in (b'.?AV', b'.?AU'): out+=_retail_vft(pre+mangled.encode()+b'\0')
+    if not out and '?A0x' in mangled:   # (account B, 2026-12-22, CShaderStats) the ?A0x hash follows the file path: retail's type name with
+        # any hash; one fitting type gives the table, several stay `ambiguous`
+        pat=re.compile(rb'\.\?A[VU]'+re.escape(AN(mangled)).encode().replace(re.escape(AN0).encode(),rb'\?A0x[0-9a-f]{8}')+rb'\0')
+        for td in sorted(set(pat.findall(E))): out+=_retail_vft(td)
     return sorted(set(out))
+AN0='?A0x'
+def AN(s): return re.sub(r'\?A0x[0-9a-f]{8}',AN0,s)
+def isin(s,exp):   # a slot name against the names expected there; names of an anonymous namespace compare with the hash masked
+    return s in exp or (bool(s) and AN0 in s and AN(s) in {AN(x) for x in exp})
 def _retail_vft(td):
     out=[]; p=E.find(td)
     while p>=0:
@@ -177,10 +185,10 @@ for o in sys.argv[1:]:
                     eqb=all(i in m or d[i]==r[i] for i in range(len(d))); ok=eqb or s[4:6]=='?$'   # NOTE only for template helpers (CIntelligentPointer<T> ...)
                     why='??_G bytes EQ (%d)'%len(d) if eqb else 'NOTE ??_G bytes NEQ vs the retail slot (%d; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all\'s to judge)'%len(d); nn+=not eqb
                 else:
-                    exp=bound.get(a,set())|leaves(a); ok=s in exp; why='external ??_G '+('bound' if ok else 'unbound')
+                    exp=bound.get(a,set())|leaves(a); ok=isin(s,exp); why='external ??_G '+('bound' if ok else 'unbound')
             else:
                 exp=bound.get(a,set())|leaves(a)
-                if exp: ok=s in exp; why='' if ok else 'want '+';'.join(sorted(exp))[:200]
+                if exp: ok=isin(s,exp); why='' if ok else 'want '+';'.join(sorted(exp))[:200]
                 else:
                     ps=pdbset(s); ok=bool(ps); why=('NOTE unbound slot, PDB '+'+'.join(sorted(ps))) if ok else 'unbound and not in a PDB set'
                     nn+=ok
