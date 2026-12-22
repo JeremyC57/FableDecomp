@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0070d580   RELOCATION_MATCH PASS   SetMainAnim
+
+WINS: 1
+  0070d580 RELOCATION_MATCH CAnimateThing::?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z
+addr       parity           behav  name
+0070d100   RELOCATION_MATCH PASS   GetAllCombinationAnims
+
+WINS: 1
+  0070d100 RELOCATION_MATCH CGraphicBankManager::?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z

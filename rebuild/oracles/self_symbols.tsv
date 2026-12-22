@@ -7120,7 +7120,7 @@ address	symbol	status	leaf_given
 00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	RELOCATION_MATCH	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ
 00667310	?OnCollision@CThingCreatureBase@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingCreatureBase@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 00667c00	?GetPrefferedCombatDistance@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	?GetPrefferedCombatDistance@CThingCreatureBase@@QBEMXZ
-00668a50	?SetAsFinished@CAnimSet@@QAEXJ@Z	MATCH	SetAsFinished
+00668a50	?SetAsFinished@CAnimSet@@QAEXJ@Z	MATCH	?SetAsFinished@CAnimSet@@QAEXJ@Z
 00668ab0	??RCThingFindHeightZBelowAt@@QAE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFindHeightZBelowAt
 00668b60	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 00668c30	??0?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QAE@PBVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
@@ -9062,7 +9062,7 @@ address	symbol	status	leaf_given
 0070cc70	?GetStartMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ	RELOCATION_MATCH	GetStartMeshAnim
 0070d030	?Update@CAnimSet@@QAEXABUCAnimSetUpdateInfo@@@Z	RELOCATION_MATCH	Update
 0070d0a0	?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z	RELOCATION_MATCH	?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
-0070d100	?ProcessLoading@CGraphicBankManager@@QAEXAAUCRetailVector_ptr@@@Z	RELOCATION_MATCH	GetAllCombinationAnims
+0070d100	?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z	RELOCATION_MATCH	?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
 0070d2f0	?AddAnim@CAnimSet@@QAEXFM@Z	RELOCATION_MATCH	AddAnim
 0070d390	?UpdateCombinationAnimList@CAnimateThing@@QAEXAAUCAnimSetList@@ABUCAnimSetUpdateInfo@@@Z	RELOCATION_MATCH	UpdateCombinationAnimList
 0070d510	?Destroy@Pair@@QAEXXZ	RELOCATION_MATCH	ClearQueues

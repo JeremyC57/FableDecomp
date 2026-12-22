@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 406 landed candidate objects
+orphan check: preprocessor cache 406 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 406 hits, 0 compiled ($S/orphan_cache)
+  ?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetAsFinished@CAnimSet@@QAEXJ@Z: 2 landed objects define or reference it, 2 not cleared

@@ -1,0 +1,1 @@
+0070d580.obj : error LNK2005: "public: void __thiscall CAnimSet::SetAsFinished(long)" (?SetAsFinished@CAnimSet@@QAEXJ@Z) already defined in 00668a50.obj

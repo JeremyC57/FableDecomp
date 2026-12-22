@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0066c3f0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@IAEXPAPAVCAnimSet@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	0070d100	split_fixable	->	agree_pdb	1	?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

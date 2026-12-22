@@ -1,0 +1,3 @@
+SAME	0x00668A50 selection 1 -> 2 (pickany) v 0x00665860 (pickany): ?SetAsFinished@CAnimSet@@QAEXJ@Z [comdat_cmp IDENTICAL]
+SAME	0x00668A50 selection 1 -> 2 (pickany) v 0x0070D100 (pickany): ?SetAsFinished@CAnimSet@@QAEXJ@Z [comdat_cmp IDENTICAL]
+SAME	0x00668A50 selection 1 -> 2 (pickany) v 0x0070D580 (pickany): ?SetAsFinished@CAnimSet@@QAEXJ@Z [comdat_cmp IDENTICAL]

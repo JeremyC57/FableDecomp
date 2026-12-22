@@ -1,8 +1,9 @@
 // CAnimateThing::SetMainAnim -- replace the main animation with transition blending.
 // Inline-budget: Plain and S50 expand genuine list::push_back; native calls it. The scoped noinline on its complete STLport body preserves that call.
-// Flags:
 // Retail: 0070d580,504 bytes,thiscall with animation initializer and two frame counts.
 // Leaf: ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z
+// TU: this file is the unit of two functions that Ego_r.pdb and FableWin.pdb both place in animate_thing.obj: this one and GetAllCombinationAnims 0x0070D100 (a thin row that includes it).
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
 #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE

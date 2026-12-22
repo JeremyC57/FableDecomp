@@ -1,0 +1,2 @@
+?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
+?SetAsFinished@CAnimSet@@QAEXJ@Z

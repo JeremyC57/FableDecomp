@@ -5715,7 +5715,6 @@ _wcscmp	00bfe94c	004fdab0
 ?UninitializedFillN@@YIPAUCCategory@@PAU1@KABU1@ABU__false_type@@@Z	005c2954	005c2c65
 ?_M_clear@CCategoryVector@@QAEXXZ	005c2c42	005c2c65
 ?InsertOverflow@CEntryVector@@QAEXPAUSKeyedEntry@@ABU2@ABUSScalarTag@@K_N@Z	005e29d0	005e3620
-?InsertGrow@CRetailVector_ptr@@QAEXPAPAUSBankEntry@@ABQAU2@ABUSScalarTag@@K_N@Z	0066c3f0	0070d100
 ?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z	007222f0	007275c0
 ?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z	007713c0	007714b0
 ??_7CTCDrunkenness@@6B@	0126deb4	007bb800

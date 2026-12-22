@@ -1,0 +1,2 @@
+includer	0070d100	rebuild/src/compiled/00/70/CGraphicBankManager_ProcessLoading_0070d100.cpp	../src/compiled/00/70/CAnimateThing_SetMainAnim_0070d580.cpp	rebuild/src/compiled/00/70/CAnimateThing_SetMainAnim_0070d580.cpp	carried
+include_gate: 3 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 6 file(s)
