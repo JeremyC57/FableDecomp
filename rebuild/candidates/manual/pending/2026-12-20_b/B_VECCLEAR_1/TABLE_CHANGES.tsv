@@ -1,0 +1,33 @@
+action	symbol	target	witness	note
+delete	??0CAbilityTrackLevelDefVector@@QAE@ABU0@@Z	0047876b	004786cf	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (004786cf)
+delete	??4CAbilityTrackLevelDefVector@@QAEAAU0@ABU0@@Z	004788ca	0047889d	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (0047889d)
+delete	?ActiveFile_Dispatch@@YIXPAX0@Z	00478751	00478a02	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (00478a02)
+delete	?AllocateCopy@?$Vector@VCAbilityTrackDef@@@@QAEPAVCAbilityTrackDef@@IPBV2@0@Z	00478a6d	0047857d	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (0047857d)
+delete	?AllocateCopy@?$Vector@VCAbilityTrackLevelDef@@@@QAEPAVCAbilityTrackLevelDef@@IPBV2@0@Z	00478a1e	004788ca	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (004788ca)
+delete	?AllocateCopy@?$Vector@VCAppearanceModifierScalingDef@@@@QAEPAVCAppearanceModifierScalingDef@@IPBV2@0@Z	00478533	0047832d	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (0047832d)
+delete	?AutoTinyFinishRead_00440bd0@@YIXPAX0PAD@Z	00440bd0	006568cf	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (006568cf)
+delete	?AutoTinyFinishRead_00450ab2@@YIXPAX0PAD@Z	00450ab2	00478469	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (00478469)
+delete	?AutoTinyFinishRead_00450ace@@YIXPAX0PAD@Z	00450ace	004786ac	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (004786ac)
+delete	?AutoTinyFinishRead_004dbe73@@YIXPAX0PAD@Z	004dbe73	007890c7	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (007890c7)
+delete	?CActiveFileReader_Notify@@YIXPAUCActiveFileReader@@HPAE@Z	00450a74	0046f68c	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (0046f68c)
+delete	?Consume_004dbe8e@@YIXPAX0PAD@Z	004dbe8e	004e1bfb	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (004e1bfb)
+delete	?DestroyRange@@YIXPAVCAbilityTrackDef@@0ABUEmptyTag@@@Z	00450ace	0047857d	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (0047857d)
+delete	?DestroyRange@@YIXPAVCAbilityTrackLevelDef@@0@Z	00478751	004788ca	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (004788ca)
+delete	?DestroyRange@@YIXPAVCAppearanceModifierScalingDef@@0ABUEmptyTag@@@Z	00450ab2	0047832d	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (0047832d)
+delete	?Dispose@?$Vector@VCAbilityTrackDef@@@@QAEXXZ	004786ac	0047857d	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (0047857d)
+delete	?Dispose@?$Vector@VCAbilityTrackLevelDef@@@@QAEXXZ	00478a02	004788ca	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (004788ca)
+delete	?Dispose@?$Vector@VCAppearanceModifierScalingDef@@@@QAEXXZ	00478469	0047832d	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (0047832d)
+delete	?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXXZ	006568cf	00656d5e	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (00656d5e)
+delete	?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEXXZ	004e1bfb	004e3526	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (004e3526)
+delete	?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXXZ	00478a02	00478dd6	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (00478dd6)
+delete	?_M_clear@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXXZ	00478469	0047a1e9	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (0047a1e9)
+delete	?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEXXZ	0046f68c	00476cbb	respell_batch B_VECCLEAR_1: every binder of this spelling is respelt (00476cbb)
+add	?_M_clear@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXXZ	00478469	0047832d	respell_batch B_VECCLEAR_1: the PDB spelling, bound by 0047832d
+add	??$_M_allocate_and_copy@PBVCAppearanceModifierScalingDef@@@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEPAVCAppearanceModifierScalingDef@@IPBV2@0@Z	00478533	0047832d	respell_batch B_VECCLEAR_1: the PDB spelling, bound by 0047832d
+add	??$_M_allocate_and_copy@PBVCAbilityTrackDef@@@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@IAEPAVCAbilityTrackDef@@IPBV2@0@Z	00478a6d	0047857d	respell_batch B_VECCLEAR_1: the PDB spelling, bound by 0047857d
+add	??0?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@ABV01@@Z	0047876b	004786cf	respell_batch B_VECCLEAR_1: the PDB spelling, bound by 004786cf
+add	??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z	004788ca	0047889d	respell_batch B_VECCLEAR_1: the PDB spelling, bound by 0047889d
+add	?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXXZ	00478a02	004788ca	respell_batch B_VECCLEAR_1: the PDB spelling, bound by 004788ca
+add	??$_M_allocate_and_copy@PBVCAbilityTrackLevelDef@@@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEPAVCAbilityTrackLevelDef@@IPBV2@0@Z	00478a1e	004788ca	respell_batch B_VECCLEAR_1: the PDB spelling, bound by 004788ca
+add	?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ	004e1bfb	004e1bfb	respell_batch B_VECCLEAR_1: the PDB spelling, bound by 004e1bfb
+add	?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ	006568cf	006568cf	respell_batch B_VECCLEAR_1: the PDB spelling, bound by 006568cf

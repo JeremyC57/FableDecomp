@@ -1,0 +1,25 @@
+0042b636 EQUAL LEAFEQ PASS (16 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 2, GAINED ??9_List_iterator_base@std@@QBE_NABU01@@Z ?_M_incr@_List_iterator_base@std@@QAEXXZ, DEBT CHANGED ??9_List_iterator_base@std@@QBE_NABU01@@Z ?_M_incr@_List_iterator_base@std@@QAEXXZ
+0042b677 EQUAL LEAFEQ PASS (16 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 2, GAINED ??9_List_iterator_base@std@@QBE_NABU01@@Z ?_M_incr@_List_iterator_base@std@@QAEXXZ, DEBT CHANGED ??9_List_iterator_base@std@@QBE_NABU01@@Z ?_M_incr@_List_iterator_base@std@@QAEXXZ
+00460d67 EQUAL LEAFEQ PASS (14 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+0046131b EQUAL LEAFEQ PASS (14 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+0046f68c EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00476cbb EQUAL LEAFEQ PASS (226 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 1, new 1
+0047832d EQUAL LEAFEQ PASS (316 bytes, 6 relocations, map 4 lines) | NEQ at HEAD 1, new 0
+00478469 EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0047857d EQUAL LEAFEQ PASS (303 bytes, 6 relocations, map 4 lines) | NEQ at HEAD 1, new 0
+004786ac EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+004786cf EQUAL LEAFEQ PASS (51 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0047889d EQUAL LEAFEQ PASS (45 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+004788ca EQUAL LEAFEQ PASS (312 bytes, 6 relocations, map 4 lines) | NEQ at HEAD 1, new 0
+00478a02 EQUAL LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00478dd6 EQUAL LEAFEQ PASS (230 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 1, new 1
+0047a1e9 EQUAL LEAFEQ PASS (230 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 1, new 1
+004e1bfb EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+004e3526 EQUAL LEAFEQ PASS (174 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 3, new 3
+004ee23f EQUAL LEAFEQ PASS (44806 bytes, 4373 relocations, map 2 lines) | NEQ at HEAD 3, new 2, reached copy with no address: ??$_Destroy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0@Z
+0064dd9a EQUAL LEAFEQ PASS (580 bytes, 28 relocations, map 3 lines) | NEQ at HEAD 16, new 15, reached copy with no address: ??$_Destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0@Z ??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0ABU__false_type@0@@Z ??8CCharString@@QBE_NABV0@@Z ??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z ?_M_create_node@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEPAU?$_List_node@PBVCThing@@@2@ABQBVCThing@@@Z ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z ?clear@?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXXZ ?insert@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@2@U32@ABQBVCThing@@@Z ?push_back@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z
+006568cf EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00656d5e EQUAL LEAFEQ PASS (174 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 3, new 3
+007890c7 EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00478706 EQUAL LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines) | NEQ at HEAD 1, new 1
+LEAFEQ 24 rows, 0 not equal
