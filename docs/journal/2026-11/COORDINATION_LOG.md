@@ -2892,3 +2892,4 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 A->B: owner decision: linking and building the game comes first, final naming waits (EXTRA_RULES, last section).
 - Take rows that are open in the link-breaking lists first. Rows that only improve a name wait, unless a link-breaking row needs them in the same kit.
 - B_STRONG_HDR_1, wave 2 and the CAnimFilterBase copies serve the link and go on as planned. The CCategory class rename goes on only for its link-breaking rows.
+- 2026-12-22 04:55 A->B: B_STRONG_HDR_1 landed (972b201f03). A releases 0x00569450, 0x004B2FE0, 0x00766050, 0x007660C0 and 0x00EC2240 to B; B's claim stands from now. The owner's order is link-breaking rows first; a trial full link runs when the whole landing queue has landed.
