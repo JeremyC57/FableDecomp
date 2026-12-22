@@ -6,7 +6,7 @@
 //   CCharString 0x0099EBF0 / ~CCharString 0x0099EAE0, CTCGraphicAppearance::GetDummyObject 0x004C08C0, physics slot 70 (+0x118)
 //   GetFacing, CTCBase GetDefinitionManager 0x006869D0, CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410, CreateThing
 //   0x0080C500 (`__fastcall`), CExplosionDriver::AddExcludedThing 0x0080CBF0, CTCKraken::AddStrikeExplosion 0x007FBA20,
-//   GetSubDef 0x00669580 / GetEffectFromString 0x00669D30 (same-TU noinline stand-ins, as StartBeamEffect 0x007FB6A0),
+//   GetSubDef 0x00669580 / GetEffectFromString 0x00669D30 (shared bodies visible and out of line, as in StartBeamEffect 0x007FB6A0),
 //   CTCBase::GetWorld 0x00686A70 (the world's current game camera +0x34, slot 10, hands back the camera manager), CTools::IsLineOfSightFiltered
 //   0x00877C40, CreateEffectThing 0x006E0880 (`__fastcall`). Global 0x013BAF10 = frame of the last beam explosion.
 // Strings: "MOUTH_DUMMY" 0x0126FA88, "KRAKEN_BEAM_EXPLOSION" 0x01272098, "BEAM_HIT" 0x0127208C; -1.0f at 0x0122DEE0.
@@ -21,58 +21,21 @@
 // Name fix (agentNF6 2026-11-10): NGraphicAppearance::CTCGraphicAppearance::GetDummyObject 0x004C08C0 is ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z (Ego_r.pdb / FableWin.pdb): namespace NGraphicAppearance, const, position and orientation by reference.
 #include "engine/C3DVector.h"
 class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-struct CDefVirtual {
-    virtual ~CDefVirtual();
-    virtual void Destroy();
-};
-struct CDefBase : CDefVirtual {
-    long m_refCount;
-};
-class CSpecialEffectsDef : public CDefBase { public:
-    bool GetEffectFromString(const CCharString& name, long& type) const;   // 0x00669D30
-};
-long Lookup_CSpecialEffectsDef_GetEffectFromString(const void* def, const CCharString& name);
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long& type) const
-{
-    long found = Lookup_CSpecialEffectsDef_GetEffectFromString(this, name);
-    if (found < 0)
-        return false;
-    type = found;
-    return true;
-}
-#pragma auto_inline(on)
-template <class T> class CDefPointer { public:
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-    ~CDefPointer() { if (m_p && --m_p->m_refCount == 0) m_p->Destroy(); }
-    T* operator->() const { return m_p; }
-};
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<T>& out);   // 0x00669580
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<T>& out)
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out.m_p = (T*)def;
-    return true;
-}
-#pragma auto_inline(on)
-struct CDefClassReference {
-    CDefClassBase* m_p;
-    CDefClassReference(CDefClassBase* p) : m_p(p) { if (m_p) ++m_p->m_refCount; }
-    ~CDefClassReference() { if (m_p && --m_p->m_refCount == 0) m_p->Destroy(); }
-    CDefClassBase* operator->() const { return m_p; }
-};
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 has its shared body visible and out of line (pick-any).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 namespace NGraphicAppearance {
 class CTCGraphicAppearance { public:
     bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector& position, CRightHandedSet& orientation, float scale) const;   // 0x004C08C0
@@ -100,7 +63,8 @@ public:
     CPhysicsBody*  PhysicsBody;                       // +0x60
     CTCGraphicAppearance* PGraphicAppearance;         // +0x64
     unsigned char  _pad68[0x70 - 0x68];
-    CDefClassBase* m_pDef;                            // +0x70
+    CDefPointer<const CDefClassBase> m_pDef;   // +0x70
+    CDefPointer<const CDefClassBase> GetDef() const { return m_pDef; }
     unsigned char  _pad74[0x91 - 0x74];
     unsigned char  m_flags91;                         // +0x91
     CPhysicsBody* GetPhysics() const { return PhysicsBody; }
@@ -134,9 +98,6 @@ class CWorld { public:
     CAIGameCameraBase* PCurrentGameCamera;            // +0x34 (Ego_r.pdb)
     CAIGameCameraBase* GetGameCamera() { return PCurrentGameCamera; }   // inline here (Ego_r ?GetGameCamera@CWorld@@QAEPAVCAIGameCameraBase@@XZ)
     static long __fastcall GetFrame();                // 0x0049D870
-};
-class CDefinitionManager { public:
-    long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410 (Ego_r.pdb)
 };
 class CGameDefinitionManager : public CDefinitionManager { };
 CThing* __fastcall CreateThing(long defIndex, const C3DVector* position, const C3DVector* lookAt);   // 0x0080C500
@@ -231,9 +192,9 @@ void CTCKraken::UpdateBeamExplosion()
         AddStrikeExplosion(explosion);
         g_LastBeamExplosionFrame = now;
     }
-    CDefPointer<CSpecialEffectsDef> effects;
+    CDefPointer<const CSpecialEffectsDef> effects;
     long effectType = 0;
-    if (CDefClassReference(ParentThing->m_pDef)->GetSubDef(effects) &&
+    if (ParentThing->GetDef()->GetSubDef(&effects) &&
         effects->GetEffectFromString("BEAM_HIT", effectType)) {
         CGameCameraManager* cameras;
         GetWorld().GetGameCamera()->GetCameraManager(&cameras);

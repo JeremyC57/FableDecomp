@@ -1,6 +1,8 @@
 // 008dec80 NCreatureMode::CModeJackOfBladesFlash::FrameUpdate
 // Leaf: ?FrameUpdate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ
 // Flags:
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
 #define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
 #include "fable_assert.h"
@@ -54,6 +56,7 @@
 #include "engine/CDefClassBase.h"
 #include "engine/CSpecialEffectsDef.h"
 #include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CModeStandBase.h"
 #include "engine/NCreatureMode.h"
@@ -75,16 +78,6 @@
 #include "engine/CWorld.h"
 #include "engine/NCreatureMode_CModeJackOfBladesFlash.h"
 #include "engine/ThingAlive.h"
-template<> bool CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>* out) const
-{
-    const CSubDefInfo* index = GetPSubDefInfo(CSpecialEffectsDef::StatGetTypeName());
-    if (index) {
-        CDefPointer<const CSpecialEffectsDef> result(PDefManager->GetPDefFromGlobalIndex(index->DefIndex));
-        *out=result;
-        return true;
-    }
-    return false;
-}
 namespace { extern long JACK_FLASH_DURATION, JACK_FADE_UP_TIME, JACK_GLOW_START_FRAME; }
 namespace NCreatureMode {
 void CModeJackOfBladesFlash::FrameUpdate()

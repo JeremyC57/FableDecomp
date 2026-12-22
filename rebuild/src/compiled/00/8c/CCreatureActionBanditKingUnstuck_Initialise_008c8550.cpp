@@ -7,7 +7,7 @@
 //   0x008574D0, CBaseIntelligentPointer::GetPItem 0x00A01B50, CVectorMap::LowerBound 0x0040F020 (inline interface lookups
 //   0x31 CTCCreatureModeManager, 0x7F CTCHitLocations, 0x4B CTCDParticleEmitter), CTCCreatureModeManager::RemoveMode
 //   0x0073ABA0, CTCHitLocations::GetPHitLocationFromName 0x00815820, CHitLocation::SetEnabled 0x00816390,
-//   CDefClassBase::GetSubDef<CSpecialEffectsDef> 0x00669580, CCRC::CalcAndLookup 0x00669D30, CThing::GetPos 0x004C73D0,
+//   CDefClassBase::GetSubDef<CSpecialEffectsDef> 0x00669580, CSpecialEffectsDef::GetEffectFromString 0x00669D30, CThing::GetPos 0x004C73D0,
 //   the special-effect Create(long, const C3DVector&, bool) 0x006E0880 (__fastcall),
 //   CTCDParticleEmitter::AttachToThing 0x006E0BE0, CCombatActionBase::Initialise 0x00857520.
 // Data: "BK_UNSTUCK" 0x01281AEC, "HIT_LOCATION_TWINBLADE_STUCK" 0x01281ACC, "HIT_LOCATION_TWINBLADE" 0x01281AB4,
@@ -24,53 +24,22 @@
 class CTCBase;
 class CThing;
 
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-
-class CSpecialEffectsDef { public:
-    virtual void v00();
-    virtual void Destroy();                           // slot 1
-    long RefCount;                                    // +0x04
-    bool GetEffectFromString(const CCharString& name, long& value) const;   // 0x00669D30 // agentNF16: Ego_r/FableWin ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (--Object->RefCount == 0) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-};
-long Lookup_CSpecialEffectsDef_CalcAndLookup(const void* def, const CCharString& name);   // stand-in callee
-// Stand-in body (out of line in retail @ 0x00669D30): it writes the out value only, so VC7.1 knows the local's address
-// does not escape the call (the 0x008D9740 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long& value) const
-{
-    long found = Lookup_CSpecialEffectsDef_CalcAndLookup(this, name);
-    if (found < 0)
-        return false;
-    value = found;
-    return true;
-}
-#pragma auto_inline(on)
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CSpecialEffectsDef>* out);   // 0x00669580
-};
-void* FindDef_CDefClassBase_GetSubDef_0();             // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x008C4170 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CSpecialEffectsDef>* out)
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 has its
+// shared body visible and out of line, so VC7.1 knows that the effect index's address does not escape the call.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
@@ -182,10 +151,16 @@ void CCreatureAction_BanditKingUnstuck::Initialise()
         stuck->SetEnabled(false);
     if (blade)
         blade->SetEnabled(true);
-    CDefPointer<CSpecialEffectsDef> effects;
-    long effect = 0;
-    if (PCreature.GetPItem()->GetDef()->GetSubDef(&effects) && effects->GetEffectFromString("UNSTUCK", effect)) {
-        CThing* created = CTCDParticleEmitter::Create(effect, PCreature.GetPItem()->GetPos(), false);
+    CDefPointer<const CSpecialEffectsDef> effects;
+    bool found;
+    CThing* created;
+    {   // the block ends the life of the effect index: retail uses its slot again for the interface key (landed 0x008B8D30, 0x008C87A0)
+        long effect = 0;
+        found = PCreature.GetPItem()->GetDef()->GetSubDef(&effects) && effects->GetEffectFromString("UNSTUCK", effect);
+        if (found)
+            created = CTCDParticleEmitter::Create(effect, PCreature.GetPItem()->GetPos(), false);
+    }
+    if (found) {
         if (created && !(created->m_flags91 & 1)) {
             CTCDParticleEmitter* emitter = created->GetTCIfPresent<CTCDParticleEmitter>(0x4b);
             emitter->AttachToThing(*PCreature.GetPItem(), 0x2a, "", 0, 0);

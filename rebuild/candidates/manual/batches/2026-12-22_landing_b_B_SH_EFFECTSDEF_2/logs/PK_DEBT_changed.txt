@@ -1,0 +1,5 @@
+0079acc0 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCBrainDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+007f0b10 no-home debt copy changed: ??1?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+0080f5e0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+0080f870 no-home debt copy changed: ??1?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+008da0f0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ

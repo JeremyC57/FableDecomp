@@ -1,0 +1,8 @@
+# leaf ?Initialise@CCreatureAction_OnGenerate@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?GetSubDefRaw@@YA_NPAVCDefClassBase@@PAUSEffectsOut@@AAPAVCSpecialEffectsDef@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CDefPointer@VCDefClassBase@@@@QAE@PAVCDefClassBase@@@Z
+NEQ	NEQ	0048550c	b,c	pickany	19	24	n	n	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ

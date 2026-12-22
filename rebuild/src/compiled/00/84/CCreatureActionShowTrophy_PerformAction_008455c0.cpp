@@ -15,69 +15,29 @@
 //   CCharString 0x0099EBF0 / ~ 0x0099EAE0.
 // Layout: Ego_r.pdb PTrophyBeingShown +0xb4, PEmitter +0xc1 (packed); retail CCreatureActionBase is 0xa8, so the members
 //   sit 12 bytes lower (PEmitter at the odd offset +0xb5; the landed FinishAction 0x00845850).
-// Shape: GetSubDef / GetEffectFromString get same-TU stand-in bodies; operator= names the item before SetPItem (this+0xb5 loads late); the && chain carries the by-value def copy and the
+// Shape: the shared bodies of GetSubDef / GetEffectFromString are visible; operator= names the item before SetPItem (this+0xb5 loads late); the && chain carries the by-value def copy and the
 //   name temporary (conditional destruction flags 1/2); the sub def pointer lives to the end of the function.
 // Name fix (agentNF6 2026-11-10): 0x013BAC30 is ?PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B (const CCharString "WEAPON_FOCUS_01"; Ego_r.pdb / FableWin.pdb public records and their dynamic initializer names).
 // Name fix (agentNF6 2026-11-10): NGraphicAppearance::CTCGraphicAppearance::GetDummyObject 0x004C08C0 is ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z (Ego_r.pdb / FableWin.pdb): namespace NGraphicAppearance, const, position and orientation by reference.
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 has its shared body visible and out of line (pick-any).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 extern const CCharString PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME;          // 0x013BAC30
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-};
-struct CDefBase : CDefVirtual {
-    long m_refCount;                            // +0x04
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& o) : Object(o.Object)
-    {
-        if (Object)
-            ++Object->m_refCount;
-    }
-    ~CDefPointer()
-    {
-        if (Object && --Object->m_refCount == 0)
-            Object->Destroy();
-    }
-    T* operator->() const { return Object; }
-};
-class CSpecialEffectsDef : public CDefBase { public:
-    bool GetEffectFromString(const CCharString& name, long& type) const;   // 0x00669D30
-};
-long Find_CSpecialEffectsDef_GetEffectFromString(const CSpecialEffectsDef* def, const CCharString& name);
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long& type) const
-{
-    long found = Find_CSpecialEffectsDef_GetEffectFromString(this, name);
-    if (found < 0)
-        return false;
-    type = found;
-    return true;
-}
-#pragma auto_inline(on)
-class CDefClassBase : public CDefBase { public:
-    bool GetSubDef(CDefPointer<CSpecialEffectsDef>* out);   // 0x00669580
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CSpecialEffectsDef>* out)
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out->Object = (CSpecialEffectsDef*)def;
-    return true;
-}
-#pragma auto_inline(on)
 class CThing;
 class CTCBase;
 class CTCTrophy { public:
@@ -105,12 +65,12 @@ class CThing { public:
     unsigned char _pad54[0x10];
     CTCGraphicAppearance* GraphicAppearance;    // +0x64
     unsigned char _pad68[0x70 - 0x68];
-    CDefPointer<CDefClassBase> PDef;            // +0x70
+    CDefPointer<const CDefClassBase> PDef;            // +0x70
     unsigned char _pad74[0x91 - 0x74];
     unsigned char m_flags91;                    // +0x91 bit 0: dead
     const C3DVector& GetPos() const;       // 0x004C73D0
     void Kill(bool silent);                     // 0x004C9B80
-    CDefPointer<CDefClassBase> GetDef() const { return PDef; }
+    CDefPointer<const CDefClassBase> GetDef() const { return PDef; }
     bool GetDummyObject(const CCharString& name, C3DVector* position, CRightHandedSet* orientation)
     {
         return GraphicAppearance->GetDummyObject(name, 0, 0, *position, *orientation, 1.0f);
@@ -169,7 +129,7 @@ void CCreatureAction_ShowTrophy::PerformAction()
     if (((CThing*)PTrophyBeingShown.GetPItem()) && !(((CThing*)PTrophyBeingShown.GetPItem())->m_flags91 & 1)) {
         if (((CThing*)PEmitter.GetPItem()) && !(((CThing*)PEmitter.GetPItem())->m_flags91 & 1))
             ((CThing*)PEmitter.GetPItem())->Kill(true);
-        CDefPointer<CSpecialEffectsDef> effects;
+        CDefPointer<const CSpecialEffectsDef> effects;
         long effectType = 0;
         if (GetCreature() && GetCreature()->GetDef()->GetSubDef(&effects)
             && effects->GetEffectFromString("SHOW_TROPHY_HELD_ALOFT", effectType)) {

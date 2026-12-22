@@ -1,0 +1,4 @@
+# leaf ?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+NEQ	NEQ	00669580	a,b,c	pickany	51	182	y	y	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$ReleaseDef@VCSpecialEffectsDef@@@@YAXPBVCSpecialEffectsDef@@@Z

@@ -1,5 +1,5 @@
 // AttachEffectToStaff(CThingCreatureBase&, const CCharString&) -- look the named effect up in the creature's CSpecialEffectsDef, create it at the creature, and attach its particle emitter to the "SHOT_CREATION_DUMMY" helper of the thing in the creature's primary carrying slot (the staff); returns the effect, or 0
-// Leaf: ?AttachEffectToStaff@?A0x
+// Leaf: ?AttachEffectToStaff@?A0x6299766f@@YIPAVCThing@@AAVCThingCreatureBase@@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008C9A40, 342 bytes, `__fastcall` (creature in ecx, name in edx), plain `ret`.
 // Identity (proven): Ego_r.pdb / FableWin.pdb
 //   ?AttachEffectToStaff@?A0x13e2aa0e@@YIPAVCThing@@AAVCThingCreatureBase@@ABVCCharString@@@Z (anonymous namespace; donor
@@ -136,7 +136,7 @@ public:
 
 #pragma auto_inline(off)
 template <>
-bool CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>* out) const    // 0x00669580 (landed body)
+inline __declspec(noinline) bool CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>* out) const    // 0x00669580 (landed body)
 {
     const long* pIndex;
     {

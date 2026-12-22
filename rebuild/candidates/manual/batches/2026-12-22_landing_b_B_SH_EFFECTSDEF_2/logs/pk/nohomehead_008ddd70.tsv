@@ -1,0 +1,15 @@
+??0?$CDefPointer@VCDefClassBase@@@@QAE@PAVCDefClassBase@@@Z
+??0?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+??0C2DBoxI@@QAE@JJJJ@Z
+??0C2DCoordI@@QAE@JJ@Z
+??0CCreatureVector@@QAE@XZ
+??0CThingFilter_HasDefGlobalIndex@@QAE@J@Z
+??1?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+??1CCreatureVector@@QAE@XZ
+??4?$CDefPointer@VCSpecialEffectsDef@@@@QAEAAV0@ABV0@@Z
+??ACCreatureVector@@QBEPAVCThingAICreature@@K@Z
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+??C?$CDefPointer@VCSpecialEffectsDef@@@@QBEPAVCSpecialEffectsDef@@XZ
+?GetDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ
+?HasTC@CThing@@QBEKJ@Z
+?size@CCreatureVector@@QBEKXZ

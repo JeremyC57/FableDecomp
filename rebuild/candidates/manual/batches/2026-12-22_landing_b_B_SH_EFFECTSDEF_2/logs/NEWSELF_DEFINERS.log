@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 23938 landed candidate objects
+orphan check: preprocessor cache 23938 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 23938 hits, 0 compiled ($S/orphan_cache)
+  ??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z: 79 landed objects define or reference it, 79 not cleared
+  ?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z: 79 landed objects define or reference it, 79 not cleared
+  ?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnHitAtPos@CTCRockTrollShield@@QAEXPAVCThing@@ABVC3DVector@@1JAA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ResetMinionPos@CTCSummonSpell@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared

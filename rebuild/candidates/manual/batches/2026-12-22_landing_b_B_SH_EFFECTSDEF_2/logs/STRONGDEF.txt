@@ -1,0 +1,6 @@
+OUTSIDE	0 pre-existing outside copies listed in OUTSIDE_COPIES.txt
+SAME	3342 identical pick-any copies listed in SAME_COPIES.txt, SAME_COPIES.2.txt
+HEAD	0079acc0 (pickany) v 0x00415FC1 (strong): ?ConvertSecondsToWF@CMainGameComponent@@SIJM@Z
+HEAD	008c1f70 (pickany) v 0x0041C930 (strong): ??0CSoundInit@@QAE@XZ
+HEAD	008da0f0 (strong) v 0x0042B040 (pickany): ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+HEAD	008eacb0 (pickany) v 0x005B33F4 (strong): ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z

@@ -1,0 +1,3 @@
+00669580	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+00669d30	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

@@ -1,0 +1,5 @@
+# leaf ?OnAnimationLoaded@CCreatureAction_UndeadRiseUp@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00669d30	a,b	strong	34	100	y	y	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$ReleaseDef@VCSpecialEffectsDef@@@@YAXPAVCSpecialEffectsDef@@@Z

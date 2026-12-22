@@ -16,7 +16,7 @@
 //   (CIntelligentPointer<CThing> vtable 0x01238C6C), CVectorMap LowerBound @ 0x0040F020 (inlined GetInterface, the
 //   bitset test inline: 0x4B -> word +0x28 bit 11), CTCDParticleEmitter::AttachToThing(CThing&, long, const
 //   CCharString&, long, float) @ 0x006E0BE0, the def's virtual slot 1 (destroy at the last release).
-// Shape: GetSubDef / GetEffectFromString have same-TU out-only stand-ins and LowerBound a same-TU body; the tentacle's
+// Shape: the effect index stands in a block of its own; the tentacle's
 //   def is read into a named local before the GetSubDef call (VC7.1 then stages ParentThing in eax and rotates the later
 //   scratch registers as retail).
 // Data: 0x01271D14 "ON_DIE", 0x01271CF0 "EFFECT_WATER".
@@ -25,53 +25,29 @@
 #include "fable_compiler.h"
 #include "engine/CTCBase.h"
 
-class CCharStringData;
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 has its
+// shared body visible and out of line, so VC7.1 knows that the effect index's address does not escape the call.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/C3DVector.h"
-
-template <class T> class CDefPointer;
-class CDefClassBase { public:
-    virtual void v00();
-    virtual void Destroy() const;                           // slot 1
-    mutable long RefCount;                                  // +0x04
-    bool GetSubDef(CDefPointer<const class CSpecialEffectsDef>* out) const;   // GetSubDef<CSpecialEffectsDef> 0x00669580
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Destroy();
-    }
-    T* operator->() const { return Object; }
-};
-class CSpecialEffectsDef : public CDefClassBase { public:
-    bool GetEffectFromString(const CCharString& name, long& effect) const;   // 0x00669D30 // agentNF16: Ego_r/FableWin ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
-};
 
 class CTCBaseComponent;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 class CTCBase;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-long Lookup_CSpecialEffectsDef_GetEffectFromString(const void* def, const CCharString& name);   // stand-in callee
-// Stand-in body (out of line in retail @ 0x00669D30): it writes the out value only, so VC7.1 knows the local's address
-// does not escape the call (the 0x008D9740 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long& value) const
-{
-    long found = Lookup_CSpecialEffectsDef_GetEffectFromString(this, name);
-    if (found < 0)
-        return false;
-    value = found;
-    return true;
-}
-#pragma auto_inline(on)
 
 struct CInterfaceBits {                                     // bitset<> at CThing+0x20
     unsigned long _M_w[9];
@@ -100,17 +76,6 @@ class CThing { public:
     }
     const C3DVector& GetPos() const;                   // 0x004C73D0
 };
-// Same-TU stand-in for the GetSubDef<T> COMDAT (as the landed 0x00801A50): with the body visible VC7.1 sees that the out
-// pointer does not escape and keeps the def object in ebp through to its release, as retail.
-const CDefClassBase* LookUpSubDef(const CDefClassBase* def);
-#pragma auto_inline(off)
-bool CDefClassBase::GetSubDef(CDefPointer<const CSpecialEffectsDef>* out) const
-{
-    const CSpecialEffectsDef* def = (const CSpecialEffectsDef*)LookUpSubDef(this);
-    out->Object = def;
-    return def != 0;
-}
-#pragma auto_inline(on)
 
 class CTCDParticleEmitter { public:
     static CThing* __fastcall Create(long effect, const C3DVector& position, bool attached);   // 0x006E0880
@@ -156,10 +121,12 @@ void CTCKrakenTentacle::DoDieFX()
 {
     KillRippleFX();
     CDefPointer<const CSpecialEffectsDef> effects;
-    long effect = 0;
-    const CDefClassBase* thingDef = ParentThing->PDef;
-    thingDef->GetSubDef(&effects) && effects->GetEffectFromString("ON_DIE", effect);
-    PRippleEffect = CIntelligentPointer<CThing>(CTCDParticleEmitter::Create(effect, ParentThing->GetPos(), false));
+    {   // the block ends the life of the effect index: retail uses its slot again for the interface key (landed 0x008B8D30, 0x008C87A0)
+        long effect = 0;
+        const CDefClassBase* thingDef = ParentThing->PDef;
+        thingDef->GetSubDef(&effects) && effects->GetEffectFromString("ON_DIE", effect);
+        PRippleEffect = CIntelligentPointer<CThing>(CTCDParticleEmitter::Create(effect, ParentThing->GetPos(), false));
+    }
     if (PRippleEffect.IsAlive()) {
         CTCDParticleEmitter* emitter = 0;
         PRippleEffect.GetPItem()->GetInterface(&emitter, 0x4b);

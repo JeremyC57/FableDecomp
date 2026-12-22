@@ -26,7 +26,7 @@
 // Layout: CTCSummonSpell (Ego_r.pdb, packed) PDef +0x0c, FadeInTimer / CurFadeInTimer / SpellLevel / CurTimer, Minion; CTCEffectOnDie
 //   Effect +0x10, Timer +0x14, FadeOutTimer +0x18, DeathSoundCriteria +0x1c; CSpecialAbilitiesSummonSpellDef TimeOfSummon +0x3c,
 //   FadeOutTime +0x50, SummonTintColour +0x58, EyeLeft/RightDummyPointName +0x64 / +0x68.
-// Shape: the same-TU __declspec(noinline) GetSubDef / GetEffectFromString / GetDef<CBrainDef> bodies let VC7.1 see that the
+// Shape: the shared GetSubDef / GetEffectFromString / GetDef<CBrainDef> bodies, visible and out of line, let VC7.1 see that the
 //   CDefPointer locals do not escape (retail's `dec [ecx+4]` release and shared stack slots); the velocity Normalise needs the
 //   X, Y, Z squared-magnitude spelling (FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_XYZ, hdr/README.md).
 // agentNF187 (q6323): the class static at 0x0138306C respelled in place to Ego_r / FableWin S_PUB32 ?CurrentCreatureGlobalDefNum@CTCSummonSpell@@0JA
@@ -65,6 +65,12 @@
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_XYZ
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CThing.h"
@@ -83,40 +89,8 @@
 #include "engine/CRGBColour.h"
 #include "fable_game.h"
 
-template<> __declspec(noinline) bool CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>* out) const
-{
-    const CSubDefInfo* index;
-    { CCharString name("CSpecialEffectsDef",-1); index=GetPSubDefInfo(name); }
-    if(index) {
-        CDefPointer<const CSpecialEffectsDef> result(PDefManager->GetPDefFromGlobalIndex(index->DefIndex));
-        *out=result;
-        return true;
-    }
-    return false;
-}
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name,long& result) const
-{
-    unsigned long key=name.GetCRC();
-    std::map<unsigned long,long>::const_iterator item=SpecialEffectsMap.ContainmentMap.find(key);
-    if(item!=SpecialEffectsMap.ContainmentMap.end()) { result=item->second;return true; }
-    return false;
-}
-
 class CBrainDef;
 class CThingBuilding;
-
-// Same-TU instance (retail 0x0079BD80 follows this row in the TU): CDefinitionManager::GetDef<CBrainDef>, out of line.
-template<> __declspec(noinline) bool CDefinitionManager::GetDef<CBrainDef>(long index, CDefPointer<const CBrainDef>* out) const
-{
-    if (index > 0) {
-        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-        if (def.Get()) {
-            out->SetDynamicCast(def);
-            return true;
-        }
-    }
-    return false;
-}
 
 // CThingAICreatureInit: Ego_r.pdb record (28 bytes) with the PDB ctor ??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z
 // (out of line at 0x004FACD0 in another TU; expanded here, its defaults building the two "" temporaries).

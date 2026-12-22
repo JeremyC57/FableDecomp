@@ -9444,7 +9444,7 @@ address	symbol	status	leaf_given
 007312c0	?GetClassTypeName@CTCDoor@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCDoor@@UBE?AVCCharString@@XZ
 00731310	?CTCDoor_scalar_deleting_destructor@@YIPAXPAVCTCDoor@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00731680	?EnableShield@CTCJackShield@@QAEX_N@Z	RELOCATION_MATCH	EnableShield
-007317d0	?Enable@CTCJackPillar@@QAEX_N@Z	RELOCATION_MATCH	Enable
+007317d0	?Enable@CTCJackPillar@@QAEX_N@Z	RELOCATION_MATCH	?Enable@CTCJackPillar@@QAEX_N@Z
 007319a0	?OnInitialActivate@CTCJackPillar@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 007319d0	?GetClassTypeName@CTCJackPillar@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCJackPillar@@UBE?AVCCharString@@XZ
 00731a00	?ScalarDeletingDestructor@CTCJackPillar@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -14512,7 +14512,7 @@ address	symbol	status	leaf_given
 008c9d90	?Clone@CCreatureAction_HobbeLungeAttack@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008c9dd0	?OnAnimationLoaded@CCreatureAction_NymphGetHit_Methods@@QAEXXZ	RELOCATION_MATCH	OnAnimationLoaded
 008c9df0	?Initialise@CCreatureAction_NymphSummonInto@@UAEXXZ	RELOCATION_MATCH	Initialise
-008c9fe0	?DoEffect@CCreatureAction_NymphTeleportLimboBase@@IAEXXZ	RELOCATION_MATCH	DoEffect
+008c9fe0	?DoEffect@CCreatureAction_NymphTeleportLimboBase@@IAEXXZ	RELOCATION_MATCH	?DoEffect@CCreatureAction_NymphTeleportLimboBase@@IAEXXZ
 008ca310	?PerformAction@CCreatureAction_NymphGetHit@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_NymphGetHit@@UAEXXZ
 008ca780	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_NymphTeleportLimboBase@
 008ca7c0	??0CCreatureAction_NymphTeleportLimboBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_NymphTeleportLimboBase@
@@ -32839,3 +32839,8 @@ address	symbol	status	leaf_given
 0047bca0	??$_Destroy@PAVCQuestObjectiveDesc@CHeroLogBook@@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@0@Z	RELOCATION_MATCH	??$_Destroy@PAVCQuestObjectiveDesc@CHeroLogBook@@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@0@Z
 0048528f	??$__copy@PBVCCharString@@PAV1@H@std@@YIPAVCCharString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PBVCCharString@@PAV1@H@std@@YIPAVCCharString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
 0057fd7d	?insert@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE?AU?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@2@U32@ABVCHeroMarriageInfo@@@Z	RELOCATION_MATCH	?insert@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE?AU?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@2@U32@ABVCHeroMarriageInfo@@@Z
+00667450	?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z	RELOCATION_MATCH	?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z
+0079acc0	?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z	RELOCATION_MATCH	?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z
+0079b6f0	?ResetMinionPos@CTCSummonSpell@@QAEXXZ	RELOCATION_MATCH	?ResetMinionPos@CTCSummonSpell@@QAEXXZ
+0079dcc0	?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z	RELOCATION_MATCH	?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z
+007af0f0	?OnHitAtPos@CTCRockTrollShield@@QAEXPAVCThing@@ABVC3DVector@@1JAA_N@Z	RELOCATION_MATCH	?OnHitAtPos@CTCRockTrollShield@@QAEXPAVCThing@@ABVC3DVector@@1JAA_N@Z

@@ -1,0 +1,15 @@
+??$GetInterface@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@J@Z
+??$GetTC@VCTCCarrying@@@CThing@@QAEPAVCTCCarrying@@J@Z
+??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+??4?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QBEPBVCSpecialEffectsDef@@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?DecRef@CRefCounted@@QBEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?HasTC@CThing@@QBE_NJ@Z
+?IS_THING_ALIVE@@YA_NPBVCThing@@@Z
+?Release@CDefPointeeBase@@QBEXXZ
+?ReleaseTemporary@CDefPointeeBase@@QBEXXZ
+?end@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@XZ

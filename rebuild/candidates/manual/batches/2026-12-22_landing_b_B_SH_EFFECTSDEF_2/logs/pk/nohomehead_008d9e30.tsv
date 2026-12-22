@@ -1,0 +1,14 @@
+??$GetTC@VCTCDParticleEmitter@@@CThing@@QAEPAVCTCDParticleEmitter@@J@Z
+??0?$CDefPointer@VCScorpionKingBattleDef@@@@QAE@XZ
+??0?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??0CRightHandedSet@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?HasTC@CThing@@QBE_NJ@Z
+?IS_THING_ALIVE@@YA_NPBVCThing@@@Z
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

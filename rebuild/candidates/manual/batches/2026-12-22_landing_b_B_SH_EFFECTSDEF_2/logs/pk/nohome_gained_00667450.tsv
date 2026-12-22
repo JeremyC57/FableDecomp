@@ -1,0 +1,9 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+?Assign@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?GetLength@?$CBasicString@D@@QBEKXZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?StatGetTypeName@CSpecialEffectsDef@@SI?AVCCharString@@XZ

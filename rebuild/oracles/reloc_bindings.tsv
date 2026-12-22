@@ -12275,8 +12275,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollGroundPoundDef@@@@@Z	008c79b0	008c6b20
 ??0CCreatureAction_TrollThrowProjectile@@QAE@ABV0@@Z	008c7d80	008c7d50
 ?CompareActorRotations@@YI_NPAVCThingCreatureBase@@PAVCThing@@@Z	008c7e50	008c8080
-?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSummonerDef@@@@@Z	008cbff0	008cb940
-?GetWorld@CCombatActionBase@@QBEPAVCWorld@@XZ	00692950	008cb940
 ?SetPTarget@CTCBattleCharge@@QAEXPAVCThing@@_N@Z	007a7150	008cd5a0
 ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z	0069f0f0	008cd820
 ??0CCreatureAction_CastAssassinRush@@QAE@ABV0@@Z	008cef50	008cef20
@@ -27170,7 +27168,6 @@ __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
 ?size@ButtonVector@@QBEJXZ	0043cac0	00658020
 ?GetRunningNumHits@CTCHeroExperience@@QBEJXZ	006d63a0	006d7f20
 ?PlayCombatMultiplierSound@@YIXPAVCThing@@ABUCComboMultiplierSounds@@J@Z	006d7640	006d7f20
-?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	0065f604	008c1f70
 ?IsAffectedByBulletTime@CThing@@QBE_NXZ	004c9920	006e0be0
 ?Init@CombatDialogueManager@@QAEXXZ	008af2b0	006e8300
 ?GFGet2DBoxDistance@@YIMABVC2DVector@@0@Z	009e1ad0	00713ee0
@@ -30968,10 +30965,8 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z	009c3330	009c3c20
 ?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z	00a3ab90	009c3c20
 ?push_back@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXABVCPendingWrite@CFileInstaller@@@Z	009c6af0	009c3c20
-??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	00669580	008d9e30
-?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCScorpionKingBattleDef@@@@@Z	008c5a50	008d9e30
+?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCScorpionKingBattleDef@@@@@Z	008c5a50	008da2e0
 ?OnActivate@CModeDragonFlying@NCreatureMode@@UAEXXZ	008dbb30	008dc6c0
-?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	00669580	008ddd70
 ??0CCreatureAction_TrollVulnerableInto@@QAE@AAVCThingCreatureBase@@@Z	008e4420	008de6a0
 ?SetThingAsNotBloodyWillableAtAll@CTCWillResponse@@SIXPAVCThing@@_N@Z	007e4040	008e7390
 ?OffsetSplinePositions@CSplineRandomOffsetData@@QAEXXZ	00b206b0	00b21160
@@ -31211,7 +31206,6 @@ _time	00bfed22	008405f0
 ??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@W4EPickUpMode@@@Z	008440c0	0096c9a0
 ??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z	0096c820	0096c9a0
 ??_7CCreatureAction_PickUpFoodAtTable@@6B@	01296c9c	0096c9a0
-?GetAllThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasDefGlobalIndex@@AAUCCreatureVector@@@Z	008e3eb0	008ddd70
 ?SetHelperCreature@CTCBoss@@QAEXAAVCThingAICreature@@@Z	007af310	00977b10
 ??0CTemporaryBuffer@@QAE@KPAVCHandleBasedMemoryPool@@PAVCScratchBuffer@@@Z	00a98860	00a99510
 ?LoadAnimFile@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VC3DAnimFile@@@@AAVCDataInputStream@@@Z	00a99420	00a99510
@@ -42266,7 +42260,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetRandomLoadedAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	006924b0	007eb2d0
 ?GetSLONG@CSystemRegistry@@QBEJABVCWideString@@J@Z	0099cf80	0099cfe0
 ?GetSelectedCategory@CTCInventoryExperience@@QAEPAVCCategory@NInventory@@XZ	005bcace	0056e674
-?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	00669580	007f0b10
 ?GetTableAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	006924b0	0087e7a0
 ?GetTableAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@J@Z	006924b0	008440c0
 ?Grab@map_T_00430345@std@@QAEXPAD0@Z	0043019f	00430345
@@ -47522,3 +47515,5 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?insert@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE?AU?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@2@U32@ABVCHeroMarriageInfo@@@Z	0057fd7d	0057fd7d
 ?push_back@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXABVCHeroMarriageInfo@@@Z	0058056f	0058056f
 ?IsNull@?$CDefPointer@$$CBVCCameraModeDef@@@@QBE_NXZ	0084e900	0084e900
+?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z	0079dcc0	0079dcc0
+?OnHitAtPos@CTCRockTrollShield@@QAEXPAVCThing@@ABVC3DVector@@1JAA_N@Z	007af0f0	007af0f0

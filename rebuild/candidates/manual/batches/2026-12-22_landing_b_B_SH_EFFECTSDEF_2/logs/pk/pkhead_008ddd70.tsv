@@ -1,0 +1,21 @@
+# leaf ?OnActivate@CModeGuildmasterPowerUpHeal@NCreatureMode@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NEQ	NEQ	00669d30	a,b	strong	29	100	y	y	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_HasDefGlobalIndex@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CCreatureVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CCreatureVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CCreatureVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACCreatureVector@@QBEPAVCThingAICreature@@K@Z
+NEQ	NEQ	008e3eb0	a	strong	103	590	y	y	?GetAllThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasDefGlobalIndex@@AAUCCreatureVector@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCSpecialEffectsDef@@@@QBEPAVCSpecialEffectsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??4?$CDefPointer@VCSpecialEffectsDef@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CDefPointer@VCDefClassBase@@@@QAE@PAVCDefClassBase@@@Z
+NEQ	NEQ	0048550c	b,c	pickany	19	24	n	n	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+NEQ	NEQ	00669580	a	strong	156	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ

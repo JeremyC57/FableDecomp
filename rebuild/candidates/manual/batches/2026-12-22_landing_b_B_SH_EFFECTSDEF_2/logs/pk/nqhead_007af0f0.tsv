@@ -1,0 +1,8 @@
+00403a00	?GetLength@CCharString@@QBEJXZ
+00403a10	?GetAsCharArray@CCharString@@QBEPBDXZ
+00404310	?GetCRC@CCharString@@QBEKXZ
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+00669d30	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z

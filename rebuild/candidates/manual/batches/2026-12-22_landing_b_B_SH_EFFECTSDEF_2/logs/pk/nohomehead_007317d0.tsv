@@ -1,0 +1,10 @@
+??$GetInterface@VCTCAnimatingObject@@@CThing@@QAE_NPAPAVCTCAnimatingObject@@J@Z
+??$GetInterface@VCTCSwitchableNavigation@@@CThing@@QAE_NPAPAVCTCSwitchableNavigation@@J@Z
+??$GetTC@VCTCAnimatingObject@@@CThing@@QAEPAVCTCAnimatingObject@@J@Z
+??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+??0CDefClassReference@@QAE@PAVCDefClassBase@@@Z
+??1CDefClassReference@@QAE@XZ
+??CCDefClassReference@@QBEPAVCDefClassBase@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

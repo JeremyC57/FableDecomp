@@ -11,11 +11,14 @@
 //   CTCPhysicsBase SetPosition (slot 30, +0x78) and SetFacingAnglesFromRHSet (slot 74, +0x128), CTCSummonSpell::GetValidTeleportPos
 //   0x0079AA90, CDefClassBase::GetSubDef<CSpecialEffectsDef> 0x00669580, CSpecialEffectsDef::GetEffectFromString 0x00669D30,
 //   CTCSpecialAbilities::CreateParticleEffect 0x0072AB70 (__fastcall); the def's slot 1 on the last release.
-// Shape: the same TU as the landed CreateMinion 0x0079ACC0 (its define set; the same-TU noinline GetSubDef / GetEffectFromString
-//   bodies, the COMDAT copies kept at 0x00669580 / 0x00669D30); the direction's Normalise in the default X, Z, Y squared-magnitude
+// Shape: the same TU as the landed CreateMinion 0x0079ACC0 (its define set; the shared GetSubDef body is visible and out of line, 0x00669580;
+//   GetEffectFromString 0x00669D30 is declared only); the direction's Normalise in the default X, Z, Y squared-magnitude
 //   spelling (retail loads Y, Z, X); the effect lookup and the def's release sit inside the minion-alive block (a dead or missing
 //   minion returns straight away: 0x0079B7B7); the Newton step in the NEWTON_SQUARE_PAREN spelling (two no-code PAREN tuples:
 //   NEWTON_PAREN cuts the scheduling region one tuple short, NEWTON_GROUPED one too far).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -69,29 +72,12 @@
 #include "engine/CSubDefClassBase.h"
 #include "engine/CSpecialEffectsDef.h"
 #include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CRGBColour.h"
 #include "fable_game.h"
 #include "engine/CTCSpecialAbilities.h"
 
-template<> __declspec(noinline) bool CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>* out) const
-{
-    const CSubDefInfo* index;
-    { CCharString name("CSpecialEffectsDef",-1); index=GetPSubDefInfo(name); }
-    if(index) {
-        CDefPointer<const CSpecialEffectsDef> result(PDefManager->GetPDefFromGlobalIndex(index->DefIndex));
-        *out=result;
-        return true;
-    }
-    return false;
-}
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name,long& result) const
-{
-    unsigned long key=name.GetCRC();
-    std::map<unsigned long,long>::const_iterator item=SpecialEffectsMap.ContainmentMap.find(key);
-    if(item!=SpecialEffectsMap.ContainmentMap.end()) { result=item->second;return true; }
-    return false;
-}
 
 
 class CSpecialAbilitiesSummonSpellDef : public CDefClassBase {

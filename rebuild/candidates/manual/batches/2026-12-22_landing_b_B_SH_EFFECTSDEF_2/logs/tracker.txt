@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00669580	split_fixable	->	agree_pdb	1	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+MOVE	00692950	split_fixable	->	agree_pdb	1	?PeekWorld@CCreatureActionBase@@IBEABVCWorld@@XZ
+MOVE	008cbff0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCSummonerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonerDef@@@@@Z
+MOVE	008e3eb0	split_fixable	->	agree_pdb	1	??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

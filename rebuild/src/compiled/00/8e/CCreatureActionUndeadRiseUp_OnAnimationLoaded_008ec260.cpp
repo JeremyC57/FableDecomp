@@ -3,59 +3,33 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008EC260, length 192 bytes (plain `ret`, virtual).
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (PCreature +8, twice), CDefClassBase::GetSubDef<
-// CSpecialEffectsDef>(CDefPointer<CSpecialEffectsDef>&) 0x00669580 on the thing's definition (+0x70), CCharString(const char*,
-// long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CSpecialEffectsDef::GetEffectFromString(const CCharString&, long&) 0x00669D30
-// (landed as CCRC::CalcAndLookup), CThing::GetPos 0x004C73D0, __fastcall CreateEffectThing(long, const C3DVector*, bool)
+// CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>&) 0x00669580 on the thing's definition (+0x70), CCharString(const char*,
+// long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CSpecialEffectsDef::GetEffectFromString(const CCharString&, long&) 0x00669D30,
+// CThing::GetPos 0x004C73D0, __fastcall CreateEffectThing(long, const C3DVector*, bool)
 // 0x006E0880, CCombatActionBase::OnAnimationLoaded 0x00859EF0 (direct base
 // call, after the effect).
-// Shape: the TeleportIn/TeleportOut lookup (0x008B9F20) without the CreateEffects gate: the def from the plain out-slot is
-// copied into a named pointer (ebp) and released by hand at the very end; the creature is a named local; the `found && ...`
-// condition with the implicitly converted string temporary keeps its construction flag in ebx (zeroed at entry) and the
-// condition in a frame byte. GetEffectFromString is a same-TU noinline stand-in (retry B's lever, FIXES.md) whose body
-// only writes the effect type. VC7.1 then knows the effect-type word's address does not escape the call, which gives
-// retail's registers (`this` in edi, &PCreature in esi) and keeps `push 0` ahead of the GetPItem/GetPos calls.
+// Shape: the TeleportIn/TeleportOut lookup (0x008B9F20) without the CreateEffects gate: the creature's def is a
+// named local, both lookups stand in one `&&`, and the sub-def pointer (ebp) is released at the very end; the implicitly converted
+// string temporary keeps its construction flag in ebx (zeroed at entry) and the condition stands in a frame byte. `push 0` stands ahead of the GetPItem / GetPos calls.
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-};
-struct CDefBase : CDefVirtual {
-    long m_refCount;                            // +0x04
-};
-class CSpecialEffectsDef : public CDefBase { public:
-    bool GetEffectFromString(const CCharString& name, long& type) const;
-};
-long Find_CSpecialEffectsDef_GetEffectFromString(const CSpecialEffectsDef* def, const CCharString& name);   // 0x00669D30 body
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long& type) const   // 0x00669D30 stand-in
-{
-    long found = Find_CSpecialEffectsDef_GetEffectFromString(this, name);
-    if (found < 0)
-        return false;
-    type = found;
-    return true;
-}
-#pragma auto_inline(on)
-template <class T> class CDefPointer { public:      // the out-slot GetSubDef fills (counted reference handed over)
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-};
-template <class T> FABLE_FORCEINLINE void ReleaseDef(T* def)
-{
-    if (def && --def->m_refCount == 0)
-        def->Destroy();
-}
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<T>& out);   // 0x00669580 (T = CSpecialEffectsDef)
-};
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 has its
+// shared body visible and out of line, so VC7.1 knows that the effect index's address does not escape the call.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 
 struct CThingAnimatable {
     void SetSuspendAnimation(bool suspend, long reason);   // 0x00833A10
@@ -103,14 +77,10 @@ class CCreatureAction_UndeadRiseUp : public CCombatActionBase { public:
 
 void CCreatureAction_UndeadRiseUp::OnAnimationLoaded()
 {
-    CDefPointer<CSpecialEffectsDef> effectsSlot;
+    CDefPointer<const CSpecialEffectsDef> effectsSlot;
     long effectType = 0;
-    CThing* creature = PCreature.GetPItem();
-    CDefClassBase* def = creature->m_pDef;
-    bool found = def->GetSubDef(effectsSlot);
-    CSpecialEffectsDef* effects = effectsSlot.m_p;
-    if (found && effects->GetEffectFromString("RISE", effectType))
+    CDefClassBase* def = PCreature.GetPItem()->m_pDef;
+    if (def->GetSubDef(&effectsSlot) && effectsSlot->GetEffectFromString("RISE", effectType))
         CTCDParticleEmitter::Create(effectType, *(&PCreature.GetPItem()->GetPos()), false);
     CCombatActionBase::OnAnimationLoaded();
-    ReleaseDef(effects);
 }

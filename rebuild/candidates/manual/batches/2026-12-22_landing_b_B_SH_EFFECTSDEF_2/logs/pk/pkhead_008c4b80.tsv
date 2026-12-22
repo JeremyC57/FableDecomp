@@ -1,0 +1,10 @@
+# leaf ?Initialise@CCombatAction_StrikeResponseScorpionKing@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00669d30	a,b	strong	34	100	y	y	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDefClassReference@@QAE@PAVCDefClassBase@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CDefClassReference@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefClassReference@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBody@CThing@@QBEPAUCPhysicsBody@@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+NEQ	NEQ	00669580	a	pickany	29	182	y	y	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z

@@ -14,63 +14,25 @@
 // at the end (`dec [esi+4] ; call [edx+4]`); the lookup string is the implicit conversion inside a `found && ...` condition, so VC
 // keeps a construction flag in bl and destroys the string before branching on the saved bool; the spawned effect is tested alive
 // (null and bit 0 of +0x91) before the emitter lookup (`p = 0; if (HasTC) p = GetTC`). The nymph is found through the out-parameter
-// GetInterface(T**, type) template (component left in eax, `mov ecx,eax` after the argument). GetSubDef and GetEffectFromString
-// get same-TU stand-in bodies (write only the out slot / the `long&`), so neither the def slot nor the effect-type word escapes.
+// GetInterface(T**, type) template (component left in eax, `mov ecx,eax` after the argument). The shared bodies of GetSubDef and GetEffectFromString
+// are visible (they write only the out slot / the `long&`), so neither the def slot nor the effect-type word escapes.
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-};
-struct CDefBase : CDefVirtual {
-    long m_refCount;                            // +0x04
-};
-class CSpecialEffectsDef : public CDefBase { public:
-    bool GetEffectFromString(const CCharString& name, long& type) const;   // 0x00669D30
-};
-long Find_CSpecialEffectsDef_GetEffectFromString(const CSpecialEffectsDef* def, const CCharString& name);   // stand-in callee
-// Stand-in body (the real one is out of line in retail): it writes the effect type only, so VC7.1 knows the
-// effect-type word's address does not escape the call.
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long& type) const
-{
-    long found = Find_CSpecialEffectsDef_GetEffectFromString(this, name);
-    if (found < 0)
-        return false;
-    type = found;
-    return true;
-}
-#pragma auto_inline(on)
-template <class T> class CDefPointer { public:      // the out-slot GetSubDef fills (counted reference handed over)
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-};
-template <class T> FABLE_FORCEINLINE void ReleaseDef(T* def)
-{
-    if (def && --def->m_refCount == 0)
-        def->Destroy();
-}
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<T>& out);   // 0x00669580 (T = CSpecialEffectsDef)
-};
-void* FindSubDef_CDefClassBase_GetSubDef(CDefClassBase* def);   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<T>& out)
-{
-    void* def = FindSubDef_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out.m_p = (T*)def;
-    return true;
-}
-#pragma auto_inline(on)
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 has its shared body visible and out of line (pick-any).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
@@ -150,11 +112,11 @@ class CCreatureAction_NymphGetHit : public CCreatureActionBase { public:
 
 void CCreatureAction_NymphGetHit::PerformAction()
 {
-    CDefPointer<CSpecialEffectsDef> effectsSlot;
+    CDefPointer<const CSpecialEffectsDef> effectsSlot;
     long effectType = 0;
     CDefClassBase* def = PCreature.GetPItem()->m_pDef;
-    bool found = def->GetSubDef(effectsSlot);
-    if (found && effectsSlot.m_p->GetEffectFromString("TELEPORT_POS", effectType)) {
+    bool found = def->GetSubDef(&effectsSlot);
+    if (found && effectsSlot->GetEffectFromString("TELEPORT_POS", effectType)) {
         CThing* effect = CTCDParticleEmitter::Create(effectType, *(&PCreature.GetPItem()->GetPos()), false);
         if (effect && !(effect->m_flags91 & 1)) {
             CTCDParticleEmitter* emitter = 0;
@@ -167,5 +129,4 @@ void CCreatureAction_NymphGetHit::PerformAction()
     CTCNymph* nymph;
     if (creature->GetInterface(&nymph, 0xf5))
         nymph->StartFlyingAround(TotalTime - FramesRunning);
-    ReleaseDef(effectsSlot.m_p);
 }

@@ -1,5 +1,5 @@
 // CTCJackPillar::Enable(bool enable) -- switch the pillar's physics and its switchable navigation; enabling plays the RISE animation, spawns the def's RISE_UP_EFFECT at the pillar and shows it, disabling hides it unless the game is loading
-// Leaf: Enable
+// Leaf: ?Enable@CTCJackPillar@@QAEX_N@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -12,9 +12,8 @@
 //   CSpecialEffectsDef::GetEffectFromString @ 0x00669D30, CThing::GetPos @ 0x004C73D0, CreateEffectThing @ 0x006E0880
 //   (`__fastcall`), the thing's slot 28 (+0x70), the main game component's slot 9 (+0x24) (engine 0x013B86A0).
 // Shape: the navigation lookup is the out-parameter GetInterface (one bitset test); the animating component is a named local
-//   taken from GetTC before the "RISE" temporary (miss path reads the dead key slot); GetSubDef / GetEffectFromString are the
-//   same-TU noinline stand-ins of the landed CCreatureActionJackFloatUp::PerformAction 0x008C0FB0 (the effect type shares the
-//   frame word left by the first push); the sub-def is released by hand after SetVisible(true).
+//   taken from GetTC before the "RISE" temporary (miss path reads the dead key slot); the effect type
+//   shares the frame word left by the first push; the sub-def is released after SetVisible(true).
 // Strings: "RISE" @ 0x01266F98, "RISE_UP_EFFECT" @ 0x01266F88.
 // NF95 (2026-11-19, q11263): GetSubDef 0x00669580 is the PDB member template
 //   ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z (Ego_r.pdb 0x00526490 / FableWin.pdb
@@ -25,56 +24,22 @@ class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-struct CDefVirtual {
-    virtual ~CDefVirtual();                           // slot 0
-    virtual void Destroy();                           // slot 1
-};
-struct CDefBase : CDefVirtual {
-    long m_refCount;                                  // +0x04
-};
-class CSpecialEffectsDef : public CDefBase { public:
-    bool GetEffectFromString(const CCharString& name, long& type) const;   // 0x00669D30
-};
-long Lookup_CSpecialEffectsDef_GetEffectFromString(const void* def, const CCharString& name);
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long& type) const
-{
-    long found = Lookup_CSpecialEffectsDef_GetEffectFromString(this, name);
-    if (found < 0)
-        return false;
-    type = found;
-    return true;
-}
-#pragma auto_inline(on)
-template <class T> class CDefPointer { public:
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-};
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00669580 (T = CSpecialEffectsDef)
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out->m_p = (const T*)def;
-    return true;
-}
-#pragma auto_inline(on)
-struct CDefClassReference {                           // a counted CDefClassBase reference (AddRef / Release)
-    CDefClassBase* m_p;
-    CDefClassReference(CDefClassBase* p) : m_p(p) { if (m_p) ++m_p->m_refCount; }
-    ~CDefClassReference() { if (m_p && --m_p->m_refCount == 0) m_p->Destroy(); }
-    CDefClassBase* operator->() const { return m_p; }
-};
+// The def classes come from the shared headers: the call at 0x00669580 is CDefClassBase::GetSubDef<CSpecialEffectsDef> (Ego_r.pdb, FableWin.pdb)
+// with its shared body kept out of line; CSpecialEffectsDef::GetEffectFromString 0x00669D30 has its
+// shared body visible and out of line, so VC7.1 knows that the effect index's address does not escape the call.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 struct CPhysics {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -101,7 +66,8 @@ public:
     unsigned char  _pad54[0xc];
     CPhysics*      PPhysics;                          // +0x60
     unsigned char  _pad64[0x70 - 0x64];
-    CDefClassBase* m_pDef;                            // +0x70
+    CDefPointer<const CDefClassBase> m_pDef;   // +0x70
+    CDefPointer<const CDefClassBase> GetDef() const { return m_pDef; }
     const C3DVector& GetPos() const;             // 0x004C73D0
     FABLE_FORCEINLINE bool HasTC(long type) const
     {
@@ -171,16 +137,14 @@ void CTCJackPillar::Enable(bool enable)
         animating->PlayAnimation("RISE", 0, false);
         CDefPointer<const CSpecialEffectsDef> effectsSlot;
         long effectType = 0;
-        CDefClassReference(ParentThing->m_pDef)->GetSubDef(&effectsSlot);
-        CSpecialEffectsDef* effects = const_cast<CSpecialEffectsDef*>(effectsSlot.m_p);
+        ParentThing->GetDef()->GetSubDef(&effectsSlot);
+        const CSpecialEffectsDef* effects = effectsSlot.Get();
         if (effects) {
             effects->GetEffectFromString("RISE_UP_EFFECT", effectType);
             if (effectType)
                 CTCDParticleEmitter::Create(effectType, *(&ParentThing->GetPos()), false);
         }
         ParentThing->SetVisible(true);
-        if (effects && --effects->m_refCount == 0)
-            effects->Destroy();
     } else {
         if (!CMainGameComponent::Get()->IsLoading())
             ParentThing->SetVisible(false);

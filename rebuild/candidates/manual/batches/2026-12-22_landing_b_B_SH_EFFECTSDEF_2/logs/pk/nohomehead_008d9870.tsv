@@ -1,0 +1,6 @@
+??0?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?GetSpecialEffectsDef@CThing@@QBEXAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z
+?HasTC@CThing@@QBE_NJ@Z
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z

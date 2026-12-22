@@ -2,6 +2,9 @@
 // Leaf: ?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z
 // Compiler: VC7.1 RTM /O2 /Oy; no extra flags.
 // Grade: RELOCATION_MATCH(1755)
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -21,6 +24,7 @@
 #include "engine/CTCDExplosion.h"
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/NCreatureMode.h"
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
 #include "engine/CSpecialEffectsDef.h"
 #include "engine/NHitLocations_CHitLocation.h"
 #include "engine/CCombatAction_GenericResponseToDecapitation.h"
@@ -29,26 +33,9 @@
 #include "engine/CCombatAction_GenericStrikeResponse.h"
 #include "engine/CCombatAction_GenericStrikeResponseKnockdown.h"
 #include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 extern const float DELTA_NOTIONAL_ZERO;
 template<class T> inline bool __fastcall IS_THING_ALIVE(const T& thing) { return thing && !thing->IsDead(); }
-template<> __declspec(noinline) bool CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>* out) const
-{
-    const CSubDefInfo* index;
-    { CCharString name("CSpecialEffectsDef",-1); index=GetPSubDefInfo(name); }
-    if(index) {
-        CDefPointer<const CSpecialEffectsDef> result(PDefManager->GetPDefFromGlobalIndex(index->DefIndex));
-        *out=result;
-        return true;
-    }
-    return false;
-}
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name,long& result) const
-{
-    unsigned long key=name.GetCRC();
-    std::map<unsigned long,long>::const_iterator item=SpecialEffectsMap.ContainmentMap.find(key);
-    if(item!=SpecialEffectsMap.ContainmentMap.end()) { result=item->second;return true; }
-    return false;
-}
 void CThingCreatureBase::ReactToGenericStrike(const CHitParameters& hit_params)
 {
     { const bool& coop=HasTC(TCI_COOP_SPIRIT); if(coop) return; }

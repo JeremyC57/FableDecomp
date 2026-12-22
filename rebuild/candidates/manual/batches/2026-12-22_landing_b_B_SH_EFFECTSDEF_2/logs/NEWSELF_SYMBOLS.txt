@@ -1,0 +1,8 @@
+??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z
+??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z
+?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z
+?OnHitAtPos@CTCRockTrollShield@@QAEXPAVCThing@@ABVC3DVector@@1JAA_N@Z
+?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z
+?ResetMinionPos@CTCSummonSpell@@QAEXXZ

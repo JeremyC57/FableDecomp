@@ -1,6 +1,8 @@
 // 007dd540 CTCCreatureFlyInCircles::UpdateSwoop
 // Leaf: ?UpdateSwoop@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z
 // Flags: none
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CTCCREATUREFLYINCIRCLES_UPDATESWOOP
 #define FABLE_RETAIL_C3DVECTOR_INITIALISE_SCALE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
@@ -43,6 +45,7 @@
 #include "engine/CDefClassBase.h"
 #include "engine/CSpecialEffectsDef.h"
 #include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CRightHandedSet.h"
@@ -54,16 +57,6 @@
 #include "engine/CTCDExplosion.h"
 #include "engine/CTCCreatureFlyInCircles.h"
 #include "engine/ThingAlive.h"
-template<> bool CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>* out) const
-{
-    const CSubDefInfo* index = GetPSubDefInfo(CSpecialEffectsDef::StatGetTypeName());
-    if (index) {
-        CDefPointer<const CSpecialEffectsDef> result(PDefManager->GetPDefFromGlobalIndex(index->DefIndex));
-        *out=result;
-        return true;
-    }
-    return false;
-}
 void CTCCreatureFlyInCircles::UpdateSwoop(C3DVector& rPos, C3DVector& rFwd)
 {
     C3DVector newPos;

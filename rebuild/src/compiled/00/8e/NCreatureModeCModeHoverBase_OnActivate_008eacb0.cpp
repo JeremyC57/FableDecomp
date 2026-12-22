@@ -17,6 +17,9 @@
 //   0x00A01B10 / 0x00A01B50 / 0x00A01B90 / 0x00A01C10, CCharString copy 0x0099EC30 / = 0x0099EFB0 / dtor 0x0099EAE0.
 // Virtuals: CModeHoverBase slots 12 GetAnimPrefix (+0x30), 13 GetAnimUpdateType (+0x34), 14 GetEffectName (+0x38), 15
 //   GetEffectHelperPointName (+0x3c), all protected const (Ego_r / FableWin MBE).
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CANIMINIT_CTORS
@@ -55,18 +58,8 @@
 #include "engine/CSpecialEffectsDef.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 
-template<> __declspec(noinline) bool CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>* out) const
-{
-    const CSubDefInfo* index;
-    { CCharString name("CSpecialEffectsDef",-1); index=GetPSubDefInfo(name); }
-    if(index) {
-        CDefPointer<const CSpecialEffectsDef> result(PDefManager->GetPDefFromGlobalIndex(index->DefIndex));
-        *out=result;
-        return true;
-    }
-    return false;
-}
 
 CCharString __fastcall operator+(const CCharString& left, const char* right);          // 0x0099F600
 

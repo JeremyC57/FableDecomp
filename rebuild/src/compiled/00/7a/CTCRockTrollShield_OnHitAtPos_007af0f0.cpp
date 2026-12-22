@@ -1,7 +1,7 @@
 // 007af0f0 CTCRockTrollShield::OnHitAtPos
 // Leaf: ?OnHitAtPos@CTCRockTrollShield@@QAEXPAVCThing@@ABVC3DVector@@1JAA_N@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Flags:
+// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 #include "fable_compiler.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_BASE_OBJECT
@@ -55,7 +55,7 @@ FABLE_FORCEINLINE const float Dot(const C3DVector&b)const{float r=Y*b.Y;r+=Z*b.Z
 class CCRC{public:static unsigned long __fastcall Calc(unsigned long,const void*,unsigned long);};
 template<class T>class CBasicString{protected:T*PData;unsigned long StringLength;public:const T*PeekData()const{return PData;}unsigned long GetLength()const{return StringLength;}};
 class CCharStringData{public:CBasicString<char>Data;};
-class CCharString{protected:CCharStringData*PStringData;public:CCharString(const char*,long=-1);~CCharString();const char*GetAsCharArray()const{return PStringData?PStringData->Data.PeekData():"";}long GetLength()const{return PStringData?PStringData->Data.GetLength():0;}unsigned long GetCRC()const{return CCRC::Calc(0,GetAsCharArray(),GetLength());}};
+class CCharString{protected:CCharStringData*PStringData;static const char NullChar;public:CCharString(const char*,long=-1);~CCharString();const char*GetAsCharArray()const{return PStringData==0?&NullChar:PStringData->Data.PeekData();}long GetLength()const{return PStringData==0?0:PStringData->Data.GetLength();}unsigned long GetCRC()const{return CCRC::Calc(0,GetAsCharArray(),GetLength());}};
 
 class CDefString{private:long TablePos;public:bool operator==(const char*)const;};
 class CBaseObjectPointer;
@@ -172,9 +172,9 @@ template<class K,class V,class C=less<K>,class A=allocator<pair<const K,V> > >cl
 class CSpecialEffectsStringMap{public:typedef std::map<unsigned long,long> TStringCRCMap;public:TStringCRCMap ContainmentMap;};
 // Layout: shared original subdef prefix25 and native SpecialEffectsMap at28.
 class CSpecialEffectsDef:public CSubDefClassBase{public:CSpecialEffectsStringMap SpecialEffectsMap;bool GetEffectFromString(const CCharString&,long&)const;static CCharString __fastcall StatGetTypeName(){return CCharString("CSpecialEffectsDef");}};
-__declspec(noinline)bool CSpecialEffectsDef::GetEffectFromString(const CCharString&name,long&out)const{unsigned long crc=name.GetCRC();CSpecialEffectsStringMap::TStringCRCMap::const_iterator it=SpecialEffectsMap.ContainmentMap.find(crc);if(it==SpecialEffectsMap.ContainmentMap.end())return false;out=(*it).second;return true;}
+inline __declspec(noinline)bool CSpecialEffectsDef::GetEffectFromString(const CCharString&name,long&out)const{CSpecialEffectsStringMap::TStringCRCMap::const_iterator it=SpecialEffectsMap.ContainmentMap.find(CCRC::Calc(0,name.GetAsCharArray(),name.GetLength()));if(it!=SpecialEffectsMap.ContainmentMap.end()){out=(*it).second;return true;}return false;}
 class CDefinitionManager:public CDefinitionManagerFields{friend class CDefClassBase;protected:CDefPointer<CDefClassBase>GetPDefFromGlobalIndex(long);};
-template<class T>__declspec(noinline)bool CDefClassBase::GetSubDef(CDefPointer<const T>*out)const{const CSubDefInfo*info=GetPSubDefInfo(T::StatGetTypeName());if(!info)return false;CDefPointer<const T>value(PDefManager->GetPDefFromGlobalIndex(info->DefIndex));out->SetDynamicCast(value);return true;}
+template<class T>__declspec(noinline)bool CDefClassBase::GetSubDef(CDefPointer<const T>*out)const{const CSubDefInfo*info=GetPSubDefInfo(T::StatGetTypeName());if(info){CDefPointer<const CDefClassBase>base(PDefManager->GetPDefFromGlobalIndex(info->DefIndex));out->SetDynamicCast(base);return true;}return false;}
 class CThing:public CThingFields{public:const C3DVector&GetPos()const;const CThingBaseDef&PeekBaseDef()const{return *reinterpret_cast<const CThingBaseDef*>(PBaseDef_Object);}
  bool HasTC(ETCInterfaceType kind)const{if(reinterpret_cast<const unsigned long*>(UsingComponents)[kind>>5]&(1UL<<(kind&31)))return true;return false;}
 };

@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00667450   WARN RELOC_NAME: ??1CCombatAction_GenericResponseToExplosion@@UAE@XZ -> 0066a670 labelled '_global::Dtor_CCombatActionBaseBase_0066a670'
+00667450   RELOCATION_MATCH PASS   ReactToGenericStrike
+008dec80   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 2
+  00667450 RELOCATION_MATCH CThingCreatureBase::?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z
+  008dec80 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFlash::?FrameUpdate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ
+addr       parity           behav  name
+0079b6f0   RELOCATION_MATCH PASS   ResetMinionPos
+008eacb0   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 2
+  0079b6f0 RELOCATION_MATCH CTCSummonSpell::?ResetMinionPos@CTCSummonSpell@@QAEXXZ
+  008eacb0 RELOCATION_MATCH NCreatureMode::CModeHoverBase::?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ
+addr       parity           behav  name
+007dd540   RELOCATION_MATCH PASS   UpdateSwoop
+
+WINS: 1
+  007dd540 RELOCATION_MATCH CTCCreatureFlyInCircles::?UpdateSwoop@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z
