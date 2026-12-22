@@ -1,0 +1,4 @@
+00687050.obj ??_7CTCBase@@6B@ retail 0125be0c slots 1 BAD notes 0
+  0 OK 00687050 ??_ECTCBase@@UAEPAXI@Z ??_G bytes EQ (36)
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+GATE2 BAD

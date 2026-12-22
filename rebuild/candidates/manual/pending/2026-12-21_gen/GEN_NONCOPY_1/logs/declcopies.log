@@ -1,0 +1,32 @@
+00415940 added ??0CBaseClassNonCopyable@@IAE@XZ reference only
+0049bc70 added ?DestroyOne@?A0x#@@YAXPAVCGameJoystickManager@@@Z reference only
+0099a2f0 added ??0CBaseClass@@QAE@XZ EQ at 0099a2d0
+0099a2f0 added ??1CBaseClass@@UAE@XZ EQ at 0099a2e0
+0099a2f0 added ??_7CBaseClass@@6B@ EQ at 01231710
+0099a2f0 added ??_GCBaseClass@@UAEPAXI@Z EQ at 004371f0
+0099a2f0 changed ??_GCBaseClassNonCopyable@@MAEPAXI@Z EQ at 0099a470
+009d6fa0 added ??0CBaseClassNonCopyable@@IAE@XZ reference only
+009d6fa0 changed ?MakeOne@?A0x#@@YAPAXXZ reference only
+00a07980 added ??0CBaseClassNonCopyable@@IAE@XZ reference only
+00a19c00 added ??0CBaseClassNonCopyable@@IAE@XZ reference only
+00a19c00 changed ?MakeOne@?A0x#@@YAPAXXZ reference only
+00a630d0 added ??0CBaseClassNonCopyable@@IAE@XZ reference only
+00aa8d50 added ??0CBaseClassNonCopyable@@IAE@XZ reference only
+00aa8d50 changed ?MakeOne@?A0x#@@YAPAXXZ reference only
+00ac6ae0 changed ??0C3DOptimisedMeshBase@@QAE@XZ EQ at 00aced20
+00ac6ae0 added ??0CBaseClassNonCopyable@@IAE@XZ reference only
+00ac6ae0 changed ?MakeOne@?A0x#@@YAPAXXZ reference only
+00b50be0 added ?DestroyOne@?A0x#@@YAXPAUCEngineWeatherSettings@@@Z reference only
+00a19c00 changed ??0CANavQuadTreeNode@@QAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+009d6fa0 changed ??0CBankFileAsyncEntry@@QAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00aa8d50 changed ??0CChunkedFileChunk@@QAE@XZ no retail address; 1 landed copies equal ['00aa8d80'] 1 differ ['00abecf0'] 
+00415940 changed ??0CGameComponent@@QAE@PAVCGame@@@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00415940 changed ??0CGameComponent_Concrete@@QAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00a07980 changed ??0CRenderStateManager@@QAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00a630d0 changed ??0CVertexShaderData@@QAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00b50be0 added ??1CEngineWeatherSettings@@UAE@XZ no retail address; 1 landed copies equal ['00b513b0'] 0 differ [] 
+0049bc70 added ??1CGameJoystickManager@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00415940 changed ?ConstructCGameComponent@@YAXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00a630d0 changed ?CreateVertexShaderData@@YAPAUCVertexShaderData@@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00a07980 changed ?MakeOne_00a07980@@YAPAXXZ no retail address; 0 landed copies equal [] 0 differ [] 
+DECLCOPIES GEN_NONCOPY_1 stops 0

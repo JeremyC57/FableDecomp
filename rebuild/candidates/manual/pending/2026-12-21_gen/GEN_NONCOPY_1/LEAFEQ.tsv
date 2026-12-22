@@ -1,0 +1,15 @@
+address	head_leaf	new_leaf	map_old	map_new
+00415940	??_GCGameComponent@@UAEPAXI@Z	??_GCGameComponent@@UAEPAXI@Z
+0049bc70	??_GCGameJoystickManager@@UAEPAXI@Z	??_GCGameJoystickManager@@UAEPAXI@Z
+00687050	??_GCTCBase@@UAEPAXI@Z	??_GCTCBase@@UAEPAXI@Z
+0099a2d0	??0CBaseClass@@QAE@XZ	??0CBaseClass@@QAE@XZ
+0099a2f0	??0CBaseClassNonCopyable@@IAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ
+0099a470	??_GCBaseClass@@UAEPAXI@Z	??_GCBaseClassNonCopyable@@MAEPAXI@Z
+009d6fa0	??_GCBankFileAsyncEntry@@UAEPAXI@Z	??_GCBankFileAsyncEntry@@UAEPAXI@Z
+00a07980	??_GCRenderStateManager@@UAEPAXI@Z	??_GCRenderStateManager@@UAEPAXI@Z
+00a0d410	??_GCAInputProcess@@UAEPAXI@Z	??_GCAInputProcess@@UAEPAXI@Z
+00a19c00	??_GCANavQuadTreeNode@@UAEPAXI@Z	??_GCANavQuadTreeNode@@UAEPAXI@Z
+00a630d0	??_GCVertexShaderData@@UAEPAXI@Z	??_GCVertexShaderData@@UAEPAXI@Z
+00aa8d50	??_GCChunkedFileChunk@@UAEPAXI@Z	??_GCChunkedFileChunk@@UAEPAXI@Z
+00ac6ae0	??_GC3DOptimisedMeshBase@@UAEPAXI@Z	??_GC3DOptimisedMeshBase@@UAEPAXI@Z
+00b50be0	??_GCEngineWeatherSettings@@UAEPAXI@Z	??_GCEngineWeatherSettings@@UAEPAXI@Z
