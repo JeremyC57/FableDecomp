@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+00513160	?GetDef_00513160@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z
+006cc6b0	?OnCreate@CTCCreatureNavigation@@UAEXXZ	?OnCreate@CTCCreatureNavigation@@UAEXXZ	??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z	??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z
+00836260	?WorldUpdate@CThingDeadCreature@@UAE_NXZ	?WorldUpdate@CThingDeadCreature@@UAE_NXZ
+00894500	?CreateCreatureOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z	?CreateCreatureOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z
+0089f4a0	?TurnCreatureInto@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z	?TurnCreatureInto@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z
+00cde280	?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z
+00ec2240	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z	??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z

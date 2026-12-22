@@ -1,0 +1,2 @@
+address	field	old	new
+00cde280	name	CDefinitionManager::GetDef_00cde280	CDefinitionManager::GetDef<CRegionScriptDef>

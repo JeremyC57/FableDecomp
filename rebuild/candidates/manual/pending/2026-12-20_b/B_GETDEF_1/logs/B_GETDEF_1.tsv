@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00513160	B6	self	self	hand_port	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	00513160	
+006cd890	B6	binder	binder	hand_port	??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z	006cc6b0	
+006cd890	B6	self	self	hand_port	??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z	006cd890	
+00cde280	B6	binder	binder	hand_port	??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z	00ec2240	
+00cde280	B6	self	self	hand_port	??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z	00cde280	
