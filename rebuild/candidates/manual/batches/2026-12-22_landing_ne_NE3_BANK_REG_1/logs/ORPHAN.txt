@@ -1,0 +1,58 @@
+orphan check: 53 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14371 live self addresses added)
+orphan check: 53 symbols lose their last address
+orphan check: 39117 landed candidate objects
+orphan check: preprocessor cache 39087 hits, 30 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39095 hits, 22 compiled ($S/orphan_cache)
+  ??$_Push_heap@PAU?$pair@JUCSoundBankRecord@N00992940@@@N00992940@@HU12@U?$CKeyPairCompareLess@JUCSoundBankRecord@N00992940@@@2@@N00992940@@YIXPAU?$pair@JUCSoundBankRecord@N00992940@@@0@HHU10@U?$CKeyPairCompareLess@JUCSoundBankRecord@N00992940@@@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__adjust_heap@PAU?$pair@JVCSoundBankRecord@@@std@@HU12@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@HHU10@UCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__adjust_heap@PAU?$pair@JVCSoundBankRecord@@@std@@HU12@V?$CKeyPairCompareLess@JVCSoundBankRecord@@@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@HHU10@V?$CKeyPairCompareLess@JVCSoundBankRecord@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy@PAU?$pair@JVCSoundBankRecord@@@std@@PAU12@H@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_backward@PAU?$pair@JVCSoundBankRecord@@@std@@PAU12@H@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__insertion_sort@PAU?$pair@JVCSoundBankRecord@@@std@@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0UCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__introsort_loop@PAU?$pair@JVCSoundBankRecord@@@std@@U12@HUCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@00HUCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__linear_insert@PAU?$pair@JVCSoundBankRecord@@@std@@U12@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0U10@UCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__make_heap@PAU?$pair@JVCSoundBankRecord@@@std@@UCSoundBankEntryLess@@U12@H@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0UCSoundBankEntryLess@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__partial_sort@PAU?$pair@JVCSoundBankRecord@@@std@@U12@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@000UCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_insertion_sort_aux@PAU?$pair@JVCSoundBankRecord@@@std@@U12@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@00UCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_linear_insert@PAU?$pair@JVCSoundBankRecord@@@std@@U12@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@U10@UCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_partition@PAU?$pair@JVCSoundBankRecord@@@std@@U12@UCSoundBankEntryLess@@@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@0U10@UCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAU?$pair@JVCSoundBankRecord@@@std@@PAU12@@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAU?$pair@JVCSoundBankRecord@@@std@@IU12@@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@IABU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort@PAU?$pair@JVCSoundBankRecord@@@std@@VCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0VCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort_heap@PAU?$pair@JVCSoundBankRecord@@@std@@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0UCSoundBankEntryLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$swap@U?$pair@VCUnprovenKey_009928a0@@VCSoundBankRecord@@@std@@@std@@YIXAAU?$pair@VCUnprovenKey_009928a0@@VCSoundBankRecord@@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$swap@U?$pair@VCUnprovenKey_00992a90@@VCSoundBankRecord@@@std@@@std@@YIXAAU?$pair@VCUnprovenKey_00992a90@@VCSoundBankRecord@@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundBankRecord@@QAE@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundBankRecord@FableHeap_00992b80@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SRecord@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundBankRecord@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundBankRecord@FableHeap_00992b80@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundBankRecord@N00992940@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CSoundBankRecord@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CSoundBankRecord@FableHeap_00992b80@@QAEAAU01@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CSoundBankRecord@N00992940@@QAEAAU01@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SRecord20@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_PairLongRecord20_009929c0@@YIPAUSPairLongRecord20@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_PairLongRecord20_00992a10@@YIPAUSPairLongRecord20@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_00993730@@YIXPAUSElement36@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_SElement36_00993730@@YIXPAUSElement36@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetExclusiveMode@CASoundManager@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GuiSetBoolTarget@@YIXPAXH_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_009939b0@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@?$CVectorMap@JVCSoundBankRecord@@V?$CKeyPairCompareLess@JVCSoundBankRecord@@@@@@QAEXABJABVCSoundBankRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_00993420@@YIXPAUSElement36@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_00993860@@YIXPAUSElement36@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetExclusiveMode@CASoundManager@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHeadRelativePosition@CASoundManager@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHeadroomBits@CASoundManager@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_36_00993a10@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement36_009939b0@@YIXPAUSElement36@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_00992ae0@@YIXPAUSElement36@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateCleanupFlags@CCamera@@QAEPAV1@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Adjust_heap@FableHeap_00992b80@@YIXPAU?$pair@JUCSoundBankRecord@FableHeap_00992b80@@@1@JJU21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@IAEXPAU?$pair@JVCSoundBankRecord@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEXPAU?$pair@JVCSoundBankRecord@@@2@ABU32@ABV__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@FableHeap_00992b80@@YIXPAU?$pair@JUCSoundBankRecord@FableHeap_00992b80@@@1@JJU21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEPAU?$pair@JVCSoundBankRecord@@@2@PAU32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEXABU?$pair@JVCSoundBankRecord@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  @InnerDtor_00992510@4: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,12 @@
+# leaf ??$sort_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCASoundBank@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCASoundBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCLipSyncDataBank@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCLipSyncDataBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEAAU01@ABU01@@Z
+EQ	EQ	009922f0	a2,b,c	pickany	97	97	n	n	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z
+EQ	EQ	00992db0	b,c	pickany	98	98	n	n	??$__pop_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@H@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00U10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__pop_heap_aux@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$pop_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z

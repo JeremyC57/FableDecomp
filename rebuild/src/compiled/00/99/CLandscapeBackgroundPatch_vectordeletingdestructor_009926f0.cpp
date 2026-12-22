@@ -1,34 +1,18 @@
-// Byte-exact reconstruction of CLandscapeBackgroundPatch::`vector deleting destructor'
-// Leaf: @VecDelDtor@12
-// retail 0x0047b300, __fastcall(self, uint flags) -> void*
-//
-// Pattern:
-//   push esi; mov esi,ecx
-//   lea ecx,[esi+4]; call innerDtor   ; scalar dtor of member/base at +4
-//   test byte[esp+8],1; je S
-//   push esi; call operator delete; add esp,4
-// S: mov eax,esi; pop esi; ret 4
+// std::pair<long, CRegisteredBank>::`scalar deleting destructor' -- compiler-generated: destroys the record at +4, then operator delete when bit 0 of the flags is set
+// Leaf: ??_G?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEPAXI@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009926F0. Callees: ~CRegisteredBank 0x00992510, operator delete 0x00BFE9BC.
+// Name (NE3, 2026-12-22): the entries are std::pair<long, CASoundManager::CRegisteredBank>, 0x24 bytes, of the sound manager's bank map at +0x30. The nested class,
+//   its operator= and the map CVectorMap<long, CRegisteredBank, CKeyPairCompareLess<..> > are public symbols of the Fable Anniversary 360 PDB (lib_sound_manager_base.cpp),
+//   and the landed 0x009919C0 (RegisterSoundBank) binds them; the algorithms are STLport 4.6's. Unit of Codex pass 32.
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/CASoundManager.h"
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
 
-struct Sub;                 // subobject at offset +4
-class CLandscapeBackgroundPatch { public:
-    int   m_vtbl;           // +0  (vtable / first dword)
-    Sub*  dummy;            // placeholder so member sits at +4
-};
-
-// scalar destructor operating on the subobject located at self+4.
-// __fastcall => arg1 in ecx. Single pointer param = ecx.
-extern "C" void __fastcall InnerDtor_00992510(void* subAtPlus4);
-
-// operator delete (cdecl)
-
-// __fastcall: this in ecx, flags on the stack. Model via __fastcall with an
-// unused edx dummy so the real `flags` param lands on the stack (=> ret 4).
-extern "C" void* __fastcall VecDelDtor(CLandscapeBackgroundPatch* self, int edxDummy, unsigned int flags)
-{
-    (void)edxDummy;
-    // scalar dtor on the subobject at self+4
-    InnerDtor_00992510((char*)self + 4);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+namespace { void DestroyBankEntry(Entry* entry) { delete entry; } }

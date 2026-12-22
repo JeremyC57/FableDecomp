@@ -1,0 +1,12 @@
+# leaf ??$__unguarded_partition@PAU?$pair@JVCSoundBankRecord@@@std@@U12@UCSoundBankEntryLess@@@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@0U10@UCSoundBankEntryLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??RCSoundBankEntryLess@@QBE_NABU?$pair@JVCSoundBankRecord@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCSoundBankRecord@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4?$pair@JVCSoundBankRecord@@@std@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCSoundBank@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSoundBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCSoundBankData@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSoundBankData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	97	-	n	n	??0CSoundBankRecord@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0?$pair@JVCSoundBankRecord@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??$__iter_swap@PAU?$pair@JVCSoundBankRecord@@@std@@PAU12@U12@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??$iter_swap@PAU?$pair@JVCSoundBankRecord@@@std@@PAU12@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0@Z

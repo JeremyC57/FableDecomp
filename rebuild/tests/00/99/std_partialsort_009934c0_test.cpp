@@ -1,65 +1,107 @@
-// Behaviour test for 0x009934C0 std::__partial_sort over (long key, record) entries (STLport heap-based partial sort).
-#include <cstdio>
 
-struct Entry { long first; int payload; };
-struct Less { bool operator()(const Entry& a, const Entry& b) const { return a.first < b.first; } };
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+#include "engine/CASoundManager.h"
 
-static void AdjustHeap(Entry* first, int hole, int len, Entry value, Less comp)
-{
-    int top = hole;
-    int second = 2 * hole + 2;
-    while (second < len) {
-        if (comp(first[second], first[second - 1])) second--;
-        first[hole] = first[second];
-        hole = second;
-        second = 2 * (second + 1);
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
+
+static unsigned char tags[9];
+static int releases, destroyed;
+static void __fastcall drop(void*) { ++releases; }
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const char* text, long) : PStringData(reinterpret_cast<CCharStringData*>(const_cast<char*>(text))) {}
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) {}
+CCharString::~CCharString() { ++destroyed; }
+const CCharString& CCharString::operator=(const CCharString& other) { PStringData=other.PStringData; return *this; }
+static const void* value(const CCharString& text) {
+    const void* stored = 0;
+    memcpy(&stored, &text, sizeof stored);
+    return stored;
+}
+static void initialise(BankRecord& r, unsigned offset) {
+    r.PSoundBank.Data = reinterpret_cast<CASoundBank*>(&tags[offset]);
+    r.PSoundBank.Info = new CCPPointerInfo(1, drop, r.PSoundBank.Data);
+    r.PLipSyncBank.Data = reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]);
+    r.PLipSyncBank.Info = new CCPPointerInfo(1, drop, r.PLipSyncBank.Data);
+    r.SymbolName = CCharString(reinterpret_cast<const char*>(&tags[offset]));
+    r.FileName = CCharString(reinterpret_cast<const char*>(&tags[offset+1]));
+    r.SymbolFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+2]));
+    r.LipSyncFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+3]));
+}
+static void checkData(const BankRecord& r, unsigned offset) {
+    assert(r.PSoundBank.Data == reinterpret_cast<CASoundBank*>(&tags[offset]));
+    assert(r.PLipSyncBank.Data == reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]));
+    assert(value(r.SymbolName)==&tags[offset] && value(r.FileName)==&tags[offset+1]);
+    assert(value(r.SymbolFileName)==&tags[offset+2] && value(r.LipSyncFileName)==&tags[offset+3]);
+}
+#ifndef FABLE_TEST_LINK_SUBJECT
+
+BankRecord::CRegisteredBank(const BankRecord& b)
+    : PSoundBank(b.PSoundBank),PLipSyncBank(b.PLipSyncBank),SymbolName(b.SymbolName),FileName(b.FileName),
+      SymbolFileName(b.SymbolFileName),LipSyncFileName(b.LipSyncFileName) {}
+#endif
+BankRecord::~CRegisteredBank() {}
+
+BankRecord& BankRecord::operator=(const BankRecord& b) {
+    PSoundBank=b.PSoundBank; PLipSyncBank=b.PLipSyncBank;
+    SymbolName=b.SymbolName; FileName=b.FileName; SymbolFileName=b.SymbolFileName; LipSyncFileName=b.LipSyncFileName;
+    return *this;
+}
+#ifdef FABLE_TEST_LINK_SUBJECT
+namespace std { template<> void __fastcall __partial_sort(Entry*,Entry*,Entry*,Entry*,Compare); }
+template void __fastcall std::__adjust_heap(Entry*,int,int,Entry,Compare);
+template void __fastcall std::sort_heap(Entry*,Entry*,Compare);
+#endif
+
+// One counted handle shared by every entry: a copy that leaks or is destroyed twice shows in its count.
+static CCPPointerInfo shared(1, drop, &tags[0]);
+static void share(BankRecord& r) {
+    if(r.PSoundBank.Info==&shared) return;
+    r.PSoundBank.ReleaseData(); r.PSoundBank.Data=reinterpret_cast<CASoundBank*>(&tags[0]); r.PSoundBank.Info=&shared; ++shared.RefCount;
+}
+static void set(Entry& e,int key) {e.first=key;share(e.second); e.second.SymbolName=CCharString(reinterpret_cast<const char*>(&tags[key]));}
+static void track(Entry* a,int n,int counts[9],int delta) {
+    for(int i=0;i<n;++i) {
+        assert(a[i].first>=0 && a[i].first<9 && value(a[i].second.SymbolName)==&tags[a[i].first]);
+        counts[a[i].first]+=delta;
     }
-    if (second == len) { first[hole] = first[second - 1]; hole = second - 1; }
-    int parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) { first[hole] = first[parent]; hole = parent; parent = (hole - 1) / 2; }
-    first[hole] = value;
 }
-static void MakeHeap(Entry* first, Entry* last, Less comp)
-{
-    if (last - first < 2) return;
-    int len = (int)(last - first);
-    int parent = (len - 2) / 2;
-    for (;;) { AdjustHeap(first, parent, len, first[parent], comp); if (parent == 0) return; parent--; }
-}
-static void PopHeap(Entry* first, Entry* last, Entry* result, Entry val, Less comp)
-{
-    *result = *first;
-    AdjustHeap(first, 0, (int)(last - first), val, comp);
-}
-static void SortHeap(Entry* first, Entry* last, Less comp)
-{
-    while (last - first > 1) { --last; PopHeap(first, last, last, *last, comp); }
-}
-static int g_partialSorts = 0;
-// the 0x009934C0 body
-static void PartialSort(Entry* first, Entry* middle, Entry* last, Less comp)
-{
-    ++g_partialSorts;
-    MakeHeap(first, middle, comp);
-    for (Entry* i = middle; i < last; ++i)
-        if (comp(*i, *first))
-            PopHeap(first, middle, i, *i, comp);
-    SortHeap(first, middle, comp);
-}
-static void Fill(Entry* e, int n) { for (int i = 0; i < n; ++i) { e[i].first = (long)((i * 53 + 17) % 97) - 40; e[i].payload = i; } }
-static bool Sorted(const Entry* e, int n) { for (int i = 1; i < n; ++i) if (e[i - 1].first > e[i].first) return false; return true; }
 
-int main()
-{
-    Entry e[60];
-    Fill(e, 60);
-    Less comp;
-    PartialSort(e, e + 10, e + 60, comp);           // the 10 smallest keys, in order, at the front
-    if (!Sorted(e, 10)) { std::printf("009934c0_TEST FAIL\n"); return 1; }
-    for (int i = 10; i < 60; ++i) if (e[i].first < e[9].first) { std::printf("009934c0_TEST FAIL\n"); return 1; }
-    Fill(e, 60);
-    PartialSort(e, e + 60, e + 60, comp);           // middle == last: a full heap sort
-    if (!Sorted(e, 60)) { std::printf("009934c0_TEST FAIL\n"); return 1; }
-    std::printf("009934c0_TEST PASS\n");
+int main() {
+
+    for(int seed=0;seed<43;++seed) for(int n=1;n<=19;++n) {
+        Entry a[19];
+        int counts[9]={0};
+        for(int i=0;i<n;++i) set(a[i],(i*(seed+1)+seed*3+i*i)%9);
+        
+        track(a,n,counts,1);
+        int middle=(seed%n)+1;
+        std::__partial_sort(a,a+middle,a+n,(Entry*)0,Compare());
+        for(int j=1;j<middle;++j) assert(a[j-1].first<=a[j].first);
+        for(int k=middle;k<n;++k) assert(a[middle-1].first<=a[k].first);
+        track(a,n,counts,-1);
+        for(int c=0;c<9;++c) assert(!counts[c]);
+    }
+    assert(shared.RefCount==1 && !releases);
+    puts("009934c0_TEST PASS");
     return 0;
 }

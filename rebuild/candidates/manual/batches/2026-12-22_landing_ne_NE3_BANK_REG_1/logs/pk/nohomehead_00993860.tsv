@@ -1,0 +1,10 @@
+??$__median@U?$pair@JVCSoundBankRecord@@@std@@UCSoundBankEntryLess@@@std@@YIABU?$pair@JVCSoundBankRecord@@@0@ABU10@00UCSoundBankEntryLess@@@Z
+??$partial_sort@PAU?$pair@JVCSoundBankRecord@@@std@@UCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@00UCSoundBankEntryLess@@@Z
+??0?$CCountedPointer@VCSoundBank@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VCSoundBankData@@@@QAE@ABV0@@Z
+??0?$pair@JVCSoundBankRecord@@@std@@QAE@ABU01@@Z
+??0CSoundBankRecord@@QAE@ABV0@@Z
+??1?$CCountedPointer@VCSoundBank@@@@QAE@XZ
+??1?$CCountedPointer@VCSoundBankData@@@@QAE@XZ
+??1?$pair@JVCSoundBankRecord@@@std@@QAE@XZ
+??RCSoundBankEntryLess@@QBE_NABU?$pair@JVCSoundBankRecord@@@std@@0@Z

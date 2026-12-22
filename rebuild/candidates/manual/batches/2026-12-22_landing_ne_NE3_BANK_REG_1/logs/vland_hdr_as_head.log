@@ -1,0 +1,41 @@
+addr       parity           behav  name
+009915c0   MATCH            PASS   CanAllocateEmitter
+00991c10   WARN RELOC_NAME: ??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z -> 009922f0 labelled 'SRecord::SRecord'
+00991c10   WARN RELOC_NAME: ??1CRegisteredBank@CASoundManager@@QAE@XZ -> 00992510 labelled 'CSoundBankRecord::~CSoundBankRecord'
+00991c10   RELOCATION_MATCH PASS   RegisterAtmosSoundBank
+00993690   MATCH            PASS   SetExclusiveMode
+009936c0   MATCH            PASS   SetHeadroomBits
+
+WINS: 4
+  009915c0 MATCH CASoundManager::?CanAllocateEmitter@CASoundManager@@UAE_NXZ
+  00991c10 RELOCATION_MATCH CASoundManager::?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z
+  00993690 MATCH CASoundManager::?SetExclusiveMode@CASoundManager@@UAEX_N@Z
+  009936c0 MATCH CASoundManager::?SetHeadroomBits@CASoundManager@@UAEXK@Z
+addr       parity           behav  name
+00991880   WARN RELOC_NAME: ??1CRegisteredBank@CASoundManager@@QAE@XZ -> 00992510 labelled 'CSoundBankRecord::~CSoundBankRecord'
+00991880   RELOCATION_MATCH PASS   ~CASoundManager
+00992630   WARN STANDIN_LEAF ??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z (catalog CCamera::UpdateCleanupFlags; names another function)
+00992630   RELOCATION_MATCH PASS   UpdateCleanupFlags
+009936a0   MATCH            PASS   GetExclusiveMode
+009937d0   WARN RELOC_NAME: ??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z -> 009922f0 labelled 'SRecord::SRecord'
+009937d0   WARN RELOC_NAME: ??1CRegisteredBank@CASoundManager@@QAE@XZ -> 00992510 labelled 'CSoundBankRecord::~CSoundBankRecord'
+009937d0   RELOCATION_MATCH PASS   Insert
+
+WINS: 4
+  00991880 RELOCATION_MATCH CASoundManager::??1CASoundManager@@UAE@XZ
+  00992630 RELOCATION_MATCH CCamera::??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z
+  009936a0 MATCH CASoundManager::?GetExclusiveMode@CASoundManager@@UBE_NXZ
+  009937d0 RELOCATION_MATCH CVectorMap<long, CSoundBankRecord>::?Insert@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXABJABVCRegisteredBank@CASoundManager@@@Z
+addr       parity           behav  name
+009918f0   WARN RELOC_NAME: ?erase@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@PAU32@0@Z -> 00993030 labelled '_global::CTCSkeletalMorph_RangeAssign'
+009918f0   RELOCATION_MATCH PASS   CloseAllBanks
+009926f0   WARN RELOC_NAME: ??1CRegisteredBank@CASoundManager@@QAE@XZ -> 00992510 labelled 'CSoundBankRecord::~CSoundBankRecord'
+009926f0   RELOCATION_MATCH PASS   ScalarDeletingDtor_009926f0
+009936b0   MATCH            PASS   SetHeadRelativePosition
+00993a30   RELOCATION_MATCH PASS   CVectorMap_SortIfDirty_00993a30
+
+WINS: 4
+  009918f0 RELOCATION_MATCH CASoundManager::?CloseAllBanks@CASoundManager@@QAEXXZ
+  009926f0 RELOCATION_MATCH _global::??_G?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEPAXI@Z
+  009936b0 MATCH CASoundManager::?SetHeadRelativePosition@CASoundManager@@UAEXABVC3DVector@@@Z
+  00993a30 RELOCATION_MATCH _global::?Update@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXXZ

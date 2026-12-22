@@ -1,0 +1,9 @@
+selection	2	2	same
+size	128	128	same
+value	0	0	same
+bytes	349bbf323d442992b8b7d1da615d5d0bd9e8abe5	349bbf323d442992b8b7d1da615d5d0bd9e8abe5	same
+relocs	3	3	same
+  reloc	+43	type 20	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z
+  reloc	+6c	type 20	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z
+  reloc	+75	type 20	??1CRegisteredBank@CASoundManager@@QAE@XZ
+IDENTICAL

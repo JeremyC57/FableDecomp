@@ -1,45 +1,83 @@
-// behaviour test for 0x00993030 std::vector<std::pair<long, CSoundBankRecord>>::erase(first, last) with a counting stand-in element
-#include <cstdio>
-#include <cstddef>
-static int g_dtors = 0;
-struct _Elem { int key; ~_Elem() { ++g_dtors; } };
-namespace std {
-struct __false_type { };
-struct random_access_iterator_tag { };
+
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#include "engine/CASoundManager.h"
+
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
+
+static unsigned char tags[9];
+static int releases, destroyed;
+static void __fastcall drop(void*) { ++releases; }
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const char* text, long) : PStringData(reinterpret_cast<CCharStringData*>(const_cast<char*>(text))) {}
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) {}
+CCharString::~CCharString() { ++destroyed; }
+const CCharString& CCharString::operator=(const CCharString& other) { PStringData=other.PStringData; return *this; }
+static const void* value(const CCharString& text) {
+    const void* stored = 0;
+    memcpy(&stored, &text, sizeof stored);
+    return stored;
 }
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-_OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result, const std::random_access_iterator_tag&, _Distance*)
-{
-    for (_Distance __n = __last - __first; __n > 0; --__n) { *__result = *__first; ++__first; ++__result; }
-    return __result;
+static void initialise(BankRecord& r, unsigned offset) {
+    r.PSoundBank.Data = reinterpret_cast<CASoundBank*>(&tags[offset]);
+    r.PSoundBank.Info = new CCPPointerInfo(1, drop, r.PSoundBank.Data);
+    r.PLipSyncBank.Data = reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]);
+    r.PLipSyncBank.Info = new CCPPointerInfo(1, drop, r.PLipSyncBank.Data);
+    r.SymbolName = CCharString(reinterpret_cast<const char*>(&tags[offset]));
+    r.FileName = CCharString(reinterpret_cast<const char*>(&tags[offset+1]));
+    r.SymbolFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+2]));
+    r.LipSyncFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+3]));
 }
-template <class _Tp> inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const std::__false_type&)
-{ return __copy(__first, __last, __result, std::random_access_iterator_tag(), (ptrdiff_t*)0); }
-template <class _Tp> inline void _Destroy1(_Tp* __pointer) { __pointer->~_Tp(); }
-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { for ( ; __first != __last; ++__first) _Destroy1(&*__first); }
-struct TVec {
-    _Elem* _M_start; _Elem* _M_finish; _Elem* _M_end;
-    _Elem* erase(_Elem* __first, _Elem* __last)
-    {
-        _Elem* __i = __copy_ptrs(__last, _M_finish, __first, std::__false_type());
-        _Destroy(__i, _M_finish);
-        _M_finish = __i;
-        return __first;
+static void checkData(const BankRecord& r, unsigned offset) {
+    assert(r.PSoundBank.Data == reinterpret_cast<CASoundBank*>(&tags[offset]));
+    assert(r.PLipSyncBank.Data == reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]));
+    assert(value(r.SymbolName)==&tags[offset] && value(r.FileName)==&tags[offset+1]);
+    assert(value(r.SymbolFileName)==&tags[offset+2] && value(r.LipSyncFileName)==&tags[offset+3]);
+}
+
+BankRecord::CRegisteredBank(const BankRecord& b)
+    : PSoundBank(b.PSoundBank),PLipSyncBank(b.PLipSyncBank),SymbolName(b.SymbolName),FileName(b.FileName),
+      SymbolFileName(b.SymbolFileName),LipSyncFileName(b.LipSyncFileName) {}
+
+BankRecord& BankRecord::operator=(const BankRecord& b) {
+    PSoundBank=b.PSoundBank; PLipSyncBank=b.PLipSyncBank;
+    SymbolName=b.SymbolName; FileName=b.FileName; SymbolFileName=b.SymbolFileName; LipSyncFileName=b.LipSyncFileName;
+    return *this;
+}
+BankRecord::~CRegisteredBank() {}
+
+#ifdef FABLE_TEST_LINK_SUBJECT
+template<> Entry* std::vector<Entry>::erase(Entry*,Entry*);
+template Entry* __fastcall std::__copy(Entry*,Entry*,Entry*,const std::random_access_iterator_tag&,int*);
+#endif
+
+int main() {
+
+    for(unsigned left=0;left<=5;++left) for(unsigned right=left;right<=5;++right) {
+        std::vector<Entry> items;
+        for(unsigned i=0;i<5;++i) {
+            BankRecord r; initialise(r,i);
+            items.push_back(Entry(i,r));
+        }
+        Entry* at=items.erase(items.begin()+left,items.begin()+right);
+        assert(at==items.begin()+left && items.size()==5-right+left);
+        for(unsigned j=0;j<items.size();++j) {
+            unsigned old=j<left?j:j+right-left;
+            assert(items[j].first==static_cast<long>(old)); checkData(items[j].second,old);
+        }
     }
-};
-int main()
-{
-    static double raw[8];
-    _Elem* e = (_Elem*)raw;
-    for (int i = 0; i < 6; ++i) e[i].key = i * 10;
-    TVec v; v._M_start = e; v._M_finish = e + 6; v._M_end = e + 6;
-    g_dtors = 0;
-    _Elem* r = v.erase(e + 1, e + 3);                    // drop 10, 20
-    int ok = r == e + 1 && v._M_finish == e + 4 && g_dtors == 2 && e[0].key == 0 && e[1].key == 30 && e[3].key == 50;
-    g_dtors = 0;
-    r = v.erase(e, v._M_finish);                         // clear
-    ok = ok && r == e && v._M_finish == e && g_dtors == 4;
-    if (!ok) { std::printf("00993030_TEST FAIL\n"); return 1; }
-    std::printf("00993030_TEST PASS\n");
+    puts("00993030_TEST PASS");
     return 0;
 }

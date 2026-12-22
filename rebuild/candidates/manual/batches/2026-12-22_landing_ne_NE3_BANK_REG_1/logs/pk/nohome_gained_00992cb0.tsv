@@ -1,0 +1,10 @@
+??$iter_swap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0@Z
+??$swap@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@std@@YIXAAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0@Z
+??0?$CCountedPointer@VCASoundBank@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VCLipSyncDataBank@@@@QAE@ABV0@@Z
+??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z
+??1?$CCountedPointer@VCASoundBank@@@@QAE@XZ
+??1?$CCountedPointer@VCLipSyncDataBank@@@@QAE@XZ
+??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ
+??4?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEAAU01@ABU01@@Z
+??R?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@QBE_NABU?$pair@JVCRegisteredBank@CASoundManager@@@std@@0@Z

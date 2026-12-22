@@ -1,0 +1,11 @@
+# leaf ?erase@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEPAU?$pair@JVCSoundBankRecord@@@2@PAU32@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4?$pair@JVCSoundBankRecord@@@std@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCSoundBankRecord@@@std@@QAE@XZ
+EQ	EQ	00992a10	a	pickany	75	75	y	y	??$__copy@PAU?$pair@JVCSoundBankRecord@@@std@@PAU12@H@std@@YIPAU?$pair@JVCSoundBankRecord@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_G?$pair@JVCSoundBankRecord@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@U?$pair@JVCSoundBankRecord@@@std@@@std@@YAPAU?$pair@JVCSoundBankRecord@@@0@PAU10@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAU?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@U?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@0@Z

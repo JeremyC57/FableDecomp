@@ -1,16 +1,89 @@
-#include <cstdio>
-static int g_i = 0, g_f = 0; struct E { unsigned char b[36]; }; struct Cmp { void* c; };
-template<class S> inline S Lg(S n) { S k; for (k = 0; n != 1; n >>= 1) ++k; return k; }
-static void __fastcall IL(E*, E*, E*, long d, Cmp) { g_i += d; }
-static void __fastcall IS(E*, E*, Cmp) { ++g_f; }
-static void __fastcall UA(E*, E*, E*, Cmp) { g_f += 10; }
-static void __fastcall FS(E* f, E* l, Cmp c) { if (l - f > 16) { IS(f, f + 16, c); UA(f + 16, l, (E*)0, c); } else IS(f, l, c); }
-static void __fastcall So(E* f, E* l, Cmp c) { if (f != l) { IL(f, l, (E*)0, Lg(l - f) * 2, c); FS(f, l, c); } }
-int main()
-{
-    E a[20]; Cmp c = { 0 }; So(a, a + 20, c); if (g_i != 8 || g_f != 11) { std::printf("009939b0_TEST FAIL\n"); return 1; }
-    So(a, a + 3, c); if (g_i != 10 || g_f != 12) { std::printf("009939b0_TEST FAIL\n"); return 1; }
 
-    std::printf("009939b0_TEST PASS\n");
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT_INLINE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#include "engine/CASoundManager.h"
+
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
+
+static unsigned char tags[9];
+static int releases, destroyed;
+static void __fastcall drop(void*) { ++releases; }
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const char* text, long) : PStringData(reinterpret_cast<CCharStringData*>(const_cast<char*>(text))) {}
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) {}
+CCharString::~CCharString() { ++destroyed; }
+const CCharString& CCharString::operator=(const CCharString& other) { PStringData=other.PStringData; return *this; }
+static const void* value(const CCharString& text) {
+    const void* stored = 0;
+    memcpy(&stored, &text, sizeof stored);
+    return stored;
+}
+static void initialise(BankRecord& r, unsigned offset) {
+    r.PSoundBank.Data = reinterpret_cast<CASoundBank*>(&tags[offset]);
+    r.PSoundBank.Info = new CCPPointerInfo(1, drop, r.PSoundBank.Data);
+    r.PLipSyncBank.Data = reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]);
+    r.PLipSyncBank.Info = new CCPPointerInfo(1, drop, r.PLipSyncBank.Data);
+    r.SymbolName = CCharString(reinterpret_cast<const char*>(&tags[offset]));
+    r.FileName = CCharString(reinterpret_cast<const char*>(&tags[offset+1]));
+    r.SymbolFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+2]));
+    r.LipSyncFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+3]));
+}
+static void checkData(const BankRecord& r, unsigned offset) {
+    assert(r.PSoundBank.Data == reinterpret_cast<CASoundBank*>(&tags[offset]));
+    assert(r.PLipSyncBank.Data == reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]));
+    assert(value(r.SymbolName)==&tags[offset] && value(r.FileName)==&tags[offset+1]);
+    assert(value(r.SymbolFileName)==&tags[offset+2] && value(r.LipSyncFileName)==&tags[offset+3]);
+}
+
+BankRecord::CRegisteredBank(const BankRecord& b)
+    : PSoundBank(b.PSoundBank),PLipSyncBank(b.PLipSyncBank),SymbolName(b.SymbolName),FileName(b.FileName),
+      SymbolFileName(b.SymbolFileName),LipSyncFileName(b.LipSyncFileName) {}
+
+BankRecord& BankRecord::operator=(const BankRecord& b) {
+    PSoundBank=b.PSoundBank; PLipSyncBank=b.PLipSyncBank;
+    SymbolName=b.SymbolName; FileName=b.FileName; SymbolFileName=b.SymbolFileName; LipSyncFileName=b.LipSyncFileName;
+    return *this;
+}
+BankRecord::~CRegisteredBank() {}
+
+#ifdef FABLE_TEST_LINK_SUBJECT
+namespace std { template<> void __fastcall sort(Entry*,Entry*,Compare); }
+#endif
+static Entry *begin, *finish;
+static int expectedDepth, phase;
+namespace std {
+template<> void __fastcall __introsort_loop(Entry* first,Entry* last,Entry* valueType,int depth,Compare cmp) {
+    assert(first==begin && last==finish && !valueType && depth==expectedDepth && phase==0); phase=1;
+}
+template<> void __fastcall __final_insertion_sort(Entry* first,Entry* last,Compare cmp) {
+    assert(first==begin && last==finish && phase==1); phase=2;
+}
+}
+
+int main() {
+
+    Entry a[33];
+    for(int n=0;n<=33;++n) {
+        begin=a; finish=a+n; phase=0; expectedDepth=0;
+        for(int v=n;v>1;v/=2) expectedDepth+=2;
+        std::sort(a,a+n,Compare());
+        assert(phase==(n?2:0));
+    }
+    puts("009939b0_TEST PASS");
     return 0;
 }

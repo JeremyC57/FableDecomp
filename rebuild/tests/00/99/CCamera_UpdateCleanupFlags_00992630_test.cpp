@@ -1,109 +1,120 @@
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#define __fastcall
-#endif
-/* Candidate implementation exercised directly by this test. */
-// CCamera::UpdateCleanupFlags -- retail row 0x00992630 is a counted-pointer/string copy helper on a CCamera subobject (manifest label CGameCameraManager::UpdateCleanupFlags is propagated incorrectly); retail length 0xb3. Two counted pointer pairs own their Info blocks; four following CCharString members use operator= at 0x0099efb0. A block has refs at +0, destruction callback at +4, and pointee at +8.
-// Grade: RELOCATION_MATCH -- verified behavior PASS under g++ and VC7.1.
-struct CCameraInfo { long refs; void (__fastcall *destroy)(void *); void *object; };
-struct CCountedPointer { void *data; CCameraInfo *info; };
-class CCharString { public: void *data; const CCharString& operator=(CCharString const&); };
-class CCamera { public:
-    CCountedPointer first;
-    CCountedPointer second;
-    CCharString text0, text1, text2, text3;
-    CCamera *UpdateCleanupFlags(CCamera const&);
-};
-CCamera *CCamera::UpdateCleanupFlags(CCamera const& rhs)
-{
-    void *firstData = rhs.first.data;
-    CCameraInfo *firstInfo = rhs.first.info;
-    if (first.info != firstInfo) {
-        if (first.info) {
-            --first.info->refs;
-            if (first.info->refs == 0) { first.info->destroy(first.info->object); ::operator delete(first.info); }
-        }
-        first.data = firstData; first.info = firstInfo;
-        if (firstInfo) ++firstInfo->refs;
-    }
-    void *secondData = rhs.second.data;
-    CCameraInfo *secondInfo = rhs.second.info;
-    if (second.info != secondInfo) {
-        if (second.info) {
-            --second.info->refs;
-            if (second.info->refs == 0) { second.info->destroy(second.info->object); ::operator delete(second.info); }
-        }
-        second.data = secondData; second.info = secondInfo;
-        if (secondInfo) ++secondInfo->refs;
-    }
-    text0 = rhs.text0; text1 = rhs.text1; text2 = rhs.text2; text3 = rhs.text3;
-    return this;
+
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/CASoundManager.h"
+
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
+
+static unsigned char tags[9];
+static int releases, destroyed;
+static void __fastcall drop(void*) { ++releases; }
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const char* text, long) : PStringData(reinterpret_cast<CCharStringData*>(const_cast<char*>(text))) {}
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) {}
+CCharString::~CCharString() { ++destroyed; }
+static const CCharString* assigned[8];
+static unsigned assigns;
+const CCharString& CCharString::operator=(const CCharString& other) { if(assigns<8) assigned[assigns]=this; ++assigns; PStringData=other.PStringData; return *this; }
+static const void* value(const CCharString& text) {
+    const void* stored = 0;
+    memcpy(&stored, &text, sizeof stored);
+    return stored;
+}
+static void initialise(BankRecord& r, unsigned offset) {
+    r.PSoundBank.Data = reinterpret_cast<CASoundBank*>(&tags[offset]);
+    r.PSoundBank.Info = new CCPPointerInfo(1, drop, r.PSoundBank.Data);
+    r.PLipSyncBank.Data = reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]);
+    r.PLipSyncBank.Info = new CCPPointerInfo(1, drop, r.PLipSyncBank.Data);
+    r.SymbolName = CCharString(reinterpret_cast<const char*>(&tags[offset]));
+    r.FileName = CCharString(reinterpret_cast<const char*>(&tags[offset+1]));
+    r.SymbolFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+2]));
+    r.LipSyncFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+3]));
+}
+static void checkData(const BankRecord& r, unsigned offset) {
+    assert(r.PSoundBank.Data == reinterpret_cast<CASoundBank*>(&tags[offset]));
+    assert(r.PLipSyncBank.Data == reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]));
+    assert(value(r.SymbolName)==&tags[offset] && value(r.FileName)==&tags[offset+1]);
+    assert(value(r.SymbolFileName)==&tags[offset+2] && value(r.LipSyncFileName)==&tags[offset+3]);
 }
 
-struct CountedObject { int *destroyed; };
-static void __fastcall DestroyObject(void *p) { ++*static_cast<CountedObject *>(p)->destroyed; }
-struct SharedText { long refs; char value[16]; };
-static int copyCount = 0;
-static int copyOrder[16];
-static CCharString *tracked[4];
-const CCharString& CCharString::operator=(CCharString const& rhs)
+#ifndef FABLE_TEST_LINK_SUBJECT
+CASoundManager::CRegisteredBank& CASoundManager::CRegisteredBank::operator=(const CRegisteredBank& other)
 {
-    int slot = -1;
-    for (int i=0; i<4; ++i) if (tracked[i] == this) slot = i;
-    copyOrder[copyCount++] = slot;
-    if (rhs.data != data) {
-        SharedText *oldText = static_cast<SharedText *>(data);
-        if (oldText && --oldText->refs == 0) delete oldText;
-        data = rhs.data;
-        SharedText *newText = static_cast<SharedText *>(data);
-        if (newText) ++newText->refs;
-    }
+    PSoundBank = other.PSoundBank;
+    PLipSyncBank = other.PLipSyncBank;
+    SymbolName = other.SymbolName;
+    FileName = other.FileName;
+    SymbolFileName = other.SymbolFileName;
+    LipSyncFileName = other.LipSyncFileName;
     return *this;
 }
-static CCameraInfo *NewInfo(void *object) {
-    CCameraInfo *p = new CCameraInfo;
-    p->refs = 1; p->destroy = DestroyObject; p->object = object;
-    return p;
-}
-static SharedText *NewText(char const *s) {
-    SharedText *p = new SharedText; p->refs = 1;
-    std::strncpy(p->value, s, sizeof(p->value)); p->value[sizeof(p->value)-1] = 0;
-    return p;
-}
+// Pick-any: VC7.1 emits template copies in the final optimization mode. ReleaseData<CASoundBank> has a 44-byte size-optimized owner at 0042F9A0.
+#pragma optimize("s",on)
+#endif
+
+BankRecord::CRegisteredBank(const BankRecord& b)
+    : PSoundBank(b.PSoundBank),PLipSyncBank(b.PLipSyncBank),SymbolName(b.SymbolName),FileName(b.FileName),
+      SymbolFileName(b.SymbolFileName),LipSyncFileName(b.LipSyncFileName) {}
+BankRecord::~CRegisteredBank() {}
+
 int main() {
-    int destroyed = 0;
-    CountedObject oldObject = { &destroyed };
-    CCamera dst, src;
-    dst.first.data = (void*)1; dst.first.info = NewInfo(&oldObject);
-    dst.second.data = (void*)2; dst.second.info = 0;
-    src.first.data = (void*)3; src.first.info = NewInfo(&oldObject);
-    src.second.data = (void*)4; src.second.info = NewInfo(&oldObject);
-    tracked[0] = &dst.text0; tracked[1] = &dst.text1;
-    tracked[2] = &dst.text2; tracked[3] = &dst.text3;
-    dst.text0.data = NewText("old0"); dst.text1.data = NewText("old1");
-    dst.text2.data = NewText("old2"); dst.text3.data = NewText("old3");
-    src.text0.data = NewText("new0"); src.text1.data = NewText("new1");
-    src.text2.data = NewText("new2"); src.text3.data = NewText("new3");
-    CCamera *returned = dst.UpdateCleanupFlags(src);
-    if (returned != &dst || dst.first.info != src.first.info || dst.first.data != src.first.data ||
-        dst.second.info != src.second.info || dst.second.data != src.second.data ||
-        dst.first.info->refs != 2 || dst.second.info->refs != 2 || destroyed != 1 ||
-        std::strcmp(static_cast<SharedText *>(dst.text0.data)->value,"new0") ||
-        std::strcmp(static_cast<SharedText *>(dst.text1.data)->value,"new1") ||
-        std::strcmp(static_cast<SharedText *>(dst.text2.data)->value,"new2") ||
-        std::strcmp(static_cast<SharedText *>(dst.text3.data)->value,"new3") ||
-        copyCount != 4 || copyOrder[0] != 0 || copyOrder[1] != 1 || copyOrder[2] != 2 || copyOrder[3] != 3) {
-        std::printf("00992630_TEST FAIL\n"); return 1;
+
+    for (unsigned absent=0; absent<4; ++absent) {
+        BankRecord source;
+        initialise(source,1);
+        if (absent & 1) source.PSoundBank.ReleaseData();
+        if (absent & 2) source.PLipSyncBank.ReleaseData();
+        unsigned before = releases;
+        {
+            BankRecord copy(source);
+            assert(copy.PSoundBank.Info==source.PSoundBank.Info && copy.PLipSyncBank.Info==source.PLipSyncBank.Info);
+            if (!(absent & 1)) assert(copy.PSoundBank.Info->RefCount==2);
+            if (!(absent & 2)) assert(copy.PLipSyncBank.Info->RefCount==2);
+            assert(value(copy.SymbolName)==&tags[1] && value(copy.FileName)==&tags[2]);
+            assert(value(copy.SymbolFileName)==&tags[3] && value(copy.LipSyncFileName)==&tags[4]);
+        }
+        assert(releases==before);
+        if (!(absent & 1)) assert(source.PSoundBank.Info->RefCount==1);
+        if (!(absent & 2)) assert(source.PLipSyncBank.Info->RefCount==1);
     }
-    copyCount = 0;
-    dst.UpdateCleanupFlags(src);
-    dst.UpdateCleanupFlags(dst);
-    if (dst.first.info->refs != 2 || dst.second.info->refs != 2 || copyCount != 8 ||
-        copyOrder[0] != 0 || copyOrder[1] != 1 || copyOrder[2] != 2 || copyOrder[3] != 3 ||
-        copyOrder[4] != 0 || copyOrder[5] != 1 || copyOrder[6] != 2 || copyOrder[7] != 3) {
-        std::printf("00992630_TEST FAIL\n"); return 1;
+    assert(releases==8);
+    {
+        BankRecord left,right;
+        initialise(left,0); initialise(right,4);
+        BankRecord old(left);
+        BankRecord* result=&(left=right);
+        assert(result==&left); checkData(left,4); checkData(old,0);
+        assert(left.PSoundBank.Info->RefCount==2 && left.PLipSyncBank.Info->RefCount==2);
+        left=left;
+        assert(left.PSoundBank.Info->RefCount==2 && left.PLipSyncBank.Info->RefCount==2);
+        old=right;
+        checkData(old,4);
+        assert(releases==10);
+        right.PSoundBank.ReleaseData();
+        old=right;
+        assert(!old.PSoundBank.Info && !old.PSoundBank.Data);
     }
-    std::printf("00992630_TEST PASS\n"); return 0;
+    assert(releases==12);
+    {
+        // The four strings are assigned in member order, also when the record is assigned to itself.
+        BankRecord left,right;
+        initialise(left,0); initialise(right,4);
+        assigns=0; left=right; left=left;
+        assert(assigns==8);
+        for(unsigned k=0;k<2;++k)
+            assert(assigned[4*k]==&left.SymbolName && assigned[4*k+1]==&left.FileName && assigned[4*k+2]==&left.SymbolFileName && assigned[4*k+3]==&left.LipSyncFileName);
+    }
+    puts("00992630_TEST PASS");
+    return 0;
 }

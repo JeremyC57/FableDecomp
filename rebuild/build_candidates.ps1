@@ -46241,6 +46241,7 @@ $catalog = @(
         Module = 'CVectorMap<T_36_00993a10>'
         Source = '00/99/CVectorMap_T_36_00993a10_Sort_00993a10.cpp'
         TestSource = '00/99/CVectorMap_T_36_00993a10_Sort_00993a10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00993a10_TEST PASS'
     }
     [pscustomobject]@{
@@ -89880,6 +89881,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/99/CTCVillage_OnInitialActivate_00993a30.cpp'
         TestSource = '00/99/CTCVillage_OnInitialActivate_00993a30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_00993a30'
     }
     [pscustomobject]@{
@@ -90594,6 +90596,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/99/CLandscapeBackgroundPatch_vectordeletingdestructor_009926f0.cpp'
         TestSource = '00/99/CLandscapeBackgroundPatch_vectordeletingdestructor_009926f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_009926f0'
     }
     [pscustomobject]@{
@@ -170954,6 +170957,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/99/global_SortSElement36009939b0_009939b0.cpp'
         TestSource = '00/99/global_SortSElement36009939b0_009939b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009939b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -171102,6 +171106,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/99/global_FinalInsertionSortSElement3600993730_00993730.cpp'
         TestSource = '00/99/global_FinalInsertionSortSElement3600993730_00993730_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00993730_TEST PASS'
     }
     [pscustomobject]@{
@@ -225257,6 +225262,7 @@ $catalog = @(
         Module = 'CSoundBankRecord'
         Source = '00/99/CSoundBankRecord_CSoundBankRecord_00992510.cpp'
         TestSource = '00/99/CSoundBankRecord_CSoundBankRecord_00992510_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00992510_TEST PASS'
     }
     [pscustomobject]@{
@@ -239260,6 +239266,7 @@ $catalog = @(
         Module = 'CCamera'
         Source = '00/99/CCamera_UpdateCleanupFlags_00992630.cpp'
         TestSource = '00/99/CCamera_UpdateCleanupFlags_00992630_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00992630_TEST PASS'
     }
     [pscustomobject]@{
@@ -279373,6 +279380,7 @@ $catalog = @(
         Module = 'SRecord'
         Source = '00/99/SRecord_SRecord_009922f0.cpp'
         TestSource = '00/99/SRecord_SRecord_009922f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009922f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -283364,6 +283372,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/99/global_CopyBackwardPairLongRecord20009929c0_009929c0.cpp'
         TestSource = '00/99/global_CopyBackwardPairLongRecord20009929c0_009929c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009929c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -283371,6 +283380,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/99/global_CopyPairLongRecord2000992a10_00992a10.cpp'
         TestSource = '00/99/global_CopyPairLongRecord2000992a10_00992a10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00992a10_TEST PASS'
     }
     [pscustomobject]@{
@@ -298776,6 +298786,7 @@ $catalog = @(
         Module = 'std::vector<CSoundBankEntry>'
         Source = '00/99/STLvectorCSoundBankEntry_pushback_009936e0.cpp'
         TestSource = '00/99/STLvectorCSoundBankEntry_pushback_009936e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009936e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -298783,6 +298794,7 @@ $catalog = @(
         Module = 'CVectorMap<long, CSoundBankRecord>'
         Source = '00/99/CVectorMaplongCSoundBankRecord_Insert_009937d0.cpp'
         TestSource = '00/99/CVectorMaplongCSoundBankRecord_Insert_009937d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009937d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -325939,6 +325951,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/99/stdvector_Minsertoverflow_00993310.cpp'
         TestSource = '00/99/stdvector_Minsertoverflow_00993310_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00993310_TEST PASS'
     }
     [pscustomobject]@{
@@ -337514,6 +337527,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/99/std_swap_009928a0.cpp'
         TestSource = '00/99/std_swap_009928a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009928a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -337521,6 +337535,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/99/std_swap_00992a90.cpp'
         TestSource = '00/99/std_swap_00992a90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00992a90_TEST PASS'
     }
     [pscustomobject]@{
@@ -337528,6 +337543,7 @@ $catalog = @(
         Module = 'std::vector<std::pair<long, CSoundBankRecord>>'
         Source = '00/99/stdvectorstdpairlongCSoundBankRecord_erase_00993030.cpp'
         TestSource = '00/99/stdvectorstdpairlongCSoundBankRecord_erase_00993030_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00993030_TEST PASS'
     }
     [pscustomobject]@{
@@ -406478,6 +406494,7 @@ $catalog = @(
         Module = 'CASoundManager'
         Source = '00/99/CASoundManager_RegisterAtmosSoundBank_00991c10.cpp'
         TestSource = '00/99/CASoundManager_RegisterAtmosSoundBank_00991c10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00991c10_TEST PASS'
     }
     [pscustomobject]@{

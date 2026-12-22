@@ -1,97 +1,105 @@
-// Behaviour test for 0x00993130 std::sort_heap over (long key, sound-bank record) pairs: after make_heap, sort_heap
-// leaves the range ascending by key, each record still attached to its key, and every counted copy released.
-#include <cstdio>
 
-static int g_live = 0;      // live string copies beyond the originals
-static int g_refs = 0;      // outstanding counted-pointer references taken by copies
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+#include "engine/CASoundManager.h"
 
-class CCharString { public:
-    int v;
-    CCharString(int x = 0) : v(x) { }
-    CCharString(const CCharString& o) : v(o.v) { ++g_live; }
-    const CCharString& operator=(const CCharString& o) { v = o.v; return *this; }
-    ~CCharString() { --g_live; }
-};
-struct CInfo { long RefCount; };
-struct CCountedPointer {
-    int* Data; CInfo* Info;
-    CCountedPointer() : Data(0), Info(0) { }
-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) { ++Info->RefCount; ++g_refs; } }
-    CCountedPointer& operator=(const CCountedPointer& o) {
-        if (Info != o.Info) { if (Info) { --Info->RefCount; --g_refs; } Data = o.Data; Info = o.Info; if (Info) { ++Info->RefCount; ++g_refs; } }
-        else Data = o.Data;
-        return *this;
-    }
-    ~CCountedPointer() { if (Info) { --Info->RefCount; --g_refs; } }
-};
-struct CSoundBankRecord {
-    CCountedPointer Bank, BankData;
-    CCharString Name0, Name1, Name2, Name3;
-};
-class CSoundBankEntry { public: long first; CSoundBankRecord second; };
-struct CSoundBankEntryLess { bool operator()(const CSoundBankEntry& a, const CSoundBankEntry& b) const { return a.first < b.first; } };
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
 
-// the model: STLport 4.6 heap algorithms
-template <class T, class C> void push_heap_(T* first, long hole, long top, T value, C comp)
-{
-    long parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) { first[hole] = first[parent]; hole = parent; parent = (hole - 1) / 2; }
-    first[hole] = value;
+static unsigned char tags[9];
+static int releases, destroyed;
+static void __fastcall drop(void*) { ++releases; }
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const char* text, long) : PStringData(reinterpret_cast<CCharStringData*>(const_cast<char*>(text))) {}
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) {}
+CCharString::~CCharString() { ++destroyed; }
+const CCharString& CCharString::operator=(const CCharString& other) { PStringData=other.PStringData; return *this; }
+static const void* value(const CCharString& text) {
+    const void* stored = 0;
+    memcpy(&stored, &text, sizeof stored);
+    return stored;
 }
-template <class T, class C> void adjust_heap_(T* first, long hole, long len, T value, C comp)
-{
-    long top = hole, child = 2 * hole + 2;
-    while (child < len) { if (comp(first[child], first[child - 1])) child--; first[hole] = first[child]; hole = child; child = 2 * (child + 1); }
-    if (child == len) { first[hole] = first[child - 1]; hole = child - 1; }
-    push_heap_(first, hole, top, value, comp);
+static void initialise(BankRecord& r, unsigned offset) {
+    r.PSoundBank.Data = reinterpret_cast<CASoundBank*>(&tags[offset]);
+    r.PSoundBank.Info = new CCPPointerInfo(1, drop, r.PSoundBank.Data);
+    r.PLipSyncBank.Data = reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]);
+    r.PLipSyncBank.Info = new CCPPointerInfo(1, drop, r.PLipSyncBank.Data);
+    r.SymbolName = CCharString(reinterpret_cast<const char*>(&tags[offset]));
+    r.FileName = CCharString(reinterpret_cast<const char*>(&tags[offset+1]));
+    r.SymbolFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+2]));
+    r.LipSyncFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+3]));
 }
-template <class T, class C> void make_heap_(T* first, T* last, C comp)
-{
-    long len = last - first; if (len < 2) return;
-    for (long parent = (len - 2) / 2; ; --parent) { adjust_heap_(first, parent, len, T(first[parent]), comp); if (parent == 0) return; }
+static void checkData(const BankRecord& r, unsigned offset) {
+    assert(r.PSoundBank.Data == reinterpret_cast<CASoundBank*>(&tags[offset]));
+    assert(r.PLipSyncBank.Data == reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]));
+    assert(value(r.SymbolName)==&tags[offset] && value(r.FileName)==&tags[offset+1]);
+    assert(value(r.SymbolFileName)==&tags[offset+2] && value(r.LipSyncFileName)==&tags[offset+3]);
 }
-// the function under test (shape of 0x00993130)
-template <class T, class C> void sort_heap(T* first, T* last, C comp)
-{
-    while (last - first > 1) {
-        T* l = last--;
-        T val(*(l - 1));
-        *(l - 1) = *first;
-        adjust_heap_(first, 0L, (long)((l - 1) - first), val, comp);
+#ifndef FABLE_TEST_LINK_SUBJECT
+
+BankRecord::CRegisteredBank(const BankRecord& b)
+    : PSoundBank(b.PSoundBank),PLipSyncBank(b.PLipSyncBank),SymbolName(b.SymbolName),FileName(b.FileName),
+      SymbolFileName(b.SymbolFileName),LipSyncFileName(b.LipSyncFileName) {}
+#endif
+BankRecord::~CRegisteredBank() {}
+
+BankRecord& BankRecord::operator=(const BankRecord& b) {
+    PSoundBank=b.PSoundBank; PLipSyncBank=b.PLipSyncBank;
+    SymbolName=b.SymbolName; FileName=b.FileName; SymbolFileName=b.SymbolFileName; LipSyncFileName=b.LipSyncFileName;
+    return *this;
+}
+#ifdef FABLE_TEST_LINK_SUBJECT
+namespace std { template<> void __fastcall sort_heap(Entry*,Entry*,Compare); }
+template void __fastcall std::__adjust_heap(Entry*,int,int,Entry,Compare);
+#endif
+
+// One counted handle shared by every entry: a copy that leaks or is destroyed twice shows in its count.
+static CCPPointerInfo shared(1, drop, &tags[0]);
+static void share(BankRecord& r) {
+    if(r.PSoundBank.Info==&shared) return;
+    r.PSoundBank.ReleaseData(); r.PSoundBank.Data=reinterpret_cast<CASoundBank*>(&tags[0]); r.PSoundBank.Info=&shared; ++shared.RefCount;
+}
+static void set(Entry& e,int key) {e.first=key;share(e.second); e.second.SymbolName=CCharString(reinterpret_cast<const char*>(&tags[key]));}
+static void track(Entry* a,int n,int counts[9],int delta) {
+    for(int i=0;i<n;++i) {
+        assert(a[i].first>=0 && a[i].first<9 && value(a[i].second.SymbolName)==&tags[a[i].first]);
+        counts[a[i].first]+=delta;
     }
 }
 
-int main()
-{
-    static const long keys[] = { 40, -7, 13, 99, 0, 13, 5, -100, 61, 2, 77 };
-    const int n = sizeof(keys) / sizeof(keys[0]);
-    CInfo infos[n];
-    int payload[n];
-    CSoundBankEntry e[n];
-    int ok = 1;
-    for (int i = 0; i < n; ++i) {
-        infos[i].RefCount = 1; payload[i] = (int)keys[i] * 3;
-        e[i].first = keys[i];
-        e[i].second.Bank.Data = &payload[i]; e[i].second.Bank.Info = &infos[i];
-        e[i].second.Name0.v = (int)keys[i] + 1000; e[i].second.Name3.v = (int)keys[i] - 1000;
+int main() {
+
+    for(int seed=0;seed<43;++seed) for(int n=0;n<=19;++n) {
+        Entry a[19];
+        int counts[9]={0};
+        for(int i=0;i<n;++i) set(a[i],(i*(seed+1)+seed*3+i*i)%9);
+        
+        track(a,n,counts,1);
+        std::__make_heap(a,a+n,Compare(),(Entry*)0,(int*)0);
+        std::sort_heap(a,a+n,Compare());
+        for(int j=1;j<n;++j) assert(a[j-1].first<=a[j].first);
+        track(a,n,counts,-1);
+        for(int c=0;c<9;++c) assert(!counts[c]);
     }
-    int live0 = g_live;
-    CSoundBankEntryLess less;
-    make_heap_(e, e + n, less);
-    sort_heap(e, e + n, less);
-    for (int i = 0; i < n; ++i) {
-        if (i && e[i - 1].first > e[i].first) ok = 0;
-        if (e[i].second.Name0.v != (int)e[i].first + 1000 || e[i].second.Name3.v != (int)e[i].first - 1000) ok = 0;
-        if (*e[i].second.Bank.Data != (int)e[i].first * 3) ok = 0;
-        if (e[i].second.Bank.Info->RefCount != 1) ok = 0;
-    }
-    if (e[0].first != -100 || e[n - 1].first != 99) ok = 0;
-    if (g_live != live0 || g_refs != 0) ok = 0;
-    // one- and zero-element ranges are left alone
-    CSoundBankEntry one[1]; one[0].first = 5;
-    sort_heap(one, one + 1, less); sort_heap(one, one, less);
-    if (one[0].first != 5) ok = 0;
-    for (int i = 0; i < n; ++i) { e[i].second.Bank.Info = 0; }
-    std::printf(ok ? "00993130_TEST PASS\n" : "00993130_TEST FAIL\n");
-    return ok ? 0 : 1;
+    assert(shared.RefCount==1 && !releases);
+    puts("00993130_TEST PASS");
+    return 0;
 }

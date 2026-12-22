@@ -1,119 +1,27 @@
-// std::__introsort_loop(CSoundBankEntry* first, CSoundBankEntry* last, CSoundBankEntry*, int depth_limit, CSoundBankEntryLess comp) -- STLport introsort recursion of the sound manager's (long key, sound-bank record) entries: median-of-three partition until 16 elements remain, partial (heap) sort when the depth budget runs out
-// Leaf: ??$__introsort_loop@
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+// std::__introsort_loop over the bank entries
+// Leaf: ??$__introsort_loop@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@HV?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00HV?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
 // Flags: /Gr
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00993860, 336 bytes (+ int3 padding), __fastcall (/Gr algorithm TU: first in ecx,
-//   last in edx; the _Tp* tag, the depth limit and the empty comparator on the stack), `ret 0Ch`.
-// Identity: the catalog's "Heap_Sift_Down_Recursive" is descriptive. Callers: sort 0x009939B0 (landed; the
-//   CVectorMap<long, CSoundBankRecord>::Sort of the CASoundManager bank map) and itself (0x00993968).
-// Callees: the CCharString copy constructor 0x0099EC30 (x4: the pivot copy), __unguarded_partition 0x00992CB0 (landed),
-//   itself, __partial_sort 0x009934C0 (this chunk; STLport's partial_sort inlined around it).
-// Shape: STLport 4.x `__introsort_loop` verbatim (as the landed CThing twin 0x00979760), here with __median INLINED (the
-//   key compares on `.first`, signed `jl`/`jge`, select a pointer in esi, `c` the default) and the pivot `_Tp(__median(..))`
-//   copy-constructed straight into __unguarded_partition's by-value argument slot (record copy expanded inline:
-//   counted pointers bump their counts, four CCharString copies).
-class CCharStringData;
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const CCharString& other);      // 0x0099EC30
-    ~CCharString();                             // 0x0099EAE0
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00993860. Callees: __unguarded_partition 0x00992CB0, __partial_sort 0x009934C0, CCharString copy constructor 0x0099EC30.
+// Name (NE3, 2026-12-22): the entries are std::pair<long, CASoundManager::CRegisteredBank>, 0x24 bytes, of the sound manager's bank map at +0x30. The nested class,
+//   its operator= and the map CVectorMap<long, CRegisteredBank, CKeyPairCompareLess<..> > are public symbols of the Fable Anniversary 360 PDB (lib_sound_manager_base.cpp),
+//   and the landed 0x009919C0 (RegisterSoundBank) binds them; the algorithms are STLport 4.6's. Unit of Codex pass 32.
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#include "engine/CASoundManager.h"
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
 
-#include "engine/CCountedPointer.h"
-
-
-class CSoundBank;
-class CSoundBankData;
-
-// The 0x20-byte sound-bank record (descriptive; see the landed ~CSoundBankRecord @ 0x00992510): implicit copy
-// constructor, out-of-line assignment and destructor.
-class CSoundBankRecord {
-public:
-    CCountedPointer<CSoundBank>     Bank;       // +0x00
-    CCountedPointer<CSoundBankData> BankData;   // +0x08
-    CCharString Name0;                          // +0x10
-    CCharString Name1;                          // +0x14
-    CCharString Name2;                          // +0x18
-    CCharString Name3;                          // +0x1c
-    CSoundBankRecord& operator=(const CSoundBankRecord& other);   // 0x00992630
-    ~CSoundBankRecord();                        // 0x00992510
-};
-
-namespace std {
-
-template <class T1, class T2> struct pair {
-    typedef T1 first_type;
-    typedef T2 second_type;
-    T1 first;                                   // +0x00
-    T2 second;                                  // +0x04
-    pair(const T1& a, const T2& b) : first(a), second(b) { }
-};
-
-}   // namespace std
-
-typedef std::pair<long, CSoundBankRecord> CSoundBankEntry;     // 0x24 bytes
-
-// CVectorMap<long, CSoundBankRecord>'s key order (an empty functor passed by value)
-struct CSoundBankEntryLess {
-    bool operator()(const CSoundBankEntry& a, const CSoundBankEntry& b) const { return a.first < b.first; }
-};
-
-namespace std {
-
-const int __stl_threshold = 16;
-
-template <class _Tp, class _Compare>
-inline const _Tp& __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp)
+inline CASoundManager::CRegisteredBank::CRegisteredBank(const CRegisteredBank& other)
+    : PSoundBank(other.PSoundBank), PLipSyncBank(other.PLipSyncBank),
+      SymbolName(other.SymbolName), FileName(other.FileName), SymbolFileName(other.SymbolFileName),
+      LipSyncFileName(other.LipSyncFileName)
 {
-    if (__comp(__a, __b))
-        if (__comp(__b, __c))
-            return __b;
-        else if (__comp(__a, __c))
-            return __c;
-        else
-            return __a;
-    else if (__comp(__a, __c))
-        return __a;
-    else if (__comp(__b, __c))
-        return __c;
-    else
-        return __b;
 }
 
-template <class _RandomAccessIter, class _Tp, class _Compare>
-_RandomAccessIter __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot,
-                                        _Compare __comp);                                             // 0x00992CB0
-
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*,
-                    _Compare __comp);                                                                 // 0x009934C0
-
-template <class _RandomAccessIter, class _Compare>
-inline void partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last,
-                         _Compare __comp)
-{
-    __partial_sort(__first, __middle, __last, (CSoundBankEntry*)0, __comp);
-}
-
-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
-void __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit, _Compare __comp)
-{
-    while (__last - __first > __stl_threshold) {
-        if (__depth_limit == 0) {
-            partial_sort(__first, __last, __last, __comp);
-            return;
-        }
-        --__depth_limit;
-        _RandomAccessIter __cut =
-            __unguarded_partition(__first, __last,
-                                  _Tp(__median(*__first, *(__first + (__last - __first) / 2), *(__last - 1), __comp)),
-                                  __comp);
-        __introsort_loop(__cut, __last, (_Tp*)0, __depth_limit, __comp);
-        __last = __cut;
-    }
-}
-
-}   // namespace std
-
-template void std::__introsort_loop(CSoundBankEntry*, CSoundBankEntry*, CSoundBankEntry*, int, CSoundBankEntryLess);
+template void FABLE_FASTCALL std::__introsort_loop(Entry*,Entry*,Entry*,int,Compare);

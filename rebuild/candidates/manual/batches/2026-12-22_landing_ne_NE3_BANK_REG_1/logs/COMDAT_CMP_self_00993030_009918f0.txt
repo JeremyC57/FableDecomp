@@ -1,0 +1,8 @@
+selection	2	2	same
+size	77	77	same
+value	0	0	same
+bytes	8ee04132cdd417e4995aaf75ab304243bebfdf75	8ee04132cdd417e4995aaf75ab304243bebfdf75	same
+relocs	2	2	same
+  reloc	+1a	type 20	??$__copy@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+34	type 20	??1CRegisteredBank@CASoundManager@@QAE@XZ
+IDENTICAL

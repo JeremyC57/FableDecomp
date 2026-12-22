@@ -1,0 +1,13 @@
+??$_Construct@U?$pair@JVCSoundBankRecord@@@std@@U12@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@ABU10@@Z
+??$_Destroy@PAU?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@0@Z
+??$_Destroy@U?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$pair@JVCSoundBankRecord@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$pair@JVCSoundBankRecord@@@std@@QAE@XZ
+??_G?$pair@JVCSoundBankRecord@@@std@@QAEPAXI@Z
+?_M_clear@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@IAEXXZ
+?_M_set@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@IAEXPAU?$pair@JVCSoundBankRecord@@@2@00@Z
+?allocate@?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@std@@QAEPAU?$pair@JVCSoundBankRecord@@@2@I@Z
+?deallocate@?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@std@@QAEXPAU?$pair@JVCSoundBankRecord@@@2@I@Z
+?size@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QBEIXZ

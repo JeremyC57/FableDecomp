@@ -1,35 +1,22 @@
-// std::swap(_Tp& a, _Tp& b) -- STLport swap of two (4-byte key, CSoundBankRecord) pairs: copy-construct a temporary from a, assign b to a and the temporary to b, destroy the temporary
-// Leaf: ??$swap@U?$pair@VCUnprovenKey_00992a90@@VCSoundBankRecord@@@std@@@std@@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00992A90, 78 bytes, `__fastcall` (/Gr: a in ecx, b in edx), `ret`.
-// Identity (descriptive): std::swap<std::pair<CUnprovenKey_00992a90, CSoundBankRecord> >. No call, jump or data reference reaches it (an emitted
-//   COMDAT of a sort); the 4-byte key type is unproven (next to 0x009928A0 (same record, a different 4-byte key type)).
-// Callees: the record's copy ctor 0x009922F0, operator= 0x00992630 (twice), dtor 0x00992510.
-// Shape (family K117, representative 0x004CF400): STLport `_Tp __tmp = __a; __a = __b; __b = __tmp;` over STLport's pair (user
-//   copy constructor: first, then second; implicit memberwise assignment), the J013 swap recipe with an out-of-line second.
-class CUnprovenKey_00992a90 {                                             // descriptive: a 4-byte key
-public:
-    unsigned long Value;
-};
-class CSoundBankRecord {                                 // 0x20 bytes; the name is the landed stand-in already bound to its copy ctor / operator= / dtor
-public:
-    CSoundBankRecord(const CSoundBankRecord& other);     // 0x009922F0
-    CSoundBankRecord& operator=(const CSoundBankRecord& other);   // 0x00992630
-    ~CSoundBankRecord();                                 // 0x00992510
-    unsigned char _data[0x20];
-};
-namespace std {
-template <class _T1, class _T2> struct pair {
-    _T1 first;                                          // +0x00
-    _T2 second;                                         // +0x04
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) {}
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) {}
-};
-template <class _Tp>
-inline void __fastcall swap(_Tp& __a, _Tp& __b)
-{
-    _Tp __tmp = __a;
-    __a = __b;
-    __b = __tmp;
-}
-template void __fastcall swap<pair<CUnprovenKey_00992a90, CSoundBankRecord> >(pair<CUnprovenKey_00992a90, CSoundBankRecord>&, pair<CUnprovenKey_00992a90, CSoundBankRecord>&);
-}
+// std::swap of two pairs of a 4-byte key and a CRegisteredBank. No call and no data word reaches it, so the key type is not known; CUnprovenKey_00992a90 marks that. 0x009928A0 has the same bytes, so the two key types differ
+// Leaf: ??$swap@U?$pair@VCUnprovenKey_00992a90@@VCRegisteredBank@CASoundManager@@@std@@@std@@YIXAAU?$pair@VCUnprovenKey_00992a90@@VCRegisteredBank@CASoundManager@@@0@0@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00992A90. Callees: the record's copy constructor 0x009922F0, operator= 0x00992630 (twice), destructor 0x00992510.
+// Name (NE3, 2026-12-22): the entries are std::pair<long, CASoundManager::CRegisteredBank>, 0x24 bytes, of the sound manager's bank map at +0x30. The nested class,
+//   its operator= and the map CVectorMap<long, CRegisteredBank, CKeyPairCompareLess<..> > are public symbols of the Fable Anniversary 360 PDB (lib_sound_manager_base.cpp),
+//   and the landed 0x009919C0 (RegisterSoundBank) binds them; the algorithms are STLport 4.6's. Unit of Codex pass 32.
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_STLP_VECTOR_SWAP
+#define FABLE_RETAIL_REGISTERED_BANK_UNPROVEN_KEYS_PASS32
+#include "engine/CASoundManager.h"
+
+// Descriptive: the historical four-byte key marker is unproven. Both isolated swap bodies have the same decoded instructions.
+typedef std::pair<CUnprovenKey_00992a90,CASoundManager::CRegisteredBank> Entry;
+
+template void FABLE_FASTCALL std::swap(Entry&,Entry&);

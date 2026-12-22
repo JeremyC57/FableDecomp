@@ -1,0 +1,8 @@
+# leaf ?Insert@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXABJABVCRegisteredBank@CASoundManager@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABJABVCRegisteredBank@CASoundManager@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Construct@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@ABU10@@Z
+EQ	EQ	009936e0	b,c	pickany	69	69	n	n	?push_back@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@QAEXABU?$pair@JVCRegisteredBank@CASoundManager@@@2@@Z

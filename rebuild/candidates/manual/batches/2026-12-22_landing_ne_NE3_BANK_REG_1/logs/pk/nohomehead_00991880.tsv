@@ -1,0 +1,16 @@
+??$_Destroy@PAU?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@0@Z
+??$_Destroy@U?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@@Z
+??$__destroy@PAU?$pair@JVCSoundBankRecord@@@std@@U12@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@00@Z
+??$__destroy_aux@PAU?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@U?$pair@JVCSoundBankRecord@@@std@@@@QAE@XZ
+??1?$CCountedPointer@VCResourceBank@@@@QAE@XZ
+??1?$CVectorMap@JVCSoundBankRecord@@V?$CKeyPairCompareLess@JVCSoundBankRecord@@@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@JVCSoundBankRecord@@@std@@U12@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@std@@QAE@XZ
+??1?$pair@JVCSoundBankRecord@@@std@@QAE@XZ
+??1?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAE@XZ
+??_G?$pair@JVCSoundBankRecord@@@std@@QAEPAXI@Z
+??_GCASoundManager@@UAEPAXI@Z
+?deallocate@?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@std@@QAEXPAU?$pair@JVCSoundBankRecord@@@2@I@Z

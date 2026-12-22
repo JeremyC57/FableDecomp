@@ -1,112 +1,96 @@
-// behaviour test for 00992b80: _Adjust_heap over 36-byte (long key, sound-bank record) pairs whose record has out-of-line copy/assign/destroy
-// The _Adjust_heap body below is the candidate's; make_heap/sort_heap are built on it and the result
-// must come out ordered by the row's comparator with every element's payload intact.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 
-static const long kKeys[9] = { 5, -3, 12, 7, 7, 0, 99, -40, 2 };
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+#include "engine/CASoundManager.h"
 
-template<class T, class C> void AdjustHeap(T* first, long hole, long bottom, T value, C pred);
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
 
-static long g_live = 0;
-struct CSoundBankRecord {
-    unsigned char m_body[0x20];
-    CSoundBankRecord() { std::memset(m_body, 0, sizeof(m_body)); ++g_live; }
-    CSoundBankRecord(const CSoundBankRecord& other) { std::memcpy(m_body, other.m_body, sizeof(m_body)); ++g_live; }
-    CSoundBankRecord& operator=(const CSoundBankRecord& other) { std::memcpy(m_body, other.m_body, sizeof(m_body)); return *this; }
-    ~CSoundBankRecord() { --g_live; }
-};
-struct T {
-    long first;
-    CSoundBankRecord second;
-    T() : first(0) { }
-};
-struct Pred {
-    char m_tag;
-    bool operator()(const T& a, const T& b) const { return a.first < b.first; }
-};
-static void InitPred(Pred& p) { p.m_tag = 0; }
-static void Make(T& e, long i) { long j = 0; e.first = kKeys[i]; for (j = 0; j < 0x20; ++j) e.second.m_body[j] = (unsigned char)(kKeys[i] + j); }
-static long Sig(const T& e) { return e.first * 7 + (long)e.second.m_body[3]; }
-static bool Ok(const T& e) { long j = 0; for (j = 0; j < 0x20; ++j) { if (e.second.m_body[j] != (unsigned char)(e.first + j)) return false; } return true; }
-static bool Extra(const T* a) { return a[0].first == -40 && a[8].first == 99 && g_live == 9; }
-
-template<class T, class C> void PushHeap(T* first, long hole, long top, T value, C pred)
-{
-    long parent = (hole - 1) / 2;
-    while (top < hole && pred(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
+static unsigned char tags[9];
+static int releases, destroyed;
+static void __fastcall drop(void*) { ++releases; }
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const char* text, long) : PStringData(reinterpret_cast<CCharStringData*>(const_cast<char*>(text))) {}
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) {}
+CCharString::~CCharString() { ++destroyed; }
+const CCharString& CCharString::operator=(const CCharString& other) { PStringData=other.PStringData; return *this; }
+static const void* value(const CCharString& text) {
+    const void* stored = 0;
+    memcpy(&stored, &text, sizeof stored);
+    return stored;
+}
+static void initialise(BankRecord& r, unsigned offset) {
+    r.PSoundBank.Data = reinterpret_cast<CASoundBank*>(&tags[offset]);
+    r.PSoundBank.Info = new CCPPointerInfo(1, drop, r.PSoundBank.Data);
+    r.PLipSyncBank.Data = reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]);
+    r.PLipSyncBank.Info = new CCPPointerInfo(1, drop, r.PLipSyncBank.Data);
+    r.SymbolName = CCharString(reinterpret_cast<const char*>(&tags[offset]));
+    r.FileName = CCharString(reinterpret_cast<const char*>(&tags[offset+1]));
+    r.SymbolFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+2]));
+    r.LipSyncFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+3]));
+}
+static void checkData(const BankRecord& r, unsigned offset) {
+    assert(r.PSoundBank.Data == reinterpret_cast<CASoundBank*>(&tags[offset]));
+    assert(r.PLipSyncBank.Data == reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]));
+    assert(value(r.SymbolName)==&tags[offset] && value(r.FileName)==&tags[offset+1]);
+    assert(value(r.SymbolFileName)==&tags[offset+2] && value(r.LipSyncFileName)==&tags[offset+3]);
 }
 
-template<class T, class C> void AdjustHeap(T* first, long hole, long bottom, T value, C pred)
-{
-    long top = hole;
-    long idx = 2 * hole + 2;
-    for (; idx < bottom; idx = 2 * idx + 2) {
-        if (pred(first[idx], first[idx - 1]))
-            --idx;
-        first[hole] = first[idx], hole = idx;
-    }
-    if (idx == bottom) {
-        first[hole] = first[idx - 1];
-        hole = idx - 1;
-    }
-    PushHeap(first, hole, top, value, pred);
-}
+BankRecord::CRegisteredBank(const BankRecord& b)
+    : PSoundBank(b.PSoundBank),PLipSyncBank(b.PLipSyncBank),SymbolName(b.SymbolName),FileName(b.FileName),
+      SymbolFileName(b.SymbolFileName),LipSyncFileName(b.LipSyncFileName) {}
 
-static int RunTest()
-{
-    long n = 9;
-    long i = 0;
-    long last = 0;
-    long sigBefore = 0;
-    long sigAfter = 0;
-    int ok = 1;
-    T* a = new T[9];
-    Pred pred;
-    InitPred(pred);
-    for (i = 0; i < n; ++i)
-        Make(a[i], i);
-    for (i = 0; i < n; ++i)
-        sigBefore += Sig(a[i]);
-    for (i = n / 2; 0 < i; ) {
-        --i;
-        T v(a[i]);
-        AdjustHeap(a, i, n, v, pred);
-    }
-    for (last = n; 1 < last; --last) {
-        T v(a[last - 1]);
-        a[last - 1] = a[0];
-        AdjustHeap(a, 0, last - 1, v, pred);
-    }
-    for (i = 1; i < n; ++i) {
-        if (pred(a[i], a[i - 1]))
-            ok = 0;
-    }
-    for (i = 0; i < n; ++i) {
-        sigAfter += Sig(a[i]);
-        if (!Ok(a[i]))
-            ok = 0;
-    }
-    if (sigBefore != sigAfter)
-        ok = 0;
-    if (!Extra(a))
-        ok = 0;
-    delete[] a;
-    return ok;
+BankRecord& BankRecord::operator=(const BankRecord& b) {
+    PSoundBank=b.PSoundBank; PLipSyncBank=b.PLipSyncBank;
+    SymbolName=b.SymbolName; FileName=b.FileName; SymbolFileName=b.SymbolFileName; LipSyncFileName=b.LipSyncFileName;
+    return *this;
 }
+BankRecord::~CRegisteredBank() {}
 
-int main()
-{
-    if (!RunTest()) {
-        std::printf("00992b80_TEST FAIL\n");
-        return 1;
+#ifdef FABLE_TEST_LINK_SUBJECT
+namespace std { template<> void __fastcall __adjust_heap(Entry*,int,int,Entry,Compare); }
+#endif
+
+// One counted handle shared by every entry: a copy that leaks or is destroyed twice shows in its count.
+static CCPPointerInfo shared(1, drop, &tags[0]);
+static void share(BankRecord& r) {
+    if(r.PSoundBank.Info==&shared) return;
+    r.PSoundBank.ReleaseData(); r.PSoundBank.Data=reinterpret_cast<CASoundBank*>(&tags[0]); r.PSoundBank.Info=&shared; ++shared.RefCount;
+}
+static void set(Entry& e, int key) { e.first=key; share(e.second); e.second.SymbolName=CCharString(reinterpret_cast<const char*>(&tags[key])); }
+static void valid(const Entry& e) { assert(value(e.second.SymbolName)==&tags[e.first]); }
+
+int main() {
+
+    const int keys[]={0,8,7,6,5,3,2};
+    for(int n=1;n<=7;++n) for(int key=0;key<=8;++key) {
+        Entry a[7],pending;
+        int frequency[9]={0};
+        for(int i=0;i<n;++i) { set(a[i],keys[i]); if(i) ++frequency[keys[i]]; }
+        set(pending,key); ++frequency[key];
+        std::__adjust_heap(a,0,n,pending,Compare());
+        for(int j=0;j<n;++j) {
+            valid(a[j]); --frequency[a[j].first];
+            if(j) assert(a[(j-1)/2].first>=a[j].first);
+        }
+        for(int k=0;k<9;++k) assert(!frequency[k]);
     }
-    std::printf("00992b80_TEST PASS\n");
+    assert(shared.RefCount==1 && !releases);
+    puts("00992b80_TEST PASS");
     return 0;
 }

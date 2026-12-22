@@ -1,32 +1,20 @@
-// _global::Copy_PairLongRecord20_00992a10(SPairLongRecord20*, SPairLongRecord20*, SPairLongRecord20*, const random_access_iterator_tag&, int*) -- SGI __copy over 0x24-byte (key, 0x20-byte record) pairs
-// Leaf: Copy_PairLongRecord20_00992a10
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00992A10, length 75 bytes.
-// SGI-STL random-access `__copy(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first
-// in ecx, last in edx, result + the tag reference + the distance pointer on the stack, `ret 0Ch`); the count is
-// (last - first) / sizeof(T) by reciprocal multiply, the loop counts it down and the advanced result is returned.
-// Element: 0x24 bytes = a long key + a 0x20-byte record assigned through its out-of-line operator= @ 0x00992630 (it
-// starts with a counted-pointer release/adopt; catalogued as CGameCameraManager::UpdateCleanupFlags -- propagated). The
-// implicit pair operator= loads the key, forms both record addresses, stores the key and calls the record's operator=.
-// The manifest's `CTCSkeletalMorph::CSkeletalMorph` label is propagated (that type is 12 bytes); callers 0x00992C6C /
-// 0x00993049 are vector helpers of the same TU, so the record stays descriptive.
-struct SRecord20 {                           // 0x20 bytes
-    unsigned char _body[0x20];
-    SRecord20& operator=(const SRecord20& other);         // 0x00992630
-};
+// std::__copy over the bank entries (random access)
+// Leaf: ??$__copy@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00992A10. Callees: the record's operator= 0x00992630.
+// Name (NE3, 2026-12-22): the entries are std::pair<long, CASoundManager::CRegisteredBank>, 0x24 bytes, of the sound manager's bank map at +0x30. The nested class,
+//   its operator= and the map CVectorMap<long, CRegisteredBank, CKeyPairCompareLess<..> > are public symbols of the Fable Anniversary 360 PDB (lib_sound_manager_base.cpp),
+//   and the landed 0x009919C0 (RegisterSoundBank) binds them; the algorithms are STLport 4.6's. Unit of Codex pass 32.
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#include "engine/CASoundManager.h"
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
 
-struct SPairLongRecord20 {                   // 0x24 bytes
-    long      first;                         // +0x00
-    SRecord20 second;                        // +0x04
-};
-
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-SPairLongRecord20* __fastcall Copy_PairLongRecord20_00992a10(SPairLongRecord20* first, SPairLongRecord20* last, SPairLongRecord20* result, const random_access_iterator_tag& tag, int* distance)
-{
-    for (int n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+template Entry* FABLE_FASTCALL std::__copy(Entry*,Entry*,Entry*,const std::random_access_iterator_tag&,int*);

@@ -1,0 +1,6 @@
+# leaf ??$__adjust_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@QBE_NABU?$pair@JVCRegisteredBank@CASoundManager@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAE@ABU01@@Z
+EQ	EQ	00992940	a,b,c	pickany	128	128	y	y	??$__push_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z

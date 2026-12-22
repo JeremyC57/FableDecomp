@@ -1,0 +1,17 @@
+# leaf ??1CASoundManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCResourceBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@std@@QAEXPAU?$pair@JVCSoundBankRecord@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCSoundBankRecord@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@JVCSoundBankRecord@@@std@@U12@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_G?$pair@JVCSoundBankRecord@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAU?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAU?$pair@JVCSoundBankRecord@@@std@@U12@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAU?$pair@JVCSoundBankRecord@@@std@@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$CArray@U?$pair@JVCSoundBankRecord@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$CVectorMap@JVCSoundBankRecord@@V?$CKeyPairCompareLess@JVCSoundBankRecord@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCASoundManager@@UAEPAXI@Z

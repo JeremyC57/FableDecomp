@@ -1,0 +1,11 @@
+selection	2	2	same
+size	132	132	same
+value	0	0	same
+bytes	51a0bca8479923fc12df7a44678e4532b007bcfb	51a0bca8479923fc12df7a44678e4532b007bcfb	same
+relocs	5	5	same
+  reloc	+1a	type 20	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+  reloc	+39	type 20	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+  reloc	+4b	type 20	??1CRegisteredBank@CASoundManager@@QAE@XZ
+  reloc	+6c	type 20	?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@ABU32@ABU__false_type@2@I_N@Z
+  reloc	+75	type 20	??1CRegisteredBank@CASoundManager@@QAE@XZ
+IDENTICAL

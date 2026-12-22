@@ -1,0 +1,7 @@
+# leaf ??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	0042f9a0	b	pickany	44	44	n	n	?ReleaseData@?$CCountedPointer@VCASoundBank@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?ShareData@?$CCountedPointer@VCASoundBank@@@@QAEXPAVCASoundBank@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?ReleaseData@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?ShareData@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??4?$CCountedPointer@VCASoundBank@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??4?$CCountedPointer@VCLipSyncDataBank@@@@QAEAAV0@ABV0@@Z

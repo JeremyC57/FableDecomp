@@ -1,55 +1,21 @@
-// _global::_Adjust_heap(std::pair<long,CSoundBankRecord>*, long, long, std::pair<long,CSoundBankRecord>, CKeyPairCompareLess) -- Dinkumware heap sift-down of 36-byte (long key, sound-bank record) pairs by signed key, then _Push_heap @ 0x00992940; destroys the by-value pair
+// std::__adjust_heap over the bank entries: sifts the hole down, then the value up
+// Leaf: ??$__adjust_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
 // Flags: /Gr
-// Leaf: _Adjust_heap
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00992b80, 184 bytes.
-// Callees: the record's copy constructor 0x009922F0 (landed as SRecord::SRecord), operator=
-// 0x00992630 (landed as "CCamera::UpdateCleanupFlags", a propagated label), destructor 0x00992510
-// (landed as CSoundBankRecord::~CSoundBankRecord), _Push_heap 0x00992940.
-// first in ecx, hole in edx (link-time __fastcall); bottom, the 36-byte pair by value and the empty
-// comparator follow (`ret 2Ch`); `top` lives in the `push ecx` slot.
-// Element: 0x24 bytes (`lea eax,[esi+esi*8]` * 4) = long key +0, the 0x20-byte sound-bank record +4
-// {two counted pointers, four CCharStrings} -- the elements of the CASoundManager vector the landed
-// ~CSoundBankRecord describes.  Shape: implicit pair operator= = key move + the record's out-of-line
-// operator= (result dropped); implicit pair copy constructor = key store + out-of-line record copy;
-// the by-value pair's record is destroyed after the push.  The key test is a SIGNED `jge`.
-// Label correction: pair<long,EHeroAbility> is 8 bytes; this 36-byte element is not it.
-namespace FableHeap_00992b80 {
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00992B80. Callees: the record's copy constructor 0x009922F0, operator= 0x00992630, destructor 0x00992510, __push_heap 0x00992940.
+// Name (NE3, 2026-12-22): the entries are std::pair<long, CASoundManager::CRegisteredBank>, 0x24 bytes, of the sound manager's bank map at +0x30. The nested class,
+//   its operator= and the map CVectorMap<long, CRegisteredBank, CKeyPairCompareLess<..> > are public symbols of the Fable Anniversary 360 PDB (lib_sound_manager_base.cpp),
+//   and the landed 0x009919C0 (RegisterSoundBank) binds them; the algorithms are STLport 4.6's. Unit of Codex pass 32.
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#include "engine/CASoundManager.h"
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
 
-struct CSoundBankRecord {                                  // 0x20 bytes (see the landed 0x00992510)
-    unsigned char m_body[0x20];
-    CSoundBankRecord(const CSoundBankRecord& other);              // 0x009922F0
-    CSoundBankRecord& operator=(const CSoundBankRecord& other);   // 0x00992630
-    ~CSoundBankRecord();                                          // 0x00992510
-};
-
-template<class K, class V> struct pair {
-    K first;
-    V second;
-};
-
-typedef pair<long, CSoundBankRecord> SKeyedRecord;
-
-struct CKeyPairCompareLess {
-    char m_tag;
-    bool operator()(const SKeyedRecord& a, const SKeyedRecord& b) const { return a.first < b.first; }
-};
-
-void __fastcall _Push_heap(SKeyedRecord* first, long hole, long top, SKeyedRecord value, CKeyPairCompareLess pred);   // 0x00992940
-
-void __fastcall _Adjust_heap(SKeyedRecord* first, long hole, long bottom, SKeyedRecord value, CKeyPairCompareLess pred)
-{
-    long top = hole;
-    long idx = 2 * hole + 2;
-    for (; idx < bottom; idx = 2 * idx + 2) {
-        if (pred(first[idx], first[idx - 1]))
-            --idx;
-        first[hole] = first[idx], hole = idx;
-    }
-    if (idx == bottom) {
-        first[hole] = first[idx - 1];
-        hole = idx - 1;
-    }
-    _Push_heap(first, hole, top, value, pred);
-}
-
-}
+template void FABLE_FASTCALL std::__adjust_heap(Entry*,int,int,Entry,Compare);

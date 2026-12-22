@@ -1,45 +1,106 @@
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-struct Info { long RefCount; };
-struct Rec {
-    Info* info; int tag;
-    Rec(int t, Info* i) : info(i), tag(t) { if (info) ++info->RefCount; }
-    Rec(const Rec& o) : info(o.info), tag(o.tag) { if (info) ++info->RefCount; }
-    ~Rec() { if (info) --info->RefCount; }
-};
-struct Entry { long first; Rec second; Entry(const long& k, const Rec& r) : first(k), second(r) { } };
-struct false_type { false_type() { } };
-static int g_overflows = 0; static unsigned int g_fill = 0; static bool g_atEnd = false; static long g_overflowKey = 0;
-struct Vec {
-    Entry* _M_start; Entry* _M_finish; Entry* _M_end_of_storage;
-    void _M_insert_overflow(Entry* pos, const Entry& x, const false_type&, unsigned int fill, bool atEnd)
-    { ++g_overflows; g_fill = fill; g_atEnd = atEnd; g_overflowKey = x.first; if (pos != _M_finish) g_fill = 99; }
-    void push_back(const Entry& x)
-    {
-        if (_M_finish != _M_end_of_storage) { new (_M_finish) Entry(x); ++_M_finish; }
-        else _M_insert_overflow(_M_finish, x, false_type(), 1, true);
+
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/CASoundManager.h"
+
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
+
+static unsigned char tags[9];
+static int releases, destroyed;
+static void __fastcall drop(void*) { ++releases; }
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const char* text, long) : PStringData(reinterpret_cast<CCharStringData*>(const_cast<char*>(text))) {}
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) {}
+CCharString::~CCharString() { ++destroyed; }
+const CCharString& CCharString::operator=(const CCharString& other) { PStringData=other.PStringData; return *this; }
+static const void* value(const CCharString& text) {
+    const void* stored = 0;
+    memcpy(&stored, &text, sizeof stored);
+    return stored;
+}
+static void initialise(BankRecord& r, unsigned offset) {
+    r.PSoundBank.Data = reinterpret_cast<CASoundBank*>(&tags[offset]);
+    r.PSoundBank.Info = new CCPPointerInfo(1, drop, r.PSoundBank.Data);
+    r.PLipSyncBank.Data = reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]);
+    r.PLipSyncBank.Info = new CCPPointerInfo(1, drop, r.PLipSyncBank.Data);
+    r.SymbolName = CCharString(reinterpret_cast<const char*>(&tags[offset]));
+    r.FileName = CCharString(reinterpret_cast<const char*>(&tags[offset+1]));
+    r.SymbolFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+2]));
+    r.LipSyncFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+3]));
+}
+static void checkData(const BankRecord& r, unsigned offset) {
+    assert(r.PSoundBank.Data == reinterpret_cast<CASoundBank*>(&tags[offset]));
+    assert(r.PLipSyncBank.Data == reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]));
+    assert(value(r.SymbolName)==&tags[offset] && value(r.FileName)==&tags[offset+1]);
+    assert(value(r.SymbolFileName)==&tags[offset+2] && value(r.LipSyncFileName)==&tags[offset+3]);
+}
+
+BankRecord::CRegisteredBank(const BankRecord& b)
+    : PSoundBank(b.PSoundBank),PLipSyncBank(b.PLipSyncBank),SymbolName(b.SymbolName),FileName(b.FileName),
+      SymbolFileName(b.SymbolFileName),LipSyncFileName(b.LipSyncFileName) {}
+
+BankRecord& BankRecord::operator=(const BankRecord& b) {
+    PSoundBank=b.PSoundBank; PLipSyncBank=b.PLipSyncBank;
+    SymbolName=b.SymbolName; FileName=b.FileName; SymbolFileName=b.SymbolFileName; LipSyncFileName=b.LipSyncFileName;
+    return *this;
+}
+BankRecord::~CRegisteredBank() {}
+
+#ifdef FABLE_TEST_LINK_SUBJECT
+template<> void std::vector<Entry>::push_back(const Entry&);
+#endif
+
+struct Entries : std::vector<Entry> {
+    unsigned room() const { return static_cast<unsigned>(_M_end_of_storage._M_data-_M_start); }
+    void reserveEmpty(unsigned count) {
+        assert(begin()==end() && !begin());
+        _M_start=_M_finish=_M_end_of_storage.allocate(count);
+        _M_end_of_storage._M_data=_M_start+count;
+    }
+    void grow(unsigned pos,const Entry& value,unsigned count,bool atEnd) {
+        _M_insert_overflow(begin()+pos,value,std::__false_type(),count,atEnd);
     }
 };
-struct CVectorMap {
-    Vec Data; char Compare; bool Dirty;
-    void Insert(const long& key, const Rec& value) { Data.push_back(Entry(key, value)); Dirty = true; }
-};
-static Info g_info = { 0 };
 
-// Behaviour test for 0x009936E0 vector<pair<long, CSoundBankRecord>>::push_back: with room the entry is copied in place
-// (record count bumped) and finish advances one 36-byte step; when full the overflow path gets (finish, x, 1, true).
-int main()
-{
-    int fails = 0;
-    Entry* raw = (Entry*)malloc(sizeof(Entry) * 2);
-    Vec v; v._M_start = v._M_finish = raw; v._M_end_of_storage = raw + 2;
-    Entry a(3, Rec(30, &g_info)), b(4, Rec(40, &g_info));
-    v.push_back(a); v.push_back(b);
-    if (v._M_finish != raw + 2 || raw[0].first != 3 || raw[1].second.tag != 40 || g_info.RefCount != 4 || g_overflows) ++fails;
-    v.push_back(a);
-    if (g_overflows != 1 || g_fill != 1 || !g_atEnd || g_overflowKey != 3 || g_info.RefCount != 4) ++fails;
-    raw[0].~Entry(); raw[1].~Entry(); free(raw);
-    std::printf(fails ? "009936e0_TEST FAIL\n" : "009936e0_TEST PASS\n");
-    return fails ? 1 : 0;
+int main() {
+
+    BankRecord value;
+    initialise(value,1);
+    Entry one(11,value), two(22,value), add(33,value);
+    for(unsigned state=0;state<4;++state) {
+        Entries items;
+        if(state & 1) items.reserveEmpty(8);
+        Entry* room=items.begin(); items.push_back(one);
+        items.push_back(two);
+        items.push_back(items[0]);
+        assert(items.size()==3 && items[0].first==11 && items[1].first==22 && items[2].first==11);
+        assert(value.PSoundBank.Info->RefCount==7);
+        if(state & 1) assert(items.begin()==room && items.room()==8); // room left: no new block
+        else assert(items.room()==4); // full: grown one entry at a time, 1, 2, 4
+        const bool atEnd=(state & 2)!=0;
+        unsigned pos=atEnd?3:1;
+        unsigned count=(state&1)?3:1;
+        items.grow(pos,add,count,atEnd);
+        assert(items.size()==3+count);
+        assert(value.PSoundBank.Info->RefCount==7+count);
+        for(unsigned i=0;i<items.size();++i) {
+            unsigned expected = i<pos ? (i==1?22:11) : i<pos+count ? 33 : i-count==1 ? 22 : 11;
+            assert(items[i].first==static_cast<long>(expected));
+            checkData(items[i].second,1);
+        }
+    }
+    assert(value.PSoundBank.Info->RefCount==4 && !releases);
+    puts("009936e0_TEST PASS");
+    return 0;
 }

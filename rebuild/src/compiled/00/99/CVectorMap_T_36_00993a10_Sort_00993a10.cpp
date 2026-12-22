@@ -1,35 +1,19 @@
-// CVectorMap<T_36_00993a10>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
-// Leaf: ?Sort@CVectorMap_T_36_00993a10@
-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/99/CGuiVarTransferBool_TransferToGui_00993a10.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement36_009939b0` (element size 36); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
-// CVectorMap_T_36_00993a10::Sort  @ 0x00993a10
-// __fastcall void (CVectorMap_T_36_00993a10* this)
-//
-// disasm:
-//   push esi ; mov esi,ecx
-//   mov edx,[esi+4]      ; second fastcall reg arg
-//   mov ecx,[esi]        ; target object (this for the call)
-//   xor eax,eax ; mov al,[esi+0xc] ; zero-extend bool
-//   push eax            ; stack arg (bool)
-//   call 0x9939b0       ; ((Target*)m_target)->Set(m_field, bool) [fastcall shape]
-//   mov byte [esi+0xd],0
-//   pop esi ; ret
+// CVectorMap<long, CRegisteredBank>::Sort() -- sorts the entries by key and clears the unsorted mark
+// Leaf: ?Sort@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXXZ
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00993A10. Callees: std::sort 0x009939B0.
+// Name (NE3, 2026-12-22): the entries are std::pair<long, CASoundManager::CRegisteredBank>, 0x24 bytes, of the sound manager's bank map at +0x30. The nested class,
+//   its operator= and the map CVectorMap<long, CRegisteredBank, CKeyPairCompareLess<..> > are public symbols of the Fable Anniversary 360 PDB (lib_sound_manager_base.cpp),
+//   and the landed 0x009919C0 (RegisterSoundBank) binds them; the algorithms are STLport 4.6's. Unit of Codex pass 32.
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT_INLINE
+#include "engine/CASoundManager.h"
+typedef CASoundManager::CRegisteredBank BankRecord;
 
-// Callee: ecx=self, edx=arg2, one stack arg (bool) -> free __fastcall.
-void __fastcall GuiSetBoolTarget(void* self, int arg2, bool value);
-
-struct CVectorMap_T_36_00993a10
-{
-    void* m_target;        // +0x00
-    int   m_field;         // +0x04
-    int   m_pad8;          // +0x08
-    bool  m_value;         // +0x0c
-    bool  m_dirty;         // +0x0d
-
-    void Sort();
-};
-
-void CVectorMap_T_36_00993a10::Sort()
-{
-    GuiSetBoolTarget(this->m_target, this->m_field, this->m_value);
-    this->m_dirty = 0;
-}
+template void CVectorMap<long, BankRecord>::Sort();

@@ -1,0 +1,10 @@
+??$_Construct@U?$pair@JVCSoundBankRecord@@@std@@U12@@std@@YAXPAU?$pair@JVCSoundBankRecord@@@0@ABU10@@Z
+??0?$CCountedPointer@VCSoundBank@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VCSoundBankData@@@@QAE@ABV0@@Z
+??0?$pair@JVCSoundBankRecord@@@std@@QAE@ABJABVCSoundBankRecord@@@Z
+??0?$pair@JVCSoundBankRecord@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCSoundBank@@@@QAE@XZ
+??1?$CCountedPointer@VCSoundBankData@@@@QAE@XZ
+??1?$pair@JVCSoundBankRecord@@@std@@QAE@XZ
+?push_back@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEXABU?$pair@JVCSoundBankRecord@@@2@@Z

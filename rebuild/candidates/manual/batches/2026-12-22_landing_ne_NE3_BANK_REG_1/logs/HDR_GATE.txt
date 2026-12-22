@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/99/CLandscapeBackgroundPatch_vectordeletingdestructor_009926f0_test.cpp: new local class PairProbe (no shared header)
+NOTE	rebuild/tests/00/99/stdvector_Minsertoverflow_00993310_test.cpp: new local class Entries (no shared header)
+NOTE	rebuild/tests/00/99/STLvectorCSoundBankEntry_pushback_009936e0_test.cpp: new local class Entries (no shared header)

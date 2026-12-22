@@ -1,0 +1,20 @@
+moves 17 expected 17
+
+MOVE	007220f0	standin	->	agree_unverified	1	@VecDelDtor@12
+MOVE	009922f0	split_unknown	->	agree_descriptive	1	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z
+MOVE	00992510	split_unknown	->	agree_descriptive	1	??1CRegisteredBank@CASoundManager@@QAE@XZ
+MOVE	00992630	split_unknown	->	agree_descriptive	1	??4CRegisteredBank@CASoundManager@@QAEAAV01@ABV01@@Z
+MOVE	009926f0	standin	->	agree_std	1	??_G?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEPAXI@Z
+MOVE	00992940	split_unknown	->	agree_std	1	??$__push_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+MOVE	009929c0	split_unknown	->	agree_std	1	??$__copy_backward@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00992a10	split_unknown	->	agree_std	1	??$__copy@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00992ae0	split_unknown	->	agree_std	1	??$__unguarded_insertion_sort_aux@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+MOVE	00992b80	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+MOVE	00993310	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00993420	split_unknown	->	agree_std	1	??$__insertion_sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+MOVE	00993730	split_unknown	->	agree_std	1	??$__final_insertion_sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+MOVE	00993860	split_unknown	->	agree_std	1	??$__introsort_loop@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@HV?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00HV?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+MOVE	009939b0	split_unknown	->	agree_std	1	??$sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z
+MOVE	00993a10	standin	->	agree_descriptive	1	?Sort@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXXZ
+MOVE	00993a30	standin	->	agree_descriptive	1	?Update@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

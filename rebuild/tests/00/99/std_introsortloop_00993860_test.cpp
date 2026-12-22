@@ -1,103 +1,100 @@
-// Behaviour test for 0x00993860 std::__introsort_loop over (long key, record) entries (STLport introsort recursion).
-#include <cstdio>
 
-struct Entry { long first; int payload; };
-struct Less { bool operator()(const Entry& a, const Entry& b) const { return a.first < b.first; } };
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#include "engine/CASoundManager.h"
 
-static void AdjustHeap(Entry* first, int hole, int len, Entry value, Less comp)
-{
-    int top = hole;
-    int second = 2 * hole + 2;
-    while (second < len) {
-        if (comp(first[second], first[second - 1])) second--;
-        first[hole] = first[second];
-        hole = second;
-        second = 2 * (second + 1);
-    }
-    if (second == len) { first[hole] = first[second - 1]; hole = second - 1; }
-    int parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) { first[hole] = first[parent]; hole = parent; parent = (hole - 1) / 2; }
-    first[hole] = value;
-}
-static void MakeHeap(Entry* first, Entry* last, Less comp)
-{
-    if (last - first < 2) return;
-    int len = (int)(last - first);
-    int parent = (len - 2) / 2;
-    for (;;) { AdjustHeap(first, parent, len, first[parent], comp); if (parent == 0) return; parent--; }
-}
-static void PopHeap(Entry* first, Entry* last, Entry* result, Entry val, Less comp)
-{
-    *result = *first;
-    AdjustHeap(first, 0, (int)(last - first), val, comp);
-}
-static void SortHeap(Entry* first, Entry* last, Less comp)
-{
-    while (last - first > 1) { --last; PopHeap(first, last, last, *last, comp); }
-}
-static int g_partialSorts = 0;
-// the 0x009934C0 body
-static void PartialSort(Entry* first, Entry* middle, Entry* last, Less comp)
-{
-    ++g_partialSorts;
-    MakeHeap(first, middle, comp);
-    for (Entry* i = middle; i < last; ++i)
-        if (comp(*i, *first))
-            PopHeap(first, middle, i, *i, comp);
-    SortHeap(first, middle, comp);
-}
-static void Fill(Entry* e, int n) { for (int i = 0; i < n; ++i) { e[i].first = (long)((i * 53 + 17) % 97) - 40; e[i].payload = i; } }
-static bool Sorted(const Entry* e, int n) { for (int i = 1; i < n; ++i) if (e[i - 1].first > e[i].first) return false; return true; }
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
+typedef CKeyPairCompareLess<long, BankRecord> Compare;
 
-static const Entry& Median(const Entry& a, const Entry& b, const Entry& c, Less comp)
-{
-    if (comp(a, b)) { if (comp(b, c)) return b; else if (comp(a, c)) return c; else return a; }
-    else if (comp(a, c)) return a;
-    else if (comp(b, c)) return c;
-    else return b;
+static unsigned char tags[9];
+static int releases, destroyed;
+static void __fastcall drop(void*) { ++releases; }
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const char* text, long) : PStringData(reinterpret_cast<CCharStringData*>(const_cast<char*>(text))) {}
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) {}
+CCharString::~CCharString() { ++destroyed; }
+const CCharString& CCharString::operator=(const CCharString& other) { PStringData=other.PStringData; return *this; }
+static const void* value(const CCharString& text) {
+    const void* stored = 0;
+    memcpy(&stored, &text, sizeof stored);
+    return stored;
 }
-static Entry* Partition(Entry* first, Entry* last, Entry pivot, Less comp)
-{
-    for (;;) {
-        while (comp(*first, pivot)) ++first;
-        --last;
-        while (comp(pivot, *last)) --last;
-        if (!(first < last)) return first;
-        Entry t = *first; *first = *last; *last = t;
-        ++first;
-    }
+static void initialise(BankRecord& r, unsigned offset) {
+    r.PSoundBank.Data = reinterpret_cast<CASoundBank*>(&tags[offset]);
+    r.PSoundBank.Info = new CCPPointerInfo(1, drop, r.PSoundBank.Data);
+    r.PLipSyncBank.Data = reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]);
+    r.PLipSyncBank.Info = new CCPPointerInfo(1, drop, r.PLipSyncBank.Data);
+    r.SymbolName = CCharString(reinterpret_cast<const char*>(&tags[offset]));
+    r.FileName = CCharString(reinterpret_cast<const char*>(&tags[offset+1]));
+    r.SymbolFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+2]));
+    r.LipSyncFileName = CCharString(reinterpret_cast<const char*>(&tags[offset+3]));
 }
-// the 0x00993860 body
-static void IntrosortLoop(Entry* first, Entry* last, Entry*, int depth, Less comp)
-{
-    while (last - first > 16) {
-        if (depth == 0) { PartialSort(first, last, last, comp); return; }
-        --depth;
-        Entry* cut = Partition(first, last, Entry(Median(*first, *(first + (last - first) / 2), *(last - 1), comp)), comp);
-        IntrosortLoop(cut, last, (Entry*)0, depth, comp);
-        last = cut;
-    }
+static void checkData(const BankRecord& r, unsigned offset) {
+    assert(r.PSoundBank.Data == reinterpret_cast<CASoundBank*>(&tags[offset]));
+    assert(r.PLipSyncBank.Data == reinterpret_cast<CLipSyncDataBank*>(&tags[offset+1]));
+    assert(value(r.SymbolName)==&tags[offset] && value(r.FileName)==&tags[offset+1]);
+    assert(value(r.SymbolFileName)==&tags[offset+2] && value(r.LipSyncFileName)==&tags[offset+3]);
 }
-static void InsertionSort(Entry* first, Entry* last, Less comp)
-{
-    for (Entry* i = first + 1; i < last; ++i) {
-        Entry v = *i; Entry* j = i;
-        while (j != first && comp(v, *(j - 1))) { *j = *(j - 1); --j; }
-        *j = v;
-    }
+#ifndef FABLE_TEST_LINK_SUBJECT
+
+BankRecord::CRegisteredBank(const BankRecord& b)
+    : PSoundBank(b.PSoundBank),PLipSyncBank(b.PLipSyncBank),SymbolName(b.SymbolName),FileName(b.FileName),
+      SymbolFileName(b.SymbolFileName),LipSyncFileName(b.LipSyncFileName) {}
+#endif
+BankRecord::~CRegisteredBank() {}
+
+BankRecord& BankRecord::operator=(const BankRecord& b) {
+    PSoundBank=b.PSoundBank; PLipSyncBank=b.PLipSyncBank;
+    SymbolName=b.SymbolName; FileName=b.FileName; SymbolFileName=b.SymbolFileName; LipSyncFileName=b.LipSyncFileName;
+    return *this;
 }
 
-int main()
-{
-    Entry e[90];
-    Less comp;
-    Fill(e, 90);
-    IntrosortLoop(e, e + 90, (Entry*)0, 12, comp);
-    InsertionSort(e, e + 90, comp);
-    if (!Sorted(e, 90) || g_partialSorts != 0) { std::printf("00993860_TEST FAIL\n"); return 1; }
-    Fill(e, 90);
-    IntrosortLoop(e, e + 90, (Entry*)0, 0, comp);   // no depth budget: heap sort of the whole range
-    if (!Sorted(e, 90) || g_partialSorts != 1) { std::printf("00993860_TEST FAIL\n"); return 1; }
-    std::printf("00993860_TEST PASS\n");
+#ifdef FABLE_TEST_LINK_SUBJECT
+namespace std { template<> void __fastcall __introsort_loop(Entry*,Entry*,Entry*,int,Compare); }
+#endif
+static int partitions,heaps;
+namespace std {
+template<> Entry* __fastcall __unguarded_partition(Entry* first,Entry* last,Entry pivot,Compare cmp) {
+    ++partitions;
+    long keys[3]={first->first,first[(last-first)/2].first,last[-1].first};
+    for(int i=0;i<3;++i) for(int j=i+1;j<3;++j) if(keys[i]>keys[j]) {long t=keys[i];keys[i]=keys[j];keys[j]=t;}
+    assert(pivot.first==keys[1]);
+    return first+(last-first)/2;
+}
+template<> void __fastcall __partial_sort(Entry* first,Entry* middle,Entry* last,Entry* dummy,Compare cmp) {
+    ++heaps;
+    assert(!dummy && middle==last && last-first>16);
+}
+}
+static void expected(int n,int depth,int& splits,int& fallback) {
+    if(n<=16) return;
+    if(!depth) {++fallback; return;}
+    ++splits;
+    expected(n/2,depth-1,splits,fallback);
+    expected(n-n/2,depth-1,splits,fallback);
+}
+
+int main() {
+
+    Entry a[67];
+    for(int seed=0;seed<4;++seed) for(int n=0;n<=67;++n) for(int depth=0;depth<4;++depth) {
+        for(int i=0;i<n;++i) a[i].first=(i*(17+seed*2)+seed)%11;
+        int splits=0,falls=0; partitions=heaps=0;
+        expected(n,depth,splits,falls);
+        std::__introsort_loop(a,a+n,(Entry*)0,depth,Compare());
+        assert(partitions==splits && heaps==falls);
+    }
+    puts("00993860_TEST PASS");
     return 0;
 }

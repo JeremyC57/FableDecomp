@@ -1,26 +1,20 @@
-// _global::CopyBackward_PairLongRecord20_009929c0(SPairLongRecord20*, SPairLongRecord20*, SPairLongRecord20*, const random_access_iterator_tag&, int*) -- SGI __copy_backward over 0x24-byte (key, 0x20-byte record) pairs
-// Leaf: CopyBackward_PairLongRecord20_009929c0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009929C0, length 76 bytes (+ int3 padding).
-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in
-// ecx, last in edx, result + the tag reference + the distance pointer on the stack, `ret 0Ch`); the count is
-// (last - first) / sizeof(T), both pointers step back one element and the moved-back result is returned.
-// Element: the 0x24-byte pair of the forward copy 0x00992A10 (same TU): a long key + a 0x20-byte record assigned
-// through its out-of-line operator= @ 0x00992630. The manifest's `pair<float,CCharString>` label is propagated.
-struct SRecord20 {                           // 0x20 bytes
-    unsigned char _body[0x20];
-    SRecord20& operator=(const SRecord20& other);         // 0x00992630
-};
+// std::__copy_backward over the bank entries (random access)
+// Leaf: ??$__copy_backward@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009929C0. Callees: the record's operator= 0x00992630.
+// Name (NE3, 2026-12-22): the entries are std::pair<long, CASoundManager::CRegisteredBank>, 0x24 bytes, of the sound manager's bank map at +0x30. The nested class,
+//   its operator= and the map CVectorMap<long, CRegisteredBank, CKeyPairCompareLess<..> > are public symbols of the Fable Anniversary 360 PDB (lib_sound_manager_base.cpp),
+//   and the landed 0x009919C0 (RegisterSoundBank) binds them; the algorithms are STLport 4.6's. Unit of Codex pass 32.
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+#define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+#define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_SOUND_BANK_ASSIGN_PASS32
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#include "engine/CASoundManager.h"
+typedef CASoundManager::CRegisteredBank BankRecord;
+typedef std::pair<long, BankRecord> Entry;
 
-struct SPairLongRecord20 {                   // 0x24 bytes
-    long      first;                         // +0x00
-    SRecord20 second;                        // +0x04
-};
-
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-SPairLongRecord20* __fastcall CopyBackward_PairLongRecord20_009929c0(SPairLongRecord20* first, SPairLongRecord20* last, SPairLongRecord20* result, const random_access_iterator_tag& tag, int* distance)
-{
-    for (int n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
+template Entry* FABLE_FASTCALL std::__copy_backward(Entry*,Entry*,Entry*,const std::random_access_iterator_tag&,int*);
