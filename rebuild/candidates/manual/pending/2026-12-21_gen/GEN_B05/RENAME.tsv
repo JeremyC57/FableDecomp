@@ -1,0 +1,4 @@
+old	new	address	note
+?Init@T@@QAEPAU1@H@Z	?Construct_008ebe80@T@@QAEPAU1@H@Z	008ebe80	the self (respell_batch)
+?Set@T@@QAEXD@Z	?SetCharMember_009fd130@T@@QAEXD@Z	009fd130	the self (respell_batch)
+?Hook@T@@QAEXH@Z	?DoNothing_00a8dee0@T@@QAEXH@Z	00a8dee0	the self (respell_batch)
