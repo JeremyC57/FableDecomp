@@ -11,7 +11,7 @@
 extern const float g_maxSize_012724c0;            // 0x012724C0 (2048.0f)
 extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
 
-void CHeightMap::SetSizeZAt(const C2DCoordI& pos, float size)
+inline void CHeightMap::SetSizeZAt(const C2DCoordI& pos, float size)
 {
     float value;
     if (size < 0.0f) {
@@ -21,4 +21,12 @@ void CHeightMap::SetSizeZAt(const C2DCoordI& pos, float size)
         value = size > limit ? limit : size;
     }
     Cells[(SizeY - pos.Y) * (SizeX + 1) + pos.X].Height = value;
+}
+
+namespace {   // Fidelity: scaffolding, not retail (emits the inline body as the pick-any COMDAT that CMap::ApplyScriptedMapBrushUpdate 0x008203A0 has too)
+// An explicit instantiation may name a private member; nothing calls Address().
+template <void (CHeightMap::*Member)(const C2DCoordI&, float)> struct EmitPrivateMember {
+    static void Address(void (CHeightMap::**out)(const C2DCoordI&, float)) { *out = Member; }
+};
+template struct EmitPrivateMember<&CHeightMap::SetSizeZAt>;
 }
