@@ -1,0 +1,3 @@
+symbol	address	reason
+?ForEach@?$PKCTRList@USRegionNode@@@@UAEXPAX@Z	00c46af0	the function itself; the other address is its EH funclet row 0x012155B0
+?ForEach@?$PKCTRList@USRegionNode@@@@UAEXPAX@Z	012155b0	EH unwind funclet row that only includes the source of 0x00C46AF0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?Call_00c46af0@CCaller_00c46af0@@QAEXPAX@Z; it makes no binding at its own address

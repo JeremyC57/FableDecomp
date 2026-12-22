@@ -1,0 +1,300 @@
+00c0a0a0 added ??1?$PKCTRItemAdapter@UCListItem@@@@UAE@XZ EQ at 00c0a0f0
+00c0a0a0 added ??3@YAXPAX@Z reference only
+00c0a0a0 added ??_7?$PKCTRItemAdapter@UCListItem@@@@6B@ EQ at 012b1c88
+00c0a0a0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c0a0a0 added ??_G?$PKCTRItemAdapter@UCListItem@@@@UAEPAXI@Z EQ at 00c0a140
+00c0a0a0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c0a0a0 changed ?ForEach@?$PKCTRList@UCListItem@@@@UAEXPAX@Z EQ at 00c0a0a0
+00c0a0a0 added ?Visit@?$PKCTRItemAdapter@UCListItem@@@@UAEXPAX@Z reference only
+00c0a0a0 added __purecall reference only
+00c0a3b0 added ??1?$PKCTRItemAdapter@VCScriptHost@@@@UAE@XZ EQ at 00c0a400
+00c0a3b0 added ??3@YAXPAX@Z reference only
+00c0a3b0 added ??_7?$PKCTRItemAdapter@VCScriptHost@@@@6B@ EQ at 012b1d44
+00c0a3b0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c0a3b0 added ??_G?$PKCTRItemAdapter@VCScriptHost@@@@UAEPAXI@Z EQ at 00c0a430
+00c0a3b0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c0a3b0 changed ?ForEach@?$PKCTRList@VCScriptHost@@@@UAEXPAX@Z EQ at 00c0a3b0
+00c0a3b0 added ?Visit@?$PKCTRItemAdapter@VCScriptHost@@@@UAEXPAX@Z reference only
+00c0a3b0 added __purecall reference only
+00c0f4e0 added ??1?$PKCTRItemAdapter@UCBufferedSample@@@@UAE@XZ EQ at 00c0f530
+00c0f4e0 added ??3@YAXPAX@Z reference only
+00c0f4e0 added ??_7?$PKCTRItemAdapter@UCBufferedSample@@@@6B@ EQ at 012b2348
+00c0f4e0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c0f4e0 added ??_G?$PKCTRItemAdapter@UCBufferedSample@@@@UAEPAXI@Z EQ at 00c0f560
+00c0f4e0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c0f4e0 changed ?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z EQ at 00c0f4e0
+00c0f4e0 added ?Visit@?$PKCTRItemAdapter@UCBufferedSample@@@@UAEXPAX@Z reference only
+00c0f4e0 added __purecall reference only
+00c0f6e0 added ??1?$PKCTRItemAdapter@UCDriver@@@@UAE@XZ EQ at 00c0f730
+00c0f6e0 added ??3@YAXPAX@Z reference only
+00c0f6e0 added ??_7?$PKCTRItemAdapter@UCDriver@@@@6B@ EQ at 012b2398
+00c0f6e0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c0f6e0 added ??_G?$PKCTRItemAdapter@UCDriver@@@@UAEPAXI@Z EQ at 00c0f760
+00c0f6e0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c0f6e0 changed ?ForEach@?$PKCTRList@UCDriver@@@@UAEXPAX@Z EQ at 00c0f6e0
+00c0f6e0 added ?Visit@?$PKCTRItemAdapter@UCDriver@@@@UAEXPAX@Z reference only
+00c0f6e0 added __purecall reference only
+00c0f8e0 added ??1?$PKCTRItemAdapter@UCQueuedEvent@@@@UAE@XZ EQ at 00c0f930
+00c0f8e0 added ??3@YAXPAX@Z reference only
+00c0f8e0 added ??_7?$PKCTRItemAdapter@UCQueuedEvent@@@@6B@ EQ at 012b23e8
+00c0f8e0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c0f8e0 added ??_G?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEPAXI@Z EQ at 00c0f960
+00c0f8e0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c0f8e0 changed ?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z EQ at 00c0f8e0
+00c0f8e0 added ?Visit@?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEXPAX@Z reference only
+00c0f8e0 added __purecall reference only
+00c0fae0 added ??1?$PKCTRItemAdapter@UCDriverGroup@@@@UAE@XZ EQ at 00c0fb30
+00c0fae0 added ??3@YAXPAX@Z reference only
+00c0fae0 added ??_7?$PKCTRItemAdapter@UCDriverGroup@@@@6B@ EQ at 012b2438
+00c0fae0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c0fae0 added ??_G?$PKCTRItemAdapter@UCDriverGroup@@@@UAEPAXI@Z EQ at 00c0fb60
+00c0fae0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c0fae0 changed ?ForEach@?$PKCTRList@UCDriverGroup@@@@UAEXPAX@Z EQ at 00c0fae0
+00c0fae0 added ?Visit@?$PKCTRItemAdapter@UCDriverGroup@@@@UAEXPAX@Z reference only
+00c0fae0 added __purecall reference only
+00c24320 added ??1?$PKCTRItemAdapter@VCPooledResource@@@@UAE@XZ EQ at 00c24370
+00c24320 added ??3@YAXPAX@Z reference only
+00c24320 added ??_7?$PKCTRItemAdapter@VCPooledResource@@@@6B@ EQ at 012b3aac
+00c24320 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c24320 added ??_G?$PKCTRItemAdapter@VCPooledResource@@@@UAEPAXI@Z EQ at 00c243a0
+00c24320 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c24320 changed ?ForEach@?$PKCTRList@VCPooledResource@@@@UAEXPAX@Z EQ at 00c24320
+00c24320 added ?Visit@?$PKCTRItemAdapter@VCPooledResource@@@@UAEXPAX@Z reference only
+00c24320 added __purecall reference only
+00c243d0 added ??1?$PKCTRItemAdapter@VCSoundControl@@@@UAE@XZ EQ at 00c24420
+00c243d0 added ??3@YAXPAX@Z reference only
+00c243d0 added ??_7?$PKCTRItemAdapter@VCSoundControl@@@@6B@ EQ at 012b3ab4
+00c243d0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c243d0 added ??_G?$PKCTRItemAdapter@VCSoundControl@@@@UAEPAXI@Z EQ at 00c24450
+00c243d0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c243d0 changed ?ForEach@?$PKCTRList@VCSoundControl@@@@UAEXPAX@Z EQ at 00c243d0
+00c243d0 added ?Visit@?$PKCTRItemAdapter@VCSoundControl@@@@UAEXPAX@Z reference only
+00c243d0 added __purecall reference only
+00c24480 added ??1?$PKCTRItemAdapter@UCSoundEvent@@@@UAE@XZ EQ at 00c244d0
+00c24480 added ??3@YAXPAX@Z reference only
+00c24480 added ??_7?$PKCTRItemAdapter@UCSoundEvent@@@@6B@ EQ at 012b3abc
+00c24480 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c24480 added ??_G?$PKCTRItemAdapter@UCSoundEvent@@@@UAEPAXI@Z EQ at 00c24500
+00c24480 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c24480 changed ?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z EQ at 00c24480
+00c24480 added ?Visit@?$PKCTRItemAdapter@UCSoundEvent@@@@UAEXPAX@Z reference only
+00c24480 added __purecall reference only
+00c2b030 added ??1?$PKCTRItemAdapter@UCSoundResource@@@@UAE@XZ EQ at 00c2b080
+00c2b030 added ??3@YAXPAX@Z reference only
+00c2b030 added ??_7?$PKCTRItemAdapter@UCSoundResource@@@@6B@ EQ at 012b4250
+00c2b030 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c2b030 added ??_G?$PKCTRItemAdapter@UCSoundResource@@@@UAEPAXI@Z EQ at 00c2b0b0
+00c2b030 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c2b030 changed ?ForEach@?$PKCTRList@UCSoundResource@@@@UAEXPAX@Z EQ at 00c2b030
+00c2b030 added ?Visit@?$PKCTRItemAdapter@UCSoundResource@@@@UAEXPAX@Z reference only
+00c2b030 added __purecall reference only
+00c2b0d0 added ??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ EQ at 00c2b120
+00c2b0d0 added ??3@YAXPAX@Z reference only
+00c2b0d0 added ??_7?$PKCTRItemAdapter@UCResourceEntry@@@@6B@ EQ at 012b4258
+00c2b0d0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c2b0d0 added ??_G?$PKCTRItemAdapter@UCResourceEntry@@@@UAEPAXI@Z EQ at 00c2b150
+00c2b0d0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c2b0d0 changed ?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z EQ at 00c2b0d0
+00c2b0d0 added ?Visit@?$PKCTRItemAdapter@UCResourceEntry@@@@UAEXPAX@Z reference only
+00c2b0d0 added __purecall reference only
+00c2b180 added ??1?$PKCTRItemAdapter@UCGridCursor@@@@UAE@XZ EQ at 00c2b1d0
+00c2b180 added ??3@YAXPAX@Z reference only
+00c2b180 added ??_7?$PKCTRItemAdapter@UCGridCursor@@@@6B@ EQ at 012b4260
+00c2b180 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c2b180 added ??_G?$PKCTRItemAdapter@UCGridCursor@@@@UAEPAXI@Z EQ at 00c2b200
+00c2b180 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c2b180 changed ?ForEach@?$PKCTRList@UCGridCursor@@@@UAEXPAX@Z EQ at 00c2b180
+00c2b180 added ?Visit@?$PKCTRItemAdapter@UCGridCursor@@@@UAEXPAX@Z reference only
+00c2b180 added __purecall reference only
+00c2c0d0 added ??1?$PKCTRItemAdapter@VCSoundEmitter@@@@UAE@XZ EQ at 00c2c120
+00c2c0d0 added ??3@YAXPAX@Z reference only
+00c2c0d0 added ??_7?$PKCTRItemAdapter@VCSoundEmitter@@@@6B@ EQ at 012b4508
+00c2c0d0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c2c0d0 added ??_G?$PKCTRItemAdapter@VCSoundEmitter@@@@UAEPAXI@Z EQ at 00c2c150
+00c2c0d0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c2c0d0 changed ?ForEach@?$PKCTRList@VCSoundEmitter@@@@UAEXPAX@Z EQ at 00c2c0d0
+00c2c0d0 added ?Visit@?$PKCTRItemAdapter@VCSoundEmitter@@@@UAEXPAX@Z reference only
+00c2c0d0 added __purecall reference only
+00c45220 added ??1?$PKCTRItemAdapter@VCAmbientEvent@@@@UAE@XZ EQ at 00c45270
+00c45220 added ??3@YAXPAX@Z reference only
+00c45220 added ??_7?$PKCTRItemAdapter@VCAmbientEvent@@@@6B@ EQ at 012b7c08
+00c45220 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c45220 added ??_G?$PKCTRItemAdapter@VCAmbientEvent@@@@UAEPAXI@Z EQ at 00c452a0
+00c45220 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c45220 changed ?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z EQ at 00c45220
+00c45220 added ?Visit@?$PKCTRItemAdapter@VCAmbientEvent@@@@UAEXPAX@Z reference only
+00c45220 added __purecall reference only
+00c2ddf0 added ??1?$PKCTRItemAdapter@UCSegment@@@@UAE@XZ EQ at 00c2de40
+00c2ddf0 added ??3@YAXPAX@Z reference only
+00c2ddf0 added ??_7?$PKCTRItemAdapter@UCSegment@@@@6B@ EQ at 012b4780
+00c2ddf0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c2ddf0 added ??_G?$PKCTRItemAdapter@UCSegment@@@@UAEPAXI@Z EQ at 00c2de70
+00c2ddf0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c2ddf0 changed ?ForEach@?$PKCTRList@UCSegment@@@@UAEXPAX@Z EQ at 00c2ddf0
+00c2ddf0 added ?Visit@?$PKCTRItemAdapter@UCSegment@@@@UAEXPAX@Z reference only
+00c2ddf0 added __purecall reference only
+00c2fe20 added ??1?$PKCTRItemAdapter@UCEventRecord@@@@UAE@XZ EQ at 00c2fe70
+00c2fe20 added ??3@YAXPAX@Z reference only
+00c2fe20 added ??_7?$PKCTRItemAdapter@UCEventRecord@@@@6B@ EQ at 012b4a68
+00c2fe20 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c2fe20 added ??_G?$PKCTRItemAdapter@UCEventRecord@@@@UAEPAXI@Z EQ at 00c2fea0
+00c2fe20 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c2fe20 changed ?ForEach@?$PKCTRList@UCEventRecord@@@@UAEXPAX@Z EQ at 00c2fe20
+00c2fe20 added ?Visit@?$PKCTRItemAdapter@UCEventRecord@@@@UAEXPAX@Z reference only
+00c2fe20 added __purecall reference only
+00c30be0 added ??1?$PKCTRItemAdapter@UCLoadMessage@@@@UAE@XZ EQ at 00c30c30
+00c30be0 added ??3@YAXPAX@Z reference only
+00c30be0 added ??_7?$PKCTRItemAdapter@UCLoadMessage@@@@6B@ EQ at 012b4c70
+00c30be0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c30be0 added ??_G?$PKCTRItemAdapter@UCLoadMessage@@@@UAEPAXI@Z EQ at 00c30c60
+00c30be0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c30be0 changed ?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z EQ at 00c30be0
+00c30be0 added ?Visit@?$PKCTRItemAdapter@UCLoadMessage@@@@UAEXPAX@Z reference only
+00c30be0 added __purecall reference only
+00c368c0 added ??1?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAE@XZ EQ at 00c36910
+00c368c0 added ??3@YAXPAX@Z reference only
+00c368c0 added ??_7?$PKCTRItemAdapter@VCAmbientEmitter@@@@6B@ EQ at 012b5130
+00c368c0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c368c0 added ??_G?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAEPAXI@Z EQ at 00c36940
+00c368c0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c368c0 changed ?ForEach@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAX@Z EQ at 00c368c0
+00c368c0 added ?Visit@?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAEXPAX@Z reference only
+00c368c0 added __purecall reference only
+00c38070 added ??1?$PKCTRItemAdapter@VCAmbientSource@@@@UAE@XZ EQ at 00c380c0
+00c38070 added ??3@YAXPAX@Z reference only
+00c38070 added ??_7?$PKCTRItemAdapter@VCAmbientSource@@@@6B@ EQ at 012b52d8
+00c38070 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c38070 added ??_G?$PKCTRItemAdapter@VCAmbientSource@@@@UAEPAXI@Z EQ at 00c380f0
+00c38070 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c38070 changed ?ForEach@?$PKCTRList@VCAmbientSource@@@@UAEXPAX@Z EQ at 00c38070
+00c38070 added ?Visit@?$PKCTRItemAdapter@VCAmbientSource@@@@UAEXPAX@Z reference only
+00c38070 added __purecall reference only
+00c3adf0 added ??1?$PKCTRItemAdapter@USDriverIndexNode@@@@UAE@XZ EQ at 00c3ae40
+00c3adf0 added ??3@YAXPAX@Z reference only
+00c3adf0 added ??_7?$PKCTRItemAdapter@USDriverIndexNode@@@@6B@ EQ at 012b5528
+00c3adf0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c3adf0 added ??_G?$PKCTRItemAdapter@USDriverIndexNode@@@@UAEPAXI@Z EQ at 00c3ae70
+00c3adf0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c3adf0 changed ?ForEach@?$PKCTRList@USDriverIndexNode@@@@UAEXPAX@Z EQ at 00c3adf0
+00c3adf0 added ?Visit@?$PKCTRItemAdapter@USDriverIndexNode@@@@UAEXPAX@Z reference only
+00c3adf0 added __purecall reference only
+00c3b380 added ??1?$PKCTRItemAdapter@USSampleIndexNode@@@@UAE@XZ EQ at 00c3b3d0
+00c3b380 added ??3@YAXPAX@Z reference only
+00c3b380 added ??_7?$PKCTRItemAdapter@USSampleIndexNode@@@@6B@ EQ at 012b5600
+00c3b380 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c3b380 added ??_G?$PKCTRItemAdapter@USSampleIndexNode@@@@UAEPAXI@Z EQ at 00c3b400
+00c3b380 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c3b380 changed ?ForEach@?$PKCTRList@USSampleIndexNode@@@@UAEXPAX@Z EQ at 00c3b380
+00c3b380 added ?Visit@?$PKCTRItemAdapter@USSampleIndexNode@@@@UAEXPAX@Z reference only
+00c3b380 added __purecall reference only
+00c478e0 added ??1?$PKCTRItemAdapter@VCAmbientChannel@@@@UAE@XZ EQ at 00c47930
+00c478e0 added ??3@YAXPAX@Z reference only
+00c478e0 added ??_7?$PKCTRItemAdapter@VCAmbientChannel@@@@6B@ EQ at 012b7ef0
+00c478e0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c478e0 added ??_G?$PKCTRItemAdapter@VCAmbientChannel@@@@UAEPAXI@Z EQ at 00c47960
+00c478e0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c478e0 changed ?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z EQ at 00c478e0
+00c478e0 added ?Visit@?$PKCTRItemAdapter@VCAmbientChannel@@@@UAEXPAX@Z reference only
+00c478e0 added __purecall reference only
+00c46af0 added ??1?$PKCTRItemAdapter@USRegionNode@@@@UAE@XZ EQ at 00c46b40
+00c46af0 added ??3@YAXPAX@Z reference only
+00c46af0 added ??_7?$PKCTRItemAdapter@USRegionNode@@@@6B@ EQ at 012b7da8
+00c46af0 added ??_7CVtable_012b1c90@@6B@ EQ at 012b1c90
+00c46af0 added ??_G?$PKCTRItemAdapter@USRegionNode@@@@UAEPAXI@Z EQ at 00c46b70
+00c46af0 added ??_GCVtable_012b1c90@@UAEPAXI@Z EQ at 00c0a100
+00c46af0 added ?ForEach@?$PKCTRList@USRegionNode@@@@UAEXPAX@Z EQ at 00c46af0
+00c46af0 added ?Visit@?$PKCTRItemAdapter@USRegionNode@@@@UAEXPAX@Z reference only
+00c46af0 added __purecall reference only
+00c0f4e0 added ??0?$PKCTRItemAdapter@UCBufferedSample@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0f6e0 added ??0?$PKCTRItemAdapter@UCDriver@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0fae0 added ??0?$PKCTRItemAdapter@UCDriverGroup@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2fe20 added ??0?$PKCTRItemAdapter@UCEventRecord@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2b180 added ??0?$PKCTRItemAdapter@UCGridCursor@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0a0a0 added ??0?$PKCTRItemAdapter@UCListItem@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c30be0 added ??0?$PKCTRItemAdapter@UCLoadMessage@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0f8e0 added ??0?$PKCTRItemAdapter@UCQueuedEvent@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2b0d0 added ??0?$PKCTRItemAdapter@UCResourceEntry@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2ddf0 added ??0?$PKCTRItemAdapter@UCSegment@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c24480 added ??0?$PKCTRItemAdapter@UCSoundEvent@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2b030 added ??0?$PKCTRItemAdapter@UCSoundResource@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c3adf0 added ??0?$PKCTRItemAdapter@USDriverIndexNode@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c46af0 added ??0?$PKCTRItemAdapter@USRegionNode@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c3b380 added ??0?$PKCTRItemAdapter@USSampleIndexNode@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c478e0 added ??0?$PKCTRItemAdapter@VCAmbientChannel@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c368c0 added ??0?$PKCTRItemAdapter@VCAmbientEmitter@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c45220 added ??0?$PKCTRItemAdapter@VCAmbientEvent@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c38070 added ??0?$PKCTRItemAdapter@VCAmbientSource@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c24320 added ??0?$PKCTRItemAdapter@VCPooledResource@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0a3b0 added ??0?$PKCTRItemAdapter@VCScriptHost@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c243d0 added ??0?$PKCTRItemAdapter@VCSoundControl@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2c0d0 added ??0?$PKCTRItemAdapter@VCSoundEmitter@@@@QAE@PAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0a0a0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c0a3b0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c0f4e0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c0f6e0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c0f8e0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c0fae0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c24320 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c243d0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c24480 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c2b030 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c2b0d0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c2b180 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c2c0d0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c45220 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c2ddf0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c2fe20 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c30be0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c368c0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c38070 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c3adf0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c3b380 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c478e0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c46af0 added ??0CVtable_012b1c90@@QAE@XZ no retail address; 1 landed copies equal ['00c0a100'] 0 differ [] 
+00c0a0a0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c0a3b0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c0f4e0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c0f6e0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c0f8e0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c0fae0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c24320 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c243d0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c24480 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c2b030 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c2b0d0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c2b180 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c2c0d0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c45220 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c2ddf0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c2fe20 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c30be0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c368c0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c38070 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c3adf0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c3b380 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c478e0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c46af0 added ??1CVtable_012b1c90@@UAE@XZ no retail address; 0 landed copies equal [] 0 differ [] 
+00c0f4e0 changed __ehhandler$?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0f6e0 changed __ehhandler$?ForEach@?$PKCTRList@UCDriver@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0fae0 changed __ehhandler$?ForEach@?$PKCTRList@UCDriverGroup@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2fe20 changed __ehhandler$?ForEach@?$PKCTRList@UCEventRecord@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2b180 changed __ehhandler$?ForEach@?$PKCTRList@UCGridCursor@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0a0a0 changed __ehhandler$?ForEach@?$PKCTRList@UCListItem@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c30be0 changed __ehhandler$?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0f8e0 changed __ehhandler$?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2b0d0 changed __ehhandler$?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2ddf0 changed __ehhandler$?ForEach@?$PKCTRList@UCSegment@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c24480 changed __ehhandler$?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2b030 changed __ehhandler$?ForEach@?$PKCTRList@UCSoundResource@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c3adf0 changed __ehhandler$?ForEach@?$PKCTRList@USDriverIndexNode@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c46af0 added __ehhandler$?ForEach@?$PKCTRList@USRegionNode@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c3b380 changed __ehhandler$?ForEach@?$PKCTRList@USSampleIndexNode@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c478e0 changed __ehhandler$?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c368c0 changed __ehhandler$?ForEach@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c45220 changed __ehhandler$?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c38070 changed __ehhandler$?ForEach@?$PKCTRList@VCAmbientSource@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c24320 changed __ehhandler$?ForEach@?$PKCTRList@VCPooledResource@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c0a3b0 changed __ehhandler$?ForEach@?$PKCTRList@VCScriptHost@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c243d0 changed __ehhandler$?ForEach@?$PKCTRList@VCSoundControl@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+00c2c0d0 changed __ehhandler$?ForEach@?$PKCTRList@VCSoundEmitter@@@@UAEXPAX@Z no retail address; 0 landed copies equal [] 0 differ [] 
+DECLCOPIES GEN_GDP_A stops 0

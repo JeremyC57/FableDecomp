@@ -1,0 +1,173 @@
+action	symbol	target	witness	note
+delete	??_7CParam_012b1c88@@6B@	012b1c88	00c0a0a0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0a0a0)
+delete	??_7CParam_012b1d44@@6B@	012b1d44	00c0a3b0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0a3b0)
+delete	??_7CParam_012b2348@@6B@	012b2348	00c0f4e0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0f4e0)
+delete	??_7CParam_012b2398@@6B@	012b2398	00c0f6e0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0f6e0)
+delete	??_7CParam_012b23e8@@6B@	012b23e8	00c0f8e0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0f8e0)
+delete	??_7CParam_012b2438@@6B@	012b2438	00c0fae0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0fae0)
+delete	??_7CParam_012b3aac@@6B@	012b3aac	00c24320	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c24320)
+delete	??_7CParam_012b3ab4@@6B@	012b3ab4	00c243d0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c243d0)
+delete	??_7CParam_012b3abc@@6B@	012b3abc	00c24480	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c24480)
+delete	??_7CParam_012b4250@@6B@	012b4250	00c2b030	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2b030)
+delete	??_7CParam_012b4258@@6B@	012b4258	00c2b0d0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2b0d0)
+delete	??_7CParam_012b4260@@6B@	012b4260	00c2b180	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2b180)
+delete	??_7CParam_012b4508@@6B@	012b4508	00c2c0d0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2c0d0)
+delete	??_7CParam_012b4780@@6B@	012b4780	00c2ddf0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2ddf0)
+delete	??_7CParam_012b4a68@@6B@	012b4a68	00c2fe20	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2fe20)
+delete	??_7CParam_012b4c70@@6B@	012b4c70	00c30be0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c30be0)
+delete	??_7CParam_012b5130@@6B@	012b5130	00c368c0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c368c0)
+delete	??_7CParam_012b52d8@@6B@	012b52d8	00c38070	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c38070)
+delete	??_7CParam_012b5528@@6B@	012b5528	00c3adf0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c3adf0)
+delete	??_7CParam_012b5600@@6B@	012b5600	00c3b380	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c3b380)
+delete	??_7CParam_012b7c08@@6B@	012b7c08	00c45220	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c45220)
+delete	??_7CParam_012b7da8@@6B@	012b7da8	00c46af0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c46af0)
+delete	??_7CParam_012b7ef0@@6B@	012b7ef0	00c478e0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c478e0)
+rewitness	??_7T@@6B@	012b1c90	00c153f0	respell_batch GEN_GDP_A: the witness is respelt; 7 binders remain
+delete	?CLandscapeBackgroundPatch_dtor_00c0a0f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c0a0f0	00c0a140	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0a140)
+delete	?CLandscapeBackgroundPatch_dtor_00c0a400@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c0a400	00c0a430	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0a430)
+delete	?CLandscapeBackgroundPatch_dtor_00c0f530@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c0f530	00c0f560	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0f560)
+delete	?CLandscapeBackgroundPatch_dtor_00c0f730@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c0f730	00c0f760	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0f760)
+delete	?CLandscapeBackgroundPatch_dtor_00c0f930@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c0f930	00c0f960	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0f960)
+delete	?CLandscapeBackgroundPatch_dtor_00c0fb30@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c0fb30	00c0fb60	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0fb60)
+delete	?CLandscapeBackgroundPatch_dtor_00c24370@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c24370	00c243a0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c243a0)
+delete	?CLandscapeBackgroundPatch_dtor_00c24420@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c24420	00c24450	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c24450)
+delete	?CLandscapeBackgroundPatch_dtor_00c244d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c244d0	00c24500	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c24500)
+delete	?CLandscapeBackgroundPatch_dtor_00c2b080@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2b080	00c2b0b0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2b0b0)
+delete	?CLandscapeBackgroundPatch_dtor_00c2b120@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2b120	00c2b150	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2b150)
+delete	?CLandscapeBackgroundPatch_dtor_00c2b1d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2b1d0	00c2b200	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2b200)
+delete	?CLandscapeBackgroundPatch_dtor_00c2c120@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2c120	00c2c150	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2c150)
+delete	?CLandscapeBackgroundPatch_dtor_00c45270@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c45270	00c452a0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c452a0)
+delete	?Dtor_00c2de40@T@@QAEXXZ	00c2de40	00c2de70	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2de70)
+delete	?Dtor_00c2fe70@T@@QAEXXZ	00c2fe70	00c2fea0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2fea0)
+delete	?Dtor_00c30c30@T@@QAEXXZ	00c30c30	00c30c60	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c30c60)
+delete	?Dtor_00c36910@T@@QAEXXZ	00c36910	00c36940	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c36940)
+delete	?Dtor_00c380c0@T@@QAEXXZ	00c380c0	00c380f0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c380f0)
+delete	?Dtor_00c3ae40@T@@QAEXXZ	00c3ae40	00c3ae70	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c3ae70)
+delete	?Dtor_00c3b3d0@T@@QAEXXZ	00c3b3d0	00c3b400	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c3b400)
+delete	?Dtor_00c46b40@T@@QAEXXZ	00c46b40	00c46b70	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c46b70)
+delete	?Dtor_00c47930@T@@QAEXXZ	00c47930	00c47960	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c47960)
+delete	?ForwardToMemberVirtual_00c0a120@T@@QAEXPAH@Z	00c0a120	00c0a120	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0a120)
+delete	?ForwardToMemberVirtual_00c0a410@T@@QAEXPAH@Z	00c0a410	00c0a410	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0a410)
+delete	?ForwardToMemberVirtual_00c0f540@T@@QAEXPAH@Z	00c0f540	00c0f540	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0f540)
+delete	?ForwardToMemberVirtual_00c0f740@T@@QAEXPAH@Z	00c0f740	00c0f740	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0f740)
+delete	?ForwardToMemberVirtual_00c0f940@T@@QAEXPAH@Z	00c0f940	00c0f940	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0f940)
+delete	?ForwardToMemberVirtual_00c0fb40@T@@QAEXPAH@Z	00c0fb40	00c0fb40	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c0fb40)
+delete	?ForwardToMemberVirtual_00c24380@T@@QAEXPAH@Z	00c24380	00c24380	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c24380)
+delete	?ForwardToMemberVirtual_00c24430@T@@QAEXPAH@Z	00c24430	00c24430	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c24430)
+delete	?ForwardToMemberVirtual_00c244e0@T@@QAEXPAH@Z	00c244e0	00c244e0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c244e0)
+delete	?ForwardToMemberVirtual_00c2b090@T@@QAEXPAH@Z	00c2b090	00c2b090	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2b090)
+delete	?ForwardToMemberVirtual_00c2b130@T@@QAEXPAH@Z	00c2b130	00c2b130	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2b130)
+delete	?ForwardToMemberVirtual_00c2b1e0@T@@QAEXPAH@Z	00c2b1e0	00c2b1e0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2b1e0)
+delete	?ForwardToMemberVirtual_00c2c130@T@@QAEXPAH@Z	00c2c130	00c2c130	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2c130)
+delete	?ForwardToMemberVirtual_00c2de50@T@@QAEXPAH@Z	00c2de50	00c2de50	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2de50)
+delete	?ForwardToMemberVirtual_00c2fe80@T@@QAEXPAH@Z	00c2fe80	00c2fe80	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2fe80)
+delete	?ForwardToMemberVirtual_00c30c40@T@@QAEXPAH@Z	00c30c40	00c30c40	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c30c40)
+delete	?ForwardToMemberVirtual_00c36920@T@@QAEXPAH@Z	00c36920	00c36920	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c36920)
+delete	?ForwardToMemberVirtual_00c380d0@T@@QAEXPAH@Z	00c380d0	00c380d0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c380d0)
+delete	?ForwardToMemberVirtual_00c3ae50@T@@QAEXPAH@Z	00c3ae50	00c3ae50	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c3ae50)
+delete	?ForwardToMemberVirtual_00c3b3e0@T@@QAEXPAH@Z	00c3b3e0	00c3b3e0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c3b3e0)
+delete	?ForwardToMemberVirtual_00c45280@T@@QAEXPAH@Z	00c45280	00c45280	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c45280)
+delete	?ForwardToMemberVirtual_00c46b50@T@@QAEXPAH@Z	00c46b50	00c46b50	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c46b50)
+delete	?ForwardToMemberVirtual_00c47940@T@@QAEXPAH@Z	00c47940	00c47940	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c47940)
+delete	?ScalarDeletingDestructor_00c2de70@T@@QAEPAXI@Z	00c2de70	00c2de70	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2de70)
+delete	?ScalarDeletingDestructor_00c2fea0@T@@QAEPAXI@Z	00c2fea0	00c2fea0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c2fea0)
+delete	?ScalarDeletingDestructor_00c30c60@T@@QAEPAXI@Z	00c30c60	00c30c60	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c30c60)
+delete	?ScalarDeletingDestructor_00c36940@T@@QAEPAXI@Z	00c36940	00c36940	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c36940)
+delete	?ScalarDeletingDestructor_00c380f0@T@@QAEPAXI@Z	00c380f0	00c380f0	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c380f0)
+delete	?ScalarDeletingDestructor_00c3ae70@T@@QAEPAXI@Z	00c3ae70	00c3ae70	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c3ae70)
+delete	?ScalarDeletingDestructor_00c3b400@T@@QAEPAXI@Z	00c3b400	00c3b400	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c3b400)
+delete	?ScalarDeletingDestructor_00c46b70@T@@QAEPAXI@Z	00c46b70	00c46b70	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c46b70)
+delete	?ScalarDeletingDestructor_00c47960@T@@QAEPAXI@Z	00c47960	00c47960	respell_batch GEN_GDP_A: every binder of this spelling is respelt (00c47960)
+add	??_7?$PKCTRItemAdapter@UCListItem@@@@6B@	012b1c88	00c0a0a0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0a0a0
+add	??1?$PKCTRItemAdapter@UCListItem@@@@UAE@XZ	00c0a0f0	00c0a0f0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0a0f0
+add	?Visit@?$PKCTRItemAdapter@UCListItem@@@@UAEXPAX@Z	00c0a120	00c0a120	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0a120
+add	??_G?$PKCTRItemAdapter@UCListItem@@@@UAEPAXI@Z	00c0a140	00c0a140	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0a140
+add	??_7?$PKCTRItemAdapter@VCScriptHost@@@@6B@	012b1d44	00c0a3b0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0a3b0
+add	??1?$PKCTRItemAdapter@VCScriptHost@@@@UAE@XZ	00c0a400	00c0a400	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0a400
+add	?Visit@?$PKCTRItemAdapter@VCScriptHost@@@@UAEXPAX@Z	00c0a410	00c0a410	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0a410
+add	??_G?$PKCTRItemAdapter@VCScriptHost@@@@UAEPAXI@Z	00c0a430	00c0a430	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0a430
+add	??_7?$PKCTRItemAdapter@UCBufferedSample@@@@6B@	012b2348	00c0f4e0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f4e0
+add	??1?$PKCTRItemAdapter@UCBufferedSample@@@@UAE@XZ	00c0f530	00c0f530	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f530
+add	?Visit@?$PKCTRItemAdapter@UCBufferedSample@@@@UAEXPAX@Z	00c0f540	00c0f540	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f540
+add	??_G?$PKCTRItemAdapter@UCBufferedSample@@@@UAEPAXI@Z	00c0f560	00c0f560	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f560
+add	??_7?$PKCTRItemAdapter@UCDriver@@@@6B@	012b2398	00c0f6e0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f6e0
+add	??1?$PKCTRItemAdapter@UCDriver@@@@UAE@XZ	00c0f730	00c0f730	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f730
+add	?Visit@?$PKCTRItemAdapter@UCDriver@@@@UAEXPAX@Z	00c0f740	00c0f740	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f740
+add	??_G?$PKCTRItemAdapter@UCDriver@@@@UAEPAXI@Z	00c0f760	00c0f760	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f760
+add	??_7?$PKCTRItemAdapter@UCQueuedEvent@@@@6B@	012b23e8	00c0f8e0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f8e0
+add	??1?$PKCTRItemAdapter@UCQueuedEvent@@@@UAE@XZ	00c0f930	00c0f930	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f930
+add	?Visit@?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEXPAX@Z	00c0f940	00c0f940	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f940
+add	??_G?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEPAXI@Z	00c0f960	00c0f960	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0f960
+add	??_7?$PKCTRItemAdapter@UCDriverGroup@@@@6B@	012b2438	00c0fae0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0fae0
+add	??1?$PKCTRItemAdapter@UCDriverGroup@@@@UAE@XZ	00c0fb30	00c0fb30	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0fb30
+add	?Visit@?$PKCTRItemAdapter@UCDriverGroup@@@@UAEXPAX@Z	00c0fb40	00c0fb40	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0fb40
+add	??_G?$PKCTRItemAdapter@UCDriverGroup@@@@UAEPAXI@Z	00c0fb60	00c0fb60	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c0fb60
+add	??_7?$PKCTRItemAdapter@VCPooledResource@@@@6B@	012b3aac	00c24320	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c24320
+add	??1?$PKCTRItemAdapter@VCPooledResource@@@@UAE@XZ	00c24370	00c24370	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c24370
+add	?Visit@?$PKCTRItemAdapter@VCPooledResource@@@@UAEXPAX@Z	00c24380	00c24380	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c24380
+add	??_G?$PKCTRItemAdapter@VCPooledResource@@@@UAEPAXI@Z	00c243a0	00c243a0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c243a0
+add	??_7?$PKCTRItemAdapter@VCSoundControl@@@@6B@	012b3ab4	00c243d0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c243d0
+add	??1?$PKCTRItemAdapter@VCSoundControl@@@@UAE@XZ	00c24420	00c24420	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c24420
+add	?Visit@?$PKCTRItemAdapter@VCSoundControl@@@@UAEXPAX@Z	00c24430	00c24430	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c24430
+add	??_G?$PKCTRItemAdapter@VCSoundControl@@@@UAEPAXI@Z	00c24450	00c24450	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c24450
+add	??_7?$PKCTRItemAdapter@UCSoundEvent@@@@6B@	012b3abc	00c24480	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c24480
+add	??1?$PKCTRItemAdapter@UCSoundEvent@@@@UAE@XZ	00c244d0	00c244d0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c244d0
+add	?Visit@?$PKCTRItemAdapter@UCSoundEvent@@@@UAEXPAX@Z	00c244e0	00c244e0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c244e0
+add	??_G?$PKCTRItemAdapter@UCSoundEvent@@@@UAEPAXI@Z	00c24500	00c24500	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c24500
+add	??_7?$PKCTRItemAdapter@UCSoundResource@@@@6B@	012b4250	00c2b030	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b030
+add	??1?$PKCTRItemAdapter@UCSoundResource@@@@UAE@XZ	00c2b080	00c2b080	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b080
+add	?Visit@?$PKCTRItemAdapter@UCSoundResource@@@@UAEXPAX@Z	00c2b090	00c2b090	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b090
+add	??_G?$PKCTRItemAdapter@UCSoundResource@@@@UAEPAXI@Z	00c2b0b0	00c2b0b0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b0b0
+add	??_7?$PKCTRItemAdapter@UCResourceEntry@@@@6B@	012b4258	00c2b0d0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b0d0
+add	??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ	00c2b120	00c2b120	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b120
+add	?Visit@?$PKCTRItemAdapter@UCResourceEntry@@@@UAEXPAX@Z	00c2b130	00c2b130	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b130
+add	??_G?$PKCTRItemAdapter@UCResourceEntry@@@@UAEPAXI@Z	00c2b150	00c2b150	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b150
+add	??_7?$PKCTRItemAdapter@UCGridCursor@@@@6B@	012b4260	00c2b180	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b180
+add	??1?$PKCTRItemAdapter@UCGridCursor@@@@UAE@XZ	00c2b1d0	00c2b1d0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b1d0
+add	?Visit@?$PKCTRItemAdapter@UCGridCursor@@@@UAEXPAX@Z	00c2b1e0	00c2b1e0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b1e0
+add	??_G?$PKCTRItemAdapter@UCGridCursor@@@@UAEPAXI@Z	00c2b200	00c2b200	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2b200
+add	??_7?$PKCTRItemAdapter@VCSoundEmitter@@@@6B@	012b4508	00c2c0d0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2c0d0
+add	??1?$PKCTRItemAdapter@VCSoundEmitter@@@@UAE@XZ	00c2c120	00c2c120	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2c120
+add	?Visit@?$PKCTRItemAdapter@VCSoundEmitter@@@@UAEXPAX@Z	00c2c130	00c2c130	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2c130
+add	??_G?$PKCTRItemAdapter@VCSoundEmitter@@@@UAEPAXI@Z	00c2c150	00c2c150	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2c150
+add	??_7?$PKCTRItemAdapter@UCSegment@@@@6B@	012b4780	00c2ddf0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2ddf0
+add	??1?$PKCTRItemAdapter@UCSegment@@@@UAE@XZ	00c2de40	00c2de40	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2de40
+add	?Visit@?$PKCTRItemAdapter@UCSegment@@@@UAEXPAX@Z	00c2de50	00c2de50	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2de50
+add	??_G?$PKCTRItemAdapter@UCSegment@@@@UAEPAXI@Z	00c2de70	00c2de70	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2de70
+add	??_7?$PKCTRItemAdapter@UCEventRecord@@@@6B@	012b4a68	00c2fe20	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2fe20
+add	??1?$PKCTRItemAdapter@UCEventRecord@@@@UAE@XZ	00c2fe70	00c2fe70	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2fe70
+add	?Visit@?$PKCTRItemAdapter@UCEventRecord@@@@UAEXPAX@Z	00c2fe80	00c2fe80	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2fe80
+add	??_G?$PKCTRItemAdapter@UCEventRecord@@@@UAEPAXI@Z	00c2fea0	00c2fea0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c2fea0
+add	??_7?$PKCTRItemAdapter@UCLoadMessage@@@@6B@	012b4c70	00c30be0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c30be0
+add	??1?$PKCTRItemAdapter@UCLoadMessage@@@@UAE@XZ	00c30c30	00c30c30	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c30c30
+add	?Visit@?$PKCTRItemAdapter@UCLoadMessage@@@@UAEXPAX@Z	00c30c40	00c30c40	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c30c40
+add	??_G?$PKCTRItemAdapter@UCLoadMessage@@@@UAEPAXI@Z	00c30c60	00c30c60	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c30c60
+add	??_7?$PKCTRItemAdapter@VCAmbientEmitter@@@@6B@	012b5130	00c368c0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c368c0
+add	??1?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAE@XZ	00c36910	00c36910	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c36910
+add	?Visit@?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAEXPAX@Z	00c36920	00c36920	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c36920
+add	??_G?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAEPAXI@Z	00c36940	00c36940	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c36940
+add	??_7?$PKCTRItemAdapter@VCAmbientSource@@@@6B@	012b52d8	00c38070	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c38070
+add	??1?$PKCTRItemAdapter@VCAmbientSource@@@@UAE@XZ	00c380c0	00c380c0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c380c0
+add	?Visit@?$PKCTRItemAdapter@VCAmbientSource@@@@UAEXPAX@Z	00c380d0	00c380d0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c380d0
+add	??_G?$PKCTRItemAdapter@VCAmbientSource@@@@UAEPAXI@Z	00c380f0	00c380f0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c380f0
+add	??_7?$PKCTRItemAdapter@USDriverIndexNode@@@@6B@	012b5528	00c3adf0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c3adf0
+add	??1?$PKCTRItemAdapter@USDriverIndexNode@@@@UAE@XZ	00c3ae40	00c3ae40	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c3ae40
+add	?Visit@?$PKCTRItemAdapter@USDriverIndexNode@@@@UAEXPAX@Z	00c3ae50	00c3ae50	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c3ae50
+add	??_G?$PKCTRItemAdapter@USDriverIndexNode@@@@UAEPAXI@Z	00c3ae70	00c3ae70	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c3ae70
+add	??_7?$PKCTRItemAdapter@USSampleIndexNode@@@@6B@	012b5600	00c3b380	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c3b380
+add	??1?$PKCTRItemAdapter@USSampleIndexNode@@@@UAE@XZ	00c3b3d0	00c3b3d0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c3b3d0
+add	?Visit@?$PKCTRItemAdapter@USSampleIndexNode@@@@UAEXPAX@Z	00c3b3e0	00c3b3e0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c3b3e0
+add	??_G?$PKCTRItemAdapter@USSampleIndexNode@@@@UAEPAXI@Z	00c3b400	00c3b400	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c3b400
+add	??_7?$PKCTRItemAdapter@VCAmbientEvent@@@@6B@	012b7c08	00c45220	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c45220
+add	??1?$PKCTRItemAdapter@VCAmbientEvent@@@@UAE@XZ	00c45270	00c45270	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c45270
+add	?Visit@?$PKCTRItemAdapter@VCAmbientEvent@@@@UAEXPAX@Z	00c45280	00c45280	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c45280
+add	??_G?$PKCTRItemAdapter@VCAmbientEvent@@@@UAEPAXI@Z	00c452a0	00c452a0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c452a0
+add	?ForEach@?$PKCTRList@USRegionNode@@@@UAEXPAX@Z	00c46af0	00c46af0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c46af0
+add	??_7?$PKCTRItemAdapter@USRegionNode@@@@6B@	012b7da8	00c46af0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c46af0
+add	??1?$PKCTRItemAdapter@USRegionNode@@@@UAE@XZ	00c46b40	00c46b40	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c46b40
+add	?Visit@?$PKCTRItemAdapter@USRegionNode@@@@UAEXPAX@Z	00c46b50	00c46b50	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c46b50
+add	??_G?$PKCTRItemAdapter@USRegionNode@@@@UAEPAXI@Z	00c46b70	00c46b70	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c46b70
+add	??_7?$PKCTRItemAdapter@VCAmbientChannel@@@@6B@	012b7ef0	00c478e0	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c478e0
+add	??1?$PKCTRItemAdapter@VCAmbientChannel@@@@UAE@XZ	00c47930	00c47930	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c47930
+add	?Visit@?$PKCTRItemAdapter@VCAmbientChannel@@@@UAEXPAX@Z	00c47940	00c47940	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c47940
+add	??_G?$PKCTRItemAdapter@VCAmbientChannel@@@@UAEPAXI@Z	00c47960	00c47960	respell_batch GEN_GDP_A: the PDB spelling, bound by 00c47960
