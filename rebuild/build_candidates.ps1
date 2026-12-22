@@ -29827,16 +29827,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ddf060'
-        Module = 'CVtable_012dcd2c'
+        Module = 'CActiveEntityScript<NScript::CQ_PrisonWardenGameScript>'
         Source = '00/dd/CThingSwitch_vectordeletingdestructor_00ddf060.cpp'
         TestSource = '00/dd/CThingSwitch_vectordeletingdestructor_00ddf060_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00ddf060_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00def380'
-        Module = 'CVtable_012ddf08'
+        Module = 'CActiveEntityScript<NScript::CQ_SecretPassageScript>'
         Source = '00/de/CThingSwitch_vectordeletingdestructor_00def380.cpp'
         TestSource = '00/de/CThingSwitch_vectordeletingdestructor_00def380_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00def380_TEST PASS'
     }
     [pscustomobject]@{
@@ -29848,16 +29850,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00df36b0'
-        Module = 'CVtable_012de350'
+        Module = 'CActiveEntityScript<NScript::CQ_SummoningTheShipScript>'
         Source = '00/df/CThingSwitch_vectordeletingdestructor_00df36b0.cpp'
         TestSource = '00/df/CThingSwitch_vectordeletingdestructor_00df36b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00df36b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00df4bb0'
-        Module = 'CVtable_012de5e4'
+        Module = 'CActiveEntityScript<NScript::CQ_TentacleKrakenBossFightScript>'
         Source = '00/df/CThingSwitch_vectordeletingdestructor_00df4bb0.cpp'
         TestSource = '00/df/CThingSwitch_vectordeletingdestructor_00df4bb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00df4bb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -29877,9 +29881,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00dfc260'
-        Module = 'CVtable_012dee4c'
+        Module = 'CActiveEntityScript<NScript::CQ_TraderConflictGoodScript>'
         Source = '00/df/CThingSwitch_vectordeletingdestructor_00dfc260.cpp'
         TestSource = '00/df/CThingSwitch_vectordeletingdestructor_00dfc260_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00dfc260_TEST PASS'
     }
     [pscustomobject]@{
@@ -30186,16 +30191,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00efa390'
-        Module = 'CVtable_012f69cc'
+        Module = 'CActiveEntityScript<NScript::Cguy_scriptScript>'
         Source = '00/ef/CThingSwitch_vectordeletingdestructor_00efa390.cpp'
         TestSource = '00/ef/CThingSwitch_vectordeletingdestructor_00efa390_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00efa390_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00efaf00'
-        Module = 'CVtable_012f6a8c'
+        Module = 'CActiveEntityScript<NScript::Cbandit_level_cutsceneScript>'
         Source = '00/ef/CThingSwitch_vectordeletingdestructor_00efaf00.cpp'
         TestSource = '00/ef/CThingSwitch_vectordeletingdestructor_00efaf00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00efaf00_TEST PASS'
     }
     [pscustomobject]@{
@@ -30208,23 +30215,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00efbb40'
-        Module = 'CVtable_012f6bb8'
+        Module = 'CActiveEntityScript<NScript::CHitSwitchTestScript>'
         Source = '00/ef/CThingSwitch_vectordeletingdestructor_00efbb40.cpp'
         TestSource = '00/ef/CThingSwitch_vectordeletingdestructor_00efbb40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00efbb40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00efc100'
-        Module = 'CVtable_012f6c3c'
+        Module = 'CActiveEntityScript<NScript::CGuildSealTriggerTestScript>'
         Source = '00/ef/CThingSwitch_vectordeletingdestructor_00efc100.cpp'
         TestSource = '00/ef/CThingSwitch_vectordeletingdestructor_00efc100_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00efc100_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00efdc10'
-        Module = 'CVtable_012f6e60'
+        Module = 'CActiveEntityScript<NScript::CMarkTestScriptsScript>'
         Source = '00/ef/CThingSwitch_vectordeletingdestructor_00efdc10.cpp'
         TestSource = '00/ef/CThingSwitch_vectordeletingdestructor_00efdc10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00efdc10_TEST PASS'
     }
     [pscustomobject]@{
@@ -30237,30 +30247,34 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00eff740'
-        Module = 'CVtable_012f7038'
+        Module = 'CActiveEntityScript<NScript::CTonyTestScriptsScript>'
         Source = '00/ef/CThingSwitch_vectordeletingdestructor_00eff740.cpp'
         TestSource = '00/ef/CThingSwitch_vectordeletingdestructor_00eff740_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00eff740_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00f01e80'
-        Module = 'CVtable_012f7354'
+        Module = 'CActiveEntityScript<NScript::CQ_CinemaTestScript>'
         Source = '00/f0/CThingSwitch_vectordeletingdestructor_00f01e80.cpp'
         TestSource = '00/f0/CThingSwitch_vectordeletingdestructor_00f01e80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00f01e80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00f09ca0'
-        Module = 'CVtable_012f8178'
+        Module = 'CActiveEntityScript<NScript::CQ_AmbushTradersScript>'
         Source = '00/f0/CThingSwitch_vectordeletingdestructor_00f09ca0.cpp'
         TestSource = '00/f0/CThingSwitch_vectordeletingdestructor_00f09ca0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00f09ca0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00f1ccb0'
-        Module = 'CVtable_012f9ec0'
+        Module = 'CActiveEntityScript<NScript::CQ_ArenaScript>'
         Source = '00/f1/CThingSwitch_vectordeletingdestructor_00f1ccb0.cpp'
         TestSource = '00/f1/CThingSwitch_vectordeletingdestructor_00f1ccb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'AUTO_TINY_00f1ccb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -89011,16 +89025,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00dec730'
-        Module = 'CVtable_012ddc04'
+        Module = 'CActiveEntityScript<NScript::CQ_RansomVictimChiefsHouseScript>'
         Source = '00/de/CThingSwitch_vectordeletingdestructor_00dec730.cpp'
         TestSource = '00/de/CThingSwitch_vectordeletingdestructor_00dec730_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'PASS_00dec730'
     }
     [pscustomobject]@{
         Address = '00e05300'
-        Module = 'CVtable_012df7d4'
+        Module = 'CActiveEntityScript<NScript::CQ_TraderEscortScript>'
         Source = '00/e0/CThingSwitch_vectordeletingdestructor_00e05300.cpp'
         TestSource = '00/e0/CThingSwitch_vectordeletingdestructor_00e05300_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'PASS_00e05300'
     }
     [pscustomobject]@{
@@ -89249,9 +89265,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f012d0'
-        Module = 'CVtable_012f72a8'
+        Module = 'CActiveEntityScript<NScript::COracleMinigameTestScript>'
         Source = '00/f0/CThingSwitch_vectordeletingdestructor_00f012d0.cpp'
         TestSource = '00/f0/CThingSwitch_vectordeletingdestructor_00f012d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = 'PASS_00f012d0'
     }
     [pscustomobject]@{
@@ -276793,6 +276810,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CQ_PrisonWardenGameScript>'
         Source = '00/dd/CEntityScriptBinding_CreateActiveEntityScript_00ddeee0.cpp'
         TestSource = '00/dd/CEntityScriptBinding_CreateActiveEntityScript_00ddeee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00ddeee0_TEST PASS'
     }
     [pscustomobject]@{
@@ -276800,6 +276818,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CQ_RansomVictimChiefsHouseScript>'
         Source = '00/de/CEntityScriptBinding_CreateActiveEntityScript_00dec5b0.cpp'
         TestSource = '00/de/CEntityScriptBinding_CreateActiveEntityScript_00dec5b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00dec5b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -276807,6 +276826,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CQ_SecretPassageScript>'
         Source = '00/de/CEntityScriptBinding_CreateActiveEntityScript_00def220.cpp'
         TestSource = '00/de/CEntityScriptBinding_CreateActiveEntityScript_00def220_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00def220_TEST PASS'
     }
     [pscustomobject]@{
@@ -276814,6 +276834,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CQ_SummoningTheShipScript>'
         Source = '00/df/CEntityScriptBinding_CreateActiveEntityScript_00df3550.cpp'
         TestSource = '00/df/CEntityScriptBinding_CreateActiveEntityScript_00df3550_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00df3550_TEST PASS'
     }
     [pscustomobject]@{
@@ -276821,6 +276842,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CQ_TentacleKrakenBossFightScript>'
         Source = '00/df/CEntityScriptBinding_CreateActiveEntityScript_00df4a50.cpp'
         TestSource = '00/df/CEntityScriptBinding_CreateActiveEntityScript_00df4a50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00df4a50_TEST PASS'
     }
     [pscustomobject]@{
@@ -276836,6 +276858,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CQ_TraderConflictGoodScript>'
         Source = '00/df/CEntityScriptBinding_CreateActiveEntityScript_00dfc100.cpp'
         TestSource = '00/df/CEntityScriptBinding_CreateActiveEntityScript_00dfc100_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00dfc100_TEST PASS'
     }
     [pscustomobject]@{
@@ -276844,7 +276867,7 @@ $catalog = @(
         Source = '00/e0/CEntityScriptBinding_CreateActiveEntityScript_00e05170.cpp'
         TestSource = '00/e0/CEntityScriptBinding_CreateActiveEntityScript_00e05170_test.cpp'
         PassPattern = '00e05170_TEST PASS'
-        CompilerFlags = '/O2 /Oy /W3'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
     }
     [pscustomobject]@{
         Address = '00e54990'
@@ -276858,6 +276881,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::Cguy_scriptScript>'
         Source = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efa210.cpp'
         TestSource = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efa210_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00efa210_TEST PASS'
     }
     [pscustomobject]@{
@@ -276865,6 +276889,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::Cbandit_level_cutsceneScript>'
         Source = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efad80.cpp'
         TestSource = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efad80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00efad80_TEST PASS'
     }
     [pscustomobject]@{
@@ -276872,6 +276897,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CHitSwitchTestScript>'
         Source = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efb9c0.cpp'
         TestSource = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efb9c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00efb9c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -276879,6 +276905,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CGuildSealTriggerTestScript>'
         Source = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efbf80.cpp'
         TestSource = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efbf80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00efbf80_TEST PASS'
     }
     [pscustomobject]@{
@@ -276886,6 +276913,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CMarkTestScriptsScript>'
         Source = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efda90.cpp'
         TestSource = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00efda90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00efda90_TEST PASS'
     }
     [pscustomobject]@{
@@ -276893,6 +276921,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CTonyTestScriptsScript>'
         Source = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00eff5c0.cpp'
         TestSource = '00/ef/CEntityScriptBinding_CreateActiveEntityScript_00eff5c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00eff5c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -276900,6 +276929,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::COracleMinigameTestScript>'
         Source = '00/f0/CEntityScriptBinding_CreateActiveEntityScript_00f01150.cpp'
         TestSource = '00/f0/CEntityScriptBinding_CreateActiveEntityScript_00f01150_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00f01150_TEST PASS'
     }
     [pscustomobject]@{
@@ -276907,6 +276937,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CQ_CinemaTestScript>'
         Source = '00/f0/CEntityScriptBinding_CreateActiveEntityScript_00f01d20.cpp'
         TestSource = '00/f0/CEntityScriptBinding_CreateActiveEntityScript_00f01d20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00f01d20_TEST PASS'
     }
     [pscustomobject]@{
@@ -276914,6 +276945,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CQ_AmbushTradersScript>'
         Source = '00/f0/CEntityScriptBinding_CreateActiveEntityScript_00f09b10.cpp'
         TestSource = '00/f0/CEntityScriptBinding_CreateActiveEntityScript_00f09b10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00f09b10_TEST PASS'
     }
     [pscustomobject]@{
@@ -276921,6 +276953,7 @@ $catalog = @(
         Module = 'CEntityScriptBinding<NScript::CQ_ArenaScript>'
         Source = '00/f1/CEntityScriptBinding_CreateActiveEntityScript_00f1cb50.cpp'
         TestSource = '00/f1/CEntityScriptBinding_CreateActiveEntityScript_00f1cb50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '00f1cb50_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,9 @@
+??0?$CActiveEntityScript@VCHitSwitchTestScript@NScript@@@@QAE@ABVCScriptThing@@_KPAVCHitSwitchTestScript@NScript@@AAV?$CCountedPointer@VCEntityScriptBase@@@@K@Z
+??0?$CActiveEntityScript@VCHitSwitchTestScript@NScript@@@@QAE@ABVCScriptThing@@_KPAVCHitSwitchTestScript@NScript@@P823@AEXV1@@ZK@Z
+??0?$CEntityScriptBinding@VCHitSwitchTestScript@NScript@@@@QAE@ABVCCharString@@PAVCHitSwitchTestScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+??0CEntityScriptBindingBase@@QAE@XZ
+??1?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@XZ
+??1CActiveEntityScriptBase@@UAE@XZ
+??4?$CCountedPointer@VCEntityScriptBase@@@@QAEAAV0@ABV0@@Z
+??C?$CCountedPointer@VCEntityScriptBase@@@@QBEPAVCEntityScriptBase@@XZ
+?GetEntityScriptName@?$CEntityScriptBinding@VCHitSwitchTestScript@NScript@@@@UBEABVCCharString@@XZ

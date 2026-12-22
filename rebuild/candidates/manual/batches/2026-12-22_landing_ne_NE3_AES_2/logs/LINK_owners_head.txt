@@ -1,0 +1,18 @@
+rc=145 LNK2005/LNK1169 lines=17
+00dec730.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00def380.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00df36b0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00df4bb0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00dfc260.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00e05300.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00efa390.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00efaf00.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00efbb40.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00efc100.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00efdc10.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00eff740.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00f012d0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00f01e80.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00f09ca0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+00f1ccb0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ddf060.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_AES_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

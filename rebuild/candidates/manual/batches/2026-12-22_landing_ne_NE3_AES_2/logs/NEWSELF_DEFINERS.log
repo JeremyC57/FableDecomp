@@ -1,0 +1,38 @@
+orphan check: 34 symbols to census (--symbols)
+orphan check: 19097 landed candidate objects
+orphan check: preprocessor cache 19097 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 19097 hits, 0 compiled ($S/orphan_cache)
+  ??_G?$CActiveEntityScript@VCGuildSealTriggerTestScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCHitSwitchTestScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCMarkTestScriptsScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCOracleMinigameTestScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_AmbushTradersScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_ArenaScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_CinemaTestScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_PrisonWardenGameScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_RansomVictimChiefsHouseScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_SecretPassageScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_SummoningTheShipScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_TentacleKrakenBossFightScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_TraderConflictGoodScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCQ_TraderEscortScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCTonyTestScriptsScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCbandit_level_cutsceneScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CActiveEntityScript@VCguy_scriptScript@NScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCGuildSealTriggerTestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCHitSwitchTestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCMarkTestScriptsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCOracleMinigameTestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_AmbushTradersScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_ArenaScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_CinemaTestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_PrisonWardenGameScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_RansomVictimChiefsHouseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_SecretPassageScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_SummoningTheShipScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TentacleKrakenBossFightScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderConflictGoodScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_TraderEscortScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCTonyTestScriptsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCbandit_level_cutsceneScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateActiveEntityScript@?$CEntityScriptBinding@VCguy_scriptScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z: 0 landed objects define or reference it, 0 not cleared
