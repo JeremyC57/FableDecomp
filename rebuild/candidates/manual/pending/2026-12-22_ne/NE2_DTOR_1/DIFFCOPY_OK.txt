@@ -1,0 +1,5 @@
+Reviewed 2026-12-22 (coordinator; the full gate of 06:05 passed every step and listed these five outside copies, STRONGDEF.txt):
+- 0x008650E0 v home 0x004DFD8A, 0x00CEF9A0 v 0x005C18EF, 0x005F3BCF v 0x005F8D31, 0x009C6D60 v 0x009C65C0, 0x00A7A7F0 v 0x00A81030.
+Each is a ??_G copy that the landed row's object holds at HEAD already, with the destructor expanded in it (e.g. 49 bytes against retail's 28 in the home).
+None is referenced in its object, no kit file is in its include closure, and the home comes first in catalog order in all five pairs, so the link keeps the home's
+body, which is retail's. The debt is the landed rows', not the kit's.
