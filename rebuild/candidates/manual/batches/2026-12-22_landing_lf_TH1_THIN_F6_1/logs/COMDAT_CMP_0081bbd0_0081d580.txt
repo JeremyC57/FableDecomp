@@ -1,0 +1,7 @@
+selection	2	2	same
+size	166	166	same
+value	0	0	same
+bytes	2d4f6c063a08fe630cc80ccb42510129cfa4e7c7	2d4f6c063a08fe630cc80ccb42510129cfa4e7c7	same
+relocs	1	1	same
+  reloc	+77	type 20	??$__adjust_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@HU12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@HHU10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+IDENTICAL

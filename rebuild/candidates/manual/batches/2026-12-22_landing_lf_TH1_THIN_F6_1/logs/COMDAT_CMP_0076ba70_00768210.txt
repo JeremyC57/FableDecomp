@@ -1,0 +1,7 @@
+selection	2	2	same
+size	35	35	same
+value	0	0	same
+bytes	8b2835f4461025652dd1c37257294b6f20ec1a8c	8b2835f4461025652dd1c37257294b6f20ec1a8c	same
+relocs	1	1	same
+  reloc	+13	type 20	??1?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+IDENTICAL

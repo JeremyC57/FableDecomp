@@ -1,0 +1,10 @@
+??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+??0?$pair@KVCAnimationEntry@@@std@@QAE@ABKABVCAnimationEntry@@@Z
+??0?$pair@KVCAnimationEntry@@@std@@QAE@ABU01@@Z
+??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+??1?$pair@KVCAnimationEntry@@@std@@QAE@XZ
+??1CAnimationEntry@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Insert@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXABKABVCAnimationEntry@@@Z
+?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

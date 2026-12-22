@@ -1,4 +1,6 @@
-// _Uninit_copy<CElement12_00675230*> -- placement-copy [first, last) to dest (12-byte elements, copy ctor @ 0x00675230)
+// Leaf: ??$__uninitialized_copy@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@00ABU__false_type@0@@Z
+// CArray<CRandomAppearanceMorph::CBodyPartMesh> * std::__uninitialized_copy<CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> *>(CArra... -- placement-copy [first, last) to dest (12-byte elements, copy ctor @ 0x00675230)
+//   Was the stand-in label: _Uninit_copy<CElement12_00675230*> -- placement-copy [first, last) to dest (12-byte elements, copy ctor @ 0x00675230)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0086E710, oracle length 46 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -9,19 +11,7 @@
 // test on the destination) through the out-of-line copy constructor @ 0x00675230 and returns
 // the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
 // type is named from the copy constructor's label when unique. One of 12 bodies.
-#include <new>
-
-struct CElement12_00675230 {
-    unsigned char _body[0xc];
-    CElement12_00675230(const CElement12_00675230& other);           // 0x00675230
-};
-
-struct CRetailAllocator { };
-
-CElement12_00675230* __fastcall UninitCopy_CElement12_00675230_0086e710(CElement12_00675230* first, CElement12_00675230* last, CElement12_00675230* dest, CRetailAllocator allocator)
-{
-    CElement12_00675230* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
-        new (d) CElement12_00675230(*first);
-    return d;
-}
+// TU: VC7.1 emits ??$__uninitialized_copy@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@00ABU__false_type@0@@Z as a pick-any COMDAT in the landed row 0x0086EB70 (stdvectorCArrayCRandomAppearanceMorphCBodyPartMesh_Minsertoverflow_0086eb70.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/86/stdvectorCArrayCRandomAppearanceMorphCBodyPartMesh_Minsertoverflow_0086eb70.cpp"

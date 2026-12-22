@@ -1,0 +1,8 @@
+# leaf ??$__uninitialized_copy@PAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@00ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CModifierGraphic@CTCHeroAttachableAppearanceModifiers@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$_Construct@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V12@@@YAXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@ABV01@@Z

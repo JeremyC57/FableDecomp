@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00453447   WARN RELOC_NAME: ??0?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionReactionType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z -> 00451957 labelled 'ListNode_Init_J'
+00453447   RELOCATION_MATCH PASS   map
+0076bac0   RELOCATION_MATCH PASS   Copy_CElement12_0076b320_0076bac0
+0086e710   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+0086e710   RELOCATION_MATCH PASS   UninitCopy_CElement12_00675230_0086e710
+00b85b30   RELOCATION_MATCH PASS   __insertion_sort
+00be0bf0   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAEAAU01@XZ -> 00be0310 labelled 'CRetailTreeIterator::Decrement'
+00be0bf0   RELOCATION_MATCH PASS   InsertUnique_CRetailTree_00be0bf0
+
+WINS: 5
+  00453447 RELOCATION_MATCH std::map<EOpinionReactionType,bool,std::less<EOpinionReactionType>,std::allocator<std::pair<EOpinionReactionType const,bool>>>::??0?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ
+  0076bac0 RELOCATION_MATCH _global::??$__copy@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0086e710 RELOCATION_MATCH _global::??$__uninitialized_copy@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@00ABU__false_type@0@@Z
+  00b85b30 RELOCATION_MATCH std::??$__insertion_sort@PAVCSortElement@CEngineSubPrimitiveRenderer@@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@YIXPAVCSortElement@CEngineSubPrimitiveRenderer@@0U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@0@@Z
+  00be0bf0 RELOCATION_MATCH _unattributed::?insert_unique@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@2@@Z
+addr       parity           behav  name
+00675820   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+00675820   RELOCATION_MATCH PASS   UninitCopy_CElement12_00675230_00675820
+00786da0   RELOCATION_MATCH PASS   __uninitialized_copy
+0086e740   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+0086e740   RELOCATION_MATCH PASS   UninitFillN_CElement12_00675230_0086e740
+00bcd850   RELOCATION_MATCH PASS   CopyBackward_CElement12_0075b8d0_00bcd850
+00708b60   MATCH            PASS   __uninitialized_copy<CModifierGraphic*,CModifierGraphic*>
+
+WINS: 5
+  00675820 RELOCATION_MATCH _global::??$__uninitialized_copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00786da0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@00ABU__false_type@0@@Z
+  0086e740 RELOCATION_MATCH _global::??$uninitialized_fill_n@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@IABV1@@Z
+  00bcd850 RELOCATION_MATCH _global::??$__copy_backward@PAV?$CArray@VC3DVector@@@@PAV1@H@std@@YIPAV?$CArray@VC3DVector@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00708b60 MATCH std::??$__uninitialized_copy@PAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@00ABU__false_type@0@@Z
+addr       parity           behav  name
+0076ba70   RELOCATION_MATCH PASS   Copy_CElement12_0076b1e0_0076ba70
+0081bbd0   RELOCATION_MATCH PASS   __make_heap
+0086f450   WARN STANDIN_LEAF ??$__adjust_heap@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@HU12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@HHU10@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z (catalog _global::_Adjust_heap; names another function)
+0086f450   RELOCATION_MATCH PASS   _Adjust_heap
+00bcd950   RELOCATION_MATCH PASS   Copy_CElement12_0075b8d0_00bcd950
+00708ba0   MATCH            PASS   __uninitialized_fill_n<CModifierGraphic*,unsigned int,CModifierGraphic>
+
+WINS: 5
+  0076ba70 RELOCATION_MATCH _global::??$__copy@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0081bbd0 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@HU12@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@PAH0@Z
+  0086f450 RELOCATION_MATCH _global::??$__adjust_heap@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@HU12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@HHU10@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z
+  00bcd950 RELOCATION_MATCH _global::??$__copy@PAV?$CArray@VC3DVector@@@@PAV1@H@std@@YIPAV?$CArray@VC3DVector@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00708ba0 MATCH std::??$__uninitialized_fill_n@PAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@IV12@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@IABV12@ABU__false_type@0@@Z

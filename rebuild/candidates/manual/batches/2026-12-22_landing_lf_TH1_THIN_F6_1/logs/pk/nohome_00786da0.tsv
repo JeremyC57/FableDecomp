@@ -1,0 +1,13 @@
+??$_Construct@VCSkeletalMorph@CTCSkeletalMorph@@V12@@std@@YAXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV12@@Z
+??$_Copy_Construct@VCSkeletalMorph@CTCSkeletalMorph@@V12@@std@@YAXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV12@@Z
+??$_Destroy@PAVCSkeletalMorph@CTCSkeletalMorph@@@std@@YAXPAVCSkeletalMorph@CTCSkeletalMorph@@0@Z
+??$_Destroy@VCSkeletalMorph@CTCSkeletalMorph@@@std@@YAXPAVCSkeletalMorph@CTCSkeletalMorph@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CSkeletalMorph@CTCSkeletalMorph@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??1CSkeletalMorph@CTCSkeletalMorph@@QAE@XZ
+??_GCSkeletalMorph@CTCSkeletalMorph@@QAEPAXI@Z
+?_M_set@?$vector@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@IAEXPAVCSkeletalMorph@CTCSkeletalMorph@@00@Z
+?allocate@?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@QAEPAVCSkeletalMorph@CTCSkeletalMorph@@IPBX@Z
+?deallocate@?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@QAEXPAVCSkeletalMorph@CTCSkeletalMorph@@I@Z
+?size@?$vector@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@QBEIXZ

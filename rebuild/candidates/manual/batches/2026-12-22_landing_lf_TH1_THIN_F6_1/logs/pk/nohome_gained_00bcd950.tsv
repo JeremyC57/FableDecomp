@@ -1,0 +1,12 @@
+??$_Destroy@V?$CArray@VC3DVector@@@@@std@@YAXPAV?$CArray@VC3DVector@@@@0@Z
+??$_Destroy@V?$CArray@VC3DVector@@@@@std@@YAXPAV?$CArray@VC3DVector@@@@@Z
+??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@0@Z
+??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z
+??$__copy_ptrs@V?$CArray@VC3DVector@@@@@std@@YAPAV?$CArray@VC3DVector@@@@PAV1@00ABU__false_type@0@@Z
+??$__destroy_aux@PAV?$CArray@VC3DVector@@@@@std@@YAXPAV?$CArray@VC3DVector@@@@0ABU__false_type@0@@Z
+??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CArray@VC3DVector@@@@QAE@XZ
+??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+??_G?$CArray@VC3DVector@@@@QAEPAXI@Z

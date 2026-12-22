@@ -1,4 +1,6 @@
-// CAggregate_00629060::~CAggregate_00629060() -- implicit destructor: members at +0xad, +0xa8 destroyed out of line, the +0 member by tail call
+// Leaf: ??1CCreatureAction_ActivateQuest@@UAE@XZ
+// virtual CCreatureAction_ActivateQuest::~CCreatureAction_ActivateQuest(void) -- implicit destructor: members at +0xad, +0xa8 destroyed out of line, the +0 member by tail call
+//   Was the stand-in label: CAggregate_00629060::~CAggregate_00629060() -- implicit destructor: members at +0xad, +0xa8 destroyed out of line, the +0 member by tail call
 // Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00629060, oracle length 33 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,28 +12,7 @@
 // destructor (@ 0x00693EF0) is reached by tail call. Member types are named from the destructor
 // labels when unique, else by the destructor address. The manifest label (`_Dest_val<...>` /
 // `~CSymbolInfo>_>`) is propagated. One of 19 bodies of this shape.
-class CCreatureActionBase { public:   // CCreatureActionBase (Ego_r.pdb ??1CCreatureActionBase@@UAE@XZ; was stand-in CPhysicsMeshInfo, naming wave 15)
-    virtual ~CCreatureActionBase();                            // 0x00693EF0
-};
-
-class CCharString { public:
-    unsigned char _body[0x5];
-    ~CCharString();                            // 0x0099EAE0
-};
-
-struct CMember_00a01c10 {
-    unsigned char _body[0x5];
-    ~CMember_00a01c10();                            // 0x00A01C10
-};
-
-struct CAggregate_00629060 {
-    CCreatureActionBase m_first;            // +0 (its destructor is the tail call)
-    unsigned char _gap0[0xa4];
-    CCharString m_a8;            // +0xa8
-    CMember_00a01c10 m_ad;            // +0xad
-    ~CAggregate_00629060();
-};
-
-CAggregate_00629060::~CAggregate_00629060()
-{
-}
+// TU: VC7.1 emits ??1CCreatureAction_ActivateQuest@@UAE@XZ as a pick-any COMDAT in the landed row 0x007B57C0 (CTCCarriedActionUseActivateQuest_OnActionUse_007b57c0.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/7b/CTCCarriedActionUseActivateQuest_OnActionUse_007b57c0.cpp"

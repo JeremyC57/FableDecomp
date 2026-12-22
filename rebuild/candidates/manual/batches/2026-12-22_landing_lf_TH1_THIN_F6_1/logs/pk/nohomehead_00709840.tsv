@@ -1,0 +1,16 @@
+??$_Construct@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V12@@std@@YAXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@ABV12@@Z
+??$_Destroy@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YAXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@0@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@ABV0@@Z
+??0?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@QAE@XZ
+??0CModifierGraphic@CTCHeroAttachableAppearanceModifiers@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@XZ
+??1CModifierGraphic@CTCHeroAttachableAppearanceModifiers@@QAE@XZ
+??_GCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z
+?_M_alloc@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QBE?AV?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@2@XZ
+?_M_clear@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEXXZ
+?_M_set@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@00@Z
+?allocate@?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@QAEPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@I@Z
+?deallocate@?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@QAEXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@I@Z
+?size@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QBEIXZ

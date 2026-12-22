@@ -1,4 +1,6 @@
-// CRetailTree_00be0bf0::InsertUnique(const SValue&) -- STLport insert_unique over long keys: descend from the root, step back through the out-of-line decrement @ 0x00BE0310 unless at begin, insert through the hidden-pointer _M_insert @ 0x00BE0B20; returns {iterator, inserted} through the hidden pointer
+// Leaf: ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@2@@Z
+// std::pair<std::_Rb_tree_iterator<std::pair<long const, CEngineStaticMapFileBlockManager::CFileBlock>, std::_Nonconst_traits<std::pair<long const, CEngineStaticMapFileBlockManage... -- STLport insert_unique over long keys: descend from the root, step back through the out-of-line decrement @ 0x00BE0310 unless at begin, insert through the hidden-pointer _M_insert @ 0x00BE0B20; returns {iterator, inserted} through the hidden pointer
+//   Was the stand-in label: CRetailTree_00be0bf0::InsertUnique(const SValue&) -- STLport insert_unique over long keys: descend from the root, step back through the out-of-line decrement @ 0x00BE0...
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE0BF0, oracle length 180 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -13,58 +15,7 @@
 // the dead value-argument slot -- and returned) and the {iterator, bool} pair is written
 // through the function's own hidden pointer. The node layout is STLport's (colour, parent, left, right,
 // value at +0x10). Labels are propagated; names are descriptive. One of 16 bodies.
-struct SNode {
-    long m_color;                          // +0
-    SNode* m_parent;                       // +4
-    SNode* m_left;                         // +8
-    SNode* m_right;                        // +0xC
-    long m_key;                      // +0x10
-};
-
-struct SValue {
-    long m_key;
-};
-
-namespace N_00be0310 { struct SIterator {
-    SNode* m_node;
-    SIterator(SNode* node) : m_node(node) { }
-    SIterator(const SIterator& other) : m_node(other.m_node) { }
-    SIterator& operator--();               // 0x00BE0310
-    bool operator==(const SIterator& other) const { return m_node == other.m_node; }
-}; } using N_00be0310::SIterator;
-
-struct SPairIB {
-    SIterator first;
-    bool second;
-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
-};
-
-
-struct CRetailTree_00be0bf0 {
-    SNode* m_header;                       // +0
-    unsigned long m_size;                  // +4
-    SIterator* Insert(SIterator* result, SNode* x, SNode* y, const SValue& value, SNode* w);   // 0x00BE0B20
-    SIterator begin() { return SIterator(m_header->m_left); }
-    SPairIB InsertUnique_CRetailTree_00be0bf0(const SValue& value);
-};
-
-SPairIB CRetailTree_00be0bf0::InsertUnique_CRetailTree_00be0bf0(const SValue& value)
-{
-        SNode* y = m_header;
-    SNode* x = m_header->m_parent;
-    bool less = true;
-    while (x != 0) {
-        y = x;
-        less = value.m_key < x->m_key;
-        x = less ? x->m_left : x->m_right;
-    }
-    SIterator j(y);
-    if (less) {
-        if (j == begin())
-            return SPairIB(*Insert(&j, y, y, value, 0), true);   // the new minimum: inserted to the left of y
-        --j;
-    }
-    if (j.m_node->m_key < value.m_key)
-        return SPairIB(*Insert(&j, x, y, value, 0), true);
-    return SPairIB(j, false);
-}
+// TU: VC7.1 emits ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@2@@Z as a pick-any COMDAT in the landed row 0x00BE06B0 (CEngineStaticMapFileBlockManager_AddRequest_00be06b0.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/be/CEngineStaticMapFileBlockManager_AddRequest_00be06b0.cpp"

@@ -1,0 +1,196 @@
+[step 0] 11:02:04 +1s
+[step 0b] 11:02:15 +12s
+[step 0e] 11:02:28 +25s
+header snapshot: 22 staged sources / tests (0 new); HDR_AS_HEAD 7 rows
+[step 1] 11:02:29 +26s
+include_gate: 22 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 20 src/compiled include(s) checked in 44 file(s)
+placeholder_gate: 22 staged files, 0 new placeholder identifiers
+[step 1e] 11:02:34 +31s
+header policy: 22 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 11:02:35 +32s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 22
+[step 2] 11:02:35 +32s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 11:02:37 +34s
+table lines 30 to apply; 0 adds already in the table
+{'delete': 18, 'rewitness': 1, 'add': 11} misses 0
+multi-target before 38 after 37 new []
+self_symbols lines added 1 replaced (in-place rows) 21
+descriptive lines added/replaced 18 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 847, now 846; widened or new 0
+respelt selves 22; descriptive lines left on an old spelling 0
+[step 3d] 11:02:38 +35s
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14622 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: operator ??ADivineWrathCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z: 1 class-token rows, 1 define or spell it (preprocessed text)
+orphan check: operator ??AUnholyPowerCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z: 1 class-token rows, 1 define or spell it (preprocessed text)
+orphan check: 36041 landed candidate objects
+orphan check: preprocessor cache 36005 hits, 36 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36004 hits, 37 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??$__destroy_aux@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PBV12@0PAV12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@IABV12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement12_00675230@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0PerCreatureInfo@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAggregate_00629060@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@V?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CElement12_0076b1e0@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CElement12_0076b320@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ADivineWrathCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??AUnholyPowerCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??FSIterator@N_00be0310@@QAEAAU01@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_CElement12_0075b8d0_00bcd850@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_CElement12_0075b8d0_00bcd950@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_CElement12_0076b1e0_0076ba70@@YIPAUCElement12_0076b1e0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_CElement12_0076b320_0076bac0@@YIPAUCElement12_0076b320@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_ModifierGraphic_00708c20@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRetailTree_00be0bf0@@QAEPAUSIterator@N_00be0310@@PAU23@PAUSNode@@1ABUSValue@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertUnique_CRetailTree_00be0bf0@CRetailTree_00be0bf0@@QAE?AUSPairIB@@ABUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement12_00675230_00675820@@YIPAUCElement12_00675230@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement12_00675230_0086e710@@YIPAUCElement12_00675230@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CElement12_00675230_0086e740@@YIPAUCElement12_00675230@@PAU1@KABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Adjust_heap@@YIXPAUSExpressionPair@@JJU1@UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@@@@QAEXPAU?$pair@KVCAnimationEntry@@@@ABU2@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@@YIXPAUSExpressionPair@@JJU1@UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_00451957@map_T_00453447@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@std@@YIXPAU?$pair@KUCTextureMorph@@@1@HHU21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__insertion_sort@@YIXPAUCSortElement@@0UCSortLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@@YIXPAUCSortElement@@0U1@UCSortLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__make_heap@std@@YIXPAU?$pair@KUCTextureMorph@@@1@0UCKeyPairCompareLess@1@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@DivineWrathCreatureMap@@QAE?AUiterator@1@U21@ABU?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@UnholyPowerCreatureMap@@QAE?AUiterator@1@U21@ABU?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_00453447@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@U?$pair@KVCAnimationEntry@@@@@@QAEXABU?$pair@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 11:03:15 +72s
+# residual binders: 0
+[step 4] 11:03:29 +86s
+regrade 22 / 22 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 11:03:54 +111s
+[step 4w] 11:03:54 +111s
+datum witnesses: none
+[step 4p] 11:03:54 +111s
+einit proc anchors: none; einit thunks: none
+[step 5] 11:03:54 +111s
+00453447 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+005e36b0 pk debt (EXTRA_RULES 2026-11-24): ??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z @ 00451c83 object-identical to landed 005e38c0's copy
+005e36b0 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@KVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z @ 005e31f0 object-identical to landed 005e38c0's copy
+005e36b0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00629060 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ @ 00485033 object-identical to landed 007b57c0's copy
+00629060 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ @ 0048550c object-identical to landed 007b57c0's copy
+00629060 no-home pick-any copies gained 54: booked and graded EQ 0, listed (unbooked, unreached) 54, stopping 0 (static / strong copies with no address, not graded: 1)
+00674d80 pk debt (EXTRA_RULES 2026-11-24): ??$__uninitialized_copy@PBU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PBU10@0PAU10@ABU__false_type@0@@Z @ 00673c60 object-identical to landed 006755e0's copy
+00674d80 pk debt (EXTRA_RULES 2026-11-24): ??$_M_allocate_and_copy@PBU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@IAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@1@IPBU21@0@Z @ 00673f90 object-identical to landed 006755e0's copy
+00674d80 pk debt (EXTRA_RULES 2026-11-24): ??4?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEAAV01@ABV01@@Z @ 006741e0 object-identical to landed 006755e0's copy
+00674d80 pk debt (EXTRA_RULES 2026-11-24): ??$__uninitialized_copy@PBVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PBV12@0PAV12@ABU__false_type@0@@Z @ 00674fa0 object-identical to landed 006755e0's copy
+00674d80 no-home pick-any copies gained 14: booked and graded EQ 0, listed (unbooked, unreached) 14, stopping 0 (static / strong copies with no address, not graded: 0)
+00675820 pk debt (EXTRA_RULES 2026-11-24): ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ @ 006755a0 object-identical to landed 00675980's copy
+00675820 pk debt (EXTRA_RULES 2026-11-24): ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@YIXPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@0ABU__false_type@0@@Z @ 00675850 object-identical to landed 00675980's copy
+00675820 pk debt (EXTRA_RULES 2026-11-24): ?_M_allocate_and_copy@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@IAEPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IPBV3@0@Z @ 006758b0 object-identical to landed 00675980's copy
+00675820 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+00708c20 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ @ 00485033 object-identical to landed 007070d0's copy
+00708c20 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ @ 0048550c object-identical to landed 007070d0's copy
+00708c20 pk debt (EXTRA_RULES 2026-11-24): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z @ 00592e9e object-identical to landed 007070d0's copy
+00708c20 no-home pick-any copies gained 73: booked and graded EQ 0, listed (unbooked, unreached) 73, stopping 0 (static / strong copies with no address, not graded: 0)
+00709840 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ @ 00485033 object-identical to landed 007070d0's copy
+00709840 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ @ 0048550c object-identical to landed 007070d0's copy
+00709840 pk debt (EXTRA_RULES 2026-11-24): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z @ 00592e9e object-identical to landed 007070d0's copy
+00709840 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@XZ
+00709840 no-home debt copy changed: ??1CModifierGraphic@CTCHeroAttachableAppearanceModifiers@@QAE@XZ
+00709840 no-home debt copy changed: ??_GCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z
+00709840 no-home pick-any copies gained 68: booked and graded EQ 0, listed (unbooked, unreached) 68, stopping 0 (static / strong copies with no address, not graded: 0)
+0076ba70 pk debt (EXTRA_RULES 2026-11-24): ??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@0@@Z @ 005b26e9 object-identical to landed 00768210's copy
+0076ba70 pk debt (EXTRA_RULES 2026-11-24): ??$__copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z @ 0071fa60 object-identical to landed 00768210's copy
+0076ba70 pk debt (EXTRA_RULES 2026-11-24): ??$__copy@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@V?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@0@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z @ 00721f70 object-identical to landed 00768210's copy
+0076ba70 pk debt (EXTRA_RULES 2026-11-24): ??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z @ 0076bd70 object-identical to landed 00768210's copy
+0076ba70 pk debt (EXTRA_RULES 2026-11-24): ??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z @ 0076bdd0 object-identical to landed 00768210's copy
+0076ba70 no-home pick-any copies gained 43: booked and graded EQ 0, listed (unbooked, unreached) 43, stopping 0 (static / strong copies with no address, not graded: 0)
+0076bac0 pk debt (EXTRA_RULES 2026-11-24): ??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@0@@Z @ 005b26e9 object-identical to landed 00768210's copy
+0076bac0 pk debt (EXTRA_RULES 2026-11-24): ??$__copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z @ 0071fa60 object-identical to landed 00768210's copy
+0076bac0 pk debt (EXTRA_RULES 2026-11-24): ??$__copy@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@V?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@0@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z @ 00721f70 object-identical to landed 00768210's copy
+0076bac0 pk debt (EXTRA_RULES 2026-11-24): ??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z @ 0076bd70 object-identical to landed 00768210's copy
+0076bac0 pk debt (EXTRA_RULES 2026-11-24): ??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z @ 0076bdd0 object-identical to landed 00768210's copy
+0076bac0 no-home pick-any copies gained 43: booked and graded EQ 0, listed (unbooked, unreached) 43, stopping 0 (static / strong copies with no address, not graded: 0)
+00786da0 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+007934f0 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ @ 00485033 object-identical to landed 0078fd60's copy
+007934f0 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ @ 0048550c object-identical to landed 0078fd60's copy
+007934f0 pk debt (EXTRA_RULES 2026-11-24): ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z @ 005cc447 object-identical to landed 0078fd60's copy
+007934f0 pk debt (EXTRA_RULES 2026-11-24): ??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z @ 00660e23 object-identical to landed 0078fd60's copy
+007934f0 no-home pick-any copies gained 284: booked and graded EQ 0, listed (unbooked, unreached) 284, stopping 0 (static / strong copies with no address, not graded: 1)
+00798330 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ @ 00485033 object-identical to landed 00795300's copy
+00798330 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ @ 0048550c object-identical to landed 00795300's copy
+00798330 pk debt (EXTRA_RULES 2026-11-24): ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z @ 005cc447 object-identical to landed 00795300's copy
+00798330 pk debt (EXTRA_RULES 2026-11-24): ??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z @ 00660e23 object-identical to landed 00795300's copy
+00798330 no-home pick-any copies gained 284: booked and graded EQ 0, listed (unbooked, unreached) 284, stopping 0 (static / strong copies with no address, not graded: 1)
+0081bbd0 pk debt (EXTRA_RULES 2026-11-24): ??$__sort_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z @ 0081c7d0 object-identical to landed 0081d580's copy
+0081bbd0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0086e710 no-home pick-any copies gained 10: booked and graded EQ 0, listed (unbooked, unreached) 10, stopping 0 (static / strong copies with no address, not graded: 0)
+0086e740 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+0086f450 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00b85b30 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 0)
+00bcd850 pk debt (EXTRA_RULES 2026-11-24): ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z @ 006f0810 object-identical to landed 00bcdca0's copy
+00bcd850 pk debt (EXTRA_RULES 2026-11-24): ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z @ 0075b8d0 object-identical to landed 00bcdca0's copy
+00bcd850 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 0)
+00bcd950 pk debt (EXTRA_RULES 2026-11-24): ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z @ 0075b8d0 object-identical to landed 00bcdb10's copy
+00bcd950 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+00be0bf0 pk debt (EXTRA_RULES 2026-11-24): ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004294e2 object-identical to landed 00be06b0's copy
+00be0bf0 no-home pick-any copies gained 35: booked and graded EQ 0, listed (unbooked, unreached) 35, stopping 0 (static / strong copies with no address, not graded: 0)
+00708b60 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@XZ
+00708b60 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00708ba0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@XZ
+00708ba0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 197 NOADDR 1034 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 40; PK_DEBT copies object-identical to the landed emitter's: 40)
+no-home pick-any copies gained: 0 stopping, 1002 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 11:04:54 +171s
+vtgate2: 3 objects with a vftable, 3 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 11:04:58 +175s
+new-self definers (N4_TOOLS3): 23 landed objects outside the kit define 22 of the 22 new selves (orphan cache census)
+strong-definition pre-check: 22 row objects, 194 self hits compiled, 0 clashes, 6 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 22 new selves (0 homes define no copy, 0 anonymous-namespace), 472 candidate objects read (14 landed compiled, 0 not compilable), 13 define the self: 13 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 11:06:40 +277s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 11:06:40 +277s
+[step 7d] 11:06:40 +277s
+leaf equality 00453447: LEAFEQ PASS (25 bytes, 1 relocations, map 2 lines)
+leaf equality 005e36b0: LEAFEQ PASS (83 bytes, 1 relocations, map 2 lines)
+leaf equality 00629060: LEAFEQ PASS (33 bytes, 3 relocations, map 2 lines)
+leaf equality 00674d80: LEAFEQ PASS (87 bytes, 1 relocations, map 2 lines)
+leaf equality 00675820: LEAFEQ PASS (46 bytes, 1 relocations, map 2 lines)
+leaf equality 00708c20: LEAFEQ PASS (107 bytes, 0 relocations, map 1 lines)
+leaf equality 00709840: LEAFEQ PASS (241 bytes, 6 relocations, map 4 lines)
+leaf equality 0076ba70: LEAFEQ PASS (66 bytes, 1 relocations, map 2 lines)
+leaf equality 0076bac0: LEAFEQ PASS (66 bytes, 1 relocations, map 2 lines)
+leaf equality 00786da0: LEAFEQ PASS (60 bytes, 1 relocations, map 2 lines)
+leaf equality 007934f0: LEAFEQ PASS (211 bytes, 10 relocations, map 3 lines)
+leaf equality 00798330: LEAFEQ PASS (211 bytes, 10 relocations, map 3 lines)
+leaf equality 0081bbd0: LEAFEQ PASS (101 bytes, 1 relocations, map 2 lines)
+leaf equality 0086e710: LEAFEQ PASS (46 bytes, 1 relocations, map 2 lines)
+leaf equality 0086e740: LEAFEQ PASS (42 bytes, 1 relocations, map 2 lines)
+leaf equality 0086f450: LEAFEQ PASS (149 bytes, 1 relocations, map 2 lines)
+leaf equality 00b85b30: LEAFEQ PASS (54 bytes, 1 relocations, map 2 lines)
+leaf equality 00bcd850: LEAFEQ PASS (66 bytes, 1 relocations, map 2 lines)
+leaf equality 00bcd950: LEAFEQ PASS (66 bytes, 1 relocations, map 2 lines)
+leaf equality 00be0bf0: LEAFEQ PASS (180 bytes, 3 relocations, map 3 lines)
+leaf equality 00708b60: LEAFEQ PASS (57 bytes, 0 relocations, map 2 lines)
+leaf equality 00708ba0: LEAFEQ PASS (53 bytes, 0 relocations, map 2 lines)
+[step 7b] 11:06:52 +289s
+owner link: 22 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 11:06:53 +290s
+moves 24 expected 24
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 39
+[step 9] 11:07:05 +302s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 11:07:05 +302s
+[step end] 11:07:05 +302s
+steps (s): 0=11 0b=13 0e=1 1=5 1e=1 1b=0 2=2 3=1 3d=37 3b=14 4=25 4b=0 4w=0 4p=0 5=60 6=4 6b=102 7=0 7c=0 7d=12 7b=1 8=12 9=0 10=0 total=302
+KIT_TH1_THIN_F6_1_GATES_PASS

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	55	55	same
+value	0	0	same
+bytes	b92d2a3fc05ec0f4489f1f399a233675345ffd8f	b92d2a3fc05ec0f4489f1f399a233675345ffd8f	same
+relocs	2	2	same
+  reloc	+11	type 20	_malloc
+  reloc	+2d	type 20	??$__uninitialized_copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+IDENTICAL

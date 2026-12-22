@@ -1,0 +1,24 @@
+addr       parity           behav  name
+005e36b0   RELOCATION_MATCH PASS   push_back
+00708c20   MATCH            PASS   Copy_ModifierGraphic_00708c20
+00798330   RELOCATION_MATCH PASS   operator[]
+
+WINS: 3
+  005e36b0 RELOCATION_MATCH vector<pair<unsigned long, CAnimationEntry> >::?push_back@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXABU?$pair@KVCAnimationEntry@@@2@@Z
+  00708c20 MATCH _global::??$__copy@PAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@H@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00798330 RELOCATION_MATCH UnholyPowerCreatureMap::??A?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@5@@std@@QAEAAUPerCreatureInfo@CTCUnholyPower@@ABQAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+00629060   RELOCATION_MATCH PASS   ~CCreatureAction_ActivateQuest
+00709840   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 2
+  00629060 RELOCATION_MATCH CCreatureAction_ActivateQuest::??1CCreatureAction_ActivateQuest@@UAE@XZ
+  00709840 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@IAEXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@ABV34@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+00674d80   RELOCATION_MATCH PASS   __copy
+007934f0   WARN RELOC_NAME: ??0PerCreatureInfo@CTCDivineWrath@@QAE@ABU01@@Z -> 0078e4a0 labelled 'SIcicleRecord_0078e4a0::SIcicleRecord_0078e4a0'
+007934f0   RELOCATION_MATCH PASS   operator[]
+
+WINS: 2
+  00674d80 RELOCATION_MATCH std::??$__copy@PBVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+  007934f0 RELOCATION_MATCH DivineWrathCreatureMap::??A?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@5@@std@@QAEAAUPerCreatureInfo@CTCDivineWrath@@ABQAVCThingCreatureBase@@@Z

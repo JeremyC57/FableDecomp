@@ -1,0 +1,10 @@
+# leaf ?push_back@?$vector@U?$pair@KVCAnimationEntry@@@@@@QAEXABU?$pair@KVCAnimationEntry@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+EQ	EQ	00471954	b	pickany	38	38	n	n	??0CAnimationEntry@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??1CAnimationEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0?$pair@KVCAnimationEntry@@@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??$_Construct@U?$pair@KVCAnimationEntry@@@@@@YAXPAU?$pair@KVCAnimationEntry@@@@ABU0@@Z

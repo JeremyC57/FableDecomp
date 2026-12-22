@@ -1,0 +1,42 @@
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14622 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: operator ??ADivineWrathCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z: 1 class-token rows, 1 define or spell it (preprocessed text)
+orphan check: operator ??AUnholyPowerCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z: 1 class-token rows, 1 define or spell it (preprocessed text)
+orphan check: 36041 landed candidate objects
+orphan check: preprocessor cache 36005 hits, 36 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36004 hits, 37 compiled ($S/orphan_cache)
+  ??$__destroy_aux@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PBV12@0PAV12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@IABV12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement12_00675230@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0PerCreatureInfo@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAggregate_00629060@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@V?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CElement12_0076b1e0@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CElement12_0076b320@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ADivineWrathCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??AUnholyPowerCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??FSIterator@N_00be0310@@QAEAAU01@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_CElement12_0075b8d0_00bcd850@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_CElement12_0075b8d0_00bcd950@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_CElement12_0076b1e0_0076ba70@@YIPAUCElement12_0076b1e0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_CElement12_0076b320_0076bac0@@YIPAUCElement12_0076b320@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_ModifierGraphic_00708c20@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRetailTree_00be0bf0@@QAEPAUSIterator@N_00be0310@@PAU23@PAUSNode@@1ABUSValue@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertUnique_CRetailTree_00be0bf0@CRetailTree_00be0bf0@@QAE?AUSPairIB@@ABUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement12_00675230_00675820@@YIPAUCElement12_00675230@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement12_00675230_0086e710@@YIPAUCElement12_00675230@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CElement12_00675230_0086e740@@YIPAUCElement12_00675230@@PAU1@KABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Adjust_heap@@YIXPAUSExpressionPair@@JJU1@UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@@@@QAEXPAU?$pair@KVCAnimationEntry@@@@ABU2@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@@YIXPAUSExpressionPair@@JJU1@UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_00451957@map_T_00453447@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@std@@YIXPAU?$pair@KUCTextureMorph@@@1@HHU21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__insertion_sort@@YIXPAUCSortElement@@0UCSortLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@@YIXPAUCSortElement@@0U1@UCSortLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__make_heap@std@@YIXPAU?$pair@KUCTextureMorph@@@1@0UCKeyPairCompareLess@1@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@DivineWrathCreatureMap@@QAE?AUiterator@1@U21@ABU?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@UnholyPowerCreatureMap@@QAE?AUiterator@1@U21@ABU?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_00453447@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@U?$pair@KVCAnimationEntry@@@@@@QAEXABU?$pair@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared

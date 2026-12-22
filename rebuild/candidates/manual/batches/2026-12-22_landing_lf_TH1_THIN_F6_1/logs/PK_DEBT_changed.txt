@@ -1,0 +1,5 @@
+00709840 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@XZ
+00709840 no-home debt copy changed: ??1CModifierGraphic@CTCHeroAttachableAppearanceModifiers@@QAE@XZ
+00709840 no-home debt copy changed: ??_GCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z
+00708b60 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@XZ
+00708ba0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@XZ

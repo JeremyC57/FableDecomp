@@ -1,0 +1,24 @@
+# leaf ??ADivineWrathCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@DivineWrathCreatureMap@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0iterator@DivineWrathCreatureMap@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@DivineWrathCreatureMap@@QBEAAU?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??8iterator@DivineWrathCreatureMap@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_key@DivineWrathCreatureMap@@SAABQAVCThingCreatureBase@@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@DivineWrathCreatureMap@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?key_comp@DivineWrathCreatureMap@@QBE?AU?$less@PAVCThingCreatureBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?insert@DivineWrathCreatureMap@@QAE?AUiterator@1@U21@ABU?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1PerCreatureInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@QAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@QAE@ABQAVCThingCreatureBase@@ABUPerCreatureInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??R?$less@PAVCThingCreatureBase@@@@QBE_NABQAVCThingCreatureBase@@0@Z
+NOHOME_NEQ	NOHOME_NEQ	004d6915	nohome	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	004a9710	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0PerCreatureInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?_M_lower_bound@DivineWrathCreatureMap@@QBEPAU_Rb_tree_node_base@@ABQAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?lower_bound@DivineWrathCreatureMap@@QAE?AUiterator@1@ABQAVCThingCreatureBase@@@Z
