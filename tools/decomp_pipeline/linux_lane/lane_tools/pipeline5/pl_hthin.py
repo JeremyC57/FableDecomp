@@ -47,7 +47,7 @@ def copy_edit(t, cls, name, kind, nparams=None):
     return None, 'unknown edit %s' % kind
 
 
-def thin_text(home_text, parent_addr, parent_source, leaf, new_leaf=''):
+def thin_text(home_text, parent_addr, parent_source, leaf, new_leaf='', edit_none=False):
     """the home as an Option S thin row of the parent: its leading comment block (minus an old Shape / TU paragraph), a TU paragraph, the include"""
     lines = home_text.replace('\r\n', '\n').split('\n'); head = []
     for l in lines:
@@ -63,6 +63,12 @@ def thin_text(home_text, parent_addr, parent_source, leaf, new_leaf=''):
         if new_leaf and LEAF.match(l): l = '// Leaf: ' + new_leaf
         keep.append(l)
     base = os.path.basename(parent_source)
+    if edit_none:   # every line of the home is edit `none`: no copy row is edited, the parent's unit emits the function from a body it already has
+        keep += ['// TU: VC7.1 emits %s as a pick-any COMDAT in the landed row 0x%s (%s), whose unit' % (new_leaf or leaf, parent_addr.upper(), base),
+                 '//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of',
+                 '//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.',
+                 '#include "../src/compiled/%s"' % parent_source, '']
+        return '\n'.join(keep), ''
     keep += ['// TU: VC7.1 emits %s as a pick-any COMDAT in the landed row 0x%s (%s), whose own TU' % (new_leaf or leaf, parent_addr.upper(), base),
              '//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3',
              '//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one',
@@ -110,7 +116,7 @@ def main():
         hp = W + '/rebuild/src/compiled/' + ent[h]['Source']
         ht = open(hp, encoding='utf-8', errors='replace', newline='').read()
         lf = LEAF.search(ht)
-        tt, why = thin_text(ht, p, ent[p]['Source'], lf.group(1) if lf else lst[0]['symbol'], nl)   # no Leaf line: respell_batch adds the census one
+        tt, why = thin_text(ht, p, ent[p]['Source'], lf.group(1) if lf else lst[0]['symbol'], nl, edit_none=all(x['edit'].strip().lower() == 'none' for x in lst))   # no Leaf line: respell_batch adds the census one
         if tt is None: skip('-', why); continue
         for cp, nt in texts.items(): open(cp, 'w', encoding='utf-8', newline='').write(nt)
         open(hp, 'w', encoding='utf-8', newline='').write(tt); n += 1

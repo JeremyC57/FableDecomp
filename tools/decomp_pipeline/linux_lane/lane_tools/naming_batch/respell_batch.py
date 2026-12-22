@@ -53,6 +53,8 @@ line (address symbol emitter; gate step 5 re-checks it) and a T3_ADD.tsv `pick-a
                                                      HEAD home defined still defined by the thin object, no landed row includes the home, pk_all gains no NEQ;
                                                      the copy rows' new objects link (no /FORCE:MULTIPLE) with no LNK2005 or unresolved error on the symbol.
 HAND.tsv (optional): extra map lines `owner old new target` for edits whose old spelling is not the census pair's (e.g. a renamed local class).
+  With --hthin (F6): a HAND line whose owner is a thin home is a callee pair of that home (the HEAD home and the parent's copy name the
+  callee differently); it joins the home's leaf map and is recorded like an ordinary respelt pair, with the closure check on its target.
 
 Per edited row (build):
   1. header policy (kit/hdr_gate.py rules): a gained SHARED_HEADER_AVAILABLE / GENERIC_STRUCT warning reverts the row (no new row-local model
@@ -271,7 +273,7 @@ def build(a):
         rows_, err = read_pkd(a.pk_debt)
         if err: sys.exit('--pk-debt: ' + err)
         PKD = {(r[0], r[1]): r[2] for r in rows_}
-    hth = collections.defaultdict(list); hcopy = collections.defaultdict(list); a._hthin = []; a._hcmp = {}; hfail = {}; a._hdebt = {}
+    hth = collections.defaultdict(list); hcopy = collections.defaultdict(list); a._hthin = []; a._hcmp = {}; hfail = {}; a._hdebt = {}; a._hdep = {}
     if getattr(a, 'hthin', ''):   # owner rule 3 in-place form: the homes pl_hthin.py made thin rows of a copy row
         hrs, err = DC.read_tsv(a.hthin, ('home', 'parent', 'copy', 'symbol', 'edit'))
         if err: sys.exit('--hthin: ' + err)
@@ -521,7 +523,35 @@ def build(a):
             tt_ = open(sp, encoding='utf-8', errors='replace').read()
             if [l for l in tt_.splitlines() if l.strip() and not l.startswith('//')] != ['#include "../src/compiled/%s"' % ent[par]['Source']]:
                 revert('hthin: the home source is not the thin form (comments plus the one include of the parent)'); continue
-            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
+            # (F6, AUTO1 PLAN 2026-12-21) callee HAND pairs of a thin home: the HEAD home names a callee by one spelling and the parent's copy by
+            # another. Each pair goes into the home's leaf map and is recorded as the ordinary respell path records it (RENAME / LEAFEQ lines,
+            # table changes), under that path's refusals (an X bound at two targets, a second target of P) plus: both names must be in the
+            # objects, an address target must be the census target of X in this row, and (F2, the closure check) the target may not gain a
+            # spelling: P is one of its census spellings already, or its new self in this kit (then it must prove too), or X leaves it
+            # with this row (no other row binds X there and X is not its self).
+            hcal = []; bad = ''
+            for old, new, t in hand.get(o, []):
+                if old == hl or old == new or (old, new) in {(x_, p_) for x_, p_, _ in hcal}: continue   # the self pair is the HTHIN line's new_leaf
+                if old not in hs or new not in ns: bad = 'hthin: HAND pair %s -> %s: the HEAD home object lacks the old name or the thin object the new one' % (old[:50], new[:50]); break
+                xt = {t_ for s_, t_ in P_.get(o, []) if s_ == old}
+                if len(xt) > 1: bad = '%s is bound at %d targets in this row (the rename would move all)' % (old[:60], len(xt)); break
+                if not re.fullmatch(r'[0-9a-f]{8}', t or ''):
+                    if not xt: hcal.append((old, new, '')); continue   # map only: a definition inside the object with no retail target
+                    t = next(iter(xt))   # the line gave no address but the census binds the old name in this row: that target, with every check below
+                if xt and t not in xt: bad = 'hthin: HAND pair %s: target %s is not the census target (%s) of the old name in this row' % (old[:50], t, ','.join(sorted(xt))); break
+                far = tgt_of.get(new, set()) - {t}
+                if far and not PER_TU.match(new) and not standin(new): bad = 'second target: %s is already bound at %s' % (new[:60], ','.join(sorted(far)[:3])); break
+                tself = P_.get(t + '#self') or ''; tsp = {s_ for (s_, t_) in B if t_ == t} | ({tself} if tself else set())
+                tnew = ((hth[t][0].get('new_leaf') or '').strip() if t in hth else '') or next((l_['P'] for l_ in L if l_['owner'] == t and l_.get('self') == 'y'), '')
+                if new in tsp: pass
+                elif tnew and tnew == new: a._hdep.setdefault(o, set()).add(t)
+                elif old != tself and not (B.get((old, t), set()) - {o}):
+                    tp = (base.get(t) or {}).get('pdb_spelling') or ''   # X leaves with this row, but a callee the tracker names from a PDB set must not take another name
+                    if tp and new != tp: bad = 'hthin: HAND pair %s -> %s: 0x%s has the PDB spelling %s; the pair would give it a second name (closure)' % (old[:40], new[:40], t.upper(), tp[:50]); break
+                else: bad = 'hthin: HAND pair %s -> %s gives 0x%s a spelling it does not have (closure: the callee row must take it in this kit or land first)' % (old[:40], new[:40], t.upper()); break
+                hcal.append((old, new, t))
+            if bad: revert(bad); continue
+            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x_, p_) for x_, p_, _ in hcal) + lm)
             r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, hl, nl, lf])
             if r2.returncode != 0: revert('hthin: thin home leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
             if DC.strength(no, nl) != 'pickany': revert('hthin: the thin home object defines %s as %s, not pick-any' % (nl[:60], DC.strength(no, nl))); continue
@@ -554,8 +584,10 @@ def build(a):
             pl_ = DC.parse_link(txt); want = {DC.N(nl)} | {DC.N(r['symbol']) for r in rs}
             if pl_['dup'] & want: revert('hthin: copy rows link: LNK2005 on %s' % sorted(pl_['dup'] & want)[0][:100]); continue
             if pl_['unres'] & want: revert('hthin: copy rows link leaves %s unresolved' % sorted(pl_['unres'] & want)[0][:100]); continue
-            ok.append(o); leafeq.append((o, hl, nl))
+            ok.append(o)
+            for c_ in ([(x_, p_) for x_, p_, _ in hcal] or [()]): leafeq.append((o, hl, nl) + tuple(c_))   # (F6) one LEAFEQ line per callee pair, as the ordinary path
             if nl != hl: selfs[o] = (hl, nl); renames.append((hl, nl, o, o, True))
+            for x_, p_, t_ in hcal: renames.append((x_, p_, o, t_, False))
             continue
         if o in gth_home or o in gth:   # --gthin: the ??_G pair (home first: rows are sorted so)
             hm = o if o in gth_home else gth[o]
@@ -695,6 +727,13 @@ def build(a):
                         subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[h2]['Source']])
                         left.append((dict(owner=h2, target=c, X='-', P='-'), 'hthin: copy row %s went back with home %s' % (c, hm)))
         if not moved_: break
+    while True:   # (F6 closure) a thin home whose callee pair rests on a callee row of this kit goes back when that row did not prove
+        back = [o_ for o_ in ok if any(t_ not in ok for t_ in a._hdep.get(o_, ()))]
+        if not back: break
+        for o_ in back:
+            ok.remove(o_); leafeq[:] = [x for x in leafeq if x[0] != o_]; selfs.pop(o_, None); renames[:] = [x for x in renames if x[2] != o_]
+            subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[o_]['Source']])
+            left.append((dict(owner=o_, target='-', X='-', P='-'), 'hthin: a callee row of this kit that a HAND pair of the home rests on did not prove (%s)' % ','.join(sorted(t_ for t_ in a._hdep[o_] if t_ not in ok))))
     if hard: sys.exit('--headers: the changed headers reach rows that do not prove (%s); fix the headers or the rows and build again'
                       % '; '.join('%s: %s' % (o, w[:100]) for o, w in hard[:5]))
     # lines of rows the agent never edited
