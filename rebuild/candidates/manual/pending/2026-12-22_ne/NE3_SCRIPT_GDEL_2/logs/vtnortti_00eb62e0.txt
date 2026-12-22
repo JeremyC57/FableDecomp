@@ -1,0 +1,7 @@
+??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@6B@ retail 012efee8 slots 7 OK notes 0
+  0 OK 00eb62e0 ??_ECMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

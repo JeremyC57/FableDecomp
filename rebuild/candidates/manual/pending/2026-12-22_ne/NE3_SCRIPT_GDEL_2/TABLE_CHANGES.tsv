@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+rewitness	?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	00cbd510	00e00660	respell_batch NE3_SCRIPT_GDEL_2: the witness is respelt; 1 binders remain
+add	??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z	00d7c6d0	00d7c6d0	respell_batch NE3_SCRIPT_GDEL_2: the PDB spelling, bound by 00d7c6d0
+add	??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z	00d84b20	00d84b20	respell_batch NE3_SCRIPT_GDEL_2: the PDB spelling, bound by 00d84b20
+add	??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z	00e64f80	00e64f80	respell_batch NE3_SCRIPT_GDEL_2: the PDB spelling, bound by 00e64f80
+add	??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	00eb62b0	00eb62b0	respell_batch NE3_SCRIPT_GDEL_2: the PDB spelling, bound by 00eb62b0
+add	??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	00eb62e0	00eb62e0	respell_batch NE3_SCRIPT_GDEL_2: the PDB spelling, bound by 00eb62e0

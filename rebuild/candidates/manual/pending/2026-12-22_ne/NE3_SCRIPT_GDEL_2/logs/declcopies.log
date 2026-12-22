@@ -1,0 +1,72 @@
+00d7acb0 added ??0?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@XZ EQ at 009ac2d0
+00d7acb0 added ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@XZ EQ at 009ab770
+00d7acb0 added ??1?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@XZ reference only
+00d7acb0 added ??1CCharString@@QAE@XZ reference only
+00d7acb0 changed ??_7CQ_HeroSoulsThunderScript@NScript@@6B@ EQ at 012d3488
+00d7acb0 changed ??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z EQ at 00d7c6d0
+00d7acb0 added ?Init@CQ_HeroSoulsThunderScript@NScript@@UAEXXZ reference only
+00d7acb0 added ?Main@CQ_HeroSoulsThunderScript@NScript@@UAEXXZ reference only
+00d7acb0 added ?OnPersist@CQ_HeroSoulsThunderScript@NScript@@UAEXAAVCPersistContext@@@Z reference only
+00d7acb0 added ?RegisterMain@CQ_HeroSoulsThunderScript@NScript@@UAEXXZ reference only
+00d7acb0 added ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@2@@Z EQ at 009aa830
+00d7acb0 added ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ EQ at 009ef320
+00d7acb0 added _free reference only
+00d83400 added ??0?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@XZ EQ at 009ac2d0
+00d83400 added ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@XZ EQ at 009ab770
+00d83400 added ??1?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@XZ reference only
+00d83400 added ??1CCharString@@QAE@XZ reference only
+00d83400 changed ??_7CQ_HeroSoulsMotherScript@NScript@@6B@ EQ at 012d45f0
+00d83400 changed ??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z EQ at 00d84b20
+00d83400 added ?Init@CQ_HeroSoulsMotherScript@NScript@@UAEXXZ reference only
+00d83400 added ?Main@CQ_HeroSoulsMotherScript@NScript@@UAEXXZ reference only
+00d83400 added ?OnPersist@CQ_HeroSoulsMotherScript@NScript@@UAEXAAVCPersistContext@@@Z reference only
+00d83400 added ?RegisterMain@CQ_HeroSoulsMotherScript@NScript@@UAEXXZ reference only
+00d83400 added ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@2@@Z EQ at 009aa830
+00d83400 added ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEXXZ EQ at 009ef320
+00d83400 added _free reference only
+00e64d90 added ??1?$_Vector_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ EQ at 0040f2c0
+00e64d90 added ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ reference only
+00e64d90 changed ??_7CChickenSign@CV_ChickenKickingScript@NScript@@6B@ EQ at 012e7648
+00e64d90 changed ??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z EQ at 00e64f80
+00e64d90 added ?GetParentScript@CChickenSign@CV_ChickenKickingScript@NScript@@UBEPAVCScriptBase@@XZ reference only
+00e64d90 added ?Init@CChickenSign@CV_ChickenKickingScript@NScript@@EAEXXZ reference only
+00e64d90 added ?Main@CChickenSign@CV_ChickenKickingScript@NScript@@EAEXXZ reference only
+00e64d90 added _free reference only
+00d7acb0 added ??$_Destroy@U?$pair@$$CBVCCharString@@V1@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@V1@@0@@Z no retail address; 21 landed copies equal ['009aa830', '009aace0', '009ab770', '009ac310'] 0 differ [] 
+00d83400 added ??$_Destroy@U?$pair@$$CBVCCharString@@V1@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@V1@@0@@Z no retail address; 21 landed copies equal ['009aa830', '009aace0', '009ab770', '009ac310'] 0 differ [] 
+00d7acb0 added ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@1@@Z no retail address; 17 landed copies equal ['009ac2d0', '009c5890', '00d33730', '00d3b010'] 0 differ [] 
+00d83400 added ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@1@@Z no retail address; 17 landed copies equal ['009ac2d0', '009c5890', '00d33730', '00d3b010'] 0 differ [] 
+00d7acb0 added ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@V1@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@1@@Z no retail address; 18 landed copies equal ['009ac2d0', '009c5890', '00d005e0', '00d33730'] 0 differ [] 
+00d83400 added ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@V1@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@1@@Z no retail address; 18 landed copies equal ['009ac2d0', '009c5890', '00d005e0', '00d33730'] 0 differ [] 
+00d7acb0 added ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@1@@Z no retail address; 17 landed copies equal ['009ac2d0', '009c5890', '00d33730', '00d3b010'] 0 differ [] 
+00d83400 added ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@1@@Z no retail address; 17 landed copies equal ['009ac2d0', '009c5890', '00d33730', '00d3b010'] 0 differ [] 
+00d7acb0 added ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAE@ABV01@@Z no retail address; 15 landed copies equal ['009ac2d0', '009c5890', '00d33730', '00d58490'] 0 differ [] 
+00d83400 added ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAE@ABV01@@Z no retail address; 15 landed copies equal ['009ac2d0', '009c5890', '00d33730', '00d58490'] 0 differ [] 
+00d7acb0 added ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAE@XZ no retail address; 23 landed copies equal ['009a7ac0', '009ac2d0', '009c5890', '00d005e0'] 0 differ [] 
+00d83400 added ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAE@XZ no retail address; 23 landed copies equal ['009a7ac0', '009ac2d0', '009c5890', '00d005e0'] 0 differ [] 
+00d7acb0 added ??0?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@std@@QAE@XZ no retail address; 19 landed copies equal ['009a7ac0', '009ac2d0', '009c5890', '00d005e0'] 0 differ [] 
+00d83400 added ??0?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@std@@QAE@XZ no retail address; 19 landed copies equal ['009a7ac0', '009ac2d0', '009c5890', '00d005e0'] 0 differ [] 
+00e64d90 added ??0?$allocator@VCWideString@@@std@@QAE@ABV01@@Z no retail address; 19 landed copies equal ['0040cec0', '0042ea8f', '00430004', '0044c72b'] 0 differ [] 
+00e64d90 added ??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z no retail address; 19 landed copies equal ['0042ea8f', '00443e20', '0044c72b', '00496070'] 1 differ ['00e7fd50'] 
+00d7acb0 added ??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@V1@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAE@XZ no retail address; 30 landed copies equal ['009ab770', '009ac2d0', '009ac310', '009c5170'] 0 differ [] 
+00d83400 added ??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@V1@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAE@XZ no retail address; 30 landed copies equal ['009ab770', '009ac2d0', '009ac310', '009c5170'] 0 differ [] 
+00d7acb0 added ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@2@@std@@QAE@XZ no retail address; 20 landed copies equal ['009ab770', '009ac310', '009c5170', '009c5890'] 0 differ [] 
+00d83400 added ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@2@@std@@QAE@XZ no retail address; 20 landed copies equal ['009ab770', '009ac310', '009c5170', '009c5890'] 0 differ [] 
+00e64d90 added ??1?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ no retail address; 23 landed copies equal ['0040cec0', '0040f2c0', '00412130', '0042ea8f'] 0 differ [] 
+00d7acb0 added ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAE@XZ no retail address; 20 landed copies equal ['009ab770', '009ac310', '009c5170', '009c5890'] 0 differ [] 
+00d83400 added ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAE@XZ no retail address; 20 landed copies equal ['009ab770', '009ac310', '009c5170', '009c5890'] 0 differ [] 
+00d7acb0 added ??1?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@std@@QAE@XZ no retail address; 14 landed copies equal ['009c5890', '00d33730', '00d58490', '00d5ae70'] 0 differ [] 
+00d83400 added ??1?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@std@@QAE@XZ no retail address; 14 landed copies equal ['009c5890', '00d33730', '00d58490', '00d5ae70'] 0 differ [] 
+00e64d90 added ??1?$allocator@VCWideString@@@std@@QAE@XZ no retail address; 24 landed copies equal ['0040cec0', '0040f2c0', '00412130', '0042ea8f'] 0 differ [] 
+00d7acb0 added ??1?$pair@$$CBVCCharString@@V1@@std@@QAE@XZ no retail address; 27 landed copies equal ['009a8150', '009aa830', '009aace0', '009ab770'] 0 differ [] 
+00d83400 added ??1?$pair@$$CBVCCharString@@V1@@std@@QAE@XZ no retail address; 27 landed copies equal ['009a8150', '009aa830', '009aace0', '009ab770'] 0 differ [] 
+00d7acb0 added ??_G?$pair@$$CBVCCharString@@V1@@std@@QAEPAXI@Z no retail address; 21 landed copies equal ['009aa830', '009aace0', '009ab770', '009ac310'] 0 differ [] 
+00d83400 added ??_G?$pair@$$CBVCCharString@@V1@@std@@QAEPAXI@Z no retail address; 21 landed copies equal ['009aa830', '009aace0', '009ab770', '009ac310'] 0 differ [] 
+00d7acb0 added ?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@AAEXXZ no retail address; 18 landed copies equal ['009ac2d0', '009c5890', '00d005e0', '00d33730'] 0 differ [] 
+00d83400 added ?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@AAEXXZ no retail address; 18 landed copies equal ['009ac2d0', '009c5890', '00d005e0', '00d33730'] 0 differ [] 
+00d7acb0 added ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@2@IPBX@Z no retail address; 16 landed copies equal ['009ac2d0', '009c5890', '00d33730', '00d3b010'] 0 differ [] 
+00d83400 added ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@2@IPBX@Z no retail address; 16 landed copies equal ['009ac2d0', '009c5890', '00d33730', '00d3b010'] 0 differ [] 
+00d7acb0 added ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@2@I@Z no retail address; 31 landed copies equal ['009aace0', '009ab770', '009ac2d0', '009ac310'] 2 differ ['009aa830', '009ecf30'] 
+00d83400 added ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@2@I@Z no retail address; 31 landed copies equal ['009aace0', '009ab770', '009ac2d0', '009ac310'] 2 differ ['009aa830', '009ecf30'] 
+00e64d90 added ?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z no retail address; 15 landed copies equal ['004091c0', '0040cec0', '00412130', '0042ea8f'] 16 differ ['00408990', '0040f2c0', '0044c72b', '0047fe83', '005958f5', '00596cce'] 
+DECLCOPIES NE3_SCRIPT_GDEL_2 stops 0

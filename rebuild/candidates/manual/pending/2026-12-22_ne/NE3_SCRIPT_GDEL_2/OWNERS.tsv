@@ -1,0 +1,9 @@
+address	leaf
+00d7acb0	??0CQ_HeroSoulsThunderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d7c6d0	??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z
+00d83400	??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d84b20	??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z
+00e64d90	??0CChickenSign@CV_ChickenKickingScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e64f80	??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z
+00eb62b0	??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+00eb62e0	??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z

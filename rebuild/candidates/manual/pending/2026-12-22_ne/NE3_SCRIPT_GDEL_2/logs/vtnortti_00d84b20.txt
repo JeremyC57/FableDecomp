@@ -1,0 +1,4 @@
+??_7CQ_HeroSoulsMotherScript@NScript@@6B@ retail 012d45f0 slots 5 BAD notes 0
+  0 OK 00d84b20 ??_ECQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00d83580 is a manifest function start
+GATE2 BAD
