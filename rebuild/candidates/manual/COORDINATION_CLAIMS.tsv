@@ -2644,3 +2644,7 @@ date	account	item	kind	status	note
 2026-12-22	B	00560bb0	naming	claimed	B_LHSTRING_1, test file only
 2026-12-22	B	0065dddb,0065de48,0065df0f,0065df94,0065e09e	naming	claimed	B_SH_RANGEHOMES_1, sheet LISTERASE
 2026-12-22	B	00c17940	naming	released	to A for NE3_NR6_C (A asked 2026-12-22 11:35); B changes it again later in sheet PKAUTO
+2026-12-22	B	008da2e0	naming	claimed	B_GETSUBDEF_1; A asked, last wrong caller of 0x008C5A50
+2026-12-22	B	008da2e0,00736590	naming	released	no edit needed: 008da2e0 is right on FullDecomp since B_SH_UNIT_00657BA0; 00736590 binds 008e7040 by its PDB name at HEAD
+2026-12-22	B	004feec0,007fefe0,008285d0,006bc160,007fec30,00605570,007ff190	naming	claimed	B_SH_FIND_LONG
+2026-12-22	B	0064639c,0064a2db,00655cdc,00828360,00828590,008286a0,008ac140,008acd30,008ad5f0,007b42d0,007b5370,007b5470,007b5400,007b5530,007b5560,007c99f0,0091c9c0,00c2e8d0,00c2e960,00c2ecd0	naming	claimed	B_SH_FIND_LONG, with B_SH_PERCEIVERS_FIND
