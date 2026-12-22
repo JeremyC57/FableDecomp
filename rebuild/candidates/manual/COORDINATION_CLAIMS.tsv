@@ -2617,3 +2617,4 @@ date	account	item	kind	status	note
 2026-12-22	B	009f5d70	naming	claimed	caller of 009f6fe0, for the last kit of builder B4
 2026-12-22	B	005b4eba,005b5be6,00659164,007744a0,00811470,008115a0,008ed1f0,00c37bd0,00c37c40,00c37c90,01214687	naming	claimed	sheets GETDEF_CTHINGBASEDEF and OPEN_00C37BD0
 2026-12-22	B	005b31ec	naming	claimed	home _M_clear of vector<CDefPointer<const CThingBaseDef> >, row of B_SH_TATTOO
+2026-12-22	B	004ac940,00560720,00674300,0074d600,00799cd0,007af940,007afd10,007b6ef0,007b99e0,0081d200,00a54bb0,00a74ac0,00a81690,00ab2e40,00b7cab0,00bdb9f0,00bdbb70,00568150,00673700,0074cd10,007af940,007b6d70,0081a710,00a535f0,00a74840,00a7e930,00ab13d0,00b7af60,00bdb670	naming	claimed	sheet HIDDENDUP_2 (functions defined twice with different bodies)
