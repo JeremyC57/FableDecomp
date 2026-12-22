@@ -99,7 +99,7 @@ class Obj:
         _, n, _, symp, nsym, opt, _ = struct.unpack_from("<HHIIIHH", b, 0)
         self.secs = [struct.unpack_from("<8sIIIIIIHHI", b, 20 + opt + 40 * i) for i in range(n)]
         st = symp + 18 * nsym
-        self.syms, skip = {}, 0
+        self.syms, skip, weak = {}, 0, []
         for i, (raw, val, sec, typ, scl, naux) in enumerate(struct.iter_unpack("<8sIhHBB", b[symp:st])):
             if skip:
                 skip -= 1
@@ -111,6 +111,15 @@ class Obj:
             else:
                 nm = raw.rstrip(b"\0").decode("latin-1")
             self.syms[i] = (nm, sec, val, scl, (typ >> 4) == 2)
+            if scl == 105 and sec == 0 and naux:
+                weak.append((i, struct.unpack_from("<I", b, symp + 18 * (i + 1))[0]))
+        for i, d in weak:                       # a weak name (`??_EX` for a class without new[]) stands for its default (`??_GX`) here
+            if d in self.syms:
+                self.syms[i] = self.syms[d][:3] + (105, self.syms[d][4])
+        here = {s[0]: s for s in self.syms.values() if s[1] > 0 and s[3] == 2}
+        for i, s in self.syms.items():          # VC7.1 writes a second, undefined entry for a `??_GX` that the object defines itself
+            if s[1] == 0 and s[2] == 0 and s[0] in here:
+                self.syms[i] = here[s[0]][:3] + (s[3], here[s[0]][4])
 
     def data(self, k):
         s = self.secs[k - 1]
@@ -160,3 +169,23 @@ def link_set(rows, objdir):
 
 def read_self(path):
     return dict(l.split("\t")[:2] for l in open(path, encoding="utf-8").read().splitlines() if "\t" in l)
+
+
+def library_claims(root):
+    """{address: claim} of every landed row that is library code: the stub's `// Toolchain-library:` / `// Vendor-library:` line, the
+    `// Vendor-proof:` line of vendor source that landed as compiled C++, and library_signatures.tsv for CRT source that did."""
+    import sys
+    sys.path.insert(0, f"{root}/tools/decomp_pipeline/libsig")
+    import lib_verify as LV
+    orc = lambda n: [l.split("\t") for l in open(f"{root}/rebuild/oracles/{n}", encoding="utf-8").read().splitlines()[1:]]
+    vendor, out = {q[0] for q in orc("vendor_signatures.tsv")}, {}
+    ps = open(f"{root}/rebuild/build_candidates.ps1", encoding="utf-8-sig").read()
+    for m in re.finditer(r"\[pscustomobject\]@\{(.*?)\n    \}", ps, re.S):
+        kv = dict(re.findall(r"(\w+) = '([^']*)'", m.group(1)))
+        if kv.get("Grade") == "toolchain_library" or kv.get("Address") in vendor:
+            c = LV.parse_claim(open(f"{root}/rebuild/src/compiled/{kv['Source']}", encoding="utf-8", errors="replace").read())
+            if c:
+                out[int(kv["Address"], 16)] = c
+    for q in orc("library_signatures.tsv"):
+        out.setdefault(int(q[0], 16), dict(lib=q[2].split("/")[-1], member=q[3], symbol=q[4], length=int(q[1]), address=int(q[0], 16)))
+    return out

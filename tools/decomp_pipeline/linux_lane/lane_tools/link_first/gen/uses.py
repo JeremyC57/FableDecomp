@@ -6,11 +6,12 @@ the retail address that use holds.
 Known places, per object:
   row    a landed row's self symbol in its own object: the row's address
   copy   a copy of some landed row's self symbol (one address in self.tsv) in another object
+  rtti   a vftable whose class and base retail's type information names, with one table there (rtti.py)
   via    a symbol of the same object that a known place points at: retail's field at that spot gives its address (exception
          handlers, funclets, vftables, switch and unwind tables, inline copies). Followed until nothing new is found.
 The bytes of a place outside its relocation fields must equal retail at that address. If they do not, nothing is taken from it:
 its uses are written with target `?differs+<offset>` (they prove nothing). A table of addresses only has no such bytes: a vftable
-rests on the code that points at it.
+rests on the code that points at it or on the type information, and is read once per address if they name several.
 The retail target = retail's field minus the object's addend (REL32: plus the end of the field).
 Columns: symbol, object, row (address the place starts at), kind, use (va of the field), reloc type, target, place (symbol).
 Uses at places without a known address are counted, one line per symbol and object, kind `none`, the count in the last column."""
@@ -21,13 +22,15 @@ import struct
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lkcommon as L
+import rtti
 
 G = {}
-RANK = {"row": 0, "copy": 1, "via": 2}
+RANK = {"row": 0, "copy": 1, "rtti": 2, "via": 3}
 
 
 def places(o, ob):
-    """The known places of one object: {(section, offset): (end, va, kind, name, first differing offset or None)}"""
+    """The known places of one object: {(section, offset): [(end, va, kind, name, first differing offset or None)]}. One entry per
+    place, several only for a vftable that the code or the type information puts at several addresses."""
     pe = G["pe"]
     mine = {L.blank(G["self"][a]): a for a in G["covers"].get(o, ()) if a in G["self"]}
     cut, seed = collections.defaultdict(set), []
@@ -40,14 +43,16 @@ def places(o, ob):
             cut[sec].add(val)
         if b in mine:
             seed.append((0, sec, val, int(mine[b], 16), "row", nm))
+        elif nm.startswith("??_7") and rtti.expand(nm) in G["rtti"]:
+            seed.append((2, sec, val, G["rtti"][rtti.expand(nm)], "rtti", nm))
         elif scl == 2 and len(G["addrs"].get(b, ())) == 1:
             seed.append((1, sec, val, int(next(iter(G["addrs"][b])), 16), "copy", nm))
     rel, got = {}, {}
     work = collections.deque(sorted(seed))
     while work:
         _, sec, off, va, kind, nm = work.popleft()
-        old = got.get((sec, off))
-        if old and (old[4] is None or RANK[old[2]] <= RANK[kind]):
+        old, tab = got.get((sec, off), []), nm.startswith("??_7")
+        if old and (any(x[1] == va for x in old) if tab else (old[0][4] is None or RANK[old[0][2]] <= RANK[kind])):
             continue
         if sec not in rel:
             rel[sec] = ob.relocs(sec)
@@ -62,7 +67,7 @@ def places(o, ob):
             e -= 1
         ret = pe.read(va, e)
         bad = next((i for i in range(e) if (i >= len(ret)) or (i not in mask and data[off + i] != ret[i])), None)
-        if nm.startswith("??_7"):
+        if tab:
             # an object's table can be longer than retail's: it ends at the first slot where retail holds no code address (the
             # locator pointer of the next table, a string). Slots after that have no known address
             for ra, _, rt in sorted(mine_rel):
@@ -71,7 +76,7 @@ def places(o, ob):
                     end = ra
                     break
             mine_rel = [r for r in mine_rel if r[0] < end]
-        got[(sec, off)] = (end, va, kind, nm, bad)
+        got[(sec, off)] = (old if tab else []) + [(end, va, kind, nm, bad)]
         if bad is not None:
             continue
         for ra, si, rt in mine_rel:
@@ -85,9 +90,9 @@ def places(o, ob):
                 # a section symbol plus an addend: the place is section + addend
                 add = struct.unpack_from("<i", data, ra)[0]
                 if add == 0 or add in cut[s[1]]:
-                    work.append((2, s[1], add, (t + add) & 0xFFFFFFFF, "via", "%s+%x" % (s[0], add)))
+                    work.append((3, s[1], add, (t + add) & 0xFFFFFFFF, "via", "%s+%x" % (s[0], add)))
             elif s[2] in cut[s[1]] or s[2] == 0:
-                work.append((2, s[1], s[2], t, "via", s[0]))
+                work.append((3, s[1], s[2], t, "via", s[0]))
     return got, rel
 
 
@@ -107,7 +112,7 @@ def one(o):
     got, rel = places(o, ob)
     bysec = collections.defaultdict(list)
     for (sec, off), v in got.items():
-        bysec[sec].append((off,) + v)
+        bysec[sec] += [(off,) + x for x in v]
     out, none = [], collections.Counter()
     for k in range(1, len(ob.secs) + 1):
         data = None
@@ -119,17 +124,18 @@ def one(o):
             if not f:
                 none[nm] += 1
                 continue
-            off, end, va, kind, n, bad = min(f, key=lambda x: (x[5] is not None, RANK[x[3]]))
-            use = va + ra - off
-            if bad is not None:
-                t = "?differs+%x" % bad
-            elif rt not in (6, 0x14):
-                t = "?type"
-            else:
-                data = data or ob.data(k)
-                v = target(pe, data, ra, rt, use)
-                t = "?outside" if v is None else "%08x" % v
-            out.append((nm, o, "%08x" % va, kind, "%08x" % use, "%02x" % rt, t, n))
+            b = min(f, key=lambda x: (x[5] is not None, RANK[x[3]]))
+            for off, end, va, kind, n, bad in [x for x in f if x[0] == b[0] and x[4] == b[4]]:
+                use = va + ra - off
+                if bad is not None:
+                    t = "?differs+%x" % bad
+                elif rt not in (6, 0x14):
+                    t = "?type"
+                else:
+                    data = data or ob.data(k)
+                    v = target(pe, data, ra, rt, use)
+                    t = "?outside" if v is None else "%08x" % v
+                out.append((nm, o, "%08x" % va, kind, "%08x" % use, "%02x" % rt, t, n))
     out += [(nm, o, "", "none", "", "", "", str(c)) for nm, c in none.items()]
     return out
 
@@ -141,7 +147,8 @@ def setup(objdir, rowsp, selfp, exe, names):
     addrs = collections.defaultdict(set)
     for a, s in slf.items():
         addrs[L.blank(s)].add(a)
-    G.update(pe=L.PE(exe), objdir=objdir, covers=covers, self=slf, addrs=addrs, names=names)
+    pe = L.PE(exe)
+    G.update(pe=pe, rtti=rtti.tables(pe)[0], objdir=objdir, covers=covers, self=slf, addrs=addrs, names=names)
     return objs
 
 
