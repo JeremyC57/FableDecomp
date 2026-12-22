@@ -10,7 +10,7 @@ static void* g_lastDeleteArg = 0;
 static void InnerDtor(void* subAtPlus4) { g_innerCalls++; g_lastInnerArg = subAtPlus4; }
 static void EngineOperatorDelete(void* p) { g_deleteCalls++; g_lastDeleteArg = p; }
 
-static void* VecDelDtor(CLandscapeBackgroundPatch* self, int edxDummy, unsigned int flags)
+static void* ScalarDeletingDestructor_0047b300(CLandscapeBackgroundPatch* self, int edxDummy, unsigned int flags)
 {
     (void)edxDummy;
     InnerDtor((char*)self + 4);
@@ -24,9 +24,9 @@ int main()
     CLandscapeBackgroundPatch obj;
     obj.m_vtbl = 0; obj.member = 0;
 
-    void* r1 = VecDelDtor(&obj, 0, 0);
-    void* r2 = VecDelDtor(&obj, 0, 1);
-    void* r3 = VecDelDtor(&obj, 0, 2);
+    void* r1 = ScalarDeletingDestructor_0047b300(&obj, 0, 0);
+    void* r2 = ScalarDeletingDestructor_0047b300(&obj, 0, 1);
+    void* r3 = ScalarDeletingDestructor_0047b300(&obj, 0, 2);
 
     bool ok = true;
     if (r1 != &obj || r2 != &obj || r3 != &obj) ok = false;

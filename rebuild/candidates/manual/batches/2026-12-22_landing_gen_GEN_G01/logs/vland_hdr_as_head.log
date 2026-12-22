@@ -1,0 +1,75 @@
+addr       parity           behav  name
+0047b300   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+0047b300   WARN STANDIN_LEAF @ScalarDeletingDestructor_0047b300@12 (catalog _global::ScalarDeletingDtor_0047b300; address-only name)
+0047b300   RELOCATION_MATCH PASS   ScalarDeletingDtor_0047b300
+004ae300   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+004ae300   WARN STANDIN_LEAF @ScalarDeletingDestructor_004ae300@12 (catalog _global::ScalarDeletingDtor_004ae300; address-only name)
+004ae300   RELOCATION_MATCH PASS   ScalarDeletingDtor_004ae300
+004cf3a0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+004cf3a0   WARN STANDIN_LEAF @ScalarDeletingDestructor_004cf3a0@12 (catalog _global::ScalarDeletingDtor_004cf3a0; address-only name)
+004cf3a0   RELOCATION_MATCH PASS   ScalarDeletingDtor_004cf3a0
+00516f10   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00516f10   WARN STANDIN_LEAF @ScalarDeletingDestructor_00516f10@12 (catalog _global::ScalarDeletingDtor_00516f10; address-only name)
+00516f10   RELOCATION_MATCH PASS   ScalarDeletingDtor_00516f10
+00565be0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00565be0   WARN STANDIN_LEAF @ScalarDeletingDestructor_00565be0@12 (catalog _global::ScalarDeletingDtor_00565be0; address-only name)
+00565be0   RELOCATION_MATCH PASS   ScalarDeletingDtor_00565be0
+006129c0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+006129c0   WARN STANDIN_LEAF @ScalarDeletingDestructor_006129c0@12 (catalog _global::ScalarDeletingDtor_006129c0; address-only name)
+006129c0   RELOCATION_MATCH PASS   ScalarDeletingDtor_006129c0
+006232c0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+006232c0   WARN STANDIN_LEAF @ScalarDeletingDestructor_006232c0@12 (catalog _global::ScalarDeletingDtor_006232c0; address-only name)
+006232c0   RELOCATION_MATCH PASS   ScalarDeletingDtor_006232c0
+00630a50   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00630a50   WARN STANDIN_LEAF @ScalarDeletingDestructor_00630a50@12 (catalog _global::ScalarDeletingDtor_00630a50; address-only name)
+00630a50   RELOCATION_MATCH PASS   ScalarDeletingDtor_00630a50
+006e1cc0   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+006e1cc0   WARN STANDIN_LEAF @ScalarDeletingDestructor_006e1cc0@12 (catalog _global::ScalarDeletingDtor_006e1cc0; address-only name)
+006e1cc0   RELOCATION_MATCH PASS   ScalarDeletingDtor_006e1cc0
+0072d330   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+0072d330   WARN STANDIN_LEAF @ScalarDeletingDestructor_0072d330@12 (catalog _global::ScalarDeletingDtor_0072d330; address-only name)
+0072d330   RELOCATION_MATCH PASS   ScalarDeletingDtor_0072d330
+00786b10   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00786b10   WARN STANDIN_LEAF @ScalarDeletingDestructor_00786b10@12 (catalog _global::ScalarDeletingDtor_00786b10; address-only name)
+00786b10   RELOCATION_MATCH PASS   ScalarDeletingDtor_00786b10
+008233c0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+008233c0   WARN STANDIN_LEAF @ScalarDeletingDestructor_008233c0@12 (catalog _global::ScalarDeletingDtor_008233c0; address-only name)
+008233c0   RELOCATION_MATCH PASS   ScalarDeletingDtor_008233c0
+00850240   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00850240   WARN STANDIN_LEAF @ScalarDeletingDestructor_00850240@12 (catalog _global::ScalarDeletingDtor_00850240; address-only name)
+00850240   RELOCATION_MATCH PASS   ScalarDeletingDtor_00850240
+00882490   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00882490   WARN STANDIN_LEAF @ScalarDeletingDestructor_00882490@12 (catalog _global::ScalarDeletingDtor_00882490; address-only name)
+00882490   RELOCATION_MATCH PASS   ScalarDeletingDtor_00882490
+008eba00   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+008eba00   WARN STANDIN_LEAF @ScalarDeletingDestructor_008eba00@12 (catalog _global::ScalarDeletingDtor_008eba00; address-only name)
+008eba00   RELOCATION_MATCH PASS   ScalarDeletingDtor_008eba00
+009c9e40   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+009c9e40   WARN STANDIN_LEAF @ScalarDeletingDestructor_009c9e40@12 (catalog _global::ScalarDeletingDtor_009c9e40; address-only name)
+009c9e40   RELOCATION_MATCH PASS   ScalarDeletingDtor_009c9e40
+009ee2c0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+009ee2c0   WARN STANDIN_LEAF @ScalarDeletingDestructor_009ee2c0@12 (catalog _global::ScalarDeletingDtor_009ee2c0; address-only name)
+009ee2c0   RELOCATION_MATCH PASS   ScalarDeletingDtor_009ee2c0
+00bdd480   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00bdd480   WARN STANDIN_LEAF @ScalarDeletingDestructor_00bdd480@12 (catalog _global::ScalarDeletingDtor_00bdd480; address-only name)
+00bdd480   RELOCATION_MATCH PASS   ScalarDeletingDtor_00bdd480
+
+WINS: 18
+  0047b300 RELOCATION_MATCH _global::@ScalarDeletingDestructor_0047b300@12
+  004ae300 RELOCATION_MATCH _global::@ScalarDeletingDestructor_004ae300@12
+  004cf3a0 RELOCATION_MATCH _global::@ScalarDeletingDestructor_004cf3a0@12
+  00516f10 RELOCATION_MATCH _global::@ScalarDeletingDestructor_00516f10@12
+  00565be0 RELOCATION_MATCH _global::@ScalarDeletingDestructor_00565be0@12
+  006129c0 RELOCATION_MATCH _global::@ScalarDeletingDestructor_006129c0@12
+  006232c0 RELOCATION_MATCH _global::@ScalarDeletingDestructor_006232c0@12
+  00630a50 RELOCATION_MATCH _global::@ScalarDeletingDestructor_00630a50@12
+  006e1cc0 RELOCATION_MATCH _global::@ScalarDeletingDestructor_006e1cc0@12
+  0072d330 RELOCATION_MATCH _global::@ScalarDeletingDestructor_0072d330@12
+  00786b10 RELOCATION_MATCH _global::@ScalarDeletingDestructor_00786b10@12
+  008233c0 RELOCATION_MATCH _global::@ScalarDeletingDestructor_008233c0@12
+  00850240 RELOCATION_MATCH _global::@ScalarDeletingDestructor_00850240@12
+  00882490 RELOCATION_MATCH _global::@ScalarDeletingDestructor_00882490@12
+  008eba00 RELOCATION_MATCH _global::@ScalarDeletingDestructor_008eba00@12
+  009c9e40 RELOCATION_MATCH _global::@ScalarDeletingDestructor_009c9e40@12
+  009ee2c0 RELOCATION_MATCH _global::@ScalarDeletingDestructor_009ee2c0@12
+  00bdd480 RELOCATION_MATCH _global::@ScalarDeletingDestructor_00bdd480@12

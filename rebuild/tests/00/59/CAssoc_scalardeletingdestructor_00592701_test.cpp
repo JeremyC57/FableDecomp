@@ -9,7 +9,7 @@ void __cdecl AutoTinyScalarDelete(void*)
 {
     ++g_AutoTinyScalarDeleteCalls;
 }
-void* __fastcall CAssoc_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor_00592701(void* self, int, unsigned int flags)
 {
     AutoTinyScalarDestructor_00591f62(self);
     if (flags & 1)
@@ -19,11 +19,11 @@ void* __fastcall CAssoc_ScalarDeletingDestructor(void* self, int, unsigned int f
 int main()
 {
     int object = 0;
-    if (CAssoc_ScalarDeletingDestructor(&object, 0, 0) != &object ||
+    if (ScalarDeletingDestructor_00592701(&object, 0, 0) != &object ||
         g_AutoTinyScalarDestructorCalls != 1 ||
         g_AutoTinyScalarDeleteCalls != 0)
         return 1;
-    CAssoc_ScalarDeletingDestructor(&object, 0, 1);
+    ScalarDeletingDestructor_00592701(&object, 0, 1);
     if (g_AutoTinyScalarDestructorCalls != 2 ||
         g_AutoTinyScalarDeleteCalls != 1)
         return 1;

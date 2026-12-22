@@ -1,5 +1,9 @@
 // Byte-exact reconstruction of CLandscapeBackgroundPatch::`vector deleting destructor'
-// Leaf: @VecDelDtor@12
+// Leaf: @ScalarDeletingDestructor_009ee2c0@12
+// Name: ScalarDeletingDestructor_009ee2c0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+//   Deleting destructor; no reference found by gtable.py; class not determinable.
 // retail 0x0047b300, __fastcall(self, uint flags) -> void*
 //
 // Pattern:
@@ -25,7 +29,7 @@ class CCharString { public:
 
 // __fastcall: this in ecx, flags on the stack. Model via __fastcall with an
 // unused edx dummy so the real `flags` param lands on the stack (=> ret 4).
-extern "C" void* __fastcall VecDelDtor(CLandscapeBackgroundPatch* self, int edxDummy, unsigned int flags)
+extern "C" void* __fastcall ScalarDeletingDestructor_009ee2c0(CLandscapeBackgroundPatch* self, int edxDummy, unsigned int flags)
 {
     (void)edxDummy;
     // scalar dtor on the subobject at self+4

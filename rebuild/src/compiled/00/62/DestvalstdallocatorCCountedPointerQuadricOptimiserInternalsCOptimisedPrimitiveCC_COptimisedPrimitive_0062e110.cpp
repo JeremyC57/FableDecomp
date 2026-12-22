@@ -1,5 +1,10 @@
 // _Dest_val body inlined into a vector deleting destructor: release the counted-pointer
-// Leaf: ?VecDel@Slot@@QAEPAXI@Z
+// Leaf: ?ScalarDeletingDestructor_0062e110@Slot@@QAEPAXI@Z
+// Name: ScalarDeletingDestructor_0062e110 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+//   Deleting destructor; no reference found by gtable.py; class not determinable.
+//   The class token Slot is a pre-existing stand-in, kept because renaming it would move other symbols.
 // slot, clear both words, then optionally free the object itself.
 // __fastcall this=ecx, flags=stack (ret 4).
 struct Owner;
@@ -11,10 +16,10 @@ struct Info {
 struct Slot {
     void* p;
     Info* info;
-    void* VecDel(unsigned flags);
+    void* ScalarDeletingDestructor_0062e110(unsigned flags);
 };
 void operator delete(void*);   // 0x00bfe9bc
-void* Slot::VecDel(unsigned flags) {
+void* Slot::ScalarDeletingDestructor_0062e110(unsigned flags) {
     if (this->info) {
         --this->info->rc;
         if (this->info->rc == 0) {

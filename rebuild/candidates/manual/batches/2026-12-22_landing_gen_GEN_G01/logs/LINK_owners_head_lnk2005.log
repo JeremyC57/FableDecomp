@@ -1,0 +1,180 @@
+0043e3b0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+0043f700.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00440340.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00448080.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+004aa690.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+004ae300.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+004b7600.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+004b8350.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+004cb450.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+004cf3a0.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+004da54e.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void *,int,unsigned int)" (?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 004d7952.obj
+004dbe1d.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void *,int,unsigned int)" (?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 004d7952.obj
+004dbee7.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00511d40.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00516f10.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+00534ce0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00535080.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00565870.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0047b330.obj
+005658a0.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+00565bb0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0047b330.obj
+00565be0.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+0056d230.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00578cb2.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+0057f1c7.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+006129c0.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+006232c0.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+0062e110.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00630a50.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+00668ef0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+0067fd60.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00695ee0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+006a2900.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+006c28f0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+006c3130.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+006e1cc0.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+006e44e0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+006e4a80.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+006ef050.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+006f05f0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00718c50.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+0071ea90.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00727a10.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+0072d330.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+0073d5e0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+0073d770.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+0073dda0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00748370.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00755830.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+007645c0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+007647a0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+007692a0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0047b330.obj
+007692d0.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+007811d0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0047b330.obj
+00786b10.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+007a32d0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+007ab8e0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+008233c0.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+00850240.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+00882490.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+008b26d0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+008eba00.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+0098c940.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+0098cbb0.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+009a99b0.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+009aa250.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+009c61b0.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+009c6460.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+009c9e40.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+009d7490.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+009e60c0.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+009ee2c0.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+009f6530.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00a294b0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00a2aa30.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00a37850.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+00a3f700.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+00a45ff0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00a52170.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00a6e590.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00a7e6b0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00a8d660.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00a8d6b0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00a95ed0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00a95f50.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00aa8eb0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00aac960.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00ab1550.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00ab15a0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00ad0870.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00ad1d30.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00ad1d80.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00aec4e0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00aec6a0.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+00af0ad0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00b2e590.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00b38540.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00b82d50.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00b830a0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00b95fd0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00bdd480.obj : error LNK2005: @VecDelDtor@12 already defined in 0047b300.obj
+00c09830.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c09ae0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c09b20.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c0a4b0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c0a4f0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c0a530.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c0ef10.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c0fbc0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c0fd10.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c0fd50.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c0fd90.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c14740.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c150b0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c15110.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c15270.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c158a0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c162c0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c1e230.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c23620.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c23730.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c23840.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c23950.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c24da0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c24f00.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c25050.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c25090.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c250d0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c25110.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c25150.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c25190.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c251d0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c259c0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2aab0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2ab50.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2ac30.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2adf0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2af00.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2b680.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2b810.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2b850.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2b890.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2ba80.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2bea0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2bef0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2c2d0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2c420.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2de70.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2ef90.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2efc0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2eff0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2f420.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c2fff0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c30140.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c30a50.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c36650.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c366e0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c36940.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c373a0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c376c0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c37e80.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c37ed0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c380f0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c38300.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c3b620.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c45030.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c450b0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c45400.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c46b70.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c474d0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c47520.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c47570.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c47ab0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c47e70.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c49ac0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c57d60.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c73f80.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00c88900.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0042feac.obj
+00cb6200.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj
+00cb9bd0.obj : error LNK2005: "public: void * __thiscall Slot::VecDel(unsigned int)" (?VecDel@Slot@@QAEPAXI@Z) already defined in 00436a20.obj
+00cd4a30.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 0043dd10.obj

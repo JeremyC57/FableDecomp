@@ -1,5 +1,9 @@
 // CEngineSubPrimitiveText::`scalar_deleting_destructor' @ 0x0073D770 (retail, 40 bytes) -- a scalar deleting destructor body (`??_G`, flags in the
-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+// Leaf: ?ScalarDeletingDestructor_0073d770@@YIPAXPAXHI@Z
+// Name: ScalarDeletingDestructor_0073d770 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+//   Deleting destructor; no reference found by gtable.py; class not determinable.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // stack slot, __thiscall shape modelled as __fastcall with a dead edx): destroys the members last-to-first,
 // +0x8 CBaseIntelligentPointer (~ @ 0x00A01C10), then +0x0 CBaseIntelligentPointer (~ @ 0x00A01C10), and frees the block with operator delete
@@ -19,7 +23,7 @@ struct CObject_0073d770 {
 };
 #pragma pack(pop)
 
-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor_0073d770(void* self, int, unsigned int flags)
 {
     CObject_0073d770* object = static_cast<CObject_0073d770*>(self);
     object->Member8.CBaseIntelligentPointer::~CBaseIntelligentPointer();

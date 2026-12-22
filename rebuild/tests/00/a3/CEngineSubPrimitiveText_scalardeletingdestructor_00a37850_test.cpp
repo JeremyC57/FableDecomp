@@ -16,7 +16,7 @@ void __cdecl AutoTinyCompositeDelete(void*)
 {
     ++g_AutoTinyCompositeDeleteCalls;
 }
-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor_00a37850(void* self, int, unsigned int flags)
 {
     AutoTinyMemberDestructor_0099eae0(static_cast<unsigned char*>(self) + 16);
     AutoTinyCompositeDestructor_00a376a0(self);
@@ -27,13 +27,13 @@ void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void*
 int main()
 {
     unsigned char object[256] = {0};
-    if (CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(object, 0, 0) != object ||
+    if (ScalarDeletingDestructor_00a37850(object, 0, 0) != object ||
         g_AutoTinyObservedMember != object + 16 ||
         g_AutoTinyMemberDestructorCalls != 1 ||
         g_AutoTinyCompositeDestructorCalls != 1 ||
         g_AutoTinyCompositeDeleteCalls != 0)
         return 1;
-    CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(object, 0, 1);
+    ScalarDeletingDestructor_00a37850(object, 0, 1);
     if (g_AutoTinyMemberDestructorCalls != 2 ||
         g_AutoTinyCompositeDestructorCalls != 2 ||
         g_AutoTinyCompositeDeleteCalls != 1)

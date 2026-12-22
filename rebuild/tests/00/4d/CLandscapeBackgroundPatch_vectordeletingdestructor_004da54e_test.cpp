@@ -9,7 +9,7 @@ void __cdecl AutoTinyScalarDelete(void*)
 {
     ++g_AutoTinyScalarDeleteCalls;
 }
-void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor_004da54e(void* self, int, unsigned int flags)
 {
     AutoTinyScalarDestructor(self);
     if (flags & 1)
@@ -19,11 +19,11 @@ void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, 
 int main()
 {
     int object = 0;
-    if (CLandscapeBackgroundPatch_ScalarDeletingDestructor(&object, 0, 0) != &object ||
+    if (ScalarDeletingDestructor_004da54e(&object, 0, 0) != &object ||
         g_AutoTinyScalarDestructorCalls != 1 ||
         g_AutoTinyScalarDeleteCalls != 0)
         return 1;
-    CLandscapeBackgroundPatch_ScalarDeletingDestructor(&object, 0, 1);
+    ScalarDeletingDestructor_004da54e(&object, 0, 1);
     if (g_AutoTinyScalarDestructorCalls != 2 ||
         g_AutoTinyScalarDeleteCalls != 1)
         return 1;
