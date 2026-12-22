@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006f10f0	B4PR	self	self	hand_port	??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z	006f10f0	
+006f1180	B4PR	self	self	hand_port	??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	006f1180	
+006f3f00	B4PR	self	self	hand_port	?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z	006f3f00	
+006f42a0	B4PR	self	self	hand_port	?push_back@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCProng@CDefendingCombatantInfo@@@Z	006f42a0	
+006f10f0	B4PR	binder	binder	hand_port	??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z	006f3f00	
+006f1180	B4PR	binder	binder	hand_port	??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	006f3f00	
+006f3f00	B4PR	binder	binder	hand_port	?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z	006f42a0,006ec380	

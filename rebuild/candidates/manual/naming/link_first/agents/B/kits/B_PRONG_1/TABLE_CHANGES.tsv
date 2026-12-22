@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	??0CElement28_006eff60@@QAE@ABU0@@Z	006eff60	006f42a0	respell_batch B_PRONG_1: every binder of this spelling is respelt (006f42a0)
+delete	??0Element_006f3f00@@QAE@ABU0@@Z	006eff60	006f3f00	respell_batch B_PRONG_1: every binder of this spelling is respelt (006f3f00)
+delete	?InsertGrow@CRetailVector_CElement28_006eff60@@QAEXPAUCElement28_006eff60@@ABU2@ABUSScalarTag@@K_N@Z	006f3f00	006f42a0	respell_batch B_PRONG_1: every binder of this spelling is respelt (006f42a0)
+delete	?UninitializedCopy@@YIPAUElement_006f3f00@@PBU1@0PAU1@ABUTag_006f3f00@@@Z	006f10f0	006f3f00	respell_batch B_PRONG_1: every binder of this spelling is respelt (006f3f00)
+delete	?UninitializedFill@@YIPAUElement_006f3f00@@PAU1@IABU1@ABUTag_006f3f00@@@Z	006f1180	006f3f00	respell_batch B_PRONG_1: every binder of this spelling is respelt (006f3f00)
+delete	?_M_insert_overflow@CProngVector@@QAEXPAUCProng@@ABU2@ABU__false_type@@K_N@Z	006f3f00	006ec380	respell_batch B_PRONG_1: every binder of this spelling is respelt (006ec380)
+add	?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z	006f3f00	006ec380	respell_batch B_PRONG_1: the PDB spelling, bound by 006ec380
+add	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z	006eff60	006ec380	respell_batch B_PRONG_1: the PDB spelling, bound by 006ec380
+add	??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z	006f10f0	006f10f0	respell_batch B_PRONG_1: the PDB spelling, bound by 006f10f0
+add	??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	006f1180	006f1180	respell_batch B_PRONG_1: the PDB spelling, bound by 006f1180
+add	?push_back@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCProng@CDefendingCombatantInfo@@@Z	006f42a0	006f42a0	respell_batch B_PRONG_1: the PDB spelling, bound by 006f42a0

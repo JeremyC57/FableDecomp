@@ -1,0 +1,430 @@
+diff --git a/rebuild/src/compiled/00/6e/CDefendingCombatantInfoCCombatRing_CCombatRing_006ec380.cpp b/rebuild/src/compiled/00/6e/CDefendingCombatantInfoCCombatRing_CCombatRing_006ec380.cpp
+index c15d1c2e6e..878f229dfb 100644
+--- a/rebuild/src/compiled/00/6e/CDefendingCombatantInfoCCombatRing_CCombatRing_006ec380.cpp
++++ b/rebuild/src/compiled/00/6e/CDefendingCombatantInfoCCombatRing_CCombatRing_006ec380.cpp
+@@ -1,7 +1,5 @@
+ // CDefendingCombatantInfo::CCombatRing::CCombatRing(long, const CCombatTypeDef&) -- ring `index` of a combat wheel: the def's prong count spread evenly round the Z axis, odd rings rotated by half a step
+-// Leaf: ??0CCombatRing
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Leaf: ??0CCombatRing@CDefendingCombatantInfo@@QAE@JABVCCombatTypeDef@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006EC380, 295 bytes, `ret 8`; called by CCombatWheel::AddRing 0x006EC7D0 (landed).
+ // Callees: C3DVector::Rotate(const C3DVector& axis, float angle) 0x00A13C60, CBaseIntelligentPointer ctor 0x00A01B10 / dtor
+ //   0x00A01C10 (CIntelligentPointer<CThingCreatureBase> vtable 0x0123E7D8), CProng copy ctor 0x006EFF60, STLport
+@@ -10,91 +8,37 @@
+ //   12-byte STLport vector) and CProng (28 bytes: Blocked +0, the C3DVector Prong at +1 -- byte-packed in the PDB, hence
+ //   the unaligned `mov [esp+2Dh]` copies --, ProngBlockageTimer +0x10, POccupier +0x14); CCombatTypeDef +0x3c the
+ //   per-ring prong counts.
+-// Shape: init list over one ebx zero register (the Prongs vector through the _Vector_base + _STLP_alloc_proxy model);
+-//   the count's float conversion and the loop counter live in the dead def argument slot; `dir` is rotated in place by
+-//   one step per prong and a CProng(dir) temporary is push_back'ed (inline STLport push_back: placement copy or
+-//   _M_insert_overflow with the __false_type tag in the argument slot, n = 1, at end); the temporary's destructor is
+-//   POccupier's out-of-line base destructor. RotationAngle = (index % 2) * step * 0.5f.
+-#include <new>
+-#include "engine/C3DVector.h"
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Form: the shared headers instead of row-local models. The loop is the `if (false) {} else for` of other landed rows (the for-scope macro); a plain while or for does not match.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOMBATTYPEDEF
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CThingCreatureBase;
+-#pragma pack(push, 1)
+-struct CProngHead {                                   // the PDB's byte-packed head of CProng
+-    bool Blocked;                                     // +0x00
+-    C3DVector Prong;                                  // +0x01
+-    unsigned char _pad0d[3];
+-    CProngHead(const C3DVector& prong) : Blocked(false), Prong(prong) { }
+-};
+-#pragma pack(pop)
+-struct CProng : CProngHead {                          // CDefendingCombatantInfo::CProng, 28 bytes
+-    long ProngBlockageTimer;                          // +0x10
+-    CIntelligentPointer<CThingCreatureBase> POccupier;                    // +0x14
+-    CProng(const C3DVector& prong) : CProngHead(prong), ProngBlockageTimer(0), POccupier() { }
+-    CProng(const CProng& other);                      // 0x006EFF60
+-};
+-struct __false_type { __false_type() { } };
+-struct allocator_type { };
+-template <class T> struct _STLP_alloc_proxy {
+-    T* _M_data;
+-    _STLP_alloc_proxy(const allocator_type&, T* data) : _M_data(data) { }
+-};
+-struct CProngVector {                                 // STLport vector<CProng>
+-    CProng* _M_start;
+-    CProng* _M_finish;
+-    _STLP_alloc_proxy<CProng> _M_end_of_storage;
+-    CProngVector() : _M_start(0), _M_finish(0), _M_end_of_storage(allocator_type(), 0) { }
+-    void _M_insert_overflow(CProng* pos, const CProng& x, const __false_type&, unsigned long fill_len, bool atend);   // 0x006F3F00
+-    void push_back(const CProng& x)
+-    {
+-        if (_M_finish != _M_end_of_storage._M_data) {
+-            new (_M_finish) CProng(x);
+-            ++_M_finish;
+-        } else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
+-    }
+-};
+-void* GrowVectorStorage_s7(void* vector, unsigned long count);
+-#pragma auto_inline(off)
+-// Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
+-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
+-__declspec(noinline) void CProngVector::_M_insert_overflow(CProng* pos, const CProng& x, const __false_type& p2, unsigned long fill_len, bool atend)
+-{
+-    CProng* p = (CProng*)GrowVectorStorage_s7(this, fill_len);
+-    if (p)
+-        new (p) CProng(x);
+-    
+-}
+-#pragma auto_inline(on)
+-class CCombatTypeDef { public:
+-    unsigned char _pad00[0x3c];
+-    long* ProngsPerRing;                              // +0x3c (vector data)
+-};
+-class CDefendingCombatantInfo { public:
+-    class CCombatRing { public:
+-        float RotationAngle;                          // +0x00
+-        float DeltaRotation;                          // +0x04
+-        long Index;                                   // +0x08
+-        float RingThickness;                          // +0x0c
+-        CProngVector Prongs;                          // +0x10
+-        CCombatRing(long index, const CCombatTypeDef& def);
+-    };
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG_CTOR
++#define FABLE_RETAIL_CCOMBATRING_CTOR
++#include "stlport/fable_containers.h"
++#include "engine/CCombatTypeDef.h"
++#include "engine/CDefendingCombatantInfo.h"
+ 
+ CDefendingCombatantInfo::CCombatRing::CCombatRing(long index, const CCombatTypeDef& def)
+     : RotationAngle(0), DeltaRotation(0), Index(index), RingThickness(0)
+ {
+-    long count = def.ProngsPerRing[index];
++    long count = def.DefenderCombatRingOccupationNumbers[index];
+     C3DVector dir(1.0f, 0.0f, 0.0f);
+     C3DVector axis(0.0f, 0.0f, 1.0f);
+     float step = 1.0f / count;
+-    while (count != 0) {
++    if (false) {} else for (; count != 0; --count) {
+         dir.Rotate(axis, step);
+         Prongs.push_back(CProng(dir));
+-        --count;
+     }
+     RotationAngle = index % 2 * step * 0.5f;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6f/global_PushBackCElement28006eff60006f42a0_006f42a0.cpp b/rebuild/src/compiled/00/6f/global_PushBackCElement28006eff60006f42a0_006f42a0.cpp
+index 711fe56d1a..bf31a3a80a 100644
+--- a/rebuild/src/compiled/00/6f/global_PushBackCElement28006eff60006f42a0_006f42a0.cpp
++++ b/rebuild/src/compiled/00/6f/global_PushBackCElement28006eff60006f42a0_006f42a0.cpp
+@@ -1,39 +1,22 @@
+-// CRetailVector_CElement28_006eff60::push_back(const CElement28_006eff60*) -- placement-copy at `last` when there is room (28-byte elements, copy ctor @ 0x006EFF60), else InsertGrow @ 0x006F3F00
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F42A0, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement28_006eff60::CElement28_006eff60(const CElement28_006eff60&) ; S: add dword ptr [esi+4],0x1c ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
+-// Retail vector push_back for 28-byte elements {first, last, end}: with spare capacity the element
+-// is copy-constructed in place at `last` (placement new, hence the null test) through the
+-// out-of-line copy constructor @ 0x006EFF60 and `last` advances; when full, the reallocating
+-// insert @ 0x006F3F00 is called for one element with `noTail` set. Its third argument is a
+-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
+-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
+-// The element type is named from the copy constructor's label when unique. One of 17 bodies.
+-#include <new>
+-
+-struct CElement28_006eff60 {
+-    unsigned char _body[0x1c];
+-    CElement28_006eff60(const CElement28_006eff60& other);           // 0x006EFF60
+-};
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
+-
+-struct CRetailVector_CElement28_006eff60 {
+-    CElement28_006eff60* first;
+-    CElement28_006eff60* last;
+-    CElement28_006eff60* end;
+-    void InsertGrow(CElement28_006eff60* where, const CElement28_006eff60& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x006F3F00
+-    void PushBack_CElement28_006eff60_006f42a0(const CElement28_006eff60& value);
+-};
+-
+-void CRetailVector_CElement28_006eff60::PushBack_CElement28_006eff60_006f42a0(const CElement28_006eff60& value)
+-{
+-    if (last != end) {
+-        new (last) CElement28_006eff60(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++// std::vector<CProng>::push_back -- STLport 4.6: append x, growing through _M_insert_overflow when full
++// Leaf: ?push_back@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCProng@CDefendingCombatantInfo@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F42A0, 59 bytes, thiscall, `ret 4`.
++// Element: CDefendingCombatantInfo::CProng, 28 bytes, the element of CCombatRing::Prongs (Ego_r.pdb, FableWin.pdb): Blocked +0x00, Prong +0x01 (byte-packed),
++//   ProngBlockageTimer +0x10, POccupier +0x14.
++// Callees: the CProng copy constructor 0x006EFF60, _M_insert_overflow 0x006F3F00.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
++#include "stlport/fable_containers.h"
++#include "engine/CDefendingCombatantInfo.h"
++typedef CDefendingCombatantInfo::CProng CProng;
++template void std::vector<CProng>::push_back(const CProng&);
+diff --git a/rebuild/src/compiled/00/6f/global_UninitCopyCProng006f10f0_006f10f0.cpp b/rebuild/src/compiled/00/6f/global_UninitCopyCProng006f10f0_006f10f0.cpp
+index 5c861ed245..c8bcb82285 100644
+--- a/rebuild/src/compiled/00/6f/global_UninitCopyCProng006f10f0_006f10f0.cpp
++++ b/rebuild/src/compiled/00/6f/global_UninitCopyCProng006f10f0_006f10f0.cpp
+@@ -1,56 +1,21 @@
+-// _global::UninitCopy_CProng_006f10f0(const CProng* first, const CProng* last, CProng* result, const __false_type&) -- STLport __uninitialized_copy<CDefendingCombatantInfo::CProng*>: placement copy-construct 28-byte combat-wheel prongs, return the advanced result
+-// Leaf: UninitCopy_CProng_006f10f0
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// std::__uninitialized_copy for CDefendingCombatantInfo::CProng -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F10F0, length 131 bytes (+ int3 padding), `ret 8`.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90.
+-// Vtable: CIntelligentPointer<CThingCreatureBase> 0x0123E7D8 (stored after the base constructor).
+-// Call sites: 0x006F3F67 and 0x006F3FB2 (vector<CProng> helpers); byte-identical to this chunk's 0x006F14A0 (the copy the
+-// landed vector<CProng>::operator= @ 0x006F3C20 calls) -- a separate COMDAT copy.
+ // Layout (Ego_r.pdb CDefendingCombatantInfo::CProng, 28 bytes; landed CProng::SetPOccupyingAttacker @ 0x006F17A0):
+ //   Blocked bool +0x00, Prong C3DVector +0x01 (byte-packed: the C3DVector record has alignment 1), ProngBlockageTimer
+ //   +0x10, POccupier CIntelligentPointer<CThingCreatureBase> +0x14.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` (`__fastcall`: first in ecx, last in
+-// edx -- both spilled with result to the frame -- result + the tag reference on the stack). Placement new (null test on
+-// the destination) of CProng's copy constructor: the bool byte, the packed vector's three words at +1/+5/+9, the timer,
+-// then the pointer's copy (CBaseIntelligentPointer() + the derived vtable store + SetPItem(src.GetPItem())). The advanced
+-// result is returned (kept in the result argument slot across the calls).
+-// Label correction: the catalog's `_Copy_impl<NPlayerTargeting::CTargetPoint*,...>` is propagated.
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CBaseObject;
+-class CThingCreatureBase;
+-
+-struct CBaseIntelligentPointer {
+-    void* PData;                                 // +0x04
+-    CBaseIntelligentPointer();                   // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();          // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject* item);            // 0x00A01B90
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8 for CThingCreatureBase
+-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
+-};
+-
+-#pragma pack(push, 1)
+-#include "engine/C3DVector.h"
+-#pragma pack(pop)
+-
+-struct CProng {                                  // 0x1c bytes
+-    bool                                    Blocked;              // +0x00
+-    C3DVector                               Prong;                // +0x01
+-    long                                    ProngBlockageTimer;   // +0x10
+-    CIntelligentPointer<CThingCreatureBase> POccupier;            // +0x14
+-};
+-
+-struct __false_type { __false_type() { } };
+-
+-CProng* __fastcall UninitCopy_CProng_006f10f0(const CProng* first, const CProng* last, CProng* result, const __false_type&)
+-{
+-    CProng* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) CProng(*first);
+-    return cur;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
++#include "stlport/fable_containers.h"
++#include "engine/CDefendingCombatantInfo.h"
++typedef CDefendingCombatantInfo::CProng CProng;
++template CProng* __fastcall std::__uninitialized_copy<CProng*,CProng*>(CProng*, CProng*, CProng*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/6f/std_uninitializedfilln_006f1180.cpp b/rebuild/src/compiled/00/6f/std_uninitializedfilln_006f1180.cpp
+index c104a90e96..304981e149 100644
+--- a/rebuild/src/compiled/00/6f/std_uninitializedfilln_006f1180.cpp
++++ b/rebuild/src/compiled/00/6f/std_uninitializedfilln_006f1180.cpp
+@@ -1,6 +1,5 @@
+-// std::__uninitialized_fill_n(CProng* first, unsigned int n, const CProng& x, const __false_type&) -- STLport placement-copy of one 28-byte combat-wheel prong into n raw slots; returns the end of the run
+-// Leaf: ??$__uninitialized_fill_n@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// std::__uninitialized_fill_n for CDefendingCombatantInfo::CProng -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
++// Leaf: ??$__uninitialized_fill_n@PAVCProng@CDefendingCombatantInfo@@IV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006F1180, 113 bytes, `ret 8` (/Gr: first in ecx -> ebp as `cur`, n in edx spilled
+ //   to the pushed-ecx slot and counted down there; &x and the empty __false_type tag reference on the stack).
+ // Caller: 0x006F3F96 in the vector<CDefendingCombatantInfo::CProng> insert helper 0x006F3F00 (28-byte stride; catalog
+@@ -10,54 +9,17 @@
+ // Layout (Ego_r.pdb CDefendingCombatantInfo::CProng, 28 bytes; as the landed __uninitialized_copy 0x006F14A0): Blocked
+ //   bool +0x00, Prong C3DVector +0x01 (C3DVector is 1-aligned in this module: pack(1)), ProngBlockageTimer +0x10,
+ //   POccupier CIntelligentPointer<CThingCreatureBase> +0x14.
+-// Shape: STLport _uninitialized.h -- `cur = first; for (; n > 0; --n, ++cur) _Construct(&*cur, x); return cur;`
+-//   (unsigned size_t: `test edx,edx ; jbe`); the placement-new null test, then CProng's implicit copy constructor: the
+-//   bool byte, the packed vector's three words (through a second +9-biased destination register), the timer, then the
+-//   intelligent pointer's copy (base ctor, vtable store, SetPItem(x.GetPItem())).
+-// Label: the catalog's `fill<C3DAnimationStateAlpha*,C3DAnimationStateAlpha>` is a propagated label.
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-
+-class CBaseObject;
+-class CThingCreatureBase;
+-
+-struct CBaseIntelligentPointer {
+-    void* PData;                                            // +0x04
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
+-    CBaseObject* GetPItem() const;                          // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:      // vtable 0x0123E7D8 for CThingCreatureBase
+-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
+-};
+-
+-#pragma pack(push, 1)
+-#include "engine/C3DVector.h"
+-#pragma pack(pop)
+-
+-struct CProng {                                             // CDefendingCombatantInfo::CProng, 0x1c bytes
+-    bool                                    Blocked;              // +0x00
+-    C3DVector                               Prong;                // +0x01
+-    long                                    ProngBlockageTimer;   // +0x10
+-    CIntelligentPointer<CThingCreatureBase> POccupier;            // +0x14
+-};
+-
+-namespace std {
+-struct __false_type { };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _ForwardIter, class _Size, class _Tp>
+-_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-}
+-
+-template CProng* __fastcall std::__uninitialized_fill_n<CProng*, unsigned int, CProng>(CProng*, unsigned int, const CProng&,
+-                                                                                      const std::__false_type&);
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
++#include "stlport/fable_containers.h"
++#include "engine/CDefendingCombatantInfo.h"
++typedef CDefendingCombatantInfo::CProng CProng;
++template CProng* __fastcall std::__uninitialized_fill_n<CProng*,unsigned int,CProng>(CProng*, unsigned int, const CProng&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/6f/stdvectorPackedRecordWithIntelligentPointer28_Minsertoverflow006f3f00_006f3f00.cpp b/rebuild/src/compiled/00/6f/stdvectorPackedRecordWithIntelligentPointer28_Minsertoverflow006f3f00_006f3f00.cpp
+index ded9921c2d..bdd7b03833 100644
+--- a/rebuild/src/compiled/00/6f/stdvectorPackedRecordWithIntelligentPointer28_Minsertoverflow006f3f00_006f3f00.cpp
++++ b/rebuild/src/compiled/00/6f/stdvectorPackedRecordWithIntelligentPointer28_Minsertoverflow006f3f00_006f3f00.cpp
+@@ -1,51 +1,19 @@
+-// 006f3f00 STL::Vector28_external28::InsertGrow_006f3f00
++// std::vector<CDefendingCombatantInfo::CProng>::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCProng@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z
+ // Flags: /O2 /Oy /Gr
+-// Leaf: InsertGrow
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Layout: element stride28 derived from retail pointer division and allocation; concrete identity uncertain except cited caller.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int);
+-extern "C" void __cdecl free(void*);
+-inline void* operator new(unsigned int,void* p){return p;}
+-struct Tag_006f3f00 {Tag_006f3f00(){}};
+-// Layout:006eff60 copies packed byte+0, words+1/+5/+9, int+16 and intelligent pointer8 at+20; dtor calls00a01c10 on+20.
+-// Layout:00a01c10 releases the separate control block (object+0, pointer references+4), rather than owning the observed object.
+-struct IntelligentControl{void* object;int references;};
++// Layout: element stride28 derived from retail pointer division and allocation.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(push,1)
+-struct Packed{char tag;int a,b,c;};
+-#pragma pack(pop)
+-struct Element_006f3f00{Packed packed;int type;CBaseIntelligentPointer pointer;Element_006f3f00(){}Element_006f3f00(const Element_006f3f00&);};
+-// Layout: retail STL vector object uses three contiguous pointer words at+0,+4,+8.
+-template<class T> struct Vector_006f3f00 {
+- T* start;T* finish;T* end;
+- unsigned int Size()const{return finish-start;}
+- void Clear();
+- void InsertGrow(T*,const T&,const Tag_006f3f00&,unsigned int,bool);
+-};
+-#pragma auto_inline(off)
+-__declspec(noinline) Element_006f3f00* __fastcall UninitializedCopy(const Element_006f3f00* first,const Element_006f3f00* last,Element_006f3f00* out,const Tag_006f3f00&) {
+- for(;first!=last;++first,++out)if(out)new(out)Element_006f3f00(*first);
+- return out;
+-}
+-__declspec(noinline) Element_006f3f00* __fastcall UninitializedFill(Element_006f3f00* out,unsigned int count,const Element_006f3f00& value,const Tag_006f3f00&) {
+- for(;count;--count,++out)if(out)new(out)Element_006f3f00(value);
+- return out;
+-}
+-__declspec(noinline) void __fastcall DestroyRange(Element_006f3f00* first,Element_006f3f00* last,const Tag_006f3f00&) {
+- for(;first!=last;++first)first->~Element_006f3f00();
+-}
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE const T& Max(const T&a,const T&b){return a<b?b:a;}
+-template<class T> void Vector_006f3f00<T>::InsertGrow(T* position,const T& value,const Tag_006f3f00&,unsigned int count,bool atEnd) {
+- const unsigned int oldSize=Size();const unsigned int length=oldSize+Max(oldSize,count);
+- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
+- T* newFinish=UninitializedCopy(start,position,newStart,Tag_006f3f00());
+- if(count==1){new(newFinish)T(value);++newFinish;}
+- else newFinish=UninitializedFill(newFinish,count,value,Tag_006f3f00());
+- if(!atEnd)newFinish=UninitializedCopy(position,finish,newFinish,Tag_006f3f00());
+- T* oldEnd=finish;for(T* p=start;p!=oldEnd;++p)p->pointer.CBaseIntelligentPointer::~CBaseIntelligentPointer();if(start)free(start);
+- start=newStart;finish=newFinish;end=newStart+length;
+-}
+-template void Vector_006f3f00<Element_006f3f00>::InsertGrow(Element_006f3f00*,const Element_006f3f00&,const Tag_006f3f00&,unsigned int,bool);
+\ No newline at end of file
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
++#include "stlport/fable_containers.h"
++#include "engine/CDefendingCombatantInfo.h"
++typedef CDefendingCombatantInfo::CProng CProng;
++template void std::vector<CProng>::_M_insert_overflow(CProng*, const CProng&, const std::__false_type&, unsigned int, bool);
