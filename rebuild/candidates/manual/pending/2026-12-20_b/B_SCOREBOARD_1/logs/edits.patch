@@ -1,0 +1,796 @@
+diff --git a/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_UpdateTransaction_0055fb80.cpp b/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_UpdateTransaction_0055fb80.cpp
+index 4fc263bd59..edabd4a6b5 100644
+--- a/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_UpdateTransaction_0055fb80.cpp
++++ b/rebuild/src/compiled/00/55/CTCHeroOnlineScoreboard_UpdateTransaction_0055fb80.cpp
+@@ -1,5 +1,6 @@
+ // CTCHeroOnlineScoreboard::UpdateTransaction() -- step the HTTP transaction state machine (send request, read and check the response headers, receive the document) and report success, still-busy or failure
+-// Leaf: UpdateTransaction
++// Flags: /Gr
++// Leaf: ?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE
+ //
+ // Retail 0x0055FB80, 272 bytes incl. the 20-byte jump table (plain `ret`). Ego_r.pdb
+ // `?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ`.
+@@ -12,71 +13,5 @@
+ // 101 takes the default); cases 102 and 103 each hold a block-scoped response record and fall through into the next state
+ // after advancing TaskState (the send-request success written first, `if (status == 2) ... else`, so it falls through inline);
+ // results 1000 success, 1001 busy/retry, 1002 failure.
+-namespace LHNetworkLib {
+-struct CHttpResponse {                                  // 0x48 bytes
+-    long          StatusCode;                           // +0x00
+-    unsigned char _body[0x44];
+-    CHttpResponse();                                    // 0x00569C50
+-    ~CHttpResponse();                                   // 0x00569D30
+-};
+-class LHHttp2 { public:
+-    long SendRequest();                                 // 0x008405F0 (LH_HTTP_STATUS)
+-    long ReceiveResponseHeaders();                      // 0x00840740
+-    long ParseResponseLine(CHttpResponse* response);    // 0x00840B60
+-    long ReceiveDocumentAsync();                        // 0x0083EFE0
+-};
+-}
+-
+-class CTCHeroOnlineScoreboard { public:
+-    enum ENetworkSuccess { NETWORK_SUCCESS = 1000, NETWORK_BUSY = 1001, NETWORK_FAILED = 1002 };
+-    enum ETaskState { TASK_IDLE = 100, TASK_BEGIN = 101, TASK_SEND_REQUEST = 102, TASK_RECEIVE_HEADERS = 103, TASK_RECEIVE_DOCUMENT = 104 };
+-    void*                  __vftable;                   // +0x00
+-    void*                  ParentThing;                 // +0x04 (CTCBase)
+-    unsigned char          _pad08[0x0c - 0x08];
+-    LHNetworkLib::LHHttp2* PHttp;                       // +0x0c scoped_ptr<LHNetworkLib::LHHttp2>
+-    unsigned char          _pad10[0x54 - 0x10];
+-    long                   TaskState;                   // +0x54 ETaskState
+-    ENetworkSuccess UpdateTransaction();
+-};
+-
+-CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::UpdateTransaction()
+-{
+-    long status;
+-    switch (TaskState) {
+-    case TASK_IDLE:
+-        return NETWORK_BUSY;
+-    case TASK_SEND_REQUEST: {
+-        LHNetworkLib::CHttpResponse response;
+-        status = PHttp->SendRequest();
+-        if (status == 2) {
+-            TaskState = TASK_RECEIVE_HEADERS;
+-        } else {
+-            if (status == -0x68 || status == -0x64)
+-                return NETWORK_BUSY;
+-            return NETWORK_FAILED;
+-        }
+-    }
+-    case TASK_RECEIVE_HEADERS: {
+-        LHNetworkLib::CHttpResponse response;
+-        status = PHttp->ReceiveResponseHeaders();
+-        if (status == -0x65 || status == -0x66)
+-            return NETWORK_BUSY;
+-        if (status != 5)
+-            return NETWORK_FAILED;
+-        PHttp->ParseResponseLine(&response);
+-        if (response.StatusCode != 200)
+-            return NETWORK_BUSY;
+-        TaskState = TASK_RECEIVE_DOCUMENT;
+-    }
+-    case TASK_RECEIVE_DOCUMENT:
+-        status = PHttp->ReceiveDocumentAsync();
+-        if (status == 7) {
+-            TaskState = TASK_IDLE;
+-            return NETWORK_SUCCESS;
+-        }
+-        if (status == -0x65 || status == -0x66)
+-            return NETWORK_BUSY;
+-        return NETWORK_FAILED;
+-    }
+-    return NETWORK_BUSY;
+-}
+\ No newline at end of file
++// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the function is private there. the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/55/global_CryptoMatic_0055e2c0.cpp b/rebuild/src/compiled/00/55/global_CryptoMatic_0055e2c0.cpp
+index 9e294bd441..c0368533bd 100644
+--- a/rebuild/src/compiled/00/55/global_CryptoMatic_0055e2c0.cpp
++++ b/rebuild/src/compiled/00/55/global_CryptoMatic_0055e2c0.cpp
+@@ -13,100 +13,5 @@
+ //   __uninitialized_copy 0x00568E70 -- are __fastcall without a spelling; Explode grades DIFFER(472v653) without /Gr).
+ // Text: the landed 0x00563480 file's same-TU text with Ego_d.pdb's names; the morsels' declarations split over two lines as Ego_d's
+ //   line table has them (lines 83 / 84, 95 / 96). See the batch README.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_STLP_STRING_FIND
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_SEARCH
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_EXPLODE
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_LHHTTP2
+-#define FABLE_RETAIL_LHHTTP2_SCOREBOARD
+-#define FABLE_RETAIL_LHHTTP2_DOCUMENT
+-#include "engine/CTCHeroOnlineScoreboard.h"
+-#include "stlport/fable_string_bodies.h"
+-
+-void* __cdecl operator new[](unsigned int);
+-void __cdecl operator delete[](void*) throw();
+-
+-namespace {
+-// Fidelity: same-TU strong definition of 0x0055E040 (retail TU-mate)
+-void FABLE_FASTCALL EncipherMorsel(unsigned long* v,unsigned long* w,unsigned long* k)
+-{
+-    unsigned long v0=v[0],v1=v[1];
+-    unsigned long sum=0,delta=0x9e3779b9;
+-    for(unsigned long i=0;i<32;++i) {
+-        v0+=(((v1<<4)^(v1>>5))+v1)^(sum+k[sum&3]);
+-        sum+=delta;
+-        v1+=(((v0<<4)^(v0>>5))+v0)^(sum+k[(sum>>11)&3]);
+-    }
+-    w[0]=v0;w[1]=v1;
+-}
+-// Fidelity: same-TU strong definition of 0x0055E180 (retail TU-mate)
+-void FABLE_FASTCALL DecipherMorsel(unsigned long* v,unsigned long* w,unsigned long* k)
+-{
+-    unsigned long v0=v[0],v1=v[1];
+-    unsigned long sum=0xc6ef3720,delta=0x9e3779b9;
+-    for(unsigned long i=0;i<32;++i) {
+-        v1-=(((v0<<4)^(v0>>5))+v0)^(sum+k[(sum>>11)&3]);
+-        sum-=delta;
+-        v0-=(((v1<<4)^(v1>>5))+v1)^(sum+k[sum&3]);
+-    }
+-    w[0]=v0;w[1]=v1;
+-}
+-int FABLE_FASTCALL CryptoMatic(const char* data,char* enc,int dlen,const char* key,char mode)
+-{
+-    unsigned long keylength=strlen(key);
+-    char* keycopy=new char[keylength+1];
+-    unsigned long cryptuse[4]={0xaa9c,0xccc3,0xffcf,0xbbbb};
+-    long t=4;
+-    int retsize=0;
+-    memset(keycopy,0,keylength+1);
+-    for(int c=0;c<keylength;++c)
+-        keycopy[c]=(char)(key[keylength-c]*(c+1));
+-    cryptuse[2]=keycopy[1];
+-    cryptuse[3]=keycopy[0];
+-    cryptuse[1]=keycopy[2];
+-    cryptuse[0]=keycopy[3];
+-    char* oldenc=enc;
+-    if(mode==0) {
+-        memcpy(enc,&dlen,4);enc+=4;
+-    } else {
+-        memcpy(&retsize,data,4);
+-        if(retsize>dlen+10) {
+-            int mod=dlen%8;
+-            dlen-=mod;
+-            retsize=dlen;
+-        }
+-        data+=4;dlen-=4;
+-    }
+-    for(;dlen>=8;dlen-=8) {
+-        if(mode==0)EncipherMorsel((unsigned long*)data,(unsigned long*)enc,cryptuse);
+-        else DecipherMorsel((unsigned long*)data,(unsigned long*)enc,cryptuse);
+-        data+=8;enc+=8;
+-        if(t>=keylength)t=0;
+-        cryptuse[0]+=keycopy[t++];
+-        if(t>=keylength)t=0;
+-        cryptuse[1]-=keycopy[t++];
+-        if(t>=keylength)t=0;
+-        cryptuse[2]+=keycopy[t++];
+-        if(t>=keylength)t=0;
+-        cryptuse[3]-=keycopy[t++];
+-    }
+-    if(dlen>0) {
+-        unsigned long indata[2]={0,0};
+-        memcpy(indata,data,dlen);
+-        if(mode==0)EncipherMorsel(indata,(unsigned long*)enc,cryptuse);
+-        else DecipherMorsel(indata,(unsigned long*)enc,cryptuse);
+-        enc+=8;
+-    }
+-    if(mode==0)retsize=enc-oldenc;
+-    delete[] keycopy;
+-    return retsize;
+-}
+-}
+\ No newline at end of file
++// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/55/global_DecipherMorsel_0055e180.cpp b/rebuild/src/compiled/00/55/global_DecipherMorsel_0055e180.cpp
+index ab780770f0..09dc6dcb42 100644
+--- a/rebuild/src/compiled/00/55/global_DecipherMorsel_0055e180.cpp
++++ b/rebuild/src/compiled/00/55/global_DecipherMorsel_0055e180.cpp
+@@ -9,37 +9,5 @@
+ //   __uninitialized_copy 0x00568E70 -- are __fastcall without a spelling; Explode grades DIFFER(472v653) without /Gr).
+ // Text: the landed 0x00563480 file's same-TU text with Ego_d.pdb's names; the morsels' declarations split over two lines as Ego_d's
+ //   line table has them (lines 83 / 84, 95 / 96). See the batch README.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_STLP_STRING_FIND
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_SEARCH
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_EXPLODE
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_LHHTTP2
+-#define FABLE_RETAIL_LHHTTP2_SCOREBOARD
+-#define FABLE_RETAIL_LHHTTP2_DOCUMENT
+-#include "engine/CTCHeroOnlineScoreboard.h"
+-#include "stlport/fable_string_bodies.h"
+-
+-void* __cdecl operator new[](unsigned int);
+-void __cdecl operator delete[](void*) throw();
+-
+-namespace {
+-void FABLE_FASTCALL DecipherMorsel(unsigned long* v,unsigned long* w,unsigned long* k)
+-{
+-    unsigned long v0=v[0],v1=v[1];
+-    unsigned long sum=0xc6ef3720,delta=0x9e3779b9;
+-    for(unsigned long i=0;i<32;++i) {
+-        v1-=(((v0<<4)^(v0>>5))+v0)^(sum+k[(sum>>11)&3]);
+-        sum-=delta;
+-        v0-=(((v1<<4)^(v1>>5))+v1)^(sum+k[sum&3]);
+-    }
+-    w[0]=v0;w[1]=v1;
+-}
+-}
++// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/55/global_EncipherMorsel_0055e040.cpp b/rebuild/src/compiled/00/55/global_EncipherMorsel_0055e040.cpp
+index 75bf96adca..d93fc6a865 100644
+--- a/rebuild/src/compiled/00/55/global_EncipherMorsel_0055e040.cpp
++++ b/rebuild/src/compiled/00/55/global_EncipherMorsel_0055e040.cpp
+@@ -9,37 +9,5 @@
+ //   __uninitialized_copy 0x00568E70 -- are __fastcall without a spelling; Explode grades DIFFER(472v653) without /Gr).
+ // Text: the landed 0x00563480 file's same-TU text with Ego_d.pdb's names; the morsels' declarations split over two lines as Ego_d's
+ //   line table has them (lines 83 / 84, 95 / 96). See the batch README.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_STLP_STRING_FIND
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_SEARCH
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_EXPLODE
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_LHHTTP2
+-#define FABLE_RETAIL_LHHTTP2_SCOREBOARD
+-#define FABLE_RETAIL_LHHTTP2_DOCUMENT
+-#include "engine/CTCHeroOnlineScoreboard.h"
+-#include "stlport/fable_string_bodies.h"
+-
+-void* __cdecl operator new[](unsigned int);
+-void __cdecl operator delete[](void*) throw();
+-
+-namespace {
+-void FABLE_FASTCALL EncipherMorsel(unsigned long* v,unsigned long* w,unsigned long* k)
+-{
+-    unsigned long v0=v[0],v1=v[1];
+-    unsigned long sum=0,delta=0x9e3779b9;
+-    for(unsigned long i=0;i<32;++i) {
+-        v0+=(((v1<<4)^(v1>>5))+v1)^(sum+k[sum&3]);
+-        sum+=delta;
+-        v1+=(((v0<<4)^(v0>>5))+v0)^(sum+k[(sum>>11)&3]);
+-    }
+-    w[0]=v0;w[1]=v1;
+-}
+-}
++// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/55/global_StdDecryptString_0055f140.cpp b/rebuild/src/compiled/00/55/global_StdDecryptString_0055f140.cpp
+index 9919d42049..b42422791d 100644
+--- a/rebuild/src/compiled/00/55/global_StdDecryptString_0055f140.cpp
++++ b/rebuild/src/compiled/00/55/global_StdDecryptString_0055f140.cpp
+@@ -1,4 +1,5 @@
+ // StdDecryptString(const std::string& text, const std::string& key) -- (anonymous namespace) decrypt a narrow STL string: fill a zeroed char vector of size(), run DecryptBuffer (CryptoMatic mode 1) from the text into it with the key, and return the first `length` decrypted bytes as a new string
++// Flags: /Gr
+ // Leaf: ?StdDecryptString@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0055F140, 170 bytes, `ret 4` (/Gr __fastcall: the hidden std::string result in
+ //   ecx, &text in edx, &key on the stack). Byte twin of StdEncryptString 0x0055F090 (no +32, mode 1).
+@@ -21,126 +22,5 @@
+ //   0x00567560), `_M_range_initialize` (the landed 0x00567D00 body) and `_M_throw_length_error` (landed 0x00565A30);
+ //   they let the local string reuse the vector's frame slot and keep both start pointers in registers.
+ // Shape: as StdEncryptString: `vector<char> buffer(size, 0)`, a named local string, `return result;`.
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-extern "C" void* __cdecl memset(void* dest, int value, unsigned int count);
+-#pragma intrinsic(memset)
+-extern "C" int __cdecl puts(const char* text);                // 0x00BFEAF2
+-extern "C" __declspec(noreturn) void __cdecl abort();        // 0x00BFEAEC
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+-
+-namespace std {
+-struct input_iterator_tag { input_iterator_tag() { } };
+-struct forward_iterator_tag : input_iterator_tag { forward_iterator_tag() { } };
+-struct bidirectional_iterator_tag : forward_iterator_tag { bidirectional_iterator_tag() { } };
+-struct random_access_iterator_tag : bidirectional_iterator_tag { random_access_iterator_tag() { } };
+-
+-template <class T> class char_traits { };
+-template <class T> class allocator {
+-public:
+-    allocator() { }
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    unsigned int max_size() const { return (unsigned int)(-1) / sizeof(T); }
+-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
+-};
+-
+-template <class T, class A> struct _STLP_alloc_proxy : A {
+-    T _M_data;
+-    _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
+-};
+-
+-template <class C, class Tr, class A> class basic_string {   // STLport 4.x: start, finish, end of storage
+-public:
+-    C* _M_start;                                                // +0x00
+-    C* _M_finish;                                               // +0x04
+-    _STLP_alloc_proxy<C*, A> _M_end_of_storage;                 // +0x08
+-
+-    template <class It> basic_string(It f, It l, const A& a = A()) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (C*)0)
+-    {
+-        _M_range_initialize(f, l);
+-    }
+-    basic_string(const basic_string& s) : _M_start(0), _M_finish(0), _M_end_of_storage(A(), (C*)0)
+-    {
+-        _M_range_initialize(s._M_start, s._M_finish);
+-    }
+-    ~basic_string() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    template <class It> void _M_range_initialize(It f, It l) { _M_range_initialize(f, l, random_access_iterator_tag()); }
+-    __declspec(noinline) __declspec(noreturn) void _M_throw_length_error() const   // 0x00565A30 (same-TU body)
+-    {
+-        puts("basic_string");
+-        abort();
+-    }
+-    unsigned int max_size() const { return _M_end_of_storage.max_size() - 1; }
+-    void _M_allocate_block(unsigned int n)
+-    {
+-        if (n <= max_size() + 1 && n > 0) {
+-            _M_start = _M_end_of_storage.allocate(n);
+-            _M_finish = _M_start;
+-            _M_end_of_storage._M_data = _M_start + n;
+-        }
+-        else
+-            _M_throw_length_error();
+-    }
+-    static C* __copy_trivial(const C* first, const C* last, C* result)
+-    {
+-        return last == first ? result : (C*)memmove(result, first, (last - first) * sizeof(C)) + (last - first);
+-    }
+-    void _M_terminate_string() { *_M_finish = 0; }
+-private:
+-    template <class It> __declspec(noinline) void _M_range_initialize(It f, It l, const forward_iterator_tag&)   // <char*> 0x00567D00 (same-TU body)
+-    {
+-        int n = l - f;
+-        _M_allocate_block(n + 1);
+-        _M_finish = __copy_trivial(f, l, _M_start);
+-        _M_terminate_string();
+-    }
+-public:
+-    const C* c_str() const { return _M_start; }
+-    unsigned int size() const { return _M_finish - _M_start; }
+-};
+-typedef basic_string<char, char_traits<char>, allocator<char> > string;
+-
+-inline char* uninitialized_fill_n(char* first, unsigned int n, const char& val)
+-{
+-    memset(first, (unsigned char)val, n);
+-    return first + n;
+-}
+-
+-template <class T, class A = allocator<T> > class vector {      // STLport 4.x: start, finish, end of storage
+-public:
+-    T* _M_start;                                                // +0x00
+-    T* _M_finish;                                               // +0x04
+-    _STLP_alloc_proxy<T*, A> _M_end_of_storage;                 // +0x08
+-
+-    __declspec(noinline) vector(unsigned int n, const T& val, const A& a = A())   // 0x00567560 (same-TU body)
+-        : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0)
+-    {
+-        _M_start = _M_end_of_storage.allocate(n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + n;
+-        _M_finish = uninitialized_fill_n(_M_start, n, val);
+-    }
+-    ~vector() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    T& operator[](unsigned int n) { return *(_M_start + n); }
+-};
+-}
+-
+-namespace {
+-int __fastcall CryptoMatic(const char* source, char* destination, int length, const char* key, char decrypt);   // 0x0055E2C0
+-int __fastcall EncryptBuffer(const char* source, char* destination, int length, const char* key)   // 0x0055E4F0
+-{
+-    return CryptoMatic(source, destination, length, key, 0);
+-}
+-int __fastcall DecryptBuffer(const char* source, char* destination, int length, const char* key)   // 0x0055E510
+-{
+-    return CryptoMatic(source, destination, length, key, 1);
+-}
+-
+-std::string __fastcall StdDecryptString(const std::string& text, const std::string& key)
+-{
+-    std::vector<char> buffer(text.size(), 0);
+-    int length = DecryptBuffer(text.c_str(), &buffer[0], text.size(), key.c_str());
+-    std::string result(&buffer[0], &buffer[0] + length);
+-    return result;
+-}
+-}
+\ No newline at end of file
++// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/55/global_StdEncryptString_0055f090.cpp b/rebuild/src/compiled/00/55/global_StdEncryptString_0055f090.cpp
+index 1e76b66073..3ebc787d3d 100644
+--- a/rebuild/src/compiled/00/55/global_StdEncryptString_0055f090.cpp
++++ b/rebuild/src/compiled/00/55/global_StdEncryptString_0055f090.cpp
+@@ -1,4 +1,5 @@
+ // StdEncryptString(const std::string& text, const std::string& key) -- (anonymous namespace) encrypt a narrow STL string: fill a zeroed char vector of size()+32, run EncryptBuffer (CryptoMatic mode 0) from the text into it with the key, and return the first `length` encrypted bytes as a new string
++// Flags: /Gr
+ // Leaf: ?StdEncryptString@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0055F090, 170 bytes (176 with padding), `ret 4` (/Gr __fastcall: the hidden
+ //   std::string result in ecx, &text in edx, &key on the stack).
+@@ -25,126 +26,5 @@
+ //   Without them the frame is 0x1c bytes and every field is re-read (174v170).
+ // Shape: `vector<char> buffer(size + 32, 0)` (the char 0 temporary at esp+13h), a named local string from
+ //   [&buffer[0], &buffer[0] + length), `return result;` (copy into the hidden result, then both destructors).
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-extern "C" void* __cdecl memset(void* dest, int value, unsigned int count);
+-#pragma intrinsic(memset)
+-extern "C" int __cdecl puts(const char* text);                // 0x00BFEAF2
+-extern "C" __declspec(noreturn) void __cdecl abort();        // 0x00BFEAEC
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+-
+-namespace std {
+-struct input_iterator_tag { input_iterator_tag() { } };
+-struct forward_iterator_tag : input_iterator_tag { forward_iterator_tag() { } };
+-struct bidirectional_iterator_tag : forward_iterator_tag { bidirectional_iterator_tag() { } };
+-struct random_access_iterator_tag : bidirectional_iterator_tag { random_access_iterator_tag() { } };
+-
+-template <class T> class char_traits { };
+-template <class T> class allocator {
+-public:
+-    allocator() { }
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    unsigned int max_size() const { return (unsigned int)(-1) / sizeof(T); }
+-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
+-};
+-
+-template <class T, class A> struct _STLP_alloc_proxy : A {
+-    T _M_data;
+-    _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
+-};
+-
+-template <class C, class Tr, class A> class basic_string {   // STLport 4.x: start, finish, end of storage
+-public:
+-    C* _M_start;                                                // +0x00
+-    C* _M_finish;                                               // +0x04
+-    _STLP_alloc_proxy<C*, A> _M_end_of_storage;                 // +0x08
+-
+-    template <class It> basic_string(It f, It l, const A& a = A()) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (C*)0)
+-    {
+-        _M_range_initialize(f, l);
+-    }
+-    basic_string(const basic_string& s) : _M_start(0), _M_finish(0), _M_end_of_storage(A(), (C*)0)
+-    {
+-        _M_range_initialize(s._M_start, s._M_finish);
+-    }
+-    ~basic_string() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    template <class It> void _M_range_initialize(It f, It l) { _M_range_initialize(f, l, random_access_iterator_tag()); }
+-    __declspec(noinline) __declspec(noreturn) void _M_throw_length_error() const   // 0x00565A30 (same-TU body)
+-    {
+-        puts("basic_string");
+-        abort();
+-    }
+-    unsigned int max_size() const { return _M_end_of_storage.max_size() - 1; }
+-    void _M_allocate_block(unsigned int n)
+-    {
+-        if (n <= max_size() + 1 && n > 0) {
+-            _M_start = _M_end_of_storage.allocate(n);
+-            _M_finish = _M_start;
+-            _M_end_of_storage._M_data = _M_start + n;
+-        }
+-        else
+-            _M_throw_length_error();
+-    }
+-    static C* __copy_trivial(const C* first, const C* last, C* result)
+-    {
+-        return last == first ? result : (C*)memmove(result, first, (last - first) * sizeof(C)) + (last - first);
+-    }
+-    void _M_terminate_string() { *_M_finish = 0; }
+-private:
+-    template <class It> __declspec(noinline) void _M_range_initialize(It f, It l, const forward_iterator_tag&)   // <char*> 0x00567D00 (same-TU body)
+-    {
+-        int n = l - f;
+-        _M_allocate_block(n + 1);
+-        _M_finish = __copy_trivial(f, l, _M_start);
+-        _M_terminate_string();
+-    }
+-public:
+-    const C* c_str() const { return _M_start; }
+-    unsigned int size() const { return _M_finish - _M_start; }
+-};
+-typedef basic_string<char, char_traits<char>, allocator<char> > string;
+-
+-inline char* uninitialized_fill_n(char* first, unsigned int n, const char& val)
+-{
+-    memset(first, (unsigned char)val, n);
+-    return first + n;
+-}
+-
+-template <class T, class A = allocator<T> > class vector {      // STLport 4.x: start, finish, end of storage
+-public:
+-    T* _M_start;                                                // +0x00
+-    T* _M_finish;                                               // +0x04
+-    _STLP_alloc_proxy<T*, A> _M_end_of_storage;                 // +0x08
+-
+-    __declspec(noinline) vector(unsigned int n, const T& val, const A& a = A())   // 0x00567560 (same-TU body)
+-        : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0)
+-    {
+-        _M_start = _M_end_of_storage.allocate(n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + n;
+-        _M_finish = uninitialized_fill_n(_M_start, n, val);
+-    }
+-    ~vector() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    T& operator[](unsigned int n) { return *(_M_start + n); }
+-};
+-}
+-
+-namespace {
+-int __fastcall CryptoMatic(const char* source, char* destination, int length, const char* key, char decrypt);   // 0x0055E2C0
+-int __fastcall EncryptBuffer(const char* source, char* destination, int length, const char* key)   // 0x0055E4F0
+-{
+-    return CryptoMatic(source, destination, length, key, 0);
+-}
+-int __fastcall DecryptBuffer(const char* source, char* destination, int length, const char* key)   // 0x0055E510
+-{
+-    return CryptoMatic(source, destination, length, key, 1);
+-}
+-
+-std::string __fastcall StdEncryptString(const std::string& text, const std::string& key)
+-{
+-    std::vector<char> buffer(text.size() + 32, 0);
+-    int length = EncryptBuffer(text.c_str(), &buffer[0], text.size(), key.c_str());
+-    std::string result(&buffer[0], &buffer[0] + length);
+-    return result;
+-}
+-}
+\ No newline at end of file
++// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0.cpp b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0.cpp
+index 0be073ce7c..c8f2c650bf 100644
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0.cpp
+@@ -16,135 +16,5 @@
+ //   __uninitialized_copy 0x00568E70 -- are __fastcall without a spelling; Explode grades DIFFER(472v653) without /Gr).
+ // Text: the landed 0x00563480 file's same-TU text with Ego_d.pdb's names; the morsels' declarations split over two lines as Ego_d's
+ //   line table has them (lines 83 / 84, 95 / 96). See the batch README.
+-// B_VECFILL_1 (2026-12-22): FABLE_RETAIL_STLP_FILL_CHAR and FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22 added: this object's copies of the vector<char> fill constructor and of _M_fill_insert now equal their homes 0x00567560 and 0x004110D0; the graded function does not change.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_STLP_STRING_FIND
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_SEARCH
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_EXPLODE
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_FILL_CHAR
+-#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_LHHTTP2
+-#define FABLE_RETAIL_LHHTTP2_SCOREBOARD
+-#define FABLE_RETAIL_LHHTTP2_DOCUMENT
+-#include "engine/CTCHeroOnlineScoreboard.h"
+-#include "stlport/fable_string_bodies.h"
+-
+-void* __cdecl operator new[](unsigned int);
+-void __cdecl operator delete[](void*) throw();
+-
+-namespace {
+-// Fidelity: same-TU strong definition of 0x0055E040 (retail TU-mate)
+-void FABLE_FASTCALL EncipherMorsel(unsigned long* v,unsigned long* w,unsigned long* k)
+-{
+-    unsigned long v0=v[0],v1=v[1];
+-    unsigned long sum=0,delta=0x9e3779b9;
+-    for(unsigned long i=0;i<32;++i) {
+-        v0+=(((v1<<4)^(v1>>5))+v1)^(sum+k[sum&3]);
+-        sum+=delta;
+-        v1+=(((v0<<4)^(v0>>5))+v0)^(sum+k[(sum>>11)&3]);
+-    }
+-    w[0]=v0;w[1]=v1;
+-}
+-// Fidelity: same-TU strong definition of 0x0055E180 (retail TU-mate)
+-void FABLE_FASTCALL DecipherMorsel(unsigned long* v,unsigned long* w,unsigned long* k)
+-{
+-    unsigned long v0=v[0],v1=v[1];
+-    unsigned long sum=0xc6ef3720,delta=0x9e3779b9;
+-    for(unsigned long i=0;i<32;++i) {
+-        v1-=(((v0<<4)^(v0>>5))+v0)^(sum+k[(sum>>11)&3]);
+-        sum-=delta;
+-        v0-=(((v1<<4)^(v1>>5))+v1)^(sum+k[sum&3]);
+-    }
+-    w[0]=v0;w[1]=v1;
+-}
+-// Fidelity: same-TU strong definition of 0x0055E2C0 (retail TU-mate)
+-int FABLE_FASTCALL CryptoMatic(const char* data,char* enc,int dlen,const char* key,char mode)
+-{
+-    unsigned long keylength=strlen(key);
+-    char* keycopy=new char[keylength+1];
+-    unsigned long cryptuse[4]={0xaa9c,0xccc3,0xffcf,0xbbbb};
+-    long t=4;
+-    int retsize=0;
+-    memset(keycopy,0,keylength+1);
+-    for(int c=0;c<keylength;++c)
+-        keycopy[c]=(char)(key[keylength-c]*(c+1));
+-    cryptuse[2]=keycopy[1];
+-    cryptuse[3]=keycopy[0];
+-    cryptuse[1]=keycopy[2];
+-    cryptuse[0]=keycopy[3];
+-    char* oldenc=enc;
+-    if(mode==0) {
+-        memcpy(enc,&dlen,4);enc+=4;
+-    } else {
+-        memcpy(&retsize,data,4);
+-        if(retsize>dlen+10) {
+-            int mod=dlen%8;
+-            dlen-=mod;
+-            retsize=dlen;
+-        }
+-        data+=4;dlen-=4;
+-    }
+-    for(;dlen>=8;dlen-=8) {
+-        if(mode==0)EncipherMorsel((unsigned long*)data,(unsigned long*)enc,cryptuse);
+-        else DecipherMorsel((unsigned long*)data,(unsigned long*)enc,cryptuse);
+-        data+=8;enc+=8;
+-        if(t>=keylength)t=0;
+-        cryptuse[0]+=keycopy[t++];
+-        if(t>=keylength)t=0;
+-        cryptuse[1]-=keycopy[t++];
+-        if(t>=keylength)t=0;
+-        cryptuse[2]+=keycopy[t++];
+-        if(t>=keylength)t=0;
+-        cryptuse[3]-=keycopy[t++];
+-    }
+-    if(dlen>0) {
+-        unsigned long indata[2]={0,0};
+-        memcpy(indata,data,dlen);
+-        if(mode==0)EncipherMorsel(indata,(unsigned long*)enc,cryptuse);
+-        else DecipherMorsel(indata,(unsigned long*)enc,cryptuse);
+-        enc+=8;
+-    }
+-    if(mode==0)retsize=enc-oldenc;
+-    delete[] keycopy;
+-    return retsize;
+-}
+-// Fidelity: same-TU strong definition of 0x00560920 (retail TU-mate)
+-int FABLE_FASTCALL Explode(std::string& input,const std::string& token,std::vector<std::string>& ret)
+-{
+-    unsigned int startpos=0;
+-    unsigned int findpos=0;
+-    do {
+-        findpos=input.find(token,startpos);
+-        if(findpos!=std::string::npos) {
+-            std::string newstr=input.substr(startpos,findpos-startpos);
+-            ret.push_back(newstr);
+-            startpos=findpos+token.length();
+-        }
+-    } while(findpos!=std::string::npos);
+-    return ret.size();
+-}
+-}
+-
+-int CTCHeroOnlineScoreboard::GetDecryptedDocument(std::vector<std::string>& r_decrypted_lines,const CCharString& key)
+-{
+-    unsigned long docsize=PHttp->GetDocumentSize();
+-    if(docsize!=0) {
+-        std::vector<char> encrypted_doc(docsize+1,0);
+-        PHttp->GetDocument(&encrypted_doc[0]);
+-        std::vector<char> decrypted_doc;
+-        decrypted_doc.resize(docsize+1);
+-        int decrypted_size=CryptoMatic(&encrypted_doc[0],&decrypted_doc[0],docsize,key.GetAsCharArray(),1);
+-        std::string doc_str(decrypted_doc.begin(),decrypted_doc.end());
+-        int count=Explode(doc_str,std::string("\r\n"),r_decrypted_lines);
+-        return count;
+-    }
+-    return -1;
+-}
++// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/src/compiled/00/56/global_Explode_00560920.cpp b/rebuild/src/compiled/00/56/global_Explode_00560920.cpp
+index dfe9f412e1..e9945c5e2a 100644
+--- a/rebuild/src/compiled/00/56/global_Explode_00560920.cpp
++++ b/rebuild/src/compiled/00/56/global_Explode_00560920.cpp
+@@ -13,40 +13,5 @@
+ //   __uninitialized_copy 0x00568E70 -- are __fastcall without a spelling; Explode grades DIFFER(472v653) without /Gr).
+ // Text: the landed 0x00563480 file's same-TU text with Ego_d.pdb's names; the morsels' declarations split over two lines as Ego_d's
+ //   line table has them (lines 83 / 84, 95 / 96). See the batch README.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_STLP_STRING_FIND
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_SEARCH
+-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_EXPLODE
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+-#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SCOREBOARD
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_LHHTTP2
+-#define FABLE_RETAIL_LHHTTP2_SCOREBOARD
+-#define FABLE_RETAIL_LHHTTP2_DOCUMENT
+-#include "engine/CTCHeroOnlineScoreboard.h"
+-#include "stlport/fable_string_bodies.h"
+-
+-void* __cdecl operator new[](unsigned int);
+-void __cdecl operator delete[](void*) throw();
+-
+-namespace {
+-int FABLE_FASTCALL Explode(std::string& input,const std::string& token,std::vector<std::string>& ret)
+-{
+-    unsigned int startpos=0;
+-    unsigned int findpos=0;
+-    do {
+-        findpos=input.find(token,startpos);
+-        if(findpos!=std::string::npos) {
+-            std::string newstr=input.substr(startpos,findpos-startpos);
+-            ret.push_back(newstr);
+-            startpos=findpos+token.length();
+-        }
+-    } while(findpos!=std::string::npos);
+-    return ret.size();
+-}
+-}
++// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
+diff --git a/rebuild/tests/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0_test.cpp b/rebuild/tests/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0_test.cpp
+index d2dbb882e7..c51612e327 100644
+--- a/rebuild/tests/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0_test.cpp
++++ b/rebuild/tests/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0_test.cpp
+@@ -1,10 +1,38 @@
+-// Behaviour test for CTCHeroOnlineScoreboard::GetDecryptedDocument (0x00560BB0): links the row object. Its same-TU TU-mates (EncipherMorsel,
++// Behaviour test for CTCHeroOnlineScoreboard::GetDecryptedDocument (0x00560BB0): compiles the unit's source with the
++// test, because EASY_KEY and MD5 (used by other functions of the unit) have anonymous-namespace names no other object can define. The TU-mates (EncipherMorsel,
+ // DecipherMorsel, CryptoMatic, Explode) and the STLport template bodies run for real; the HTTP connection's GetDocumentSize / GetDocument
+ // are /alternatename stand-ins that log every call. Each document is the test's own mode-0 encryption of a known text (the reference
+ // XTEA / CryptoMatic encoder below, written from the TU's algorithm), so the row must decrypt with the key it is given and split the
+ // result at every CRLF. Checked: the return value (-1 with no document, else the vector's total size), the lines appended (the tail after
+ // the last CRLF dropped, earlier entries kept), the stand-ins' `this` (the PHttp pointer at +0x0C), the call counts, and that the
+ // GetDocument buffer arrives zero-filled in its own malloc block one byte longer than the document (_msize).
++#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"
++#include <string.h>
++#include <malloc.h>
++namespace { CCharString EASY_KEY((const char*)0, 0); CCharString FABLE_FASTCALL MD5(const CCharString& text) { return text; } }   // not reached
++extern "C" void __cdecl StubNotReached() { puts("FAIL stand-in reached"); exit(1); }   // for what only the other functions of the unit call
++extern "C" void* __fastcall StubStringCtor(void* self, int, const char*, long) { *(void**)self = 0; return self; }   // EASY_KEY, before main
++extern "C" void __fastcall StubStringDtor(void*) { }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StubStringCtor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StubStringDtor@4")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?Get@CUserProfileManager@@SIAAV1@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??1LHHttp2@LHNetworkLib@@QAE@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:??1LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:??0LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GFCharStringToInt@@YIJABVCCharString@@@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVCCharString@@_N@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@PBD@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@0@Z=_StubNotReached")
++#pragma comment(linker, "/alternatename:?GetAsLowerCase@CCharString@@QBE?AV1@XZ=_StubNotReached")
+ #include <stdio.h>
+ #include <string.h>
+ #include <stdlib.h>

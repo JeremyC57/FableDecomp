@@ -1,0 +1,13 @@
+// _global::EncipherMorsel(unsigned long* v, unsigned long* w, unsigned long* k) -- XTEA-encrypts one 64-bit block (32 rounds, 128-bit key)
+// Flags: /Gr
+// Leaf: ?EncipherMorsel@?A0x082b92a4@@YIXPAK00@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0055E040, 312 bytes, __fastcall (ecx = v, edx = w, [esp+4] = k), `ret 4`. Grade: MATCH.
+// Identity: Ego_r.pdb / FableWin.pdb ?EncipherMorsel@?A0xf010c0d0@@YIXPAK00@Z (anonymous namespace). Ego_d.pdb locals v, w, k, v0, delta, sum, v1, i.
+// TU: the scoreboard crypto TU (Ego_d.pdb line-table file id 2880; retail order EncipherMorsel 0x0055E040, DecipherMorsel 0x0055E180,
+//   CryptoMatic 0x0055E2C0, Explode 0x00560920, GetDecryptedDocument 0x00560BB0). All five rows share this define block and /Gr: the
+//   retail TU is a __fastcall-default one (the anonymous-namespace helpers and the STLport instances it calls -- search 0x00567120,
+//   __uninitialized_copy 0x00568E70 -- are __fastcall without a spelling; Explode grades DIFFER(472v653) without /Gr).
+// Text: the landed 0x00563480 file's same-TU text with Ego_d.pdb's names; the morsels' declarations split over two lines as Ego_d's
+//   line table has them (lines 83 / 84, 95 / 96). See the batch README.
+// B_SCOREBOARD_1 (2026-12-22): Ego_r.pdb and FableWin.pdb have this function in the object of LogOnToRegistrationServer (0x00560D00), whose landed text holds the same body; the row is that file. Bytes unchanged.
+#include "../src/compiled/00/56/CTCHeroOnlineScoreboard_LogOnToRegistrationServer_00560d00.cpp"

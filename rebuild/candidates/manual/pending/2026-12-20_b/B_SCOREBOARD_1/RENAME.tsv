@@ -1,0 +1,8 @@
+old	new	address	note
+?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	0055fb80	the self (respell_batch)
+??0CHttpResponse@LHNetworkLib@@QAE@XZ	??0LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ	0055fb80	the call / reference to 0x00569C50 (respell_batch)
+??1CHttpResponse@LHNetworkLib@@QAE@XZ	??1LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ	0055fb80	the call / reference to 0x00569D30 (respell_batch)
+?ParseResponseLine@LHHttp2@LHNetworkLib@@QAEJPAUCHttpResponse@2@@Z	?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z	0055fb80	the call / reference to 0x00840B60 (respell_batch)
+?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAEJXZ	?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	0055fb80	the call / reference to 0x0083EFE0 (respell_batch)
+?ReceiveResponseHeaders@LHHttp2@LHNetworkLib@@QAEJXZ	?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	0055fb80	the call / reference to 0x00840740 (respell_batch)
+?SendRequest@LHHttp2@LHNetworkLib@@QAEJXZ	?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	0055fb80	the call / reference to 0x008405F0 (respell_batch)
