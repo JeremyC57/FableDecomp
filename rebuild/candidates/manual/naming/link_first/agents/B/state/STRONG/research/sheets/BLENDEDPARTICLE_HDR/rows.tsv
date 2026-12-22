@@ -1,0 +1,16 @@
+address	source file	local model today	takes the header	name change	risk	alt/	test edit	claim
+008ee790	rebuild/src/compiled/00/8e/CMaterialDef_GetBlendedSwordHitEffect_008ee790.cpp	four members	yes	none in src/; alt/ also ends the private ?find@CBlendedEffectMap@@... of 008ee890	low	yes	no	free, to claim
+008ee890	rebuild/src/compiled/00/8e/stdRbtreelongstdpairconstlongCBlendedParticleEffectSetstdSelect1ststdpairconstlo_find_008ee890.cpp	opaque 4-byte class	yes	none	low: find never reads the value	no	no	A IN FLIGHT (TH1)
+00469381	rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryIn_00469381.cpp	members, constructor, TransferBinaryIn	yes	none	low; frame row, see SHEET.md	no	no	ours (B_SH_SCALAR_READERS)
+00469345	rebuild/src/compiled/00/46/CBlendedParticleEffectSet_TransferBinaryOut_00469345.cpp	members, TransferBinaryOut; local CDataOutputStream	yes, and engine/CDataOutputStream.h	none	low	no	no	free, to claim
+00469309	rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryOut_00469309.cpp	members, TransferBinaryOut; local map, stream, traits	yes	SELF: CDataOutputStream& and the 4-argument map	LOW-MEDIUM (src/), low (alt/)	yes	no	free, to claim
+00469435	rebuild/src/compiled/00/46/stdpairlongCBlendedParticleEffectSet_pair_00469435.cpp	members, constructor; local pair	yes	none	low	no	no	free, to claim
+0046944c	rebuild/src/compiled/00/46/CBlendedParticleEffectSet_TransferBinaryIn_0046944c.cpp	members, TransferBinaryIn; local CDataInputStream stays	yes	none	low	no	no	free, to claim
+00469639	rebuild/src/compiled/00/46/stdRbtree_Minsert_00469639.cpp	four members	yes	none	low	no	no	free, to claim
+004695b3	rebuild/src/compiled/00/46/stdRbtree_insertunique_004695b3.cpp	four members	yes	none	low	no	no	free, to claim
+00450fac	rebuild/src/compiled/00/45/CTCCarryable_OnKill_00450fac.cpp	four members	yes	label only (tables.tsv)	low	no	no	A IN FLIGHT (LF23)
+0045c212	rebuild/src/compiled/00/45/stdRbtree_Mcopy_0045c212.cpp	four members	yes	none	low	no	no	free, to claim
+0045c19f	rebuild/src/compiled/00/45/stdRbtree_operator_0045c19f.cpp	four members	yes	none	low	no	no	free, to claim
+0045c2a2	rebuild/src/compiled/00/45/stdRbtree_Mcreatenode_0045c2a2.cpp	four members	yes	none	low	no	no	free, to claim
+0045185f	rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_0045185f.cpp	none today; the text of B_DEFDTOR_1 brings a one-line model	yes, after B_DEFDTOR_1	none: B_DEFDTOR_1 gives it the tree destructor name	low	no	no	ours, B_DEFDTOR_1 AT A
+00450747	rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_00450747.cpp	none (extra row, callee of 00450fac)	yes	SELF: _M_erase of this tree	low: form of the landed 004508d6, same 45 bytes apart from the call	no	no	free, to claim
