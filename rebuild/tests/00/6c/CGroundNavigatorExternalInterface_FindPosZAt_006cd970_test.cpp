@@ -1,7 +1,9 @@
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_VIRTUAL_MODEL
+#include "engine/C3DVector.h"
 #include "engine/CGroundNavigatorExternalInterface.h"
 #include <cstdio>
 
-class C3DVector { public: float x, y, z; };
 class CThingCreatureBase { public: float GetHeightZBelowAt(const C3DVector& pos, bool flag, bool b) const; };
 
 static const C3DVector* g_expect_pos;
@@ -17,19 +19,19 @@ float CThingCreatureBase::GetHeightZBelowAt(const C3DVector& pos, bool flag, boo
     return g_ret;
 }
 
-float __fastcall CGroundNavigatorExternalInterface_FindPosZAt(CGroundNavigatorExternalInterface* self, void* edx, const C3DVector& pos, bool b);
-
 int main()
 {
-    CGroundNavigatorExternalInterface self;
-    self.Creature = (CThingCreatureBase*)0x12345678;
-    C3DVector pos = { 1.0f, 2.0f, 3.0f };
+    // The class has virtual members defined in other rows: the object is raw storage and the call is qualified, so no vtable is needed.
+    unsigned long storage[3] = { 0, 0, 0 };
+    CGroundNavigatorExternalInterface* self = (CGroundNavigatorExternalInterface*)storage;
+    self->Creature = (CThingCreatureBase*)0x12345678;
+    C3DVector pos; pos.X = 1.0f; pos.Y = 2.0f; pos.Z = 3.0f;
     g_expect_pos = &pos;
     g_expect_b = true;
-    float r = CGroundNavigatorExternalInterface_FindPosZAt(&self, 0, pos, true);
+    float r = self->CGroundNavigatorExternalInterface::FindPosZAt(pos, true);
     if (r != g_ret) { printf("BAD ret "); return 1; }
     g_expect_b = false;
-    r = CGroundNavigatorExternalInterface_FindPosZAt(&self, 0, pos, false);
+    r = self->CGroundNavigatorExternalInterface::FindPosZAt(pos, false);
     if (r != g_ret) { printf("BAD ret2 "); return 1; }
     printf("OK_006cd970 ");
     return 0;

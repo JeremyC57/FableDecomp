@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00661d20	split_fixable	->	agree_pdb	1	?GetNavigationLevelAt@CThingCreatureBase@@QBEJABVC3DVector@@@Z
+MOVE	006cd970	rtti_identified	->	agree_pdb	1	?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z
+MOVE	006cda00	rtti_identified	->	agree_pdb	1	?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z
+MOVE	006cda50	rtti_identified	->	agree_pdb	1	?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ
+MOVE	006cdae0	rtti_identified	->	agree_pdb	1	?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+MOVE	006ce650	rtti_identified	->	agree_pdb	1	?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ
+MOVE	006ce670	split_fixable	->	agree_pdb	1	??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
