@@ -47,8 +47,8 @@ address	leaf
 01215b00	?GetCount@?$PKCMailbox@PAVCCodaFrame@@@@QAEJXZ
 01215b20	??0CLockedRingBuffer@@QAE@J@Z
 01215b40	??1CLockedRingBuffer@@QAE@XZ
-01215b80	
-01215b88	
+01215b80	?SubmitFrame@CCodaFrameStreamer@@UAEXPAVCCodaFrame@@@Z
+01215b88	?SubmitFrame@CCodaFrameStreamer@@UAEXPAVCCodaFrame@@@Z
 01215b9a	??1CCodaFrameStreamer@@UAE@XZ
 01215ba2	??1CCodaFrameStreamer@@UAE@XZ
 01215bad	??1CCodaFrameStreamer@@UAE@XZ
