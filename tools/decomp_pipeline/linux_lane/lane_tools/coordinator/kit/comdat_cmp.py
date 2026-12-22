@@ -6,7 +6,9 @@ symbols and COMDAT selection, compared on the two objects, not by form).
 (N1_TOOLS3) Options, for a HEAD copy compared with a kit's copy of the same function under the kit's respells (land_check step 5's
 owner debt check): --sym-b=NAME  the symbol's name in b.obj (default <symbol>); --map=TSV  `old<TAB>new` lines (a header line `old new`
 is skipped) applied to b's relocation target names; --norm-anon  the 8 hex digits of `?A0x` anonymous-namespace tokens are dropped from
-relocation names on both sides. Without options the comparison and output are unchanged."""
+relocation names on both sides. Without options the comparison and output are unchanged.
+A `$L<number>` target in the function's own section (switch tables) is compared by its offset there, shown as `$L@+<offset>`: the compiler numbers
+these labels per object, so the name says nothing (account B, 2026-12-22). A `$L` label in another section is still compared by name."""
 import sys, struct, hashlib, re
 def read(path, want):
     d = open(path, 'rb').read()
@@ -18,10 +20,11 @@ def read(path, want):
             off = struct.unpack_from('<I', r, 4)[0]; e = d.index(b'\0', strt + off); return d[strt + off:e].decode('latin1')
         return r.rstrip(b'\0').decode('latin1')
     secs = [struct.unpack_from('<8sIIIIIIHHI', d, 20 + opt + k * 40) for k in range(nsec)]
-    syms = {}; sel = {}; i = 0
+    syms = {}; sel = {}; lab = {}; i = 0
     while i < nsym:
         o = symp + i * 18; name = nm(o); val, sec, typ, cls, naux = struct.unpack_from('<IhHBB', d, o + 8)
         syms[i] = name
+        if re.fullmatch(r'\$L\d+', name) and sec > 0: lab[i] = (sec, val)
         if cls == 3 and naux and val == 0 and sec > 0 and name.startswith('.'):
             sel.setdefault(sec, struct.unpack_from('<B', d, o + 18 + 14)[0])
         if name == want and sec > 0 and cls == 2: hit = (sec, val)
@@ -29,7 +32,7 @@ def read(path, want):
     sec, val = hit; s = secs[sec - 1]; size, ptr, rel, nrel = s[3], s[4], s[5], s[7]
     raw = d[ptr:ptr + size]
     rels = [struct.unpack_from('<IIH', d, rel + 10 * k) for k in range(nrel)]
-    rels = [(va, ty, syms.get(si, '?')) for va, si, ty in rels]
+    rels = [(va, ty, f'$L@+{lab[si][1]:x}' if si in lab and lab[si][0] == sec else syms.get(si, '?')) for va, si, ty in rels]
     return dict(selection=sel.get(sec), size=size, value=val, bytes=hashlib.sha1(raw).hexdigest(), relocs=rels)
 opt = {o.split('=', 1)[0]: (o.split('=', 1)[1] if '=' in o else True) for o in sys.argv[1:] if o.startswith('--')}
 sym, a, b = [o for o in sys.argv[1:] if not o.startswith('--')][:3]; x, y = read(a, sym), read(b, opt.get('--sym-b', sym)); same = True
