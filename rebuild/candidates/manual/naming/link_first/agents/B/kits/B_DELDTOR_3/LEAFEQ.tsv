@@ -1,0 +1,36 @@
+address	head_leaf	new_leaf	map_old	map_new
+00451b07	??1list_T_00451b07@std@@QAE@XZ	??1?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ	?clear@list_T_00451b07@std@@QAEXXZ	?clear@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAEXXZ
+00453de0	??0CCombatAbilityBlockingData@@QAE@JJ@Z	??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z	??0CCombatAbilityData_Calls@@QAE@J@Z	??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+00453de0	??0CCombatAbilityBlockingData@@QAE@JJ@Z	??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z	??0CRetailSet_WeaponClass@@QAE@XZ	??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+00453e16	?GetCombatAbilityDataType@CCombatAbilityBlockingData_Methods@@QAEHXZ	?GetCombatAbilityDataType@CCombatAbilityBlockingData@@UBE?AW4ECombatAbilityDataType@@XZ
+00453e1a	??1CCombatAbilityBlockingData@@UAE@XZ	??1CCombatAbilityBlockingData@@UAE@XZ	??1?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ	??1?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+004549b2	??_GCCombatAbilityBlockingData@@QAEPAXI@Z	??_GCCombatAbilityBlockingData@@UAEPAXI@Z	??1CCombatAbilityBlockingData@@QAE@XZ	??1CCombatAbilityBlockingData@@UAE@XZ
+00465c54	?Transfer@CCombatAbilityBlockDefBase@@UAEXAAVCPersistContext@@@Z	?Transfer@CCombatAbilityBlockDefBase@@UAEXAAVCPersistContext@@@Z
+00739760	??0CCombatAbilityBlockingData_Retail@@QAE@ABU0@@Z	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	??_7CCombatAbilityData_Retail@@6B@	??_7CCombatAbilityData@@6B@
+00739760	??0CCombatAbilityBlockingData_Retail@@QAE@ABU0@@Z	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	??_7CCombatAbilityBlockingData_Retail@@6B@	??_7CCombatAbilityBlockingData@@6B@
+00739760	??0CCombatAbilityBlockingData_Retail@@QAE@ABU0@@Z	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	??0CRetailSet_EWeaponClass@@QAE@ABU0@@Z	??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABV01@@Z
+009bdbe0	??0CThreadedFileCallback@@QAE@XZ	??0CThreadedFileCallback@@QAE@XZ
+009bdc30	?ScalarDeletingDestructor@CThreadedFileCallback@@QAEPAXI@Z	??_GCThreadedFileCallback@@UAEPAXI@Z	?Dtor@CThreadedFileCallback@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ
+009d5d30	??0CBankFileAsyncData@@AAE@PAXKAAVCBankFileAsync@@@Z	??0CBankFileAsyncData@@AAE@PAXKAAVCBankFileAsync@@@Z
+009d5df0	??0CBankFileAsyncData@@AAE@KKPAVCMovableResourceMemoryPool@@AAVCBankFileAsync@@@Z	??0CBankFileAsyncData@@AAE@KKPAVCMovableResourceMemoryPool@@AAVCBankFileAsync@@@Z
+009d61f0	??1CBankFileAsyncData@@UAE@XZ	??1CBankFileAsyncData@@UAE@XZ	??_7CThreadedFileRequest@@6B@	??_7CMovableResource@@6B@
+009d61f0	??1CBankFileAsyncData@@UAE@XZ	??1CBankFileAsyncData@@UAE@XZ	??_7CBankFileAsyncData@@6BCThreadedFileRequest@@@	??_7CBankFileAsyncData@@6BCMovableResource@@@
+009d61f0	??1CBankFileAsyncData@@UAE@XZ	??1CBankFileAsyncData@@UAE@XZ	??_7CBankFileAsyncData@@6BCBaseClassNonCopyable@@@	??_7CBankFileAsyncData@@6BCThreadedFileCallback@@@
+009d61f0	??1CBankFileAsyncData@@UAE@XZ	??1CBankFileAsyncData@@UAE@XZ	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+009d61f0	??1CBankFileAsyncData@@UAE@XZ	??1CBankFileAsyncData@@UAE@XZ	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ
+009d61f0	??1CBankFileAsyncData@@UAE@XZ	??1CBankFileAsyncData@@UAE@XZ	?Lock@CCriticalSectionLock_Retail@@QAEXXZ	?Lock@CCriticalSectionLock@@QAEXXZ
+009d61f0	??1CBankFileAsyncData@@UAE@XZ	??1CBankFileAsyncData@@UAE@XZ	?Unlock@CCriticalSectionLock_Retail@@QAEXXZ	?Release@CCriticalSectionLock@@QAEXXZ
+009d61f0	??1CBankFileAsyncData@@UAE@XZ	??1CBankFileAsyncData@@UAE@XZ	?erase@CAsyncDataSet@@QAEIABQAVCBankFileAsyncData@@@Z	?erase@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAEIABQAVCBankFileAsyncData@@@Z
+009d80a0	?Override_009d8180@CMulti_009d8180@@W3AEXXZ	??_ECBankFileAsyncData@@W3AEPAXI@Z	?Override_009d8180@CMulti_009d8180@@UAEXXZ	??_ECBankFileAsyncData@@UAEPAXI@Z
+009d8180	?CBankFileAsyncData_scalar_deleting_destructor@@YIPAXPAVCBankFileAsyncData@@HI@Z	??_GCBankFileAsyncData@@UAEPAXI@Z	?CBankFileAsyncData_dtor@@YIXPAVCBankFileAsyncData@@@Z	??1CBankFileAsyncData@@UAE@XZ
+00add1c0	??0CLHFileCompletionCallback@@QAE@PAX0@Z	??0CLHFileCompletionCallback@@QAE@PAX0@Z
+00add240	?Read@CLHFile@@UAE_NKKKPAX0PAVCFileReadCallback@LHA@@@Z	?Read@CLHFile@@UAE_NKKKPAX0PAVCFileReadCallback@LHA@@@Z
+00add5d0	?CLHFileCompletionCallback_scalar_deleting_destructor@@YIPAXPAUCLHFileCompletionCallback@@HI@Z	??_GCLHFileCompletionCallback@@UAEPAXI@Z	?CLHFileCompletionCallback_dtor@@YIXPAUCLHFileCompletionCallback@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00be5ca0	?InvalidateEdge@CLandscapeBackgroundPatchMethods@@QAEXJ@Z	?InvalidateEdge@CLandscapeBackgroundPatch@@QAEXW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+00be6090	??1Patch@Native@@UAE@XZ	??1CLandscapeBackgroundPatch@@UAE@XZ	??1EdgeStrip@Native@@QAE@XZ	??1CPatchTesselationEdgeStrip@@UAE@XZ
+00be6090	??1Patch@Native@@UAE@XZ	??1CLandscapeBackgroundPatch@@UAE@XZ	??_7Movable@Native@@6B@	??_7CMovableResource@@6B@
+00be6090	??1Patch@Native@@UAE@XZ	??1CLandscapeBackgroundPatch@@UAE@XZ	??_7Patch@Native@@6B@	??_7CLandscapeBackgroundPatch@@6B@
+00be65a0	?RelocateData@CLandscapeBackgroundPatch_RelocateData@@QAEXJPAX0J@Z	?RelocateData@CLandscapeBackgroundPatch@@UAEXJPAX0J@Z
+00d1fa00	?Main@CBanditFirstWave@CQ_BreakSiegeScript@NScript@@EAEXXZ	?Main@CBanditFirstWave@CQ_BreakSiegeScript@NScript@@EAEXXZ	??_7CBase@@6B@	??_7CBaseClass@@6B@
+00d85b40	?Main@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	?Main@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	??_7CBase@@6B@	??_7CBaseClass@@6B@
+00d9f6c0	?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@EAEXXZ	?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@EAEXXZ	??_7CBase@@6B@	??_7CBaseClass@@6B@

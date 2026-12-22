@@ -3302,3 +3302,9 @@ B's own review: 23 of 23 rows recompiled and match, 31 references with 0 BAD and
 
 21 rows. 0x00C33400 is _CODA_GetCaps@4 and only refers to g_SalCaps (0x0139C988); its own 160-byte block is gone, so the link takes retail's words from the data object. Four more globals keep retail's first value, wrong constants of the streaming font, the experience multiplier and the Vorbis todB are retail's now, and 0x00C36150 is CSemaphore::Wait (it was taken for a string comparison). Gate `KIT_B_DATAVALUES_2_GATES_PASS` at eb2d94976f, 6 expected moves, none worse; one new header, libpk/CSemaphore.h.
 B's own review: 21 of 21 rows recompiled and match, 258 references with 0 BAD and 0 BAD VALUE; the constants and first values read again in the exe and equal; 0x00A76A80 keeps the one differing copy it has at HEAD.
+
+## 2026-12-22, B: B_DELDTOR_3 handed over
+
+28 rows: deleting destructors and virtual slots of CLandscapeBackgroundPatch, CBankFileAsyncData, CThreadedFileCallback, CLHFileCompletionCallback and CCombatAbilityBlockingData, and three script functions whose class tables were wrong. Gate `KIT_B_DELDTOR_3_GATES_PASS` at 9752b487c7, 29 expected moves, none worse; five add-only opt-ins in four headers; seven homes change from strong to pick-any. Cured clashes of HEAD: 0x009D5D30, 0x009D5DF0, 0x00ADD1C0 and 0x00ADD240 against 0x009BDBE0.
+One wrong binding goes: ~set<EWeaponClass> stood at 0x00451B07, which is ~_Rb_tree; the exe has it as the 5-byte jump at 0x0045358B. A comparison against HEAD's table still shows that copy as differing in six rows; with the kit's table it equals 0x0045358B.
+B's own review: 28 of 28 rows recompiled and match, 282 references with 0 BAD and 0 BAD VALUE; apart from the case above no differing copy gained, the script rows and 0x00465C54 lose five. After the gate the README got one sentence on 0x00D9F6C0 (state of HEAD), nothing else.

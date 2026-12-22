@@ -1,0 +1,4 @@
+symbol	shape	source	note
+??_GCMovableResource@@UAEPAXI@Z	addr:009d5110	B_DELDTOR_3	slot 0 of the CMovableResource class table 0x0129B860, which 0x009D61F0 and 0x00BE6090 store; no landed row
+??_GCLandscapeBackgroundPatch@@UAEPAXI@Z	addr:00be8e60	B_DELDTOR_3	slot 0 of the CLandscapeBackgroundPatch class table 0x012A803C, which 0x00BE6090 stores; no landed row
+??1?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ	addr:0045358b	B_DELDTOR_3	the 5-byte jump to ~_Rb_tree 0x00451B07 that directly follows set<EWeaponClass>::set() 0x00453572; no call or jump reaches it; no landed row
