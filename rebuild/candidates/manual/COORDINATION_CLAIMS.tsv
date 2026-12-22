@@ -2818,3 +2818,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00c74130,00c740b0,00c74030,00c73fc0,00c741c0,00c742c0,00c74230,00c88bf0,00c88b20,00c88ab0,00c88a50,00c88cd0,00c88d80,00c88d10	naming	claimed	B_REVERB_1: block kernels of CReverbFns and CReverbFnsSSE, slots of 012bf02c and its SSE table
 2026-12-22	B	00c73fb0,00c88a40	naming	claimed	B_REVERB_1: slot 0 of the CReverbFns and CReverbFnsSSE tables, released by A
 2026-12-22	B	rebuild/include/engine/CReverbFnsSSE.h	naming	claimed	B_REVERB_1: add-only opt-in FABLE_RETAIL_CREVERBFNSSSE_CTOR_DECL
+2026-12-22	B	00c763c0	naming	claimed	B_REVERB_1: CReverbFns::operator new
