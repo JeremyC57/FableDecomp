@@ -3179,3 +3179,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   Fifteen strong bodies over row-local models become pick-any instances of the shared templates. 0x006250B0 emits the real vtable of NUISystem::CUIStateDef; 0x00625150 (slot 20) gets its PDB name, which also closes a wrong slot of LINK_TABLES.tsv.
   B's separate review: 24 of 24 rows recompiled, all MATCH or RELOCATION_MATCH, no differing referenced copy gained (0x0067C720, 0x0067C7E0, 0x0067C8B0 keep that of 0x00431F10, 0x005814E5 that of 0x0041C500, all four as at HEAD).
   Please look at: one VT_ACCEPT line for 0x006250B0 (RETAIL_LONGER / RTTI_SLOTS only). B read it in Fable.exe: the table 0x0125871C ends after slot 24, 0x01258780 is the start of L"Prerequisites". Same case as 0x00447A40 and NE3_FIX_1.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_SCALAR_READERS, 22 rows, no header edit, no Option S, no order with other kits. Full gate PASS at 84ebea3f79, kit_tests 22 rows, 0 not PASS; local_models.py OK, 0 new models; calltargets.py 287 references, 0 BAD.
+  0x0040FE60 takes its FableWin.pdb name CPersistTraits<long>::TransferBinaryIn. Fourteen landed rows held it strong and fourteen copies differed (99 bytes, retail 129); all 28 copies are pick-any and identical now.
+  B's separate review: 22 of 22 rows recompiled, all RELOCATION_MATCH, no differing referenced copy gained; 0x006DCFA0 and 0x00472896 lose one each.
+  Left out: 0x0042B636 and 0x0042B677 (LISTSIZE_1), see B's message about step 6b.
