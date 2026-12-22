@@ -1,0 +1,66 @@
+Tests of the deleting destructors: each path broken on its own in a scratch copy (dtest_out.py = kit_tests.py on drafts, with the program's output shown).
+nofree: the flags-0 path expects g_freed 1 instead of 0. free: the flags-1 path expects g_freed 0 instead of 1. result: the returned pointer is compared with another block. The other paths stay as in the kit.
+== broken: nofree path
+   output: 00c09b20 FAIL no-free path exit 1
+00c09b20 FAIL
+   output: 00c242b0 FAIL no-free path exit 1
+00c242b0 FAIL
+   output: 00c242d0 FAIL no-free path exit 1
+00c242d0 FAIL
+   output: 00c242f0 FAIL no-free path exit 1
+00c242f0 FAIL
+   output: 00c30a50 FAIL no-free path exit 1
+00c30a50 FAIL
+   output: 00c366a0 FAIL no-free path exit 1
+00c366a0 FAIL
+   output: 00c46500 FAIL no-free path exit 1
+00c46500 FAIL
+KIT_TESTS t_brk_k51_nofree 7 rows, 7 not PASS
+== broken: free path
+   output: 00c09b20 FAIL free path exit 1
+00c09b20 FAIL
+   output: 00c242b0 FAIL free path exit 1
+00c242b0 FAIL
+   output: 00c242d0 FAIL free path exit 1
+00c242d0 FAIL
+   output: 00c242f0 FAIL free path exit 1
+00c242f0 FAIL
+   output: 00c30a50 FAIL free path exit 1
+00c30a50 FAIL
+   output: 00c366a0 FAIL free path exit 1
+00c366a0 FAIL
+   output: 00c46500 FAIL free path exit 1
+00c46500 FAIL
+KIT_TESTS t_brk_k51_free 7 rows, 7 not PASS
+== broken: result path
+   output: 00c09b20 FAIL result, flags 0 | 00c09b20 FAIL result, flags 1 exit 1
+00c09b20 FAIL
+   output: 00c242b0 FAIL result, flags 0 | 00c242b0 FAIL result, flags 1 exit 1
+00c242b0 FAIL
+   output: 00c242d0 FAIL result, flags 0 | 00c242d0 FAIL result, flags 1 exit 1
+00c242d0 FAIL
+   output: 00c242f0 FAIL result, flags 0 | 00c242f0 FAIL result, flags 1 exit 1
+00c242f0 FAIL
+   output: 00c30a50 FAIL result, flags 0 | 00c30a50 FAIL result, flags 1 exit 1
+00c30a50 FAIL
+   output: 00c366a0 FAIL result, flags 0 | 00c366a0 FAIL result, flags 1 exit 1
+00c366a0 FAIL
+   output: 00c46500 FAIL result, flags 0 | 00c46500 FAIL result, flags 1 exit 1
+00c46500 FAIL
+KIT_TESTS t_brk_k51_result 7 rows, 7 not PASS
+== the tests of the kit
+   output: PASS_00c09b20 exit 0
+00c09b20 PASS
+   output: CLandscapeBackgroundPatch_00c242b0_TEST PASS exit 0
+00c242b0 PASS
+   output: CLandscapeBackgroundPatch_00c242d0_TEST PASS exit 0
+00c242d0 PASS
+   output: CLandscapeBackgroundPatch_00c242f0_TEST PASS exit 0
+00c242f0 PASS
+   output: PASS_00c30a50 exit 0
+00c30a50 PASS
+   output: PASS_00c366a0 exit 0
+00c366a0 PASS
+   output: PASS_00c46500 exit 0
+00c46500 PASS
+KIT_TESTS t_brk_k51_ok 7 rows, 0 not PASS
