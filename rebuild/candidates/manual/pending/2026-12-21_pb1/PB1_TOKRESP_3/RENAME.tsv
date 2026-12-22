@@ -1,4 +1,0 @@
-old	new	address	note
-?Run@T@@QAEXXZ	?InitCreaturePosition@CThingAICreature@@QAEXXZ	006d5ac0	the self (respell_batch)
-?Destroy@Pair@@QAEXXZ	?ClearQueues@CAnimateThing@@QAEXXZ	0070d510	the self (respell_batch)
-?Run@T@@QAEXXZ	?Process@CAIStateGroupBase@@QAEXXZ	008fcf30	the self (respell_batch)

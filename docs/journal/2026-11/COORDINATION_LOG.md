@@ -2947,3 +2947,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 30 of 30 rows recompiled, no differing copy.
   Please look at: 0x00592D97 lands as an implicit copy constructor (four conditions in the README); 0x00580928 (standin -> split_unknown) and 0x00F359F0 (split_unknown -> split_fixable) do not end in agree, the README says why; 0x0057A3A2 needs respell_batch.py of 1eba439abf or later for a rebuild.
   Order: B_CAMERATAG_1 (not built yet) lands after this kit, because this kit gives the camera-tag helper names back.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_33, 20 rows, 17 tracker moves, no Option S. Full gate PASS at 639fa7b5f8, kit_tests 20 rows, 0 not PASS; step 6b counts 6 definers, 6 identical.
+  B's separate review: 20 of 20 rows recompiled, no differing copy.
+  Please look at: 0x006153C0 goes from split_unknown to split_fixable and stays open; B still has to decide between ~list and ~_List_base for it. 0x008E3EB0 does not move yet, because 0x008DDD70 was taken out and still binds its stand-in name.
