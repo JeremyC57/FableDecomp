@@ -1,0 +1,119 @@
+address	group	status	current_self	method	lead	extra	claimed_by
+0041cc70	1	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00428d80	1	agree_unverified	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+004405d0	1	standin	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00440cb0	1	standin	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00440d40	1	standin	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+004453e0	1	standin	_Forward	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (i/)		
+0044ac20	1	agree_unverified	@DeleteIfSet@4	hand:verify_name	agree_unverified: a name exists, needs its proof		
+00453210	1	agree_unverified	?GetLookDirection@CTCCameraPointScripted@@QAEPAV1@PAVC3DVector@@PAVCRightHandedSet@@@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+0045ce06	1	rtti_identified		hand:verify_name	rtti_identified: a name exists, needs its proof		
+0046b46e	1	agree_unverified	?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCDataOutputStream@@PBVCMusicEntry@@@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+0046b545	1	agree_unverified	?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCMemoryDataInputStream@@PAVCMusicEntry@@@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+0047c880	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+0047cae0	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+004adff0	1	agree_unverified	??1CRetailTree_erase004ad690@@QAE@XZ	hand:verify_name	agree_unverified: a name exists, needs its proof		
+004ae2f0	1	standin	_Forward	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (i/)		
+004c3620	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+004c4cd0	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+004cfd80	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+0051d2d0	1	standin	_Forward	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (i/)		
+00528340	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00528b40	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+0052e0a0	1	standin	?FindInTreeRange@@YI?AUSTreeIterator@@U1@0ABJ@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (i/)		
+00535320	1	standin	?FindInTreeRange@@YI?AUSTreeIterator@@U1@0ABJ@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (i/)		
+0053e880	1	standin		hand:callee_fixes_T	callee_evidence:??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ		
+0056e450	1	agree_unverified	??1CRetailTree_erase0056de50@@QAE@XZ	hand:verify_name	agree_unverified: a name exists, needs its proof		
+005790fc	1	standin	?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (i/)		
+005ba222	1	agree_unverified	?SetMiniMapRegionExitTextOffsetX@@YIPAVCRegion@@PAV1@@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+005fe830	1	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+0065e935	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ		
+006b5870	1	agree_unverified	?OnDie@CTCMapwho@@QAEXXZ	hand:verify_name	agree_unverified: a name exists, needs its proof		
+007108e0	1	rtti_identified		hand:verify_name	rtti_identified: a name exists, needs its proof		
+007220f0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextu		
+00726610	2	agree_unverified	?for_each@@YI?AVCApplyAdditionalPlayerImpulseIfTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+0072a430	1	agree_unverified	?GetPointType_CTCCameraPointFixedPoint_@@YI_NPAVCTCCameraPointDefinitionBase@@PAXPAPAV1@@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+00756720	1	agree_unverified	??1CRetailTree_erase00755e80@@QAE@XZ	hand:verify_name	agree_unverified: a name exists, needs its proof		
+00783e60	1	agree_unverified	??1CRetailTree_erase00782fe0@@QAE@XZ	hand:verify_name	agree_unverified: a name exists, needs its proof		
+00788da3	1	standin		hand:callee_fixes_T	callee_evidence:??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z;shape:other;shape:template_self		
+007cbc20	1	standin	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00808aa0	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+0084a950	1	agree_unverified	@Is_94b330@8	hand:verify_name	agree_unverified: a name exists, needs its proof		
+008fda24	1	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00945fd0	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00946020	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00946d40	1	standin	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@@Z	hand:callee_fixes_T	callee_evidence:??RCIsCandleNeedingChanging@@QBE_NABV?$CIntelligentPointer@V;shape:other;shape:templ		
+00953890	1	agree_unverified	?OnDie@@YIXPAVCTCInventoryItem@@@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+009d31b0	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+009d8180	2	rtti_identified	?CBankFileAsyncData_scalar_deleting_destructor@@YIPAXPAVCBankFileAsyncData@@HI@Z	hand:verify_name	rtti_identified: a name exists, needs its proof		
+00a21b20	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00a22060	1	standin	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00a5ee40	1	rtti_identified	?Set@C@@QAEXAAUP@@@Z	hand:verify_name	rtti_identified: a name exists, needs its proof		
+00a632f0	1	rtti_identified	?Set@C@@QAEXAAUP@@@Z	hand:verify_name	rtti_identified: a name exists, needs its proof		
+00a96ae0	1	agree_unverified	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+00a98600	1	standin	?f@@YIPAHPAXHH@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00aacd80	1	standin	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00ac4410	1	standin	_Forward	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (i/)		
+00af3a40	1	agree_unverified	?Add@CVectorMap_NamedEntry@@QAEXABVCCharString@@ABUSNamedEntry@@@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+00af5890	1	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00afe900	1	standin	_Forward	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (i/)		
+00b4a4a0	2	rtti_identified	?CEngineLightingManager_scalar_deleting_destructor@@YIPAXPAVCEngineLightingManager@@HI@Z	hand:verify_name	rtti_identified: a name exists, needs its proof		
+00b84200	1	standin	?f@@YIPAHPAXHH@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00b982b0	1	standin	?f@@YIPAHPAXHH@Z	hand:callee_fixes_T	GEN4 AGENT_ROWS route: callee_fixes_T (T/iii)		
+00b9e570	1	rtti_identified	?U@C@@QAEXAAUP@@K@Z	hand:verify_name	rtti_identified: a name exists, needs its proof	slot_name_check: ?Update@CEngineInternalPrimitiveMorphedStaticMesh@@UAEXABVCEnginePrimitive@@K@Z	
+00ba81b0	1	rtti_identified		hand:verify_name	rtti_identified: a name exists, needs its proof		
+00bd2b70	1	rtti_identified	?U@C@@QAEXAAUP@@K@Z	hand:verify_name	rtti_identified: a name exists, needs its proof	slot_name_check: ?Update@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z	
+00bd2d50	1	rtti_identified	?U@C@@QAEXAAUP@@K@Z	hand:verify_name	rtti_identified: a name exists, needs its proof	slot_name_check: ?Update@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z	
+00bd9a40	1	rtti_identified		hand:verify_name	rtti_identified: a name exists, needs its proof		
+00bd9a70	1	rtti_identified		hand:verify_name	rtti_identified: a name exists, needs its proof		
+00bdaf60	2	rtti_identified	?CEngineLandscapeMemoryManager_scalar_deleting_destructor@@YIPAXPAVCEngineLandscapeMemoryManager@@HI@Z	hand:verify_name	rtti_identified: a name exists, needs its proof		
+00c162a0	2	agree_unverified	?_Cons_val_fwd@AllocOuter@@QAEXPAUPair@@0@Z	hand:verify_name	agree_unverified: a name exists, needs its proof		
+00c1aea0	1	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00c3b650	1	agree_unverified	?OnReadFinished@CActiveFile@@QAEXXZ	hand:verify_name	agree_unverified: a name exists, needs its proof		
+00c3c370	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00c8a540	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00c8c240	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00c931d0	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00c9c000	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00c9c1e0	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00ca02b0	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00cb2f80	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00cb3420	3	agree_unverified		hand:verify_name	agree_unverified: a name exists, needs its proof		
+00ce1250	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00d7c440	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00d7c6d0	1	standin	?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	hand:callee_fixes_T	callee_evidence:??1?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$all		
+00d7fc10	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00d82370	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00d84600	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00d84b20	1	standin	?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	hand:callee_fixes_T	callee_evidence:??1?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$all		
+00d896e0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00d8aae0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00d91710	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00d9dac0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00da0130	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00da84b0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00db8680	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00dc02d0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00dc8860	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00dcf8f0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00dd9460	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00ddc950	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00ddf060	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00dec730	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00def380	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00df36b0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00df4bb0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00dfc260	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00e05300	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00e64f80	1	standin		hand:callee_fixes_T	callee_evidence:??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@		
+00efa390	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00efaf00	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00efbb40	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00efc100	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00efdc10	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00eff740	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00f012d0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00f01e80	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00f09ca0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00f1ccb0	1	standin		hand:callee_fixes_T	callee_evidence:??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ		
+00f3f780	1	agree_unverified	??1CRetailVector_SBufferEntry12@@QAE@XZ	hand:verify_name	agree_unverified: a name exists, needs its proof		
