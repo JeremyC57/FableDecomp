@@ -2585,3 +2585,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00730a00,0077a180	naming	claimed	GetSubDef<CEntitySoundDef> kit: landed definers with a differing copy of home 0x0065F604 (builder B6)
 2026-12-22	B	00405bc0	naming	claimed	B_VECFILL_1: home of __copy_trivial_backward to pick-any with the vector<char> fill group (builder B6)
 2026-12-22	B	004a89d0,004adf40	naming	claimed	B_TESTQUEST_1: CTestQuest copy constructor to pick-any, asked for by A (its kit LF22_TINST_B1 waits for it), with its wrong binders
+2026-12-22	B	0071fcf0,00beeda0	naming	claimed	SR7:CTCHEROMORPH: landed rows with a differing copy of home 0x005BA48A (builder B6)
