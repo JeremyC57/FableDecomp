@@ -1,0 +1,881 @@
+diff --git a/rebuild/src/compiled/00/6b/global_Find006bcc10_006bcc10.cpp b/rebuild/src/compiled/00/6b/global_Find006bcc10_006bcc10.cpp
+index 8158eac8353..0f65afd711c 100644
+--- a/rebuild/src/compiled/00/6b/global_Find006bcc10_006bcc10.cpp
++++ b/rebuild/src/compiled/00/6b/global_Find006bcc10_006bcc10.cpp
+@@ -1,41 +1,8 @@
+-// std::find<long*> -- Dinkumware `_Find`: four-way unrolled scan with a switch on the remainder (4-byte elements)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BCC10, oracle length 112 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; mov ecx,edx ; push ebx ; sub ecx,eax ; push esi ; sar ecx,4 ; test ecx,ecx ; push edi ; mov edi,[esp+10h] ; jle T ; mov esi,[edi] ; L: cmp [eax],esi ; je F ; (three more compare/advance steps) ; add eax,4 ; dec ecx ; test ecx,ecx ; jg L ; T: mov ecx,edx ; sub ecx,eax ; sar ecx,2 ; dec ecx ; je C1 ; dec ecx ; je C2 ; dec ecx ; jne D ; (case 3, 2, 1 compares) ; D: mov eax,edx ; F: pop edi ; pop esi ; pop ebx ; ret 8
+-// The retail Dinkumware `find` for 4-byte scalar elements (__fastcall: first in ecx, last in
+-// edx, the value by reference on the stack; `ret 8` also pops an unused tag): a loop over groups
+-// of four comparisons (the value cached in a register) followed by a `switch` on the 0..3
+-// remaining elements. Written out by hand because the DDK headers are a different revision.
+-// One of 23 bodies of this shape.
+-struct CIteratorTag { };
+-
+-long* __fastcall Find_006bcc10(long* first, long* last, const long& value, CIteratorTag tag)
+-{
+-    long count;
+-    for (count = (last - first) >> 2; 0 < count; --count) {
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-    }
+-    switch (last - first) {
+-    case 3:
+-        if (*first == value) return first;
+-        ++first;
+-    case 2:
+-        if (*first == value) return first;
+-        ++first;
+-    case 1:
+-        if (*first == value) return first;
+-    case 0:
+-    default:
+-        break;
+-    }
+-    return last;
+-}
+\ No newline at end of file
++// std::__find<const long*, long>(first, last, value, const random_access_iterator_tag&) -- STLport 4.6 _algobase.c, four compares a trip.
++// Leaf: ??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006BCC10, 112 bytes, __fastcall, /O2.
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
++namespace std { template const long* FABLE_FASTCALL __find<const long*,long>(const long*,const long*,const long&,const random_access_iterator_tag&); }
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10.cpp
+index 8f26e41a705..625140514d2 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10.cpp
+@@ -57,38 +57,11 @@ struct CTCCombat_Calls {
+     void SetMeleeFlourishValid(bool valid);     // 0x00733E10
+ };
+ 
+-struct CIteratorTag { CIteratorTag() { } };
+-#pragma auto_inline(off)
+-// The out-of-line std::find instantiation @ 0x006BCC10 (STLport __find: four-way unrolled loop + remainder switch,
+-// __fastcall), defined in the TU with its real body so VC7.1 sees it reads only the range and the value.
+-__declspec(noinline) long* __fastcall Find(long* first, long* last, const long& value, const CIteratorTag&)
+-{
+-    long tripCount = (last - first) >> 2;
+-    for (; tripCount > 0; --tripCount) {
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-    }
+-    switch (last - first) {
+-    case 3:
+-        if (*first == value) return first;
+-        ++first;
+-    case 2:
+-        if (*first == value) return first;
+-        ++first;
+-    case 1:
+-        if (*first == value) return first;
+-    case 0:
+-    default:
+-        return last;
+-    }
+-}
+-#pragma auto_inline(on)
++// std::__find<const long*, long> 0x006BCC10: the shared body is visible to this TU, so VC7.1 sees it reads only the range and the value.
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
+ float __cdecl FloatLerpDummy();
+ 
+ struct CWorld_Calls {
+@@ -257,7 +230,7 @@ public:
+     long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+@@ -273,6 +246,6 @@ public:
+ 
+ long CTCHeroExperience::GetExperienceMultiplierFallbackIndex() const
+ {
+-    long* found = Find(PDef->FallbackMultipliers.begin(), PDef->FallbackMultipliers.end(), GetExperienceFallbackMultiplier(), CIteratorTag());
++    const long* found = std::__find((const long*)PDef->FallbackMultipliers.begin(), (const long*)PDef->FallbackMultipliers.end(), GetExperienceFallbackMultiplier(), std::random_access_iterator_tag());
+     return found - PDef->FallbackMultipliers.begin();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/82/CGuiControlTreePane_SortTreeRecursively_00827e40.cpp b/rebuild/src/compiled/00/82/CGuiControlTreePane_SortTreeRecursively_00827e40.cpp
+index 9aea8d8c772..4a07948e132 100644
+--- a/rebuild/src/compiled/00/82/CGuiControlTreePane_SortTreeRecursively_00827e40.cpp
++++ b/rebuild/src/compiled/00/82/CGuiControlTreePane_SortTreeRecursively_00827e40.cpp
+@@ -157,6 +157,6 @@ public:
+     mutable long      FirstNodeInSearch;                 
+     long GetNextNodeOnWayToRegion(long toRegion, const CRegionConnectionGraph& graph) const;
+ };
+-long g_RegionSearchID;
++extern long g_RegionSearchID;
+ 
+ template  std::_List_base<CRegionConnectionNode const *, std::allocator<CRegionConnectionNode const *> >::~_List_base<CRegionConnectionNode const *, std::allocator<CRegionConnectionNode const *> >();
+diff --git a/rebuild/src/compiled/00/82/CRegionConnectionNode_GetNextNodeOnWayToRegion_00828360.cpp b/rebuild/src/compiled/00/82/CRegionConnectionNode_GetNextNodeOnWayToRegion_00828360.cpp
+index 1d509194153..48a674589aa 100644
+--- a/rebuild/src/compiled/00/82/CRegionConnectionNode_GetNextNodeOnWayToRegion_00828360.cpp
++++ b/rebuild/src/compiled/00/82/CRegionConnectionNode_GetNextNodeOnWayToRegion_00828360.cpp
+@@ -51,7 +51,7 @@ public:
+     long GetNextNodeOnWayToRegion(long toRegion, const CRegionConnectionGraph& graph) const;
+ };
+ 
+-long g_RegionSearchID;                                 // 0x013847BC
++extern long g_RegionSearchID;                          // 0x013847BC (first value 1)
+ 
+ long CRegionConnectionNode::GetNextNodeOnWayToRegion(long toRegion, const CRegionConnectionGraph& graph) const
+ {
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_SetTradingPriceMult_0088fc00.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_SetTradingPriceMult_0088fc00.cpp
+index 544b8cbaf30..d19b8518f94 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_SetTradingPriceMult_0088fc00.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_SetTradingPriceMult_0088fc00.cpp
+@@ -11,7 +11,6 @@
+ #include "engine/CGameScriptInterface.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCAIScratchpad.h"
+-float CTCAIScratchpad::TradingPriceMult;
+ 
+ void CGameScriptInterface::SetTradingPriceMult(float mult)
+ {
+diff --git a/rebuild/src/compiled/00/99/global_InitExternalStrings_0099e260.cpp b/rebuild/src/compiled/00/99/global_InitExternalStrings_0099e260.cpp
+index 3e0de5f88ad..6e473705253 100644
+--- a/rebuild/src/compiled/00/99/global_InitExternalStrings_0099e260.cpp
++++ b/rebuild/src/compiled/00/99/global_InitExternalStrings_0099e260.cpp
+@@ -37,7 +37,7 @@ extern "C" int __fastcall RetrieveString(HINSTANCE module, unsigned int id, char
+ 
+ extern "C" HINSTANCE hStrings;                // 0x013BD6EC _hStrings (Ego_r.pdb S_PUB32 + Ego_d.pdb; engine/ErrorDialog.h declares it so; NF193 q4244, was g_hStringsDll)
+ HINSTANCE hStrings;
+-unsigned short gApplicationLanguage;                   // 0x0138E060 ?gApplicationLanguage@@3GA (Ego_d.pdb public; engine/ErrorDialog.h; NF183 q4243)
++extern unsigned short gApplicationLanguage;            // 0x0138E060 ?gApplicationLanguage@@3GA (Ego_d.pdb public; engine/ErrorDialog.h; NF183 q4243)
+ char g_ExceptionTitle[0x100];                  // 0x013BD1C8
+ char g_ExceptionText[0x100];                   // 0x013BD0C8
+ char g_EulaFileName[0x20];                     // 0x013BD2C8
+diff --git a/rebuild/src/compiled/00/9a/CStreamingFontBank_Render_009a25d0.cpp b/rebuild/src/compiled/00/9a/CStreamingFontBank_Render_009a25d0.cpp
+index b447e755fec..574992904cf 100644
+--- a/rebuild/src/compiled/00/9a/CStreamingFontBank_Render_009a25d0.cpp
++++ b/rebuild/src/compiled/00/9a/CStreamingFontBank_Render_009a25d0.cpp
+@@ -154,7 +154,7 @@ void CStreamingFontBank::Render(const CWideString& text, const C3DVector& pos, f
+             continue;
+         const CStreamingGlyphAdjustment* weight = glyphTextureCacheGlyphAdjustment + glyph->indices.AdjustmentIndex;
+         unsigned short cell = glyph->cachePos;
+-        float weight_scale = (float)weight->Scale * (1.0f / 64.0f);
++        float weight_scale = (float)weight->Scale * 0.01f;
+         if (c == 0x20) {
+             float advance = (float)(glyph->data.Advance) * weight_scale;
+             cursor_x += (float)(signed char)(long)(advance < 0.0f ? advance - 0.5f : advance + 0.5f);
+@@ -173,8 +173,8 @@ void CStreamingFontBank::Render(const CWideString& text, const C3DVector& pos, f
+         float y1 = height * glyph_scale + y0;
+         float advance = (float)(glyph->data.Advance) * weight_scale;
+         cursor_x += (float)(signed char)(long)(advance < 0.0f ? advance - 0.5f : advance + 0.5f);
+-        float u1 = width * (1.0f / 256.0f) + u;
+-        float v1 = height * (1.0f / 256.0f) + v;
++        float u1 = width * (1.0f / 1024.0f) + u;
++        float v1 = height * (1.0f / 512.0f) + v;
+         if (two_textures) {
+             float su0 = (x0 * inv_half_width - 1.0f) * CStreamingFontBank::AlphaMaskUVMul.X + CStreamingFontBank::AlphaMaskUVAdd.X;
+             float sv0 = (1.0f - y0 * inv_half_height) * CStreamingFontBank::AlphaMaskUVMul.Y + CStreamingFontBank::AlphaMaskUVAdd.Y;
+diff --git a/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp b/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp
+index 7b5979ca011..d3952b50388 100644
+--- a/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp
++++ b/rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp
+@@ -9,7 +9,10 @@
+ // Shape: same-TU stand-ins for find / resize let VC7.1 hoist the loop-invariant temporaries as retail's build did; the find key (`this` as a const node pointer) and resize's zero fill are loop-invariant temporaries stored once
+ //   before the loop; every list access goes through the virtual getter; the CSmallVector dtor is inline.
+ void __cdecl operator delete[](void* p);           // 0x00BFEB1C
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
+ struct CBaseClassNonCopyable {                     // vtable 0x0129A7C4
+ protected:
+     virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
+@@ -36,34 +39,6 @@ void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22
+ // Same-TU stand-ins (retail compiled these templates in this TU; VC7.1 uses what it knows of them): the STLport
+ // 4-way unrolled find 0x00A7D050 (as landed) and CSmallVector::resize 0x00A7DB10.
+ #pragma auto_inline(off)
+-const CANavQuadTreeNode** __fastcall find(const CANavQuadTreeNode** first, const CANavQuadTreeNode** last, const CANavQuadTreeNode* const& value, const random_access_iterator_tag&)
+-{
+-    long count;
+-    for (count = (last - first) >> 2; 0 < count; --count) {
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-    }
+-    switch (last - first) {
+-    case 3:
+-        if (*first == value) return first;
+-        ++first;
+-    case 2:
+-        if (*first == value) return first;
+-        ++first;
+-    case 1:
+-        if (*first == value) return first;
+-    case 0:
+-    default:
+-        break;
+-    }
+-    return last;
+-}
+ template <class T, int N> void CSmallVector<T, N>::resize(long size, const T& value)
+ {
+     if (size <= 0)
+@@ -106,7 +81,7 @@ CNavNavigableLeafNode::~CNavNavigableLeafNode()
+ {
+     for (const CANavQuadTreeNode** it = Neighbours.begin(); it != Neighbours.end(); ++it) {
+         CANavQuadTreeNode* neighbour = (CANavQuadTreeNode*)*it;
+-        const CANavQuadTreeNode** self = find(neighbour->GetNeighbours()->begin(), neighbour->GetNeighbours()->end(), this, random_access_iterator_tag());
++        const CANavQuadTreeNode** self = std::__find(neighbour->GetNeighbours()->begin(), neighbour->GetNeighbours()->end(), this, std::random_access_iterator_tag());
+         if (self - neighbour->GetNeighbours()->begin() < neighbour->GetNeighbours()->size() - 1)
+             swap(*self, (*neighbour->GetNeighbours())[neighbour->GetNeighbours()->size() - 1]);
+         CNodeNeighbours* list = neighbour->GetNeighbours();
+diff --git a/rebuild/src/compiled/00/a7/global_Find00a7d050_00a7d050.cpp b/rebuild/src/compiled/00/a7/global_Find00a7d050_00a7d050.cpp
+index f6eeefb9c45..ff6ba716914 100644
+--- a/rebuild/src/compiled/00/a7/global_Find00a7d050_00a7d050.cpp
++++ b/rebuild/src/compiled/00/a7/global_Find00a7d050_00a7d050.cpp
+@@ -1,41 +1,14 @@
+-// std::find<long*> -- Dinkumware `_Find`: four-way unrolled scan with a switch on the remainder (4-byte elements)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A7D050, oracle length 112 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; mov ecx,edx ; push ebx ; sub ecx,eax ; push esi ; sar ecx,4 ; test ecx,ecx ; push edi ; mov edi,[esp+10h] ; jle T ; mov esi,[edi] ; L: cmp [eax],esi ; je F ; (three more compare/advance steps) ; add eax,4 ; dec ecx ; test ecx,ecx ; jg L ; T: mov ecx,edx ; sub ecx,eax ; sar ecx,2 ; dec ecx ; je C1 ; dec ecx ; je C2 ; dec ecx ; jne D ; (case 3, 2, 1 compares) ; D: mov eax,edx ; F: pop edi ; pop esi ; pop ebx ; ret 8
+-// The retail Dinkumware `find` for 4-byte scalar elements (__fastcall: first in ecx, last in
+-// edx, the value by reference on the stack; `ret 8` also pops an unused tag): a loop over groups
+-// of four comparisons (the value cached in a register) followed by a `switch` on the 0..3
+-// remaining elements. Written out by hand because the DDK headers are a different revision.
+-// One of 23 bodies of this shape.
+-struct CIteratorTag { };
+-
+-long* __fastcall Find_00a7d050(long* first, long* last, const long& value, CIteratorTag tag)
+-{
+-    long count;
+-    for (count = (last - first) >> 2; 0 < count; --count) {
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-        if (*first == value) return first;
+-        ++first;
+-    }
+-    switch (last - first) {
+-    case 3:
+-        if (*first == value) return first;
+-        ++first;
+-    case 2:
+-        if (*first == value) return first;
+-        ++first;
+-    case 1:
+-        if (*first == value) return first;
+-    case 0:
+-    default:
+-        break;
+-    }
+-    return last;
+-}
+\ No newline at end of file
++// std::__find<const CANavQuadTreeNode**, CNavNavigableLeafNode*>(first, last, value, const random_access_iterator_tag&) -- STLport 4.6 _algobase.c.
++// Leaf: ??$__find@PAPBVCANavQuadTreeNode@@PAVCNavNavigableLeafNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0ABQAVCNavNavigableLeafNode@@ABUrandom_access_iterator_tag@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A7D050, 112 bytes, __fastcall, /O2. Callers 0x00A76A80, 0x00A780B0.
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CANAVQUADTREENODE
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
++#include "engine/C2DVector.h"
++#include "engine/CANavQuadTreeNode.h"
++#include "engine/CNavNavigableLeafNode.h"
++namespace std { template const CANavQuadTreeNode** FABLE_FASTCALL __find<const CANavQuadTreeNode**,CNavNavigableLeafNode*>(const CANavQuadTreeNode**,const CANavQuadTreeNode**,CNavNavigableLeafNode* const&,const random_access_iterator_tag&); }
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngine_GetOneOverTickRate_00aeaa00.cpp b/rebuild/src/compiled/00/ae/NParticleEngine_GetOneOverTickRate_00aeaa00.cpp
+index a0d9becbddf..96979ad0697 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngine_GetOneOverTickRate_00aeaa00.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngine_GetOneOverTickRate_00aeaa00.cpp
+@@ -2,15 +2,14 @@
+ // Leaf: ?GetOneOverTickRate@NParticleEngine@@YIMXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AEAA00, 7 bytes: fld dword [0x01399508]; ret (__fastcall, no `this`).
+ // Naming wave 35c: Ego_r.pdb + FableWin.pdb ?GetOneOverTickRate@NParticleEngine@@YIMXZ (the NParticleEngine accessor family 0x00AEAA00..0x00AEAB20 in
+-//   declaration order); the catalog carries the name. Was the stand-in `float GetMaxDrawDistance()` (old file global_GetMaxDrawDistance_00aeaa00.cpp); the data symbol is unchanged
+-//   (its retail name waits on the owner's cvdump).
+-extern float g_maxDrawDistance;                  // 0x01399508
++//   declaration order); the catalog carries the name. Was the stand-in `float GetMaxDrawDistance()` (old file global_GetMaxDrawDistance_00aeaa00.cpp); the data is ?OneOverTickRate@NParticleEngine@@3MA
++//   (Ego_d.pdb; first value 1 / 15), written by SetTickRate 0x00AEA9D0.
+ 
+ namespace NParticleEngine {
++extern float OneOverTickRate;                    // 0x01399508
++
+ float __fastcall GetOneOverTickRate()
+ {
+-    return g_maxDrawDistance;
++    return OneOverTickRate;
+ }
+ }
+-
+-float g_maxDrawDistance = 0.0f;
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngine_GetParticleUpdateRate_00aea9f0.cpp b/rebuild/src/compiled/00/ae/NParticleEngine_GetParticleUpdateRate_00aea9f0.cpp
+index f78c499982f..53acc066083 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngine_GetParticleUpdateRate_00aea9f0.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngine_GetParticleUpdateRate_00aea9f0.cpp
+@@ -2,8 +2,8 @@
+ // Leaf: ?GetTickRate@NParticleEngine@@YIJXZ
+ // Name: FableWin.pdb / Ego_r.pdb ?GetTickRate@NParticleEngine@@YIJXZ (the Set/GetTickRate, GetOneOverTickRate family); the body returns
+ //   the long at 0x01399504 (15), its neighbour 0x00AEAA00 the float 1/15 at 0x01399508 (GetOneOverTickRate), and every caller
+-//   (0x00B1DB00, 0x00B18AF0, 0x00B10220, 0x00B19C60) converts the result to the tick-rate float. Data symbol as established.
+-extern int g_value_01399504;   // 0x01399504
++//   (0x00B1DB00, 0x00B18AF0, 0x00B10220, 0x00B19C60) converts the result to the tick-rate float. Data symbol: Ego_d.pdb.
+ namespace NParticleEngine {
+-long __fastcall GetTickRate() { return g_value_01399504; }
++extern long TickRate;          // 0x01399504 ?TickRate@NParticleEngine@@3JA (Ego_d.pdb; first value 15)
++long __fastcall GetTickRate() { return TickRate; }
+ }
+diff --git a/rebuild/src/compiled/00/c2/PKCThread_Join_00c2a2a0.cpp b/rebuild/src/compiled/00/c2/PKCThread_Join_00c2a2a0.cpp
+index 759aab744a3..64f21078735 100644
+--- a/rebuild/src/compiled/00/c2/PKCThread_Join_00c2a2a0.cpp
++++ b/rebuild/src/compiled/00/c2/PKCThread_Join_00c2a2a0.cpp
+@@ -1,4 +1,4 @@
+-// PKCThread::Join() -- wait without a timeout on the waitable handle at +4 (0x00C36150 with INFINITE), sleep 20 ms (Sleep @ IAT 0x0143FE1C), close the thread handle at +0xc (CloseHandle @ IAT 0x0143FE30) and clear it
++// PKCThread::Join() -- wait without a timeout on the semaphore at +4 (0x00C36150 with INFINITE), sleep 20 ms (Sleep @ IAT 0x0143FE1C), close the thread handle at +0xc (CloseHandle @ IAT 0x0143FE30) and clear it
+ // Leaf: ?Join@PKCThread@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A2A0, length 40 bytes (+ int3 padding), thiscall `ret`.
+ // Identity (sweep1, 2026-10-25; FINDINGS chunk 433 "0xC2A2A0 CLocalDetailCacheMap::CloseStaticMap = PKCThread::Join"):
+@@ -13,16 +13,13 @@
+ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);          // IAT 0x0143FE1C
+ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);                  // IAT 0x0143FE30
+ 
+-struct CWaitableHandle {                           // 8 bytes: a Win32 handle
+-    void* m_handle;
+-    unsigned char _pad04[4];
+-    long Wait(unsigned long timeout);              // 0x00C36150: 1 when the wait timed out
+-};
++#include "libpk/CSemaphore.h"
+ 
+ class PKCThread {                                  // polymorphic worker thread
+ public:
+     virtual ~PKCThread();                          // slot 0
+-    CWaitableHandle m_finished;                    // +0x04
++    CSemaphore      m_finished;                    // +0x04
++    void*           m_pContext;                    // +0x08 (stored by the constructor 0x00C2A230)
+     void*           m_hThread;                     // +0x0c
+     void Join();
+ };
+diff --git a/rebuild/src/compiled/00/c3/StrPtr_operator_00c36150.cpp b/rebuild/src/compiled/00/c3/StrPtr_operator_00c36150.cpp
+index 34202a3b0af..58d24e427d9 100644
+--- a/rebuild/src/compiled/00/c3/StrPtr_operator_00c36150.cpp
++++ b/rebuild/src/compiled/00/c3/StrPtr_operator_00c36150.cpp
+@@ -1,15 +1,16 @@
+-// StrPtr::operator!=  retail 0x00c36150
+-// this in ecx points to a char* (the held string pointer); param is a char*.
+-// Body: r = (*g_cmp)(*this, rhs); return (r == 0x102) ? 1 : 0;
++// CSemaphore::Wait(unsigned long timeout) -- wait on the wrapped Win32 semaphore; 1 when the wait timed out
++// Leaf: ?Wait@CSemaphore@@QAEJK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36150, 27 bytes, thiscall `ret 4`.
++// Identity: the call goes through IAT 0x0143FEAC = KERNEL32 WaitForSingleObject (bound __imp__WaitForSingleObject@8); 0x102 is
++//   WAIT_TIMEOUT. `this` holds the handle at +0: the only caller 0x00C2A2A0 passes its member at +4, which the thread constructor
++//   0x00C2A230 builds with the landed CSemaphore constructor 0x00C36120; destructor 0x00C36140 and Release 0x00C36170 are next to it.
++//   The method name is descriptive (libpk, no PDB).
++// Label correction: the landed row was StrPtr::operator!= over a function pointer variable `g_cmp`; that address is the import slot.
++extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);   // IAT 0x0143FEAC
+ 
+-class StrPtr { public:
+-    char* p;
+-};
++#include "libpk/CSemaphore.h"
+ 
+-typedef int (__stdcall *CmpFn)(char*, char*);
+-CmpFn g_cmp;
+-
+-int __fastcall StrPtr_operator_ne(StrPtr* ptr, int /*edx*/, char* rhs)
++long CSemaphore::Wait(unsigned long timeout)
+ {
+-    return (*g_cmp)(ptr->p, rhs) == 0x102;
+-}
+\ No newline at end of file
++    return WaitForSingleObject(m_handle, timeout) == 0x102;      // WAIT_TIMEOUT
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_GetDefaults0139c988_00c33400.cpp b/rebuild/src/compiled/00/c3/unattributed_GetDefaults0139c988_00c33400.cpp
+index 0f38f797a2a..c056c7f6948 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_GetDefaults0139c988_00c33400.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_GetDefaults0139c988_00c33400.cpp
+@@ -1,19 +1,12 @@
+-// GetDefaults_0139c988(SBlock160& out) const -- copy the 160-byte default block at 0x0139C988 (40 dwords, rep movsd) into the caller's structure; `this` is unused
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C33400, length 23 bytes.
+-// Callees: (none)
+-// Propagated manifest label (C3DMeshFileBoneChunk::SetLocalizationMatrix) rejected: ecx is never read, the one
+-// stack argument is the destination (ret 4). Modelled as a const member returning the class defaults.
+-//
+-#include "rebuild_abi.h"
+-struct SBlock160 {
+-    unsigned long m_words[40];                              // 160 bytes, copied as 0x28 dwords
+-};
+-extern SBlock160 g_defaults_0139c988;                       // 0x0139C988 (starts ff ff ff ff ff ff ff ff 17 20 00 00 03 00 00 00)
+-struct CDefaultsProvider {
+-    void GetDefaults_0139c988(SBlock160& out) const;
+-};
+-void CDefaultsProvider::GetDefaults_0139c988(SBlock160& out) const
++// CODA_GetCaps(_CCAPS* pCaps) -- copy the 160-byte capability record g_SalCaps into the caller's structure
++// Leaf: _CODA_GetCaps@4
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C33400, 23 bytes, `ret 4`; ecx is never read.
++// Identity: GameCODA SDK 2.10 CODAApi.lib _CODA_GetCaps@4 has the same 23 bytes, with its relocation on ?g_SalCaps@@3U_CCAPS@@A
++//   (0x0139C988 here, bound by 0x00C3DB80). One source (the SDK), no PDB name.
++// Label correction: the landed row was CDefaultsProvider::GetDefaults_0139c988 over an own 160-byte block at the same address.
++#include "engine/CodaCaps.h"
++
++extern "C" void __stdcall CODA_GetCaps(_CCAPS* pCaps)
+ {
+-    out = g_defaults_0139c988;
++    *pCaps = g_SalCaps;
+ }
+-SBlock160 g_defaults_0139c988;
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c9/libvorbis_analysisoutputalways_00c90d60.cpp b/rebuild/src/compiled/00/c9/libvorbis_analysisoutputalways_00c90d60.cpp
+index 0c130ac85d6..51fd93880df 100644
+--- a/rebuild/src/compiled/00/c9/libvorbis_analysisoutputalways_00c90d60.cpp
++++ b/rebuild/src/compiled/00/c9/libvorbis_analysisoutputalways_00c90d60.cpp
+@@ -30,13 +30,9 @@ extern "C" double __cdecl atan(double x);
+ extern "C" {
+ /* Segher was off (too high) by ~ .3 decibel.  Center the conversion correctly. */
+ static __declspec(noinline) float todB(const float *x){
+-  union {
+-    ogg_uint32_t i;
+-    float f;
+-  } ix;
+-  ix.f = *x;
+-  ix.i = ix.i&0x7fffffff;
+-  return (float)(ix.i * 7.17711438e-7f -764.6161886f);
++  int i=*(int *)x;
++  i=i&0x7fffffff;
++  return (float)(i * 7.17711438e-7f -764.27118f);
+ }
+ 
+ /* there was no great place to put this.... */
+diff --git a/rebuild/src/compiled/00/c9/libvorbis_mapping0forward_00c9ef90.cpp b/rebuild/src/compiled/00/c9/libvorbis_mapping0forward_00c9ef90.cpp
+index e73196beb0c..93c3342423e 100644
+--- a/rebuild/src/compiled/00/c9/libvorbis_mapping0forward_00c9ef90.cpp
++++ b/rebuild/src/compiled/00/c9/libvorbis_mapping0forward_00c9ef90.cpp
+@@ -130,7 +130,7 @@ extern int **_vp_quantize_couple_sort(vorbis_block *vb,
+ static __declspec(noinline) float todB(const float *x){                                /* 0x00C9EF70 (scales.h) */
+   ogg_int32_t i=*(ogg_int32_t *)x;
+   i=i&0x7fffffff;
+-  return (float)(i * 7.17711438e-7f -764.6161886f);
++  return (float)(i * 7.17711438e-7f -764.27118f);
+ }
+ #pragma auto_inline(on)
+ 
+diff --git a/rebuild/src/compiled/00/c9/libvorbis_todB_00c90d40.cpp b/rebuild/src/compiled/00/c9/libvorbis_todB_00c90d40.cpp
+index 03a4a8ea578..75d3aa65dcd 100644
+--- a/rebuild/src/compiled/00/c9/libvorbis_todB_00c90d40.cpp
++++ b/rebuild/src/compiled/00/c9/libvorbis_todB_00c90d40.cpp
+@@ -1,4 +1,4 @@
+-// libvorbis::todB(const float* x) -- scales.h: 20*log10(|x|) approximated from the IEEE bit pattern ((x's bits & 0x7fffffff) * 7.17711438e-7f - 764.6161886f)
++// libvorbis::todB(const float* x) -- scales.h: 20*log10(|x|) approximated from the IEEE bit pattern ((x's bits & 0x7fffffff) * 7.17711438e-7f - 764.27118f)
+ // Vendor-proof: libvorbis-1.0.1(lib/analysis.c) @todB@4 -- 29 bytes verified against Fable.exe 0x00C90D40
+ // Shape (retry1): parked as "BLOCKED: retail passes the pointer in EAX"; this is libvorbis 1.0.1 scales.h's static todB (VORBIS_IEEE_FLOAT32),
+ //   one private copy per including .c file. As a same-TU `static __declspec(noinline)` with a same-TU caller VC7.1 /O2 gives it the
+@@ -7,7 +7,7 @@
+ // Leaf: @todB@4
+ // Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C90D40, 29 bytes (one of three private copies: 0x00C90D40, 0x00C9DD40, 0x00C9EF70).
+-//   Constants 7.17711438e-7f @ 0x012BF264, 764.6161886f @ 0x012BF260.
++//   Constants 7.17711438e-7f @ 0x012BF264, 764.27118f @ 0x012BF260.
+ // Label correction: the parked CUnprovenLogScale_00c90d40::ApproximateLevel is descriptive; the body is libvorbis todB.
+ // Original libvorbis scales.h; BSD-style terms in reference COPYING.
+ extern "C" {
+@@ -16,7 +16,7 @@ typedef int ogg_int32_t;
+ static __declspec(noinline) float todB(const float *x){
+   ogg_int32_t i=*(ogg_int32_t *)x;
+   i=i&0x7fffffff;
+-  return (float)(i * 7.17711438e-7f -764.6161886f);
++  return (float)(i * 7.17711438e-7f -764.27118f);
+ }
+ 
+ /* Same-TU caller (stand-in for the including file's users). Not graded. */
+diff --git a/rebuild/src/compiled/00/c9/libvorbis_todB_00c9dd40.cpp b/rebuild/src/compiled/00/c9/libvorbis_todB_00c9dd40.cpp
+index d45f296b661..b04c39db2fc 100644
+--- a/rebuild/src/compiled/00/c9/libvorbis_todB_00c9dd40.cpp
++++ b/rebuild/src/compiled/00/c9/libvorbis_todB_00c9dd40.cpp
+@@ -1,4 +1,4 @@
+-// libvorbis::todB(const float* x) -- scales.h: 20*log10(|x|) approximated from the IEEE bit pattern ((x's bits & 0x7fffffff) * 7.17711438e-7f - 764.6161886f)
++// libvorbis::todB(const float* x) -- scales.h: 20*log10(|x|) approximated from the IEEE bit pattern ((x's bits & 0x7fffffff) * 7.17711438e-7f - 764.27118f)
+ // Vendor-proof: libvorbis-1.0.1(lib/envelope.c) @todB@4 -- 29 bytes verified against Fable.exe 0x00C9DD40
+ // Shape (retry1): parked as "BLOCKED: retail passes the pointer in EAX"; this is libvorbis 1.0.1 scales.h's static todB (VORBIS_IEEE_FLOAT32),
+ //   one private copy per including .c file. As a same-TU `static __declspec(noinline)` with a same-TU caller VC7.1 /O2 gives it the
+@@ -7,7 +7,7 @@
+ // Leaf: @todB@4
+ // Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C9DD40, 29 bytes (one of three private copies: 0x00C90D40, 0x00C9DD40, 0x00C9EF70).
+-//   Constants 7.17711438e-7f @ 0x012BF264, 764.6161886f @ 0x012BF260.
++//   Constants 7.17711438e-7f @ 0x012BF264, 764.27118f @ 0x012BF260.
+ // Label correction: the parked CUnprovenLogScale_00c9dd40::ApproximateLevel is descriptive; the body is libvorbis todB.
+ // Original libvorbis scales.h; BSD-style terms in reference COPYING.
+ extern "C" {
+@@ -16,7 +16,7 @@ typedef int ogg_int32_t;
+ static __declspec(noinline) float todB(const float *x){
+   ogg_int32_t i=*(ogg_int32_t *)x;
+   i=i&0x7fffffff;
+-  return (float)(i * 7.17711438e-7f -764.6161886f);
++  return (float)(i * 7.17711438e-7f -764.27118f);
+ }
+ 
+ /* Same-TU caller (stand-in for the including file's users). Not graded. */
+diff --git a/rebuild/src/compiled/00/c9/libvorbis_todB_00c9ef70.cpp b/rebuild/src/compiled/00/c9/libvorbis_todB_00c9ef70.cpp
+index 90e59a848a5..4ff886269ef 100644
+--- a/rebuild/src/compiled/00/c9/libvorbis_todB_00c9ef70.cpp
++++ b/rebuild/src/compiled/00/c9/libvorbis_todB_00c9ef70.cpp
+@@ -1,4 +1,4 @@
+-// libvorbis::todB(const float* x) -- scales.h: 20*log10(|x|) approximated from the IEEE bit pattern ((x's bits & 0x7fffffff) * 7.17711438e-7f - 764.6161886f)
++// libvorbis::todB(const float* x) -- scales.h: 20*log10(|x|) approximated from the IEEE bit pattern ((x's bits & 0x7fffffff) * 7.17711438e-7f - 764.27118f)
+ // Vendor-proof: libvorbis-1.0.1(lib/mapping0.c) @todB@4 -- 29 bytes verified against Fable.exe 0x00C9EF70
+ // Shape (retry1): parked as "BLOCKED: retail passes the pointer in EAX"; this is libvorbis 1.0.1 scales.h's static todB (VORBIS_IEEE_FLOAT32),
+ //   one private copy per including .c file. As a same-TU `static __declspec(noinline)` with a same-TU caller VC7.1 /O2 gives it the
+@@ -7,7 +7,7 @@
+ // Leaf: @todB@4
+ // Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C9EF70, 29 bytes (one of three private copies: 0x00C90D40, 0x00C9DD40, 0x00C9EF70).
+-//   Constants 7.17711438e-7f @ 0x012BF264, 764.6161886f @ 0x012BF260.
++//   Constants 7.17711438e-7f @ 0x012BF264, 764.27118f @ 0x012BF260.
+ // Label correction: the parked CUnprovenLogScale_00c9ef70::ApproximateLevel is descriptive; the body is libvorbis todB.
+ // Original libvorbis scales.h; BSD-style terms in reference COPYING.
+ extern "C" {
+@@ -16,7 +16,7 @@ typedef int ogg_int32_t;
+ static __declspec(noinline) float todB(const float *x){
+   ogg_int32_t i=*(ogg_int32_t *)x;
+   i=i&0x7fffffff;
+-  return (float)(i * 7.17711438e-7f -764.6161886f);
++  return (float)(i * 7.17711438e-7f -764.27118f);
+ }
+ 
+ /* Same-TU caller (stand-in for the including file's users). Not graded. */
+diff --git a/rebuild/src/compiled/00/c9/libvorbis_veamp_00c9dd60.cpp b/rebuild/src/compiled/00/c9/libvorbis_veamp_00c9dd60.cpp
+index f8e8fca8f2a..7490d4d317a 100644
+--- a/rebuild/src/compiled/00/c9/libvorbis_veamp_00c9dd60.cpp
++++ b/rebuild/src/compiled/00/c9/libvorbis_veamp_00c9dd60.cpp
+@@ -84,7 +84,7 @@ void mdct_forward(mdct_lookup *init, DATA_TYPE *in, DATA_TYPE *out);
+ static __declspec(noinline) float todB(const float *x){                                /* 0x00C9DD40 (scales.h) */
+   ogg_int32_t i=*(ogg_int32_t *)x;
+   i=i&0x7fffffff;
+-  return (float)(i * 7.17711438e-7f -764.6161886f);
++  return (float)(i * 7.17711438e-7f -764.27118f);
+ }
+ 
+ /* fairly straight threshhold-by-band based until we need something
+diff --git a/rebuild/src/compiled/00/c9/libvorbis_veenvelopesearch_00c9e280.cpp b/rebuild/src/compiled/00/c9/libvorbis_veenvelopesearch_00c9e280.cpp
+index 1a1910f27de..6101ab026f2 100644
+--- a/rebuild/src/compiled/00/c9/libvorbis_veenvelopesearch_00c9e280.cpp
++++ b/rebuild/src/compiled/00/c9/libvorbis_veenvelopesearch_00c9e280.cpp
+@@ -82,7 +82,7 @@ void mdct_forward(mdct_lookup *init, DATA_TYPE *in, DATA_TYPE *out);
+ static __declspec(noinline) float todB(const float *x){                                /* 0x00C9DD40 (scales.h) */
+   ogg_int32_t i=*(ogg_int32_t *)x;
+   i=i&0x7fffffff;
+-  return (float)(i * 7.17711438e-7f -764.6161886f);
++  return (float)(i * 7.17711438e-7f -764.27118f);
+ }
+ 
+ /* fairly straight threshhold-by-band based until we need something
+diff --git a/rebuild/tests/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10_test.cpp b/rebuild/tests/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10_test.cpp
+index 80f5995482d..75e52592246 100644
+--- a/rebuild/tests/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10_test.cpp
++++ b/rebuild/tests/00/6d/CTCHeroExperience_GetExperienceMultiplierFallbackIndex_006d7e10_test.cpp
+@@ -263,7 +263,7 @@ public:
+     long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+@@ -319,17 +319,17 @@ int main()
+         g_fallbackResult = 4;   // absent -> size
+         CHECK(hero->GetExperienceMultiplierFallbackIndex() == n);
+     }
+-    // the multiplier passed on: param / 2.0 + 0.5 truncated, clamped to at least 1
++    // the multiplier passed on: param / 2.0 + 1.0 truncated, clamped to at least 1
+     def->FallbackMultipliers._Mylast = table + 9;
+     g_fallbackCalls = 0;
+-    hero->ExperienceMultiplierParam = 7.0f;     // 3.5 + 0.5 = 4
++    hero->ExperienceMultiplierParam = 7.0f;     // 3.5 + 1 = 4.5 -> 4
+     g_fallbackResult = 13;
+     CHECK(hero->GetExperienceMultiplierFallbackIndex() == 4);
+     CHECK(g_seenMultiplier == 4);
+-    hero->ExperienceMultiplierParam = 6.8f;     // 3.4 + 0.5 = 3.9 -> 3
++    hero->ExperienceMultiplierParam = 5.8f;     // 2.9 + 1 = 3.9 -> 3
+     hero->GetExperienceMultiplierFallbackIndex();
+     CHECK(g_seenMultiplier == 3);
+-    hero->ExperienceMultiplierParam = 0.0f;     // 0.5 -> 0 -> clamped to 1
++    hero->ExperienceMultiplierParam = 0.0f;     // 0 + 1 = 1
+     hero->GetExperienceMultiplierFallbackIndex();
+     CHECK(g_seenMultiplier == 1);
+     hero->ExperienceMultiplierParam = -10.0f;   // negative -> clamped to 1
+diff --git a/rebuild/tests/00/9a/CStreamingFontBank_Render_009a25d0_test.cpp b/rebuild/tests/00/9a/CStreamingFontBank_Render_009a25d0_test.cpp
+index b715907513b..846527acedd 100644
+--- a/rebuild/tests/00/9a/CStreamingFontBank_Render_009a25d0_test.cpp
++++ b/rebuild/tests/00/9a/CStreamingFontBank_Render_009a25d0_test.cpp
+@@ -8,8 +8,8 @@
+ #include <cmath>
+ #include <vector>
+ struct Glyph { unsigned short cell; signed char ox, oy; unsigned char w, h, adv; };
+-struct Quad { float x0, y0, x1, y1, u, v; };
+-static const float kAdjScale = 64.0f, kBaseline = 2.0f; // one adjustment record: Scale 64 (weight 1.0), Baseline 2
++struct Quad { float x0, y0, x1, y1, u, v, u1, v1; };
++static const float kAdjScale = 100.0f, kBaseline = 2.0f; // one adjustment record: Scale 100 per cent (weight 1.0), Baseline 2
+ static const Glyph* Lookup(unsigned short c)
+ {
+     static const Glyph a = { 37, 1, 3, 8, 10, 9 }, sp = { 0, 0, 0, 0, 0, 5 };
+@@ -45,11 +45,12 @@ static void Render(const unsigned short* text, float px, float py, float scale,
+         if (c == 0xa0) c = 0x20;
+         const Glyph* g = Lookup(c);
+         if (!g) continue;
+-        float ws = kAdjScale * (1.0f / 64.0f);
++        float ws = kAdjScale * 0.01f;
+         if (c == 0x20) { cursor_x += (float)Round(g->adv * ws); continue; }
+         float gs = scale * ws;
+         Quad q;
+         q.u = (float)(g->cell % 16) / 16.0f; q.v = (float)(g->cell / 16) / 8.0f;
++        q.u1 = g->w * (1.0f / 1024.0f) + q.u; q.v1 = g->h * (1.0f / 512.0f) + q.v;   // 1024 x 512 cache texture, 16 x 8 cells
+         q.x0 = (cursor_x - line_x) * scale + g->ox * gs + line_x - 0.5f;
+         q.y0 = (cursor_y - line_y) * scale + (kBaseline + g->oy) * gs + line_y - 0.5f;
+         q.x1 = g->w * gs + q.x0; q.y1 = g->h * gs + q.y0;
+@@ -71,6 +72,7 @@ int main()
+     check(quads[1].x0 == 114.5f && quads[2].x0 == 128.5f, "space and 0xA0 advance by the rounded width");
+     check(quads[3].x0 == 100.5f && quads[3].y0 == 74.5f, "newline returns to line_x and moves down one font height");
+     check(quads[0].u == 5.0f / 16.0f && quads[0].v == 2.0f / 8.0f, "cell UVs");
++    check(quads[0].u1 == 5.0f / 16.0f + 8.0f / 1024.0f && quads[0].v1 == 2.0f / 8.0f + 10.0f / 512.0f, "far UVs: glyph size in texels of 1024 x 512");
+     check(flushes.size() == 1 && flushes[0] == 8, "final flush, triangle count = vertices / 2");
+     quads.clear(); flushes.clear();
+     Render(t1, 100.0f, 50.0f, 1.0f, 8, 41.0f, 20.0f);
+diff --git a/rebuild/tests/00/ae/NParticleEngine_GetOneOverTickRate_00aeaa00_test.cpp b/rebuild/tests/00/ae/NParticleEngine_GetOneOverTickRate_00aeaa00_test.cpp
+index 84365b4286a..3a4233d469e 100644
+--- a/rebuild/tests/00/ae/NParticleEngine_GetOneOverTickRate_00aeaa00_test.cpp
++++ b/rebuild/tests/00/ae/NParticleEngine_GetOneOverTickRate_00aeaa00_test.cpp
+@@ -1,11 +1,10 @@
+ #include <cstdio>
+ 
+-extern float g_maxDrawDistance;
+-namespace NParticleEngine { float __fastcall GetOneOverTickRate(); }
++namespace NParticleEngine { float OneOverTickRate = 0.0f; float __fastcall GetOneOverTickRate(); }
+ 
+ int main()
+ {
+-    g_maxDrawDistance = 1234.5f;
++    NParticleEngine::OneOverTickRate = 1234.5f;
+     float v = NParticleEngine::GetOneOverTickRate();
+     if (v == 1234.5f)
+         printf("00aeaa00_TEST PASS\n");
+diff --git a/rebuild/tests/00/c3/StrPtr_operator_00c36150_test.cpp b/rebuild/tests/00/c3/StrPtr_operator_00c36150_test.cpp
+index fb409b4b61b..bcf5778d56b 100644
+--- a/rebuild/tests/00/c3/StrPtr_operator_00c36150_test.cpp
++++ b/rebuild/tests/00/c3/StrPtr_operator_00c36150_test.cpp
+@@ -1,53 +1,22 @@
+-#include <stdio.h>
+-
+-class StrPtr { public:
+-    char* p;
+-};
+-
+-typedef int (__stdcall *CmpFn)(char*, char*);
+-extern CmpFn g_cmp;
+-
+-int __fastcall StrPtr_operator_ne(StrPtr* ptr, int edx, char* rhs);
+-
+-static char* g_seenA;
+-static char* g_seenB;
+-static int g_ret;
+-
+-static int __stdcall myCmp(char* a, char* b)
+-{
+-    g_seenA = a;
+-    g_seenB = b;
+-    return g_ret;
+-}
+-
++// Behaviour test for 0x00C36150 CSemaphore::Wait: a real Win32 semaphore. A free count is taken (0), an empty one times out (1).
++#include <cstdio>
++#pragma comment(lib, "kernel32.lib")
++extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* attributes, long initialCount, long maximumCount, const char* name);
++extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long releaseCount, long* previousCount);
++#include "libpk/CSemaphore.h"                                    // Wait comes from the source object; the constructor 0x00C36120 is another row
+ int main()
+ {
+-    g_cmp = myCmp;
+-
+-    char lhs[] = "hello";
+-    char rhs[] = "world";
+-    StrPtr sp;
+-    sp.p = lhs;
+-
+-    // Case 1: cmp returns 0x102 -> operator!= yields 1 (true)
+-    g_ret = 0x102;
+-    int r1 = StrPtr_operator_ne(&sp, 0, rhs);
+-
+-    // Case 2: cmp returns 0 -> yields 0 (false)
+-    g_ret = 0;
+-    int r2 = StrPtr_operator_ne(&sp, 0, rhs);
+-
+-    // Case 3: cmp returns some other value -> yields 0
+-    g_ret = 5;
+-    int r3 = StrPtr_operator_ne(&sp, 0, rhs);
+-
+-    // verify args forwarded in correct order: *this then rhs
+-    int argsok = (g_seenA == lhs) && (g_seenB == rhs);
+-
+-    if (r1 == 1 && r2 == 0 && r3 == 0 && argsok) {
+-        printf("STRPTR_NE_OK\n");
+-        return 0;
+-    }
+-    printf("STRPTR_NE_FAIL r1=%d r2=%d r3=%d argsok=%d\n", r1, r2, r3, argsok);
+-    return 1;
+-}
+\ No newline at end of file
++    void* storage = 0;
++    CSemaphore& s = *reinterpret_cast<CSemaphore*>(&storage);
++    s.m_handle = CreateSemaphoreA(0, 1, 1, 0);
++    if (s.m_handle == 0) { std::printf("00c36150_TEST FAIL create\n"); return 1; }
++    if (s.Wait(0) != 0) { std::printf("00c36150_TEST FAIL free count\n"); return 1; }
++    if (s.Wait(0) != 1) { std::printf("00c36150_TEST FAIL empty count\n"); return 1; }
++    ReleaseSemaphore(s.m_handle, 1, 0);
++    if (s.Wait(0xffffffff) != 0) { std::printf("00c36150_TEST FAIL released\n"); return 1; }
++    void* none = 0;
++    CSemaphore& bad = *reinterpret_cast<CSemaphore*>(&none);                                // WAIT_FAILED is not a timeout
++    if (bad.Wait(0) != 0) { std::printf("00c36150_TEST FAIL bad handle\n"); return 1; }
++    std::printf("00c36150_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/unattributed_GetDefaults0139c988_00c33400_test.cpp b/rebuild/tests/00/c3/unattributed_GetDefaults0139c988_00c33400_test.cpp
+index 5c5242bcbc6..ac4aec1b7ca 100644
+--- a/rebuild/tests/00/c3/unattributed_GetDefaults0139c988_00c33400_test.cpp
++++ b/rebuild/tests/00/c3/unattributed_GetDefaults0139c988_00c33400_test.cpp
+@@ -1,12 +1,16 @@
+ #include <cstdio>
+-
+-struct B { unsigned long w[40]; };
+-B g;
+-struct P { void Get(B& out) const { out = g; } };
++// Behaviour test for 0x00C33400 CODA_GetCaps: the whole 160-byte record is copied. Same model as before, on the row's own shape.
++struct Caps { unsigned long w[40]; };
++Caps g_caps;
++void __stdcall GetCaps(Caps* p) { *p = g_caps; }
+ int main()
+ {
+-    for (int i = 0; i < 40; ++i) g.w[i] = 1000 + i;
+-    P p; B b; p.Get(b); if (b.w[0] != 1000 || b.w[39] != 1039) { std::printf("00c33400_TEST FAIL\n"); return 1; }
++    int i;
++    for (i = 0; i < 40; ++i) g_caps.w[i] = 1000 + i;
++    Caps b[2]; b[1].w[0] = 7;
++    GetCaps(b);
++    for (i = 0; i < 40; ++i) if (b[0].w[i] != 1000UL + i) { std::printf("00c33400_TEST FAIL\n"); return 1; }
++    if (b[1].w[0] != 7) { std::printf("00c33400_TEST FAIL\n"); return 1; }
+     std::printf("00c33400_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c9/libvorbis_analysisoutputalways_00c90d60_test.cpp b/rebuild/tests/00/c9/libvorbis_analysisoutputalways_00c90d60_test.cpp
+index f440bfd077b..2953acfcbf7 100644
+--- a/rebuild/tests/00/c9/libvorbis_analysisoutputalways_00c90d60_test.cpp
++++ b/rebuild/tests/00/c9/libvorbis_analysisoutputalways_00c90d60_test.cpp
+@@ -17,7 +17,7 @@ static float todB(const float* x)
+     union { unsigned int i; float f; } ix;
+     ix.f = *x;
+     ix.i = ix.i & 0x7fffffff;
+-    return (float)(ix.i * 7.17711438e-7f - 764.6161886f);
++    return (float)(ix.i * 7.17711438e-7f - 764.27118f);
+ }
+ 
+ static void dump(char* out, const float* v, int n, int bark, int dB, i64 off)
+diff --git a/rebuild/tests/00/c9/libvorbis_todB_00c90d40_test.cpp b/rebuild/tests/00/c9/libvorbis_todB_00c90d40_test.cpp
+index f93129daac3..bd9f1f378fa 100644
+--- a/rebuild/tests/00/c9/libvorbis_todB_00c90d40_test.cpp
++++ b/rebuild/tests/00/c9/libvorbis_todB_00c90d40_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0x00C90D40 todB (see src/00c90d40.cpp): (bits(|x|) * 7.17711438e-7f - 764.6161886f), i.e. ~20*log10(|x|).
++// Behaviour test for 0x00C90D40 todB (see src/00c90d40.cpp): (bits(|x|) * 7.17711438e-7f - 764.27118f), i.e. ~20*log10(|x|).
+ #include <cstdio>
+ #include <cstring>
+ #include <cmath>
+@@ -6,7 +6,7 @@ static float todB(const float* x)
+ {
+     int i; std::memcpy(&i, x, 4);
+     i = i & 0x7fffffff;
+-    return (float)(i * 7.17711438e-7f - 764.6161886f);
++    return (float)(i * 7.17711438e-7f - 764.27118f);
+ }
+ int main()
+ {
+diff --git a/rebuild/tests/00/c9/libvorbis_todB_00c9dd40_test.cpp b/rebuild/tests/00/c9/libvorbis_todB_00c9dd40_test.cpp
+index 9798da3ad4d..bfef3e49ea9 100644
+--- a/rebuild/tests/00/c9/libvorbis_todB_00c9dd40_test.cpp
++++ b/rebuild/tests/00/c9/libvorbis_todB_00c9dd40_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0x00C9DD40 todB (see src/00c9dd40.cpp): (bits(|x|) * 7.17711438e-7f - 764.6161886f), i.e. ~20*log10(|x|).
++// Behaviour test for 0x00C9DD40 todB (see src/00c9dd40.cpp): (bits(|x|) * 7.17711438e-7f - 764.27118f), i.e. ~20*log10(|x|).
+ #include <cstdio>
+ #include <cstring>
+ #include <cmath>
+@@ -6,7 +6,7 @@ static float todB(const float* x)
+ {
+     int i; std::memcpy(&i, x, 4);
+     i = i & 0x7fffffff;
+-    return (float)(i * 7.17711438e-7f - 764.6161886f);
++    return (float)(i * 7.17711438e-7f - 764.27118f);
+ }
+ int main()
+ {
+diff --git a/rebuild/tests/00/c9/libvorbis_todB_00c9ef70_test.cpp b/rebuild/tests/00/c9/libvorbis_todB_00c9ef70_test.cpp
+index 5b0a0665548..b0a01a514c1 100644
+--- a/rebuild/tests/00/c9/libvorbis_todB_00c9ef70_test.cpp
++++ b/rebuild/tests/00/c9/libvorbis_todB_00c9ef70_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 0x00C9EF70 todB (see src/00c9ef70.cpp): (bits(|x|) * 7.17711438e-7f - 764.6161886f), i.e. ~20*log10(|x|).
++// Behaviour test for 0x00C9EF70 todB (see src/00c9ef70.cpp): (bits(|x|) * 7.17711438e-7f - 764.27118f), i.e. ~20*log10(|x|).
+ #include <cstdio>
+ #include <cstring>
+ #include <cmath>
+@@ -6,7 +6,7 @@ static float todB(const float* x)
+ {
+     int i; std::memcpy(&i, x, 4);
+     i = i & 0x7fffffff;
+-    return (float)(i * 7.17711438e-7f - 764.6161886f);
++    return (float)(i * 7.17711438e-7f - 764.27118f);
+ }
+ int main()
+ {
+diff --git a/rebuild/tests/00/c9/libvorbis_veamp_00c9dd60_test.cpp b/rebuild/tests/00/c9/libvorbis_veamp_00c9dd60_test.cpp
+index 3496645fd59..c1ae3a07e1f 100644
+--- a/rebuild/tests/00/c9/libvorbis_veamp_00c9dd60_test.cpp
++++ b/rebuild/tests/00/c9/libvorbis_veamp_00c9dd60_test.cpp
+@@ -78,7 +78,7 @@ static void mdct_forward(mdct_lookup*, float* in, float* out) { (void)in; (void)
+ static float todB(const float *x){
+   ogg_int32_t i=*(ogg_int32_t *)x;
+   i=i&0x7fffffff;
+-  return (float)(i * 7.17711438e-7f -764.6161886f);
++  return (float)(i * 7.17711438e-7f -764.27118f);
+ }
+ static int _ve_amp(envelope_lookup *ve,
+ 		   vorbis_info_psy_global *gi,

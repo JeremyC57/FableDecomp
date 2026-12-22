@@ -1,0 +1,8 @@
+[step 7c] 21:08:30 +141s
+rename equality 006bcc10: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00a7d050: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00aea9f0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 00c2a2a0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 4 symbols)
+[step 7d] 21:08:32 +143s
+== LEAFEQ_009a25d0.txt
+LEAFEQ PASS (3722 bytes, 73 relocations, map 4 lines)

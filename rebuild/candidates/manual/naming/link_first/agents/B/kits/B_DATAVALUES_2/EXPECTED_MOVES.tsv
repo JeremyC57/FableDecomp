@@ -1,0 +1,7 @@
+address	from	to
+006bcc10	split_unknown	agree_std
+00a7d050	split_unknown	agree_std
+00c36150	split_unknown	agree_descriptive
+01399504	standin	agree_pdb
+01399508	agree_descriptive	agree_pdb
+0143feac	split_unknown	agree_std
