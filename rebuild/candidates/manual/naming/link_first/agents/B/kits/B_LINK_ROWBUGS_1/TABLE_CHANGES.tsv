@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??2CMaster_00c4d340@@SAPAXI@Z	00c3c360	00c4d340	respell_batch B_LINK_ROWBUGS_1: every binder of this spelling is respelt (00c4d340)
+delete	_DAT_0143e990	0143e990	00401296	respell_batch B_LINK_ROWBUGS_1: every binder of this spelling is respelt (00401296)
+delete	_DAT_0143e9a0	0143e9a0	00401296	respell_batch B_LINK_ROWBUGS_1: every binder of this spelling is respelt (00401296)
+delete	__imp__CrtOnExit	01440170	00401296	respell_batch B_LINK_ROWBUGS_1: every binder of this spelling is respelt (00401296)
+delete	__imp__GetLocalTime@4	0143fe18	0055d180	respell_batch B_LINK_ROWBUGS_1: every binder of this spelling is respelt (0055d180)
+delete	__imp__strstr	0143ffdc	00c0ce50	respell_batch B_LINK_ROWBUGS_1: every binder of this spelling is respelt (00c0ce50)
+add	__imp___onexit	01440170	00401296	respell_batch B_LINK_ROWBUGS_1: the PDB spelling, bound by 00401296

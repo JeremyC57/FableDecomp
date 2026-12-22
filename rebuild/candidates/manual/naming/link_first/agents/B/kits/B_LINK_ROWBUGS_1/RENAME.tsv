@@ -1,0 +1,7 @@
+old	new	address	note
+__imp__CrtOnExit	__imp___onexit	00401296	the call / reference to 0x01440170 (respell_batch)
+_DAT_0143e990	___onexitend	00401296	the call / reference to 0x0143E990 (respell_batch)
+_DAT_0143e9a0	___onexitbegin	00401296	the call / reference to 0x0143E9A0 (respell_batch)
+__imp__GetLocalTime@4	__imp__GetSystemTime@4	0055d180	the call / reference to 0x0143FE18 (respell_batch)
+__imp__strstr	__imp___mbsstr	00c0ce50	the call / reference to 0x0143FFDC (respell_batch)
+??2CMaster_00c4d340@@SAPAXI@Z	_CodaMalloc	00c4d340	the call / reference to 0x00C3C360 (respell_batch)

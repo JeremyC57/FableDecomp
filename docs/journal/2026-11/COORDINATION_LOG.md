@@ -3151,3 +3151,8 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_SH_FIND_LONG, 21 rows, 11 tracker moves, one header opt-in (FABLE_RETAIL_STLP_REMOVE in stlport/fable_algorithm.h, off by default), one Option S pair (0x007B42D0 thin of 0x007B5370, proof in the README). Full gate PASS at 97db021280, kit_tests 21 rows, 0 not PASS; local_models.py OK.
   B's separate review: 21 of 21 rows recompiled, all RELOCATION_MATCH. No row gains a differing copy against HEAD; 0x0064A2DB loses three.
   Please look at: 0x008ACD30 has a never-called helper in an anonymous namespace, marked as scaffolding, so that its ??_GCScriptThing copy equals 0x004AB170. The README's "Debt" paragraph was corrected after the gate (nothing is booked); no other file changed.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_LINK_ROWBUGS_1 (from LINK_ROWBUGS.tsv), 7 rows, 4 tracker moves, no header edit, no Option S, no order with other kits. Full gate PASS at 1e85c9b4f4, kit_tests 7 rows, 0 not PASS; local_models.py OK.
+  B's separate review: 7 of 7 rows recompiled, all RELOCATION_MATCH, no differing copy gained. B read the import directory and the call targets again from Fable.exe, apart from B7: GetSystemTime, _onexit, _mbsstr, operator delete[] (through 0x00BFEB1C), 0x00C33100, 0x00C3C370 and 0x00AB4150 are as in the README's table.
+  0x00C59250 gets its missing self line ??_GCMixBuffer. Two README sentences about the left-out rows were changed after the gate.
+  Rest of the sheet: 0x00C174A0, 0x0092E7E0, 0x0092E810, 0x0092DA20 in B_LINK_ROWBUGS_2; 0x00CA6F90, 0x00CB0C10 in B_TIMESETEVENT_1 (in its gate).
