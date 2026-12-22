@@ -1,0 +1,9 @@
+NOTE	rebuild/tests/00/61/stdvectorunsignedint64_SetParentColour_00616c30_test.cpp: new local class CVectorUnsigned64 (no shared header)
+NOTE	rebuild/src/compiled/00/81/global_UninitCopyRecord200081a650_0081a650.cpp: new local class CTextureMorphEntry (no shared header)
+NOTE	rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_SetChildPrimitive_00bbcf70.cpp: 1 declarations added to the local model of CEngineInternalPrimitiveParticleGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_AddChildPrimitive_00bbd1a0.cpp: 1 declarations added to the local model of CEngineInternalPrimitiveParticleGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_AddChildPrimitive_00bbd1a0.cpp: new local class allocator (no shared header)
+NOTE	rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_AddChildPrimitive_00bbd1a0.cpp: new local class vector (no shared header)
+NOTE	rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200.cpp: 1 declarations added to the local model of CEngineInternalPrimitiveParticleGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200.cpp: new local class allocator (no shared header)
+NOTE	rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200.cpp: new local class vector (no shared header)

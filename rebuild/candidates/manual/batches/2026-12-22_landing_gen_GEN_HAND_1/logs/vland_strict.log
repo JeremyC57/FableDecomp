@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00612d30   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<unsigned __int64>
+00616870   WARN RELOC_NAME: _ForwardTarget_00615420 -> 00615420 labelled '_global::StdList_Clear_00615420'
+00616870   RELOCATION_MATCH PASS   ForwardCall_00616870
+00616c30   RELOCATION_MATCH PASS   clear
+00618ef0   RELOCATION_MATCH PASS   resize
+00618f80   RELOCATION_MATCH PASS   resize
+0081a650   MATCH            PASS   __uninitialized_copy<CTextureMorphEntry>
+0094b330   RELOCATION_MATCH PASS   operator==<CThingBuilding>
+00bbd7b0   MATCH            PASS   erase
+
+WINS: 8
+  00612d30 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@_K@@YIXAAVCDataOutputStream@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+  00616870 RELOCATION_MATCH _gapscan::_ForwardCall_00616870
+  00616c30 RELOCATION_MATCH std::vector<unsigned __int64>::?clear@?$vector@_KV?$allocator@_K@std@@@std@@QAEXXZ
+  00618ef0 RELOCATION_MATCH _global::?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXIAB_K@Z
+  00618f80 RELOCATION_MATCH vector<EWeaponClass::?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXI@Z
+  0081a650 MATCH _global::??$__uninitialized_copy@PAVCTextureMorphEntry@@PAV1@@std@@YIPAVCTextureMorphEntry@@PAV1@00ABU__false_type@0@@Z
+  0094b330 RELOCATION_MATCH CVillageTaskCarryCrate::??$?8VCThingBuilding@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+  00bbd7b0 MATCH CRetailVector_pod8::?erase@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV34@0@Z

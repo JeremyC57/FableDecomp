@@ -1,0 +1,11 @@
+# leaf ?erase@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV34@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__copy@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@H@std@@YIPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@@std@@YAPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V12@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@0@Z

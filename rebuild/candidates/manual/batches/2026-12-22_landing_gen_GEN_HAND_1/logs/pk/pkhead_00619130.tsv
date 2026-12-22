@@ -1,0 +1,7 @@
+# leaf ??$GFSerialiseVectorBinaryIn@_K@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@_K@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	121	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?resize@?$CRetailVector@_K@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@_K@@QAEPA_KXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@_K@@QAEAA_KI@Z

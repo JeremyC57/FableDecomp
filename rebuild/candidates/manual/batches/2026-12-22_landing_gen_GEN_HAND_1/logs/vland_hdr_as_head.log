@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00619130   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<unsigned __int64>
+006192f0   RELOCATION_MATCH PASS   TransferVector<unsigned __int64>
+00bbcf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00bbcf70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bbcf70   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00bbcf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bbcf70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleGroup (engine/CEngineInternalPrimitiveParticleGroup.h)
+00bbcf70   RELOCATION_MATCH PASS   SetChildPrimitive
+00bbd1a0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleGroup (engine/CEngineInternalPrimitiveParticleGroup.h)
+00bbd1a0   RELOCATION_MATCH PASS   AddChildPrimitive
+00bbd200   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleGroup (engine/CEngineInternalPrimitiveParticleGroup.h)
+00bbd200   RELOCATION_MATCH PASS   ClearAllChildPrimitives
+
+WINS: 5
+  00619130 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@_K@@YIXAAVCMemoryDataInputStream@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+  006192f0 RELOCATION_MATCH CPersistContext::??$TransferVector@_K@CPersistContext@@QAEXPBDAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+  00bbcf70 RELOCATION_MATCH CEngineInternalPrimitiveParticleGroup::?SetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXKABVCEnginePrimitive@@K@Z
+  00bbd1a0 RELOCATION_MATCH CEngineInternalPrimitiveParticleGroup::?AddChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEKABVCEnginePrimitive@@K@Z
+  00bbd200 RELOCATION_MATCH CEngineInternalPrimitiveParticleGroup::?ClearAllChildPrimitives@CEngineInternalPrimitiveParticleGroup@@UAEXXZ

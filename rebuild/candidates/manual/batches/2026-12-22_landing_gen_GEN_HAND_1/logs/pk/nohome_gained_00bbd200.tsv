@@ -1,0 +1,8 @@
+??0CPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@QAE@XZ
+?begin@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@XZ
+?clear@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEXXZ
+?copy@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@SAPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV34@00@Z
+?end@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@XZ
+?insert@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@IABV34@@Z
+?resize@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEXIABVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@Z
+?size@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QBEIXZ

@@ -1,0 +1,10 @@
+# leaf ?ClearAllChildPrimitives@CEngineInternalPrimitiveParticleGroup@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CPrimitiveIterator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CIteratorVector@@QAEPAUCPrimitiveIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CIteratorVector@@QAEPAUCPrimitiveIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CIteratorVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?copy@CIteratorVector@@SAPAUCPrimitiveIterator@@PAU2@00@Z
+EQ	EQ	00bbd7b0	a	pickany	59	59	y	y	?erase@CIteratorVector@@QAEPAUCPrimitiveIterator@@PAU2@0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?clear@CIteratorVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@CIteratorVector@@QAEXKABUCPrimitiveIterator@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@CLongList@@QAEXXZ

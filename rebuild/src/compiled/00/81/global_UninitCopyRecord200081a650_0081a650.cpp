@@ -1,26 +1,22 @@
-// _global::UninitCopy_Record20_0081a650(const SRecord20* first, const SRecord20* last, SRecord20* result, const __false_type&) -- placement copy-construct [first, last) of 20-byte POD records into raw storage, return the advanced result
-// Leaf: UninitCopy_Record20_0081a650
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081A650, length 68 bytes (`ret 8`).
-// Identity: catalog `_Move<NThingMap::CMapwhoLevelInfo*>`: the body is a null-tested placement copy (not an assignment) of
-//   20-byte records; NThingMap::CMapwhoLevelInfo is 20 bytes in Ego_r.pdb but nothing here pins the element to it, so the
-//   record stays descriptive. Caller: the vector fill-insert helpers 0x0081C270 / 0x0081D0B0 (two calls each).
-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)`, `__fastcall` (first in ecx, last in
-//   edx, result + the tag reference on the stack, `ret 8`); the placement new keeps the `test eax,eax` null test on the
-//   destination and the advanced result is returned.
-//   The implicit (bitwise) copy constructor of a 5-word POD is copied through reference registers: `mov esi,ecx ;
-//   mov edi,eax` and five ebx moves (an explicit memberwise copy constructor gives the direct [ecx+N] form of
-//   0x0085DB50 instead; 9 words or more become `rep movsd`).
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+// std::__uninitialized_copy(first, last, result, const __false_type&) over CTextureMorphEntry -- copy-construct [first, last) into raw storage
+// Leaf: ??$__uninitialized_copy@PAVCTextureMorphEntry@@PAV1@@std@@YIPAVCTextureMorphEntry@@PAV1@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0081A650, 68 bytes, `ret 8`, /Gr __fastcall.
+// Identity: the landed vector<CTextureMorphEntry>::_M_fill_insert 0x0081D0B0 calls it with this spelling; CTextureMorphEntry is 20 bytes in Ego_r.pdb.
+// Callees: none.
+// Body: the STLport 4.6 text of the shared model stlport/fable_containers.h, explicitly instantiated; same bytes as the earlier local model.
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ?UninitCopy_Record20_0081a650@@YIPAUSRecord20@@PBU1@0PAU1@ABU__false_type@@@Z.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
+enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
 
-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
-
-struct SRecord20 {                              // 20-byte POD record, implicit copy constructor
-    long m_0, m_4, m_8, m_c, m_10;
+class CTextureMorphEntry {                           // Ego_r.pdb, 20 bytes, trivially copyable (the model of the landed 0x0081D0B0)
+public:
+    EHeroMorphType      MorphType;                   // +0x00
+    long                TextureLayer;                // +0x04
+    long                ReplacingTextureIndex;       // +0x08
+    long                BankIndex;                   // +0x0c
+    ECompositeBlendType Blend;                       // +0x10
 };
-
-SRecord20* __fastcall UninitCopy_Record20_0081a650(const SRecord20* first, const SRecord20* last, SRecord20* result, const __false_type&)
-{
-    for (; first != last; ++first, ++result)
-        new (result) SRecord20(*first);
-    return result;
-}
+template CTextureMorphEntry* __fastcall std::__uninitialized_copy<CTextureMorphEntry*, CTextureMorphEntry*>(CTextureMorphEntry*, CTextureMorphEntry*, CTextureMorphEntry*, const std::__false_type&);

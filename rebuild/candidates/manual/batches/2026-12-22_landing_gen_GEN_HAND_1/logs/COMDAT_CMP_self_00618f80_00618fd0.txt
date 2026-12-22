@@ -1,0 +1,7 @@
+selection	2	2	same
+size	32	32	same
+value	0	0	same
+bytes	0105c09f36ce9235cd0410958416aad6bd10b45d	0105c09f36ce9235cd0410958416aad6bd10b45d	same
+relocs	1	1	same
+  reloc	+16	type 20	?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXIAB_K@Z
+IDENTICAL

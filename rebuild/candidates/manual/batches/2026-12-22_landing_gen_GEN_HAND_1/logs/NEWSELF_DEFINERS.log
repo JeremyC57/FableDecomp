@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 31526 landed candidate objects
+orphan check: preprocessor cache 31526 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31526 hits, 0 compiled ($S/orphan_cache)
+  ??$?8VCThingBuilding@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@_K@@YIXAAVCMemoryDataInputStream@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@_K@@YIXAAVCDataOutputStream@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferVector@_K@CPersistContext@@QAEXPBDAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_copy@PAVCTextureMorphEntry@@PAV1@@std@@YIPAVCTextureMorphEntry@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?clear@?$vector@_KV?$allocator@_K@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV34@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXIAB_K@Z: 1 landed objects define or reference it, 1 not cleared
+  _ForwardCall_00616870: 0 landed objects define or reference it, 0 not cleared

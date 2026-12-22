@@ -1,0 +1,11 @@
+# leaf ?ClearAllChildPrimitives@CEngineInternalPrimitiveParticleGroup@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@CLongList@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@IABV34@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?copy@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@SAPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV34@00@Z
+EQ	EQ	00bbd7b0	a,b,c	pickany	59	59	y	y	?erase@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV34@0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?clear@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEXIABVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@Z

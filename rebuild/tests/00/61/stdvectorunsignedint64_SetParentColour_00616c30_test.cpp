@@ -2,7 +2,7 @@
 #ifndef _MSC_VER
 #define __int64 long long
 #endif
-// CRetailVector_Unsigned64_00616c30::clear() -- erase(begin(), end()) on a native vector<unsigned __int64>
+// CVectorUnsigned64::clear() -- erase(begin(), end()) on a native vector<unsigned __int64>
 // Retail 0x00616C30, 41 bytes. The propagated CComponent::SetParentColour label is false. Caller evidence places this vector in the CPersistContext transfer dispatch at 0x006192F0, which
 // dispatches context mode +0x18. The binary branches serialize vectors<unsigned __int64> at
 // 0x00612D30/0x00619130 (eight-byte elements). 0x00606492/0x006068BA transfer ActiveTeleportUID. The native
@@ -15,20 +15,20 @@ static inline void* CopyTrivial(const void* first, const void* last, void* resul
             + ((const char*)last - (const char*)first);
 }
 typedef unsigned __int64 NativeUInt64;
-struct CRetailVector_Unsigned64_00616c30 {
+struct CVectorUnsigned64 {
     NativeUInt64* first;
     NativeUInt64* last;
     NativeUInt64* end_of_storage;
     void clear();
 };
-void CRetailVector_Unsigned64_00616c30::clear() {
+void CVectorUnsigned64::clear() {
     NativeUInt64* newLast = (NativeUInt64*)CopyTrivial(last, last, first);
     last = newLast;
 }
 
 typedef char NativeUInt64IsEight[sizeof(NativeUInt64)==8?1:-1];
  #ifdef _MSC_VER
- typedef char NativeVectorIsTwelve[sizeof(CRetailVector_Unsigned64_00616c30)==12?1:-1];
+ typedef char NativeVectorIsTwelve[sizeof(CVectorUnsigned64)==12?1:-1];
  #endif
  static int g_memmoveCalls;
 extern "C" void* memmove(void* destination, const void* source, unsigned int count)
@@ -45,7 +45,7 @@ int main()
 {
     NativeUInt64 values[4] = { 11, 22, 33, 44 };
     NativeUInt64 copied[4] = { 0, 0, 0, 0 };
-    CRetailVector_Unsigned64_00616c30 nonempty;
+    CVectorUnsigned64 nonempty;
     nonempty.first = values;
     nonempty.last = values + 3;
     nonempty.end_of_storage = values + 4;
@@ -55,7 +55,7 @@ int main()
         std::printf("00616c30_TEST FAIL\n");
         return 1;
     }
-    CRetailVector_Unsigned64_00616c30 empty;
+    CVectorUnsigned64 empty;
     empty.first = values;
     empty.last = values;
     empty.end_of_storage = values + 4;
@@ -64,7 +64,7 @@ int main()
         std::printf("00616c30_TEST FAIL\n");
         return 1;
     }
-    CRetailVector_Unsigned64_00616c30 nullVector;
+    CVectorUnsigned64 nullVector;
     nullVector.first = 0;
     nullVector.last = 0;
     nullVector.end_of_storage = 0;

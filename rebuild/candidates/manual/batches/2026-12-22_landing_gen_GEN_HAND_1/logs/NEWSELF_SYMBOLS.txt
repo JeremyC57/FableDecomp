@@ -1,0 +1,10 @@
+??$?8VCThingBuilding@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+??$GFSerialiseVectorBinaryIn@_K@@YIXAAVCMemoryDataInputStream@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+??$GFSerialiseVectorBinaryOut@_K@@YIXAAVCDataOutputStream@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+??$TransferVector@_K@CPersistContext@@QAEXPBDAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+??$__uninitialized_copy@PAVCTextureMorphEntry@@PAV1@@std@@YIPAVCTextureMorphEntry@@PAV1@00ABU__false_type@0@@Z
+?clear@?$vector@_KV?$allocator@_K@std@@@std@@QAEXXZ
+?erase@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV34@0@Z
+?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXI@Z
+?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXIAB_K@Z
+_ForwardCall_00616870

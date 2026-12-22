@@ -1,0 +1,4 @@
+SAME	0x00618F80 new self (pickany) v 0x00618FD0 (pickany): ?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00618F80 new self (pickany) v 0x00619130 (pickany): ?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0081A650 new self (pickany) v 0x0081D0B0 (pickany): ??$__uninitialized_copy@PAVCTextureMorphEntry@@PAV1@@std@@YIPAVCTextureMorphEntry@@PAV1@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x00BBD7B0 new self (pickany) v 0x00BBD200 (pickany): ?erase@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CE [comdat_cmp IDENTICAL]

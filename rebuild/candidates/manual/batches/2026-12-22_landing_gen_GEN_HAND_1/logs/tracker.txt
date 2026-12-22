@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	00612d30	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@_K@@YIXAAVCDataOutputStream@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+MOVE	00616870	standin	->	generated_linkonly	1	_ForwardCall_00616870
+MOVE	00616c30	split_unknown	->	agree_pdb	1	?clear@?$vector@_KV?$allocator@_K@std@@@std@@QAEXXZ
+MOVE	00617fd0	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@_KV?$allocator@_K@std@@@std@@QAEXPA_KIAB_K@Z
+MOVE	00618ef0	split_unknown	->	agree_descriptive	1	?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXIAB_K@Z
+MOVE	00618f80	standin	->	agree_pdb	1	?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXI@Z
+MOVE	00619130	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@_K@@YIXAAVCMemoryDataInputStream@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+MOVE	006192f0	split_fixable	->	agree_pdb	1	??$TransferVector@_K@CPersistContext@@QAEXPBDAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+MOVE	0094b330	standin	->	agree_descriptive	1	??$?8VCThingBuilding@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+MOVE	00bbd7b0	split_unknown	->	agree_descriptive	1	?erase@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV34@0@Z
+MOVE	00bbd950	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@IABV34@@Z
+MOVE	00bbdd40	split_fixable	->	agree_pdb	1	?resize@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QAEXI@Z
+MOVE	0125718c	rtti_conflict	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

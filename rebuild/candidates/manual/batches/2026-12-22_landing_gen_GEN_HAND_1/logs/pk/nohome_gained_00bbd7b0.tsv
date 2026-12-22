@@ -1,0 +1,10 @@
+??$_Destroy@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@0@Z
+??$_Destroy@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@Z
+??$__copy@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@H@std@@YIPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@@std@@YAPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@00ABU__false_type@0@@Z
+??$__destroy@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V12@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@00@Z
+??$__destroy_aux@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

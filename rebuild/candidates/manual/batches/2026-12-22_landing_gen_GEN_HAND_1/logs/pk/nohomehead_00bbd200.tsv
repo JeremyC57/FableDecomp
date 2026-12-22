@@ -1,0 +1,8 @@
+??0CPrimitiveIterator@@QAE@XZ
+?begin@CIteratorVector@@QAEPAUCPrimitiveIterator@@XZ
+?clear@CIteratorVector@@QAEXXZ
+?clear@CLongList@@QAEXXZ
+?copy@CIteratorVector@@SAPAUCPrimitiveIterator@@PAU2@00@Z
+?end@CIteratorVector@@QAEPAUCPrimitiveIterator@@XZ
+?resize@CIteratorVector@@QAEXKABUCPrimitiveIterator@@@Z
+?size@CIteratorVector@@QBEKXZ

@@ -1,0 +1,4 @@
+# leaf ?AddChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEKABVCEnginePrimitive@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CIdList@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?PopFront@CIdList@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetCount@CIteratorArray@@QBEKXZ

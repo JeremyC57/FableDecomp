@@ -1,0 +1,17 @@
+??$GFSerialiseVectorBinaryIn@_K@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@_K@@@Z	00619130
+??$GFSerialiseVectorBinaryOut@_K@@YIXAAVCDataOutputStream@@AAV?$vector@_K@std@@@Z	00612d30
+??$Transfer@UCTeleportUIDRecord@@@CPersistContext@@QAEXPBDAAU?$vector@UCTeleportUIDRecord@@@@@Z	006192f0
+??_7?$CPersistContext_TransferableVector@UCTeleportUIDRecord@@@@6B@	0125718c
+?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCTeleportUIDRecord@@@@@Z	00619130
+?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCTeleportUIDRecord@@@@@Z	00612d30
+?InsertN@CRetailVector_00618ef0@@QAEXPAUSElement8@@KABU2@@Z	00617fd0
+?Resize@CIteratorArray@@QAEXK@Z	00bbdd40
+?Resize_CRetailVector_00618ef0@CRetailVector_00618ef0@@QAEXKABUSElement8@@@Z	00618ef0
+?TransferBinaryIn@?$CPersistTraits@_K@@QBEXAAUCMemoryDataInputStreamReader@@PA_K@Z	0044b890
+?UninitCopy_Record20_0081a650@@YIPAUSRecord20@@PBU1@0PAU1@ABU__false_type@@@Z	0081a650
+?callee_a98540@@YIPAHPAXHHPAUIter8@@@Z	00618ef0
+?clear@?$vector@UCTeleportUIDRecord@@@@QAEXXZ	00616c30
+?clear@CRetailVector_Unsigned64_00616c30@@QAEXXZ	00616c30
+?erase@CIteratorVector@@QAEPAUCPrimitiveIterator@@PAU2@0@Z	00bbd7b0
+?insert@CIteratorVector@@QAEXPAUCPrimitiveIterator@@KABU2@@Z	00bbd950
+?resize@?$CRetailVector@_K@@QAEXIAB_K@Z	00618ef0

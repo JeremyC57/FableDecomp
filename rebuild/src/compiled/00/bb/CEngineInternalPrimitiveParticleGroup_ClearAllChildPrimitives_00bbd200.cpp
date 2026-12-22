@@ -19,20 +19,18 @@ struct CHandleList {                                   // list<CEnginePrimitiveH
     void resize(unsigned long count);                  // 0x00BBDCB0
 };
 
-struct CPrimitiveIterator {                            // 8 bytes: in-use flag and the list node
-    unsigned char m_used;
-    void*         m_pNode;
-    CPrimitiveIterator() : m_used(0) { }
-};
-
-struct CIteratorVector {                               // vector<CPrimitiveIterator> (12 bytes)
-    CPrimitiveIterator* _M_start;
-    CPrimitiveIterator* _M_finish;
-    CPrimitiveIterator* _M_end_of_storage;
-    CPrimitiveIterator* begin() { return _M_start; }
-    CPrimitiveIterator* end() { return _M_finish; }
-    unsigned long size() const { return _M_finish - _M_start; }
-    static CPrimitiveIterator* copy(CPrimitiveIterator* first, CPrimitiveIterator* last, CPrimitiveIterator* result)
+namespace std {
+template <class _Tp> class allocator { };
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport vector (12 bytes)
+public:
+    typedef _Tp* iterator;
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    iterator begin() { return _M_start; }
+    iterator end() { return _M_finish; }
+    unsigned int size() const { return _M_finish - _M_start; }
+    static iterator copy(iterator first, iterator last, iterator result)
     {
         for (long n = last - first; n > 0; --n) {
             *result = *first;
@@ -41,15 +39,16 @@ struct CIteratorVector {                               // vector<CPrimitiveItera
         }
         return result;
     }
-    CPrimitiveIterator* erase(CPrimitiveIterator* first, CPrimitiveIterator* last)   // 0x00BBD7B0 when out of line
+    iterator erase(iterator first, iterator last)   // 0x00BBD7B0 when out of line
     {
-        CPrimitiveIterator* i = copy(last, _M_finish, first);
+        iterator i = copy(last, _M_finish, first);
         _M_finish = i;
         return first;
     }
-    void insert(CPrimitiveIterator* position, unsigned long n, const CPrimitiveIterator& x);   // 0x00BBD950
+    void _M_fill_insert(iterator position, unsigned int n, const _Tp& x);   // 0x00BBD950
+    void insert(iterator position, unsigned int n, const _Tp& x) { _M_fill_insert(position, n, x); }
     void clear() { erase(begin(), end()); }
-    void resize(unsigned long newSize, const CPrimitiveIterator& x = CPrimitiveIterator())
+    void resize(unsigned int newSize, const _Tp& x = _Tp())
     {
         if (newSize < size())
             erase(begin() + newSize, end());
@@ -57,6 +56,7 @@ struct CIteratorVector {                               // vector<CPrimitiveItera
             insert(end(), newSize - size(), x);
     }
 };
+}
 
 struct SLongListNode {
     SLongListNode* _M_next;
@@ -80,9 +80,15 @@ struct CLongList {                                     // STLport list<long> (4 
 };
 
 struct CEngineInternalPrimitiveParticleGroup {
+    class CPrimitiveIterator {                         // Ego_r.pdb, 8 bytes: in-use flag and the list node
+    public:
+        bool  Valid;
+        void* Iterator;
+        CPrimitiveIterator() : Valid(false) { }
+    };
     unsigned char _pad00[0x44];
     CHandleList     Primitives;                        // +0x48
-    CIteratorVector PrimitiveIDToIterator;             // +0x4c
+    std::vector<CPrimitiveIterator> PrimitiveIDToIterator;   // +0x4c
     CLongList       FreePrimitiveIDs;                  // +0x58
     virtual void ClearAllChildPrimitives();
 };

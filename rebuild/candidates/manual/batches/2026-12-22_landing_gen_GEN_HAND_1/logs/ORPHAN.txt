@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14816 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 30336 landed candidate objects
+orphan check: preprocessor cache 30292 hits, 44 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30309 hits, 27 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@_K@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@_K@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@_K@@YIXAAVCDataOutputStream@@AAV?$vector@_K@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$Transfer@UCTeleportUIDRecord@@@CPersistContext@@QAEXPBDAAU?$vector@UCTeleportUIDRecord@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableVector@UCTeleportUIDRecord@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCTeleportUIDRecord@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCTeleportUIDRecord@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertN@CRetailVector_00618ef0@@QAEXPAUSElement8@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CIteratorArray@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize_CRetailVector_00618ef0@CRetailVector_00618ef0@@QAEXKABUSElement8@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@_K@@QBEXAAUCMemoryDataInputStreamReader@@PA_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_Record20_0081a650@@YIPAUSRecord20@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?callee_a98540@@YIPAHPAXHHPAUIter8@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$vector@UCTeleportUIDRecord@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@CRetailVector_Unsigned64_00616c30@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CIteratorVector@@QAEPAUCPrimitiveIterator@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@CIteratorVector@@QAEXPAUCPrimitiveIterator@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CRetailVector@_K@@QAEXIAB_K@Z: 0 landed objects define or reference it, 0 not cleared

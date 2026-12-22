@@ -1,37 +1,14 @@
-// CRetailVector_00618ef0::resize(unsigned long, const T&) -- 8-byte elements: shrinking copies the (empty) tail down with memmove through the inlined helper and moves `last`, growing calls InsertN @ 0x00617FD0 at the end
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00618EF0, oracle length 87 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov edx,[n] ; push esi ; push edi ; mov edi,ecx ; mov eax,[edi+4] ; mov esi,[edi] ; mov ecx,eax ; sub ecx,esi ; sar ecx,3 ; cmp edx,ecx ; jae G ; cmp eax,eax ; lea ecx,[esi+edx*8] ; jne M ; mov eax,ecx ; mov [edi+4],eax ; pop edi ; pop esi ; ret 8 ; M: mov esi,eax ; sub esi,eax ; push esi ; push eax ; push ecx ; call memmove ; add esp,0Ch ; add eax,esi ; mov [edi+4],eax ; pop edi ; pop esi ; ret 8 ; G: mov esi,[value] ; push esi ; sub edx,ecx ; push edx ; push eax ; mov ecx,edi ; call InsertN ; pop edi ; pop esi ; ret 8
-// Retail vector resize for 8-byte scalars: when the new size is smaller, `erase(begin() + n,
-// end())` is inlined as the copy-down helper -- `if (last != end)` is kept although both are
-// the end pointer (`cmp eax,eax`), the tail is moved with memmove (@ 0x00BFEAE6) and the new end
-// is the destination plus the byte count -- followed by the store of `last`; otherwise
-// InsertN @ 0x00617FD0 appends `n - size()` copies of the value at the end. The manifest label
-// is propagated across element sizes; names are descriptive. One of 17 bodies of this shape.
-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
-struct SElement8 { unsigned char _bytes[8]; };
-
-struct CRetailVector_00618ef0 {
-    SElement8* first;                 // +0
-    SElement8* last;                  // +4
-    SElement8* end;                   // +8
-    void InsertN(SElement8* where, unsigned long count, const SElement8& value);   // 0x00617FD0
-    static SElement8* CopyDown(SElement8* src, SElement8* srcEnd, SElement8* dest)
-    {
-        if (src == srcEnd)
-            return dest;
-        unsigned long bytes = (unsigned long)((char*)srcEnd - (char*)src);
-        return (SElement8*)((char*)memmove(dest, src, bytes) + bytes);
-    }
-    void Resize_CRetailVector_00618ef0(unsigned long n, const SElement8& value);
-};
-
-void CRetailVector_00618ef0::Resize_CRetailVector_00618ef0(unsigned long n, const SElement8& value)
-{
-    if (n < (unsigned long)(last - first))
-        last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
-    else
-        InsertN(last, n - (last - first), value);
+// std::vector<unsigned __int64>::resize(size_type n, const value_type& x) -- shrink by erase(begin() + n, end()), else insert(end(), n - size(), x)
+// Leaf: ?resize@?$vector@_KV?$allocator@_K@std@@@std@@QAEXIAB_K@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00618EF0, 87 bytes, thiscall `ret 8`.
+// Identity: CPersistContext_TransferableVector<unsigned __int64>::Resize 0x00618FD0 calls it with this spelling; its callers resize(n) 0x00618F80 and
+//   GFSerialiseVectorBinaryIn 0x00619130 (PDB names) and its callee _M_fill_insert 0x00617FD0 have the same element type. In no PDB name set (DESCRIPTIVE).
+// Callees: memmove 0x00BFEAE6, _M_fill_insert 0x00617FD0.
+// Body: the STLport 4.6 text of the shared model stlport/fable_containers.h, explicitly instantiated; same bytes as the earlier local model.
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ?Resize_CRetailVector_00618ef0@CRetailVector_00618ef0@@QAEXKABUSElement8@@@Z.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+#include "stlport/fable_containers.h"
+namespace std {
+template void vector<unsigned __int64>::resize(size_type,const value_type&);
 }

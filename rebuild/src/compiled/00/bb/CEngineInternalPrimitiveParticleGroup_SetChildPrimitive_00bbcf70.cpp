@@ -3,11 +3,11 @@
 //   id table grown to cover it and its iterator marked used); a child whose internal primitive has another type is released,
 //   a missing one is created by the type's manager; then the child is updated from the description and enabled unless flag
 //   0x20 is set.
-// Leaf: SetChildPrimitive
+// Leaf: ?SetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXKABVCEnginePrimitive@@K@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BBCF70, 476 bytes, `ret 0xc`; vtable slot 8 of CEngineInternalPrimitiveParticleGroup
 //   (the landed 0x00BBC310 / 0x00BBD1A0 call it as `AddChildPrimitiveWithID`; the catalog's mangled name is this overload).
 // Callees: CBaseClass::CBaseClass 0x0099A2D0 / ~CBaseClass 0x0099A2E0 (the handle temporary), malloc 0x00BFEA0E (list node),
-//   CArray<CPrimitiveIterator>::Resize 0x00BBDD40, manager slot 1 CreateInternalPrimitive (table 0x01436E84), internal
+//   vector<CPrimitiveIterator>::resize 0x00BBDD40, manager slot 1 CreateInternalPrimitive (table 0x01436E84), internal
 //   primitive slots 1/3 (release, last-handle notice) and 5 Update.
 // Layout: the retail group of the landed 0x00BBC310 / 0x00BBD1A0 / 0x00BBD200 (Primitives list +0x48, PrimitiveIDToIterator
 //   +0x4c, 0x14 below engine/CEngineInternalPrimitiveParticleGroup.h's PDB offsets) -- local model; handle classes as the
@@ -16,7 +16,9 @@
 //   iterator is a local with only the used byte set before the struct copy (the word copy carries the padding); child starts
 //   at 0 (xor edi,edi) and takes the existing pointer inside the null test; Enable is assigned `~(flags >> 5)` (bit-field xor
 //   merge with `not al`).
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL       // vector<CPrimitiveIterator>::resize(unsigned int) 0x00BBDD40 is out of line here
 #include "fable_compiler.h"
+#include "stlport/fable_containers.h"
 #include <new>
 extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
 
@@ -128,19 +130,6 @@ struct CHandleList {                               // list<CEnginePrimitiveHandl
     }
 };
 
-struct CPrimitiveIterator {                        // 8 bytes: in-use flag and the list node
-    unsigned char    m_used;
-    SHandleListNode* m_pNode;
-};
-struct CIteratorArray {                            // CArray<CPrimitiveIterator>: first, last, end
-    CPrimitiveIterator* m_pFirst;
-    CPrimitiveIterator* m_pLast;
-    CPrimitiveIterator* m_pEnd;
-    unsigned long size() const { return m_pLast - m_pFirst; }
-    void Resize(unsigned long count);              // 0x00BBDD40
-    CPrimitiveIterator& operator[](unsigned long index) { return m_pFirst[index]; }
-};
-
 // NF46 (round 7): the 0x01436E84 global is NEngineInternal::GPPrimitiveTypeInfo (Ego_r.pdb / FableWin.pdb
 // ?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A); the manager is its FableWin.pdb inline GetPrimitiveManager(type)
 // (PrimitiveManagers +0x10, engine/CEnginePrimitiveTypeInfo.h, overlay opt-in _GETPRIMITIVEMANAGER), a CEnginePrimitiveManager
@@ -153,27 +142,32 @@ namespace NEngineInternal { extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo
 
 class CEngineInternalPrimitiveParticleGroup {
 public:
+    class CPrimitiveIterator {                     // Ego_r.pdb, 8 bytes: in-use flag and the list node
+    public:
+        bool             Valid;
+        SHandleListNode* Iterator;
+    };
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual unsigned long AddChildPrimitive(const CEnginePrimitive& primitive, unsigned long flags);   // slot 6
     virtual void v07();
     virtual void SetChildPrimitive(unsigned long id, const CEnginePrimitive& primitive, unsigned long flags);   // slot 8
     unsigned char  _pad04[0x44];
     CHandleList    Primitives;                     // +0x48
-    CIteratorArray PrimitiveIDToIterator;          // +0x4c
+    std::vector<CPrimitiveIterator> PrimitiveIDToIterator;   // +0x4c
 };
 
 void CEngineInternalPrimitiveParticleGroup::SetChildPrimitive(unsigned long id, const CEnginePrimitive& primitive, unsigned long flags)
 {
-    if (id >= PrimitiveIDToIterator.size() || !PrimitiveIDToIterator[id].m_used) {
+    if (id >= PrimitiveIDToIterator.size() || !PrimitiveIDToIterator[id].Valid) {
         Primitives.push_front(CEnginePrimitiveHandle());
         if (PrimitiveIDToIterator.size() <= id)
-            PrimitiveIDToIterator.Resize(id + 1);
+            PrimitiveIDToIterator.resize(id + 1);
         CPrimitiveIterator it;
-        it.m_used = 1;
-        it.m_pNode = Primitives.begin();
+        it.Valid = true;
+        it.Iterator = Primitives.begin();
         PrimitiveIDToIterator[id] = it;
     }
-    CEnginePrimitiveHandle& handle = PrimitiveIDToIterator[id].m_pNode->m_value;
+    CEnginePrimitiveHandle& handle = PrimitiveIDToIterator[id].Iterator->m_value;
     CEngineInternalPrimitiveBase* child = 0;
     if (handle.Data.Object) {
         child = handle.Data.Object;
