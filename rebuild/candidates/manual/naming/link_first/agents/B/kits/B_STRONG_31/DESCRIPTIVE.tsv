@@ -1,0 +1,5 @@
+action	address	symbol	basis	note
+add	00c265e0	?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	style	libpk has no PDB name; slot 1 of the vftable 0x012B3FDC as libpk/CPooledResource.h declares it; was the shared stand-in ?OnEventOne@CMember@NUnprovenLibraryState@@UAEXPAVCContext@2@@Z
+add	00c26630	?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	style	libpk has no PDB name; slot 4 of the vftable 0x012B3FDC as libpk/CPooledResource.h declares it; was the shared stand-in ?OnEventFour@CMember@NUnprovenLibraryState@@UAEXPAVCContext@2@@Z
+add	00c5c980	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z	one-source:gamecoda-sdk	SDK symbol of CODAApi.lib SalSw2DVoice.obj (GameCODA); no PDB covers libpk; the caller 00C5CA60 already bound this spelling; was the shared stand-in ?SpeakerToChannelIndex@@YAJK@Z
+add	00c265a0	?IsActive@CPooledResource@@QAEJXZ	style	libpk has no PDB name; the member libpk/CPooledResource.h declares (tests the state word); its landed self, listed now that its callers bind it

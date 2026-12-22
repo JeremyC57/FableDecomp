@@ -3287,3 +3287,8 @@ B's own review: 16 of 16 rows recompiled and match, 55 references with 0 BAD and
 One expected move goes down: 0x00B1FFC0 split_unknown to split_fixable. Its own name is proven now (it was a guess), while its only caller 0x00B1FFA0 keeps a private name until B_VTCURES_1.
 B's own review: 19 of 19 rows recompiled and match, 495 references with 0 BAD and 0 BAD VALUE; no row gains a differing copy.
 0x00442350, 0x00651B04 and 0x00652FA4 lose eleven differing copies and keep the others they have at HEAD.
+
+## 2026-12-22, B: B_STRONG_31 handed over (repairs wrong behaviour)
+
+17 rows in seven units: nine callees that their callers copied as strong definitions become thin rows of the caller's file (Option S). Unit FADE cures a run-time fault: 0x007786F0 called its own 60-byte copy of GFGetValPositionInLimitsLooping, which answers false for a window that wraps past the upper limit; it now has retail's 0x00778610 (221 bytes). Gate `KIT_B_STRONG_31_GATES_PASS` at afdaa3eda4, 13 expected moves, none worse; no header edit, no class table. Owner link: 5 error lines at HEAD, none with the kit.
+B's own review: 17 of 17 rows recompiled and match, 110 references with 0 BAD and 0 BAD VALUE, no differing copy.

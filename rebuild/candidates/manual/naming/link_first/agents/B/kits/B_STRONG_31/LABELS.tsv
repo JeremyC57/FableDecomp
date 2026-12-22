@@ -1,0 +1,9 @@
+address	name	evidence
+005bc450	NInventory::CItem::IsSameItemTypeAsDefIndex	Ego_r.pdb and FableWin.pdb (0x0061F2D6 / 0x0235F53C)
+005bc99c	NInventory::CCategory::GetSelectedItem	Ego_r.pdb and FableWin.pdb (0x0061F7C5 / 0x023637CB); reads +0x20
+005bca87	NInventory::CTCInventoryBase::IsItemSelected	Ego_r.pdb and FableWin.pdb (0x0061F8CD / 0x02368039)
+005bdec1	NInventory::CCategory::SelectItemOfType	Ego_r.pdb and FableWin.pdb; caller 0x005BDFB1 bound it
+00a07900	CRenderStateManager::Init	Ego_r.pdb and FableWin.pdb (0x00B72200 / 0x030ED1E0)
+00c265e0	CPooledResource::EventStop	slot 1 of the vftable 0x012B3FDC as libpk/CPooledResource.h declares it
+00c26630	CPooledResource::EventRelease	slot 4 of the vftable 0x012B3FDC as libpk/CPooledResource.h declares it
+00c5c980	CSalSw2DVoice::SpeakerIdToChannel	symbol of CODAApi.lib SalSw2DVoice.obj (GameCODA SDK)
