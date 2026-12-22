@@ -4588,8 +4588,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?Register@CPool_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	00c3c9b0	00c3dcd0
 ?Take@CPool_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	00c3c9a0	00c3dcd0
 ?Touch@CPool_00c3dcd0@@QAEXXZ	00c3ca30	00c3dcd0
-?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z	00c3d6a0	00c3dde0
-?Init@CListenerState@@QAEJXZ	00c40750	00c3dde0
 ?g_defaultWord_0139c9b8@@3KA	0139c9b8	00c3e260
 ?g_defaultWord_0139c9d0@@3KA	0139c9d0	00c3e260
 ?g_defaultWord_0139c9f4@@3KA	0139c9f4	00c3e260
@@ -4604,10 +4602,7 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??1CMixBuffer@@UAE@XZ	00c57ef0	00c3f030
 ?GetFallbackRenderScale@CCombatRenderer@@QAEJJ@Z	00c3f280	00c3f710
 ?SetRenderScale@CCombatRenderer@@QAE_NJ@Z	00c3f110	00c3f710
-?ClearErrorMessage@CManager_00c3e730@@QAEXPAX@Z	00c3e730	00c40800
 ?g_flags_0143bc28@@3KA	0143bc28	00c40800
-?g_pManager_0143bb5c@@3PAUCManager_00c3e730@@A	0143bb5c	00c40800
-?g_renderFlags_0143bc28@@3KA	0143bc28	00c40830
 __CIpow	00bfeb40	00c40e50
 ?g_ErrorState@@3UCErrorState@@A	0143bb58	00c44360
 ??_7CAIStateGroup_Derived_00c44580@@6B@	012b7b88	00c44580
@@ -8267,9 +8262,6 @@ _CODA_SetSourceVolume@8	00c35af0	00c27620
 ?g_pAudioDevice_0143bc2c@@3PAUCAudioDevice_00c3c7a0@@A	0143bc2c	00c3c7a0
 ?PushFree@CNodePool_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	00c3ca00	00c3d660
 ?RemoveActive@CNodePool_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	00c3c9e0	00c3d660
-?PushFree@CNodePool_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	00c3ca00	00c3d6a0
-?ReleaseResource@CScreenEvent_00c3d6a0@@QAEXXZ	00c40800	00c3d6a0
-?RemoveActive@CNodePool_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	00c3c9e0	00c3d6a0
 _s_audioActive_0143bc14	0143bc14	00c3e760
 ?Process@CLevelMeter_00c3e800@@QAEXJJ@Z	00c547d0	00c3e800
 ?Seek@CPKRiffReader_00c427d0@@QAE_NJ@Z	00c426f0	00c427d0
@@ -8342,11 +8334,7 @@ __imp__ceil	014400f4	00c46900
 ??_7?$PKCStaticQueue@USDecoderMessage@@@@6B@	012b8024	00c48f80
 ?g_pAudioMaster@@3PAUCAudioMaster@@A	0143bc2c	00c54f30
 ?Create@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z	00c4dc40	00c4e1b0
-?Create@CListenerStateFactory@@QAEPAUCListenerState@@XZ	00c3dde0	00c52980
-?Refresh@CListenerState@@QAEXXZ	00c40d10	00c52980
-?SetBlock@CListenerState@@QAEXPBUSListenerBlock@@@Z	00c40830	00c52980
 ?SetProperty@CHardwareEAX@@QAEJPBXKPAXK@Z	00c3eb60	00c52980
-?g_listenerStateFactory@@3UCListenerStateFactory@@A	0143bb58	00c52980
 ?g_pHardwareEAX@@3PAUCHardwareEAX@@A	0143bb5c	00c52980
 __imp__CoInitializeEx@8	0144063c	00c53260
 _salFrameIntToFloatInplace	00c6b5d0	00c546e0
@@ -13603,7 +13591,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ?CUnprovenMethod_00c3d310@CUnprovenSingleton_0143bb58@@QAEXPAX@Z	00c3d310	00c33600
 ?g_CUnprovenSingleton_0143bb58@@3VCUnprovenSingleton_0143bb58@@A	0143bb58	00c33600
 ?CUnprovenMethod_00c3d660@CUnprovenSingleton_0143bb58@@QAEXPAX@Z	00c3d660	00c33820
-?CUnprovenMethod_00c3d6a0@CUnprovenSingleton_0143bb58@@QAEXPAX@Z	00c3d6a0	00c33990
 ??0CVtable_012b50e4@@QAE@PAX@Z	00c362d0	00c363e0
 ??0CVtable_012b51d0@@QAE@PAX@Z	00c36d60	00c36e00
 ??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	00c36d80	00c36fb0
@@ -15091,7 +15078,6 @@ __setdefaultprecision	0040135c	00401067
 ?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	00c32160	00c32470
 ?FindKeyIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	00c32220	00c324b0
 ??1CUnprovenBackendAudioSource_00C331A0@@UAE@XZ	00c331a0	00c33330
-??1CListenerState@@UAE@XZ	00c3cec0	00c3d0f0
 ?GetCount@?$CUnprovenPointerArray12_00C42A60@X@@QAEIXZ	00c42ac0	00c34df0
 ?RandomValue@?$CUnprovenPointerArray12_00C42A60@X@@QAEPAXXZ	00c42a70	00c34e40
 ?AttachConfiguredBackend@CAudioObject@@QAEHPAVCUnprovenAudioSource@@IPBUCUnprovenAudioConfiguration24@@1PAPAVCUnprovenAudioBackend@@@Z	00c43b30	00c418c0
@@ -18776,7 +18762,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?FadeOutAll@CInstanceManager@@QAEXM@Z	00c2d210	00c15cd0
 ??1PKCCriticalSection@@QAE@XZ	00c1c820	00c1adb0
 ?AudioSystem_SetListenerTarget@@YGXPAX@Z	00c336f0	00c1bed0
-?CUnprovenForwarder_00c33990@@YGXPAX@Z	00c33990	00c1c230
 ?CUnprovenForwarder_00c33820@@YGXPAX@Z	00c33820	00c1c230
 ??1CReplyMailbox@@QAE@XZ	00c1dce0	00c1df70
 ?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ	00c1e9f0	00c1e280
@@ -40099,7 +40084,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1CRumbleDef@@UAE@XZ	004e32c2	004e32a6
 ??1CSalKsPin@@UAE@XZ	00c5ec50	00c5ec80
 ??1CScriptDefinitionManagerBase@@QAE@XZ	00c33120	00c331a0
-??1CScriptDefinitionManagerBase@N_00c4cf40@@QAE@XZ	00c4cf40	00c3cec0
+??1CScriptDefinitionManagerBase@N_00c4cf40@@QAE@XZ	00c4cf40	01214f60
 ??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	007e74d0	00cbf679
 ??1CShaderResource@@UAE@XZ	00a5d800	00a5ebe0
 ??1CSymOther@@QAE@XZ	0099eae0	00566530
@@ -40468,7 +40453,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7CLadyGrey@CV_MayorsInvitationScript@NScript@@6B@	012f05f4	00eb78b0
 ??_7CLadyGreysBed@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c3490	00ce0090
 ??_7CLeader@CPersonalScript_EmptyScript@NScript@@6B@	012f6450	00ef3e20
-??_7CListenerState@@6B@	012b5a84	00c3dde0
 ??_7CLookAtMe1@CPersonalScript_EmptyScript@NScript@@6B@	012f610c	00ef1c50
 ??_7CLookoutPointBeggar@CV_BeggarAndChildScript@NScript@@6B@	012e68c4	00e58c60
 ??_7CLostBayCutsceneTrigger@CQ_AwakeningTheOracleScript@NScript@@6B@	012c7c5c	00cfc7d0
@@ -41704,7 +41688,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SetTargetVertexNormal@CLandscapeLayerMesh@@AAEXAAVCTVertexLandscapeForeground@@K@Z	00bfdec0	00bfe050
 ?SetViewport@CDisplayManager@@QAEXPAX@Z	009bef80	00b89140
 ?Shutdown_00c3c720@CScriptDefinitionManager@@QAEXXZ	00c3c720	00c331a0
-?Shutdown_00c40800@CScriptDefinitionManager@@QAEXXZ	00c40800	00c3cec0
 ?Sizeof@CManagedTexture@@QBEKXZ	00a69e60	009fe380
 ?Sizeof@CTextEntry@NGameText@@QBEKXZ	009c7d90	009c8de0
 ?Sizeof_00a43960@C3DMesh2@@QBEKXZ	00a43960	00a42af0
@@ -47610,3 +47593,12 @@ __ehhandler$?PostFinish@CSequenceTrack@@QAEXPAX@Z	01214463	00c363e0
 ??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	00caeea0	00caeea0
 ??1CMediaPosition@@UAE@XZ	00caefb0	00caefb0
 __ehhandler$??1CMediaPosition@@UAE@XZ	012171c7	00caefb0
+_CODA_EnvironmentRelease@4	00c33990	00c1c230
+?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z	00c3d6a0	00c33990
+?Release@CCodaEnvironment@@QAEXXZ	00c40800	00c3cec0
+??_7CCodaEnvironment@@6B@	012b5a84	00c3cec0
+??_ECCodaEnvironment@@UAEPAXI@Z	00c3d0f0	00c3d0f0
+?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ	00c3dde0	00c3dde0
+?Create@CCodaEnvironment@@QAEHXZ	00c40750	00c3dde0
+?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z	00c3e730	00c3e730
+?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	00c40830	00c40830

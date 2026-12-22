@@ -1,0 +1,4 @@
+includer	00c33100	rebuild/src/compiled/00/c3/CTCHeroStats_InformOfEvent_00c33100.cpp	../src/compiled/00/c3/CAudioSystem_CreateListenerState_00c3dde0.cpp	rebuild/src/compiled/00/c3/CAudioSystem_CreateListenerState_00c3dde0.cpp	carried
+includer	01214f60	rebuild/src/compiled/01/21/global_Unwind01214f60_01214f60.cpp	../src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c3cec0.cpp	rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c3cec0.cpp	carried
+includer	01215040	rebuild/src/compiled/01/21/global_Unwind01215040_01215040.cpp	../src/compiled/00/c3/CAudioSystem_CreateListenerState_00c3dde0.cpp	rebuild/src/compiled/00/c3/CAudioSystem_CreateListenerState_00c3dde0.cpp	carried
+include_gate: 14 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 32 file(s)

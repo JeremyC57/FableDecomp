@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00c3cec0   WARN RELOC_NAME: ?Release@CCodaEnvironment@@QAEXXZ -> 00c40800 labelled 'CTextureOwner_00c40800::void ClearErrorMessage'
+00c3cec0   WARN STANDIN_LEAF ??1CCodaEnvironment@@UAE@XZ (catalog CScriptDefinitionManager::~CScriptDefinitionManager; names another function)
+00c3cec0   RELOCATION_MATCH PASS   ~CScriptDefinitionManager
+01214f60   RELOCATION_MATCH PASS   Unwind@01214f60
+
+WINS: 2
+  00c3cec0 RELOCATION_MATCH CScriptDefinitionManager::??1CCodaEnvironment@@UAE@XZ
+  01214f60 RELOCATION_MATCH _global::??1CCodaEnvironment@@UAE@XZ
+addr       parity           behav  name
+00c3e730   WARN STANDIN_LEAF ?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z (catalog NUISystem::CManager::ClearErrorMessage; names another function)
+00c3e730   MATCH            PASS   ClearErrorMessage
+
+WINS: 1
+  00c3e730 MATCH CManager::?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z
+addr       parity           behav  name
+00c52980   WARN SHARED_HEADER_AVAILABLE CEAXListener (engine/CEAXListener.h)
+00c52980   WARN RELOC_NAME: ?SetProperty@CHardwareEAX@@QAEJPBXKPAXK@Z -> 00c3eb60 labelled 'CCodaSystem::SetEAXProperty'
+00c52980   WARN RELOC_NAME: ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ -> 00c3dde0 labelled 'CAudioSystem::CreateListenerState'
+00c52980   WARN RELOC_NAME: ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z -> 00c40830 labelled 'CProjectionOwner_00c40830::SetProjection'
+00c52980   RELOCATION_MATCH PASS   SetListenerProperty
+
+WINS: 1
+  00c52980 RELOCATION_MATCH CEAXManager::?SetListenerProperty@CEAXManager@@QAEJPBXKPAXK@Z

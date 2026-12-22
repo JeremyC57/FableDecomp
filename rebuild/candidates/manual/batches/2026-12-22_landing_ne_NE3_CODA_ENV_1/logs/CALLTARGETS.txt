@@ -1,0 +1,6 @@
+stand-in 00c1c230 -> 00c334f0 ?ReleaseC_00c334f0@@YGXPAX@Z | home self ?Check@T@@QAE_NPAUThing@@@Z
+stand-in 00c3d0f0 -> 00bfeed8 ??_M@YGXPAXIHP6EX0@Z@Z | home self ___ehvec_dtor@16
+stand-in 00c40750 -> 00c3e640 ?CreateEffect@CManager_00c3e730@@QAEJPAPAX@Z | home self ?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c
+stand-in 00c52980 -> 00c3eb60 ?SetProperty@CHardwareEAX@@QAEJPBXKPAXK@Z | home self ?SetEAXProperty@CCodaSystem@@QAEJPBXKPAXK@Z
+stand-in 00c52980 -> 00c51a20 ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z | home self ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
+CALLTARGETS NE3_CODA_ENV_1: 99 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 2 funclet rows left out

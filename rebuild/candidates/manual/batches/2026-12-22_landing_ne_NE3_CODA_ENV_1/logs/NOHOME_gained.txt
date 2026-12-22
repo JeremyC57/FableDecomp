@@ -1,0 +1,9 @@
+00c33100	??_UCCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+00c3cec0	??_UCCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+00c3d0f0	??_UCCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+00c3d6a0	?GetNumFree@CCodaObjectList@@QBEHXZ	listed: unbooked, unreached
+00c3dde0	??_UCCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+01214f60	??_UCCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+01215040	??_UCCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+00c40750	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	listed: unbooked, unreached
+00c40800	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	listed: unbooked, unreached

@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00c3dde0.obj : error LNK2005: "public: class CListenerState * __thiscall CAudioSystem::CreateListenerState(void)" (?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ) already defined in 00c33100.obj
+01214f60.obj : error LNK2005: "public: __thiscall CScriptDefinitionManager::~CScriptDefinitionManager(void)" (??1CScriptDefinitionManager@@QAE@XZ) already defined in 00c3cec0.obj
+01215040.obj : error LNK2005: "public: class CListenerState * __thiscall CAudioSystem::CreateListenerState(void)" (?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ) already defined in 00c33100.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_CODA_ENV_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

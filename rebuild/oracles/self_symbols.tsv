@@ -23281,7 +23281,7 @@ address	symbol	status	leaf_given
 00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	RELOCATION_MATCH	?CreateCombatAction@CVtable_012b4f84
 00c3cde0	?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z	RELOCATION_MATCH	?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z
 00c3cea0	??0CVtable_012b5a84@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b5a84@@QAE@XZ
-00c3cec0	??1CScriptDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??1CScriptDefinitionManager@
+00c3cec0	??1CCodaEnvironment@@UAE@XZ	RELOCATION_MATCH	??1CCodaEnvironment@@UAE@XZ
 00c3cfa0	?Is3D@CCodaSource@@UBE_NXZ	MATCH	?Is3D@CCodaSource@@UBE_NXZ
 00c3cfb0	?IsCreated@CCodaSource@@UBE_NXZ	MATCH	?IsCreated@CCodaSource@@UBE_NXZ
 00c3d0d0	??1CCoda2DSource@@UAE@XZ	RELOCATION_MATCH	??1CCoda2DSource@@UAE@XZ
@@ -23291,7 +23291,7 @@ address	symbol	status	leaf_given
 00c3d2d0	?GetPair80@CVtable_012B5870@@QBEXPAJ0@Z	MATCH	GetPair80
 00c3d310	?SetSign8C@CVtable_012B5870@@QAEXJ@Z	RELOCATION_MATCH	SetSign8C
 00c3d660	?DiscardMorphEvent@CAudioEventManager_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	RELOCATION_MATCH	?DiscardMorphEvent@CAudioEventManager_00c3d660@@
-00c3d6a0	?DiscardScreenEvent@CAudioEventManager_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	RELOCATION_MATCH	?DiscardScreenEvent@CAudioEventManager_00c3d6a0@@
+00c3d6a0	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z	RELOCATION_MATCH	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z
 00c3d710	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z	RELOCATION_MATCH	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z
 00c3d970	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c3d990	?ReturnTrue_00c3d990@T@@QAE_NXZ	MATCH	?ReturnTrue_00c3d990@T@@QAE_NXZ
@@ -23309,7 +23309,7 @@ address	symbol	status	leaf_given
 00c3e520	??0CSalPlatform@@QAE@XZ	RELOCATION_MATCH	??0CSalPlatform@@QAE@XZ
 00c3e580	?Release@CSalPlatform@@UAEXXZ	RELOCATION_MATCH	?Release@CSalPlatform@@UAEXXZ
 00c3e640	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	RELOCATION_MATCH	InitializeRendererAndStateGroup
-00c3e730	?CManager_ClearErrorMessage@@YIXPAUCManager@@HH@Z	MATCH	ClearErrorMessage
+00c3e730	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z	MATCH	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z
 00c3e760	?BeginFrame@CAudioDevice_00c3e760@@QAE_NXZ	RELOCATION_MATCH	?BeginFrame@CAudioDevice_00c3e760@@
 00c3e800	?UpdateMeters@CAudioDevice_00c3e800@@QAEXXZ	RELOCATION_MATCH	?UpdateMeters@CAudioDevice_00c3e800@@
 00c3ea60	?GetData@CGuiControlListBox@@QAEHXZ	MATCH	GetCurrentSelectedEntryData
@@ -23349,9 +23349,9 @@ address	symbol	status	leaf_given
 00c40450	?SetPosition@CTrackedTransform_00c40450@@QAEXABUCTrackedVector@@@Z	MATCH	SetPosition
 00c404a0	?SetDirection@CTrackedTransform_00c404a0@@QAEXABUCTrackedVector@@@Z	MATCH	SetDirection
 00c404f0	?SetOrientationVectors@COrientedEngineObject@@QAEXABVC3DVector@@0@Z	MATCH	SetOrientationVectors
-00c40750	?Reset@CEffectOwner_00c40750@@QAEJXZ	RELOCATION_MATCH	Reset
-00c40800	?ClearErrorMessage@CTextureOwner_00c40800@@QAEXXZ	RELOCATION_MATCH	void ClearErrorMessage
-00c40830	?SetProjection@CProjectionOwner_00c40830@@QAEXPBUSProjectionBlock@@@Z	RELOCATION_MATCH	SetProjection
+00c40750	?Create@CCodaEnvironment@@QAEHXZ	RELOCATION_MATCH	?Create@CCodaEnvironment@@QAEHXZ
+00c40800	?Release@CCodaEnvironment@@QAEXXZ	RELOCATION_MATCH	?Release@CCodaEnvironment@@QAEXXZ
+00c40830	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	RELOCATION_MATCH	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z
 00c40e20	?func_00c40e20@CAudioOwner7C_Retail@@QAEXXZ	MATCH	func_00c40e20
 00c40e60	?sal_alog@Coda3DSource@@YAMM@Z	MATCH	?sal_alog@Coda3DSource@@YAMM@Z
 00c40ee0	?MillibelsToAmplitude_00c40ee0@@YAMJ@Z	RELOCATION_MATCH	?MillibelsToAmplitude_00c40ee0@@
@@ -26483,7 +26483,7 @@ address	symbol	status	leaf_given
 01214f1e	??1CCodaContext@@UAE@XZ	RELOCATION_MATCH	Unwind@01214f1e
 01214f29	??1CCodaContext@@UAE@XZ	RELOCATION_MATCH	Unwind@01214f29
 01214f40	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	RELOCATION_MATCH	Unwind@01214f40
-01214f60	??1CScriptDefinitionManager@@QAE@XZ	RELOCATION_MATCH	Unwind@01214f60
+01214f60	??1CCodaEnvironment@@UAE@XZ	RELOCATION_MATCH	Unwind@01214f60
 01214f80	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	RELOCATION_MATCH	Unwind@01214f80
 01214f88	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	RELOCATION_MATCH	Unwind@01214f88
 01214fa0	??0CCodaContext@@QAE@XZ	RELOCATION_MATCH	Unwind@01214fa0
@@ -26493,7 +26493,7 @@ address	symbol	status	leaf_given
 01214fe0	?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z	DIFFER(282v21)	.text$x
 01215000	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	DIFFER(335v21)	.text$x
 01215020	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	RELOCATION_MATCH	Unwind@01215020
-01215040	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	RELOCATION_MATCH	Unwind@01215040
+01215040	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ	RELOCATION_MATCH	Unwind@01215040
 01215060	?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ	RELOCATION_MATCH	Unwind@01215060
 01215080	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	DIFFER(54v11)	$L1205
 0121508b	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	DIFFER(642v11)	$L1206
@@ -29238,7 +29238,7 @@ address	symbol	status	leaf_given
 008ebf90	?push_back@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z	RELOCATION_MATCH	?push_back@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@Z
 008ec1a0	?push_back@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@QAEXABVCHoverState@CModeHoverBase@NCreatureMode@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@QAEXABVCHoverState@CModeHoverBase@NCreatureMode@@@Z
 00c3ce50	??0CMorphAction_00c3dcd0@@QAE@XZ	RELOCATION_MATCH	??0CMorphAction_00c3dcd0@@QAE@XZ
-00c3dde0	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	RELOCATION_MATCH	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+00c3dde0	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ	RELOCATION_MATCH	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
 00c4cf20	??0CCodaObject@@QAE@XZ	RELOCATION_MATCH	??0CCodaObject@@QAE@XZ
 00c59ba0	??0CSalBaseVoice@@QAE@XZ	RELOCATION_MATCH	??0CSalBaseVoice@@QAE@XZ
 00c3e4b0	??1CSalVoice@@UAE@XZ	RELOCATION_MATCH	??1CSalVoice@@UAE@XZ
@@ -33220,3 +33220,5 @@ address	symbol	status	leaf_given
 00a632d0	?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	RELOCATION_MATCH	?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
 00caeea0	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	RELOCATION_MATCH	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ
 00caefb0	??1CMediaPosition@@UAE@XZ	RELOCATION_MATCH	??1CMediaPosition@@UAE@XZ
+00c33990	_CODA_EnvironmentRelease@4	RELOCATION_MATCH	_CODA_EnvironmentRelease@4
+00c3d0f0	??_ECCodaEnvironment@@UAEPAXI@Z	RELOCATION_MATCH	??_ECCodaEnvironment@@UAEPAXI@Z

@@ -1,16 +1,18 @@
-struct IErr {
-    virtual void Release(int b) = 0;   // slot 0
-    virtual void Slot1() = 0;          // slot 1
-    virtual void Close() = 0;          // slot 2
-};
-struct CManager { char pad[0x17c]; IErr* err; };
+// CSalPlatform::ReleaseReverb(CSalReverb* pReverb) -- release and delete the platform reverb
+// Leaf: ?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3E730.
+// Identity: GameCODA 2.10 SDK CODAApi.lib defines the symbol; called by CCodaEnvironment::Release 0x00C40800 with the environment's reverb, as in the SDK.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODACONTEXT_LIFETIME
+#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+#define FABLE_RETAIL_CSALPLATFORM_REVERB_EAX
+#include "engine/CSalPlatform.h"
+#include "engine/CSalOpenALReverb.h"
 
-void __fastcall CManager_ClearErrorMessage(CManager* self, int edx_dummy, int arg)
+void CSalPlatform::ReleaseReverb(CSalReverb*)
 {
-    IErr* e = self->err;
-    e->Close();
-    IErr* e2 = self->err;
-    if (e2)
-        e2->Release(1);
-    self->err = 0;
+    m_pReverb->Release();
+    if (m_pReverb)
+        delete m_pReverb;
+    m_pReverb = 0;
 }

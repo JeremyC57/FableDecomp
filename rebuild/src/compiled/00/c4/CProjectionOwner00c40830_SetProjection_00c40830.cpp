@@ -1,27 +1,16 @@
-// CProjectionOwner_00c40830::SetProjection(const SProjectionBlock* projection) -- copies a 0x6c-byte projection block into +0x0c, raises the twenty low dirty bits of +0x78 and bit 24 of the global render-flags word (0x0143BC28)
+// CCodaEnvironment::SetParams(const CENVIRONMENT& params) -- copy all parameters and mark every one of them, and the sources, for a commit
+// Leaf: ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C40830, length 45 bytes.
-// Leaf: SetProjection
-// The manifest label "CShaderRenderManager::SetProjectionTransform" is propagated (the copied block is 27 dwords,
-// not a CMatrix4x4, and the PDB class has no such members); class and method names are descriptive.
-// Shape: `this` parked in eax for the `rep movsd` (ecx = 1Bh), `or dword ptr [eax+78h],0FFFFFh`, then the
-// global flag update split into load / or / store around the register pops.
-struct SProjectionBlock {
-    unsigned long m_words[27];                  // 0x6c bytes copied as one block
-};
+// Identity: called by the EAX listener code 0x00C52980 between CreateEnvironment and Commit. GameCODA 2.10 SDK CODAApi.lib defines the symbol (45 bytes) with the same reference, m_ffSourceCommit.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODACONTEXT_LIFETIME
+#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+#define FABLE_RETAIL_CCODAENVIRONMENT_LIFETIME
+#include "engine/CodaEnvironment.h"
 
-extern unsigned long g_renderFlags_0143bc28;    // 0x0143BC28 (bit 24: projection changed)
-
-struct CProjectionOwner_00c40830 {
-    unsigned char    _pad00[0x0c];
-    SProjectionBlock m_projection;              // +0x0c
-    unsigned long    m_dirtyFlags;              // +0x78
-
-    void SetProjection(const SProjectionBlock* projection);
-};
-
-void CProjectionOwner_00c40830::SetProjection(const SProjectionBlock* projection)
+void CCodaEnvironment::SetParams(const CENVIRONMENT& params)
 {
-    m_projection = *projection;
-    m_dirtyFlags |= 0xfffff;
-    g_renderFlags_0143bc28 |= 0x1000000;
+    m_Params = params;
+    m_ffCommit |= 0xfffff;
+    m_ffSourceCommit |= 0x1000000;
 }

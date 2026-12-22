@@ -1,0 +1,6 @@
+00c3dde0.obj ??_7CCodaEnvironment@@6B@ retail 012b5a84 slots 1 OK notes 0
+  BINDING_BY_KIT 012b5a84: HEAD binds no such name; HEAD's names of this address: ??_7CListenerState@@6B@, ??_7CVtable_012b5a84@@6B@
+  BOUND 012b5a84 from the landed bindings; stored by the instruction at 00c3cea8, 00c3cedd, 00c3de51
+  0 OK 00c3d0f0 ??_ECCodaEnvironment@@UAEPAXI@Z ??_G by name
+  END next table 012b5a88 starts here, stored by the instruction at 00c3cf5d
+GATE2 OK

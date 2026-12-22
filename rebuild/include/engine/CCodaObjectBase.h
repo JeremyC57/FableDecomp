@@ -1,6 +1,6 @@
 #ifndef FABLE_CCODAOBJECTBASE_H
 #define FABLE_CCODAOBJECTBASE_H
-#include "CodaMemory.h"
+#include "engine/CodaMemory.h"
 #if defined(FABLE_RETAIL_CCODA_HOST_ALLOCATION_PASS23) && !defined(_MSC_VER)
 #include <stddef.h>
 #endif
@@ -19,7 +19,9 @@ public:
  static void* __cdecl operator new(unsigned int size) { return CodaMalloc(size); }
 #endif
  static void __cdecl operator delete(void* p) { CodaFree(p); }
-#ifdef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+// FABLE_RETAIL_CCODAOBJECTBASE_ARRAY_NEW: the array operators alone (rows 0x00C3D0F0, 0x00C3CEC0, 0x00C3DDE0): both branches of the vector deleting destructor
+// 0x00C3D0F0 free through CodaFree 0x00C3C370.
+#if defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) || defined(FABLE_RETAIL_CCODAOBJECTBASE_ARRAY_NEW)
 #if defined(FABLE_RETAIL_CCODA_HOST_ALLOCATION_PASS23) && !defined(_MSC_VER)
  static void* operator new[](size_t size) throw() { return CodaMalloc((unsigned int)size); }
 #else

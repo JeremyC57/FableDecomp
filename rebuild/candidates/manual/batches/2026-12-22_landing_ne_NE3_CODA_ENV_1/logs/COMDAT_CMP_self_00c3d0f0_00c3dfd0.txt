@@ -1,0 +1,11 @@
+selection	2	2	same
+size	87	87	same
+value	0	0	same
+bytes	baac16659dc8fc0f40b52e3fa9f908184e8ffa1b	baac16659dc8fc0f40b52e3fa9f908184e8ffa1b	same
+relocs	5	5	same
+  reloc	+12	type 6	??1CCodaEnvironment@@UAE@XZ
+  reloc	+21	type 20	??_M@YGXPAXIHP6EX0@Z@Z
+  reloc	+2c	type 20	_CodaFree
+  reloc	+3e	type 20	??1CCodaEnvironment@@UAE@XZ
+  reloc	+49	type 20	_CodaFree
+IDENTICAL

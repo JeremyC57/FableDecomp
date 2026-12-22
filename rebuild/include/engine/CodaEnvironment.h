@@ -2,7 +2,7 @@
 #ifndef FABLE_CODA_ENVIRONMENT_H
 #define FABLE_CODA_ENVIRONMENT_H
 // GameCODA2.10 public structures and original SDK COFF types.
-#include "CCodaObjectBase.h"
+#include "engine/CCodaObjectBase.h"
 typedef unsigned int CUINT32;
 typedef struct _CVECTOR                             /* Cartesian vector structure for listener and  */
 {                                                   /* 3D source parameters                         */
@@ -55,6 +55,24 @@ public:
  virtual ~CCodaEnvironment();
 #ifdef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
  CCodaEnvironment();
+#endif
+#ifdef FABLE_RETAIL_CCODAENVIRONMENT_LIFETIME
+ // Retail opt-in (rows 0x00C3CEC0, 0x00C3DDE0, 0x00C40750 .. 0x00C40830; default off): SDK 2.10 members. Retail's vtable 0x012B5A84 has the destructor slot
+ // only, so Release is no virtual function here (the SDK declares it virtual).
+#ifdef FABLE_RETAIL_CCODAENVIRONMENT_CTOR_DECLARED
+ CCodaEnvironment();                                    // rows 0x00C3CEC0, 0x00C3D0F0: no copy of the inline constructor of their own
+#else
+ CCodaEnvironment():m_pReverb(0){}
+#endif
+ int Create();
+ void Release();
+ void SetParams(const CENVIRONMENT& params);
+#ifndef FABLE_RETAIL_CCODACONTEXT_PROCESS
+ void Commit();
+#endif
+private:
+ static unsigned int m_ffSourceCommit;
+public:
 #endif
 #ifdef FABLE_RETAIL_CCODACONTEXT_PROCESS
  void Commit();

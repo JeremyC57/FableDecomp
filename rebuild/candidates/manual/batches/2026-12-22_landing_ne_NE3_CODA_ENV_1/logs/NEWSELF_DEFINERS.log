@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 21974 landed candidate objects
+orphan check: preprocessor cache 21667 hits, 307 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 21974 hits, 0 compiled ($S/orphan_cache)
+  ??1CCodaEnvironment@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_ECCodaEnvironment@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Create@CCodaEnvironment@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CCodaEnvironment@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _CODA_EnvironmentRelease@4: 0 landed objects define or reference it, 0 not cleared

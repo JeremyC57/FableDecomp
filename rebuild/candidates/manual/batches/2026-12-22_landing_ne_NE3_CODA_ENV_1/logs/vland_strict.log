@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00c1c230   WARN RELOC_NAME: _CODA_EnvironmentRelease@4 -> 00c33990 labelled 'CUnprovenForwarder_00c33990'
+00c1c230   WARN RELOC_NAME: ?ReleaseC_00c334f0@@YGXPAX@Z -> 00c334f0 labelled 'CThingFilter_IsValid::operator()'
+00c1c230   RELOCATION_MATCH PASS   ~CAudioResources
+00c3d0f0   WARN RELOC_NAME: ??1CCodaEnvironment@@UAE@XZ -> 00c3cec0 labelled 'CScriptDefinitionManager::~CScriptDefinitionManager'
+00c3d0f0   WARN STANDIN_LEAF ??_ECCodaEnvironment@@UAEPAXI@Z (catalog CListenerState::`vector deleting destructor'; names another function)
+00c3d0f0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00c40830   WARN STANDIN_LEAF ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z (catalog CProjectionOwner_00c40830::SetProjection; names another function)
+00c40830   RELOCATION_MATCH PASS   SetProjection
+01215040   RELOCATION_MATCH PASS   Unwind@01215040
+
+WINS: 4
+  00c1c230 RELOCATION_MATCH CAudioResources::??1CAudioResources@@QAE@XZ
+  00c3d0f0 RELOCATION_MATCH CListenerState::??_ECCodaEnvironment@@UAEPAXI@Z
+  00c40830 RELOCATION_MATCH CProjectionOwner_00c40830::?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z
+  01215040 RELOCATION_MATCH _global::?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+addr       parity           behav  name
+00c33100   RELOCATION_MATCH PASS   operator delete
+00c3d6a0   WARN RELOC_NAME: ?Release@CCodaEnvironment@@QAEXXZ -> 00c40800 labelled 'CTextureOwner_00c40800::void ClearErrorMessage'
+00c3d6a0   WARN STANDIN_LEAF ?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z (catalog CAudioEventManager_00c3d6a0::DiscardScreenEvent; names another function)
+00c3d6a0   RELOCATION_MATCH PASS   DiscardScreenEvent
+00c4e3c0   WARN RELOC_NAME: ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z -> 00c40830 labelled 'CProjectionOwner_00c40830::SetProjection'
+00c4e3c0   RELOCATION_MATCH PASS   ApplyListenerProperties
+00c40750   WARN RELOC_NAME: ?CreateEffect@CManager_00c3e730@@QAEJPAPAX@Z -> 00c3e640 labelled 'CAIStateGroupBase::CAIStateGroupBase::InitializeRendererAndStateGroup'
+00c40750   WARN STANDIN_LEAF ?Create@CCodaEnvironment@@QAEHXZ (catalog CEffectOwner_00c40750::Reset; names another function)
+00c40750   RELOCATION_MATCH PASS   Reset
+
+WINS: 4
+  00c33100 RELOCATION_MATCH CCodaObjectBase::??3CCodaObjectBase@@SAXPAX@Z
+  00c3d6a0 RELOCATION_MATCH CAudioEventManager_00c3d6a0::?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z
+  00c4e3c0 RELOCATION_MATCH CEAXManager::?ApplyListenerProperties@CEAXManager@@QAEHPBU_EAXLISTENERPROPERTIES@@@Z
+  00c40750 RELOCATION_MATCH CEffectOwner_00c40750::?Create@CCodaEnvironment@@QAEHXZ
+addr       parity           behav  name
+00c33990   WARN RELOC_NAME: ?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z -> 00c3d6a0 labelled 'CAudioEventManager_00c3d6a0::DiscardScreenEvent'
+00c33990   RELOCATION_MATCH PASS   CUnprovenForwarder_00c33990
+00c3dde0   WARN RELOC_NAME: ?Create@CCodaEnvironment@@QAEHXZ -> 00c40750 labelled 'CEffectOwner_00c40750::Reset'
+00c3dde0   WARN RELOC_NAME: ?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z -> 00c3d6a0 labelled 'CAudioEventManager_00c3d6a0::DiscardScreenEvent'
+00c3dde0   WARN STANDIN_LEAF ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ (catalog CAudioSystem::CreateListenerState; names another function)
+00c3dde0   RELOCATION_MATCH PASS   CreateListenerState
+01214f60   RELOCATION_MATCH PASS   Unwind@01214f60
+00c40800   WARN RELOC_NAME: ?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z -> 00c3e730 labelled 'NUISystem::CManager::ClearErrorMessage'
+00c40800   WARN STANDIN_LEAF ?Release@CCodaEnvironment@@QAEXXZ (catalog CTextureOwner_00c40800::void ClearErrorMessage; names another function)
+00c40800   RELOCATION_MATCH PASS   void ClearErrorMessage
+
+WINS: 4
+  00c33990 RELOCATION_MATCH _global::_CODA_EnvironmentRelease@4
+  00c3dde0 RELOCATION_MATCH CAudioSystem::?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+  01214f60 RELOCATION_MATCH _global::??1CCodaEnvironment@@UAE@XZ
+  00c40800 RELOCATION_MATCH CTextureOwner_00c40800::?Release@CCodaEnvironment@@QAEXXZ

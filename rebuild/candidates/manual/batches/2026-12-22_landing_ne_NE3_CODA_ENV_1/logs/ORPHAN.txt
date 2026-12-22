@@ -1,0 +1,28 @@
+orphan check: 23 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14400 live self addresses added)
+orphan check: 23 symbols lose their last address
+orphan check: 11 landed candidate objects
+orphan check: preprocessor cache 10 hits, 1 preprocessed, 10 hits repeated in full, 0 differ
+orphan check: symbol cache 10 hits, 1 compiled ($S/orphan_cache)
+  ??1CListenerState@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CListenerState@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CManager_ClearErrorMessage@@YIXPAUCManager@@HH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CUnprovenForwarder_00c33990@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CUnprovenMethod_00c3d6a0@CUnprovenSingleton_0143bb58@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearErrorMessage@CManager_00c3e730@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearErrorMessage@CTextureOwner_00c40800@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CListenerStateFactory@@QAEPAUCListenerState@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DiscardScreenEvent@CAudioEventManager_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CListenerState@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PushFree@CNodePool_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Refresh@CListenerState@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseResource@CScreenEvent_00c3d6a0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveActive@CNodePool_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CEffectOwner_00c40750@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetBlock@CListenerState@@QAEXPBUSListenerBlock@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetProjection@CProjectionOwner_00c40830@@QAEXPBUSProjectionBlock@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Shutdown_00c40800@CScriptDefinitionManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_listenerStateFactory@@3UCListenerStateFactory@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pManager_0143bb5c@@3PAUCManager_00c3e730@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_renderFlags_0143bc28@@3KA: 0 landed objects define or reference it, 0 not cleared

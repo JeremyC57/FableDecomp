@@ -1,21 +1,21 @@
-// CScriptDefinitionManager::~CScriptDefinitionManager() -- EH-framed destructor: stores the vtable (0x012B5A84), shuts down out of line (@ 0x00C40800), then the base destructor (out of line @ 0x00C4CF40)
+// CCodaEnvironment::~CCodaEnvironment() -- release, then the object base
+// Leaf: ??1CCodaEnvironment@@UAE@XZ
+// Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3CEC0, oracle length 79 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov dword ptr [esp+10h],0 ; call Shutdown ; mov ecx,esi ; mov dword ptr [esp+10h],-1 ; call ~CBase ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
-// The derived vtable is stored, EH state 0 covers the body (the base is alive and its destructor is
-// out of line), the out-of-line Shutdown runs on `this`, then the base destructor (state -1). `this`
-// is kept in the frame for the unwind funclet, which destroys the base. The class comes from the
-// manifest label; the base and the helper are descriptive. One of 4 bodies of this shape.
-namespace N_00c4cf40 { struct CScriptDefinitionManagerBase {
-    virtual void v00();
-    ~CScriptDefinitionManagerBase();                          // 0x00C4CF40
-}; } using N_00c4cf40::CScriptDefinitionManagerBase;
+// Identity: stores the vtable 0x012B5A84; element destructor of the 128-byte environments (0x00C3D0F0, CCodaContext::Create 0x00C3DFD0). GameCODA 2.10 SDK CODAApi.lib defines the symbol: Release, then ~CCodaObject. It was ~CScriptDefinitionManager, a propagated label.
+#define FABLE_RETAIL_CCODAOBJECTBASE_ARRAY_NEW
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODACONTEXT_LIFETIME
+#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+#define FABLE_RETAIL_CCODAENVIRONMENT_LIFETIME
+#define FABLE_RETAIL_CCODAENVIRONMENT_CTOR_DECLARED
+#include "engine/CodaEnvironment.h"
 
-class CScriptDefinitionManager : public CScriptDefinitionManagerBase { public:                 // vtable 0x012B5A84
-    void Shutdown_00c40800();                       // 0x00C40800
-    ~CScriptDefinitionManager();
-};
-
-CScriptDefinitionManager::~CScriptDefinitionManager()
+CCodaEnvironment::~CCodaEnvironment()
 {
-    Shutdown_00c40800();
+    Release();
+}
+
+namespace {   // Fidelity: scaffolding, not retail: the class table names the vector deleting destructor 0x00C3D0F0; without the array form this object would carry a scalar one of its own; never called
+CCodaEnvironment* MakeArray(unsigned int count) { return new CCodaEnvironment[count]; }
 }

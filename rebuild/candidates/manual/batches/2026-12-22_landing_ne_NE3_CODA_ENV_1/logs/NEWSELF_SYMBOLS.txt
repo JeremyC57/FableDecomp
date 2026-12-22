@@ -1,0 +1,9 @@
+??1CCodaEnvironment@@UAE@XZ
+??_ECCodaEnvironment@@UAEPAXI@Z
+?Create@CCodaEnvironment@@QAEHXZ
+?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+?Release@CCodaEnvironment@@QAEXXZ
+?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z
+?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z
+?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z
+_CODA_EnvironmentRelease@4

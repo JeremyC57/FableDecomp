@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00c33990	standin	->	agree_descriptive	1	_CODA_EnvironmentRelease@4
+MOVE	00c3cec0	split_unknown	->	agree_descriptive	1	??1CCodaEnvironment@@UAE@XZ
+MOVE	00c3d6a0	split_unknown	->	agree_descriptive	1	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z
+MOVE	00c3dde0	split_unknown	->	agree_descriptive	1	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+MOVE	00c3e730	split_unknown	->	agree_descriptive	1	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z
+MOVE	00c40750	split_unknown	->	agree_descriptive	1	?Create@CCodaEnvironment@@QAEHXZ
+MOVE	00c40800	split_unknown	->	agree_descriptive	1	?Release@CCodaEnvironment@@QAEXXZ
+MOVE	00c40830	split_unknown	->	agree_descriptive	1	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z
+MOVE	00c40d10	split_unknown	->	agree_unverified	1	?Commit@CCodaEnvironment@@QAEXXZ
+MOVE	01214f60	agree_unverified	->	agree_std	1	??1CCodaEnvironment@@UAE@XZ
+MOVE	01215040	agree_unverified	->	agree_std	1	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

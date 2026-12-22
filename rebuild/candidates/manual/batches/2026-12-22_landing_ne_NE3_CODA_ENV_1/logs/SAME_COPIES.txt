@@ -1,0 +1,6 @@
+SAME	0x00C3D0F0 new self (pickany) v 0x00C33100 (pickany): ??_ECCodaEnvironment@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C3D0F0 new self (pickany) v 0x00C3CEC0 (pickany): ??_ECCodaEnvironment@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C3D0F0 new self (pickany) v 0x00C3DDE0 (pickany): ??_ECCodaEnvironment@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C3D0F0 new self (pickany) v 0x00C3DFD0 (pickany): ??_ECCodaEnvironment@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C3D0F0 new self (pickany) v 0x01214F60 (pickany): ??_ECCodaEnvironment@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C3D0F0 new self (pickany) v 0x01215040 (pickany): ??_ECCodaEnvironment@@UAEPAXI@Z [comdat_cmp IDENTICAL]

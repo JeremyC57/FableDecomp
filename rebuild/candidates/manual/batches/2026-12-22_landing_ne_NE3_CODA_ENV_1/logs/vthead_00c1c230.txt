@@ -1,0 +1,4 @@
+00c1c230.obj ??_7CAudioResources@@6B@ retail 012b3290 slots 1 BAD notes 0
+  BOUND 012b3290 from the landed bindings; stored by the instruction at 00c1c238, 00c1c71a
+  0 BAD 00c1c110 ?Tick@CAudioResources@@UAEXXZ want ?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ
+GATE2 BAD

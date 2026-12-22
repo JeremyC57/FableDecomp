@@ -1,0 +1,3 @@
+00c3dde0.obj : error LNK2005: "public: class CListenerState * __thiscall CAudioSystem::CreateListenerState(void)" (?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ) already defined in 00c33100.obj
+01214f60.obj : error LNK2005: "public: __thiscall CScriptDefinitionManager::~CScriptDefinitionManager(void)" (??1CScriptDefinitionManager@@QAE@XZ) already defined in 00c3cec0.obj
+01215040.obj : error LNK2005: "public: class CListenerState * __thiscall CAudioSystem::CreateListenerState(void)" (?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ) already defined in 00c33100.obj
