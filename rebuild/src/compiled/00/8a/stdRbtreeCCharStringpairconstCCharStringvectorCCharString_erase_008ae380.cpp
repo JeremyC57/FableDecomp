@@ -1,6 +1,7 @@
 // std::_Rb_tree<CCharString, pair<const CCharString, vector<CCharString> >, ...>::erase(iterator first, iterator last) -- STLport map range erase: clear() when the range is the whole tree, else erase node by node
-// Leaf: ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@2@@2@0@Z
+// Leaf: ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AE380, 153 bytes, thiscall, `ret 8` (two iterators by value).
+// Naming (2026-12-22, kit B_TREE_BOUNDS_2): the self spelled vector<CCharString> without its allocator argument; the callers' std::vector has it.
 // Identity: the manifest's "std::map::_Erase_range" is descriptive. The only caller is 0x008AE420 (this tree's
 //   erase(const key&): equal_range + erase(first, last)), the CTCAIScratchpad gossip maps' tree
 //   (map<CCharString, vector<CCharString> >; landed operator[] 0x007AEBE0, _M_erase 0x007AE0E0).
@@ -51,7 +52,7 @@ public:
     }
 };
 
-template <class _Tp> class vector : public _Vector_base<_Tp> {
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp> {
 public:
     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
 };

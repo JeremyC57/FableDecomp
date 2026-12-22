@@ -13,8 +13,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCHASTE
 #define FABLE_RETAIL_CTCHASTE_UNSET
-#define FABLE_RETAIL_STLP_TREE_ERASE
-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x0058119B declared only: no copies of it or of the range erase 0x00580658 here
 #include "fable_compiler.h"
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"

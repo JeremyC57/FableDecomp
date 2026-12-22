@@ -1,0 +1,4 @@
+# leaf ?RemoveBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?erase@?$map@PAXVCBulletTimeInfo@CBulletTimeManager@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@4@@std@@QAEIABQAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Select1st@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$map@PAXVCBulletTimeInfo@CBulletTimeManager@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@4@@std@@QBE_NXZ

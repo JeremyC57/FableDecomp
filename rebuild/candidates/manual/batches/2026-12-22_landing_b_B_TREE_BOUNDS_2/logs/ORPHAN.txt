@@ -1,0 +1,10 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14423 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 28032 landed candidate objects
+orphan check: preprocessor cache 28032 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28032 hits, 0 compiled ($S/orphan_cache)
+  ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@2@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CStringLongMap@@QAEKABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@CStringLongMap@@QAE?AUCStringLongInsertResult@@ABUCStringLongPair@@@Z: 0 landed objects define or reference it, 0 not cleared

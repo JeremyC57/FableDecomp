@@ -6,7 +6,7 @@
 //   0x008AE420 on CTCAIScratchpad::Gossip 0x013BAE44, as the landed RemoveGossip 0x008AA050 (NF57). Was a free __fastcall stand-in
 //   (CGameScriptInterface_RemoveRumourCategory) over local Cat / Mgr models and the cast address 0x13BAE44.
 // Callees: CCharString(const CCharString&) 0x0099EC30 / ~CCharString 0x0099EAE0, map::erase(const key&) 0x008AE420.
-// Model: NF57's 0x008AA050 include set (shared STLport containers / map with FABLE_RETAIL_STLP_TREE_ERASE_KEY, the retail CTCAIScratchpad
+// Model: NF57's 0x008AA050 include set (shared STLport containers / map with FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY, the retail CTCAIScratchpad
 //   gossip maps, the retail CGameScriptInterface).
 #include "fable_compiler.h"
 #include "rebuild_abi.h"
@@ -16,8 +16,7 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_MAPS
-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
-#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x008AE420 declared only: no copies of it or of the range erase 0x008AE380 here
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCAIScratchpad.h"
 #define FABLE_RETAIL_NSCRIPT

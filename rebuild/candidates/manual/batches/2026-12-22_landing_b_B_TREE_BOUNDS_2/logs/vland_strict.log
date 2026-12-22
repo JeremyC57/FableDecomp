@@ -1,0 +1,35 @@
+addr       parity           behav  name
+004c6140   RELOCATION_MATCH PASS   RemoveBulletTimeSlowdownMultiplier
+005b4eba   WARN RELOC_NAME: ??0?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@ABV?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@1@@Z -> 005bab9d labelled 'DoublyLinkedList_InitializeEmpty_12Bytes'
+005b4eba   WARN RELOC_NAME: ??1?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@XZ -> 005bb5ae labelled '_global::StdList_Dtor_005bb5ae'
+005b4eba   RELOCATION_MATCH PASS   CalculateArmorValues
+008aa050   RELOCATION_MATCH PASS   RemoveGossip
+008ae380   WARN STANDIN_LEAF ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@2@0@Z (catalog std::_Rb_tree<CCharString, std::pair<CCharString const, std::vector<CCharString>>, std::_Select1st<std::pair<CCharString const, std::vector<CCharString>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::vector<CCharString>>>>::erase; names another function)
+008ae380   RELOCATION_MATCH PASS   erase
+
+WINS: 4
+  004c6140 RELOCATION_MATCH CBulletTimeManager::?RemoveBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXPAX@Z
+  005b4eba RELOCATION_MATCH CTCInventoryClothing::?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+  008aa050 RELOCATION_MATCH CGameScriptInterface::?RemoveGossip@CGameScriptInterface@@UAEXVCCharString@@@Z
+  008ae380 RELOCATION_MATCH std::_Rb_tree<CCharString, pair<const CCharString, vector<CCharString> >, ...>::?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@2@0@Z
+addr       parity           behav  name
+0058148d   RELOCATION_MATCH PASS   UnsetActionSpeedMultiplier
+005cacb9   WARN RELOC_NAME: ?SetWeaponMappingToMenuEntry@CTCInventoryWeapons@@QAEXPAVCComponent@NUISystem@@J@Z -> 0042d405 labelled 'CTCInventoryClothing::SetClothingMappingToMenuEntry'
+005cacb9   RELOCATION_MATCH PASS   RefreshWeaponDescriptions
+008aa2b0   RELOCATION_MATCH PASS   RemoveGossipVillages
+009d6350   RELOCATION_MATCH PASS   Abort
+
+WINS: 4
+  0058148d RELOCATION_MATCH CTCHaste::?UnsetActionSpeedMultiplier@CTCHaste@@QAEXPAX@Z
+  005cacb9 RELOCATION_MATCH CTCInventoryWeapons::?RefreshWeaponDescriptions@CTCInventoryWeapons@@QAEXXZ
+  008aa2b0 RELOCATION_MATCH CGameScriptInterface::?RemoveGossipVillages@CGameScriptInterface@@UAEXVCCharString@@@Z
+  009d6350 RELOCATION_MATCH CBankFileAsyncData::?Abort@CBankFileAsyncData@@QAE_NXZ
+addr       parity           behav  name
+005b4a95   RELOCATION_MATCH PASS   GetCurrentTotalArmorValue
+008a9e00   RELOCATION_MATCH PASS   RemoveRumourCategory
+008aa510   RELOCATION_MATCH PASS   RemoveGossipFactions
+
+WINS: 3
+  005b4a95 RELOCATION_MATCH CTCInventoryClothing::?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ
+  008a9e00 RELOCATION_MATCH CGameScriptInterface::?RemoveRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z
+  008aa510 RELOCATION_MATCH CGameScriptInterface::?RemoveGossipFactions@CGameScriptInterface@@UAEXVCCharString@@@Z

@@ -25,8 +25,7 @@
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_SET
-#define FABLE_RETAIL_STLP_TREE_ERASE
-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x005BBB34 declared only: no copies of it or of the range erase 0x005BB102 here
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #include "fable_string.h"

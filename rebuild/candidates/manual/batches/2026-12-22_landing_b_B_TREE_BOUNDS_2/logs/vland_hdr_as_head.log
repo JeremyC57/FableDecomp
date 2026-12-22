@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00475026   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00475026   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00475026   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00475026   WARN RELOC_NAME: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ -> 0043027a labelled 'CTCCarryable::OnKill'
+00475026   RELOCATION_MATCH PASS   TransferMap
+
+WINS: 1
+  00475026 RELOCATION_MATCH CPersistContext::??$TransferMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
