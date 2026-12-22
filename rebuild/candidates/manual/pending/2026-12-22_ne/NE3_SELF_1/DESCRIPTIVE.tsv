@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00cb12e0	??0CBaseList@@QAE@PAG@Z	one-source:strmbase	DirectShow base classes wxlist.h: explicit CBaseList(__in_opt LPCTSTR pName, int iItems = DEFAULTCACHE) and CBaseList(LPCTSTR pName); the PAG spelling is the Unicode build
