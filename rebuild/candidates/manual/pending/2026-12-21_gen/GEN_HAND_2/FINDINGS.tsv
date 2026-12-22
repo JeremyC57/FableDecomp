@@ -1,0 +1,17 @@
+address	source	move	note
+00c39290	tracker	split_unknown->standin	predicted no move
+00c39450	tracker	split_unknown->standin	predicted no move
+00c39610	tracker	split_unknown->standin	predicted no move
+00c397d0	tracker	split_unknown->standin	predicted no move
+00c39990	tracker	split_unknown->standin	predicted no move
+00c39d30	tracker	split_unknown->standin	predicted no move
+00c39f10	tracker	split_unknown->standin	predicted no move
+00c3a110	tracker	split_unknown->standin	predicted no move
+00c3a310	tracker	split_unknown->standin	predicted no move
+00c3a520	tracker	split_unknown->standin	predicted no move
+00c3a700	tracker	standin->agree_unverified	predicted no move
+00c3a720	tracker	standin->agree_unverified	predicted no move
+00c3a760	tracker	standin->agree_unverified	predicted no move
+00c3a780	tracker	standin->agree_unverified	predicted no move
+012b4158	tracker	split_unknown->standin	predicted no move
+00c2abd0	GEN_HAND_2	-	base table 0x012B4158 has no landed class name: kept as ??_7CVtable_012b4158 (its landed deleting destructor 0x00C2AC00 uses the same). libpk/CGridCursor.h CGridCursorVisitor is bound to another table, 0x012B4160; PKCTRItemVisitor<T> of PKCTRList.h is bound to none.

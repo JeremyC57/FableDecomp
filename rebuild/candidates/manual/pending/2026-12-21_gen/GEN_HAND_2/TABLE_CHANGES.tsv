@@ -1,0 +1,22 @@
+action	symbol	target	witness	note
+rewitness	??_7T@@6B@	012b260c	00c107a0	respell_batch GEN_HAND_2: the witness is respelt; 4 binders remain
+delete	??_7T@@6B@	012b4158	00c2abd0	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c2abd0)
+delete	?BaseChain@@YIXPAVCThingNoiseDef@@@Z	00c3a110	00c3a740	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a740)
+delete	?CThingNoiseDef_baseTransfer@@YIXPAX@Z	00c39d30	00c3a700	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a700)
+delete	?CThingNoiseDef_baseTransfer_00c39f10@@YIXPAX@Z	00c39f10	00c3a720	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a720)
+delete	?DoIt@CThingNoiseMember@@QAEXPAXH@Z	00c397d0	00c3a760	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a760)
+delete	?DoIt_00c39990@CThingNoiseMember@@QAEXPAXH@Z	00c39990	00c3a780	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a780)
+delete	?M@SubObj@@QAEXPAVCThingNoiseDef@@H@Z	00c39610	00c3a740	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a740)
+delete	?Transfer@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	00c3a310	00c3a760	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a760)
+delete	?Transfer@CThingNoiseSub@@QAEXPAXH@Z	00c39290	00c3a700	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a700)
+delete	?Transfer_00c39450@CThingNoiseSub@@QAEXPAXH@Z	00c39450	00c3a720	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a720)
+delete	?Transfer_00c3a520@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	00c3a520	00c3a780	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a780)
+add	??1CCollectFreeMatchesA@@UAE@XZ	00c10730	00c10730	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c10730
+add	??1CCollectFreeMatchesB@@UAE@XZ	00c10760	00c10760	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c10760
+add	??1CCollectAllItems@@UAE@XZ	00c10770	00c10770	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c10770
+add	??1CGridCursorUpdateVisitor@@UAE@XZ	00c2abd0	00c2abd0	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c2abd0
+add	??0CInstanceFinalChannel@@QAE@XZ	00c3a700	00c3a700	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c3a700
+add	??0CInstanceFormatChannel@@QAE@XZ	00c3a720	00c3a720	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c3a720
+add	??0CInstanceFrameChannel@@QAE@XZ	00c3a740	00c3a740	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c3a740
+add	??0CInstanceStartChannel@@QAE@XZ	00c3a760	00c3a760	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c3a760
+add	??0CInstanceStopChannel@@QAE@XZ	00c3a780	00c3a780	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c3a780
