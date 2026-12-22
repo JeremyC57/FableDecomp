@@ -1,0 +1,3 @@
+owner	old	new	target
+00668a50	?SetAsFinished@CAnimSet@@QAEXJ@Z	?SetAsFinished@CAnimSet@@QAEXJ@Z	-
+0070d580	?Init@CAnimSet@@AAEXAAVCAnimateThing@@ABVCAnimInit@@M@Z	?Init@CAnimSet@@AAEXAAVCAnimateThing@@ABVCAnimInit@@M@Z	-

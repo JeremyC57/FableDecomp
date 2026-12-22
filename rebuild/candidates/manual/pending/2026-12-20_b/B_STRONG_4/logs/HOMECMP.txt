@@ -1,0 +1,15 @@
+SetAsFinished@CAnimSet, new home object 0x00668A50 against each landed object that defines it (comdat_cmp)
+0x00665860
+selection	2	2	same
+size	42	42	same
+value	0	0	same
+bytes	d8748cb289e2c9c079120340f54f1496565a63dd	d8748cb289e2c9c079120340f54f1496565a63dd	same
+relocs	0	0	same
+IDENTICAL
+0x0070D580
+selection	2	2	same
+size	42	42	same
+value	0	0	same
+bytes	d8748cb289e2c9c079120340f54f1496565a63dd	d8748cb289e2c9c079120340f54f1496565a63dd	same
+relocs	0	0	same
+IDENTICAL

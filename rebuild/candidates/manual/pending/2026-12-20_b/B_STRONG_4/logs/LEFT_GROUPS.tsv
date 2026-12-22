@@ -1,0 +1,2 @@
+group	rows	reason	next step
+SOUNDPLAYER	0066bc10 0066bd00 0066bdf0	home 0065f604 stays strong while landed copies in 00698a30, 00730a00, 0077a180 and 008643a0 differ	waits for B_SOUNDDEF_1 (B6)
