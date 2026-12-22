@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	00593e10	standin	->	split_unknown	2	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z
+MOVE	00594706	standin	->	split_unknown	2	??$__make_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@U12@H@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@0PAH@Z
+MOVE	00594b59	standin	->	split_unknown	2	?__insertion_sort@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@0USAbilityEntryLess@@@Z
+MOVE	00594c77	standin	->	split_unknown	2	??$__partial_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@000VCContextSensitivePriorityCompare@@@Z
+MOVE	005f85ab	standin	->	split_unknown	2	?__unguarded_insertion_sort_aux@std@@YIXPAU?$pair@JJ@1@00USKeyEntryALess@@@Z
+MOVE	005f85f1	standin	->	split_unknown	2	?__unguarded_insertion_sort_aux@std@@YIXPAU?$pair@JJ@1@00USKeyEntryBLess@@@Z
+MOVE	006568f2	standin	->	split_unknown	2	?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@IABV3@@Z
+MOVE	00656a40	standin	->	split_unknown	2	?_M_fill_insert@?$vector@VC2DCoordI@@@std@@QAEXPAVC2DCoordI@@IABV3@@Z
+MOVE	006f3530	unmeasured	->	agree_descriptive	1	??$for_each@PAVCProng@CDefendingCombatantInfo@@VCGetBestFreeProngForAttacker@?A0x66d9eb60@@@std@@YI?AVCGetBestFreeProngForAttacker@?A0x66d9eb60@@PAVCProng@CDefendingCombatantInfo@@0V12@@Z
+MOVE	0085b840	unmeasured	->	agree_std	1	??$for_each@PAU?$pair@VCCharString@@M@std@@VCGetMatchingStrikeEndEventName@?A0x1a574862@@@std@@YI?AVCGetMatchingStrikeEndEventName@?A0x1a574862@@PAU?$pair@VCCharString@@M@0@0V12@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

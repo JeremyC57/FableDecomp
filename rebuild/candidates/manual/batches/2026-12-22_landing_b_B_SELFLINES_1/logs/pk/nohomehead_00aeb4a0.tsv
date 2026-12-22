@@ -1,0 +1,13 @@
+??0iterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QAE@PAU?$SListNode@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@@Z
+??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??9iterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBE_NABU01@@Z
+??C?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QBEPAVCParticleEmitter@1@XZ
+??Citerator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBEPAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@XZ
+??Diterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBEAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@XZ
+??Eiterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QAEAAU01@XZ
+??_G?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QAEPAXI@Z
+?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?IsInitialised@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?begin@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBE?AUiterator@1@XZ
+?end@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBE?AUiterator@1@XZ
+?erase@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QAE?AUiterator@1@U21@@Z

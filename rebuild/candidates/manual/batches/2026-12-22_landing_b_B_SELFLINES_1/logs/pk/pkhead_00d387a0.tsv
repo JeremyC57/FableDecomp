@@ -1,0 +1,5 @@
+# leaf ?TurnIntoAMoonSign@CPuzzleBlockSun@CQ_FireHeartScript@NScript@@AAEX_N@Z  source_a=yes  
+EQ	EQ	004aa930	b,c	pickany	15	15	n	n	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+EQ	EQ	007044d0	b,c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00704580	a,b	pickany	72	72	y	y	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z

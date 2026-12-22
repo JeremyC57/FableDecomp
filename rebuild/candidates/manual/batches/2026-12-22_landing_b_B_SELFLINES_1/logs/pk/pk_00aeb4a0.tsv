@@ -1,0 +1,14 @@
+# leaf ?Update@CParticleEmitterManager@NParticleEngine@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?IsInitialised@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBEAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Citerator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBEPAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QBEPAVCParticleEmitter@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QAE@PAU?$SListNode@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	85	-	n	n	?erase@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QAE?AUiterator@1@U21@@Z

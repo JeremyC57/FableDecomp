@@ -1,0 +1,1 @@
+00eff930 (owner) same verdict as its HEAD object

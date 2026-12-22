@@ -1,0 +1,3 @@
+# leaf ?GetRandomRadius@CPSCEmitterGeneric@NParticleEngine@@ABEMPAK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	static	55	-	n	n	?RoundToDecimals@@YAMMJ@Z
