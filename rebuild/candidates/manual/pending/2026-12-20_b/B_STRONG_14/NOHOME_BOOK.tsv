@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??4?$CArray@E@@QAEAAV0@ABV0@@Z	addr:0052aab0	B_STRONG_14	the implicit operator= of CArray<unsigned char> (19 bytes, a call of the vector operator= 0x005295B0); retail keeps an unreferenced copy at 0x0052AAB0, which is not a landed row; grades EQ there

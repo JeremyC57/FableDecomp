@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+0052b640	std	__copy_backward	CopyBackward_SSymbolInfo18_0052b640	_global
+0052c150	std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>	_M_insert_overflow	InsertGrow_0052c150	STL::Vector24_symbol24
+0052c300	std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>	_M_fill_insert	_M_fill_insert	std::vector<SSymbolEntry>
+0052c580	CArray<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>	DeallocateMemory	DeallocateMemory	CArray<NThingManager::CEntityScriptInfo>
+0052c4b0	NThingManager::CEntityRuntimePersistence	~CEntityRuntimePersistence	~CKeyedTablePair	CKeyedTablePair
