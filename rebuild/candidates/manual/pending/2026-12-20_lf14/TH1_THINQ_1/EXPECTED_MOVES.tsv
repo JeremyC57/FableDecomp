@@ -1,6 +1,0 @@
-address	from	to
-00513bf0	split_fixable	agree_pdb
-006409a0	split_unknown	split_fixable
-006b6010	split_fixable	agree_pdb
-006b6590	split_unknown	agree_descriptive
-00a80c20	split_unknown	agree_std
