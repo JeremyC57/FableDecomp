@@ -1,0 +1,14 @@
+address	leaf
+004ce1b0	?AddMasterShotCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z
+004cfa10	??$__uninitialized_copy@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@PAU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@00ABU__false_type@0@@Z
+004cfa70	??$__uninitialized_fill_n@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@IU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+004d1360	?_M_insert_overflow@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@IAEXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@2@ABU32@ABU__false_type@2@I_N@Z
+004d18e0	?push_back@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@2@@Z
+004d1eb0	?Insert@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXABMABVCCameraTag@CSubtitledMessage@@@Z
+006eff60	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+006f0640	??$__copy@PBVCProng@CDefendingCombatantInfo@@PAV12@H@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+006f14a0	??$__uninitialized_copy@PBVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@0@@Z
+006f20a0	??0?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z
+006f2b00	??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z
+006f3c20	??4?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEAAV01@ABV01@@Z
+006f4d00	?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KUCCombatantInfo@@@2@0@Z
