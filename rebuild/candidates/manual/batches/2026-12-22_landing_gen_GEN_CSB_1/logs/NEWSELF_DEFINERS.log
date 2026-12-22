@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 21332 landed candidate objects
+orphan check: preprocessor cache 21321 hits, 11 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 21325 hits, 7 compiled ($S/orphan_cache)
+  ??_GCSBAgents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSBCAgents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSBConstraint@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSBGoal@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSBIAgents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSBInput@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateLineList@CSB@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Display@CSBIAgents@@UAEXPBVCSteeringAgent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CSBAgents@@UAE?AW4ESB_TYPE@CSB@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CSBCAgents@@UAE?AW4ESB_TYPE@CSB@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CSBCCorridor@@UAE?AW4ESB_TYPE@CSB@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CSBGoal@@UAE?AW4ESB_TYPE@CSB@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CSBIAgents@@UAE?AW4ESB_TYPE@CSB@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CSB@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

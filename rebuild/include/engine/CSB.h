@@ -15,10 +15,20 @@
 // Virtuals: ?Process@..@@UAE_NPBVCSteeringAgent@@@Z (the derived overrides), ?GetType@..@@UAE?AW4ESB_TYPE@CSB@@XZ, ?Reset@CSB@@UAEXXZ,
 // ?CreateLineList@CSB@@UAEX..@Z; the slot order is not proven here (no row calls them through the vtable), so only Process is
 // declared. Needs engine/CKinematic.h.
+#ifdef FABLE_RETAIL_CSB_TABLES
+// FABLE_RETAIL_CSB_TABLES (GEN5, GEN_CSB_1, default off): the five retail slots of the CSB tables and the inline destructor. Spellings: FableWin.pdb; order: its type record and the RTTI tables 0x0129CC34 .. 0x0129DEBC.
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#endif
 #include "engine/CKinematic.h"
 class CSteeringAgent;
 class CSB {
 public:
+#ifdef FABLE_RETAIL_CSB_TABLES
+    enum ESB_TYPE { ESB_AGENTS, ESB_GOAL, ESBI_AGENTS, ESBC_CORRIDOR, ESBC_AGENTS };
+    CSB() { }
+    virtual ~CSB() { }                                                   // slot 0
+#endif
 #ifdef FABLE_RETAIL_STEERING_PROCESS_PASS29
     enum ESB_TYPE { ESB_AGENTS, ESB_GOAL, ESBI_AGENTS, ESBC_CORRIDOR, ESBC_AGENTS };
     virtual ~CSB();
@@ -28,6 +38,11 @@ public:
     virtual ~CSB();
 #endif
     virtual bool Process(const CSteeringAgent* agent) = 0;
+#ifdef FABLE_RETAIL_CSB_TABLES
+    virtual ESB_TYPE GetType() = 0;                                      // slot 2
+    virtual void CreateLineList(std::vector<C3DVector>&);                // slot 3  0x00A19CE0
+    virtual void Reset();                                                // slot 4  0x00A19CF0
+#endif
 #ifdef FABLE_RETAIL_SB_CORRIDOR_PASS29
     virtual ESB_TYPE GetType()=0;
     virtual void CreateLineList(std::vector<C3DVector>&);

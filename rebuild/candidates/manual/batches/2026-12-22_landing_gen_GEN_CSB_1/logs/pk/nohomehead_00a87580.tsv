@@ -1,0 +1,14 @@
+??0C2DVector@@QAE@MM@Z
+??0CKinematic@@QAE@ABVC2DVector@@@Z
+??DC2DVector@@QBE?AV0@M@Z
+??GC2DVector@@QBE?AV0@ABV0@@Z
+??HC2DVector@@QBE?AV0@ABV0@@Z
+?BestLeft@CSBGoalImpl@@QBEMXZ
+?BestNextLeft@CSBGoalImpl@@QBEMXZ
+?BestNextRight@CSBGoalImpl@@QBEMXZ
+?BestRight@CSBGoalImpl@@QBEMXZ
+?GetLengthSquared@C2DVector@@QBEMXZ
+?GetOffsetToGoal@CSBGoalImpl@@QBE?AVC2DVector@@ABVCSteeringAgent@@@Z
+?Output@CSBGoalImpl@@QAEAAVCKinematic@@XZ
+?sqrt@@YAMM@Z
+_sqrtf

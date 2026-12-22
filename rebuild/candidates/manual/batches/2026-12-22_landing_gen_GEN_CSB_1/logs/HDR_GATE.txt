@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208a0.cpp: new local class CConcrete_00a208a0 (no shared header)
+NOTE	rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208d0.cpp: new local class CConcrete_00a208d0 (no shared header)

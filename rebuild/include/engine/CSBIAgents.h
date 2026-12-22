@@ -16,6 +16,10 @@ class CSBIAgents : public CSBInput {
 public:
     CSBIAgents(const std::vector<const CSteeringAgent*>& agents);
     virtual bool Process(const CSteeringAgent* agent);
+#ifdef FABLE_RETAIL_CSB_TABLES
+    virtual ESB_TYPE GetType();                                          // slot 2  0x00A211D0
+    virtual void Display(const CSteeringAgent*);                         // slot 5  0x00A211C0
+#endif
 private:
     const std::vector<const CSteeringAgent*>* Agents;
 };

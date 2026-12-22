@@ -1,0 +1,15 @@
+??0C2DVector@@QAE@ABV0@@Z
+??0C2DVector@@QAE@MM@Z
+??DC2DVector@@QBE?BV0@M@Z
+??GC2DVector@@QBE?AV0@ABV0@@Z
+??HC2DVector@@QBE?AV0@ABV0@@Z
+?GetAvoidDynamicObstacles@CSteeringAgent@@QBE_NXZ
+?GetPosition@CSteeringAgent@@QBE?AVC2DVector@@XZ
+?GetRadius@CSteeringAgent@@QBEM_N@Z
+?GetTarget@CSteeringAgent@@QBEPBV1@XZ
+?GetVector@CKinematic@@QBEABVC2DVector@@XZ
+?IsPlayer@CSteeringAgent@@QBE_NXZ
+?IsWandering@CSteeringAgent@@QBE_NXZ
+?SetVector@CKinematic@@QAEXABVC2DVector@@@Z
+?begin@?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAEPAPBVCSteeringAgent@@XZ
+?end@?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAEPAPBVCSteeringAgent@@XZ

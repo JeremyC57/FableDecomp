@@ -15,6 +15,9 @@
 class CSBCAgents : public CSBConstraint {
 public:
     virtual bool Process(const CSteeringAgent* agent);                   // 0x00A87700
+#ifdef FABLE_RETAIL_CSB_TABLES
+    virtual ESB_TYPE GetType();                                          // slot 2  0x00A20910
+#endif
 protected:
     std::vector<const CSteeringAgent*>* Agents;                          // +0x18
 };

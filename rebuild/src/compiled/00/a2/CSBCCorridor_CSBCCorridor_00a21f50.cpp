@@ -14,6 +14,7 @@
 //   _M_node(a, 0) { _Node* n = _M_node.allocate(1); n->_M_next = n; n->_M_prev = n; _M_node._M_data = n; }` (the
 //   zero store, malloc, the two self links, then the head store), then `CurrentEndPoint(0.0f, 0.0f)`.
 // Label correction: catalogued as `vector<bool>::vector<bool>` (propagated); the body is CSBCCorridor's constructor.
+// Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CSBInput / CSBConstraint prove; the pick-any copies this unit emits now equal their homes.
 extern "C" void* __cdecl malloc(unsigned int size);                 // 0x00BFEA0E
 
 class C2DVector {
@@ -91,7 +92,7 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector;
 class CSB {
 public:
     enum ESB_TYPE { ESB_TYPE_CCORRIDOR = 3 };
-    virtual ~CSB();                                                 // slot 0 (??_G)
+    virtual ~CSB() { }                                                 // slot 0 (??_G)
     virtual bool Process(const CSteeringAgent* agent) = 0;          // slot 1
     virtual ESB_TYPE GetType() = 0;                                 // slot 2
     virtual void CreateLineList(std::vector<C3DVector>& lines);    // slot 3

@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	00a19ce0	rtti_identified	->	agree_pdb	1	?CreateLineList@CSB@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+MOVE	00a19cf0	rtti_identified	->	agree_pdb	1	?Reset@CSB@@UAEXXZ
+MOVE	00a20860	rtti_identified	->	agree_pdb	1	?GetType@CSBGoal@@UAE?AW4ESB_TYPE@CSB@@XZ
+MOVE	00a20870	rtti_conflict	->	agree_pdb	1	??_GCSBGoal@@UAEPAXI@Z
+MOVE	00a208a0	rtti_conflict	->	agree_pdb	1	??_GCSBInput@@UAEPAXI@Z
+MOVE	00a208d0	rtti_conflict	->	agree_pdb	1	??_GCSBConstraint@@UAEPAXI@Z
+MOVE	00a20910	rtti_identified	->	agree_pdb	1	?GetType@CSBCAgents@@UAE?AW4ESB_TYPE@CSB@@XZ
+MOVE	00a20920	rtti_conflict	->	agree_pdb	1	??_GCSBCAgents@@UAEPAXI@Z
+MOVE	00a211c0	rtti_identified	->	agree_pdb	1	?Display@CSBIAgents@@UAEXPBVCSteeringAgent@@@Z
+MOVE	00a211d0	rtti_identified	->	agree_pdb	1	?GetType@CSBIAgents@@UAE?AW4ESB_TYPE@CSB@@XZ
+MOVE	00a211e0	rtti_conflict	->	agree_pdb	1	??_GCSBIAgents@@UAEPAXI@Z
+MOVE	00a21f90	rtti_identified	->	agree_pdb	1	?GetType@CSBCCorridor@@UAE?AW4ESB_TYPE@CSB@@XZ
+MOVE	00a87580	rtti_identified	->	agree_pdb	1	?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z
+MOVE	00a88910	rtti_identified	->	agree_pdb	1	?GetType@CSBAgents@@UAE?AW4ESB_TYPE@CSB@@XZ
+MOVE	00a88920	rtti_conflict	->	agree_pdb	1	??_GCSBAgents@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

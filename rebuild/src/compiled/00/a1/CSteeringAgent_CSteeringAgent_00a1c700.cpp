@@ -18,6 +18,7 @@
 //   which frees ebp for the hoisted &BestDistLeft. Base CSB / CSBInput / CSBConstraint ctors are inline and empty, so only
 //   the most-derived vptr is stored. Class layouts: Ego_r.pdb (CSB 0xC = vptr + CKinematic Output; CSBInput 0x14 + Input;
 //   CSBConstraint 0x18 with MoveBeforeOrientation +0x14; CSBGoal / CSBIAgents / CSBCAgents members as stored here).
+// Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of the CSB classes prove; the pick-any copies this unit emits now equal their homes. Slots 3 and 4 of the CSB model were swapped; they are CreateLineList (0x00A19CE0) and Reset (0x00A19CF0) now, as in retail's tables.
 class C3DVector;
 class C2DVector {
 public:
@@ -154,11 +155,11 @@ public:
     enum ESB_TYPE { };
     CKinematic Output;                                                     // +0x04
     CSB() {}
-    virtual ~CSB();
+    virtual ~CSB() { }
     virtual bool Process(const CSteeringAgent* agent) = 0;
     virtual ESB_TYPE GetType() = 0;
-    virtual void Reset();
     virtual void CreateLineList(std::vector<C3DVector, std::allocator<C3DVector> >& lines);
+    virtual void Reset();
 };
 
 class CSBAgents : public CSB {
@@ -221,8 +222,8 @@ public:
     virtual ~CSBCCorridor();
     virtual bool Process(const CSteeringAgent* agent);
     virtual ESB_TYPE GetType();
-    virtual void Reset();
     virtual void CreateLineList(std::vector<C3DVector, std::allocator<C3DVector> >& lines);
+    virtual void Reset();
 };
 
 class CSteeringAgent {

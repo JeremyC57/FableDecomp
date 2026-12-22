@@ -1,0 +1,8 @@
+# leaf ??_GCSBGoal@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSB@@UAE@XZ
+EQ	EQ	00a19d00	b	pickany	31	31	n	y	??_GCSB@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CKinematic@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CSB@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	??0CSBGoal@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	82	-	n	n	?MakeOne@?A0xdea975ce@@YAPAXABVCSBGoal@@@Z

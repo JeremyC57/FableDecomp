@@ -1,0 +1,16 @@
+# leaf ?Process@CSBCAgents@@UAE_NPBVCSteeringAgent@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??GC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??DC2DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetTarget@CSteeringAgent@@QBEPBV1@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsPlayer@CSteeringAgent@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetPosition@CSteeringAgent@@QBE?AVC2DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetRadius@CSteeringAgent@@QBEM_N@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsWandering@CSteeringAgent@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetAvoidDynamicObstacles@CSteeringAgent@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetVector@CKinematic@@QBEABVC2DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?SetVector@CKinematic@@QAEXABVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAEPAPBVCSteeringAgent@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAEPAPBVCSteeringAgent@@XZ

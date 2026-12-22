@@ -7,6 +7,26 @@
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
 #include <stddef.h>
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CSB_TABLES
+// FABLE_RETAIL_CSB_TABLES (GEN5, GEN_CSB_1, default off): the class of RTTI, over the shared CSB; members from the Ego_r.pdb / FableWin.pdb type records.
+#ifndef FABLE_RETAIL_CSB
+#define FABLE_RETAIL_CSB
+#endif
+#include "engine/CSB.h"
+class CSBGoal : public CSB {
+public:
+    virtual bool Process(const CSteeringAgent* agent);                   // slot 1  0x00A87580
+    virtual ESB_TYPE GetType();                                          // slot 2  0x00A20860
+private:
+    const C2DVector* Goal;                                               // +0x0c
+    const C2DVector* NextGoal;                                           // +0x10
+    const float* BestDistLeft;                                           // +0x14
+    const float* BestDistRight;                                          // +0x18
+    const float* BestNextDistLeft;                                       // +0x1c
+    const float* BestNextDistRight;                                      // +0x20
+};
+FABLE_STATIC_ASSERT(sizeof(CSBGoal) == 0x24);
+#else
 
 class C2DVector;
 
@@ -32,5 +52,5 @@ FABLE_STATIC_ASSERT(offsetof(CSBGoal, BestDistLeft) == 0x14);
 FABLE_STATIC_ASSERT(offsetof(CSBGoal, BestDistRight) == 0x18);
 FABLE_STATIC_ASSERT(offsetof(CSBGoal, BestNextDistLeft) == 0x1c);
 FABLE_STATIC_ASSERT(offsetof(CSBGoal, BestNextDistRight) == 0x20);
-
+#endif // FABLE_RETAIL_CSB_TABLES
 #endif // FABLE_ENGINE_CSBGOAL_H

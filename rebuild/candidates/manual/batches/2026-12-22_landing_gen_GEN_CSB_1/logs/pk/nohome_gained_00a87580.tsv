@@ -1,0 +1,5 @@
+??0C2DVector@@QAE@XZ
+??DC2DVector@@QBE?BV0@M@Z
+?GetPosition@CSteeringAgent@@QBE?AVC2DVector@@XZ
+?GetSquaredMagnitude@C2DVector@@QBEMXZ
+?SetVector@CKinematic@@QAEXABVC2DVector@@@Z

@@ -7,6 +7,21 @@
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
 #include <stddef.h>
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CSB_TABLES
+// FABLE_RETAIL_CSB_TABLES (GEN5, GEN_CSB_1, default off): the class of RTTI, over the shared CSB; members from the Ego_r.pdb / FableWin.pdb type records.
+#ifndef FABLE_RETAIL_CSB
+#define FABLE_RETAIL_CSB
+#endif
+#include "engine/CSB.h"
+class CSBAgents : public CSB {
+public:
+    virtual bool Process(const CSteeringAgent* agent);                   // slot 1  0x00A873E0
+    virtual ESB_TYPE GetType();                                          // slot 2  0x00A88910
+private:
+    const std::vector<const CSteeringAgent*>* Agents;                    // +0x0c a reference in the PDB record
+};
+FABLE_STATIC_ASSERT(sizeof(CSBAgents) == 0x10);
+#else
 
 #pragma pack(push, 1)
 struct CSBAgents {
@@ -20,5 +35,5 @@ struct CSBAgents {
 FABLE_STATIC_ASSERT(sizeof(CSBAgents) == 0x10);
 FABLE_STATIC_ASSERT(offsetof(CSBAgents, __vftable) == 0x0);
 FABLE_STATIC_ASSERT(offsetof(CSBAgents, Agents) == 0xc);
-
+#endif // FABLE_RETAIL_CSB_TABLES
 #endif // FABLE_ENGINE_CSBAGENTS_H

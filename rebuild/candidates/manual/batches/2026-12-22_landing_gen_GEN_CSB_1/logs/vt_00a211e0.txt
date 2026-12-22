@@ -1,0 +1,7 @@
+00a211e0.obj ??_7CSB@@6B@ retail 0129cc1c slots 5 OK notes 0
+  0 OK 00a19d00 ??_ECSB@@UAEPAXI@Z ??_G bytes EQ (31)
+00a211e0.obj ??_7CSBIAgents@@6B@ retail 0129cc94 slots 6 OK notes 0
+  0 OK 00a211e0 ??_ECSBIAgents@@UAEPAXI@Z ??_G bytes EQ (31)
+00a211e0.obj ??_7CSBInput@@6B@ retail 0129cc4c slots 5 OK notes 0
+  0 OK 00a208a0 ??_ECSBInput@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

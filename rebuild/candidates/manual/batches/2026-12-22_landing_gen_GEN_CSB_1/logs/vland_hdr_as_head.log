@@ -1,0 +1,44 @@
+addr       parity           behav  name
+00a1c700   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CKinematic (engine/CKinematic.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CNavigatorExternalInterface (engine/CNavigatorExternalInterface.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CSBAgents (engine/CSBAgents.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CSBGoal (engine/CSBGoal.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CSBIAgents (engine/CSBIAgents.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CSBConstraint (engine/CSBConstraint.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CSBCAgents (engine/CSBCAgents.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CSBCCorridor (engine/CSBCCorridor.h)
+00a1c700   WARN SHARED_HEADER_AVAILABLE CSteeringAgent (engine/CSteeringAgent.h)
+00a1c700   RELOCATION_MATCH PASS   CSteeringAgent
+00a208d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a21f50   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a21f50   WARN SHARED_HEADER_AVAILABLE CKinematic (engine/CKinematic.h)
+00a21f50   WARN SHARED_HEADER_AVAILABLE CWall (engine/CWall.h)
+00a21f50   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a21f50   WARN SHARED_HEADER_AVAILABLE CSBConstraint (engine/CSBConstraint.h)
+00a21f50   WARN SHARED_HEADER_AVAILABLE CSBCCorridor (engine/CSBCCorridor.h)
+00a21f50   RELOCATION_MATCH PASS   CSBCCorridor
+
+WINS: 3
+  00a1c700 RELOCATION_MATCH CSteeringAgent::??0CSteeringAgent@@QAE@PBVCNavigatorExternalInterface@@_N@Z
+  00a208d0 RELOCATION_MATCH CSBConstraint::??_GCSBConstraint@@UAEPAXI@Z
+  00a21f50 RELOCATION_MATCH CSBCCorridor::??0CSBCCorridor@@QAE@XZ
+addr       parity           behav  name
+00a20870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a20920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a87580   RELOCATION_MATCH PASS   Process
+
+WINS: 3
+  00a20870 RELOCATION_MATCH CSBGoal::??_GCSBGoal@@UAEPAXI@Z
+  00a20920 RELOCATION_MATCH CSBCAgents::??_GCSBCAgents@@UAEPAXI@Z
+  00a87580 RELOCATION_MATCH CSBGoal::?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z
+addr       parity           behav  name
+00a208a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a211e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a88920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00a208a0 RELOCATION_MATCH CSBInput::??_GCSBInput@@UAEPAXI@Z
+  00a211e0 RELOCATION_MATCH CSBIAgents::??_GCSBIAgents@@UAEPAXI@Z
+  00a88920 RELOCATION_MATCH CSBAgents::??_GCSBAgents@@UAEPAXI@Z

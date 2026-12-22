@@ -1,0 +1,12 @@
+# leaf ?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??GC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??DC2DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetSquaredMagnitude@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?SetVector@CKinematic@@QAEXABVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetPosition@CSteeringAgent@@QBE?AVC2DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CKinematic@@QAE@ABVC2DVector@@@Z

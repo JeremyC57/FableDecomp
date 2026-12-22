@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00a19ce0   MATCH            PASS   CreateLineList
+00a20910   MATCH            PASS   GetType
+00a21f90   MATCH            PASS   GetType
+
+WINS: 3
+  00a19ce0 MATCH CSB::?CreateLineList@CSB@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+  00a20910 MATCH CSBCAgents::?GetType@CSBCAgents@@UAE?AW4ESB_TYPE@CSB@@XZ
+  00a21f90 MATCH CSBCCorridor::?GetType@CSBCCorridor@@UAE?AW4ESB_TYPE@CSB@@XZ
+addr       parity           behav  name
+00a19cf0   MATCH            PASS   Reset
+00a211c0   MATCH            PASS   Display
+00a87700   RELOCATION_MATCH PASS   Process
+
+WINS: 3
+  00a19cf0 MATCH CSB::?Reset@CSB@@UAEXXZ
+  00a211c0 MATCH CSBIAgents::?Display@CSBIAgents@@UAEXPBVCSteeringAgent@@@Z
+  00a87700 RELOCATION_MATCH CSBCAgents::?Process@CSBCAgents@@UAE_NPBVCSteeringAgent@@@Z
+addr       parity           behav  name
+00a20860   MATCH            PASS   GetType
+00a211d0   MATCH            PASS   GetType
+00a88910   MATCH            PASS   GetType
+
+WINS: 3
+  00a20860 MATCH CSBGoal::?GetType@CSBGoal@@UAE?AW4ESB_TYPE@CSB@@XZ
+  00a211d0 MATCH CSBIAgents::?GetType@CSBIAgents@@UAE?AW4ESB_TYPE@CSB@@XZ
+  00a88910 MATCH CSBAgents::?GetType@CSBAgents@@UAE?AW4ESB_TYPE@CSB@@XZ
