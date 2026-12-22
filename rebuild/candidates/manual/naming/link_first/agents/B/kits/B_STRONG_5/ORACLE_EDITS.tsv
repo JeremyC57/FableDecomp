@@ -1,0 +1,5 @@
+address	field	old	new
+0066fa50	name	CTCCoopSpirit::SetMaster	CTCCoopSpirit::SetMasterPlayer
+004ad780	name	GetAllLeafThings<CThingAICreature,std::vector<CThingAICreature*,std::GetAllLeafThings<CThingAICreature,std::vector<CThingAICreature*,std::allocator<CThingAICreature*>_>,CFilter_Bind2<CThingFilter_EnemyCreature,CThingFilter_InMap>_>	CThingSearchTools::GetAllLeafThings
+006e2000	name	FableAssign_006e2000::vector<FableAssign_006e2000::pair<unsigned int, FableAssign_006e2000::C3DVector>>::operator=	std::vector<std::pair<unsigned long, C3DVector>>::operator=
+0082c720	name	std::find_if	std::__find_if
