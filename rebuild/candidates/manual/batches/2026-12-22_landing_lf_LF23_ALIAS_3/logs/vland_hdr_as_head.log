@@ -1,0 +1,30 @@
+addr       parity           behav  name
+00812790   MATCH            PASS   _M_find
+009e4a20   RELOCATION_MATCH PASS   insert
+00b05890   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00b05890   MATCH            PASS   LowerBound
+
+WINS: 3
+  00812790 MATCH std::_Rb_tree<unsigned __int64, std::pair<const unsigned __int64, CGroupMemberData>, ...>::??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@AB_K@Z
+  009e4a20 RELOCATION_MATCH std::list<CMaintainedEvent>::?insert@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@2@U32@@Z
+  00b05890 MATCH CVectorMap<unsigned_long::?LowerBound@?$CVectorMap@KVC3DVector@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z
+addr       parity           behav  name
+0086a930   MATCH            PASS   LowerBound
+00af2c50   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00af2c50   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00af2c50   MATCH            PASS   LowerBound
+00b96920   RELOCATION_MATCH PASS   DestroyRange_CountedPointer_00b96920
+
+WINS: 3
+  0086a930 MATCH CVectorMap<long,CRandomAppearanceMorph::CSkeletalMorph,CKeyPairCompareLess<long,CRandomAppearanceMorph::CSkeletalMorph> >::?LowerBound@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEPBU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@ABJ@Z
+  00af2c50 MATCH CVectorMap<unsigned_long::?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z
+  00b96920 RELOCATION_MATCH _global::??$__destroy_aux@PAV?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABU__false_type@0@@Z
+addr       parity           behav  name
+0086a980   MATCH            PASS   UpperBound
+00af6f90   WARN SHARED_HEADER_AVAILABLE CComponentInstance (engine/CComponentInstance.h)
+00af6f90   WARN STANDIN_LEAF ??$__destroy_aux@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@std@@YIXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@0ABU__false_type@0@@Z (catalog std::_Destroy_range; names another function)
+00af6f90   RELOCATION_MATCH PASS   _Destroy_range
+
+WINS: 2
+  0086a980 MATCH CVectorMap<long,CRandomAppearanceMorph::CSkeletalMorph,CKeyPairCompareLess<long,CRandomAppearanceMorph::CSkeletalMorph> >::?UpperBound@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEPBU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@ABJ@Z
+  00af6f90 RELOCATION_MATCH std::??$__destroy_aux@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@std@@YIXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@0ABU__false_type@0@@Z

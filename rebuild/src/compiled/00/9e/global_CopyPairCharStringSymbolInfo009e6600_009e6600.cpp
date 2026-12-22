@@ -1,40 +1,29 @@
-// _global::Copy_PairCharStringSymbolInfo_009e6600(const SPairCharStringSymbolInfo* first, const SPairCharStringSymbolInfo* last, SPairCharStringSymbolInfo* result, const random_access_iterator_tag&, int*) -- assign [first, last) of (name, symbol info) pairs onto result (three string assignments + value), return the advanced result
-// Leaf: Copy_PairCharStringSymbolInfo_009e6600
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E6600, length 108 bytes (`ret 0Ch`).
-// Identity: `__copy<std::pair<CCharString, CSymbolMap::CSymbolInfo>*>` -- the catalog element is right (16 bytes; the TU holds
-//   the landed CVectorMap<CCharString,CSymbolInfo>::LowerBound 0x009E6910), `_Move` is the Dinkumware spelling.
-// Callees: CCharString::operator= 0x0099EFB0 (three per element).
-// Shape: SGI `__copy(first, last, result, random_access_iterator_tag, Distance*)` (the counted form), `__fastcall`: first in
-//   ecx, last in edx, result + the tag reference + the distance pointer on the stack (`ret 0Ch`); the signed count is
-//   (last - first) / sizeof(T) (reciprocal multiply), counted down; an empty range returns the untouched result.
-//   The nested CSymbolInfo (two strings and a word) gets its own induction pair at +0x0c; the count is kept in the
-//   dead `result` slot.
-struct random_access_iterator_tag { random_access_iterator_tag() { } };   // empty tag, passed by const reference
-
-class CCharString { public:                            // 4-byte counted string handle
-    void* m_pData;
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+// struct std::pair<class CCharString, class CSymbolMap::CSymbolInfo> * __fastcall std::__copy<struct std::pair<class CCharString, class CSymbolMap::CSymbolInfo> *, struct std::pair<class CCharString, cl
+// Leaf: ??$__copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E6600; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_ALIAS_3; best evidence, one source): the retail caller 0x009E5360 (CSymbolMap::RemoveSymbolsOfGroupType) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?Copy_PairCharStringSymbolInfo_009e6600@@YIPAUSPairCharStringSymbolInfo@@PBU1@0PAU1@ABUrandom_access_iterator_....
+// Model: the caller 0x009E5360's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 39c64f0375).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CSYMBOLMAP_NAMESUSED
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "stlport/position_algorithms.h"
+#include "engine/CSymbolMap.h"
+class CPred_HasGroupName {
+public:
+    CPred_HasGroupName(const CCharString& name) : Name(name) { }
+    bool operator()(const std::pair<CCharString, CSymbolMap::CSymbolInfo>& entry);
+    CCharString Name;                                
 };
 
-namespace CSymbolMap {
-class CSymbolInfo { public:                            // Ego_r.pdb, 12 bytes
-    CCharString GroupName;                      // +0x00
-    CCharString EntryName;                      // +0x04
-    long        Val;                            // +0x08
-};
-}
-
-struct SPairCharStringSymbolInfo {              // std::pair<CCharString, CSymbolMap::CSymbolInfo>, 16 bytes
-    CCharString             first;              // +0x00
-    CSymbolMap::CSymbolInfo second;             // +0x04
-};
-
-SPairCharStringSymbolInfo* __fastcall Copy_PairCharStringSymbolInfo_009e6600(const SPairCharStringSymbolInfo* first, const SPairCharStringSymbolInfo* last, SPairCharStringSymbolInfo* result, const random_access_iterator_tag&, int*)
-{
-    for (int n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+template std::pair<CCharString, CSymbolMap::CSymbolInfo> * __fastcall std::__copy<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo> *, int>(std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::random_access_iterator_tag const &, int *);

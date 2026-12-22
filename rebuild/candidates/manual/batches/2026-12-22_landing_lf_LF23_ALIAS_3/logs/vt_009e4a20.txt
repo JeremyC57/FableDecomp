@@ -1,0 +1,5 @@
+009e4a20.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+009e4a20.obj ??_7CMaintainedEvent@@6B@ retail 0129c0e0 slots 1 OK notes 0
+  0 OK 009e45f0 ??_ECMaintainedEvent@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

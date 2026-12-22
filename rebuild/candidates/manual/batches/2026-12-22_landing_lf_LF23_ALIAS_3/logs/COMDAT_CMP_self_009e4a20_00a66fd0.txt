@@ -1,0 +1,14 @@
+selection	2	2	same
+size	120	120	same
+value	0	0	same
+bytes	5388dee333419480076a8389af8caaefe8eab0fd	5388dee333419480076a8389af8caaefe8eab0fd	same
+relocs	8	8	same
+  reloc	+a	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+16	type 6	??_7CMaintainedEvent@@6B@
+  reloc	+1b	type 20	??0CInputEvent@@QAE@XZ
+  reloc	+22	type 20	_malloc
+  reloc	+3c	type 6	??_7CMaintainedEvent@@6B@
+  reloc	+41	type 20	??0CInputEvent@@QAE@ABV0@@Z
+  reloc	+61	type 20	??1CInputEvent@@QAE@XZ
+  reloc	+6a	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

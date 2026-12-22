@@ -3374,7 +3374,6 @@ __imp__InitializeCriticalSection@4	0143fee4	009d5eb0
 ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	00a62920	009d6730
 ?Abort@CBankFileAsyncData@@QAE_NXZ	009d6350	009d6730
 ?ProcessDisposalList@CBankFileAsync@@QAEXXZ	009d6730	009d67e0
-?FreeTree_CTreeOwner_009d7430@CTreeOwner_009d7430@@QAEXPAUSNode@@@Z	009d7430	009d7430
 ?Erase@CRetailTree_erase009d7430@@QAEXPAUnode@1@@Z	009d7430	009d7b80
 ?clear@list_T_009d7fa0@std@@QAEXXZ	009d7db0	009d7fa0
 ?Override_009d8180@CMulti_009d8180@@UAEXXZ	009d8180	009d80a0
