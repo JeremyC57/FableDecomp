@@ -3213,3 +3213,10 @@ B's own review: 30 of 30 rows recompiled and match, 70 references with 0 BAD and
 Four add-only header opt-ins, off by default (CBulletTimeManager.h, CTCDivineWrath.h, CTCUnholyPower.h, NGraphicAppearance_CTCGraphicAppearance.h). PK_DEBT.tsv books two unreferenced copies in 0x007AE1D0 that differ at HEAD too.
 B's own review: 21 of 21 rows recompiled and match, 103 references with 0 BAD and 0 BAD VALUE, no differing copy gained; 0x007AE870 loses three.
 For about 15 seconds during step 5 a second build ran on the gate's worktree. It was stopped, and B4 checked that all 25 kit files still equalled FILES.tsv and nothing else had been written; the gate was not run again.
+
+## 2026-12-22, B: B_FORWARD_1 handed over
+
+27 rows: thirteen tail-jump stubs that all defined `_Forward`, seven callees and callers, and seven include rows. Gate `KIT_B_FORWARD_1_GATES_PASS` at 7e725aba0f, 24 expected moves, none worse.
+One new shared header (libpk/SRegionLookupKey.h) and six add-only opt-ins, off by default: 2,534 includers compared, only kit rows differ.
+B's own review: 27 of 27 rows recompiled and match, 181 references with 0 BAD and 0 BAD VALUE, no differing copy gained, no debt.
+If GEN_LIST_6 lands a header for SRegionLookupKey first, that one stays and this kit is adapted.

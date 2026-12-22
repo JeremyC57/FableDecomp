@@ -1,0 +1,6 @@
+00dfc100 ??_7?$CActiveEntityScript@VCQ_TraderConflictGoodScript@NScript@@@@6B@ retail table 012dee4c (stored by the row at +135)
+00dfc100 ??_7?$CActiveEntityScript@VCQ_TraderConflictGoodScript@NScript@@@@6B@ retail table 012dee4c (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_TraderConflictGoodScript@NScript@@@@6B@ retail 012dee4c slots 7 OK notes 0
+  0 OK 00dfc260 ??_E?$CActiveEntityScript@VCQ_TraderConflictGoodScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_TraderConflictGoodScript@NScript@@@@6B@ retail 012dec50 slots 2 OK notes 0
+GATE2 OK

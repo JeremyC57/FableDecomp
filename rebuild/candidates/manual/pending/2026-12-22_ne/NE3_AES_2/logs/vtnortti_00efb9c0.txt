@@ -1,0 +1,7 @@
+00efb9c0 ??_7?$CActiveEntityScript@VCHitSwitchTestScript@NScript@@@@6B@ retail table 012f6bb8 (stored by the row at +135)
+00efb9c0 ??_7?$CActiveEntityScript@VCHitSwitchTestScript@NScript@@@@6B@ retail table 012f6bb8 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCHitSwitchTestScript@NScript@@@@6B@ retail 012f6bb8 slots 7 BAD notes 0
+  0 OK 00efbb40 ??_E?$CActiveEntityScript@VCHitSwitchTestScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00efc170 is a manifest function start
+??_7?$CEntityScriptBinding@VCHitSwitchTestScript@NScript@@@@6B@ retail 012f6b88 slots 2 OK notes 0
+GATE2 BAD

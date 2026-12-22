@@ -1,0 +1,6 @@
+00f09b10 ??_7?$CActiveEntityScript@VCQ_AmbushTradersScript@NScript@@@@6B@ retail table 012f8178 (stored by the row at +135)
+00f09b10 ??_7?$CActiveEntityScript@VCQ_AmbushTradersScript@NScript@@@@6B@ retail table 012f8178 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_AmbushTradersScript@NScript@@@@6B@ retail 012f8178 slots 7 OK notes 0
+  0 OK 00f09ca0 ??_E?$CActiveEntityScript@VCQ_AmbushTradersScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_AmbushTradersScript@NScript@@@@6B@ retail 012f7d70 slots 2 OK notes 0
+GATE2 OK

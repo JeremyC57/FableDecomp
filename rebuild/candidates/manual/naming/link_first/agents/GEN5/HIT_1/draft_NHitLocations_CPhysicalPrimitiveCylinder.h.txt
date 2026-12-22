@@ -1,0 +1,39 @@
+#ifndef FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_H
+#define FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_H
+// NHitLocations::CPhysicalPrimitiveCylinder (vftable 0x0125BA4C, RTTI): Ego_r.pdb and FableWin.pdb name every slot function; the order is retail's table and that of the base class.
+//   The base class and the enum are those of engine/NHitLocations_CPhysicalPrimitiveSphere.h, whose opt-ins a user sets.
+#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+namespace NHitLocations {
+class CPhysicalPrimitiveCylinder : public CPhysicalPrimitiveBase {
+public:
+#ifndef FABLE_RETAIL_CPHYSICALPRIMITIVE_INLINE_DTORS
+ virtual ~CPhysicalPrimitiveCylinder();                                                                     // slot 0  0x0067F770 (deleting)
+#endif
+ virtual CPhysicalPrimitiveBase* Alloc() const;                                                       // slot 1  0x0067FDD0
+ virtual CCharString GetToken() const;                                                                // slot 2  0x0067F740
+ virtual EPhysicalPrimitiveType GetType() const;                                                      // slot 3  0x0067F760
+ virtual bool Init(CPersistContext&,const CCharString&);                                              // slot 4  0x00816150
+ virtual void TransferBinaryIn(CMemoryDataInputStream&);                                              // slot 5  0x008156A0
+ virtual void TransferBinaryOut(CDataOutputStream&) const;                                            // slot 6  0x00815010
+ virtual bool GetFirstIntersectionWithFiniteLine(const CThing&,const C3DVector&,const C3DVector&,C3DVector&,C3DVector&,float) const;     // slot 7  0x00815BA0
+ virtual bool GetFirstIntersectionWithTriangle(const CThing&,const std::vector<C3DVector>&,C3DVector&,C3DVector&,float) const;           // slot 8  0x00815C40
+ virtual bool IsPosInside(const CThing&,const C3DVector&) const;                                      // slot 9  0x00815CE0
+ virtual C3DVector GetClosestPointToPos2D(const CThing&,const C3DVector&,C3DVector&) const;           // slot 10 0x00816410
+ virtual void GetBoundingSphere(const CThing&,C3DVector&,float&) const;                               // slot 11 0x00815AA0
+ void GetCylinderBaseAndTop(const CThing&,C3DVector&,C3DVector&) const;                               // 0x008158D0
+ float GetCylinderRadius(const CThing& thing) const {
+  const CTCPhysicsBase* physics=thing.GetPhysicsTC();
+  float radius=Radius;
+  if(radius<DELTA_NOTIONAL_ZERO){
+   radius=physics->GetRadius();
+   if(thing.GetTypeFlags()&8)radius=static_cast<const CThingCreatureBase&>(thing).GetCombatRadius();
+  }
+  return radius;
+ }
+private:
+ CDefString BaseName;                                                                                 // +0x04
+ float Radius;                                                                                        // +0x08
+ float Height;                                                                                        // +0x0C
+};
+}
+#endif

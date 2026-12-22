@@ -29,3 +29,6 @@ STATUS: READY TO TRY (compile 00c6ac50, 00c71cf0, 00c71710 and both stream destr
 CHANGED 15:34 (main): 00c77650 is out, it goes with REVERB_DSPMODULE (see there).
 CHANGED (SR29): 00c6ac50, 00c71cf0, 00c71710, 00c71cd0 and header.patch moved to sheet SALREVERB, with the slots of their table. This sheet is now only 00c73ea0 and 00c88890 (no header edit, no table). Everything above about the moved rows is history.
 STATUS: READY TO TRY (compile 00c73ea0 and 00c88890)
+WAITS (B7, 17:10): both rows go from a written destructor to the implicit one, and condition 1 of the owner's four (PDB flag) cannot be shown: libpk is in no PDB. Out of B_OWN_2 until there is a decision; main asks A. Drafts that match, the table records and the two retail bodies: from_b7/. The
+  byte evidence: each body only stores the base's table 012beffc, not its own (012bf014 for the test tone), and the shared header declares no destructor for either class.
+DECIDED (17:20): both rows stay in B_OWN_2 as strong destructors written out of line (opt-in FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS in libpk/IAudioStream.h); no implicit form.

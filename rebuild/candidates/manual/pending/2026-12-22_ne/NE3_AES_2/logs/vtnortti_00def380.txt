@@ -1,0 +1,5 @@
+00def380 ??_7?$CActiveEntityScript@VCQ_SecretPassageScript@NScript@@@@6B@ retail table 012ddf08 (stored by the constructor row 00def220 of this kit)
+??_7?$CActiveEntityScript@VCQ_SecretPassageScript@NScript@@@@6B@ retail 012ddf08 slots 7 OK notes 0
+  0 OK 00def380 ??_E?$CActiveEntityScript@VCQ_SecretPassageScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_SecretPassageScript@NScript@@@@6B@ retail 012ddd2c slots 2 OK notes 0
+GATE2 OK

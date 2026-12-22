@@ -1,0 +1,6 @@
+00efc100 ??_7?$CActiveEntityScript@VCGuildSealTriggerTestScript@NScript@@@@6B@ retail table 012f6c3c (stored by the constructor row 00efbf80 of this kit)
+??_7?$CActiveEntityScript@VCGuildSealTriggerTestScript@NScript@@@@6B@ retail 012f6c3c slots 7 BAD notes 0
+  0 OK 00efc100 ??_E?$CActiveEntityScript@VCGuildSealTriggerTestScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00efc4a0 is a manifest function start
+??_7?$CEntityScriptBinding@VCGuildSealTriggerTestScript@NScript@@@@6B@ retail 012f6c04 slots 2 OK notes 0
+GATE2 BAD

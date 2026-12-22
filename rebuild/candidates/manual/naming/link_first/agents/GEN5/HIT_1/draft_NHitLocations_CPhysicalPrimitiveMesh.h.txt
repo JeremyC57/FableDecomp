@@ -1,0 +1,25 @@
+#ifndef FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVEMESH_H
+#define FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVEMESH_H
+// NHitLocations::CPhysicalPrimitiveMesh (vftable 0x0125B9B0, RTTI): Ego_r.pdb and FableWin.pdb name every slot function; the order is retail's table and that of the base class.
+//   The base class and the enum are those of engine/NHitLocations_CPhysicalPrimitiveSphere.h, whose opt-ins a user sets.
+#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+namespace NHitLocations {
+class CPhysicalPrimitiveMesh : public CPhysicalPrimitiveBase {
+public:
+#ifndef FABLE_RETAIL_CPHYSICALPRIMITIVE_INLINE_DTORS
+ virtual ~CPhysicalPrimitiveMesh();                                                                     // slot 0  0x0067F7B0 (deleting)
+#endif
+ virtual CPhysicalPrimitiveBase* Alloc() const;                                                       // slot 1  0x0067F790
+ virtual CCharString GetToken() const;                                                                // slot 2  0x0067F5B0
+ virtual EPhysicalPrimitiveType GetType() const;                                                      // slot 3  0x0067F5D0
+ virtual bool Init(CPersistContext&,const CCharString&);                                              // slot 4  0x00814B80
+ virtual void TransferBinaryIn(CMemoryDataInputStream&);                                              // slot 5  0x00814B90
+ virtual void TransferBinaryOut(CDataOutputStream&) const;                                            // slot 6  0x00814BA0
+ virtual bool GetFirstIntersectionWithFiniteLine(const CThing&,const C3DVector&,const C3DVector&,C3DVector&,C3DVector&,float) const;     // slot 7  0x00815070
+ virtual bool GetFirstIntersectionWithTriangle(const CThing&,const std::vector<C3DVector>&,C3DVector&,C3DVector&,float) const;           // slot 8  0x00815770
+ virtual bool IsPosInside(const CThing&,const C3DVector&) const;                                      // slot 9  0x00814BB0
+ virtual C3DVector GetClosestPointToPos2D(const CThing&,const C3DVector&,C3DVector&) const;           // slot 10 0x00814BC0
+ virtual void GetBoundingSphere(const CThing&,C3DVector&,float&) const;                               // slot 11 0x00815200
+};
+}
+#endif

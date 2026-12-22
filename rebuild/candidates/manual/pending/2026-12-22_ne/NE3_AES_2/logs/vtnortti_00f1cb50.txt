@@ -1,0 +1,6 @@
+00f1cb50 ??_7?$CActiveEntityScript@VCQ_ArenaScript@NScript@@@@6B@ retail table 012f9ec0 (stored by the row at +135)
+00f1cb50 ??_7?$CActiveEntityScript@VCQ_ArenaScript@NScript@@@@6B@ retail table 012f9ec0 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_ArenaScript@NScript@@@@6B@ retail 012f9ec0 slots 7 OK notes 0
+  0 OK 00f1ccb0 ??_E?$CActiveEntityScript@VCQ_ArenaScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_ArenaScript@NScript@@@@6B@ retail 012f8f54 slots 2 OK notes 0
+GATE2 OK

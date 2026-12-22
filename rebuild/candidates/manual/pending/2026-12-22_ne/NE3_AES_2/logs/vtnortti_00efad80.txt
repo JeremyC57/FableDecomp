@@ -1,0 +1,7 @@
+00efad80 ??_7?$CActiveEntityScript@VCbandit_level_cutsceneScript@NScript@@@@6B@ retail table 012f6a8c (stored by the row at +135)
+00efad80 ??_7?$CActiveEntityScript@VCbandit_level_cutsceneScript@NScript@@@@6B@ retail table 012f6a8c (stored by the row at +234)
+??_7?$CActiveEntityScript@VCbandit_level_cutsceneScript@NScript@@@@6B@ retail 012f6a8c slots 7 BAD notes 0
+  0 OK 00efaf00 ??_E?$CActiveEntityScript@VCbandit_level_cutsceneScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+  RETAIL_LONGER next dword 00efb0f0 is a manifest function start
+??_7?$CEntityScriptBinding@VCbandit_level_cutsceneScript@NScript@@@@6B@ retail 012f6a54 slots 2 OK notes 0
+GATE2 BAD

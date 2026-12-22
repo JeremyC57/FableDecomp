@@ -1,0 +1,7 @@
+00f01150 ??_7?$CActiveEntityScript@VCOracleMinigameTestScript@NScript@@@@6B@ retail table 012f72a8 (stored by the row at +135)
+00f01150 ??_7?$CActiveEntityScript@VCOracleMinigameTestScript@NScript@@@@6B@ retail table 012f72a8 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCOracleMinigameTestScript@NScript@@@@6B@ retail 012f72a8 slots 7 OK notes 0
+  0 OK 00f012d0 ??_E?$CActiveEntityScript@VCOracleMinigameTestScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCOracleMinigameTestScript@NScript@@@@6B@ retail 012f70f8 slots 2 BAD notes 0
+  RETAIL_LONGER next dword 00f000c0 is a manifest function start
+GATE2 BAD
