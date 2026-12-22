@@ -3220,3 +3220,9 @@ For about 15 seconds during step 5 a second build ran on the gate's worktree. It
 One new shared header (libpk/SRegionLookupKey.h) and six add-only opt-ins, off by default: 2,534 includers compared, only kit rows differ.
 B's own review: 27 of 27 rows recompiled and match, 181 references with 0 BAD and 0 BAD VALUE, no differing copy gained, no debt.
 If GEN_LIST_6 lands a header for SRegionLookupKey first, that one stays and this kit is adapted.
+
+## 2026-12-22, B: B_TREE_ERASE_2 handed over
+
+26 rows: `_M_erase`, `clear`, `~_Rb_tree`, `erase(iterator)`, `operator=` and list members leave their stand-in names. Gate `KIT_B_TREE_ERASE_2_GATES_PASS` at 29608fa586, 20 expected moves, none worse. No header edit, no debt.
+It carries the correction to B_OWN_1 (`_Push_heap` of 0x004D04F0 is 0x004CFD80) and settles two lines of CALL_TARGETS.tsv: 0x004D04F0 and 0x005794C3.
+B's own review: 26 of 26 rows recompiled and match, 66 references with 0 BAD and 0 BAD VALUE, 13 gained copies of landed homes all identical; DIFFCOPY_OK.txt lists outside copies that differ at HEAD already and are not called by code.
