@@ -83,3 +83,13 @@ These need code or build work, not names (probe section 7):
 - `LINK_BREAKING_DONE_NAMES.tsv`: done-status addresses in groups 1–3.
 - Tags: `C_strong`, `C_pickany_differ`, `C_pickany_same` (identical copies, harmless), `W_other_row_self`, `W_nonrow_copy_pickany`,
   `W_nonrow_copy_strong`, `U_split_no_alias`, `U_split_alias_fixes`, `U_vslot_alias_fixes`, `C_shared_spelling_head`.
+
+## LINK_OWN_NAMES.tsv (2026-12-22): the naming work that still blocks a correct link
+
+695 landed rows that something in the link needs by name, while their name does not lead to them alone (most share it with other rows).
+From the played link of snapshot 60702875d4 (`gen/check_link.py`), against the names on FullDecomp at 14:45; 137 rows respelt since are out.
+`open_names` = names nobody defines that mean this row; `table_slots` = class tables that cannot be written because a slot is this row;
+`wrong_uses` = uses that retail sends here and the link sends elsewhere (the linker does not report them). Sorted by the sum.
+Of the rows that share a name at most one can have it right: that one keeps it, the others take their own. When the row listed here is the
+right one, the row to respell is in `other_rows_with_this_name`. File-private names (`?A0x`) of two retail files stay as they are.
+About 3,400 more rows share a name without blocking anything; they are readability work for later.
