@@ -1,0 +1,3 @@
+address	field	old	new	evidence
+00655cdc	Module	_unattributed	std	an STLport helper (README)
+008ac140	Module	_global	std	an STLport helper (README)

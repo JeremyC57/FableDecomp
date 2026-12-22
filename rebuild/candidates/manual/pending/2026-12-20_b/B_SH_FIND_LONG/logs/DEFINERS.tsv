@@ -1,0 +1,8 @@
+home	definer	in_kit	result	symbol
+00655cdc	0064639c	kit	IDENTICAL	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PAVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQAVCThing@@@Z
+00655cdc	0064a2db	kit	IDENTICAL	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PAVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQAVCThing@@@Z
+007b42d0	007b5370	kit	IDENTICAL	?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCMemoryDataInputStream@@AAVCCrimeWaitingForBribe@@@Z
+007b5370	007b42d0	kit	IDENTICAL	??$GFSerialiseVectorBinaryIn@VCCrimeWaitingForBribe@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z
+008ac140	008acd30	kit	IDENTICAL	??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z
+008ac140	008ad5f0	kit	IDENTICAL	??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z
+008ac140	00ed3370	landed	IDENTICAL	??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z
