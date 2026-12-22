@@ -12,14 +12,15 @@ EH funclet rows (0x0120F000 and on) carry their parent's self and are left out.
 OBJ_DIR: the gate's working folder (objects in lv/<xx>/<xx>/<addr>/<addr>.obj) or any folder with <addr>/**/*.obj or <addr>*.obj.
 Run from a current checkout, or give --root; --exe defaults to $FABLE_EXE.
 """
-import argparse,csv,glob,os,struct,sys
+import argparse,csv,glob,os,re,struct,sys
 ap=argparse.ArgumentParser(); ap.add_argument('kit'); ap.add_argument('objs'); ap.add_argument('--root',default='.'); ap.add_argument('--exe',default=os.environ.get('FABLE_EXE','Fable.exe'))
 A=ap.parse_args(); W=A.root.rstrip('/')+'/'; K=A.kit.rstrip('/')+'/'; kit=os.path.basename(K[:-1]); od=A.objs.rstrip('/')
 selfs={}; home={}
+NA=lambda s: re.sub(r'\?A0x[0-9a-f]{8}','?A0x',s)   # an anonymous namespace carries a hash of the build folder: not compared
 def load(p,over=False):
     for r in csv.reader(open(p,errors='replace'),delimiter='\t'):
         if len(r)<2 or r[0]=='address': continue
-        a,s=r[0].lower(),r[1]
+        a,s=r[0].lower(),NA(r[1])
         if a>='0120f000': continue   # exception funclets carry their owner's callee
         if not a or not s: continue
         if over and a in selfs: home.get(selfs[a],set()).discard(a)
@@ -27,13 +28,13 @@ def load(p,over=False):
 load(W+'rebuild/oracles/self_symbols.tsv')
 for r in csv.DictReader(open(W+'rebuild/candidates/manual/naming/status/NAMES.tsv',errors='replace'),delimiter='\t'):
     a=r['address'].lower()
-    if '00401000'<=a<'0120f000' and a not in selfs and r['symbol']: selfs[a]=r['symbol']; home.setdefault(r['symbol'],set()).add(a)
+    if '00401000'<=a<'0120f000' and a not in selfs and r['symbol']: selfs[a]=NA(r['symbol']); home.setdefault(NA(r['symbol']),set()).add(a)
 if os.path.exists(K+'SELF_SYMBOLS.tsv'): load(K+'SELF_SYMBOLS.tsv',True)
 bind={}      # what the tables let a name stand for besides its home: reloc_bindings.tsv with the kit's own changes
-for r in csv.DictReader(open(W+'rebuild/oracles/reloc_bindings.tsv',errors='replace'),delimiter='\t'): bind.setdefault(r['symbol'],set()).add(r['target'].lower())
+for r in csv.DictReader(open(W+'rebuild/oracles/reloc_bindings.tsv',errors='replace'),delimiter='\t'): bind.setdefault(NA(r['symbol']),set()).add(r['target'].lower())
 if os.path.exists(K+'TABLE_CHANGES.tsv'):
     for r in csv.DictReader(open(K+'TABLE_CHANGES.tsv',errors='replace'),delimiter='\t'):
-        if r['action']=='add': bind.setdefault(r['symbol'],set()).add(r['target'].lower())
+        if r['action']=='add': bind.setdefault(NA(r['symbol']),set()).add(r['target'].lower())
 d=open(A.exe,'rb').read(); pe=struct.unpack_from('<I',d,0x3c)[0]; n=struct.unpack_from('<H',d,pe+6)[0]; op=struct.unpack_from('<H',d,pe+20)[0]
 SE=[struct.unpack_from('<IIII',d,pe+24+op+40*i+8) for i in range(n)]
 def real(nm,t):   # bytes a __real@ name stands for, and the bytes retail holds at t (zero-filled past the raw data); None = no such constant
@@ -54,9 +55,9 @@ def obj(p):
         e=b[ps+18*i:ps+18*i+18]; nm=e[:8]
         if nm[:4]==b'\0\0\0\0': o=st+struct.unpack('<I',nm[4:])[0]; nm=b[o:b.index(b'\0',o)]
         else: nm=nm.rstrip(b'\0')
-        v,sec,ty,cl,ax=struct.unpack('<IhHBB',e[8:18]); sy[i]=(nm.decode('latin1'),v,sec,cl); i+=1+ax
+        v,sec,ty,cl,ax=struct.unpack('<IhHBB',e[8:18]); sy[i]=(NA(nm.decode('latin1')),v,sec,cl); i+=1+ax
     return b,sy
-OK={tuple(l.split('\t')[:2]) for l in open(K+'CALLTARGET_OK.tsv').read().splitlines()[1:]} if os.path.exists(K+'CALLTARGET_OK.tsv') else set()
+OK={tuple(NA(x) for x in l.split('\t')[:2]) for l in open(K+'CALLTARGET_OK.tsv').read().splitlines()[1:]} if os.path.exists(K+'CALLTARGET_OK.tsv') else set()
 bad=val=tot=unk=stand=nob=okd=fun=0
 for a in sorted(open(K+'rows.txt').read().split()):
     a=a.lower()
@@ -64,6 +65,8 @@ for a in sorted(open(K+'rows.txt').read().split()):
     os_=[p for p in glob.glob(od+'/'+a+'/**/*.obj',recursive=True)]+glob.glob(od+'/'+a+'*.obj')+glob.glob(od+'/lv/*/*/'+a+'/'+a+'.obj'); me=selfs.get(a); done=False
     for p in os_:
         b,sy=obj(p); m=[(v,sec) for nm,v,sec,cl in sy.values() if nm==me and sec>0]
+        if not m and me and re.match(r'\?\?_G.*@@[G-X]\d*[A-P]*@?AEPAXI@Z$',me):   # an adjustor thunk of a deleting destructor: VC7.1 emits it as ??_E
+            m=[(v,sec) for nm,v,sec,cl in sy.values() if nm=='??_E'+me[4:] and sec>0]
         if not m: continue
         v,sec=m[0]; h=20+struct.unpack_from('<H',b,16)[0]+40*(sec-1); sz,_,rp=struct.unpack_from('<III',b,h+16); nr=struct.unpack_from('<H',b,h+32)[0]; done=True
         ends=[x[1] for x in sy.values() if x[2]==sec and x[1]>v and x[3]==2]; end=min(ends) if ends else sz
@@ -73,7 +76,8 @@ for a in sorted(open(K+'rows.txt').read().split()):
             if not v<=off<end or ty not in(6,20): continue
             va=int(a,16)+off-v; x=rd(va); add=struct.unpack_from('<I',b,raw+off)[0]; t=(x+va+4 if ty==20 else x-add)&0xffffffff; nm=sy[si][0]; ta='%08x'%t; tot+=1
             rv=real(nm,t)
-            if rv and rv[0]!=rv[1]:
+            if rv and rv[0]==rv[1]: continue   # the value is right; which of two equal constants the linker kept does not matter
+            if rv:
                 r=(a,nm) in OK; okd+=r; val+=not r; print('BAD VALUE at HEAD, reviewed' if r else 'BAD VALUE',a,'+%x'%(off-v),nm,'=',num(rv[0]),'retail',ta,'=',num(rv[1])); continue
             ok=home.get(nm,set())|bind.get(nm,set())
             if ok and ta not in ok:
