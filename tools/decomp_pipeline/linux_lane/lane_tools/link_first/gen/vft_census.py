@@ -11,7 +11,7 @@ A slot of a copy is right when the function its name means in the link sits at t
   the name is the self symbol of one landed row / an alias of gen_alias.py / a library function, at that address; or the function is
   defined in the same object, its bytes equal retail's there, and all objects that define the name have the same bytes (else the
   link may take another copy).
-A slot name that several rows share, or that has no address, does not count as right. A table is right when it has retail's number of
+A slot name that several rows share is right if one of them sits there (gen_cut.py binds each slot by its address); one without an address is not. A table is right when it has retail's number of
 slots and every slot is right.
 Writes vft_copies.tsv (name, object, addresses, slots here / retail, verdict, first problem) and vft_names.tsv (per name)."""
 import collections
@@ -92,6 +92,8 @@ def tables(o):
                         e = ob.weak.get(r[1])                            # a weak ??_EX counts when some object defines it
                         s = (e,) + s[1:] if e in G["variants"] else s
                         a, w = meaning(s[0])
+                        if a is None and "%08x" % t in G["addrs"].get(L.blank(s[0]), ()) and (G["home"].get("%08x" % t), s[0]) in G["ext"]:
+                            a, w = t, "one of several rows"              # gen_cut.py binds this slot to the row at retail's address
                         if a != t and s[1] > 0 and len(G["variants"].get(s[0], ())) < 2:                          # defined here: its own bytes at retail's address
                             if got is None:
                                 got, _ = U.places(o, ob)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Two writers for i386 COFF objects, build-only (nothing they write is committed):
+"""Writers for i386 COFF objects, build-only (nothing they write is committed):
+edit()   a copy of an object in which definitions have another name, single uses go to another name, or functions are private;
 cut()    a copy of an object without some of its external functions or tables. The name stays as an undefined external where the rest of
          the object still uses it, so it binds to the one definition the link keeps;
 tables() an object of virtual tables: words that are relocations against named functions."""
@@ -7,6 +8,98 @@ import struct
 import lkcommon as L
 
 COMDAT, ASSOC = 0x1000, 5
+
+
+def edit(b, rename=None, moves=None, private=()):
+    """rename: {external name: new name} for definitions of this object; frame data follows, other undefined uses of the old name keep it.
+    moves: {(section number, offset of the field): name}: this one use goes to that name (defined here or, if not, undefined).
+    private: external functions that become static, in the form cl gives a static function under /Gy: storage class 3 and, for a COMDAT,
+    the selection `no duplicates`. An undefined or weak name whose last use has moved away is taken out: link.exe reports it even without a use.
+    Section numbers, contents and relocation offsets stay as they are."""
+    rename, moves = rename or {}, moves or {}
+    ob = L.Obj(b)
+    mach, n, stamp, sp, ns, opt, ch = struct.unpack_from("<HHIIIHH", b, 0)
+    out, st, new = bytearray(b[:sp + 18 * ns]), bytearray(b[sp + 18 * ns:]), bytearray()
+    raw, i = {}, 0
+    while i < ns:
+        v, s, _, c, a = struct.unpack_from("<IhHBB", b, sp + 18 * i + 8)
+        raw[i] = (v, s, c, a)
+        i += 1 + a
+
+    def spell(nm):
+        r = nm.encode("latin-1")
+        if len(r) <= 8:
+            return r.ljust(8, b"\0")
+        st.extend(r + b"\0")
+        return struct.pack("<II", 0, len(st) - len(r) - 1)
+
+    def text(i):                                         # the name as stored: L.Obj merges some records
+        r = b[sp + 18 * i:sp + 18 * i + 8]
+        if r[:4] != b"\0\0\0\0":
+            return r.rstrip(b"\0").decode("latin-1")
+        o = sp + 18 * ns + struct.unpack_from("<I", r, 4)[0]
+        return b[o:b.index(b"\0", o)].decode("latin-1")
+    name = {i: text(i) for i in raw}
+    here = {name[i]: i for i, (v, s, c, a) in raw.items() if c == 2 and s > 0}
+    if set(rename) - set(here) or set(private) - set(here):
+        raise ValueError(f"{sorted((set(rename) | set(private)) - set(here))[0]} is not defined here")
+    where = {name[i]: i for i, (v, s, c, a) in raw.items() if c == 2 and s == 0 and not v}
+    where.update({k: i for k, i in here.items() if k not in rename})
+    for old, to in rename.items():
+        struct.pack_into("<8s", out, sp + 18 * here[old], spell(to))
+        where[to] = here[old]
+    added = 0
+
+    def index(nm):
+        nonlocal added
+        if nm not in where:
+            where[nm] = ns + added
+            new.extend(struct.pack("<8sIhHBB", spell(nm), 0, 0, 0x20, 2, 0))
+            added += 1
+        return where[nm]
+    lost = set()
+    for (k, ra), nm in moves.items():
+        s = ob.secs[k - 1]
+        q = next(q for q in range(s[5], s[5] + 10 * s[7], 10) if struct.unpack_from("<I", b, q)[0] == ra)
+        lost.add(struct.unpack_from("<I", b, q + 4)[0])
+        struct.pack_into("<I", out, q + 4, index(nm))
+    for old in rename:                                   # frame data that goes through cl's second, undefined record of the name means the definition
+        twin = {j for j, (v, x, c, a) in raw.items() if name[j] == old and x == 0 and c == 2 and not v}
+        for s in ob.secs if twin else ():
+            for q in range(s[5], s[5] + 10 * s[7], 10) if s[0].startswith(b".debug") else ():
+                if struct.unpack_from("<I", b, q + 4)[0] in twin:
+                    lost.add(struct.unpack_from("<I", b, q + 4)[0])
+                    struct.pack_into("<I", out, q + 4, here[old])
+    for nm in private:
+        i = here[nm]
+        s = raw[i][1]
+        struct.pack_into("<B", out, sp + 18 * i + 16, 3)
+        if ob.secs[s - 1][9] & COMDAT:
+            j = next(j for j, (v, x, c, a) in raw.items() if x == s and c == 3 and v == 0 and a)
+            struct.pack_into("<B", out, sp + 18 * (j + 1) + 14, 1)
+        twin = {j for j, (v, x, c, a) in raw.items() if name[j] == nm and x == 0 and c == 2}       # cl's second, undefined record of the name
+        for k in range(1, n + 1) if twin else ():
+            for q in range(ob.secs[k - 1][5], ob.secs[k - 1][5] + 10 * ob.secs[k - 1][7], 10):
+                if struct.unpack_from("<I", out, q + 4)[0] in twin:
+                    struct.pack_into("<I", out, q + 4, i)
+        for j, (v, x, c, a) in raw.items():
+            if c == 105 and struct.unpack_from("<I", b, sp + 18 * (j + 1))[0] in twin:
+                struct.pack_into("<I", out, sp + 18 * (j + 1), i)
+        for j in twin:
+            struct.pack_into("<8sIhHBB", out, sp + 18 * j, b"$cut", 0, -1, 0, 3, 0)
+    if lost:
+        kept = {struct.unpack_from("<I", out, q + 4)[0] for s in ob.secs for q in range(s[5], s[5] + 10 * s[7], 10)}
+        default = lambda j: struct.unpack_from("<I", b, sp + 18 * (j + 1))[0]
+        weak = {j for j, (v, x, c, a) in raw.items() if c == 105}
+        gone = (lost - kept) & weak                      # the weak names first: they need their default
+        free = {j for j in lost - kept - gone | {default(j) for j in gone} - kept if raw[j][1] == 0 and raw[j][2] == 2 and not raw[j][0]}
+        gone |= free - {default(j) for j in weak - gone}
+        for j in gone:
+            for i in range(j, j + 1 + raw[j][3]):
+                struct.pack_into("<8sIhHBB", out, sp + 18 * i, b"$cut", 0, -1, 0, 3, 0)
+    struct.pack_into("<I", out, 12, ns + added)
+    struct.pack_into("<I", st, 0, len(st))
+    return bytes(out + new + st)
 
 
 def cut(b, names, word_before=()):

@@ -14,10 +14,11 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `test_vendor.py` | `--stubs` on rows whose source is on disk, and a changed byte that must keep every object out |
 | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
 | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
-| `gen_cut.py` | build-only object copies in which a name with a home row keeps only that row's definition, and the tables no object has right, written from the exe |
+| `gen_cut.py` | build-only object copies in which a name with a home row keeps only that row's definition, rows that share a name get one each, copies that differ become private, and the tables no object has right are written from the exe |
 | `coffedit.py`, `pdbslots.py` | its COFF writer; slot counts of class tables from a PDB |
 | `check_link.py` | plays the link from the objects on disk and follows every use to its function; `--map` compares with the real linker |
 | `test_cut.py` | the real linker on a few objects before and after the cut, and two deliberate mistakes |
+| `test_names.py` | the real linker on shared names and private functions, and deliberate mistakes: two rows by one name in one object, a use of the wrong row, a shared name that keeps a definition, a private function needed from outside |
 | `gen_dropped.py` | objects to leave out because a library member gives the same code: by rule, with the `lib_verify.py` proof per object |
 | `gen_alias.py` | aliases from a name to the landed row at the address retail holds at every use; the rest listed with its reason |
 | `check_alias.py` | the aliases against the census (a second reading of retail by other code); `--break N` must fail |
@@ -67,11 +68,13 @@ python3 $G/check_alias.py $FABLE_ROOT $LP/rows.tsv $CENSUS $OUT/alias/names_alia
 python3 $G/vft_census.py $LP/obj $LP/rows.tsv $LP/self.tsv "$FABLE_EXE" $OUT/alias/names_alias.tsv $OUT/check/names.tsv $FABLE_ROOT $OUT/vft \
   --dropped $OUT/dropped/dropped.txt                                       # reads coff.tsv beside rows.tsv
 python3 $G/gen_cut.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --alias $OUT/alias --vft $OUT/vft --libnames $OUT/check/names.tsv \
-  --dropped $OUT/dropped/dropped.txt $LOOSE --pdb <Ego_r.pdb> --pdb <Ego_d.pdb> --pdb <FableWin.pdb> --out $OUT/cut     # 155 MB of objects
+  --dropped $OUT/dropped/dropped.txt $LOOSE --pdb <Ego_r.pdb> --pdb <Ego_d.pdb> --pdb <FableWin.pdb> --out $OUT/cut     # 170 MB of objects
 python3 $G/check_link.py $COMMON --objdir $LP/obj --objs $OUT/cut/objs.txt --alias $OUT/cut/alias.rsp --libnames $OUT/check/names.tsv $LOOSE \
   --dropped $OUT/dropped/dropped.tsv --out $OUT/link                       # add --map link.map after a real link
 python3 $G/test_slots.py $LP $OUT $FABLE_ROOT $CENSUS <work folder>
 python3 $G/test_cut.py ...                                                 # the real linker on a few objects, see its header
+python3 $G/test_names.py --cut $OUT/cut --link $FABLE_VC71/bin/link.exe --work <work folder> \
+  -- <the arguments of check_link.py without --objs, --alias and --out>
 ```
 
 Data, after check_link.py (its `open.tsv` says which names are missing). `$PDB` = `--pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe>`, the
@@ -99,5 +102,18 @@ Where a retail table starts and ends: every table is stored into an object by `m
 repairing the rows (committed as `rebuild/candidates/manual/naming/link_first/LINK_TABLES.tsv`: names and addresses only).
 
 Known differences from retail: no type locators (the word before a table is reserved, zero; the exe imports neither `__RTDynamicCast` nor
-`__RTtypeid`). `tables_open.tsv` lists the tables whose object copies stay although none is right, `shared.tsv` the names that several rows claim: each of
-those rows keeps its definition (some are reported as LNK2005, `double.tsv` of check_link.py), and nothing can be bound to them by name.
+`__RTtypeid`). `tables_open.tsv` lists the tables whose object copies stay although none is right, `shared.tsv` the names that several rows claim.
+check_link.py prints how many of them still have a definition, and how many get one through another name: both must be 0.
+
+Names that several rows claim, and copies that differ, are worked around in the build copies only (the owner decided this). `shared.tsv` stays the list
+for repairing the rows:
+- Each of these rows is defined as `__lkfn_<address>`. A use goes there only if its own retail address can be read, one relocation at a time
+  (`moved.tsv` has all of them, with the reason where a use stays). Nobody defines the shared name, so the other uses stay open.
+- An edited row object no longer proves anything about retail; proofs use the original objects, never these.
+- A modded function that calls a shared name cannot be matched to the exe: there is no retail address for a new call, so its name stays open.
+  Real names are still needed.
+- A function without a landed row whose copies differ is private to each object that has one (`private.tsv`; names in
+  `rebuild/candidates/manual/naming/link_first/PRIVATE_COPIES.tsv`): storage class 3 and the selection `no duplicates`, as cl writes a static function.
+  Before, the link kept the first copy for all. An object that needs the name and has no copy finds none any more.
+- link.exe 7.10 does not take a private function as the default of a weak name (`??_EX` for `??_GX`; tested), and it reports an undefined or weak name
+  that nothing uses. So such uses go straight to the private function, and names without a use leave the symbol table.

@@ -9,6 +9,8 @@ slot at a place with a known retail address (uses.py) is followed to the functio
   other     another landed row: a wrong use in the object, or a name that several rows share
   no_row    a function that is not a landed row (retail's bytes unknown)
   open      nobody defines the name
+Uses of a function that is private to its object (storage class 3: the copies gen_cut.py makes private, and the rows' own static functions) are counted
+apart. A name that several rows claim must have no definition left (gen_cut.py names each by its address): the number is printed.
 Writes open.tsv (names nobody defines, number of objects), double.tsv (names with several strong definitions: LNK2005) and
 wrong.tsv (object, place, use, name, bound to, retail). --map: also compares with a map file of the real linker: the object that supplies each
 name must be the one played here, and every name the map lacks is reported. Exit 1 when the map disagrees."""
@@ -98,6 +100,7 @@ def follow(p):
     else:
         got, rel = U.places(o, ob)
     weak = G["weak"].get(o, {})
+    own = {(s[0], s[1]) for s in ob.syms.values() if s[3] == 3 and s[4] and s[1] > 0}
     c, bad = collections.Counter(), []
     for (sec, off), ps in got.items():
         code, data = ob.secs[sec - 1][9] & 0x20, ob.data(sec)
@@ -111,21 +114,25 @@ def follow(p):
                     continue
                 s = ob.syms[si]
                 t = U.target(pe, data, ra, rt, va + ra - off)
-                if s[3] not in (2, 105) or t is None or pe.region(t) != ".text":
+                # a weak name with a private default stays open: link.exe does not take a private function for it (tested)
+                private = s[3] == 3 and (s[0], s[1]) in own
+                if s[3] not in (2, 105) and not private or t is None or pe.region(t) != ".text":
                     continue
                 t = "%08x" % t
-                d, x = bind(ob.weak.get(si, s[0]), weak)
+                d, x = (o, s[0]) if private else bind(ob.weak.get(si, s[0]), weak)
                 if d is None:
                     r = "open"
                 elif d == "library" and x in G["same"].get(t, ()) or d == G["homeof"].get(t, "") and L.blank(x) == L.blank(G["self"].get(t, "")):
                     r = "right"
-                elif d == "library" or L.blank(x) in G["addrs"]:
+                elif L.own_row(x):
+                    r = "right" if L.own_row(x) == t and d == G["homeof"].get(t) and same(d, x, t) else "other"
+                elif d == "library" or L.blank(x) in G["addrs"] and not private:
                     r = "other"
                 elif same(d, x, t):
                     r = "same"
                 else:
                     r = "no_row"
-                c[(what, r)] += 1
+                c[("private" if private and x == s[0] else what, r)] += 1
                 if r not in ("right", "same"):
                     bad.append((o, nm, "%08x" % (va + ra - off), what, r, s[0], f"{x} in {d}", t))
     return c, bad
@@ -157,12 +164,15 @@ def main():
     G["al"] = dict(l.strip()[15:].split("=", 1) for l in open(a.alias, encoding="utf-8") if l.startswith("/ALTERNATENAME:"))
     G["first"], G["weak"], strong, need = {}, {}, collections.defaultdict(list), collections.defaultdict(set)
     count, isfunc = collections.Counter(), set()
+    several, where_ = {n for n, v in G["addrs"].items() if len(v) > 1}, []
     with ctx.Pool(a.jobs) as p:
         for path, (d, u, w, al) in zip(paths, p.imap(scan, paths, chunksize=200)):
             o = os.path.basename(path)[:-4]
             for nm, st, f in d:
                 G["first"].setdefault(nm, o)
                 count[nm] += 1
+                if f and L.blank(nm) in several:
+                    where_.append((nm, o))
                 if st:
                     strong[nm].append(o)
                 if f:
@@ -182,20 +192,31 @@ def main():
     with open(f"{a.out}/open.tsv", "w", encoding="utf-8") as f:
         f.write("name\tobjects\n")
         f.writelines(f"{n}\t{k}\n" for n, k in op)
+    claim = collections.defaultdict(set)                 # external name -> rows whose original object defines it as their self name
+    for n in several:
+        for r in G["addrs"][n]:
+            f = f"{a.objdir}/{G['homeof'].get(r)}.obj"
+            for s in L.Obj(open(f, "rb").read()).syms.values() if os.path.exists(f) else ():
+                if s[1] > 0 and s[3] == 2 and L.blank(s[0]) == n:
+                    claim[s[0]].add(r)
+    shared = {n for n, v in claim.items() if len(v) > 1}
+    left = sorted({n for n, _ in where_} & shared)
     double = {n: v for n, v in strong.items() if count[n] > 1}
     with open(f"{a.out}/double.tsv", "w", encoding="utf-8") as f:
         f.write("name\tdefinitions\tstrong_in\n")
         f.writelines(f"{n}\t{count[n]}\t{' '.join(v[:8])}\n" for n, v in sorted(double.items()))
     print(f"objects {len(paths)}, names defined {len(G['first'])}, functions and tables defined more than once {sum(count[n] > 1 for n in isfunc)}, "
-          f"names with a strong definition and another one {len(double)}, open names {len(op)}")
+          f"names with a strong definition and another one {len(double)}, open names {len(op)}, names of several rows {len(shared)}, that still have a definition {len(left)}, that some other name supplies {sum(bind(n)[0] is not None for n in shared & set(need))}")
+    for n in left[:5]:
+        print("   still defined:", n)
     c = collections.Counter()
     with ctx.Pool(a.jobs) as p, open(f"{a.out}/wrong.tsv", "w", encoding="utf-8") as f:
         f.write("object\tplace\tuse\tkind\tresult\tname\tbound_to\tretail\n")
         for r, bad in p.imap(follow, paths, chunksize=200):
             c += r
             f.writelines("\t".join(x) + "\n" for x in bad)
-    for w in ("row", "table", "tables written", "other code"):
-        print(f"  uses in {w}: " + ", ".join(f"{r} {c[(w, r)]}" for r in ("right", "same", "other", "no_row", "open")))
+    for w in ("row", "table", "tables written", "other code", "private"):
+        print(("  uses of private functions: " if w == "private" else f"  uses in {w}: ") + ", ".join(f"{r} {c[(w, r)]}" for r in ("right", "same", "other", "no_row", "open")))
     if not a.map:
         return 0
     rx = re.compile(r"^ [0-9a-f]{4}:[0-9a-f]{8} +(\S+) +[0-9a-f]{8} (?:f| ) (?:i| ) (\S+)$")

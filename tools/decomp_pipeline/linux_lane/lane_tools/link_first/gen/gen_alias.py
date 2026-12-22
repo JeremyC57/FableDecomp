@@ -80,7 +80,8 @@ def main():
             T[q[0]][q[6]].append(q)
     selfs = {}                                           # exact name of a row in its object -> objects that keep it
     targets = {next(iter(u)) for u in T.values() if len(u) == 1}
-    need = {home[t] for t in targets if t in home}
+    addr_rows = {r for t in targets if t in slf for r in addr[L.blank(slf[t])]}
+    need = {home[t] for t in targets | addr_rows if t in home}
     ext, defined = collections.defaultdict(dict), set()      # object -> {blanked name: name}
     for l in open(a.coff, encoding="utf-8", errors="replace"):
         q = l.split("\t", 3)
@@ -90,6 +91,11 @@ def main():
                 cls.setdefault(q[2], "defined")
             if q[0] in need:
                 ext[q[0]][L.blank(q[2])] = q[2]
+    claim = collections.defaultdict(set)                 # exact external name -> the rows whose object defines it as their self name
+    for r in addr_rows:
+        o = home.get(r)
+        if o and L.blank(slf[r]) in ext[o]:
+            claim[ext[o][L.blank(slf[r])]].add(r)
     code = lambda q: not q[7].startswith("??_7")
     incode = {s: next(iter(u)) for s, u in T.items() if len(u) == 1 and any(code(q) for v in u.values() for q in v)}
     thunk = {c["symbol"]: "%08x" % t for t, c in claims.items()}
@@ -157,10 +163,10 @@ def main():
                 o = home.get(t)
                 if not sym or not o:
                     res, why = "target", "row without " + ("a self symbol" if not sym else "an object")
-                elif len(addr[L.blank(sym)]) > 1:
-                    res, why, to = "target", "the row's name is the name of %d rows" % len(addr[L.blank(sym)]), sym
                 elif L.blank(sym) not in ext[o]:
                     res, why, to = "target", "the row's name is not external in its object", sym
+                elif len(claim[ext[o][L.blank(sym)]]) > 1:                              # gen_cut.py gives each of these rows a name of its own
+                    res, to, why = "alias", L.own_name(t), "the row's name is the name of %d rows" % len(claim[ext[o][L.blank(sym)]])
                 elif ext[o][L.blank(sym)] == s:
                     res, why = "target", "is the row's own name"
                 else:
@@ -228,7 +234,7 @@ def main():
     print(f"  names of rows that only tables use {len(slots)}: " + ", ".join(f"{k} {c[k]}" for k in ORDER))
     w = collections.Counter(re.sub(r" \d+ ", " N ", x[8]) for x in out if x[2] == "target")
     print("  target: " + "; ".join(f"{k} {v}" for k, v in w.most_common()))
-    bad = [x for x in out if x[2] == "alias" and (x[4] not in defined or x[0] == x[4]) and libres.get(x[4]) != "resolved" and not (home.get(x[3]) in dropped)]
+    bad = [x for x in out if x[2] == "alias" and (x[4] not in defined and not L.own_row(x[4]) or x[0] == x[4]) and libres.get(x[4]) != "resolved" and not (home.get(x[3]) in dropped)]
     print(f"aliases to a name nobody defines: {len(bad)}")
     for p in a.compare:
         old = dict(l.strip()[15:].split("=", 1) for l in open(p) if l.startswith("/ALTERNATENAME:"))

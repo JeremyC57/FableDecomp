@@ -42,6 +42,10 @@ def places(o, ob):
             continue
         b = L.blank(nm)
         code = ob.secs[sec - 1][9] & 0x20
+        if L.own_row(nm) in G["covers"].get(o, ()):      # a build copy (gen_cut.py): the row's name belongs to several rows
+            cut[sec].add(val)
+            seed.append((0, sec, val, int(L.own_row(nm), 16), "row", nm))
+            continue
         if not code or isf or b in mine:
             cut[sec].add(val)
         if b in mine:

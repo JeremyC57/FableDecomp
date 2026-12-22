@@ -79,6 +79,11 @@ def main():
     b0, _, _ = link("before", [f"{a.objdir}/{o}.obj" for o in pick], a.alias0, "MULTIPLE,UNRESOLVED")
     old = set().union(*b0.values())
     fails = []
+    here = {s[0] for p in new for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
+    al = dict(l.strip()[15:].split("=", 1) for l in open(f"{a.cut}/alias.rsp", encoding="utf-8") if l.startswith("/ALTERNATENAME:"))
+    away = {n for n, t in al.items() if L.own_row(t) and t not in here}                   # an alias to a row whose object is not one of the picked
+    old |= away
+    print(f"  names that go to a row outside the picked objects, by an alias to its generated name: {len(away & set().union(*({n for n, _, _ in v} for v in cuts.values())))} of the cut ones")
 
     def judge(tag, objs):
         un, codes, m = link(tag, objs, f"{a.cut}/alias.rsp", "UNRESOLVED")

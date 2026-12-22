@@ -169,6 +169,16 @@ def link_set(rows, objdir):
     return sorted(objs - set(fat_of)), covers
 
 
+def own_name(row):
+    """The name a build copy gives to a function whose self name belongs to several rows: from its address, visibly generated."""
+    return "__lkfn_" + row
+
+
+def own_row(name):
+    """The row such a name means, or None."""
+    return name[7:] if name.startswith("__lkfn_") else None
+
+
 def read_self(path):
     return dict(l.split("\t")[:2] for l in open(path, encoding="utf-8").read().splitlines() if "\t" in l)
 
