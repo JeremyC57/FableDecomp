@@ -2796,3 +2796,4 @@ date	account	item	kind	status	note
 2026-12-22	B	012169f0,012169f8,01216a03,01216a0e,01216a19,01216a24,01216a32,01216ad0,01216ad8,01216c00,01216dc0,01216e60,01217020	naming	claimed	B_DSHOW_2: unwind funclet rows that include a changed parent
 2026-12-22	B	00465c54	naming	claimed	B_DELDTOR_3: caller that emits its own ~_Rb_tree<EWeaponClass>
 2026-12-22	B	rebuild/include/stlport/fable_map.h	naming	claimed	B_ERASEKEY_GUARD: #error guard at the end of the file for FABLE_RETAIL_STLP_TREE_ERASE_KEY without _TREE_POSTINC or _ERASE_KEY_UNUSED; add-only
+2026-12-22	B	005bab9d,00639250,00734320,009d5bf0,0098eb20,0098eff0,00990430	naming	claimed	B_ERASEKEY_GUARD
