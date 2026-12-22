@@ -1,0 +1,4 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+00c3d910	binder EDIT	rebuild/src/compiled/00/c3/CUnprovenObject00c3d910_vectordeletingdestructor_00c3d910.cpp	??_ECUnprovenObject_00c3d910@@UAEPAXI@Z	??_ECCoda3DSource@@UAEPAXI@Z	00c3d0e0: ??1CUnprovenObject_00c3d910@@UAE@XZ -> ??1CCoda3DSource@@UAE@XZ	/opt/fable_lane/sr/sheets/CODA3DSOURCE_DTOR/src/00c3d910.cpp	-	
+00c3d0e0	home	rebuild/src/compiled/00/c3/CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00c3d0e0.cpp	??1CCoda3DSource@@UAE@XZ	same	-	-	-	no edit: self is right at HEAD
+00c3dfd0	binder/definer	rebuild/src/compiled/00/c3/CCodaContext_Create_00c3dfd0.cpp	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	same	-	-	-	binds 00c3d0e0 under the right name: nothing; defines a copy of 00c3d910

@@ -1,0 +1,11 @@
+home	landed_definer	spelling	what_is_known
+0075c280	0075c420	?TransformVector@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBVCRightHandedSet@@@Z	STRONG today in 0075c420 with a stand-in body (undefined RotateComponent_s7): wrong function under the PDB name; gone once 0075c420 is the thin row
+0062ed40	006c3e80	??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV01@@Z	pick-any copy in the landed object; the draft keeps it visible and out of line: compare
+0062ed90	006c3e80	??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@IABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	pick-any copy in the landed object: compare
+0049cf80	0075c280	??0CRightHandedSet@@QAE@ABV0@@Z	pick-any copy today; may be expanded or emitted with the header class: compare if emitted
+00a7f830	00a77d60	the landed self of 00a7f830 (tree find)	the draft emits a pick-any copy under the home name: compare
+0059b5d7	00595a06	??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@... (operator[])	declared today; FABLE_RETAIL_STLP_MAP makes the body visible, so a pick-any copy may appear: compare
+009cc6f0	009d1320	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z	header inline in the draft; compare if a copy is emitted
+-	009d1320	CArray<T>::operator[], CDataInputStream::Read, CPackedUIntArray::IsPacked	pick-any inlines shared with the landed 009cec60 and 009cccd0: compare with those objects
+006e7b80	00deb000	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	the draft makes the implicit destructor of the header class: compare with the copies of 00dea3f0
+00433227	004331f9	the PDB name of 00433227	004331f9 and 00f2d6e0 bind it; check that 0049b8d0 (new) emits no second copy

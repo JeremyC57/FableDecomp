@@ -1,0 +1,6 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c2d9a0 | ?dtor_CPersistTraits_CReactionFrequencyTraitsArray_@@YIXPAUCPersistTraits_CReactionFrequencyTraitsArray_@@@Z | RELOCATION_MATCH | ??1?$CPersistTraits@	00c2d9a0 | ?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c2d9a0 CPersistTraits<CReactionFrequencyTraitsArray> / ~CPersistTraits<CReactionFrequencyTraitsArray>	00c2d9a0 CAudioFormat / GetApproxDurationInSecs	label
+rebuild/oracles/reloc_bindings.tsv	?Get@CTarget_00c1e500@@QAEMXZ | 00c2d9a0 | 00c1e500	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ | 00c2d9a0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c2d9a0 | ?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ | style | shared libpk header	descriptive name

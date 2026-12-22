@@ -16,4 +16,4 @@
 May 0063e950 land with the first spelling and two pick-any debt lines (0063ef50, 0063f2c0; not referenced by 0063e950 or its copy of 0063fd40), although both homes come later in the catalog? It is only safe if the link order puts the two homes first; with the plain address order the linker would keep the 0063e950 copies, and four bytes of 0063ef50 and all of 0063f2c0 would be wrong.
 Recommendation: yes if the link plan can order these objects, otherwise leave 0063e950 as it is.
 
-STATUS: NEEDS RULING (the question above; recommendation: only together with a link-order entry)
+STATUS: SETTLED, no edit (main, 2026-12-22: 0063e950 stays as at HEAD; landing it would depend on the link order)

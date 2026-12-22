@@ -1,0 +1,12 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	004da6f7\t_Forward\tRELOCATION_MATCH\t_Forward	004da6f7\t??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ\tRELOCATION_MATCH\t??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004da6f7\t_global::TailJmp__Dest_val_std__allocator_CCountedPointer_004da6f7	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_landed_names_2026-10-24.tsv	004da6f7\t_global::TailJmp__Dest_val_std__allocator_CCountedPointer_004da6f7	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/self_symbols.tsv	(no line today: the Leaf line is read)	004d799a\t?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ\tRELOCATION_MATCH\t?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ
+rebuild/manifest/functions.tsv (columns 2 and 3 only)	004d799a\tCCountedPointer_Release_004d799a\t_global	004d799a\tReleaseData\tCCountedPointer<CTCLightningNode::CLightningBranch>
+rebuild/build_candidates.ps1 (Module)	004d799a\tModule = '_global'	004d799a\tModule = 'CCountedPointer<CTCLightningNode::CLightningBranch>'
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004d799a\t_global::CCountedPointer_Release_004d799a	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+ghidra_out/labels_landed_names_2026-10-24.tsv	004d799a\t_global::CCountedPointer_Release_004d799a	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/reloc_bindings.tsv	?destroy_pair_unsigned_long_CAnimationEntry@@YIXPAUpair_unsigned_long_CAnimationEntry@@@Z\t004d799a\t004dfc27	(keep: follow-up, binder not in this kit)
+rebuild/oracles/reloc_bindings.tsv	?Dtor_004d799a@T@@QAEXXZ\t004d799a\t004dbee7	(keep: follow-up, binder not in this kit)
+rebuild/oracles/reloc_bindings.tsv	_ForwardTarget_004d799a\t004d799a\t004da6f7	(remove)

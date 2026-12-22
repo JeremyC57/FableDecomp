@@ -23,4 +23,4 @@
 - Read: all six rows, both PDBs (class, object, COMPGEN flag), the retail disassembly of 0098dd90, 0098de70 and 01223ce0.
 - Inferred: that the shared map constructor and destructor give the same store order as the row-local copy (the text of clear() and of the base constructor is the same).
 
-STATUS: NEEDS RULING (may 0098de70 be a thin ??_G row of its own unit? Recommendation: yes, for this file-local class only; the other four rows are READY TO TRY without it, 0098de70 then keeps its HEAD text)
+STATUS: READY TO TRY (A granted 0098de70 as a thin ??_G row on 2026-12-22, for this row only; conditions a to e in BUILD_NOTES.md; if one fails, 0098de70 keeps its HEAD text and the other four rows go)

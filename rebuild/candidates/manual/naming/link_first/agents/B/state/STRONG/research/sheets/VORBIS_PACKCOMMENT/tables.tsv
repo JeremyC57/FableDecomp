@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?_vorbis_pack_comment@oggpack_buffer@@QAEHPAUvorbis_comment@@@Z | 00c8e790 | 00c8ea70	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	__vorbis_pack_comment@8 | 00c8e790 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	?_vorbis_pack_comment@oggpack_buffer@@QAEHPAUvorbis_comment@@@Z | 00c8e790 | 00c8ea70	-	the call is resolved inside the object

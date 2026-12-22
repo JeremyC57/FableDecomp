@@ -1,0 +1,12 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+005f8197	home EDIT	rebuild/src/compiled/00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197.cpp	?Clear@List@@QAEXXZ	?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ	-	/opt/fable_lane/sr/sheets/LIST_EHEROABILITY_CLEAR/src/005f8197.cpp	-	
+0042a168	definer	rebuild/src/compiled/00/42/CGuiControlTreePane_SortTreeRecursively_0042a168.cpp	?Clear@List@@QAEXXZ	same	-	-	-	defines a copy of 005f8197 under ?Clear@List@@QAEXXZ
+0057f58e	definer	rebuild/src/compiled/00/57/CGuiControlTreePane_SortTreeRecursively_0057f58e.cpp	?Clear@List@@QAEXXZ	same	-	-	-	defines a copy of 005f8197 under ?Clear@List@@QAEXXZ
+00592ba7	definer	rebuild/src/compiled/00/59/CGuiControlTreePane_SortTreeRecursively_00592ba7.cpp	?Clear@List@@QAEXXZ	same	-	-	-	defines a copy of 005f8197 under ?Clear@List@@QAEXXZ
+005eeff2	definer	rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetMagicListUIComponent_005eeff2.cpp	?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z	same	-	-	-	defines a copy of 005f8197
+005f1b10	definer	rebuild/src/compiled/00/5f/CTCInventoryAbilities_ConstructPCMagicList_005f1b10.cpp	?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z	same	-	-	-	defines a copy of 005f8197
+005f519f	definer	rebuild/src/compiled/00/5f/CTCInventoryAbilities_ConstructScreen_005f519f.cpp	?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUISystem@@PAV23@@Z	same	-	-	-	defines a copy of 005f8197
+005f8908	binder	rebuild/src/compiled/00/5f/CActiveFile_OnReadFinished_005f8908.cpp	?OnReadFinished@@YIXPAUCActiveFile@@@Z	same	005f8197: @CActiveFile_PreRead_005f8197@4 -> ?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ	-	-	in flight at A: ~_List_base<EHeroAbility>; it binds @CActiveFile_PreRead_005f8197@4. Report line for A: bind the name above.
+00613b20	definer	rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_00613b20.cpp	?Clear@List@@QAEXXZ	same	-	-	-	defines a copy of 005f8197 under ?Clear@List@@QAEXXZ
+00625af0	definer	rebuild/src/compiled/00/62/CTCQuickAccessMenu_GetMagicListUI_00625af0.cpp	?GetMagicListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@XZ	same	-	-	-	defines a copy of 005f8197
+00a20e10	definer	rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a20e10.cpp	?Clear@List@@QAEXXZ	same	-	-	-	defines a copy of 005f8197 under ?Clear@List@@QAEXXZ

@@ -16,3 +16,4 @@ Sources: (1) CTCGuard::OnSerialise 007b3760 calls the home by the full spelling;
 - No descriptive_names line: STLport instance names count as proven by form. No trailing optimize("s", on). A copy takes the optimize setting in force where the template is defined.
 
 STATUS: READY TO TRY (compile the drafts in src/, then compare.tsv)
+NOTE from main, 2026-12-22: one kit with HIDDENDUP_VEC, which holds 007b5530 and 007b5560.

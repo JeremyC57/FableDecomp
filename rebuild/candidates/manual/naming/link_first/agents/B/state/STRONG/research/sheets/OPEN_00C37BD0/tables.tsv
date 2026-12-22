@@ -1,0 +1,15 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	00c37bd0\t??0CVtable_012b528c@@QAE@PAX@Z\tRELOCATION_MATCH\t??0CVtable_012b528c@	00c37bd0\t??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z\tRELOCATION_MATCH\t??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z
+rebuild/oracles/self_symbols.tsv	01214687\t?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ\tRELOCATION_MATCH\tUnwind@01214687	01214687\t?CreateEntriesForSource@CSoundEmitter@@QAEXXZ\tRELOCATION_MATCH\tUnwind@01214687
+rebuild/oracles/self_symbols.tsv	-  (00c37c40 has no line today)	00c37c40\t?CreateEntriesForSource@CSoundEmitter@@QAEXXZ\tRELOCATION_MATCH\t?CreateEntriesForSource@CSoundEmitter@@QAEXXZ
+rebuild/oracles/reloc_bindings.tsv	??_7CVtable_012b528c@@6B@\t012b528c\t00c37bd0	??_7CCreateEntryVisitor@@6B@\t012b528c\t00c37bd0
+rebuild/oracles/reloc_bindings.tsv	??0CCreateEntryVisitor_00c37c40@@QAE@PAUCSoundEmitter_00c37c40@@@Z\t00c37bd0\t00c37c40	??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z\t00c37bd0\t00c37c40
+rebuild/oracles/reloc_bindings.tsv	?Init2@COpinionState_00c37c90@@QAEXXZ\t00c37c40\t00c37c90	?CreateEntriesForSource@CSoundEmitter@@QAEXXZ\t00c37c40\t00c37c90
+rebuild/oracles/data_vas.tsv	0x012B528C ... ??_7CVtable_012b528c@@6B@ (witness 00c37bd0)	0x012B528C ... ??_7CCreateEntryVisitor@@6B@ (witness 00c37bd0)
+rebuild/oracles/descriptive_names.tsv	-	00c37bd0\t??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z\tstyle\tlibpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CCreateEntryVisitor, named by what it does: its slot 0 (00c379f0) forwards each item to the emitter's CreateEntry 00c37990; same pattern and stem as CAllocateVisitor 00c36270; not the class CEmitterCreateEntryVisitor (vtable 012b44b8); absent from Ego_r/FableWin/Ego_d name sets, retail strings, the GameCODA SDK and the other libpk name lists; no PDB / RTTI name found; insufficient naming evidence
+rebuild/oracles/descriptive_names.tsv	-	00c37c40\t?CreateEntriesForSource@CSoundEmitter@@QAEXXZ\tstyle\tlibpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CSoundEmitter (landed spelling of vtable 012b5370, 00c37ad0); walks the item list of the source at +8 and creates one entry per item; last step of the constructor 00c37c90; no PDB / RTTI name found; insufficient naming evidence
+rebuild/manifest/functions.tsv	00c37bd0 name / class CVtable_012b528c / CVtable_012b528c	00c37bd0 CCreateEntryVisitor / CCreateEntryVisitor (own columns only)
+rebuild/manifest/functions.tsv	00c37c40 class CSoundEmitter_00c37c40	00c37c40 class CSoundEmitter
+rebuild/build_candidates.ps1	00c37bd0 Module = 'CVtable_012b528c'; no CompilerFlags	Module = 'CCreateEntryVisitor'; CompilerFlags = '/O2 /Oy /W3 /EHsc'
+rebuild/build_candidates.ps1	00c37c40 Module = 'CSoundEmitter_00c37c40'	Module = 'CSoundEmitter'
+ghidra_out/ new labels file of the kit	-	00c37bd0\tCCreateEntryVisitor::CCreateEntryVisitor and 00c37c40\tCSoundEmitter::CreateEntriesForSource

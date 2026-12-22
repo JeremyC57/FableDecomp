@@ -1,0 +1,95 @@
+row	sheet	writer	note
+00a37360	LISTBASE_1	SR21
+00456dc0	LISTBASE_1	SR21
+00479369	LISTBASE_1	SR21
+008890f0	VECOVF_POD	SR20	homes 00885ca0, 00885dd0 of SR19: row becomes vector<CThemeWeight>::_M_fill_insert; 00885ca0 self names the wrong element (CBrainBehaviour)
+00889010	VECOVF_POD	SR20	home, QAE -> IAE only
+0085ebb0	VECOVF_MEMBERS	SR20	homes 0085e3e0, 0085e440 of SR19: row becomes _M_fill_insert on the shared header
+00ad54f0	VECOVF_MEMBERS	SR20	homes 00ad1990, 00ad1a00, 00ad19c0 of SR19: row becomes _M_fill_insert on the shared header
+006fc6a0	VECOVF_MEMBERS	SR20	homes 006fbae0, 006fb830 of SR19: row ported to the shared header
+00759190	VECOVF_HELD	SR20	homes 007586e0, 00758720 of SR19: row ported to the shared header
+00759290	VECOVF_HELD	SR20	homes 007586e0, 007587e0, 007587a0 of SR19: HELD by A
+008890f0	THEMEWEIGHT	SR20	SR19 does it; no longer in VECOVF_POD
+00889010	VECOVF_POD	SR20	self QAE -> IAE is done here, not in THEMEWEIGHT
+0085ebb0	MAPCELLVEC	SR20	SR19 does it; no longer in VECOVF_MEMBERS
+006fc6a0	ANIMPAIR	SR20	agreed: no longer in VECOVF_MEMBERS
+00759190	WOUNDENTRY	SR20	agreed: no longer in VECOVF_HELD
+00759290	WOUNDENTRY	SR20	agreed: no longer in VECOVF_HELD
+0047c500	HEROLOGBOOK_TREE	SR20	on the binder list of SR20; not edited by SR20
+0085ebb0	MAPCELLVEC	SR19	ported here (SR19)
+008890f0	THEMEWEIGHT	SR19	ported here (SR19)
+006fc6a0	ANIMPAIR	SR19	also on the list of SR20: its edit and new self are in this sheet
+00759190	WOUNDENTRY	SR19	also on the list of SR20: its edit and new self are in this sheet
+00759290	WOUNDENTRY	SR19	ported here (SR19)
+00ad54f0	QUADRIC_FACE	SR19	NOT edited here: ported in sheet VECOVF_MEMBERS
+00ad7e80	QUADRIC_VERTEX	SR19	NOT edited here: ported in sheet HDR_QUADRIC
+005c2aa9	VECMEMBERS	SR15	also in HDR_COUNTED (compare first): allocator parameter, name only; whichever kit runs first does it
+005e31f0	GROWTH	SR15	second unit of ANIMENTRY: its edit is in GROWTH
+0080b4f0	THINGSHUFFLE	SR15	stays there; class key must be class (V), see HEAP_THING
+00807320	THINGSHUFFLE	SR15	stays there; class key must be class (V), see HEAP_THING
+00808a30	FPTARGETSORT	SR15	stays there; class key must be class (V), see HEAP_FPTARGET
+00517590	TREE_BUILDING	SR15	home of SR15, edited there
+0086bfb0	BODYPARTMESH	SR15	holds a differing copy of 0086cc50 (SORT_SKELMORPH)
+004940e3	SUBTITLE_VEC	SR19	ported here (SR19)
+00807320	THINGSHUFFLE	SR22	done: class (V); same kit as HEAP_THING
+00808a30	FPTARGETSORT	SR22	done: class (V); same kit as HEAP_FPTARGET
+00749740	STEALTHSORT	SR22	new text; HEAP_FURTHEST of SR15 names it
+00456dc0	LISTBASE_1	SR22	sub_B and sub_A edits written in OPINIONDEED_DTORS (Settled); same kit
+00451b4b	TREE_ERASE_3	SR22	its callee 004509d9 is in GLOBALDEF_DTORS under the pair<const long, CCharString> name
+004543af	GLOBALDEF_DTORS	SR22	home; TREE_ERASE_3 lists it as caller of 00453607; land after or with it
+00458a4f	GLOBALDEF_DTORS	SR22	binder of 0045322c, 004543af
+00450a14	GLOBALDEF_DTORS	SR22	home of SR19; only bound here, spelling as in 00472bdd
+0065b598	VILLAGE_LISTDTOR	SR22	claimed by B_LISTSWAP_1; ten typedefs go on top of its text
+008039a0	targeting	SR22	header line engine/NPlayerTargeting.h shared with TARGETRANGE
+006d7640	COMBOSOUND	SR22	also in UNIT_0066bc10; edits do not overlap
+0080ebe0	EXPLOSION_2	SR22	also in HOLYSITE
+0096ff10	SUMMONERCHARGE	SR22	claimed by B_STRONG_30
+008c9a40	GETSUBDEF_CENTITYSOUNDDEF	SR22	STAFFEFFECT edits 008c9c80 of the same unit
+008028d0	PLACEMENT_2	SR22	not edited by SR22
+0045322c	DIALOGUELAYER_VEC	SR19	also on the list of SR22: its edit and new self are in this sheet
+0046638b	DIALOGUELAYER_VEC	SR19	ported here (SR19)
+006568cf	DESTROY_PAIR_1	SR19	ported here (SR19)
+004e1bfb	DESTROY_PAIR_1	SR19	ported here (SR19)
+004e6dd2	DESTROY_PAIR_1	SR19	ported here (SR19)
+004e40a0	LIGHTNINGBRANCH	SR19	ported here (SR19)
+005196a0	LEVELFILES	SR20	home of SR20 (vector<CLevelFiles>::_M_clear, self IAE, right). Its only wrong binder is 006c2d40 (spells QAE); the LEVELFILES recipe for 006c2d40 (VECTOR_CLEAR_DECL) gives IAE. Drop the QAE line of reloc_bindings.tsv there, add the IAE one. No sheet of its own
+00517590	TREE_BUILDING	SR20	edited in TREE_BUILDING as a whole (allocator argument AND the spelling of its callee 00513b60). LISTDISPATCH_2 has the same new name: if TREE_BUILDING lands first nothing is left there; if LISTDISPATCH_2 lands first only the callee is left here
+008a0cb0	TREE_SETULONG	SR21	edited here only; HDR_STRINGEQ lists it without edit
+005c024a	GETDEF_CINVENTORYCATEGORYDEF	SR21	after kit CATEGORY (B4)
+004fe630	SET_CCHARSTRING_FIND	SR21	same edit round as HDR_STRINGEQ
+00502e90	TREE_BUILDING_FIND	SR21	one define line; also HDR_MAPINDEX_3 TREE_ITER_NE PLACEMENT_2 AICREATUREVEC GETDEF_00513160 (no edit there)
+005dcf70	DEFSTRING_EQ	SR21	take the 005e18b0 callee of ANIMENTRY in the same edit
+0070a570	TREE_DECALMAP	SR21	one kit with HDR_BLENDDESC; claimed by B4
+00755f40	PERSISTPAIR_LONGLONG	SR21	HDR_STRINGEQ lists it without edit
+00cbfb7d	TREE_ERASE_3	SR21	one define line (MERASE_DECL_ONLY); PLACEMENT_2 edits other lines, the second to land keeps both
+00cd29f0	TREE_ERASE_3	SR21	released by A; <int> key; its copy of 004509d9 (GLOBALDEF_DTORS) goes
+00cd3211	TREE_ERASE_3	SR21	released by A; <int> key; its copy of 004543af (GLOBALDEF_DTORS) goes
+0062ebc0	TREE_ERASE_3	SR21	two opt-ins; its copies of 004543af and 004509d9 (GLOBALDEF_DTORS): re-measure
+006b6710	THEMEENTRY_COPY	SR18	same edit and same name as in THEMESTACK (SR19): build it once
+00567d00	STLSTRING_HELPERS	SR18	also a home of HDR_STLSTRING_2 (SR13): the present member becomes ?_M_range_initialize@.. AAE there; one text for both, land them together
+00569e30	STLSTRING_HELPERS	SR18	home of HDR_STLSTRING_1: its callees 00568e70 and 00568f10 get the names of STLSTRING_HELPERS
+00888ee0	THEMEWEIGHT_ASSIGN	SR18	callee of 008893d0, 008895f0 (THEMESTACK): both must bind the new name; order THEMEWEIGHT, THEMESTACK, THEMEWEIGHT_ASSIGN
+00885ed0	THEMEWEIGHT_ASSIGN	SR18	self ?Copy_SElement12_00885ed0@@.. is wrong; only 00888ee0 calls it
+008286a0	REGIONNODE_LOWERBOUND	SR18	edited here; stands in FIND_LONG as a binder without an edit
+008e60d0	ROUGHAREA_BIND3	SR18	edited here; stands in THINGSEARCH_00617780 as a binder without an edit
+00744d00	FINDRECENT_ALERT	SR18	binds 0076d4f0 right; the wrong binder 006a7a40 is in ISANALLY_FILTER
+00c18a80	PKCTR_ROTATE	SR18	in flight at A
+00c18ad0	PKCTR_ROTATE	SR18	in flight at A
+008cb940	EFFECTSDEF_1	SR21	replaces the row of summoner
+008d9e30	EFFECTSDEF_1	SR21	replaces the row of scorpion
+008ddd70	EFFECTSDEF_1	SR21	taken out of B_STRONG_33; needs header.patch
+008ddad0	EFFECTSDEF_1	SR21	CONVERSATION and PUSHBACK_IPTR bind it only; needs header.patch
+007317d0	EFFECTSDEF_1	SR21	hitoncollision binds it only
+008ec320	EFFECTSDEF_1	SR21	GETDEF_CBRAINDEF binds it only
+0079acc0	EFFECTSDEF_2	SR21	same recipe as GETDEF_CBRAINDEF: whichever lands second drops it
+008c1f70	EFFECTSDEF_2	SR21	taken out of GETSUBDEF_CENTITYSOUNDDEF (B_SOUNDDEF_1); needs its home edit of 0065f604
+0079b6f0	EFFECTSDEF_2	SR21	UNIT_0066bc10 binds it only
+00667450	EFFECTSDEF_2	SR21	CCOMBATACTIONBASE_CTOR binds it only
+008e7a00	EFFECTSDEF_2	SR21	GETDEF_CBRAINDEF binds it only
+008c9a40	EFFECTSDEF_2	SR21	one word; home of STAFFEFFECT, which edits 008c9c80 of the same unit
+008c9fe0	EFFECTSDEF_2	SR21	SR10 recipe
+008dec80	EFFECTSDEF_2	SR21	TREE_ITER_NE and PLACEMENT_2 name it without edit
+007dd540	EFFECTSDEF_2	SR21	TREE_ITER_NE and PLACEMENT_2 name it without edit
+008884d0	BLENDTHEME_2	SR19	edited here, opt-ins only
+008886e0	BLENDTHEME_2	SR19	edited here, opt-ins only
+00889cb0	BLENDTHEME_2	SR19	replaces sheet BLENDTHEME

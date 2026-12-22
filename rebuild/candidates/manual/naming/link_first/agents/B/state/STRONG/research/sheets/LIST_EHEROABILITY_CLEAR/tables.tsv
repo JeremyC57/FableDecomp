@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	005f8197 | ?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005f8197 _global / StdList_Clear_005f8197	005f8197 std::_List_base<EHeroAbility> / clear	label
+rebuild/oracles/descriptive_names.tsv	-	005f8197 | ?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ | one-source:caller-binding | STLport instance name	descriptive name
+rebuild/oracles/reloc_bindings.tsv	@CActiveFile_PreRead_005f8197@4 | 005f8197 | 005f8908	?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ | 005f8197 | 005f8908	only when A lands 005f8908

@@ -1,0 +1,7 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c32220 | ?FindIndexAlt@CSortedPtrArray@@QAEJPBUCKeyComparator@@PBXPAK@Z | MATCH | FindIndexAlt	00c32220 | ?FindKeyIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c32220 CSortedPtrArray / FindIndexAlt	00c32220 PKCTRArray / FindKeyIndex	label
+rebuild/oracles/reloc_bindings.tsv	?FindKeyIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z | 00c32220 | 00c324b0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?FindKeyIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z | 00c32220 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c32220 | ?FindKeyIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z | style:libpk-PKCTRArray.cpp-__FILE__-string | binary search by key through the comparator slots 2 and 3 of the typed list	descriptive name
+rebuild/oracles/reloc_bindings.tsv	?FindKeyIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z | 00c32220 | 00c324b0	-	the call stays inside the unit

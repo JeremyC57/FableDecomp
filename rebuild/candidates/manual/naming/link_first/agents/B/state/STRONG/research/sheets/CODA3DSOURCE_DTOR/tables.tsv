@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c3d910 | ??_ECCoda3DSource@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c3d910 CUnprovenObject_00c3d910 / `vector deleting destructor'	00c3d910 CCoda3DSource / vector deleting destructor	label
+rebuild/oracles/reloc_bindings.tsv	??1CUnprovenObject_00c3d910@@UAE@XZ | 00c3d0e0 | 00c3d910	-	last binder respelt in this kit
+rebuild/oracles/descriptive_names.tsv	-	00c3d910 | ??_ECCoda3DSource@@UAEPAXI@Z | one-source:gamecoda-sdk | CodaContext.obj; changes the existing line	descriptive name

@@ -1,0 +1,7 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	0059299d | ??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0059299d _global / RbTreeIterator_PreIncrement_0059299d	0059299d std::_Rb_tree_iterator<std::pair<const long,long>> / operator++	label
+rebuild/oracles/reloc_bindings.tsv	??E_Rb_tree_iterator@@QAEAAU0@XZ | 0059299d | 006e75c0	(stays)	still used by 0055e7f0 006e60f0 007334f0 00733f70 007340b0
+rebuild/oracles/reloc_bindings.tsv	-	??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ | 0059299d | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	0059299d | ??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ | one-source:caller-binding | STLport instance name	descriptive name
+rebuild/oracles/reloc_bindings.tsv	??E_Rb_tree_iterator@@QAEAAU0@XZ | 0059299d | 006e75c0	??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ | 0059299d | 006e75c0	the callee
