@@ -1,128 +1,146 @@
 kit	strong_findings	all_findings
-B_SH_PLACEMENT_2	19	35
-B_SH_AUGMENTATION_VEC	14	28
-(queued or unplanned) CTCHEROMORPH	12	13
-B_SH_BOOLTRAITS	11	19
-B_SH_GLOBALDEF_DTORS	11	17
 B_SH_ISANALLY_FILTER	11	16
-B_SH_SORT_SKELMORPH	10	21
 B_SH_VERTEXSHADERINPUT	10	17
 B_SH_PERCEIVERS_FIND	10	14
 B_SH_SOUNDPARAMS_GET	10	10
-B_SH_SCALAR_READERS	10	10
+(queued or unplanned) scalar_readers	10	10
 B_SH_BLURRED_ATTITUDES	10	10
-B_SH_LIST_OBSERVER	9	28
+B_SH_BACKINS	9	17
+B_SH_BOOLTRAITS	9	17
 B_SH_CAMERA	9	15
 B_SH_LSOCKET_UNIT	9	12
-B_SH_HDR_SEARCH	8	30
-B_SH_FWD_GAME	8	27
-B_SH_VECOVF_MEMBERS	8	25
+(queued or unplanned) VECTOR_ASSIGN_DEFS	9	10
 B_SH_BODYPARTMESH	8	23
-B_SH_COMBATRING	8	16
-B_SH_CBASELIST	8	14
+B_SH_COMBATMANAGER	8	18
+(queued or unplanned) PLACEMENT_2	8	17
 B_SH_ACTIONANIMSET	8	14
-B_SH_COMBO	8	13
-B_SH_CTCCOMBAT_00733750	8	9
-B_SH_VECOVF_POD	7	24
+B_SH_FINDSTRING	8	10
+B_SH_EXPERIENCESPEND_RESIZE	8	10
+B_SH_HDR_SEARCH	7	29
+B_SH_VECOVF_MEMBERS	7	24
+B_SH_LIST_OBSERVER	7	24
+B_SH_FWD_GAME	7	24
 B_SH_TESTQUEST_SORT	7	22
+B_SH_PAIR_CCHARSTRING_DTOR	7	18
+B_SH_CWOUND	7	13
+B_SH_COMBO	7	12
+(queued or unplanned) LHNETWORKLIB	7	10
 (queued or unplanned) LHSTRING	7	9
-B_SH_FRONTEND_005955AB	7	9
-B_SH_CONVERSATION	7	8
 B_SH_VERTEXBLEND2_ERASE	7	8
-B_SH_PKCTR_FINDKEY	6	17
-B_SH_DESTROY_PAIR_1	6	17
-B_SH_TREE_ITER_NE	6	14
-B_SH_ABILITY	6	14
-B_SH_RANGEDESTROY	6	12
-B_SH_THING_PEEKWORLD	6	9
+B_SH_CBASELIST	6	12
+(queued or unplanned) STLSTRING_HELPERS	6	9
 B_SH_FIXEDALLOC	6	7
 (queued or unplanned) MSGEVENT	6	7
-B_SH_GROUPINFO	6	6
-B_SH_THINGTYPEINFO	5	28
+(queued or unplanned) CTCHEROMORPH	6	7
 B_SH_DANGERSTATUS	5	25
+B_SH_TREE_MEMBERS_1	5	20
+B_SH_RANGEDESTROY	5	11
 B_SH_INVENTORYMAP_VEC	5	11
-B_SH_SCANINCL	5	9
+B_SH_TREE_ITER_NE	5	11
 B_SH_DESTROY_PAIR_2	5	9
-B_SH_ANIMCOMP_005E29D0	5	8
+(queued or unplanned) FIND_LONG	5	7
+(queued or unplanned) TREE_ERASE_3	5	7
+B_SH_CONVERSATION	5	6
 (queued or unplanned) TESTQUEST	5	6
 (queued or unplanned) CTCCOMBAT_2	5	5
-(queued or unplanned) GETSUBDEF_CENTITYSOUNDDEF	5	5
 (queued or unplanned) deed	5	5
-B_SH_SPLINEPOS_CTOR	4	22
+B_SH_THINGTYPEINFO	4	25
 B_SH_HDR_OVERFLOW_2	4	16
 B_SH_SCAN_008FC430	4	14
 B_SH_CODA3DSOURCE_DTOR	4	9
-B_SH_VILLAGE_LISTDTOR	4	9
+B_SH_SCANINCL	4	8
+B_SH_THING_PEEKWORLD	4	7
+(queued or unplanned) ABILITY	4	6
 (queued or unplanned) TARGETSORT	4	6
 B_SH_OBJECTMAP_SCOPE	4	5
 B_SH_LISTBASE_1	4	5
-B_SH_SAL_SYSMIXERCTRL	4	4
+(queued or unplanned) GETSUBDEF_CENTITYSOUNDDEF	4	4
 (queued or unplanned) RING	4	4
 (queued or unplanned) PKCTR_ROTATE	4	4
 (queued or unplanned) CTCCOMBAT_1	4	4
 B_SH_CAMERALIST_INIT	3	13
-(queued or unplanned) AICREATUREVEC	3	8
 B_SH_GETDEF_SPELLDEFS	3	8
-B_SH_TREEITER_1	3	8
+B_SH_VILLAGE_LISTDTOR	3	8
+B_SH_TREEITER_1	3	7
 B_SH_TREE_SETULONG	3	6
+(queued or unplanned) mfind_string	3	6
+(queued or unplanned) MELEEABIL	3	5
 (queued or unplanned) ANIMENTRY	3	4
 (queued or unplanned) THINGLIST_004FE030	3	3
+(queued or unplanned) POOLEDRESOURCE	3	3
 (queued or unplanned) FIRSTTHING_0056D050	3	3
+B_SH_GROUPINFO	3	3
 B_SH_LIBPK_BANKRECORDS	3	3
 (queued or unplanned) LHSTRING_U	3	3
 B_SH_ATEXIT_2	3	3
 B_SH_HDR_VECRESIZE	2	14
 B_SH_SALRENDER_DTOR	2	12
+(queued or unplanned) AICREATUREVEC	2	7
 B_SH_ABIL	2	4
 (queued or unplanned) THINGSEARCH_00617780	2	4
 B_STRONG_31X	2	2
+(queued or unplanned) FRONTEND_005955AB	2	2
+B_SH_SAL_SYSMIXERCTRL	2	2
 (queued or unplanned) OVF_COIN	2	2
 (queued or unplanned) CITEM	2	2
+(queued or unplanned) BASEREVERB_DTOR	2	2
+(queued or unplanned) PB1_PORT	2	2
 (queued or unplanned) EFFECTSDEF_2	2	2
 (queued or unplanned) EFFECTSDEF_1	2	2
 B_SH_CCOMBATACTIONBASE_CTOR	2	2
 B_SH_VECMEM_FIREHEART	1	23
 B_SH_UNINIT_1	1	19
 B_SH_LISTDTOR	1	11
-B_SH_TREE_LIPSYNC	1	10
 B_SH_LISTERASE	1	10
+B_SH_DECAL_COPY	1	8
+(queued or unplanned) HDR_STLSTRING_1	1	5
+(queued or unplanned) SORT_SKELMORPH	1	4
+(queued or unplanned) SORT_MORPHENTRY	1	4
 B_SH_FIND_SHAPE	1	3
+(queued or unplanned) PRONG	1	3
 (queued or unplanned) RETYPE_1	1	2
 (queued or unplanned) LISTCLEAR_1	1	2
-(queued or unplanned) PRONG	1	2
 (queued or unplanned) TREEITER_2	1	2
 (queued or unplanned) CHECKDEPS_009b71b0	1	2
 (queued or unplanned) STRIKEEVENT	1	2
+(queued or unplanned) TRANSFER_CDEFSTRING	1	2
 (queued or unplanned) UNIT_00aeb060	1	1
 (queued or unplanned) GETALLTHINGS_004BAA50	1	1
 B_SH_UNIT_00657BA0	1	1
-(queued or unplanned) scorpion	1	1
 (queued or unplanned) LIGHTNING	1	1
 (queued or unplanned) CAMBLD	1	1
 (queued or unplanned) ACTIVESCRIPT	1	1
+(queued or unplanned) CLOTHING_SETTHING	1	1
 (queued or unplanned) OVF_PRONG	1	1
 (queued or unplanned) ANIMEVENTS	1	1
 (queued or unplanned) GROUPINFO	1	1
 (queued or unplanned) SORT_HELPERPOINT	1	1
 B_SH_REVERB_DSPMODULE	1	1
 (queued or unplanned) OPEN1_COVERED	1	1
-(queued or unplanned) GETSUBDEF_CABILITYDEF_007f4d50	1	1
 (queued or unplanned) GETSUBDEF_CSPECIALEFFECTSDEF	1	1
 (queued or unplanned) summoner	1	1
-(queued or unplanned) GETDEF_00513160	1	1
-(queued or unplanned) THINGLIST_0	1	1
+(queued or unplanned) BLENDTHEME	1	1
 (queued or unplanned) BLENDTHEME_2	1	1
-(queued or unplanned) SHOPSTRINGS	1	1
+B_SMALLREST_1	1	1
 B_SH_HDR_RANGE	0	16
 B_SH_THEME	0	12
+(queued or unplanned) VECOVF_POD	0	7
+(queued or unplanned) COPYFILL	0	6
+(queued or unplanned) WOUNDENTRY	0	6
 B_SH_HITLOC_BEST	0	6
+(queued or unplanned) QUADRIC_FACE	0	5
 (queued or unplanned) HEAP_SCRIPT	0	4
 B_SH_VECMEM_ANIMCOMP	0	4
 (queued or unplanned) GETEVENT_2	0	4
 (queued or unplanned) THINGSHUFFLE	0	3
 (queued or unplanned) HEAP_THING	0	3
+(queued or unplanned) SORTHEAP_MORPHS	0	2
+(queued or unplanned) HEROLOGBOOK_TREE	0	2
+(queued or unplanned) VECOVF_HELD	0	2
 (queued or unplanned) GETDEF_CINVENTORYCATEGORYDEF	0	1
 (queued or unplanned) tattoo	0	1
 (queued or unplanned) HIDDENDUP_2	0	1
+(queued or unplanned) HEROLOG_CLONE	0	1
+(queued or unplanned) SPLINEPOS_CTOR	0	1
 (queued or unplanned) VECOVF_BRIBE	0	1
 (queued or unplanned) SUMMONERCHARGE	0	1
