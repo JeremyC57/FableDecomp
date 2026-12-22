@@ -1,0 +1,61 @@
+action	symbol	target	witness	note
+delete	?CheckExisting@CSoundEventManager@@QAEJJPAUCDriver@@JJJJ@Z	00c11230	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?Cleanup@Obj@@QAEXXZ	00c1e850	00c0eb20	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c0eb20)
+delete	?CreateGroup@CSoundManager@@QAEPAUCDriverGroup@@K@Z	00c0e8e0	00c2e5a0	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c2e5a0)
+delete	?DeleteWatcher@CScriptHost@@QAEXPAUCWatcher@@@Z	00c0eb20	00c0eb40	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c0eb40)
+delete	?Dtor_00c1e850@T@@QAEXXZ	00c1e850	00c0ef10	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c0ef10)
+delete	?Find@CDriverMap@@QAEPAUCDriver@@K@Z	00c3abd0	00c2e5a0	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c2e5a0)
+delete	?FindGroup@CSoundManager@@QAEPAUCDriverGroup@@K@Z	00c0e950	00c2e5a0	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c0e950,00c2e5a0)
+delete	?GetCategory@CSoundPlayParameters@@QBEJXZ	00c1bac0	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c119d0,00c12940)
+delete	?GetDamage@CDamageRecord_00c199a0@@QAEMXZ	00c1ba70	00c199a0	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c199a0)
+delete	?GetDelay@CSoundPlayParameters@@QBEJXZ	00c1ba90	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?GetEmitterDef@CInitialiser@@QAEPAUCEmitterDef@@PAUSParticle@@@Z	00c623f0	00c62400	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c62400)
+delete	?GetFadeIn@CSoundPlayParameters@@QBEGXZ	00c1baa0	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?GetFrequencyScale@CSoundPlayParameters@@QBEMXZ	00c1bb00	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?GetIndex@CBlendKey@@QAEJXZ	00c1ba90	00c1e7d0	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1e780,00c1e7d0)
+delete	?GetLoopEnd@CSoundPlayParameters@@QBEMXZ	00c1ba70	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?GetLoopStart@CSoundPlayParameters@@QBEMXZ	00c1ba60	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?GetLooped@CSoundPlayParameters@@QBE_NXZ	00c1bad0	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?GetMaximum@CUnprovenPackedParameterRange@@QBEMXZ	00c1ba70	00c62530	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1ba70,00c62530)
+delete	?GetMinimum@CUnprovenPackedParameterRange@@QBEMXZ	00c1ba60	00c62530	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1ba60,00c62530)
+delete	?GetPan@CSoundPlayParameters@@QBEMXZ	00c1ba00	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?GetPriority@CSoundPlayParameters@@QBEJXZ	00c1ba80	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?GetTime@CFrameData@@QBEMXZ	00c1bb00	00c61ca0	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c61ca0,00c62400)
+delete	?GetVolume@CSoundPlayParameters@@QBEMXZ	00c1b9c0	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?Helper_c1ba20@Node@@QAEGPAX@Z	00c1ba20	00c1bba0	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bba0)
+delete	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJJPAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N555@Z	00c21c20	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?Lookup@CTarget_00c2c7e0@@QAEPAUCResolvedKey_00c2c7e0@@PAX@Z	00c0e950	00c2c7e0	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c2c7e0)
+delete	?Release@CEngineScreenEffectOutlineGlow_00c1e850@@QAEXXZ	00c1e800	00c1e850	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1e850)
+delete	?RemoveBlend@CBlendOwner@@QAEXPAUCBlendEntry@@@Z	00c1e7d0	00c1e800	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1e7d0,00c1e800)
+delete	?ScalarDeletingDestructor_00c0ef10@T@@QAEPAXI@Z	00c0ef10	00c0ef10	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c0ef10)
+delete	?SetByteD@CChickenSign@@QAEXE@Z	00c1bbf0	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetFlag0@CChickenSign@@QAEX_N@Z	00c1bc10	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetLevel@CChickenSign@@QAEXM@Z	00c1bb20	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetOffset@CChickenSign@@QAEXM@Z	00c1bb60	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetPriority@CSoundPlayParameters@@QAEXJ@Z	00c1bbc0	00c12940	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940)
+delete	?SetRangeMax@CChickenSign@@QAEXM@Z	00c1bba0	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetRangeMin@CChickenSign@@QAEXM@Z	00c1bb80	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetScale@CChickenSign@@QAEXM@Z	00c1bb40	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetTime@CChickenSign@@QAEXM@Z	00c1bc70	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetWordA@CChickenSign@@QAEXG@Z	00c1bbc0	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetWordB@CChickenSign@@QAEXF@Z	00c1bbd0	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetWordC@CChickenSign@@QAEXF@Z	00c1bbe0	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?SetWordE@CChickenSign@@QAEXG@Z	00c1bc00	00c1bc90	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bc90)
+delete	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	00c12940	00c12cd0	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c12940,00c12cd0)
+delete	?TreeInsert_A_helper@@YGGPAX@Z	00c1ba20	00c1bb80	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bb80)
+delete	?kTexScale_c1bb00@@3MB	012b3230	00c1bb00	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c1bb00)
+delete	_FableRet_c623f0@4	00c623f0	00c62440	respell_batch NE3_SOUND_PARAMS_1: every binder of this spelling is respelt (00c623f0,00c62440)
+add	?FindGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z	00c0e950	00c0e950	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c0e950
+add	?DeleteGroup@CScriptHost@@QAEXPAUCDriverGroup@@@Z	00c0eb20	00c0eb20	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c0eb20
+add	??1CDriverGroup@@QAE@XZ	00c1e850	00c0eb20	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c0eb20
+add	?DeleteAllGroups@CScriptHost@@QAEXXZ	00c0eb40	00c0eb40	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c0eb40
+add	??_GCDriverGroup@@QAEPAXI@Z	00c0ef10	00c0ef10	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c0ef10
+add	?CheckExisting@CSoundEventManager@@QAEHPAVCSoundSample@@JJJJK@Z	00c11230	00c12940	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c12940
+add	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	00c12940	00c12940	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c12940
+add	?Initialise@CSoundEvent@@QAEXPAUCSoundEventManager@@JJJPAUCSample@@PAUCDriver@@JJJPBUSPKPlaybackRequest@@PBUSEventKey@@PBUSVoiceLevels@@_N666@Z	00c21c20	00c12940	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c12940
+add	__real@37800080	012b3230	00c1bb00	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c1bb00
+add	?EncodeFixed16@@YGJM@Z	00c1ba20	00c1bb80	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c1bb80
+add	?RemoveDriver@CDriverGroup@@QAEXPAUCDriver@@@Z	00c1e7d0	00c1e7d0	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c1e7d0
+add	?RemoveAllDrivers@CDriverGroup@@QAEXXZ	00c1e800	00c1e800	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c1e800
+add	?CreateGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z	00c0e8e0	00c2e5a0	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c2e5a0
+add	?GetContext@CAmbientTrigger@@QAEPAUCGridListenerLink@@PAVCAmbientSource@@@Z	00c623f0	00c623f0	respell_batch NE3_SOUND_PARAMS_1: the PDB spelling, bound by 00c623f0
