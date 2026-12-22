@@ -1,0 +1,1 @@
+006cda50	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	listed: unbooked, unreached

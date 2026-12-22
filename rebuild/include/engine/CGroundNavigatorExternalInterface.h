@@ -26,6 +26,10 @@ public:
     // Add-only opt-in (row 0x006CD890): Ego_r.pdb / FableWin.pdb ??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z. Declaration only.
     CGroundNavigatorExternalInterface(CThingCreatureBase& creature);
 #endif
+#ifdef FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_COPY_CTOR
+    // Add-only opt-in (row 0x006CE650 Clone): Ego_r.pdb ??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z, out of line in retail (0x006CE670). Declaration only.
+    CGroundNavigatorExternalInterface(const CGroundNavigatorExternalInterface& other);
+#endif
     virtual bool IsMovementBlockedAt(const C3DVector&, const C3DVector&, bool&, bool&) const; // slot 0 0x006CDDF0 ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
     virtual float GetTerrainDesirabilityAt(const C3DVector&) const;       // slot 1 0x006CD9B0 ?GetTerrainDesirabilityAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
     virtual float GetTerrainHeightAt(const C3DVector&) const;             // slot 2 0x006CD9C0 ?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z

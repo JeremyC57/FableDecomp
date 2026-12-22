@@ -1,0 +1,17 @@
+addr       parity           behav  name
+006cd970   RELOCATION_MATCH PASS   FindPosZAt
+006cdae0   MATCH            PASS   PeekNavigatorMaxSpeed
+
+WINS: 2
+  006cd970 RELOCATION_MATCH CGroundNavigatorExternalInterface::?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z
+  006cdae0 MATCH CGroundNavigatorExternalInterface::?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+addr       parity           behav  name
+006cda00   RELOCATION_MATCH PASS   GetNavigationLevelAt
+
+WINS: 1
+  006cda00 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z
+addr       parity           behav  name
+006cda50   RELOCATION_MATCH PASS   PeekNavigatorOrientation
+
+WINS: 1
+  006cda50 RELOCATION_MATCH CGroundNavigatorExternalInterface::?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ

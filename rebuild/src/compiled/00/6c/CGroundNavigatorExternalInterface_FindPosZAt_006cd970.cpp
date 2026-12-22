@@ -1,11 +1,21 @@
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-// Leaf: ?CGroundNavigatorExternalInterface_FindPosZAt@@YIMPAVCGroundNavigatorExternalInterface@@PAXABVC3DVector@@_N@Z
+// CGroundNavigatorExternalInterface::FindPosZAt(const C3DVector& pos, bool) const -- the ground height below a position, without the themes
+// Leaf: ?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006CD970, 23 bytes, `ret 8`.
+// Vtable: CGroundNavigatorExternalInterface 0x0125EC9C (RTTI), slot 4; Ego_r.pdb and FableWin.pdb have the name.
+// Callee: CThingCreatureBase::GetHeightZBelowAt 0x00666D40; the themes flag is false here and true in 0x006CD990.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHINGCREATUREBASE_HEIGHTZBELOW
+#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_VIRTUAL_MODEL
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CGroundNavigatorExternalInterface.h"
 
-#include "engine/C3DVector.h"
-class CThingCreatureBase { public: float GetHeightZBelowAt(const C3DVector& pos, bool flag, bool b) const; };
-
-float __fastcall CGroundNavigatorExternalInterface_FindPosZAt(CGroundNavigatorExternalInterface* self, void* /*edx*/, const C3DVector& pos, bool b)
+float CGroundNavigatorExternalInterface::FindPosZAt(const C3DVector& pos, bool b) const
 {
-    return self->Creature->GetHeightZBelowAt(pos, 0, b);
+    return Creature->GetHeightZBelowAt(pos, false, b);
 }

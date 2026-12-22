@@ -1,0 +1,5 @@
+?Clone@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@XZ	006ce650
+?Construct@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@PAVCGroundNavigatorExternalInterface@@@Z	006ce670
+?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface_Methods@@QBEMJ@Z	006cdae0
+?PeekNavigatorOrientation@CGroundNavigatorExternalInterface_Methods@@QBE?AVC2DVector@@XZ	006cda50
+?Run@CThingCreatureBase@@QAEXXZ	00661d20

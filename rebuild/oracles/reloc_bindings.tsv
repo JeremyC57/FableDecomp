@@ -1698,7 +1698,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?g_bTextureMorphsEnabled@@3_NA	0137573e	006ca7f0
 ?Helper_006cb2d0@CPair_Retail@@QAEPAXPAX0@Z	006cb2d0	006ca8b0
 ??_7CTCCreatureNavigation@@6B@	0125ec24	006cc170
-?Run@CThingCreatureBase@@QAEXXZ	00661d20	006cda00
 ??_7CGroundNavigatorExternalInterface@@6B@	0125ec9c	006ce670
 ?g_registeredObstacles@@3UCObstaclesList@@A	013d2834	006cd890
 ??$GetSubDef@VCHeroMarriageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMarriageDef@@@@@Z	006d3d00	006cefe0
@@ -11880,7 +11879,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$_M_allocate_and_copy@PAPBVCThingCreatureBase@@@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEPAPBVCThingCreatureBase@@IPAPBV2@0@Z	006ce2b0	006ce230
 ?_M_clear@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXXZ	006ce2a0	006ce230
 ?_M_insert_overflow@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXPAPBVCThingCreatureBase@@ABQBV3@ABU__true_type@2@I_N@Z	006ce570	006ce530
-?Construct@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@PAVCGroundNavigatorExternalInterface@@@Z	006ce670	006ce650
 ?_M_fill_insert@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@J@2@IABU32@@Z	006d4850	006d4aa0
 ?erase@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEPAU?$pair@VCCharString@@J@2@PAU32@0@Z	006d44f0	006d4aa0
 ?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAVCMemoryDataInputStream@@PAJ@Z	0040fe60	006dba50
@@ -47507,3 +47505,9 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??$partial_sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x5280a88e@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0x5280a88e@@@Z	0080b1a0	0080b1a0
 ??$__introsort_loop@PAU?$pair@VC3DVector@@J@std@@U12@HVCCompareTargetedPositionsForFirstPersonTargeting@?A0x8aee356f@@@std@@YIXPAU?$pair@VC3DVector@@J@0@00HVCCompareTargetedPositionsForFirstPersonTargeting@?A0x8aee356f@@@Z	0080b620	0080b620
 ??$sort@PAU?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3b679e4d@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3b679e4d@@@Z	0080b900	0080b900
+?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z	006cd970	006cd970
+?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	006cda00	006cda00
+?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	006cda50	006cda50
+?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	006cdae0	006cdae0
+?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ	006ce650	006ce650
+??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z	006ce670	006ce650
