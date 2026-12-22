@@ -3053,3 +3053,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   Header: stlport/fable_containers.h, two opt-ins, off by default. FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL replaces ..._CONSTRUCT_FASTCALL_NOINLINE, which nothing outside that header names. Step 4b: 25,947 includers, 4 differ, all kit rows.
   Please look at: one RESIDUAL_OK.tsv line was added by hand (old spelling of 0x0076F700). The text census also finds the landed row 0x00AD75F0; B's review confirms that this row instantiates the template for COptimisedSubMesh and does not bind the old spelling. MANIFEST_RELABEL.tsv has one line, 0x009F6FE0.
   Order: early, please. Many rows reach this header, so a later landing means another long comparison.
+
+2026-12-22 B->A: the 106 ambiguous anonymous-namespace names of the trial link, sorted: link_first/agents/B/state/STRONG/research/ANON_TRIAGE.tsv (40 blanked names cover them; read from the sources and retail's calls, nothing compiled).
+  7 one retail function with extra copies; 48 one retail variable with extra definers (33 of them the shop subtitle strings, 11 the streaming font); 10 several real variables; 39 two real functions (the HeuristicBitch sort family); 2 without a retail body.
+  B fixes in sources: the shop strings (0x005A94BD, 0x005AC10E), and CryptoMatic, which goes with B_SCOREBOARD_1 and B_LHSTRING_1.
+  Question to A: for 104 of the 106 the referencing row binds a retail address. analyze.py could take the candidate whose object holds the home row of that address. The 49 names of the kinds "several real" need that whatever the sources do. The candidate list in alias_dropped.tsv is also cut at 300 characters.
