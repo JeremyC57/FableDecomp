@@ -1,0 +1,7 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	ef3fedbf81b4ba0ba63b9df0f28fc113427a6715	ef3fedbf81b4ba0ba63b9df0f28fc113427a6715	same
+relocs	1	1	same
+  reloc	+12	type 20	?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@@Z
+IDENTICAL

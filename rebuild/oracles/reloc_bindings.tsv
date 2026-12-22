@@ -7279,7 +7279,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??4SVector_005295b0@@QAEAAU0@ABU0@@Z	005295b0	0052b640
 ??4SVector_006741e0@@QAEAAU0@ABU0@@Z	006741e0	0086d5e0
 ?g_ThreadedFileManager@@3VCThreadedFileManager@@A	013bc870	0098f350
-??4SList_00a37940@@QAEAAU0@ABU0@@Z	00a37940	00a37a80
 ??0CByteVector@@QAE@ABU0@@Z	00d34f00	00d34ec0
 ??_7CDefWithByteVector@@6B@	012ccc50	00d34ec0
 ?_Push_heap@FableHeap_004c2c70@@YIXPAUCMeshInfo@1@JJU21@UCSortPrimaryMeshesFirst@1@@Z	004c1f80	004c2c70
@@ -7779,10 +7778,7 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	00436ac0	006a22d0
 ??0CBaseIntelligentPointer@FableFill_006a3180@@QAE@XZ	00a01b10	006a3180
 ?GetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QBEPAVCBaseObject@2@XZ	00a01b50	006a3180
-??0CBaseIntelligentPointer@FableFill_006a3220@@QAE@XZ	00a01b10	006a3220
-??_7?$CIntelligentPointer@VCThing@FableFill_006a3220@@@FableFill_006a3220@@6B@	01238c6c	006a3220
 ?GetPItem@CBaseIntelligentPointer@FableFill_006a3220@@QBEPAVCBaseObject@2@XZ	00a01b50	006a3220
-?SetPItem@CBaseIntelligentPointer@FableFill_006a3220@@QAEXPAVCBaseObject@2@@Z	00a01b90	006a3220
 ?TransitionToDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM@Z	00886400	006b3880
 ??$__lower_bound@PAU?$pair@JM@std@@U12@U?$less@U?$pair@JM@std@@@2@H@std@@YIPAU?$pair@JM@0@PAU10@0ABU10@U?$less@U?$pair@JM@std@@@0@PAH@Z	006b5890	006b5a50
 ??$__adjust_heap@PAW4ENavigatorType@@HW41@U?$less@W4ENavigatorType@@@std@@@std@@YIXPAW4ENavigatorType@@HHW41@U?$less@W4ENavigatorType@@@0@@Z	00672390	00672330
@@ -42757,7 +42753,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?InsertGrow_0074f900@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	0074f900	0074fae0
 ?InsertGrow_00916d50@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00916d50	00916ef0
 ?InsertGrow_009ef900@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	009ef900	009ebd90
-?InsertGrow_00a03780@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00a03780	00a038c0
 ?InsertGrow_00bf5db0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00bf5db0	00bf5ea0
 ?InsertGrow_00bf5ee0@CRetailVector_SRecord28@@QAEXPAUSRecord28@@ABU2@ABUSScalarTag@@K_N@Z	00bf5ee0	00bf5fe0
 ?Insert_0046730f@CRetailVector_elem12@@QAEXPAUSElement12@@KABU2@@Z	0046730f	0046728d
@@ -47590,3 +47585,4 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	00512e60	004fe7f0
 ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	008abf80	00894aa0
 ??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	008abff0	00894aa0
+?_M_insert_overflow@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@IAEXPAPAVCHeader@CHandleBasedMemoryPool@@ABQAV34@ABU__true_type@2@I_N@Z	00a03780	00a038c0

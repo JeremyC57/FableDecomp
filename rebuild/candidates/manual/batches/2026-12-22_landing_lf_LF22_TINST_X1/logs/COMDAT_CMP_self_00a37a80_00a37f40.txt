@@ -1,0 +1,8 @@
+selection	2	2	same
+size	103	103	same
+value	0	0	same
+bytes	635edc24f26cd2de28f3ca45090cdb90e8c62c7f	635edc24f26cd2de28f3ca45090cdb90e8c62c7f	same
+relocs	2	2	same
+  reloc	+2c	type 20	??4?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+50	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+IDENTICAL

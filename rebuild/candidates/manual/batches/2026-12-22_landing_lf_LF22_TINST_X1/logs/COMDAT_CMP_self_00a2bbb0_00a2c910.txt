@@ -1,0 +1,7 @@
+selection	2	2	same
+size	67	67	same
+value	0	0	same
+bytes	3f2b5abdfe0334ce5554f65d4c6603b44f1ea040	3f2b5abdfe0334ce5554f65d4c6603b44f1ea040	same
+relocs	1	1	same
+  reloc	+26	type 20	??4C3DMeshInfo@@QAEAAV0@ABV0@@Z
+IDENTICAL
