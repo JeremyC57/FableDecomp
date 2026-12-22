@@ -1,45 +1,15 @@
-#include "rebuild_abi.h"
-// Leaf: SortTreeRecursively
+// public: __thiscall std::_List_base<enum EGameAction, class std::allocator<enum EGameAction>>::~_List_base<enum EGameAction, class std::allocator<enum EGameAction>>(void)
+// Leaf: ??1?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00558AA0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_ALIAS_4; best evidence, one source): the retail caller 0x00558660 (NUISystem::CKeyRedefiner::~CKeyRedefiner) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z.
+// Model: the caller 0x00558660's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
+//   0x00558B00 binds this address as _ForwardTarget_00558aa0
+//   0x00558B30 binds this address as ??1CKeyList_00558b30@NUISystem@@QAE@XZ
+#include "engine/NUISystem_CKeyRedefiner.h"
 
-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
-// __fastcall (modeled as __fastcall this-only), void return.
-//
-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
-// deleting every node until it loops back to the head, resets the head to
-// the empty (self-referential) state, then frees the head node itself.
-// Callee 0x7c8114 is operator delete.
-
-class TreeNode
-{ public:
-    TreeNode* next;   // +0x0
-    TreeNode* prev;   // +0x4
-};
-
-struct TreeList
-{
-    TreeNode* head;   // +0x0
-};
-
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
-{
-    TreeNode* head = thisptr->head;   // mov eax,[edi]
-    TreeNode* cur = head->next;       // mov esi,[eax]
-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
-    {
-        TreeNode* n = cur;            // mov eax,esi
-        cur = cur->next;              // mov esi,[esi]
-        free(n);    // push eax / call
-    }
-
-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
-
-    TreeNode* h = thisptr->head;      // mov edi,[edi]
-    if (h != 0)                       // test edi,edi / je
-    {
-        free(h);    // push edi / call
-    }
-}
+template  std::_List_base<EGameAction, std::allocator<EGameAction> >::~_List_base<EGameAction, std::allocator<EGameAction> >();

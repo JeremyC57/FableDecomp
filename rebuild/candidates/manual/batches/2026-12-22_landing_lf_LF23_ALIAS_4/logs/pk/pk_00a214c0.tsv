@@ -1,0 +1,4 @@
+# leaf ??1?$_List_base@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCNavWayPoint@@@std@@@std@@QAEXPAU?$_List_node@VCNavWayPoint@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCNavWayPoint@@@std@@YAXPAVCNavWayPoint@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QAEXXZ

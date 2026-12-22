@@ -1,0 +1,7 @@
+selection	2	2	same
+size	41	41	same
+value	0	0	same
+bytes	d56b069cf5890f0d286c409577699761fceda3e0	d56b069cf5890f0d286c409577699761fceda3e0	same
+relocs	1	1	same
+  reloc	+f	type 20	?_M_erase@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@Z
+IDENTICAL

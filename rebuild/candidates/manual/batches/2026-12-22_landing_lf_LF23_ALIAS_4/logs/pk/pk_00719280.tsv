@@ -1,0 +1,5 @@
+# leaf ?clear@?$_List_base@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@V?$allocator@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@std@@YAXPAV?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@@Z

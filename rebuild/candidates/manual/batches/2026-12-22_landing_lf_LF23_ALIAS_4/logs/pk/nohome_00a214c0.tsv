@@ -1,0 +1,3 @@
+??$_Destroy@VCNavWayPoint@@@std@@YAXPAVCNavWayPoint@@@Z
+?clear@?$_List_base@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@VCNavWayPoint@@@std@@@std@@QAEXPAU?$_List_node@VCNavWayPoint@@@2@I@Z

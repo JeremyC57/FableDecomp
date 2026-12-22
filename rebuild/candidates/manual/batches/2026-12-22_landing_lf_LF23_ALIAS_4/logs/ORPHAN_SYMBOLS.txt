@@ -1,0 +1,9 @@
+?AutoTinyFreeListAllocation_004da1cb@@YGXPAX@Z	004da1cb
+?AutoTinyFreeListAllocation_004da1f8@@YGXPAX@Z	004da1f8
+?AutoTinyFreeListAllocation_004da2d9@@YGXPAX@Z	004da2d9
+?AutoTinyFreeListAllocation_004da333@@YGXPAX@Z	004da333
+?AutoTinyFreeListAllocation_004da38d@@YGXPAX@Z	004da38d
+?AutoTinyFreeListAllocation_004da495@@YGXPAX@Z	004da495
+?AutoTinyFreeListAllocation_004da4c2@@YGXPAX@Z	004da4c2
+?AutoTinyFreeListAllocation_004e7772@@YGXPAX@Z	004e7772
+?Close@CActiveFile@@QAEXXZ	00450ff9
