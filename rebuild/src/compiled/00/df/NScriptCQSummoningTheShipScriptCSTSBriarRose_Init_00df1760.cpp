@@ -10,6 +10,8 @@
 // 516 EntitySetAsDamageable, 526 EntitySetAsToAddToComboMultiplierWhenHit.
 // Shape: `&Me` lives in edi for every call; Game is re-read before each call; the ally call reads Game's vtable
 // before the nested GetHero call (ebx keeps it).
+// Leaf: ?Init@CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@EAEXXZ
+// Identity: slot 2 of the class table 0x012DE1AC, which the class's own Alloc 0x00DF16B0 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #include "engine/C3DVector.h"
 
 #define FABLE_RETAIL_NSCRIPT
@@ -108,7 +110,8 @@ class CQ_SummoningTheShipScript { public:
         CQ_SummoningTheShipScript* ParentClass;  // +0x14
         CQ_SunnyvaleMasterData*    PMasterData;  // +0x18
         long                       BrainState;   // +0x1C
-        void Init();
+    private:
+        virtual void Init();
     };
 };
 

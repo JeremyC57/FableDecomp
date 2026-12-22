@@ -1,5 +1,5 @@
 // NScript::CQ_OrchardFarmRaidScript::CArtefact::OnPredicateFail() -- the artefact entity's predicate failed: find the parent quest's crate whose thing matches this entity's and erase it from CrateList
-// Leaf: ?OnPredicateFail@CArtefact
+// Leaf: ?OnPredicateFail@CArtefact@CQ_OrchardFarmRaidScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DCF920, length 233 bytes (+7 int3). Ego_r.pdb
 // ?OnPredicateFail@CArtefact@CQ_OrchardFarmRaidScript@NScript@@EAEXXZ.
 // Callees: the crate's pimpl virtual slot 78 (+0x138) with the entity's thing word (+0x0c), vector<CScriptThing>::erase(iterator)
@@ -11,6 +11,7 @@
 // CM_HiddenBooty::Init 0x00E93080 one.
 // Layout: retail CArtefact (PDB 0x1c): entity thing word +0x0c, ParentClass +0x14; retail CQ_OrchardFarmRaidScript CrateList
 // +0x54 (PDB +0x68, the usual -0x14 retail shift; STLport vector of 12-byte CScriptThing).
+// Identity: slot 5 of the class table 0x012DB348, which the class's own Alloc 0x00DCDB80 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #include "fable_compiler.h"
 void __cdecl operator delete(void* p);             // 0x00BFE9BC
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
@@ -57,14 +58,9 @@ class CScriptThing : public CBaseClass { public:                      // 12 byte
     FABLE_FORCEINLINE ~CScriptThing() {}
     bool IsThing(void* thing) const { return PImp.Data->IsThing(thing); }
 };
-struct CScriptThingVector {                        // STLport vector<CScriptThing> (12 bytes)
-    CScriptThing* _M_start;
-    CScriptThing* _M_finish;
-    CScriptThing* _M_end_of_storage;
-    CScriptThing* begin() { return _M_start; }
-    CScriptThing* end() { return _M_finish; }
-    CScriptThing* erase(CScriptThing* position);   // 0x00CD3152
-};
+#include "stlport/fable_containers.h"
+typedef std::vector<CScriptThing> CScriptThingVector;                                // 12 bytes
+template <> CScriptThing* std::vector<CScriptThing>::erase(CScriptThing* position);  // 0x00CD3152
 
 namespace NScript {
 class CQ_OrchardFarmRaidScript { public:
@@ -81,7 +77,8 @@ struct CQ_OrchardFarmRaidScript::CArtefact {
     long _f10;                                     // +0x10
     CQ_OrchardFarmRaidScript* ParentClass;         // +0x14
     void* PMasterData;                             // +0x18 CQ_SunnyvaleMasterData*
-    void OnPredicateFail();
+private:
+    virtual void OnPredicateFail();
 };
 
 void CQ_OrchardFarmRaidScript::CArtefact::OnPredicateFail()

@@ -1,0 +1,14 @@
+??_7CScriptGameResourceObjectBaseDtor@@6B@ retail vftable not found
+00efc500.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 0
+  0 BAD 006e7bd0 ?b000@CBaseObject@@UAEXXZ want ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+  1 BAD 0099a400 ?m001@CScriptGameResourceObjectMovieBase@@UAEXXZ want ?Validate@CBaseObject@@UBEXXZ
+00efc500.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 5 BAD notes 0
+  0 BAD 007e7520 ?b000@CBaseObject@@UAEXXZ want ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z;??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+  1 BAD 007e72c0 ?s001@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+  2 BAD 007e72d0 ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z want ?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  3 BAD 007e72e0 ?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ want ?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  4 BAD 007e72f0 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ want ?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z
+  RETAIL_LONGER next dword 007e7300 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 5 emitted (our table is short)
+??_7CScriptThingInline@@6B@ retail vftable not found
+GATE2 BAD

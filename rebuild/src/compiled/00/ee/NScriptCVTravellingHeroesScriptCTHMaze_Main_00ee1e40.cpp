@@ -1,5 +1,5 @@
 // NScript::CV_TravellingHeroesScript::CTH_Maze::Main() -- Maze (the rival hero) after his scene: alive filter on Me, keep Me persistent (removed if the maze cutscene already ran), wait for the maze cutscene, and if another CREATURE_RIVAL_HERO_MAZE exists teleport it onto Me and remove Me; otherwise take scripted control and, while the hero stays within 20 units, answer his talk (or his hits) with an after-scene line inside a paused movie sequence; remove Me once he walks away
-// Leaf: Main
+// Leaf: ?Main@CTH_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EE1E40, 1602 bytes (+ int3 padding); entity-script vtable slot 1 (Main);
 //   PDB ?Main@CTH_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ.
 // Callees: CScriptThing copy 0x004ABE90 / dtor 0x004AA840 / operator== 0x008AAE20, ~vector<CScriptThing> 0x008AC970,
@@ -15,6 +15,7 @@
 //   CV_TravellingHeroesScript sits 0x14 below the Ego_r.pdb offsets: MazeCutsceneDone +0x7b.
 // Shape: the CTH_ThunderBoy row 0x00EDF3A0 (same TU) with a local scripted-thing handle (its virtual calls devirtualised);
 //   the talk and hit blocks each run a paused movie sequence (VC7.1 expands the movie ctor/dtor inline only in the first).
+// Identity: slot 1 of the class table 0x012F4278, which the class's own Alloc 0x00EE0060 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
@@ -204,7 +205,8 @@ class CV_TravellingHeroesScript::CTH_Maze : public CEntityScriptBase {
 public:
     CV_TravellingHeroesScript* ParentClass;            // +0x14
     CQ_SunnyvaleMasterData*    PMasterData;            // +0x18
-    void Main();
+private:
+    virtual void Main();
 };
 }
 

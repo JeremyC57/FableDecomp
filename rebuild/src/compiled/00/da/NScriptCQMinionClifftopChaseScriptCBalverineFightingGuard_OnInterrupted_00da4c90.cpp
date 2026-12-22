@@ -1,5 +1,5 @@
 // NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::OnInterrupted() -- the fighting guard was interrupted: start a speech on the guard and add the TEXT_QST_045_GUARD_ATTACK line (no listener)
-// Leaf: ?OnInterrupted@CBalverineFightingGuard
+// Leaf: ?OnInterrupted@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DA4C90, length 174 bytes (+2 int3). Ego_r.pdb
 // ?OnInterrupted@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ.
@@ -12,6 +12,7 @@
 // empty CScriptThing() listener (out-of-line CBase ctor, vtable 0x01238C8C, null pimpl); both temporaries die after the call
 // (the thing's inline counted release first). The zero register ebp feeds the zero arguments and the pimpl stores.
 // Layout = Ego_r.pdb entity script base: Game +4, Me +8.
+// Identity: slot 6 of the class table 0x012D7490, which the class's own Alloc 0x00DA4B80 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #include "fable_compiler.h"
 void __cdecl operator delete(void* p);             // 0x00BFE9BC
 class CCharString { public:
@@ -82,7 +83,8 @@ struct CQ_MinionClifftopChaseScript::CBalverineFightingGuard {
     virtual void v00();
     CGameScriptInterface* Game;                    // +0x04
     CScriptThing Me;                               // +0x08
-    void OnInterrupted();
+private:
+    virtual void OnInterrupted();
 };
 
 void CQ_MinionClifftopChaseScript::CBalverineFightingGuard::OnInterrupted()

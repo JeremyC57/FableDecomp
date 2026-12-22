@@ -1,5 +1,5 @@
 // NScript::CQ_SunnyvaleMasterData::Init() -- reset the Sunnyvale master quest data: the relation suffix strings and counters, the teddy solution, and every quest flag/score to its starting value
-// Leaf: Init
+// Leaf: ?Init@CQ_SunnyvaleMasterData@NScript@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CDBA10, 569 bytes (576 with int3 padding; vtable reference 0x012C2750).
 // Callees: CCharString::operator=(const char*) 0x0099EFE0 (x4). Statics: three longs at 0x0143E928 and three
 //   CCharStrings at 0x0143E934 (unnamed in the PDB dumps; CQ_SunnyvaleMasterData's transfer at 0x00CDC890 walks the
@@ -11,6 +11,7 @@
 // Shape: one zero promoted into ebx serves every long/bool/float reset; the two archery states share one `2` through a
 //   chained assignment (Required = Current = 2 stores Current first); BooksPreviouslyOpened[3] is cleared by a
 //   3-step loop, which VC turns into a word + byte store from a fresh xor eax (an explicit memset adds `lea ecx`).
+// Identity: slot 2 of the class table 0x012C2748, which the class's own constructor 0x00CDB9E0 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 class CCharString { public:
     void* Data;
     const CCharString& operator=(const char* text);           // 0x0099EFE0
@@ -19,7 +20,6 @@ extern long        NPCAttitudes[3];                 // 0x0143E928 ?NPCAttitudes@
 extern CCharString NPCAttitudeStrings[3];           // 0x0143E934 ?NPCAttitudeStrings@@3PAVCCharString@@A ("", "_LIKE", "_HATE")
 namespace NScript {
 class CQ_SunnyvaleMasterData { public:
-    void*         _vfptr;                            // +0x00 CScriptDataBase vptr
     long          PostSavePosition;                  // +0x04 EGameflowPosition
     long          HenchmanCommentaryState;           // +0x08
     long          HenchmanOverrideState;             // +0x0C
@@ -163,7 +163,7 @@ class CQ_SunnyvaleMasterData { public:
     bool          HeroWoreMask;                      // +0x133
     void*         BoastRegions[3];                   // +0x134 vector<CCharString> (retail STLport 12 bytes)
     bool          SingingStonesInSync;               // +0x140
-    void Init();
+    virtual void Init();
 };
 
 void CQ_SunnyvaleMasterData::Init()

@@ -1,0 +1,3 @@
+??_7CIsThingAlive@NScript@@6B@ retail vftable not found
+??_7CPredicateBase@NScript@@6B@ retail vftable not found
+GATE2 BAD

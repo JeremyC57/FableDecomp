@@ -10,9 +10,10 @@
 // state pointer +0x18, timer +0x2c. ETraderComment enumerator names unknown (values 0 and 1 used).
 // Shape: implicit-literal CCharString arguments; the nested by-value GetNearestWithScriptName temporary is destroyed after
 // the call. Matched first try.
-// Leaf: OnPredicateFail
+// Leaf: ?OnPredicateFail@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
+// Identity: slot 5 of the class table 0x012DF424, which the class's own constructor 0x00E01670 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 class CCharString { public:
     char* m_pString;
     CCharString(const char* text, long length = -1);     // 0x0099EBF0
@@ -51,7 +52,8 @@ struct CQ_TraderEscortScript::CDarkwoodTrader {
     STraderState* m_pState;                              // +0x18
     unsigned char _pad1c[0x10];
     long m_Timer;                                        // +0x2c
-    void OnPredicateFail();
+private:
+    virtual void OnPredicateFail();
 };
 
 void CQ_TraderEscortScript::CDarkwoodTrader::OnPredicateFail()

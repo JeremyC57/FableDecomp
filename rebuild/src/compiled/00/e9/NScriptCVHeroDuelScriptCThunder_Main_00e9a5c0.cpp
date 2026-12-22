@@ -11,6 +11,8 @@
 //   MaxHealth +0x1c, RecoveredHealth +0x20 (both unsigned long). CV_HeroDuelScript is retail = Ego_r.pdb - 0x14:
 //   DuelStarted +0x4c, MyHealth +0x58 (unsigned long).
 // Shape: generated script code; the handle is released before and after it is scripted (the START/STOP_SCRIPTING macros).
+// Leaf: ?Main@CThunder@CV_HeroDuelScript@NScript@@EAEXXZ
+// Identity: slot 1 of the class table 0x012ED1AC, which the class's own Alloc 0x00E996B0 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length = -1);        // 0x0099EBF0
@@ -145,7 +147,8 @@ struct CV_HeroDuelScript::CThunder : CEntityScriptBase {
     void*              PMasterData;                         // +0x18
     unsigned long      MaxHealth;                           // +0x1c
     unsigned long      RecoveredHealth;                     // +0x20
-    void Main();
+private:
+    virtual void Main();
 };
 
 void CV_HeroDuelScript::CThunder::Main()

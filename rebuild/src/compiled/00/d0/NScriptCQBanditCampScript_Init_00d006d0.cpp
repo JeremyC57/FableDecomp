@@ -1,5 +1,5 @@
 // CQ_BanditCampScript::Init() -- register the six Bandit Camp quest regions, clear the quest flags, reset the master
-// Leaf: ?Init@CQ_BanditCampScript@NScript@@
+// Leaf: ?Init@CQ_BanditCampScript@NScript@@UAEXXZ
 // data's bandit-kill boast results and offer the three Bandit Camp boasts
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D006D0, length 768 bytes.
 // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0; through the script's
@@ -14,6 +14,7 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+// Identity: slot 3 of the class table 0x012C8300, which the class's own constructor 0x00D006A0 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
@@ -38,7 +39,7 @@ struct CQ_SunnyvaleMasterData {
 namespace NScript {
 class CQ_BanditCampScript {
 public:
-    unsigned char           _pad_0x00[0x40];           // CQuestScriptBase / CScriptBase
+    unsigned char           _pad_0x04[0x3c];           // CQuestScriptBase / CScriptBase
     CGameScriptInterface*   Game;                      // +0x40
     CQ_SunnyvaleMasterData* Data;                      // +0x44
     bool AttackedOuterGateGuards;                      // +0x48
@@ -47,7 +48,7 @@ public:
     bool MissionSucceeded;                             // +0x4b
     bool MissionFailed;                                // +0x4c
     bool ActivatedBanditRaid;                          // +0x4d
-    void Init();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_BanditCampScript;

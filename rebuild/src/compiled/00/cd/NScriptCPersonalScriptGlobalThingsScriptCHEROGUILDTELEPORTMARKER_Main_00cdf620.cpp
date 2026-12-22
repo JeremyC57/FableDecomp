@@ -1,5 +1,5 @@
 // NScript::CPersonalScript_GlobalThingsScript::CHERO_GUILD_TELEPORT_MARKER::Main() -- unless the teleporter is already active: wait a script frame at a time until the LookoutPoint region is loaded and the hero carries the OBJECT_GUILD_SEAL_1, then (unless the script is ending) activate the teleporter
-// Leaf: Main
+// Leaf: ?Main@CHERO_GUILD_TELEPORT_MARKER@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 25: ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ 0x00F35B30 (Ego_r.pdb / FableWin.pdb: global class, const)
 //   is declared on the global CEntityScriptBase the entity derives from (the landed SetPredicate rows' empty-base model; the vptr /
@@ -14,6 +14,7 @@
 // Shape: the landed WatchForFailure 0x00E1F2D0 / CFader 0x00EFE8D0 wait loop: `bool waiting = !(a && b);` over two
 //   implicit CCharString conversion temporaries, the destruction flags in ebx (zeroed with the first string's frame word
 //   at entry), the condition in a frame byte; the possession call's vtable is fetched before the GetHero call.
+// Identity: slot 1 of the class table 0x012C3378, which the class's own Alloc 0x00CDF570 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
@@ -105,7 +106,8 @@ struct CGameScriptInterface_Calls {
     virtual bool IsTeleporterActive(const CScriptThing& teleporter) const;   // slot 564 (+0x8d0)
 };
 
-class CEntityScriptBase { public:                        // the PDB class the accessors belong to (Ego_r.pdb CEntityScriptBase, global)
+class CEntityScriptBase { public:
+    virtual void Slot0();                        // the PDB class the accessors belong to (Ego_r.pdb CEntityScriptBase, global)
     bool IsActiveThreadTerminating() const;             // 0x00F35B30
 };
 namespace NScript {
@@ -114,11 +116,11 @@ class CPersonalScript_GlobalThingsScript { public:
 };
 class CPersonalScript_GlobalThingsScript::CHERO_GUILD_TELEPORT_MARKER : public CEntityScriptBase {
 public:
-    void*                       __vftable;              // +0x00
     CGameScriptInterface_Calls* Game;                   // +0x04
     CScriptThing                Me;                     // +0x08
     void*                       ParentClass;            // +0x14
-    void Main();
+private:
+    virtual void Main();
 };
 
 void CPersonalScript_GlobalThingsScript::CHERO_GUILD_TELEPORT_MARKER::Main()

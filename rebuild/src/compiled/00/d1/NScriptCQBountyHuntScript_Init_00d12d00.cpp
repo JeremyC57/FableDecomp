@@ -1,5 +1,5 @@
 // CQ_BountyHuntScript::Init() -- register the four Bounty Hunt quest regions, clear the quest flags, arm the boast
-// Leaf: ?Init@CQ_BountyHuntScript@NScript@@
+// Leaf: ?Init@CQ_BountyHuntScript@NScript@@UAEXXZ
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // timer, reset the master data's bounty-hunt boast results and offer the four Bounty Hunt boasts
@@ -17,6 +17,7 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+// Identity: slot 3 of the class table 0x012C9E68, which the class's own constructor 0x00D12CB0 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
@@ -45,7 +46,7 @@ struct CQ_SunnyvaleMasterData {
 namespace NScript {
 class CQ_BountyHuntScript {
 public:
-    unsigned char           _pad_0x00[0x40];           // CQuestScriptBase / CScriptBase
+    unsigned char           _pad_0x04[0x3c];           // CQuestScriptBase / CScriptBase
     CGameScriptInterface*   Game;                      // +0x40
     CQ_SunnyvaleMasterData* Data;                      // +0x44
     bool QuestFailed;                            // +0x48
@@ -95,7 +96,7 @@ public:
     long BoastTimerID;                                 // +0x7c
     CTimer BoastTime;                                  // +0x80
     bool BoastQuestInfoDisplayed;                      // +0x84
-    void Init();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_BountyHuntScript;

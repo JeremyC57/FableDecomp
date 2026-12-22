@@ -1,0 +1,5 @@
+# leaf ?Main@CThunder@CV_HeroDuelScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NEQ	NEQ	004aa840	b,c	pickany	5	66	n	n	??1CScriptThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z

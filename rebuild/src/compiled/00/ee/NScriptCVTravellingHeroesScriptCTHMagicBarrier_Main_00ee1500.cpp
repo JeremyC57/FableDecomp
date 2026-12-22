@@ -1,5 +1,5 @@
 // NScript::CV_TravellingHeroesScript::CTH_MagicBarrier::Main() -- the red magic barrier at the snow troll: alive filter on Me, raise the two red forcefield effects at BarrierFX_Here facing Me's angle; while the snow troll lives keep them up (recreating the idle pair whenever both have gone); once the troll is dead remove the forcefields, play the two switch-off effects and remove Me
-// Leaf: Main
+// Leaf: ?Main@CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@EAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EE1500, 1519 bytes (+ int3 padding); entity-script vtable slot 1 (Main);
 //   PDB ?Main@CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@EAEXXZ.
@@ -16,6 +16,7 @@
 //   value locals (the barrier marker, the snow troll) VC7.1 devirtualises and inlines them; the two forcefields are
 //   references bound to the CreateEffect results (the VC non-const reference extension), so their IsAlive stays virtual
 //   and the recreated pair is assigned through the inline counted-pointer operator=.
+// Identity: slot 1 of the class table 0x012F440C, which the class's own Alloc 0x00EE1400 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
     void* PStringData;
@@ -135,7 +136,8 @@ class CV_TravellingHeroesScript::CTH_MagicBarrier : public CEntityScriptBase {
 public:
     CV_TravellingHeroesScript* ParentClass;            // +0x14
     CQ_SunnyvaleMasterData*    PMasterData;            // +0x18
-    void Main();
+private:
+    virtual void Main();
 };
 }
 

@@ -13,6 +13,8 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+// Leaf: ?Init@CV_MayorsInvitationScript@NScript@@UAEXXZ
+// Identity: slot 3 of the class table 0x012F0528, which the class's own constructor 0x00EB6B90 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length = -1);   // 0x0099EBF0
@@ -35,7 +37,7 @@ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp =
 namespace NScript {
 class CV_MayorsInvitationScript {
 public:
-    unsigned char _base[0x40];                     // CScriptBase
+    unsigned char _pad_0x04[0x3c];                     // CScriptBase
     CGameScriptInterface* Game;                    // +0x40
     void* Data;                                    // +0x44
     bool MissionSucceeded;                         // +0x48
@@ -51,7 +53,7 @@ public:
     long WhichQuest;                               // +0x58
     long MonitorThunderHeroDuelRunning;            // +0x5c
     CScriptThing destinationHSP;                   // +0x60
-    void Init();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CV_MayorsInvitationScript;

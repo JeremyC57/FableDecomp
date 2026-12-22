@@ -1,5 +1,5 @@
 // NScript::CQ_TraderConflictGoodScript::CTC_BanditGuard::Main() -- a bandit-camp security guard in the trader-conflict (good) quest: alive filter on Me, scripted control (priority 2, retried each frame), wait until the hero is within 15 units, then speak once -- a costume remark when the hero wears the whole bandit outfit or part of it (first time only), else one of the rotating security challenges -- and idle with scripted control released
-// Leaf: Main
+// Leaf: ?Main@CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00DFB320, 1637 bytes (+ int3 padding); entity-script vtable slot 1 (Main);
 //   PDB ?Main@CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@EAEXXZ.
 // Callees: CScriptThing copy 0x004ABE90 / dtor 0x004AA840 (the CIsThingAlive predicate, vtable 0x012C32F0), SetPredicate
@@ -15,6 +15,7 @@
 // Shape: the landed CMuteGuardOutsideWoods::Main 0x00D86150 / CWaitingGuardInWoods::Main 0x00D86680 models; each costume
 //   test owns five conditional CCharString temporaries (flag word in ebx) and is materialised as a bool before its branch;
 //   the full- and part-costume arms share one cross-jumped tail; the security line is a switch with the default arm first.
+// Identity: slot 1 of the class table 0x012DECD8, which the class's own Alloc 0x00DFB250 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
     void* PStringData;
@@ -142,7 +143,8 @@ class CQ_TraderConflictGoodScript::CTC_BanditGuard : public CEntityScriptBase {
 public:
     CQ_TraderConflictGoodScript* ParentClass;          // +0x14
     CQ_SunnyvaleMasterData*      PMasterData;          // +0x18
-    void Main();
+private:
+    virtual void Main();
 };
 }
 

@@ -1,5 +1,5 @@
 // NScript::CQ_TraderConflictEvilScript::CTC_BanditFollower::Main() -- a friendly bandit following the hero in the trader-conflict (evil) quest: alive filter on Me, attach Me to the active quest, join the friendly bandits (green orb, mutual alliance, own enemy relations), wait for the quest start screen, follow the hero with a red health bar; until the mission succeeds speak the opening line in a paused movie sequence when talked to, warn the hero on his first hit and turn on him when he hits again near a fighter (or once the bandits were attacked and he comes close); finally remove Me
-// Leaf: Main
+// Leaf: ?Main@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00DF80B0, 2004 bytes (+ int3 padding); entity-script vtable slot 1 (Main);
 //   PDB ?Main@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@EAEXXZ.
 // Callees: CScriptThing copy 0x004ABE90 / dtor 0x004AA840 (the CIsThingAlive predicate, vtable 0x012C32F0), SetPredicate
@@ -18,6 +18,7 @@
 // Shape: the CTC_BanditFighter row 0x00DF8970 (same TU) plus a local scripted-thing handle and a paused movie sequence
 //   (the CTH_ThunderBoy row 0x00EDF3A0 handle/movie model); each condition is a bool materialised over conditional
 //   CCharString temporaries.
+// Identity: slot 1 of the class table 0x012DE92C, which the class's own Alloc 0x00DF7F90 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
@@ -218,7 +219,8 @@ public:
     CQ_SunnyvaleMasterData*      PMasterData;          // +0x18
     bool                         HitWarning;           // +0x1c
     bool                         SetAgainstHero;       // +0x1d
-    void Main();
+private:
+    virtual void Main();
 };
 }
 

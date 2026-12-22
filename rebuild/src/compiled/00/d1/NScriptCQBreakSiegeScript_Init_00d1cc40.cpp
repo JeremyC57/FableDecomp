@@ -1,5 +1,5 @@
 // CQ_BreakSiegeScript::Init() -- register the two Break Siege quest regions, clear the quest flags, reset the master
-// Leaf: ?Init@CQ_BreakSiegeScript@NScript@@
+// Leaf: ?Init@CQ_BreakSiegeScript@NScript@@UAEXXZ
 // data's siege boast results and offer the five Break Siege boasts
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D1CC40, length 696 bytes (padded to 704).
 // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0; through the script's
@@ -13,6 +13,7 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+// Identity: slot 3 of the class table 0x012CAB18, which the class's own constructor 0x00D1CC10 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
@@ -35,7 +36,7 @@ struct CQ_SunnyvaleMasterData {
 namespace NScript {
 class CQ_BreakSiegeScript {
 public:
-    unsigned char           _pad_0x00[0x40];           // CQuestScriptBase / CScriptBase
+    unsigned char           _pad_0x04[0x3c];           // CQuestScriptBase / CScriptBase
     CGameScriptInterface*   Game;                      // +0x40
     CQ_SunnyvaleMasterData* Data;                      // +0x44
     bool MissionSucceeded;                             // +0x48
@@ -54,7 +55,7 @@ public:
     bool AttackedBanditLeader;                         // +0x55
     bool QuestStartScreened;                           // +0x56
     long ReasonForFailure;                             // +0x58
-    void Init();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_BreakSiegeScript;

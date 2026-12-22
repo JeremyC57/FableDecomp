@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00d83470   RELOCATION_MATCH PASS   Init
+
+WINS: 1
+  00d83470 RELOCATION_MATCH NScript::CQ_HeroSoulsMotherScript::?Init@CQ_HeroSoulsMotherScript@NScript@@UAEXXZ
+addr       parity           behav  name
+00e7f030   RELOCATION_MATCH PASS   OnPredicateFail
+
+WINS: 1
+  00e7f030 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?OnPredicateFail@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ

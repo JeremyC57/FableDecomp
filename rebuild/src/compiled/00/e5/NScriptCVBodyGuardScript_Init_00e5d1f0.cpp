@@ -14,6 +14,8 @@
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// Leaf: ?Init@CV_BodyGuardScript@NScript@@UAEXXZ
+// Identity: slot 3 of the class table 0x012E6E4C, which the class's own constructor 0x00E5D140 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
@@ -30,7 +32,7 @@ struct CScriptOwner {
 namespace NScript {
 class CV_BodyGuardScript {
 public:
-    unsigned char _base[0x40];                           // CScriptBase
+    unsigned char _pad_0x04[0x3c];                           // CScriptBase
     void* Game;                                          // +0x40
     CScriptOwner* Owner;                                 // +0x44
     long TotalWages;                                     // +0x48
@@ -45,7 +47,7 @@ public:
     long ConversationIndex;                              // +0x70
     CTimer HenchmanDeadRespawnTimer[4];                  // +0x74
     long HenchmanGlobalStatus[4];                        // +0x84
-    void Init();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CV_BodyGuardScript;

@@ -11,6 +11,8 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+// Leaf: ?Init@CV_BordelloScript@NScript@@UAEXXZ
+// Identity: slot 3 of the class table 0x012E38B0, which the class's own constructor 0x00E398F0 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 
 struct SScriptThingInfo {                          // the counted block behind CScriptThing::PImp_Info
@@ -59,7 +61,7 @@ class CScriptThing : public CBaseClass { public:                      // vtable 
 namespace NScript {
 class CV_BordelloScript {
 public:
-    unsigned char _base[0x48];                     // CScriptBase + interface/data pair
+    unsigned char _pad_0x04[0x44];                     // CScriptBase + interface/data pair
     bool HeroPartying;                             // +0x48
     bool HeroTricking;                             // +0x49
     bool MagicianSleeping;                         // +0x4a
@@ -76,7 +78,7 @@ public:
     bool HadSex;                                   // +0x69
     long BeersDrunk;                               // +0x6c
     bool BeerSetToDPad;                            // +0x70
-    void Init();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CV_BordelloScript;

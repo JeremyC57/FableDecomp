@@ -1,0 +1,37 @@
+??_7CIsThingAlive@NScript@@6B@ retail vftable not found
+00df80b0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00df80b0.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00df80b0.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 28 BAD notes 1
+  0 BAD 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 007e72c0 ?Validate@CBaseObject@@UBEXXZ want ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+  2 BAD 007e72d0 ?h001@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  3 BAD 007e72e0 ?h002@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  4 BAD 007e72f0 ?h003@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z
+  5 BAD 007e7300 ?h004@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z
+  6 BAD 007e7310 ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MJ_N111@Z want ?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z
+  7 BAD 007e7320 ?h006@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z
+  8 BAD 007e7330 ?h007@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  9 BAD 007e7340 ?h008@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z
+  10 BAD 007e7360 ?h009@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+  11 BAD 007e7370 ?h010@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+  12 BAD 007e7490 ?h011@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ
+  13 BAD 007e7390 ?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ want ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z
+  14 BAD 007e7380 ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z want ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z
+  15 BAD 007e73a0 ?h014@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z
+  16 BAD 007e73b0 ?h015@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z
+  17 BAD 007e73c0 ?h016@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z
+  18 BAD 007e73d0 ?h017@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z
+  19 BAD 007e73e0 ?h018@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z
+  20 BAD 007e73f0 ?h019@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z
+  21 BAD 007e7400 ?h020@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?CScriptGameResourceObjectScriptedThingBase_ClearAllActions@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z;?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+  22 BAD 007e7410 ?h021@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?ClearAllActionsIncludingLoopingAnimations@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+  23 BAD 007e7420 ?h022@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z
+  24 BAD 007e7430 ?h023@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?CScriptGameResourceObjectScriptedThingBase_DropGenericBox@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z;?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+  25 BAD 007e7440 ?h024@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?CScriptGameResourceObjectScriptedThingBase_UnsheatheWeapons@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z;?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+  26 BAD 007e7450 ?h025@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ;?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+  27 BAD 007e7460 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ want ?CScriptGameResourceObjectScriptedThingBase_IsFollowingThing@@YI_NPAVCScriptGameResourceObjectScriptedThingBase@@@Z;?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+  RETAIL_LONGER next dword 007e7470 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 28 emitted (our table is short)
+GATE2 BAD
