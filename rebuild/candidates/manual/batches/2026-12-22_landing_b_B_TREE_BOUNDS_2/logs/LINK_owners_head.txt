@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+005b4eba.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CAppearanceModifierDef>(class CDefPointer<class CAppearanceModifierDef const> *)const " (??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z) already defined in 005b4a95.obj
+005cacb9.obj : error LNK2005: "public: bool __thiscall CDefinitionManager::GetDef<class CThingBaseDef>(long,class CDefPointer<class CThingBaseDef const> *)const " (??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z) already defined in 005b4eba.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_TREE_BOUNDS_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

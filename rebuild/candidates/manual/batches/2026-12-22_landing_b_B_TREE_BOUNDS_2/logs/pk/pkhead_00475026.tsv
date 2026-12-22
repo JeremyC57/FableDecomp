@@ -1,0 +1,6 @@
+# leaf ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CStringLongPair@@QAE@ABVCCharString@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CStringLongPair@@QAE@XZ
+NEQ	NEQ	004115a0	b	pickany	52	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z

@@ -1,0 +1,7 @@
+stand-in 00475026 -> 0047536c ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_S | home self ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@@std@
+stand-in 00475026 -> 00431606 ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@st | home self ?insert_unique@_Rb_tree@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2
+stand-in 00475026 -> 0043027a ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_S | home self ?OnKill@T@@QAEXXZ
+stand-in 005b4a95 -> 00706800 ?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXA | home self ?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXA
+stand-in 005b4eba -> 00706800 ?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXA | home self ?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXA
+stand-in 005b4eba -> 005bb5ae ??1?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$alloc | home self ?OnReadFinished@@YIXPAUCActiveFile@@@Z
+CALLTARGETS B_TREE_BOUNDS_2: 394 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

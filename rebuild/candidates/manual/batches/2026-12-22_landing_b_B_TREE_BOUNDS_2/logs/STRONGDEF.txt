@@ -1,0 +1,9 @@
+HEAD	005b4a95 (strong) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+HEAD	005b4eba (strong) v 0x0042AF3C (pickany): ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+HEAD	005b4eba (strong) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+HEAD	005b4eba (strong) v 0x005935C4 (strong): ??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z
+HEAD	005b4eba (strong) v 0x005BADE1 (strong): ??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+HEAD	005b4eba (strong) v 0x0059350C (strong): ??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+HEAD	005b4eba (strong) v 0x00436380 (pickany): ??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z
+HEAD	005cacb9 (pickany) v 0x0042B1A6 (strong): ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+HEAD	005cacb9 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z

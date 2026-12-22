@@ -1,0 +1,2 @@
+# leaf ?RemoveGossipVillages@CGameScriptInterface@@UAEXVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?erase@?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEIABVCCharString@@@Z
