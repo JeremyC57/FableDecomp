@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	??0CDrawQuickAccessIconsPC@@QAE@PAVCPlayerGui@@@Z	00c13a00	00c13d20	respell_batch B_LOGICERROR_1: every binder of this spelling is respelt (00c13d20)
+delete	??1CCardPositionsDef@@UAE@XZ	00c10940	00c109b0	respell_batch B_LOGICERROR_1: every binder of this spelling is respelt (00c109b0)
+delete	??_7CCardPositionsDef_00c10940@@6B@	012b263c	00c10940	respell_batch B_LOGICERROR_1: every binder of this spelling is respelt (00c10940)
+delete	??_7CCardPositionsDef_00c13a00@@6B@	012b263c	00c13a00	respell_batch B_LOGICERROR_1: every binder of this spelling is respelt (00c13a00)
+delete	??_7CVtable_012b2644@@6B@	012b2644	00c13d20	respell_batch B_LOGICERROR_1: every binder of this spelling is respelt (00c13d20)
+delete	?CLandscapeBackgroundPatch_dtor_00c10a10@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c10a10	00c109f0	respell_batch B_LOGICERROR_1: every binder of this spelling is respelt (00c109f0)
+delete	?FableVtbl_CChunkedFileChunk_c10a10@@3PAPAXA	012b2644	00c10a10	respell_batch B_LOGICERROR_1: every binder of this spelling is respelt (00c10a10)
+delete	@FableBaseDtor_c10a10@4	00c10940	00c10a10	respell_batch B_LOGICERROR_1: every binder of this spelling is respelt (00c10a10)
+add	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	00c108e0	00c108e0	respell_batch B_LOGICERROR_1: the PDB spelling, bound by 00c108e0
+add	??1logic_error@std@@UAE@XZ	00c10940	00c10940	respell_batch B_LOGICERROR_1: the PDB spelling, bound by 00c10940
+add	??_Glogic_error@std@@UAEPAXI@Z	00c109b0	00c109b0	respell_batch B_LOGICERROR_1: the PDB spelling, bound by 00c109b0
+add	??_Glength_error@std@@UAEPAXI@Z	00c109f0	00c109f0	respell_batch B_LOGICERROR_1: the PDB spelling, bound by 00c109f0
+add	??1length_error@std@@UAE@XZ	00c10a10	00c109f0	respell_batch B_LOGICERROR_1: the PDB spelling, bound by 00c109f0
+add	??0logic_error@std@@QAE@ABV01@@Z	00c13a00	00c13a00	respell_batch B_LOGICERROR_1: the PDB spelling, bound by 00c13a00
+add	??0length_error@std@@QAE@ABV01@@Z	00c13d20	00c13d20	respell_batch B_LOGICERROR_1: the PDB spelling, bound by 00c13d20
+add	?what@logic_error@std@@UBEPBDXZ	00c109a0	00c109b0	slot 1 of both vtables (0x012B263C, 0x012B2644), emitted by every row of the kit that emits a vtable
