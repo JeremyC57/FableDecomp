@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00411980	PB1	respell	X_self	self_other	?clear@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXXZ	00411980	
+0048c740	PB1	respell	X_self	self_other	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	0048c740	
+00656197	PB1	respell	X_self	self_other	?push_back@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	00656197	
+00941be0	PB1	respell	X_self	self_other	??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z	00941be0	

@@ -1,5 +1,4 @@
 address	leaf
-00428d39	??_GCAction@NUISystem@@QAEPAXI@Z
 004aca70	??_GCOpinionReactionManager@@QAEPAXI@Z
 004ba740	??_GCActiveQuest@CQuestManager@@QAEPAXI@Z
 004c4870	??_GCPrimitive@NGraphicAppearance@@QAEPAXI@Z
@@ -8,7 +7,6 @@ address	leaf
 00512030	??_GCLevelFiles@CObject@CLevelLoader@@QAEPAXI@Z
 0053e860	??_G?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAXI@Z
 00565530	??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z
-005938d5	??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z
 005c18ef	??_G?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAXI@Z
 005f8d31	??_G?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEPAXI@Z
 00656ecc	??_GCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z

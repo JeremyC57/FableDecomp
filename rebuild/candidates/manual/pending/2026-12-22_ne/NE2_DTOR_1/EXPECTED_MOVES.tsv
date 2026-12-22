@@ -1,5 +1,4 @@
 address	from	to
-00428d39	standin	agree_pdb
 0042ab1c	split_unknown	agree_std
 004ac800	split_fixable	agree_pdb
 004aca70	standin	agree_pdb
@@ -13,9 +12,7 @@ address	from	to
 0050f980	split_fixable	agree_pdb
 00512030	standin	agree_pdb
 0053e860	standin	agree_pdb
-0053fd00	split_fixable	agree_pdb
 00565530	standin	agree_pdb
-005938d5	standin	agree_pdb
 005c18ef	standin	agree_pdb
 005f8736	split_fixable	agree_pdb
 005f8d31	standin	agree_pdb

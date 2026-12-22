@@ -1,5 +1,4 @@
 address	field	old	new	evidence
-00428d39	Module	CAction	NUISystem::CAction	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 004ba740	Module	CActiveQuest	CQuestManager::CActiveQuest	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 004c4870	Module	_global	NGraphicAppearance::CPrimitive	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 004d1fc0	Module	_global	CSubtitledMessage	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
@@ -7,7 +6,6 @@ address	field	old	new	evidence
 00512030	Module	CLevelFiles	CLevelLoader::CObject::CLevelFiles	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 0053e860	Module	_global	std::list<NUISystem::CActionParam *>	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 00565530	Module	_global	LHNetworkLib::LHHttp2	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
-005938d5	Module	_global	std::pair<long, CDefPointer<CContextSensitiveItemDef const>>	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 005f8d31	Module	_global	std::pair<long, CDefPointer<CHeroAbilityDef const>>	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 00656ecc	Module	_global	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
 006685f0	Module	_global	CCreatureInteraction	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls

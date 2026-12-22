@@ -1,7 +1,6 @@
 action	symbol	target	witness	note
 delete	?AutoTinyScalarDestructor_00414ea0@@YIXPAX@Z	00414ea0	005c18ef	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (005c18ef)
 delete	?AutoTinyScalarDestructor_004db5bb@@YIXPAX@Z	004db5bb	004dfd8a	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (004dfd8a)
-delete	?AutoTinyScalarDestructor_005930f3@@YIXPAX@Z	005930f3	005938d5	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (005938d5)
 delete	?AutoTinyScalarDestructor_005f8736@@YIXPAX@Z	005f8736	005f8d31	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (005f8d31)
 delete	?CLandscapeBackgroundPatch_dtor_0042ab1c@@YIXPAVCLandscapeBackgroundPatch@@@Z	0042ab1c	0053e860	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (0053e860)
 delete	?CLandscapeBackgroundPatch_dtor_004c4160@@YIXPAVCLandscapeBackgroundPatch@@@Z	004c4160	004c4870	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (004c4870)
@@ -18,7 +17,6 @@ delete	?Dtor_004ac800@T@@QAEXXZ	004ac800	004aca70	respell_batch NE2_DTOR_1: ever
 delete	?Dtor_004b9b90@T@@QAEXXZ	004b9b90	004ba740	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (004ba740)
 delete	?Dtor_004db5bb@T@@QAEXXZ	004db5bb	0076fde0	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (0076fde0)
 delete	?Dtor_005127a0@T@@QAEXXZ	005127a0	00a81030	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (00a81030)
-delete	?Dtor_0053fd00@T@@QAEXXZ	0053fd00	00428d39	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (00428d39)
 delete	?Dtor_006568bb@T@@QAEXXZ	006568bb	00656ecc	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (00656ecc)
 delete	?Dtor_006b6af0@T@@QAEXXZ	006b6af0	006b6e70	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (006b6e70)
 delete	?Dtor_006ba6d0@T@@QAEXXZ	006ba6d0	006ba760	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (006ba760)
@@ -28,7 +26,6 @@ delete	?Dtor_009c6020@T@@QAEXXZ	009c6020	009c65c0	respell_batch NE2_DTOR_1: ever
 delete	?Dtor_009c6de0@T@@QAEXXZ	009c6de0	009c6ee0	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (009c6ee0)
 delete	?Dtor_009f7330@T@@QAEXXZ	009f7330	009c1810	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (009c1810)
 delete	?Dtor_00ad4a70@T@@QAEXXZ	00ad4a70	00ad5c30	respell_batch NE2_DTOR_1: every binder of this spelling is respelt (00ad5c30)
-add	??_GCAction@NUISystem@@QAEPAXI@Z	00428d39	00428d39	respell_batch NE2_DTOR_1: the PDB spelling, bound by 00428d39
 add	??_GCOpinionReactionManager@@QAEPAXI@Z	004aca70	004aca70	respell_batch NE2_DTOR_1: the PDB spelling, bound by 004aca70
 add	??_GCActiveQuest@CQuestManager@@QAEPAXI@Z	004ba740	004ba740	respell_batch NE2_DTOR_1: the PDB spelling, bound by 004ba740
 add	??_GCPrimitive@NGraphicAppearance@@QAEPAXI@Z	004c4870	004c4870	respell_batch NE2_DTOR_1: the PDB spelling, bound by 004c4870
@@ -37,7 +34,6 @@ add	??_GCFlash@NCreatureHitNotification@@QAEPAXI@Z	004dfd8a	004dfd8a	respell_bat
 add	??_GCLevelFiles@CObject@CLevelLoader@@QAEPAXI@Z	00512030	00512030	respell_batch NE2_DTOR_1: the PDB spelling, bound by 00512030
 add	??_G?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAXI@Z	0053e860	0053e860	respell_batch NE2_DTOR_1: the PDB spelling, bound by 0053e860
 add	??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z	00565530	00565530	respell_batch NE2_DTOR_1: the PDB spelling, bound by 00565530
-add	??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z	005938d5	005938d5	respell_batch NE2_DTOR_1: the PDB spelling, bound by 005938d5
 add	??_G?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAXI@Z	005c18ef	005c18ef	respell_batch NE2_DTOR_1: the PDB spelling, bound by 005c18ef
 add	??_G?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEPAXI@Z	005f8d31	005f8d31	respell_batch NE2_DTOR_1: the PDB spelling, bound by 005f8d31
 add	??_GCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	00656ecc	00656ecc	respell_batch NE2_DTOR_1: the PDB spelling, bound by 00656ecc

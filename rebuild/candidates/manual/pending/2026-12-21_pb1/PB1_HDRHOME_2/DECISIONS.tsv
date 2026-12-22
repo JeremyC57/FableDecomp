@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00411980	?clear@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXXZ	pdb	fablewin; copy owner 0x0040C790 comdat_cmp IDENTICAL (MATCH). Was ?CComponent_SetParentColour@@YIXPAUCComponent@@@Z.	A
+0048c740	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	pdb	egor+fablewin; copy owner 0x00634920 comdat_cmp IDENTICAL (RELOCATION_MATCH). Was ?IsThingAlive_0048c740@@YI_NAAV?$CIntelligentPointer@VCThing@@@@@Z.	A
+00656197	?push_back@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	pdb	fablewin; copy owner 0x0064A3ED comdat_cmp IDENTICAL (RELOCATION_MATCH). Was ?ListPushFrontWrapper_00656197@ListWrapper_00656197@@QAEXK@Z.	A
+00941be0	??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z	pdb	egor+fablewin; copy owner 0x00941900 comdat_cmp IDENTICAL (RELOCATION_MATCH). Was ??RCIsFreeHopscotchBoard@@QAE_NPAUCThing_Retail@@@Z.	A

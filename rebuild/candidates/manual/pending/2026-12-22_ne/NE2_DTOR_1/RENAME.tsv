@@ -1,6 +1,4 @@
 old	new	address	note
-?VecDel@T@@QAEPAXI@Z	??_GCAction@NUISystem@@QAEPAXI@Z	00428d39	the self (respell_batch)
-?Dtor_0053fd00@T@@QAEXXZ	??1CAction@NUISystem@@QAE@XZ	00428d39	the call / reference to 0x0053FD00 (respell_batch)
 ?Dtor_004ac800@T@@QAEXXZ	??1COpinionReactionManager@@QAE@XZ	004aca70	the call / reference to 0x004AC800 (respell_batch)
 ?VecDel@T@@QAEPAXI@Z	??_GCOpinionReactionManager@@QAEPAXI@Z	004aca70	the self (respell_batch)
 ?Dtor_004b9b90@T@@QAEXXZ	??1CActiveQuest@CQuestManager@@QAE@XZ	004ba740	the call / reference to 0x004B9B90 (respell_batch)
@@ -17,8 +15,6 @@ old	new	address	note
 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAXI@Z	0053e860	the self (respell_batch)
 ?VecDel@T@@QAEPAXI@Z	??_GLHHttp2@LHNetworkLib@@QAEPAXI@Z	00565530	the self (respell_batch)
 ?Dtor_008410d0@T@@QAEXXZ	??1LHHttp2@LHNetworkLib@@QAE@XZ	00565530	the call / reference to 0x008410D0 (respell_batch)
-?AutoTinyScalarDestructor_005930f3@@YIXPAX@Z	??1?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@XZ	005938d5	the call / reference to 0x005930F3 (respell_batch)
-?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z	005938d5	the self (respell_batch)
 ?AutoTinyScalarDestructor_00414ea0@@YIXPAX@Z	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	005c18ef	the call / reference to 0x00414EA0 (respell_batch)
 ?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAXI@Z	005c18ef	the self (respell_batch)
 ?AutoTinyScalarDestructor_005f8736@@YIXPAX@Z	??1?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@XZ	005f8d31	the call / reference to 0x005F8736 (respell_batch)

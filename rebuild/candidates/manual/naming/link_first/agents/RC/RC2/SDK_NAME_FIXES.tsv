@@ -1,0 +1,191 @@
+address	verdict	landed	sdk_name	kind	sdk_object	bytes	relocations	target_proof	ambiguous	link_breaking_group	note
+00c33470	DESCRIPTIVE	?StdcallForward_00c3e260@@YGXPAX@Z	_CODA_GetPlatformDefaults@4	sdk	CODAApi.lib ApiGlobal.obj	14	1	self-match	no		same shape in retail (its targets differ or are not proven): 00c36090 00c3c390
+00c33cd0	DESCRIPTIVE	?SelfIfVirtual1@CSelfQuery_Virtuals@@QAEPAU1@XZ	?Buffer@CCodaObject@@QAEPAVCSalBuffer@@XZ	sdk	CODAApi.lib Global.obj	16	0	no relocation	no		
+00c3c380	DESCRIPTIVE	?operator_new@@YGPAXI@Z	?DefMemAlloc@@YGPAXI@Z	sdk	CODAApi.lib Memory.obj	16	1	import	no		same shape in retail (its targets differ or are not proven): 00c36080
+00c3c390	DESCRIPTIVE	?StdcallForward_00bfea14@@YGXPAX@Z	?DefMemFree@@YGXPAX@Z	sdk	CODAApi.lib Memory.obj	14	1	import	no		same shape in retail (its targets differ or are not proven): 00c33470 00c36090
+00c3c980	DESCRIPTIVE	?IsBetting@@YI_NPAVCTCTavernGame@@@Z	?IsCreated@CCodaObjectList@@QBE_NXZ	sdk	CODAApi.lib ObjectList.obj	23	0	no relocation	no	1_collision	also in the NR2 / NR3 lists
+00c3ce50	DESCRIPTIVE	??0CMorphAction_00c3dcd0@@QAE@XZ	??0CCodaListener@@QAE@XZ	sdk	CODAApi.lib CodaContext.obj	25	2	landed	no		
+00c3cfe0	DESCRIPTIVE	?GetElapsedTicks@CAudioDevice@@QAE_JXZ	?GetReferenceTime@CSalPlatform@@QAE_JXZ	sdk	CODAApi.lib CodaContext.obj	46	1	import	no		
+00c3d970	DESCRIPTIVE	??0C3DAnimationUtil@@QAE@XZ	??0CCoda3DSource@@QAE@XZ	sdk	CODAApi.lib CodaContext.obj	18	2	landed	no	1_collision	same shape in retail (its targets differ or are not proven): 00c3f600 00c3f660 00c3f7b0 00c55070 00c55090 00c550b0 00c550d0 00c550f0 00c55110 00c564c0 
+00c3ea60	DESCRIPTIVE	?GetData@CGuiControlListBox@@QAEHXZ	?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ	sdk	CODAApi.lib SalPlatform.obj	20	0	no relocation	no		
+00c3eb60	DESCRIPTIVE	?SetEAXProperty@CCodaSystem@@QAEJPBXKPAXK@Z	?EAXSet@CSalPlatform@@QAEHPBU_GUID@@HPAXH@Z	sdk	CODAApi.lib SalPlatform.obj	25	0	no relocation	no		
+00c3eb80	DESCRIPTIVE	?GetEAXProperty@CCodaSystem@@QAEJPBXKPAXK@Z	?EAXGet@CSalPlatform@@QAEHPBU_GUID@@HPAXH@Z	sdk	CODAApi.lib SalPlatform.obj	25	0	no relocation	no		
+00c3eba0	DESCRIPTIVE	?HasPhysicsMesh@@YI_NPAUS@@@Z		sdk	CODAApi.lib SalPlatform.obj	14	0	no relocation	yes		candidates: ?HasEAXHardwareSupport@CSalPlatform@@QBE_NXZ | ?IsHwCreated@CSalPlatform@@ABE_NXZ; short body
+00c3f470	DESCRIPTIVE	??_GCSalBaseVoice@@UAEPAXI@Z		sdk	CODAApi.lib SalOpenALVoice.obj	30	2	landed	yes		same shape in retail (its targets differ or are not proven): 00c33020 00c330c0 00c33170 00c3c600 00c3c810 00c3cb00 00c3cbb0 00c3cfc0 00c3e380 00c3e3e0 ; name is already landed at 00c72910
+00c3ff70	DESCRIPTIVE	?RoundHalfDownToLong@@YAJM@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	32	1	content	yes		candidates: ?ds_ftoi@@YAHM@Z | ?sal_ftoi@@YAHM@Z
+00c3ff90	DESCRIPTIVE	?LookupAzimuthElevation@@YAJMM@Z	_filter3dGetIndex	sdk	CODAApi.lib Filter3d.obj	29	1	content	no		
+00c400d0	DESCRIPTIVE	?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z	_filter3dGetFilterPair	sdk	CODAApi.lib Filter3d.obj	29	2	content	no		
+00c40410	DESCRIPTIVE	?Init@CVtable_012B5A80@@QAE_NXZ	?Create@CCodaListener@@QAE_NXZ	sdk	CODAApi.lib CodaListener.obj	62	0	no relocation	no		
+00c40450	DESCRIPTIVE	?SetPosition@CTrackedTransform_00c40450@@QAEXABUCTrackedVector@@@Z	?SetPosition@CCodaListener@@QAEXABVCCodaVector@@@Z	sdk	CODAApi.lib CodaListener.obj	75	0	no relocation	no		
+00c404a0	DESCRIPTIVE	?SetDirection@CTrackedTransform_00c404a0@@QAEXABUCTrackedVector@@@Z	?SetVelocity@CCodaListener@@QAEXABVCCodaVector@@@Z	sdk	CODAApi.lib CodaListener.obj	75	0	no relocation	no		
+00c404f0	DESCRIPTIVE	?SetOrientationVectors@COrientedEngineObject@@QAEXABVC3DVector@@0@Z	?SetOrientation@CCodaListener@@QAEXABVCCodaVector@@0@Z	sdk	CODAApi.lib CodaListener.obj	147	0	no relocation	no		
+00c40650	DESCRIPTIVE	?SetTransform@CTrackedTransform_00c40450@@QAEXABUSTrackedTransform_00c40650@@@Z	?SetParams@CCodaListener@@QAEXABU_CLISTENER@@@Z	sdk	CODAApi.lib CodaListener.obj	249	1	self-match	no		
+00c40860	DESCRIPTIVE	?SetField24@CUnprovenSettings_00c40860@@QAEXJ@Z	?SetLevel@CCodaEnvironment@@QAEXH@Z	sdk	CODAApi.lib CodaEnvironment.obj	19	0	no relocation	no		
+00c40880	DESCRIPTIVE	?SetField28@CUnprovenSettings_00c40860@@QAEXJ@Z	?SetLevelHF@CCodaEnvironment@@QAEXH@Z	sdk	CODAApi.lib CodaEnvironment.obj	19	0	no relocation	no		
+00c408a0	DESCRIPTIVE	?SetField2C@CUnprovenSettings_00c40860@@QAEXJ@Z	?SetLevelLF@CCodaEnvironment@@QAEXH@Z	sdk	CODAApi.lib CodaEnvironment.obj	19	0	no relocation	no		
+00c408c0	DESCRIPTIVE	?SetFloat30@CListenerState@@QAEXM@Z	?SetDecayTime@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	30	0	no relocation	no		
+00c408e0	DESCRIPTIVE	?SetFloat34@CListenerState@@QAEXM@Z	?SetDecayHFRatio@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	30	0	no relocation	no		
+00c40900	DESCRIPTIVE	?SetFloat38@CListenerState@@QAEXM@Z	?SetDecayLFRatio@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	30	0	no relocation	no		
+00c40920	DESCRIPTIVE	?SetField3C@CUnprovenSettings_00c40860@@QAEXJ@Z	?SetReflectionsLevel@CCodaEnvironment@@QAEXH@Z	sdk	CODAApi.lib CodaEnvironment.obj	19	0	no relocation	no		
+00c40940	DESCRIPTIVE	?SetFloat40@CLibpkObject78@@QAEXM@Z	?SetReflectionsDelay@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	33	0	no relocation	no		
+00c40970	DESCRIPTIVE	?SetVector0C@CListenerState@@QAEXPBVCUnprovenFloat3_00C40970@@@Z	?SetReflectionsPan@CCodaEnvironment@@QAEXPBU_CVECTOR@@@Z	sdk	CODAApi.lib CodaEnvironment.obj	172	3	content	no		
+00c40a20	DESCRIPTIVE	?SetInteger44@CListenerState@@QAEXH@Z	?SetReverbLevel@CCodaEnvironment@@QAEXH@Z	sdk	CODAApi.lib CodaEnvironment.obj	22	0	no relocation	no		
+00c40a40	DESCRIPTIVE	?SetFloat48@CLibpkObject78@@QAEXM@Z	?SetReverbDelay@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	33	0	no relocation	no		
+00c40a70	DESCRIPTIVE	?SetVector18@CListenerState@@QAEXPBVCUnprovenFloat3_00C40970@@@Z	?SetReverbPan@CCodaEnvironment@@QAEXPBU_CVECTOR@@@Z	sdk	CODAApi.lib CodaEnvironment.obj	172	3	content	no		
+00c40b20	DESCRIPTIVE	?SetFloat4C@CLibpkObject78@@QAEXM@Z	?SetSize@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	33	0	no relocation	no		
+00c40b50	DESCRIPTIVE	?SetFloat50@CLibpkObject78@@QAEXM@Z	?SetDiffusion@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	33	0	no relocation	no		
+00c40b80	DESCRIPTIVE	?SetFloat54@CLibpkObject78@@QAEXM@Z	?SetDensity@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	33	0	no relocation	no		
+00c40bb0	DESCRIPTIVE	?SetFloat58@CLibpkObject78@@QAEXM@Z	?SetEchoTime@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	33	0	no relocation	no		
+00c40be0	DESCRIPTIVE	?SetFloat5C@CLibpkObject78@@QAEXM@Z	?SetEchoDepth@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	33	0	no relocation	no		
+00c40c10	DESCRIPTIVE	?SetFloat60@CLibpkObject78@@QAEXM@Z	?SetModulationTime@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	33	0	no relocation	no		
+00c40c40	DESCRIPTIVE	?SetFloat64@CLibpkObject78@@QAEXM@Z	?SetModulationDepth@CCodaEnvironment@@QAEXM@Z	sdk	CODAApi.lib CodaEnvironment.obj	33	0	no relocation	no		
+00c40ca0	DESCRIPTIVE	?SetInteger6C@CListenerState@@QAEXH@Z	?SetLFReference@CCodaEnvironment@@QAEXI@Z	sdk	CODAApi.lib CodaEnvironment.obj	22	0	no relocation	no		
+00c40e40	DESCRIPTIVE	?log10@std@@YAMM@Z		sdk	CODAApi.lib EAX3Translation.obj	11	0	no relocation	yes		candidates: ?log10@@YAMM@Z | _log10f; short body
+00c40e50	DESCRIPTIVE	?pow@std@@YAMMM@Z		sdk	CODAApi.lib EAX2Translation.obj	14	1	import	yes		candidates: ?pow@@YAMMM@Z | _powf
+00c40e60	DESCRIPTIVE	?sal_alog@Coda3DSource@@YAMM@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	75	0	no relocation	yes		candidates: ?ds_alog@@YAMM@Z | ?sal_alog@@YAMM@Z; same shape in retail (its targets differ or are not proven): 00c53b10 00c54a80 00c5c0b0 00c6bf60 00c77690
+00c40ee0	DESCRIPTIVE	?MillibelsToAmplitude_00c40ee0@@YAMJ@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	109	2	content	yes		candidates: ?mBToLinear@@YAMJ@Z | ?sal_levelToGain@@YAMH@Z; same shape in retail (its targets differ or are not proven): 00c53b60 00c54ae0 00c5c130 00c77700
+00c40f50	DESCRIPTIVE	?AmplitudeToMillibels@@YAJM@Z	?sal_gainToLevel@@YAHM@Z	sdk	CODAApi.lib SalOpenAL3DVoice.obj	64	2	content	no		
+00c41310	DESCRIPTIVE	?SetIntMember_00c41310@T@@QAEXH@Z	?SetHrtfMode@CCoda3DSource@@QAEXW4CHRTFMODE@@@Z	sdk	CODAApi.lib Coda3DSource.obj	13	0	no relocation	no	1_collision	short body
+00c41440	DESCRIPTIVE	?SetFloat17C@CLibpkObject1D8@@QAEXM@Z	?SetMaxDistance@CCoda3DSource@@QAEXM@Z	sdk	CODAApi.lib Coda3DSource.obj	42	0	no relocation	no		also in the NR2 / NR3 lists
+00c41470	DESCRIPTIVE	?SetFloat180@CLibpkObject1D8@@QAEXM@Z	?SetMinDistance@CCoda3DSource@@QAEXM@Z	sdk	CODAApi.lib Coda3DSource.obj	42	0	no relocation	no		also in the NR2 / NR3 lists
+00c414a0	DESCRIPTIVE	?SetFloat184@CLibpkObject1D8@@QAEXM@Z	?SetRefDistance@CCoda3DSource@@QAEXM@Z	sdk	CODAApi.lib Coda3DSource.obj	42	0	no relocation	no		also in the NR2 / NR3 lists
+00c414d0	DESCRIPTIVE	?SetFloat188@CLibpkObject1D8@@QAEXM@Z	?SetRolloff@CCoda3DSource@@QAEXM@Z	sdk	CODAApi.lib Coda3DSource.obj	42	0	no relocation	no		also in the NR2 / NR3 lists
+00c41500	DESCRIPTIVE	?SetFloat18C@CLibpkObject1D8@@QAEXM@Z	?SetDoppler@CCoda3DSource@@QAEXM@Z	sdk	CODAApi.lib Coda3DSource.obj	42	0	no relocation	no		also in the NR2 / NR3 lists
+00c41530	DESCRIPTIVE	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	?SetConeInner@CCoda3DSource@@QAEXI@Z	sdk	CODAApi.lib Coda3DSource.obj	31	0	no relocation	no	1_collision	also in the NR2 / NR3 lists
+00c41550	DESCRIPTIVE	?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z	?SetConeOuter@CCoda3DSource@@QAEXI@Z	sdk	CODAApi.lib Coda3DSource.obj	31	0	no relocation	no		also in the NR2 / NR3 lists
+00c41570	DESCRIPTIVE	?SetFloat198@CLibpkObject1D8@@QAEXM@Z	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z	sdk	CODAApi.lib Coda3DSource.obj	42	0	no relocation	no		also in the NR2 / NR3 lists
+00c415a0	DESCRIPTIVE	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	?SetDirect@CCoda3DSource@@QAEXH@Z	sdk	CODAApi.lib Coda3DSource.obj	31	0	no relocation	no	1_collision	also in the NR2 / NR3 lists
+00c415c0	DESCRIPTIVE	?SetWord1A0@CLibpkObject1D8@@QAEXJ@Z	?SetDirectHF@CCoda3DSource@@QAEXH@Z	sdk	CODAApi.lib Coda3DSource.obj	31	0	no relocation	no		also in the NR2 / NR3 lists
+00c415e0	DESCRIPTIVE	?SetFloat154@CLibpkObject1D8@@QAEXM@Z	?SetMacroFx@CCoda3DSource@@QAEXM@Z	sdk	CODAApi.lib Coda3DSource.obj	42	0	no relocation	no		also in the NR2 / NR3 lists
+00c417a0	DESCRIPTIVE	?SetRange@CRangedObject@@QAEXJJ@Z	?SetDistanceCallback@CCoda3DSource@@QAEXP6GMPAX0MI@ZI@Z	sdk	CODAApi.lib Coda3DSource.obj	40	0	no relocation	no		
+00c417f0	DESCRIPTIVE	?SetFlag40000@CLibpkObject1D8@@QAEX_N@Z	?SetHeadRelative@CCoda3DSource@@QAEX_N@Z	sdk	CODAApi.lib Coda3DSource.obj	67	0	no relocation	no		
+00c41840	DESCRIPTIVE	?SetFlag80000@CLibpkObject1D8@@QAEX_N@Z	?SetMaxDistanceMute@CCoda3DSource@@QAEX_N@Z	sdk	CODAApi.lib Coda3DSource.obj	53	0	no relocation	no		
+00c41e40	DESCRIPTIVE	?SetCombatParameters@CCombatant@@QAEXABUSCombatParameters@@@Z	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z	sdk	CODAApi.lib Coda3DSource.obj	368	0	no relocation	no		
+00c42f50	DESCRIPTIVE	?SetGain@CAudioObject@@QAEXM@Z	?SetGain@CCodaSource@@QAEXM@Z	sdk	CODAApi.lib CodaSource.obj	96	2	content	no		
+00c42fe0	DESCRIPTIVE	?CEngine_Enable2DSceneRendering@@YIXPAVCEngine@@M@Z	?SetPitch@CCodaSource@@QAEXM@Z	sdk	CODAApi.lib CodaSource.obj	30	0	no relocation	no		
+00c43000	DESCRIPTIVE	?SetFilterParams@CAudioObject@@QAEXPBUSFilterParams@@@Z	?SetLevelEnvelope@CCodaSource@@QAEXPBU_CLEVELENVELOPE@@@Z	sdk	CODAApi.lib CodaSource.obj	218	0	no relocation	no		
+00c430e0	DESCRIPTIVE	?SetEightFloatParams@CAudioObject@@QAEXPBUSEightFloatParams_00c430e0@@@Z	?SetMultiFuncEnvelope@CCodaSource@@QAEXPBU_CMULTIFUNCENVELOPE@@@Z	sdk	CODAApi.lib CodaSource.obj	189	0	no relocation	no		
+00c431a0	DESCRIPTIVE	?SetVectorParam@CAudioObject@@QAEXPBUSVectorParam_00c431a0@@@Z	?SetPitchLFO@CCodaSource@@QAEXPBU_CPITCHLFO@@@Z	sdk	CODAApi.lib CodaSource.obj	138	0	no relocation	no		
+00c43230	DESCRIPTIVE	?SetFourFloatParams@CAudioObject@@QAEXPBUSFourFloatParams_00c43230@@@Z	?SetMultiFuncLFO@CCodaSource@@QAEXPBU_CMULTIFUNCLFO@@@Z	sdk	CODAApi.lib CodaSource.obj	189	0	no relocation	no		
+00c43330	DESCRIPTIVE	?SetStateCallback@CAudioObject@@QAEXP6GXPAV1@KPAX@Z1@Z	?SetPlayCallback@CCodaSource@@QAEXP6GXPAXII@ZI@Z	sdk	CODAApi.lib CodaSource.obj	23	0	no relocation	no		
+00c43350	DESCRIPTIVE	?SetUnprovenPairE4@CAudioObject@@QAEXPAX0@Z	?SetBufferCallback@CCodaSource@@QAEXP6GXPAX0PBU_CBUFFERDESC@@PAPAX@ZI@Z	sdk	CODAApi.lib CodaSource.obj	23	0	no relocation	no		
+00c44580	DESCRIPTIVE	??0CAIStateGroup_Derived_00c44580@@QAE@XZ	??0CCoda2DSource@@QAE@XZ	sdk	CODAApi.lib Coda2DSource.obj	42	2	landed	no		
+00c445c0	DESCRIPTIVE	?SetValue@CRenderSetting_00c445c0@@QAEXM@Z	?SetPan@CCoda2DSource@@QAEXM@Z	sdk	CODAApi.lib Coda2DSource.obj	39	0	no relocation	no		
+00c445f0	DESCRIPTIVE	?SetSpeakerLevels@C2DAudioObject@@QAEXPBUSSpeakerLevelTable_00c445f0@@@Z	?SetSpeakerLevels@CCoda2DSource@@QAEXPBU_CSPEAKERLEVELS@@@Z	sdk	CODAApi.lib Coda2DSource.obj	142	0	no relocation	no		
+00c44680	DESCRIPTIVE	?SetSpeakerGains@C2DAudioObject@@QAEXPBUSSpeakerGainTable_00c44680@@@Z	?SetSpeakerGains@CCoda2DSource@@QAEXPBU_CSPEAKERGAINS@@@Z	sdk	CODAApi.lib Coda2DSource.obj	151	0	no relocation	no		
+00c44860	DESCRIPTIVE	?SetDirect@C2DAudioObject@@QAEXJ@Z	?SetDirectLevel@CCoda2DSource@@QAEXH@Z	sdk	CODAApi.lib Coda2DSource.obj	28	0	no relocation	no		
+00c44880	DESCRIPTIVE	?SetValue@CRenderSetting_00c44880@@QAEXJ@Z	?SetReverbLevel@CCoda2DSource@@QAEXH@Z	sdk	CODAApi.lib Coda2DSource.obj	28	0	no relocation	no		
+00c4cf80	DESCRIPTIVE	??_GCCodaObject@@UAEPAXI@Z		sdk	CODAApi.lib SalBaseReverb.obj	30	2	landed	yes		candidates: ??_GCSalReverb@@UAEPAXI@Z | ??_GCSalVoice@@UAEPAXI@Z; same shape in retail (its targets differ or are not proven): 00c33020 00c330c0 00c33170 00c3c600 00c3c810 00c3cb00 00c3cbb0 00c3cfc0 00c3e380 00c3e3e0 
+00c52a80	DESCRIPTIVE	_CPUAheadCounterCallback		sdk	CODAApi.lib PerformanceMon.obj	23	0	no relocation	yes	1_collision	candidates: ?QueryCpuPerformanceCounter@CPerformanceMonitor@@AAE_KXZ | ?readTsc@@YA_KXZ; also in the NR2 / NR3 lists
+00c52aa0	DESCRIPTIVE	?IsCpuidSupported@@YAEXZ	?cpuidSupported@@YA_NXZ	sdk	CODAApi.lib SalCpuInfo.obj	29	0	no relocation	no		
+00c52ad0	DESCRIPTIVE	?GetIntelModelName@CCpuInfo@@QBEPBDXZ	?intelProcessorName@@YAPBDPBUCpuInfo@@@Z	sdk	CODAApi.lib SalCpuInfo.obj	29	2	content	no		
+00c52bb0	DESCRIPTIVE	?GetAMDModelName@CCpuInfo@@QBEPBDXZ	?amdProcessorName@@YAPBDPBUCpuInfo@@@Z	sdk	CODAApi.lib SalCpuInfo.obj	29	1	content	no		
+00c52c40	DESCRIPTIVE	?GetCyrixModelName@CCpuInfo@@QBEPBDXZ	?cyrixProcessorName@@YAPBDPBUCpuInfo@@@Z	sdk	CODAApi.lib SalCpuInfo.obj	29	1	content	no		
+00c52c90	DESCRIPTIVE	?GetCentaurModelName@CCpuInfo@@QBEPBDXZ	?idtviaProcessorName@@YAPBDPBUCpuInfo@@@Z	sdk	CODAApi.lib SalCpuInfo.obj	29	1	content	no		
+00c52ce0	DESCRIPTIVE	?MeasureCpuFrequency@@YA_KXZ	?MeasureSpeed@CSalCpuInfo@@CA_JXZ	sdk	CODAApi.lib SalCpuInfo.obj	29	1	import	no		
+00c52da0	DESCRIPTIVE	?RoundCpuSpeed@@YAJJ@Z	?GetNearestSpeedMHz@CSalCpuInfo@@CAII@Z	sdk	CODAApi.lib SalCpuInfo.obj	29	0	no relocation	no		
+00c53260	DESCRIPTIVE	?Initialise@CDirectSoundDevice@@UAE_NPBUGUID@@PAX_N@Z	?Create@CSalOutputConfigDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	sdk	CODAApi.lib SalOutputConfigDS.obj	67	4	import/landed	no		
+00c53310	DESCRIPTIVE	?Uninitialise@CDirectSoundDevice_00c53310@@QAEXXZ	?Release@CSalOutputConfigDs@@UAEXXZ	sdk	CODAApi.lib SalOutputConfigDS.obj	38	1	import	no		
+00c53410	DESCRIPTIVE	?SetRoom@CUnprovenReverbParameters@@QAEXJ@Z	?SetLevel@CHLRvbParams@@QAEXH@Z	sdk	CODAApi.lib SalSwReverb.obj	13	0	no relocation	no		short body
+00c53420	DESCRIPTIVE	?SetRoomHF@CUnprovenReverbParameters@@QAEXJ@Z	?SetLevelLF@CHLRvbParams@@QAEXH@Z	sdk	CODAApi.lib SalSwReverb.obj	13	0	no relocation	no		short body
+00c53430	DESCRIPTIVE	?SetRoomLF@CUnprovenReverbParameters@@QAEXJ@Z	?SetLevelHF@CHLRvbParams@@QAEXH@Z	sdk	CODAApi.lib SalSwReverb.obj	16	0	no relocation	no		
+00c53b10	DESCRIPTIVE	?Pow10@@YAMM@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	75	0	no relocation	yes		candidates: ?ds_alog@@YAMM@Z | ?sal_alog@@YAMM@Z; same shape in retail (its targets differ or are not proven): 00c40e60 00c54a80 00c5c0b0 00c6bf60 00c77690
+00c53b60	DESCRIPTIVE	?MillibelsToAmplitude_00c53b60@@YAMJ@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	109	2	content	yes		candidates: ?mBToLinear@@YAMJ@Z | ?sal_levelToGain@@YAMH@Z; same shape in retail (its targets differ or are not proven): 00c40ee0 00c54ae0 00c5c130 00c77700
+00c54a80	DESCRIPTIVE	?sal_alog@SalSw3DVoice@@YAMM@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	75	0	no relocation	yes		candidates: ?ds_alog@@YAMM@Z | ?sal_alog@@YAMM@Z; same shape in retail (its targets differ or are not proven): 00c40e60 00c53b10 00c5c0b0 00c6bf60 00c77690
+00c55660	DESCRIPTIVE	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSalSw3DVoice@@UAEPAXI@Z	sdk	CODAApi.lib SalSw3DVoice.obj	30	2	landed	no	1_collision	same shape in retail (its targets differ or are not proven): 00c33020 00c330c0 00c33170 00c3c600 00c3c810 00c3cb00 00c3cbb0 00c3cfc0 00c3e380 00c3e3e0 ; also in the NR2 / NR3 lists
+00c55750	DESCRIPTIVE	_StringCopyWorkerA@12	?StringCopyWorkerA@@YGJPADIPBD@Z	sdk	CODAApi.lib SalOpenAL.obj	77	0	no relocation	no		
+00c56090	DESCRIPTIVE	_StringCatWorkerA@12	?StringCatWorkerA@@YGJPADIPBD@Z	sdk	CODAApi.lib SalOpenAL.obj	84	1	self-match	no		
+00c57f20	DESCRIPTIVE	?MixAddFloat@CMixBuffer@@UAEXPBMPAJ@Z	?MixFrame@CSalMixer@@UAEXPBMPAH@Z	sdk	CODAApi.lib SalMixer.obj	53	0	no relocation	no		
+00c58000	DESCRIPTIVE	?MixAdd32@CMixBuffer@@UAEXPBJPAJ@Z	?MixFrame@CSalMixer@@UAEXPBHPAH@Z	sdk	CODAApi.lib SalMixer.obj	59	0	no relocation	no		
+00c580c0	DESCRIPTIVE	?MixAdd16@CMixBuffer@@UAEXPBFPAJG@Z	?MixFrame@CSalMixer@@UAEXPBFPAHG@Z	sdk	CODAApi.lib SalMixer.obj	116	0	no relocation	no		
+00c58140	DESCRIPTIVE	?MixAdd16Ramp@CMixBuffer@@UAEXPBFPAJGF@Z	?MixFrameFade@CSalMixer@@UAEXPBFPAHGF@Z	sdk	CODAApi.lib SalMixer.obj	137	0	no relocation	no		
+00c592d0	DESCRIPTIVE	?Clear@CLimiter@@QAEXXZ	?Reset@CSalLimiter@@QAEXXZ	sdk	CODAApi.lib SalLimiter.obj	29	0	no relocation	no		
+00c592f0	DESCRIPTIVE	?UpdateEnvelope@CLimiter@@QAEXXZ	?ProcessAGCSample@CSalLimiter@@AAEXXZ	sdk	CODAApi.lib SalLimiter.obj	208	5	content	no		
+00c593c0	DESCRIPTIVE	?Process@CLimiter@@QAEXPAFKPBJJ@Z	?ProcessFrame@CSalLimiter@@QAEXPAFIPBHI@Z	sdk	CODAApi.lib SalLimiter.obj	432	4	content/self-match	no		
+00c59890	DESCRIPTIVE	?UpdateVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	?CalcPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	sdk	CODAApi.lib SalBaseVoice.obj	70	0	no relocation	no		
+00c59c20	DESCRIPTIVE	?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	?InitLevelEnvelope@CSalBaseVoice@@IAEXPBU_CLEVELENVELOPE@@@Z	sdk	CODAApi.lib SalBaseVoice.obj	56	1	landed	no		
+00c59c60	DESCRIPTIVE	?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	sdk	CODAApi.lib SalBaseVoice.obj	70	3	content/landed	no		
+00c59d40	DESCRIPTIVE	?LinearRampStep@@YAMMMM@Z	?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z	sdk	CODAApi.lib SalBaseVoice.obj	60	2	content/landed	no		
+00c59d80	DESCRIPTIVE	?ExponentialDecayStep@@YAMMM@Z	?CalcExpDelta@CSalBaseVoice@@KAMMM@Z	sdk	CODAApi.lib SalBaseVoice.obj	70	4	content/landed	no		
+00c59de0	DESCRIPTIVE	?OctaveRampStep@@YAMMMM@Z	?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z	sdk	CODAApi.lib SalBaseVoice.obj	64	4	content/import/landed	no		
+00c59e20	DESCRIPTIVE	?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	?CalcLevelEnvelope@CSalBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	sdk	CODAApi.lib SalBaseVoice.obj	70	2	content	no		
+00c59fc0	DESCRIPTIVE	?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	?InitPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	sdk	CODAApi.lib SalBaseVoice.obj	37	2	landed/self-match	no		
+00c5a480	DESCRIPTIVE	?UpdateEnvelope@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	sdk	CODAApi.lib SalSwBaseVoice.obj	118	3	content/self-match	no		
+00c5c0b0	DESCRIPTIVE	?sal_alog@SalSw2DVoice@@YAMM@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	75	0	no relocation	yes		candidates: ?ds_alog@@YAMM@Z | ?sal_alog@@YAMM@Z; same shape in retail (its targets differ or are not proven): 00c40e60 00c53b10 00c54a80 00c6bf60 00c77690
+00c5c130	DESCRIPTIVE	?MillibelsToAmplitude_00c5c130@@YAMJ@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	109	2	content	yes	1_collision	candidates: ?mBToLinear@@YAMJ@Z | ?sal_levelToGain@@YAMH@Z; same shape in retail (its targets differ or are not proven): 00c40ee0 00c53b60 00c54ae0 00c77700
+00c5c980	DESCRIPTIVE	?SpeakerToChannelIndex@@YAJK@Z	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z	sdk	CODAApi.lib SalSw2DVoice.obj	24	2	content	no	2_wrong_binding	
+00c5d2e0	DESCRIPTIVE	?AccumulateFloatBlockSSE2@@YAXPBMPAJ@Z	?sse2MixFloat@@YAXPBMPAH@Z	sdk	CODAApi.lib SalMixerSSE2.obj	141	0	no relocation	no		
+00c5d370	DESCRIPTIVE	?AddInt128Block@@YAXPBJPAJ@Z	?sse2MixInt@@YAXPBHPAH@Z	sdk	CODAApi.lib SalMixerSSE2.obj	84	0	no relocation	no		
+00c5d3f0	DESCRIPTIVE	?AddInt128Block_00c5d3f0@@YGXPBJPAJ@Z		sdk	CODAApi.lib SalMixerSSE2.obj	86	0	no relocation	yes		candidates: ?MixFrame@CSalMixerLimiterSSE2@@UAEXPBHPAH@Z | ?MixFrame@CSalMixerSSE2@@UAEXPBHPAH@Z; same shape in retail (its targets differ or are not proven): 00c5d4b0
+00c5d490	DESCRIPTIVE	?MixAddFloat@CVtable_012b5de0@@UAEXPBMPAJ@Z		sdk	CODAApi.lib SalMixerSSE2.obj	21	1	self-match	yes		candidates: ?MixFrame@CSalMixerLimiterSSE2@@UAEXPBMPAH@Z | ?MixFrame@CSalMixerSSE2@@UAEXPBMPAH@Z
+00c5d4b0	DESCRIPTIVE	?AddInt128Block_00c5d4b0@@YGXPBJPAJ@Z		sdk	CODAApi.lib SalMixerSSE2.obj	86	0	no relocation	yes		candidates: ?MixFrame@CSalMixerLimiterSSE2@@UAEXPBHPAH@Z | ?MixFrame@CSalMixerSSE2@@UAEXPBHPAH@Z; same shape in retail (its targets differ or are not proven): 00c5d3f0
+00c5d550	DESCRIPTIVE	??0CFireEffectCreationSet@@QAE@XZ	??0CSalMutex@@QAE@XZ	sdk	CODAApi.lib SalMutex.obj	23	2	import/self-match	no		also in the NR2 / NR3 lists
+00c5d570	DESCRIPTIVE	??1CCriticalSectionOwner_012B8FC8@@QAE@XZ	??1CSalMutex@@UAE@XZ	sdk	CODAApi.lib SalMutex.obj	17	2	import/self-match	no	2_wrong_binding	also in the NR2 / NR3 lists
+00c5d5b0	DESCRIPTIVE	??_GCVtable_012b8fc8@@UAEPAXI@Z	??_GCSalMutex@@UAEPAXI@Z	sdk	CODAApi.lib SalMutex.obj	41	3	import/landed/self-match	no		also in the NR2 / NR3 lists
+00c5d5f0	DESCRIPTIVE	?Initialize@CAudioWaveOut@@UAE_NPBXPAX_N@Z	?Create@CSalOutputMM@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	sdk	CODAApi.lib SalOutputMM.obj	14	1	import	no		
+00c5d610	DESCRIPTIVE	?Close@CWaveOutDevice@@UAEXXZ	?ReleaseBuffer@CSalOutputMM@@UAEXXZ	sdk	CODAApi.lib SalOutputMM.obj	121	5	import/landed	no		
+00c5d690	DESCRIPTIVE	?IsBelow_00c5d690@CClass_00c5d690@@QAEJXZ	?FrameIsReady@CSalOutputMM@@UAE_NXZ	sdk	CODAApi.lib SalOutputMM.obj	11	0	no relocation	no		short body
+00c5d6a0	DESCRIPTIVE	?LockChunk@CAudioWaveOut@@UAEPAXXZ	?FrameLock@CSalOutputMM@@UAEPAXXZ	sdk	CODAApi.lib SalOutputMM.obj	13	0	no relocation	no		short body
+00c5dfd0	DESCRIPTIVE	??0CKsObject@@QAE@XZ	??0CSalFile@@QAE@XZ	sdk	CODAApi.lib SalOutputKS.obj	16	1	landed	no		
+00c5dfe0	DESCRIPTIVE	?IsValid@CKsObject@@QAEHXZ	?IsOpen@CSalFile@@QBE_NXZ	sdk	CODAApi.lib SalOutputKS.obj	12	0	no relocation	no		short body
+00c5e000	DESCRIPTIVE	?WriteStream@CKsObject@@QAEHPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	sdk	CODAApi.lib SalOutputKS.obj	72	1	import	no		
+00c5e050	DESCRIPTIVE	?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z	sdk	CODAApi.lib SalOutputKS.obj	109	1	import	no		
+00c5e130	DESCRIPTIVE	?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ		sdk	CODAApi.lib SalOutputKS.obj	26	1	import	yes	2_wrong_binding	candidates: ?Close@CSalEvent@@QAEXXZ | ?Close@CSalThread@@QAEXXZ; same shape in retail (its targets differ or are not proven): 00c5e1c0 00c73800; also in the RC2 PROPOSALS or NAME_FIXES
+00c5e180	DESCRIPTIVE	?Create@CThread@@QAE_NP6GKPAX@Z00KK@Z	?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z	sdk	CODAApi.lib SalOutputKS.obj	54	1	import	no		
+00c5e1c0	DESCRIPTIVE	?Close@CThread@@QAEXXZ		sdk	CODAApi.lib SalOutputKS.obj	26	1	import	yes		candidates: ?Close@CSalEvent@@QAEXXZ | ?Close@CSalThread@@QAEXXZ; same shape in retail (its targets differ or are not proven): 00c5e130 00c73800; also in the RC2 PROPOSALS or NAME_FIXES
+00c5e2a0	DESCRIPTIVE	?IsBelow_00c5e2a0@CClass_00c5e2a0@@QAEJXZ	?FrameIsReady@CSalOutputKS@@UAE_NXZ	sdk	CODAApi.lib SalOutputKS.obj	11	0	no relocation	no		short body
+00c5e3f0	DESCRIPTIVE	?Reset@CVtable_012b90d4_00c5ec50@@QAEXPAX@Z	?Attach@CSalFile@@QAEXPAX@Z	sdk	CODAApi.lib SalOutputKS.obj	47	1	import	no		
+00c5edf0	DESCRIPTIVE	?VecDel@T@@QAEPAXI@Z	??_GCSalOutputKS@@UAEPAXI@Z	sdk	CODAApi.lib SalOutputKS.obj	30	2	landed	no	1_collision	same shape in retail (its targets differ or are not proven): 00c33020 00c330c0 00c33170 00c3c600 00c3c810 00c3cb00 00c3cbb0 00c3cfc0 00c3e380 00c3e3e0 ; also in the NR2 / NR3 lists
+00c60450	DESCRIPTIVE	?ClampFloatProperty@CEAXListener@@QAEJPAMMMH@Z	?CheckFloatParam@CEAXBuffer@@AAEHAAMMMH@Z	sdk	CODAApi.lib EAXBuffer.obj	52	1	import	no		
+00c633c0	DESCRIPTIVE	?SetDecayTime@CEAXListener@@QAEJKM_N0@Z	?SetEAX4ReverbDecayTime@CEAXListener@@AAEHKM_N0@Z	sdk	CODAApi.lib EAX4Translation.obj	29	0	no relocation	no		
+00c63750	DESCRIPTIVE	?SetReflectionsPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z		sdk	CODAApi.lib EAX4Translation.obj	30	1	import	yes		candidates: ?SetEAX4ReverbReflectionsPan@CEAXListener@@AAEHKU_EAXVECTOR@@@Z | ?SetEAX4ReverbReverbPan@CEAXListener@@AAEHKU_EAXVECTOR@@@Z; same shape in retail (its targets differ or are not proven): 00c639a0
+00c639a0	DESCRIPTIVE	?SetReverbPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z		sdk	CODAApi.lib EAX4Translation.obj	30	1	import	yes		candidates: ?SetEAX4ReverbReflectionsPan@CEAXListener@@AAEHKU_EAXVECTOR@@@Z | ?SetEAX4ReverbReverbPan@CEAXListener@@AAEHKU_EAXVECTOR@@@Z; same shape in retail (its targets differ or are not proven): 00c63750
+00c63a60	DESCRIPTIVE	?SetEchoTime@CEAXListener@@QAEJKM_N0@Z	?SetEAX4ReverbEchoTime@CEAXListener@@AAEHKM_N0@Z	sdk	CODAApi.lib EAX4Translation.obj	29	0	no relocation	no		
+00c63bc0	DESCRIPTIVE	?SetModulationTime@CEAXListener@@QAEJKM_N0@Z	?SetEAX4ReverbModulationTime@CEAXListener@@AAEHKM_N0@Z	sdk	CODAApi.lib EAX4Translation.obj	29	0	no relocation	no		
+00c647b0	DESCRIPTIVE	?SetObstructionParameters@CEAXBuffer@@QAEJPBU_EAXOBSTRUCTIONPROPERTIES@@@Z	?SetEAX4SourceObstructionParameters@CEAXBuffer@@AAEHPAU_EAXOBSTRUCTIONPROPERTIES@@@Z	sdk	CODAApi.lib EAX4Translation.obj	30	1	content	no		
+00c64840	DESCRIPTIVE	?SetOcclusionParameters@CEAXBuffer@@QAEJPBU_EAXOCCLUSIONPROPERTIES@@@Z	?SetEAX4SourceOcclusionParameters@CEAXBuffer@@AAEHPAU_EAXOCCLUSIONPROPERTIES@@@Z	sdk	CODAApi.lib EAX4Translation.obj	30	0	no relocation	no		
+00c64940	DESCRIPTIVE	?SetExclusionParameters@CEAXBuffer@@QAEJPBU_EAXEXCLUSIONPROPERTIES@@@Z	?SetEAX4SourceExclusionParameters@CEAXBuffer@@AAEHPAU_EAXEXCLUSIONPROPERTIES@@@Z	sdk	CODAApi.lib EAX4Translation.obj	30	1	content	no		
+00c64b00	DESCRIPTIVE	?SetObstructionLFRatio@CEAXBuffer@@QAEJM@Z	?SetEAX4SourceObstructionLFRatio@CEAXBuffer@@AAEHM@Z	sdk	CODAApi.lib EAX4Translation.obj	30	2	content	no		same shape in retail (its targets differ or are not proven): 00c64db0 00c64e20 00c64e90 00c64f00
+00c64bb0	DESCRIPTIVE	?SetOcclusionLFRatio@CEAXBuffer@@QAEJM@Z		sdk	CODAApi.lib EAX4Translation.obj	30	2	content	yes		candidates: ?SetEAX4SourceExclusionLFRatio@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceOcclusionLFRatio@CEAXBuffer@@AAEHM@Z; same shape in retail (its targets differ or are not proven): 00c64c10 00c64c70 00c64d10
+00c64c10	DESCRIPTIVE	?SetOcclusionRoomRatio@CEAXBuffer@@QAEJM@Z		sdk	CODAApi.lib EAX4Translation.obj	30	2	content	yes		candidates: ?SetEAX4SourceOcclusionDirectRatio@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceOcclusionRoomRatio@CEAXBuffer@@AAEHM@Z; same shape in retail (its targets differ or are not proven): 00c64bb0 00c64c70 00c64d10
+00c64c70	DESCRIPTIVE	?SetOcclusionDirectRatio@CEAXBuffer@@QAEJM@Z		sdk	CODAApi.lib EAX4Translation.obj	30	2	content	yes		candidates: ?SetEAX4SourceOcclusionDirectRatio@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceOcclusionRoomRatio@CEAXBuffer@@AAEHM@Z; same shape in retail (its targets differ or are not proven): 00c64bb0 00c64c10 00c64d10
+00c64d10	DESCRIPTIVE	?SetExclusionLFRatio@CEAXBuffer@@QAEJM@Z		sdk	CODAApi.lib EAX4Translation.obj	30	2	content	yes		candidates: ?SetEAX4SourceExclusionLFRatio@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceOcclusionLFRatio@CEAXBuffer@@AAEHM@Z; same shape in retail (its targets differ or are not proven): 00c64bb0 00c64c10 00c64c70
+00c64db0	DESCRIPTIVE	?SetDopplerFactor@CEAXBuffer@@QAEJM@Z		sdk	CODAApi.lib EAX4Translation.obj	30	2	content	yes		candidates: ?SetEAX4SourceAirAbsorptionFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceDopplerFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceRolloffFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceRoomRolloffFactor@CEAXBuffer@@AAEHM@Z; same shape in retail (its targets differ or are not proven): 00c64b00 00c64e20 00c64e90 00c64f00
+00c64e20	DESCRIPTIVE	?SetRolloffFactor@CEAXBuffer@@QAEJM@Z		sdk	CODAApi.lib EAX4Translation.obj	30	2	content	yes		candidates: ?SetEAX4SourceAirAbsorptionFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceDopplerFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceRolloffFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceRoomRolloffFactor@CEAXBuffer@@AAEHM@Z; same shape in retail (its targets differ or are not proven): 00c64b00 00c64db0 00c64e90 00c64f00
+00c64e90	DESCRIPTIVE	?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z		sdk	CODAApi.lib EAX4Translation.obj	30	2	content	yes		candidates: ?SetEAX4SourceAirAbsorptionFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceDopplerFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceRolloffFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceRoomRolloffFactor@CEAXBuffer@@AAEHM@Z; same shape in retail (its targets differ or are not proven): 00c64b00 00c64db0 00c64e20 00c64f00
+00c64f00	DESCRIPTIVE	?SetAirAbsorptionFactor@CEAXBuffer@@QAEJM@Z		sdk	CODAApi.lib EAX4Translation.obj	30	2	content	yes		candidates: ?SetEAX4SourceAirAbsorptionFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceDopplerFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceRolloffFactor@CEAXBuffer@@AAEHM@Z | ?SetEAX4SourceRoomRolloffFactor@CEAXBuffer@@AAEHM@Z; same shape in retail (its targets differ or are not proven): 00c64b00 00c64db0 00c64e20 00c64e90
+00c65170	DESCRIPTIVE	?SetAllSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEALLSENDPROPERTIES@@K@Z	?SetEAX4SourceAllSendParameters@CEAXBuffer@@AAEHPAXK@Z	sdk	CODAApi.lib EAX4Translation.obj	29	0	no relocation	no		
+00c67430	DESCRIPTIVE	?SetSlotFlags@CEAXListener@@QAEJKK@Z	?SetEAX4FXSlotFlags@CEAXListener@@AAEHKK@Z	sdk	CODAApi.lib EAX4Translation.obj	30	0	no relocation	no		
+00c67c00	DESCRIPTIVE	?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z	?SetEAX4SourceAll@CEAXBuffer@@AAEHPAU_EAXSOURCEPROPERTIES@@@Z	sdk	CODAApi.lib EAX4Translation.obj	30	0	no relocation	no		
+00c689b0	DESCRIPTIVE	?SetSlotProperty@CEAXListener@@QAEJKABU_EAXFXSLOTPROPERTIES@@@Z	?SetEAX4FXSlotAll@CEAXListener@@AAEHKPAU_EAXFXSLOTPROPERTIES@@@Z	sdk	CODAApi.lib EAX4Translation.obj	30	0	no relocation	no		
+00c68a50	DESCRIPTIVE	?SetEnvironment@CEAXListener@@QAEJKK@Z	?SetEAX4ReverbEnvironment@CEAXListener@@AAEHKK@Z	sdk	CODAApi.lib EAX4Translation.obj	28	0	no relocation	no		
+00c68d70	DESCRIPTIVE	?SetReverbAllParameters@CEAXListener@@QAEJKPBU_EAXREVERBPROPERTIES@@@Z	?SetEAX4ReverbAll@CEAXListener@@AAEHKPAU_EAXREVERBPROPERTIES@@@Z	sdk	CODAApi.lib EAX4Translation.obj	30	1	self-match	no		
+00c6a3d0	DESCRIPTIVE	?Shutdown@CReverbProcessor@@QAEXXZ	?Destroy@CFloatReverbDspEngine@@QAEXXZ	sdk	CODAApi.lib FloatReverbDspEngine.obj	58	3	landed/self-match	no		
+00c6af50	DESCRIPTIVE	?UpdateProgress@CStreamProgressMonitor@@QAE_NPAX_N0J@Z	?Process@CFloatReverbEngine@@QAE_NPAX_NPAPAXI@Z	sdk	CODAApi.lib FloatReverbEngine.obj	100	0	no relocation	no		
+00c6b240	DESCRIPTIVE	_FtoL	?sal_round@@YAHM@Z	sdk	CODAApi.lib SalSw3DVoice.obj	13	0	no relocation	no		short body
+00c6bf60	DESCRIPTIVE	?sal_alog@SalIIRFilter@@YAMM@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	75	0	no relocation	yes		candidates: ?ds_alog@@YAMM@Z | ?sal_alog@@YAMM@Z; same shape in retail (its targets differ or are not proven): 00c40e60 00c53b10 00c54a80 00c5c0b0 00c77690
+00c6caf0	DESCRIPTIVE	?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z	?MixFadeIn@CSalRenderPanDelay@@CAXPBFPBUFilterPanDelay@@PAH@Z	sdk	CODAApi.lib SalRenderPanDelay.obj	139	0	no relocation	no		
+00c6cb80	DESCRIPTIVE	?MixDelayTapRampDown@@YAXPBFPBUSDelayTap@@PAJ@Z	?MixFadeOut@CSalRenderPanDelay@@CAXPBFPBUFilterPanDelay@@PAH@Z	sdk	CODAApi.lib SalRenderPanDelay.obj	143	0	no relocation	no		
+00c6cc10	DESCRIPTIVE	?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z	?Mix@CSalRenderPanDelay@@CAXPBFIPBUFilterPanDelay@@PAH@Z	sdk	CODAApi.lib SalRenderPanDelay.obj	76	0	no relocation	no		
+00c6d350	DESCRIPTIVE	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z		sdk	CODAApi.lib SalSw3DVoice.obj	30	2	landed	yes	1_collision	candidates: ??_GCSalRenderPanDelayMMX@@UAEPAXI@Z | ??_GCSalRenderPanDelaySSE2@@UAEPAXI@Z; same shape in retail (its targets differ or are not proven): 00c33020 00c330c0 00c33170 00c3c600 00c3c810 00c3cb00 00c3cbb0 00c3cfc0 00c3e380 00c3e3e0 ; also in the NR2 / NR3 lists
+00c6e1d0	DESCRIPTIVE	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z		sdk	CODAApi.lib SalSw3DVoice.obj	30	2	landed	yes	1_collision	candidates: ??_GCSalRenderPanMMX@@UAEPAXI@Z | ??_GCSalRenderPanSSE2@@UAEPAXI@Z; same shape in retail (its targets differ or are not proven): 00c33020 00c330c0 00c33170 00c3c600 00c3c810 00c3cb00 00c3cbb0 00c3cfc0 00c3e380 00c3e3e0 ; also in the NR2 / NR3 lists
+00c6ecb0	DESCRIPTIVE	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z		sdk	CODAApi.lib SalSw3DVoice.obj	30	2	landed	yes	1_collision	candidates: ??_GCSalRenderDisableMMX@@UAEPAXI@Z | ??_GCSalRenderDisableSSE2@@UAEPAXI@Z; same shape in retail (its targets differ or are not proven): 00c33020 00c330c0 00c33170 00c3c600 00c3c810 00c3cb00 00c3cbb0 00c3cfc0 00c3e380 00c3e3e0 ; also in the NR2 / NR3 lists
+00c71420	DESCRIPTIVE	??0CUnprovenMixerVolumeControl_00c71420@@QAE@XZ	??0CSalSysMixerCtrl@@QAE@XZ	sdk	CODAApi.lib SalSysMixerCtrl.obj	16	0	no relocation	no		
+00c715d0	DESCRIPTIVE	?CloseAndCleanup@CAudioMixer@@QAEXXZ	?Release@CSalSysMixerCtrl@@QAEXXZ	sdk	CODAApi.lib SalSysMixerCtrl.obj	105	2	import	no		
+00c72200	DESCRIPTIVE	?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z	?CalcLevelEnvelope@CSalOpenALVoice@@AAE_NPBU_CLEVELENVELOPE@@_N_J@Z	sdk	CODAApi.lib SalOpenALVoice.obj	93	2	content	no		
+00c73fc0	DESCRIPTIVE	?Scale@CDspOps@@UAEXPAMMI@Z	?ScaleSamples@CReverbFns@@UAEXPAMMI@Z	sdk	CODAApi.lib ReverbFns_SSE.obj	104	0	no relocation	no		
+00c74030	DESCRIPTIVE	?ScaleCopy@CDspOps@@UAEXPAMPBMMI@Z	?ScaleSamples@CReverbFns@@UAEXPAMPBMMI@Z	sdk	CODAApi.lib ReverbFns_SSE.obj	119	0	no relocation	no		
+00c740b0	DESCRIPTIVE	?ScaleRamp@CDspOps@@UAEXPAMMMI@Z	?ScaleSamples@CReverbFns@@UAEXPAMMMI@Z	sdk	CODAApi.lib ReverbFns_SSE.obj	120	0	no relocation	no		
+00c74130	DESCRIPTIVE	?ScaleRampCopy@CDspOps@@UAEXPAMPBMMMI@Z	?ScaleSamples@CReverbFns@@UAEXPAMPBMMMI@Z	sdk	CODAApi.lib ReverbFns_SSE.obj	130	0	no relocation	no		
+00c741c0	DESCRIPTIVE	?Add@CDspOps@@UAEXPAMPBMI@Z	?AddSamples@CReverbFns@@UAEXPAMPBMI@Z	sdk	CODAApi.lib ReverbFns_SSE.obj	107	0	no relocation	no		
+00c74230	DESCRIPTIVE	?Mix@CDspOps@@UAEXPAMPBMMI@Z	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMI@Z	sdk	CODAApi.lib ReverbFns_SSE.obj	129	0	no relocation	no		
+00c742c0	DESCRIPTIVE	?MixRamp@CDspOps@@UAEXPAMPBMMMI@Z	?ScaleAddSamples@CReverbFns@@UAEXPAMPBMMMI@Z	sdk	CODAApi.lib ReverbFns_SSE.obj	145	0	no relocation	no		
+00c77410	DESCRIPTIVE	?StartBlend@CVtable_012bf0c8@@QAEXXZ	?StartFading@CReverbDspEngine@@AAEXXZ	sdk	CODAApi.lib ReverbDspEngine.obj	19	0	no relocation	no		
+00c77430	DESCRIPTIVE	?StopBlend@CVtable_012bf0c8@@QAEXXZ	?StopFading@CReverbDspEngine@@AAEXXZ	sdk	CODAApi.lib ReverbDspEngine.obj	14	0	no relocation	no		short body
+00c77470	DESCRIPTIVE	?ReleaseBlock@CVtable_012bf0c8@@QAEXXZ	?DestroyParameterBuffers@CReverbDspEngine@@IAEXXZ	sdk	CODAApi.lib ReverbDspEngine.obj	42	1	landed	no		
+00c774a0	DESCRIPTIVE	?SetSettings@CVtable_012bf0c8@@UAEXPBX_N@Z	?Commit@CReverbDspEngine@@UAEXPAX_N@Z	sdk	CODAApi.lib ReverbDspEngine.obj	67	0	no relocation	no		
+00c774f0	DESCRIPTIVE	?CommitAndProcess_00c774f0@CVtable_012bf0c8@@UAE_NPBM_NPBQBMK@Z	?Process@CReverbDspEngine@@UAE_NPAX_NPAPAXI@Z	sdk	CODAApi.lib ReverbDspEngine.obj	160	0	no relocation	no		
+00c775e0	DESCRIPTIVE	?AllocatePlanes@CMixerStream@@QAE_NXZ	?CreateParameterBuffers@CReverbDspEngine@@IAE_NXZ	sdk	CODAApi.lib ReverbDspEngine.obj	109	2	landed	no		
+00c77690	DESCRIPTIVE	?ds_alog@FloatReverbParameterTranslator@@YAMM@Z		sdk	CODAApi.lib FloatReverbParameterTranslator.obj	75	0	no relocation	yes		candidates: ?ds_alog@@YAMM@Z | ?sal_alog@@YAMM@Z; same shape in retail (its targets differ or are not proven): 00c40e60 00c53b10 00c54a80 00c5c0b0 00c6bf60
+00c77770	DESCRIPTIVE	?M@C_00c77770@@QAEPAU1@XZ	??0CFloatReverbParameterTranslator@@QAE@XZ	sdk	CODAApi.lib FloatReverbParameterTranslator.obj	10	0	no relocation	no		short body
+00c77780	DESCRIPTIVE	?M@C_00c77780@@QAEXK@Z	?Create@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbConstants@@@Z	sdk	CODAApi.lib FloatReverbParameterTranslator.obj	10	0	no relocation	no		short body
