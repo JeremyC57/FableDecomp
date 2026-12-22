@@ -1,0 +1,4 @@
+00c3ff90	_filter3dGetIndex	RELOCATION_MATCH	_filter3dGetIndex
+00c6bdc0	?macroFXGetITD@@YAIMM@Z	RELOCATION_MATCH	?macroFXGetITD@@YAIMM@Z
+00c400d0	_filter3dGetFilterPair	RELOCATION_MATCH	_filter3dGetFilterPair
+00c33770	?InitTimerGlobals@@YAXXZ	RELOCATION_MATCH	?InitTimerGlobals@@YAXXZ
