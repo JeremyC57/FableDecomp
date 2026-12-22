@@ -1,0 +1,7 @@
+address	verdict
+00b3acd0	GATE2 BAD (NOTE lines for the unit's own copy of ??_GCEnginePrimitiveHandle (a base class copy); logs/vt_00b3acd0.expected)
+00b8ffe0	GATE2 BAD (retail vftable not found only for the file-local scaffolding class CConcretePrimitive_00b8ffe0, which has no table in retail; logs/vt_00b8ffe0.expected)
+00bae160	GATE2 BAD (the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; NOTE lines for the unit's own copy of ??_GCEnginePrimitiveHandle (a base class copy); logs/vt_00bae160.expected)
+00be8d90	GATE2 BAD (retail vftable not found only for the file-local scaffolding class CConcreteSubNode_00be8d90, which has no table in retail; logs/vt_00be8d90.expected)
+00bf8c60	GATE2 BAD (retail vftable not found only for the file-local scaffolding class CConcreteResource_00bf8c60, which has no table in retail; logs/vt_00bf8c60.expected)
+00bf8ce0	GATE2 BAD (the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; logs/vt_00bf8ce0.expected)
