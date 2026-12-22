@@ -55,3 +55,23 @@
 
 STATUS: READY TO TRY (compile the owner file first; then the 20 parts are a mechanical change)
 CHECKED AT 5af3fec296
+ADDED 15:34 (main, from B7): thin row 00c77650 (??_G of CVtable_012bf0c8) moves here from CODA_DTORS. Its parent is the constructor 00c77440, once that file declares the class's virtual destructor and slots 1 to 4: the constructor still matches and the ??_G calls the class's own destructor 00c775a0 with retail's 30 bytes (tried by B7; drafts in from_b7/). As 00c77440 is written today the ??_G calls the BASE destructor 00c74450, which is wrong. Not of 00c775a0 (75 bytes, destructor expanded). The table has no RTTI: a VT record is needed.
+
+## ADDED (SR29): the tables 012bf050 and 012bf0c8, slot by slot
+B7's note above is right: read in the exe, 00c77650 calls 00c775a0 and 00bfe9bc, and 00c77440 calls 00c74420. from_b7/00c77440.cpp still had the old local base; src/00c77440.cpp now has the header base of this sheet AND the slots. Compile that one again.
+- 012bf050 (1 slot): 0 = 00c74480, present ??_GCVtable_012BF050, right ??_GCReverbDspProcessor@@UAEPAXI@Z (in this sheet already). No problem.
+- 012bf0c8 (5 slots; SDK table ??_7CReverbDspEngine@@6B@):
+| slot | row | present self | name after this kit | SDK name (same body) |
+|---|---|---|---|---|
+| 0 | 00c77650 | ?VecDel@T@@QAEPAXI@Z | ??_GCVtable_012bf0c8@@UAEPAXI@Z | ??_GCReverbDspEngine@@UAEPAXI@Z (SDK expands the destructor there) |
+| 1 | 00c774a0 | ?SetSettings@CVtable_012bf0c8@@UAEXPBX_N@Z | same | ?Commit@CReverbDspEngine@@UAEXPAX_N@Z |
+| 2 | 00c774f0 | ?CommitAndProcess_00c774f0@CVtable_012bf0c8@@UAE_NPBM_NPBQBMK@Z | same | ?Process@CReverbDspEngine@@UAE_NPAX_NPAPAXI@Z |
+| 3 | 00c77590 | ?DoNothing_00c77590@T@@QAEXXZ | ?Clear@CVtable_012bf0c8@@UAEXXZ | ?Clear@CReverbDspEngine@@UAEXXZ |
+| 4 | __purecall (library) | - | same | __purecall (?ProcessReverb@..) |
+- THE SAME PROBLEM, in slot 3: the class text calls it `v03`, a name no row has. Three units emit the table: 00c77440 (new), 00c775a0, 00c77470. Fix: all three say `Clear`, and 00c77590 takes that name (drafts in src/). New rows: 00c77650, 00c77590, 00c77470.
+- 00c774f0 also says v03 in its text but emits no table; leave it. The new local model in 00c77590 is one file; no shared header has that class name.
+- Derived table 012b9594 has the problem too, but only 00c6a9f0 emits it (it says v01, v02, v03). Not part of this kit: right slots are 00c6a9f0, 00c774a0, 00c774f0, 00c69b60 (?Clear@CFloatReverbDspEngine), 00c6a5d0 (?ProcessReverb@CFloatReverbDspEngine).
+- Better, later: the whole class has SDK names with equal bodies: 00c77410 StartFading, 00c77430 StopFading, 00c77440 constructor, 00c77470 DestroyParameterBuffers, 00c775a0 destructor, and the table above; CReverbProcessor is CFloatReverbDspEngine. The headers engine/CReverbDspEngine.h and engine/CFloatReverbDspEngine.h exist.
+- The binding ??_7CVtable_012bf0c8@@6B@ | 012bf0c8 | 00c77440 is there already; it serves the VT record.
+
+STATUS: READY TO TRY (owner file first; then 00c77440 with the slots, and 00c77590, 00c77470, 00c775a0)

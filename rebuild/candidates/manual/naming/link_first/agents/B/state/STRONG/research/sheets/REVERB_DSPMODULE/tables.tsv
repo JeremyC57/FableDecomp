@@ -30,3 +30,10 @@ rebuild/oracles/descriptive_names.tsv	-	00c763d0 | ??3CReverbFns@@SAXPAX@Z | one
 rebuild/oracles/descriptive_names.tsv	-	00c88a30 | ??0CReverbFnsSSE@@QAE@XZ | one-source:gamecoda-sdk | ReverbDspModule.obj / ReverbFns.obj / ReverbFns_SSE.obj	descriptive name
 rebuild/include/engine/CReverbFnsSSE.h	-	#ifdef FABLE_RETAIL_CREVERBFNSSSE_CTOR_DECL | CReverbFnsSSE();   // 0x00C88A30 | #endif, first in the public part	declaration only
 rebuild/oracles/reloc_bindings.tsv	??_7CVtable_012bf050@@6B@, ??_7CVtable_012BF050@@6B@, ??_7CVtable_012bf1f4@@6B@, ??_7CDspOps@@6B@ and the s_pSharedTable / s_pOps / s_refCount lines of 0143ccdc and 0143cce0	??_7CReverbDspProcessor@@6B@ | 012bf050 ; ??_7CReverbFns@@6B@ | 012bf02c ; ??_7CReverbFnsSSE@@6B@ | 012bf1f4 ; ?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A | 0143ccdc (stands) ; ?m_iDSP_ResourceCount@CReverbDspProcessor@@1HA | 0143cce0	data symbols
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c77650 | ??_GCVtable_012bf0c8@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	00c77590 | ?DoNothing_00c77590@T@@QAEXXZ | MATCH | ?DoNothing_00c77590@T@@QAEXXZ	00c77590 | ?Clear@CVtable_012bf0c8@@UAEXXZ | status as built | leaf as built	the builder writes it
+rebuild/oracles/reloc_bindings.tsv	?Dtor_00c775a0@T@@QAEXXZ | 00c775a0 | 00c77650	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?DoNothing_00c77590@T@@QAEXXZ | 00c77590 | 00c77590	-	stand-in of the row itself
+rebuild/oracles/descriptive_names.tsv	-	00c77650 | ??_GCVtable_012bf0c8@@UAEPAXI@Z | style | deleting destructor of the landed descriptive class CVtable_012bf0c8 (SDK class CReverbDspEngine); no PDB name	descriptive name
+rebuild/oracles/descriptive_names.tsv	00c77590 | ?DoNothing_00c77590@T@@QAEXXZ | generated:link-only | ...	00c77590 | ?Clear@CVtable_012bf0c8@@UAEXXZ | one-source:gamecoda-sdk | method name of GameCODA SDK 2.10 ReverbDspEngine.obj ?Clear@CReverbDspEngine@@UAEXXZ (same body, slot 3 of the same table); class keeps the landed descriptive name; no PDB name	descriptive name
+OPTION_S.tsv	(none)	00c77650 -> 00c77440	thin row; default compiler flags in both

@@ -26,3 +26,6 @@ Replaces the sheet BASEREVERB_DTOR. Its rows 00c54090 and 00c54110 are dropped: 
 - Found beside it, no edit here: 012bf02c (slots 00c73fb0 .. 00c74230) and the table after 012bf1dc (00c88a40 ..) are CReverbFns / CReverbFnsSSE of the SDK (ScaleSamples has equal bytes); the landed names CDspOps / CMixKernelsSSE are guesses.
 
 STATUS: READY TO TRY (compile 00c6ac50, 00c71cf0, 00c71710 and both stream destructors)
+CHANGED 15:34 (main): 00c77650 is out, it goes with REVERB_DSPMODULE (see there).
+CHANGED (SR29): 00c6ac50, 00c71cf0, 00c71710, 00c71cd0 and header.patch moved to sheet SALREVERB, with the slots of their table. This sheet is now only 00c73ea0 and 00c88890 (no header edit, no table). Everything above about the moved rows is history.
+STATUS: READY TO TRY (compile 00c73ea0 and 00c88890)

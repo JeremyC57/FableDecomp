@@ -1,20 +1,6 @@
 file	line to remove	line to add	note
-rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c6ac50 | ??1CSalBaseReverb@@UAE@XZ | status as built | leaf as built	the builder writes it
-rebuild/oracles/self_symbols.tsv	00c71cf0 | ??1CAudioContextEAX@@QAE@XZ | RELOCATION_MATCH | ??1CAudioContextEAX@@QAE@XZ	00c71cf0 | ??1CSalOpenALReverb@@UAE@XZ | status as built | leaf as built	the builder writes it
-rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c71710 | ??0CSalOpenALReverb@@QAE@XZ | status as built | leaf as built	the builder writes it
-rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c71cd0 | ??_GCSalOpenALReverb@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
-rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c77650 | ??_GCVtable_012bf0c8@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
 rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c73ea0 | ??1CTestToneAudioStream@@UAE@XZ | status as built | leaf as built	the builder writes it
 rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c88890 | ??1CNullAudioStream@@UAE@XZ | status as built | leaf as built	the builder writes it
-rebuild/oracles/reloc_bindings.tsv	??1CAudioContextBase_00c71cf0@@QAE@XZ | 00c6ac50 | 00c71cf0	-	goes when its last binder is respelt
-rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_00c71cf0@@YIXPAVCLandscapeBackgroundPatch@@@Z | 00c71cf0 | 00c71cd0	-	goes when its last binder is respelt
-rebuild/oracles/reloc_bindings.tsv	?Dtor_00c775a0@T@@QAEXXZ | 00c775a0 | 00c77650	-	goes when its last binder is respelt
-rebuild/oracles/descriptive_names.tsv	-	00c6ac50 | ??1CSalBaseReverb@@UAE@XZ | one-source:gamecoda-sdk | GameCODA SDK 2.10 SalBaseReverb.obj symbol; no PDB name	descriptive name
-rebuild/oracles/descriptive_names.tsv	-	00c71cf0 | ??1CSalOpenALReverb@@UAE@XZ | slot-position (SDK 2.10 class) | destructor that stores the vftable 0x012BEDF4 of the SDK class CSalOpenALReverb; no PDB name	descriptive name
-rebuild/oracles/descriptive_names.tsv	-	00c71710 | ??0CSalOpenALReverb@@QAE@XZ | one-source:gamecoda-sdk | GameCODA SDK 2.10 SalOpenALReverb.obj symbol; no PDB name	descriptive name
-rebuild/oracles/descriptive_names.tsv	-	00c71cd0 | ??_GCSalOpenALReverb@@UAEPAXI@Z | one-source:gamecoda-sdk | GameCODA SDK 2.10 SalOpenALReverb.obj symbol, equal bytes; no PDB name	descriptive name
-rebuild/oracles/descriptive_names.tsv	-	00c77650 | ??_GCVtable_012bf0c8@@UAEPAXI@Z | style | deleting destructor of the landed descriptive class CVtable_012bf0c8 (SDK class CReverbDspEngine); no PDB name	descriptive name
 rebuild/oracles/descriptive_names.tsv	-	00c73ea0 | ??1CTestToneAudioStream@@UAE@XZ | style | destructor of the descriptive class of libpk/IAudioStream.h, by its only caller 0x00C73F80; no PDB name	descriptive name
 rebuild/oracles/descriptive_names.tsv	-	00c88890 | ??1CNullAudioStream@@UAE@XZ | style | destructor of the descriptive class of libpk/IAudioStream.h, by its only caller 0x00C88900; no PDB name	descriptive name
-OPTION_S.tsv	(none)	00c71cd0 -> 00c71710; 00c77650 -> 00c775a0	two thin rows; default compiler flags in all four units
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	present module / name of the seven rows	CSalBaseReverb / ~CSalBaseReverb; CSalOpenALReverb / the three members; CVtable_012bf0c8 / `scalar deleting destructor'; CTestToneAudioStream, CNullAudioStream / their destructors	labels
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	present module / name of the two rows	CTestToneAudioStream, CNullAudioStream / their destructors	labels

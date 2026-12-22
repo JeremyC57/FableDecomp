@@ -28,18 +28,21 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 | B_FORWARD_1 | FWD_GAME, FWD_LIGHTNING (after RANGEHOMES_1), LIBPK_REGIONKEY / SEGMENTREADER / SEQUENCETRACK | 27 | B6 | |
 | B_TREE_ERASE_1 | TREE_ERASE_1 + 005797fa | 22 | B7 | building |
 | B_OWN_1 | OWNNAMES_SINGLETON, CTXDEF_PAIR (61 blocks) | 22 | B7 | trials match |
+| B_TREE_ERASE_3 | 0042fe07 00430046 004301f3 + nine definers | 12 | B7 | ready |
 | B_TREE_ERASE_2 | TREE_ERASE_2, TREE_ERASE_4 without 005794c3 | 30 | B7 | |
 | B_DEFDTOR_1 | DEFDTOR_1, DEFDTOR_2 | ~30 | B7 | |
-| B_TREEITER_1 | TREEITER_1 | 26 | free | |
-| B_TREE_BOUNDS_1 | TREE_BOUNDS, TREE_BOUNDS_2 (10 rows; the name of 00513420 in TREE_BOUNDS was corrected 15:10, read the sheet again) | 31 | free | |
+| B_TREEITER_1 | TREEITER_1 | 26 | B4 | |
+| B_TREE_BOUNDS_1 | TREE_BOUNDS, TREE_BOUNDS_2 (10 rows; the name of 00513420 in TREE_BOUNDS was corrected 15:10, read the sheet again) | 31 | B6 | |
 | B_SCRIPT_SLOTS_1 | SCRIPT_SLOTS (grants given) | 21 | free | |
-| B_OWN_2 | MAPCTOR_3, CODA_DTORS, SHORT_HOMES_29 (29 blocks) | 24 | free, early | |
+| B_OWN_2 | MAPCTOR_3, SHORT_HOMES_29, 2 of CODA_DTORS | 19 | B7 | |
 | B_OWN_3 | OWNNAMES_PLAIN, GUILDSEAL_QUEUE, FILTER_SHOTFIRED, ROUGHAREA_BIND3, LIBPK_RETURNEVENT, REPEATEDMESH, VORBIS_PACKCOMMENT | ~27 | free | |
 | B_SOUNDPARAMS_1 | SOUNDPARAMS_GET (12 getters / setters; the 8 callers optional) | 12 | free | |
-| B_REVERB_1 | REVERB_DSPMODULE | 26 | free | |
-| B_DELDTOR_1 | OWNNAMES_DELDTOR_1, OWNNAMES_DELDTOR_2 (24 blocks) | 32 | free | |
-| B_STLHOMES_1 | STLHOMES_1, LIST_EHEROABILITY_CLEAR, LIPSYNC_DELETEDATA, PAIR_CCHARSTRING_DTOR, MEMBERDTOR, DESTROY_PAIR_1 | 24 | free, early (21 + blocks) | |
-| B_VECMEMBERS_1 | VEC_MEMBERS_27 (27 blocks; 00448380 and 00454b4c first) | 22 | free, early | |
+| B_SALREVERB_1 | SALREVERB (10 rows, 1 header patch) + CODA_DTORS (2 left); + LIST etc. where room | 12 | B4 | |
+| B_REVERB_1 | REVERB_DSPMODULE (with 00c77650 00c77590 00c77470; claimed) | 29 | free | |
+| B_DELDTOR_1 | OWNNAMES_DELDTOR_1 + the definers its homes need | ~26 | B6 | |
+| B_DELDTOR_2 | OWNNAMES_DELDTOR_2 + its definers + 005f9f14 005f9f37 005f4b30 005f64dd 0064db2b 00594be8 00594c10 | ~18 | B6 | |
+| B_STLHOMES_1 | STLHOMES_1, LIST_EHEROABILITY_CLEAR, LIPSYNC_DELETEDATA, PAIR_CCHARSTRING_DTOR, MEMBERDTOR, DESTROY_PAIR_1 | 24 | B7 (21 + blocks) | |
+| B_VECMEMBERS_1 | VEC_MEMBERS_27 (27 blocks; 00448380 and 00454b4c first) | 22 | B7 | |
 | B_IPTR_1 | IPTR_CTORS, MEMBERHOMES_1, SPOTADDITION_DTOR | 25 | free | |
 | B_FILLN_1 | FILL_N, COMBATACTION_VEC, CLOTHINGSUITPART_FIND, VECMEMBERS, SORT_MORPHENTRY | ~25 | free | |
 | B_RESIZE_1 | HDR_VECRESIZE, EXPERIENCESPEND_RESIZE, APPEARANCEENTRY_RESIZE, VERTEXBLEND2_ERASE, SORT_PARTICLEVEC | split if over 30 | free | |
@@ -49,3 +52,8 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - 55 of 56 finished kits have landed.
 - For the next message to A: 004c3760 and 00a2adc0 share a find name (A holds both); callers 004bfe20 00a26c60 have strong local copies. Facts in sheets/TREE_BOUNDS_2.
 - 15:08: all 317 rows of LINK_OWN_NAMES.tsv are placed: 311 in queued sheets, 0048ca60 in B_LISTBASE_1, 00594697 / 0092da20 / 0086c620 in kits, 009d2a40 009f9f70 00c10940 settled without an edit. Research is finished except TREE_BOUNDS_2 (two finds).
+- 15:20: A accepts the proof for 00a2adc0; the README of the TREE_BOUNDS kit names the addresses (00a26ad0 allocates 0x7c, constructor 00a4ee10, node 0x1c in 00a2c4e0, Ego_r CAnimationData.Animations +0x1c). RANGEHOMES_1 queued by A (0b2ceba3b3).
+- 15:58: LISTSIZE_1 back in B_VECCLEAR_1 (27), with DIFFCOPY_REF.tsv and the three tests A asked for.
+- Side finding (B6, LISTBASE_1): bodies landed as ~list that are ~_List_base: 004db5bb 0053c9bc 0090b7d0 009c6730 009c67d0 00a16cb0. Later kit, with 006153c0 005fbd90 00936910 00936c70.
+- 16:20: after B_VECCLEAR_1 has landed: small kit B_REFPAIRS_1 = 005bc080 005bc0a3 (B6 sources), 004da6f7 with FWD_LIGHTNING (B6), 00440bd0 0053cc6a (B7), with DIFFCOPY_REF.tsv. Six wrong ~list bodies are ours if we want them (after link-breaking rows).
+- Follow-up from A, no hurry: engine/CBaseVideoRenderer.h: give its CAMEvent the destructor behind an opt-in, 00ca6370 and 00cb01b0 use it instead of local models (with the next kit that edits that header).
