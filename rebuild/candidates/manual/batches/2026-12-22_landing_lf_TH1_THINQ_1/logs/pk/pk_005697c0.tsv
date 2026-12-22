@@ -1,0 +1,12 @@
+# leaf ?resize@?$vector@HV?$allocator@H@std@@@std@@QAEXIABH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@HV?$allocator@H@std@@@std@@QAEPAHXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@HV?$allocator@H@std@@@std@@QAEPAHXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@HV?$allocator@H@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAHPAH@std@@YAPAHPAH00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAH@std@@YAXPAH0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAHH@std@@YAXPAH00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAH@std@@YAXPAH0@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@?$vector@HV?$allocator@H@std@@@std@@QAEPAHPAH0@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Resize@?$CPersistContext_TransferableVector@H@@EAEXJ@Z

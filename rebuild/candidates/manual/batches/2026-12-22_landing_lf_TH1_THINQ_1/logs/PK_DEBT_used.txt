@@ -1,0 +1,9 @@
+005150e0 pk debt (EXTRA_RULES 2026-11-24): ??_GCMapInfo@@QAEPAXI@Z @ 00512050 object-identical to landed 00519cd0's copy
+005150e0 pk debt (EXTRA_RULES 2026-11-24): ??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0@@Z @ 00515250 object-identical to landed 00519cd0's copy
+006b5b80 pk debt (EXTRA_RULES 2026-11-24): ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z @ 00450e3a object-identical to landed 006b6b30's copy
+006b5b80 pk debt (EXTRA_RULES 2026-11-24): ??$__copy_backward@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@H@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z @ 006b6250 object-identical to landed 006b6b30's copy
+006b5b80 pk debt (EXTRA_RULES 2026-11-24): ??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z @ 006b6560 object-identical to landed 006b6b30's copy
+006b6590 pk debt (EXTRA_RULES 2026-11-24): ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z @ 00450e3a object-identical to landed 006b6b30's copy
+006b6590 pk debt (EXTRA_RULES 2026-11-24): ??$__copy_backward@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@H@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z @ 006b6250 object-identical to landed 006b6b30's copy
+006b6590 pk debt (EXTRA_RULES 2026-11-24): ??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z @ 006b6560 object-identical to landed 006b6b30's copy
+00a819b0 pk debt (EXTRA_RULES 2026-11-24): ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z @ 004294e2 object-identical to landed 00a78b20's copy

@@ -1,0 +1,21 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14809 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 29985 landed candidate objects
+orphan check: preprocessor cache 29985 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29985 hits, 0 compiled ($S/orphan_cache)
+  ??$uninitialized_fill_n@PAUCThemeChannel@@IU1@@std@@YIPAUCThemeChannel@@PAU1@IABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CThemeChannel@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CBufferPairTriple_006b5b80@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CElement72_00513bf0@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SCountedRecord_00cba520@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??FSIterator@N_00a7e730@@QAEAAU01@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SElement12_00819720@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_CElement72_00513bf0_005150e0@@YIPAUCElement72_00513bf0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_006409a0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRetailTree_00a819b0@@QAEPAUSIterator@N_00a7e730@@PAU23@PAUSNode@@1ABUSValue@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertN@CRetailVector_005697c0@@QAEXPAJKABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertUnique_CRetailTree_00a819b0@CRetailTree_00a819b0@@QAE?AUSPairIB@@ABUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CCountedPointer_006409a0@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize_CRetailVector_005697c0@CRetailVector_005697c0@@QAEXKABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_PairCharStringSymbolInfo_009e6270@@YIPAUSPairCharStringSymbolInfo@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$list@U?$pair@JU?$list@J@std@@@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

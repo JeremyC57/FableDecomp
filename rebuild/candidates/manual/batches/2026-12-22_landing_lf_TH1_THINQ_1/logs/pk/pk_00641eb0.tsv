@@ -1,0 +1,12 @@
+# leaf ?Reset@?$CCountedPointer@VCLightInfo@CTCLight@@@@QAEXPAVCLightInfo@CTCLight@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Set@CRGBColour@@QAEXEEEE@Z
+EQ	EQ	004aef50	b,c	pickany	22	22	n	n	?IsSaving@CPersistContext@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTypeFlags@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CLightInfo@CTCLight@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCLightInfo@CTCLight@@@@QBEPAVCLightInfo@CTCLight@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCLightInfo@CTCLight@@@@QAEXXZ
+EQ	EQ	006409a0	a,b	pickany	8	8	y	y	?DeleteData@?$CCountedPointer@VCLightInfo@CTCLight@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+EQ	EQ	00641020	c	strong	488	488	n	n	?OnSerialise@CTCLight@@UAEXAAVCPersistContext@@_N@Z

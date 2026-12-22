@@ -1,4 +1,6 @@
-// CRetailVector_005697c0::resize(unsigned long, const T&) -- 4-byte elements: shrinking copies the (empty) tail down with memmove through the inlined helper and moves `last`, growing calls InsertN @ 0x005686C0 at the end
+// Leaf: ?resize@?$vector@HV?$allocator@H@std@@@std@@QAEXIABH@Z
+// void std::vector<int, std::allocator<int>>::resize(unsigned int, int const &) -- 4-byte elements: shrinking copies the (empty) tail down with memmove through the inlined helper and moves `last`, growing calls InsertN @ 0x005686C0 at the end
+//   Was the stand-in label: CRetailVector_005697c0::resize(unsigned long, const T&) -- 4-byte elements: shrinking copies the (empty) tail down with memmove through the inlined helper and moves `l...
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005697C0, oracle length 87 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,27 +12,9 @@
 // is the destination plus the byte count -- followed by the store of `last`; otherwise
 // InsertN @ 0x005686C0 appends `n - size()` copies of the value at the end. The manifest label
 // is propagated across element sizes; names are descriptive. One of 17 bodies of this shape.
-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
-
-struct CRetailVector_005697c0 {
-    long* first;                      // +0
-    long* last;                       // +4
-    long* end;                        // +8
-    void InsertN(long* where, unsigned long count, const long& value);   // 0x005686C0
-    static long* CopyDown(long* src, long* srcEnd, long* dest)
-    {
-        if (src == srcEnd)
-            return dest;
-        unsigned long bytes = (unsigned long)((char*)srcEnd - (char*)src);
-        return (long*)((char*)memmove(dest, src, bytes) + bytes);
-    }
-    void Resize_CRetailVector_005697c0(unsigned long n, const long& value);
-};
-
-void CRetailVector_005697c0::Resize_CRetailVector_005697c0(unsigned long n, const long& value)
-{
-    if (n < (unsigned long)(last - first))
-        last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
-    else
-        InsertN(last, n - (last - first), value);
-}
+// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x00569B30 keeps `?resize@?$vector@UCQuestActivityRecord@@@std@@QAEXIABUCQuestActivityRecord@@@Z`.
+//   The tracker keeps this row open until those callers are respelt to this name.
+// TU: VC7.1 emits ?resize@?$vector@HV?$allocator@H@std@@@std@@QAEXIABH@Z as a pick-any COMDAT in the landed row 0x00569AF0 (CPersistContextTransferableVectorint_Resize_00569af0.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/56/CPersistContextTransferableVectorint_Resize_00569af0.cpp"

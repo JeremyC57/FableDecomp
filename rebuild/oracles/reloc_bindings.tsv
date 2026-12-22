@@ -970,7 +970,6 @@ __stricmp	00bfeba8	004fb880
 ?ConsFirst@Pair@@QAEXPAU1@@Z	0099ec30	00511f10
 @base_510d40@4	00510d40	00512890
 ?Erase@CRetailTree_erase00510da0@@QAEXPAUnode@1@@Z	00510da0	00514620
-??4CElement72_00513bf0@@QAEAAU0@ABU0@@Z	00513bf0	005150e0
 ??1CMember_005127a0@@QAE@XZ	005127a0	00517650
 ??_7CMemoryFile@@6B@	0122e0fc	005177e0
 ??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	005191e0
@@ -1157,7 +1156,6 @@ _abort	00bfeaec	00565360
 _puts	00bfeaf2	00565360
 ?CActiveFile_FrameUpdate_566dc0@@YIXPAUCActiveFile@@@Z	00566dc0	00567f80
 ?Erase@CRetailTree_erase00567980@@QAEXPAUnode@1@@Z	00567980	005689c0
-?InsertN@CRetailVector_005697c0@@QAEXPAJKABJ@Z	005686c0	005697c0
 ?Insert@CRetailTree_0056a170@@QAEPAUSIterator@N_005662b0@@PAU23@PAUSNode@@1ABUSValue@@1@Z	0056a0a0	0056a170
 ?resize@CRetailVectorSThreeStringEntry@@QAEXIABUSThreeStringEntry@@@Z	00569d90	0056a230
 ?Erase@CRetailTree_erase00569a80@@QAEXPAUnode@1@@Z	00569a80	0056a320
@@ -1417,7 +1415,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?erase@CRetailViewVector@@QAEXPAUSViewEntry@@0@Z	00515bc0	00640500
 ?Reset@?$CCountedPointer@UCLightInfo@@@@QAEXPAUCLightInfo@@@Z	00641eb0	00640df0
 ?SetActive@CTCLight@@QAEX_N@Z	006412b0	00641480
-?Destroy_006409a0@@YIXPAX@Z	006409a0	00641eb0
 ?helper@CPredicate_And@@QAEXPAUCIsThingAlive@@@Z	0041a7c0	00643bef
 ?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ	0082a1d0	00643de5
 ?g_framesPerSecond@@3JA	01375550	0057cb7e
@@ -3744,7 +3741,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?Erase@?$CArray@USElement16@@@@QAEXPAUSElement16@@0@Z	00a748e0	00a74c60
 ??_7CNavQuadTreeNode@@6B@	0129dcd4	00a76580
 ??_7CNavQuadTree@@6B@	0129de64	00a7a760
-?Insert@CRetailTree_00a819b0@@QAEPAUSIterator@N_00a7e730@@PAU23@PAUSNode@@1ABUSValue@@1@Z	00a80c20	00a819b0
 ?InsertionSort_00a82870@@YIXPAUSElement16@@0USCompare@@@Z	00a82870	00a841f0
 ?IntrosortLoop_00a83bc0@@YIXPAUSElement16@@00JUSCompare@@@Z	00a83bc0	00a841f0
 ?UnguardedInsertionSortAux_00a7f060@@YIXPAUSElement16@@00USCompare@@@Z	00a7f060	00a841f0
@@ -7842,7 +7838,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??$_Construct@VCQuake@CGameCameraManager@@V12@@std@@YIXPAVCQuake@CGameCameraManager@@ABV12@@Z	0069c860	0069d300
 ??$__uninitialized_copy@PAVCQuake@CGameCameraManager@@PAV12@@std@@YIPAVCQuake@CGameCameraManager@@PAV12@00ABU__false_type@0@@Z	0069c8f0	0069d300
 ??$__uninitialized_fill_n@PAVCQuake@CGameCameraManager@@IV12@@std@@YIPAVCQuake@CGameCameraManager@@PAV12@IABV12@ABU__false_type@0@@Z	0069c970	0069d300
-??0CThemeChannel@@QAE@ABU0@@Z	006b6010	006b6590
 ??0CThemeWeightArray@NEnvironmentInternal@@QAE@ABU01@@Z	006b58f0	006b6710
 ?LowerBound@CRegisteredMusicMap@CMusicManager@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@ABJ@Z	006be5e0	006bd8a0
 ??$iter_swap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@PAU12@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0@Z	006be870	006bed50
@@ -35432,7 +35427,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ??0CElement60_009de890@@QAE@ABU0@@Z	009de890	009e1870
 ??FSIterator@N_00a20fe0@@QAEAAU01@XZ	00a20fe0	00a221b0
 ??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	00a484b0	00a4a520
-??FSIterator@N_00a7e730@@QAEAAU01@XZ	00a7e730	00a819b0
 ?Sort_00a84cf0@@YIXPAUSElement12_00a84cf0@@0UCCompare_00a84ff0@@@Z	00a84cf0	00a84ff0
 ??FSIterator@N_00ad1800@@QAEAAU01@XZ	00ad1800	00ad4480
 ??FSIterator@N_00b960c0@@QAEAAU01@XZ	00b960c0	00b96e40
@@ -47589,3 +47583,6 @@ _ForwardCall_00616870	00616870	00616870
 ?UpperBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z	009b2190	009b0170
 ?CalculateRouteFromTo@CNavigatorAStar@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z	00a1d5d0	00a1d5d0
 ??$find@PBVCANavQuadTreeNode@@@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Const_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@1@ABQBVCANavQuadTreeNode@@@Z	00a7f830	00a778d0
+?_M_fill_insert@?$vector@HV?$allocator@H@std@@@std@@QAEXPAHIABH@Z	005686c0	005697c0
+?DeleteData@?$CCountedPointer@VCLightInfo@CTCLight@@@@SIXPAX@Z	006409a0	00641eb0
+??F?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@QAEAAU01@XZ	00a7e730	00a819b0

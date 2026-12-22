@@ -1,42 +1,15 @@
-// _global::UninitCopy_PairCharStringSymbolInfo_009e6270(const SPairCharStringSymbolInfo* first, const SPairCharStringSymbolInfo* last, SPairCharStringSymbolInfo* result, const __false_type&) -- placement copy-construct [first, last) of (name, symbol info) pairs, return the advanced result
-// Leaf: UninitCopy_PairCharStringSymbolInfo_009e6270
+// std::pair<CCharString, CSymbolMap::CSymbolInfo> * std::__uninitialized_copy<std::pair<CCharString, CSymbolMap::CSymbolInfo> const *, std::pair<CCharString, CSymbolMap::CSymbolIn... -- placement copy-construct [first, last) of (name, symbol info) pairs, return the advanced result
+//   Was the stand-in label: _global::UninitCopy_PairCharStringSymbolInfo_009e6270(const SPairCharStringSymbolInfo* first, const SPairCharStringSymbolInfo* last, SPairCharStringSymbolInfo* result,...
+// Leaf: ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E6270, length 102 bytes (`ret 8`).
 // Identity: catalog `_Move<std::pair<CCharString,CSymbolMap::CSymbolInfo>*>` has the right element (16 bytes; the TU holds the
 //   landed CVectorMap<CCharString,CSymbolInfo>::LowerBound 0x009E6910) but the wrong algorithm: this is the null-tested
 //   placement copy `__uninitialized_copy`. Callers: fill_n 0x009E62E0, reserve 0x009E72C0, insert-range 0x009E73F0, push_back
 //   0x009E77E0.
 // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30 (three per element).
-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)`, `__fastcall` (first in ecx, last in
-//   edx, result + the tag reference on the stack, `ret 8`); the placement new keeps the `test eax,eax` null test on the
-//   destination and the advanced result is returned.
-//   `T* cur = result` form (result held in ebp from before the empty test, as 0x009F6C00); the nested
-//   CSymbolInfo puts the induction pair at +0x0c (its Val word).
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
-
-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
-
-class CCharString { public:                            // 4-byte counted string handle
-    void* m_pData;
-    CCharString(const CCharString& other);      // 0x0099EC30
-};
-
-namespace CSymbolMap {
-class CSymbolInfo { public:                            // Ego_r.pdb, 12 bytes
-    CCharString GroupName;                      // +0x00
-    CCharString EntryName;                      // +0x04
-    long        Val;                            // +0x08
-};
-}
-
-struct SPairCharStringSymbolInfo {              // std::pair<CCharString, CSymbolMap::CSymbolInfo>, 16 bytes
-    CCharString             first;              // +0x00
-    CSymbolMap::CSymbolInfo second;             // +0x04
-};
-
-SPairCharStringSymbolInfo* __fastcall UninitCopy_PairCharStringSymbolInfo_009e6270(const SPairCharStringSymbolInfo* first, const SPairCharStringSymbolInfo* last, SPairCharStringSymbolInfo* result, const __false_type&)
-{
-    SPairCharStringSymbolInfo* cur = result;
-    for (; first != last; ++first, ++cur)
-        new (cur) SPairCharStringSymbolInfo(*first);
-    return cur;
-}
+// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x009E73F0 keeps `??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@...`.
+//   The tracker keeps this row open until those callers are respelt to this name.
+// TU: VC7.1 emits ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PBU10@0PAU10@ABU__false_type@0@@Z as a pick-any COMDAT in the landed row 0x009E72C0 (STLvectorpairCCharStringCSymbolInfo_reserve_009e72c0.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/9e/STLvectorpairCCharStringCSymbolInfo_reserve_009e72c0.cpp"

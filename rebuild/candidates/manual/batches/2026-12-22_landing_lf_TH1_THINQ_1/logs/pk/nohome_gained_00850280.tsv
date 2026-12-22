@@ -1,0 +1,16 @@
+??1?$_List_base@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@MJ@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@MJ@std@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VC3DVector@@@std@@U12@V?$allocator@U?$_List_node@VC3DVector@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@U?$pair@MJ@std@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VC3DVector@@@std@@@std@@QAE@XZ
+??1?$list@U?$pair@MJ@std@@V?$allocator@U?$pair@MJ@std@@@2@@std@@QAE@XZ
+??1?$list@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+??1?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@QAE@XZ
+??_G?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@QAEPAXI@Z
+?clear@?$_List_base@U?$pair@MJ@std@@V?$allocator@U?$pair@MJ@std@@@2@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@U?$pair@MJ@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@MJ@std@@@2@I@Z
+?deallocate@?$allocator@U?$_List_node@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@I@Z
+?deallocate@?$allocator@U?$_List_node@VC3DVector@@@std@@@std@@QAEXPAU?$_List_node@VC3DVector@@@2@I@Z

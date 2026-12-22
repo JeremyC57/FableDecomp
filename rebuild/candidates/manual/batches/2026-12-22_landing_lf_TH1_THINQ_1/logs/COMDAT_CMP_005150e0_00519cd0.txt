@@ -1,0 +1,7 @@
+selection	2	2	same
+size	35	35	same
+value	0	0	same
+bytes	75eabdc04fbb4921067c9742dd59f585fac65e66	75eabdc04fbb4921067c9742dd59f585fac65e66	same
+relocs	1	1	same
+  reloc	+13	type 20	??1CMapInfo@@QAE@XZ
+IDENTICAL

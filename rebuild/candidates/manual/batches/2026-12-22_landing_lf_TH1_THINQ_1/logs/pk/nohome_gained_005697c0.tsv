@@ -1,0 +1,11 @@
+??$_Destroy@PAH@std@@YAXPAH0@Z
+??$__copy_ptrs@PAHPAH@std@@YAPAHPAH00ABU__true_type@0@@Z
+??$__destroy@PAHH@std@@YAXPAH00@Z
+??$__destroy_aux@PAH@std@@YAXPAH0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?Resize@?$CPersistContext_TransferableVector@H@@EAEXJ@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@HV?$allocator@H@std@@@std@@QAEPAHXZ
+?end@?$vector@HV?$allocator@H@std@@@std@@QAEPAHXZ
+?erase@?$vector@HV?$allocator@H@std@@@std@@QAEPAHPAH0@Z
+?size@?$vector@HV?$allocator@H@std@@@std@@QBEIXZ

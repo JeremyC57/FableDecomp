@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00513bf0	split_fixable	->	agree_pdb	1	??4CMapInfo@@QAEAAV0@ABV0@@Z
+MOVE	006409a0	split_unknown	->	split_fixable	2	?FreeSelf_006409a0@CClass_006409a0@@QAEXXZ
+MOVE	006b6010	split_fixable	->	agree_pdb	1	??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z
+MOVE	006b6590	split_unknown	->	agree_descriptive	1	??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z
+MOVE	00a80c20	split_unknown	->	agree_std	1	?_M_insert@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QBVCANavQuadTreeNode@@J@2@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

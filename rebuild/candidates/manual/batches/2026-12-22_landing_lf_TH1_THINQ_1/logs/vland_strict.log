@@ -1,0 +1,25 @@
+addr       parity           behav  name
+005150e0   RELOCATION_MATCH PASS   Copy_CElement72_00513bf0_005150e0
+005697c0   RELOCATION_MATCH PASS   Resize_CRetailVector_005697c0
+00641eb0   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCLightInfo@CTCLight@@@@SIXPAX@Z -> 006409a0 labelled '_unattributed::FreeSelf_006409a0'
+00641eb0   RELOCATION_MATCH PASS   Reset
+006b5b80   RELOCATION_MATCH PASS   ~CThemeChannel
+006b6590   RELOCATION_MATCH PASS   uninitialized_fill_n
+00819720   MATCH            PASS   CopyBackward_SElement12_00819720
+00850280   RELOCATION_MATCH PASS   clear
+009e6270   RELOCATION_MATCH PASS   UninitCopy_PairCharStringSymbolInfo_009e6270
+00a819b0   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@QAEAAU01@XZ -> 00a7e730 labelled 'CRetailTreeIterator::Decrement'
+00a819b0   RELOCATION_MATCH PASS   InsertUnique_CRetailTree_00a819b0
+00cba520   RELOCATION_MATCH PASS   operator=
+
+WINS: 10
+  005150e0 RELOCATION_MATCH _global::??$__copy@PBVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+  005697c0 RELOCATION_MATCH _global::?resize@?$vector@HV?$allocator@H@std@@@std@@QAEXIABH@Z
+  00641eb0 RELOCATION_MATCH CCountedPointer_006409a0::?Reset@?$CCountedPointer@VCLightInfo@CTCLight@@@@QAEXPAVCLightInfo@CTCLight@@@Z
+  006b5b80 RELOCATION_MATCH CIDrawEnvironmentParams::CThemeChannel::??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ
+  006b6590 RELOCATION_MATCH std::??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z
+  00819720 MATCH _global::??$__copy_backward@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00850280 RELOCATION_MATCH std::list<std::pair<long, std::list<long> > >::?clear@?$_List_base@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAEXXZ
+  009e6270 RELOCATION_MATCH _global::??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+  00a819b0 RELOCATION_MATCH _unattributed::?insert_unique@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@_N@2@ABU?$pair@QBVCANavQuadTreeNode@@J@2@@Z
+  00cba520 RELOCATION_MATCH SCountedRecord_00cba520::??4?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAEAAU01@ABU01@@Z

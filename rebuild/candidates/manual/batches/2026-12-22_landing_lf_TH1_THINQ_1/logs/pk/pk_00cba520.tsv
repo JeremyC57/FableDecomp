@@ -1,0 +1,9 @@
+# leaf ??4?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAEAAU01@ABU01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCActiveEntityScriptBase@@@@QAEXXZ
+EQ	EQ	00cb9c20	b,c	pickany	37	37	n	n	??0?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCActiveEntityScriptBase@@@@QAEXPAVCActiveEntityScriptBase@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCActiveEntityScriptBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	??$swap@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@YIXAAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0@Z

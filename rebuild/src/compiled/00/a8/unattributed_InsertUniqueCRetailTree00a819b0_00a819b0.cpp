@@ -1,4 +1,6 @@
-// CRetailTree_00a819b0::InsertUnique(const SValue&) -- STLport insert_unique over unsigned long keys: descend from the root, step back through the out-of-line decrement @ 0x00A7E730 unless at begin, insert through the hidden-pointer _M_insert @ 0x00A80C20; returns {iterator, inserted} through the hidden pointer
+// Leaf: ?insert_unique@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@_N@2@ABU?$pair@QBVCANavQuadTreeNode@@J@2@@Z
+// std::pair<std::_Rb_tree_iterator<std::pair<CANavQuadTreeNode const *const, long>, std::_Nonconst_traits<std::pair<CANavQuadTreeNode const *const, long>>>, bool> std::_Rb_tree<CA... -- STLport insert_unique over unsigned long keys: descend from the root, step back through the out-of-line decrement @ 0x00A7E730 unless at begin, insert through the hidden-pointer _M_insert @ 0x00A80C20; returns {iterator, inserted} through the hidden pointer
+//   Was the stand-in label: CRetailTree_00a819b0::InsertUnique(const SValue&) -- STLport insert_unique over unsigned long keys: descend from the root, step back through the out-of-line decrement ...
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A819B0, oracle length 180 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -13,58 +15,9 @@
 // the dead value-argument slot -- and returned) and the {iterator, bool} pair is written
 // through the function's own hidden pointer. The node layout is STLport's (colour, parent, left, right,
 // value at +0x10). Labels are propagated; names are descriptive. One of 18 bodies.
-struct SNode {
-    long m_color;                          // +0
-    SNode* m_parent;                       // +4
-    SNode* m_left;                         // +8
-    SNode* m_right;                        // +0xC
-    unsigned long m_key;             // +0x10
-};
-
-struct SValue {
-    unsigned long m_key;
-};
-
-namespace N_00a7e730 { struct SIterator {
-    SNode* m_node;
-    SIterator(SNode* node) : m_node(node) { }
-    SIterator(const SIterator& other) : m_node(other.m_node) { }
-    SIterator& operator--();               // 0x00A7E730
-    bool operator==(const SIterator& other) const { return m_node == other.m_node; }
-}; } using N_00a7e730::SIterator;
-
-struct SPairIB {
-    SIterator first;
-    bool second;
-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
-};
-
-
-struct CRetailTree_00a819b0 {
-    SNode* m_header;                       // +0
-    unsigned long m_size;                  // +4
-    SIterator* Insert(SIterator* result, SNode* x, SNode* y, const SValue& value, SNode* w);   // 0x00A80C20
-    SIterator begin() { return SIterator(m_header->m_left); }
-    SPairIB InsertUnique_CRetailTree_00a819b0(const SValue& value);
-};
-
-SPairIB CRetailTree_00a819b0::InsertUnique_CRetailTree_00a819b0(const SValue& value)
-{
-        SNode* y = m_header;
-    SNode* x = m_header->m_parent;
-    bool less = true;
-    while (x != 0) {
-        y = x;
-        less = value.m_key < x->m_key;
-        x = less ? x->m_left : x->m_right;
-    }
-    SIterator j(y);
-    if (less) {
-        if (j == begin())
-            return SPairIB(*Insert(&j, y, y, value, 0), true);   // the new minimum: inserted to the left of y
-        --j;
-    }
-    if (j.m_node->m_key < value.m_key)
-        return SPairIB(*Insert(&j, x, y, value, 0), true);
-    return SPairIB(j, false);
-}
+// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x00A787D0 keeps `?insert_unique@_Rep_type@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCAN...`.
+//   The tracker keeps this row open until those callers are respelt to this name.
+// TU: VC7.1 emits ?insert_unique@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@_N@2@ABU?$pair@QBVCANavQuadTreeNode@@J@2@@Z as a pick-any COMDAT in the landed row 0x00A78B20 (CNavQuadTree_SaveToFile_00a78b20.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/a7/CNavQuadTree_SaveToFile_00a78b20.cpp"
