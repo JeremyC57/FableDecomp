@@ -2654,3 +2654,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00720710,00721960	naming	claimed	B_SH_MORPHS
 2026-12-22	B	0055d180,00401296,00c0ce50,00ab3810,00ca6f90,00cb0c10,00c16f00,00c174a0,00c48f80,00c4d340,00c56370,00c591f0,00c59250,0092e7e0,0092e3e0	naming	claimed	B_LINK_ROWBUGS_1: rows that name the wrong library function (A's LINK_ROWBUGS.tsv)
 2026-12-22	B	00591b7f	naming	claimed	B_SH_RANGEHOMES_1: differing copy of 00594697
+2026-12-22	B	00450a14	naming	released	offered to A for NE3_SELF_1: it has to change together with 00472bdd; source in link_first/agents/B/handover/00450a14
