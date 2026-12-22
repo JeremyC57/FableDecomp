@@ -16,7 +16,10 @@ def pp(tree,f):
     # -idirafter the repo include dir: unwind-funclet rows `#include "../src/compiled/..."` relative to the include tree, which only resolves
     # from rebuild/include; a tree copied outside the repo used to miss it (stub) while the repo tree found it, so every such row "differed"
     # (2026-11-22: AUTH21's 1,357-row and 0x0093D270's false positives). Searched last, so the tree's own headers still win.
-    args=['cpp','-P','-nostdinc','-undef','-D_MSC_VER=1310','-D_M_IX86=600','-D_WIN32','-x','c++','-I',tree,'-I',stub,'-idirafter',os.path.abspath('rebuild/include'),f]
+    # -fno-diagnostics-show-caret (account B, 2026-12-22): a warning echoes its source line, and an `#error` text with an apostrophe
+    # (CTCActivationReceptorBase.h:103) put the word "error" in the echo; the new tree is also the -idirafter dir, a system dir without
+    # warnings, so 18 unchanged rows read as different. A real error keeps its own `file:line: error:` line.
+    args=['cpp','-P','-fno-diagnostics-show-caret','-nostdinc','-undef','-D_MSC_VER=1310','-D_M_IX86=600','-D_WIN32','-x','c++','-I',tree,'-I',stub,'-idirafter',os.path.abspath('rebuild/include'),f]
     for _ in range(60):
         r=subprocess.run(args,capture_output=True,text=True,errors='replace')
         m=re.search(r"fatal error: ([^:\n]+): No such file",r.stderr)
