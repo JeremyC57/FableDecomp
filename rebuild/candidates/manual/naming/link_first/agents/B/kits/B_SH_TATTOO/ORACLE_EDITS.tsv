@@ -1,0 +1,3 @@
+address	field	old	new
+005b149f	name	_global::UninitFillN_IVCountedPointer_005b149f	std::__uninitialized_fill_n
+00720810	name	CRetailVector_DefPointer::erase	std::vector<CDefPointer<const CThingBaseDef> >::erase

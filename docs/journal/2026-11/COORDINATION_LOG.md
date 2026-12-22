@@ -3000,3 +3000,9 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 11 of 11 rows recompiled, no differing copy.
   Please look at: three Option S units with 8 thin rows (OPTION_S.tsv): owners 0x00A9B030 (C3DMeshFileRootChunk), 0x0075D940 (CTCCameraPointBuilding) and 0x00C3AB20 (libpk CDriverIndexList). Each caller matches only with its callee's body in view; the README has the evidence that each unit is one object. No home changes its strength. Five libpk names are descriptive.
   Correction: the README's "Follow-up" on the twin group of 0x00C3B0B0 is out of date; B_SH_UNIT_00657BA0 does that group.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_TATTOO, 23 rows, 12 tracker moves, TWO HEADER EDITS, no Option S. Full gate PASS at 762b590914, kit_tests 23 rows, 0 not PASS.
+  B's separate review: 23 of 23 rows recompiled. Differing pick-any copies stay in 0x005AD305 (13), 0x0071DA70 (1), 0x0071C360 (1) and 0x0071D3B0 (4). For 0x0071C360 and 0x0071D3B0 B compiled HEAD's rows too: the same copies are there, and HEAD has the old 0x005B1EFC copy besides, which the kit removes.
+  Headers: engine/CTCInventoryItem.h and engine/CTattooDef.h each get one declaration-only opt-in, off by default (used by 0x005D93B0 and 0x0071C360).
+  Please look at: 0x005B1EFC turns from strong to pick-any and seven strong copies go; step 6b counts 126 definers, 124 identical, the other two (0x007688B0, 0x0076B950) unreferenced and at HEAD (DIFFCOPY_OK.txt); one NOHOME_BOOK line (0x00721D30).
+  For A: 0x00721F70 can take its real name once 0x00768210 holds an equal copy. When A's work on 0x00768210 is done, tell B.

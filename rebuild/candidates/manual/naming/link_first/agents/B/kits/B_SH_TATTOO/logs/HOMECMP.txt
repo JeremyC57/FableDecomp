@@ -1,0 +1,17 @@
+Pick-any copies in the edited rows whose name is the self of a landed row outside the kit, each compared with the home's object (comdat_cmp.py; the first emitter listed is the one compared).
+Columns: home, selection in the home, result, symbol, emitters.
+Notes on the DIFFERENT lines:
+- 00405C10, 0041C820, 004365B0, 004A9CB0, 004AC140, 004AC8A0, 00514230: the copies of 0x005AD305, all in its object at HEAD already. No other emitter's copy is flagged by the builder.
+- 006CABA0: only the selection differs (the home is strong); 0x0071D3B0 holds this pick-any copy at HEAD already.
+00401630 P IDENTICAL ??1CDiskFileWin32@@UAE@XZ 0071c360
+00405c10 P DIFFERENT ??2@YAPAXIPAX@Z 005ad305,005b1479,005b149f,005b3275,005b3325,0071d3b0,0071d7c0,0071d940,0071da70,0071de20,00721060,00721d30,00766d70
+0041c820 P DIFFERENT ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z 005ad305
+004365b0 P DIFFERENT ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@ 005ad305
+00485033 P IDENTICAL ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ 005ad305,005b1efc,005d93b0,0071c2d0,0071c360,0071d3b0,0071d7c0,0071d940,0071da70
+0048550c P IDENTICAL ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ 005ad305,005b1efc,005d93b0,0071c2d0,0071c360,0071d3b0,0071d7c0,0071d940,0071da70
+004a9cb0 P DIFFERENT ?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node 005ad305
+004ac140 P DIFFERENT ??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ 005ad305
+004ac8a0 P DIFFERENT ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ 005ad305
+00514230 P DIFFERENT ?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Const_tr 005ad305
+006caba0 C1 DIFFERENT ??0CCompositeBlendDesc@@QAE@W4ECompositeBlendType@@KABVCRGBColour@@1@Z 0071d3b0
+00405c10 P IDENTICAL ??2@YAPAXIPAX@Z 00736590
