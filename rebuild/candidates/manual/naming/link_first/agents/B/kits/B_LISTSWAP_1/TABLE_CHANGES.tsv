@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	??0CThingList@N_004b96f0@@QAE@ABU01@@Z	00618da0	00944730	respell_batch B_LISTSWAP_1: every binder of this spelling is respelt (00944730)
+delete	??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004b8940	004e1856	respell_batch B_LISTSWAP_1: every binder of this spelling is respelt (004b8940,004e0064,004e0080,004e0122,004e1437,004e1856)
+delete	??1CThingList@N_004b96f0@@QAE@XZ	004b96f0	00944730	respell_batch B_LISTSWAP_1: every binder of this spelling is respelt (00944730)
+delete	??1CThingPointerList@@QAE@XZ	004b8940	0065b598	respell_batch B_LISTSWAP_1: every binder of this spelling is respelt (0065b598)
+delete	??1TailObj@@QAE@XZ	004b8940	004e74f8	respell_batch B_LISTSWAP_1: every binder of this spelling is respelt (004e74f8)
+delete	?DestructMember_004b8940@@YIXPAX@Z	004b8940	004e1261	respell_batch B_LISTSWAP_1: every binder of this spelling is respelt (004e1261)
+delete	?DestructMember_004b96f0@@YIXPAX@Z	004b96f0	006af080	respell_batch B_LISTSWAP_1: every binder of this spelling is respelt (006af080)
+delete	?DestructSecondMember_004b96f0@@YIXPAX@Z	004b96f0	006d58f0	respell_batch B_LISTSWAP_1: every binder of this spelling is respelt (006d58f0)
+delete	?clear@list_T_004b96f0@std@@QAEXXZ	004b8050	004b96f0	respell_batch B_LISTSWAP_1: every binder of this spelling is respelt (004b96f0)
+add	??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004b8940	004e1856	B_LISTSWAP_1: the STLport spelling (in no PDB set), called by the size-mode binders
+add	??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004b96f0	006af080	B_LISTSWAP_1: the spelling moves here from 004b8940, called by the speed-mode binders

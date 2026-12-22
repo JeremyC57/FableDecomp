@@ -1,0 +1,3 @@
+address	field	old	new	evidence
+004b8940	Module	std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>	std::_List_base<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>	the row is ~_List_base (README)
+004b96f0	Module	std	std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>	the row is ~list (README)

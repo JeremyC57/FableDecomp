@@ -1,0 +1,3 @@
+symbol	reason
+??0CThingList@N_004b96f0@@QAE@ABU01@@Z	respell_batch: the text census greps `CThingList::CThingList`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00618DA0
+??1CThingList@N_004b96f0@@QAE@XZ	respell_batch: the text census greps `CThingList::~CThingList`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004B96F0
