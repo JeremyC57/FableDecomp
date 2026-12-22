@@ -12725,8 +12725,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z	00a9a000	00a99420
 ?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z	00a99fe0	00a99420
 ?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z	00aa79c0	00a99420
-?GetFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ	00a9b030	00a9b460
-?GetNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z	00a9b0c0	00a9b460
 ??0C3DMeshFile@@AAE@ABV?$CCountedPointer@VC3DMeshFileRootChunk@@@@@Z	00a9ae60	00a9b640
 ?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z	00a9cb50	00a9b640
 ?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z	00a9cb20	00a9b640
@@ -13913,7 +13911,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?_M_insert_overflow@?$vector@UCPaletteEntry@CEngineTexturePalette@@V?$allocator@UCPaletteEntry@CEngineTexturePalette@@@std@@@std@@IAEXPAUCPaletteEntry@CEngineTexturePalette@@ABU34@ABU__false_type@2@I_N@Z	00bf94d0	00bf96f0
 ??8@YI_NABVCUnprovenKey_00c24760@@0@Z	00c25ce0	00c24760
 ??M@YI_NABVCUnprovenKey_00c24760@@0@Z	00c25d50	00c24780
-?GetKey@CUnprovenItem_00c3afb0@@QBEABKXZ	00c3ab20	00c3afb0
 ??8@YI_NABVCUnprovenKey_00c46c40@@0@Z	00c466b0	00c46c40
 ??M@YI_NABVCUnprovenKey_00c46c40@@0@Z	00c466c0	00c46c60
 ?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@ABU?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@2@@Z	00cd2c3a	00cd2ecb
@@ -15658,7 +15655,6 @@ __setdefaultprecision	0040135c	00401067
 ??1CListenerState@@UAE@XZ	00c3cec0	00c3d0f0
 ?GetCount@?$CUnprovenPointerArray12_00C42A60@X@@QAEIXZ	00c42ac0	00c34df0
 ?RandomValue@?$CUnprovenPointerArray12_00C42A60@X@@QAEPAXXZ	00c42a70	00c34e40
-?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ	00c3ab20	00c3af40
 ?AttachConfiguredBackend@CAudioObject@@QAEHPAVCUnprovenAudioSource@@IPBUCUnprovenAudioConfiguration24@@1PAPAVCUnprovenAudioBackend@@@Z	00c43b30	00c418c0
 ?g_UnprovenAudioConfig_0139C9A0@@3UCUnprovenAudioConfiguration24@@A	0139c9a0	00c418c0
 ?g_UnprovenAudioConfig_0139C9D0@@3UCUnprovenAudioConfiguration24@@A	0139c9d0	00c418c0
@@ -31702,8 +31698,7 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ??_7CModeJackOfBladesScream@NCreatureMode@@6B@	01267d5c	00740450
 ??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z	00740450	00742880
 ?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	004c12d0	0075daa0
-?GetOwnerBuilding@CTCCameraPointBuilding@@QAE_NPAPBVCThing@@@Z	0075d940	0075daa0
-?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAJAAPBVCThing@@J_N@Z	00877c40	0075daa0
+?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAJAAPBVCThing@@J_N@Z	00877c40	007fbe50
 ??_7CModeSleepBed@NCreatureMode@@6B@	01275760	0084b7c0
 ?GetLookDirectionXYFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	00878b60	00878db0
 ?GetPosFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	00878be0	00878db0
@@ -47537,3 +47532,9 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?resize@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXIABVCReverbEnvironmentEntry@@@Z	0046bf98	0046bf72
 ??0?$pair@V?$CIntelligentPointer@VCThing@@@@M@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABM@Z	00788da3	00788da3
 ??$?8VCThingCreatureBase@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	0084a950	0084a950
+?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z	0075d940	0075d940
+?GetKey@SDriverIndexNode@@QBEABKXZ	00c3ab20	00c3ab20
+?IsEqual@CDriverIndexList@@UBEHPBX0@Z	00c3af40	00c3af40
+?IsLess@CDriverIndexList@@UBEHPBX0@Z	00c3af70	00c3af70
+?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z	00c3af90	00c3af90
+?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z	00c3afb0	00c3afb0

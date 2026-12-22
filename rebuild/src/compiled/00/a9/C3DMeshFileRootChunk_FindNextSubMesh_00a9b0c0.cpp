@@ -13,30 +13,5 @@
 //   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
 //   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
 //   0x00CE1000 does); VC7.1 drops those stores as dead except for the lookup temporary, whose zero stores survive because the converted argument's release (a call) follows them.
-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
-#include "engine/CCountedPointer.h"
-class CChunkedFileChunk {
-public:
-    virtual ~CChunkedFileChunk();
-};
-class CChunkedFileSuperChunk : public CChunkedFileChunk {
-public:
-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
-};
-class C3DMeshFileSubMeshChunk : public CChunkedFileChunk {             // its own base does not enter this function
-public:
-    static const char* __fastcall GetStaticChunkType() { return "SUBM"; }   // literal @ 0x(not referenced here)
-};
-class C3DMeshFileRootChunk : public CChunkedFileSuperChunk {
-public:
-    CCountedPointer<const C3DMeshFileSubMeshChunk> FindNextSubMesh(const CCountedPointer<const C3DMeshFileSubMeshChunk>& previous) const;
-};
-CCountedPointer<const C3DMeshFileSubMeshChunk> C3DMeshFileRootChunk::FindNextSubMesh(const CCountedPointer<const C3DMeshFileSubMeshChunk>& previous) const
-{
-    CCountedPointer<const C3DMeshFileSubMeshChunk> chunk;
-    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
-    return chunk;
-}
+// Option S thin row: the function is defined in the unit owner 0x00A9B030, included below; no code of its own.
+#include "../src/compiled/00/a9/C3DMeshFileRootChunk_FindFirstSubMesh_00a9b030.cpp"

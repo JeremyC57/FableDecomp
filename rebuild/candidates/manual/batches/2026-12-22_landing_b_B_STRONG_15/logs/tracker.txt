@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0075d940	split_unknown	->	agree_pdb	1	?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z
+MOVE	00a9b030	split_fixable	->	agree_pdb	1	?FindFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ
+MOVE	00a9b0c0	split_fixable	->	agree_pdb	1	?FindNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z
+MOVE	00c3ab20	split_unknown	->	agree_descriptive	1	?GetKey@SDriverIndexNode@@QBEABKXZ
+MOVE	00c3afb0	standin	->	agree_descriptive	1	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

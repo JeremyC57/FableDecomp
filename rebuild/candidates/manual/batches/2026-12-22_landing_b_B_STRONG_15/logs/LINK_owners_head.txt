@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00a9b550.obj : error LNK2005: "public: class CCountedPointer<class C3DMeshFileSubMeshChunk const> __thiscall C3DMeshFileRootChunk::GetFirstSubMesh(void)const " (?GetFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ) already defined in 00a9b460.obj
+00a9b550.obj : error LNK2005: "public: class CCountedPointer<class C3DMeshFileSubMeshChunk const> __thiscall C3DMeshFileRootChunk::GetNextSubMesh(class CCountedPointer<class C3DMeshFileSubMeshChunk const> const &)const " (?GetNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z) already defined in 00a9b460.obj
+00c3af70.obj : error LNK2005: "public: unsigned long const & __thiscall CUnprovenComparisonRecord_00C3AB20::KeyAtOffset4(void)" (?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ) already defined in 00c3af40.obj
+00c3af90.obj : error LNK2005: "public: unsigned long const & __thiscall CUnprovenComparisonRecord_00C3AB20::KeyAtOffset4(void)" (?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ) already defined in 00c3af40.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_STRONG_15\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

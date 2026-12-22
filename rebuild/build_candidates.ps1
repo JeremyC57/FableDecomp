@@ -68010,7 +68010,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3ab20'
-        Module = 'GetAnimFilter'
+        Module = 'SDriverIndexNode'
         Source = '00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp'
         TestSource = '00/c3/GetAnimFilter_GetAnimFilter_00c3ab20_test.cpp'
         PassPattern = 'OK_00c3ab20'
@@ -333685,7 +333685,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3afb0'
-        Module = 'CUnprovenKeyedList_00c3afb0'
+        Module = 'CDriverIndexList'
         Source = '00/c3/CUnprovenKeyedList00c3afb0_IsKeyLess_00c3afb0.cpp'
         TestSource = '00/c3/CUnprovenKeyedList00c3afb0_IsKeyLess_00c3afb0_test.cpp'
         PassPattern = '00c3afb0_TEST PASS'
@@ -360146,7 +360146,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3af40'
-        Module = 'CUnprovenComparisonAdapter_00C3AF40'
+        Module = 'CDriverIndexList'
         Source = '00/c3/CUnprovenComparisonAdapter00C3AF40_EqualValue_00c3af40.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3AF40_EqualValue_00c3af40_test.cpp'
         PassPattern = '00c3af40_TEST PASS'
@@ -360160,7 +360160,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3af70'
-        Module = 'CUnprovenComparisonAdapter_00C3AF40'
+        Module = 'CDriverIndexList'
         Source = '00/c3/CUnprovenComparisonAdapter00C3AF40_LessValue_00c3af70.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3AF40_LessValue_00c3af70_test.cpp'
         PassPattern = '00c3af70_TEST PASS'
@@ -360174,7 +360174,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3af90'
-        Module = 'CUnprovenComparisonAdapter_00C3AF40'
+        Module = 'CDriverIndexList'
         Source = '00/c3/CUnprovenComparisonAdapter00C3AF40_EqualKey_00c3af90.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3AF40_EqualKey_00c3af90_test.cpp'
         PassPattern = '00c3af90_TEST PASS'

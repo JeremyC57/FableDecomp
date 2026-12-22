@@ -1,0 +1,9 @@
+?EqualKey@CDriverIndexComparator@@UAEHPBX0@Z	00c3af90
+?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z	00c3af40
+?GetFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ	00a9b030
+?GetKey@CUnprovenItem_00c3afb0@@QBEABKXZ	00c3ab20
+?GetNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z	00a9b0c0
+?GetOwnerBuilding@CTCCameraPointBuilding@@QAE_NPAPBVCThing@@@Z	0075d940
+?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ	00c3ab20
+?LessValue@CDriverIndexComparator@@UAEHPBX0@Z	00c3af70
+?M@C00c3ab20@@QAEPAXXZ	00c3ab20

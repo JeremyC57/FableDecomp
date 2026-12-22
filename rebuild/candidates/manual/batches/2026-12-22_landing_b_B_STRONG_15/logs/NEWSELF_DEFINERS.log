@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 28 landed candidate objects
+orphan check: preprocessor cache 27 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27 hits, 1 compiled ($S/orphan_cache)
+  ?GetKey@SDriverIndexNode@@QBEABKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEqual@CDriverIndexList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@CDriverIndexList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared

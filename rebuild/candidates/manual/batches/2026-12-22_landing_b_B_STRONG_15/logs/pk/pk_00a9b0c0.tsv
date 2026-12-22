@@ -1,0 +1,17 @@
+# leaf ?FindNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetStaticChunkType@C3DMeshFileSubMeshChunk@@SIPBDXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QBEPBVC3DMeshFileSubMeshChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0$$CBVC3DMeshFileSubMeshChunk@@@?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAEXPBVC3DMeshFileSubMeshChunk@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	??$SetStaticCast@VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+EQ	EQ	00a9b030	a2,b	strong	132	132	n	n	?FindFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00a9b460	c	strong	226	226	n	n	?CountVertices@C3DMeshFileRootChunk@@QBEKXZ
+EQ	EQ	00a9b550	c	strong	226	226	n	n	?CountTriangles@C3DMeshFileRootChunk@@QBEKXZ

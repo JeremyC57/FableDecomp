@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14645 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ?EqualKey@CDriverIndexComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CUnprovenItem_00c3afb0@@QBEABKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetOwnerBuilding@CTCCameraPointBuilding@@QAE_NPAPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?LessValue@CDriverIndexComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@C00c3ab20@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared

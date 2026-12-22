@@ -1,11 +1,6 @@
-// CDriverIndexComparator::EqualValue(left,right) -- compare the unsigned key of middleware records.
-// Leaf: ?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z
-// Identity: descriptive; Own concrete comparator table012b5530 slots0/1/2 are value equality/unsigned less/raw-key equality; four comparator slots then virtual deleting destructor. Original abstract table012b1ab0 has four pure slots and destructor00c09890 atslot4; destructor transitions prove genuine base. Actual getter00C3AB20 returns reference/pointer to record+4 and preservesEDX; same-TU visible noinline body retains its genuine effect. Constructors store collection pointer+4; record unusedprefix/complete extent and all library type/API names are explicit descriptive projections; original PDB names unavailable.
-// Layout: actual polymorphic comparator base and four operations plus destructor, collection pointer4; record prefix contains only observed word0/key4 and does not assert full original size. Same interface as PKCTRArray binary searches. No applicable shared engine header.
-class CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*)=0;virtual int LessValue(const void*,const void*)=0;virtual int EqualKey(const void*,const void*)=0;virtual int LessKey(const void*,const void*)=0;virtual ~CUnprovenArrayComparator(){};};
-class CUnprovenComparisonRecord_00C3AB20{public:unsigned long UnprovenPrefix,Key;const unsigned long& KeyAtOffset4();};
-class CDriverIndexComparator:public CUnprovenArrayComparator{public:void* Collection;virtual int EqualValue(const void*,const void*);virtual int LessValue(const void*,const void*);virtual int EqualKey(const void*,const void*);virtual int LessKey(const void*,const void*);virtual ~CDriverIndexComparator(){};};
-#pragma auto_inline(off)
-const unsigned long& CUnprovenComparisonRecord_00C3AB20::KeyAtOffset4(){return Key;}
-#pragma auto_inline(on)
-int CDriverIndexComparator::EqualValue(const void* left,const void* right){return ((CUnprovenComparisonRecord_00C3AB20*)left)->KeyAtOffset4() == ((CUnprovenComparisonRecord_00C3AB20*)right)->KeyAtOffset4();}
+// CDriverIndexList::IsEqual(const void*, const void*) const -- are the driver indices of two nodes equal
+// Leaf: ?IsEqual@CDriverIndexList@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AF40, slot 0 of the vtable 0x012B5530; `this` unused, `ret 8`.
+// Names (descriptive): libpk is in no PDB name set and has no RTTI; trace strings "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h". The class is the shared one of libpk/CBankProcessor.h.
+// Option S thin row: the function is defined in the unit owner 0x00C3AB20, included below; no code of its own.
+#include "../src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp"

@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0075d940   RELOCATION_MATCH PASS   GetOwnerBuilding
+00a9b0c0   RELOCATION_MATCH PASS   FindNextSubMesh
+
+WINS: 2
+  0075d940 RELOCATION_MATCH CTCCameraPointBuilding::?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z
+  00a9b0c0 RELOCATION_MATCH C3DMeshFileRootChunk::?FindNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z
+addr       parity           behav  name
+0075daa0   RELOCATION_MATCH PASS   IsLeafCriteriaMet
+00a9b460   RELOCATION_MATCH PASS   CountVertices
+
+WINS: 2
+  0075daa0 RELOCATION_MATCH CTCCameraPointBuilding::?IsLeafCriteriaMet@CTCCameraPointBuilding@@UAE_NXZ
+  00a9b460 RELOCATION_MATCH C3DMeshFileRootChunk::?CountVertices@C3DMeshFileRootChunk@@QBEKXZ
+addr       parity           behav  name
+00a9b030   RELOCATION_MATCH PASS   FindFirstSubMesh
+00a9b550   RELOCATION_MATCH PASS   CountTriangles
+
+WINS: 2
+  00a9b030 RELOCATION_MATCH C3DMeshFileRootChunk::?FindFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ
+  00a9b550 RELOCATION_MATCH C3DMeshFileRootChunk::?CountTriangles@C3DMeshFileRootChunk@@QBEKXZ

@@ -1,0 +1,11 @@
+??$PeekTC@$$CBVCTCOwnedEntity@@@CThing@@QBE_NPAPBVCTCOwnedEntity@@@Z
+??$PeekTC@$$CBVCTCOwnedEntity@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCOwnedEntity@@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+?Get@?$CCountedPointer@VCBase@NCameraModes@@@@QBEPAVCBase@NCameraModes@@XZ
+?GetCameraMode@CGameCameraManager@@QBEPBVCBase@NCameraModes@@XZ
+?GetCameraTools@CGameCameraManager@@QBEABVCTools@NCameraModes@@XZ
+?GetPOwner@CTCOwnedEntity@@QBEPAVCThing@@XZ
+?GetTCGraphicAppearance@CThing@@QBEPBVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?PeekGameCamera@CWorld@@QBEPBVCAIGameCameraBase@@XZ
+?StatGetInterfaceType@CTCOwnedEntity@@SI?AW4ETCInterfaceType@@XZ

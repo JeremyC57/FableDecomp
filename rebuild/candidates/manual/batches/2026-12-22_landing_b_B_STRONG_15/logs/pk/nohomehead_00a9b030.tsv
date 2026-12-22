@@ -1,0 +1,8 @@
+??$SetStaticCast@VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+??0?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@XZ
+??1?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAE@XZ
+??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+?GetStaticChunkType@C3DMeshFileSubMeshChunk@@SIPBDXZ
+?ReleaseData@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAEXXZ
+?ShareData@?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@QAEXPBVC3DMeshFileSubMeshChunk@@PAVCCPPointerInfo@@@Z

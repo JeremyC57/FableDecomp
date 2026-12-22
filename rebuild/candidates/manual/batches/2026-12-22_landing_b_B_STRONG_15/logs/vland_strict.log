@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c3ab20   MATCH            PASS   GetKey
+00c3af90   RELOCATION_MATCH PASS   IsKeyEqual
+
+WINS: 2
+  00c3ab20 MATCH SDriverIndexNode::?GetKey@SDriverIndexNode@@QBEABKXZ
+  00c3af90 RELOCATION_MATCH CDriverIndexList::?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z
+addr       parity           behav  name
+00c3af40   RELOCATION_MATCH PASS   IsEqual
+00c3afb0   RELOCATION_MATCH PASS   IsKeyLess
+
+WINS: 2
+  00c3af40 RELOCATION_MATCH CDriverIndexList::?IsEqual@CDriverIndexList@@UBEHPBX0@Z
+  00c3afb0 RELOCATION_MATCH CDriverIndexList::?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z
+addr       parity           behav  name
+00c3af70   RELOCATION_MATCH PASS   IsLess
+
+WINS: 1
+  00c3af70 RELOCATION_MATCH CDriverIndexList::?IsLess@CDriverIndexList@@UBEHPBX0@Z

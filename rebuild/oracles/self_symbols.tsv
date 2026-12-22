@@ -23221,7 +23221,7 @@ address	symbol	status	leaf_given
 00c3a9d0	_Forward	RELOCATION_MATCH	TeleportData>
 00c3a9e0	?Read@CReaderBase_00c4b300@@QAEJPAXK@Z	RELOCATION_MATCH	?Read@CReaderBase_00c4b300
 00c3aa30	_Forward	RELOCATION_MATCH	GetCount
-00c3ab20	?M@C00c3ab20@@QAEPAXXZ	MATCH	GetAnimFilter
+00c3ab20	?GetKey@SDriverIndexNode@@QBEABKXZ	MATCH	?GetKey@SDriverIndexNode@@QBEABKXZ
 00c3ab50	?Add@CIndexMap_00c3ab50@@QAEXPAVCLoadLog@@PAXK@Z	RELOCATION_MATCH	?Add@CIndexMap_00c3ab50@@
 00c3abd0	?Get@CIndexMap_00c3abd0@@QAEPAXK@Z	MATCH	?Get@CIndexMap_00c3abd0@@
 00c3abf0	??0CSubPrimitiveList_00c3abf0@@QAE@XZ	RELOCATION_MATCH	CSubPrimitiveList_00c3abf0
@@ -30821,9 +30821,9 @@ address	symbol	status	leaf_given
 00c24ea0	?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z	RELOCATION_MATCH	?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z
 00c24ec0	?IsKeyEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHABKPBVCSoundControl@@@Z	RELOCATION_MATCH	?IsKeyEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHABKPBVCSoundControl@@@Z
 00c24ee0	?IsKeyLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBKPAVCSoundControl@@@Z	RELOCATION_MATCH	?IsKeyLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBKPAVCSoundControl@@@Z
-00c3af40	?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z
-00c3af70	?LessValue@CDriverIndexComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?LessValue@CDriverIndexComparator@@UAEHPBX0@Z
-00c3af90	?EqualKey@CDriverIndexComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?EqualKey@CDriverIndexComparator@@UAEHPBX0@Z
+00c3af40	?IsEqual@CDriverIndexList@@UBEHPBX0@Z	RELOCATION_MATCH	?IsEqual@CDriverIndexList@@UBEHPBX0@Z
+00c3af70	?IsLess@CDriverIndexList@@UBEHPBX0@Z	RELOCATION_MATCH	?IsLess@CDriverIndexList@@UBEHPBX0@Z
+00c3af90	?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z
 00c3b4d0	?IsEqual@CSampleIndexMap@@UBEHPBX0@Z	RELOCATION_MATCH	?IsEqual@CSampleIndexMap@@UBEHPBX0@Z
 00c3b500	?IsLess@CSampleIndexMap@@UBEHPBX0@Z	RELOCATION_MATCH	?IsLess@CSampleIndexMap@@UBEHPBX0@Z
 00c3b520	?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z
@@ -32810,3 +32810,5 @@ address	symbol	status	leaf_given
 00a20e10	?clear@?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAEXXZ
 00c3b540	?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z
 00788da3	??0?$pair@V?$CIntelligentPointer@VCThing@@@@M@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABM@Z	RELOCATION_MATCH	??0?$pair@V?$CIntelligentPointer@VCThing@@@@M@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABM@Z
+0075d940	?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z	RELOCATION_MATCH	?GetOwnerBuilding@CTCCameraPointBuilding@@ABE_NPAPBVCThingBuilding@@@Z
+00c3afb0	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z
