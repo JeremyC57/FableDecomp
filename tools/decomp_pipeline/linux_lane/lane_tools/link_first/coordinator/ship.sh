@@ -8,12 +8,13 @@ bad=0
 if echo "$out" | grep -q "gates_pass: 1"; then ONE=; elif grep -q "KIT_${K^^}_PRECHECK_PASS" $KD/logs/precheck.log 2>/dev/null; then ONE=1; echo "ONE_GATE kit: pre-check passed; the full gate runs at landing"; tail -1 $KD/logs/kit_tests.log 2>/dev/null | grep -q "^KIT_TESTS .* 0 not PASS" || { echo "STOP: no clean logs/kit_tests.log (run kit_tests.py)"; bad=1; }   # owner 2026-12-21
 else echo "STOP: neither GATES_PASS nor PRECHECK_PASS"; bad=1; fi
 echo "$out" | grep -qE "STALE|^BAD |^SCRATCH |^ASM\? " && { echo "STOP: stale/bad/scratch/asm"; bad=1; }
-# new local class models (struct/class definitions with a body) not present in HEAD
+# new local class models (struct/class definitions with a body, anywhere on a line, comments off) not present in HEAD
+localmodels() { sed -E 's://.*$::' | grep -oE '(^|[^A-Za-z0-9_<,])(struct|class) +[A-Za-z_][A-Za-z0-9_]*\s*(:[^:{;][^{;]*)?\{' | sed -E 's/^.*(struct|class) +([A-Za-z0-9_]+).*/\2/' | sort -u; }
 cd /home/user/FableDecomp; git fetch -q origin FullDecomp
 bad=${bad:-0}
 for f in $(cd $KD/stage && find rebuild/src -name '*.cpp' 2>/dev/null); do
-  new=$(grep -oE '^\s*(struct|class) [A-Za-z_][A-Za-z0-9_]*\s*(:[^{;]*)?\{' $KD/stage/$f | sed -E 's/^\s*(struct|class) ([A-Za-z0-9_]+).*/\2/' | sort -u)
-  old=$(git show FETCH_HEAD:$f 2>/dev/null | grep -oE '^\s*(struct|class) [A-Za-z_][A-Za-z0-9_]*\s*(:[^{;]*)?\{' | sed -E 's/^\s*(struct|class) ([A-Za-z0-9_]+).*/\2/' | sort -u)
+  new=$(localmodels < $KD/stage/$f)
+  old=$(git show refs/remotes/origin/FullDecomp:$f 2>/dev/null | localmodels)
   add=$(comm -23 <(echo "$new") <(echo "$old") | grep -v '^$'); [ -n "$add" ] && { echo "NEW LOCAL MODEL in $f: $(echo $add)"; NEWMODELS="$NEWMODELS $add"; for c in $add; do h=$(ls rebuild/include/engine/$c.h rebuild/include/engine/*_$c.h 2>/dev/null | head -1); [ -n "$h" ] && { if [ -n "$SHIP_HDRMODEL_OK" ] && grep -qP "^[0-9a-fA-Fx]+\t$c\t" $KD/LOCAL_MODEL_CLEANUP.tsv 2>/dev/null; then echo "  ^ owner cleanup exception (LOCAL_MODEL_CLEANUP.tsv lists $c)"; else echo "  ^ STOP: shared header $h exists for $c"; bad=1; fi; }; done; }
 done
 # rule 3 home-change kits: every new-self definer must be an identical pick-any copy, and the README lists the homes
@@ -34,6 +35,17 @@ dup=$(echo "$NEWMODELS" | tr ' ' '\n' | grep -v '^$' | sort | uniq -d)
 if [ -n "$dup" ]; then
   # owner 2026-12-21 (EXTRA_RULES, after the FZ2 review): template-instance generator rows may carry their binder's row-local models, marked for cleanup; two instances of one family then share a model
   if [ -n "$SHIP_TINST_OK" ] && [ -s $KD/LOCAL_MODEL_CLEANUP.tsv ] && grep -q "FZ2 template-instance" $KD/README.md; then echo "NOTE: template-instance kit, models carried in two or more files: $(echo $dup)" | cut -c1-300
+  # advisor ruling 2026-12-21 (deleting destructors, point 3): a generated link-only row drops the wrong real class token, so its model is the neutral stand-in T
+  elif [ -n "$SHIP_GENT_OK" ] && [ "$(echo $dup)" = T ] && python3 - $KD <<'PY'
+import sys,os,re
+k=sys.argv[1]; g={l.split('\t')[1].lower().replace('0x','')[-8:] for l in open(k+'/DESCRIPTIVE.tsv') if 'generated:link-only' in l}; bad=[]
+for r,_,fs in os.walk(k+'/stage/rebuild/src/compiled'):
+    for f in fs:
+        if f.endswith('.cpp') and re.search(r'^\s*(class|struct) T\b',open(os.path.join(r,f),errors='replace').read(),re.M) and f[-12:-4] not in g: bad.append(f)
+if bad: print('T model outside the generated rows:',bad[:5])
+sys.exit(1 if bad else 0)
+PY
+  then echo "NOTE: generated link-only rows share the neutral stand-in class T (advisor ruling 2026-12-21)"
   else echo "STOP: the same class is modelled locally in two or more files: $(echo $dup) (one shared model, or a guarded opt-in)"; bad=1; fi
 fi
 [ -n "$(echo $NEWMODELS)" ] && [ -z "$SHIP_LOCALMODEL_OK" ] && { echo "STOP: new row-local class models ($(echo $NEWMODELS)); check each against rebuild/include (a view of a class that has a header, e.g. XNative over CX, is not allowed) then override SHIP_LOCALMODEL_OK=1"; bad=1; }

@@ -1872,3 +1872,12 @@ Both kinds are listed per row in the kit's README. The full gate runs unchanged.
 `coordinator/vtgate2.py` on every row and owner object that defines a `??_7` symbol before it is handed over, and compares an owner's verdict with its HEAD
 object's. A slot the kit makes wrong is fixed in the kit. A slot that is wrong only because the landed row there still has a stand-in name goes
 into VT_ACCEPT.tsv with that address and the kit that renames it. Case: NE2_CLASS_2, 0x004DE623 (1 slot at HEAD, 31 in the kit, 3 of them BAD).
+
+## Three more checks belong to the hand-over (coordinator, 2026-12-22)
+
+The pre-check (`LAND_PRE=1`) skips gate steps 3d to 7b. On 2026-12-22 five kits were refused there. The builder runs these before a hand-over:
+- **Orphaned spellings (step 3d).** `link_first/coordinator/orphscan.py prep KIT`, then `report KIT`: reads the shared orphan cache, ten seconds. A listed row outside the kit
+  still defines or uses a name whose last address the kit removes. Harmless only when that row carries the name in its own `// Leaf:` line; else the row joins the kit, or the name stays.
+- **Strict leaf (step 4).** Grade every owner row once with `LANDVERIFY_STRICT_LEAF=1`: the `// Leaf:` line must be the symbol the object holds, character by character.
+- **A reached copy without a home (step 5).** A pick-any copy the row's leaf calls, or that sits in a class table it stores, needs a landed home of that name or a booking in
+  `nohome_copies.tsv`. If retail's address of the copy is a landed row under a stand-in name, that row is renamed in the same kit.
