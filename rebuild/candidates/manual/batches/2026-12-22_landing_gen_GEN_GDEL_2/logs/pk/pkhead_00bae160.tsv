@@ -1,0 +1,25 @@
+# leaf ?AddSprite@CEnginePrimitiveManagerSprites@@QAE?AVCEnginePrimitiveHandle@@PAVCTexture@@ABVC3DVector@@MMMW4EEnginePrimitiveBlendMode@@E_N3MM3@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePersistentPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+NEQ	NEQ	0041be70	b,c	pickany	48	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineInternalPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+EQ	EQ	0043f450	b	pickany	28	28	n	n	??0CEnginePrimitiveHandle@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	84	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NEQ	NEQ	0041c500	c	pickany	105	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CEngineInternalPrimitiveSprite@@QAE@XZ
+NEQ	NEQ	00bb1850	b,c	pickany	30	31	n	y	??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z

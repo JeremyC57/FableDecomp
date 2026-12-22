@@ -1,0 +1,42 @@
+SAME	0x00B8FFE0 new self (pickany) v 0x00B3ACD0 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00B49AD0 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00B49AF0 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00B90000 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00BB1850 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00BB1870 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00BB1890 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00BB6CA0 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00BBBB80 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00BC3B20 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00BC99C0 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00BCE340 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B8FFE0 new self (pickany) v 0x00BE25F0 (pickany): ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00B3ACD0 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00B49AD0 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00B49AF0 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00BB1850 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00BB1870 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00BB1890 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00BB6CA0 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00BBBB80 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00BC3B20 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00BC99C0 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00BCE340 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B90000 new self (pickany) v 0x00BE25F0 (pickany): ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BB1850 new self (pickany) v 0x00BAE160 (pickany): ??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BB1850 new self (pickany) v 0x00BCE340 (pickany): ??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BE8D90 new self (pickany) v 0x00BE8E60 (pickany): ??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BF8C60 new self (pickany) v 0x00BF8CE0 (pickany): ??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00b3acd0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00bae160 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bae160 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bae160 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00bc04f0 (pickany) v 0x0041BDB0 (strong): ??1CGraphicFrameData@@QAE@XZ
+HEAD	00bc04f0 (pickany) v 0x00A14840 (strong): ?GFFastCos@@YIMM@Z
+HEAD	00bc04f0 (pickany) v 0x00A147E0 (strong): ?GFFastSin@@YIMM@Z
+HEAD	00bc04f0 (pickany) v 0x0041C090 (strong): ?Release@CGraphicFrameData@@QAEXXZ
+HEAD	00be8e60 (pickany) v 0x00BFC370 (strong): ??0CPatchTesselationEdgeStrip@@QAE@XZ
+HEAD	00be8e60 (pickany) v 0x00BFC410 (strong): ??1CPatchTesselationEdgeStrip@@UAE@XZ
+HEAD	00bfbd80 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bfbd80 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bfbd80 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ

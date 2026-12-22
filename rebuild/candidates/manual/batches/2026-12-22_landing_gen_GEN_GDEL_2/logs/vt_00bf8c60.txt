@@ -1,0 +1,6 @@
+??_7CConcreteResource_00bf8c60@@6B@ retail vftable not found
+00bf8c60.obj ??_7CEngineLandscapeFreeableResource@@6B@ retail 012a8228 slots 5 OK notes 0
+  0 OK 00bf8c60 ??_ECEngineLandscapeFreeableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+00bf8c60.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

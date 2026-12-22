@@ -1,0 +1,11 @@
+# leaf ??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CLandscapeBackgroundSubNodeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CLandscapeBackgroundSubNodeBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CConcreteSubNode_00be8d90@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?RelocateData@CConcreteSubNode_00be8d90@@UAEXJPAX0J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?IsPatch@CConcreteSubNode_00be8d90@@UAE_NXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCConcreteSubNode_00be8d90@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@?A0x14cb68f6@@YAPAXXZ

@@ -6,10 +6,13 @@
 // Name (NF529, 2026-11-30, NF525 PORT_SCREEN port_onto_header candidate): Ego_r.pdb + FableWin.pdb ??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z; Ego_d carved names ??_ECEngineInternalAttachedPrimitive@@UAEPAXI@Z, the vftable slot spelling.
 //   Was ?CEngineInternalAttachedPrimitive_scalar_deleting_destructor@@YIPAXPAVCEngineInternalAttachedPrimitive@@HI@Z on a row-local model; now the member VC7.1 emits for the shared
 //   header class (engine/CEngineInternalAttachedPrimitive.h under the existing opt-in(s) FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE+FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED+FABLE_RETAIL_CENGINEPRIMITIVEHANDLE+FABLE_RETAIL_CIVCOUNTEDPOINTER+FABLE_RETAIL_CENGINEINTERNALATTACHEDPRIMITIVE_TRANSFORMS+FABLE_RETAIL_CMATRIX3X4_SETMULTIPLY+FABLE_RETAIL_CMATRIX3X4_SETMULTIPLY_PREMULTIPLY, defined row-side (R522-1); no header edit).
+// Copies (GEN5, 2026-12-22): the opt-in FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29 makes the base destructors inline, as retail's deleting destructors of CEnginePersistentPrimitiveBase / CEngineInternalPrimitiveBase prove; the pick-any copies this unit emits now equal their homes.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29
 #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER   // slots 7 and 8 in retail order
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CENGINEINTERNALATTACHEDPRIMITIVE_TRANSFORMS

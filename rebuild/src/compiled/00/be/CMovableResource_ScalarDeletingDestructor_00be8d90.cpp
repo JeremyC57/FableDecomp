@@ -1,26 +1,27 @@
-// CMovableResource::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Leaf: ??_GCMovableResource@@UAEPAXI@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE8D90, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CMovableResource::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CMovableResource() {}`: it
-// restores the class's vtable (0x0129B860, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
-// byte-identical copies exist; this file is the copy at this address.
-class CMovableResource { public:
-    virtual ~CMovableResource() { }
-};
+// CLandscapeBackgroundSubNodeBase::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of a class whose own destructor is implicit
+// Leaf: ??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BE8D90, 31 bytes, thiscall `ret 4`, returns this.
+// Identity: slot 0 of vftable 0x012A8014, RTTI .?AVCLandscapeBackgroundSubNodeBase@@, the only RTTI class table that points here; the spelling is in FableWin.pdb.
+//   RTTI bases: .?AVCMovableResource@@.
+// Shape: only CMovableResource has a destructor body (inline, empty), so the one vftable store left is the root's, 0x0129B860; then the flag test and operator delete 0x00BFE9BC.
+// Naming (GEN5, 2026-12-22, kit GEN_GDEL_2): the self was ??_GCMovableResource@@UAEPAXI@Z, the name of the root class whose vftable the body stores.
+// Model: the shared header classes. The class is abstract, so a file-local class derives from it; building one makes VC7.1 emit this row's leaf. The helper is never called.
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_SLOTS_5_TO_8
+#include "engine/CLandscapeBackgroundSubNodeBase.h"
 
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+// Fidelity: scaffolding, not retail: the class is abstract, and only a class derived from it can be built. The name is fixed (no anonymous namespace), so its symbols do not
+// depend on the compile path; the bodies are empty, so nothing stays unresolved.
+class CConcreteSubNode_00be8d90 : public CLandscapeBackgroundSubNodeBase {
+public:
+    virtual void RelocateData(long, void*, void*, long) { }
+    virtual bool IsPatch() { return false; }
+};
 namespace {
 void* MakeOne()
 {
-    return new CMovableResource;
+    return new CConcreteSubNode_00be8d90;
 }
 }

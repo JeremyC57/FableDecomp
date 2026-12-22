@@ -1,0 +1,17 @@
+# leaf ??_GCLandscapeBackgroundPatch@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CLandscapeBackgroundSubNodeBase@@UAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CBaseClassNonCopyable@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CBaseClassNonCopyable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCBaseClassNonCopyable@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CLandscapeBackgroundSubNodeBase@@QAE@XZ
+EQ	EQ	00be8d90	b,c	pickany	31	31	n	n	??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z
+NEQ	NEQ	00bfc370	b,c	pickany	18	58	n	n	??0CPatchTesselationEdgeStrip@@QAE@XZ
+NEQ	NEQ	00bfc410	c	pickany	5	115	n	n	??1CPatchTesselationEdgeStrip@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0CLandscapeBackgroundPatch@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?ForceNew_00be8e60@@YAPAVCLandscapeBackgroundPatch@@XZ

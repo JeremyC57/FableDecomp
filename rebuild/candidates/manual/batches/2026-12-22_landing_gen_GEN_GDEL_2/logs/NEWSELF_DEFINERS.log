@@ -1,0 +1,29 @@
+orphan check: 25 symbols to census (--symbols)
+orphan check: 9582 landed candidate objects
+orphan check: preprocessor cache 9572 hits, 10 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 9581 hits, 1 compiled ($S/orphan_cache)
+  ??_GCEngineInternalPrimitive2DClockSprite@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitive2DSprite@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveFlareSprite@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveLight@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveLine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveParticleMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveShadowedSpotLight@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanRelocateData@CMovableResource@@UBE_NJ@Z: 24 landed objects define or reference it, 24 not cleared
+  ?GetFadeDistance@CEngineInternalPrimitiveBase@@UBE?AVCEngineFadeDistance@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetRenderLayerMask@CEngineInternalPrimitive2DSprite@@UBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InvalidateEdge@CLandscapeBackgroundSubNodeBase@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyReleased@CEnginePersistentPrimitiveBase@@MAEXABVCEnginePrimitiveHandle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnPostParentRelocation@CLandscapeBackgroundSubNodeBase@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnPostRelocation@CLandscapeBackgroundSubNodeBase@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CEngineInternalPrimitiveSprite@@UAEXABVCEnginePrimitive@@K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?UpdateTesselation@CLandscapeBackgroundSubNodeBase@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Verify@CMovableResource@@UBEKXZ: 23 landed objects define or reference it, 23 not cleared
+  ?WasRendered@CEnginePersistentPrimitiveBase@@MBE_NXZ: 0 landed objects define or reference it, 0 not cleared

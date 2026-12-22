@@ -1,0 +1,89 @@
+addr       parity           behav  name
+00b49ad0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b90000   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb1850   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb6ca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc99c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00be8e60   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CEdgeStipVertexArray (engine/CEdgeStipVertexArray.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundSubNodeBase (engine/CLandscapeBackgroundSubNodeBase.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00be8e60   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00be8e60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CEdgeStipVertexArray (engine/CEdgeStipVertexArray.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundSubNodeBase (engine/CLandscapeBackgroundSubNodeBase.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CLocalDetailPrimitiveMeshZSpriteBatch (engine/CLocalDetailPrimitiveMeshZSpriteBatch.h)
+00bfbd80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00b49ad0 RELOCATION_MATCH CEngineInternalPrimitiveLight::??_GCEngineInternalPrimitiveLight@@UAEPAXI@Z
+  00b90000 RELOCATION_MATCH CEngineInternalPrimitiveBase::??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z
+  00bb1850 RELOCATION_MATCH CEngineInternalPrimitiveSprite::??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z
+  00bb6ca0 RELOCATION_MATCH CEngineInternalPrimitiveWeatherMask::??_GCEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z
+  00bc99c0 RELOCATION_MATCH CEngineInternalPrimitiveLine::??_GCEngineInternalPrimitiveLine@@UAEPAXI@Z
+  00be8e60 RELOCATION_MATCH CLandscapeBackgroundPatch::??_GCLandscapeBackgroundPatch@@UAEPAXI@Z
+  00bfbd80 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z
+addr       parity           behav  name
+00b49af0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bad670   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00bad670   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00bad670   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00bad670   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSprite (engine/CEnginePrimitiveSprite.h)
+00bad670   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSprite (engine/CEngineInternalPrimitiveSprite.h)
+00bad670   RELOCATION_MATCH PASS   Update
+00bb1870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbbb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bce340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bf8c60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00b49af0 RELOCATION_MATCH CEngineInternalPrimitiveShadowedSpotLight::??_GCEngineInternalPrimitiveShadowedSpotLight@@UAEPAXI@Z
+  00bad670 RELOCATION_MATCH CEngineInternalPrimitiveSprite::?Update@CEngineInternalPrimitiveSprite@@UAEXABVCEnginePrimitive@@K@Z
+  00bb1870 RELOCATION_MATCH CEngineInternalPrimitive2DSprite::??_GCEngineInternalPrimitive2DSprite@@UAEPAXI@Z
+  00bbbb80 RELOCATION_MATCH CEngineInternalPrimitiveDecal::??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z
+  00bce340 RELOCATION_MATCH CEngineInternalPrimitiveFlareSprite::??_GCEngineInternalPrimitiveFlareSprite@@UAEPAXI@Z
+  00bf8c60 RELOCATION_MATCH CEngineLandscapeFreeableResource::??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z
+addr       parity           behav  name
+00b8ffe0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bae160   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00bae160   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00bae160   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00bae160   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bae160   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bae160   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSprite (engine/CEngineInternalPrimitiveSprite.h)
+00bae160   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00bae160   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerSprites (engine/CEnginePrimitiveManagerSprites.h)
+00bae160   WARN RELOC_NAME: ?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z -> 00bacdd0 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+00bae160   RELOCATION_MATCH PASS   AddSprite
+00bb1890   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc3b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00be8d90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bf8ce0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bf8ce0   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bf8ce0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeFreeableResource (engine/CEngineLandscapeFreeableResource.h)
+00bf8ce0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00bf8ce0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00b8ffe0 RELOCATION_MATCH CEnginePersistentPrimitiveBase::??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z
+  00bae160 RELOCATION_MATCH CEnginePrimitiveManagerSprites::?AddSprite@CEnginePrimitiveManagerSprites@@QAE?AVCEnginePrimitiveHandle@@PAVCTexture@@ABVC3DVector@@MMMW4EEnginePrimitiveBlendMode@@E_N3MM3@Z
+  00bb1890 RELOCATION_MATCH CEngineInternalPrimitive2DClockSprite::??_GCEngineInternalPrimitive2DClockSprite@@UAEPAXI@Z
+  00bc3b20 RELOCATION_MATCH CEngineInternalPrimitiveParticleMesh::??_GCEngineInternalPrimitiveParticleMesh@@UAEPAXI@Z
+  00be8d90 RELOCATION_MATCH CLandscapeBackgroundSubNodeBase::??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z
+  00bf8ce0 RELOCATION_MATCH CLandscapeBackgroundTreeNode::??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z

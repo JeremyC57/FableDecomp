@@ -1,0 +1,11 @@
+# leaf ??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ_AMBIG	EQ	00550820	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	005df5d0	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEnginePersistentPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CEnginePersistentPrimitiveBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CConcretePrimitive_00b8ffe0@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?CollectStats@CConcretePrimitive_00b8ffe0@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCConcretePrimitive_00b8ffe0@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	52	-	n	n	?MakeOne@?A0x785dcb9d@@YAPAXABVCConcretePrimitive_00b8ffe0@@@Z

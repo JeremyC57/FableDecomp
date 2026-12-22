@@ -1,0 +1,11 @@
+# leaf ??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEngineLandscapeFreeableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEngineLandscapeFreeableResource@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CConcreteResource_00bf8c60@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?RelocateData@CConcreteResource_00bf8c60@@UAEXJPAX0J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?FreeableResourceFreeBlock@CConcreteResource_00bf8c60@@UAE_NXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCConcreteResource_00bf8c60@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@?A0x56419ef5@@YAPAXXZ

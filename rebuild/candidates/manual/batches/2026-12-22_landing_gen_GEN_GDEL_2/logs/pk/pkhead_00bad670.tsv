@@ -1,0 +1,10 @@
+# leaf ?Update@CEngineInternalPrimitiveSprite@@QAEXABVCEnginePrimitive@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetGraphicBank@CEngineResourceManager@@QAEPAVCGraphicDataBank@@W4EGraphicBankNo@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?PeekInfoFrame@CGraphicInfo@@QBEPBVCGraphicInfoFrame@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekGraphicHeader@CGraphicInfo@@QBEABVCGraphicHeader@CGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetWidth@CGraphicInfoFrame@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetHeight@CGraphicInfoFrame@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?PeekGraphicInfoFrame@CGraphicDataBank@@QBEPBVCGraphicInfoFrame@@KK@Z

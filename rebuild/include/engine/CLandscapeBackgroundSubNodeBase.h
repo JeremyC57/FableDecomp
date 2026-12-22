@@ -16,11 +16,22 @@
 #endif
 #include "engine/CMovableResource.h"
 
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_SLOTS_5_TO_8
+enum LANDSCAPE_EDGE_STRIP_SIDE;                              // MS forward enum, as in engine/CLandscapeTesselatorBase.h
+class CLandscapeBackgroundTreeNode;
+#endif
 class CLandscapeBackgroundSubNodeBase : public CMovableResource {
 #ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
 public:
     // Both PDBs: introducing pure virtual at byte slot16, native00BF7D08.
     virtual bool IsPatch() = 0;
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_SLOTS_5_TO_8
+    // Opt-in (GEN5, GEN_GDEL_2): slots 5 to 8 of retail vftable 0x012A8014, the spellings of FableWin.pdb. Needs the IsPatch opt-in (slot 4).
+    virtual void UpdateTesselation();                                      // slot 5 0x00BE8D50
+    virtual void InvalidateEdge(long, long, long, enum LANDSCAPE_EDGE_STRIP_SIDE);   // slot 6 0x00BE8D60
+    virtual void OnPostRelocation();                                       // slot 7 0x00BE8D70
+    virtual void OnPostParentRelocation(class CLandscapeBackgroundTreeNode*);   // slot 8 0x00BE8D80
+#endif
 #endif
 };
 

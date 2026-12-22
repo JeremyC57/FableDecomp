@@ -1,0 +1,15 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14718 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 11 landed candidate objects
+orphan check: preprocessor cache 11 hits, 0 preprocessed, 11 hits repeated in full, 0 differ
+orphan check: symbol cache 11 hits, 0 compiled ($S/orphan_cache)
+  ?CEngineInternalPrimitive2DSprite_GetRenderLayerMask@@YIHPBE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePersistentPrimitiveBase_NotifyReleased@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePersistentPrimitiveBase_WasRendered@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundSubNodeBase_InvalidateEdge@@YGXHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundSubNodeBase_OnPostParentRelocation@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundSubNodeBase_OnPostRelocation@@YIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundSubNodeBase_UpdateTesselation@@YIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CMovableResource_Verify@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?M@C009d50f0@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CEngineInternalPrimitiveSprite@@QAEXABVCEnginePrimitive@@K@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,15 @@
+# leaf ??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CLocalDetailPrimitiveBase@@UAE@XZ
+NEQ	NEQ	0041be50	c	pickany	18	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DBoundingBox@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NEQ	NEQ	0041c500	c	pickany	30	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CLocalDetailPrimitiveBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CLocalDetailPrimitiveMeshZSpriteBatch@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	49	-	n	n	?ForceNew_00bfbd80@@YAPAVCLocalDetailPrimitiveMeshZSpriteBatch@@XZ

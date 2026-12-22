@@ -1,0 +1,10 @@
+?CEngineInternalPrimitive2DSprite_GetRenderLayerMask@@YIHPBE@Z	00baceb0
+?CEnginePersistentPrimitiveBase_NotifyReleased@@YGXH@Z	00b8ffc0
+?CEnginePersistentPrimitiveBase_WasRendered@@YI_NXZ	00b8ffd0
+?CLandscapeBackgroundSubNodeBase_InvalidateEdge@@YGXHHHH@Z	00be8d60
+?CLandscapeBackgroundSubNodeBase_OnPostParentRelocation@@YGXH@Z	00be8d80
+?CLandscapeBackgroundSubNodeBase_OnPostRelocation@@YIXXZ	00be8d70
+?CLandscapeBackgroundSubNodeBase_UpdateTesselation@@YIXXZ	00be8d50
+?CMovableResource_Verify@@YIHXZ	009d5100
+?M@C009d50f0@@QAE_NH@Z	009d50f0
+?Update@CEngineInternalPrimitiveSprite@@QAEXABVCEnginePrimitive@@K@Z	00bad670

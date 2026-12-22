@@ -1,0 +1,17 @@
+# leaf ??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ_AMBIG	EQ	00550820	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	005df5d0	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEnginePersistentPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEngineInternalPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+EQ	EQ	0049cf80	b,c	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CEnginePersistentPrimitiveBase@@QAE@ABV0@@Z
+EQ	EQ	00b8ffe0	b,c	pickany	31	31	n	n	??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	215	-	n	n	??0CEngineInternalPrimitiveBase@@QAE@ABV0@@Z
+EQ	EQ	00b90000	b,c	pickany	31	31	n	n	??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	189	-	n	n	??0CEngineInternalPrimitiveDecal@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	33	-	n	n	?MakeOne@?A0x85a2c906@@YAPAXABVCEngineInternalPrimitiveDecal@@@Z

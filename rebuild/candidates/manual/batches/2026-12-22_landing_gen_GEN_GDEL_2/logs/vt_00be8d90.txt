@@ -1,0 +1,6 @@
+??_7CConcreteSubNode_00be8d90@@6B@ retail vftable not found
+00be8d90.obj ??_7CLandscapeBackgroundSubNodeBase@@6B@ retail 012a8014 slots 9 OK notes 0
+  0 OK 00be8d90 ??_ECLandscapeBackgroundSubNodeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00be8d90.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

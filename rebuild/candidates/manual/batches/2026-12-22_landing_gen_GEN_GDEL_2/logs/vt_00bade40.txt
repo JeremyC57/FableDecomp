@@ -1,0 +1,5 @@
+00bade40.obj ??_7CEngineSubPrimitiveBase@@6B@ retail 012a3e7c slots 1 OK notes 0
+  0 OK 00b9c110 ??_ECEngineSubPrimitiveBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00bade40.obj ??_7CEngineSubPrimitiveSprite@@6B@ retail 012a5430 slots 1 OK notes 0
+  0 OK 00bb1740 ??_ECEngineSubPrimitiveSprite@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

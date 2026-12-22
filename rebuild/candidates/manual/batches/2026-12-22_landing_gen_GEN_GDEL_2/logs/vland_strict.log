@@ -1,0 +1,40 @@
+addr       parity           behav  name
+009d50f0   MATCH            PASS   CanRelocateData
+00b3acd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bace10   RELOCATION_MATCH PASS   CEngineSubPrimitiveSprite
+00bb1740   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveSprite@@UAEPAXI@Z (catalog CEngineSubPrimitiveSprite::`scalar_deleting_destructor'; names another function)
+00bb1740   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be8d60   MATCH            PASS   InvalidateEdge
+
+WINS: 5
+  009d50f0 MATCH CMovableResource::?CanRelocateData@CMovableResource@@UBE_NJ@Z
+  00b3acd0 RELOCATION_MATCH CEngineInternalAttachedPrimitive::??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z
+  00bace10 RELOCATION_MATCH CEngineSubPrimitiveSprite::??0CEngineSubPrimitiveSprite@@QAE@PAVCEngineInternalPrimitiveSprite@@@Z
+  00bb1740 RELOCATION_MATCH CEngineSubPrimitiveSprite::??_GCEngineSubPrimitiveSprite@@UAEPAXI@Z
+  00be8d60 MATCH CLandscapeBackgroundSubNodeBase::?InvalidateEdge@CLandscapeBackgroundSubNodeBase@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+addr       parity           behav  name
+009d5100   MATCH            PASS   Verify
+00b8ffc0   MATCH            PASS   NotifyReleased
+00baceb0   MATCH            PASS   GetRenderLayerMask
+00bc04f0   RELOCATION_MATCH PASS   RenderSingleSprite
+00be8d70   MATCH            PASS   OnPostRelocation
+
+WINS: 5
+  009d5100 MATCH CMovableResource::?Verify@CMovableResource@@UBEKXZ
+  00b8ffc0 MATCH CEnginePersistentPrimitiveBase::?NotifyReleased@CEnginePersistentPrimitiveBase@@MAEXABVCEnginePrimitiveHandle@@@Z
+  00baceb0 MATCH CEngineInternalPrimitive2DSprite::?GetRenderLayerMask@CEngineInternalPrimitive2DSprite@@UBEKXZ
+  00bc04f0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteGroup::?RenderSingleSprite@CEnginePrimitiveManagerParticleSpriteGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  00be8d70 MATCH CLandscapeBackgroundSubNodeBase::?OnPostRelocation@CLandscapeBackgroundSubNodeBase@@UAEXXZ
+addr       parity           behav  name
+00b3a990   MATCH            PASS   GetFadeDistance
+00b8ffd0   MATCH            PASS   WasRendered
+00bade40   RELOCATION_MATCH PASS   RenderSprite
+00be8d50   MATCH            PASS   UpdateTesselation
+00be8d80   MATCH            PASS   OnPostParentRelocation
+
+WINS: 5
+  00b3a990 MATCH CEngineInternalPrimitiveBase::?GetFadeDistance@CEngineInternalPrimitiveBase@@UBE?AVCEngineFadeDistance@@XZ
+  00b8ffd0 MATCH CEnginePersistentPrimitiveBase::?WasRendered@CEnginePersistentPrimitiveBase@@MBE_NXZ
+  00bade40 RELOCATION_MATCH CEnginePrimitiveManagerSprites::?RenderSprite@CEnginePrimitiveManagerSprites@@IAEXAAVCEngineInternalPrimitiveSprite@@@Z
+  00be8d50 MATCH CLandscapeBackgroundSubNodeBase::?UpdateTesselation@CLandscapeBackgroundSubNodeBase@@UAEXXZ
+  00be8d80 MATCH CLandscapeBackgroundSubNodeBase::?OnPostParentRelocation@CLandscapeBackgroundSubNodeBase@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z

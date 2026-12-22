@@ -21,15 +21,19 @@
 // Layout: Ego_r.pdb CEngineInternalPrimitiveBase (Alpha +0x27, Enable/NonPersistent bits +0x34) and CEngineInternalPrimitiveSprite
 //   (WorldPos +0x48, BankIndex +0x54, Texture +0x58, Frame +0x5C, SizeX/SizeY +0x60/+0x64, OffsetFactorX/Y +0x68/+0x6C, Angle +0x74,
 //   BlendMode +0x78, Lit/Sprite3D bits 1/2 of +0x84); CIVCountedPointeeBase IVRefCount +0x04. The flattened engine headers
-//   carry the vptr as a data member, so the polymorphic classes are modelled locally. Slot 2 of CEnginePersistentPrimitiveBase
-//   has no recovered name (placeholder kept only for the vtable position); the type-7 enumerator likewise (literal).
+//   carry the vptr as a data member, so the polymorphic classes are modelled locally. Slots 2 to 4 are CollectStats, NotifyReleased and
+//   WasRendered, overridden by CEngineInternalPrimitiveBase as in retail's table (GEN5, 2026-12-22). The type-7 enumerator is a literal.
+// Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CEngineInternalPrimitiveSprite prove; the pick-any copies this unit emits now equal their homes.
 #include "fable_compiler.h"
 class CTexture;
 #include "engine/C3DVector.h"
+#include <functional>
+#include <map>
 enum EEnginePrimitiveBlendMode { };
 class CEnginePrimitiveHandle;
+enum EEnginePrimitiveStatIndex { };
 class CIVCountedPointeeBase { public:
-    virtual ~CIVCountedPointeeBase();                  // slot 0
+    virtual ~CIVCountedPointeeBase() { }                  // slot 0
     virtual void Delete() const;                       // slot 1 (+0x04)
     mutable unsigned long IVRefCount;                  // +0x04
     void AddRef() const { ++IVRefCount; }
@@ -38,7 +42,8 @@ class CIVCountedPointeeBase { public:
 };
 class CEnginePersistentPrimitiveBase : public CIVCountedPointeeBase { public:
     long Type;                                         // +0x08
-    virtual void v002();                               // slot 2 (no recovered name)
+    virtual void CollectStats(std::map<unsigned long, unsigned long, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, unsigned long> > >&,
+                              EEnginePrimitiveStatIndex, unsigned long) const = 0;   // slot 2
     virtual void NotifyReleased(const CEnginePrimitiveHandle& handle);   // slot 3 (+0x0c)
     virtual bool WasRendered() const;                  // slot 4
 };
@@ -93,6 +98,11 @@ class CEngineInternalPrimitiveBase : public CEnginePersistentPrimitiveBase { pub
     void*          NextLayerMask;                      // +0x40
     void*          RefLayerMask;                       // +0x44
     CEngineInternalPrimitiveBase(long type, unsigned long renderLayerMask);   // 0x00B8FF00
+    virtual void CollectStats(std::map<unsigned long, unsigned long, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, unsigned long> > >&,
+                              EEnginePrimitiveStatIndex, unsigned long) const;   // slot 2, 0x00B3AA90
+protected:
+    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle);   // slot 3, 0x00B8FF70
+    virtual bool WasRendered() const;                                    // slot 4, 0x00B3AAA0
 };
 class CEngineInternalPrimitiveSprite : public CEngineInternalPrimitiveBase { public:   // vtable 0x012A5444
     C3DVector                 WorldPos;                // +0x48
@@ -116,7 +126,6 @@ class CEngineInternalPrimitiveSprite : public CEngineInternalPrimitiveBase { pub
     unsigned char             IsParticle : 1;
     unsigned char             ZBuffer : 1;
     CEngineInternalPrimitiveSprite() : CEngineInternalPrimitiveBase(7, 0x200000) { }
-    virtual ~CEngineInternalPrimitiveSprite();
 };
 class CEnginePrimitiveManager { public:
     void AddPrimitive(CEngineInternalPrimitiveBase& primitive, unsigned long flags);   // 0x00BACDD0

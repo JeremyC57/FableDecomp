@@ -1,0 +1,10 @@
+NOTE	rebuild/src/compiled/00/b8/CIVCountedPointeeBase_ScalarDeletingDestructor_00b8ffe0.cpp: new local class CConcretePrimitive_00b8ffe0 (no shared header)
+NOTE	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_AddSprite_00bae160.cpp: 3 declarations added to the local model of CEngineInternalPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp: new local class CEngineInternalPrimitiveWeatherMask (no shared header)
+NOTE	rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bbbb80.cpp: new local class CEngineInternalPrimitiveDecal (no shared header)
+NOTE	rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc99c0.cpp: new local class CEngineInternalPrimitiveLine (no shared header)
+NOTE	rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp: new local class CEngineInternalPrimitiveFlareSprite (no shared header)
+NOTE	rebuild/src/compiled/00/be/CMovableResource_ScalarDeletingDestructor_00be8d90.cpp: new local class CConcreteSubNode_00be8d90 (no shared header)
+NOTE	rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_scalardeletingdestructor_00be8e60.cpp: 2 declarations added to the local model of CMovableResource, which has a shared header
+NOTE	rebuild/src/compiled/00/bf/CMovableResource_ScalarDeletingDestructor_00bf8c60.cpp: new local class CConcreteResource_00bf8c60 (no shared header)
+NOTE	rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_scalardeletingdestructor_00bfbd80.cpp: 2 declarations added to the local model of CMovableResource, which has a shared header

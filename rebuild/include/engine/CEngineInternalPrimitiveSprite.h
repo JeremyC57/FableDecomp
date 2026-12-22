@@ -13,6 +13,13 @@
 class CTexture;
 class CEngineInternalPrimitiveSprite : public CEngineInternalPrimitiveBase {
 public:
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_VIRTUAL_MODEL
+    // Opt-in (GEN5, GEN_GDEL_2): this class's overrides in retail vftable 0x012A5444, declarations only, no layout change. Needs
+    // FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED and FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER.
+    virtual void Update(const CEnginePrimitive&, unsigned long);   // slot 5 0x00BAD670
+    virtual bool GetWorldPosition(C3DVector&);   // slot 15 0x00BB16E0
+    virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere&);   // slot 18 0x00BACF00
+#endif
     C3DVector                 WorldPos;                                  // +0x48
     unsigned long             BankIndex;                                 // +0x54
     CTexture*                 Texture;                                   // +0x58

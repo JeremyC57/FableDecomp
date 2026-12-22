@@ -20,6 +20,12 @@ class CTexture;
 #pragma pack(push, 1)
 class CEngineInternalPrimitive2DSprite : public CEngineInternalPrimitiveBase {
 public:
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DSPRITE_VIRTUAL_MODEL
+    // Opt-in (GEN5, GEN_GDEL_2): this class's overrides in retail vftable 0x012A54BC, declarations only, no layout change. Needs
+    // FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED and FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER.
+    virtual void Update(const CEnginePrimitive&, unsigned long);   // slot 5 0x00BAD8A0
+    virtual unsigned long GetRenderLayerMask() const;   // slot 28 0x00BACEB0
+#endif
     C2DBoxF                   ClipBox;            // +0x48
     EEngine2DLayer            Layer;              // +0x58
     unsigned long             BankIndex;          // +0x5c

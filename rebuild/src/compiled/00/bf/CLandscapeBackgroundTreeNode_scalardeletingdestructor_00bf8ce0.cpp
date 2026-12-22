@@ -9,6 +9,7 @@
 // Shape (family K057, representative 0x00BDF9B0): the landed CLandscapeBackgroundSubNodeSplitBranch ??_G 0x00BF8D10 with the
 //   destructor out of line; the class operator delete inlines to `mov eax,[global] ; mov ecx,[eax+6B0h] ; push esi ; call`.
 //   The engine global keeps the landed name and stand-in type g_pLandscapeRenderer (was the stand-in g_pEngine_01436ea8 / SEngine_01436ea8) (descriptive).
+// Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CEngineLandscapeFreeableResource prove; the pick-any copies this unit emits now equal their homes.
 class CEngineLandscapeMemoryManager {
 public:
     void FreeVirtual(void* block);                       // 0x00BD9B90
@@ -20,7 +21,7 @@ public:
 class CMovableResource {                                 // vtable 0x0129B860
 public:
     CMovableResource();
-    virtual ~CMovableResource();
+    virtual ~CMovableResource() { }
 };
 class CEngineLandscapeFreeableResource : public CMovableResource { };      // RTTI base (members not touched here)
 class CLandscapeBackgroundTreeNode : public CEngineLandscapeFreeableResource {

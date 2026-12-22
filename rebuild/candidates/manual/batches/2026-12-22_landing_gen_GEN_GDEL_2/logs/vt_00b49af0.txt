@@ -1,0 +1,9 @@
+00b49af0.obj ??_7CEngineInternalPrimitiveBase@@6B@ retail 012a3d7c slots 28 OK notes 0
+  0 OK 00b90000 ??_ECEngineInternalPrimitiveBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00b49af0.obj ??_7CEngineInternalPrimitiveShadowedSpotLight@@6B@ retail 012a21a4 slots 29 OK notes 0
+  0 OK 00b49af0 ??_ECEngineInternalPrimitiveShadowedSpotLight@@UAEPAXI@Z ??_G bytes EQ (31)
+00b49af0.obj ??_7CEnginePersistentPrimitiveBase@@6B@ retail 012a3d60 slots 5 OK notes 0
+  0 OK 00b8ffe0 ??_ECEnginePersistentPrimitiveBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00b49af0.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

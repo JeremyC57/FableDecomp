@@ -1,5 +1,5 @@
 // CEngineInternalPrimitiveSprite::Update(const CEnginePrimitive& primitive, unsigned long flags) -- copy a sprite descriptor (position, bank index, frame, half sizes, angle, blend mode/op, colour with its alpha) and its flag word into the render bitfields, start loading the sprite's graphic frame, pick the offset factors from the alignment flags (or from the descriptor offset over the frame's pixel size), and apply the game-primitive fade defaults with the descriptor's fade start
-// Leaf: Update
+// Leaf: ?Update@CEngineInternalPrimitiveSprite@@UAEXABVCEnginePrimitive@@K@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BAD670, `ret 8`, virtual `?Update@CEngineInternalPrimitiveSprite@@UAEXABVCEnginePrimitive@@K@Z`.
 // Callees: CGraphicInfoFrame::BeginLoading(unsigned long, unsigned long) @ 0x009FE620,
@@ -39,6 +39,7 @@
 #include "engine/CEngineResourceManager.h"
 #include "engine/CGraphicDataBank.h"
 #include "engine/CGraphicInfo.h"
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // the polymorphic PDB base: Update is its slot 5 (GEN5, GEN_GDEL_2), as in 0x00BAD8A0
 #include "engine/CEngineInternalPrimitiveBase.h"
 
 #include "engine/C3DVector.h"

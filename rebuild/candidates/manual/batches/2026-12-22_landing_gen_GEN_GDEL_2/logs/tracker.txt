@@ -1,0 +1,28 @@
+moves 25 expected 25
+
+MOVE	009d50f0	rtti_identified	->	agree_pdb	1	?CanRelocateData@CMovableResource@@UBE_NJ@Z
+MOVE	009d5100	rtti_identified	->	agree_pdb	1	?Verify@CMovableResource@@UBEKXZ
+MOVE	00b3a990	rtti_identified	->	agree_pdb	1	?GetFadeDistance@CEngineInternalPrimitiveBase@@UBE?AVCEngineFadeDistance@@XZ
+MOVE	00b49ad0	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveLight@@UAEPAXI@Z
+MOVE	00b49af0	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveShadowedSpotLight@@UAEPAXI@Z
+MOVE	00b8ffc0	rtti_identified	->	agree_pdb	1	?NotifyReleased@CEnginePersistentPrimitiveBase@@MAEXABVCEnginePrimitiveHandle@@@Z
+MOVE	00b8ffd0	rtti_identified	->	agree_pdb	1	?WasRendered@CEnginePersistentPrimitiveBase@@MBE_NXZ
+MOVE	00b8ffe0	rtti_conflict	->	agree_pdb	1	??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z
+MOVE	00b90000	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z
+MOVE	00baceb0	rtti_identified	->	agree_pdb	1	?GetRenderLayerMask@CEngineInternalPrimitive2DSprite@@UBEKXZ
+MOVE	00bad670	split_fixable	->	agree_pdb	1	?Update@CEngineInternalPrimitiveSprite@@UAEXABVCEnginePrimitive@@K@Z
+MOVE	00bb1850	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z
+MOVE	00bb1870	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitive2DSprite@@UAEPAXI@Z
+MOVE	00bb1890	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitive2DClockSprite@@UAEPAXI@Z
+MOVE	00bb6ca0	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z
+MOVE	00bbbb80	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z
+MOVE	00bc3b20	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveParticleMesh@@UAEPAXI@Z
+MOVE	00bc99c0	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveLine@@UAEPAXI@Z
+MOVE	00bce340	rtti_conflict	->	agree_pdb	1	??_GCEngineInternalPrimitiveFlareSprite@@UAEPAXI@Z
+MOVE	00be8d50	rtti_identified	->	agree_pdb	1	?UpdateTesselation@CLandscapeBackgroundSubNodeBase@@UAEXXZ
+MOVE	00be8d60	rtti_identified	->	agree_pdb	1	?InvalidateEdge@CLandscapeBackgroundSubNodeBase@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+MOVE	00be8d70	rtti_identified	->	agree_pdb	1	?OnPostRelocation@CLandscapeBackgroundSubNodeBase@@UAEXXZ
+MOVE	00be8d80	rtti_identified	->	agree_pdb	1	?OnPostParentRelocation@CLandscapeBackgroundSubNodeBase@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z
+MOVE	00be8d90	rtti_conflict	->	agree_pdb	1	??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z
+MOVE	00bf8c60	rtti_conflict	->	agree_pdb	1	??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

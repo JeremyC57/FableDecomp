@@ -1,0 +1,7 @@
+# leaf ??0CEngineSubPrimitiveSprite@@QAE@PAVCEngineInternalPrimitiveSprite@@@Z  source_a=yes  
+EQ	EQ	00b98a50	b,c	pickany	34	34	n	n	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveSprite@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	29	-	n	n	?ReferenceSubPrimitiveSpriteCtor@?A0x0f40c179@@YAXPAVCEngineInternalPrimitiveSprite@@@Z
+NOHOME_EQ	NOHOME_EQ	00b9c110	nohome	pickany	28	28	n	n	??_GCEngineSubPrimitiveBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	y	??_GCEngineSubPrimitiveSprite@@UAEPAXI@Z
