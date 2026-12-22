@@ -182,3 +182,22 @@ All of these, else the row stays as at HEAD:
 - 08:43: NOHOME_BOOK lines of ?A0x names are matched with the hash masked (A, pk_all.py on FullDecomp).
 - Every README ends with "## Landing" (Queue subject, Body). B_STRONG_33 and B_SH_GROUPINFO lacked it; main added it.
 - 09:02, from B6: unwind funclet rows that include their parent need a line each in OPTION_S.tsv (funclet, parent). Without it gate step 7b links parent and funclet side by side and stops on duplicate constructors.
+- 09:35, from A (two gate stops today): (1) run `python3 -I /opt/fable_lane/sr/selfkeep.py KIT` just before the gate and again before hand-over. It lists table lines the kit deletes or replaces although the target's landed row at FullDecomp still has that spelling as its self (another kit may have respelt that home after yours was built). 0 hits wanted. (2) A no-home ??_G copy reached through a stored vftable needs a NOHOME_BOOK.tsv line with its slot's address.
+- 09:35, from A: anonymous-namespace names (?A0x) need no unit for now. The trial link joins them when exactly one definition is equal with the hash blanked.
+- 09:45: builders run selfkeep.py with SELFKEEP_REPO=<your own clone> and origin/FullDecomp fetched there; without it the script reads main's repository, which only main may use.
+- 09:36, from A: in kits with VT_ACCEPT.tsv every logs/vt_<addr>.expected must name the object <addr>.obj (a kit whose recordings said <addr>.n.obj was refused).
+
+## 2026-12-22 09:41 A's answers for 006cd890 and 006ce710 (kit B_NAVIF_2, lands after B_NAVIF_1; these two rows only)
+1. 006ce710 may be a thin row of 006cd890 on the five conditions of 0098de70. (d) here: self ??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z (Ego_r); slot 23 of 0125ec9c must read it OK.
+2. VT_ACCEPT for 006cd890 is allowed if all hold, else the row stays as at HEAD:
+ (a) own table OK in all 25 slots; slot 23 of the base table is the only BAD slot line;
+ (b) comdat_cmp shows the 31-byte copy of ??_GCNavigatorExternalInterface IDENTICAL to the one in HEAD's object;
+ (c) step 5 stops on nothing (HEAD debt), 004df532 is not edited, a T3 line names the copy (/O2 31 bytes against the 29-byte size-optimised home);
+ (d) logs/vt_006cd890.expected names 006cd890.obj; README gives the verdict lines before and after.
+- Gate step 7c now regenerates `$T` label maps itself: no `$T` lines in RENAME.tsv needed.
+- 09:47, from A, final for B_NAVIF_2: go ahead with THREE rows 006cd890, 006ce710, 006cd7b0. Condition (c) means: no strong definer outside the kit and no pick-any copy that differs; identical pick-any copies (006ce670, 006cdd50) are listed in the README with the comdat_cmp result, and step 6b must read each IDENTICAL. 006cd7b0 as include row: nothing added to the unit for it, RELOCATION_MATCH. PK_DEBT lines with emitter 006cd890 for the two include rows; one T3 line for the 31-byte copy of 004df532 covers all three.
+- 10:00: gate step 4b stops falsely for header kits that reach engine/CTCActivationReceptorBase.h (18 landed rows, 004de60a .. 007f81e0; echoed #error line with an apostrophe). A was asked to fix equiv_check.py. Header kits that reach it wait; do not patch the script.
+- 09:55: the step 4b false stop is fixed on FullDecomp (0fcf48b3e8). Merge before you gate a header kit.
+- 10:00: a sparse clone must hold rebuild/candidates/manual/pending/2026-12-10_codex_pass32/RESERVED.tsv, or gate step 9 (book) stops after everything else has passed.
+- 10:05: gate step 6 compares an owner's vtgate2 verdict with HEAD's without masking the ?A0x hash, so a row whose vftable class is in an anonymous namespace stops falsely (B_SHADERSTATS_1). A was asked to mask it. No VT_ACCEPT line for this.
+- 10:08: step 6 fixed on FullDecomp (90d1e83a33): ?A0x masked, and vtgate2 finds the retail table of an anonymous-namespace class. Landed rows 00925780 00925920 00925d90 00925e40 00970420 now show real slot lines (short stand-in models): no stop while equal to HEAD; a kit that touches them takes the slot names along (00925780 slot 0 = 00925b70, a stand-in deleting destructor).
