@@ -1,0 +1,4 @@
+# leaf ?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CCharStringLongMap@@QBEPAUSGraphicNode@@XZ
+NEQ	NEQ	0042b467	a	strong	78	92	y	y	?find@CCharStringLongMap@@QAEPAUSGraphicNode@@ABVCCharString@@@Z
+NEQ	NEQ	0043dbf0	a,b	pickany	24	21	y	y	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z

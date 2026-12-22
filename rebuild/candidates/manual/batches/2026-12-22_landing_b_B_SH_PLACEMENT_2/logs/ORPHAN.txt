@@ -1,0 +1,20 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14577 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: operator ??ACStringMap@@QAEAAJABVCCharString@@@Z: 7 class-token rows, 4 define or spell it (preprocessed text)
+orphan check: 27563 landed candidate objects
+orphan check: preprocessor cache 27555 hits, 15 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27549 hits, 14 compiled ($S/orphan_cache)
+  ??ACStringMap@@QAEAAJABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ACStringOffsetMap@@QAEAAJABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CInner@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyPair@@YIXPAUAnimPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeNode_00451b4b@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper592f92_0042b467@@YGHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@CCutSceneEventMap@@QAEXPAUSRbTreeNodeBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CCharStringLongMap@@QAEPAUSGraphicNode@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CNameIndexMap@@QAEPAUCNameIndexNode@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CStringMap@@QAEPAUSStringNode@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CSubDefMap@@QAEPAUSSubDefMapNode@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_71@CThingPlayerCreature@@QAEPAXJ@Z: 0 landed objects define or reference it, 0 not cleared

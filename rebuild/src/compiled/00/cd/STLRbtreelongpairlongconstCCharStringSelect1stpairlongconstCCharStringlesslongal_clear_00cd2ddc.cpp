@@ -1,10 +1,10 @@
-// _Rb_tree<long,pair<const long,CCharString>,...>::clear() -- STLport map<long,CCharString> clear: erase every node, then reset the header to the empty state
-// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAEXXZ
+// _Rb_tree<int,pair<const int,CCharString>,...>::clear() -- STLport map<int,CCharString> clear: erase every node, then reset the header to the empty state
+// Leaf: ?clear@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CD2DDC, 41 bytes, thiscall, size TU (pragma optimize s):
 //   `push esi ; mov esi,ecx ; cmp [esi+4],0 ; je ; mov eax,[esi] ; push [eax+4] ; call _M_erase ; [eax+8] = header ;
 //   [eax+4] = 0 ; [eax+0xC] = header ; [esi+4] = 0` -- the header pointer is reloaded for each store (the stores go through it).
 // Identity (sweep1, 2026-10-25; FINDINGS chunk 452 / hand452 README: the landed "CTCCarryable::OnKill" row is the tree clear):
-//   callees 0x00CD29F0 (the map<long,CCharString> _M_erase, landed Rbtree_Merase_00cd29f0); callers its tree destructor 0x00CD3211 (call at 0x00CD3214, the only caller).
+//   callees 0x00CD29F0 (the map<int,CCharString> _M_erase, landed Rbtree_Merase_00cd29f0); callers its tree destructor 0x00CD3211 (call at 0x00CD3214, the only caller).
 //   Node {colour +0, parent +4, left +8, right +0xC}; tree {header +0, node count +4, compare +8}: STLport 4.6 _tree.h,
 //   the same model as the landed _M_erase rows of this TU (reloc_bindings names them ?_M_erase@?$_Rb_tree@...@std@@).
 #pragma optimize("s", on)
@@ -90,5 +90,5 @@ void std::_Rb_tree<K, V, KoV, C, A>::clear()           // _tree.h
     }
 }
 namespace std {
-template void _Rb_tree<long, pair<const long, CCharString>, _Select1st<pair<const long, CCharString> >, less<long>, allocator<pair<const long, CCharString> > >::clear();
+template void _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>, allocator<pair<const int, CCharString> > >::clear();
 }

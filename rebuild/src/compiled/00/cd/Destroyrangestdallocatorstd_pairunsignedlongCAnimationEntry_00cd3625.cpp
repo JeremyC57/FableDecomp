@@ -1,32 +1,16 @@
-#pragma optimize("s",on)
-// Leaf: ?Destroy_range@@YIXPAUAnimPair@@0PAUAnimAlloc@@@Z
-// Reconstruction of std::_Destroy_range<allocator<pair<unsigned long, CAnimationEntry>>>
-// retail 0x00cd3625, __fastcall(first /*ecx*/, last /*edx*/, allocator* /*stack, ret 4*/)
+// std::__destroy_aux<CScreenFilterSThingByPass*>(first, last, const __false_type&) -- STLport 4.6 range destructor: run the CScriptThing destructor of each 16-byte element
+// Leaf: ??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD3625, size TU, `__fastcall`, `ret 4`.
+// Identity: called by ~vector<CScreenFilterSThingByPass> 0x00CD3C8B; stride 16 is that struct (CScriptThing +0x00, bool +0x0c), and the element destructor called is ~CScriptThing 0x004AA840.
+//   STLport template name: in no PDB (those builds use Dinkumware), so descriptive.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x00CD2725.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+#include "engine/CScreenFilterSThingByPass.h"
+#pragma optimize("s", on)
 
-class CAnimationEntry { public:
-    // 12 bytes of members so the pair is 16 bytes total (key u32 + 12)
-    unsigned long a;
-    unsigned long b;
-    unsigned long c;
-    // destructor is the call target at 0x4aa840
-    ~CAnimationEntry();
-};
-
-struct AnimPair {
-    unsigned long first;
-    CAnimationEntry second;
-};
-
-struct AnimAlloc {
-    char dummy;
-};
-
-// The element destroy helper (call [0x4aa840]); modeled as a __fastcall taking this in ecx.
-void __fastcall DestroyPair(AnimPair* self);
-
-void __fastcall Destroy_range(AnimPair* first, AnimPair* last, AnimAlloc* al)
-{
-    (void)al;
-    for (; first != last; ++first)
-        DestroyPair(first);
-}
+template void __fastcall std::__destroy_aux<CScreenFilterSThingByPass*>(CScreenFilterSThingByPass* first, CScreenFilterSThingByPass* last, const std::__false_type&);

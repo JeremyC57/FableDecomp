@@ -1,0 +1,46 @@
+addr       parity           behav  name
+004509d9   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00666850   RELOCATION_MATCH PASS   GetPhonemeAnim
+009d4f10   WARN SHARED_HEADER_AVAILABLE CMemoryDataOutputStream (engine/CMemoryDataOutputStream.h)
+009d4f10   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+009d4f10   RELOCATION_MATCH PASS   Unlock
+00cd3625   RELOCATION_MATCH PASS   __destroy_aux<CScreenFilterSThingByPass*>
+
+WINS: 4
+  004509d9 RELOCATION_MATCH std::pair<long const,CCharString>::??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z
+  00666850 RELOCATION_MATCH CThingCreatureBase::?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z
+  009d4f10 RELOCATION_MATCH CDefStringTable::?Unlock@CDefStringTable@@QAEXXZ
+  00cd3625 RELOCATION_MATCH std::??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z
+addr       parity           behav  name
+00453607   RELOCATION_MATCH PASS   clear
+00693ef0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00693ef0   RELOCATION_MATCH PASS   ~CCreatureActionBase
+009d4f90   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+009d4f90   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+009d4f90   WARN SHARED_HEADER_AVAILABLE CMemoryDataOutputStream (engine/CMemoryDataOutputStream.h)
+009d4f90   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+009d4f90   RELOCATION_MATCH PASS   AddString
+
+WINS: 3
+  00453607 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>, std::allocator<std::pair<long const, CCharString>>>::?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAEXXZ
+  00693ef0 RELOCATION_MATCH CCreatureActionBase::??1CCreatureActionBase@@UAE@XZ
+  009d4f90 RELOCATION_MATCH CDefStringTable::?AddString@CDefStringTable@@QAEJABVCCharString@@@Z
+addr       parity           behav  name
+005beb57   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005beb57   RELOCATION_MATCH PASS   GetMiniMapGraphic
+0098a9a0   WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+0098a9a0   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+0098a9a0   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+0098a9a0   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+0098a9a0   RELOCATION_MATCH PASS   CreatePixelShader
+00cd22c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  005beb57 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z
+  0098a9a0 RELOCATION_MATCH CShaderRenderManager::?CreatePixelShader@CShaderRenderManager@@AAE?AVCPixelShader@@ABV?$CArray@K@@ABV?$CArray@VCCharString@@@@ABVCCharString@@@Z
+  00cd22c0 RELOCATION_MATCH std::pair<int const,CCharString>::??_G?$pair@$$CBHVCCharString@@@std@@QAEPAXI@Z

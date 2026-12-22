@@ -1,0 +1,12 @@
+# leaf ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z  source_a=yes  
+EQ_AMBIG	NEQ	004133a0	c	pickany	28	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	004509f8	c	pickany	28	28	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	004b75e0	c	pickany	28	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	004b77e0	c	pickany	28	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	006f8fa0	c	pickany	28	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	0073d7a0	c	pickany	28	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	0077e0a0	c	pickany	28	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	009a9940	c	pickany	28	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	00a3f730	c	pickany	28	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	00a6e570	c	pickany	28	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00cd22a4	c	pickany	28	28	n	n	??_GCCharString@@QAEPAXI@Z
