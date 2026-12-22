@@ -1,0 +1,11 @@
+comdat_cmp of every new self and unit owner against the copy each landed row emits (rows listed as definers in the shared symbol cache) and each kit row emits.
+The copies in thin rows are the same unit compiled again.
+
+0x0070D0A0 copies compared: 0, not IDENTICAL: 0 ?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@
+0x00747450 copies compared: 3, not IDENTICAL: 0 ?IsDangerThing@CTCStealth@@QBE_NABVCThing@@@Z
+0x00747B80 copies compared: 3, not IDENTICAL: 0 ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z
+0x008ADBA0 copies compared: 2, not IDENTICAL: 0 ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingF
+0x008ADC30 copies compared: 1, not IDENTICAL: 0 ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingF
+0x007485F0 and 0x00748690 (__find_if, anonymous-namespace hash ignored): the four unit objects hold one form each, 159 bytes, 7 relocations, all equal.
+
+The full census of definers is gate step 6b (strongdef_check).
