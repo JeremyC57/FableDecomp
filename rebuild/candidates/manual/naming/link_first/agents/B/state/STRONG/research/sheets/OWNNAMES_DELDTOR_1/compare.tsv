@@ -1,0 +1,16 @@
+home	landed definer	spelling	note
+0044c3ee	none	??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z	0044c4ab only refers to it
+00739760	none	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	007355f0 only refers to it
+0044c45e	0044fc80 0044fc9d 0044fcba 0044fcd7 0044fd16 0044fd55 0044fd94 0044fdd3 0044fe12 00453e1a 007355f0	??_GCCombatAbilityData@@UAEPAXI@Z	0044c3ee and 00739760 join them: both copies must be the 29-byte size form
+00bdf720	00bdfb50 00bfaa80 00bfac70 00bfbc50 00bfbd80	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z	their copies come from local models; compare
+00be6090	none	??1CLandscapeBackgroundPatch@@UAE@XZ	00be5e70 and 00be8e60 only refer to it
+0067c2f0	00678760	??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z	same header class
+0067c330	00678760	??_GCReactionMatch_Sphere@@UAEPAXI@Z	same header class
+0067c350	00678760	??1CReactionMatch_Sphere@@UAE@XZ	same header class
+00677520	006782b0 00678760 0067a450 0067a470 0067a490 0067a4b0 0067a4d0	??_GCReactionMatch@@UAEPAXI@Z	0067c2f0 joins them
+00415d10	none	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z	-
+00419300	none (004174f1 joins: size unit)	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z	see SHEET.md, 004174f1
+0067f570	0067f560 0067f9b0	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	0067f560 is the same unit
+0067f710	0067f9b0	??_GCPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z	-
+0067f770	0067f9b0	??_GCPhysicalPrimitiveCylinder@NHitLocations@@UAEPAXI@Z	-
+0067f7b0	0067f9b0	??_GCPhysicalPrimitiveMesh@NHitLocations@@UAEPAXI@Z	-

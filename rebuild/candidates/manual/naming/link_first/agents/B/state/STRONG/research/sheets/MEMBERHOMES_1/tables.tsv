@@ -1,0 +1,18 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00455e59 | ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	00455e59 | ??1CSimVoice@@UAE@XZ	self line; 
+rebuild/oracles/reloc_audit.tsv	00455e59 | 00455e59 | RELOCATION_MATCH | RELOC_NAME: ?CTCInventoryItem_base_OnDie@@YIXPAUCTCInventoryItem@@@Z -> 0099a410 labelled 'CInitBaseClass::~CInitBaseClass' | 2	-	oracle line; respell or drop
+rebuild/oracles/reloc_bindings.tsv	00455e59 | ?DestructMember_00455e59@@YIXPAX@Z	(stays)	alias, leave: binder 0045c523 is not edited
+rebuild/oracles/reloc_bindings.tsv	00455e59 | @CSimVoice_dtor@4	(stays)	alias, leave: binder 00455e90 is not edited
+rebuild/oracles/self_symbols.tsv	00419352 | ?Destroy@Pair@@QAEXXZ	00419352 | ??1CNetworkClient@@UAE@XZ	self line; 
+rebuild/oracles/reloc_audit.tsv	00419352 | 00419352 | RELOCATION_MATCH | RELOC_NAME: ?Release@Part@@QAEXXZ -> 0099a410 labelled 'CInitBaseClass::~CInitBaseClass' | 2	-	oracle line; respell or drop
+rebuild/oracles/reloc_bindings.tsv	00419352 | ?Dtor@CNetworkClient@@QAEXXZ	(stays)	alias, leave: binder 00419365 is not edited
+rebuild/oracles/self_symbols.tsv	00419764 | ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	00419764 | ??1CFrameRateSmoother@@UAE@XZ	self line; 
+rebuild/oracles/reloc_audit.tsv	00419764 | 00419764 | RELOCATION_MATCH | RELOC_NAME: ?CTCInventoryItem_base_OnDie@@YIXPAUCTCInventoryItem@@@Z -> 0099a410 labelled 'CInitBaseClass::~CInitBaseClass' | 2	-	oracle line; respell or drop
+rebuild/oracles/reloc_bindings.tsv	00419764 | ?Dtor@CFrameRateSmoother@@QAEXXZ	(stays)	alias, leave: binder 0041977d is not edited
+rebuild/oracles/self_symbols.tsv	0047955b | ?OnDie@@YIXPAVCTCInventoryItem@@@Z	0047955b | ??1COpinionDeedReactionDef@@UAE@XZ	self line; 
+ghidra_out/labels_landed_names_2026-10-24.tsv	0047955b | _global::Dtor_OnDieBase_0047955b	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0047955b | _global::Dtor_OnDieBase_0047955b	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0047955b | 0047955b | RELOCATION_MATCH | - | 2	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	00f25f00 | _Forward	00f25f00 | ?Copy@CArenaCreatureDef@@UAEXPBVCDefClassBase@@@Z	self line; 
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00f25f00 | _gapscan / CArenaCreatureDef::Copy	00f25f00 CArenaCreatureDef / Copy	module label
+rebuild/oracles/reloc_audit.tsv	00f25f00 | 00f25f00 | RELOCATION_MATCH | RELOC_CONFLICT: _ForwardTarget -> 00f25f10 here, 0099a360 in landed 00412f60 | RELOC_NAME: _ForwardTarget -> 00f25f10 labelled 'CArenaCreatureDef::Copy' | 1	-	oracle line; respell or drop

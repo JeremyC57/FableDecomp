@@ -10,3 +10,5 @@ rebuild/oracles/reloc_bindings.tsv	-	??8@YI_NABUSRegionLookupKey@@0@Z | 00c466b0
 rebuild/oracles/descriptive_names.tsv	-	00c466b0 | ??8@YI_NABUSRegionLookupKey@@0@Z | style | same key class as landed 00c466c0	descriptive name
 rebuild/oracles/descriptive_names.tsv	-	00c46c80 | ?IsKeyEqual@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z | style | changes the existing line	descriptive name
 rebuild/oracles/descriptive_names.tsv	-	00c46ca0 | ?IsKeyLess@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z | style | changes the existing line	descriptive name
+rebuild/oracles/reloc_bindings.tsv	??M@YI_NABVCUnprovenKey_00c46c40@@0@Z | 00c466c0 | 00c46c60	-	last binder respelt in this kit
+rebuild/include/libpk/SRegionLookupKey.h	(new file)	sheets/LIBPK_REGIONKEY/hdr/SRegionLookupKey.h	new shared header

@@ -28,4 +28,10 @@
 - Inferred: that the drafts match; that FORCEINLINE leaves 0076d270's code unchanged.
 - 0076d1b0's recipe graded RELOCATION_MATCH on 5d16e89af8 plus the header stage.
 
+## Check against the present HEAD (SR26)
+- 0076d7b0 (list<..const CThing..>::remove) is a home of STLHOMES_1, not of this sheet; 0076cc00 keeps `remove` declared, any order.
+- 0064a2db changed with B_SH_FIND_LONG and binds the same names; 0051fa00 calls 0076d1b0 (no binding in the index), not looked into. No row is held.
+- By the alias rule the link needs the homes 0065617d, 00655f8b, 00655c13 and 0076d6f0; 0076d1b0, 0076d270 and 0076cc00 are optional.
+
 STATUS: READY TO TRY (compile 0065617d 00655f8b 00655c13 0076d6f0 from src/, the FORCEINLINE edit of 0076d270, and a port of 0076cc00)
+CHECKED AT 5af3fec296

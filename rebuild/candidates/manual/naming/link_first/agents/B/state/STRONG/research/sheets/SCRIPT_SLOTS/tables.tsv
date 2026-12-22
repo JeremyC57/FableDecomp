@@ -1,0 +1,37 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00d732c0 | ??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00e5fcb0 | ??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00e5fce0 | ??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00e5fd10 | ??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00d2d900 | ??_GCPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00ce0ec0 | ??_GCEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00ee1be0 | ??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00e57a80 | ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00e37660 | ??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	00d9f1a0 | ?Run@T@@QAEXXZ | RELOCATION_MATCH | OnPredicateFail	00d9f1a0 | ?OnPredicateFail@CMC_Minion@CQ_MinionCampScript@NScript@@EAEXXZ | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	00e82940 | ?Run@T@@QAEXXZ | RELOCATION_MATCH | OnPredicateFail	00e82940 | ?OnPredicateFail@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@EAEXXZ | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	0057a253 | _Clear@8 | MATCH | OnItemSelected	0057a253 | ?OnItemSelected@CTCInventoryExperience@@UAEXJAA_N@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	00619f30 | _Clear@8 | MATCH | OnItemSelected	00619f30 | ?OnItemSelected@CTCInventoryMap@@UAEXJAA_N@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/self_symbols.tsv	0072dd10 | _Clear@8 | MATCH | OnItemSelected	0072dd10 | ?OnItemSelected@CTCInventoryMagic@@UAEXJAA_N@Z | status as built | leaf as built	the builder writes it
+rebuild/oracles/reloc_bindings.tsv	??1CFrontEndScreen@NUISystem@@QAE@XZ | 00f35b40 | 00ce0ec0	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?AutoTinyMemberDestructor_008ac970@@YIXPAX@Z | 008ac970 | 00d732c0	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_00e37680@@YIXPAVCLandscapeBackgroundPatch@@@Z | 00e37680 | 00e37660	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_00e57aa0@@YIXPAVCLandscapeBackgroundPatch@@@Z | 00e57aa0 | 00e57a80	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?Run_00d9f1b0@Sub@@QAEXXZ | 00d9f1b0 | 00d9f1a0	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?Run_00e82650@Sub@@QAEXXZ | 00e82650 | 00e82940	-	goes when its last binder is respelt
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00d732c0 present module / name	00d732c0 ??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00e5fcb0 present module / name	00e5fcb0 ??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00e5fce0 present module / name	00e5fce0 ??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00e5fd10 present module / name	00e5fd10 ??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00d2d900 present module / name	00d2d900 ??_GCPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00ce0ec0 present module / name	00ce0ec0 ??_GCEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00ee1be0 present module / name	00ee1be0 ??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00e57a80 present module / name	00e57a80 ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00e37660 present module / name	00e37660 ??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00d9f1a0 present module / name	00d9f1a0 ?OnPredicateFail@CMC_Minion@CQ_MinionCampScript@NScript@@EAEXXZ	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00e82940 present module / name	00e82940 ?OnPredicateFail@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@EAEXXZ	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	0057a253 present module / name	0057a253 ?OnItemSelected@CTCInventoryExperience@@UAEXJAA_N@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	00619f30 present module / name	00619f30 ?OnItemSelected@CTCInventoryMap@@UAEXJAA_N@Z	label: class and member of the new self
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv + label line	0072dd10 present module / name	0072dd10 ?OnItemSelected@CTCInventoryMagic@@UAEXJAA_N@Z	label: class and member of the new self
+OPTION_S.tsv	(none)	00d732c0 -> 00d73220; 00e5fcb0 -> 00e5f240; 00e5fce0 -> 00e5f640; 00e5fd10 -> 00e5f880; 00d2d900 -> 00d2d7b0; 00ce0ec0 -> 00cdfeb0; 00ee1be0 -> 00ee02c0; 00e57a80 -> 00e57aa0; 00e37660 -> 00e32350	nine thin rows; default compiler flags in all nine units, no CompilerFlags edit
+rebuild/oracles/descriptive_names.tsv	(none)	(none)	every name is in Ego_r.pdb or FableWin.pdb

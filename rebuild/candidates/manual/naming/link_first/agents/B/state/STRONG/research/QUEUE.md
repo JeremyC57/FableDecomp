@@ -13,9 +13,39 @@ NOTE 13:42: order after the claimed kits depends on A's list of open names (see 
 - landed: B_GETSUBDEF_1 39ebbb10a9 (13:48), B_SH_VECOVF_POD 52a9d820e7 (13:53). 51 landed.
 - 14:02: comdat_cmp.py cannot read static functions (storage class 3): UnboundLocalError 'hit', shown by the gate as 'debt copy changed'. Told A. 00c174a0 waits for the fix in B_LINK_ROWBUGS_2 (with 0092e7e0 0092e810 0092da20); ROWBUGS_1 = 7 rows.
 
-# NEW ORDER 14:40 (A's LINK_OWN_NAMES.tsv: 317 rows ours, 653 blocks; replaces everything not yet built above)
-- Researchers SR23-SR29 (lists sr/SR23..SR29/ROWS.tsv, split by sr/own/split.py): 23 tree erase, 24 tree iterators and lookups, 25 vector destructors, 26 Count@List / _Forward / OnDie, 27 resize / fill / sort / pair, 28 game classes, 29 DirectShow / GameCODA / stand-ins of T.
-- B4: RANGEHOMES_1 (again), SCALAR_READERS, TREEIT_DEC, TREEIT_INC.
-- B6: SORT_SKELMORPH (23), LISTBASE_1.
-- B7: LINK_ROWBUGS_2 (gate), TREE_ERASE_1, DEFDTOR_1, DEFDTOR_2.
+# ORDER 14:55 (A's LINK_OWN_NAMES.tsv: 317 rows ours; replaces everything not yet built above)
+Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if his column is empty he takes the first line of "free".
+| Kit | Sheets | Rows | Who | State |
+|---|---|---|---|---|
+| B_SH_RANGEHOMES_1 | (fix of A's stop) | 19 | B4 | gate |
+| B_SH_SCALAR_READERS | + LISTSIZE_1 (75 blocks) | 23 | B4 | next |
+| B_TREEIT_1 | TREEIT_DEC, TREEIT_INC | 29 | B4 | |
+| B_DSHOW_1 | DSHOW_SLOTS (grants given), VORBIS_ILOG2 | 22 | B4 | |
+| B_VECCLEAR_1 | VECCLEAR_1 | 22 | B4 | |
+| B_SH_SORT_SKELMORPH | - | 23 | B6 | building |
+| B_LISTBASE_1 | LISTBASE_1 without the opinion half, LISTDTOR, home 0048ca60 | ~22 | B6 | |
+| B_DTORHOMES_1 | VECCLEAR_2, DTOR_HOMES (48 blocks) | 33 | B6 | |
+| B_FORWARD_1 | FWD_GAME, FWD_LIGHTNING (after RANGEHOMES_1), LIBPK_REGIONKEY / SEGMENTREADER / SEQUENCETRACK | 27 | B6 | |
+| B_TREE_ERASE_1 | TREE_ERASE_1 + 005797fa | 22 | B7 | building |
+| B_OWN_1 | OWNNAMES_SINGLETON, CTXDEF_PAIR (61 blocks) | 22 | B7 | trials match |
+| B_TREE_ERASE_2 | TREE_ERASE_2, TREE_ERASE_4 without 005794c3 | 30 | B7 | |
+| B_DEFDTOR_1 | DEFDTOR_1, DEFDTOR_2 | ~30 | B7 | |
+| B_TREEITER_1 | TREEITER_1 | 26 | free | |
+| B_TREE_BOUNDS_1 | TREE_BOUNDS, TREE_BOUNDS_2 (+ 004c3760 00a2adc0 and callers, coming) | 31 | free | |
+| B_SCRIPT_SLOTS_1 | SCRIPT_SLOTS (grants given) | 21 | free | |
+| B_OWN_2 | MAPCTOR_3, CODA_DTORS, SHORT_HOMES_29 (29 blocks) | 24 | free, early | |
+| B_OWN_3 | OWNNAMES_PLAIN, GUILDSEAL_QUEUE, FILTER_SHOTFIRED, ROUGHAREA_BIND3, LIBPK_RETURNEVENT, REPEATEDMESH, VORBIS_PACKCOMMENT | ~27 | free | |
+| B_SOUNDPARAMS_1 | SOUNDPARAMS_GET (12 getters / setters; the 8 callers optional) | 12 | free | |
+| B_REVERB_1 | REVERB_DSPMODULE | 26 | free | |
+| B_DELDTOR_1 | OWNNAMES_DELDTOR_1, OWNNAMES_DELDTOR_2 (24 blocks) | 32 | free | |
+| B_STLHOMES_1 | STLHOMES_1, LIST_EHEROABILITY_CLEAR, LIPSYNC_DELETEDATA, PAIR_CCHARSTRING_DTOR, MEMBERDTOR, DESTROY_PAIR_1 | 24 | free, early (21 + blocks) | |
+| B_VECMEMBERS_1 | VEC_MEMBERS_27 (27 blocks; 00448380 and 00454b4c first) | 22 | free, early | |
+| B_IPTR_1 | IPTR_CTORS, MEMBERHOMES_1, SPOTADDITION_DTOR | 25 | free | |
+| B_FILLN_1 | FILL_N, COMBATACTION_VEC, CLOTHINGSUITPART_FIND, VECMEMBERS, SORT_MORPHENTRY | ~25 | free | |
+| B_RESIZE_1 | HDR_VECRESIZE, EXPERIENCESPEND_RESIZE, APPEARANCEENTRY_RESIZE, VERTEXBLEND2_ERASE, SORT_PARTICLEVEC | split if over 30 | free | |
+- Waits: SAL_SYSMIXERCTRL (9) for NE3_NR6_D; 005794c3 for TREE_BUILDING.
 - Set aside until the list is done: STRONG_35/34/31/32, SH_ANIMEVENTS, LIGHTNING, GETEVENT_2, ANIMFILTER_1-4, SH_ABILITY, SPLINEPOS_CTOR, LHNETWORKLIB, CTCCOMBAT, BRIBEDEQUE, BODYPARTMESH, GetSubDef<CCreatureDef>.
+- Replaced sheets, do not build: TREEITER_2, TREE_SCOREBOARD, TREE_MEMBERS_1, TREE_BUILDING_FIND, SCREENEFFECT_SET, CBASELIST, ctxdef, VILLAGE_LISTDTOR, MEMBERDTOR, GLOBALDEF_DTORS, OPINIONDEED_DTORS, CAMEVENT_DTOR (rows of A's list).
+- 55 of 56 finished kits have landed.
+- For the next message to A: 004c3760 and 00a2adc0 share a find name (A holds both); callers 004bfe20 00a26c60 have strong local copies. Facts in sheets/TREE_BOUNDS_2.
+- 15:08: all 317 rows of LINK_OWN_NAMES.tsv are placed: 311 in queued sheets, 0048ca60 in B_LISTBASE_1, 00594697 / 0092da20 / 0086c620 in kits, 009d2a40 009f9f70 00c10940 settled without an edit. Research is finished except TREE_BOUNDS_2 (two finds).

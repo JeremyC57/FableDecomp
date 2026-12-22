@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	@ilog2@4 | 00ca17a0 | 00ca17c0	-	static with a body in the unit: check whether check.py still wants the line; keep it when it does
+rebuild/build_candidates.ps1 (CATALOG_EDITS.tsv)	00ca17a0 (no CompilerFlags)	00ca17a0 CompilerFlags = '/O2 /Oy /W3 /Gr'	the flags of the included unit
+OPTION_S.tsv	(none)	00c8f060 -> 00c8f200; 00c8db60 -> 00c8e6e0; 00ca17a0 -> 00ca17c0	thin rows

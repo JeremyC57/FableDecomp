@@ -20,3 +20,4 @@
 - Read: sources, headers, both object indexes, bindings, PDB name sets. Inferred: every "likely equal", every mode mismatch without a byte count, the draft instantiations.
 
 STATUS: READY TO TRY (compile the 3 homes and the edited binders)
+NOTE (SR23, 2026-12-22): 004cc220 is now edited in TREE_ERASE_4 as ~_List_base<CTCBase*>, not ~list (proof: LISTDTOR/SHEET.md). Leave it and its binder line out of this kit. Everything else here stays.

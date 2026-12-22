@@ -1,42 +1,26 @@
-# TREEITER_1: _Rb_tree_iterator::operator-- and the insert_unique that calls it (6 trees)
-Nothing was compiled for this sheet. "Read" = seen in retail bytes, a source or a table; "inferred" is marked.
-## Names
-- 006e6650 ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEAAU01@XZ. Only caller 006E6F70. Tree: Ego_r layout CScriptConversationManager.Conversations = map<long,CScriptConversation>; landed 006E6EA0 (_M_insert) has the same type (both read).
-- 006e6f70 ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@. Called by 006E61A0 MakeNewConversation and the unlanded 006E7060 area (read).
-- 006e6ea0 ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@AAE. The only binder is 006E6F70 (read).
-- 00835010 public: struct std::_Rb_tree_iterator<void *, struct std::_Nonconst_traits<void *>> & __thiscall std::_Rb_tree_iterator<void *, struct std::_Nonconst_traits<void *>>::operator--(void). Only caller 00835560. Tree: Ego_r layout CThingAICreature.Suspenders = set<void*>; landed ~set<void*> 008356C0 and _M_insert 00835270 agree (read).
-- 00835560 ?insert_unique@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@_N@2@ABQAX@Z. Name already bound by landed 00834530 (read). The sheet GETDEF_CBRAINDEF leaves this self to a naming kit: this is it.
-- 00835270 ?_M_insert@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@AAE?AU?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@2@PAU_Rb_tree_node_base@2@0ABQAX0@Z. The only binder is 00835560 (read).
-- 00a20fe0 ??F?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAEAAU01@XZ. Only caller 00A221B0. Tree: Ego_r layout CNavigatorAStar.States = map<long,CAStarState>; landed 00A21D90 agrees (read).
-- 00a221b0 ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNaviga. Name already bound by landed 00A1CEB0 and 00A1D290 (read).
-- 00ad1800 ??F?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEAAU01@X. Self already right (read); only its binder 00AD4480 is wrong.
-- 00ad4480 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$all. Name already bound by landed 00AD52A0 (read).
-- 00a2a550 ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@. Self already right: Ego_r layout CMeshDataBank.LipSyncAnimations = map<CCharString, CArray<CLipSyncEntry> > (read).
-- 00a2dd90 ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std. Self says vector<CLipSyncEntry>, the PDB layout and its only caller 00A2DEF0 say CArray<CLipSyncEntry> (read). Draft: form of landed 004AC380 with the header set of landed 00A2A550.
-- 00b2e5e0 ??F?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAEAAU01@XZ. Self already right; landed 00B2F240 binds it (read). Its binder 00B2F130 calls it as _Rb_tree_base_iterator::_M_decrement.
-- 00b2f130 ?insert_unique@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$al. Name already bound by landed 00B2F240 (read); the present self has a one-parameter _Rb_tree_iterator.
-## Rows to edit (13; symbols, drafts and opt-ins: rows.tsv)
-- 006e6650 (home): explicit instantiation of the shared operator-- (draft in src/, form of landed 0050DF80); strong -> pick-any
-- 006e6f70 (home): explicit instantiation of the shared insert_unique(const V&) (draft in src/, form of landed 005E91C0); it calls the iterator operator-- and _M_insert by their right names; strong -> pick-any
-- 006e6ea0 (home): name only: _M_insert is private in STLport (letter A, not Q), as landed 00A21D90, 00AD42C0 and 00BE0B20 have it: put `private:` before it in the row (its explicit instantiation stays legal). Bytes do not move. NOT in the 586 list: claim it
-- 00835010 (home): explicit instantiation of the shared operator-- (draft in src/, form of landed 0050DF80); strong -> pick-any
-- 00835560 (home): explicit instantiation of the shared insert_unique(const V&) (draft in src/, form of landed 005E91C0); it calls the iterator operator-- and _M_insert by their right names; strong -> pick-any
-- 00835270 (home): name only: _M_insert private, as 006E6EA0. NOT in the 586 list: claim it
-- 00a20fe0 (home): explicit instantiation of the shared operator-- (draft in src/, form of landed 0050DF80); strong -> pick-any
-- 00a221b0 (home): explicit instantiation of the shared insert_unique(const V&) (draft in src/, form of landed 005E91C0); it calls the iterator operator-- and _M_insert by their right names; strong -> pick-any
-- 00ad4480 (home): explicit instantiation of the shared insert_unique(const V&) (draft in src/, form of landed 005E91C0); it calls the iterator operator-- and _M_insert by their right names; strong -> pick-any
-- 00a2dd90 (home): explicit instantiation of the shared insert_unique(const V&) (draft in src/, form of landed 005E91C0); it calls the iterator operator-- and _M_insert by their right names; strong -> pick-any
-- 00b2f130 (home): self gains the iterator traits parameter, as landed 00B2F240 binds it. Explicit instantiation of the shared insert_unique (draft in src/, headers of landed 00B2F520), so that --j is the call of the iterator operator--. If the 175 bytes do not come (the pair<long,long> compare is expanded twice), keep the row's text and only give its local _Rb_tree_iterator the second parameter _Nonconst_traits<Value> and declare operator-- there without a body
-- 006e61a0: replace the local CConversationMap by std::map<long, CScriptConversation> Conversations (engine/CScriptConversationManager.h, stlport/fable_map.h); `insert(std::make_pair(index, conversation))` then expands to the call of insert_unique. If the port does not match, leave the row alone: the generated alias table covers the old spelling
-- 00833ba0: replace the local CSuspenderSet by engine/CThingAICreature.h with FABLE_RETAIL_CTHINGAICREATURE_SUSPENDERS (the define set of landed 00834530, which binds the right name); same fallback as 006E61A0
+# TREEITER_1: 26 members of _Rb_tree instances (iterator ++ / --, insert_unique(v), _M_insert) under their own names
+Replaces the old TREEITER_1, TREEITER_2 and TREE_SCOREBOARD. Nothing was compiled for this sheet. "Read" = seen in retail bytes, a source or a table; "inferred" is marked.
+Every draft is one explicit instantiation of the shared stlport/fable_map.h, written out in full (no typedef: a typedef over a private nested type gives C2248).
+## A. 11 homes that block the link (all have the shared old self ?Increment@ / ?Decrement@CRetailTreeIterator@@). Do these first
+- -- : 006e6650 map<long,CScriptConversation>; 00835010 set<void*>; 00a20fe0 map<long,CNavigatorAStar::CAStarState>; 00a7e730 map<const CANavQuadTreeNode*,long>; 00be0310 map<long,CEngineStaticMapFileBlockManager::CFileBlock>; 006c3090 map<CCharString,CCountedPointer<C3DSkeletalMorphTarget> >; 006f00f0 map<CCharString,CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&,CThingCreatureBase&)>; 006da140 map<long,CDefString> const_iterator; 005662b0 the scoreboard map.
+- ++ : 006856c0 map<EOpinionDeedType,bool> const_iterator; 00565d50 the scoreboard map (map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity,vector<pair<float,CWideString> > >).
+- Form: landed 0050df80 (--), 00ad0a30 (++; also a _Const_traits instance). The bytes are per iterator, not per value type, so a failure can only come from the header set.
+- The type evidence per row is the Identity line of its draft (all from Ego_r layouts and the only retail callers, read). const_iterator of 006da140 and 006856c0: inferred from const access in every caller.
+## B. 8 homes with a made-up or half-right name (own self already, so they do not block; do them in the same kit when the draft matches)
+- insert_unique(v), form of landed 005e91c0: 006e6f70, 00835560, 00a221b0, 00ad4480, 00a2dd90, 00b2f130, 0056a170. The old sheet had a wrong tail in the name of 006e6f70 (pair<const long,unsigned long>); rows.tsv has the right one.
+- operator[]: 0056a680, form of landed 005698a0, vector copy constructor declared only (retail calls 00566cd0).
+- Fallbacks. 00b2f130: keep the text; give its _Rb_tree_iterator the second parameter _Nonconst_traits<Value> and declare operator-- there instead of _M_decrement. 0056a680: keep the text; key -> CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, value -> vector<pair<float,CWideString>,allocator<..> >, five-parameter tree. Any other: leave the row, nothing depends on it.
+## C. 7 _M_insert rows, words only (own self already, not blocking; no byte moves)
+- QAE -> AAE (`private:`): 006e6ea0, 00835270, 0056a0a0.
+- Iterator gets its _Nonconst_traits parameter: 00a21d90, 00a2dc90, 00b2f060, 00be0b20 (landed 00be0bf0 and 00b2f240 bind that form, read).
+## Callers
+- No caller needs an edit. They bind the right name already, or a private stand-in that A's alias table resolves by address ("alias, leave" in rows.tsv). That includes 006e61a0, 00833ba0 and 00a787d0, which older sheets planned as ports.
+- No class-table slot names any of the 26.
 ## Settled, do not decide again
-- The self of a tree iterator is per value type: retail keeps one 79-byte body per instance, so 21 addresses share the old name ?Decrement@CRetailTreeIterator@@ and each needs its own.
-- _M_insert stays declared only in the insert_unique drafts (do not define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY).
-- Explicit instantiation of a shared-header template is outside rule 3.
-- The six trees are independent: a tree that fails does not block the others.
-## Read or inferred, other groups
-- Held by A, same fix, later: 00A7E730 with 00A819B0 (map<const CANavQuadTreeNode*, long>) and 00BE0310 with 00BE0BF0 (map<long, CEngineStaticMapFileBlockManager::CFileBlock>): sheet TREEITER_2.
-- Read: retail calls, layouts, landed names. Inferred: that the shared insert_unique gives the bytes (18 landed twins of the same 180 bytes do); that the headers compile alone with the opt-ins given (sets taken from landed 00AD64C0 and from the header guards).
-- GETDEF_CBRAINDEF binds the new name of 00835560 too: any order.
+- _M_insert stays declared only in the insert_unique drafts (no FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY there).
+- Explicit instantiation of a shared-header template is outside rule 3. The trees are independent of each other.
+## Claims
+- All 26 are claimed by B (six of them since bc8ee7efb0); none is held by A.
 
-STATUS: READY TO TRY (compile the 9 drafts; 00A2DD90 and 00B2F130 are the uncertain ones; 006E61A0 and 00833BA0 are optional ports)
+CHECKED AT 5af3fec296
+STATUS: READY TO TRY (compile the 11 of part A first, then B, then C)

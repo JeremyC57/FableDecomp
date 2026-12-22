@@ -14,4 +14,9 @@
 ## Read or inferred
 - Read: both rows, 00593b03, retail bytes, a call scan of the exe.
 
+## Check against the present HEAD (SR26)
+- The two rows are unchanged and not held. 00592701 has a generated name now and is in A_INFLIGHT; it calls 00591f62 under a private name: alias, leave.
+- 0076eb00 (a definer) changed with B_CONSTRUCT_1: compare only. Fits in one kit with STLHOMES_1.
+
 STATUS: READY TO TRY (compile both: 00593764 must call ~pair, not expand it)
+CHECKED AT 5af3fec296

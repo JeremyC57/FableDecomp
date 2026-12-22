@@ -26,4 +26,10 @@
 - Read: retail and SDK listings, all nine sources.
 - Inferred: szName[0] as the +0x28 byte (offset 4 + 0x24 = 0x28).
 
-STATUS: READY TO TRY (compile all nine; 00c55cd0 is the one with a shape question)
+## Check against the present HEAD (SR26)
+- No source changed since. 00c56370 is in A_INFLIGHT: BUILD_NOTES of 13:18 gives it to A's kit NE3_NR6_D.
+- engine/CSalSysMixerCtrl.h is still absent at HEAD: the kit writes it (text in tables.tsv).
+- After A has landed: 0122ae30 binds 00c56370 as ?Invoke_00c56370@AutoTinyThunkTarget@@QAEXXZ; compare what A made of it before you edit 00c56370.
+
+STATUS: WAITS for A's kit NE3_NR6_D (00c56370); then READY TO TRY (compile all nine; 00c55cd0 has a shape question)
+CHECKED AT 5af3fec296

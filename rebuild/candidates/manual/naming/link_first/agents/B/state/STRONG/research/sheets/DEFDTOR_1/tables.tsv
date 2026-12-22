@@ -1,46 +1,46 @@
 file	line to remove	line to add	note
 rebuild/oracles/self_symbols.tsv	0045460a | ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z | RELOCATION_MATCH | OnDie	0045460a | ??1CDegradableDef@@UAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045460a CDegradableDef / ~CDegradableDef	0045460a CDegradableDef / CDegradableDef	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045460a CDegradableDef / ~CDegradableDef	0045460a CDegradableDef / ~CDegradableDef	label is right already: no change
 ghidra_out/labels_landed_names_2026-10-24.tsv	0045460a CDegradableDef::~CDegradableDef (old labels file: leave it)	new labels file of the kit	history
 ghidra_out/labels_manifest_sync_2026-11-03.tsv	0045460a CDegradableDef::~CDegradableDef (old labels file: leave it)	new labels file of the kit	history
 rebuild/oracles/self_symbols.tsv	004545ee | ?CDegradableDef_scalar_deleting_destructor@@YIPAXPAXHI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	004545ee | ??_GCDegradableDef@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004545ee CDegradableDef / `scalar_deleting_destructor'	004545ee CDegradableDef / `scalar_deleting_destructor	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004545ee CDegradableDef / `scalar_deleting_destructor'	004545ee CDegradableDef / `scalar deleting destructor'	label
 rebuild/oracles/self_symbols.tsv	(no line at HEAD)	004560a9 | ??1CHeroAbilityDef@@UAE@XZ | status as built | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004560a9 CHeroAbilityDef / ~CHeroAbilityDef	004560a9 CHeroAbilityDef / CHeroAbilityDef	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004560a9 CHeroAbilityDef / ~CHeroAbilityDef	004560a9 CHeroAbilityDef / ~CHeroAbilityDef	label is right already: no change
 ghidra_out/labels_landed_names_2026-10-24.tsv	004560a9 CHeroAbilityDef::~CHeroAbilityDef (old labels file: leave it)	new labels file of the kit	history
 ghidra_out/labels_manifest_sync_2026-11-03.tsv	004560a9 CHeroAbilityDef::~CHeroAbilityDef (old labels file: leave it)	new labels file of the kit	history
 rebuild/oracles/self_symbols.tsv	0045608d | ?scalar_deleting_destructor@CHeroAbilityDef@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	0045608d | ??_GCHeroAbilityDef@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045608d CHeroAbilityDef / `scalar_deleting_destructor'	0045608d CHeroAbilityDef / `scalar_deleting_destructor	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045608d CHeroAbilityDef / `scalar_deleting_destructor'	0045608d CHeroAbilityDef / `scalar deleting destructor'	label
 rebuild/oracles/self_symbols.tsv	004570b7 | ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z | RELOCATION_MATCH | OnDie	004570b7 | ??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004570b7 CSpecialAbilitiesAssassinRushDef / ~CSpecialAbilitiesAssassinRushDef	004570b7 CSpecialAbilitiesAssassinRushDef / CSpecialAbilitiesAssassinRushDef	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004570b7 CSpecialAbilitiesAssassinRushDef / ~CSpecialAbilitiesAssassinRushDef	004570b7 CSpecialAbilitiesAssassinRushDef / ~CSpecialAbilitiesAssassinRushDef	label is right already: no change
 ghidra_out/labels_landed_names_2026-10-24.tsv	004570b7 CSpecialAbilitiesAssassinRushDef::~CSpecialAbilitiesAssassinRushDef (old labels file: leave it)	new labels file of the kit	history
 ghidra_out/labels_manifest_sync_2026-11-03.tsv	004570b7 CSpecialAbilitiesAssassinRushDef::~CSpecialAbilitiesAssassinRushDef (old labels file: leave it)	new labels file of the kit	history
 rebuild/oracles/self_symbols.tsv	0045709b | ?CSpecialAbilitiesAssassinRushDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesAssassinRushDef@@HI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	0045709b | ??_GCSpecialAbilitiesAssassinRushDef@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045709b CSpecialAbilitiesAssassinRushDef / `scalar_deleting_destructor'	0045709b CSpecialAbilitiesAssassinRushDef / `scalar_deleting_destructor	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045709b CSpecialAbilitiesAssassinRushDef / `scalar_deleting_destructor'	0045709b CSpecialAbilitiesAssassinRushDef / `scalar deleting destructor'	label
 rebuild/oracles/self_symbols.tsv	0045775a | ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z | RELOCATION_MATCH | OnDie	0045775a | ??1CSpecialAbilitiesEnflameDef@@UAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045775a CSpecialAbilitiesEnflameDef / ~CSpecialAbilitiesEnflameDef	0045775a CSpecialAbilitiesEnflameDef / CSpecialAbilitiesEnflameDef	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045775a CSpecialAbilitiesEnflameDef / ~CSpecialAbilitiesEnflameDef	0045775a CSpecialAbilitiesEnflameDef / ~CSpecialAbilitiesEnflameDef	label is right already: no change
 ghidra_out/labels_landed_names_2026-10-24.tsv	0045775a CSpecialAbilitiesEnflameDef::~CSpecialAbilitiesEnflameDef (old labels file: leave it)	new labels file of the kit	history
 ghidra_out/labels_manifest_sync_2026-11-03.tsv	0045775a CSpecialAbilitiesEnflameDef::~CSpecialAbilitiesEnflameDef (old labels file: leave it)	new labels file of the kit	history
 rebuild/oracles/self_symbols.tsv	0045773e | ?scalar_deleting_destructor@CSpecialAbilitiesEnflameDef@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	0045773e | ??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045773e CSpecialAbilitiesEnflameDef / `scalar_deleting_destructor'	0045773e CSpecialAbilitiesEnflameDef / `scalar_deleting_destructor	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045773e CSpecialAbilitiesEnflameDef / `scalar_deleting_destructor'	0045773e CSpecialAbilitiesEnflameDef / `scalar deleting destructor'	label
 rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00457ed6 | ??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ | status as built | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00457ed6 CSpecialAbilitiesElectrocutedEffectDef / ~CSpecialAbilitiesElectrocutedEffectDef	00457ed6 CSpecialAbilitiesElectrocutedEffectDef / CSpecialAbilitiesElectrocutedEffectDef	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00457ed6 CSpecialAbilitiesElectrocutedEffectDef / ~CSpecialAbilitiesElectrocutedEffectDef	00457ed6 CSpecialAbilitiesElectrocutedEffectDef / ~CSpecialAbilitiesElectrocutedEffectDef	label is right already: no change
 ghidra_out/labels_landed_names_2026-10-24.tsv	00457ed6 CSpecialAbilitiesElectrocutedEffectDef::~CSpecialAbilitiesElectrocutedEffectDef (old labels file: leave it)	new labels file of the kit	history
 ghidra_out/labels_manifest_sync_2026-11-03.tsv	00457ed6 CSpecialAbilitiesElectrocutedEffectDef::~CSpecialAbilitiesElectrocutedEffectDef (old labels file: leave it)	new labels file of the kit	history
 rebuild/oracles/self_symbols.tsv	00457eba | ?CSpecialAbilitiesElectrocutedEffectDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesElectrocutedEffectDef@@HI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	00457eba | ??_GCSpecialAbilitiesElectrocutedEffectDef@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00457eba CSpecialAbilitiesElectrocutedEffectDef / `scalar_deleting_destructor'	00457eba CSpecialAbilitiesElectrocutedEffectDef / `scalar_deleting_destructor	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00457eba CSpecialAbilitiesElectrocutedEffectDef / `scalar_deleting_destructor'	00457eba CSpecialAbilitiesElectrocutedEffectDef / `scalar deleting destructor'	label
 rebuild/oracles/self_symbols.tsv	0045855a | ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z | RELOCATION_MATCH | OnDie	0045855a | ??1CObjectFamilyDef@@UAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045855a CObjectFamilyDef / ~CObjectFamilyDef	0045855a CObjectFamilyDef / CObjectFamilyDef	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045855a CObjectFamilyDef / ~CObjectFamilyDef	0045855a CObjectFamilyDef / ~CObjectFamilyDef	label is right already: no change
 ghidra_out/labels_landed_names_2026-10-24.tsv	0045855a CObjectFamilyDef::~CObjectFamilyDef (old labels file: leave it)	new labels file of the kit	history
 ghidra_out/labels_manifest_sync_2026-11-03.tsv	0045855a CObjectFamilyDef::~CObjectFamilyDef (old labels file: leave it)	new labels file of the kit	history
 rebuild/oracles/self_symbols.tsv	0045853e | ?CObjectFamilyDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	0045853e | ??_GCObjectFamilyDef@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045853e CObjectFamilyDef / `scalar_deleting_destructor'	0045853e CObjectFamilyDef / `scalar_deleting_destructor	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0045853e CObjectFamilyDef / `scalar_deleting_destructor'	0045853e CObjectFamilyDef / `scalar deleting destructor'	label
 rebuild/oracles/self_symbols.tsv	004588e2 | ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z | RELOCATION_MATCH | OnDie	004588e2 | ??1CCombatSequenceDef@@UAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004588e2 CCombatSequenceDef / ~CCombatSequenceDef	004588e2 CCombatSequenceDef / CCombatSequenceDef	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004588e2 CCombatSequenceDef / ~CCombatSequenceDef	004588e2 CCombatSequenceDef / ~CCombatSequenceDef	label is right already: no change
 ghidra_out/labels_landed_names_2026-10-24.tsv	004588e2 CCombatSequenceDef::~CCombatSequenceDef (old labels file: leave it)	new labels file of the kit	history
 ghidra_out/labels_manifest_sync_2026-11-03.tsv	004588e2 CCombatSequenceDef::~CCombatSequenceDef (old labels file: leave it)	new labels file of the kit	history
 rebuild/oracles/self_symbols.tsv	004588c6 | ?CCombatSequenceDef_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	004588c6 | ??_GCCombatSequenceDef@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
-rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004588c6 CCombatSequenceDef / `scalar_deleting_destructor'	004588c6 CCombatSequenceDef / `scalar_deleting_destructor	label
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004588c6 CCombatSequenceDef / `scalar_deleting_destructor'	004588c6 CCombatSequenceDef / `scalar deleting destructor'	label
 rebuild/oracles/reloc_bindings.tsv	?CDegradableDef_dtor@@YIXPAX@Z | 0045460a | 004545ee	-	last binder respelt in this kit
 rebuild/oracles/reloc_bindings.tsv	?CHeroAbilityDef_dtor@CHeroAbilityDef@@QAEXXZ | 004560a9 | 0045608d	-	last binder respelt in this kit
 rebuild/oracles/reloc_bindings.tsv	?CLBP_dtor@@YIXPAVCSpecialAbilitiesAssassinRushDef@@@Z | 004570b7 | 0045709b	-	last binder respelt in this kit
@@ -55,3 +55,4 @@ rebuild/oracles/reloc_bindings.tsv	-	??1CSpecialAbilitiesEnflameDef@@UAE@XZ | 00
 rebuild/oracles/reloc_bindings.tsv	-	??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ | 00457ed6 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
 rebuild/oracles/reloc_bindings.tsv	-	??1CObjectFamilyDef@@UAE@XZ | 0045855a | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
 rebuild/oracles/reloc_bindings.tsv	-	??1CCombatSequenceDef@@UAE@XZ | 004588e2 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/include/engine/CSpecialAbilitiesElectrocutedEffectDef.h	(new file)	sheets/DEFDTOR_1/hdr/CSpecialAbilitiesElectrocutedEffectDef.h	new shared header, used by 00457ed6 and 00457eba
