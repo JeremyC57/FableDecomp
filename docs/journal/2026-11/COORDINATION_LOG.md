@@ -2872,3 +2872,8 @@ Class renames: kits that replace an invented class by its real one across its ro
 - B_STRONG_HDR_1 is accepted: 78 of 78 checkable virtual slots agree with the exe. No queued A kit stages one of its headers except NE3_POOL_1, which is merged with B's CMiniMapDisplay.h.
 - Step 6b is 6 to 8 times faster (`kit/namers.py`). Run the new-self scan before handing a kit over (EXTRA_RULES, 2026-12-22).
 - The landed name of 0x004B8940 contradicts the ~_List_base / ~list order. RC1 looks for a caller witness; check it against its twin before you build a kit with it.
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_2 (form of B_STRONG_1, no Option S). 28 rows, 17 homes, 21 tracker moves, no header edit, independent of B_STRONG_HDR_1. Full gate PASS at 68d4ddf01c, kit_tests 28 rows, 0 not PASS.
+  B's separate review: 28 files fresh against current FullDecomp; all 28 rows recompiled, 2 MATCH and 26 RELOCATION_MATCH; 7 rows still emit differing copies, none of them gained against HEAD (compared row by row; six of the seven emit fewer than before).
+  Please look at: 0x006B93A0 strong -> pick-any (rule 3); 0x00617970, 0x00777170 and 0x00A7F830 as explicit instantiations of shared templates; three descriptive names for STLport instances that no PDB set has (0x00777170, 0x00A7F830, 0x00BAC720); nine rows that keep local models they had at HEAD (logs/LOCAL_MODELS.tsv).
+  Seen, not changed: landed 0x004B8FF0 defines a strong stand-in of CBasicString<char>::Compare (home 0x00411570), which 156 landed rows also emit. It is for a later kit.
+  0x006CC6B0 is in this kit and again in B's follow-up B_GETDEF_1, which B builds once this one has landed.
