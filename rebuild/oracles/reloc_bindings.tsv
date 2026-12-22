@@ -492,8 +492,6 @@ _FreeThing@4	00451b82	00453630
 ?Erase@CRetailTree_erase004aa650@@QAEXPAUnode@1@@Z	004aa650	004ac4e0
 ?clear@CPolymorphicList_004ad650@@QAEXXZ	004a9cf0	004ad650
 ?DeleteData@?$CCountedPointer@VCOpinionReactionManager@@@@SIXPAX@Z	004ad600	004adae0
-??0CElement28_004a89d0@@QAE@ABU0@@Z	004a89d0	004adf40
-?InsertGrow@CRetailVector_CElement28_004a89d0@@QAEXPAUCElement28_004a89d0@@ABU2@ABUSScalarTag@@K_N@Z	004adb50	004adf40
 ?Erase@CRetailTree_erase004ad690@@QAEXPAUnode@1@@Z	004ad690	004adff0
 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@QAE@XZ	004ae200	004ae3b0
 ??1CRecordVector@@QAE@XZ	004ae040	004ae450
@@ -47604,3 +47602,4 @@ _ForwardCall_00c2eba0	00c2eba0	00c2eba0
 ?_M_insert@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@2@0@Z	006f2200	006f2a40
 ??F?$_Rb_tree_iterator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@std@@QAEAAU01@XZ	006f51f0	006f51f0
 ?_M_insert@?$_Rb_tree@W4EActionRegisteredType@@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@U?$less@W4EActionRegisteredType@@@3@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@2@0@Z	006f5320	006f5400
+?push_back@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEXABVCTestQuest@@@Z	004adf40	004adf40

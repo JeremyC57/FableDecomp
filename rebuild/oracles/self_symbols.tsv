@@ -2216,7 +2216,7 @@ address	symbol	status	leaf_given
 004a7ee0	?GetIntMember_004a7ee0@T@@QAEHXZ	MATCH	?GetIntMember_004a7ee0@T@@QAEHXZ
 004a8430	?GetOffsetPointer_004a8430@T@@QAEPADXZ	MATCH	?GetOffsetPointer_004a8430@T@@QAEPADXZ
 004a8490	?ReturnThis_004a8490@T@@QAEPAU1@H@Z	MATCH	?ReturnThis_004a8490@T@@QAEPAU1@H@Z
-004a89d0	??0CTestQuest@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CTestQuest
+004a89d0	??0CTestQuest@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CTestQuest@@QAE@ABV0@@Z
 004a8aa0	_OffsetPointer_004a8aa0	MATCH	_OffsetPointer_004a8aa0
 004a8f50	??4CTestQuest@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CTestQuest
 004a9090	?DoNothing_004a9090@T@@QAEXH@Z	MATCH	?DoNothing_004a9090@T@@QAEXH@Z
@@ -2358,7 +2358,7 @@ address	symbol	status	leaf_given
 004adb50	?_M_insert_overflow@CTestQuestVector@@QAEXPAVCTestQuest@@ABV2@ABU__false_type@std@@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
 004adc70	?clear@?$map@VCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@4@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$map@VCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@4@@std@@QAEXXZ
 004adcb0	??$CopyIfFlagSet@U_ThingListIterator@@U_ThingBackInsertIterator@@@@YI?AU_ThingBackInsertIterator@@U_ThingListIterator@@0U0@@Z	RELOCATION_MATCH	CopyIfFlagSet
-004adf40	?PushBack_CElement28_004a89d0_004adf40@CRetailVector_CElement28_004a89d0@@QAEXABUCElement28_004a89d0@@@Z	RELOCATION_MATCH	PushBack_CElement28_004a89d0_004adf40
+004adf40	?push_back@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEXABVCTestQuest@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEXABVCTestQuest@@@Z
 004adff0	??1CRetailTree_erase004ad690@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase004ad690@
 004ae0e0	??1SHandleAndTextLists@@QAE@XZ	RELOCATION_MATCH	??1SHandleAndTextLists
 004ae200	??1CRetailTree_erase004ad690@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase004ad690@

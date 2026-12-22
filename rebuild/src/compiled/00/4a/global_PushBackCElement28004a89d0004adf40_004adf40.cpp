@@ -1,39 +1,15 @@
-// CRetailVector_CElement28_004a89d0::push_back(const CElement28_004a89d0*) -- placement-copy at `last` when there is room (28-byte elements, copy ctor @ 0x004A89D0), else InsertGrow @ 0x004ADB50
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004ADF40, oracle length 59 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement28_004a89d0::CElement28_004a89d0(const CElement28_004a89d0&) ; S: add dword ptr [esi+4],0x1c ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
-// Retail vector push_back for 28-byte elements {first, last, end}: with spare capacity the element
-// is copy-constructed in place at `last` (placement new, hence the null test) through the
-// out-of-line copy constructor @ 0x004A89D0 and `last` advances; when full, the reallocating
-// insert @ 0x004ADB50 is called for one element with `noTail` set. Its third argument is a
-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
-// The element type is named from the copy constructor's label when unique. One of 17 bodies.
-#include <new>
+// std::vector<CTestQuest>::push_back(const CTestQuest&) -- copy-construct at the end when there is room (28-byte elements, copy constructor @ 0x004A89D0), else _M_insert_overflow @ 0x004ADB50
+// Leaf: ?push_back@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEXABVCTestQuest@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004ADF40, 59 bytes.
+// Name: Ego_r.pdb and FableWin.pdb (world.obj). The caller is CWorld::LoadQuestsFromFile 0x004A0D90, which fills CWorld::ActiveTestQuests; the element is
+//   the 28-byte CTestQuest, whose copy constructor and overflow member the two calls reach.
+// Callees: ??0CTestQuest@@QAE@ABV0@@Z 0x004A89D0; vector<CTestQuest>::_M_insert_overflow 0x004ADB50.
+// Shape: the shared STLport vector; the null test is placement new's, and the empty type tag is homed in the dead argument slot.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "stlport/fable_containers.h"
+#include "engine/CTestQuest.h"
 
-struct CElement28_004a89d0 {
-    unsigned char _body[0x1c];
-    CElement28_004a89d0(const CElement28_004a89d0& other);           // 0x004A89D0
-};
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
-
-struct CRetailVector_CElement28_004a89d0 {
-    CElement28_004a89d0* first;
-    CElement28_004a89d0* last;
-    CElement28_004a89d0* end;
-    void InsertGrow(CElement28_004a89d0* where, const CElement28_004a89d0& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x004ADB50
-    void PushBack_CElement28_004a89d0_004adf40(const CElement28_004a89d0& value);
-};
-
-void CRetailVector_CElement28_004a89d0::PushBack_CElement28_004a89d0_004adf40(const CElement28_004a89d0& value)
-{
-    if (last != end) {
-        new (last) CElement28_004a89d0(value);
-        ++last;
-    }
-    else
-        InsertGrow(last, value, SScalarTag(), 1, true);
-}
+template void std::vector<CTestQuest>::push_back(const CTestQuest&);

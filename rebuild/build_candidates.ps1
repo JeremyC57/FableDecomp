@@ -166190,7 +166190,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004adf40'
-        Module = '_global'
+        Module = 'std::vector<CTestQuest, std::allocator<CTestQuest>>'
         Source = '00/4a/global_PushBackCElement28004a89d0004adf40_004adf40.cpp'
         TestSource = '00/4a/global_PushBackCElement28004a89d0004adf40_004adf40_test.cpp'
         PassPattern = '004adf40_TEST PASS'

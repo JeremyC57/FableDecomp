@@ -1,38 +1,21 @@
 // CTestQuest::CTestQuest(const CTestQuest& other) -- copy constructor: the six CCharString members copy-constructed in order and ColourIndex copied
-// Leaf: ??0CTestQuest
+// Leaf: ??0CTestQuest@@QAE@ABV0@@Z
 // Retail: Fable.exe @ 0x004A89D0, 87 bytes (+ int3 padding). Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30 (six times).
-// Layout: PDB CTestQuest (0x1c bytes, no vtable): QuestName +0, HSPName +4, ColourIndex +8, DisplayName +0xc,
-// IniFile +0x10, OutiFile +0x14, QuestCardDefName +0x18 (no engine header; modelled locally with the PDB names).
-// Shape: memberwise in declaration order with the source pointer in edi; the ColourIndex dword is copied between the
-// second and third string calls, its load scheduled before the `lea` of the next source member; the last source address
-// is formed with `add edi,18h`. Written out by hand: the DDK out-lines the compiler-generated
-// copy/assignment of a record whose members have their own (out-of-line) copy operations.
-class CCharString { public:
-    void* m_pData;
-    CCharString(const CCharString& other);             // 0x0099EC30
-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
-};
+// Compiler-generated in retail (EXTRA_RULES, "Extended to copy constructors", the four conditions):
+//   1. Ego_r.pdb and FableWin.pdb flag CTestQuest's (const CTestQuest&) constructor compiler-generated (tpi_flags.py, both COMPGEN).
+//   2. The retail bytes are a memberwise copy; the class has no vtable, so nothing is stored but the members.
+//   3. The implicit constructor of the shared engine/CTestQuest.h is RELOCATION_MATCH here.
+//   4. ??0CTestQuest@@QAE@ABV0@@Z is in both PDBs (world.obj).
+// Shape: memberwise in declaration order with the source pointer in edi; the ColourIndex dword is copied between the second and third string
+// calls. MakeOne and its address only make this unit emit the constructor (a modelling device, not part of retail).
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CTestQuest.h"
 
-class CTestQuest {
-public:
-    CCharString QuestName;                         // +0x00
-    CCharString HSPName;                           // +0x04
-    long        ColourIndex;                       // +0x08
-    CCharString DisplayName;                       // +0x0c
-    CCharString IniFile;                           // +0x10
-    CCharString OutiFile;                          // +0x14
-    CCharString QuestCardDefName;                  // +0x18
-    CTestQuest(const CTestQuest& other);
-    CTestQuest& operator=(const CTestQuest& other);
-};
-
-CTestQuest::CTestQuest(const CTestQuest& other)
-    : QuestName(other.QuestName)
-    , HSPName(other.HSPName)
-    , ColourIndex(other.ColourIndex)
-    , DisplayName(other.DisplayName)
-    , IniFile(other.IniFile)
-    , OutiFile(other.OutiFile)
-    , QuestCardDefName(other.QuestCardDefName)
+namespace {
+CTestQuest MakeOne(const CTestQuest& other)
 {
+    return CTestQuest(other);
+}
+CTestQuest (*const g_make)(const CTestQuest&) = &MakeOne;
 }

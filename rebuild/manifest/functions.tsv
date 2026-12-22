@@ -4678,7 +4678,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004add30	checked_delete<CGameTimeManager>	boost	__fastcall	bool	1	CMemoryArea *	1	yes	accepted									
 004add90	checked_delete<CThingSearchTools>	boost	__thiscall	void	1	CEngineWaterRenderer *	1	yes	accepted									
 004addf0	`scalar deleting destructor'	std::map<void *, CBulletTimeManager::CBulletTimeInfo, std::less<void *>, std::allocator<std::pair<void *const, CBulletTimeManager::CBulletTimeInfo>>>	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
-004adf40	PushBack_CElement28_004a89d0_004adf40	_global	unknown	undefined	0		0	yes	accepted									
+004adf40	push_back	std::vector<CTestQuest, std::allocator<CTestQuest>>	unknown	undefined	0		0	yes	accepted									
 004adf80	Reset	CCountedPointer<CMessageEventManager>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 004adff0	~CRetailTree_erase004ad690	CRetailTree_erase004ad690	unknown	undefined	0		0	yes	accepted									
 004ae040	~vector	std::vector<std::pair<long, CMusicManager::CRegisteredMusicEntry>, std::allocator<std::pair<long, CMusicManager::CRegisteredMusicEntry>>>	__thiscall	void	1	CCombatWheel *	1	yes	accepted									

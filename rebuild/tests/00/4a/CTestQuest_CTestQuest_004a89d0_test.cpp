@@ -10,8 +10,7 @@ class CCharString { public:
 class CTestQuest { public:
     CCharString QuestName, HSPName; long ColourIndex; CCharString DisplayName, IniFile, OutiFile, QuestCardDefName;
     CTestQuest(const char* n, long c) : QuestName(n), HSPName("hsp"), ColourIndex(c), DisplayName("disp"), IniFile("ini"), OutiFile("outi"), QuestCardDefName("card") { }
-    CTestQuest(const CTestQuest& o) : QuestName(o.QuestName), HSPName(o.HSPName), ColourIndex(o.ColourIndex), DisplayName(o.DisplayName),
-        IniFile(o.IniFile), OutiFile(o.OutiFile), QuestCardDefName(o.QuestCardDefName) { }
+    // no copy constructor declared: the compiler-generated one is what the row lands
     CTestQuest& operator=(const CTestQuest& o)
     {
         QuestName = o.QuestName; HSPName = o.HSPName; ColourIndex = o.ColourIndex; DisplayName = o.DisplayName;
