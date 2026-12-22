@@ -1,0 +1,9 @@
+??_7CGridCursorUpdateVisitor@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4178
+00c2abe0.obj ??_7CGridCursorUpdateVisitor@@6B@ retail 012b4178 slots 2 OK notes 0
+  1 OK 00c2abe0 ??_ECGridCursorUpdateVisitor@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4180 starts here: its address is stored by the instruction at 00c2a696
+??_7CVtable_012b4158@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4158
+00c2abe0.obj ??_7CVtable_012b4158@@6B@ retail 012b4158 slots 2 OK notes 0
+  1 OK 00c2ac00 ??_ECVtable_012b4158@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b4160 starts here: its address is stored by the instruction at 00c2aaf2
+GATE2 OK

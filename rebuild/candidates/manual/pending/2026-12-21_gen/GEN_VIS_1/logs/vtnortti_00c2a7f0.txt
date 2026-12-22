@@ -1,0 +1,9 @@
+??_7CAllocateEmitterVisitor@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4180
+00c2a7f0.obj ??_7CAllocateEmitterVisitor@@6B@ retail 012b4180 slots 2 OK notes 0
+  1 OK 00c2ac30 ??_ECAllocateEmitterVisitor@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4188 starts here: its address is stored by the instruction at 00c2a6b6
+??_7CResourceWorldVisitor@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4160
+00c2a7f0.obj ??_7CResourceWorldVisitor@@6B@ retail 012b4160 slots 2 OK notes 0
+  1 OK 00c2ac50 ??_ECResourceWorldVisitor@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b4168 starts here: its address is stored by the instruction at 00c2a716
+GATE2 OK

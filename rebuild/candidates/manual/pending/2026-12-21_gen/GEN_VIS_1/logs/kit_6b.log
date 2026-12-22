@@ -1,0 +1,80 @@
+new-self definers (N4_TOOLS3): 2 landed objects outside the kit define 3 of the 24 new selves (orphan cache census)
+strong-definition pre-check: 30 row objects, 22 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 28 new selves (0 homes define no copy, 0 anonymous-namespace), 801 candidate objects read (7 landed compiled, 0 not compilable), 41 define the self: 41 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+**Definer comparison (gate step 6b, both directions).** Run on the built objects with `strongdef_check.py` and `comdat_cmp.py`; log `logs/kit_6b.log`.
+- New selves: 28. Landed units that define one of them: 3 copies:
+
+| row | new self | selection here | landed definer | selection there | code identical | used there |
+|---|---|---|---|---|---|---|
+| 0x00C10860 | `??_GCCollectAllItems@@UAEPAXI@Z` | pick-any | 0x00C10400 | pick-any | yes | yes |
+| 0x00C10820 | `??_GCCollectFreeMatchesA@@UAEPAXI@Z` | pick-any | 0x00C104F0 | pick-any | yes | yes |
+| 0x00C10840 | `??_GCCollectFreeMatchesB@@UAEPAXI@Z` | pick-any | 0x00C104F0 | pick-any | yes | yes |
+
+- Functions of other landed rows that the kit's objects emit: 60:
+
+| row | function | selection here | home | selection of the home | code identical | origin |
+|---|---|---|---|---|---|---|
+| 0x00C10820 | `??1CCollectFreeMatchesA@@UAE@XZ` | pick-any | 0x00C10730 | pick-any | yes | new |
+| 0x00C10820 | `??_GCItemVisitor@@UAEPAXI@Z` | pick-any | 0x00C10740 | pick-any | yes | new |
+| 0x00C10840 | `??1CCollectFreeMatchesB@@UAE@XZ` | pick-any | 0x00C10760 | pick-any | yes | new |
+| 0x00C10840 | `??_GCItemVisitor@@UAEPAXI@Z` | pick-any | 0x00C10740 | pick-any | yes | new |
+| 0x00C10860 | `??1CCollectAllItems@@UAE@XZ` | pick-any | 0x00C10770 | pick-any | yes | new |
+| 0x00C10860 | `??_GCItemVisitor@@UAEPAXI@Z` | pick-any | 0x00C10740 | pick-any | yes | new |
+| 0x00C2A620 | `??1CGridCursorUpdateVisitor@@UAE@XZ` | pick-any | 0x00C2ABD0 | pick-any | yes | new |
+| 0x00C2A620 | `??_GCGridCursorUpdateVisitor@@UAEPAXI@Z` | pick-any | 0x00C2ABE0 | pick-any | yes | new |
+| 0x00C2A620 | `??_GCVtable_012b4158@@UAEPAXI@Z` | pick-any | 0x00C2AC00 | pick-any | yes | new |
+| 0x00C2A690 | `??1CAllocateEmitterVisitor@@UAE@XZ` | pick-any | 0x00C2AC20 | pick-any | yes | new |
+| 0x00C2A690 | `??_GCAllocateEmitterVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC30 | pick-any | yes | new |
+| 0x00C2A690 | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+| 0x00C2A6B0 | `??1CReleaseEmitterVisitor@@UAE@XZ` | pick-any | 0x00C2AC70 | pick-any | yes | new |
+| 0x00C2A6B0 | `??_GCReleaseEmitterVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC80 | pick-any | yes | new |
+| 0x00C2A6B0 | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+| 0x00C2A700 | `??1CSoundResourceResetVisitor@@UAE@XZ` | pick-any | 0x00C2AB40 | pick-any | yes | new |
+| 0x00C2A700 | `??_GCSoundResourceResetVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AB50 | pick-any | yes | new |
+| 0x00C2A700 | `??_GCVtable_012b4150@@UAEPAXI@Z` | pick-any | 0x00C2AB70 | pick-any | yes | new |
+| 0x00C2A750 | `??1CSoundResourceUpdateVisitor@@UAE@XZ` | pick-any | 0x00C2ABA0 | pick-any | yes | new |
+| 0x00C2A750 | `??_GCSoundResourceUpdateVisitor@@UAEPAXI@Z` | pick-any | 0x00C2ABB0 | pick-any | yes | new |
+| 0x00C2A750 | `??_GCVtable_012b4150@@UAEPAXI@Z` | pick-any | 0x00C2AB70 | pick-any | yes | new |
+| 0x00C2A7A0 | `??1CGridCursorUpdateVisitor@@UAE@XZ` | pick-any | 0x00C2ABD0 | pick-any | yes | new |
+| 0x00C2A7A0 | `??_GCGridCursorUpdateVisitor@@UAEPAXI@Z` | pick-any | 0x00C2ABE0 | pick-any | yes | new |
+| 0x00C2A7A0 | `??_GCVtable_012b4158@@UAEPAXI@Z` | pick-any | 0x00C2AC00 | pick-any | yes | new |
+| 0x00C2A7F0 | `??1CAllocateEmitterVisitor@@UAE@XZ` | pick-any | 0x00C2AC20 | pick-any | yes | new |
+| 0x00C2A7F0 | `??_GCAllocateEmitterVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC30 | pick-any | yes | new |
+| 0x00C2A7F0 | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+| 0x00C2A840 | `??1CReleaseEmitterVisitor@@UAE@XZ` | pick-any | 0x00C2AC70 | pick-any | yes | new |
+| 0x00C2A840 | `??_GCReleaseEmitterVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC80 | pick-any | yes | new |
+| 0x00C2A840 | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+| 0x00C2AB40 | `??_GCVtable_012b4150@@UAEPAXI@Z` | pick-any | 0x00C2AB70 | pick-any | yes | new |
+| 0x00C2AB50 | `??1CSoundResourceResetVisitor@@UAE@XZ` | pick-any | 0x00C2AB40 | pick-any | yes | new |
+| 0x00C2AB50 | `??_GCVtable_012b4150@@UAEPAXI@Z` | pick-any | 0x00C2AB70 | pick-any | yes | new |
+| 0x00C2ABA0 | `??_GCVtable_012b4150@@UAEPAXI@Z` | pick-any | 0x00C2AB70 | pick-any | yes | new |
+| 0x00C2ABB0 | `??1CSoundResourceUpdateVisitor@@UAE@XZ` | pick-any | 0x00C2ABA0 | pick-any | yes | new |
+| 0x00C2ABB0 | `??_GCVtable_012b4150@@UAEPAXI@Z` | pick-any | 0x00C2AB70 | pick-any | yes | new |
+| 0x00C2ABE0 | `??1CGridCursorUpdateVisitor@@UAE@XZ` | pick-any | 0x00C2ABD0 | pick-any | yes | new |
+| 0x00C2ABE0 | `??_GCVtable_012b4158@@UAEPAXI@Z` | pick-any | 0x00C2AC00 | pick-any | yes | new |
+| 0x00C2AC20 | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+| 0x00C2AC30 | `??1CAllocateEmitterVisitor@@UAE@XZ` | pick-any | 0x00C2AC20 | pick-any | yes | new |
+| 0x00C2AC30 | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+| 0x00C2AC50 | `??1CAllocateEmitterVisitor@@UAE@XZ` | pick-any | 0x00C2AC20 | pick-any | yes | new |
+| 0x00C2AC70 | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+| 0x00C2AC80 | `??1CReleaseEmitterVisitor@@UAE@XZ` | pick-any | 0x00C2AC70 | pick-any | yes | new |
+| 0x00C2AC80 | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+| 0x01213575 | `??1CSoundResourceResetVisitor@@UAE@XZ` | pick-any | 0x00C2AB40 | pick-any | yes | new |
+| 0x01213575 | `??_GCSoundResourceResetVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AB50 | pick-any | yes | new |
+| 0x01213575 | `??_GCVtable_012b4150@@UAEPAXI@Z` | pick-any | 0x00C2AB70 | pick-any | yes | new |
+| 0x01213587 | `??1CSoundResourceUpdateVisitor@@UAE@XZ` | pick-any | 0x00C2ABA0 | pick-any | yes | new |
+| 0x01213587 | `??_GCSoundResourceUpdateVisitor@@UAEPAXI@Z` | pick-any | 0x00C2ABB0 | pick-any | yes | new |
+| 0x01213587 | `??_GCVtable_012b4150@@UAEPAXI@Z` | pick-any | 0x00C2AB70 | pick-any | yes | new |
+| 0x01213599 | `??1CGridCursorUpdateVisitor@@UAE@XZ` | pick-any | 0x00C2ABD0 | pick-any | yes | new |
+| 0x01213599 | `??_GCGridCursorUpdateVisitor@@UAEPAXI@Z` | pick-any | 0x00C2ABE0 | pick-any | yes | new |
+| 0x01213599 | `??_GCVtable_012b4158@@UAEPAXI@Z` | pick-any | 0x00C2AC00 | pick-any | yes | new |
+| 0x012135AB | `??1CAllocateEmitterVisitor@@UAE@XZ` | pick-any | 0x00C2AC20 | pick-any | yes | new |
+| 0x012135AB | `??_GCAllocateEmitterVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC30 | pick-any | yes | new |
+| 0x012135AB | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+| 0x012135BD | `??1CReleaseEmitterVisitor@@UAE@XZ` | pick-any | 0x00C2AC70 | pick-any | yes | new |
+| 0x012135BD | `??_GCReleaseEmitterVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC80 | pick-any | yes | new |
+| 0x012135BD | `??_GCResourceWorldVisitor@@UAEPAXI@Z` | pick-any | 0x00C2AC50 | pick-any | yes | new |
+
+
+KIT_6B GEN_VIS_1 new selves 28 copies 3 back 60 checker exit 0 bad 0

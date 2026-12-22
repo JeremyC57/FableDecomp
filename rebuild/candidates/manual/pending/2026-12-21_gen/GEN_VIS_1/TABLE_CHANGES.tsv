@@ -1,0 +1,49 @@
+action	symbol	target	witness	note
+delete	??0CNavigatorStateMessage@@QAE@E@Z	00c2a620	00c2a7a0	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2a620,00c2a7a0)
+delete	??0CVtable_012b4180@@QAE@PAX@Z	00c2a690	00c2a7f0	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2a690,00c2a7f0)
+delete	??0CVtable_012b4188@@QAE@PAX@Z	00c2a6b0	00c2a840	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2a6b0,00c2a840)
+delete	??_7CNavigatorStateMessage@@6B@	012b4178	00c2a620	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2a620)
+delete	??_7CParam_012b4168@@6B@	012b4168	00c2a700	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2a700)
+delete	??_7CParam_012b4170@@6B@	012b4170	00c2a750	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2a750)
+delete	??_7CVtable_012b4160@@6B@	012b4160	00c2ac50	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2ac50)
+delete	??_7CVtable_012b4180@@6B@	012b4180	00c2a690	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2a690)
+delete	??_7CVtable_012b4188@@6B@	012b4188	00c2a6b0	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2a6b0)
+rewitness	??_7T@@6B@	012b4150	00c45070	respell_batch GEN_VIS_1: the witness is respelt; 1 binders remain
+rewitness	??_7T@@6B@	012b4160	00c37360	respell_batch GEN_VIS_1: the witness is respelt; 3 binders remain
+delete	?CLandscapeBackgroundPatch_dtor_00c10730@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c10730	00c10820	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c10820)
+delete	?CLandscapeBackgroundPatch_dtor_00c10760@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c10760	00c10840	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c10840)
+delete	?CLandscapeBackgroundPatch_dtor_00c2aba0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2aba0	00c2abb0	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2abb0)
+delete	?CLandscapeBackgroundPatch_dtor_00c2ac70@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c2ac70	00c2ac80	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2ac80)
+delete	?Dtor_00c10770@T@@QAEXXZ	00c10770	00c10860	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c10860)
+delete	?Dtor_00c2ab40@T@@QAEXXZ	00c2ab40	00c2ab50	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2ab50)
+delete	?Dtor_00c2abd0@T@@QAEXXZ	00c2abd0	00c2abe0	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2abe0)
+delete	?Dtor_00c2ac20@T@@QAEXXZ	00c2ac20	00c2ac30	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2ac30)
+delete	?MatchesKey@CVisitedItem@@QAEJJ@Z	00c1ec70	00c10150	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c10150,00c10190,00c1ec70)
+delete	?ScalarDeletingDestructor_00c2ab50@T@@QAEPAXI@Z	00c2ab50	00c2ab50	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2ab50)
+delete	?ScalarDeletingDestructor_00c2ac30@T@@QAEPAXI@Z	00c2ac30	00c2ac30	respell_batch GEN_VIS_1: every binder of this spelling is respelt (00c2ac30)
+add	?Visit@CCollectFreeMatchesA@@UAEXPAUCListItem@@@Z	00c10150	00c10150	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c10150
+add	?MatchesKey@CListItem@@QAEJJ@Z	00c1ec70	00c10150	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c10150
+add	?Visit@CCollectFreeMatchesB@@UAEXPAUCListItem@@@Z	00c10190	00c10190	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c10190
+add	??_GCCollectFreeMatchesA@@UAEPAXI@Z	00c10820	00c10820	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c10820
+add	??_GCCollectFreeMatchesB@@UAEPAXI@Z	00c10840	00c10840	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c10840
+add	??_GCCollectAllItems@@UAEPAXI@Z	00c10860	00c10860	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c10860
+add	?ContainsValue@CListItem@@QAEJJ@Z	00c1ecf0	00c1ecf0	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c1ecf0
+add	??0CGridCursorUpdateVisitor@@QAE@E@Z	00c2a620	00c2a620	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2a620
+add	??_7CGridCursorUpdateVisitor@@6B@	012b4178	00c2a620	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2a620
+add	??0CAllocateEmitterVisitor@@QAE@PAUCAllocationKey@@@Z	00c2a690	00c2a690	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2a690
+add	??_7CAllocateEmitterVisitor@@6B@	012b4180	00c2a690	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2a690
+add	??0CReleaseEmitterVisitor@@QAE@PAUCAllocationKey@@@Z	00c2a6b0	00c2a6b0	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2a6b0
+add	??_7CReleaseEmitterVisitor@@6B@	012b4188	00c2a6b0	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2a6b0
+add	??_7CSoundResourceResetVisitor@@6B@	012b4168	00c2a700	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2a700
+add	??_7CSoundResourceUpdateVisitor@@6B@	012b4170	00c2a750	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2a750
+add	??1CSoundResourceResetVisitor@@UAE@XZ	00c2ab40	00c2ab40	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2ab40
+add	??_GCSoundResourceResetVisitor@@UAEPAXI@Z	00c2ab50	00c2ab50	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2ab50
+add	??1CSoundResourceUpdateVisitor@@UAE@XZ	00c2aba0	00c2aba0	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2aba0
+add	??_GCSoundResourceUpdateVisitor@@UAEPAXI@Z	00c2abb0	00c2abb0	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2abb0
+add	??_GCGridCursorUpdateVisitor@@UAEPAXI@Z	00c2abe0	00c2abe0	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2abe0
+add	??1CAllocateEmitterVisitor@@UAE@XZ	00c2ac20	00c2ac20	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2ac20
+add	??_7CResourceWorldVisitor@@6B@	012b4160	00c2ac20	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2ac20
+add	??_GCAllocateEmitterVisitor@@UAEPAXI@Z	00c2ac30	00c2ac30	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2ac30
+add	??_GCResourceWorldVisitor@@UAEPAXI@Z	00c2ac50	00c2ac50	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2ac50
+add	??1CReleaseEmitterVisitor@@UAE@XZ	00c2ac70	00c2ac70	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2ac70
+add	??_GCReleaseEmitterVisitor@@UAEPAXI@Z	00c2ac80	00c2ac80	respell_batch GEN_VIS_1: the PDB spelling, bound by 00c2ac80
