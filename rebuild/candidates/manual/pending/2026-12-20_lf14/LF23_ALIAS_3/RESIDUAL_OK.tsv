@@ -1,0 +1,3 @@
+symbol	reason
+?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7bb0@@PBU23@0PAU23@ABU__false_type@@@Z	respell_batch: the text census greps `std::__uninitialized_copy`, which also matches 377 other landed rows and 115 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006B7BB0
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	respell_batch: the text census greps `?::?`, which also matches 17 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AF0A60

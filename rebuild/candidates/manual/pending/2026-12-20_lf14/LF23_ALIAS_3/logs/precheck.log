@@ -1,0 +1,39 @@
+FABLE_ROOT=$S/wt_lf3 GATED_AT=9dab4edc0e
+/dev/vda        252G   64G  5.1G  93% /
+[step 0] 03:38:37 +2s
+[step 0b] 03:39:16 +41s
+[step 0e] 03:39:16 +41s
+header snapshot: 18 staged sources / tests (0 new); HDR_AS_HEAD 9 rows
+[step 1] 03:39:19 +44s
+include_gate: 18 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 36 file(s)
+placeholder_gate: 18 staged files, 0 new placeholder identifiers
+[step 1e] 03:39:47 +72s
+owner cleanup exception: rebuild/src/compiled/00/81/std_unguardedlinearinsert_00819a60.cpp: SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+owner cleanup exception: rebuild/src/compiled/00/af/CVectorMapunsignedlong_LowerBound_00af2c50.cpp: SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+owner cleanup exception: rebuild/src/compiled/00/b0/CVectorMapunsignedlong_LowerBound_00b05890.cpp: SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+header policy: 18 staged sources / tests, 0 gained warnings, 51 notes (HDR_GATE.txt)
+[step 1b] 03:39:49 +74s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 18
+[step 2] 03:39:50 +75s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 03:39:55 +80s
+table lines 1 to apply; 0 adds already in the table
+{'delete': 1} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 4 replaced (in-place rows) 14
+descriptive lines added/replaced 17 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 877, now 876; widened or new 0
+respelt selves 18; descriptive lines left on an old spelling 0
+[step 3b] 03:39:57 +82s
+# residual binders: 0
+[step 8] 03:40:33 +118s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 03:41:10 +155s
+KIT_LF23_ALIAS_3_PRECHECK_PASS
