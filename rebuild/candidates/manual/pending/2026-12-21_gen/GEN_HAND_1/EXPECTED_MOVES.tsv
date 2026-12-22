@@ -1,0 +1,14 @@
+address	from	to
+00612d30	split_unknown	agree_pdb
+00616870	standin	generated_linkonly
+00616c30	split_unknown	agree_pdb
+00617fd0	split_unknown	agree_std
+00618ef0	split_unknown	agree_descriptive
+00618f80	standin	agree_pdb
+00619130	split_unknown	agree_pdb
+006192f0	split_fixable	agree_pdb
+0094b330	standin	agree_descriptive
+00bbd7b0	split_unknown	agree_descriptive
+00bbd950	split_unknown	agree_std
+00bbdd40	split_fixable	agree_pdb
+0125718c	rtti_conflict	agree_pdb

@@ -1,0 +1,12 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c21d90	HAND	self	self	respell_existing_model	?HandleFailedAllocation@PKCFailedAllocationHandler@@UAEHJ@Z	00c21d90	
+00c22060	HAND	binding	binding	respell_existing_model	??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z	00c22100	
+00c22060	HAND	self	self	respell_existing_model	??0CPanelFailedAllocationHandler@@QAE@PAUCSoundEventManager@@J@Z	00c22060	
+00c22080	HAND	self	self	respell_existing_model	?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z	00c22080	
+00c22790	HAND	binding	binding	respell_existing_model	??1CPanelFailedAllocationHandler@@UAE@XZ	00c22e30	
+00c22790	HAND	self	self	respell_existing_model	??1CPanelFailedAllocationHandler@@UAE@XZ	00c22790	
+00c22e30	HAND	self	self	respell_existing_model	??_GCPanelFailedAllocationHandler@@UAEPAXI@Z	00c22e30	
+012b37fc	HAND	binding	binding	respell_existing_model	??_7PKCFailedAllocationHandler@@6B@	00c22790,00c21d80,00c21dc0	
+012b3850	HAND	binding	binding	respell_existing_model	??_7CPanelFailedAllocationHandler@@6B@	00c22060	
+00c21d80	HAND	self	self	respell_existing_model	??1PKCFailedAllocationHandler@@UAE@XZ	00c21d80	
+00c21dc0	HAND	self	self	respell_existing_model	??_GPKCFailedAllocationHandler@@UAEPAXI@Z	00c21dc0	

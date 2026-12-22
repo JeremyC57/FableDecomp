@@ -1,0 +1,11 @@
+address	field	old	new	evidence
+00c22060	Module	CVtable_012b3850	CPanelFailedAllocationHandler	class of vftable 0x012B3850 (deleting destructor 0x00C22E30, override 0x00C22080, constructor 0x00C22060); slot 1 has the PDB name of the engine twin's CFailedAllocationHandler
+00c22790	Module	_global	CPanelFailedAllocationHandler	class of vftable 0x012B3850 (deleting destructor 0x00C22E30, override 0x00C22080, constructor 0x00C22060); slot 1 has the PDB name of the engine twin's CFailedAllocationHandler
+00c22e30	Module	CVtable_012b3850	CPanelFailedAllocationHandler	class of vftable 0x012B3850 (deleting destructor 0x00C22E30, override 0x00C22080, constructor 0x00C22060); slot 1 has the PDB name of the engine twin's CFailedAllocationHandler
+00c22060	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the caller's unit 0x00C22100 is built with /EHsc; at it the deleting destructor calls the destructor as retail 0x00C22E30 does (without it the call is expanded inline)
+00c22790	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the caller's unit 0x00C22100 is built with /EHsc; at it the deleting destructor calls the destructor as retail 0x00C22E30 does (without it the call is expanded inline)
+00c22e30	CompilerFlags	-	/O2 /Oy /W3 /EHsc	the caller's unit 0x00C22100 is built with /EHsc; at it the deleting destructor calls the destructor as retail 0x00C22E30 does (without it the call is expanded inline)
+00c21d80	Module	_global	PKCFailedAllocationHandler	class of vftable 0x012B37FC (slot 0 0x00C21DC0, slot 1 the landed 0x00C21D90)
+00c21dc0	Module	CVtable_012b37fc	PKCFailedAllocationHandler	class of vftable 0x012B37FC (slot 0 0x00C21DC0, slot 1 the landed 0x00C21D90)
+00c21d80	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail's destructor pair of the derived class is emitted only with /EHsc (0x00C22E30); the base class's pair comes from the same unit
+00c21dc0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail's destructor pair of the derived class is emitted only with /EHsc (0x00C22E30); the base class's pair comes from the same unit

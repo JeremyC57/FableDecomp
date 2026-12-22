@@ -1,0 +1,11 @@
+old_symbol	target
+??$GFSerialiseVectorBinaryOut@_K@@YIXAAVCDataOutputStream@@AAV?$vector@_K@std@@@Z	00612d30
+_Forward	00616870
+?clear@CRetailVector_Unsigned64_00616c30@@QAEXXZ	00616c30
+?Resize_CRetailVector_00618ef0@CRetailVector_00618ef0@@QAEXKABUSElement8@@@Z	00618ef0
+?f@@YIPAHPAXHH@Z	00618f80
+??$GFSerialiseVectorBinaryIn@_K@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@_K@@@Z	00619130
+??$Transfer@UCTeleportUIDRecord@@@CPersistContext@@QAEXPBDAAU?$vector@UCTeleportUIDRecord@@@@@Z	006192f0
+?UninitCopy_Record20_0081a650@@YIPAUSRecord20@@PBU1@0PAU1@ABU__false_type@@@Z	0081a650
+@Is_94b330@8	0094b330
+?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	00bbd7b0
