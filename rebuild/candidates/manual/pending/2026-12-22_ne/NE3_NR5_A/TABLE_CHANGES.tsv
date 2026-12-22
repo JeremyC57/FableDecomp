@@ -35,6 +35,7 @@ add	??$TransferVector@VCMusicSetEntry@@@CPersistContext@@QAEXAAV?$vector@VCMusic
 add	??$TransferVector@VCReverbEnvironmentEntry@@@CPersistContext@@QAEXAAV?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@@Z	0046be1f	0046a9ce	respell_batch NE3_NR5_A: the PDB spelling, bound by 0046a9ce
 add	??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z	0046aa91	0046aa63	respell_batch NE3_NR5_A: the PDB spelling, bound by 0046aa63
 add	??$GFSerialiseVectorBinaryIn@VCSoundBankEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z	0046ab33	0046aa63	respell_batch NE3_NR5_A: the PDB spelling, bound by 0046aa63
+add	??0?$CPersistTraits@VCSoundBankEntry@@@@QAE@XZ	0046abc4	0046ab33	respell_batch NE3_NR5_A: the PDB spelling, bound by 0046ab33
 add	?TransferBinaryIn@?$CPersistTraits@VCSoundBankEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCSoundBankEntry@@@Z	0046abd6	0046ab33	respell_batch NE3_NR5_A: the PDB spelling, bound by 0046ab33
 add	?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXI@Z	0046aca8	0046ab33	respell_batch NE3_NR5_A: the PDB spelling, bound by 0046ab33
 add	??$GFSerialiseVectorBinaryOut@VCAtmosBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z	0046aff4	0046afc6	respell_batch NE3_NR5_A: the PDB spelling, bound by 0046afc6

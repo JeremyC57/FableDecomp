@@ -3,7 +3,9 @@ _Forward	004453e0
 ?GetLookDirection@CTCCameraPointScripted@@QAEPAV1@PAVC3DVector@@PAVCRightHandedSet@@@Z	00453210
 ?TransferBinary_0046aa63@CPersistContext@@QAEXPAUSValue@@@Z	0046aa63
 ??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCSoundBankEntry@@@std@@@Z	0046aa91
+?C3DGroup2@@YIPAUT3DGroup2@@PAU1@@Z	0046aade
 ??$GFSerialiseVectorBinaryIn@VCSoundBankEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCSoundBankEntry@@@std@@@Z	0046ab33
+??0CIndexTriple_0046abc4@@QAE@XZ	0046abc4
 ?TransferBinaryIn@?$CPersistTraits@VCSoundBankEntry@@@@QAEXPAVCDataInputStream@@PAVCSoundBankEntry@@@Z	0046abd6
 ?TransferBinary_0046afc6@CPersistContext@@QAEXPAUSValue@@@Z	0046afc6
 ??$GFSerialiseVectorBinaryOut@VCAtmosBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCAtmosBankEntry@@@std@@@Z	0046aff4

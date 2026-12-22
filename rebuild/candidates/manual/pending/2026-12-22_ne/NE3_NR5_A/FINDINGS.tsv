@@ -1,4 +1,5 @@
 address	source	move	note
 004453e0	tracker	standin->catalog_standin	predicted standin->agree_pdb
+0046abc4	tracker	standin->catalog_standin	predicted standin->agree_pdb
 0046b0d6	tracker	split_unknown->agree_unverified	predicted no move
 0080df20	tracker	standin->agree_std	predicted no move

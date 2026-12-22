@@ -5,7 +5,9 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00453210	HAND	self	self	respell_existing_model	??0?$CArray@M@@QAE@IABM@Z	00453210	
 0046aa63	HAND	self	self	respell_existing_model	??$TransferVector@VCSoundBankEntry@@@CPersistContext@@QAEXAAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z	0046a9ce,0046aa63	
 0046aa91	HAND	self	self	respell_existing_model	??$GFSerialiseVectorBinaryOut@VCSoundBankEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z	0046aa63,0046aa91	
+0046aade	HAND	self	self	respell_existing_model	??0CSoundBankEntry@@QAE@XZ	0046aade	
 0046ab33	HAND	self	self	respell_existing_model	??$GFSerialiseVectorBinaryIn@VCSoundBankEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@@Z	0046aa63,0046ab33	
+0046abc4	HAND	self	self	respell_existing_model	??0?$CPersistTraits@VCSoundBankEntry@@@@QAE@XZ	0046ab33,0046abc4	
 0046abd6	HAND	self	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@VCSoundBankEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCSoundBankEntry@@@Z	0046ab33,0046abd6	
 0046aca8	HAND	binding	binding	respell_existing_model	?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXI@Z	0046ab33	
 0046afc6	HAND	self	self	respell_existing_model	??$TransferVector@VCAtmosBankEntry@@@CPersistContext@@QAEXAAV?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@@Z	0046a9ce,0046afc6	

@@ -26,6 +26,9 @@
 #pragma optimize("y", off)                       // after the includes (GOTCHAS F519-3)
 #pragma optimize("s", on)
 
+inline CSoundBankEntry::CSoundBankEntry() : ID(0) {}   // 0x0046AADE, called here; the traits constructor's own copy expands it, as its home 0x0046ABC4 does
+#pragma inline_depth(1)                         // the traits constructor is expanded here, the entry's constructor inside it is called
+
 template<class T>
 void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& stream,std::vector<T>& value)
 {
@@ -33,6 +36,6 @@ void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& stream,std::ve
     long count=value.size();
     stream.WriteSLONG(count);
     for(long i=0;i<count;++i)
-        traits.TransferBinaryOut(stream,value[i]);
+        traits.TransferBinaryOut(stream,value.begin()[i]);
 }
 template void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream&,std::vector<CSoundBankEntry>&);

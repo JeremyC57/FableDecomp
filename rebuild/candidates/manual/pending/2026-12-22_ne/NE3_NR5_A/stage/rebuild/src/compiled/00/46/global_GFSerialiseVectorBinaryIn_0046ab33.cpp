@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046AB33. 145 bytes, `ret` (__fastcall)
 // Identity: Ego_r.pdb / FableWin.pdb name this instance; the load arm of CPersistContext::TransferVector<CSoundBankEntry> 0x0046AA63.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, vector<CSoundBankEntry>::resize 0x0046ACA8 (one argument, out of line),
-//   CPersistTraits<CSoundBankEntry>::TransferBinaryIn 0x0046ABD6.
+//   CPersistTraits<CSoundBankEntry>::CPersistTraits() 0x0046ABC4, CPersistTraits<CSoundBankEntry>::TransferBinaryIn 0x0046ABD6.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRING
 #define FABLE_RETAIL_CDEFSTRING_TRANSFER
@@ -28,4 +28,5 @@
 #pragma optimize("y", off)                       // after the includes (GOTCHAS F519-3)
 #pragma optimize("s", on)
 
+template <> CPersistTraits<CSoundBankEntry>::CPersistTraits();   // out of line in retail (0x0046ABC4)
 template void FABLE_FASTCALL GFSerialiseVectorBinaryIn(CMemoryDataInputStream&,std::vector<CSoundBankEntry>&);

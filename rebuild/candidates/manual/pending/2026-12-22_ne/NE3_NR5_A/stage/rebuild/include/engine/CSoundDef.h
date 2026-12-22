@@ -8,7 +8,7 @@ class CSoundBankEntry {
 public: unsigned long ID; CDefString Filename,SymbolFilename,LipSyncBankHandle; bool DVD;
 #ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_CTORS
     // Opt-in (kit NE3_NR5_A, the persist rows of CSoundDef 0x0046AA63..0x0046BE89): the entries' default constructors, which build the DefaultVal of
-    // CPersistTraits<T> and STLport's resize temporary there. No layout change. This one is called out of line (0x0046AADE, 0x0046ABC4).
+    // CPersistTraits<T> and STLport's resize temporary there. No layout change. This one is called out of line (0x0046AADE).
     CSoundBankEntry();
 #endif
 };
