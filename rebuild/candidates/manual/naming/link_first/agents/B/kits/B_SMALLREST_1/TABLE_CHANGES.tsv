@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCCharString@@@@@Z	00433273	0049b8d0	respell_batch B_SMALLREST_1: every binder of this spelling is respelt (0049b8d0)
+delete	?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCCharString@@@@@Z	00433227	0049b8d0	respell_batch B_SMALLREST_1: every binder of this spelling is respelt (0049b8d0)
+delete	?erase@?$vector@VCCharString@@@@QAEPAVCCharString@@PAV2@0@Z	0043336a	0049b8d0	respell_batch B_SMALLREST_1: every binder of this spelling is respelt (0049b8d0)

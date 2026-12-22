@@ -1,0 +1,397 @@
+diff --git a/rebuild/src/compiled/00/49/CPersistContext_TransferCCharString_0049b8d0.cpp b/rebuild/src/compiled/00/49/CPersistContext_TransferCCharString_0049b8d0.cpp
+index 47ae8cdbc6..d7dd0342b4 100644
+--- a/rebuild/src/compiled/00/49/CPersistContext_TransferCCharString_0049b8d0.cpp
++++ b/rebuild/src/compiled/00/49/CPersistContext_TransferCCharString_0049b8d0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext::Transfer<CCharString>(const char* name, std::vector<CCharString>& value) -- persist one vector member ("TextTags"): CRC-check the key, then by mode text load / text save / binary load / binary save / reset to empty
+-// Leaf: Transfer
++// Leaf: ??$TransferVector@VCCharString@@@CPersistContext@@QAEXPBDAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0049B8D0 (the switch table follows the code), `ret 8`. Called from CProgressDisplay::InitialiseTextures (0x0049A0B0) with the key "TextTags".
+ // Callees: CPersistContext::CheckCRC 0x00404500, CPersistContext::TransferVectorLoadText 0x009BB110 and TransferVectorSaveText
+ //   0x009BAC80 (both take the CPersistContext_TransferableVector<T> wrapper, vtable 0x012387E4), GFSerialiseVectorBinaryIn<T>
+@@ -11,73 +11,16 @@
+ //   order. The 8-byte frame is the {vtable, vector*} wrapper shared by the two text arms; the key stays in edi from the
+ //   CheckCRC push. CPersistContext layout from Ego_r.pdb (0x2C bytes): UseDefaults +0x14, Mode +0x18, PLoadStream +0x24,
+ //   PSaveStream +0x28. The element type comes from the PDB member that owns the key where one exists.
+-class CDataOutputStream;
+-class CMemoryDataInputStream;
+-class CCharString { public: struct SBlock* m_pBlock; };
++// Model: the shared headers; shared body FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_BODY, whose comment names this address; as the landed 0x00F333B0.
++// Pick-any: ?clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ (home 0x00485FE8) is emitted here but not referenced; the copy is the one the landed 0x00B33390 emits (PK_DEBT).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_BODY
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#include "engine/CPersistContext.h"
++#include "fable_string.h"
+ 
+-template <class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T* begin() { return _M_start; }
+-    T* end() { return _M_finish; }
+-    T* erase(T* first, T* last);  // 0x0043336A for this T (out of line)
+-    void clear() { erase(begin(), end()); }
+-};
+-
+-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream* stream, vector<CCharString>& value);   // 0x00433273
+-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream* stream, vector<CCharString>& value);       // 0x00433227
+-
+-class CPersistContext_TransferableVectorGenericType { public:
+-    virtual long GetCount();
+-};
+-template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {   // vtable 0x012387E4
+-    vector<T>* TransVector;
+-    CPersistContext_TransferableVector(vector<T>& v) : TransVector(&v) {}
+-    virtual long GetCount();
+-};
+-
+-class CPersistContext { public:
+-    unsigned char           _pad00[0x14];
+-    bool                    UseDefaults;          // +0x14
+-    unsigned char           _pad15[3];
+-    long                    Mode;                 // +0x18
+-    unsigned char           _pad1c[8];
+-    CMemoryDataInputStream* PLoadStream;           // +0x24
+-    CDataOutputStream*      PSaveStream;           // +0x28
+-    protected: void CheckCRC(const char* name); public:              protected: // 0x00404500
+-    void TransferVectorSaveText(const char* name, CPersistContext_TransferableVectorGenericType& item); public:   protected: // 0x009BAC80
+-    void TransferVectorLoadText(const char* name, CPersistContext_TransferableVectorGenericType& item); public:   // 0x009BB110
+-    template <class T> void Transfer(const char* name, vector<T>& value);
+-};
+-
+-template <class T>
+-void CPersistContext::Transfer(const char* name, vector<T>& value)
+-{
+-    CheckCRC(name);
+-    switch (Mode) {
+-    case 4:
+-        value.clear();
+-        break;
+-    case 3:
+-        GFSerialiseVectorBinaryOut(PSaveStream, value);
+-        break;
+-    case 2:
+-        GFSerialiseVectorBinaryIn(PLoadStream, value);
+-        break;
+-    case 1: {
+-        CPersistContext_TransferableVector<T> item(value);
+-        TransferVectorSaveText(name, item);
+-        break;
+-    }
+-    case 0: {
+-        CPersistContext_TransferableVector<T> item(value);
+-        TransferVectorLoadText(name, item);
+-        break;
+-    }
+-    default:
+-        __assume(0);
+-    }
+-}
+-
+-template void CPersistContext::Transfer<CCharString>(const char* name, vector<CCharString>& value);
+\ No newline at end of file
++template void CPersistContext::TransferVector<CCharString>(const char* name, std::vector<CCharString, std::allocator<CCharString> >& value);
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_SetThingAsWearingSelectedClothes_005b406d.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_SetThingAsWearingSelectedClothes_005b406d.cpp
+index 0ecea1ae0c..f3cfdbd9ce 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_SetThingAsWearingSelectedClothes_005b406d.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_SetThingAsWearingSelectedClothes_005b406d.cpp
+@@ -1,5 +1,5 @@
+-// CTCInventoryClothing::SetThingAsWearingSelectedClothes(CThing* thing) -- strips the thing's clothing modifiers and re-applies every selected suit part's item
+-// Leaf: ?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z
++// CTCInventoryClothing::SetThingAsWearingSelectedClothes(CThing& thing) -- strips the thing's clothing modifiers and re-applies every selected suit part's item
++// Leaf: ?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
+ // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B406D, length 121 bytes. Frame-pointer size TU: optimize("s", on).
+@@ -9,57 +9,44 @@
+ // _Rb_global<bool>::_M_increment @ 0x004292C0 (__cdecl; manifest "CMemoryAllocatorVariableSize::GetNoAllocatedAreas", byte twin).
+ // Shape: the inline GetInterface (map::find form: `found = (it == last || key < it->type) ? last : it`) keeps 0x5E in edi (`push 5Eh ; pop edi`) and the key in the dead `thing` slot; the map walk
+ // re-reads end() (the header pointer) every pass and only positive item indices are applied.
+-// Layout: engine/CTCInventoryClothing.h (PDB) has CurrentClothingSelected at +0x15C with 16-byte containers; retail has
+-// 12-byte containers and a narrower base, so the map (header pointer first) sits at +0x140 and a local view carries the PDB name.
++// Layout: engine/CTCInventoryClothing.h: std::map<EClothingSuitPart, long> CurrentClothingSelected at +0x140.
++// Model: the shared headers with the define set of the landed caller 0x005B48A2 (OnItemSelected).
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+ //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+ // Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+ //   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?_M_increment@@YAPAUSNode@@PAU1@@Z.
+ #define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
+-#pragma optimize("s", on)
+-
+-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+-#include "engine/CVectorMap.h"
+-class CTCBase;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_SELECTION
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_SCREEN
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_SELECT
++#define FABLE_RETAIL_CLOTHING_LIFETIME_PASS33
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CThing.h"
+-#include "stlport/fable_map.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++#include "engine/CTCInventoryClothing.h"
++#pragma optimize("s", on)
+ 
+ enum { APPEARANCE_MODIFIER_CLOTHING = 2 };
+ class CTCHeroAttachableAppearanceModifiers { public:        // interface type 0x5E
+     void RemoveAllAppearanceModifiers(long type);    // 0x00706640
+     void AddAppearanceModifierWithReplace(long defIndex);   // 0x00706950
+ };
+-struct SNode {                                       // _Rb_tree_node<pair<const EClothingSuitPart, long>>
+-    long   _M_color;
+-    SNode* _M_parent;
+-    SNode* _M_left;
+-    SNode* _M_right;
+-    long   first;                                    // +0x10 EClothingSuitPart
+-    long   second;                                   // +0x14 item def index
+-};
+-struct CSuitPartMap {                                // std::map<EClothingSuitPart, long> (12 bytes)
+-    SNode* _M_header;
+-    unsigned long _M_node_count;
+-    long _M_key_compare;
+-    SNode* begin() { return _M_header->_M_left; }
+-    SNode* end() { return _M_header; }
+-};
+-struct CTCInventoryClothing_Retail {
+-    void* __vftable;                                 // +0x000
+-    unsigned char _pad_0x004[0x13C];
+-    CSuitPartMap CurrentClothingSelected;            // +0x140
+-    void SetThingAsWearingSelectedClothes(CThing* thing);
+-};
+-void CTCInventoryClothing_Retail::SetThingAsWearingSelectedClothes(CThing* thing)
++
++void CTCInventoryClothing::SetThingAsWearingSelectedClothes(CThing& thing)
+ {
+     CTCHeroAttachableAppearanceModifiers* modifiers;
+-    if (thing->GetTC(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS, &modifiers)) {
++    if (thing.GetTC(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS, &modifiers)) {
+         modifiers->RemoveAllAppearanceModifiers(APPEARANCE_MODIFIER_CLOTHING);
+-        for (SNode* it = CurrentClothingSelected.begin(); it != CurrentClothingSelected.end(); it = (SNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)it)) {
++        for (std::map<EClothingSuitPart, long>::iterator it = CurrentClothingSelected.begin(); it != CurrentClothingSelected.end(); ++it) {
+             if (it->second > 0)
+                 modifiers->AddAppearanceModifierWithReplace(it->second);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_BlendInLevel_008886e0.cpp b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_BlendInLevel_008886e0.cpp
+index f73d4065c3..f96eeb378f 100644
+--- a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_BlendInLevel_008886e0.cpp
++++ b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_BlendInLevel_008886e0.cpp
+@@ -1,5 +1,5 @@
+ // NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::BlendInLevel(CBlendedEnvironmentTheme& result, const CBlendedEnvironmentTheme& base, float time_of_day, const CEnvironmentThemeResourcePallette& theme_palette) const -- a base weight near 1 copies the base theme; near 0 with one level theme takes that theme's blend from the palette; otherwise blends the base (when it has weight) and every level theme by their weights
+-// Inline-budget: the sibling GetLevelTheme 0x008884D0's scoped header controls (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE, FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE) keep vector::resize 0x0088A520 and the range destroy 0x006B67A0 out of line, as retail calls them.
++// Inline-budget: the sibling GetLevelTheme 0x008884D0's scoped header controls (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE, FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL) keep vector::resize 0x0088A520 and the range destroy 0x006B67A0 out of line, as retail calls them.
+ // Leaf: ?BlendInLevel@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@ABV32@MABVCEnvironmentThemeResourcePallette@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008886E0, 727 bytes (+ int3 padding), thiscall `ret 10h`, no EH frame.
+ // Callees: the implicit CBlendedEnvironmentTheme::operator= 0x006B5DF0, CEnvironmentThemeSetDay::GetBlendedTheme 0x00888260 (through
+@@ -12,9 +12,15 @@
+ //   FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_ASSIGN). The port alone fixed the prior draft's esi/ecx swap in the array teardown.
+ //   Thresholds: 0x01278090 = 0.9990234375f, 0x01278080 = 0.0009765625f (read from Fable.exe).
+ // Flags: /Gr
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CRGBFLOATCOLOUR_WEIGHTED
+ #define FABLE_RETAIL_BLENDED_WEIGHTED
+diff --git a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_GetLevelTheme_008884d0.cpp b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_GetLevelTheme_008884d0.cpp
+index a2041d611b..4473e07a6e 100644
+--- a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_GetLevelTheme_008884d0.cpp
++++ b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_GetLevelTheme_008884d0.cpp
+@@ -3,13 +3,20 @@
+ // Leaf: ?GetLevelTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXAAVCBlendedEnvironmentTheme@2@MABVCEnvironmentThemeResourcePallette@2@@Z
+ // Retail: 0x008884d0, 514 bytes, thiscall.
+ // Flags: /Gr
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CRGBFLOATCOLOUR_WEIGHTED
+ #define FABLE_RETAIL_BLENDED_WEIGHTED
+ #define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_ASSIGN
+ #include "rebuild_abi.h"
+ #include "engine/CEnvironmentThemePriorityStackEntry.h"
+ void NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::GetLevelTheme(CBlendedEnvironmentTheme& result,float time_of_day,const CEnvironmentThemeResourcePallette& theme_palette) {
+diff --git a/rebuild/src/compiled/00/88/STLvector_reserve_00889cb0.cpp b/rebuild/src/compiled/00/88/STLvector_reserve_00889cb0.cpp
+index df5981fcb1..2eb57afcc3 100644
+--- a/rebuild/src/compiled/00/88/STLvector_reserve_00889cb0.cpp
++++ b/rebuild/src/compiled/00/88/STLvector_reserve_00889cb0.cpp
+@@ -1,5 +1,4 @@
+ // std::vector::reserve(unsigned int n) -- grow a vector<CBlendedEnvironmentTheme> to capacity n: allocate, copy-construct, destroy and free the old block
+-// Grade: RELOCATION_MATCH (near-miss retry agent901) -- same-TU auto_inline(off) noinline bodies for __uninitialized_copy and __destroy_aux (tags unnamed) with the element's out-of-line destructor declared (an empty destroy loop is dropped) home both tags on n's argument slot
+ // Leaf: ?reserve@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00889CB0, length 240 bytes (+ int3 padding), `ret 4`.
+ // Identity: callers 0x00888562, 0x008887C2 and 0x00888846 in the CEnvironmentThemeSetDay code of the environment TU
+@@ -12,104 +11,40 @@
+ //   0x10624dd3 ; sar 5`), _M_allocate_and_copy + _M_clear inlined when a block exists (the new block parked in the
+ //   `push ecx` frame word across the copy, the empty tags placed on n's argument slot so n is re-read afterwards),
+ //   a bare allocate otherwise, then _M_set.
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+-
+-namespace NEnvironmentInternal {
+-class CBlendedEnvironmentTheme {                        // 500 bytes (retail 12-byte CArrays)
+-public:
+-    unsigned char _body[0x1F4];
+-    ~CBlendedEnvironmentTheme();                        // non-trivial (its CArray members); out of line
+-};
+-}
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-typedef NEnvironmentInternal::CBlendedEnvironmentTheme CTheme;
+-// Same-TU stand-ins for the out-of-line /Gr callees (GOTCHAS empty-tag rule): real bodies, never inlined, the tag
+-// parameter unnamed -- VC7.1 then homes both __false_type temporaries on n's dead argument slot as retail.
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter first, _InputIter last, _ForwardIter result, const __false_type&);
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator first, _ForwardIterator last, const __false_type&);
+-#pragma auto_inline(off)
+-template <>
+-__declspec(noinline) CTheme* __fastcall __uninitialized_copy<CTheme*, CTheme*>(CTheme* first, CTheme* last, CTheme* result, const __false_type&)   // 0x00889700
+-{
+-    for (; first != last; ++first, ++result)
+-        new (result) CTheme(*first);
+-    return result;
+-}
+-template <>
+-__declspec(noinline) void __fastcall __destroy_aux<CTheme*>(CTheme* first, CTheme* last, const __false_type&)   // 0x006B67A0
+-{
+-    for (; first != last; ++first)
+-        first->~CTheme();
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Tp>
+-inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
+-
+-template <class _Tp>
+-class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector {
+-public:
+-    _Tp* _M_start;                                                      // +0x00
+-    _Tp* _M_finish;                                                     // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;             // +0x08
+-
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    unsigned int capacity() const { return (unsigned int)(_M_end_of_storage._M_data - _M_start); }
+-
+-    _Tp* _M_allocate_and_copy(unsigned int __n, _Tp* __first, _Tp* __last)
+-    {
+-        _Tp* __result = _M_end_of_storage.allocate(__n);
+-        __uninitialized_copy(__first, __last, __result, __false_type());
+-        return __result;
+-    }
+-    void _M_clear()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    void _M_set(_Tp* __s, _Tp* __f, _Tp* __e)
+-    {
+-        _M_start = __s;
+-        _M_finish = __f;
+-        _M_end_of_storage._M_data = __e;
+-    }
+-    void reserve(unsigned int __n);
+-};
+-
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::reserve(unsigned int __n)
+-{
+-    if (capacity() < __n) {
+-        const unsigned int __old_size = size();
+-        _Tp* __tmp;
+-        if (_M_start) {
+-            __tmp = _M_allocate_and_copy(__n, _M_start, _M_finish);
+-            _M_clear();
+-        } else {
+-            __tmp = _M_end_of_storage.allocate(__n);
+-        }
+-        _M_set(__tmp, __tmp + __old_size, __tmp + __n);
+-    }
+-}
+-template class vector<CTheme>;
+-}
+\ No newline at end of file
++// Model: the shared engine headers with their opt-ins.
++#define FABLE_RETAIL_STLP_VECTOR_BASE_FLOAT_SIZE_BODY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_PALETTE_BUILD_PASS30
++#define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
++#define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
++#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
++#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_ASSIGN
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR
++#include "fable_string.h"
++#include "engine/CEnvironmentThemeDaySetDef.h"
++#include "engine/CEnvironmentThemeResourcePallette.h"
++#include "engine/CGameDefinitionManager.h"
++template void std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme>::reserve(unsigned int);

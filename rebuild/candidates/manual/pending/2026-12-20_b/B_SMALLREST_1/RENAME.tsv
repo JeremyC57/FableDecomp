@@ -1,0 +1,6 @@
+old	new	address	note
+??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAU?$vector@VCCharString@@@@@Z	??$TransferVector@VCCharString@@@CPersistContext@@QAEXPBDAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0049b8d0	the self (respell_batch)
+?erase@?$vector@VCCharString@@@@QAEPAVCCharString@@PAV2@0@Z	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z	0049b8d0	the call / reference to 0x0043336A (respell_batch)
+?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCCharString@@@@@Z	??$GFSerialiseVectorBinaryOut@VCCharString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0049b8d0	the call / reference to 0x00433227 (respell_batch)
+?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCCharString@@@@@Z	??$GFSerialiseVectorBinaryIn@VCCharString@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0049b8d0	the call / reference to 0x00433273 (respell_batch)
+?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z	?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z	005b406d	the self (respell_batch)

@@ -1,0 +1,3 @@
+source	address	unit	reason
+B_SMALLREST_1	0x00485FE8	pick-any debt (copy)	unreferenced pick-any NEQ copy ?clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ gained by row 0x0049B8D0 (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x00B33390's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt
+B_SMALLREST_1	0x005A94BD	strings	the object still defines seven shop strings and a body of ConstructNormalShopList 0x005A04F7: with that body declared only, OpenInventory is 1488 bytes for 1482 (frame 0x44 for 0x40); the strings need A's pick by address
