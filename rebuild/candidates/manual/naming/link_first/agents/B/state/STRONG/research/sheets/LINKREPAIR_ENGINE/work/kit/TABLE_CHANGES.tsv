@@ -1,0 +1,3 @@
+action	symbol	target	evidence
+add	?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A	01396868	009f2310
+add	?BlockSizeMasks@CRangeCompressor@@0PAKA	013ac944	00f3a710

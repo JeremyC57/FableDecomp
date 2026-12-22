@@ -1,0 +1,837 @@
+diff --git a/rebuild/include/engine/ThingAlive.h b/rebuild/include/engine/ThingAlive.h
+index cd0c063241..8588c6047e 100644
+--- a/rebuild/include/engine/ThingAlive.h
++++ b/rebuild/include/engine/ThingAlive.h
+@@ -63,5 +63,84 @@ template<> FABLE_FORCEINLINE bool FABLE_FASTCALL IS_THING_ALIVE(const CIntellige
+ }
+ #endif
+ 
++#if defined(FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER) \
++    || defined(FABLE_RETAIL_IS_THING_ALIVE_CONSTTHING_SPEED_OWNER) \
++    || defined(FABLE_RETAIL_IS_THING_ALIVE_CREATUREBASE_SPEED_OWNER) \
++    || defined(FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER) \
++    || defined(FABLE_RETAIL_IS_THING_ALIVE_THINGPTR_SPEED_OWNER)
++// Fidelity: scaffolding, not retail (size-pragma rule 2026-11-20). For a size-optimised row that calls the landed speed-mode owners
++// THING 0x0040DCE0, CONSTTHING 0x00436380, CREATUREBASE 0x005C05C0, PLAYERCREATURE 0x0043DBD0 (21 bytes each) and
++// THINGPTR 0x004CC340 (36 bytes): VC7.1 takes the mode of a template instance at the end of the TU, so the template's own copy there has
++// the size form. Here the same body is an inline explicit specialization in the owner's mode: the copy is pick-any and equals the owner.
++// The argument's class must be complete (THINGPTR: engine/CIntelligentPointer.h with _DEREFERENCE, _GET_ORIGINAL_CHAIN, _COMPARE_NULL_INT).
++// Ends with optimize("", on): the row's own optimize pragma comes after this include.
++#ifdef _MSC_VER
++#pragma optimize("s", off)
++#pragma optimize("ty", on)
++#endif
++#ifdef FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER
++template<> inline
++#if defined(_MSC_VER)
++__declspec(noinline)
++#endif
++bool FABLE_FASTCALL IS_THING_ALIVE(CThing* const& thing) {
++    if(thing!=0) {
++        if(!thing->IsDead()) return true;
++    }
++    return false;
++}
++#endif
++#ifdef FABLE_RETAIL_IS_THING_ALIVE_CONSTTHING_SPEED_OWNER
++template<> inline
++#if defined(_MSC_VER)
++__declspec(noinline)
++#endif
++bool FABLE_FASTCALL IS_THING_ALIVE(const CThing* const& thing) {
++    if(thing!=0) {
++        if(!thing->IsDead()) return true;
++    }
++    return false;
++}
++#endif
++#ifdef FABLE_RETAIL_IS_THING_ALIVE_CREATUREBASE_SPEED_OWNER
++template<> inline
++#if defined(_MSC_VER)
++__declspec(noinline)
++#endif
++bool FABLE_FASTCALL IS_THING_ALIVE(CThingCreatureBase* const& thing) {
++    if(thing!=0) {
++        if(!thing->IsDead()) return true;
++    }
++    return false;
++}
++#endif
++#ifdef FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER
++template<> inline
++#if defined(_MSC_VER)
++__declspec(noinline)
++#endif
++bool FABLE_FASTCALL IS_THING_ALIVE(CThingPlayerCreature* const& thing) {
++    if(thing!=0) {
++        if(!thing->IsDead()) return true;
++    }
++    return false;
++}
++#endif
++#ifdef FABLE_RETAIL_IS_THING_ALIVE_THINGPTR_SPEED_OWNER
++template<> inline
++#if defined(_MSC_VER)
++__declspec(noinline)
++#endif
++bool FABLE_FASTCALL IS_THING_ALIVE(const CIntelligentPointer<CThing>& thing) {
++    if(thing!=0) {
++        if(!thing->IsDead()) return true;
++    }
++    return false;
++}
++#endif
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++#endif
+ #endif
+ #endif
+diff --git a/rebuild/src/compiled/00/41/NUISystemCManager_Action_0041e6d3.cpp b/rebuild/src/compiled/00/41/NUISystemCManager_Action_0041e6d3.cpp
+index 23befa6f56..4b75c0751f 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCManager_Action_0041e6d3.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCManager_Action_0041e6d3.cpp
+@@ -500,10 +500,10 @@ class CWorld {
+ public:
+     void ResetToFrontEnd();                                          // 0x0049DCC0
+ };
+-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return thing != 0 && !thing->IsDead();
+-}
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
++#include "engine/ThingAlive.h"
++#pragma optimize("s", on)
+ namespace NGameText { class CDataBank; }                             // engine/NGameText_CDataBank.h (pointer parameter only)
+ // Ego_r.pdb 0x0054E5E0 + FableWin.pdb ?GFPlayFullScreenXBoxMovie@@YI_NABVCCharString@@KKKKPBVCDataBank@NGameText@@PAVCIEngine@@_NMP6I_NXZPAVCXMVPlayerBuffers@@PAVCWideString@@@Z
+ bool __fastcall GFPlayFullScreenXBoxMovie(const CCharString&, unsigned long, unsigned long = 0, unsigned long = 0, unsigned long = 0,
+diff --git a/rebuild/src/compiled/00/47/global_VideoOptionsChangedConfirmed_0047d9e3.cpp b/rebuild/src/compiled/00/47/global_VideoOptionsChangedConfirmed_0047d9e3.cpp
+index 4e9a46e516..bb18ad4518 100644
+--- a/rebuild/src/compiled/00/47/global_VideoOptionsChangedConfirmed_0047d9e3.cpp
++++ b/rebuild/src/compiled/00/47/global_VideoOptionsChangedConfirmed_0047d9e3.cpp
+@@ -15,8 +15,6 @@
+ // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+ // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+ //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-#pragma optimize("s", on)
+-
+ class CTCBase;
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+ #include "engine/CVectorMap.h"
+@@ -24,13 +22,11 @@ class CTCBase;
+ #include "engine/CThing.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
+-
+-// Same-TU stand-ins (as the landed 0x005BE119): with these bodies visible VC7.1 sees that neither the thing's
+-// address nor the lookup key escapes, keeps the thing in esi and lets the key share the thing's frame word.
+-bool IsAlive(const CThing* thing);
+-template <> bool __fastcall IS_THING_ALIVE<CThing*>(CThing* const& thing) { return thing != 0 && IsAlive(thing); }
+-#pragma auto_inline(on)
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER     // IS_THING_ALIVE<CThing*> 0x0040DCE0: the owner's body is visible (neither the thing's
++                                                          // address nor the lookup key escapes: thing in esi, the key shares its frame word)
++#include "engine/ThingAlive.h"
++#pragma optimize("s", on)
+ 
+ class CTCInGameMenu {
+ public:
+@@ -51,7 +47,7 @@ private: public:
+ void __fastcall VideoOptionsChangedConfirmed()
+ {
+     CThing* thing = CMainGameComponent::Get()->m_pPlayerManager->GetMainPlayer().GetPPlayerCharacterThing();
+-    if (IS_THING_ALIVE<CThing*>(thing)) {
++    if (IS_THING_ALIVE(thing)) {
+         CTCInGameMenu* menu = 0;
+         thing->GetTC(TCI_IN_GAME_MENU, &menu);
+         menu->ConfirmedVideoOptionsChanged();
+diff --git a/rebuild/src/compiled/00/47/global_VideoOptionsNotAcceptedConfirmed_0047e941.cpp b/rebuild/src/compiled/00/47/global_VideoOptionsNotAcceptedConfirmed_0047e941.cpp
+index 323f9473d1..935f86a280 100644
+--- a/rebuild/src/compiled/00/47/global_VideoOptionsNotAcceptedConfirmed_0047e941.cpp
++++ b/rebuild/src/compiled/00/47/global_VideoOptionsNotAcceptedConfirmed_0047e941.cpp
+@@ -18,8 +18,6 @@
+ // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+ // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+ //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-#pragma optimize("s", on)
+-
+ class CTCBase;
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+ #include "engine/CVectorMap.h"
+@@ -27,13 +25,11 @@ class CTCBase;
+ #include "engine/CThing.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
+-
+-// Same-TU stand-ins (as the landed 0x005BE119): with these bodies visible VC7.1 sees that neither the thing's
+-// address nor the lookup key escapes, keeps the thing in esi and lets the key share the thing's frame word.
+-bool IsAlive(const CThing* thing);
+-template <> bool __fastcall IS_THING_ALIVE<CThing*>(CThing* const& thing) { return thing != 0 && IsAlive(thing); }
+-#pragma auto_inline(on)
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER     // IS_THING_ALIVE<CThing*> 0x0040DCE0: the owner's body is visible (neither the thing's
++                                                          // address nor the lookup key escapes: thing in esi, the key shares its frame word)
++#include "engine/ThingAlive.h"
++#pragma optimize("s", on)
+ 
+ class CTCInGameMenu {
+ public:
+@@ -54,7 +50,7 @@ private: public:
+ void __fastcall VideoOptionsNotAcceptedConfirmed()
+ {
+     CThing* thing = CMainGameComponent::Get()->m_pPlayerManager->GetMainPlayer().GetPPlayerCharacterThing();
+-    if (IS_THING_ALIVE<CThing*>(thing)) {
++    if (IS_THING_ALIVE(thing)) {
+         CTCInGameMenu* menu = 0;
+         thing->GetTC(TCI_IN_GAME_MENU, &menu);
+         menu->ConfirmedVideoOptionsNotAccepted();
+diff --git a/rebuild/src/compiled/00/56/global_YesCloseInventory_0056fbed.cpp b/rebuild/src/compiled/00/56/global_YesCloseInventory_0056fbed.cpp
+index e03cfa5927..b08b699c09 100644
+--- a/rebuild/src/compiled/00/56/global_YesCloseInventory_0056fbed.cpp
++++ b/rebuild/src/compiled/00/56/global_YesCloseInventory_0056fbed.cpp
+@@ -16,7 +16,7 @@
+ //   landed 0x0057770A body: slot 89, `bool undo` -- give back the undoable purchases, then close).
+ // Shape: the component pointer is an uninitialised out local; VC7.1 homes it, the hero and the interface key in
+ //   ONE frame word ([ebp-4]): the miss path calls through whatever that word holds (the hero), as retail does.
+-//   The hero stays in esi across IS_THING_ALIVE only with that template's body in the TU (noinline stand-in).
++//   The hero stays in esi across IS_THING_ALIVE only with that template's body in the TU (engine/ThingAlive.h).
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ 
+@@ -49,10 +49,11 @@ private: public:
+ 
+ // 0x0040DCE0 (COMDAT-folded IS_THING_ALIVE<T*> instantiations): the header template, visible here and out of line
+ // as in retail, so VC7.1 knows the hero is only read through the reference.
+-template<class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return thing != 0 && thing->IsDead() == 0;
+-}
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
++#include "engine/ThingAlive.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ 
+ class CTCInventoryExperience { public:                      // interface type 0x16
+     virtual void v000();
+diff --git a/rebuild/src/compiled/00/57/global_EnsureUndoAbility_00570009.cpp b/rebuild/src/compiled/00/57/global_EnsureUndoAbility_00570009.cpp
+index 87354ec15c..eb675181d5 100644
+--- a/rebuild/src/compiled/00/57/global_EnsureUndoAbility_00570009.cpp
++++ b/rebuild/src/compiled/00/57/global_EnsureUndoAbility_00570009.cpp
+@@ -79,10 +79,11 @@ private: public:
+ 
+ // 0x0040DCE0 (COMDAT-folded IS_THING_ALIVE<T*> instantiations): the header template, visible here and out of line
+ // as in retail, so VC7.1 knows the hero is only read through the reference.
+-template<class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return thing != 0 && thing->IsDead() == 0;
+-}
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
++#include "engine/ThingAlive.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ 
+ enum EHeroAbility { HERO_ABILITY_NONE };
+ 
+diff --git a/rebuild/src/compiled/00/57/global_EnsureUndoStat_005701da.cpp b/rebuild/src/compiled/00/57/global_EnsureUndoStat_005701da.cpp
+index 88968d3ccc..1aa0493eff 100644
+--- a/rebuild/src/compiled/00/57/global_EnsureUndoStat_005701da.cpp
++++ b/rebuild/src/compiled/00/57/global_EnsureUndoStat_005701da.cpp
+@@ -80,10 +80,11 @@ private: public:
+ 
+ // 0x0040DCE0 (COMDAT-folded IS_THING_ALIVE<T*> instantiations): the header template, visible here and out of line
+ // as in retail, so VC7.1 knows the hero is only read through the reference.
+-template<class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return thing != 0 && thing->IsDead() == 0;
+-}
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
++#include "engine/ThingAlive.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ 
+ enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NONE };
+ 
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_UseContextSensitiveItem_00583a92.cpp b/rebuild/src/compiled/00/58/CTCInventory_UseContextSensitiveItem_00583a92.cpp
+index a06e9baf33..ef55be3179 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_UseContextSensitiveItem_00583a92.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_UseContextSensitiveItem_00583a92.cpp
+@@ -43,6 +43,9 @@ public:
+     CInterfaceMap m_interfaces;                             // +0x44
+     unsigned char _pad4c[0x8c - 0x4c];
+     unsigned short DefIndex;                                // +0x8C
++    unsigned char _pad8e[0x91 - 0x8e];
++    bool Dead : 1;                                          // +0x91 bit 0 (engine/CThing.h)
++    bool IsDead() const { return Dead; }                    // ?IsDead@CThing@@QBE_NXZ
+     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+     {
+         if (present.test(interfaceType)) {
+@@ -57,7 +60,6 @@ public:
+         return false;
+     }
+ };
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 IS_THING_ALIVE<CThing*> (landed spelling)
+ 
+ class CTCCarrying { public:
+ public:
+@@ -70,7 +72,7 @@ public:
+ //   side moves onto the shared engine/CContextSensitiveItemDef.h (FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS: its in-class inline StatGetTypeName;
+ //   the landed ItemType +0x28 / Slot +0x34 are Ego_r's Type / ExtraData1), CThingBaseDef.h and CDefinitionManager.h: the visible noinline
+ //   GETSUBDEF_BODY and GETDEF_GLOBAL_BODY (REREAD SetDynamicCast) are the real bodies, and this TU's optimize("y", off) / ("s", on) gives both
+-//   instances the homes' size-mode forms. The TU's other same-TU bodies (LowerBound, IS_THING_ALIVE) stay as landed.
++//   instances the homes' size-mode forms. The TU's own LowerBound body stays as landed; IS_THING_ALIVE is the shared engine/ThingAlive.h body.
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -102,7 +104,6 @@ template <class T> struct CRetailVector {                   // STLport vector (1
+ // Same-TU stand-ins (see 0x00801A50): with these bodies visible VC7.1 sees that the key, def-pointer and thing
+ // addresses do not escape, and packs the frame as retail did (key in the carrying word, the item def and the held
+ // thing in the dead argument slot).
+-bool IsAlive(const CThing* thing);
+ #pragma auto_inline(off)
+ // inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+ #pragma optimize("ty", on)   // the /O2 body of 0x0040F020 / 0x004365B0 (60 bytes), not this size-mode TU's
+@@ -122,12 +123,11 @@ inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::Lowe
+     return it;
+ }
+ #pragma optimize("", on)
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER       // IS_THING_ALIVE<CThing*> 0x0040DCE0
++#include "engine/ThingAlive.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return thing != 0 && IsAlive(thing);
+-}
+ #pragma auto_inline(on)
+ 
+ class CTCBase
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp
+index bbe7e3808c..255d6390fe 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp
+@@ -13,7 +13,7 @@
+ //   @ 0x00487DC0, CThing::GetPos @ 0x004C73D0, _CIfmod @ 0x00BFEB28, the type-2 component's virtual slot 66
+ //   (+0x108, set the facing angle).
+ // Data: 1/(2*pi) @ 0x01237F08, 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8.
+-// Shape: same-TU `auto_inline(off)` stand-ins for the three IS_THING_ALIVE instantiations and LowerBound let VC7.1 pack
++// Shape: the visible out-of-line bodies of the three IS_THING_ALIVE instantiations (engine/ThingAlive.h) and LowerBound let VC7.1 pack
+ //   the frame as retail (creature in esi, the hero in the creature's word); the difference vector is a `const C2DVector&`
+ //   bound to a temporary (keeps retail's `fld st(1)` copies around fpatan); the type-2 lookup ignores its bool (an absent interface reads the uninitialised out word, which shares the key
+ //   slot); the facing angle is atan2(dx, dy) / 2pi wrapped into [0, 1) as the landed 0x00751970.
+@@ -42,13 +42,16 @@ public:
+     void FinishCurrentAction();                             // 0x00662650
+ };
+ class CThingPlayerCreature : public CThing { };
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // <CThing*> 0x0040DCE0, <CThingCreatureBase*> 0x005C05C0, <CThingPlayerCreature*> 0x0043DBD0
+ 
+ // Same-TU stand-ins: with these bodies visible VC7.1 sees that the pointer addresses and the lookup key do not
+ // escape, and packs the frame as retail did.
+-bool IsAlive(const CThing* thing);
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing) { return thing != 0 && IsAlive(thing); }
+ #pragma auto_inline(on)
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER            // 0x0040DCE0
++#define FABLE_RETAIL_IS_THING_ALIVE_CREATUREBASE_SPEED_OWNER     // 0x005C05C0
++#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0
++#include "engine/ThingAlive.h"
++#pragma optimize("s", on)
+ 
+ struct CBaseIntelligentPointer {
+     void* __vftable;
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_RemoveWeaponsFromSheathes_005c552c.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_RemoveWeaponsFromSheathes_005c552c.cpp
+index f11c9c2799..83a74274c8 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_RemoveWeaponsFromSheathes_005c552c.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_RemoveWeaponsFromSheathes_005c552c.cpp
+@@ -10,6 +10,9 @@
+ #define FABLE_RETAIL_CTCINVENTORYITEM
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+ #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
+ #include "engine/CTCBase.h"
+ #include "engine/CThing.h"
+@@ -18,6 +21,11 @@
+ #include "engine/CIntelligentPointer.h"
+ #include "engine/CArray.h"
+ #include "engine/CTCInventoryItem.h"
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER       // IS_THING_ALIVE<CThing*> 0x0040DCE0
++#define FABLE_RETAIL_IS_THING_ALIVE_THINGPTR_SPEED_OWNER    // IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340
++#include "engine/ThingAlive.h"
++#pragma optimize("s", on)
+ 
+ class CWeaponDef : public CDefClassBase { public:
+     unsigned char _pad_weapon[0x38 - sizeof(CDefClassBase)];
+@@ -45,17 +53,8 @@ class CTCCarrying : public CTCBase { public:                    // no engine hea
+     CThing* GetCarriedThing(long slot) const;                     // 0x006A1120
+     void RemoveThing(CThing& thing);                              // 0x006A19B0
+ };
+-// The TU's own out-of-line template bodies (COMDATs retail calls: IS_THING_ALIVE<CThing*> 0x0040DCE0,
+-// IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340, GetSubDef<CWeaponDef> 0x0042B1A6).
++// The TU's own out-of-line template body (COMDAT retail calls: GetSubDef<CWeaponDef> 0x0042B1A6).
+ #pragma auto_inline(off)
+-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return thing && !thing->IsDead();
+-}
+-template <> __declspec(noinline) bool __fastcall IS_THING_ALIVE<CIntelligentPointer<CThing> >(const CIntelligentPointer<CThing>& thing)
+-{
+-    return thing.Get() && !thing->IsDead();
+-}
+ class CDefinitionManager { friend class CDefClassBase;
+ protected:
+     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10
+diff --git a/rebuild/src/compiled/00/5c/global_PutSheatheObjectInCarrySlot_005c36c2.cpp b/rebuild/src/compiled/00/5c/global_PutSheatheObjectInCarrySlot_005c36c2.cpp
+index 58b6a7cd26..201b81fd0b 100644
+--- a/rebuild/src/compiled/00/5c/global_PutSheatheObjectInCarrySlot_005c36c2.cpp
++++ b/rebuild/src/compiled/00/5c/global_PutSheatheObjectInCarrySlot_005c36c2.cpp
+@@ -22,6 +22,10 @@
+ #include "engine/CIntelligentPointer.h"
+ #include "engine/CArray.h"
+ #include "engine/CTCInventoryItem.h"
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER       // IS_THING_ALIVE<CThing*> 0x0040DCE0
++#include "engine/ThingAlive.h"
++#pragma optimize("s", on)
+ 
+ class CCarryableDef : public CDefClassBase { public:            // Ego_r.pdb layout (no engine header)
+     unsigned char _pad_carryable[0x28 - sizeof(CDefClassBase)];
+@@ -76,17 +80,8 @@ class CTCCarrying : public CTCBase { public:                    // no engine hea
+     CThing* GetCarriedThing(long slot) const;                     // 0x006A1120
+     void RemoveThing(CThing& thing);                              // 0x006A19B0
+ };
+-// The TU's own out-of-line template bodies (COMDATs retail calls: IS_THING_ALIVE<CThing*> 0x0040DCE0,
+-// IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340, GetSubDef<CWeaponDef> 0x0042B1A6).
++// The TU's own out-of-line template body (COMDAT retail calls: GetSubDef<CWeaponDef> 0x0042B1A6).
+ #pragma auto_inline(off)
+-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return thing && !thing->IsDead();
+-}
+-template <> __declspec(noinline) bool __fastcall IS_THING_ALIVE<CIntelligentPointer<CThing> >(const CIntelligentPointer<CThing>& thing)
+-{
+-    return thing.Get() && !thing->IsDead();
+-}
+ class CDefinitionManager { friend class CDefClassBase;
+ protected:
+     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_OnHit_00667d30.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_OnHit_00667d30.cpp
+index f640813c20..e10476ece0 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_OnHit_00667d30.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_OnHit_00667d30.cpp
+@@ -38,7 +38,9 @@
+ #include "engine/NCreatureMode.h"
+ #include "engine/CDefinitionManager.h"
+ extern const float DELTA_NOTIONAL_ZERO;
+-template<class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing) { return thing && !thing->IsDead(); }
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
++#include "engine/ThingAlive.h"
+ namespace {
+ void __fastcall CreateWeaponHitTargetEffect(const CThing*,const C3DVector&,const C3DVector&,bool,bool,bool);
+ }
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp
+index 3ca0b74ac9..603c778cdc 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp
+@@ -35,7 +35,8 @@
+ #include "engine/CDefinitionManager.h"
+ #include "engine/CDefClassBase_GetSubDef.h"
+ extern const float DELTA_NOTIONAL_ZERO;
+-template<class T> inline bool __fastcall IS_THING_ALIVE(const T& thing) { return thing && !thing->IsDead(); }
++#define FABLE_RETAIL_IS_THING_ALIVE
++#include "engine/ThingAlive.h"
+ void CThingCreatureBase::ReactToGenericStrike(const CHitParameters& hit_params)
+ {
+     { const bool& coop=HasTC(TCI_COOP_SPIRIT); if(coop) return; }
+diff --git a/rebuild/src/compiled/00/78/CTCTrapBase_Trigger_00788229.cpp b/rebuild/src/compiled/00/78/CTCTrapBase_Trigger_00788229.cpp
+index 341a4c140b..035ffda415 100644
+--- a/rebuild/src/compiled/00/78/CTCTrapBase_Trigger_00788229.cpp
++++ b/rebuild/src/compiled/00/78/CTCTrapBase_Trigger_00788229.cpp
+@@ -19,28 +19,32 @@
+ //   pair<CIntelligentPointer<CThing>, long>), ImmuneThings +0x18, PObstruction +0x24, PTrapDef +0x54, Triggered +0x59;
+ //   retail CTrapDef ExplosionDefIndex +0x50, PhysicalObstructionDefIndex +0x54 (PDB - 4, the 12-byte STLport map);
+ //   CTCDExplosion PhysicsRadius +0x10 (PDB).
+-// Shape: the def pointer is a local (edi, re-read for the obstruction index); same-TU noinline stand-ins for
+-//   IS_THING_ALIVE and GetTCDriver let VC7.1 pack the things and drivers into one frame word (each driver comes through an
++// Shape: the def pointer is a local (edi, re-read for the obstruction index); the visible bodies of
++//   IS_THING_ALIVE (engine/ThingAlive.h) and GetTCDriver, kept out of line, let VC7.1 pack the things and drivers into one frame word (each driver comes through an
+ //   out-parameter in the word of the thing it came from) and the radius and the obstruction driver into a second; the
+ //   hit things are walked by iterator, the immune things by index against a size read once, addressed as
+ //   `*(begin() + i)` (`lea ecx,[eax+ebx*8]`, i in ebx; an `operator[]` strength-reduces i*8 and spills i), then by
+ //   iterator again for the obstruction; the radius is a named float local read before the position; the obstruction
+ //   pointer is assigned straight from the thing (the implicit CIntelligentPointer<CThing> temporary's address is re-taken).
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+ #include "engine/C3DVector.h"
+-class CThing;
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    void*   PData;                                      // +0x04
+-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
+-    CBaseObject* GetPItem() const;                           // 0x00A01B50
+-};
+-template <class T> class CIntelligentPointer;
+-template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:  // CIntelligentPointer<CThing>
+-    CIntelligentPointer(CThing* thing);                 // 0x004A96F0
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x004A9760
+-};
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL                    // std::bitset<274>::test 0x00410DE0 (called by 0x007890EA)
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE      // 0x004A96F0
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE    // 0x004A9760
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CTHING_REGIONLOAD_TCS                    // ??$GetTCDriver@V<T>@@@CThing@@QAE_NPAPAV<T>@@@Z
++#define FABLE_RETAIL_CTHING_GETTCDRIVER_PHYSOBSTRUCTION_SIZE_OWNER   // CThing::GetTCDriver<CTCDPhysicalObstruction> 0x007890EA
++#define FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_CREATE
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER       // IS_THING_ALIVE<CThing*> 0x0040DCE0
++#define FABLE_RETAIL_IS_THING_ALIVE_THINGPTR_SPEED_OWNER    // IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340
++#include "engine/ThingAlive.h"
++
+ struct CHitThing {                                      // pair<CIntelligentPointer<CThing>, long>
+     CIntelligentPointer<CThing> first;
+     long                second;
+@@ -60,59 +64,21 @@ public:
+     static CThing* __fastcall Create(long defIndex, const C3DVector& position);   // 0x0080C460
+     void SetThingAsImmune(CThing& thing);               // 0x0080CBF0
+ };
+-class CTCDPhysicalObstruction {
+-public:
+-    static CThing* __fastcall Create(const C3DVector& position, const C3DVector& target, float radius);   // 0x007FD4B0
+-    void SetLifeTimeSeconds(float seconds);             // 0x007FD3D0
+-    void SetThingToIgnoreObstruction(CThing* thing);    // 0x007898A3
+-};
+-class CThing {
+-public:
+-    unsigned char  _pad00[0x28];
+-    unsigned long  m_usingBits;                         // +0x28 (driver interface bits)
+-    unsigned char  _pad2c[0x5c - 0x2c];
+-    void*          PTCDriver;                           // +0x5c
+-    unsigned char  _pad60[0x91 - 0x60];
+-    unsigned char  m_flags;                             // +0x91 bit 0: dead
+-    const C3DVector& GetPos() const;               // 0x004C73D0
+-    template <class T> bool GetTCDriver(T** out);       // Ego_r ??$GetTCDriver@V<T>@@@CThing@@QAE_NPAPAV<T>@@@Z: CTCDExplosion 0x007512C0, CTCDPhysicalObstruction 0x007890EA
+-};
+-#pragma auto_inline(off)
+-// Same-TU stand-ins for the out-of-line helpers (bodies as landed): VC7.1 then knows the frame words' addresses do not
+-// escape and packs the things, drivers and the radius into two words like retail.
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
+-template <> __declspec(noinline) bool __fastcall IS_THING_ALIVE<CThing*>(CThing* const& thing)        // 0x0040DCE0
+-{
+-    const CThing* p = thing;
+-    if (p != 0 && (p->m_flags & 1) == 0)
+-        return true;
+-    return false;
+-}
+-template <> __declspec(noinline) bool __fastcall IS_THING_ALIVE<CIntelligentPointer<CThing> >(const CIntelligentPointer<CThing>& pointer)   // 0x004CC340 (Ego_r/FableWin)
+-{
+-    if (((CThing*)pointer.GetPItem()) != 0) {
+-        if ((((CThing*)pointer.GetPItem())->m_flags & 1) == 0)
+-            return true;
+-    }
+-    return false;
+-}
+-template <> __declspec(noinline) bool CThing::GetTCDriver<CTCDExplosion>(CTCDExplosion** out)                // 0x007512C0
++// CThing::GetTCDriver<CTCDExplosion> 0x007512C0 (speed mode, as the landed owner): visible, so VC7.1 packs the things, drivers and the radius into
++// two frame words like retail; an inline specialization, so the copy is pick-any and equals the owner.
++#pragma optimize("s", off)
++#pragma optimize("ty", on)
++template <> inline __declspec(noinline) bool CThing::GetTCDriver<CTCDExplosion>(CTCDExplosion** out)
+ {
+-    if (m_usingBits & 2) {
++    if (UsingComponents._M_w[TCI_EXPLOSION >> 5] & std::bitset<274>::_S_maskbit(TCI_EXPLOSION)) {   // `test byte ptr [ecx+28h],2`
+         *out = (CTCDExplosion*)PTCDriver;
+         return true;
+     }
+     return false;
+ }
+-template <> __declspec(noinline) bool CThing::GetTCDriver<CTCDPhysicalObstruction>(CTCDPhysicalObstruction** out)      // 0x007890EA
+-{
+-    if (m_usingBits & 0x2000) {
+-        *out = (CTCDPhysicalObstruction*)PTCDriver;
+-        return true;
+-    }
+-    return false;
+-}
+-#pragma auto_inline(on)
++#pragma optimize("", on)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ class CTrapDef { public:
+     unsigned char _pad00[0x50];
+     long          ExplosionDefIndex;                    // +0x50
+@@ -145,7 +111,7 @@ void CTCTrapBase::Trigger()
+     const CTrapDef* def = PTrapDef;
+     if (def->ExplosionDefIndex >= 0) {
+         CThing* explosion = CTCDExplosion::Create(def->ExplosionDefIndex, ParentThing->GetPos());
+-        if (IS_THING_ALIVE<CThing*>(explosion)) {
++        if (IS_THING_ALIVE(explosion)) {
+             CTCDExplosion* explosionDriver;
+             explosion->GetTCDriver(&explosionDriver);
+             for (CHitThing* it = HitThings.begin(); it != HitThings.end(); ++it)
+@@ -159,14 +125,14 @@ void CTCTrapBase::Trigger()
+                 float radius = explosionDriver->PhysicsRadius;
+                 const C3DVector& position = ParentThing->GetPos();
+                 CThing* obstruction = CTCDPhysicalObstruction::Create(position, position, radius);
+-                if (IS_THING_ALIVE<CThing*>(obstruction)) {
++                if (IS_THING_ALIVE(obstruction)) {
+                     PObstruction = obstruction;
+                     CTCDPhysicalObstruction* obstructionDriver;
+                     obstruction->GetTCDriver(&obstructionDriver);
+                     obstructionDriver->SetLifeTimeSeconds(100.0f);
+                     for (CIntelligentPointer<CThing>* it = ImmuneThings.begin(); it != ImmuneThings.end(); ++it) {
+                         CThing* thing = ((CThing*)it->GetPItem());
+-                        if (IS_THING_ALIVE<CThing*>(thing))
++                        if (IS_THING_ALIVE(thing))
+                             obstructionDriver->SetThingToIgnoreObstruction(thing);
+                     }
+                 }
+diff --git a/rebuild/src/compiled/00/7a/stdvector_Minsertoverflow_007a91a0.cpp b/rebuild/src/compiled/00/7a/stdvector_Minsertoverflow_007a91a0.cpp
+index f4dbe579d8..dce04d0188 100644
+--- a/rebuild/src/compiled/00/7a/stdvector_Minsertoverflow_007a91a0.cpp
++++ b/rebuild/src/compiled/00/7a/stdvector_Minsertoverflow_007a91a0.cpp
+@@ -1,7 +1,9 @@
+-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_007a91a0*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_007a91a0@@V?$allocator@PAVCUnprovenElement_007a91a0@@@std@@@std@@IAEX
++// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CThingPhysical*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
++// Leaf: ?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEXPAPAVCThingPhysical@@ABQAV3@ABU__true_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A91A0, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+-// Identity: element `CUnprovenElement_007a91a0*` -- DESCRIPTIVE element type: `CUnprovenElement_007a91a0*` is a placeholder for an unidentified 4-byte pointer element; evidence: callers are CTCBattleCharge::CreateHitEffect and its two rough-area queries (labels propagated); the element is not named.
++// Identity: element `CThingPhysical*`; evidence: its three landed callers (CTCBattleCharge::CreateHitEffect 0x007A7D20, CThingSearchTools::GetAllThingsInRoughArea
++//   0x007A9300 / 0x007A9580) fill a std::vector<CThingPhysical*>: that container is in their own names, which Ego_r.pdb and FableWin.pdb have.
++//   Was the placeholder element CUnprovenElement_007a91a0.
+ //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
+ //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
+ //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
+@@ -14,7 +16,7 @@ extern "C" void* __cdecl malloc(unsigned int size);
+ extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+ extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+ 
+-class CUnprovenElement_007a91a0;
++class CThingPhysical;
+ 
+ namespace std {
+ 
+@@ -89,6 +91,6 @@ protected:
+     }
+ };
+ 
+-template void vector<CUnprovenElement_007a91a0* >::_M_insert_overflow(CUnprovenElement_007a91a0**, CUnprovenElement_007a91a0* const&, const __true_type&, unsigned int, bool);
++template void vector<CThingPhysical* >::_M_insert_overflow(CThingPhysical**, CThingPhysical* const&, const __true_type&, unsigned int, bool);
+ 
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_InitAttachedEffects_007be4e0.cpp b/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_InitAttachedEffects_007be4e0.cpp
+index cb41068e6c..c11e32b6c5 100644
+--- a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_InitAttachedEffects_007be4e0.cpp
++++ b/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_InitAttachedEffects_007be4e0.cpp
+@@ -47,10 +47,11 @@ public:
+     void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
+     void SetEmitterUpdateParameters(const NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>& parameters);   // 0x006E11A0
+ };
+-template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return &*thing && !thing->IsDead();
+-}
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
++#include "engine/ThingAlive.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ class CThingShotDef { public:                          // retail offsets (PDB minus 4)
+     unsigned char _pad00[0x48];
+     long          AttachedContinuousEffect;             // +0x48 (PDB 0x4c)
+diff --git a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_SetSoulEffect_007be05c.cpp b/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_SetSoulEffect_007be05c.cpp
+index e90ebf33a9..dcd7544d04 100644
+--- a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_SetSoulEffect_007be05c.cpp
++++ b/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_SetSoulEffect_007be05c.cpp
+@@ -32,10 +32,11 @@ public:
+     void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
+ };
+ 
+-template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return &*thing && !thing->IsDead();
+-}
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
++#include "engine/ThingAlive.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionDrainLife : public CTCBase {
+diff --git a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionForcePushBall_InitAttachedEffects_007be3e0.cpp b/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionForcePushBall_InitAttachedEffects_007be3e0.cpp
+index 8cb708fd0b..db5b9f9496 100644
+--- a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionForcePushBall_InitAttachedEffects_007be3e0.cpp
++++ b/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionForcePushBall_InitAttachedEffects_007be3e0.cpp
+@@ -47,10 +47,11 @@ public:
+     void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
+     void SetEmitterUpdateParameters(const NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>& parameters);   // 0x006E11A0
+ };
+-template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return &*thing && !thing->IsDead();
+-}
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
++#include "engine/ThingAlive.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ class CThingShotDef { public:                          // retail offsets (PDB minus 4)
+     unsigned char _pad00[0x48];
+     long          AttachedContinuousEffect;             // +0x48 (PDB 0x4c)
+diff --git a/rebuild/src/compiled/00/82/stdvector_Minsertoverflow_008258d0.cpp b/rebuild/src/compiled/00/82/stdvector_Minsertoverflow_008258d0.cpp
+index 14e73b6326..d51c187168 100644
+--- a/rebuild/src/compiled/00/82/stdvector_Minsertoverflow_008258d0.cpp
++++ b/rebuild/src/compiled/00/82/stdvector_Minsertoverflow_008258d0.cpp
+@@ -1,7 +1,8 @@
+-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CThingPhysical*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+-// Leaf: ?_M_insert_overflow@?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@IAEX
++// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<const CThingPhysical*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
++// Leaf: ?_M_insert_overflow@?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@IAEXPAPBVCThingPhysical@@ABQBV3@ABU__true_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008258D0, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+-// Identity: element `CThingPhysical*`; evidence: the landed CThingSearchTools::GetAllThings caller (TContainer = std::vector<CThingPhysical*>); Ego_r holds vector<CThingPhysical*>.
++// Identity: element `const CThingPhysical*`; evidence: its landed caller CThingSearchTools::GetAllThings<const CThingPhysical, std::vector<const CThingPhysical*>, ..>
++//   0x008266E0 (its own name is in the PDBs). Was vector<CThingPhysical*>, which is the twin 0x007A91A0.
+ //   Family F007 (32 byte-identical bodies; the same STLport source as family F005, split from it only by the int3 padding):
+ //   the manifest label "Std_Vector_Insert_Range" is propagated and wrong (no range is inserted). STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
+ //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
+@@ -89,6 +90,6 @@ protected:
+     }
+ };
+ 
+-template void vector<CThingPhysical* >::_M_insert_overflow(CThingPhysical**, CThingPhysical* const&, const __true_type&, unsigned int, bool);
++template void vector<const CThingPhysical* >::_M_insert_overflow(const CThingPhysical**, const CThingPhysical* const&, const __true_type&, unsigned int, bool);
+ 
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp b/rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp
+index 6344e68252..4eec186c4d 100644
+--- a/rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp
++++ b/rebuild/src/compiled/00/8e/CMeleeCombatAbilityDef_IsAbilityValid_008e7040.cpp
+@@ -38,6 +38,9 @@ class CThing { public:
+     CThingComponentMap Components;                            // +0x44
+     unsigned char _pad54[0x6c - 0x54];
+     unsigned long Flags6c;                               // +0x6c
++    unsigned char _pad70[0x91 - 0x70];
++    bool Dead : 1;                                       // +0x91 bit 0 (engine/CThing.h)
++    bool IsDead() const { return Dead; }                 // ?IsDead@CThing@@QBE_NXZ
+     template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long type) const
+     {
+         // The original retained helpers index the component words with a signed shift.
+@@ -53,17 +56,11 @@ class CThing { public:
+         return false;
+     }
+ };
+-bool IsThingAliveImpl(const CThing* thing);
+-#pragma auto_inline(off)
+-// Same-TU read-only stand-ins for out-of-line retail callees that receive a local's address (IS_THING_ALIVE<CThing*>
+-// 0x0040DCE0 and std::__find<const EWeaponClass*, EWeaponClass> 0x008E6FB0): the address does not escape, so
+-// VC7.1 can reuse the dead argument slot as retail does.
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
+-template <> bool __fastcall IS_THING_ALIVE<CThing*>(CThing* const& thing)
+-{
+-    return thing != 0 && IsThingAliveImpl(thing);
+-}
+-#pragma auto_inline(on)
++// The shared body, out of line (0x0040DCE0): the local's address does not escape, so VC7.1 reuses the dead argument slot as retail does
++// (std::__find<const EWeaponClass*, EWeaponClass> 0x008E6FB0 likewise).
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
++#include "engine/ThingAlive.h"
+ // Binding swap (owner, 2026-11-19; hand1 advisor fable3): the shared fable_string.h / engine/CDefString.h (default header: inline
+ //   forwarder ??B -> inline GetString) replace the local CCharString model and the made-up N_00415dd0 overload pair. In this TU the
+ //   explicit GetString is called out of line (0x00415D70) and AnimExists's implicit conversion argument calls ??B (0x00415DD0).
+@@ -164,7 +161,7 @@ bool CMeleeCombatAbilityDef::IsAbilityValid(const CThing& thing) const
+         }
+         CThing* weapon = carrying->GetThingInPrimarySlot();
+         EWeaponClass weaponClass = WC_UNARMED;
+-        if (IS_THING_ALIVE<CThing*>(weapon)) {
++        if (IS_THING_ALIVE(weapon)) {
+             CTCWeapon* tc;
+             if (weapon->GetInterface(&tc, 0x48))
+                 weaponClass = tc->GetWeaponClass();
+diff --git a/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp b/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+index 8b884d2122..0618896149 100644
+--- a/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
++++ b/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+@@ -211,15 +211,10 @@ extern CWideString HACK_GameInfoString;   // 0x0143E908 (PDB name: Ego_r.pdb / F
+ // 0040dce0 reads the pointer, rejects null, then tests CThing::Dead at +0x91 bit 0.
+ // FableWin's exact instantiation name is ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z.
+ // Keep the observed call out of line while exposing its real read-only body.
+-template <class T>
+-bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    if (!thing)
+-        return false;
+-    if (!thing->IsAlive())
+-        return false;
+-    return true;
+-}
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
++#include "engine/ThingAlive.h"
++#pragma optimize("s", on)
+ 
+ // One cutscene frame: run a script frame when enabled, play this frame's sound cue and move the cue counter on.
+ #define CUTSCENE_FRAME()                                        \
+diff --git a/rebuild/tests/00/7a/stdvector_Minsertoverflow_007a91a0_test.cpp b/rebuild/tests/00/7a/stdvector_Minsertoverflow_007a91a0_test.cpp
+index eba1eb36e2..6260183c59 100644
+--- a/rebuild/tests/00/7a/stdvector_Minsertoverflow_007a91a0_test.cpp
++++ b/rebuild/tests/00/7a/stdvector_Minsertoverflow_007a91a0_test.cpp
+@@ -1,9 +1,9 @@
+-// behaviour test for 0x007A91A0 std::vector<CUnprovenElement_007a91a0*>::_M_insert_overflow: middle insert of n copies (head, fill, tail), append-at-end without the tail copy, growth to size + max(size, n), old block freed
++// behaviour test for 0x007A91A0 std::vector<CThingPhysical*>::_M_insert_overflow: middle insert of n copies (head, fill, tail), append-at-end without the tail copy, growth to size + max(size, n), old block freed
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+ #include <stddef.h>
+-class CUnprovenElement_007a91a0;
++class CThingPhysical;
+ namespace stlp_test {
+ struct __true_type { };
+ template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+@@ -51,7 +51,7 @@ protected:
+     }
+ };
+ }
+-typedef CUnprovenElement_007a91a0* T;
++typedef CThingPhysical* T;
+ static T mk(unsigned int v) { return (T)(size_t)v; }
+ class CProbe : public stlp_test::vector<T> {
+ public:
+diff --git a/rebuild/tests/00/82/stdvector_Minsertoverflow_008258d0_test.cpp b/rebuild/tests/00/82/stdvector_Minsertoverflow_008258d0_test.cpp
+index 865077ad23..5029d54378 100644
+--- a/rebuild/tests/00/82/stdvector_Minsertoverflow_008258d0_test.cpp
++++ b/rebuild/tests/00/82/stdvector_Minsertoverflow_008258d0_test.cpp
+@@ -1,4 +1,4 @@
+-// behaviour test for 0x008258D0 std::vector<CThingPhysical*>::_M_insert_overflow: middle insert of n copies (head, fill, tail), append-at-end without the tail copy, growth to size + max(size, n), old block freed
++// behaviour test for 0x008258D0 std::vector<const CThingPhysical*>::_M_insert_overflow: middle insert of n copies (head, fill, tail), append-at-end without the tail copy, growth to size + max(size, n), old block freed
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+@@ -51,7 +51,7 @@ protected:
+     }
+ };
+ }
+-typedef CThingPhysical* T;
++typedef const CThingPhysical* T;
+ static T mk(unsigned int v) { return (T)(size_t)v; }
+ class CProbe : public stlp_test::vector<T> {
+ public:

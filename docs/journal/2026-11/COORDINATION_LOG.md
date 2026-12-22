@@ -3312,3 +3312,13 @@ B's own review: 28 of 28 rows recompiled and match, 282 references with 0 BAD an
 ## 2026-12-22, B: tool patch for EH funclet rows whose parent a kit respells
 
 `agents/B/tools/funclet_head_object/` (patch, README, tests). B_REVERB_1 cannot be built without it: respell_batch.py compared the funclet 0x012167D0 with an object made from the already edited parent source. objeq_rename.py, which land_check step 7c also runs, now reads `.sxdata` by the symbols it names. No gate has run with the patch yet.
+
+## 2026-12-22, B: owner answer on five compiler-generated reverb functions
+
+Asked whether 0x00C69870 (destructor), 0x00C69880, 0x00C698D0, 0x00C6A280 and 0x00C75530 (default constructors) may land in compiler-generated form with the type records of the GameCODA debug library as proof, the owner answered: "Allow all five". The answer covers these five rows. The other conditions of the 2026-12-19 rule (retail bytes, match, clean gate steps) stay. B_REVERB_3A uses it; A adds it to EXTRA_RULES.
+
+## 2026-12-22, B: B_THINGALIVE_1 handed over
+
+20 rows: eighteen take IS_THING_ALIVE from engine/ThingAlive.h instead of their own copy, and the two vector homes 0x007A91A0 and 0x008258D0 get their right `_M_insert_overflow` names, which were crossed. Gate `KIT_B_THINGALIVE_1_GATES_PASS` at d0558636c3, 2 expected moves, none worse; five add-only opt-ins in one header; no home changes from strong to pick-any. Six rows defined 0x0040DCE0 or 0x004CC340 a second time as strong functions; ten rows called a wrong copy of 0x0040DCE0.
+B's own review: 20 of 20 rows recompiled and match, 6639 references with 0 BAD and 0 BAD VALUE; against HEAD no differing copy gained, 17 rows lose at least one. The catalog order given in DIFFCOPY_OK.txt was read again and holds for all 15 copies.
+Correction to the landed README of B_DELDTOR_3 (b0ad245e28): the builder compared the preprocessed text of the 526 includers, it did not compile them, and 23 texts differ, not objects. The conclusion does not change.

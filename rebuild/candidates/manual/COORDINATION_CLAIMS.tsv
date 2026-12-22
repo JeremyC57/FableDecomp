@@ -2833,3 +2833,27 @@ date	account	item	kind	status	note
 2026-12-22	B	00c77410,00c77430,00c775e0,00c6a8b0,00c6af50,00c69870,00c698b0,00c696a0,00c69780,00c69800,00c699f0,00c69a10,00c6a3b0,00c6a9f0,00c75590,00c75a00,012165b0,012165b8,012165c3,012165ce,012165dc,012165ea,012165f8,01216606,0121661e,01216640,01216648,01216653,0121665e,0121666c,0121667a,01216688,01216696,012166ae,01216588,01216818,012166e0,012166ee,01216710	naming	claimed	B_REVERB_3 (engines and parts of the SDK reverb)
 2026-12-22	B	00c77410	naming	claimed	x
 2026-12-22	B	00c54170	naming	claimed	B_REVERB_3A: caller of 00c6a3d0
+2026-12-22	B	rebuild/include/engine/CSalSwReverb.h	naming	claimed	B_REVERB_3A: released by A; member CFloatReverbEngine at +0x2f8
+2026-12-22	B	00c54090,00c54110,00c54780,00c547a0,00c54100,00c540e0,00c54190,00c546e0,00c540f0	naming	claimed	B_REVERB_3A: class CSalSwReverb, released by A
+2026-12-22	B	00a3bd00,00ca48a0,00ca6170,00ca6180,00ca6190,00caa720,00caa730,00caa740,00caa770	naming	claimed	B_DSHOW_2: rows its tables and copies need
+2026-12-22	B	rebuild/include/engine/CReverbDspEngine.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReverbDspEngine.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReverbEngine.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReverbParameterTranslator.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatFilter.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatEcho.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatPitch.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReflection.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatShortReverbModule.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatShortReverb.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatLongReverbModule.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatLongReverb.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	rebuild/include/engine/CFloatReverbConstants.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
+2026-12-22	B	00c69840	naming	claimed	B_REVERB_3: new row, constructor of CFloatReverbConstants
+2026-12-22	B	00c400d0,00c6d150,00c71270,00c708a0	naming	claimed	B_LINKREPAIR_1: rows that share its sound tables and names
+2026-12-22	B	rebuild/include/engine/CSalHrtf.h	naming	claimed	B_LINKREPAIR_1: add-only opt-in FABLE_RETAIL_FILTER3D
+2026-12-22	B	rebuild/include/engine/SalMacroFx.h	naming	claimed	B_LINKREPAIR_1: new header, the three tables of SalMacroFx.obj
+2026-12-22	B	009f20b0,009f2310,009f2390,009f2400,009f2450,009f2500,009f2610,009f2920	naming	claimed	B_LINKREPAIR_2: rows that bind CMemoryAllocator::AllocatorInfo
+2026-12-22	B	rebuild/include/engine/CMemoryAllocator.h	naming	claimed	B_LINKREPAIR_2: replaces the wrong global g_AllocatorInfo by the static member AllocatorInfo; opt-in _STATISTICS
+2026-12-22	B	rebuild/include/engine/CRangeCompressor.h	naming	claimed	B_LINKREPAIR_2: add-only opt-in for its private statics
+2026-12-22	B	rebuild/include/stlport/fable_containers.h	naming	claimed	B_LINKREPAIR_2: add-only opt-in FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS

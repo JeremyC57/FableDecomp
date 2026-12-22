@@ -1,0 +1,9 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?g_AllocatorInfo@@3PAUCAllocatorInfo@@A | 01396868 | 009f2310	?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A | 01396868 | 009f2310	
+rebuild/oracles/reloc_bindings.tsv	?g_subAllocators_01396880@@3PAUSAllocatorEntry_009f2450@@A | 01396880 | 009f2550	-	replaced by the line above
+rebuild/oracles/reloc_bindings.tsv	?g_RangeCompressorByteMasks@@3QBKB | 013ac944 | 00f3a710	?BlockSizeMasks@CRangeCompressor@@0PAKA | 013ac944 | 00f3a710	
+rebuild/oracles/descriptive_names.tsv	01396868 | ?g_AllocatorInfo@@3PAUCAllocatorInfo@@A | style | descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings; no PDB / RTTI name found; insufficient naming evidence	-	PDB name now
+rebuild/oracles/descriptive_names.tsv	013ac944 | ?g_RangeCompressorByteMasks@@3QBKB | style | descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings; no PDB / RTTI name found; insufficient naming evidence	-	PDB name now
+rebuild/oracles/data_vas.tsv	0x01396880 | .data | bound | ?g_subAllocators_01396880@@3PAUSAllocatorEntry_009f2450@@A (witness 009f2550)	0x01396868 | .data | bound | ?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A (witness 009f2310)	the tool that writes the file does it
+rebuild/oracles/data_vas.tsv	0x013AC944 | .data | bound | ?g_RangeCompressorByteMasks@@3QBKB (witness 00f3a710)	0x013AC944 | .data | bound | ?BlockSizeMasks@CRangeCompressor@@0PAKA (witness 00f3a710)	the tool that writes the file does it
+rebuild/oracles/self_symbols.tsv	-	-	no self changes; 00f39ed0 is already ?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z (only the source line was short)

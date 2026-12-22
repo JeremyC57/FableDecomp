@@ -140,3 +140,17 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - 07:15 (23rd): 005482d0 out of B_PRIMHANDLE_2 (22 rows). New kit B_MOVIE_1 (005482d0 00548530 00548540 00548520, CMovie.h) for B7. B_REVERB_1 building.
 - 07:25 (23rd): B_THINGALIVE_1 = 20 rows (ten callers with a wrong copy added).
 - 07:45 (23rd): B_DELDTOR_3 landed b0ad245e28. 0067f710 0067f770 0067f7b0 given to GEN5; B_DELDTOR_4 = 00bdf720 00bdfb50 00bfaa80 00bfac70 00bfbc50 00d408b0 + 00d9f6c0 CTimer.
+- 07:55 (23rd): GEN5 drafts for the three hit-location rows in agents/B/handover/gen5_hitlocations; headers Cylinder/Mesh/Sphere released. NOTE: sync_research.py copies only .md/.tsv; when pointing A to drafts, copy the .cpp into handover/ first. Sheets DSHOW_MODEL VT_CURES B_LEFT92 IS_THING_ALIVE TOOL_STATIC_SELF synced (without .cpp).
+- 08:50 (23rd): tool patch funclet_head_object with A; B_REVERB_1 (23 rows) waits for its merge, then B7 builds. B4 order: B_VECCLEAR_1 (24), B_DSHOW_2 (45), B_SALREVERB_1 (12). Later kit: 0047a3ea ??_GCAbilityTrackDef copy (optimize s).
+- 09:20 (23rd): SAL_SYSMIXERCTRL (9) given to GEN5 (GEN_SDK_5). B_REVERB_2 = 33 rows with funclets. EVENT follow-up kit (after NE3_EVENT_SET_1 lands): 00c133d0, five header lines, plus 00c131c0 00c13310 (PlaySoundList) and callers, CObject_00c196a0 -> CNamedEntry.
+- 09:35 (23rd): tool patch merged by A (c33aad944b); B_REVERB_1 may build.
+- 09:50 (23rd): played link at 23 open names. B_LINKREPAIR_1 (12 rows, claimed f79b34cddc) FIRST for B6 after B_ERASEKEY_GUARD; sheets LINKREPAIR_ENGINE (SR29), LINKREPAIR_SOUND (SR30) being made.
+- 10:05 (23rd): B_REVERB_3 = 3A engines / 3B parts, 39+1 more rows claimed. 00c54170 ours; 00c54090 00c54110 are GEN5's: A asked to release them to 3A or respell after it. B_REVERB_1 built (23 rows, 6 moves), pre-check.
+- 10:15 (23rd): A released class CSalSwReverb (9 rows + header engine/CSalSwReverb.h) to B_REVERB_3A; 00c3e640's object must stay equal.
+- 10:25 (23rd): B_DSHOW_2 = 54 rows (34 changed), repair after 5/6b pre-check; B4 order VECCLEAR_1 (gate, 2nd run), SALREVERB_1, DSHOW_2. CSalSwReverb rows claimed (dca273ebc6).
+- 10:45 (23rd): B_REVERB_3 -> 3A (CReverbDspEngine 10 + 4 callers), 3B (float engine unit + parts + new row 00c69840), 3C (CFloatReverbEngine + CSalSwReverb, after SALREVERB_1). 13 headers claimed. OWNER QUESTION open: SDK debug type records as proof for compgen destructors + default constructors (00c69870 00c69880 00c698d0 00c6a280 00c75530); stay {} until answered.
+- 10:55 (23rd): B_REVERB_3A = engines + parts joined (~41 rows, 3-4 sources, ~20 comment-only funclets); 3B = CFloatReverbEngine + CSalSwReverb.
+- 11:15 (23rd): B_LINKREPAIR_1 = sound, 8 rows, sheet READY (CSalHrtf.h claimed); engine half = B_LINKREPAIR_2, sheet being made. filter44 has 2222 records (checked in exe). Later: SUnprovenImpulse52 rows 00c70f80 00c705b0 00c71120 00c70750 -> FirFilter.
+- 11:40 (23rd): B_LINKREPAIR_2 = 16 rows (10 allocator, 5 range compressor, 0090d030), sheet LINKREPAIR_ENGINE READY, 3 headers claimed; fable_containers.h before B_STRONG_31B's edit: one after the other. TotalDecompressTime/Data in 3 PDBs -> same kit (00f39ed0).
+- 11:55 (23rd): A agrees to CMemoryAllocator.h replace (tests of 009a0ae0 009f1f90 0122a9a0 run; no g_AllocatorInfo left). NE3_EVENT_SET_1 queued 22:35.
+- 12:05 (23rd): OWNER ANSWER: "Allow all five" (compgen form for 00c69870 00c69880 00c698d0 00c6a280 00c75530 with SDK debug type records). These five rows only. A writes it into EXTRA_RULES.
