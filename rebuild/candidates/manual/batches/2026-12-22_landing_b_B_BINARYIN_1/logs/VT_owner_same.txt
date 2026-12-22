@@ -1,0 +1,1 @@
+00520670 (owner) same verdict as its HEAD object

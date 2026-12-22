@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00520670   RELOCATION_MATCH PASS   LoadHeroStateBinary
+
+WINS: 1
+  00520670 RELOCATION_MATCH CThingManager::?LoadHeroStateBinary@CThingManager@@QAEXAAVCPersistContext@@@Z
+addr       parity           behav  name
+00521620   RELOCATION_MATCH PASS   SaveToGameStateBinary
+
+WINS: 1
+  00521620 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
+addr       parity           behav  name
+00632b90   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn<CCharString,unsigned long,less<unsigned long> >
+
+WINS: 1
+  00632b90 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@VCCharString@@KU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KVCCharString@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@3@@std@@@Z

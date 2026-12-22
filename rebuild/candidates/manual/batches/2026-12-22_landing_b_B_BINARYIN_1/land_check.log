@@ -1,0 +1,85 @@
+[step 0] 11:51:52 +1s
+[step 0b] 11:52:03 +12s
+[step 0e] 11:52:05 +14s
+header snapshot: 7 staged sources / tests (0 new); HDR_AS_HEAD 4 rows
+[step 1] 11:52:06 +15s
+include_gate: 7 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 14 file(s)
+placeholder_gate: 7 staged files, 0 new placeholder identifiers
+[step 1e] 11:52:08 +17s
+header policy: 7 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 11:52:09 +18s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 7
+[step 2] 11:52:09 +18s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 11:52:11 +20s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 838, now 838; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+[step 3d] 11:52:11 +20s
+orphan check: 0 symbols lose their last address
+[step 3b] 11:52:12 +21s
+# residual binders: 0
+[step 4] 11:52:12 +21s
+regrade 7 / 7 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 11:52:24 +33s
+[step 4w] 11:52:24 +33s
+datum witnesses: none
+[step 4p] 11:52:24 +33s
+einit proc anchors: none; einit thunks: none
+[step 5] 11:52:24 +33s
+004312b4 no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+004312b4 no-home debt copy changed: ?ReadSLONG@CDataInputStream@@QAEJXZ
+004312b4 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+0045c95a no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+0045c95a no-home debt copy changed: ?ReadSLONG@CDataInputStream@@QAEJXZ
+0045c95a no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+0046461d no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+0046461d no-home debt copy changed: ?ReadSLONG@CDataInputStream@@QAEJXZ
+0046461d no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+004648a1 no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+004648a1 no-home debt copy changed: ?ReadSLONG@CDataInputStream@@QAEJXZ
+004648a1 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00520670 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00521620 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00632b90 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 20 NOADDR 143 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 6; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 19 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 11:52:37 +46s
+vtgate2: 1 objects with a vftable, 1 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 11:52:39 +48s
+new-self definers (N4_TOOLS3): 5 landed objects outside the kit define 1 of the 1 new selves (orphan cache census)
+strong-definition pre-check: 7 row objects, 23 self hits compiled, 0 clashes, 9 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 6 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 6 new selves (0 homes define no copy, 0 anonymous-namespace), 73 candidate objects read (37 landed compiled, 0 not compilable), 66 define the self: 66 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 11:53:07 +76s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 11:53:07 +76s
+rename equality 00520670: OBJEQ_RENAME PASS (1 map lines, 56 sections, 99 symbols)
+rename equality 00521620: OBJEQ_RENAME PASS (1 map lines, 67 sections, 80 symbols)
+[step 7d] 11:53:09 +78s
+leaf equality 004312b4: LEAFEQ PASS (175 bytes, 5 relocations, map 2 lines)
+leaf equality 0045c95a: LEAFEQ PASS (175 bytes, 5 relocations, map 2 lines)
+leaf equality 0046461d: LEAFEQ PASS (179 bytes, 5 relocations, map 2 lines)
+leaf equality 004648a1: LEAFEQ PASS (144 bytes, 3 relocations, map 2 lines)
+leaf equality 00632b90: LEAFEQ PASS (253 bytes, 12 relocations, map 2 lines)
+[step 7b] 11:53:12 +81s
+owner link: 7 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=3; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=9; LNK2005 symbols or definers gained 0
+[step 8] 11:53:13 +82s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 11:53:25 +94s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 11:53:25 +94s
+[step end] 11:53:25 +94s
+steps (s): 0=11 0b=2 0e=1 1=2 1e=1 1b=0 2=2 3=0 3d=1 3b=0 4=12 4b=0 4w=0 4p=0 5=13 6=2 6b=28 7=0 7c=2 7d=3 7b=1 8=12 9=0 10=0 total=94
+KIT_B_BINARYIN_1_GATES_PASS

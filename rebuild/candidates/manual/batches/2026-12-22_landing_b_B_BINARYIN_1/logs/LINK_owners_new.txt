@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00520670.obj : error LNK2005: "public: void __thiscall CPersistTraits<long>::TransferBinaryIn(class CMemoryDataInputStream &,long &)" (?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z) already defined in 0045c95a.obj
+00521620.obj : error LNK2005: "public: void __thiscall CPersistTraits<long>::TransferBinaryIn(class CMemoryDataInputStream &,long &)" (?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z) already defined in 0045c95a.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_BINARYIN_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
