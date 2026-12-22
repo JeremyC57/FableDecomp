@@ -1,25 +1,16 @@
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-#include "engine/C3DVector.h"
-class CTCCreatureNavigation;
+// PKCTRList<CResourceEntry>::Remove -- the list forwards to its container implementation (+4): container slot 6 (+0x18) Remove(owner, item)
+// Leaf: ?Remove@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AE70, thiscall, `ret 4`.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 8 of the PKCTRList<CResourceEntry> vtable 0x012B41D0. The member is the libpk/PKCTRList.h
+//   slot-8 forwarder (slot map there); the item type is the one of the landed ForEach 0x00C2B0D0 in slot 10 of the same table. Every list instance has its own
+//   byte-identical copy; the table separates them. Was a propagated CTCCreatureNavigation label.
+#include "libpk/PKCTRList.h"
 
-struct Inner {
-    // vtable pointer at +0; slot at +0x18 is the 7th virtual (index 6)
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual bool doReset(CTCCreatureNavigation* self, C3DVector* v);
-};
+struct CResourceEntry;
 
-class CTCCreatureNavigation { public:
-    void* f0;
-    Inner* ParentThing;
-    bool IsNewDestinationGoingToResetNavigation(C3DVector* dest);
-};
-
-bool CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(C3DVector* dest)
+template<class T> void PKCTRList<T>::Remove(T* item)
 {
-    return this->ParentThing->doReset(this, dest);
+    m_pImpl->Remove(this, item);
 }
+
+template void PKCTRList<CResourceEntry>::Remove(CResourceEntry* item);

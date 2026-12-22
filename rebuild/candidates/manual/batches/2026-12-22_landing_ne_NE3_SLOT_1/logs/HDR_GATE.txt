@@ -1,0 +1,8 @@
+NOTE	rebuild/src/compiled/00/4d/gapscan_sub004dac5e_004dac5e.cpp: new local class CTCActionUseKickChicken (no shared header)
+NOTE	rebuild/src/compiled/00/4d/gapscan_sub004dacaa_004dacaa.cpp: new local class CTCCarriedActionUseLamp (no shared header)
+NOTE	rebuild/src/compiled/00/4d/gapscan_sub004dadca_004dadca.cpp: new local class CTCCarriedActionUseFood (no shared header)
+NOTE	rebuild/src/compiled/00/4d/gapscan_sub004dae1d_004dae1d.cpp: new local class CTCCarriedActionUsePotion (no shared header)
+NOTE	rebuild/src/compiled/00/4d/CTCCreatureItemLevitationNymph_vfunc30_004de73e.cpp: new local class CTCCreatureItemLevitationNymph (no shared header)
+NOTE	rebuild/src/compiled/00/72/gapscan_sub007275b0_007275b0.cpp: new local class CTCSimpleAppearanceMorph (no shared header)
+NOTE	rebuild/src/compiled/00/72/gapscan_sub0072a610_0072a610.cpp: new local class CTCActionUseBuyOrSteal (no shared header)
+NOTE	rebuild/src/compiled/00/75/gapscan_sub0075edf0_0075edf0.cpp: new local class CTCCameraPointScripted (no shared header)

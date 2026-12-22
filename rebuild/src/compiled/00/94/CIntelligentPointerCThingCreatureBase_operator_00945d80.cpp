@@ -1,28 +1,20 @@
-// CIntelligentPointer<T>::operator= (pointee unproven; the row is one of 24 byte-identical instance bodies)
-// Leaf: ??4CIntelligentPointer@@QAEPAV0@PAV0@@Z
-// Smart-pointer copy assignment: SetPItem(rhs->GetPItem()); return this;
+// CIntelligentPointer<const CThingBuilding>::operator=(const CIntelligentPointer&) -- copy assignment: SetPItem(other.GetPItem()); return *this
+// Leaf: ??4?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAEAAV0@ABV0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00945D80, thiscall, `ret 4`.
+// Name: ??4 of this instance is in FableWin.pdb's ai_state_group_sit_for_meal.obj, the object of the retail neighbours.
+//   Placement (best guess, rebuild/oracles/placement_guesses.tsv): the operator= bodies of all instances are byte-identical and nothing
+//   references this copy; retail predecessor is a member of the same T.
+// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CBaseIntelligentPointer::SetPItem 0x00A01B90.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
+#include "engine/CIntelligentPointer.h"
 
-class CBaseObject;
-class CBaseIntelligentPointer
+class CThingBuilding;
+
+template <class T> CIntelligentPointer<T>& CIntelligentPointer<T>::operator=(const CIntelligentPointer& other)
 {
-public:
-    CBaseObject* GetPItem() const;          // 0x00A01B50 (Ego_r.pdb)
-    void SetPItem(CBaseObject* item);       // 0x00A01B90 (Ego_r.pdb)
-};
-
-class CThingCreatureBase;
-
-class CIntelligentPointer : public CBaseIntelligentPointer
-{
-public:
-    CIntelligentPointer* operator=(CIntelligentPointer* rhs);
-
-    CThingCreatureBase* m_ptr;
-};
-
-// Out-of-line so the compiler emits the body into the .obj.
-CIntelligentPointer* CIntelligentPointer::operator=(CIntelligentPointer* rhs)
-{
-    this->SetPItem(rhs->GetPItem());
-    return this;
+    SetPItem(other.GetPItem());
+    return *this;
 }
+
+template CIntelligentPointer<const CThingBuilding>& CIntelligentPointer<const CThingBuilding>::operator=(const CIntelligentPointer<const CThingBuilding>& other);

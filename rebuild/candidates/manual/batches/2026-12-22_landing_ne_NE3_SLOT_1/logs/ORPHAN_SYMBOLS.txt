@@ -1,0 +1,1 @@
+?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	00c0f400,00c151e0,00c236a0,00c238c0,00c2ad60,00c2ae70,00c2af60,00c2c010,00c2dd10,00c36800,00c37f90,00c37fb0,00c45160,00c46a30

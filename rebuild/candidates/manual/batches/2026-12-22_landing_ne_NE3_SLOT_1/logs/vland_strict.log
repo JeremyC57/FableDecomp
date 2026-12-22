@@ -1,0 +1,32 @@
+addr       parity           behav  name
+004dac5e   MATCH            PASS   vfunc_31
+004dacaa   MATCH            PASS   vfunc_30
+004dadca   MATCH            PASS   vfunc_30
+004dae1d   MATCH            PASS   vfunc_30
+004de73e   MATCH            PASS   vfunc_30
+00554130   MATCH            PASS   ChangeGraphic
+00554140   MATCH            PASS   UpdateMorph
+00555100   MATCH            PASS   SetGraphicIndex
+00555110   MATCH            PASS   GetGRaphicIndices
+007275b0   MATCH            PASS   vfunc_29
+0072a610   MATCH            PASS   vfunc_28
+0075edf0   WARN STANDIN_LEAF ?GetCameraPointType@CTCCameraPointScripted@@UBE?AW4ECameraPointType@@XZ (catalog CTCCameraPointScripted; names another function)
+0075edf0   MATCH            PASS   CTCCameraPointScripted
+00a3bce0   MATCH            PASS   FUN_00a3bce0
+00a3bcf0   MATCH            PASS   FUN_00a3bcf0
+
+WINS: 14
+  004dac5e MATCH _gapscan::?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseKickChicken@@UBE_NXZ
+  004dacaa MATCH _gapscan::?IsUsableWhileThingPerformingAction@CTCCarriedActionUseLamp@@UBE_NXZ
+  004dadca MATCH _gapscan::?IsUsableWhileThingPerformingAction@CTCCarriedActionUseFood@@UBE_NXZ
+  004dae1d MATCH _gapscan::?IsUsableWhileThingPerformingAction@CTCCarriedActionUsePotion@@UBE_NXZ
+  004de73e MATCH CTCCreatureItemLevitationNymph::?GetMaxNumItems@CTCCreatureItemLevitationNymph@@MBEJXZ
+  00554130 MATCH _gapscan::?ChangeGraphic@CMorphingSprite@NUISystem@@MAEXKM@Z
+  00554140 MATCH _gapscan::?UpdateMorph@CMorphingSprite@NUISystem@@MAEXM@Z
+  00555100 MATCH _gapscan::?SetGraphicIndex@CMorphingSprite@NUISystem@@UAEXK@Z
+  00555110 MATCH _gapscan::?GetGRaphicIndices@CMorphingSprite@NUISystem@@UAEAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@XZ
+  007275b0 MATCH _gapscan::?GetMeshTextureMorphs@CTCSimpleAppearanceMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ
+  0072a610 MATCH _gapscan::?OnActionUse@CTCActionUseBuyOrSteal@@UAEXAAVCThing@@@Z
+  0075edf0 MATCH _gapscan::?GetCameraPointType@CTCCameraPointScripted@@UBE?AW4ECameraPointType@@XZ
+  00a3bce0 MATCH _gapscan::?OnReceiveFirstSample@CBaseRenderer@@UAEXPAUIMediaSample@@@Z
+  00a3bcf0 MATCH _gapscan::?PrepareRender@CBaseRenderer@@UAEXXZ

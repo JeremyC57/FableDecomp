@@ -1,0 +1,79 @@
+addr       parity           behav  name
+00668c70   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_00668c70
+0066c110   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_0066c110
+006892c0   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_006892c0
+0069c480   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_0069c480
+006a6ad0   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_006a6ad0
+006b2550   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_006b2550
+00718890   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_00718890
+00861800   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_00861800
+00918fb0   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_00918fb0
+00936770   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_00936770
+0093e830   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_0093e830
+0093ed60   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_0093ed60
+0093fa50   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_0093fa50
+00940550   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_00940550
+009407a0   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_009407a0
+00943a60   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_00943a60
+00945d80   RELOCATION_MATCH PASS   CIntelligentPointer_Assign_00945d80
+00c0f400   WARN STANDIN_LEAF ?Remove@?$PKCTRList@UCDriverGroup@@@@UAEXPAUCDriverGroup@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c0f400   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c151e0   WARN STANDIN_LEAF ?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c151e0   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c236a0   WARN STANDIN_LEAF ?Remove@?$PKCTRList@VCSoundControl@@@@UAEXPAVCSoundControl@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c236a0   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c238c0   WARN STANDIN_LEAF ?Remove@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAUCSoundEventEntry@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c238c0   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c2ad60   WARN STANDIN_LEAF ?Remove@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c2ad60   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c2ae70   WARN STANDIN_LEAF ?Remove@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c2ae70   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c2af60   WARN STANDIN_LEAF ?Find@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@PBU2@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c2af60   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c2c010   WARN STANDIN_LEAF ?Remove@?$PKCTRList@VCSoundEmitter@@@@UAEXPAVCSoundEmitter@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c2c010   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c2dd10   WARN STANDIN_LEAF ?Find@?$PKCTRList@UCSegment@@@@UAEPAUCSegment@@PBU2@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c2dd10   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c36800   WARN STANDIN_LEAF ?Remove@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAVCAmbientEmitter@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c36800   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c37f90   WARN STANDIN_LEAF ?Find@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@PBV2@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c37f90   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c37fb0   WARN STANDIN_LEAF ?Remove@?$PKCTRList@VCAmbientSource@@@@UAEXPAVCAmbientSource@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c37fb0   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c45160   WARN STANDIN_LEAF ?Remove@?$PKCTRList@VCAmbientEvent@@@@UAEXPAVCAmbientEvent@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c45160   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+00c46a30   WARN STANDIN_LEAF ?Remove@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z (catalog CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation; names another function)
+00c46a30   MATCH            PASS   IsNewDestinationGoingToResetNavigation
+
+WINS: 31
+  00668c70 RELOCATION_MATCH _global::??4?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QAEAAV0@ABV0@@Z
+  0066c110 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCThingSoundEmitter@@@@QAEAAV0@ABV0@@Z
+  006892c0 RELOCATION_MATCH _global::??4?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAEAAV0@ABV0@@Z
+  0069c480 RELOCATION_MATCH _global::??4?$CIntelligentPointer@$$CBVCThingGameObject@@@@QAEAAV0@ABV0@@Z
+  006a6ad0 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z
+  006b2550 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCThingMarker@@@@QAEAAV0@ABV0@@Z
+  00718890 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@QAEAAV0@ABV0@@Z
+  00861800 RELOCATION_MATCH _global::??4?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAEAAV0@ABV0@@Z
+  00918fb0 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCThingGameObject@@@@QAEAAV0@ABV0@@Z
+  00936770 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCThingDeadCreature@@@@QAEAAV0@ABV0@@Z
+  0093e830 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCVillageTaskTorch@@@@QAEAAV0@ABV0@@Z
+  0093ed60 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAEAAV0@ABV0@@Z
+  0093fa50 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QAEAAV0@ABV0@@Z
+  00940550 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCVillageTaskPickCrops@@@@QAEAAV0@ABV0@@Z
+  009407a0 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCVillageTaskHorn@@@@QAEAAV0@ABV0@@Z
+  00943a60 RELOCATION_MATCH _global::??4?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAEAAV0@ABV0@@Z
+  00945d80 RELOCATION_MATCH _global::??4?$CIntelligentPointer@$$CBVCThingBuilding@@@@QAEAAV0@ABV0@@Z
+  00c0f400 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@UCDriverGroup@@@@UAEXPAUCDriverGroup@@@Z
+  00c151e0 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z
+  00c236a0 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@VCSoundControl@@@@UAEXPAVCSoundControl@@@Z
+  00c238c0 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAUCSoundEventEntry@@@Z
+  00c2ad60 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z
+  00c2ae70 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z
+  00c2af60 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@PBU2@@Z
+  00c2c010 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@VCSoundEmitter@@@@UAEXPAVCSoundEmitter@@@Z
+  00c2dd10 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@UCSegment@@@@UAEPAUCSegment@@PBU2@@Z
+  00c36800 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAVCAmbientEmitter@@@Z
+  00c37f90 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@PBV2@@Z
+  00c37fb0 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@VCAmbientSource@@@@UAEXPAVCAmbientSource@@@Z
+  00c45160 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@VCAmbientEvent@@@@UAEXPAVCAmbientEvent@@@Z
+  00c46a30 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z
