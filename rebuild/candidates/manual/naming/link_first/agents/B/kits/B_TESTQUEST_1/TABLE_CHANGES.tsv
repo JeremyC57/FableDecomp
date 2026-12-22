@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CElement28_004a89d0@@QAE@ABU0@@Z	004a89d0	004adf40	respell_batch B_TESTQUEST_1: every binder of this spelling is respelt (004adf40)
+delete	?InsertGrow@CRetailVector_CElement28_004a89d0@@QAEXPAUCElement28_004a89d0@@ABU2@ABUSScalarTag@@K_N@Z	004adb50	004adf40	respell_batch B_TESTQUEST_1: every binder of this spelling is respelt (004adf40)
+add	?push_back@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEXABVCTestQuest@@@Z	004adf40	004adf40	respell_batch B_TESTQUEST_1: the PDB spelling, bound by 004adf40

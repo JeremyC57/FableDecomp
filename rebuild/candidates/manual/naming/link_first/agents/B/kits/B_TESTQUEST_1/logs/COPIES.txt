@@ -1,0 +1,14 @@
+004a89d0 selection 2 1 DIFF size 87 87 same DIFFERENT
+004a0d90 selection 2 2 same size 87 87 same IDENTICAL
+004aa060 selection 2 2 same size 87 87 same IDENTICAL
+004aa0d0 selection 2 2 same size 87 87 same IDENTICAL
+0061ad60 selection 2 2 same size 87 87 same IDENTICAL
+00623c80 selection 2 2 same size 87 87 same IDENTICAL
+00624330 selection 2 2 same size 87 87 same IDENTICAL
+00624760 selection 2 2 same size 87 87 same IDENTICAL
+00624880 selection 2 2 same size 87 87 same IDENTICAL
+00624a30 selection 2 2 same size 87 87 same IDENTICAL
+00624c90 selection 2 2 same size 87 87 same IDENTICAL
+00624fc0 selection 2 2 same size 87 87 same IDENTICAL
+006251c0 selection 2 2 same size 87 87 same IDENTICAL
+00625440 selection 2 2 same size 87 87 same IDENTICAL
