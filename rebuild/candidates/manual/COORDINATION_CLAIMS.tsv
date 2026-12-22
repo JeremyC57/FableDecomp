@@ -2562,3 +2562,4 @@ date	account	item	kind	status	note
 2026-12-22	B	005beaf5,005bdec1,00a0a940,00c1ba20,00c1bb80,00c1bba0,00c12940,007f9e70,007f9f00,007f9ff0,007fa0e0,007fa160,007fa450,007faa20,0080a140,00c19cb0,00c19d20,00c19d90,00c19b70,00c19c10,00c133d0,00c19ad0,00c199a0,00c11ac0,008771a0	naming	claimed	strong-copy kits B_STRONG_31 / B_STRONG_32: binders and unit members
 2026-12-22	B	00c1ba20,00c1bb80,00c1bba0,007f9e70,007f9f00,007f9ff0,007fa0e0,007fa160,007fa450,007faa20,0080a140	naming	released	not edited: SOUNDPARAMS matches with them declared; TARGETSORT waits for a header kit (0x007F9E70 is a header inline in both PDBs)
 2026-12-22	B	00c28870,012134d1	naming	claimed	B_LOGICERROR_1: 0x00C28870's hand-written logic_error copies and its unwind row (0x00C28870 lands first with B_STRONG_30)
+2026-12-22	B	005c2086	naming	claimed	SR3:CATEGORY: constructor of NInventory::CCategory, hold lifted by the owner's class-rename decision (builder B4, wave 2)
