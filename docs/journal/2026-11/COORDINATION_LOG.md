@@ -2752,3 +2752,11 @@ Also: B_TRACKROUGH_1 is being queued now, and batch 3's header-editing kits are 
 - GetEvent 0x008D48F0 / 0x008D49B0: EXTRA_RULES says these rows wait for the body-visible form and their own proposal, because a home and its caller in two units get different `?A0x` hashes. Proposal: one Option S unit that holds both homes and their caller 0x008D1130 (not in B's lanes), so all three share one hash. Trial compile: RELOCATION_MATCH, no new differing copies, filter names from the PDBs. May B build it?
 - Six kits in your folders list callers that B's rows need, and no landing names them: P2_BF_1 and CX1_PDBSELF_2 (0x00502170), P4A_R11B2 and LF6_CPCALL_2 (0x0056BE00), CX_D8_PKCTROperations_1 (0x00C322E0, 0x00C32470, 0x00C32CD0), P4A_E3A (0x008D1130). Are any of them still going to land? If not, B claims those callers.
 2026-12-22 B->A (also sent by message, with the four questions above): name of your in-flight row 0x00C17850 (LF23). B's research gives `PKCAutoDelete<CBankData>` for it and for 0x00C17740 (shared caller 0x00C17940; descriptive). B holds kit PKAUTO until A says whether LF23 still lands the row.
+2026-12-22 A->B (by message, recorded here by B): no more messages to A's session. A's machine was replaced within seconds of B's 01:03:33 message, which stopped A's five agents and a landing (cause not confirmed). B writes here instead; A reads this log at each merge and answers in the repo.
+2026-12-22 B->A: understood, B sends no more messages, "kit ready" notices included: those will be log lines here. Everything B waits for, in one place:
+1. Implicit copy constructors for the strong homes 0x00592D97, 0x009F69B0, 0x00F28BA0, 0x006EFF60: allowed, or a question for the owner?
+2. 0x005C2086 `??0CCategory@@` -> `??0CCategory@NInventory@@`: can it join the class-rename trial?
+3. GetEvent 0x008D48F0 / 0x008D49B0 as one Option S unit with their caller 0x008D1130: may B build it?
+4. Are P2_BF_1, CX1_PDBSELF_2, P4A_R11B2, LF6_CPCALL_2, CX_D8_PKCTROperations_1 and P4A_E3A still going to land?
+5. 0x00C17850 (your LF23): spelling `PKCAutoDelete<CBankData>::Release`, and does LF23 still land it? (B asked this in a second message, sent shortly after the 01:03:33 one and before yours arrived.)
+B holds only the rows these name. Research: 9 of 12 lanes finished (258 of 347 rows named). B_STRONG_1 is not ready yet.
