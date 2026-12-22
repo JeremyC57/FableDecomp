@@ -71,7 +71,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -568,11 +568,16 @@ if [ -s $NR/RENAME.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_new; plan $L/
 step 7d
 # 7d. (naming kits n02+) LEAFEQ.tsv (address head_leaf new_leaf [map_old map_new [reloc_offset_hex, __real@ constants only]]): for a port whose class model changes (so 7c's whole-object
 #     equality does not apply), the graded function's own COMDAT recompiled from the new text equals HEAD's: size, characteristics, raw bytes and
-#     relocations under the map (the leaf pair plus every callee pair of its LEAFEQ lines), tools/leafeq.py. The rest of the object is covered by 4-7b.
+#     relocations under the map (the leaf pair plus every callee pair of its LEAFEQ lines), tools/leafeq.py (leafeq_eh.py for EH funclet rows). The rest of the object is covered by 4-7b.
 #     (P4B_TOOLS_AL, ruling R1c) leafeq.py gets the row address as --retail-addr: a difference in the section alignment bits alone is
 #     accepted only when bytes, relocations and every other characteristic bit are equal, the retail address is a multiple of the new
 #     alignment and not of HEAD's, and the row's step-4 grade equals HEAD's (reloc_audit.tsv); each accept prints a verdict line
 #     (LEAFEQ_R1C.txt). Anything else stays a stop.
+# (A and B, 2026-12-22) HOME_CHANGE.tsv (address, from, to, rule): every line has to fit the COMDAT selections measured in the row's HEAD and new object, and
+# step 6b's strong-definition check has to be clean for the row. The file only states a change; for now the five reverb rows and nothing else
+if [ -f $NR/HOME_CHANGE.tsv ]; then : > $L/home_change_in.tsv
+  for a in $(awk -F'\t' 'NR>1{print $1}' $NR/HOME_CHANGE.tsv | tr -d '\r' | grep -xE '[0-9a-f]{8}'); do printf '%s\t%s\t%s\t%s\t%s\n' $a $L/own_head/$a.obj $L/lv/${a:0:2}/${a:2:2}/$a/$a.obj "$(pkhleaf $a)" "$(pkleaf $a)" >> $L/home_change_in.tsv; done
+  python3 $KT/home_change.py $NR $L/home_change_in.tsv $L/STRONGDEF.txt > $L/HOME_CHANGE.txt 2>&1 || { cat $L/HOME_CHANGE.txt; stop "HOME_CHANGE.tsv"; }; cat $L/HOME_CHANGE.txt; fi
 if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/owners.txt > $L/own_leq/plan.tsv
   { grep -P "^($(cut -f1 $NR/LEAFEQ.tsv | grep -P '^[0-9a-f]{8}$' | sort -u | paste -sd'|' | grep . || echo NONE))\t" $L/own_leq/plan.tsv || true; } > $L/own_leq/pre.tsv; ccpre $L/own_leq/pre.tsv $L/own_leq
   while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv || continue
@@ -585,7 +590,15 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/
     # (R-B2-1, 2026-12-20) a kit's DATA_ADDEND.tsv (old\tnew data spellings) lets leafeq accept a data relocation whose spelling and addend
     # change together when both resolve to the same retail byte (reloc_bindings at HEAD plus the kit's tree); the step-4 grade must stay.
     DA=""; if [ -f $NR/DATA_ADDEND.tsv ]; then { cat $L/reloc_bindings_head.tsv; tail -n +2 rebuild/oracles/reloc_bindings.tsv; } > $L/own_leq/bind_$a.tsv; DA="--data-addend $NR/DATA_ADDEND.tsv $L/own_leq/bind_$a.tsv"; fi
-    python3 $KT/leafeq.py --retail-addr $a $DA $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
+    # (B and A, 2026-12-22) an EH funclet row whose parent has its own LEAFEQ.tsv line, or is a thin row or the unit of OPTION_S.tsv, is compared with --eh
+    # (the parent's section and the sections tied to it, where the funclet stands; exact alignment, no accepts; the parent's map lines count too); any other funclet row in LEAFEQ.tsv is a stop. One rule: funclet_row.py
+    git show "HEAD:rebuild/src/compiled/$src" > $L/own_leq/src_$a.txt 2>/dev/null || stop "leafeq $a: no source at HEAD ($src)"
+    EH=$(python3 $KT/funclet_row.py $a $L/own_leq/src_$a.txt rebuild/src/compiled/$src $NR $L/self_symbols_head.tsv "$hl" 2>&1) || stop "leafeq $a: $EH"
+    LEQ="--retail-addr $a $DA"; [ -z "$EH" ] || LEQ=$EH
+    # LEAFEQ_SITE.tsv (address, section, offset, head_name, new_name): one relocation of a row's own funclet whose old name stands for two retail functions; only with --eh (kit/leafeq_site.py)
+    if [ -n "$EH" ] && [ -f $NR/LEAFEQ_SITE.tsv ]; then git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/own_leq/bind_head.tsv || stop "reloc_bindings at HEAD"
+      LEQ="$EH --site $a $FABLE_EXE $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv"; fi
+    python3 $KT/leafeq.py $LEQ $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
     if grep -q '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt; then
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
       hg=$(headgrade "$a" "$src")
@@ -598,6 +611,7 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/
       [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: R1c alignment accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
       echo "leaf equality $a: $(grep '^LEAFEQ_R1C' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
     echo "leaf equality $a: $(tail -1 $L/LEAFEQ_$a.txt)"; done < $L/own_leq/plan.tsv; rm -rf $L/own_leq; fi
+if [ -f $NR/LEAFEQ_SITE.tsv ]; then python3 $KT/leafeq_site.py $NR $L > $L/LEAFEQ_SITE.txt 2>&1 || { cat $L/LEAFEQ_SITE.txt; stop "LEAFEQ_SITE.tsv"; }; cat $L/LEAFEQ_SITE.txt; fi   # every line used, the README names both functions
 step 7b
 # 7b. the owner ports against the landed definers of what their new objects define, v HEAD's owner objects with the same definers
 if [ -n "$owners" ]; then mkdir -p $L/odef; plan $NR/OWNER_DEFINERS.txt > $L/odef/plan.tsv
