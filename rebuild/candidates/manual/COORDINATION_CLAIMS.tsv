@@ -2802,3 +2802,12 @@ date	account	item	kind	status	note
 2026-12-22	B	00c21f30,00c133d0	naming	released	to A: NE3_EVENT_SET_1
 2026-12-22	B	rebuild/include/engine/CTCActivationReceptorBase.h	naming	claimed	B_CALLTARGETS_2: add-only opt-in FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ADDTRIGGER
 2026-12-22	B	00a5dee0	naming	released	B_CALLTARGETS_1: its present name is right, no edit needed
+2026-12-22	B	009bdbe0	naming	claimed	B_DELDTOR_3: constructor of CThreadedFileCallback, strong against pick-any
+2026-12-22	B	rebuild/include/engine/CEngineManager.h	naming	claimed	B_OWN_3: add-only opt-in, off by default, no layout change
+2026-12-22	B	rebuild/include/engine/CGraphicFrame.h	naming	claimed	B_OWN_3: add-only opt-in, off by default, no layout change
+2026-12-22	B	rebuild/include/engine/CTCCreatureOpinionOfHero.h	naming	claimed	B_OWN_3: add-only opt-in, off by default, no layout change
+2026-12-22	B	rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h	naming	claimed	B_OWN_3: add-only opt-in, off by default, no layout change
+2026-12-22	B	rebuild/include/engine/CEnginePrimitiveRenderer.h	naming	claimed	B_OWN_3: add-only opt-in, off by default, no layout change
+2026-12-22	B	rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h	naming	claimed	B_OWN_3: add-only opt-in, off by default, no layout change
+2026-12-22	B	rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h	naming	claimed	B_OWN_3: add-only opt-in, off by default, no layout change
+2026-12-22	B	00581266,005810da	naming	claimed	B_OWN_3: call chain of 005813a0
