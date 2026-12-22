@@ -1,9 +1,0 @@
-address	field	old	new
-00453327	name	_global::StdList_Dtor_00453327	std::vector<CLensFlareElementDef>::~vector<CLensFlareElementDef>
-0045334a	name	_global::StdList_Dtor_0045334a	std::vector<CEngineLocalDetailLayerDef>::~vector<CEngineLocalDetailLayerDef>
-004df907	name	_global::StdList_Dtor_004df907	std::vector<CShopItemDef>::~vector<CShopItemDef>
-004e1b08	name	_global::StdList_Dtor_004e1b08	std::vector<std::pair<CIntelligentPointer<CThing>, long>>::~vector<std::pair<CIntelligentPointer<CThing>, long>>
-004e40a0	name	_global::StdList_Dtor_004e40a0	std::vector<CCountedPointer<CTCLightningNode::CLightningBranch>>::~vector<CCountedPointer<CTCLightningNode::CLightningBranch>>
-008ee900	name	sub_008ee900	Mass::~Mass
-00a11810	name	sub_00a11810	CPhysicsMeshObject::GetAllDummyObjectNames
-00aad110	name	sub_00aad110	CWaveLoader::CWaveLoader

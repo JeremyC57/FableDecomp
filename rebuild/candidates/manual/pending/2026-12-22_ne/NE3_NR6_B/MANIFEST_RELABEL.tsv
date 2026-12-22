@@ -1,9 +1,0 @@
-address	module	name	manifest_name_now	manifest_module_now
-00453327	std::vector<CLensFlareElementDef>	~vector<CLensFlareElementDef>	StdList_Dtor_00453327	_global
-0045334a	std::vector<CEngineLocalDetailLayerDef>	~vector<CEngineLocalDetailLayerDef>	StdList_Dtor_0045334a	_global
-004df907	std::vector<CShopItemDef>	~vector<CShopItemDef>	StdList_Dtor_004df907	_global
-004e1b08	std::vector<std::pair<CIntelligentPointer<CThing>, long>>	~vector<std::pair<CIntelligentPointer<CThing>, long>>	StdList_Dtor_004e1b08	_global
-004e40a0	std::vector<CCountedPointer<CTCLightningNode::CLightningBranch>>	~vector<CCountedPointer<CTCLightningNode::CLightningBranch>>	StdList_Dtor_004e40a0	_global
-008ee900	Mass	~Mass	sub_008ee900	_global
-00a11810	CPhysicsMeshObject	GetAllDummyObjectNames	sub_00a11810	_global
-00aad110	CWaveLoader	CWaveLoader	sub_00aad110	_global
