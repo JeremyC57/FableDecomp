@@ -1,0 +1,3 @@
+# CSoundPlayParameters: drafts for account A (NE3)
+
+Eight units of our set-aside kit B_STRONG_31 (builder B7), for the kit that does the whole class. The file name is the row. B7's kit notes record them as matching on an older base. They have not been compiled on the current FullDecomp, and B7's patch for 0x00C1BC90 and 0x00C12940 no longer applies there, so compare both with HEAD's text first. No gate has seen them. 0x00C1BC90 holds the bodies of the six setters 0x00C1BBC0 to 0x00C1BC10, which are Option S include rows of it. 0x00C12940 is a caller. The names are descriptive (libpk has no PDB): lines for descriptive_names.tsv are needed. Research sheet: state/STRONG/research/sheets/SOUNDPARAMS_GET.

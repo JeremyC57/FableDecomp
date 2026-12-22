@@ -2781,3 +2781,5 @@ date	account	item	kind	status	note
 2026-12-22	B	00a632f0	naming	claimed	B_DELDTOR_2: slot 3 of 0129da5c, given by A 19:17
 2026-12-22	B	004dd7ea	naming	claimed	B_STLHOMES_1: caller of 004da6c8 (respell)
 2026-12-22	B	00cac260,00ca5510,00ca8ec0,00ca8e70	naming	claimed	B_DSHOW_2: input pin group (called by 00ca6a30)
+2026-12-22	B	00c1bbc0,00c1bbd0,00c1bbe0,00c1bbf0,00c1bc00,00c1bc10,00c12940	naming	released	to A (NE3): the rest of CSoundPlayParameters; drafts in agents/B/handover/soundparams
+2026-12-22	B	rebuild/include/engine/CRendererInputPin.h	naming	claimed	B_DSHOW_2: new header
