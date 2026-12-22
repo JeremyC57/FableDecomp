@@ -8,6 +8,48 @@ import re
 import struct
 
 
+def stored(pe):
+    """Data addresses that an instruction `mov dword ptr [reg+d], imm32` (C7 /0) writes into an object. Every table with type information
+    is stored that way and no word inside one is (store_check), so a stored address is where a table starts."""
+    out = set()
+    for nm, lo, vs, rs, rp in pe.secs:
+        if nm != ".text":
+            continue
+        b = pe.b[rp:rp + rs]
+        i = b.find(b"\xc7")
+        while i >= 0:
+            m = b[i + 1] if i + 12 < len(b) else 0xFF
+            md, rm = m >> 6, m & 7
+            if not m & 0x38 and md != 3:
+                k = 2 + (rm == 4) + (4 if md == 0 and (rm == 5 or rm == 4 and b[i + 2] & 7 == 5) else (0, 1, 4)[md])
+                v = struct.unpack_from("<I", b, i + k)[0]
+                if pe.region(v) in (".rdata", ".data"):
+                    out.add(v)
+            i = b.find(b"\xc7", i + 1)
+    return out
+
+
+def store_check(pe, starts, st):
+    """(tables with type information, how many are stored, code words behind their first slot, how many of those words are stored)"""
+    n = bad = 0
+    for t in starts:
+        k = 1
+        while pe.region(pe.u32(t + 4 * k) or 0) == ".text" and t + 4 * k not in starts:
+            n += 1
+            bad += t + 4 * k in st
+            k += 1
+    return len(starts), len(set(starts) & st), n, bad
+
+
+def length(pe, t, starts, known):
+    """Slots of retail's table at t: it ends before the next known table or at the first word that is not the address of a landed row
+    (known: set of addresses; every call target in the objects is one)."""
+    k = 0
+    while (pe.u32(t + 4 * k) or 0) in known and (k == 0 or t + 4 * k not in starts):
+        k += 1
+    return k
+
+
 def tables(pe):
     secs = [(lo, pe.b[rp:rp + rs]) for nm, lo, vs, rs, rp in pe.secs if nm in (".rdata", ".data")]
     td = collections.defaultdict(list)

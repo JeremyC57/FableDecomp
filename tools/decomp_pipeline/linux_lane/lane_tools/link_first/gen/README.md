@@ -13,6 +13,10 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `gen_vendor_objs.py` | vendor objects (CODA, LZO, zlib) behind names no library defines; written only when `lib_verify.py` says MATCH |
 | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
 | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
+| `gen_cut.py` | build-only object copies with one definition per name (the home row's), and the tables no object has right, written from the exe |
+| `coffedit.py`, `pdbslots.py` | its COFF writer; slot counts of class tables from a PDB |
+| `check_link.py` | plays the link from the objects on disk and follows every use to its function; `--map` compares with the real linker |
+| `test_cut.py` | the real linker on a few objects before and after the cut, and two deliberate mistakes |
 | `gen_dropped.py` | objects to leave out because a library member gives the same code: by rule, with the `lib_verify.py` proof per object |
 | `gen_alias.py` | aliases from a name to the landed row at the address retail holds at every use; the rest listed with its reason |
 | `check_alias.py` | the aliases against the census (a second reading of retail by other code); `--break N` must fail |
@@ -45,17 +49,35 @@ real linker resolves some refused names without a message (`__imp__GetLocalTime@
 to be fixed in the row. `wrong_uses.tsv` lists calls that use a proven library name where retail calls something else, `wrong_slots.tsv`
 vftables in objects that say `_purecall` where retail has a function, `data_twins.tsv` other names of the C runtime's variables.
 
-Slots and compiler-made code, after the steps above (`gen_dropped.py` needs `FABLE_THIRDPARTY` for the zlib and LZO proof; without it those objects are kept).
-Open point: an alias whose only readable uses are table slots is as good as the object's table model; such aliases (part of the 4,690 the census does not read) are to be split off:
+Slots, tables and one definition per name, after the steps above (`gen_dropped.py` needs `FABLE_THIRDPARTY` for the zlib and LZO proof;
+without it those objects are kept). `$COMMON` = `--exe "$FABLE_EXE" --root $FABLE_ROOT --rows $LP/rows.tsv --self $LP/self.tsv`,
+`$LOOSE` = `--loose $OUT/vendor/lzo1x_f1.obj --loose $OUT/vendor/inflate.obj`:
 
 ```
-python3 $G/gen_dropped.py --exe "$FABLE_EXE" --root $FABLE_ROOT --rows $LP/rows.tsv --self $LP/self.tsv --objdir $LP/obj --coff $LP/coff.tsv \
-  --members $OUT/check/members.tsv --loose $OUT/vendor/lzo1x_f1.obj --loose $OUT/vendor/inflate.obj --out $OUT/dropped
-python3 $G/gen_alias.py --exe "$FABLE_EXE" --root $FABLE_ROOT --uses $OUT/uses.tsv --unresolved $LP/unresolved.tsv --coff $LP/coff.tsv \
-  --rows $LP/rows.tsv --self $LP/self.tsv --objdir $LP/obj --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt --out $OUT/alias
+python3 $G/gen_dropped.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --members $OUT/check/members.tsv $LOOSE --out $OUT/dropped
+tail -n +2 $LP/unresolved.tsv | cut -f2 > $OUT/unres_names.txt                          # the names that need an address
+python3 $G/uses.py $LP/obj $LP/rows.tsv $LP/self.tsv "$FABLE_EXE" +$OUT/unres_names.txt $OUT/uses_all.tsv
+python3 $G/gen_alias.py $COMMON --uses $OUT/uses_all.tsv --defined --unresolved $LP/unresolved.tsv --coff $LP/coff.tsv --objdir $LP/obj \
+  --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt --out $OUT/alias
 python3 $G/check_alias.py $FABLE_ROOT $LP/rows.tsv $CENSUS $OUT/alias/names_alias.tsv
 python3 $G/vft_census.py $LP/obj $LP/rows.tsv $LP/self.tsv "$FABLE_EXE" $OUT/alias/names_alias.tsv $OUT/check/names.tsv $FABLE_ROOT $OUT/vft \
-  --dropped $OUT/dropped/dropped.txt          # reads coff.tsv beside rows.tsv
-python3 $G/link_counts.py $LP $OUT $FABLE_ROOT
+  --dropped $OUT/dropped/dropped.txt                                       # reads coff.tsv beside rows.tsv
+python3 $G/gen_cut.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --alias $OUT/alias --vft $OUT/vft --libnames $OUT/check/names.tsv \
+  --dropped $OUT/dropped/dropped.txt $LOOSE --pdb <Ego_r.pdb> --pdb <Ego_d.pdb> --pdb <FableWin.pdb> --out $OUT/cut     # 155 MB of objects
+python3 $G/check_link.py $COMMON --objdir $LP/obj --objs $OUT/cut/objs.txt --alias $OUT/cut/alias.rsp --libnames $OUT/check/names.tsv $LOOSE \
+  --dropped $OUT/dropped/dropped.tsv --out $OUT/link                       # add --map link.map after a real link
 python3 $G/test_slots.py $LP $OUT $FABLE_ROOT $CENSUS <work folder>
+python3 $G/test_cut.py ...                                                 # the real linker on a few objects, see its header
 ```
+
+What link.exe 7.10 does, tested with small objects: names used only in a copy it throws away are still reported, so the copy must leave the
+object; it does not follow a chain of aliases (`a=b`, `b=c`), so `a` gets `c` itself; an alias on the command line and one inside an
+object for the same name do not collide.
+
+Where a retail table starts and ends: every table is stored into an object by `mov dword ptr [reg+d], imm32`, and no word inside one is
+(all 2,665 tables with type information, `rtti.stored`); so the next stored address bounds a table. `tables_norightcopy.tsv` is the list for
+repairing the rows (committed as `rebuild/candidates/manual/naming/link_first/LINK_TABLES.tsv`: names and addresses only).
+
+Known differences from retail: no type locators (the word before a table is reserved, zero; the exe imports neither `__RTDynamicCast` nor
+`__RTtypeid`). `tables_open.tsv` lists the tables whose object copies stay although none is right, `shared.tsv` the names that several rows claim: each of
+those rows keeps its definition (some are reported as LNK2005, `double.tsv` of check_link.py), and nothing can be bound to them by name.

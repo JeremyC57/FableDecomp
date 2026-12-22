@@ -4,11 +4,13 @@ Counts only: which copies of each virtual table in the objects equal retail's ta
 nothing about the others, so a wrong copy that wins gives a wrong game.
 
 The retail address of a table name: every verified place in code that points at `??_7X` (row, copy, via of uses.py) and retail's
-type information. The retail table ends before the next known table or at the first word that is not the address of a landed row (every
+type information. The retail table ends before the next known table (type information, code, or an address that code stores into an
+object: rtti.stored) or at the first word that is not the address of a landed row (every
 call target in the objects is one). Words that end a table and still lie inside the code section are printed: text, or a missing row.
 A slot of a copy is right when the function its name means in the link sits at the address retail's slot holds:
   the name is the self symbol of one landed row / an alias of gen_alias.py / a library function, at that address; or the function is
-  defined in the same object and its bytes equal retail's there (compiler-made destructors without a row).
+  defined in the same object, its bytes equal retail's there, and all objects that define the name have the same bytes (else the
+  link may take another copy).
 A slot name that several rows share, or that has no address, does not count as right. A table is right when it has retail's number of
 slots and every slot is right.
 Writes vft_copies.tsv (name, object, addresses, slots here / retail, verdict, first problem) and vft_names.tsv (per name)."""
@@ -50,6 +52,8 @@ def meaning(sym):
     b = L.blank(sym)
     a = G["addrs"].get(b, ())
     if len(a) == 1:
+        if (G["home"].get(next(iter(a))), sym) not in G["ext"] and next(iter(a)) not in G["librows"]:
+            return None, "not external in its object"
         return int(next(iter(a)), 16), "row"
     if len(a) > 1:
         return None, "name of %d rows" % len(a)
@@ -85,8 +89,10 @@ def tables(o):
                         bad, w = bad or f"slot {k}: no symbol", "none"
                     else:
                         s = idx[r[1]]
+                        e = ob.weak.get(r[1])                            # a weak ??_EX counts when some object defines it
+                        s = (e,) + s[1:] if e in G["variants"] else s
                         a, w = meaning(s[0])
-                        if a != t and s[1] > 0:                          # defined here: its own bytes at retail's address
+                        if a != t and s[1] > 0 and len(G["variants"].get(s[0], ())) < 2:                          # defined here: its own bytes at retail's address
                             if got is None:
                                 got, _ = U.places(o, ob)
                             if any(p[1] == t and p[4] is None for p in got.get((s[1], s[2]), ())):
@@ -130,10 +136,18 @@ def main(argv):
                 va[nm].add(t)
                 ev[nm][(t, "code")] += 1
     G["vaddr"], G["rt"] = va, names
-    allt = set(starts) | {t for s in va.values() for t in s}
+    G["home"] = {r: o for o, rs in G["covers"].items() for r in rs}
+    G["librows"] = {"%08x" % t for t in claims}
+    G["variants"], G["ext"] = collections.defaultdict(set), set()
+    homes = set(G["home"].values())
+    allt = rtti.stored(pe) | set(starts) | {t for s in va.values() for t in s}
     seen = set()
     for l in open(os.path.join(os.path.dirname(argv[1]), "coff.tsv"), encoding="utf-8", errors="replace"):
-        q = l.split("\t", 3)
+        q = l.split("\t")
+        if q[1] == "D" and q[3].startswith(".text") and q[0] not in drop:
+            G["variants"][q[2]].add((q[5], q[6]))
+            if q[0] in homes:
+                G["ext"].add((q[0], q[2]))
         if q[1] == "D" and q[2].startswith("??_7") and rtti.expand(q[2]) in names:
             t = names[rtti.expand(q[2])]
             seen.add(q[2])
@@ -141,9 +155,7 @@ def main(argv):
             ev[q[2]][(t, "rtti")] += 1
     G["length"], known, odd = {}, {int(r, 16) for r in L.read_rows(argv[1])}, collections.Counter()
     for t in allt | {x for s in va.values() for x in s}:
-        k = 0
-        while (pe.u32(t + 4 * k) or 0) in known and (k == 0 or t + 4 * k not in allt):
-            k += 1
+        k = rtti.length(pe, t, allt, known)
         w = pe.u32(t + 4 * k) or 0
         if pe.region(w) == ".text" and t + 4 * k not in allt:
             odd["%08x" % w] += 1
