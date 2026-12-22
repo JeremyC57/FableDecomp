@@ -1,0 +1,12 @@
+# Notes for the builders (main)
+- SR1 ROUTES.tsv / README.md still list three rulings as pending: all three are settled, see SHARED.md. Do not run SR1/tools/mkprop.py (it would undo PROVEN on 00593800 / 0059382b).
+- 0057a3a2 (marriage group): the copy in 00580928 equals retail, but comdat_cmp against the home was NOT run. The kit must show IDENTICAL before the home becomes pick-any (rule 3).
+- SR12: 007a16f0 and 004fe630 are not solved: not for a kit. TARGETSORT keeps one differing copy (007f9660) that landed 008098b0 already emits: say so in the README.
+- On hold for A's answer: strong copy constructors 00592d97, 009f69b0, 00f28ba0 (SR2).
+- SR3 R1: 0061a8a0 strong to pick-any: allowed (rule 3 form (b): guarded header body + address helper; copies must be comdat_cmp IDENTICAL).
+- SR3 R2: 006eff60 implicit CProng copy constructor: same open question as SR2's three; on hold for A.
+- SR3 R3: 005c2086 ??0CCategory@@ -> ??0CCategory@NInventory@@: a constructor class rename; asked A (class-rename trial). On hold.
+- SR3 R4: CreateActiveEntityScript stays PROTECTED (every landed CEntityScriptBinding<T> override is MAE). Do not make it public. For caller 00cb8960 use a guarded add-only `friend` opt-in instead: access and mangling stay as they are. Untried: regrade.
+- SR3 0052c300 group: re-port 0052bca0 in the same kit (its table line binds ??4?$CArray@E@@ to 005295b0, whose self is vector<unsigned char>::operator=).
+- SR3 / SR4 / SR1 header patches use different path prefixes: apply by header, not blindly; main merges them.
+- cl.exe can hang under wine on a hit `#error`: run a preprocessor pass (/EP) on a new source first.

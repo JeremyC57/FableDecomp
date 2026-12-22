@@ -5,3 +5,4 @@
   already emits. 008fadb0 may take /d2inlT400 with an Inline-budget line, as landed 008fac30. 00c5c130 is a TU-local static: Option S, owner 00c5ca60 (account A).
 - SR2: 25 rows proven, 29 of 29 routes tried and matching, every home port IDENTICAL to its callers' copies (AGREE.tsv). Its homes use explicit instantiations of the shared STLport templates, which stay outside rule 3 (owner, 2026-12-19).
 - SR4: 37 rows proven, 40 of 42 caller lines tried and matching; the other two (00436ac0, 00440990) have a right self and need only binder respells (6 and 20 callers).
+- SR3: 24 rows named, 27 of 31 caller lines tried and matching; the four lines of caller 0052c300 depend on re-porting 0052bca0 first. Its std spellings say DESCRIPTIVE where the other folders say PROVEN / std: same evidence, treat them alike (account A's NR folders use PROVEN / std).
