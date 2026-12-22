@@ -1,5 +1,7 @@
 // CPredicateChain_00c27070::CPredicateChain_00c27070(void*) -- EH-framed constructor: the base built out of line (@ 0x00C1C810, state 0), the member at +0x18 zeroed inline (words +4..+0xc, state 1), the member at +0x28 built with (0, 30000) (@ 0x00C29FC0, state 2), the node pointer at +0x2c zeroed, then a 0x20-byte node allocated (`new`, state 3) and built inline (base @ 0x00C2A230 with 0x3000, vtable 0x012B4024, the argument, the two members and `this` at +0x10..+0x1c), stored at +0x2c and registered (@ 0x00C2A270)
+// Name: the member at +0x18 is the std::vector<PKCStreamRequest*> whose destructor the clean-up code calls (0x00C14460).
 // Leaf: ??0CPredicateChain_00c27070@@QAE@PAX@Z
+// Flags: /O2 /Oy /W3 /EHsc
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C1C810 ??0PKCCriticalSection@@QAE@XZ (was ??0CPredicateBase_00c27070@@QAE@XZ)
@@ -11,14 +13,9 @@
 struct CPredicateChain_00c27070;
 #include "libpk/PKCProtectionInstance.h"
 
-struct CSlotList_00c27070 {                // +0x18, 16 bytes
-    long m_0;
-    void* m_pFirst;                        // +4
-    void* m_pLast;                         // +8
-    void* m_pEnd;                          // +0xc
-    CSlotList_00c27070() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
-    ~CSlotList_00c27070();
-};
+struct PKCStreamRequest;
+#define FABLE_RETAIL_DINKUMWARE_VECTOR_DTOR_DECL
+#include "libpk/DinkumwareVector.h"
 
 #include "libpk/PKCSemaphore.h"
 
@@ -32,14 +29,14 @@ struct CChainNode_00c27070 : CNodeBase_00c27070 {   // vtable 0x012B4024, 0x20 b
     void* m_pTarget;                       // +0x10
     PKCSemaphore* m_pTimer;             // +0x14
     CPredicateChain_00c27070* m_pOwner;    // +0x18
-    CSlotList_00c27070* m_pSlots;          // +0x1c
-    CChainNode_00c27070(void* target, PKCSemaphore* timer, CPredicateChain_00c27070* owner, CSlotList_00c27070* slots)
+    std::vector<PKCStreamRequest*>* m_pSlots;          // +0x1c
+    CChainNode_00c27070(void* target, PKCSemaphore* timer, CPredicateChain_00c27070* owner, std::vector<PKCStreamRequest*>* slots)
         : CNodeBase_00c27070(0x3000), m_pTarget(target), m_pTimer(timer), m_pOwner(owner), m_pSlots(slots) { }
     void Register();                       // 0x00C2A270
 };
 
 struct CPredicateChain_00c27070 : PKCCriticalSection {
-    CSlotList_00c27070 m_slots;            // +0x18
+    std::vector<PKCStreamRequest*> m_slots;            // +0x18
     PKCSemaphore m_timer;               // +0x28
     CChainNode_00c27070* m_pNode;          // +0x2c
     CPredicateChain_00c27070(void* target);

@@ -1,0 +1,9 @@
+# leaf ??1PKCBufferedReader@@QAE@XZ  source_a=yes  
+EQ_AMBIG	EQ	00c4bab0	b,c	pickany	76	76	n	n	??1PKCMailbox@@QAE@XZ
+EQ_AMBIG	NEQ	01215cb0	c	pickany	76	8	n	n	??1PKCMailbox@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L443
+EQ	EQ	01215cb8	a2	static	10	-	n	n	__ehhandler$??1PKCMailbox@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L461
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L462
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L464
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCBufferedReader@@QAE@XZ

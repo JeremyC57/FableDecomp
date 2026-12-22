@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/c1/PKCDeferredBank_DeleteData_00c14a50.cpp: new local class CAtmos (no shared header)
+NOTE	rebuild/src/compiled/00/c1/PKCDeferredBank_DeleteData_00c14a50.cpp: new local class CInstanceRegistry (no shared header)
+NOTE	rebuild/src/compiled/00/c1/PKCDeferredBank_DeleteData_00c14a50.cpp: new local class CResourceRegistry (no shared header)
+NOTE	rebuild/src/compiled/00/c3/unattributed_Register00c38410_00c38410.cpp: new local class CCombat_00c2c8f0 (no shared header)
+NOTE	rebuild/src/compiled/00/c4/PKCBufferedReader_PKCBufferedReader_00c4b270.cpp: new local class SReadRequest (no shared header)

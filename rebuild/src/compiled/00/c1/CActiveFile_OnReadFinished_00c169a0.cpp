@@ -1,14 +1,8 @@
-// CActiveFile::OnReadFinished @ 0x00c167c0
-#include <new>
+// PKCAutoDeleteArray<unsigned short>::~PKCAutoDeleteArray() -- free the array and clear the pointer
+// Leaf: ??1?$PKCAutoDeleteArray@G@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C169A0.
+// Name: descriptive: the class of libpk\PKCAutoDeleteArray.h, which the assertions of 0x00C169D0 and 0x00C16B10 on the same object name; base of the string 0x00C168B0 / 0x00C16900 (unsigned short).
 
-struct CActiveFile {
-    void* m_buffer;   // +0x00
-};
+#include "libpk/PKCAutoDeleteArray.h"
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
-{
-    if (self->m_buffer != 0) {
-        operator delete(self->m_buffer);
-        self->m_buffer = 0;
-    }
-}
+template PKCAutoDeleteArray<unsigned short>::~PKCAutoDeleteArray();

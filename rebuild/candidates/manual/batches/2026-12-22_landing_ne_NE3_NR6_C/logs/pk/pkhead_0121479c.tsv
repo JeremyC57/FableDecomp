@@ -1,0 +1,3 @@
+# leaf ?SelectNextEntryByName@CGuiControlTree@@QAEXPAX0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L400
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SelectNextEntryByName@CGuiControlTree@@QAEXPAX0@Z

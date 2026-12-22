@@ -1,0 +1,8 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	e5742713235451d47af007d09de087f414a6dcb6	e5742713235451d47af007d09de087f414a6dcb6	same
+relocs	2	2	same
+  reloc	+7	type 20	??1PKCSemaphore@@QAE@XZ
+  reloc	+f	type 20	??1PKCCriticalSection@@QAE@XZ
+IDENTICAL

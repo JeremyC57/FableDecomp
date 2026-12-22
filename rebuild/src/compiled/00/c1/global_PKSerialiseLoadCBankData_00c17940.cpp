@@ -14,7 +14,7 @@
 //   (0x00C0DEC0 / 0x00C0DF00 / 0x00C0BA40 / 0x00C16750, globals 0x0139C900 / 0x0143BB2C) with the hand592/596 spellings.
 //   Several of these addresses carry other (placeholder) spellings in landed rows: see NAME_FIXES.tsv.
 // Shape: `object->Transfer(parser)` goes through the checked operator-> (GetChecked out of line); the failure return
-//   destroys the owner inline (`if (m_pObject) delete m_pObject;`, the state store reusing al = 0) and the stream. The
+//   destroys the owner inline (`if (m_pObject) { delete m_pObject; m_pObject = 0; }`, the state store reusing al = 0) and the stream. The
 //   bodies of GetChecked / Release must be in the TU (`#pragma auto_inline(off)`): with declarations only VC7.1 assumes
 //   GetChecked may change m_pObject, tests the owner through eax and reloads it (395v393, no esi). The CDebugBreak
 //   temporary lands in a byte of a dead slot ([esp+7]) by itself.
@@ -27,7 +27,7 @@ class CString { public:
 };
 struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
 
 struct IRemoteSource {                                     // the data source (landed CMemoryStream model)
     virtual bool ReadSize(unsigned long* size);            // slot 0
@@ -62,7 +62,7 @@ template <class T> class PKCAutoDelete {                  // libpk PKCAutoDelete
 public:
     T* m_pObject;
     PKCAutoDelete(T* object) : m_pObject(object) { }
-    ~PKCAutoDelete() { if (m_pObject) delete m_pObject; }
+    ~PKCAutoDelete() { if (m_pObject) { delete m_pObject; m_pObject = 0; } }   // 0x00C17910, 35 bytes: the pointer is cleared
     T* GetChecked();                                       // 0x00C17740
     T* Release();                                          // 0x00C17850
     T* operator->() { return GetChecked(); }
@@ -77,8 +77,8 @@ template <class T> T* PKCAutoDelete<T>::GetChecked()
         {
             CString s(_afxPchNil);
             s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 32 << ") : " << "Should have checked first..." << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }
@@ -90,8 +90,8 @@ template <class T> T* PKCAutoDelete<T>::Release()
         {
             CString s(_afxPchNil);
             s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 42 << ") : " << "Shouls have checked first..." << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }
@@ -109,8 +109,8 @@ template <class T> T* __fastcall PKSerialiseLoad(IRemoteSource* source)
         {
             CString s(_afxPchNil);
             s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKSerialiseLoad.h" << "(" << 34 << ") : " << "EMEM" << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pBuffer);
         }
         CDebugBreak();
     }

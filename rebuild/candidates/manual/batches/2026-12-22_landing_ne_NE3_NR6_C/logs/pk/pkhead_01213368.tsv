@@ -1,0 +1,8 @@
+# leaf ??0CPredicateChain_00c27070@@QAE@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CSlotList_00c27070@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CChainNode_00c27070@@QAE@PAXPAVPKCSemaphore@@PAUCPredicateChain_00c27070@@PAUCSlotList_00c27070@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L409
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L410
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L411
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L412
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CPredicateChain_00c27070@@QAE@PAX@Z

@@ -5,4 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x012132C8, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Leaf: ??0CPredicateChain_00c26c10@@QAE@PAX@Z
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c2/unattributed_CPredicateChain00c26c10ctor_00c26c10.cpp"

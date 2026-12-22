@@ -1,27 +1,8 @@
-// CBuffer_00c14490::~CBuffer_00c14490() -- deletes the block at +0x4 and zeroes the three fields
-// Leaf: ??1CBuffer_00c14490
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14490, 42 bytes.
-// Callee: operator delete @ 0x00BFE9BC (landed).  Callers: only EH unwind funclets in the
-// 0x0121xxxx cleanup area (`jmp` into this destructor), i.e. a stack object's destructor.
-// Destructor of a small owning container -- the shape of VC7.1's vector `_Tidy` (allocator byte at
-// +0, first/last/end pointers at +4/+8/+0xc): release the heap block at +0x4 under an explicit null
-// test, then clear the pointer and the two other words.  The element type is not identifiable from
-// this body, so the class keeps the descriptive name of the eleven landed byte twins (0x00C14460,
-// 0x00C29CA0, ...).  The manifest label Stack<unsigned long,64>::~Stack is propagated: the PDB's
-// Stack<unsigned long,64> is an empty 1-byte struct, it has no members at +4..+0xc.
-struct CBuffer_00c14490 {
-    unsigned char _pad[0x4];
-    unsigned long* m_data;                 // +0x4
-    unsigned long m_count;                 // +0x8
-    unsigned long m_capacity;              // +0xc
-    ~CBuffer_00c14490();
-};
+// std::vector<PKCRequest*>::~vector() -- free the block, then clear the three pointers
+// Leaf: ??1?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14490.
+// Name: standard library (Dinkumware) spelling: destructor of the member at +0x18 of the worker queue 0x00C14630 / 0x00C26C10; its _Insert_n is the landed 0x00C14270.
+#include "libpk/DinkumwareVector.h"
 
-CBuffer_00c14490::~CBuffer_00c14490()
-{
-    if (m_data)
-        delete m_data;
-    m_data = 0;
-    m_count = 0;
-    m_capacity = 0;
-}
+struct PKCRequest;
+template std::vector<PKCRequest*>::~vector();

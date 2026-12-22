@@ -1,0 +1,7 @@
+??_7CDiceQuadBase@@6B@ retail vftable not found
+??_7CDiceRuleHolderA@@6B@ retail vftable not found
+??_7CDiceRuleHolderB@@6B@ retail vftable not found
+??_7CDiceRuleHolderBase@@6B@ retail vftable not found
+??_7CTCBaseShell@@6B@ retail vftable not found
+??_7PKCDeferredBank@@6B@ retail vftable not found
+GATE2 BAD

@@ -1,15 +1,6 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c1e080(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c1e080(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+// CMemorySample::`scalar deleting destructor'(unsigned int) -- run the destructor, then operator delete when bit 0 of the flags is set
+// Leaf: ??_GCMemorySample@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1E0F0.
+// Name: slot 0 of the class table 0x012B33A4; the class is that of the destructor 0x00C1E080. Compiler-generated: the copy of that unit.
+// Flags: /O2 /Oy /W3
+#include "../src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080.cpp"

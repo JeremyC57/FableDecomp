@@ -62,6 +62,10 @@ public:
     virtual void LoadPrimaryFlags(void*,bool);
     virtual void LoadSecondaryFlags(void*,bool);
     CFlagOverride();
+#ifdef FABLE_RETAIL_FLAG_OVERRIDE_DESTRUCTOR_DECLARED
+    // Opt-in (row 0x00C38570): the unwind funclet 0x01214787 calls the destructor 0x00C147D0; declared only, so that the unit adds no copy of it.
+    virtual ~CFlagOverride();
+#endif
     unsigned short m_maskB,m_valueB,m_maskA,m_valueA;
 };
 class CEventScript : public CScriptRoot {
@@ -82,8 +86,8 @@ public:
     CFlagOverride m_flags;
 };
 #ifdef FABLE_RETAIL_LIBPK_EVENT_SCRIPT_OWNER_MEMBER
-FABLE_STATIC_ASSERT(sizeof(CScriptRoot)==4);
-FABLE_STATIC_ASSERT(offsetof(CEventScript,m_pOwner)==4);
+FABLE_STATIC_ASSERT_AT(85, sizeof(CScriptRoot)==4);
+FABLE_STATIC_ASSERT_AT(86, offsetof(CEventScript,m_pOwner)==4);
 #else
 FABLE_STATIC_ASSERT_AT(76, sizeof(CScriptRoot)==8);
 #endif

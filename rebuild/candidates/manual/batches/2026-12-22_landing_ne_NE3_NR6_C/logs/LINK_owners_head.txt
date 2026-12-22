@@ -1,0 +1,34 @@
+rc=145 LNK2005/LNK1169 lines=33
+00c0e580.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09770.obj
+00c14770.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09770.obj
+00c15a40.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09770.obj
+00c169a0.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00c0ef40.obj
+00c19f60.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09770.obj
+00c1e600.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00c0ef40.obj
+00c26f00.obj : error LNK2005: _Forward already defined in 00c26aa0.obj
+00c2a2e0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c1e0f0.obj
+00c34d00.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 00c0ef40.obj
+00c383a0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09770.obj
+00c395b0.obj : error LNK2005: "public: long __thiscall CV_StatueMasterScript::GetAngleBasedOnTimeOfDay(void)" (?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ) already defined in 00c393f0.obj
+00c39770.obj : error LNK2005: "public: long __thiscall CV_StatueMasterScript::GetAngleBasedOnTimeOfDay(void)" (?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ) already defined in 00c393f0.obj
+00c39930.obj : error LNK2005: "public: long __thiscall CV_StatueMasterScript::GetAngleBasedOnTimeOfDay(void)" (?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ) already defined in 00c393f0.obj
+00c73e60.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c09770.obj
+01211a6c.obj : error LNK2005: "public: virtual __thiscall PKCDeferredBank::~PKCDeferredBank(void)" (??1PKCDeferredBank@@UAE@XZ) already defined in 00c14f90.obj
+01211d40.obj : error LNK2005: "public: __thiscall CIntelligentPointer_00c168b0::CIntelligentPointer_00c168b0(class CThing *)" (??0CIntelligentPointer_00c168b0@@QAE@PAVCThing@@@Z) already defined in 00c168b0.obj
+01211d52.obj : error LNK2005: "public: __thiscall CIntelligentPointer_00c16900::CIntelligentPointer_00c16900(struct CIntelligentPointer_00c16900 const &)" (??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z) already defined in 00c16900.obj
+01212640.obj : error LNK2005: "public: __thiscall CSeaQuadElement::CSeaQuadElement(struct CSeaQuadOwner_00c1e6d0 *,void *)" (??0CSeaQuadElement@@QAE@PAUCSeaQuadOwner_00c1e6d0@@PAX@Z) already defined in 00c1e6d0.obj
+0121264b.obj : error LNK2005: "public: __thiscall CSeaQuadElement::CSeaQuadElement(struct CSeaQuadOwner_00c1e6d0 *,void *)" (??0CSeaQuadElement@@QAE@PAUCSeaQuadOwner_00c1e6d0@@PAX@Z) already defined in 00c1e6d0.obj
+012132c8.obj : error LNK2005: "public: __thiscall CPredicateChain_00c26c10::CPredicateChain_00c26c10(void *)" (??0CPredicateChain_00c26c10@@QAE@PAX@Z) already defined in 00c26c10.obj
+01213368.obj : error LNK2005: "public: __thiscall CPredicateChain_00c27070::CPredicateChain_00c27070(void *)" (??0CPredicateChain_00c27070@@QAE@PAX@Z) already defined in 00c27070.obj
+01214750.obj : error LNK2005: "public: void __thiscall CParticleProgram_00c38410::Register(void)" (?Register@CParticleProgram_00c38410@@QAEXXZ) already defined in 00c38410.obj
+0121477f.obj : error LNK2005: "public: __thiscall CConstraintRepeat_00c38470::CConstraintRepeat_00c38470(struct CProgram_00c38470 *,void *,float)" (??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z) already defined in 00c38570.obj
+01214787.obj : error LNK2005: "public: __thiscall CConstraintRepeat_00c38470::CConstraintRepeat_00c38470(struct CProgram_00c38470 *,void *,float)" (??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z) already defined in 00c38570.obj
+0121479c.obj : error LNK2005: "public: void __thiscall CGuiControlTree::SelectNextEntryByName(void *,void *)" (?SelectNextEntryByName@CGuiControlTree@@QAEXPAX0@Z) already defined in 00c38600.obj
+01214890.obj : error LNK2005: "public: long __thiscall CV_StatueMasterScript::GetAngleBasedOnTimeOfDay(void)" (?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ) already defined in 00c393f0.obj
+012148f0.obj : error LNK2005: "public: long __thiscall CV_StatueMasterScript::GetAngleBasedOnTimeOfDay(void)" (?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ) already defined in 00c393f0.obj
+01214950.obj : error LNK2005: "public: long __thiscall CV_StatueMasterScript::GetAngleBasedOnTimeOfDay(void)" (?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ) already defined in 00c393f0.obj
+012149b0.obj : error LNK2005: "public: long __thiscall CV_StatueMasterScript::GetAngleBasedOnTimeOfDay(void)" (?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ) already defined in 00c393f0.obj
+01215cb0.obj : error LNK2005: "public: __thiscall CPair_00c4bab0::~CPair_00c4bab0(void)" (??1CPair_00c4bab0@@QAE@XZ) already defined in 00c4bab0.obj
+01215de3.obj : error LNK2005: "public: __thiscall PKCBufferedReader::PKCBufferedReader(void *,struct SStreamSegment const &)" (??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z) already defined in 00c4b300.obj
+01215e70.obj : error LNK2005: "public: __thiscall CScriptEntry_00c4bc20::CScriptEntry_00c4bc20(void *,void *)" (??0CScriptEntry_00c4bc20@@QAE@PAX0@Z) already defined in 00c4bc20.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_NR6_C\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

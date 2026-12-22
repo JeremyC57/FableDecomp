@@ -1,4 +1,5 @@
 // PKCBufferedReader::PKCBufferedReader(void* source, const SStreamSegment& segment) -- set up libpk's buffered reader: block size and buffer counts from the segment, the request queue and mailbox, the buffer-state bytes (all free) and the block memory, then the file size from the source
+// Name: the member at +0x48 is PKCMailbox as libpk/PKCMailbox.h declares it; the clean-up code calls its destructor 0x00C4BAB0.
 // Leaf: ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4B300, length 830 bytes, thiscall, `ret 8`, EH-framed (byte states 0..5).
@@ -57,12 +58,12 @@ public:
     long m_count;
     long m_head;
 };
-template<class T> class PKCMailbox {
+class PKCMailbox {
 public:
     PKCCriticalSection m_lock;                  // +0x00
-    PKCQueue<T>*       m_pQueue;                // +0x18
+    void*              m_pQueue;                // +0x18
     PKCSemaphore       m_available;             // +0x1c
-    PKCMailbox(PKCQueue<T>* queue, long capacity);          // 0x00C4BC20 for SReadRequest
+    PKCMailbox(void* queue, long capacity);                 // 0x00C4BC20 (libpk/PKCMailbox.h)
 };
 
 struct SStreamSegment {                     // 12 bytes
@@ -92,7 +93,7 @@ public:
     unsigned long       m_blockCount;       // +0x2c
     unsigned long       m_position;         // +0x30
     PKCStaticQueue<SReadRequest> m_requests;   // +0x34
-    PKCMailbox<SReadRequest> m_mailbox;     // +0x48
+    PKCMailbox m_mailbox;     // +0x48
     unsigned long       m_outstanding;      // +0x68
     unsigned long       m_6c;               // +0x6c
 };

@@ -1,0 +1,43 @@
+orphan check: 38 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14522 live self addresses added)
+orphan check: 38 symbols lose their last address
+orphan check: 260 landed candidate objects
+orphan check: preprocessor cache 260 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 260 hits, 0 compiled ($S/orphan_cache)
+  ??0?$PKCMailbox@USReadRequest@@@@QAE@PAV?$PKCQueue@USReadRequest@@@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptEntry_00c4bc20@@QAE@PAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CBuffer_00c14460@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBuffer_00c14490@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBuffer_00c29af0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPair_00c4bab0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b1a64@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b221c@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b27e0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b2a40@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b2fb8@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b53a0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012beffc@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b1a64@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b221c@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b27e0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b2a40@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b2fb8@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b53a0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012beffc@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CTarget_00c38410@@QAEXPAUCParticleProgram_00c38410@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BaseDtor@Base@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c1e080@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c2a2d0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteData@PKCDeferredBank@@QAEXPAVCData_00c14a50@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@CBaseIntelligentPointer_00c16900@@QBEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c38400@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Register@CParticleProgram_00c38410@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseWaypointData@CWaypointDataOwner_00c17910@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@CRegistryA_00c14a50@@QAEXPAVCData_00c14a50@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@CRegistryB_00c14a50@@QAEXPAVCData_00c14a50@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnZero_00c2a260@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SelectNextEntryByName@CGuiControlTree@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set@CBaseIntelligentPointer_00c168b0@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set@CBaseIntelligentPointer_00c16900@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_vtbl@@3PADA: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c2a2d0: 0 landed objects define or reference it, 0 not cleared
