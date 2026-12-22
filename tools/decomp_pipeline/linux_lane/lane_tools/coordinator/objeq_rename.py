@@ -6,7 +6,9 @@ SIMULTANEOUSLY (a swap A<->B is one map), and only to whole symbol names, never 
 PASS (exit 0) only when, with the map applied to the HEAD object's names:
   1. the two symbol tables hold the same multiset of (name, storage class, defined-or-undefined, section name and place, value) for every
      symbol but the `.file` / debug / section-name entries;
-  2. every section that is not debug (.debug$*, .drectve kept) has the same name, characteristics, raw bytes and size;
+  2. every section that is not debug (.debug$*, .drectve kept) has the same name, characteristics, raw bytes and size; a .sxdata section
+     (the safe SEH handlers: 4-byte symbol table indices, no relocations) is compared by the symbols it names, since an index moves when
+     the compiler numbers its symbols differently (0x012167D0) and says nothing by itself;
   3. every relocation of those sections is equal: (offset, type, target symbol name after the map);
   4. every map line is used: `old` is a symbol of the HEAD object and `new` one of the new object (an unused line is a stale map).
 Anonymous-namespace hashes (?A0x<8 hex>) are normalised on both sides (they hash the build path; compile both objects at one path
@@ -75,6 +77,14 @@ def main(h, n, mp):
     for o, w in m.items():
         if o not in hnames: bad.append(f'MAP unused: {o[:100]} is no symbol of the HEAD object')
         if w not in nnames: bad.append(f'MAP unused: {w[:100]} is no symbol of the new object')
+    def handlers(s, secs, syms, mapped):
+        # .sxdata as the symbols it names: (name after the map, storage class, section place, value); an index that is no symbol stays its number
+        out, pl = [], places(secs)
+        for (k,) in struct.iter_unpack('<I', s['raw']):
+            y = syms.get(k)
+            if y is None: out.append(f'#{k}'); continue
+            nm = N(y['name']); out.append((m.get(nm, nm) if mapped else nm, y['cls'], secname(pl, y['sec']), y['value']))
+        return tuple(out)
     def body(secs, syms, mapped):
         out = []
         for s in secs:
@@ -83,7 +93,8 @@ def main(h, n, mp):
             for off, si, ty in s['rel']:
                 nm = N(syms[si]['name']) if si in syms else f'#{si}'
                 rel.append((off, ty, m.get(nm, nm) if mapped else nm))
-            out.append((s['name'], s['ch'], s['size'], s['raw'], tuple(rel)))
+            raw = handlers(s, secs, syms, mapped) if s['name'] == '.sxdata' and s['size'] % 4 == 0 and not s['rel'] else s['raw']
+            out.append((s['name'], s['ch'], s['size'], raw, tuple(rel)))
         return out
     bh, bn = body(hs, hy, True), body(ns, ny, False)
     if len(bh) != len(bn): bad.append(f'SECTIONS count {len(bh)} v {len(bn)}')
