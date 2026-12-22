@@ -1,0 +1,13 @@
+old_symbol	target
+?AdjustMorphsOfLowerPriority@?A0xea5910e7@@YIXJAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@JM@Z	0071c120
+?AddParticles@CTCHeroMorph@@QAEXJM@Z	0071c7c0
+?AddMorph@?A0x9c9fe669@@YIXABVCSkeletalMorphs@@W4EHeroMorphType@@MAAV?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@@Z	0071cf70
+?UpdateTattoos@CTCHeroMorph@@QAEXAAUCTextureLayerMap@@@Z	0071d3b0
+?AddCompositeTexture@CTCHeroMorph@@QBEXW4EHeroMorphType@@MAAUCTextureLayerMap@@@Z	0071dbd0
+?__adjust_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@HHU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	0071ff00
+?__pop_heap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@00U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@PAH@Z	00720610
+?__make_heap@@YIXPAU?$pair@JUCTextureLayer@@@@0V?$CKeyPairCompareLess@JUCTextureLayer@@@@0PAH@Z	00720710
+?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z	00720cb0
+?__partial_sort@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@000V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	00721960
+?Add@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@QAEXABJABVCTextureLayer@CTCHeroMorph@@@Z	00721a50
+?LoadFromBitmapFile@CTexture@@QAE_NABVCWideString@@PBVC2DExtentsI@@PBVCPixelFormat@@KKJKKPAUCTextureFileInfo@@J@Z	009fa340
