@@ -1,0 +1,820 @@
+diff --git a/rebuild/include/engine/CASuspendableProcess.h b/rebuild/include/engine/CASuspendableProcess.h
+index 2f3b584551..ed21a564e4 100644
+--- a/rebuild/include/engine/CASuspendableProcess.h
++++ b/rebuild/include/engine/CASuspendableProcess.h
+@@ -16,7 +16,9 @@
+ class CASuspendableProcess : public CBaseClassNonCopyable {
+ public:
+     CASuspendableProcess(bool, long, float);
++#ifndef FABLE_RETAIL_CASUSPENDABLEPROCESS_IMPLICIT_DTOR   // opt-in (row 0x00A44610): compiler-generated in the type records of all three PDBs
+     virtual ~CASuspendableProcess();                                     // slot 0  0x00A44A20 (scalar deleting)
++#endif
+     virtual void RunSuspendableProcess() = 0;                            // slot 1
+     virtual bool SuspendSuspendableProcess() = 0;                        // slot 2
+     virtual void Restart() = 0;                                          // slot 3
+diff --git a/rebuild/include/engine/CCategory.h b/rebuild/include/engine/CCategory.h
+index 3712d5fda9..4504200029 100644
+--- a/rebuild/include/engine/CCategory.h
++++ b/rebuild/include/engine/CCategory.h
+@@ -117,6 +117,11 @@ public:
+  // 0x005BD1CF (the def's NumberOfSlots). Declaration only.
+  long GetNumberOfSlots() const;                                                                // 0x005BD1CF
+ #endif
++#ifdef FABLE_RETAIL_CCATEGORY_SETQUESTPERSISTENT
++ // Opt-in (row 0x005BCA05): Ego_r.pdb (0x0061F5F4) + FableWin.pdb ?SetQuestPersistentFlagForItems@CCategory@NInventory@@QAEX_N@Z, out of line at
++ // 0x005BC7A6. Declaration only.
++ void SetQuestPersistentFlagForItems(bool flag);                                              // 0x005BC7A6
++#endif
+ #ifdef FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
+  // NF89 opt-in (row 0x0059B740): Ego_r.pdb ?GetCategoryIdentifier@CCategory@NInventory@@QBE?AW4EInventoryCategoryIdentifier@2@XZ (const), out of line
+  // at 0x005BD1B3 (the def's CategoryIdentifier); the enum comes from NInventory_CTCInventoryBase.h (same macro, or ORIGINAL_COMPLETE_METHODS_PASS22).
+diff --git a/rebuild/include/engine/CNavigatorQueueManager.h b/rebuild/include/engine/CNavigatorQueueManager.h
+index 9b5b9b98aa..6cbb80e01b 100644
+--- a/rebuild/include/engine/CNavigatorQueueManager.h
++++ b/rebuild/include/engine/CNavigatorQueueManager.h
+@@ -14,10 +14,15 @@ class CNavigatorQueueManager {
+ private:
+  std::list<std::pair<long,const CNavigatorBase*> > Navigators;
+ public:
++#ifdef FABLE_RETAIL_CNAVIGATORQUEUEMANAGER_REMOVE_DECL
++ // Opt-in (row 0x00A155C0): Ego_r.pdb 0x00B82AB0 + FableWin.pdb 0x031C9A70, out of line in retail; CNavigatorAStar's five functions call it.
++ void RemoveNavigatorFromQueue(const CNavigatorBase& navigator);      // 0x00A155C0
++#else
+  void RemoveNavigatorFromQueue(const CNavigatorBase& navigator) {Navigators.remove_if(CIsNavigator(navigator));}
++#endif
+  void AddNavigatorToQueue(const CNavigatorBase&,bool,float);
+  bool IsNavigatorAllowedToCalculateRoute(const CNavigatorBase&) const;
+  void FrameUpdate();
+ };
+-FABLE_STATIC_ASSERT(sizeof(CNavigatorQueueManager)==4);
++FABLE_STATIC_ASSERT_AT(22, sizeof(CNavigatorQueueManager)==4);
+ #endif
+diff --git a/rebuild/include/engine/NInventory_CTCInventoryBase.h b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+index 139a845d88..1f1e7e2f53 100644
+--- a/rebuild/include/engine/NInventory_CTCInventoryBase.h
++++ b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+@@ -557,6 +557,14 @@ public:
+  // (public const), out of line at 0x005BD328 (Categories[index].GetNumberOfSlots()). Declaration only.
+  long GetNumberOfSlotsForCategory(long index) const;                                          // 0x005BD328
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYBASE_SETQUESTPERSISTENT
++ // Opt-in (rows 0x005BCF4C / 0x005BCA05): Ego_r.pdb + FableWin.pdb ?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z (public) and
++ // ?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z (protected). Declarations only.
++ void SetQuestPersistFlagForAllItems(bool flag);                                              // 0x005BCF4C
++protected:
++ void SetQuestPersistentFlagForItems(bool flag);                                              // 0x005BCA05
++public:
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYBASE_ADDINVENTORYITEM
+  // NF92 opt-in (round 7, q11216 row 0x005BF4A3): Ego_r.pdb 0x00622247 + FableWin.pdb 0x0236BE37 ?AddInventoryItem@CTCInventoryBase@NInventory@@AAE_NABVCItem@2@@Z
+  // (private; the ORIGINAL_COMPLETE_METHODS_PASS22 member record declares `bool AddInventoryItem(const NInventory::CItem&)` too),
+diff --git a/rebuild/include/libpk/CGridCursorOwners.h b/rebuild/include/libpk/CGridCursorOwners.h
+index f8227b7693..8f84901571 100644
+--- a/rebuild/include/libpk/CGridCursorOwners.h
++++ b/rebuild/include/libpk/CGridCursorOwners.h
+@@ -33,6 +33,10 @@ struct CSequenceTrack {
+     float Start, End;
+     void Play(const C3DVector& position, float duration);
+     void Finish(unsigned long index);
++#ifdef FABLE_RETAIL_CSEQUENCETRACK_POSTFINISH
++    // Opt-in (rows 0x00C363E0 / 0x00C36490): Finish's tail callee, out of line. Descriptive name (libpk has no PDB). Declaration only.
++    void PostFinish(void* entry);                                // 0x00C363E0
++#endif
+ };
+ 
+ struct CGridFractionVisitor : CGridCursorVisitor {
+diff --git a/rebuild/include/libpk/CSegmentFile.h b/rebuild/include/libpk/CSegmentFile.h
+index ba2b4ab7a8..bb0dafbdb5 100644
+--- a/rebuild/include/libpk/CSegmentFile.h
++++ b/rebuild/include/libpk/CSegmentFile.h
+@@ -26,6 +26,10 @@ public:
+  void Reset();
+ #endif
+  long Read(void* buffer,long count);
++#ifdef FABLE_RETAIL_CBUFFEREDRANGEREADER_GETPOSITION
++ // Opt-in (rows 0x00C3AA40 / 0x00C2DA10): ReadOffset + RangeStart, out of line. Descriptive name (libpk has no PDB). Declaration only.
++ unsigned long GetPosition() const;                                                           // 0x00C3AA40
++#endif
+  unsigned long GetCount() const;
+  PKCBufferedReader Reader;
+  unsigned long RangeStart,RangeLength,ReadOffset;
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub00558b00_00558b00.cpp b/rebuild/src/compiled/00/55/gapscan_sub00558b00_00558b00.cpp
+index 46ce8b6efc..34dda23d20 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub00558b00_00558b00.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub00558b00_00558b00.cpp
+@@ -1,3 +1,10 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00558aa0();
+-extern "C" void Forward() { ForwardTarget_00558aa0(); }
+\ No newline at end of file
++// std::list<EGameAction>::~list() -- STLport 4.6 list destructor: a tail jump to ~_List_base 0x00558AA0
++// Leaf: ??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00558B00, 5 bytes.
++// Name: FableWin.pdb 0x022B3DB0, ui_key_redefiner.obj (one PDB name set). No reference in retail; CKeyRedefiner has the member std::list<EGameAction>
++//   Actions, and the landed constructor 0x00558660 holds the same pick-any copy.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
++enum EGameAction;
++template std::list<EGameAction, std::allocator<EGameAction> >::~list();
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_GetStyleCardsListUIComponent_0058a724.cpp b/rebuild/src/compiled/00/58/CTCInventory_GetStyleCardsListUIComponent_0058a724.cpp
+index c6cb83b793..3b3656e495 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetStyleCardsListUIComponent_0058a724.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetStyleCardsListUIComponent_0058a724.cpp
+@@ -1,3 +1,22 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_005850fd();
+-extern "C" void Forward() { ForwardTarget_005850fd(); }
+\ No newline at end of file
++// CTCInventory::ConstructStyleCardsScreen(long, long, long, NUISystem::CComponent*) -- passes its arguments on to GetStyleCardsListUIComponent (0x005850FD)
++// Leaf: ?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0058A724.
++// Name: Ego_r.pdb 0x005FE702 (5 bytes) + FableWin.pdb 0x02124B73. The landed caller 0x0041E6D3 binds it.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventory.h"
++
++void CTCInventory::ConstructStyleCardsScreen(long tot_num_haircut_cards, long tot_num_facial_hair_cards, long tot_num_tattoo_cards,
++                                             NUISystem::CComponent* pparent_list)
++{
++    GetStyleCardsListUIComponent(tot_num_haircut_cards, tot_num_facial_hair_cards, tot_num_tattoo_cards, pparent_list);
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bca05.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bca05.cpp
+index fff10f3271..fa2f91acfd 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bca05.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bca05.cpp
+@@ -1,37 +1,21 @@
+-// CTCInventoryBase::SetQuestPersistentFlagForItems(bool) -- sets the quest-persistent flag on the items of every category
+-// Leaf: ?SetQuestPersistentFlagForItems@CTCInventoryBase_Retail
++// NInventory::CTCInventoryBase::SetQuestPersistentFlagForItems(bool) -- sets the quest-persistent flag on the items of every category
++// Leaf: ?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BCA05.
++// Name: Ego_r.pdb 0x0061F84B (65 bytes) + FableWin.pdb 0x02366BB5 (protected). Was the local class CTCInventoryBase_Retail.
+ #pragma optimize("s", on)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BCA05, length 65 bytes.
+-// Callees: CCategory::SetQuestPersistentFlagForItems(bool) @ 0x005BC7A6 (landed), once per category.
+-// Callers: tail-jumped from 0x005BCF4C (landed forwarder).
+-// Pragma: optimize("s", on) -- size TU (`push 2Ch ; pop ecx` divisor, pass-through `push [esp+10h]`).
+-// Layout: CTCInventoryBase has no engine header; Ego_r.pdb with the shipped 12-byte vectors gives Categories
+-//         (vector<CCategory>, 0x2C-byte elements) at +0x20 (PDB +0x24).
+-// Shape: the callee lives in another TU, so the category count is re-evaluated after every call and `this`
+-//        stays in esi (compare CTCInventoryBase::OnKill 0x005BC9C8, whose same-TU callee lets VC hoist it).
+-
+-struct CCategory {
+-    unsigned char _body[0x2C];
+-    void SetQuestPersistentFlagForItems(bool flag);   // 0x005BC7A6
+-};
+-
+-// Retail std::vector<CCategory> (12 bytes).
+-struct CCategoryVector {
+-    CCategory* first;                             // +0x00
+-    CCategory* last;                              // +0x04
+-    CCategory* end_of_storage;                    // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CCategory& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CTCInventoryBase_Retail {
+-    unsigned char   _pad_0x00[0x20];
+-    CCategoryVector Categories;                   // +0x20 (PDB +0x24)
+-    void SetQuestPersistentFlagForItems(bool flag);
+-};
+-
+-void CTCInventoryBase_Retail::SetQuestPersistentFlagForItems(bool flag)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_CTCINVENTORYBASE_SETQUESTPERSISTENT
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_SETQUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++void CTCInventoryBase::SetQuestPersistentFlagForItems(bool flag)
+ {
+     for (unsigned long i = 0; i < Categories.size(); ++i)
+         Categories[i].SetQuestPersistentFlagForItems(flag);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bcf4c.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bcf4c.cpp
+index 17c44390a3..2301fe5bf4 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bcf4c.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bcf4c.cpp
+@@ -1,3 +1,20 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_005bca05();
+-extern "C" void Forward() { ForwardTarget_005bca05(); }
+\ No newline at end of file
++// NInventory::CTCInventoryBase::SetQuestPersistFlagForAllItems(bool) -- passes the flag on to SetQuestPersistentFlagForItems (0x005BCA05)
++// Leaf: ?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BCF4C.
++// Name: Ego_r.pdb 0x0061FE86 (5 bytes) + FableWin.pdb 0x0236E9FD. The landed caller 0x004B1D30 binds it.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_CTCINVENTORYBASE_SETQUESTPERSISTENT
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_SETQUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++void CTCInventoryBase::SetQuestPersistFlagForAllItems(bool flag)
++{
++    SetQuestPersistentFlagForItems(flag);
++}
++}
+diff --git a/rebuild/src/compiled/00/66/CThingPhysical_Save_00661a60.cpp b/rebuild/src/compiled/00/66/CThingPhysical_Save_00661a60.cpp
+index 6caaa075fb..da5d625a56 100644
+--- a/rebuild/src/compiled/00/66/CThingPhysical_Save_00661a60.cpp
++++ b/rebuild/src/compiled/00/66/CThingPhysical_Save_00661a60.cpp
+@@ -1,4 +1,23 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_006a4ba0();
+-extern "C" void Forward() { ForwardTarget_006a4ba0(); }
+\ No newline at end of file
++// CThingCreatureBase::Save(CCharString&) -- the base text only: CThingPhysical::Save (0x006A4BA0)
++// Leaf: ?Save@CThingCreatureBase@@UAEXAAVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00661A60.
++// Name: Ego_r.pdb 0x0053C810 (5 bytes) + FableWin.pdb 0x01D93630; slot 2 of vtable 0x0125AC0C. The landed caller 0x008304A0 binds it.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGPHYSICAL_SAVE_CALLED
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_SAVE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++
++void CThingCreatureBase::Save(CCharString& out)
++{
++    CThingPhysical::Save(out);
++}
+diff --git a/rebuild/src/compiled/00/81/CTCHitLocations_GetPCombatFirstHitLocationPosInside_00815870.cpp b/rebuild/src/compiled/00/81/CTCHitLocations_GetPCombatFirstHitLocationPosInside_00815870.cpp
+index ad58a427f0..3c00b8b9c7 100644
+--- a/rebuild/src/compiled/00/81/CTCHitLocations_GetPCombatFirstHitLocationPosInside_00815870.cpp
++++ b/rebuild/src/compiled/00/81/CTCHitLocations_GetPCombatFirstHitLocationPosInside_00815870.cpp
+@@ -1,4 +1,12 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_008153c0();
+-extern "C" void Forward() { ForwardTarget_008153c0(); }
+\ No newline at end of file
++// CTCHitLocations::GetPCombatFirstHitLocationPosInside(const C3DVector&) const -- the const overload: the same query through the non-const one (0x008153C0)
++// Leaf: ?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@ABVC3DVector@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00815870.
++// Name: Ego_r.pdb 0x0080EBA0 (5 bytes) + FableWin.pdb 0x024E7230. The landed caller 0x006AD700 binds it. Same form as the landed 0x00816AA0.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHITLOCATIONS_POSINSIDE
++#include "engine/CTCHitLocations.h"
++
++const NHitLocations::CHitLocation* CTCHitLocations::GetPCombatFirstHitLocationPosInside(const C3DVector& pos) const
++{
++    return const_cast<CTCHitLocations*>(this)->GetPCombatFirstHitLocationPosInside(pos);
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupInfo_CAIStateGroupInfo_008fe93b.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupInfo_CAIStateGroupInfo_008fe93b.cpp
+index 738adc4f8a..03580bbc5a 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupInfo_CAIStateGroupInfo_008fe93b.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupInfo_CAIStateGroupInfo_008fe93b.cpp
+@@ -1,4 +1,15 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_0099eae0();
+-extern "C" void Forward() { ForwardTarget_0099eae0(); }
+\ No newline at end of file
++// CAIStateGroupInfo::~CAIStateGroupInfo() -- the out-of-line copy of the inline destructor: a tail jump to ~CCharString 0x0099EAE0
++// Leaf: ??1CAIStateGroupInfo@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE93B, 5 bytes.
++// Name: FableWin.pdb 0x02B1E425 (one PDB name set). The atexit thunk 0x0122A20A passes this address to the vector destructor iterator, and the
++//   initializer of CAIBrain::StateGroupInfo 0x0121F86F holds the same pick-any copy.
++// Form: the shared header's inline destructor with an emission harness.
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/CAIStateGroupInfo.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the inline destructor (the row's leaf) as its COMDAT. Never called.
++void EmitCAIStateGroupInfoDestructor(CAIStateGroupInfo* p)
++{
++    p->CAIStateGroupInfo::~CAIStateGroupInfo();
++}
++}
+diff --git a/rebuild/src/compiled/00/9c/CActiveFile_OnReadFinished_009c3510.cpp b/rebuild/src/compiled/00/9c/CActiveFile_OnReadFinished_009c3510.cpp
+index 89affb01a2..2bd98c89da 100644
+--- a/rebuild/src/compiled/00/9c/CActiveFile_OnReadFinished_009c3510.cpp
++++ b/rebuild/src/compiled/00/9c/CActiveFile_OnReadFinished_009c3510.cpp
+@@ -1,22 +1,30 @@
+-// CActiveFile::OnReadFinished @ 009c3510
+-// push esi; mov esi,ecx; mov eax,[esi]; cmp eax,-1; je end;
+-// push eax; call [0x143fe30]; mov [esi],-1; end: pop esi; ret
+-
+-// Import (NF415, 2026-11-25): was `(*g_pCloseSlot)(handle)` through a const pointer to the baked IAT slot 0x0143FE30; the slot is
+-//   KERNEL32!CloseHandle (Fable.exe import directory; reloc_bindings __imp__CloseHandle@4 -> 0143fe30). winbase.h BOOL CloseHandle(HANDLE).
+-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);   // IAT 0x0143FE30
+-
+-struct CActiveFile
++// CFileInstaller::CActiveFile::OnReadFinished() -- close the source file handle and mark it closed
++// Leaf: ?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009C3510, 25 bytes, thiscall.
++// Name: Ego_r.pdb 0x00B119D0 (25 bytes, the retail size) + FableWin.pdb 0x0304C970; SrcFileHandle is +0x00 of the class.
++// Pick-any: the landed 0x009C53A0 CFileInstaller::ProcessReads defines the member inline, with this text, and its object holds the same copy.
++// Callee: KERNEL32!CloseHandle, IAT 0x0143FE30.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_FILE_INSTALLER_PROCESS_READS
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOMPRESSORZLIB
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#include "engine/CFileInstaller.h"
++inline void CFileInstaller::CActiveFile::OnReadFinished()
+ {
+-    void* handle;   // +0x00
+-    void OnReadFinished();
+-};
+-
+-void CActiveFile::OnReadFinished()
+-{
+-    if (this->handle != (void*)-1)
+-    {
+-        CloseHandle(this->handle);
+-        this->handle = (void*)-1;
++    if (SrcFileHandle != (void*)-1) {
++        CloseHandle(SrcFileHandle);
++        SrcFileHandle = (void*)-1;
+     }
+-}
+\ No newline at end of file
++}
++namespace {
++// Fidelity: scaffolding, not retail: taking the address makes VC7.1 emit the inline member as its COMDAT. Never called.
++void (CFileInstaller::CActiveFile::*AddressOfOnReadFinished())()
++{
++    return &CFileInstaller::CActiveFile::OnReadFinished;
++}
++}
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1cb40.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1cb40.cpp
+index ea6886411f..7d8746fa2e 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1cb40.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1cb40.cpp
+@@ -5,13 +5,11 @@
+ //   vtable 0x0129CCCC).
+ // Identity: first store = vtable 0x0129CCCC (RTTI .?AVCNavigatorAStar@@ : CNavigatorBase : CClass : CBaseObject : CBaseClass),
+ //   whose slot 0 ??_G is the only caller; Ego_r.pdb ??1CNavigatorAStar@@UAE@XZ (user-declared virtual: the store stays).
+-// Callees: std::list<std::pair<long,const CNavigatorBase*> >::remove_if<CIsNavigator> 0x00A155C0 (Ego_r/FableWin.pdb
+-//   ??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@..; the CIsNavigator predicate is passed by value,
+-//   `push esi`); std::_List_base<CNavWayPoint>::~_List_base 0x00A214C0 (kept out of line by VC7.1, as retail);
++// Callees: CNavigatorQueueManager::RemoveNavigatorFromQueue(const CNavigatorBase&) 0x00A155C0 (Ego_r.pdb 0x00B82AB0, FableWin.pdb
++//   0x031C9A70); std::_List_base<CNavWayPoint>::~_List_base 0x00A214C0 (kept out of line by VC7.1, as retail);
+ //   CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (three times: the inline ~CANavQuadTreeNode of each blocked node);
+ //   free 0x00BFEA14; the States tree's _M_erase 0x00A21640; ~CNavigatorBase 0x00A47180 (tail jump).
+-// Shape: the body is the inline CNavigatorQueueManager::RemoveNavigatorFromQueue(const CNavigatorBase&) (Ego_r 0x00B82AB0,
+-//   expanded) reached through CNavigatorManager::GetNavigatorQueueManager() (FableWin.pdb) on NavigationManager +0x1C (the
++// Shape: the body is a call of CNavigatorQueueManager::RemoveNavigatorFromQueue(const CNavigatorBase&) reached through CNavigatorManager::GetNavigatorQueueManager() (FableWin.pdb) on NavigationManager +0x1C (the
+ //   queue at manager +0x2C). Members then die in reverse order: Route +0x8C (call), OpenList's heap vector +0x60 (free),
+ //   BlockedNodeAskedToGetTo +0x50 / BlockedEndNode +0x40 / BlockedStartNode +0x30 (CNavBlockedQuadTreeNode has no dtor of
+ //   its own -- no vtable store of its own -- so the user inline ~CANavQuadTreeNode stores 0x0129CBBC and calls the base
+@@ -177,7 +175,7 @@ public:
+ class CNavigatorQueueManager {
+ public:
+     std::list<std::pair<long, const CNavigatorBase*> > Navigators;       // +0x00
+-    void RemoveNavigatorFromQueue(const CNavigatorBase& navigator) { Navigators.remove_if(CIsNavigator(navigator)); }
++    void RemoveNavigatorFromQueue(const CNavigatorBase& navigator);      // 0x00A155C0
+ };
+ class CNavigatorManager {
+ public:
+@@ -239,4 +237,4 @@ public:
+ CNavigatorAStar::~CNavigatorAStar()
+ {
+     NavigationManager->GetNavigatorQueueManager().RemoveNavigatorFromQueue(*this);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_CalculateRoute_00a1d290.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_CalculateRoute_00a1d290.cpp
+index 24b325e55a..ed80a99f07 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_CalculateRoute_00a1d290.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_CalculateRoute_00a1d290.cpp
+@@ -1,4 +1,5 @@
+ // CNavigatorAStar -- one physical lib_navigator_a_star translation unit.
+ // Leaf: ?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z
+ // Flags:
++// Names (2026-12-22, kit B_FORWARD_1): the unit calls CNavigatorQueueManager::RemoveNavigatorFromQueue 0x00A155C0 by name; no copy of it is emitted here.
+ #include "../src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp"
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp
+index 12ffe36f87..8a4dbd0eba 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp
+@@ -13,6 +13,7 @@
+ #define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
+ #define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
+ #define FABLE_RETAIL_CNAVIGATORMANAGER
++#define FABLE_RETAIL_CNAVIGATORQUEUEMANAGER_REMOVE_DECL
+ #define FABLE_RETAIL_CNAVIGATORMANAGER_QUEUE_PASS23
+ #define FABLE_RETAIL_CPRIORITYQUEUE_API_PASS23
+ #define FABLE_RETAIL_CNAVIGATORASTAR_SEARCH_PASS23
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_GetCostFromNodeToNode_00a1a0a0.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_GetCostFromNodeToNode_00a1a0a0.cpp
+index b9da27c0f2..c94584927d 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_GetCostFromNodeToNode_00a1a0a0.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_GetCostFromNodeToNode_00a1a0a0.cpp
+@@ -1,4 +1,5 @@
+ // CNavigatorAStar -- one physical lib_navigator_a_star translation unit.
+ // Leaf: ?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z
+ // Flags:
++// Names (2026-12-22, kit B_FORWARD_1): the unit calls CNavigatorQueueManager::RemoveNavigatorFromQueue 0x00A155C0 by name; no copy of it is emitted here.
+ #include "../src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp"
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_GetIntersectionPointsBetweenNodes_00a1a7e0.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_GetIntersectionPointsBetweenNodes_00a1a7e0.cpp
+index 7a13167949..cef6a2a518 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_GetIntersectionPointsBetweenNodes_00a1a7e0.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_GetIntersectionPointsBetweenNodes_00a1a7e0.cpp
+@@ -1,4 +1,5 @@
+ // CNavigatorAStar -- one physical lib_navigator_a_star translation unit.
+ // Leaf: ?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z
+ // Flags:
++// Names (2026-12-22, kit B_FORWARD_1): the unit calls CNavigatorQueueManager::RemoveNavigatorFromQueue 0x00A155C0 by name; no copy of it is emitted here.
+ #include "../src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp"
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_InitialiseFromPreCalculatedRoute_00a1e370.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_InitialiseFromPreCalculatedRoute_00a1e370.cpp
+index 11d66b1a1e..95526d2ef8 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_InitialiseFromPreCalculatedRoute_00a1e370.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_InitialiseFromPreCalculatedRoute_00a1e370.cpp
+@@ -1,4 +1,5 @@
+ // CNavigatorAStar -- one physical lib_navigator_a_star translation unit.
+ // Leaf: ?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
+ // Flags:
++// Names (2026-12-22, kit B_FORWARD_1): the unit calls CNavigatorQueueManager::RemoveNavigatorFromQueue 0x00A155C0 by name; no copy of it is emitted here.
+ #include "../src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp"
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_Initialise_00a1ceb0.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_Initialise_00a1ceb0.cpp
+index 2d53c521e3..543b45c87c 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_Initialise_00a1ceb0.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_Initialise_00a1ceb0.cpp
+@@ -1,4 +1,5 @@
+ // CNavigatorAStar -- one physical lib_navigator_a_star translation unit.
+ // Leaf: ?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z
+ // Flags:
++// Names (2026-12-22, kit B_FORWARD_1): the unit calls CNavigatorQueueManager::RemoveNavigatorFromQueue 0x00A155C0 by name; no copy of it is emitted here.
+ #include "../src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp"
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_Interrupt_00a1a150.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_Interrupt_00a1a150.cpp
+index 34057fce37..7bba4a8906 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_Interrupt_00a1a150.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_Interrupt_00a1a150.cpp
+@@ -2,11 +2,12 @@
+ // CNavigatorAStar::Interrupt  @ 00a1a150
+ // __fastcall void Interrupt(CNavigatorAStar* this)
+ 
+-struct SubObject {
+-    // The engine calls a __fastcall method on (SubObject*)((char*)base + 0x2c)
+-    // passing the CNavigatorAStar* as a stack argument.
+-    void Notify(void* nav);
+-};
++// Callee: CNavigatorQueueManager::RemoveNavigatorFromQueue(const CNavigatorBase&) 0x00A155C0 (Ego_r.pdb, FableWin.pdb), on the queue manager
++//   at NavigationManager +0x2C, as in ~CNavigatorAStar 0x00A1CB40. Was SubObject::Notify.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CNAVIGATORQUEUEMANAGER_REMOVE_DECL
++#include "rebuild_abi.h"
++#include "engine/CNavigatorQueueManager.h"
+ 
+ class CNavigatorAStar { public:
+     char pad0[0x15];
+@@ -25,6 +26,5 @@ void CNavigatorAStar::Interrupt()
+     this->field88 = 0;
+     // sub method at offset +0x2c within the block pointed to by +0x1c,
+     // receiving 'this' as its argument.
+-    SubObject* s = (SubObject*)(this->sub + 0x2c);
+-    s->Notify(this);
+-}
+\ No newline at end of file
++    ((CNavigatorQueueManager*)(this->sub + 0x2c))->RemoveNavigatorFromQueue(*(const CNavigatorBase*)this);
++}
+diff --git a/rebuild/src/compiled/00/a1/liststdpairlong_removeifCIsNavigator_00a155c0.cpp b/rebuild/src/compiled/00/a1/liststdpairlong_removeifCIsNavigator_00a155c0.cpp
+index d8e6c52375..c4e9cb6cc6 100644
+--- a/rebuild/src/compiled/00/a1/liststdpairlong_removeifCIsNavigator_00a155c0.cpp
++++ b/rebuild/src/compiled/00/a1/liststdpairlong_removeifCIsNavigator_00a155c0.cpp
+@@ -1,3 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00a16eb0();
+-extern "C" void Forward() { ForwardTarget_00a16eb0(); }
+\ No newline at end of file
++// CNavigatorQueueManager::RemoveNavigatorFromQueue(const CNavigatorBase&) -- erases the navigator's entries: Navigators.remove_if(CIsNavigator(navigator)), a tail jump to 0x00A16EB0
++// Leaf: ?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A155C0.
++// Name: Ego_r.pdb 0x00B82AB0 (5 bytes, lib_navigator_manager.obj) + FableWin.pdb 0x031C9A70.
++// Identity: it stands between AddNavigatorToQueue 0x00A154D0 and RemoveNavigationMap 0x00A155D0, in the code of lib_navigator_manager.obj. The five
++//   callers (0x00A1A150, 0x00A1CB40, 0x00A1CC30, 0x00A1CEB0, 0x00A1E370) pass the queue manager (NavigationManager +0x2C) and the navigator. The list
++//   instance's own forwarder is the separate 0x00A17090 (`jmp 0x00A16EB0`, no reference), among the STL copies. The predicate is one word, the
++//   navigator's address, so the argument slot is reused.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_REMOVE_IF_OUTOFLINE
++#define FABLE_RETAIL_CNAVIGATORQUEUEMANAGER_REMOVE_DECL
++#include "rebuild_abi.h"
++#include "engine/CNavigatorQueueManager.h"
++
++void CNavigatorQueueManager::RemoveNavigatorFromQueue(const CNavigatorBase& navigator)
++{
++    Navigators.remove_if(CIsNavigator(navigator));
++}
+diff --git a/rebuild/src/compiled/00/a2/CNavigatorAStar_scalardeletingdestructor_00a224d0.cpp b/rebuild/src/compiled/00/a2/CNavigatorAStar_scalardeletingdestructor_00a224d0.cpp
+index c0d712b7f0..0e62ba1143 100644
+--- a/rebuild/src/compiled/00/a2/CNavigatorAStar_scalardeletingdestructor_00a224d0.cpp
++++ b/rebuild/src/compiled/00/a2/CNavigatorAStar_scalardeletingdestructor_00a224d0.cpp
+@@ -7,4 +7,5 @@
+ // TU: VC7.1 emits ??_GCNavigatorAStar@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00A1CB40
+ //   ??1CNavigatorAStar@@UAE@XZ stores vftable 0x0129CCCC, so this function is produced by that translation unit, included below with no code of its own
+ //   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
++// Names (2026-12-22, kit B_FORWARD_1): the unit calls CNavigatorQueueManager::RemoveNavigatorFromQueue 0x00A155C0 by name; no copy of it is emitted here.
+ #include "../src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1cb40.cpp"
+diff --git a/rebuild/src/compiled/00/a2/RbtreelongpairconstlongCAStarState_Merase_00a21640.cpp b/rebuild/src/compiled/00/a2/RbtreelongpairconstlongCAStarState_Merase_00a21640.cpp
+index 2417204857..ea70cc5cc4 100644
+--- a/rebuild/src/compiled/00/a2/RbtreelongpairconstlongCAStarState_Merase_00a21640.cpp
++++ b/rebuild/src/compiled/00/a2/RbtreelongpairconstlongCAStarState_Merase_00a21640.cpp
+@@ -1,4 +1,5 @@
+ // _Rb_tree<long, pair<const long, CAStarState>> -- one physical lib_navigator_a_star translation unit.
+ // Leaf: ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z
+ // Flags:
++// Names (2026-12-22, kit B_FORWARD_1): the unit calls CNavigatorQueueManager::RemoveNavigatorFromQueue 0x00A155C0 by name; no copy of it is emitted here.
+ #include "../src/compiled/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp"
+diff --git a/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a44610.cpp b/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a44610.cpp
+index d2f4a8d95a..b61552a7d9 100644
+--- a/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a44610.cpp
++++ b/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a44610.cpp
+@@ -1,4 +1,16 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_0099a300();
+-extern "C" void Forward() { ForwardTarget_0099a300(); }
+\ No newline at end of file
++// CASuspendableProcess::~CASuspendableProcess() -- the compiler-generated destructor: a tail jump to ~CBaseClassNonCopyable 0x0099A300
++// Leaf: ??1CASuspendableProcess@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A44610, 5 bytes.
++// Name: Ego_r.pdb 0x00CB5D20 + FableWin.pdb 0x0323FD50. The type records of Ego_r.pdb, FableWin.pdb and Ego_d.pdb mark it compiler-generated; no vtable
++//   store. Its caller 0x00A44620 is an unoptimised destructor, which calls it out of line and binds this spelling.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00458C66.
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_IMPLICIT_DTOR
++#include "engine/CASuspendableProcess.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++void EmitCASuspendableProcessDestructor(CASuspendableProcess* p)
++{
++    p->CASuspendableProcess::~CASuspendableProcess();
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CGameScriptThing_GetPThingUniqueID_00c2da10.cpp b/rebuild/src/compiled/00/c2/CGameScriptThing_GetPThingUniqueID_00c2da10.cpp
+index bfd07d6ab1..3418804b96 100644
+--- a/rebuild/src/compiled/00/c2/CGameScriptThing_GetPThingUniqueID_00c2da10.cpp
++++ b/rebuild/src/compiled/00/c2/CGameScriptThing_GetPThingUniqueID_00c2da10.cpp
+@@ -1,3 +1,12 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00c3aa40();
+-extern "C" void Forward() { ForwardTarget_00c3aa40(); }
+\ No newline at end of file
++// CSegmentFile::GetPosition() -- absolute file offset of the open segment's cursor
++// Leaf: ?GetPosition@CSegmentFile@@QAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2DA10, 5 bytes (`jmp CBufferedRangeReader::GetPosition`, 0x00C3AA40). Descriptive (libpk, no PDB): the landed callers' name.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_CSEGMENTFILE_PASS23
++#define FABLE_RETAIL_CBUFFEREDRANGEREADER_GETPOSITION
++#include "libpk/CSegmentFile.h"
++
++unsigned long CSegmentFile::GetPosition()
++{
++    return Reader.GetPosition();
++}
+diff --git a/rebuild/src/compiled/00/c3/CLiOnHeAdSegmentReader_GetCount_00c3aa30.cpp b/rebuild/src/compiled/00/c3/CLiOnHeAdSegmentReader_GetCount_00c3aa30.cpp
+index 072f7cae0e..82cdd2f16a 100644
+--- a/rebuild/src/compiled/00/c3/CLiOnHeAdSegmentReader_GetCount_00c3aa30.cpp
++++ b/rebuild/src/compiled/00/c3/CLiOnHeAdSegmentReader_GetCount_00c3aa30.cpp
+@@ -1,3 +1,12 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00c4aa30();
+-extern "C" void Forward() { ForwardTarget_00c4aa30(); }
+\ No newline at end of file
++// CBufferedRangeReader::GetCount() const -- size of the underlying buffered file
++// Leaf: ?GetCount@CBufferedRangeReader@@QBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AA30, 5 bytes (`jmp PKCBufferedReader::GetSize`, 0x00C4AA30). Descriptive (libpk, no PDB): the shared header's name.
++// The landed GetSize is not a const member (its landed callers bind that spelling), hence the cast.
++#define FABLE_RETAIL_CSEGMENTFILE_PASS23
++#define FABLE_RETAIL_PKCBUFFEREDREADER_GETSIZE_SEEK
++#include "libpk/CSegmentFile.h"
++
++unsigned long CBufferedRangeReader::GetCount() const
++{
++    return const_cast<PKCBufferedReader&>(Reader).GetSize();
++}
+diff --git a/rebuild/src/compiled/00/c3/CSegmentFile_GetPosition_00c3aa40.cpp b/rebuild/src/compiled/00/c3/CSegmentFile_GetPosition_00c3aa40.cpp
+index 8c3b675d22..6fb94c1c5a 100644
+--- a/rebuild/src/compiled/00/c3/CSegmentFile_GetPosition_00c3aa40.cpp
++++ b/rebuild/src/compiled/00/c3/CSegmentFile_GetPosition_00c3aa40.cpp
+@@ -1,19 +1,14 @@
+-// CSegmentFile::GetPosition() const -- absolute file offset of the segment cursor: range cursor (+0x78) plus range start (+0x70)
+-// Leaf: ?GetPosition@CSegmentFile@@QBEKXZ
++// CBufferedRangeReader::GetPosition() const -- absolute file offset of the range cursor: the cursor (+0x78) plus the range start (+0x70)
++// Leaf: ?GetPosition@CBufferedRangeReader@@QBEKXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AA40, 7 bytes, thiscall, plain `ret`.
+-// Identity: the segment file of the landed SetRange 0x00C3AA50 (range first +0x70, count +0x74, cursor +0x78) and Read
+-//   0x00C3A9E0; reached through the libpk C-API forwarder 0x00C2DA10 (`jmp`), called from 0x00C170CC and 0x00C310F2. The
+-//   catalog label "CGameScriptThing::GetPThingUniqueID" is propagated. Descriptive (libpk, no PDB/RTTI).
+-// Shape: `m_cursor + m_first` (the cursor loaded first).
+-struct CSegmentFile {
+-    unsigned char _pad[0x70];
+-    unsigned long RangeFirst;                   // +0x70
+-    unsigned long RangeCount;                   // +0x74
+-    unsigned long RangeCursor;                  // +0x78
+-    unsigned long GetPosition() const;
+-};
++// Identity: the members are CBufferedRangeReader's (libpk/CSegmentFile.h; landed SetRange 0x00C3AA50). CSegmentFile::GetPosition 0x00C2DA10 forwards here:
++//   the reader is its first member. Was ?GetPosition@CSegmentFile@@QBEKXZ over a local model. Descriptive (libpk, no PDB).
++// Shape: the cursor is loaded first.
++#define FABLE_RETAIL_CSEGMENTFILE_PASS23
++#define FABLE_RETAIL_CBUFFEREDRANGEREADER_GETPOSITION
++#include "libpk/CSegmentFile.h"
+ 
+-unsigned long CSegmentFile::GetPosition() const
++unsigned long CBufferedRangeReader::GetPosition() const
+ {
+-    return RangeCursor + RangeFirst;
+-}
+\ No newline at end of file
++    return ReadOffset + RangeStart;
++}
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp b/rebuild/src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp
+index 2e7241d12e..2f76d3e594 100644
+--- a/rebuild/src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp
+@@ -1,5 +1,5 @@
+-// CUnprovenPKAgent_00c363e0::Post(void*) -- wrap the argument in a CVtable_012b50e4 message and pass its address to the receiver embedded at +0x14 (virtual slot 10)
+-// Leaf: ?Post@CUnprovenPKAgent_00c363e0@@QAEXPAX@Z
++// CSequenceTrack::PostFinish(void*) -- wrap the argument in a CVtable_012b50e4 message and pass its address to the receiver embedded at +0x14 (virtual slot 10)
++// Leaf: ?PostFinish@CSequenceTrack@@QAEXPAX@Z
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C363E0, 77 bytes, thiscall, `ret 4`, EH state 0 while the message lives.
+ // Identity (descriptive): no binding; its only reference is the tail jump from 0x00C36490 (manifest SteeringAgentList_Constructor; landed as CSequenceTrack::Finish). libpk has no RTTI and no PDB; the message type keeps the name its landed constructor
+@@ -19,11 +19,8 @@ struct CUnprovenPKReceiver_00c363e0 {
+     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+     virtual void Receive(CVtable_012b50e4* message);             // slot 10 (+0x28)
+ };
+-struct CUnprovenPKAgent_00c363e0 {
+-    unsigned char _pad[0x14];
+-    CUnprovenPKReceiver_00c363e0 m_receiver;               // +0x14 (embedded)
+-    void Post(void* argument);
+-};
++#define FABLE_RETAIL_CSEQUENCETRACK_POSTFINISH
++#include "libpk/CGridCursorOwners.h"
+ // Same-TU body of the message constructor (retail 0x00C362D0, landed separately): kept out of line so that the caller
+ // sees its register use. Only Post is graded from this file.
+ #pragma auto_inline(off)
+@@ -32,8 +29,8 @@ CVtable_012b50e4::CVtable_012b50e4(void* first)
+ {
+ }
+ #pragma auto_inline(on)
+-void CUnprovenPKAgent_00c363e0::Post(void* argument)
++void CSequenceTrack::PostFinish(void* argument)
+ {
+     CVtable_012b50e4 message(argument);
+-    m_receiver.Receive(&message);
++    ((CUnprovenPKReceiver_00c363e0*)((unsigned char*)this + 0x14))->Receive(&message);   // the receiver embedded at +0x14
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/DestvalstdallocatorNScriptCQBountyHuntScriptTeleportDataNScriptCQBountyHuntScrip_TeleportData_00c3a9d0.cpp b/rebuild/src/compiled/00/c3/DestvalstdallocatorNScriptCQBountyHuntScriptTeleportDataNScriptCQBountyHuntScrip_TeleportData_00c3a9d0.cpp
+index 7682d17481..cc88ec0252 100644
+--- a/rebuild/src/compiled/00/c3/DestvalstdallocatorNScriptCQBountyHuntScriptTeleportDataNScriptCQBountyHuntScrip_TeleportData_00c3a9d0.cpp
++++ b/rebuild/src/compiled/00/c3/DestvalstdallocatorNScriptCQBountyHuntScriptTeleportDataNScriptCQBountyHuntScrip_TeleportData_00c3a9d0.cpp
+@@ -1,3 +1,10 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00c4b270();
+-extern "C" void Forward() { ForwardTarget_00c4b270(); }
+\ No newline at end of file
++// CBufferedRangeReader::~CBufferedRangeReader() -- destroy the buffered reader, the first member
++// Leaf: ??1CBufferedRangeReader@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A9D0, 5 bytes (`jmp ~PKCBufferedReader`, 0x00C4B270). Descriptive (libpk, no PDB): the shared header's name.
++#define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
++#define FABLE_RETAIL_CSEGMENTFILE_PASS23
++#include "libpk/CSegmentFile.h"
++
++CBufferedRangeReader::~CBufferedRangeReader()
++{
++}
+diff --git a/rebuild/src/compiled/00/c3/global_SteeringAgentListConstructor_00c36490.cpp b/rebuild/src/compiled/00/c3/global_SteeringAgentListConstructor_00c36490.cpp
+index 7ef6119e59..94ae8e4fff 100644
+--- a/rebuild/src/compiled/00/c3/global_SteeringAgentListConstructor_00c36490.cpp
++++ b/rebuild/src/compiled/00/c3/global_SteeringAgentListConstructor_00c36490.cpp
+@@ -1,3 +1,10 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_00c363e0();
+-extern "C" void Forward() { ForwardTarget_00c363e0(); }
+\ No newline at end of file
++// CSequenceTrack::Finish(unsigned long index) -- post the finish message for the track entry
++// Leaf: ?Finish@CSequenceTrack@@QAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36490, 5 bytes (`jmp CSequenceTrack::PostFinish`, 0x00C363E0). Descriptive (libpk, no PDB): the landed caller's name.
++#define FABLE_RETAIL_CSEQUENCETRACK_POSTFINISH
++#include "libpk/CGridCursorOwners.h"
++
++void CSequenceTrack::Finish(unsigned long index)
++{
++    PostFinish((void*)index);
++}
+diff --git a/rebuild/src/compiled/00/c4/CTCTavernGame_IsBetting_00c466b0.cpp b/rebuild/src/compiled/00/c4/CTCTavernGame_IsBetting_00c466b0.cpp
+index 74c2ac0fd6..dddc5380e7 100644
+--- a/rebuild/src/compiled/00/c4/CTCTavernGame_IsBetting_00c466b0.cpp
++++ b/rebuild/src/compiled/00/c4/CTCTavernGame_IsBetting_00c466b0.cpp
+@@ -1,4 +1,10 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_00c46dc0();
+-extern "C" void Forward() { ForwardTarget_00c46dc0(); }
+\ No newline at end of file
++// operator==(const SRegionLookupKey& a, const SRegionLookupKey& b) -- region lookup keys are equal when their positions are
++// Leaf: ??8@YI_NABUSRegionLookupKey@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C466B0, 5 bytes (`jmp operator==(const C2DVector&, const C2DVector&)`, 0x00C46DC0), `__fastcall`.
++// Key layout: landed operator< 0x00C466C0 and constructor 0x00C46550. Callers: the list comparators 0x00C46C40 / 0x00C46C80. Descriptive (libpk, no PDB).
++#include "libpk/SRegionLookupKey.h"
++
++bool __fastcall operator==(const SRegionLookupKey& a, const SRegionLookupKey& b)
++{
++    return a.Position == b.Position;
++}
+diff --git a/rebuild/tests/00/9c/CActiveFile_OnReadFinished_009c3510_test.cpp b/rebuild/tests/00/9c/CActiveFile_OnReadFinished_009c3510_test.cpp
+index 9fd1d5fa1f..476afc421e 100644
+--- a/rebuild/tests/00/9c/CActiveFile_OnReadFinished_009c3510_test.cpp
++++ b/rebuild/tests/00/9c/CActiveFile_OnReadFinished_009c3510_test.cpp
+@@ -1,26 +1,31 @@
+-// Behaviour test for 0x009C3510 CActiveFile::OnReadFinished (NF415: linked): links the row object (the method is declared here, not
+-// defined). A valid handle is closed through KERNEL32!CloseHandle (the import the row calls) and reset to -1; -1 is left alone.
++// Behaviour test for 0x009C3510 CFileInstaller::CActiveFile::OnReadFinished (NF415: linked): links the row object (the class is the shared
++// engine/CFileInstaller.h, which declares the method). A valid handle is closed through KERNEL32!CloseHandle (the import the row calls) and reset to -1; -1 is left alone.
+ #include <cstdio>
+ 
+ extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attributes, int manualReset, int initialState, const char* name);
+ extern "C" __declspec(dllimport) int __stdcall GetHandleInformation(void* handle, unsigned long* flags);
+-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
+-struct CActiveFile
+-{
+-    void* handle;   // +0x00
+-    void OnReadFinished();                              // the row (linked)
+-};
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_FILE_INSTALLER_PROCESS_READS
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCOMPRESSORZLIB
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#include "engine/CFileInstaller.h"
+ 
+ int main()
+ {
+     void* h = CreateEventA(0, 1, 0, 0);
+     unsigned long flags = 0;
+     bool ok = h != 0 && GetHandleInformation(h, &flags) != 0;          // open before
+-    CActiveFile f; f.handle = h;
++    static long storage[(sizeof(CFileInstaller::CActiveFile) + 3) / 4];   // SrcFileHandle is +0x00; the row uses nothing else, so no constructor runs
++    CFileInstaller::CActiveFile& f = *reinterpret_cast<CFileInstaller::CActiveFile*>(storage); f.SrcFileHandle = h;
+     f.OnReadFinished();
+-    ok = ok && f.handle == (void*)-1 && GetHandleInformation(h, &flags) == 0;   // closed by the row, field reset
++    ok = ok && f.SrcFileHandle == (void*)-1 && GetHandleInformation(h, &flags) == 0;   // closed by the row, field reset
+     f.OnReadFinished();                                                 // -1: nothing to close
+-    ok = ok && f.handle == (void*)-1;
++    ok = ok && f.SrcFileHandle == (void*)-1;
+     if (!ok && h && GetHandleInformation(h, &flags)) CloseHandle(h);
+     std::printf(ok ? "ONREADFINISHED_OK\n" : "ONREADFINISHED_FAIL\n");
+     return ok ? 0 : 1;
+diff --git a/rebuild/tests/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30_test.cpp b/rebuild/tests/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30_test.cpp
+index 84a33c17ce..7b2b9592cf 100644
+--- a/rebuild/tests/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30_test.cpp
++++ b/rebuild/tests/00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30_test.cpp
+@@ -39,6 +39,7 @@ static int RadiusCalls;
+ #define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
+ #define FABLE_RETAIL_CNAVIGATORMANAGER
+ #define FABLE_RETAIL_CNAVIGATORMANAGER_QUEUE_PASS23
++#define FABLE_RETAIL_CNAVIGATORQUEUEMANAGER_REMOVE_DECL
+ #define FABLE_RETAIL_CPRIORITYQUEUE_API_PASS23
+ #define FABLE_RETAIL_CNAVIGATORASTAR_SEARCH_PASS23
+ #define FABLE_RETAIL_C3DVECTOR
+@@ -177,6 +178,7 @@ void CNavigatorAStar::CalculateNavigableWidthOfLine(const C3DVector&) { ++width_
+ void CNavigatorQueueManager::AddNavigatorToQueue(const CNavigatorBase& nav,bool,float) {
+     Navigators.push_back(std::make_pair(1L,&nav));
+ }
++void CNavigatorQueueManager::RemoveNavigatorFromQueue(const CNavigatorBase& nav) { Navigators.remove_if(CIsNavigator(nav)); }
+ bool CNavigatorQueueManager::IsNavigatorAllowedToCalculateRoute(const CNavigatorBase&) const { return true; }
+ float __fastcall GFGet2DDistance(const C2DVector& a,const C2DVector& b) {
+     const float x=a.X-b.X, y=a.Y-b.Y;
