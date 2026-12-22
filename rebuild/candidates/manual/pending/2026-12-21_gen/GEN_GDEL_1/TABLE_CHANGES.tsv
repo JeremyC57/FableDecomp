@@ -20,3 +20,4 @@ add	?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataI
 add	?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z	006ff2c0	006ff2c0	respell_batch GEN_GDEL_1: the PDB spelling, bound by 006ff2c0
 add	??_GCCombatAbilityData@@UAEPAXI@Z	0044c45e	0044fc80	the landed leaf of 0x0044C45E; it had no table line, and the kit's objects carry its pick-any copy (gate step 5)
 add	??_GCReactionMatch@@UAEPAXI@Z	00677520	0067a450	the landed leaf of 0x00677520; it had no table line, and the kit's objects carry its pick-any copy (gate step 5)
+add	??_GCIVCountedPointeeBase@@UAEPAXI@Z	004664e0	00550820	the landed leaf of 0x004664E0; its only table line had the ??_E spelling, and the kit's objects carry its pick-any copy (gate step 5)
