@@ -1,0 +1,9 @@
+address	source	move	note
+006ca8b0	tracker	split_unknown->split_fixable	measured by the build tracker check (a caller in this kit binds it by its right name now); listed in EXPECTED_MOVES
+0071c120	tracker	split_unknown->agree_pdb	measured by the build tracker check (its self and its caller 0x0071DE80 have the PDB name); listed in EXPECTED_MOVES
+0071cf70	tracker	split_unknown->agree_pdb	measured by the build tracker check (its self and its caller 0x0071DE80 have the PDB name); listed in EXPECTED_MOVES
+0071edd0	tracker	standin->split_unknown	measured by the build tracker check (a caller in this kit binds it by its right name now); listed in EXPECTED_MOVES
+007214a0	tracker	split_unknown->split_fixable	measured by the build tracker check (a caller in this kit binds it by its right name now); listed in EXPECTED_MOVES
+0081ae50	tracker	split_unknown->split_fixable	measured by the build tracker check (a caller in this kit binds it by its right name now); listed in EXPECTED_MOVES
+0081b160	tracker	split_unknown->split_fixable	measured by the build tracker check (a caller in this kit binds it by its right name now); listed in EXPECTED_MOVES
+009f9ee0	tracker	split_unknown->split_fixable	measured by the build tracker check (a caller in this kit binds it by its right name now); listed in EXPECTED_MOVES

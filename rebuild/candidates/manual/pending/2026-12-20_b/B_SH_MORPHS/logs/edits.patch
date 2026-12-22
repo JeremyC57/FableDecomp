@@ -1,0 +1,2992 @@
+diff --git a/rebuild/src/compiled/00/5b/CCompositeBlendDesc_CCompositeBlendDesc_005ba48a.cpp b/rebuild/src/compiled/00/5b/CCompositeBlendDesc_CCompositeBlendDesc_005ba48a.cpp
+index e331be3f9f..891db04012 100644
+--- a/rebuild/src/compiled/00/5b/CCompositeBlendDesc_CCompositeBlendDesc_005ba48a.cpp
++++ b/rebuild/src/compiled/00/5b/CCompositeBlendDesc_CCompositeBlendDesc_005ba48a.cpp
+@@ -1,4 +1,5 @@
+ // CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc&) -- memberwise copy: TextureIndex, BlendType, then the two CRGBColour members through their four-channel Set
++// Leaf: ??0CCompositeBlendDesc@@QAE@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BA48A, length 91 bytes.
+ // No callees. Layout = Ego_r.pdb CCompositeBlendDesc (16 bytes): TextureIndex +0, BlendType +4,
+ // DiffuseColour +8, SpecularColour +0xc. The two dwords are copied as plain moves; each colour's copy
+@@ -8,29 +9,17 @@
+ // spills two of the channel bytes (one to its single local slot, one into the dead high byte of the
+ // argument slot at [ebp+0Bh]) while still using ebx freely: an `optimize("s", on)`
+ // translation unit, as the other NUISystem/engine data-description files.
+-#include "fable_compiler.h"
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+-#pragma optimize("s", on)
+-
+-class CRGBColour { public:                                             // the union's channel view: D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    FABLE_FORCEINLINE void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }   // forced: the size optimiser would call it out of line
+-};
+-
+-class CCompositeBlendDesc { public:
+-    unsigned long TextureIndex;                                 // +0x00
+-    long          BlendType;                                    // +0x04 (ECompositeBlendType)
+-    CRGBColour    DiffuseColour;                                // +0x08
+-    CRGBColour    SpecularColour;                               // +0x0c
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);
+-};
+-
+-CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
+-    : TextureIndex(other.TextureIndex)
+-    , BlendType(other.BlendType)
+-    , DiffuseColour(other.DiffuseColour)
+-    , SpecularColour(other.SpecularColour)
++// B_SH_MORPHS (2026-12-22): the body is the size-mode copy constructor of engine/CCompositeBlendDesc.h, kept by taking an out-of-line use (strong becomes pick-any, bytes unchanged).
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#include "engine/CCompositeBlendDesc.h"
++namespace {
++#pragma inline_depth(0)
++// Fidelity: scaffolding, not retail
++void EmitCompositeBlendDescCopy(const CCompositeBlendDesc* p)
+ {
+-}
+\ No newline at end of file
++    CCompositeBlendDesc copy(*p);
++}
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/6c/CCompositeBlendDesc_CCompositeBlendDesc_006caba0.cpp b/rebuild/src/compiled/00/6c/CCompositeBlendDesc_CCompositeBlendDesc_006caba0.cpp
+index 3766ce27db..786ef860d1 100644
+--- a/rebuild/src/compiled/00/6c/CCompositeBlendDesc_CCompositeBlendDesc_006caba0.cpp
++++ b/rebuild/src/compiled/00/6c/CCompositeBlendDesc_CCompositeBlendDesc_006caba0.cpp
+@@ -1,5 +1,5 @@
+-// Leaf: ??0CCompositeBlendDesc@@QAE@W4ECompositeBlendType@@KABVCRGBColour@@1@Z
+ // CCompositeBlendDesc::CCompositeBlendDesc(ECompositeBlendType, unsigned long, const CRGBColour&, const CRGBColour&) -- a composite-texture blend layer: blend type, texture index and the diffuse/specular colours copied from the references
++// Leaf: ??0CCompositeBlendDesc@@QAE@W4ECompositeBlendType@@KABVCRGBColour@@1@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CABA0, length 90 bytes. No callees.
+ // The manifest label "CQuestInfoElementBar::CQuestInfoElementBar" is propagated and rejected: the object has no
+ // vtable and is 16 bytes -- PDB CCompositeBlendDesc {TextureIndex +0, BlendType +4, DiffuseColour +8,
+@@ -8,25 +8,20 @@
+ // Shape: each colour is copied with all four bytes loaded before any store (A first, then B -- spilled into the
+ // dead argument slot [esp+0Ch] -- then G and R): the copy goes through an inline helper taking the four channel
+ // values (r, g, b, a), evaluated right to left; the channels sit B, G, R, A in memory (D3DCOLOR order).
+-enum ECompositeBlendType;                               // MS forward enum (N3 S1_SIG3: one PDB, FableWin: ??0CCompositeBlendDesc@@QAE@W4ECompositeBlendType@@KABVCRGBColour@@1@Z)
+-
+-class CRGBColour { public:
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-};
+-
+-class CCompositeBlendDesc { public:
+-    unsigned long       TextureIndex;       // +0x00
+-    ECompositeBlendType BlendType;          // +0x04
+-    CRGBColour          DiffuseColour;      // +0x08
+-    CRGBColour          SpecularColour;     // +0x0c
+-    CCompositeBlendDesc(ECompositeBlendType blendType, unsigned long textureIndex, const CRGBColour& diffuse, const CRGBColour& specular);
+-};
++// B_SH_MORPHS (2026-12-22): the body is the inline constructor of engine/CCompositeBlendDesc.h, kept by one out-of-line use (strong becomes pick-any, bytes unchanged).
++// DRAFT (SR17, not compiled). Strong -> pick-any, rule 3 form (b): the body is the inline constructor engine/CCompositeBlendDesc.h already holds behind the switch below. Keep the header comment block of the landed row.
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_ORIGINAL_CTOR_PASS26
++#include "engine/CCompositeBlendDesc.h"
+ 
+-CCompositeBlendDesc::CCompositeBlendDesc(ECompositeBlendType blendType, unsigned long textureIndex, const CRGBColour& diffuse, const CRGBColour& specular)
+-    : TextureIndex(textureIndex)
+-    , BlendType(blendType)
++// Fidelity: scaffolding, not retail: the smallest out-of-line use of the inline constructor, with inline expansion switched off for this one
++// helper, so that this object emits it as a pick-any COMDAT (the form of the landed 0x0041C780). Nothing calls it.
++namespace {
++#pragma inline_depth(0)
++void ReferenceCompositeBlendDescCtor(const CRGBColour& colour)
+ {
+-    DiffuseColour.Set(diffuse.R, diffuse.G, diffuse.B, diffuse.A);
+-    SpecularColour.Set(specular.R, specular.G, specular.B, specular.A);
+-}
+\ No newline at end of file
++    CCompositeBlendDesc description(COMPOSITE_BLEND_NULL, 0, colour, colour);
++}
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/6c/std_uninitializedcopyCCompositeBlendDescCCompositeBl_006cac20.cpp b/rebuild/src/compiled/00/6c/std_uninitializedcopyCCompositeBlendDescCCompositeBl_006cac20.cpp
+index 371753677a..c87799ce51 100644
+--- a/rebuild/src/compiled/00/6c/std_uninitializedcopyCCompositeBlendDescCCompositeBl_006cac20.cpp
++++ b/rebuild/src/compiled/00/6c/std_uninitializedcopyCCompositeBlendDescCCompositeBl_006cac20.cpp
+@@ -1,7 +1,7 @@
+ // std::__uninitialized_copy<CCompositeBlendDesc*, CCompositeBlendDesc*>(first, last, result, const __false_type&) --
++// Leaf: ??$__uninitialized_copy@PAVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PAV1@00ABU__false_type@0@@Z
+ // STLport: copy-construct [first, last) into raw storage at result (implicit CCompositeBlendDesc copy, colours through
+ // CRGBColour::Set), return the end
+-// Leaf: ??$__uninitialized_copy@PAVCCompositeBlendDesc@@PAV1@@std@@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CAC20, length 139 bytes, `ret 8`.
+ // Identity (FINDINGS chunk 387; the landed leaf named a const first argument in a private namespace): the callers pass
+ //   mutable pointers -- vector<CCompositeBlendDesc>::_M_insert_overflow 0x006CAF10 (0x006CAF59 `(_M_start, position)`,
+@@ -16,39 +16,11 @@
+ // Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+ //   in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+ //   ++cur) _Construct(&*cur, *first);` -- the placement new null-tests the destination.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CRGBColour {                                      // D3DCOLOR byte order (Ego_r.pdb CRGBColour union: B, G, R, A)
+-public:
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-
+-enum ECompositeBlendType { COMPOSITE_BLEND_TYPE_0 };
+-
+-class CCompositeBlendDesc {                             // Ego_r.pdb, 16 bytes
+-public:
+-    unsigned long       TextureIndex;                   // +0x00
+-    ECompositeBlendType BlendType;                      // +0x04
+-    CRGBColour          DiffuseColour;                  // +0x08
+-    CRGBColour          SpecularColour;                 // +0x0C
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __value) { new ((void*)__p) _T1(__value); }
+-
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-
+-template CCompositeBlendDesc* __fastcall __uninitialized_copy(CCompositeBlendDesc*, CCompositeBlendDesc*,
+-    CCompositeBlendDesc*, const __false_type&);
+-}
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "engine/CCompositeBlendDesc.h"
++#include "stlport/fable_containers.h"
++template CCompositeBlendDesc* __fastcall std::__uninitialized_copy(CCompositeBlendDesc*, CCompositeBlendDesc*, CCompositeBlendDesc*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/6c/std_uninitializedfilln_006cacb0.cpp b/rebuild/src/compiled/00/6c/std_uninitializedfilln_006cacb0.cpp
+index ff7b256228..2c359b3640 100644
+--- a/rebuild/src/compiled/00/6c/std_uninitializedfilln_006cacb0.cpp
++++ b/rebuild/src/compiled/00/6c/std_uninitializedfilln_006cacb0.cpp
+@@ -9,39 +9,12 @@
+ //   CRGBColour's copy constructor -> inline Set(r, g, b, a) (all four channel bytes loaded before they are stored).
+ // Shape: STLport 4.x verbatim, `for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x); return __cur;` from a /Gr TU;
+ //   the placement new null-tests the slot, two channel bytes spill to the `push ecx` word and the dead `x` slot.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CRGBColour {                                      // D3DCOLOR byte order (Ego_r.pdb CRGBColour union: B, G, R, A)
+-public:
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-
+-enum ECompositeBlendType { COMPOSITE_BLEND_TYPE_0 };
+-
+-class CCompositeBlendDesc {                             // Ego_r.pdb, 16 bytes
+-public:
+-    unsigned long       TextureIndex;                   // +0x00
+-    ECompositeBlendType BlendType;                      // +0x04
+-    CRGBColour          DiffuseColour;                  // +0x08
+-    CRGBColour          SpecularColour;                 // +0x0C
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __value) { new ((void*)__p) _T1(__value); }
+-
+-template <class _ForwardIter, class _Size, class _Tp>
+-_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-
+-template CCompositeBlendDesc* __fastcall __uninitialized_fill_n(CCompositeBlendDesc*, unsigned int,
+-    const CCompositeBlendDesc&, const __false_type&);
+-}
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++// DRAFT (SR17, not compiled), the form of SR2 recipes/homes/006cac20.cpp for the fill twin. Keep the header comment block of the landed row.
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CCompositeBlendDesc.h"
++#include "stlport/fable_containers.h"
++template CCompositeBlendDesc* __fastcall std::__uninitialized_fill_n(CCompositeBlendDesc*, unsigned int, const CCompositeBlendDesc&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/70/CTCTextureDecal_AddDecal_0070a490.cpp b/rebuild/src/compiled/00/70/CTCTextureDecal_AddDecal_0070a490.cpp
+index 300dd05c54..9dd5afd6ee 100644
+--- a/rebuild/src/compiled/00/70/CTCTextureDecal_AddDecal_0070a490.cpp
++++ b/rebuild/src/compiled/00/70/CTCTextureDecal_AddDecal_0070a490.cpp
+@@ -20,123 +20,29 @@
+ // Recipe (chunk 422): the blend copy constructor, which receives the temporary's address, gets a same-TU
+ //        `auto_inline(off)` + `__declspec(noinline)` stand-in body; VC7.1 then treats the temporary's leading words as
+ //        uncaptured and loads id and decal before the first store of the node copy, as retail.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (import thunk)
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CRGBColour { public: unsigned char B, G, R, A; };
+-class CCompositeBlendDesc {                     // Ego_r.pdb, 16 bytes
+-public:
+-    unsigned long TextureIndex;                 // +0x00
+-    long          BlendType;                    // +0x04 ECompositeBlendType
+-    CRGBColour    DiffuseColour;                // +0x08
+-    CRGBColour    SpecularColour;               // +0x0C
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+-};
+-
+-class CThing {
+-public:
+-    void SetAsRenderedThisFrame(unsigned long reasons); // 0x004C7590
+-};
+-
+-namespace std {
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;                   // +0x00
+-    _List_node_base* _M_prev;                   // +0x04
+-};
+-
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                // +0x08
+-};
+-
+-struct _List_iterator_base {
+-    _List_node_base* _M_node;
+-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
+-};
+-
+-template <class _Tp> struct _List_iterator : public _List_iterator_base {
+-    _List_iterator(_List_node<_Tp>* __x) : _List_iterator_base(__x) { }
+-    _List_iterator(const _List_iterator<_Tp>& __x) : _List_iterator_base(__x._M_node) { }
+-};
+-
+-template <class _Tp, class _Alloc> class _List_base {
+-public:
+-    _STLP_alloc_proxy<_List_node<_Tp>*, _List_node<_Tp>, allocator<_List_node<_Tp> > > _M_node;   // the sentinel
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-    protected:
+-    _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = this->_M_node.allocate(1);
+-        _Construct(&__p->_M_data, __x);
+-        return __p;
+-    }
+-    public:
+-    iterator end() { return this->_M_node._M_data; }
+-    iterator insert(iterator __position, const _Tp& __x)
+-    {
+-        _Node* __tmp = _M_create_node(__x);
+-        _List_node_base* __n = __position._M_node;
+-        _List_node_base* __prev = __n->_M_prev;
+-        __tmp->_M_next = __n;
+-        __tmp->_M_prev = __prev;
+-        __prev->_M_next = __tmp;
+-        __n->_M_prev = __tmp;
+-        return __tmp;
+-    }
+-    void push_back(const _Tp& __x) { insert(end(), __x); }
+-};
+-}
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-in for 0x005BA48A (memberwise; never keeps `other`).
+-__declspec(noinline) CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
+-    : TextureIndex(other.TextureIndex), BlendType(other.BlendType), DiffuseColour(other.DiffuseColour), SpecularColour(other.SpecularColour)
+-{
+-}
+-#pragma auto_inline(on)
+-
+-class CTCTextureDecal {
+-public:
+-    class CEntry {                              // 0x18 bytes (not in the PDB)
+-    public:
+-        long AllocEntryID;                      // +0x00
+-        long Decal;                             // +0x04
+-        CCompositeBlendDesc Desc;               // +0x08
+-        CEntry(long id, long decal, const CCompositeBlendDesc& desc) : AllocEntryID(id), Decal(decal), Desc(desc) { }
+-    };
+-    void* __vftable;                            // +0x00
+-    CThing* ParentThing;                        // +0x04 (CTCBase)
+-    unsigned char _pad_0x08[0x4];
+-    std::list<CEntry> Decals;                  // +0x0c (4-byte STLport list)
+-    unsigned char EngineDecals[0xc];            // +0x10 vector<CEngineTextureDecal>
+-    long CurrentAllocEntryID;                   // +0x1c
+-    bool Dirty;                                 // +0x20
+-    long AddDecal(long decal, CCompositeBlendDesc& desc);
+-};
+-
+-long CTCTextureDecal::AddDecal(long decal, CCompositeBlendDesc& desc)
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCTEXTUREDECAL
++#include "engine/CThing.h"
++#include "engine/CTCTextureDecal.h"
++
++long CTCTextureDecal::AddDecal(long original_texture_index, CCompositeBlendDesc& blend)
+ {
+     long id = CurrentAllocEntryID++;
+-    Decals.push_back(CEntry(id, decal, desc));
++    Decals.push_back(CEntry(id, original_texture_index, blend));
+     Dirty = true;
+     ParentThing->SetAsRenderedThisFrame(4);
+     return id;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_AddCompositeTexture_0071dbd0.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_AddCompositeTexture_0071dbd0.cpp
+index 70797826e6..9d1e001579 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_AddCompositeTexture_0071dbd0.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_AddCompositeTexture_0071dbd0.cpp
+@@ -1,5 +1,5 @@
+ // CTCHeroMorph::AddCompositeTexture(EHeroMorphType type, float strength, CVectorMap<long, CTextureLayer>& layers) const -- for a morph of a noticeable strength, add one composite texture layer per texture-morph entry of that type in the hero's morph def: the entry's bank texture blended in with a white diffuse colour whose alpha is the strength
+-// Leaf: AddCompositeTexture
++// Leaf: ?AddCompositeTexture@CTCHeroMorph@@ABEXW4EHeroMorphType@@MAAV?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@@Z
+ //
+ // Retail 0x0071DBD0, 384 bytes (`ret 0Ch`; the only caller is 0x0071DEF8).
+ // Callees: CDefClassBase::GetSubDef<const CHeroMorphDef>(CDefPointer*) const @ 0x0071F930, CTextureMorphs::GetAllMorphsOfType
+@@ -12,174 +12,7 @@
+ // map's push_back is inlined and the map is flagged dirty after every insert.
+ // Layout: retail CVectorMap = 12-byte STLport vector + Compare (+0x0c) + Dirty (+0x0d); CTextureMorphEntry (20 bytes) = MorphType,
+ // TextureLayer, ReplacingTextureIndex, BankIndex, BlendType; CHeroMorphDef TextureMorphs at +0x28; CThing PDef +0x70.
+-#include "fable_compiler.h"
+-#include <new>
+-#include <stdlib.h>
+-
+-enum EHeroMorphType { HERO_MORPH_NONE = 0 };
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+-struct __false_type { __false_type() { } };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy() const;                       // slot 1
+-    mutable long m_refCount;                            // +0x04
+-};
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Destroy(); }
+-    T* operator->() const { return Object; }
+-};
+-
+-class CRGBColour { public:                                     // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    FABLE_FORCEINLINE void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    FABLE_FORCEINLINE CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { Set(r, g, b, a); }
+-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-class CCompositeBlendDesc { public:
+-    unsigned long       TextureIndex;                   // +0x00
+-    ECompositeBlendType BlendType;                      // +0x04
+-    CRGBColour          DiffuseColour;                  // +0x08
+-    CRGBColour          SpecularColour;                 // +0x0c
+-    CCompositeBlendDesc(ECompositeBlendType blendType, unsigned long textureIndex, const CRGBColour& diffuse,
+-                        const CRGBColour& specular);    // 0x006CABA0
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+-};
+-#pragma auto_inline(off)
+-// Same-TU body of the copy constructor (inline in the header; the linker kept one COMDAT copy at 0x005BA48A).
+-CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
+-    : TextureIndex(other.TextureIndex)
+-    , BlendType(other.BlendType)
+-    , DiffuseColour(other.DiffuseColour)
+-    , SpecularColour(other.SpecularColour)
+-{
+-}
+-#pragma auto_inline(on)
+-
+-class CTextureMorphEntry { public:                             // 20 bytes
+-    EHeroMorphType      MorphType;                      // +0x00
+-    long                TextureLayer;                   // +0x04
+-    long                ReplacingTextureIndex;          // +0x08
+-    unsigned long       BankIndex;                      // +0x0c
+-    ECompositeBlendType Blend;                          // +0x10
+-};
+-struct CTextureMorphEntryVector {                       // STLport vector<CTextureMorphEntry> (12 bytes, malloc allocator)
+-    CTextureMorphEntry* _M_start;
+-    CTextureMorphEntry* _M_finish;
+-    CTextureMorphEntry* _M_end_of_storage;
+-    CTextureMorphEntryVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~CTextureMorphEntryVector() { if (_M_start) free(_M_start); }
+-    CTextureMorphEntry* begin() const { return _M_start; }
+-    CTextureMorphEntry* end() const { return _M_finish; }
+-    bool empty() const { return _M_start == _M_finish; }
+-};
+-class CTextureMorphs { public:
+-    bool GetAllMorphsOfType(EHeroMorphType type, CTextureMorphEntryVector* entries) const;   // 0x0081B0A0
+-};
+-class CHeroMorphDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x28 - 0x08];
+-    CTextureMorphs TextureMorphs;                       // +0x28
+-};
+-class CThingBaseDef : public CDefPointeeBase { public:
+-    bool GetSubDef(CDefPointer<const CHeroMorphDef>* out) const;   // 0x0071F930
+-};
+-
+-void* FindSubDef(const CThingBaseDef* def);
+-void ReleaseDef(void* def);
+-#pragma auto_inline(off)
+-// Same-TU stand-in for GetSubDef (retail's body is out of line): CDefPointer::operator= on the out pointer.
+-bool CThingBaseDef::GetSubDef(CDefPointer<const CHeroMorphDef>* out) const
+-{
+-    void* def = FindSubDef(this);
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef(old);
+-        *(void**)out = def;
+-    }
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-struct CTextureLayer {
+-    long                TextureID;                      // +0x00
+-    CCompositeBlendDesc Blend;                          // +0x04
+-    CTextureLayer(long textureID, const CCompositeBlendDesc& blend) : TextureID(textureID), Blend(blend) { }
+-};
+-struct CTextureLayerPair {                              // pair<long, CTextureLayer> (24 bytes)
+-    long          first;
+-    CTextureLayer second;
+-    CTextureLayerPair(const long& a, const CTextureLayer& b) : first(a), second(b) { }
+-};
+-struct CTextureLayerMap {                               // CVectorMap<long, CTextureLayer, CKeyPairCompareLess<...> >
+-    CTextureLayerPair* _M_start;
+-    CTextureLayerPair* _M_finish;
+-    CTextureLayerPair* _M_end_of_storage;
+-    unsigned char      Compare;                         // +0x0c
+-    bool               Dirty;                           // +0x0d
+-    void _M_insert_overflow(CTextureLayerPair* pos, const CTextureLayerPair& x, const __false_type& tag,
+-                            unsigned long fillLength, bool atEnd);   // 0x00721060
+-    FABLE_FORCEINLINE void push_back(const CTextureLayerPair& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            if (_M_finish)
+-                new (_M_finish) CTextureLayerPair(x);
+-            ++_M_finish;
+-        } else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
+-    }
+-    FABLE_FORCEINLINE void Add(const long& key, const CTextureLayer& value)
+-    {
+-        push_back(CTextureLayerPair(key, value));
+-        Dirty = true;
+-    }
+-};
+-
+-void* GrowVectorStorage(void* vector, unsigned long count);
+-#pragma auto_inline(off)
+-// Same-TU body of the growth template: reads the value only through its const reference and never touches the empty tag.
+-void CTextureLayerMap::_M_insert_overflow(CTextureLayerPair* pos, const CTextureLayerPair& x, const __false_type& tag,
+-                                          unsigned long fillLength, bool atEnd)
+-{
+-    CTextureLayerPair* p = (CTextureLayerPair*)GrowVectorStorage(this, fillLength);
+-    if (p)
+-        *(long*)p = x.first;
+-}
+-#pragma auto_inline(on)
+-
+-class CThing {
+-public:
+-    unsigned char _pad00[0x70];
+-    CDefPointer<const CThingBaseDef> PDef;              // +0x70
+-};
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                                // +0x04
+-};
+-class CTCHeroMorph : public CTCBase {
+-public:
+-    void AddCompositeTexture(EHeroMorphType type, float strength, CTextureLayerMap& layers) const;
+-};
+-
+-void CTCHeroMorph::AddCompositeTexture(EHeroMorphType type, float strength, CTextureLayerMap& layers) const
+-{
+-    if (strength > 1e-4f) {
+-        CDefPointer<const CHeroMorphDef> def;
+-        if (ParentThing->PDef->GetSubDef(&def)) {
+-            CTextureMorphEntryVector entries;
+-            if (def->TextureMorphs.GetAllMorphsOfType(type, &entries) && !entries.empty()) {
+-                CRGBColour diffuse(0xff, 0xff, 0xff, (unsigned char)(strength * 255.0f));
+-                CRGBColour specular(0, 0, 0, 0);
+-                for (CTextureMorphEntry* it = entries.begin(); it != entries.end(); ++it)
+-                    layers.Add(it->TextureLayer,
+-                               CTextureLayer(it->ReplacingTextureIndex,
+-                                             CCompositeBlendDesc(it->Blend, it->BankIndex, diffuse, specular)));
+-            }
+-        }
+-    }
+-}
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): this row is now an Option S thin row of 0x0071DE80 (CTCHeroMorph::UpdateTextureMorphs), whose file holds the body; the notes above describe the former row-local text.
++// CTCHeroMorph::AddCompositeTexture
++// Option S thin row: an ordinary function of the translation unit of CTCHeroMorph::UpdateTextureMorphs 0x0071DE80; that unit holds the body and this row has no code of its own.
++#include "../src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp"
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_AddParticles_0071c7c0.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_AddParticles_0071c7c0.cpp
+index dc3e9fb60a..186002163f 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_AddParticles_0071c7c0.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_AddParticles_0071c7c0.cpp
+@@ -1,4 +1,5 @@
+ // CTCHeroMorph::AddParticles(EHeroMorphType type, float value) -- for every particle morph of the type whose [Min, Max] range (with epsilon) covers the value, creates the emitter (interpolated between two particle types when asked), attaches it to the hero by attach mode and records it
++// Leaf: ?AddParticles@CTCHeroMorph@@AAEXW4EHeroMorphType@@M@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071C7C0, 548 bytes, `ret 8`.
+@@ -14,170 +15,90 @@
+ // Shape: the GetSubDef stand-in (same TU, auto_inline off) lets VC keep the def in ebx as retail's link-time codegen did;
+ //        the helper-name conversion binds to a const reference (a named copy adds a copy-ctor call and a frame word); the
+ //        local vector frees its storage directly (free(), CRT thunk 0x00BFEA14).
+-#include "fable_compiler.h"
+-#include <math.h>
+-#include <stdlib.h>
+-class CCharString {
+-public:
+-    void* Data;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-class CDefString {
+-public:
+-    long Index;
+-    operator CCharString() const;                       // 0x00415DD0 ??BCDefString@@QBE?AVCCharString@@XZ (Ego_r / FableWin; binding swapped 2026-11-19: GetString is 0x00415D70)
+-};
+-class CBaseObject;
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                          // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CBaseObject* GetPItem() const;                      // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
+-    CBaseObject* PItem;
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    inline CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-};
+-class CThing;
+-struct CIntelligentPointerList {
+-    void* Node;
+-    void push_back(const CIntelligentPointer<CThing>& item);   // 0x004BA4E0
+-};
+-class CDefClassBase {
+-public:
+-    virtual void v00();
+-    virtual void Destroy() const;
+-    mutable long RefCount;
+-};
+-template<class T> class CDefPointer {
+-public:
+-    T* Object;
+-    FABLE_FORCEINLINE CDefPointer() : Object(0) {}
+-    FABLE_FORCEINLINE ~CDefPointer()
+-    {
+-        if (Object && --Object->RefCount == 0)
+-            Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-};
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; the callees have their own names.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTHING_HASBASEDEF
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_GETTCDRIVER
++#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CTCDParticleEmitter.h"
+ #include "engine/C3DVector.h"
+-struct CParticleMorphEntry {
+-    long Type;
+-    bool Interpolate;                                   // +0x04
+-    long AttachMode;                                    // +0x08
+-    CDefString HelperName;                              // +0x0C
+-    long HelperIndex;                                   // +0x10
+-    long ParticleType;                                  // +0x14
+-    long ParticleTypeEnd;                               // +0x18
+-    float Min;                                          // +0x1C
+-    float Max;                                          // +0x20
+-};
+-template<class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    FABLE_FORCEINLINE vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    FABLE_FORCEINLINE ~vector()
+-    {
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-class CParticleMorphs { public:
+-    bool GetAllMorphsOfType(long type, vector<CParticleMorphEntry>& entries) const;   // 0x0081B160
+-};
+-class CHeroMorphDef : public CDefClassBase {
+-public:
+-    unsigned char _pad08[0x48 - 0x08];
+-    CParticleMorphs ParticleMorphs;                     // +0x48
+-};
+-class CThingDef : public CDefClassBase {
+-public:
+-    bool GetSubDef(CDefPointer<const CHeroMorphDef>* out) const;   // 0x0071F930
+-};
+-class CTCBase;
+-class CTCDParticleEmitter;
+-class CThing {
+-public:
+-    unsigned char _pad00[0x20];
+-    unsigned long PresentBits[9];                       // +0x20
+-    unsigned char _pad44[0x5c - 0x44];
+-    CTCDParticleEmitter* PParticleEmitter;              // +0x5C
+-    unsigned char _pad60[0x70 - 0x60];
+-    const CThingDef* PDef;                              // +0x70
+-    unsigned char _pad74[0x91 - 0x74];
+-    unsigned char Flags91;                              // +0x91
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return PresentBits[type >> 5] & (1UL << (type & 31)); }
+-    const C3DVector& GetPos() const;               // 0x004C73D0
+-};
+-class CTCBase {
+-public:
+-    virtual void v00();
+-    CThing* Thing;                                      // +0x04
+-    unsigned char _pad08[4];
+-};
+-class CTCDParticleEmitter : public CTCBase {
+-public:
+-    static CThing* __fastcall Create(long type, const C3DVector& pos, bool flag);   // 0x006E0880
+-    static CThing* __fastcall Create(long type, long typeEnd, float t, const C3DVector& pos, bool flag);   // 0x006E11F0
+-    void AttachToThing(CThing& thing, long bone, const CCharString& helper, long index, float time);   // 0x006E0BE0
+-};
++#include <math.h>
+ extern const float DELTA_NOTIONAL_ZERO;   // 0x0129BA3C
+ 
+-// Same-TU stand-in for the out-of-line GetSubDef (retail's link-time codegen saw that the out pointer does not escape).
+-#pragma auto_inline(off)
+-bool CThingDef::GetSubDef(CDefPointer<const CHeroMorphDef>* out) const
+-{
+-    out->Object = (const CHeroMorphDef*)this;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-class CTCHeroMorph : public CTCBase {
+-public:
+-    unsigned char _pad0c[0x14 - 0x0c];
+-    CIntelligentPointerList ParticleEmitters;           // +0x14
+-    void AddParticles(long type, float value);
+-};
+-
+-void CTCHeroMorph::AddParticles(long type, float value)
++void CTCHeroMorph::AddParticles(EHeroMorphType type, float strength)
+ {
+     CDefPointer<const CHeroMorphDef> def;
+-    Thing->PDef->GetSubDef(&def);
+-    vector<CParticleMorphEntry> entries;
++    ParentThing->PeekBaseDef().GetSubDef(&def);
++    std::vector<CParticleMorphs::CEntry> entries;
+     if (def->ParticleMorphs.GetAllMorphsOfType(type, entries)) {
+-        for (CParticleMorphEntry* entry = entries._M_start; entry != entries._M_finish; ++entry) {
+-            if (entry->Min - DELTA_NOTIONAL_ZERO <= value && DELTA_NOTIONAL_ZERO + entry->Max >= value) {
++        for (std::vector<CParticleMorphs::CEntry>::iterator entry = entries.begin(); entry != entries.end(); ++entry) {
++            if (entry->StartAtMorphStrength - DELTA_NOTIONAL_ZERO <= strength && DELTA_NOTIONAL_ZERO + entry->EndAtMorphStrength >= strength) {
+                 CThing* particle;
+-                if (entry->Interpolate && entry->ParticleTypeEnd > 0) {
++                if (entry->Blending && entry->SecondParticleIndex > 0) {
+                     float t = 1.0f;
+-                    if (fabs(entry->Max - entry->Min) > DELTA_NOTIONAL_ZERO)
+-                        t = (value - entry->Min) / (entry->Max - entry->Min);
+-                    particle = CTCDParticleEmitter::Create(entry->ParticleType, entry->ParticleTypeEnd, t, Thing->GetPos(), false);
++                    if (fabs(entry->EndAtMorphStrength - entry->StartAtMorphStrength) > DELTA_NOTIONAL_ZERO)
++                        t = (strength - entry->StartAtMorphStrength) / (entry->EndAtMorphStrength - entry->StartAtMorphStrength);
++                    particle = CTCDParticleEmitter::Create(entry->ParticleIndex, entry->SecondParticleIndex, t, ParentThing->GetPos(), false);
+                 } else {
+-                    particle = CTCDParticleEmitter::Create(entry->ParticleType, Thing->GetPos(), false);
++                    particle = CTCDParticleEmitter::Create(entry->ParticleIndex, ParentThing->GetPos(), false);
+                 }
+-                if (particle && !(particle->Flags91 & 1)) {
++                if (particle && !particle->IsDead()) {
+                     CTCDParticleEmitter* emitter = 0;
+-                    if (particle->HasTC(0x4b))
+-                        emitter = particle->PParticleEmitter;
+-                    if (entry->AttachMode == 1) {
++                    particle->GetTCDriver(&emitter);
++                    if (entry->Location == MESH_LOCATION_POS) {
+                         CCharString helper("");
+-                        emitter->AttachToThing(*Thing, 8, helper, 0, 0.0f);
+-                    } else if (entry->AttachMode == 2) {
+-                        const CCharString& helper = entry->HelperName;
+-                        emitter->AttachToThing(*Thing, 0xa, helper, entry->HelperIndex, 0.0f);
+-                    } else if (entry->AttachMode == 3) {
+-                        const CCharString& helper = entry->HelperName;
+-                        emitter->AttachToThing(*Thing, 0xc, helper, entry->HelperIndex, 0.0f);
++                        emitter->AttachToThing(*ParentThing, 8, helper, 0, 0.0f);
++                    } else if (entry->Location == MESH_LOCATION_DUMMY) {
++                        const CCharString& helper = entry->LocationName;
++                        emitter->AttachToThing(*ParentThing, 0xa, helper, entry->LocationIndex, 0.0f);
++                    } else if (entry->Location == MESH_LOCATION_HELPER) {
++                        const CCharString& helper = entry->LocationName;
++                        emitter->AttachToThing(*ParentThing, 0xc, helper, entry->LocationIndex, 0.0f);
+                     }
+                     ParticleEmitters.push_back(CIntelligentPointer<CThing>(particle));
+                 }
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateIdleParticles_0071c9f0.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateIdleParticles_0071c9f0.cpp
+index 336c9c4cd9..27f0bf0577 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateIdleParticles_0071c9f0.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateIdleParticles_0071c9f0.cpp
+@@ -1,5 +1,5 @@
+-// Leaf: ?UpdateIdleParticles@CTCHeroMorph@@AAEXXZ
+ // CTCHeroMorph::UpdateIdleParticles() -- prunes dead idle emitters; when the hero has stood still long enough spawns the idle particle morphs, otherwise kills them
++// Leaf: ?UpdateIdleParticles@CTCHeroMorph@@AAEXXZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071C9F0, 832 bytes, `ret`.
+@@ -13,193 +13,77 @@
+ // Shape: same GetSubDef stand-in and helper-name reference binding as AddParticles (0x0071C7C0); the emitter is held as a const
+ //        CThing* and IS_THING_ALIVE takes an explicit (CThing*) cast so the temporary is stored before the call; the list item
+ //        is a named local pushed by reference.
+-#include "fable_compiler.h"
+-#include <math.h>
+-#include <stdlib.h>
+-class CCharString {
+-public:
+-    void* Data;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-class CDefString {
+-public:
+-    long Index;
+-    operator CCharString() const;                       // 0x00415DD0 ??BCDefString@@QBE?AVCCharString@@XZ (Ego_r / FableWin; binding swapped 2026-11-19: GetString is 0x00415D70)
+-};
+-class CBaseObject;
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                          // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CBaseObject* GetPItem() const;                      // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
+-    CBaseObject* PItem;
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    CIntelligentPointer(T* item);                       // 0x004A96F0 (CThing instance: vtable 0x01238C6C)
+-};
+-class CThing;
+-enum EPlayerMode;                                  // MS forward enum: CPlayer::GetCurrentMode 0x00633BE0 returns it
+-struct CIntelligentPointerList {
+-    struct _Node {
+-        _Node* _M_next;
+-        _Node* _M_prev;
+-        CIntelligentPointer<CThing> _M_data;
+-    };
+-    _Node* _M_node;
+-    void push_back(const CIntelligentPointer<CThing>& item);   // 0x004BA4E0
+-    FABLE_FORCEINLINE _Node* erase(_Node* node)
+-    {
+-        _Node* next = node->_M_next;
+-        _Node* prev = node->_M_prev;
+-        prev->_M_next = next;
+-        next->_M_prev = prev;
+-        node->_M_data.~CIntelligentPointer<CThing>();
+-        free(node);
+-        return next;
+-    }
+-};
+-class CDefClassBase {
+-public:
+-    virtual void v00();
+-    virtual void Destroy() const;
+-    mutable long RefCount;
+-};
+-template<class T> class CDefPointer {
+-public:
+-    T* Object;
+-    FABLE_FORCEINLINE CDefPointer() : Object(0) {}
+-    FABLE_FORCEINLINE ~CDefPointer()
+-    {
+-        if (Object && --Object->RefCount == 0)
+-            Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-};
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; the callees have their own names.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTHING_HASBASEDEF
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_REGIONLOAD_TCS
++#define FABLE_RETAIL_CTHINGCREATUREBASE_PEEKMOVEMENTVECTOR
++#define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
++#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CTCDParticleEmitter.h"
+ #include "engine/C3DVector.h"
+-struct CParticleMorphEntry {
+-    long Type;
+-    bool Interpolate;                                   // +0x04
+-    long AttachMode;                                    // +0x08
+-    CDefString HelperName;                              // +0x0C
+-    long HelperIndex;                                   // +0x10
+-    long ParticleType;                                  // +0x14
+-    long ParticleTypeEnd;                               // +0x18
+-    float Min;                                          // +0x1C
+-    float Max;                                          // +0x20
+-};
+-template<class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    FABLE_FORCEINLINE vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    FABLE_FORCEINLINE ~vector()
+-    {
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-class CParticleMorphs { public:
+-    bool GetAllMorphsOfType(long type, vector<CParticleMorphEntry>& entries) const;   // 0x0081B160
+-};
+-class CHeroMorphDef : public CDefClassBase {
+-public:
+-    unsigned char _pad08[0x48 - 0x08];
+-    CParticleMorphs ParticleMorphs;                     // +0x48
+-    unsigned char _pad49[0x58 - 0x49];
+-    CParticleMorphs IdleParticleMorphs;                 // +0x58
+-};
+-class CThingDef : public CDefClassBase {
+-public:
+-    bool GetSubDef(CDefPointer<const CHeroMorphDef>* out) const;   // 0x0071F930
+-};
+-class CTCBase;
+-class CTCDParticleEmitter;
+-class CThing {
+-public:
+-    unsigned char _pad00[0x20];
+-    unsigned long PresentBits[9];                       // +0x20
+-    unsigned char _pad44[0x70 - 0x44];
+-    const CThingDef* PDef;                              // +0x70
+-    unsigned char _pad74[0x91 - 0x74];
+-    unsigned char Flags91;                              // +0x91
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return PresentBits[type >> 5] & (1UL << (type & 31)); }
+-    const C3DVector& GetPos() const;               // 0x004C73D0
+-    template <class T> bool GetTCDriver(T** out);       // 0x004ACB50 ??$GetTCDriver@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z
+-};
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
+-class CThingPlayerCreature;
+-class CPlayer {
+-public:
+-    EPlayerMode GetCurrentMode() const;   /* ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ */                        // 0x00633BE0
+-    const CThingPlayerCreature* PeekPControlledCreature() const;                    // 0x00487DD0
+-};
+-struct CMovement {
+-    unsigned char _pad00[0x10c];
+-    C3DVector Velocity;                                 // +0x10C
+-};
+-class CThingPlayerCreature : public CMovement { };
+-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+-//   GetMainPlayerNumber 0x00449700).
++#include "engine/CWorld.h"
+ #include "engine/CPlayerManager.h"
+-class CWorld { public: static long __fastcall GetFrame(); };                    // 0x0049D870
+-extern long g_HeroIdleParticleDelay;                    // 0x013BAD24
+-class CTCBase {
+-public:
+-    virtual void v00();
+-    CThing* Thing;                                      // +0x04
+-    unsigned char _pad08[4];
+-protected:
+-    const CPlayerManager& PeekPlayerManager() const;   // 0x00686D50
+-};
+-class CTCDParticleEmitter : public CTCBase {
+-public:
+-    static CThing* __fastcall Create(long type, const C3DVector& pos, bool flag);   // 0x006E0880
+-    static CThing* __fastcall Create(long type, long typeEnd, float t, const C3DVector& pos, bool flag);   // 0x006E11F0
+-    void AttachToThing(CThing& thing, long bone, const CCharString& helper, long index, float time);   // 0x006E0BE0
+-};
++#include "engine/CPlayer.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/ThingAlive.h"
++#include <math.h>
+ extern const float DELTA_NOTIONAL_ZERO;   // 0x0129BA3C
+-
+-// Same-TU stand-in for the out-of-line GetSubDef (retail's link-time codegen saw that the out pointer does not escape).
+-#pragma auto_inline(off)
+-bool CThingDef::GetSubDef(CDefPointer<const CHeroMorphDef>* out) const
+-{
+-    out->Object = (const CHeroMorphDef*)this;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-enum EHeroMorphType { };
+-class CTCHeroMorph : public CTCBase {
+-public:
+-    unsigned char _pad0c[0x18 - 0x0c];
+-    CIntelligentPointerList IdleParticleEmitters;       // +0x18
+-    unsigned char _pad1c[0x38 - 0x1c];
+-    long FrameHeroBecameIdle;                           // +0x38
+-    bool IdleParticlesAdded;                            // +0x3C
+-    float GetMorphStrength(EHeroMorphType type) const;  // 0x0071BA60 (Ego_r.pdb)
+-    void KillIdleParticles();                           // 0x0071C1F0
+-    private:
+-    void UpdateIdleParticles();
+-    public:
+-};
+-
++extern long g_HeroIdleParticleDelay;          // 0x013BAD24
++typedef std::list<CIntelligentPointer<CThing> > TEmitters;
+ void CTCHeroMorph::UpdateIdleParticles()
+ {
+-    for (CIntelligentPointerList::_Node* node = IdleParticleEmitters._M_node->_M_next; node != IdleParticleEmitters._M_node; ) {
+-        if (!node->_M_data.GetPItem())
+-            node = IdleParticleEmitters.erase(node);
++    for (TEmitters::iterator it = IdleParticleEmitters.begin(); it != IdleParticleEmitters.end(); ) {
++        if (!it->Get())
++            it = IdleParticleEmitters.erase(it);
+         else
+-            node = node->_M_next;
++            ++it;
+     }
+     long mode = PeekPlayerManager().GetMainPlayer().GetCurrentMode();
+-    const CMovement* movement = PeekPlayerManager().GetMainPlayer().PeekPControlledCreature();
+-    if (mode == 1 && !(movement->Velocity.X * movement->Velocity.X + movement->Velocity.Y * movement->Velocity.Y
+-                       + movement->Velocity.Z * movement->Velocity.Z > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO)) {
++    const CThingPlayerCreature* creature = PeekPlayerManager().GetMainPlayer().PeekPControlledCreature();
++    if (mode == 1 && !(creature->PeekMovementVector().X * creature->PeekMovementVector().X + creature->PeekMovementVector().Y * creature->PeekMovementVector().Y
++                       + creature->PeekMovementVector().Z * creature->PeekMovementVector().Z > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO)) {
+         if (!FrameHeroBecameIdle) {
+             FrameHeroBecameIdle = CWorld::GetFrame();
+             IdleParticlesAdded = false;
+@@ -207,35 +91,35 @@ void CTCHeroMorph::UpdateIdleParticles()
+         }
+         if (CWorld::GetFrame() - FrameHeroBecameIdle >= g_HeroIdleParticleDelay && !IdleParticlesAdded) {
+             CDefPointer<const CHeroMorphDef> def;
+-            Thing->PDef->GetSubDef(&def);
+-            vector<CParticleMorphEntry> entries;
+-            if (def->IdleParticleMorphs.GetAllMorphsOfType(7, entries)) {
+-                float value = GetMorphStrength((EHeroMorphType)7);
+-                for (CParticleMorphEntry* entry = entries._M_start; entry != entries._M_finish; ++entry) {
+-                    if (entry->Min - DELTA_NOTIONAL_ZERO <= value && DELTA_NOTIONAL_ZERO + entry->Max >= value) {
+-                        const CThing* particle;
+-                        if (entry->Interpolate && entry->ParticleTypeEnd > 0) {
++            ParentThing->PeekBaseDef().GetSubDef(&def);
++            std::vector<CParticleMorphs::CEntry> entries;
++            if (def->IdleParticleMorphs.GetAllMorphsOfType(HERO_MORPH_GOOD, entries)) {
++                float strength = GetMorphStrength(HERO_MORPH_GOOD);
++                for (std::vector<CParticleMorphs::CEntry>::iterator entry = entries.begin(); entry != entries.end(); ++entry) {
++                    if (entry->StartAtMorphStrength - DELTA_NOTIONAL_ZERO <= strength && DELTA_NOTIONAL_ZERO + entry->EndAtMorphStrength >= strength) {
++                        CThing* particle;
++                        if (entry->Blending && entry->SecondParticleIndex > 0) {
+                             float t = 1.0f;
+-                            if (fabs(entry->Max - entry->Min) > DELTA_NOTIONAL_ZERO)
+-                                t = (value - entry->Min) / (entry->Max - entry->Min);
+-                            particle = CTCDParticleEmitter::Create(entry->ParticleType, entry->ParticleTypeEnd, t, Thing->GetPos(), false);
++                            if (fabs(entry->EndAtMorphStrength - entry->StartAtMorphStrength) > DELTA_NOTIONAL_ZERO)
++                                t = (strength - entry->StartAtMorphStrength) / (entry->EndAtMorphStrength - entry->StartAtMorphStrength);
++                            particle = CTCDParticleEmitter::Create(entry->ParticleIndex, entry->SecondParticleIndex, t, ParentThing->GetPos(), false);
+                         } else {
+-                            particle = CTCDParticleEmitter::Create(entry->ParticleType, Thing->GetPos(), false);
++                            particle = CTCDParticleEmitter::Create(entry->ParticleIndex, ParentThing->GetPos(), false);
+                         }
+-                        if (IS_THING_ALIVE<CThing*>((CThing*)particle)) {
++                        if (IS_THING_ALIVE<CThing*>(particle)) {
+                             CTCDParticleEmitter* emitter = 0;
+-                            ((CThing*)particle)->GetTCDriver(&emitter);
+-                            if (entry->AttachMode == 1) {
++                            particle->GetTCDriver(&emitter);
++                            if (entry->Location == MESH_LOCATION_POS) {
+                                 CCharString helper("");
+-                                emitter->AttachToThing(*Thing, 8, helper, 0, 0.0f);
+-                            } else if (entry->AttachMode == 2) {
+-                                const CCharString& helper = entry->HelperName;
+-                                emitter->AttachToThing(*Thing, 0xa, helper, entry->HelperIndex, 0.0f);
+-                            } else if (entry->AttachMode == 3) {
+-                                const CCharString& helper = entry->HelperName;
+-                                emitter->AttachToThing(*Thing, 0xc, helper, entry->HelperIndex, 0.0f);
++                                emitter->AttachToThing(*ParentThing, 8, helper, 0, 0.0f);
++                            } else if (entry->Location == MESH_LOCATION_DUMMY) {
++                                const CCharString& helper = entry->LocationName;
++                                emitter->AttachToThing(*ParentThing, 0xa, helper, entry->LocationIndex, 0.0f);
++                            } else if (entry->Location == MESH_LOCATION_HELPER) {
++                                const CCharString& helper = entry->LocationName;
++                                emitter->AttachToThing(*ParentThing, 0xc, helper, entry->LocationIndex, 0.0f);
+                             }
+-                            CIntelligentPointer<CThing> item((CThing*)particle);
++                            CIntelligentPointer<CThing> item(particle);
+                             IdleParticleEmitters.push_back(item);
+                         }
+                     }
+@@ -248,4 +132,4 @@ void CTCHeroMorph::UpdateIdleParticles()
+         IdleParticlesAdded = false;
+         KillIdleParticles();
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTattoos_0071d3b0.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTattoos_0071d3b0.cpp
+index 8935952ee3..c40396b02c 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTattoos_0071d3b0.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTattoos_0071d3b0.cpp
+@@ -1,7 +1,7 @@
+ // CTCHeroMorph::UpdateTattoos(CVectorMap<long, CTextureLayer>& layers) -- add one composite texture layer per worn tattoo: bank tattoos use their bank texture; a valid custom tattoo reuses the cached texture while the saved file is unchanged, otherwise loads the saved picture and the base alpha picture, builds the alpha channel, registers the texture and caches its id with the file time
++// Leaf: ?UpdateTattoos@CTCHeroMorph@@ABEXAAV?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@@Z
+ // Grade: RELOCATION_MATCH (header ctor landed 2026-10-31; was PENDING HEADER) (retry wave 2 sec2c): the -1 custom-tattoo test re-reads the member (`if (tattoo->BankIndex == -1)`) instead of the textureID local, so textureID lives in eax/a spill slot and tattoo keeps ebx (was 1017v1027); on engine/CDefPointer.h + fable_string.h + engine/CSubDefClassBase.h with the real GetSubDef<CTattooDef> body (0x005B1EFC, as the sibling hdr 0071d940). Compiles once the header declares CDefPointer(ENullDef); hdr/0071d3b0.verify.cpp (header text inlined + that ctor) grades RELOCATION_MATCH. The _M_insert_overflow stand-in body (invented GrowVectorStorage callee) is the landed AddCompositeTexture 0x0071DBD0 model; dropping it gives 1027v1027/51.
+ // Was: DIFFER(1017v1027) -- register assignment: retail keeps the tattoo def in ebx and the texture id in eax / the dead tattoo-slot word (ours: id in ebx, def in esi), so the frame packs differently; structure, callees, temporaries and the release paths as retail
+-// Leaf: ?UpdateTattoos@CTCHeroMorph@@QAEXAAUCTextureLayerMap@@@Z
+ // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
+ //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
+ // Naming wave 18: the global stand-in g_pEngine (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+@@ -16,260 +16,7 @@
+ // Layout: CTCHeroMorph Tattoos +0x1c, CustomToBankIndex +0x28 (landed AddTattoo 0x0071DA70); CTattooDef (engine/CTattooDef.h)
+ //   TextureLayer +0x2c, ReplacingTextureIndex +0x30, BankIndex +0x34, Blend +0x38, CustomFileName +0x4c, CustomFileNameBase +0x50.
+ // B_SH_TATTOO (2026-12-22): the body of GetSubDef<CTattooDef> below is inline and size-mode, so this copy is pick-any and equals the home 0x005B1EFC.
+-#include "fable_compiler.h"
+-enum _D3DFORMAT { D3DFMT_UNKNOWN = 0, D3DFMT_A8R8G8B8 = 21, D3DFMT_D24S8 = 75, D3DFMT_DXT1 = 0x31545844, D3DFMT_DXT3 = 0x33545844, D3DFMT_DXT5 = 0x35545844, D3DFMT_FORCE_DWORD = 0x7fffffff };   // naming wave 25: the D3D format enum (Initialise takes it)
+-#include <stddef.h>
+-#include <new>
+-#include "fable_string.h"
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CSubDefClassBase.h"
+-CWideString __fastcall GetValidProfileName(const CWideString& name);   // 0x00406350
+-namespace NResourceDirectoryNames {
+-CWideString __fastcall GetTattooUserDir();               // 0x0041A650 Ego_r.pdb (was GetSaveDir_0041a650)
+-CWideString __fastcall GetTattooDataDir();                       // 0x0041A6A0 Ego_r.pdb (body: L"Data\\Tattoos\\"; was GetCustomTattooDir)
+-}
+-// NF176 (2026-11-20, q4312): CUserProfileManager::Get respelled in place on the row's local model to the Ego_r.pdb / FableWin.pdb static
+-//   __fastcall ?Get@CUserProfileManager@@SIAAV1@XZ (returns CUserProfileManager&; 107 landed rows bind it); was ?Get@CUserProfileManager@@SAPAV1@XZ (cdecl, pointer).
+-class CUserProfileManager { public:
+-    unsigned char _pad00[8];
+-    CWideString ProfileName;                                // +0x08
+-    static CUserProfileManager& __fastcall Get();           // 0x0040D2A0 ?Get@CUserProfileManager@@SIAAV1@XZ
+-};
+-class CDateAndTime { public:                                       // 28 bytes
+-    long Year;
+-    unsigned long Month, Day, Hour, Minute, Second, Millisecond;
+-    CDateAndTime();
+-    bool operator==(const CDateAndTime& other) const;       // 0x009E9AD0
+-};
+-class CWideString;
+-class CAFile { public:
+-    static CDateAndTime __fastcall GetFileModifiedTime(CWideString const&a0);   // 0x009992A0 (Ego_r.pdb ?GetFileModifiedTime@CAFile@@SI?AVCDateAndTime@@ABVCWideString@@@Z)
+-};
+-
+-class CPixelFormat { public:
+-    long FormatIndex;
+-    void Initialise(_D3DFORMAT d3dFormat);                        // 0x009E3830
+-    CPixelFormat(_D3DFORMAT d3dFormat) { Initialise(d3dFormat); }
+-};
+-class C2DExtentsI;
+-struct CTextureFileInfo;
+-struct IDirect3DTexture9;
+-class CTexture {
+-public:
+-    IDirect3DTexture9* PD3DTexture;                         // +0x00
+-    unsigned long      ByteLength : 28;                     // +0x04
+-    unsigned long      AllocationSource : 4;
+-    CTexture() : PD3DTexture(0) { *(unsigned long*)((char*)this + 4) = 0; }
+-    ~CTexture() { Uninitialise(); }
+-    void Uninitialise();                                    // 0x009F9F70
+-    bool LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format, unsigned long mipLevels,
+-                            unsigned long usage, long pool, unsigned long filter, unsigned long mipFilter, CTextureFileInfo* info,
+-                            long unused);                   // 0x009FA340
+-};
+-class CTextureManager { public:                                    // virtual slot 36 (+0x90) registers a texture under a name
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+-    virtual long AddTexture(CTexture& texture, const CCharString& name);   // slot 36
+-};
+-struct CEngineRenderer { unsigned char _pad00[0x2c]; CTextureManager* PTextures; };   // +0x2c
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public: unsigned char _pad00[0x28]; CEngineRenderer* PRenderer; };            // +0x28
+-
+-#include "engine/CDefPointer.h"                             // CDefPointer(ENullDef) landed in the header 2026-10-31
+-
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+-class CTattooDef : public CSubDefClassBase {                // RTTI .?AVCTattooDef@@ : CSubDefClassBase
+-public:
+-    static CCharString __fastcall StatGetTypeName() { return CCharString("CTattooDef", -1); }   // inline
+-    virtual void Transfer(CPersistContext&);
+-    virtual void Copy(const CDefClassBase*);
+-    virtual unsigned long GetSizeofClass();
+-    unsigned char _pad25[0x28 - 0x25];
+-    CCharString         TattooName;                         // +0x28
+-    long                TextureLayer;                       // +0x2c
+-    long                ReplacingTextureIndex;              // +0x30
+-    long                BankIndex;                          // +0x34
+-    ECompositeBlendType Blend;                              // +0x38
+-    bool RemovesAllTattoos;                                 // +0x3c
+-    bool Permanent;                                         // +0x3d
+-    long CoversBodyAreaFlags;                               // +0x40
+-    float VisibilityMultiplier;                             // +0x44
+-    long SpecificCoversBodyAreaFlags;                       // +0x48
+-    CCharString         CustomFileName;                     // +0x4c
+-    CCharString         CustomFileNameBase;                 // +0x50
+-    bool IsInvalidCustomTattoo() const;                     // 0x00581765
+-};
+-class CThingBaseDef : public CDefClassBase { };
+-class CDefinitionManager {
+-    friend class CDefClassBase;
+-protected:
+-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10
+-};
+-// The retail GetSubDef<CTattooDef> body (landed 0x005B1EFC), noinline: only UpdateTattoos is graded.
+-#pragma optimize("s", on)
+-template <>
+-__declspec(noinline) inline bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
+-{
+-    const CSubDefInfo* info = GetPSubDefInfo(CTattooDef::StatGetTypeName());
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
+-}
+-#pragma optimize("", on)
+-typedef CDefPointer<const CThingBaseDef> CThingDefPointer;
+-class CRGBColour { public:                                         // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    FABLE_FORCEINLINE void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    FABLE_FORCEINLINE CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { Set(r, g, b, a); }
+-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-class CCompositeBlendDesc { public:
+-    unsigned long       TextureIndex;                       // +0x00
+-    ECompositeBlendType BlendType;                          // +0x04
+-    CRGBColour          DiffuseColour;                      // +0x08
+-    CRGBColour          SpecularColour;                     // +0x0c
+-    FABLE_FORCEINLINE CCompositeBlendDesc(ECompositeBlendType blendType, unsigned long textureIndex, const CRGBColour& diffuse,
+-                                      const CRGBColour& specular)
+-        : TextureIndex(textureIndex), BlendType(blendType), DiffuseColour(diffuse), SpecularColour(specular) { }
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+-};
+-#pragma auto_inline(off)
+-CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
+-    : TextureIndex(other.TextureIndex)
+-    , BlendType(other.BlendType)
+-    , DiffuseColour(other.DiffuseColour)
+-    , SpecularColour(other.SpecularColour)
+-{
+-}
+-#pragma auto_inline(on)
+-struct __false_type { __false_type() { } };
+-struct CTextureLayer {
+-    long                TextureID;                          // +0x00
+-    CCompositeBlendDesc Blend;                              // +0x04
+-    CTextureLayer(long textureID, const CCompositeBlendDesc& blend) : TextureID(textureID), Blend(blend) { }
+-};
+-struct CTextureLayerPair {                                  // pair<long, CTextureLayer> (24 bytes)
+-    long          first;
+-    CTextureLayer second;
+-    CTextureLayerPair(const long& a, const CTextureLayer& b) : first(a), second(b) { }
+-};
+-struct CTextureLayerMap {                                   // CVectorMap<long, CTextureLayer, CKeyPairCompareLess<...> >
+-    CTextureLayerPair* _M_start;
+-    CTextureLayerPair* _M_finish;
+-    CTextureLayerPair* _M_end_of_storage;
+-    unsigned char      Compare;                             // +0x0c
+-    bool               Dirty;                               // +0x0d
+-    void _M_insert_overflow(CTextureLayerPair* pos, const CTextureLayerPair& x, const __false_type& tag,
+-                            unsigned long fillLength, bool atEnd);   // 0x00721060
+-    FABLE_FORCEINLINE void push_back(const CTextureLayerPair& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            if (_M_finish)
+-                new (_M_finish) CTextureLayerPair(x);
+-            ++_M_finish;
+-        } else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
+-    }
+-    FABLE_FORCEINLINE void Add(const long& key, const CTextureLayer& value)
+-    {
+-        push_back(CTextureLayerPair(key, value));
+-        Dirty = true;
+-    }
+-};
+-void* GrowVectorStorage(void* vector, unsigned long count);
+-#pragma auto_inline(off)
+-void CTextureLayerMap::_M_insert_overflow(CTextureLayerPair* pos, const CTextureLayerPair& x, const __false_type& tag,
+-                                          unsigned long fillLength, bool atEnd)
+-{
+-    CTextureLayerPair* p = (CTextureLayerPair*)GrowVectorStorage(this, fillLength);
+-    if (p)
+-        *(long*)p = x.first;
+-}
+-#pragma auto_inline(on)
+-
+-struct CBankEntry {                                         // pair<long, CDateAndTime> (32 bytes)
+-    long         first;
+-    CDateAndTime second;
+-    CBankEntry(const long& a, const CDateAndTime& b) : first(a), second(b) { }
+-};
+-struct CBankNode {                                          // _Rb_tree_node<pair<const CCharString, pair<long, CDateAndTime> > >
+-    unsigned char _base[0x10];
+-    CCharString   Key;                                      // +0x10
+-    CBankEntry    Value;                                    // +0x14
+-};
+-struct CBankMap {                                           // map<CCharString, pair<long, CDateAndTime> > (12 bytes)
+-    CBankNode* _M_header;
+-    unsigned long _M_node_count;
+-    unsigned long _M_compare;
+-    CBankNode* find(const CCharString& key);                // 0x0071FAC0
+-    CBankNode* end() { return _M_header; }
+-    CBankEntry& operator[](const CCharString& key);         // 0x00721640
+-};
+-struct CThingDefVector {
+-    CThingDefPointer* _M_start;
+-    CThingDefPointer* _M_finish;
+-    CThingDefPointer* _M_end_of_storage;
+-};
+-
+-class CTCHeroMorph {
+-public:
+-    void* __vftable;
+-    void* ParentThing;                                      // +0x04
+-    unsigned char _pad08[0x1c - 0x08];
+-    CThingDefVector Tattoos;                                // +0x1c
+-    CBankMap CustomToBankIndex;                             // +0x28
+-    private: void CreateAlphaChannel(CTexture& texture, CTexture& alpha) const; public:   // 0x0071BCD0
+-    void UpdateTattoos(CTextureLayerMap& layers);
+-};
+-
+-void CTCHeroMorph::UpdateTattoos(CTextureLayerMap& layers)
+-{
+-    for (CThingDefPointer* it = Tattoos._M_start; it != Tattoos._M_finish; ++it) {
+-        CThingDefPointer item = *it;
+-        CDefPointer<const CTattooDef> tattoo(NULL_DEF);
+-        item->GetSubDef(&tattoo);
+-        if (tattoo->ReplacingTextureIndex != 0 && tattoo->BankIndex != 0) {
+-            long textureID = tattoo->BankIndex;
+-            if (tattoo->BankIndex == -1) {
+-                if (tattoo->IsInvalidCustomTattoo())
+-                    goto next;
+-                CUserProfileManager* profiles = &CUserProfileManager::Get();
+-                CWideString path = NResourceDirectoryNames::GetTattooUserDir() + GetValidProfileName(profiles->ProfileName) + L"\\"
+-                    + tattoo->CustomFileName.ToWideString();
+-                CBankNode* found = CustomToBankIndex.find(tattoo->CustomFileName);
+-                if (found != CustomToBankIndex.end() && found->Value.second == CAFile::GetFileModifiedTime(path)) {
+-                    textureID = found->Value.first;
+-                } else {
+-                    CTexture texture;
+-                    CPixelFormat format(D3DFMT_A8R8G8B8);
+-                    if (!texture.LoadFromBitmapFile(path, 0, &format, 1, 0, 2, 1, 1, 0, 0))
+-                        continue;
+-                    CTexture alpha;
+-                    if (!alpha.LoadFromBitmapFile(NResourceDirectoryNames::GetTattooDataDir() + tattoo->CustomFileNameBase.ToWideString(),
+-                                                  0, &format, 1, 0, 2, 1, 1, 0, 0))
+-                        continue;
+-                    CreateAlphaChannel(texture, alpha);
+-                    textureID = CMainGameComponent::Get()->PRenderer->PTextures->AddTexture(texture, tattoo->CustomFileName);
+-                    CustomToBankIndex[tattoo->CustomFileName] = CBankEntry(textureID, CAFile::GetFileModifiedTime(path));
+-                }
+-            }
+-            layers.Add(tattoo->TextureLayer,
+-                       CTextureLayer(tattoo->ReplacingTextureIndex,
+-                                     CCompositeBlendDesc(tattoo->Blend, textureID, CRGBColour(0xff, 0xff, 0xff, 0xff), CRGBColour(0, 0, 0, 0))));
+-        }
+-    next:
+-        ;
+-    }
+-}
+-// x
++// B_SH_MORPHS (2026-12-22): this row is now an Option S thin row of 0x0071DE80 (CTCHeroMorph::UpdateTextureMorphs), whose file holds the body; the notes above describe the former row-local text.
++// CTCHeroMorph::UpdateTattoos
++// Option S thin row: an ordinary function of the translation unit of CTCHeroMorph::UpdateTextureMorphs 0x0071DE80; that unit holds the body and this row has no code of its own.
++#include "../src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp"
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp
+index 9144761008..536bde016e 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp
+@@ -1,278 +1,213 @@
+-// Leaf: ?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ
+ // CTCHeroMorph::UpdateTextureMorphs() -- rebuilds the hero's texture morphs and composite textures from the current morph strengths, sorts them by priority and pushes them to the hero's texture-morph component
++// Leaf: ?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ
+ // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+-#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_HPORT_006CA950
+-#define FABLE_RETAIL_CARRAY_PUSHBACK
++// B_SH_MORPHS (2026-12-22): the file now holds the five functions of this translation unit (0x0071C120 0x0071CF70 0x0071D3B0 0x0071DBD0 0x0071DE80) on the shared headers; the other four are thin rows of it. The row-local models the notes above mention are gone.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+ #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_FORCEINLINE_GETSTRING
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+ #define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+ #define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+-#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDENGINEMORPH
+-#include "engine/CEngineTextureMorph.h"
+-#include "fable_compiler.h"
+-#include <stdlib.h>
+-class CCharString {
+-public:
+-    void* Data;
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-class CDefStringTable {
+-public:
+-    CCharString GetString(long index) const;            // 0x009D49B0
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                // 0x013CA828
+-class CDefClassBase {
+-public:
+-    virtual void v00();
+-    virtual void Destroy() const;
+-    mutable long RefCount;
+-};
+-template<class T> class CDefPointer {
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTHING_HASBASEDEF
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CTEXTURE_LOADFROMBITMAPFILE
++#define FABLE_RETAIL_CDATEANDTIME_CTOR
++#define FABLE_RETAIL_CDATEANDTIME_EQUALS
++#define FABLE_RETAIL_CAFILE_MODIFIEDTIME
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILENAME_MEMBER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
++#define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_TATTOODIRS
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_ORIGINAL_CTOR_PASS26
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_CLEARALL
++#define FABLE_RETAIL_CTCHEROMORPH_SKELETAL_UNINIT_INLINE
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTCSKELETALMORPH_RANDOM_PASS26
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_FORCE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_SORT_DECL
++#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
++#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
++#define FABLE_RETAIL_CVECTORMAP_SORT_INLINE
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CTattooDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CTexture.h"
++#include "engine/CPixelFormat.h"
++#include "engine/CAFile.h"
++#include "engine/CUserProfileManager.h"
++#include "engine/CIEngine.h"
++#include "engine/CDisplayEngine.h"
++#include "engine/CMainGameComponent.h"
++#include "fable_resource_directories.h"
++#include "engine/CTCSkeletalMorph.h"
++extern const float DELTA_NOTIONAL_ZERO;   // 0x0129BA3C
++CWideString __fastcall GetValidProfileName(const CWideString& name);   // 0x00406350
++
++typedef std::pair<CSkeletalMorphs::CEntry, float> TSkeletalMorph;
++class CIsSkeletalMorphLowerPriorityThan {
+ public:
+-    T* Object;
+-    FABLE_FORCEINLINE CDefPointer() : Object(0) {}
+-    FABLE_FORCEINLINE ~CDefPointer()
+-    {
+-        if (Object && --Object->RefCount == 0)
+-            Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-};
+-template<class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    FABLE_FORCEINLINE vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    FABLE_FORCEINLINE ~vector()
+-    {
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-    unsigned size() const { return _M_finish - _M_start; }
++    bool operator()(const TSkeletalMorph& a, const TSkeletalMorph& b) const;
+ };
+-struct CTextureMorph {
+-    long NameIndex;                                     // +0x00
+-    short Morph;                                        // +0x04
+-    bool OverridesLower;                                // +0x06
+-    float Strength;                                     // +0x08
+-};
+-struct CTextureMorphLess {};
+-struct CCompositeTextureEntry {
+-    float Priority;
+-    long Key;                                           // +0x04
+-    unsigned char Data[0x10];                           // +0x08
+-};
+-struct CCompositeTextureLess {};
+-struct CCompositeTextureList {
+-    vector<CCompositeTextureEntry> Entries;
+-    CCompositeTextureLess Compare;
+-    bool NeedsHeap;
+-    FABLE_FORCEINLINE CCompositeTextureList() : NeedsHeap(false) {}
+-};
+-void __fastcall MakeCompositeHeap(CCompositeTextureEntry* first, CCompositeTextureEntry* last, CCompositeTextureLess comp);   // 0x00721FE0
+-void __fastcall IntroSortLoop(CTextureMorph* first, CTextureMorph* last, CTextureMorph* type, long depth, CTextureMorphLess comp);   // 0x00721C10
+-void __fastcall InsertionSort(CTextureMorph* first, CTextureMorph* last, CTextureMorphLess comp);   // 0x007212D0
+-void __fastcall UnguardedInsertionSort(CTextureMorph* first, CTextureMorph* last, CTextureMorph* type, CTextureMorphLess comp);   // 0x0071F570
+-FABLE_FORCEINLINE long Lg(long n)
++namespace {
++void __fastcall AddMorph(const CSkeletalMorphs& morphs, EHeroMorphType type, float strength, std::vector<TSkeletalMorph>& out)
+ {
+-    long k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-FABLE_FORCEINLINE void SortTextureMorphs(CTextureMorph* first, CTextureMorph* last, CTextureMorphLess comp)
+-{
+-    if (first != last) {
+-        IntroSortLoop(first, last, 0, Lg(last - first) * 2, comp);
+-        if (last - first > 16) {
+-            InsertionSort(first, first + 16, comp);
+-            UnguardedInsertionSort(first + 16, last, 0, comp);
+-        } else {
+-            InsertionSort(first, last, comp);
+-        }
+-    }
++    std::vector<CSkeletalMorphs::CEntry> entries;
++    if (morphs.GetAllMorphsOfType(type, entries))
++        for (std::vector<CSkeletalMorphs::CEntry>::iterator it = entries.begin(); it != entries.end(); ++it)
++            out.push_back(TSkeletalMorph(*it, strength));
+ }
+-struct CHeroMorphTextureMorphs {};
+-void __fastcall AddMorph(const CHeroMorphTextureMorphs* morphs, long type, float strength, vector<CTextureMorph>* out);   // 0x0071CF70
+-void __fastcall AdjustMorphsOfLowerPriority(unsigned index, vector<CTextureMorph>* morphs, long morph, float amount);   // 0x0071C120
+-// Same-TU stand-ins (retail's link-time codegen saw that the vector pointer does not escape).
+-#pragma auto_inline(off)
+-void __fastcall AddMorph(const CHeroMorphTextureMorphs* morphs, long type, float strength, vector<CTextureMorph>* out)
++void __fastcall AdjustMorphsOfLowerPriority(long count, std::vector<TSkeletalMorph>& morphs, long priority, float multiplier)
+ {
+-    out->_M_finish = out->_M_start + type;
+-    out->_M_start->Strength = strength;
++    for (long i = 0; i < count; ++i)
++        if (morphs[i].first.Priority < priority)
++            morphs[i].second *= multiplier;
+ }
+-void __fastcall AdjustMorphsOfLowerPriority(unsigned index, vector<CTextureMorph>* morphs, long morph, float amount)
+-{
+-    morphs->_M_start[index].Strength = amount;
+ }
+-#pragma auto_inline(on)
+-class CHeroMorphDef : public CDefClassBase {
+-public:
+-    unsigned char _pad08[0x38 - 0x08];
+-    CHeroMorphTextureMorphs TextureMorphs;              // +0x38
+-};
+-class CThingDef : public CDefClassBase {
+-public:
+-    bool GetSubDef(CDefPointer<const CHeroMorphDef>* out) const;   // 0x0071F930
+-};
+-#pragma auto_inline(off)
+-bool CThingDef::GetSubDef(CDefPointer<const CHeroMorphDef>* out) const
++
++void CTCHeroMorph::AddCompositeTexture(EHeroMorphType type, float strength, CTextureLayerMap& layers) const
+ {
+-    out->Object = (const CHeroMorphDef*)this;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CTCBase;
+-struct CTCEntry {
+-    long Type;
+-    CTCBase* TC;
+-};
+-class CThing {
+-public:
+-    unsigned char _pad00[0x20];
+-    unsigned long PresentBits[9];                       // +0x20
+-    vector<CTCEntry> TCs;                               // +0x44
+-    unsigned char _pad50[0x70 - 0x50];
+-    const CThingDef* PDef;                              // +0x70
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return PresentBits[type >> 5] & (1UL << (type & 31)); }
+-    static FABLE_FORCEINLINE const CTCEntry* LowerBound(const CTCEntry* first, const CTCEntry* last, long type)
+-    {
+-        long len = last - first;
+-        while (len > 0) {
+-            long half = len / 2;
+-            if (first[half].Type < type) {
+-                first += half + 1;
+-                len = len - half - 1;
+-            } else {
+-                len = half;
++    if (strength > 1e-4f) {
++        CDefPointer<const CHeroMorphDef> def;
++        if (ParentThing->PeekBaseDef().GetSubDef(&def)) {
++            std::vector<CTextureMorphEntry> entries;
++            if (def->TextureMorphs.GetAllMorphsOfType(type, entries) && !entries.empty()) {
++                CRGBColour diffuse(0xff, 0xff, 0xff, (unsigned char)(strength * 255.0f));
++                CRGBColour specular(0, 0, 0, 0);
++                for (std::vector<CTextureMorphEntry>::iterator it = entries.begin(); it != entries.end(); ++it)
++                    layers.Insert(it->TextureLayer,
++                                  CTextureLayer(it->ReplacingTextureIndex, CCompositeBlendDesc(it->Blend, it->BankIndex, diffuse, specular)));
+             }
+         }
+-        return first;
+     }
+-    FABLE_FORCEINLINE CTCBase* GetTC(long type) const
+-    {
+-        const CTCEntry* last = TCs._M_finish;
+-        const CTCEntry* first = LowerBound(TCs._M_start, last, type);
+-        if (first == last || type < first->Type)
+-            first = last;
+-        return first->TC;
+-    }
+-    FABLE_FORCEINLINE CTCBase* GetTCOld(long type) const
+-    {
+-        const CTCEntry* first = TCs._M_start;
+-        const CTCEntry* last = TCs._M_finish;
+-        long len = last - first;
+-        while (len > 0) {
+-            long half = len / 2;
+-            if (first[half].Type < type) {
+-                first += half + 1;
+-                len = len - half - 1;
+-            } else {
+-                len = half;
++}
++
++void CTCHeroMorph::UpdateTattoos(CTextureLayerMap& layers) const
++{
++    for (std::vector<CDefPointer<const CThingBaseDef> >::const_iterator it = Tattoos.begin(); it != Tattoos.end(); ++it) {
++        CDefPointer<const CThingBaseDef> item = *it;
++        CDefPointer<const CTattooDef> tattoo(NULL_DEF);
++        item->GetSubDef(&tattoo);
++        if (tattoo->ReplacingTextureIndex != 0 && tattoo->BankIndex != 0) {
++            long textureID = tattoo->BankIndex;
++            if (tattoo->BankIndex == -1) {
++                if (tattoo->IsInvalidCustomTattoo())
++                    goto next;
++                CUserProfileManager* profiles = &CUserProfileManager::Get();
++                CWideString path = NResourceDirectoryNames::GetTattooUserDir() + GetValidProfileName(profiles->ProfileName) + L"\\"
++                    + tattoo->CustomFileName.ToWideString();
++                std::map<CCharString, std::pair<long, CDateAndTime> >::iterator found = CustomToBankIndex.find(tattoo->CustomFileName);
++                if (found != CustomToBankIndex.end() && found->second.second == CAFile::GetFileModifiedTime(path)) {
++                    textureID = found->second.first;
++                } else {
++                    CTexture texture;
++                    CPixelFormat format(D3DFMT_A8R8G8B8);
++                    if (!texture.LoadFromBitmapFile(path, 0, &format, 1, 0, SURFACE_POOL_SYSTEM_MEM, 1, 1, 0, false))
++                        continue;
++                    CTexture alpha;
++                    if (!alpha.LoadFromBitmapFile(NResourceDirectoryNames::GetTattooDataDir() + tattoo->CustomFileNameBase.ToWideString(),
++                                                  0, &format, 1, 0, SURFACE_POOL_SYSTEM_MEM, 1, 1, 0, false))
++                        continue;
++                    CreateAlphaChannel(texture, alpha);
++                    textureID = CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine().AddCustomMorphTexture(texture, tattoo->CustomFileName);
++                    CustomToBankIndex[tattoo->CustomFileName] = std::pair<long, CDateAndTime>(textureID, CAFile::GetFileModifiedTime(path));
++                }
+             }
++            layers.Insert(tattoo->TextureLayer,
++                          CTextureLayer(tattoo->ReplacingTextureIndex,
++                                        CCompositeBlendDesc((ECompositeBlendType)tattoo->Blend, textureID, CRGBColour(0xff, 0xff, 0xff, 0xff),
++                                                            CRGBColour(0, 0, 0, 0))));
+         }
+-        if (first == last || type < first->Type)
+-            first = last;
+-        return first->TC;
++    next:
++        ;
+     }
+-};
+-class CTCBase {
+-public:
+-    virtual void v00();
+-    CThing* Thing;                                      // +0x04
+-    unsigned char _pad08[4];
+-};
+-class CTCTextureMorphs : public CTCBase {
+-public:
+-    void RemoveMorphs(long owner);                      // 0x00786580
+-    void AddMorph(long owner, const CCharString& name, float strength);   // 0x00786670
+-};
+-class CTextureMapSet {
+-public:
+-    void Clear();                                       // 0x006CA8B0
+-    void Set(long key, const unsigned char* data);      // 0x006CA950
+-};
+-struct CHeroMorphTarget {
+-    unsigned char _pad00[0x0c];
+-    CTextureMapSet Maps;                                // +0x0C
+-};
+-extern const float DELTA_NOTIONAL_ZERO;   // 0x0129BA3C
+-enum EHeroMorphType { };
+-class CTCHeroMorph : public CTCBase {
+-public:
+-    CHeroMorphTarget* Target;                           // +0x0C
+-    float GetMorphStrength(EHeroMorphType type) const;  // 0x0071BA60 (Ego_r.pdb)
+-    void KillParticles();                               // 0x0071C260
+-    void AddParticles(long type, float value);          // 0x0071C7C0
+-    void AddCompositeTexture(long type, float strength, CCompositeTextureList* list);   // 0x0071DBD0
+-    void UpdateTattoos(CCompositeTextureList* list);    // 0x0071D3B0
+-    private:
+-    void UpdateTextureMorphs();
+-    public:
+-};
+-
+-extern "C" int StandInSink(int, int);
+-#pragma auto_inline(off)
+-void CTCHeroMorph::AddCompositeTexture(long, float, CCompositeTextureList* list)
+-{
+-    if (list->Entries._M_finish == list->Entries._M_end_of_storage)
+-        list->Entries._M_start = (CCompositeTextureEntry*)StandInSink((int)this, 8);
+-    ++list->Entries._M_finish;
+-    list->NeedsHeap = true;
+-}
+-#pragma auto_inline(on)
+-#pragma auto_inline(off)
+-void CTCHeroMorph::UpdateTattoos(CCompositeTextureList* list)
+-{
+-    if (list->Entries._M_finish == list->Entries._M_end_of_storage)
+-        list->Entries._M_start = (CCompositeTextureEntry*)StandInSink((int)this, 9);
+-    ++list->Entries._M_finish;
+ }
+-#pragma auto_inline(on)
++
+ void CTCHeroMorph::UpdateTextureMorphs()
+ {
+-    CTextureMapSet& maps = Target->Maps;
+-    vector<CTextureMorph> morphs;
+-    maps.Clear();
++    CEngineTextureMorphSet& maps = PMeshMorphSet->OriginalMeshTextureMorphs;
++    std::vector<TSkeletalMorph> morphs;
++    maps.ClearAll();
+     CDefPointer<const CHeroMorphDef> def;
+-    Thing->PDef->GetSubDef(&def);
++    ParentThing->PeekBaseDef().GetSubDef(&def);
+     KillParticles();
+-    CCompositeTextureList composites;
+-    for (long type = 0; type < 0x13; ++type) {
++    CTextureLayerMap layers;
++    for (long type = 0; type < NO_HERO_MORPHS; ++type) {
+         float strength = GetMorphStrength((EHeroMorphType)type);
+         if (strength > DELTA_NOTIONAL_ZERO) {
+-            AddCompositeTexture(type, strength, &composites);
+-            AddMorph(&def->TextureMorphs, type, strength, &morphs);
+-            AddParticles(type, strength);
++            AddCompositeTexture((EHeroMorphType)type, strength, layers);
++            AddMorph(def->SkeletalMorphs, (EHeroMorphType)type, strength, morphs);
++            AddParticles((EHeroMorphType)type, strength);
+         }
+     }
+-    UpdateTattoos(&composites);
+-    CCompositeTextureEntry* last = composites.Entries._M_finish;
+-    if (composites.NeedsHeap)
+-        MakeCompositeHeap(composites.Entries._M_start, last, composites.Compare);
+-    unsigned count = last - composites.Entries._M_start;
+-    CCompositeTextureEntry* entry = composites.Entries._M_start;
+-    for (unsigned i = 0; i < count; ++i, ++entry)
+-        reinterpret_cast<CEngineTextureMorphSet*>(&(maps))->CEngineTextureMorphSet::AddTextureMorph(entry->Key, *reinterpret_cast<CCompositeBlendDesc const*>(entry->Data));
+-    CThing* thing = Thing;
+-    if (thing->HasTC(0x78)) {
+-        CTCTextureMorphs* textureMorphs = (CTCTextureMorphs*)thing->GetTC(0x78);
+-        textureMorphs->RemoveMorphs('HERO');
+-        CTextureMorphLess less;
+-        SortTextureMorphs(morphs._M_start, morphs._M_finish, less);
++    UpdateTattoos(layers);
++    layers.Update();
++    unsigned count = layers.size();
++    CTextureLayerMap::iterator layer = layers.begin();
++    for (unsigned i = 0; i < count; ++i, ++layer)
++        maps.AddTextureMorph(layer->second.TextureIndex, layer->second.CompositeDesc);
++    CThing& thing = *ParentThing;
++    if (thing.HasTC(TCI_SKELETAL_MORPH)) {
++        CTCSkeletalMorph* skeletal = static_cast<CTCSkeletalMorph*>(&thing.GetTC(TCI_SKELETAL_MORPH));
++        skeletal->ClearSkeletalMorphs('HERO');
++        CIsSkeletalMorphLowerPriorityThan lower_priority;
++        std::sort(morphs.begin(), morphs.end(), lower_priority);
+         unsigned j = 1;
+         unsigned n = morphs.size();
+         for (; j < n; ++j) {
+-            CTextureMorph& m = morphs._M_start[j];
+-            if (m.OverridesLower)
+-                AdjustMorphsOfLowerPriority(j, &morphs, m.Morph, 1.0f - m.Strength);
++            TSkeletalMorph& morph = morphs[j];
++            if (morph.first.SupressesLowerMorphs)
++                AdjustMorphsOfLowerPriority(j, morphs, morph.first.Priority, 1.0f - morph.second);
+         }
+         for (unsigned k = 0; k < n; ++k) {
+-            CTextureMorph& m = morphs._M_start[k];
+-            float strength = m.Strength;
+-            CCharString name = GDefStringTable.GetString(m.NameIndex);
+-            textureMorphs->AddMorph('HERO', name, strength);
++            TSkeletalMorph& morph = morphs[k];
++            float strength = morph.second;
++            CCharString name = morph.first.MorphName.GetString();
++            skeletal->AddSkeletalMorph('HERO', name, strength);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/STL_unguardedinsertionsortaux_0071fcf0.cpp b/rebuild/src/compiled/00/71/STL_unguardedinsertionsortaux_0071fcf0.cpp
+index 06843c9a8f..62141a0eda 100644
+--- a/rebuild/src/compiled/00/71/STL_unguardedinsertionsortaux_0071fcf0.cpp
++++ b/rebuild/src/compiled/00/71/STL_unguardedinsertionsortaux_0071fcf0.cpp
+@@ -15,46 +15,31 @@
+ // Shape: STLport 4.6 `for (__i = __first; __i != __last; ++__i) __unguarded_linear_insert(__i, _Tp(*__i), __comp);` -- the
+ //   by-value element is copy-constructed in its outgoing argument slot; the comparator's operator() stays
+ //   declaration-only.
+-class CRGBColour {                              // 4 bytes, D3DCOLOR byte order; user copy constructor
+-public:
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
+-
+-class CCompositeBlendDesc {                     // Ego_r.pdb, 16 bytes
+-public:
+-    unsigned long       TextureIndex;           // +0x0
+-    ECompositeBlendType BlendType;              // +0x4
+-    CRGBColour          DiffuseColour;          // +0x8
+-    CRGBColour          SpecularColour;         // +0xC
+-};
+-
+-class CTCHeroMorph {
+-public:
+-    class CTextureLayer {                       // Ego_r.pdb, 20 bytes
+-    public:
+-        long                TextureID;          // +0x0
+-        CCompositeBlendDesc Blend;              // +0x4
+-    };
+-};
+-
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-}
+-
+-template <class K, class V> class CKeyPairCompareLess {
+-public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const;
+-};
+-
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ typedef std::pair<long, CTCHeroMorph::CTextureLayer> CTextureLayerEntry;           // 24 bytes
+ typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> CTextureLayerLess;
+ 
+@@ -70,4 +55,4 @@ void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _Rando
+ }
+ 
+ template void __fastcall __unguarded_insertion_sort_aux(CTextureLayerEntry*, CTextureLayerEntry*, CTextureLayerEntry*, CTextureLayerLess);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/anonymousnamespace_AddMorph_0071cf70.cpp b/rebuild/src/compiled/00/71/anonymousnamespace_AddMorph_0071cf70.cpp
+index e67bced57b..029d1d54ff 100644
+--- a/rebuild/src/compiled/00/71/anonymousnamespace_AddMorph_0071cf70.cpp
++++ b/rebuild/src/compiled/00/71/anonymousnamespace_AddMorph_0071cf70.cpp
+@@ -13,148 +13,7 @@
+ //   with a declaration only VC7.1 rewrites the temporary's weight every pass and copies through the temporary
+ //   (179 v 174 bytes); with the body it hoists the weight store and copies the words straight from the source.
+ // Emission: the `_Use` caller sits before the definition (VC7.1 would discard the unreferenced internal function).
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E (import thunk)
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14 (import thunk)
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() {} };
+-
+-enum EHeroMorphType { HERO_MORPH_TYPE_DUMMY };
+-
+-class CDefString { public:
+-    long TablePos;                                      // +0x00
+-};
+-
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) {}
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) {}
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) {}
+-};
+-
+-template <class _T1, class _T2>
+-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp> class allocator {                  // STLport allocator over malloc / free (empty)
+-public:
+-    allocator() {}
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {   // the end-of-storage pointer
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _Alloc& __a, _Value __p) : _Alloc(__a), _M_data(__p) {}
+-};
+-
+-template <class _Tp> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, allocator<_Tp> > _M_end_of_storage;
+-    _Vector_base(const allocator<_Tp>& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) {}
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-};
+-
+-template <class _Tp> class vector : public _Vector_base<_Tp> {
+-public:
+-    typedef _Tp* iterator;
+-    explicit vector(const allocator<_Tp>& __a = allocator<_Tp>()) : _Vector_base<_Tp>(__a) {}
+-    ~vector() {}
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    protected:
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);
+-    public:
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
+-            _Construct(this->_M_finish, __x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+-    }
+-};
+-
+-template <class _Tp>
+-inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-template <class _InputIter, class _ForwardIter>
+-inline _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for ( ; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for ( ; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-
+-// Same-TU stand-in body (the real overflow, 0x00720F40, sits later in this TU): VC7.1 uses what it learns from it.
+-#pragma auto_inline(off)
+-template <class _Tp>
+-__declspec(noinline) void vector<_Tp>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend)
+-{
+-    const unsigned int __old_size = (unsigned int)(this->_M_finish - this->_M_start);
+-    const unsigned int __len = __old_size + (max)(__old_size, __fill_len);
+-    _Tp* __new_start = this->_M_end_of_storage.allocate(__len);
+-    _Tp* __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-    if (__fill_len == 1) {
+-        _Construct(__new_finish, __x);
+-        ++__new_finish;
+-    } else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-    this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    this->_M_start = __new_start;
+-    this->_M_finish = __new_finish;
+-    this->_M_end_of_storage._M_data = __new_start + __len;
+-}
+-#pragma auto_inline(on)
+-}
+-
+-class CSkeletalMorphs {
+-public:
+-    class CEntry {                                      // Ego_r.pdb, 8 bytes
+-    public:
+-        CDefString MorphName;                           // +0x00
+-        short Priority;                                 // +0x04
+-        bool SupressesLowerMorphs;                      // +0x06
+-    };
+-    unsigned char Morphs[0x10];                         // +0x00 CVectorMap<unsigned long, CEntry, ...> (retail 16 bytes)
+-    bool GetAllMorphsOfType(unsigned long type, std::vector<CEntry>& out) const;   // 0x0081AE50
+-};
+-
+-namespace {
+-void __fastcall AddMorph(const CSkeletalMorphs& morphs, EHeroMorphType type, float weight,
+-                         std::vector<std::pair<CSkeletalMorphs::CEntry, float> >& out);
+-}
+-
+-void __fastcall AddMorph_Use(const CSkeletalMorphs& morphs, EHeroMorphType type, float weight,
+-                             std::vector<std::pair<CSkeletalMorphs::CEntry, float> >& out)
+-{
+-    AddMorph(morphs, type, weight, out);
+-}
+-
+-namespace {
+-void __fastcall AddMorph(const CSkeletalMorphs& morphs, EHeroMorphType type, float weight,
+-                         std::vector<std::pair<CSkeletalMorphs::CEntry, float> >& out)
+-{
+-    std::vector<CSkeletalMorphs::CEntry> entries;
+-    if (morphs.GetAllMorphsOfType(type, entries))
+-        for (std::vector<CSkeletalMorphs::CEntry>::iterator it = entries.begin(); it != entries.end(); ++it)
+-            out.push_back(std::pair<CSkeletalMorphs::CEntry, float>(*it, weight));
+-}
+-}
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): this row is now an Option S thin row of 0x0071DE80 (CTCHeroMorph::UpdateTextureMorphs), whose file holds the body; the notes above describe the former row-local text.
++// `anonymous namespace'::AddMorph
++// Option S thin row: an ordinary function of the translation unit of CTCHeroMorph::UpdateTextureMorphs 0x0071DE80; that unit holds the body and this row has no code of its own.
++#include "../src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp"
+diff --git a/rebuild/src/compiled/00/71/anonymousnamespace_AdjustMorphsOfLowerPriority_0071c120.cpp b/rebuild/src/compiled/00/71/anonymousnamespace_AdjustMorphsOfLowerPriority_0071c120.cpp
+index 373c2df44e..f4d4e4ae3a 100644
+--- a/rebuild/src/compiled/00/71/anonymousnamespace_AdjustMorphsOfLowerPriority_0071c120.cpp
++++ b/rebuild/src/compiled/00/71/anonymousnamespace_AdjustMorphsOfLowerPriority_0071c120.cpp
+@@ -11,51 +11,7 @@
+ //   unrolls it four times (`(count - 4) >> 2` + 1 passes, then the remainder loop), re-reads the vector start for every
+ //   element (the float store may alias it) and loads the multiplier first (`fld [esp+..] ; fmul [edi+8]`).
+ // Emission: the `_Use` caller sits before the definition (VC7.1 would discard the unreferenced internal function).
+-class CDefString { public:
+-    long TablePos;                                      // +0x00
+-};
+-class CSkeletalMorphs {
+-public:
+-    class CEntry {                                      // Ego_r.pdb, 8 bytes
+-    public:
+-        CDefString MorphName;                           // +0x00
+-        short Priority;                                 // +0x04
+-        bool SupressesLowerMorphs;                      // +0x06
+-    };
+-};
+-
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> class vector {                     // STLport vector (12 bytes)
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    _Tp* begin() { return _M_start; }
+-    _Tp& operator[](unsigned int __n) { return *(begin() + __n); }
+-};
+-}
+-
+-namespace {
+-void __fastcall AdjustMorphsOfLowerPriority(long count, std::vector<std::pair<CSkeletalMorphs::CEntry, float> >& morphs,
+-                                            long priority, float multiplier);
+-}
+-
+-void __fastcall AdjustMorphsOfLowerPriority_Use(long count, std::vector<std::pair<CSkeletalMorphs::CEntry, float> >& morphs,
+-                                                long priority, float multiplier)
+-{
+-    AdjustMorphsOfLowerPriority(count, morphs, priority, multiplier);
+-}
+-
+-namespace {
+-void __fastcall AdjustMorphsOfLowerPriority(long count, std::vector<std::pair<CSkeletalMorphs::CEntry, float> >& morphs,
+-                                            long priority, float multiplier)
+-{
+-    for (long i = 0; i < count; ++i)
+-        if (morphs[i].first.Priority < priority)
+-            morphs[i].second *= multiplier;
+-}
+-}
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): this row is now an Option S thin row of 0x0071DE80 (CTCHeroMorph::UpdateTextureMorphs), whose file holds the body; the notes above describe the former row-local text.
++// `anonymous namespace'::AdjustMorphsOfLowerPriority
++// Option S thin row: an ordinary function of the translation unit of CTCHeroMorph::UpdateTextureMorphs 0x0071DE80; that unit holds the body and this row has no code of its own.
++#include "../src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp"
+diff --git a/rebuild/src/compiled/00/71/global_adjustheap_0071ff00.cpp b/rebuild/src/compiled/00/71/global_adjustheap_0071ff00.cpp
+index 64405e67d0..93afd73ffd 100644
+--- a/rebuild/src/compiled/00/71/global_adjustheap_0071ff00.cpp
++++ b/rebuild/src/compiled/00/71/global_adjustheap_0071ff00.cpp
+@@ -1,6 +1,5 @@
+ // _global::__adjust_heap(pair<EHeroMorphType,CTextureMorphEntry>*, int, int, pair<EHeroMorphType,CTextureMorphEntry>, CKeyPairCompareLess<EHeroMorphType,CTextureMorphEntry>) -- SGI heap sift-down of the hero texture-morph table by morph type, then __push_heap @ 0x0071F710
+-// Flags: /Gr
+-// Leaf: __adjust_heap
++// Leaf: ??$__adjust_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@HU12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@HHU10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071FF00, 199 bytes.  Called by the landed SGI
+ // __pop_heap 0x00720610, whose element model this source reuses.
+ // Callees: CCompositeBlendDesc copy ctor @ 0x005BA48A, __push_heap @ 0x0071F710 (same instantiation).
+@@ -12,66 +11,34 @@
+ // (two words inline, the blend description through its out-of-line copy ctor).
+ // Shape: SGI `__adjust_heap` (`secondChild = 2 * (secondChild + 1)`; the bottom case uses
+ // `secondChild - 1`); the compare is the signed key `jge`.
+-#include "fable_compiler.h"
+-enum EHeroMorphType { HERO_MORPH_NONE = 0 };
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+-class CRGBColour { public:                                // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    FABLE_FORCEINLINE void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-class CCompositeBlendDesc { public:
+-    unsigned long       TextureIndex;              // +0x00
+-    ECompositeBlendType BlendType;                 // +0x04
+-    CRGBColour          DiffuseColour;             // +0x08
+-    CRGBColour          SpecularColour;            // +0x0c
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+-};
+-#pragma auto_inline(off)
+-// Same-TU body of the copy constructor (as in the landed 0x00720610): VC7.1 then sees that it only
+-// reads `other` and writes `this`, so the argument-area build keeps retail's load order (value.first
+-// and TextureLayer both loaded before `sub esp,18h`).  Without it TextureLayer is loaded late.
+-__declspec(noinline) CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
+-    : TextureIndex(other.TextureIndex)
+-    , BlendType(other.BlendType)
+-    , DiffuseColour(other.DiffuseColour)
+-    , SpecularColour(other.SpecularColour)
+-{
+-}
+-#pragma auto_inline(on)
+-
+-class CTextureMorphEntry { public:
+-    long                TextureLayer;              // +0x00
+-    CCompositeBlendDesc Blend;                     // +0x04
+-};
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-}
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-typedef std::pair<EHeroMorphType, CTextureMorphEntry> CMorphPair;
+-typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> CMorphLess;
+-
+-void __fastcall __push_heap(CMorphPair* first, int holeIndex, int topIndex, CMorphPair value, CMorphLess comp);   // 0x0071F710
+-
+-void __fastcall __adjust_heap(CMorphPair* first, int holeIndex, int len, CMorphPair value, CMorphLess comp)
+-{
+-    int topIndex = holeIndex;
+-    int secondChild = 2 * holeIndex + 2;
+-    while (secondChild < len) {
+-        if (comp(*(first + secondChild), *(first + (secondChild - 1))))
+-            secondChild--;
+-        *(first + holeIndex) = *(first + secondChild);
+-        holeIndex = secondChild;
+-        secondChild = 2 * (secondChild + 1);
+-    }
+-    if (secondChild == len) {
+-        *(first + holeIndex) = *(first + (secondChild - 1));
+-        holeIndex = secondChild - 1;
+-    }
+-    __push_heap(first, holeIndex, topIndex, value, comp);
+-}
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; renamed to its std:: instance; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> TLayer;
++typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> TLess;
++template void __fastcall std::__adjust_heap<TLayer*, int, TLayer, TLess>(TLayer*, int, int, TLayer, TLess);
+diff --git a/rebuild/src/compiled/00/72/CVectorMap_Add_00721a50.cpp b/rebuild/src/compiled/00/72/CVectorMap_Add_00721a50.cpp
+index 3f8e04c503..9388bf90a6 100644
+--- a/rebuild/src/compiled/00/72/CVectorMap_Add_00721a50.cpp
++++ b/rebuild/src/compiled/00/72/CVectorMap_Add_00721a50.cpp
+@@ -1,5 +1,5 @@
+ // CVectorMap::Add(const long& key, const CTCHeroMorph::CTextureLayer& value) -- append a {key, texture layer} pair to the map's vector (in place, or through the out-of-line growth path) and mark the map dirty (re-sorted on the next lookup)
+-// Leaf: ?Add@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@
++// Leaf: ?Insert@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@QAEXABJABVCTextureLayer@CTCHeroMorph@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00721A50, 125 bytes, `ret 8`. No direct callers (an out-of-line copy of the
+ //   inline Add). Instantiation: CVectorMap<long, CTCHeroMorph::CTextureLayer, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> >
+ //   (Ego_r.pdb: CTCHeroMorph::AddCompositeTexture / UpdateTattoos take this map).
+@@ -16,117 +16,38 @@
+ //   _M_insert_overflow) get same-TU `auto_inline(off)` + `__declspec(noinline)` stand-in bodies that do not capture it;
+ //   VC7.1 then treats the temporary's leading words as uncaptured and loads key and TextureID before the first store
+ //   of the placement copy, as retail. With either callee opaque the store lands between the two loads.
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+-class CRGBColour { public:                                // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-};
+-class CCompositeBlendDesc { public:                       // Ego_r.pdb, 16 bytes
+-    unsigned long       TextureIndex;              // +0x00
+-    ECompositeBlendType BlendType;                 // +0x04
+-    CRGBColour          DiffuseColour;             // +0x08
+-    CRGBColour          SpecularColour;            // +0x0c
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+-};
+-
+-class CTCHeroMorph {
+-public:
+-    class CTextureLayer {                          // Ego_r.pdb, 20 bytes
+-    public:
+-        long                TextureID;             // +0x00
+-        CCompositeBlendDesc Blend;                 // +0x04
+-    };
+-};
+-
+-template <class K, class V> class CKeyPairCompareLess {   // empty
+-public:
+-    CKeyPairCompareLess() { }
+-};
+-
+-namespace std {
+-class __false_type { public: __false_type() { } };
+-
+-template <class _T1, class _T2> class pair {
+-public:
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Tp* pointer;
+-    protected:
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len, bool __atend);   // 0x00721060
+-    public:
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
+-            _Construct(this->_M_finish, __x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+-    }
+-};
+-}
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-in for 0x005BA48A (memberwise; never keeps `other`).
+-__declspec(noinline) CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
+-    : TextureIndex(other.TextureIndex), BlendType(other.BlendType), DiffuseColour(other.DiffuseColour), SpecularColour(other.SpecularColour)
+-{
+-}
+-// Same-TU stand-in for 0x00721060 (constructs the element in place and adopts the end; never keeps `__x`).
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                                                        size_type __fill_len, bool __atend)
+-{
+-    _Construct(__position, __x);
+-    this->_M_finish = __position + __fill_len;
+-    if (__atend)
+-        this->_M_end_of_storage._M_data = this->_M_finish;
+-}
+-#pragma auto_inline(on)
+-
+-template <class K, class V, class C> class CVectorMap {
+-public:
+-    typedef std::pair<K, V> value_type;
+-    std::vector<value_type> Data;                 // +0x00 (retail STLport vector, 12 bytes)
+-    C                        Compare;              // +0x0c (empty)
+-    bool                     Dirty;                // +0x0d
+-    void Add(const K& key, const V& value);
+-};
+-
+-template <class K, class V, class C>
+-void CVectorMap<K, V, C>::Add(const K& key, const V& value)
+-{
+-    Data.push_back(value_type(key, value));
+-    Dirty = true;
+-}
+-
+-template void CVectorMap<long, CTCHeroMorph::CTextureLayer, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> >::Add(
+-    const long& key, const CTCHeroMorph::CTextureLayer& value);
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; Add is CVectorMap::Insert; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> TLayer;
++typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> TLess;
++template void CTCHeroMorph::CTextureLayerMap::Insert(const long&, const CTCHeroMorph::CTextureLayer&);
+diff --git a/rebuild/src/compiled/00/72/STL_makeheap_00720710.cpp b/rebuild/src/compiled/00/72/STL_makeheap_00720710.cpp
+index 2422f911df..1c14aedf54 100644
+--- a/rebuild/src/compiled/00/72/STL_makeheap_00720710.cpp
++++ b/rebuild/src/compiled/00/72/STL_makeheap_00720710.cpp
+@@ -1,9 +1,8 @@
+ // std::__make_heap(pair<long, CTCHeroMorph::CTextureLayer>* first, pair<long, CTCHeroMorph::CTextureLayer>* last, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> comp, pair<long, CTCHeroMorph::CTextureLayer>*, int*) -- SGI make_heap of the hero texture-layer table by key: sift every parent down from (len-2)/2 to the root with __adjust_heap, each fed a by-value copy of the parent
+-// Leaf: __make_heap
++// Leaf: ??$__make_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@U12@H@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@0PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00720710, 184 bytes, `ret 0Ch` (__fastcall: first in ecx, last in edx, the
+ // empty comparator's slot, the value-type pointer and the Distance* on the stack -- the SGI/STLport algorithm TUs are /Gr).
+-// Callee: std::__adjust_heap(first, holeIndex, len, T value, comp) @ 0x0071FF00 (landed; same instantiation -- its source
+-// names the pair `pair<EHeroMorphType, CTextureMorphEntry>`, the same 24-byte layout).
++// Callee: std::__adjust_heap(first, holeIndex, len, T value, comp) @ 0x0071FF00 (landed; same instantiation).
+ // Types (Ego_r.pdb): CTCHeroMorph::CTextureLayer (20 bytes) = long TextureID +0, CCompositeBlendDesc Blend +4;
+ // CCompositeBlendDesc (16) = ulong TextureIndex, ECompositeBlendType BlendType, CRGBColour DiffuseColour, SpecularColour;
+ // CRGBColour = B, G, R, A bytes. The pair is 24 bytes, key at +0.
+@@ -13,53 +12,33 @@
+ // then each CRGBColour through the landed four-channel Set: R, G, B, A stores from the B/G/R/A loads), built straight
+ // into the argument area from a strength-reduced `first + parent*24 + 11h` pointer (the 0x00720610 pop_heap of the same
+ // TU calls the out-of-line 0x005BA48A instead -- that call site copies a by-value argument).
+-#include "fable_compiler.h"
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+-
+-class CRGBColour { public:                                // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    FABLE_FORCEINLINE void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-
+-class CCompositeBlendDesc { public:                       // 16 bytes (implicit memberwise copy)
+-    unsigned long       TextureIndex;              // +0x00
+-    ECompositeBlendType BlendType;                 // +0x04
+-    CRGBColour          DiffuseColour;             // +0x08
+-    CRGBColour          SpecularColour;            // +0x0c
+-};
+-
+-struct CTextureLayer {                             // CTCHeroMorph::CTextureLayer, 20 bytes
+-    long                TextureID;                 // +0x00
+-    CCompositeBlendDesc Blend;                     // +0x04
+-};
+-
+-template <class T1, class T2>
+-struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-
+-template <class K, class V>
+-class CKeyPairCompareLess { public:                       // empty functor, passed in a 4-byte slot
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
+-};
+-
+-typedef pair<long, CTextureLayer> CTextureLayerPair;
+-typedef CKeyPairCompareLess<long, CTextureLayer> CTextureLayerLess;
+-
+-void __fastcall __adjust_heap(CTextureLayerPair* first, int holeIndex, int len, CTextureLayerPair value, CTextureLayerLess comp);   // 0x0071FF00
+-
+-void __fastcall __make_heap(CTextureLayerPair* first, CTextureLayerPair* last, CTextureLayerLess comp, CTextureLayerPair*, int*)
+-{
+-    if (last - first < 2)
+-        return;
+-    int len = last - first;
+-    int parent = (len - 2) / 2;
+-    for (;;) {
+-        __adjust_heap(first, parent, len, CTextureLayerPair(*(first + parent)), comp);
+-        if (parent == 0)
+-            return;
+-        parent--;
+-    }
+-}
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; renamed to its std:: instance; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> TLayer;
++typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> TLess;
++template void __fastcall std::__make_heap<TLayer*, TLess, TLayer, int>(TLayer*, TLayer*, TLess, TLayer*, int*);
+diff --git a/rebuild/src/compiled/00/72/global_linearinsert_00720cb0.cpp b/rebuild/src/compiled/00/72/global_linearinsert_00720cb0.cpp
+index 965a9d87af..167db683bf 100644
+--- a/rebuild/src/compiled/00/72/global_linearinsert_00720cb0.cpp
++++ b/rebuild/src/compiled/00/72/global_linearinsert_00720cb0.cpp
+@@ -1,5 +1,5 @@
+ // _global::__linear_insert(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord value, SKeyLess comp) -- SGI insertion-sort step: if `value` sorts before the first element, shift [first, last) up one slot and put it first, otherwise sink it from `last` with __unguarded_linear_insert
+-// Leaf: __linear_insert
++// Leaf: ??$__linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00720CB0, length 121 bytes (`ret 1Ch`: the 24-byte value and the comparator on
+ // the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+ // Label correction: the manifest's "CDateAndTime::CDateAndTime" is propagated over byte-identical skeletons and wrong.
+@@ -15,53 +15,33 @@
+ // words, then the tail's out-of-line copy constructor) after the comparator is pushed.
+ // The tail's copy constructor gets a same-TU `auto_inline(off)` stand-in body that writes only *this. VC7.1 then knows
+ //   value.first survives it and reads the key once into ebx, as retail (an extern declaration re-reads the argument slot).
+-struct SRecordTail {                              // 16 bytes, user copy constructor (out of line)
+-    long          m_00;
+-    long          m_04;
+-    unsigned char m_bytes[8];
+-    SRecordTail(const SRecordTail& other);        // 0x005BA48A
+-};
+-
+-#pragma auto_inline(off)
+-SRecordTail::SRecordTail(const SRecordTail& other)   // 0x005BA48A (same-TU stand-in: writes only *this)
+-    : m_00(other.m_00), m_04(other.m_04)
+-{
+-    for (int i = 0; i < 8; ++i)
+-        m_bytes[i] = other.m_bytes[i];
+-}
+-#pragma auto_inline(on)
+-struct SRecordInfo {                              // 20 bytes
+-    long        value;                            // +0x00
+-    SRecordTail tail;                             // +0x04
+-};
+-
+-struct SKeyedRecord {                             // STLport std::pair<long, SRecordInfo>, 24 bytes
+-    long        first;                            // +0x00 key
+-    SRecordInfo second;                           // +0x04
+-    SKeyedRecord(const SKeyedRecord& o) : first(o.first), second(o.second) { }   // STLport's explicit pair copy constructor
+-};
+-
+-struct SKeyLess {                                 // CKeyPairCompareLess<long, SRecordInfo>
+-    bool operator()(const SKeyedRecord& a, const SKeyedRecord& b) const { return a.first < b.first; }
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SKeyedRecord* __fastcall __copy_backward(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord* result,
+-                                         const SRandomAccessIteratorTag& category, long* distance);   // 0x0071EDD0
+-void __fastcall __unguarded_linear_insert(SKeyedRecord* last, SKeyedRecord value, SKeyLess comp);   // 0x0071F5E0
+-
+-static inline SKeyedRecord* copy_backward(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord* result)
+-{
+-    return __copy_backward(first, last, result, SRandomAccessIteratorTag(), (long*)0);
+-}
+-
+-void __fastcall __linear_insert(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord value, SKeyLess comp)
+-{
+-    if (comp(value, *first)) {
+-        copy_backward(first, last, last + 1);
+-        *first = value;
+-    }
+-    else
+-        __unguarded_linear_insert(last, value, comp);
+-}
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; renamed to its std:: instance; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> TLayer;
++typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> TLess;
++template void __fastcall std::__linear_insert<TLayer*, TLayer, TLess>(TLayer*, TLayer*, TLayer, TLess);
+diff --git a/rebuild/src/compiled/00/72/global_partialsort_00721960.cpp b/rebuild/src/compiled/00/72/global_partialsort_00721960.cpp
+index 98fbdd5f0f..b209935577 100644
+--- a/rebuild/src/compiled/00/72/global_partialsort_00721960.cpp
++++ b/rebuild/src/compiled/00/72/global_partialsort_00721960.cpp
+@@ -1,5 +1,5 @@
+-// _global::__partial_sort(pair<EHeroMorphType,CTextureMorphEntry>* first, pair<EHeroMorphType,CTextureMorphEntry>* middle, pair<EHeroMorphType,CTextureMorphEntry>* last, pair<EHeroMorphType,CTextureMorphEntry>*, CKeyPairCompareLess<EHeroMorphType,CTextureMorphEntry> comp) -- STLport partial_sort core for the hero texture-morph table: heapify [first, middle), pop every smaller later entry into the heap, then sort the heap
+-// Leaf: __partial_sort
++// std::__partial_sort(pair<long, CTCHeroMorph::CTextureLayer>* first, pair<long, CTCHeroMorph::CTextureLayer>* middle, pair<long, CTCHeroMorph::CTextureLayer>* last, pair<long, CTCHeroMorph::CTextureLayer>*, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> comp) -- STLport partial_sort core for the hero texture-morph table: heapify [first, middle), pop every smaller later entry into the heap, then sort the heap
++// Leaf: ??$__partial_sort@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@000V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00721960, 227 bytes (240 with padding), `ret 0Ch`.
+ // Label correction: the catalog "TimSort_TextureLayer_24byte" is a descriptive auto label; the body is STLport
+ //   `__partial_sort(first, middle, last, _Tp*, comp)` (call sites 0x00721D1C / 0x00721F60 of the introsort loops).
+@@ -12,56 +12,33 @@
+ //   are stored R, G, B, A after loading all four) -- the by-value `_Tp(*i)` is built in the argument area of the
+ //   out-of-line __pop_heap.  VC7.1 turns the `i < last` loop into a down-counted trip count
+ //   ((last - middle - 1) / 24 + 1) with `i` strength-reduced to `&i->second.Blend.DiffuseColour.G`.
+-enum EHeroMorphType { HERO_MORPH_NONE = 0 };
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+-class CRGBColour { public:                                // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-class CCompositeBlendDesc { public:
+-    unsigned long       TextureIndex;              // +0x00
+-    ECompositeBlendType BlendType;                 // +0x04
+-    CRGBColour          DiffuseColour;             // +0x08
+-    CRGBColour          SpecularColour;            // +0x0c
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other)
+-        : TextureIndex(other.TextureIndex)
+-        , BlendType(other.BlendType)
+-        , DiffuseColour(other.DiffuseColour)
+-        , SpecularColour(other.SpecularColour)
+-    {
+-    }
+-};
+-class CTextureMorphEntry { public:
+-    long                TextureLayer;              // +0x00
+-    CCompositeBlendDesc Blend;                     // +0x04
+-};
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    char m_tag;
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
+-};
+-typedef pair<EHeroMorphType, CTextureMorphEntry> CMorphPair;
+-typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> CMorphLess;
+-
+-void __fastcall __make_heap(CMorphPair* first, CMorphPair* last, CMorphLess comp, CMorphPair*, int*);   // 0x00720710
+-void __fastcall __pop_heap(CMorphPair* first, CMorphPair* last, CMorphPair* result, CMorphPair value,
+-                           CMorphLess comp, int*);   // 0x00720610
+-void __fastcall sort_heap(CMorphPair* first, CMorphPair* last, CMorphLess comp);   // 0x007214A0
+-
+-inline void make_heap(CMorphPair* first, CMorphPair* last, CMorphLess comp)
+-{
+-    __make_heap(first, last, comp, (CMorphPair*)0, (int*)0);
+-}
+-
+-void __fastcall __partial_sort(CMorphPair* first, CMorphPair* middle, CMorphPair* last, CMorphPair*, CMorphLess comp)
+-{
+-    make_heap(first, middle, comp);
+-    for (CMorphPair* i = middle; i < last; ++i)
+-        if (comp(*i, *first))
+-            __pop_heap(first, middle, i, CMorphPair(*i), comp, (int*)0);
+-    sort_heap(first, middle, comp);
+-}
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; renamed to its std:: instance; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> TLayer;
++typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> TLess;
++template void __fastcall std::__partial_sort<TLayer*, TLayer, TLess>(TLayer*, TLayer*, TLayer*, TLayer*, TLess);
+diff --git a/rebuild/src/compiled/00/72/std_introsortloop_00721e20.cpp b/rebuild/src/compiled/00/72/std_introsortloop_00721e20.cpp
+index 72cb48a687..69667a30ef 100644
+--- a/rebuild/src/compiled/00/72/std_introsortloop_00721e20.cpp
++++ b/rebuild/src/compiled/00/72/std_introsortloop_00721e20.cpp
+@@ -1,3 +1,4 @@
++// DRAFT (SR17, not compiled): the landed row with its local CRGBColour / CCompositeBlendDesc replaced by the shared header, so that its copy of 0x005BA48A takes the home's size settings.
+ // std::__introsort_loop(pair<long,CTCHeroMorph::CTextureLayer>* first, pair<long,CTCHeroMorph::CTextureLayer>* last, pair<long,CTCHeroMorph::CTextureLayer>*, int depth_limit, CKeyPairCompareLess<long,CTCHeroMorph::CTextureLayer> comp) -- STLport introsort recursion over the hero-morph texture-layer map by key
+ // Leaf: ??$__introsort_loop@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00721E20, 335 bytes, __fastcall (first ecx, last edx), `ret 0Ch`.
+@@ -10,23 +11,11 @@
+ // Callees: __unguarded_partition 0x00720C00 (pivot by value), __partial_sort 0x00721960, itself.
+ // Shape: as the 0x006FD1E0 loop: `while (last - first > 16)`, the depth-limit partial_sort fallback, `--depth_limit` in
+ //   its own slot, __median inlined over the signed keys, the pivot copy-constructed in the argument area, `last = cut`.
+-class CRGBColour {                              // D3DCOLOR byte order
+-public:
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+-class CCompositeBlendDesc {                     // Ego_r.pdb, 16 bytes
+-public:
+-    unsigned long       TextureIndex;           // +0x00
+-    ECompositeBlendType BlendType;              // +0x04
+-    CRGBColour          DiffuseColour;          // +0x08
+-    CRGBColour          SpecularColour;         // +0x0c
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other)
+-        : TextureIndex(other.TextureIndex), BlendType(other.BlendType),
+-          DiffuseColour(other.DiffuseColour), SpecularColour(other.SpecularColour) {}
+-};
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
++#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#include "engine/CCompositeBlendDesc.h"
+ class CTCHeroMorph {
+ public:
+     class CTextureLayer {                       // Ego_r.pdb, 20 bytes
+@@ -106,4 +95,4 @@ void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __
+ 
+ template void __fastcall __introsort_loop<SLayerPair*, SLayerPair, int, SLayerLess>(SLayerPair*, SLayerPair*, SLayerPair*, int, SLayerLess);
+ 
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/72/std_popheap_00720610.cpp b/rebuild/src/compiled/00/72/std_popheap_00720610.cpp
+index c81df0ffd3..31d15d5a90 100644
+--- a/rebuild/src/compiled/00/72/std_popheap_00720610.cpp
++++ b/rebuild/src/compiled/00/72/std_popheap_00720610.cpp
+@@ -1,5 +1,5 @@
+ // std::__pop_heap(pair<EHeroMorphType, CTextureMorphEntry>* first, ..., pair value, CKeyPairCompareLess comp, int*) -- SGI pop_heap core for the hero texture-morph heap: *result = *first, then sift `value` down from the root
+-// Leaf: __pop_heap
++// Leaf: ??$__pop_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@H@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@00U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00720610, 116 bytes (`ret 24h`: result, the 24-byte value, the empty comparator and the
+ //   distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr `__fastcall`).
+ // Label correction: the catalog name CObjectAugmentationParticleSet::CObjectAugmentationParticleSet (a copy ctor) is propagated;
+@@ -15,54 +15,33 @@
+ //   TextureLayer after the first argument-area store; the by-value copy for __adjust_heap is built in the argument
+ //   area by the implicit pair copy ctor (two words inline, the blend description through its out-of-line copy ctor); the count is
+ //   the reciprocal multiply by 0x2AAAAAAB with `sar edx,2` (divide by 24).
+-#include "fable_compiler.h"
+-enum EHeroMorphType { HERO_MORPH_NONE = 0 };
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+-class CRGBColour { public:                                // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    FABLE_FORCEINLINE void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-class CCompositeBlendDesc { public:
+-    unsigned long       TextureIndex;              // +0x00
+-    ECompositeBlendType BlendType;                 // +0x04
+-    CRGBColour          DiffuseColour;             // +0x08
+-    CRGBColour          SpecularColour;            // +0x0c
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+-};
+-#pragma auto_inline(off)
+-// Same-TU body of the copy constructor (inline in the header, emitted out of line; the linker kept the COMDAT copy at
+-// 0x005BA48A): VC7.1 sees that it only reads `other` and writes `this`, so the caller's argument-area build keeps retail's
+-// load order (value.first and TextureLayer both loaded before `sub esp,18h`).
+-__declspec(noinline) CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
+-    : TextureIndex(other.TextureIndex)
+-    , BlendType(other.BlendType)
+-    , DiffuseColour(other.DiffuseColour)
+-    , SpecularColour(other.SpecularColour)
+-{
+-}
+-#pragma auto_inline(on)
+-
+-class CTextureMorphEntry { public:
+-    long                TextureLayer;              // +0x00
+-    CCompositeBlendDesc Blend;                     // +0x04
+-};
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-}
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-typedef std::pair<EHeroMorphType, CTextureMorphEntry> CMorphPair;
+-typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> CMorphLess;
+-
+-void __fastcall __adjust_heap(CMorphPair* first, int holeIndex, int len, CMorphPair value, CMorphLess comp);   // 0x0071FF00
+-
+-void __fastcall __pop_heap(CMorphPair* first, CMorphPair* last, CMorphPair* result, CMorphPair value, CMorphLess comp, int*)
+-{
+-    *result = *first;
+-    __adjust_heap(first, 0, int(last - first), value, comp);
+-}
+\ No newline at end of file
++// B_SH_MORPHS (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; renamed to its std:: instance; 0x005BA48A is the shared CCompositeBlendDesc copy constructor, equal to its home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_HEAP
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> TLayer;
++typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> TLess;
++template void __fastcall std::__pop_heap<TLayer*, TLayer, TLess, int>(TLayer*, TLayer*, TLayer*, TLayer, TLess, int*);
+diff --git a/rebuild/src/compiled/00/9f/CTexture_LoadFromBitmapFile_009fa340.cpp b/rebuild/src/compiled/00/9f/CTexture_LoadFromBitmapFile_009fa340.cpp
+index 814db97a3c..b37458d35d 100644
+--- a/rebuild/src/compiled/00/9f/CTexture_LoadFromBitmapFile_009fa340.cpp
++++ b/rebuild/src/compiled/00/9f/CTexture_LoadFromBitmapFile_009fa340.cpp
+@@ -1,5 +1,5 @@
+-// CTexture::LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format, unsigned long mipLevels, unsigned long usage, long pool, unsigned long filter, unsigned long mipFilter, CTextureFileInfo* info, long) -- release the old texture and load the file through D3DXCreateTextureFromFileExW (default size/format unless given), report the loaded size, mip count and format, and recompute the byte length
+-// Leaf: ?LoadFromBitmapFile@CTexture
++// CTexture::LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format, long mipLevels, unsigned long usage, ESurfacePool pool, unsigned long filter, unsigned long mipFilter, CReturnedTextureLoadInfo* info, bool) -- release the old texture and load the file through D3DXCreateTextureFromFileExW (default size/format unless given), report the loaded size, mip count and format, and recompute the byte length
++// Leaf: ?LoadFromBitmapFile@CTexture@@
+ // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
+ //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FA340, 256 bytes (+16 int3), `ret 28h` (ten arguments, the last unused).
+@@ -19,6 +19,7 @@
+ // NF93 (q11296): the local N_0099af00::CWideString stand-in replaced by fable_string.h (??BCWideString@@QBEPBGXZ 0x0099AF00, ~CWideString
+ //   0x0099B510) and the free ConvertPathToFullPath by the Ego_r.pdb / FableWin.pdb static ?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z
+ //   (engine/CAFile.h FABLE_RETAIL_CAFILE; hidden result in ecx, path in edx).
++// B_SH_MORPHS (2026-12-22): the row uses engine/CTexture.h; the parameters have the types of both PDBs (levels long, pool ESurfacePool, info CTexture::CReturnedTextureLoadInfo, last one bool), as 0x0071D3B0 calls it. Bytes unchanged.
+ #define FABLE_RETAIL_CAFILE
+ #include "engine/CAFile.h"                  // fable_string.h CWideString; CAFile::ConvertPathToFullPath 0x00999110
+ struct IDirect3DDevice9;
+@@ -49,42 +50,21 @@ extern "C" long __stdcall D3DXCreateTextureFromFileExW(IDirect3DDevice9* device,
+     unsigned long width, unsigned long height, unsigned long mipLevels, unsigned long usage, long format, long pool,
+     unsigned long filter, unsigned long mipFilter, unsigned long colorKey, D3DXIMAGE_INFO* srcInfo, void* palette,
+     IDirect3DTexture9** texture);           // 0x00BFEFD4
+-class C2DExtentsI { public:
+-    long X, Y;
+-    C2DExtentsI() {}
+-    C2DExtentsI(long x, long y) : X(x), Y(y) {}
+-};
+-class CPixelFormat { public:
+-    long FormatIndex;
+-    void Initialise(_D3DFORMAT d3dFormat);                         // 0x009E3830
+-};
+-struct CTextureFileInfo {
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CTEXTURE_CREATE_BYTE_LENGTH_PASS32
++#define FABLE_RETAIL_CTEXTURE_LOADFROMBITMAPFILE
++#include "engine/CTexture.h"
++class CTexture::CReturnedTextureLoadInfo { public:
+     C2DExtentsI  Size;                      // +0x00
+     long         MipLevels;                 // +0x08
+     CPixelFormat Format;                    // +0x0c
+ };
+-class CTexture {
+-public:
+-    IDirect3DTexture9* PD3DTexture;                // +0x00
+-    unsigned long      ByteLength : 28;            // +0x04
+-    unsigned long      AllocationSource : 4;       // +0x04
+-    void Uninitialise()                            // 0x009F9F70 (inlined here)
+-    {
+-        if (PD3DTexture) {
+-            PD3DTexture->Release();
+-            PD3DTexture = 0;
+-            AllocationSource = 0;
+-        }
+-    }
+-    void CalcByteLength();                         // 0x009F9EE0
+-    bool LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format,
+-                            unsigned long mipLevels, unsigned long usage, long pool, unsigned long filter,
+-                            unsigned long mipFilter, CTextureFileInfo* info, long);
+-};
+ 
+ bool CTexture::LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format,
+-                                  unsigned long mipLevels, unsigned long usage, long pool, unsigned long filter,
+-                                  unsigned long mipFilter, CTextureFileInfo* info, long)
++                                  long mipLevels, unsigned long usage, ESurfacePool pool, unsigned long filter,
++                                  unsigned long mipFilter, CReturnedTextureLoadInfo* info, bool)
+ {
+     CWideString path = CAFile::ConvertPathToFullPath(filename);
+     Uninitialise();
+@@ -96,7 +76,7 @@ bool CTexture::LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI
+         height = size->Y;
+     }
+     if (format)
+-        d3dFormat = GD3DFormats[format->FormatIndex].D3DFormat;
++        d3dFormat = format->GetAsD3DPixelFormat();
+     IDirect3DDevice9* device = GFGetSystemManager()->m_pRender->m_pDevice;
+     D3DXIMAGE_INFO imageInfo;
+     long result = D3DXCreateTextureFromFileExW(device, path, width, height,
+@@ -113,4 +93,4 @@ bool CTexture::LoadFromBitmapFile(const CWideString& filename, const C2DExtentsI
+     }
+     CalcByteLength();
+     return true;
+-}
+\ No newline at end of file
++}

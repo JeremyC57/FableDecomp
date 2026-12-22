@@ -1,0 +1,16 @@
+Pick-any copies in the edited rows whose name is the self of a landed row outside the kit, each compared with the home's object (comdat_cmp.py; the first emitter listed is the one compared).
+Columns: home, selection in the home, result, symbol, emitters.
+Notes on the DIFFERENT lines:
+- 005BAA6B: 0x00BEEDA0 holds this copy at HEAD already (as 0x005BB346 and 0x006CADE0).
+00405c10 P IDENTICAL ??2@YAPAXIPAX@Z 006cac20,006cacb0,0070a490,0071c120,0071cf70,0071d3b0,0071dbd0,0071de80,00721a50,00beeda0
+00410de0 P IDENTICAL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z 0071c120,0071c7c0,0071cf70,0071d3b0,0071dbd0,0071de80
+00415a10 P IDENTICAL ?fabs@@YAMM@Z 0071c7c0,0071c9f0
+00415d70 P IDENTICAL ?GetString@CDefString@@QBE?AVCCharString@@XZ 0071c120,0071cf70,0071d3b0,0071dbd0,0071de80
+00485033 P IDENTICAL ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ 0071c120,0071c7c0,0071c9f0,0071cf70,0071d3b0,0071dbd0,0071de80
+0048550c P IDENTICAL ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ 0071c120,0071c7c0,0071c9f0,0071cf70,0071d3b0,0071dbd0,0071de80
+004a96f0 P IDENTICAL ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z 0071c7c0,0071c9f0
+005b1efc P IDENTICAL ??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z 0071c120,0071cf70,0071d3b0,0071dbd0,0071de80
+005baa6b P DIFFERENT ??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$all 00beeda0
+0071e4a0 P IDENTICAL ?Release@?$CDefPointer@$$CBVCHeroMorphDef@@@@QAEXXZ 0071c120,0071c7c0,0071c9f0,0071cf70,0071d3b0,0071dbd0,0071de80
+0071ef40 P IDENTICAL ??1?$CDefPointer@$$CBVCHeroMorphDef@@@@QAE@XZ 0071c120,0071c7c0,0071c9f0,0071cf70,0071d3b0,0071dbd0,0071de80
+00721060 P IDENTICAL ?_M_insert_overflow@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTex 0071c120,0071cf70,0071d3b0,0071dbd0,0071de80,00721a50
