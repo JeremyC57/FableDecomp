@@ -1,0 +1,9 @@
+old_symbol	target
+?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z	005bc450
+?CCategory_GetHighlightedItem@@YIJPBUCCategory@@@Z	005bc99c
+?IsItemSelected@CTCInventoryBase_Retail@@QAE_NJ@Z	005bca87
+?SelectItemOfType@CCategory_Retail@@QAEXJ@Z	005bdec1
+?Init@CRenderStateManager_Methods@@QAEXPAUIDirect3DDevice9@@@Z	00a07900
+?OnEventOne@CMember@NUnprovenLibraryState@@UAEXPAVCContext@2@@Z	00c265e0
+?OnEventFour@CMember@NUnprovenLibraryState@@UAEXPAVCContext@2@@Z	00c26630
+?SpeakerToChannelIndex@@YAJK@Z	00c5c980

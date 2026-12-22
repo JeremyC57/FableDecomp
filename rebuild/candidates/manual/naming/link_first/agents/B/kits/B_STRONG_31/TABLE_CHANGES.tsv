@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z	00c26580	00c265e0	respell_batch B_STRONG_31: every binder of this spelling is respelt (00c265e0,00c26630)
+delete	?GFGetValPositionInLimitsLooping@@YI_NMMMMMPAM@Z	00778610	007786f0	respell_batch B_STRONG_31: every binder of this spelling is respelt (007786f0)
+delete	?GetHighlightedItem@CCategory@NInventory@@QBEJXZ	005bc99c	005beaf5	respell_batch B_STRONG_31: every binder of this spelling is respelt (005beaf5)
+delete	?GetSelectedItem@CCategory@@QAEJXZ	005bc99c	005bca87	respell_batch B_STRONG_31: every binder of this spelling is respelt (005bca87)
+delete	?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z	005bc450	005bdec1	respell_batch B_STRONG_31: every binder of this spelling is respelt (005bc450,005bdec1)
+delete	?IsStateOne@CMember@NUnprovenLibraryState@@QAEHXZ	00c265a0	00c265e0	respell_batch B_STRONG_31: every binder of this spelling is respelt (00c265e0,00c26630)
+delete	?RenderStateManagerInit@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z	00a07900	00a0a940	respell_batch B_STRONG_31: every binder of this spelling is respelt (00a0a940)
+delete	?SetDefaultRenderStates@CRenderStateManager_Methods@@QAEXXZ	00a059e0	00a07900	respell_batch B_STRONG_31: every binder of this spelling is respelt (00a07900)
+delete	?SetSelectedItemIndex@CCategory_Retail@@QAEXJ@Z	005bc479	005bdec1	respell_batch B_STRONG_31: every binder of this spelling is respelt (005bdec1)
+delete	?SetupRenderStates@CRenderStateManager_Methods@@QAEXXZ	00a04630	00a07900	respell_batch B_STRONG_31: every binder of this spelling is respelt (00a07900)
+delete	?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A	013cb508	00a07900	respell_batch B_STRONG_31: every binder of this spelling is respelt (00a07900)
+add	?GetSelectedItem@CCategory@NInventory@@QBEJXZ	005bc99c	005bc99c	respell_batch B_STRONG_31: the PDB spelling, bound by 005bc99c
+add	?GFGetValPositionInLimitsLooping@@YI_NMMMMMAAM@Z	00778610	00778610	respell_batch B_STRONG_31: the PDB spelling, bound by 00778610
+add	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z	00a07900	00a07900	respell_batch B_STRONG_31: the PDB spelling, bound by 00a07900
+add	?SetupRenderStates@CRenderStateManager@@AAEXXZ	00a04630	00a07900	respell_batch B_STRONG_31: the PDB spelling, bound by 00a07900
+add	?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	00c265e0	00c265e0	respell_batch B_STRONG_31: the PDB spelling, bound by 00c265e0
+add	?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	00c26630	00c26630	respell_batch B_STRONG_31: the PDB spelling, bound by 00c26630
