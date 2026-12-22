@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z	006cd890	006cc6b0	respell_batch B_GETDEF_1: every binder of this spelling is respelt (006cc6b0,006cd890)
+delete	?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z	00cde280	00ec2240	respell_batch B_GETDEF_1: every binder of this spelling is respelt (00ec2240)
+add	??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z	006cd890	006cc6b0	respell_batch B_GETDEF_1: the PDB spelling, bound by 006cc6b0

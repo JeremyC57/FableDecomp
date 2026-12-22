@@ -3027,3 +3027,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 23 of 23 rows recompiled.
   Please look at: the comparators are classes of an anonymous namespace, as in the PDBs, so the names hold a hash that follows the file path. The 23 moves were measured with the tracker, because the builder compares that hash and predicts only two.
   Open point for the link, not for this kit alone: a caller and its home in two files have different hashes, so the linker does not join them until each family is one unit. Each family is one translation unit in retail.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_GETDEF_1, 8 rows, 3 tracker moves (all agree_pdb), no header edit, no Option S. Full gate PASS at 2e6aad5035, kit_tests 8 rows, 0 not PASS.
+  B's separate review: 8 of 8 rows recompiled. The differing copies left in 0x006CD890 (0x004DF532, 0x006CD2F0) and 0x00836260 (0x004ACB50) are at HEAD too.
+  Please look at: 0x00EC2240 loses a strong copy of 0x00CDE280, and the callers of 0x00513160 lose their stand-in bodies (two of them strong).
+  Order: none against the other waiting kits. B_NAVIF_1 (0x006CD970 and six more) follows after this one.
