@@ -2966,3 +2966,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 18 of 18 rows recompiled. 0x006D2BD0 holds one differing pick-any copy, of 0x004292C0.
   Please look at: 0x009F69B0 lands as an implicit copy constructor (four conditions in the README); 0x009F6FE0 goes from split_unknown to split_fixable, because its caller 0x009F5D70 still binds a local class (not in this kit).
   Order: the kit uses the name _M_clear of vector<pair<CCharString, long> > for 0x006D45C0, which 0x00A55500 gives up in B_STRONG_10.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SOUNDDEF_1, 13 rows, 5 tracker moves, no header edit, Option S: 0x0066BD00 and 0x0066BDF0 are thin rows of 0x0066BC10. Full gate PASS at 3e3f5ba7ae, kit_tests 13 rows, 0 not PASS; step 6b counts 64 definers, 64 identical.
+  B's separate review: 13 of 13 rows recompiled. Differing pick-any copies in 0x0077A180, 0x00779EF0 and 0x006E0BE0, none of them called (README, "Differing copies" and "0x0077A180").
+  Please look at: 0x0065F604 turns from strong to pick-any; one new PK_DEBT line, the uncalled iterator operator++ copy in 0x0077A180, identical to the copy that landed 0x006CF530 has.
