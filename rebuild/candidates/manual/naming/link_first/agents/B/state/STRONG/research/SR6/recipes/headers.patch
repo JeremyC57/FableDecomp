@@ -1,0 +1,520 @@
+diff -ruN rebuild/include/engine/C3DAnimFileSequenceChunk.h rebuild/include/engine/C3DAnimFileSequenceChunk.h
+--- rebuild/include/engine/C3DAnimFileSequenceChunk.h	2026-12-21 23:51:26.065192423 +0000
++++ rebuild/include/engine/C3DAnimFileSequenceChunk.h	2026-12-22 00:58:10.780826049 +0000
+@@ -61,6 +61,10 @@
+ // the implicit one in place without a vtable store (0x00A4FDC0..: the CArray block freed, ~CCharString on BoneName, then the
+ // out-of-line ~CChunkedFileSuperChunk 0x00AA8490). No layout change.
+ void AddMatrix(const CMatrix3x4&);
++#ifdef FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_CLEARMATRICES
++// Opt-in (row 0x00AAF850 ReadFromFile, which expands it): Ego_r.pdb ?ClearMatrices@C3DAnimFileSequenceChunk@@QAEXK@Z. No layout change.
++void ClearMatrices(unsigned long reserve) { Matrices.clear(); Matrices.reserve(reserve); }
++#endif
+ #else
+ virtual ~C3DAnimFileSequenceChunk();
+ #endif
+diff -ruN rebuild/include/engine/CAIStateGroup_MinionFindPersonalSpace.h rebuild/include/engine/CAIStateGroup_MinionFindPersonalSpace.h
+--- rebuild/include/engine/CAIStateGroup_MinionFindPersonalSpace.h	2026-12-21 23:51:26.075614579 +0000
++++ rebuild/include/engine/CAIStateGroup_MinionFindPersonalSpace.h	2026-12-22 00:23:10.442542967 +0000
+@@ -6,6 +6,10 @@
+ // Original complete class: Ego_r member PThingCreature+14 and both PDB methods.
+ class CAIStateGroup_MinionFindPersonalSpace:public CAIStateGroupBase {
+ public:virtual void Update();
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONFINDPERSONALSPACE_ISRUNNABLE
++ // Opt-in (row 0x0092E950): ?IsRunnable@CAIStateGroup_MinionFindPersonalSpace@@UAE_NXZ, the slot 11 override. Declaration only.
++ virtual bool IsRunnable();
++#endif
+ private:
+  bool IsSpaceInvader(const CThingCreatureBase& creature)const;
+  CIntelligentPointer<CThingCreatureBase> PThingCreature;
+diff -ruN rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
+--- rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h	2026-12-21 23:51:26.075614579 +0000
++++ rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h	2026-12-22 00:28:46.739323702 +0000
+@@ -23,6 +23,12 @@
+     // Nested opt-in (chunk Q25, row 0x009658B0): Ego_r.pdb / FableWin.pdb ?Update@CAIStateGroup_RecoverStealableItem@@UAEXXZ.
+     virtual void Update();                                               // 0x009658B0
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_FINDPSTEALABLEITEM
++private:
++    // Nested opt-in (row 0x00965210): Ego_r.pdb / FableWin.pdb
++    // ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z. Declaration only.
++    CThing* FindPStealableItemOutsideTargetPointRange(const C3DVector& target_point, float range) const;   // 0x00965210
++#endif
+ protected:
+     CIntelligentPointer<CThing> PStealableItem;                          // +0x14
+     CIntelligentPointer<const CThing> PTargetPoint;                      // +0x1c
+diff -ruN rebuild/include/engine/CAnimationSet.h rebuild/include/engine/CAnimationSet.h
+--- rebuild/include/engine/CAnimationSet.h	2026-12-21 23:51:26.079614579 +0000
++++ rebuild/include/engine/CAnimationSet.h	2026-12-22 00:42:13.207612678 +0000
+@@ -17,8 +17,17 @@
+ // pairs; retail 0x10 bytes: CArray + compare + dirty). Needs the complete CAnimationEntry (engine/CAnimationEntry.h) first.
+ #include "engine/CVectorMap.h"
+ #endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
++#include "engine/CDefString.h"
++class CMemoryDataInputStream;
++#endif
+ class CAnimationSet {
+ public:
++#ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
++    // Opt-in (row 0x005DD440): Ego_r.pdb / FableWin.pdb ?TransferBinaryIn@CAnimationSet@@QAEXAAVCMemoryDataInputStream@@@Z. With it
++    // DefaultGroup has its Ego_r.pdb type CDefString (same 4 bytes at +0x1C). Declaration only.
++    void TransferBinaryIn(CMemoryDataInputStream&);          // 0x005DD440
++#endif
+ #ifdef FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
+     bool AnimExists(const CCharString&,const CAnimFilterBase&)const;
+ #endif
+@@ -57,7 +66,11 @@
+     long          DefaultFlags;                              // +0x10
+     long          DefaultTransitionTime;                     // +0x14
+     long          DefaultDelay;                              // +0x18
++#ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
++    CDefString    DefaultGroup;                              // +0x1c
++#else
+     unsigned char DefaultGroup[0x4];                         // +0x1c CDefString
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(56, sizeof(CAnimationSet) == 0x20);
+ #endif // FABLE_ENGINE_CANIMATIONSET_H
+diff -ruN rebuild/include/engine/CDataInputStream.h rebuild/include/engine/CDataInputStream.h
+--- rebuild/include/engine/CDataInputStream.h	2026-12-21 23:51:26.107614581 +0000
++++ rebuild/include/engine/CDataInputStream.h	2026-12-22 00:58:10.780445317 +0000
+@@ -115,6 +115,11 @@
+     // Chunk 739 (CPSCUpdateNormal::ReadBinary 0x00B0B860): FableWin.pdb ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ, out of
+     // line in retail (0x009950F0, hidden result pointer; the landed CDataInputStream_Read3DVector_009950f0 row).
+     C3DVector Read3DVector();
++#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_READMATRIX3X4
++    // Nested opt-in (row 0x00AAF850 C3DAnimFileSequenceChunk::ReadFromFile): Ego_r.pdb / FableWin.pdb
++    // ?ReadMatrix3x4@CDataInputStream@@QAE?AVCMatrix3x4@@XZ, out of line in retail (0x00995340, hidden result pointer).
++    class CMatrix3x4 ReadMatrix3x4();                                // 0x00995340
++#endif
+ #ifdef FABLE_RETAIL_CDATAINPUTSTREAM_READDATEANDTIME
+     // Nested opt-in (row 0x00A60D40 CChecksumCacheFile::Open): Ego_r.pdb / FableWin.pdb ?ReadDateAndTime@CDataInputStream@@QAE?AVCDateAndTime@@XZ,
+     // out of line in retail (0x00995770, hidden result pointer; the landed CDataInputStream_ReadDateAndTime_00995770 row).
+diff -ruN rebuild/include/engine/CFrontEndManager.h rebuild/include/engine/CFrontEndManager.h
+--- rebuild/include/engine/CFrontEndManager.h	2026-12-21 23:51:26.119614581 +0000
++++ rebuild/include/engine/CFrontEndManager.h	2026-12-22 00:36:23.649687781 +0000
+@@ -76,6 +76,14 @@
+  CWideString GenerateAboutMessage() const;                                                               // 0x00594FDB
+  void LoadProfile(const CWideString&);                                                                   // 0x0059899A
+ #endif
++#ifdef FABLE_RETAIL_CFRONTENDMANAGER_DOPRESSSTART
++ // Opt-in (row 0x00599D5C): Ego_r.pdb / FableWin.pdb ?GotoNewProfileScreen@CFrontEndManager@NUISystem@@IAEXXZ,
++ // ?GotoProfileMenu@CFrontEndManager@NUISystem@@IAEXXZ and ?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ (protected). Declarations only.
++protected:
++ void GotoNewProfileScreen();                                                                            // 0x00595845
++ void GotoProfileMenu();                                                                                 // 0x00597B20
++ void DoPressStart();                                                                                    // 0x00599D5C
++#endif
+ protected:
+  CWideString MediaPlayerErrorString;
+  std::list<CActionParam*> UIActionParams;
+diff -ruN rebuild/include/engine/CParticleEmitter.h rebuild/include/engine/CParticleEmitter.h
+--- rebuild/include/engine/CParticleEmitter.h	2026-12-21 23:51:26.135614582 +0000
++++ rebuild/include/engine/CParticleEmitter.h	2026-12-22 01:04:35.305187335 +0000
+@@ -113,6 +113,13 @@
+  void Update();
+ #endif
+  void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
++#ifdef FABLE_RETAIL_CPARTICLEEMITTER_SHOULDSPAWN
++ // Opt-in (rows 0x00AEB600 / 0x00AEB6D0): PDB ?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z. Declaration only.
++ bool ShouldSpawn(const C3DVector& position) const;                    // 0x00AECF90
++#ifndef FABLE_RETAIL_EMITTER_CAMERA_ATTACHMENT_PASS29
++ void SetPosition(const C3DPositionInterpolator& position);            // 0x00AEDDC0 (opt-in above declares it otherwise)
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CPARTICLEEMITTER_CREATE2D
+  // Opt-in (chunk Q28, row 0x00AEB790 CParticleEmitterManager::Create2DEmitter): Ego_r.pdb / FableWin.pdb
+  // ?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ (inline in retail: the Emitter2D bit, `mov dx,[eax+40h] ; shr edx,0Bh ;
+diff -ruN rebuild/include/engine/CParticleEmitterManager.h rebuild/include/engine/CParticleEmitterManager.h
+--- rebuild/include/engine/CParticleEmitterManager.h	2026-12-21 23:51:26.135614582 +0000
++++ rebuild/include/engine/CParticleEmitterManager.h	2026-12-22 01:04:23.359250539 +0000
+@@ -77,6 +77,11 @@
+  // as the landed CPSCRenderSprite ctor 0x00AFB7C0 spells it). No layout change.
+  const long GetDefaultAlignmentMode()const{return 0;}
+ #endif
++#ifdef FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATEEMITTERS
++ // Opt-in (rows 0x00AEB600 / 0x00AEB6D0): Ego_r.pdb / FableWin.pdb public members. Declarations only.
++ CParticleEmitter* CreateInterpolatedEmitter(const CParticleEmitter* from,const CParticleEmitter* to,float interpolate,const C3DVector& position,const CRightHandedSet& orientation); // 0x00AEB600
++ CParticleEmitter* CreateEmitter(long handle,const C3DVector& position,bool start,const CRightHandedSet& orientation);   // 0x00AEB6D0
++#endif
+ #ifdef FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATE2D
+  // Opt-in (chunk Q28, row 0x00AEB790): Ego_r.pdb / FableWin.pdb ?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@
+  // QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z. Declaration only.
+diff -ruN rebuild/include/engine/CSmallVector.h rebuild/include/engine/CSmallVector.h
+--- rebuild/include/engine/CSmallVector.h	2026-12-21 23:51:26.155614584 +0000
++++ rebuild/include/engine/CSmallVector.h	2026-12-22 00:55:42.368298851 +0000
+@@ -12,15 +12,24 @@
+ #ifdef FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+ #define FABLE_CSMALLVECTOR_SCHAR_SIZE_APPLIED   // read by engine/CThingComponentSet.h (include-order guard)
+ #endif
++#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
++void* __cdecl operator new[](unsigned int);                             // 0x00BFEB22 (MSVCR71 ??_U@YAPAXI@Z)
++#endif
+ void __cdecl operator delete[](void*);                                  // 0x00BFEB1C (MSVCR71 ??_V@YAXPAX@Z)
+ template <class T, long N> class CSmallVector {
+ public:
+     CSmallVector() : Start(0), Size(0) { }
+ #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
++    CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
++#else
+     CSmallVector(const CSmallVector&);
++#endif
+     CSmallVector& operator=(const CSmallVector& other) { if (&other != this) Copy(other); return *this; }
++#ifndef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+ protected:
+     void Copy(const CSmallVector& other);
++#endif
+ public:
+ #endif
+     ~CSmallVector() { delete [] Start; Start = 0; Size = 0; }
+@@ -37,6 +46,48 @@
+     long size() const { return Size; }
+     const T& operator[](unsigned long index) const { return Start[index]; }
+ #endif
++#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
++    // Opt-in (row 0x006F9F90 NAnimationEvents::CManager::LoadBinary): FableWin.pdb ?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@
++    // QAEXJABVCEvent@NAnimationEvents@@@Z, the body of the landed row 0x006FADE0, visible but kept out of line: retail calls it, and VC7.1
++    // then knows that neither the vector's nor the default event's address is kept. Members only, no layout change.
++#ifdef _MSC_VER
++    __declspec(noinline)
++#endif
++    void resize(long n, const T& fill) {
++        if (n > 0) {
++            T* next = new T[n];
++            for (int i = 0; i < resize_min(n, GetSize()); ++i)
++                next[i] = Start[i];
++            int extra = n - Size;
++            if (extra <= 0x7fffffff) {
++                if (extra > 0)
++                    for (int j = 0; j < n - Size; ++j)
++                        next[Size + j] = fill;
++                Clear();
++                Start = next;
++                Size = n;
++            }
++        }
++        else
++            Clear();
++    }
++    T& operator[](unsigned long index) { return Start[index]; }
++protected:
++    // FableWin.pdb ?Clear@..IAEXXZ, ?Allocate@..IAEXK@Z (retail 0x006FB110), ?Copy@..IAEXABV1@@Z (0x006FB5C0): the landed bodies.
++    long GetSize() const { return Size; }
++    static const long& resize_min(const long& a, const long& b) { return a < b ? a : b; }
++    void Clear() { delete[] Start; Start = 0; Size = 0; }
++    void Allocate(unsigned long n) { Clear(); Start = new T[n]; Size = n; }
++#ifdef _MSC_VER
++    __declspec(noinline)
++#endif
++    void Copy(const CSmallVector& other) {
++        Allocate(other.Size);
++        for (unsigned long i = 0; i < other.Size; ++i)
++            Start[i] = other.Start[i];
++    }
++public:
++#endif
+ protected:
+     T*  Start;                                                           // +0x00
+ #ifdef FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+diff -ruN rebuild/include/engine/CTCCoopSpirit.h rebuild/include/engine/CTCCoopSpirit.h
+--- rebuild/include/engine/CTCCoopSpirit.h	2026-12-21 23:51:26.159614584 +0000
++++ rebuild/include/engine/CTCCoopSpirit.h	2026-12-22 00:20:31.304547854 +0000
+@@ -37,6 +37,11 @@
+     void AddScore(long amount);
+     void ResetScore();
+     float GetMeleeTargetRange() const;
++#ifdef FABLE_RETAIL_CTCCOOPSPIRIT_SETMASTERPLAYER
++    // Opt-in (row 0x004887C0): Ego_r.pdb / FableWin.pdb ?SetMasterPlayer@CTCCoopSpirit@@QAEXABVCPlayer@@@Z, out of line in retail
++    // (stores Master +0x24). Declaration only.
++    void SetMasterPlayer(const CPlayer& player);                            // 0x0066FA50
++#endif
+ private:
+     virtual void OnCreate();
+     void SetAppearanceParticle(const CCharString&);
+diff -ruN rebuild/include/engine/CTCCreatureModeManager.h rebuild/include/engine/CTCCreatureModeManager.h
+--- rebuild/include/engine/CTCCreatureModeManager.h	2026-12-21 23:51:26.163614584 +0000
++++ rebuild/include/engine/CTCCreatureModeManager.h	2026-12-22 00:52:08.130536896 +0000
+@@ -99,6 +99,19 @@
+         unsigned char WeaponBasedFilter[12]; // Original CAnimFilterOfGroup.
+ #endif
+         long FramesBeforeRemovingSelf;bool Active;
++#ifdef FABLE_RETAIL_CMODEBASE_CISTYPE
++        // Opt-in (row 0x0073ACC0): FableWin.pdb ??0CIsType@CModeBase@CTCCreatureModeManager@@QAE@J@Z and
++        // ??RCIsType@CModeBase@CTCCreatureModeManager@@QBE_NABV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z, the predicate
++        // of AddMode's find_if and RemoveMode's remove_if. No layout change.
++    public:
++        class CIsType {
++        public:
++            CIsType(long type) : Type(type) { }
++            bool operator()(const CCountedPointer<CModeBase>& mode) const { return mode->GetType() == (unsigned long)Type; }
++        private:
++            long Type;
++        };
++#endif
+     };
+ #ifdef FABLE_RETAIL_CTCCREATUREMODEMANAGER_REGISTRY
+     // Opt-in (row 0x0073B130 RegisterModes): FableWin.pdb ??0CRegisteredModeInfo@CTCCreatureModeManager@@QAE@P6IPAVCModeBase@1@AAVCThing@@@Z@Z
+diff -ruN rebuild/include/engine/CTCInventoryAbilities.h rebuild/include/engine/CTCInventoryAbilities.h
+--- rebuild/include/engine/CTCInventoryAbilities.h	2026-12-21 23:51:26.167614584 +0000
++++ rebuild/include/engine/CTCInventoryAbilities.h	2026-12-22 00:31:32.320633926 +0000
+@@ -172,6 +172,11 @@
+     // that read.
+     long GetHUDAssignedAbilityLevel() const { return CurrentAssignedAbilityLevel; }
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_HUDEXPRESSIONLEVEL
++    // Opt-in (row 0x00657D90 CDrawAbilityButtonsPC::DrawExpressionList): FableWin.pdb 0x02112D20
++    // ?GetHUDAssignedExpressionLevel@CTCInventoryAbilities@@QBEJXZ (no Ego_r.pdb copy), inline in retail (reads CurrentAssignedExpressionLevel +0x1B8).
++    long GetHUDAssignedExpressionLevel() const { return CurrentAssignedExpressionLevel; }
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_ITEMLISTS
+     // Opt-in (chunk 1008): the expression item-list builders, FableWin.pdb spellings (out of line in retail):
+     // ?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@...@std@@PAVCList@NUISystem@@PAVCComponent@5@
+diff -ruN rebuild/include/engine/CTCInventoryMap.h rebuild/include/engine/CTCInventoryMap.h
+--- rebuild/include/engine/CTCInventoryMap.h	2026-12-21 23:51:26.167614584 +0000
++++ rebuild/include/engine/CTCInventoryMap.h	2026-12-22 00:16:26.947834699 +0000
+@@ -135,7 +135,16 @@
+  bool FirstTimeCheckingCurrentRegion;
+  unsigned char MapScreenPrimitiveHandles[12],MapScreenQuestPrimitiveHandles[12];
+  unsigned char MapScreenTeleportPrimitiveHandles[12],MapScreenHousePrimitiveHandles[12];
++#ifdef FABLE_RETAIL_CTCINVENTORYMAP_FINDTELEPORTSFORACTIVEREGION
++ // Retail opt-in (row 0x005FD1D0): Ego_r.pdb type of ActiveRegionTeleportPositions (vector<C2DCoordI>, +0x1E8, 12 bytes) and
++ // ?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ (private, both PDBs). Same size and offsets.
++ unsigned char ActiveRegionQuestPositions[12];
++ std::vector<C2DCoordI> ActiveRegionTeleportPositions;
++ unsigned char ActiveRegionHousePositions[12];
++ void FindTeleportsForActiveRegion();                                 // 0x005FD1D0
++#else
+  unsigned char ActiveRegionQuestPositions[12],ActiveRegionTeleportPositions[12],ActiveRegionHousePositions[12];
++#endif
+  CCountedPointer<std::vector<unsigned __int64> > SerialisedTeleporterUIDs;
+ #ifdef FABLE_RETAIL_CTCINVENTORYMAP_MAPMEMBERS
+  unsigned char TeleportRegions[12];
+diff -ruN rebuild/include/engine/CThingFilter_HasFreeActionPoint.h rebuild/include/engine/CThingFilter_HasFreeActionPoint.h
+--- rebuild/include/engine/CThingFilter_HasFreeActionPoint.h	1970-01-01 00:00:00.000000000 +0000
++++ rebuild/include/engine/CThingFilter_HasFreeActionPoint.h	2026-12-22 00:28:46.712929032 +0000
+@@ -0,0 +1,10 @@
++#ifndef FABLE_ENGINE_CTHINGFILTER_HASFREEACTIONPOINT_H
++#define FABLE_ENGINE_CTHINGFILTER_HASFREEACTIONPOINT_H
++#include "stlport/fable_containers.h"
++class CThing;
++// Ego_r.pdb + FableWin.pdb ??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z, out of line at 0x006A8B40. Empty filter with the
++// family's std::unary_function<CThing,bool> base (engine/CThingFilter_None.h): the empty temporary gets no byte store in the callers.
++class CThingFilter_HasFreeActionPoint : public std::unary_function<CThing,bool> {
++public: bool operator()(const CThing& thing) const;                      // 0x006A8B40
++};
++#endif
+diff -ruN rebuild/include/engine/CUserProfileManager.h rebuild/include/engine/CUserProfileManager.h
+--- rebuild/include/engine/CUserProfileManager.h	2026-12-21 23:51:26.179614585 +0000
++++ rebuild/include/engine/CUserProfileManager.h	2026-12-22 00:36:23.649288886 +0000
+@@ -230,6 +230,12 @@
+     // Retail opt-in (agentC38, row 0x00652FA4): Ego_r.pdb ?GetAssignedInputForContextSensitiveItemAction@CUserProfileManager@@QAE_NW4EGameAction@@_NJAAVCActionInputControl@@@Z (0x00408F50, landed).
+     bool GetAssignedInputForContextSensitiveItemAction(EGameAction action, bool passive, long slot, CActionInputControl& control);   // 0x00408F50
+ #endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SETUSENEWPROFILEVALUES
++    // Opt-in (row 0x00599D5C CFrontEndManager::DoPressStart): FableWin.pdb ?SetUseNewProfileValues@CUserProfileManager@@QAEX_N@Z (0x02011625),
++    // inline in retail (the row stores the byte +0x0C in place). The member (Ego_r.pdb UseNewProfileValues) stays opaque in this opt-in,
++    // as in SETTERS below.
++    void SetUseNewProfileValues(bool use) { reinterpret_cast<bool*>(this)[0x0c] = use; }
++#endif
+ #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SETTERS
+     // Nested opt-in (chunk 886, row 0x0041E6D3 NUISystem::CManager::Action): the option setters the UI actions call, out of line in
+     // retail, FableWin.pdb / Ego_r.pdb spellings (?SetGamma@CUserProfileManager@@QAEXM_N@Z ...; the second bool is "use the new
+diff -ruN rebuild/include/engine/LHStringFunctions_bodies.h rebuild/include/engine/LHStringFunctions_bodies.h
+--- rebuild/include/engine/LHStringFunctions_bodies.h	2026-12-21 23:51:26.191614586 +0000
++++ rebuild/include/engine/LHStringFunctions_bodies.h	2026-12-22 01:02:41.356169174 +0000
+@@ -4,11 +4,15 @@
+ #include <ctype.h>
+ namespace LHNetworkLib {
+ #pragma auto_inline(off)
++#ifdef FABLE_RETAIL_LHSTRINGFUNCTIONS_TOLOWERCASE_DECL
++std::string __fastcall toLowerCase(const std::string& text);   // 0x0083EBD0
++#else
+ std::string __fastcall toLowerCase(const std::string& text) {
+     std::string result;int length=text.size();
+     for(int i=0;i<length;++i) result+=(char)tolower(text[i]);
+     return result;
+ }
++#endif
+ bool __fastcall StartsWith(const std::string& text,const std::string& prefix) {
+     return toLowerCase(text).substr(0,prefix.size())==toLowerCase(prefix);
+ }
+diff -ruN rebuild/include/engine/NPlayerGui_CDrawBase.h rebuild/include/engine/NPlayerGui_CDrawBase.h
+--- rebuild/include/engine/NPlayerGui_CDrawBase.h	2026-12-21 23:51:26.195614586 +0000
++++ rebuild/include/engine/NPlayerGui_CDrawBase.h	2026-12-22 00:32:03.881461961 +0000
+@@ -34,7 +34,11 @@
+     virtual void ClearPrimitives();
+     unsigned char ScaleAlpha(unsigned char) const;
+     const CPlayer& GetPlayer() const;
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_GETPLAYER_CALLED
++    CPlayer& GetPlayer();                                                // out of line at 0x00643D7C (row 0x00657D90 calls it)
++#else
+     CPlayer& GetPlayer() { return PlayerManager.GetMainPlayer(); }
++#endif
+ protected:
+     CPlayerGui& PlayerGui;
+     CPlayerManager& PlayerManager;
+diff -ruN rebuild/include/libpk/CBankProcessor.h rebuild/include/libpk/CBankProcessor.h
+--- rebuild/include/libpk/CBankProcessor.h	2026-12-21 23:51:26.219263302 +0000
++++ rebuild/include/libpk/CBankProcessor.h	2026-12-22 01:06:53.127691634 +0000
+@@ -11,18 +11,29 @@
+ #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+ #include "libpk/PKCTRMorphable.h"
+ #endif
++#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
++// Opt-in (rows 0x00C2F7D0 / 0x00C2FA20 / 0x00C2FC70; use with SSAMPLEHEADER_FORMAT and BANK_PLAY_FIELDS_PASS33 for the full records):
++// the parser and the records' out-of-line constructor, destructor and serialiser. Descriptive; libpk has no PDB. Declarations only.
++class PKSerialiseCParser {public:void* Reader;void* Writer;bool IsReading();bool TransferSize(unsigned long*);}; // 0x00C31960, 0x00C31B50
++#endif
+ // Actual consumed record prefixes; no guessed full serialized tails.
+ #ifdef FABLE_RETAIL_SSAMPLEHEADER_FORMAT
+ // NF65 overlay opt-in (row 0x00C2E190 CBankProcessor::AddSample): the rest of the 0x20-byte sample record AddSample reads (+0x08 .. +0x1C:
+ // length, data offset, the WAVEFORMATEX channels / format tag / sample rate, the loop points in samples, negative = none). Descriptive
+ // member names (libpk has no PDB). The first two members and their offsets are unchanged.
+ struct SSampleHeader {unsigned long m_number;CString m_fileName;
++#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
++ SSampleHeader();~SSampleHeader();bool Serialise(PKSerialiseCParser& parser); // 0x00C3B930, 0x00C3B840, 0x00C3B850
++#endif
+  unsigned long m_length,m_dataOffset;unsigned short m_channels,m_formatTag;unsigned long m_sampleRate;long m_loopStart,m_loopEnd;};
+ #else
+ struct SSampleHeader {unsigned long m_number;CString m_fileName;};
+ #endif
+ #ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+ struct SDriverRecord {
++#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
++ SDriverRecord();~SDriverRecord();bool Serialise(PKSerialiseCParser& parser); // 0x00C3BAF0, 0x00C3B960, 0x00C3B970
++#endif
+  unsigned long m_number,m_sample,unused;
+  unsigned short driverGroup,group;
+  unsigned priority;
+@@ -37,7 +48,12 @@
+ #else
+ struct SDriverRecord {unsigned long m_number,m_sample;};
+ #endif
++#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
++struct CEventRecord {CString m_name;unsigned long* m_pValues;unsigned long m_valueCount; // 0x0C bytes: copy ctor 0x00C3B710
++ CEventRecord();~CEventRecord();bool Serialise(PKSerialiseCParser& parser);};  // 0x00C3B690, 0x00C3B6B0, 0x00C3B7A0
++#else
+ struct CEventRecord;
++#endif
+ // Native receivers0/10/20: shared16-slot typed-list prefix plus transfer/key slots.
+ template<class T>class CBankRecordList:public PKCTRList<T>{public:
+  CBankRecordList();
+@@ -47,6 +63,9 @@
+  virtual int IsKeyLess(const void*,const void*)const;
+  virtual void TransferAllFrom(PKCTRList<T>*);
+  virtual T*FindByKey(const unsigned long&);
++#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
++ bool Transfer(PKSerialiseCParser* archive);          // 0x00C2F7D0 / 0x00C2FA20 / 0x00C2FC70
++#endif
+ #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+  PKCTRMorphable Container; // C304F0/C305E0/C306D0 embeds realC185B0 at+8.
+ #else
+@@ -76,6 +95,21 @@
+  void*Get(unsigned long);
+  PKCTRRedblackTree Tree;
+ };
++#ifdef FABLE_RETAIL_CDRIVERINDEXLIST
++// Opt-in (rows 0x00C3AF40 / AF70 / AF90 / AFB0, getter 0x00C3AB20): the driver index list whose TransferAllFrom is the landed 0x00C3AEB0
++// (?TransferAllFrom@CDriverIndexList@@), its four comparators in slot order and its node. Descriptive; libpk has no PDB.
++struct SDriverIndexNode{void*m_pValue;unsigned long m_index;
++ const unsigned long& GetKey() const;                                  // 0x00C3AB20 (same TU as the comparators, which rely on its register use)
++};
++class CDriverIndexList:public PKCTRList<SDriverIndexNode>{public:
++ CDriverIndexList();
++ virtual int IsEqual(const void*,const void*)const;                    // 0x00C3AF40
++ virtual int IsLess(const void*,const void*)const;                     // 0x00C3AF70
++ virtual int IsKeyEqual(const void*,const void*)const;                 // 0x00C3AF90
++ virtual int IsKeyLess(const void*,const void*)const;                  // 0x00C3AFB0
++ virtual void TransferAllFrom(PKCTRList<SDriverIndexNode>*);           // 0x00C3AEB0
++};
++#endif
+ class CItem;
+ class CNamedIndex:public PKCTRList<CItem>{public:
+  CNamedIndex();
+@@ -113,7 +147,11 @@
+ // driverMapc/sampleMap3c/registries6c,70/options74..7a. No invented inheritance.
+ #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+ #ifdef FABLE_RETAIL_CSAMPLEINDEXMAP_ADD
+-struct SSampleIndexNode{void*m_pValue;unsigned long m_index;SSampleIndexNode(void*,unsigned long);}; // 8 bytes; ctor 0x00C3B0C0
++struct SSampleIndexNode{void*m_pValue;unsigned long m_index;SSampleIndexNode(void*,unsigned long);
++#ifdef FABLE_RETAIL_SSAMPLEINDEXNODE_GETKEY
++ const unsigned long& GetKey() const;                                  // 0x00C3B0B0 (same TU as the comparators, as SDriverIndexNode's)
++#endif
++}; // 8 bytes; ctor 0x00C3B0C0
+ #else
+ struct SSampleIndexNode;
+ #endif
+diff -ruN rebuild/include/libpk/PKCAutoDelete.h rebuild/include/libpk/PKCAutoDelete.h
+--- rebuild/include/libpk/PKCAutoDelete.h	1970-01-01 00:00:00.000000000 +0000
++++ rebuild/include/libpk/PKCAutoDelete.h	2026-12-22 01:05:34.629134313 +0000
+@@ -0,0 +1,34 @@
++#ifndef FABLE_LIBPK_PKCAUTODELETE_H
++#define FABLE_LIBPK_PKCAUTODELETE_H
++// libpk/PKCAutoDelete.h (the __FILE__ string of 0x00C2F070 / 0x00C2F190 / 0x00C2F2B0 names it): one owned pointer, deleted with the
++// holder; Release (descriptive; libpk has no PDB) reports an empty holder (line 42), then hands the pointer out and clears it.
++#include "fable_compiler.h"
++#include "engine/CString.h"
++extern char* _afxPchNil;                                   // 0x0139C900
++template<class T> class PKCAutoDelete {
++public:
++    explicit PKCAutoDelete(T* object) : m_pObject(object) { }
++    ~PKCAutoDelete() { if (m_pObject) { delete m_pObject; m_pObject = 0; } }
++    T* operator->() const { return m_pObject; }
++    // Out of line in retail at every use: a visible body that is not expanded, emitted as a COMDAT.
++#ifdef _MSC_VER
++    __declspec(noinline)
++#endif
++    T* Release()
++    {
++        if (m_pObject == 0) {
++            {
++                CString line;
++                line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 42L << ") : " << "Shouls have checked first..." << "\n";
++                if (g_pfnAssertHook)
++                    g_pfnAssertHook(line.m_pchData);
++            }
++            CDebugBreak();
++        }
++        T* object = m_pObject;
++        m_pObject = 0;
++        return object;
++    }
++    T* m_pObject;                                          // +0x00
++};
++#endif
+diff -ruN rebuild/include/stlport/fable_containers.h rebuild/include/stlport/fable_containers.h
+--- rebuild/include/stlport/fable_containers.h	2026-12-21 23:51:26.221987887 +0000
++++ rebuild/include/stlport/fable_containers.h	2026-12-22 00:52:27.872083873 +0000
+@@ -2308,6 +2308,13 @@
+     // Retail opt-in (Codex pass 24). Original STLport 4.6 const overload.
+     const _Tp& front() const { return *begin(); }
+ #endif
++#ifdef FABLE_RETAIL_STLP_LIST_PUSHFRONT_NOINLINE
++    // Per-TU opt-in (row 0x0073ACC0 CTCCreatureModeManager::AddMode): the same STLport body, visible but kept out of line: retail calls
++    // list<CCountedPointer<CModeBase> >::push_front 0x007421C0 at both sites and keeps `mode` in place across the call.
++#ifdef _MSC_VER
++    __declspec(noinline)
++#endif
++#endif
+     void push_front(const _Tp& x) { insert(begin(),x); }
+     // chunk 736 (row 0x00A7A0A0): STLport 4.6 _list.h back(): `iterator __tmp = end(); return *(--__tmp);` (SetUpRegions reads
+     // Regions.back() as the list head's _M_prev before each MakeRegion call: `mov eax,[edx+4] ; add eax,8`).
+diff -ruN rebuild/include/stlport/fable_string.h rebuild/include/stlport/fable_string.h
+--- rebuild/include/stlport/fable_string.h	2026-12-21 23:51:26.221987887 +0000
++++ rebuild/include/stlport/fable_string.h	2026-12-22 01:02:41.355797774 +0000
+@@ -78,8 +78,14 @@
+     return static_cast<unsigned short*>(__copy_trivial(first, last, result));
+ }
+ #endif
++#ifdef FABLE_RETAIL_STLP_STRING_TRAITS_STRUCT
++// Opt-in: Ego_r.pdb / FableWin.pdb spell char_traits as a struct in every std::string symbol (U?$char_traits@D@std@@, 380 of 380).
++template<class C> struct char_traits:public __char_traits_base<C,C> {};
++template<> struct char_traits<char>
++#else
+ template<class C> class char_traits:public __char_traits_base<C,C> {};
+ template<> class char_traits<char>
++#endif
+ {
+ public:
+     typedef char char_type;

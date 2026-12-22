@@ -34,3 +34,12 @@
 - SR5 ruling 2, 009f03b0: try one declaration-only CCharString operator< opt-in first. If that does not match, the two unreferenced copies (0042aab3, 009e6530) are acceptable: landed 00490be0 emits both. Its landed object does not, so the README must list them as new.
 - SR5 ruling 3, strong homes 00ac0e50, 00ac0ee0, 00af5090 to pick-any: allowed (rule 3), copies must be comdat_cmp IDENTICAL.
 - 00af5090 / 00af5430 / 00af7c10 (SR5 PARTICLE, SR10 PARTICLESYSTEM) are the same source file family: one builder takes both.
+- Coordination with A is through docs/journal/2026-11/COORDINATION_LOG.md ONLY (A's request, 2026-12-22). Main sends no messages to A's session, kit-ready notices included.
+- SR6, libpk/PKCAutoDelete.h exists twice (SR6 and SR11 wrote different ones). Use SR11's (accessors defined after the class, no noinline attribute), add GetChecked / Release users of SR6 to it and regrade 00c2f070, 00c2f190, 00c2f2b0 on it. One builder takes all libpk kits. CThingFilter_HasFreeActionPoint.h is the same file in both: land once.
+- SR6, char_traits: the PDBs have struct (U) 433 times, class (V) never; stlport/fable_string.h says class. About 7,700 landed files include it, so the change is A's to decide (asked in the log). Hold 0083ee10 and the 0083ebd0 group.
+- SR6, a register kept across a call means the callee was an ordinary function of the same TU: try an Option S unit, not a pick-any home. SR6 / SR10 both touch 0055ecb0, 005615c0: one builder.
+- SR6 open: 008a89d0, 0092e950. TRIED_DIFF: 00599d5c, 005dd440, 005e3c60 (one differing copy each).
+- SR7 ruling 1, 004b96f0 <-> 004b8940 swap: the bodies are the same code (main checked: both call 004b8050 and 00bfea14), so only callers and neighbours decide. HOLD; asked in the log. Caller 00944730 waits.
+- SR7 ruling 2, 00567560 -> vector<char> fill constructor: outside the list, claim it with BYTEVECTOR_FILL.
+- SR7 ruling 3, FableTextureLayerRecord: do NOT ship it (an invented record that stands in for pair<long, CTextureLayer>); leave copies 00720270 / 00720310 declared only and regrade.
+- SR7 ruling 4, CTCHEROMORPH thin rows: Parents first applies (see above). Ruling 5, 00c37bd0: stays OPEN, no name found.

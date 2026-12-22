@@ -12,3 +12,5 @@
 - RIGHT_COPIES.tsv / right_copies.py: landed objects that define a copy of a STRONG_LIST home under its right name (mostly ordinary pick-any copies; compare per kit).
 - SR10: 28 rows proven, 82 of 94 caller lines tried and matching (the lane also covers 67 callers outside the list). 006e93c0 is solved by SR11's recipe.
 - SR5: 34 rows proven, 37 of 44 caller lines tried and matching; in the other seven the function matches but an extra copy differs.
+- SR6: 34 rows named (28 proven, 6 descriptive), 42 of 47 caller lines tried and matching; open: 008a89d0, 0092e950.
+- SR7: 30 rows: 27 named and proven, 3 open (004b96f0 name swap, 009d2a40 right as it is once 00567560 is respelt, 00c37bd0 no name found); 47 of 48 caller lines tried and matching.
