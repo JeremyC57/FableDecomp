@@ -2824,3 +2824,6 @@ date	account	item	kind	status	note
 2026-12-22	B	0041e6d3,0056fbed,00570009,005701da,00667450,00667d30,007be05c,007be3e0,007be4e0,00cbfb7d	naming	claimed	B_THINGALIVE_1: rows with a wrong copy of IS_THING_ALIVE
 2026-12-22	B	012167d0	naming	claimed	B_REVERB_1: funclet that includes 00c74360
 2026-12-22	B	0067f710,0067f770,0067f7b0	naming	released	to A: GEN5 (its three Alloc rows wait for them)
+2026-12-22	B	rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h	naming	released	to A: GEN5, with 0067f710 0067f770 0067f7b0
+2026-12-22	B	rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h	naming	released	to A: GEN5, with 0067f710 0067f770 0067f7b0
+2026-12-22	B	rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h	naming	released	to A: GEN5, with 0067f710 0067f770 0067f7b0

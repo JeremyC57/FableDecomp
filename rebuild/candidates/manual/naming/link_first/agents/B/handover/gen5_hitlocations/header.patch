@@ -1,0 +1,86 @@
+diff -ruN a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h
+--- a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveCylinder.h	2026-12-22 14:44:46.772258603 +0000
+@@ -0,0 +1,28 @@
++#ifndef FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_H
++#define FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVECYLINDER_H
++// Row 0x0067F770. RTTI .?AVCPhysicalPrimitiveCylinder@NHitLocations@@ : CPhysicalPrimitiveBase, vftable 0x0125BA4C, 12 slots; members, access and the
++//   compiler-generated destructor from the FableWin.pdb type record (size 0x10). engine/CDefString.h needs its two opt-ins before this include.
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++#include "engine/CDefString.h"
++namespace NHitLocations {
++class CPhysicalPrimitiveCylinder : public CPhysicalPrimitiveBase {
++public:
++ virtual CPhysicalPrimitiveBase* Alloc() const;                            // slot 1  0x0067FDD0
++ virtual CCharString GetToken() const;                                     // slot 2  0x0067F740
++ virtual EPhysicalPrimitiveType GetType() const;                           // slot 3  0x0067F760
++ virtual bool Init(CPersistContext&,const CCharString&);                   // slot 4  0x00816150
++ virtual void TransferBinaryIn(CMemoryDataInputStream&);                   // slot 5  0x008156A0
++ virtual void TransferBinaryOut(CDataOutputStream&) const;                 // slot 6  0x00815010
++ virtual bool GetFirstIntersectionWithFiniteLine(const CThing&,const C3DVector&,const C3DVector&,C3DVector&,C3DVector&,float) const;   // slot 7  0x00815BA0
++ virtual bool GetFirstIntersectionWithTriangle(const CThing&,const std::vector<C3DVector,std::allocator<C3DVector> >&,C3DVector&,C3DVector&,float) const;   // slot 8  0x00815C40
++ virtual bool IsPosInside(const CThing&,const C3DVector&) const;           // slot 9  0x00815CE0
++ virtual C3DVector GetClosestPointToPos2D(const CThing&,const C3DVector&,C3DVector&) const;   // slot 10 0x00816410
++ virtual void GetBoundingSphere(const CThing&,C3DVector&,float&) const;    // slot 11 0x00815AA0
++private:
++ CDefString BaseName;                                                      // +0x04
++ float Radius;                                                             // +0x08
++ float Height;                                                             // +0x0c
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveCylinder)==0x10);
++#endif
+diff -ruN a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h
+--- a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h	1970-01-01 00:00:00.000000000 +0000
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveMesh.h	2026-12-22 14:44:46.772295349 +0000
+@@ -0,0 +1,23 @@
++#ifndef FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVEMESH_H
++#define FABLE_ENGINE_NHITLOCATIONS_CPHYSICALPRIMITIVEMESH_H
++// Row 0x0067F7B0. RTTI .?AVCPhysicalPrimitiveMesh@NHitLocations@@ : CPhysicalPrimitiveBase, vftable 0x0125B9B0, 12 slots; no members (FableWin.pdb and
++//   Ego_r.pdb: size 4) and a compiler-generated destructor.
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
++namespace NHitLocations {
++class CPhysicalPrimitiveMesh : public CPhysicalPrimitiveBase {
++public:
++ virtual CPhysicalPrimitiveBase* Alloc() const;                            // slot 1  0x0067F790
++ virtual CCharString GetToken() const;                                     // slot 2  0x0067F5B0
++ virtual EPhysicalPrimitiveType GetType() const;                           // slot 3  0x0067F5D0
++ virtual bool Init(CPersistContext&,const CCharString&);                   // slot 4  0x00814B80
++ virtual void TransferBinaryIn(CMemoryDataInputStream&);                   // slot 5  0x00814B90
++ virtual void TransferBinaryOut(CDataOutputStream&) const;                 // slot 6  0x00814BA0
++ virtual bool GetFirstIntersectionWithFiniteLine(const CThing&,const C3DVector&,const C3DVector&,C3DVector&,C3DVector&,float) const;   // slot 7  0x00815070
++ virtual bool GetFirstIntersectionWithTriangle(const CThing&,const std::vector<C3DVector,std::allocator<C3DVector> >&,C3DVector&,C3DVector&,float) const;   // slot 8  0x00815770
++ virtual bool IsPosInside(const CThing&,const C3DVector&) const;           // slot 9  0x00814BB0
++ virtual C3DVector GetClosestPointToPos2D(const CThing&,const C3DVector&,C3DVector&) const;   // slot 10 0x00814BC0
++ virtual void GetBoundingSphere(const CThing&,C3DVector&,float&) const;    // slot 11 0x00815200
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveMesh)==4);
++#endif
+diff -ruN a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h
+--- a/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h	2026-12-22 14:44:10.383355788 +0000
++++ b/rebuild/include/engine/NHitLocations_CPhysicalPrimitiveSphere.h	2026-12-22 14:44:46.772184332 +0000
+@@ -12,7 +12,13 @@
+ enum EPhysicalPrimitiveType { PHYSICAL_PRIMITIVE_TYPE_NULL=0,PHYSICAL_PRIMITIVE_TYPE_SPHERE=1,PHYSICAL_PRIMITIVE_TYPE_CYLINDER=2,PHYSICAL_PRIMITIVE_TYPE_MESH=3 };
+ class CPhysicalPrimitiveBase {
+ public:
++#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_IMPLICIT_DTOR
++ // Opt-in (row 0x0067F710): the base's empty destructor is inline and the sphere's own is compiler-generated (FableWin.pdb type records):
++ // the deleting destructor 0x0067F710 stores only the base's vftable 0x0125B97C.
++ virtual ~CPhysicalPrimitiveBase(){}
++#else
+  virtual ~CPhysicalPrimitiveBase();
++#endif
+  virtual CPhysicalPrimitiveBase* Alloc() const=0;
+  virtual CCharString GetToken() const=0;
+  virtual EPhysicalPrimitiveType GetType() const=0;
+@@ -27,7 +33,9 @@
+ };
+ class CPhysicalPrimitiveSphere:public CPhysicalPrimitiveBase {
+ public:
++#ifndef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVESPHERE_IMPLICIT_DTOR
+  virtual ~CPhysicalPrimitiveSphere();
++#endif
+  virtual CPhysicalPrimitiveBase* Alloc() const;
+  virtual CCharString GetToken() const;
+  virtual EPhysicalPrimitiveType GetType() const;
