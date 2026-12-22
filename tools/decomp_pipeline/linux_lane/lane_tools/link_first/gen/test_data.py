@@ -59,7 +59,7 @@ def linked(a, state, data, tag):
                                "@" + win(f + ".rsp"), "@" + win(a.alias)], capture_output=True, text=True, errors="replace", env={k: v for k, v in os.environ.items() if k != "LINK"})
     if not os.path.exists(f + ".dll"):
         return ["no image: " + r.stdout[-300:]]
-    twice = {m.group(1) or m.group(2) for l in r.stdout.splitlines() if "LNK2005" in l for m in [re.search(r'LNK2005: (?:"[^"]*" \((\S+)\)|(\S+)) already', l)] if m}
+    twice = {m.group(1) or m.group(2) for l in r.stdout.splitlines() for m in [re.search(r'LNK(?:2005|4006): (?:"[^"]*" \((\S+)\)|(\S+)) already', l)] if m}
     bad = [f"defined twice: {x}" for x in sorted(twice & set(mine))]
     at = {}
     for l in open(f + ".map", encoding="latin-1"):

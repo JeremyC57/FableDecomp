@@ -23,6 +23,8 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `gen_alias.py` | aliases from a name to the landed row at the address retail holds at every use; the rest listed with its reason |
 | `check_alias.py` | the aliases against the census (a second reading of retail by other code); `--break N` must fail |
 | `link_counts.py` | counts for the reports: differing copies, tables that can be written from landed rows, what a cut of wrong copies removes |
+| `gen_vars.py` | one storage per writable variable: build-only object copies whose own definition becomes a reference where retail proves one address, size and first value; cuts start-up pointers that retail's table does not have |
+| `test_vars.py` | the real linker on the changed objects (also a section with one variable that went and one that stays), and deliberate mistakes: an object that keeps a definition, a neighbour's address, an extra or a lost start-up pointer, another first value |
 | `gen_data.py` (`pdbdata.py`) | one object with the global data nobody defines, in retail's layout and with its first values; aliases for the names that mean a variable or table somebody has |
 | `check_data.py` | that object and its aliases against retail, from the files on disk: addresses, first values, addresses or numbers, second copies |
 | `test_data.py` | the real linker on the data object with some hundred rows, and deliberate mistakes in both |
@@ -57,7 +59,7 @@ vftables in objects that say `_purecall` where retail has a function, `data_twin
 Slots, tables and one definition per name, after the steps above (`gen_dropped.py` needs `FABLE_THIRDPARTY` for the zlib and LZO proof;
 without it those objects are kept). `$COMMON` = `--exe "$FABLE_EXE" --root $FABLE_ROOT --rows $LP/rows.tsv --self $LP/self.tsv`,
 `$LOOSE` = `--loose $OUT/vendor/lzo1x_f1.obj --loose $OUT/vendor/inflate.obj` and the three DirectShow base class objects made first. The class tables
-of those classes need them: `STUBS` = `rebuild/candidates/manual/naming/link_first/agents/B/handover/dshow_slots/vendor_stubs.tsv` (47 landed stubs). They
+of those classes need them: `STUBS` = `rebuild/candidates/manual/naming/link_first/VENDOR_STUBS.tsv` (53 landed stubs). They
 need the unpacked SDK in `FABLE_THIRDPARTY` and `FABLE_WINDDK_INC` (`vendor_libs.tsv` says which). They are not given to check_implibs.py, which is
 about imports and the C runtime, nor to gen_dropped.py (`$WHOLE` = the first two), which leaves out objects that a whole vendor member replaces.
 
@@ -92,10 +94,12 @@ Data, after check_link.py (its `open.tsv` says which names are missing). `$PDB` 
 exe that belongs to the last PDB (it has a relocation table):
 
 ```
+python3 $G/gen_vars.py $COMMON --objdir $LP/obj --cut $OUT/cut --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --out $OUT/vars        # 4 MB of objects
 python3 $G/gen_data.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --uses $OUT/uses_all.tsv --alias $OUT/alias --vft $OUT/vft --cut $OUT/cut \
-  --open $OUT/link/open.tsv --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt $LOOSE $PDB --out $OUT/data
+  --vars $OUT/vars --open $OUT/link/open.tsv --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt $LOOSE $PDB --out $OUT/data
 DATA="--objdir $LP/obj --objs $OUT/data/objs.txt --alias $OUT/data/alias.rsp --libnames $OUT/check/names.tsv"
-python3 $G/check_data.py $COMMON $DATA $LOOSE $PDB --data $OUT/data/data.obj --out $OUT/check_data
+python3 $G/check_data.py $COMMON $DATA $LOOSE $PDB --data $OUT/data/data.obj --vars $OUT/vars/vars.tsv --out $OUT/check_data
+python3 $G/test_vars.py --link $FABLE_VC71/bin/link.exe --work <work folder> --cut $OUT/cut --made $OUT/vars <the arguments of check_data.py>
 python3 $G/test_data.py --link $FABLE_VC71/bin/link.exe --work <work folder> <the arguments of check_data.py> \
   -- <the arguments of gen_data.py without --exe and --out>            # without them its last test, on an altered exe, does not run
 python3 $G/check_link.py $COMMON $DATA $LOOSE --dropped $OUT/dropped/dropped.tsv --out $OUT/link_data                     # the new open names
@@ -129,3 +133,18 @@ for repairing the rows:
   Before, the link kept the first copy for all. An object that needs the name and has no copy finds none any more.
 - link.exe 7.10 does not take a private function as the default of a weak name (`??_EX` for `??_GX`; tested), and it reports an undefined or weak name
   that nothing uses. So such uses go straight to the private function, and names without a use leave the symbol table.
+
+One storage per writable variable. An object that defines a variable has a place of its own for it, so two rows of one retail variable worked on two.
+gen_vars.py says when a definition becomes a reference to data.obj; the lists are in `rebuild/candidates/manual/naming/link_first/` (names and addresses only):
+- `SPLIT_VARIABLES.tsv`: the addresses that have several storages, with the rows that use each. The build has one where the second
+  column says yes; the rows still need one name.
+- `VARIABLE_NAMES.tsv`: the names made from an address (`__lkvar_<address>`), only for file-local variables. An external name always stays as it is.
+- `VARIABLES_LEFT.tsv`: the variables that keep their own storage, with the reason. For an external name it is all or nothing.
+- `DATA_VALUES.tsv`: definitions with another first value or size than retail. The rows need the repair; the build does not merge them.
+- A start-up pointer that is not one of retail's 490 becomes a zero word, which `__initterm` skips. A variable that keeps its own storage and was filled by
+  such a constructor stays zero (`loses_its_constructor` in `VARIABLES_LEFT.tsv`, 34). 32 of them have no use in a landed row's own function (only copies and
+  scaffolding read them), so nothing misses the value; the two with an address belong to rows that need a repair. The order of the start-up table is not
+  retail's yet. One of the 490, `___security_init_cookie`, comes from the C runtime's
+  `secchk.obj` (`.CRT$XCAA`), which the link pulls anyway.
+- A COMDAT variable takes the sections associated with it along when the linker drops it; `coffedit.cut(alone=True)` keeps the constructor and its
+  start-up pointer, because they belong to the row.

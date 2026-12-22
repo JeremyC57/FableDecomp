@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writers for i386 COFF objects, build-only (nothing they write is committed):
-edit()   a copy of an object in which definitions have another name, single uses go to another name, or functions are private;
+edit()   a copy of an object in which definitions have another name, single uses go to another name, functions are private, variables are references;
 cut()    a copy of an object without some of its external functions or tables. The name stays as an undefined external where the rest of
          the object still uses it, so it binds to the one definition the link keeps;
 tables() an object of virtual tables: words that are relocations against named functions."""
@@ -10,11 +10,13 @@ import lkcommon as L
 COMDAT, ASSOC = 0x1000, 5
 
 
-def edit(b, rename=None, moves=None, private=()):
+def edit(b, rename=None, moves=None, private=(), away=None, nulls=(), public=None):
     """rename: {external name: new name} for definitions of this object; frame data follows, other undefined uses of the old name keep it.
     moves: {(section number, offset of the field): name}: this one use goes to that name (defined here or, if not, undefined).
     private: external functions that become static, in the form cl gives a static function under /Gy: storage class 3 and, for a COMDAT,
     the selection `no duplicates`. An undefined or weak name whose last use has moved away is taken out: link.exe reports it even without a use.
+    away: {(name, section, value) of a variable: name}: its definition, external or file-local, becomes a reference to that external name; the bytes
+    stay unused in the section (for a COMDAT use cut()). public: {(name, section, value) of a file-local variable: external name}. nulls: {(section number, offset)}: the address there becomes a zero word.
     Section numbers, contents and relocation offsets stay as they are."""
     rename, moves = rename or {}, moves or {}
     ob = L.Obj(b)
@@ -97,14 +99,36 @@ def edit(b, rename=None, moves=None, private=()):
         for j in gone:
             for i in range(j, j + 1 + raw[j][3]):
                 struct.pack_into("<8sIhHBB", out, sp + 18 * i, b"$cut", 0, -1, 0, 3, 0)
+    for (nm, sec, val), to in (away or {}).items():
+        i = [i for i, (v, x, c, a) in raw.items() if name[i] == nm and x == sec and c in (2, 3) and not a and (v == val if sec else v > 0)]
+        if len(i) != 1:
+            raise ValueError(f"{nm} is not one variable of section {sec}")
+        struct.pack_into("<8sIhHBB", out, sp + 18 * i[0], spell(to), 0, 0, struct.unpack_from("<H", b, sp + 18 * i[0] + 14)[0], 2, 0)
+    for (nm, sec, val), to in (public or {}).items():
+        i = next(i for i, (v, x, c, a) in raw.items() if name[i] == nm and x == sec and c == 3 and v == val and not a)
+        struct.pack_into("<8s", out, sp + 18 * i, spell(to))
+        struct.pack_into("<B", out, sp + 18 * i + 16, 2)
+    for k in {k for k, _ in nulls}:
+        s = ob.secs[k - 1]
+        keep = b""
+        for q in range(s[5], s[5] + 10 * s[7], 10):
+            if (k, struct.unpack_from("<I", out, q)[0]) in nulls:
+                struct.pack_into("<I", out, s[4] + struct.unpack_from("<I", out, q)[0], 0)
+            else:
+                keep += out[q:q + 10]
+        out[s[5]:s[5] + 10 * s[7]] = keep.ljust(10 * s[7], b"\0")
+        struct.pack_into("<H", out, 20 + opt + 40 * (k - 1) + 32, len(keep) // 10)
+        if not keep:
+            struct.pack_into("<I", out, 20 + opt + 40 * (k - 1) + 24, 0)
     struct.pack_into("<I", out, 12, ns + added)
     struct.pack_into("<I", st, 0, len(st))
     return bytes(out + new + st)
 
 
-def cut(b, names, word_before=()):
+def cut(b, names, word_before=(), alone=False):
     """names: external names to take out (leaders of COMDAT sections; sections associated with them, i.e. funclets, exception tables and
-    frame data, go too). word_before: tables that get an empty word in front, where retail has the type locator. ValueError when a
+    frame data, go too). word_before: tables that get an empty word in front, where retail has the type locator. alone: for variables;
+    what is associated with their section (constructor, start-up pointer) stays and stands for itself. ValueError when a
     section that stays refers to something inside a section that goes."""
     ob = L.Obj(b)
     mach, n, stamp, sp, ns, opt, ch = struct.unpack_from("<HHIIIHH", b, 0)
@@ -126,8 +150,9 @@ def cut(b, names, word_before=()):
             gone.add(s)
         if s > 0 and c == 2 and name[i] in word_before:
             pad[s] = 4
+    free = {k for k, (num, how) in sel.items() if alone and how == ASSOC and num in gone} - gone
     while True:
-        more = {k for k, (num, how) in sel.items() if how == ASSOC and num in gone} - gone
+        more = {k for k, (num, how) in sel.items() if how == ASSOC and num in gone} - gone - free
         if not more:
             break
         gone |= more
@@ -167,6 +192,8 @@ def cut(b, names, word_before=()):
                 blank(i)
         elif s == 0 and c == 2 and v == 0 and i in before and not need:
             blank(i)
+        elif s in free and i in issec:
+            struct.pack_into("<HB", sym, 18 * (i + 1) + 12, 0, 0)
         elif s in pad:
             if i in issec:
                 struct.pack_into("<I", sym, 18 * (i + 1), struct.unpack_from("<I", sym, 18 * (i + 1))[0] + 4)
@@ -183,7 +210,8 @@ def cut(b, names, word_before=()):
         r = b"".join(struct.pack("<IIH", x + p, y, z) for x, y, z in rel[k])
         ln = b[s[6]:s[6] + 6 * s[8]] if s[8] else b""
         q = at + len(body)
-        head += struct.pack("<8sIIIIIIHHI", s[0], s[1], s[2], s[3] + p, q if d else 0, q + len(d) if r else 0, q + len(d) + len(r) if ln else 0, s[7], s[8], s[9])
+        head += struct.pack("<8sIIIIIIHHI", s[0], s[1], s[2], s[3] + p, q if d else 0, q + len(d) if r else 0, q + len(d) + len(r) if ln else 0, s[7], s[8],
+                            s[9] & ~COMDAT if k in free else s[9])
         body += d + r + ln
     return struct.pack("<HHIIIHH", mach, n, stamp, at + len(body), ns, 0, ch) + head + body + bytes(sym) + st
 

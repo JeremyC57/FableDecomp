@@ -1,0 +1,197 @@
+name	objects	retail_address	reason	loses_its_constructor
+??_B?6??SetupSeaMidgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56	00b6fa40	01437860	a use that cannot be read, and no second fact	
+?colour@?6??SetupSeaMidgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A	00b6fa40	01437840	a use that cannot be read, and no second fact	
+?g_list_013baba0@@3UCRetailList_node0x20@@A	0121e3f0	013baba0	a use that cannot be read, and no second fact	
+?g_list_013baef8@@3UCRetailList_node0x10@@A	0121f3f0	013baef8	a use that cannot be read, and no second fact	
+?g_list_013baefc@@3UCRetailList_node0x10@@A	0121f410	013baefc	a use that cannot be read, and no second fact	
+?g_list_013baf14@@3UCRetailList_node0x10@@A	0121f490	013baf14	a use that cannot be read, and no second fact	
+?light_dot@?6??SetupSeaMidgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A	00b6fa40	01437850	a use that cannot be read, and no second fact	
+?tolerance_band@?1??GetToleranceBand@CApplyAdditionalImpulseIfInCombatAndTooClose@@SIMXZ@4MA	00727220	01381198	a use that cannot be read, and no second fact	
+_UseCardBaseInput	007d6870	01383c3f	a word of retail's value lies inside the image	
+?TradingPriceMult@CTCAIScratchpad@@2MA	0088fc00	013833d4	another first value than retail	
+?gApplicationLanguage@@3GA	0099e260	0138e060	another first value than retail	
+?g_RegionSearchID@@3JA	00828360	013847bc	another first value than retail	
+?g_defaults_0139c988@@3USBlock160@@A	00c33400	0139c988	another first value than retail	
+?g_maxDrawDistance@@3MA	00aeaa00	01399508	another first value than retail	
+?SDividingPlaneNormalTable@?A0xed5c6fd8@@3PAVC3DVector@@A	00a86110	01398658	another size than in the PDB (36, there 108)	
+_s_NoGroupAnimFilter_01382438	01229a10	01382438	holds an address	yes
+?BUY_SUBTITLE@?A0x51e020ea@@3VCCharString@@A	005a94bd		no use at a known address	yes
+?CATEGORY_CHILD_SELL_LIST_STRING@?A0x51e020ea@@3VCCharString@@A	005a94bd		no use at a known address	yes
+?CLOTHES_SUBTITLE@?A0x51e020ea@@3VCCharString@@A	005a94bd		no use at a known address	yes
+?GFontPixelLookupTable@?A0x0fee2ad8@@3V?$CArray@E@@A	01223f60		no use at a known address	yes
+?GFontPixelLookupTable@?A0x6c3e1fe2@@3V?$CArray@E@@A	01223f00		no use at a known address	yes
+?GFontTextureCache@?A0x0fee2ad8@@3VCTexture@@A	01223f60		no use at a known address	yes
+?GFontTextureCache@?A0x6c3e1fe2@@3VCTexture@@A	01223f00		no use at a known address	yes
+?ITEMS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A	005a94bd		no use at a known address	yes
+?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x5a65778e@@3VCCharString@@A	009866c0		no use at a known address	yes
+?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x9094e918@@3VCCharString@@A	01223cb0		no use at a known address	yes
+?SELL_SUBTITLE@?A0x51e020ea@@3VCCharString@@A	005a94bd		no use at a known address	yes
+?SIT_ON_FLOOR_ANIM_NAME@?A0x780f9b0d@@3VCCharString@@A	009397e0		no use at a known address	yes
+?WANTED_SUBTITLE@?A0x51e020ea@@3VCCharString@@A	005a94bd		no use at a known address	yes
+?WEAPONS_SUBTITLE@?A0x51e020ea@@3VCCharString@@A	005a94bd		no use at a known address	yes
+?_Nil@?$_Tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U_Kfn@?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@V?$allocator@J@5@@5@U?$less@W4EUsedKeys@CManager@NUISystem@@@5@V?$allocator@J@5@@std@@1PAU_Node@12@A	006e79e0		no use at a known address	
+?g_CStatic_012288d0_012288d0@@3UCStatic_012288d0@@A	01219eb0		no use at a known address	
+?g_CStatic_012289b0_012289b0@@3UCStatic_012289b0@@A	0121a040		no use at a known address	
+?g_CStatic_01228a50_01228a50@@3UCStatic_01228a50@@A	0121a110		no use at a known address	
+?g_CStatic_01228b70_01228b70@@3UCStatic_01228b70@@A	0121a360		no use at a known address	
+?g_CStatic_01228c60_01228c60@@3UCStatic_01228c60@@A	0121a420		no use at a known address	
+?g_CStatic_01228ca0_01228ca0@@3UCStatic_01228ca0@@A	0121a430		no use at a known address	
+?g_CStatic_01228f14_01228f14@@3UCStatic_01228f14@@A	0121a8b5		no use at a known address	
+?g_CStatic_01229030_01229030@@3UCStatic_01229030@@A	0121ae20		no use at a known address	
+?g_CStatic_01229060_01229060@@3UCStatic_01229060@@A	0121ae30		no use at a known address	
+?g_CStatic_01229120_01229120@@3UCStatic_01229120@@A	0121ae80		no use at a known address	
+?g_CStatic_01229210_01229210@@3UCStatic_01229210@@A	0121dfb0		no use at a known address	
+?g_CStatic_01229340_01229340@@3UCStatic_01229340@@A	0121e0b0		no use at a known address	
+?g_CStatic_01229400_01229400@@3UCStatic_01229400@@A	0121e180		no use at a known address	
+?g_CStatic_012294f0_012294f0@@3UCStatic_012294f0@@A	0121e3e0		no use at a known address	
+?g_CStatic_01229530_01229530@@3UCStatic_01229530@@A	0121e410		no use at a known address	
+?g_CStatic_01229560_01229560@@3UCStatic_01229560@@A	0121e440		no use at a known address	
+?g_CStatic_012295a0_012295a0@@3UCStatic_012295a0@@A	0121e450		no use at a known address	
+?g_CStatic_01229990_01229990@@3UCStatic_01229990@@A	0121ec80		no use at a known address	
+?g_CStatic_01229a10_0122ffcc@@3UCStatic_01229a10@@A	0121ed80		no use at a known address	
+?g_CStatic_01229ab0_01229ab0@@3UCStatic_01229ab0@@A	0121ee20		no use at a known address	
+?g_CStatic_0122a660_0122a660@@3UCStatic_0122a660@@A	01223ef0		no use at a known address	
+?g_CStatic_0122a6c0_0122a6c0@@3UCStatic_0122a6c0@@A	01224070		no use at a known address	
+?g_CStatic_0122a890_0122a890@@3UCStatic_0122a890@@A	012241b0		no use at a known address	
+?g_CStatic_0122a9a0_0122a9a0@@3UCStatic_0122a9a0@@A	01224240		no use at a known address	
+?g_CStatic_0122aa00_0122aa00@@3UCStatic_0122aa00@@A	01224290		no use at a known address	
+?g_CStatic_0122aa80_0122aa80@@3UCStatic_0122aa80@@A	01224310		no use at a known address	
+?g_CStatic_0122aab0_0122aab0@@3UCStatic_0122aab0@@A	012243c0		no use at a known address	
+?g_CStatic_0122aaf0_0122aaf0@@3UCStatic_0122aaf0@@A	01224420		no use at a known address	
+?g_CStatic_0122ac30_0122ac30@@3UCStatic_0122ac30@@A	012244e0		no use at a known address	
+?g_CStatic_0122ad80_0122ad80@@3UCStatic_0122ad80@@A	012248d0		no use at a known address	
+_$S2	00405ba0		no use at a known address	yes
+_$S2	00431ed0		no use at a known address	yes
+_$S2	00436830		no use at a known address	yes
+_$S2	00436a80		no use at a known address	yes
+_$S2	00447a20		no use at a known address	yes
+_$S2	00447ad0		no use at a known address	yes
+_$S2	00447af0		no use at a known address	yes
+_$S2	00447b10		no use at a known address	yes
+_$S2	00447b30		no use at a known address	yes
+_$S2	00447b50		no use at a known address	yes
+_$S2	00447b70		no use at a known address	yes
+_$S2	00447b90		no use at a known address	yes
+_$S2	004ec0d4		no use at a known address	yes
+_$S2	007105a0		no use at a known address	yes
+_$S2	00710600		no use at a known address	yes
+_$S2	007892ea		no use at a known address	yes
+_MIN_TIME_TO_SIT	009397e0		no use at a known address	yes
+_RANGE_TIME_TO_SIT	009397e0		no use at a known address	yes
+?$S1@?1???0CEnginePrimitiveRenderer2D@@QAE@XZ@4IA	0122ad60		no use at all	
+?$S1@?1??CalcBoundingSphereAndFadeDistanceFromChildren@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ@4IA	0122adb0		no use at all	
+?$S1@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4IA	01229630		no use at all	
+?$S1@?1??GetText@CTCBetting@@QAE?AVCWideString@@K@Z@4IA	01229dd0		no use at all	
+?$S1@?1??GetText@CTCFireheartMinigame@@QAE?AVCWideString@@K@Z@4IA	01229e10		no use at all	
+?$S1@?1??GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z@4IA	01229160		no use at all	
+?$S1@?1??GetTextWithNarrator@CTCOracleMinigame@@QAE?AVCWideString@@K@Z@4IA	01229de0		no use at all	
+?$S1@?1??GetTextWithNarrator@CTCTavernGame@@QAE?AVCWideString@@K@Z@4IA	01229170		no use at all	
+?$S1@?1??SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z@4IA	01229370		no use at all	
+?$S1@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4IA	0122a940		no use at all	
+?$S1@?4??RenderUpdate@CEnvironment@@QAEXM@Z@4IA	01229390		no use at all	
+?$S1@?4??SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@2@@Z@4IA	01229150		no use at all	
+?Deallocator@CMemoryAllocator@@2VCDeallocator@1@A	0122a9a0		no use at all	
+?FadeAddress@?A0x879df1a9@@3P8CEngineInternalPrimitiveRepeatedZSprite@@BE?AVCEngineFadeDistance@@XZQ2@	00baa460		no use at all	
+?PGetEffectFromString@@3P8CSpecialEffectsDef@@BE_NABVCCharString@@AAJ@ZQ1@	00669d30		no use at all	
+?Use_0041b9c0@@3P8CResource@@AEXXZQ1@	0041b9c0		no use at all	
+?Use_0083afe0@@3P8?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@UCWeaponTrailGraphicSet@@@std@@U?$_Const_traits@U?$pair@$$CBW4EObjectAugmentationType@@UCWeaponTrailGraphicSet@@@std@@@2@@std@@@std@@AEAAV12@XZQ12@	0083afe0		no use at all	
+?bNoReentrance@?DB@??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4_NA	00cb38e0		no use at all	
+?conflictPredicate@?A0x408465fa@@3P8CTattooDef@@BE_NABV2@@ZQ2@	0059b679		no use at all	
+?g_PreProcessStickVector@@3PAXA	0068d5f0		no use at all	
+?g_SetFatherCreature@@3P8CThingAICreature@@AEXPAV1@@ZQ1@	005122b0		no use at all	
+?g_SetHomeBuilding@@3P8CThingAICreature@@AEXPAVCThingBuilding@@@ZQ1@	00512210		no use at all	
+?g_SetMotherCreature@@3P8CThingAICreature@@AEXPAV1@@ZQ1@	00512300		no use at all	
+?g_SetSpouseCreature@@3P8CThingAICreature@@AEXPAV1@@ZQ1@	00512350		no use at all	
+?g_SetWorkBuilding@@3P8CThingAICreature@@AEXPAVCThingBuilding@@@ZQ1@	00512260		no use at all	
+?g_assign@@3P8CLevelFiles@CObject@CLevelLoader@@AEAAV123@ABV123@@ZQ123@	006c2940		no use at all	
+?g_keepAddPoint@@3P8C3DFrustrum@?A0xf7687256@@AEXABVC3DVector@@M@ZQ12@	0084e390		no use at all	
+?g_keepEnlargedUnsignedDivide_00CB0160@@3P6GKT_ULARGE_INTEGER@@KPAK@ZA	00cb0160		no use at all	
+?g_keepGFFloatToLongCeil_004FA9A0@@3P6IJM@ZA	004fa9a0		no use at all	
+?g_keepGFFloatToLongFloor_0048D940@@3P6IJM@ZA	0048d940		no use at all	
+?g_keepGFGetGraphicFrame_005BC3ED@@3P6IKMKKK@ZA	005bc3ed		no use at all	
+?g_keepGFGetGraphicFrame_00643B9F@@3P6IKMKKK@ZA	00643b9f		no use at all	
+?g_keepGetAccuracyPercentageFromThingAtBuildUpTime@@3P6IMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@ZA	00789d90		no use at all	
+?g_keepGetNewCameraPos@@3P6I?AVC3DVector@@ABV1@0M0@ZA	0084ccc0		no use at all	
+?g_keepGetPBestHitLocationFromList@@3P6IPAVCHitLocation@NHitLocations@@PBUTHitLocationIntersectionElement@?A0x3f4d93b2@@KABVC3DVector@@AAV5@2@ZA	00815f00		no use at all	
+?g_keepGetThingDoingDamageFromCreatureAndEventName@@3P6IPAVCThing@@AAV1@ABVCCharString@@_N22@ZA	00859040		no use at all	
+?g_keepGetUpdateTimeForThing@@3P6IMABVCThing@@ABVCWorld@@@ZA	00787c62		no use at all	
+?g_keepIsThingWithHelperPoints@@3P6I_NABVCThing@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@ZA	00856570		no use at all	
+?g_keepReplaceDoubleApostrophes@@3P6I?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@ZA	0055ecb0		no use at all	
+?g_keepUpdateFrustrum@@3P8C3DFrustrum@?A0x8ae9e235@@AEXXZQ12@	0084d0e0		no use at all	
+?g_keep_0080c190@@3P6IMABVCExplosionDef@@M@ZA	0080c190		no use at all	
+?g_pAssignDefPair@@3P8?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@AEAAU12@ABU12@@ZQ12@	0059308a		no use at all	
+?g_pAssignDefPair@@3P8?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@AEAAU12@ABU12@@ZQ12@	005f853e		no use at all	
+?g_pAssignFaction@@3P8CFaction@@AEAAV1@ABV1@@ZQ1@	006ba0d0		no use at all	
+?g_pAssignNavigationLayer@@3P8CNavigationLayer@CNavQuadTree@@AEAAV12@ABV12@@ZQ12@	00a85700		no use at all	
+?g_pAssignQuestPersistPair@@3P8?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@AEAAU12@ABU12@@ZQ12@	004b7650		no use at all	
+?g_pAssignSymbolPair@@3P8?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@AEAAU12@ABU12@@ZQ12@	009e6380		no use at all	
+?g_pAssign_006b8e20@@3P8?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@AEAAU12@ABU12@@ZQ12@	006b8e20		no use at all	
+?g_pAssign_00825090@@3P8?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@AEAAU12@ABU12@@ZQ12@	00825090		no use at all	
+?g_pAssign_00827f80@@3P8?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@AEAAU12@ABU12@@ZQ12@	00827f80		no use at all	
+?g_pAssign_00ae98e0@@3P8?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@AEAAU12@ABU12@@ZQ12@	00ae98e0		no use at all	
+?g_pAssign_00bed640@@3P8?$pair@JVCCompositeSurfaceInfo@@@std@@AEAAU12@ABU12@@ZQ12@	00bed640		no use at all	
+?g_pCombatStressTestDebug@@3P6IXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@ZA	00834530		no use at all	
+?g_pGetBestAttackerForPlacementVector@@3P6IPBVCThingCreatureBase@@ABV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@ABVC3DVector@@1@ZA	006e8ce0		no use at all	
+?g_pGetClosestUnassignedProng@@3P6IJABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@JAAV?$vector@_NV?$allocator@_N@std@@@2@1@ZA	006e8ee0		no use at all	
+?g_pGetRelativePosition@@3P6I?AVC3DVector@@JJ@ZA	007f8220		no use at all	
+?g_pGetSoundCriteriaStringFromMap@@3P6I_NABV?$map@JVCDefString@@@std@@JAAVCCharString@@@ZA	006d75c0		no use at all	
+?g_pInitializeStreamingFontCacheEntries@@3PAXA	009a0f00		no use at all	
+?g_pInsertNewStreamingFontCacheEntry@@3PAXA	009a1020		no use at all	
+?g_pIsFacingCorrectDirectionForMovementToPos@@3P6I_NABVCThingAICreature@@ABVCBrainOutput@@ABVCTCLook@@ABVC3DVector@@@ZA	006d5af0		no use at all	
+?g_pPlayCombatMultiplierSound@@3P6IXAAVCThing@@ABV?$map@JVCDefString@@@std@@J@ZA	006d7640		no use at all	
+?g_pUpdateUseStreamingFontCacheEntry@@3PAXA	009a0f90		no use at all	
+?g_pfnFrameUpdateThing@@3P8FrameUpdateThing@?A0x4f5d7a52@@BE_NABVCThing@@@ZQ12@	006ce730		no use at all	
+?g_pfnGetAttackerProngSelectionCurrentWeaponBaseCompareValue@@3P6IMABVCThing@@_N@ZA	006e9f60		no use at all	
+?g_pfnIComObject_vfunc_12@@3P8IComObject_Retail@@AGJXZQ1@	00caef70		no use at all	
+?hklPrev@?1??CheckInputLocale@@YIXXZ@4PAUHKL__@@A	00cb21a0		no use at all	
+?implementation_entry_006e7f00@@3P6IMABVC3DVector@@000@ZA	006e7f00		no use at all	
+?keep_00789ce0@@3P6IMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@ZA	00789ce0		no use at all	
+?keep_0080dc90@@3P8CThingFilter_IsEvadeExplosion@?A0x85a3fb4e@@BE_NABVCThing@@@ZQ12@	0080dc90		no use at all	
+?lAlt@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA	00cb38e0		no use at all	
+?lCtrl@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA	00cb38e0		no use at all	
+?lShift@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA	00cb38e0		no use at all	
+_ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM	009130d0		no use at all	
+_BLACK	0061ad60		no use at all	
+_BuildCard	004ec0d4		no use at all	
+_ContextItemLookupDefinition	005933c8		no use at all	
+_GExtraFramesToWaitBeforeProgressRender	004ac030		no use at all	
+_GREY	0061ad60		no use at all	
+_SetLeaveExperienceOrbsOverride	0078ddb0		no use at all	
+_StandaloneCalcDefinition	004014a0		no use at all	
+_assign	00431ed0		no use at all	
+_assignment	00710600		no use at all	
+_copy	00447a20		no use at all	
+_copy	00447ad0		no use at all	
+_copy	00447af0		no use at all	
+_copy	00447b10		no use at all	
+_copy	00447b30		no use at all	
+_copy	00447b50		no use at all	
+_copy	00447b70		no use at all	
+_copy	00447b90		no use at all	
+_copyRange	00405ba0		no use at all	
+_endStateSetter	007105a0		no use at all	
+_g_bCandList	00cb38e0		no use at all	
+_g_bVerticalCand	00cb21a0		no use at all	
+_g_hklCurrent	00cb21a0		no use at all	
+_lookup	00436830		no use at all	
+_predicate	007892ea		no use at all	
+_s_CpuDetectInit_01224c20	01224c20		no use at all	
+_selector	00436a80		no use at all	
+_static_bl_desc	00c055d0		no use at all	
+_static_d_desc	00c055d0		no use at all	
+_static_l_desc	00c055d0		no use at all	
+?g_CStatic_00c3c8a0_0143bc00@@3UCStatic_00c3c8a0@@A	01224b80	0143bc00	other objects use more there than its size (1, offset 12 in 00c3cd00)	
+?g_CStatic_00687180_013ba89c@@3UCStatic_00687180@@A	0121e000	013ba89c	other objects use more there than its size (1, offset 13 in 004ee23f)	
+?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A	01224ba0	0143bb58	other objects use more there than its size (1, offset 160 in 00c41990)	
+?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A	01224010	013ca79c	other objects use more there than its size (1, offset 20 in 009cb960)	
+?g_AudioContext@@3UCAudioContext@@A	01224bc0	0143bdb0	other objects use more there than its size (1, offset 436 in 00c56a40)	
+?GDefStringTable@@3VCDefStringTable@@A	012240a0	013ca828	other objects use more there than its size (1, offset 52 in 009d5080)	
+?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A	009e9fd0	013caa38	other objects use more there than its size (4, offset 4 in 009ea060, PDB size 8)	
+?g_prog@@3PAUProg@@A	009e9f20	013caa38	other objects use more there than its size (4, offset 4 in 009ea060, PDB size 8)	
+?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A	0121f2d0	013baeb0	other objects use more there than its size (64, offset 64 in 007e78e0)	
+?WifeAppearanceDialogueGroupStemNames@CTCWife@@2PAVCCharString@@A	0121e260	013bab40	other objects use more there than its size (64, offset 64 in 01229480)	
+?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A	009e9fd0	013caa3c	shares bytes with a variable that stays: ?g_prog@@3PAUProg@@A	
+?GFontTextureCache@?A0x2e1fe75c@@3VCTexture@@A	0122a600	013c5a80	storages of several sizes at the address (1, 8)	yes
+?g_CStatic_009f9f70_013c5a80@@3UCStatic_009f9f70@@A	01223ee0	013c5a80	storages of several sizes at the address (1, 8)	
+?dummyList@?1??InitThingTypes@CThingManager@@QAEXXZ@4UThingLList@@A	00522a20	01245bb0	the address is not in .data	
+?g_cmp@@3P6GHPAD0@ZA	00c36150	0143feac	the address is not in .data	

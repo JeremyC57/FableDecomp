@@ -179,6 +179,11 @@ def own_name(row):
     return "__lkfn_" + row
 
 
+def var_name(va):
+    """The name a build copy gives to a file-local variable that gets the one storage at retail's address."""
+    return "__lkvar_%08x" % va
+
+
 def own_row(name):
     """The row such a name means, or None."""
     return name[7:] if name.startswith("__lkfn_") else None
