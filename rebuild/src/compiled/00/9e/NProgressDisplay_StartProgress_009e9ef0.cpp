@@ -22,12 +22,11 @@ public:
 class CCountedPointerInfo;
 #include "engine/CCountedPointer.h"
 
-extern CCountedPointer<CAProgressDisplay> g_ProgressDisplay;   // 0x013CAA38
-
 namespace NProgressDisplay {
+extern CCountedPointer<CAProgressDisplay> PProgressDisplay;   // 0x013CAA38 (both PDBs; was ::g_ProgressDisplay)
 void __fastcall StartProgress(bool a, bool b, bool c, bool d, bool e, bool f)
 {
-    if (g_ProgressDisplay.Data)
-        g_ProgressDisplay->StartProgress(a, b, c, d, e, f);
+    if (PProgressDisplay.Data)
+        PProgressDisplay->StartProgress(a, b, c, d, e, f);
 }
 }

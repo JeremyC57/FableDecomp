@@ -3244,8 +3244,6 @@ __imp__RemoveDirectoryW@4	0143fd54	009e4b70
 ?resize@CRetailVector_009e9730@@QAEXKABE@Z	00486189	009e9730
 __imp__FileTimeToSystemTime@8	0143fd50	009e9cb0
 __imp__SystemTimeToFileTime@8	0143fd4c	009e9d40
-?g_prog@@3PAUProg@@A	013caa38	009e9f20
-?g_9e9fb0@@3PAUGI2@@A	013caa38	009e9fb0
 ?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A	013caa38	009e9fd0
 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A	013caa3c	009e9fd0
 ??_7CGenericVar@@6B@	0129c3e4	009ea230
@@ -4868,8 +4866,6 @@ _rand	00bfeb16	00d2c530
 ?g_list_013bb664@@3UCRetailList_node0xc@@A	013bb664	01221840
 ??0CThreadedFileManager@@QAE@XZ	0098f3a0	01223d20
 ?g_tree_013bca04@@3UCRetailTree_node0x14@@A	013bca04	01223d40
-??0CStatic_009a7ac0@@QAE@XZ	009a7ac0	01224010
-?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A	013ca79c	01224010
 ?g_tree_013ca86c@@3UCRetailTree_node0x28@@A	013ca86c	012240c0
 ?g_scaled_0143e8c4@@3JA	0143e8c4	01224c30
 ?g_013ac74c@@3JA	013ac74c	01224c40
@@ -4956,7 +4952,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ?g_List_013baef8@@3UCRetailList_004b8050@@A	013baef8	01229e40
 ?g_List_013baefc@@3UCRetailList_004b8050@@A	013baefc	01229e60
 ?g_List_013baf14@@3UCRetailList_004b8050@@A	013baf14	01229ef0
-?g_pointer_013caa38@@3UCCountedPointerStatic@@A	013caa38	0122a890
 ?g_pointer_013cb4fc@@3UCCountedPointerStatic@@A	013cb4fc	0122aa00
 ?g_pointer_013d2e2c@@3UCCountedPointerStatic@@A	013d2e2c	0122ac30
 ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	0143e920	00cd3f40
@@ -5883,7 +5878,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	0092e950
 ?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	00661cc0	0092e950
 ?SkipPastNewline@CStringParser@@QAEJXZ	009b9d70	009ba390
-?g_bankFileManager@@3UCBankFileManager@@A	013ca79c	009cb960
 ??$__uninitialized_copy@USElement8@@@std@@YI?AU?$_Deque_iterator@USElement8@@@0@U10@00ABU__false_type@0@@Z	00a0e3d0	00a0e680
 ??$__copy_backward@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@H@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a0e850	00a0ed80
 ??$__copy_backward_aux@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABU__false_type@0@@Z	00a0ed80	00a0ef90
@@ -6880,7 +6874,6 @@ ___rtc_taa	01369060	00401312
 ___rtc_tzz	01369160	00401312
 ?Uninitialise@CThreadedFileManager@@QAEXXZ	0098e0d0	00401b80
 ?UninitializeStreamingFontTextureCache@@YIXXZ	009a1660	00401b80
-?g_BankFileManager@@3UCBankFileManager@@A	013ca79c	00401b80
 ?SetStack@MicroThread@@YIXPAEK@Z	009d86b0	00403480
 ?g_MicroThreadStackBottom@@3PAEA	013b7c88	00403480
 ?g_MicroThreadStackTop@@3PAEA	013b7c84	00403480
@@ -7669,7 +7662,6 @@ _g_TimerInitialised	013caa10	009e1bc0
 ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	009e6270	009e72c0
 ??$__copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	009e6600	009e7680
 ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@ABU32@ABU__false_type@2@I_N@Z	009e77e0	009e7ab0
-?g_ProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	013caa38	009e9ef0
 ?_M_insert_overflow@?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@IAEXPAW4EGenericVarType@@ABW43@ABU__true_type@2@I_N@Z	009ef900	009ebb30
 ?_M_insert_overflow@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@IAEXPAVCGenericVar@@ABV3@ABU__false_type@2@I_N@Z	009efa50	009efdf0
 ??_7CCodeSectionManager@@6B@	0129c764	009f0320
@@ -8877,7 +8869,6 @@ _fclose	00bfea20	00402130
 ??$fill@PAVCWideString@@V1@@std@@YIXPAVCWideString@@0ABV1@@Z	0040e0d0	004126e0
 ??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z	0040f5b0	004126e0
 ?BankExists@CBankFileManager@@QBE_NABVCCharString@@@Z	009a80b0	00415070
-?g_BankFileManager@@3VCBankFileManager@@A	013ca79c	00b3b8e0
 ?g_Language@@3KA	013b8684	00415070
 ??$GetDef@VCUILocaleGraphicsDef@NUISystem@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@@Z	00415890	00415640
 ??0CStartupDefinitionManager@@QAE@ABVCWideString@@@Z	00433693	0042f5a9
@@ -13781,7 +13772,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??$__uninitialized_fill_n@PAV?$CArray@G@@IV1@@std@@YIPAV?$CArray@G@@PAV1@IABV1@ABU__false_type@0@@Z	00f3b7d0	00f3f890
 ??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z	00a87090	00f3f890
 ?_M_clear@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXXZ	00f3f820	00f3f890
-_s_NoGroupAnimFilter_01382438	01382438	01229a10
 ??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z	0052cca0	0041b870
 ??_7CSprite@NUISystem@@6BCActionParam@1@@	0122f5a4	0041b870
 ??_7CSprite@NUISystem@@6BCObserver@1@@	0122f5ac	0041b870
@@ -16734,7 +16724,6 @@ __01forward@24	00ca0ba0	00ca1060
 ?Alloc@CGamesmasterOracleMarker@COracleMinigameTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00f00a10	00effe10
 ?Alloc@COracleGamesmaster@COracleMinigameTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00f00000	00effe10
 ?Alloc@COracleSpectator@COracleMinigameTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00f00bb0	00effe10
-?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A	013baeb0	0121f2d0
 ?CreateScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@ABVCThing@@@Z	00704860	004c7e90
 ?HasScriptThing@CGameScriptThingManager@@QAE_NABVCThing@@@Z	00704790	004c7e90
 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	004c7e90
@@ -21744,7 +21733,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetMass@CTCPhysicsBase@@QBEMXZ	006afe00	007235e0
 ?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z	006b0130	007235e0
 ?CreateChildThings@CTCMeshAutomaticEntityCreator@@AAEXXZ	0072e290	0072e550
-?s_NoGroupAnimFilter_01382438@@3VCAnimFilterNoGroup@@A	01382438	00739e50
 ?UpdateAnimation@CTCCupboard@@AAEXXZ	00749b40	00749ca0
 ?InitClosed@CTCChest@@AAEXXZ	007502d0	00750530
 ?CleanupSource@CTCOpinionSource@@QAEXXZ	00771770	00771810
@@ -22097,7 +22085,6 @@ _g_LookAtTurnSpeed	0138cba8	0092ace0
 ?GetMeleeHitParameters@CThingGameObject@@QBEXPAVCHitLocation@NHitLocations@@AAVCThing@@PAV4@ABVC3DVector@@3AAVCHitParameters@@@Z	00838bc0	007cce20
 ??$GetPFirstThing@VCThingFilter_HasDefName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasDefName@@PAPAVCThing@@@Z	007e6ec0	007e5d20
 ??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	0056d050	007e5d20
-?g_FireheartMarkerNames@@3PAY03VCCharString@@A	013baeb0	007e78e0
 ?PerformStrikeDamage@CTCKrakenTentacle@@AAEXXZ	007f11d0	007f14f0
 ?TrackTarget@CTCKrakenTentacle@@AAEXXZ	007f0c70	007f14f0
 ??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	007f1ee0	007f1930
@@ -29760,7 +29747,6 @@ _sc_fDefaultLongReverbInputDelay	012bf138	00c78150
 ?UpdateSize@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	00c78150	00c783f0
 ?mBToLinear@@YAMJ@Z	00c77700	00c783f0
 ?GFGetTime@@YINXZ	009e1bc0	004162b5
-?IsActive@@YI_NXZ	009e9fb0	004162b5
 ?IsApplicationActive@CSystemManager@@QAE_NXZ	009a57b0	004162b5
 ?g_renderTime_013b8698@@3NA	013b8698	004162b5
 ?g_updateTime_013b8690@@3NA	013b8690	004162b5
@@ -47551,3 +47537,7 @@ __real@37800080	012b3230	00c1bb00
 ?AddSamples@CReverbFnsSSE@@UAEXPAMPBMI@Z	00c88cd0	00c88cd0
 ?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMI@Z	00c88d10	00c88d10
 ?ScaleAddSamples@CReverbFnsSSE@@UAEXPAMPBMMMI@Z	00c88d80	00c88d80
+?IsActive@NProgressDisplay@@YI_NXZ	009e9fb0	004162b5
+?BaseFilter@CModeBase@CTCCreatureModeManager@@1VCAnimFilterNoGroup@@A	01382438	00739e50
+?BlockNames@CTCFireheartMinigame@@0PAY03VCCharString@@A	013baeb0	007e78e0
+??0CBankFileManager@@QAE@XZ	009a7ac0	01224010

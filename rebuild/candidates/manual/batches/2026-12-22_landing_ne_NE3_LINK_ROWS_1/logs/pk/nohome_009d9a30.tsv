@@ -1,0 +1,13 @@
+??0?$CCountedPointer@VCShaderResource@@@@QAE@XZ
+??0?$CVector@VCQuickDrawTriInfo@@@@QAE@XZ
+??0?$CVector@VCTVertexRHWColSpecTex1@@@@QAE@XZ
+??1?$CCountedPointer@VCShaderResource@@@@QAE@XZ
+??1CShaderBase@@UAE@XZ
+??1CVertexShader@@UAE@XZ
+??4CVertexShader@@QAEABV0@ABV0@@Z
+??C?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+??_GCRenderManager2D@@UAEPAXI@Z
+?AddReference@CVertexShaderData@@AAEXXZ
+?CountReferences@CVertexShaderData@@ABEKXZ
+?Get@CShaderRenderManager@@SIAAV1@XZ
+?Release@CVertexShaderData@@AAEXXZ

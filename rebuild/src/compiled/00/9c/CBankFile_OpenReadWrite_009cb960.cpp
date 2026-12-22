@@ -25,7 +25,7 @@ class CWideString { public:
     ~CWideString();                                // 0x0099B510
 };
 class CBankFile;
-struct CBankFileManager {
+class CBankFileManager { public:
 public:
     CWideString GetDevBankFilePath(CCharString const&a0) const;   // 0x009A7CA0 (Ego_r.pdb ?GetDevBankFilePath@CBankFileManager@@QBE?AVCWideString@@ABVCCharString@@@Z)
 public:
@@ -34,7 +34,7 @@ public:
     CWideString GetRetailBankFilePath(const CCharString& bankHandle);   // 0x009A7D40 (Ego_r + FableWin; NF292, was GetRetailBankPath)
     void RegisterBank(const CCharString& bankHandle, CBankFile* bank);   // 0x009A8090 (Ego_r + FableWin; NF292, was RegisterRetailBank)
 };
-extern CBankFileManager g_bankFileManager;         // 0x013CA79C
+namespace NBankFileManager { extern CBankFileManager GBankFileManager; }   // 0x013CA79C (Ego_r.pdb, FableWin.pdb)
 
 class CBankFile {
 public:
@@ -69,14 +69,14 @@ void CBankFile::OpenReadWrite(const CCharString& bankHandle, unsigned long flags
     WrittenToFile = false;
     Alignment = alignment;
     UpdatingFlag = false;
-    if (g_bankFileManager.m_retailMode && !(flags & 4)) {
+    if (NBankFileManager::GBankFileManager.m_retailMode && !(flags & 4)) {
         RetailMode = true;
         Solid = true;
-        Filename = g_bankFileManager.GetRetailBankFilePath(bankHandle);
-        g_bankFileManager.RegisterBank(bankHandle, this);
+        Filename = NBankFileManager::GBankFileManager.GetRetailBankFilePath(bankHandle);
+        NBankFileManager::GBankFileManager.RegisterBank(bankHandle, this);
         OpenRetail();
         return;
     }
-    CWideString path = ((CBankFileManager*)&g_bankFileManager)->GetDevBankFilePath(bankHandle);
+    CWideString path = ((CBankFileManager*)&NBankFileManager::GBankFileManager)->GetDevBankFilePath(bankHandle);
     OpenFileReadWrite(path, flags, alignment);
 }

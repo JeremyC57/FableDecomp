@@ -1,0 +1,9 @@
+??0?$CCountedPointer@VCDiskFileWin32@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QAE@XZ
+??0CContainedBank@NBankFileManager@@QAE@XZ
+??C?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QBEPAVCRetailBank@NBankFileManager@@XZ
+??D?$CCountedPointer@VCDiskFileWin32@@@@QBEAAVCDiskFileWin32@@XZ
+?GetDiskFile@CRetailBank@NBankFileManager@@QAE?AV?$CCountedPointer@VCDiskFileWin32@@@@XZ
+?IsUsingRetailBanks@CBankFileManager@@QBE_NXZ
+?ReleaseData@?$CCountedPointer@VCDiskFileWin32@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VCDiskFileWin32@@@@QAEXPAVCDiskFileWin32@@PAVCCPPointerInfo@@@Z

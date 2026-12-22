@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	009a7ac0	split_fixable	->	agree_pdb	1	??0CBankFileManager@@QAE@XZ
+MOVE	009e9fb0	split_unknown	->	agree_pdb	1	?IsActive@NProgressDisplay@@YI_NXZ
+MOVE	009e9fd0	split_unknown	->	split_fixable	4	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z
+MOVE	01382438	split_unknown	->	agree_pdb	1	
+MOVE	013baeb0	split_unknown	->	split_fixable	2	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

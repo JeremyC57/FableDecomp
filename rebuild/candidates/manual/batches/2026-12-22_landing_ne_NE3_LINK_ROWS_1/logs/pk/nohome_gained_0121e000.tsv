@@ -1,0 +1,13 @@
+??0?$CArray@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@@QAE@XZ
+??0?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@QAE@XZ
+??0?$_STLP_alloc_proxy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@1@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@1@@Z
+??0?$_Vector_base@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@1@@Z
+??0?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@QAE@XZ
+??0?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@1@@Z
+??1?$CArray@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@@QAE@XZ
+??1?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@QAEXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@I@Z

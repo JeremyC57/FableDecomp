@@ -131,7 +131,7 @@ class CBankFileManager { public:
     unsigned char _pad00[0x14];
     bool          m_retailMode;                         // +0x14
 };
-extern CBankFileManager g_BankFileManager;              // 0x013CA79C
+namespace NBankFileManager { extern CBankFileManager GBankFileManager; }   // 0x013CA79C (Ego_r.pdb, FableWin.pdb)
 
 class CEngineResourceManager : public CEngineComponent, public CAsyncLoadingProcessCallback {
 public:
@@ -182,7 +182,7 @@ CEngineResourceManager::~CEngineResourceManager()
     ShaderResourcePixel->CloseShaderBank();
     CShaderDataBank* pixelBank = &ShaderBankPixel;
     pixelBank->Close();
-    if (!g_BankFileManager.m_retailMode) {
+    if (!NBankFileManager::GBankFileManager.m_retailMode) {
         CMeshDataBank* engineBank = &EngineMeshBank;
         engineBank->Close();
     }

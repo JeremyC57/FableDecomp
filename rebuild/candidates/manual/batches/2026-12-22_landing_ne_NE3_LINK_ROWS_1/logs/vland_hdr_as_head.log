@@ -1,0 +1,83 @@
+addr       parity           behav  name
+00401b80   WARN SHARED_HEADER_AVAILABLE CGame (engine/CGame.h)
+00401b80   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+00401b80   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00401b80   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+00401b80   RELOCATION_MATCH PASS   GFUninitialise
+009cb960   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+009cb960   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009cb960   RELOCATION_MATCH PASS   OpenReadWrite
+009e9ef0   WARN SHARED_HEADER_AVAILABLE CAProgressDisplay (engine/CAProgressDisplay.h)
+009e9ef0   RELOCATION_MATCH PASS   StartProgress
+0121f2d0   WARN SHARED_HEADER_AVAILABLE CTCFireheartMinigame (engine/CTCFireheartMinigame.h)
+0121f2d0   WARN RELOC_NAME: _$E2 -> 01229e20 labelled 'CFontBankStateBlock::CreateCRC'
+0121f2d0   RELOCATION_MATCH PASS   `dynamic initializer'
+
+WINS: 4
+  00401b80 RELOCATION_MATCH _global::?GFUninitialise@@YAXXZ
+  009cb960 RELOCATION_MATCH CBankFile::?OpenReadWrite@CBankFile@@UAEXABVCCharString@@KK@Z
+  009e9ef0 RELOCATION_MATCH NProgressDisplay::?StartProgress@NProgressDisplay@@YIX_N00000@Z
+  0121f2d0 RELOCATION_MATCH CTCFireheartMinigame::_$E1
+addr       parity           behav  name
+004162b5   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+004162b5   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004162b5   RELOCATION_MATCH PASS   UpdateRegular
+009d06f0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+009d06f0   WARN SHARED_HEADER_AVAILABLE CFileDataInputStream (engine/CFileDataInputStream.h)
+009d06f0   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009d06f0   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+009d06f0   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+009d06f0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009d06f0   RELOCATION_MATCH PASS   OpenReadOnly
+009e9f40   WARN SHARED_HEADER_AVAILABLE CAProgressDisplay (engine/CAProgressDisplay.h)
+009e9f40   RELOCATION_MATCH PASS   DisplayProgress
+01229a10   RELOCATION_MATCH PASS   `dynamic atexit destructor for 's_NoGroupAnimFilter_01382438''
+
+WINS: 4
+  004162b5 RELOCATION_MATCH CMainGameComponent::?UpdateRegular@CMainGameComponent@@QAEXXZ
+  009d06f0 RELOCATION_MATCH CBankFile::?OpenReadOnly@CBankFile@@UAE_NABVCCharString@@K@Z
+  009e9f40 RELOCATION_MATCH NProgressDisplay::?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+  01229a10 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+007e78e0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+007e78e0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+007e78e0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007e78e0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007e78e0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+007e78e0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+007e78e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007e78e0   WARN SHARED_HEADER_AVAILABLE CTCFireheartMinigame (engine/CTCFireheartMinigame.h)
+007e78e0   RELOCATION_MATCH PASS   PlayGame
+009d9a30   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+009d9a30   WARN SHARED_HEADER_AVAILABLE CShaderDataBank (engine/CShaderDataBank.h)
+009d9a30   WARN SHARED_HEADER_AVAILABLE CShaderResource (engine/CShaderResource.h)
+009d9a30   WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h)
+009d9a30   WARN SHARED_HEADER_AVAILABLE CRenderManager2D (engine/CRenderManager2D.h)
+009d9a30   WARN RELOC_NAME: ?SetVertexShaderDeclaration@CShaderResource@@QAEXPBU_D3DVERTEXELEMENT9@@@Z -> 00a5d4e0 labelled '_global::SetMember_dword0x34_00a5d4e0'
+009d9a30   RELOCATION_MATCH PASS   CRenderManager2D
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CShaderDataBank (engine/CShaderDataBank.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CShaderResource (engine/CShaderResource.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CSimpleMemoryPool (engine/CSimpleMemoryPool.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE C3DAnimationManager (engine/C3DAnimationManager.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutBasic (engine/CEngineVSConstantLayoutBasic.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutLights (engine/CEngineVSConstantLayoutLights.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutLightsBones (engine/CEngineVSConstantLayoutLightsBones.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutParticles (engine/CEngineVSConstantLayoutParticles.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutRepeatedMesh (engine/CEngineVSConstantLayoutRepeatedMesh.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CGPUScratchBufferTextureManager (engine/CGPUScratchBufferTextureManager.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CAsyncLoadingProcessCallback (engine/CAsyncLoadingProcessCallback.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CAsyncLoadingMemoryPool (engine/CAsyncLoadingMemoryPool.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00b3b8e0   RELOCATION_MATCH PASS   ~CEngineResourceManager
+
+WINS: 3
+  007e78e0 RELOCATION_MATCH CTCFireheartMinigame::?PlayGame@CTCFireheartMinigame@@QAEXXZ
+  009d9a30 RELOCATION_MATCH CRenderManager2D::??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+  00b3b8e0 RELOCATION_MATCH CEngineResourceManager::??1CEngineResourceManager@@UAE@XZ

@@ -1,0 +1,5 @@
+includer	009e9fd0	rebuild/tests/00/9e/Global_SetProgressDisplay_009e9fd0_test.cpp	../src/compiled/00/9e/Global_SetProgressDisplay_009e9fd0.cpp	rebuild/src/compiled/00/9e/Global_SetProgressDisplay_009e9fd0.cpp	carried
+includer	009e9fb0	rebuild/tests/00/9e/global_IsActive_009e9fb0_test.cpp	../src/compiled/00/9e/global_IsActive_009e9fb0.cpp	rebuild/src/compiled/00/9e/global_IsActive_009e9fb0.cpp	carried
+includer	009e9f20	rebuild/tests/00/9e/global_StopProgress_009e9f20_test.cpp	../src/compiled/00/9e/global_StopProgress_009e9f20.cpp	rebuild/src/compiled/00/9e/global_StopProgress_009e9f20.cpp	carried
+includer	0122a890	rebuild/tests/01/22/global_Release013caa38_0122a890_test.cpp	../src/compiled/01/22/global_Release013caa38_0122a890.cpp	rebuild/src/compiled/01/22/global_Release013caa38_0122a890.cpp	carried
+include_gate: 23 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 5 src/compiled include(s) checked in 42 file(s)

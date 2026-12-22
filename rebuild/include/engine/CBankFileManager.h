@@ -22,6 +22,12 @@ public:
         CWideString RetailHeaderFilePath;                   // +0x0c
         CBankFile*  RegisteredBank;                         // +0x10
     };
+#ifdef FABLE_RETAIL_CBANKFILEMANAGER_LIFETIME
+    // Opt-in (row 0x01224010, the dynamic initializer of GBankFileManager): Ego_r.pdb ??0CBankFileManager@@QAE@XZ and ??1CBankFileManager@@UAE@XZ,
+    // out of line in retail. Declarations only.
+    CBankFileManager();                                                             // 0x009A7AC0
+    virtual ~CBankFileManager();                                                    // 0x009A7B70
+#endif
     void SetUsingRetailBanks(bool using_retail_banks);                              // 0x009A76D0
     void SetBankAlias(const CCharString& alias, const CCharString& bank_name);      // 0x009A8150
     void OpenIniFile(const CWideString& filename);                                  // 0x009A8170

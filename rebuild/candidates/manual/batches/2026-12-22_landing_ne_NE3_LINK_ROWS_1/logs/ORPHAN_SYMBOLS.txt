@@ -1,0 +1,16 @@
+??0CStatic_009a7ac0@@QAE@XZ	009a7ac0
+?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A	013baeb0
+?IsActive@@YI_NXZ	009e9fb0
+?SetProgressDisplay@@YIXPAUCCountedProgressDisplay@@@Z	009e9fd0
+?fn_009e9fb0@@YIDXZ	009e9fb0
+?g_9e9fb0@@3PAUGI2@@A	013caa38
+?g_BankFileManager@@3UCBankFileManager@@A	013ca79c
+?g_BankFileManager@@3VCBankFileManager@@A	013ca79c
+?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A	013ca79c
+?g_FireheartMarkerNames@@3PAY03VCCharString@@A	013baeb0
+?g_ProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	013caa38
+?g_bankFileManager@@3UCBankFileManager@@A	013ca79c
+?g_pointer_013caa38@@3UCCountedPointerStatic@@A	013caa38
+?g_prog@@3PAUProg@@A	013caa38
+?s_NoGroupAnimFilter_01382438@@3VCAnimFilterNoGroup@@A	01382438
+_s_NoGroupAnimFilter_01382438	01382438

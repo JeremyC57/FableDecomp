@@ -1,0 +1,21 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14363 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 2884 landed candidate objects
+orphan check: preprocessor cache 2574 hits, 310 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2883 hits, 1 compiled ($S/orphan_cache)
+  ??0CStatic_009a7ac0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?IsActive@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetProgressDisplay@@YIXPAUCCountedProgressDisplay@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_009e9fb0@@YIDXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_9e9fb0@@3PAUGI2@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_BankFileManager@@3UCBankFileManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_BankFileManager@@3VCBankFileManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_FireheartMarkerNames@@3PAY03VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_ProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_bankFileManager@@3UCBankFileManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pointer_013caa38@@3UCCountedPointerStatic@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_prog@@3PAUProg@@A: 0 landed objects define or reference it, 0 not cleared
+  ?s_NoGroupAnimFilter_01382438@@3VCAnimFilterNoGroup@@A: 0 landed objects define or reference it, 0 not cleared
+  _s_NoGroupAnimFilter_01382438: 0 landed objects define or reference it, 0 not cleared

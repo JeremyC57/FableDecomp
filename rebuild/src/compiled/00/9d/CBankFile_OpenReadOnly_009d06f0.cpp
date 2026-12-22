@@ -6,7 +6,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009D06F0, 385 bytes, thiscall `ret 8`, returns bool; CBankFile vtable 0x0129B54C slot 1
 //   (rtti-vtables.tsv; slot 2 OpenReadWrite 0x009CB960, slot 3 OpenFileReadOnly 0x009D1090 landed). Ego_r.pdb + FableWin.pdb
 //   ?OpenReadOnly@CBankFile@@UAE_NABVCCharString@@K@Z (the catalog's mangled label is right).
-// Callees: CCharString::operator= 0x0099EFB0; on g_BankFileManager 0x013CA79C (UsingRetailBanks +0x14 = 0x013CA7B0, inline
+// Callees: CCharString::operator= 0x0099EFB0; on NBankFileManager::GBankFileManager 0x013CA79C (UsingRetailBanks +0x14 = 0x013CA7B0, inline
 //   IsUsingRetailBanks): FindContainedBank 0x009A7F80, GetDevBankFilePath 0x009A7CA0 (BasePath + the bank info's first path,
 //   throws when unknown); ~CCountedPointer<NBankFileManager::CRetailBank> 0x009A9D60, CCountedPointer<CDiskFileWin32>
 //   operator= 0x009A9BF0 and dtor 0x009A9BB0 (out of line; the copy ctor of the inline CRetailBank::GetDiskFile result is
@@ -81,7 +81,7 @@ class CBankFileManager { public:
     unsigned char RetailBanks[0x4];                         // +0x10 list<CCountedPointer<CRetailBank> >
     bool          UsingRetailBanks;                         // +0x14
 };
-extern CBankFileManager g_BankFileManager;                  // 0x013CA79C
+namespace NBankFileManager { extern CBankFileManager GBankFileManager; }   // 0x013CA79C (Ego_r.pdb, FableWin.pdb)
 
 class CBankFile { public:                                   // vtable 0x0129B54C
     virtual ~CBankFile();                                                           // slot 0
@@ -133,11 +133,11 @@ bool CBankFile::OpenReadOnly(const CCharString& bankHandle, unsigned long flags)
     WrittenToFile = false;
     Solid = false;
     UpdatingFlag = false;
-    if (g_BankFileManager.IsUsingRetailBanks() && !(flags & 4)) {
+    if (NBankFileManager::GBankFileManager.IsUsingRetailBanks() && !(flags & 4)) {
         RetailMode = true;
         NBankFileManager::CContainedBank containedBank;
         CCountedPointer<NBankFileManager::CRetailBank> retailBank;
-        if (!g_BankFileManager.FindContainedBank(bankHandle, containedBank, retailBank))
+        if (!NBankFileManager::GBankFileManager.FindContainedBank(bankHandle, containedBank, retailBank))
             return false;
         if (containedBank.DataVersion != GetDataFormatVersion())
             return false;
@@ -149,7 +149,7 @@ bool CBankFile::OpenReadOnly(const CCharString& bankHandle, unsigned long flags)
         NotifyBankOpened();
         return true;
     } else {
-        CWideString path = g_BankFileManager.GetDevBankFilePath(bankHandle);
+        CWideString path = NBankFileManager::GBankFileManager.GetDevBankFilePath(bankHandle);
         return OpenFileReadOnly(path, flags);
     }
 }

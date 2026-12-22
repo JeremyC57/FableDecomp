@@ -1,0 +1,2 @@
+?IsActive@NProgressDisplay@@YI_NXZ
+?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z

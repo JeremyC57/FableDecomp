@@ -1,3 +1,4 @@
+// Leaf: ?UpdateRegular@CMainGameComponent@@QAEXXZ
 // CMainGameComponent::UpdateRegular() -- while the application is active: clear the frame counter global, time the component's Update (slot 5) into the update-time global, then time the Render (slot 7, skipped while the full-screen movie player reports it is drawing) into the render-time global
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004162B5, length 119 bytes.
 // Callees: GFGetSystemManager @ 0x009A4EC0 (`__fastcall`), CSystemManager::IsApplicationActive @ 0x009A57B0,
@@ -22,7 +23,7 @@ public:
 };
 CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
 double __fastcall GFGetTime();                     // 0x009E1BC0
-bool __fastcall IsActive();                        // 0x009E9FB0
+namespace NProgressDisplay { bool __fastcall IsActive(); }   // 0x009E9FB0 (Ego_r.pdb, FableWin.pdb)
 struct CDisplayOwner {
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
     virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
@@ -59,7 +60,7 @@ void CMainGameComponent::UpdateRegular()
         Update();
         g_updateTime_013b8690 = GFGetTime() - start;
         start = GFGetTime();
-        if (!IsActive() || !m_pDisplay->m_pOwner->IsDrawingExclusively())
+        if (!NProgressDisplay::IsActive() || !m_pDisplay->m_pOwner->IsDrawingExclusively())
             Render();
         g_renderTime_013b8698 = GFGetTime() - start;
     }

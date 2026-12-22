@@ -1,0 +1,4 @@
+# leaf _$E1  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+EQ	EQ	0122a600	a	static	10	10	y	y	_$E2

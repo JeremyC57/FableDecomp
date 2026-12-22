@@ -1,0 +1,9 @@
+stand-in 00402510 -> 009d81e0 ?DisableVTuneCollection@@YIXXZ | home self ?ClearPendingFlag_009d81e0@@YAXXZ
+stand-in 00402510 -> 0099a300 ??1CAFile@@UAE@XZ | home self ??1CBaseClassNonCopyable@@MAE@XZ
+stand-in 00402510 -> 009a6610 ?Initialise@CSystemManager@@QAE?AW4ESystemCode@@PBVCSystemManagerInit@ | home self ?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
+stand-in 009d9a30 -> 00a5d4f0 ?SetVertexFormat@CShaderResource@@QAEXW4EVertexType@@@Z | home self ?AddExclusiveObserver@CObservable@@QAEXPAX@Z
+stand-in 00b3b8e0 -> 00b3b0c0 ?UninitialiseShaders@CEngineResourceManager@@AAEXXZ | home self ?UninitialiseShaders@CEngineResourceManagerNative@@QAEXXZ
+stand-in 00b3b8e0 -> 0098b280 ?UnregisterVertexShaderConstantLayouts@CShaderRenderManager@@QAEXXZ | home self ?UnregisterVertexShaderConstantLayouts@@YIXPAUSelf@@@Z
+stand-in 00b3b8e0 -> 00b3e6e0 ?_M_erase@CExternalTextureMap@@QAEXPAUSExternalTextureNode@@@Z | home self ?_M_erase@?$_Rb_tree@PAVCTexture@@U?$pair@QAVCTexture@@UCExternalTextu
+stand-in 00b3b8e0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+CALLTARGETS NE3_LINK_ROWS_1: 551 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 6 funclet rows left out

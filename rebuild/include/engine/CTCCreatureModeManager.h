@@ -78,6 +78,13 @@ public:
         static const long NO_FRAMES_BEFORE_PLAYING_IDLE_ANIMS;           // 0x013BAFE8
         static const long NO_FRAMES_BEFORE_PLAYING_WAVE_ANIMS;           // 0x013BAFEC
 #endif
+#ifdef FABLE_RETAIL_CMODEBASE_BASEFILTER
+    protected:
+        // Opt-in (rows 0x00739E50 GetAnimFilter and 0x01229A10, its atexit destructor): Ego_r.pdb / FableWin.pdb
+        // ?BaseFilter@CModeBase@CTCCreatureModeManager@@1VCAnimFilterNoGroup@@A, protected static, 0x01382438. No layout change.
+        static CAnimFilterNoGroup BaseFilter;
+    public:
+#endif
 #ifdef FABLE_RETAIL_CMODEBASE_DEFAULTANIMFILTER
         // Retail opt-in (row 0x00754050 CTCLook::UpdateTurningAnims): FableWin.pdb
         // ?GetDefaultAnimFilter@CModeBase@CTCCreatureModeManager@@QBEABVCAnimFilterBase@@XZ, inline in retail (the caller passes

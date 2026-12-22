@@ -7,21 +7,22 @@
 //   'CTCFireheartMinigame::BlockNames'` (donor 0x01011AE0) and its `dynamic atexit destructor` (0x0101CA90); (2) the 16 literals
 //   "BLOCK<row><column>" for rows 0..3 / columns 0..3 are the marker script names the landed CTCFireheartMinigame::PlayGame 0x007E78E0
 //   indexes as [row][column] at 0x013BAEB0 (the Ego_r CTCFireheartMinigame layout keeps the 4x4 shape: CThing* Markers[4][4],
-//   bool BlocksActive[4][4]); bound there as the descriptive `g_FireheartMarkerNames` -- NAME_FIXES. Catalog row
+//   bool BlocksActive[4][4]); which uses the same member. Catalog row
 //   "_gapscan::sub_0121f2d0" carried no name. Not a toolchain-library object (a compiler-generated initializer of a Fable static).
 // Shape: an aggregate initializer of a 4x4 CCharString array with distinct literals: one inline `push -1 ; push offset lit ;
 //   mov ecx,&element ; call CCharString(const char*, long)` per element in row-major order (the implicit conversion, length -1),
 //   then `push offset $E2 ; call _atexit ; pop ecx`.
 // Callees: CCharString(const char*, long) 0x0099EBF0 (??0CCharString@@QAE@PBDJ@Z), _atexit 0x004012BC.
 // Data: the 16 pooled literals 0x01270AB4 ("BLOCK00") .. 0x01270A3C ("BLOCK33"); the static member array at 0x013BAEB0 (data
-//   symbol ?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A: public static assumed, no PDB data-symbol dump).
+//   symbol ?BlockNames@CTCFireheartMinigame@@0PAY03VCCharString@@A: private in Ego_r.pdb and FableWin.pdb).
 class CCharStringData;
 class CCharString { public:
     CCharString(const char* text, long length = -1);     // 0x0099EBF0
     ~CCharString();                                      // 0x0099EAE0
     CCharStringData* PStringData;
 };
-class CTCFireheartMinigame { public:
+class CTCFireheartMinigame {
+private:
     static CCharString BlockNames[4][4];                 // 0x013BAEB0
 };
 CCharString CTCFireheartMinigame::BlockNames[4][4] = {

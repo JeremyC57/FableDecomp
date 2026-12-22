@@ -28,7 +28,6 @@ class CTCBase;
 
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/CThing.h"
-extern CCharString g_FireheartMarkerNames[4][4];    // 0x013BAEB0
 
 class CThingFilter_HasScriptName {
 public:
@@ -98,6 +97,9 @@ public:
     bool Moving;                                    // +0x70
     unsigned char _pad71[0x88 - 0x71];
     bool QuitWithDelay;                             // +0x88
+private:
+    static CCharString BlockNames[4][4];            // 0x013BAEB0 (both PDBs: private; defined by its initializer 0x0121F2D0)
+public:
     void PlayGame();
 };
 
@@ -106,7 +108,7 @@ void CTCFireheartMinigame::PlayGame()
     if (!Initialised) {
         for (long row = 0; row < 4; ++row)
             for (long column = 0; column < 4; ++column)
-                PeekThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName(g_FireheartMarkerNames[row][column]),
+                PeekThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName(BlockNames[row][column]),
                                                       &Markers[row][column]);
     }
     InSession = true;

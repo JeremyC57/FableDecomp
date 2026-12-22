@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00402510   WARN RELOC_NAME: ?DisableVTuneCollection@@YIXXZ -> 009d81e0 labelled '_global::ClearPendingFlag_009d81e0'
+00402510   RELOCATION_MATCH PASS   GFMain
+009e9fb0   RELOCATION_MATCH PASS   IsActive
+01224010   WARN RELOC_NAME: _$E2 -> 0122a6a0 labelled '_global::AtexitDtor_CBankFileManager_at_013ca79c_0122a6a0'
+01224010   RELOCATION_MATCH PASS   g_CStatic_009a7ac0_013ca79c
+
+WINS: 3
+  00402510 RELOCATION_MATCH _global::?GFMain@@YIJPAUHINSTANCE__@@PADH@Z
+  009e9fb0 RELOCATION_MATCH _global::?IsActive@NProgressDisplay@@YI_NXZ
+  01224010 RELOCATION_MATCH _static_init::_$E1
+addr       parity           behav  name
+00739e50   RELOCATION_MATCH PASS   GetAnimFilter
+0121e000   WARN RELOC_NAME: _$E2 -> 01229270 labelled '_global::Static_ResetRings_on_013ba89c_01229270'
+0121e000   RELOCATION_MATCH PASS   g_CStatic_00687180_013ba89c
+0122a890   RELOCATION_MATCH PASS   Release_013caa38
+
+WINS: 3
+  00739e50 RELOCATION_MATCH CTCCreatureModeManager::CModeBase::?GetAnimFilter@CModeBase@CTCCreatureModeManager@@UBEABVCAnimFilterBase@@XZ
+  0121e000 RELOCATION_MATCH _static_init::_$E1
+  0122a890 RELOCATION_MATCH _global::?Release_013caa38@@YAXXZ
+addr       parity           behav  name
+009e9f20   RELOCATION_MATCH PASS   StopProgress
+01223ee0   WARN RELOC_NAME: _$E2 -> 0122a600 labelled '`dynamic atexit destructor for 'GFontTextureCache'''
+01223ee0   RELOCATION_MATCH PASS   g_CStatic_009f9f70_013c5a80
+009e9fd0   RELOCATION_MATCH PASS   SetProgressDisplay
+
+WINS: 3
+  009e9f20 RELOCATION_MATCH NProgressDisplay::?StopProgress@NProgressDisplay@@YIX_N0@Z
+  01223ee0 RELOCATION_MATCH _static_init::_$E1
+  009e9fd0 RELOCATION_MATCH _global::?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z

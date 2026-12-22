@@ -1,5 +1,5 @@
 // CRenderManager2D::CRenderManager2D(CDisplayManager& display, const CWideString& dataPath, unsigned long flags) -- construct the 2D render manager over CRenderManagerCore: empty quick-draw queues; in retail-bank mode first open the retail shader bank <dataPath>pc\shaders.big; if the SHADERS_BBBLIB bank exists open it read-only, create the vertex shader resource over it (2D declaration, format 0x1c4) and fetch VSHADER_BBBLIB_2D; remember flag bit 0 as AlternateRenderTargetClearEnabled
-// Leaf: ??0CRenderManager2D
+// Leaf: ??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D9A30, length 592 bytes (ret 0xc, no EH frame); PDB
 // ??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z.
 // Callees: CRenderManagerCore(CDisplayManager&, unsigned long) 0x00A0AFE0, CShaderDataBank() 0x00A62020, CVertexShader()
@@ -35,13 +35,13 @@
 #include "engine/CVertexShader.h"
 #include "engine/EVertexType.h"                                // VERTEX_RHW_COL_SPEC_TEX1 = 0x1C4 (was a local VERTEX_TYPE_2D)
 
-struct CBankFileManager {
+class CBankFileManager { public:
     unsigned char _pad[0x14];
     bool m_retailMode;                                  // +0x14
     void OpenRetailBank(const CWideString& path, bool flag);      // 0x009A8840
     bool BankExists(const CCharString& bankHandle) const;          // 0x009A80B0
 };
-extern CBankFileManager g_bankFileManager;              // 0x013CA79C
+namespace NBankFileManager { extern CBankFileManager GBankFileManager; }   // 0x013CA79C (Ego_r.pdb, FableWin.pdb)
 
 class CShaderDataBank { public:
     virtual ~CShaderDataBank();
@@ -89,12 +89,12 @@ struct CRenderManager2D : CRenderManagerCore {          // vtable 0x0129B9EC
 CRenderManager2D::CRenderManager2D(CDisplayManager& display, const CWideString& dataPath, unsigned long flags)
     : CRenderManagerCore(display, flags)
 {
-    if (g_bankFileManager.m_retailMode) {
+    if (NBankFileManager::GBankFileManager.m_retailMode) {
         CWideString platform(L"pc\\");
-        g_bankFileManager.OpenRetailBank(dataPath + platform + L"shaders.big", false);
+        NBankFileManager::GBankFileManager.OpenRetailBank(dataPath + platform + L"shaders.big", false);
     }
     CCharString bankName("SHADERS_BBBLIB");
-    if (g_bankFileManager.BankExists(bankName)) {
+    if (NBankFileManager::GBankFileManager.BankExists(bankName)) {
         VertexShaderBank.OpenReadOnly(bankName, 0x48);
         VertexShaderResource = CShaderRenderManager::Get().CreateResource();
         VertexShaderResource->OpenShaderBank(&VertexShaderBank);

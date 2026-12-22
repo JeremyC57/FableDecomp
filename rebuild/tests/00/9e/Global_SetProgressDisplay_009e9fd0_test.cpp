@@ -1,127 +1,56 @@
+// Behaviour test for NProgressDisplay::SetProgressDisplay (0x009E9FD0): the old display is released once, the new one is shared (one more reference), an empty pointer clears the
+// installed one, and a count block without an object is still released by the assignment.
 #include <stdio.h>
+#define FABLE_RETAIL_CAPROGRESSDISPLAY
+#include "engine/CAProgressDisplay.h"
+#include "engine/CCountedPointer.h"
+namespace NProgressDisplay { CCountedPointer<CAProgressDisplay> PProgressDisplay; void __fastcall SetProgressDisplay(CCountedPointer<CAProgressDisplay>&); }
+#ifndef FABLE_TEST_LINK_SUBJECT
+#include "../src/compiled/00/9e/Global_SetProgressDisplay_009e9fd0.cpp"
+#endif
 
-#include "fable_boot.h"
-
-namespace
-{
-    struct CountedDisplayView
-    {
-        CProgressDisplay* object;
-        FableReferenceCount* reference;
-    };
-
-    int g_destroyCalls = 0;
-    int g_deleteCalls = 0;
-    void* g_destroyedObject = 0;
-    void* g_deletedReference = 0;
-
-    void FABLE_FASTCALL DestroyDisplay(void* object)
-    {
-        ++g_destroyCalls;
-        g_destroyedObject = object;
-    }
-
-    void ResetObservations()
-    {
-        g_destroyCalls = 0;
-        g_deleteCalls = 0;
-        g_destroyedObject = 0;
-        g_deletedReference = 0;
-    }
-}
-
-void* FABLE_CDECL FableOperatorNew(fable_u32 /* size */)
-{
-    return 0;
-}
-
+static int g_destroyCalls = 0, g_deleteCalls = 0;
+static void* g_destroyedObject = 0;
+static void* g_deletedReference = 0;
+static void FABLE_FASTCALL DestroyDisplay(void* object) { ++g_destroyCalls; g_destroyedObject = object; }
+static void ResetObservations() { g_destroyCalls = g_deleteCalls = 0; g_destroyedObject = g_deletedReference = 0; }
 // Replaces the global operator delete (MSVCR71 ??3@YAXPAX@Z, import thunk 0x00BFE9BC) to observe the count block release.
-void __cdecl operator delete(void* allocation)
-{
-    ++g_deleteCalls;
-    g_deletedReference = allocation;
-}
+void __cdecl operator delete(void* allocation) { ++g_deleteCalls; g_deletedReference = allocation; }
+#if defined(__cplusplus) && __cplusplus >= 201402L
+void __cdecl operator delete(void* allocation, size_t) { ++g_deleteCalls; g_deletedReference = allocation; }
+#endif
 
 int main()
 {
-    fable_u8 oldDisplayStorage[sizeof(CProgressDisplay)] = {};
-    fable_u8 incomingDisplayStorage[sizeof(CProgressDisplay)] = {};
-    CProgressDisplay* oldDisplay =
-        reinterpret_cast<CProgressDisplay*>(oldDisplayStorage);
-    CProgressDisplay* incomingDisplay =
-        reinterpret_cast<CProgressDisplay*>(incomingDisplayStorage);
-    FableReferenceCount oldReference = {
-        1,
-        DestroyDisplay,
-        oldDisplay
-    };
-    FableReferenceCount incomingReference = {
-        2,
-        DestroyDisplay,
-        incomingDisplay
-    };
-    CountedDisplayView incoming = {
-        incomingDisplay,
-        &incomingReference
-    };
+    using NProgressDisplay::PProgressDisplay;
+    int oldStorage[2] = { 0, 0 }, incomingStorage[2] = { 0, 0 };
+    CAProgressDisplay* oldDisplay = reinterpret_cast<CAProgressDisplay*>(oldStorage);
+    CAProgressDisplay* incomingDisplay = reinterpret_cast<CAProgressDisplay*>(incomingStorage);
+    CCPPointerInfo oldReference(1, DestroyDisplay, oldDisplay);
+    CCPPointerInfo incomingReference(2, DestroyDisplay, incomingDisplay);
+    CCountedPointer<CAProgressDisplay> incoming, empty;
+    incoming.Data = incomingDisplay; incoming.Info = &incomingReference;
 
     ResetObservations();
-    g_FableProgressDisplayObject_013CAA38 = oldDisplay;
-    g_FableProgressDisplayReference_013CAA3C = &oldReference;
-    SetProgressDisplay(
-        reinterpret_cast<CCountedProgressDisplay*>(&incoming));
-
-    if (
-        g_FableProgressDisplayObject_013CAA38 != incomingDisplay ||
-        g_FableProgressDisplayReference_013CAA3C != &incomingReference ||
-        oldReference.owners != 0 ||
-        incomingReference.owners != 3 ||
-        g_destroyCalls != 1 ||
-        g_destroyedObject != oldDisplay ||
-        g_deleteCalls != 1 ||
-        g_deletedReference != &oldReference)
-    {
-        return 1;
-    }
+    PProgressDisplay.Data = oldDisplay; PProgressDisplay.Info = &oldReference;
+    NProgressDisplay::SetProgressDisplay(incoming);
+    if (PProgressDisplay.Data != incomingDisplay || PProgressDisplay.Info != &incomingReference || oldReference.RefCount != 0 || incomingReference.RefCount != 3
+        || g_destroyCalls != 1 || g_destroyedObject != oldDisplay || g_deleteCalls != 1 || g_deletedReference != &oldReference) return 1;
+    if (incoming.Data != incomingDisplay || incoming.Info != &incomingReference) return 4;
+    incoming.Data = 0; incoming.Info = 0;
 
     ResetObservations();
-    incomingReference.owners = 1;
-    CountedDisplayView empty = {0, 0};
-    SetProgressDisplay(
-        reinterpret_cast<CCountedProgressDisplay*>(&empty));
-    if (
-        g_FableProgressDisplayObject_013CAA38 != 0 ||
-        g_FableProgressDisplayReference_013CAA3C != 0 ||
-        incomingReference.owners != 0 ||
-        g_destroyCalls != 1 ||
-        g_destroyedObject != incomingDisplay ||
-        g_deleteCalls != 1 ||
-        g_deletedReference != &incomingReference)
-    {
-        return 2;
-    }
+    incomingReference.RefCount = 1;
+    NProgressDisplay::SetProgressDisplay(empty);
+    if (PProgressDisplay.Data != 0 || PProgressDisplay.Info != 0 || incomingReference.RefCount != 0
+        || g_destroyCalls != 1 || g_destroyedObject != incomingDisplay || g_deleteCalls != 1 || g_deletedReference != &incomingReference) return 2;
 
     ResetObservations();
-    FableReferenceCount orphanReference = {
-        1,
-        DestroyDisplay,
-        oldDisplay
-    };
-    g_FableProgressDisplayObject_013CAA38 = 0;
-    g_FableProgressDisplayReference_013CAA3C = &orphanReference;
-    SetProgressDisplay(
-        reinterpret_cast<CCountedProgressDisplay*>(&empty));
-    if (
-        g_FableProgressDisplayObject_013CAA38 != 0 ||
-        g_FableProgressDisplayReference_013CAA3C != 0 ||
-        orphanReference.owners != 0 ||
-        g_destroyCalls != 1 ||
-        g_destroyedObject != oldDisplay ||
-        g_deleteCalls != 1 ||
-        g_deletedReference != &orphanReference)
-    {
-        return 3;
-    }
+    CCPPointerInfo orphanReference(1, DestroyDisplay, oldDisplay);
+    PProgressDisplay.Data = 0; PProgressDisplay.Info = &orphanReference;
+    NProgressDisplay::SetProgressDisplay(empty);
+    if (PProgressDisplay.Data != 0 || PProgressDisplay.Info != 0 || orphanReference.RefCount != 0
+        || g_destroyCalls != 1 || g_destroyedObject != oldDisplay || g_deleteCalls != 1 || g_deletedReference != &orphanReference) return 3;
 
     printf("FABLETLC_SET_PROGRESS_DISPLAY_BEHAVIOR PASS\n");
     return 0;

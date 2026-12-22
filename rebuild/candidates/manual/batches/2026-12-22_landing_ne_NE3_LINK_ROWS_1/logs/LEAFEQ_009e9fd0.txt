@@ -1,0 +1,8 @@
+LEAFEQ_DATA_ADDEND +0xa ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C
+LEAFEQ_DATA_ADDEND +0x19 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C
+LEAFEQ_DATA_ADDEND +0x29 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C
+LEAFEQ_DATA_ADDEND +0x39 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C
+LEAFEQ_DATA_ADDEND +0x52 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C
+LEAFEQ_DATA_ADDEND +0x63 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C
+LEAFEQ_DATA_ADDEND +0x7a ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C
+LEAFEQ PASS (133 bytes, 12 relocations, map 2 lines)

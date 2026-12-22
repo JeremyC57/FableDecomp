@@ -1,18 +1,18 @@
-// dynamic initializer for CStatic_00687180 g_CStatic_00687180_013ba89c @ 0x013BA89C -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E000, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x1229270 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_00687180
-// living at 0x013BA89C: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x01229270 (`mov ecx,offset object ; jmp CStatic_00687180::~CStatic_00687180`, already landed)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 43 bodies of this shape.
-struct CStatic_00687180 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_00687180();                // 0x00687180, reached through the atexit thunk
-};
+// `dynamic initializer for 'CTCBase::RegisteredTCs'' -- the thing-component registry has nothing to construct at run time; registers its destructor with atexit
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E000, oracle length 12 bytes: `push 1229270h ; call 0x004012BC ; pop ecx ; ret`.
+// Identity: Ego_r.pdb and FableWin.pdb name CTCBase::RegisteredTCs with its `dynamic initializer`; the atexit thunk 0x01229270 destroys the object at 0x013BA89C with the
+//   vector destructor 0x00687180, the one of the registry's pairs. Was the 1-byte stand-in g_CStatic_00687180_013ba89c (NE3, 2026-12-22, LINK_ROWS_TO_REPAIR.tsv).
+// Shape: the definition of the static member; the vector's zero words are static data, so only the atexit registration is left.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_REGISTRY
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CTCBase.h"
 
-CStatic_00687180 g_CStatic_00687180_013ba89c;
+// The destructor of the registry's vector is a function of its own, the landed row 0x00687180: declared here, not instantiated a second time.
+namespace std {
+template <> vector<pair<CCharString, CTCBase::CRegisteredTCInfo>, allocator<pair<CCharString, CTCBase::CRegisteredTCInfo> > >::~vector();
+}
+
+CVectorMap<CCharString, CTCBase::CRegisteredTCInfo> CTCBase::RegisteredTCs;     // 0x013BA89C

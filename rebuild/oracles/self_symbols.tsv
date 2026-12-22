@@ -17858,8 +17858,8 @@ address	symbol	status	leaf_given
 009e9cb0	?Initialise@CDateAndTime@@QAEXABU_FILETIME@@@Z	RELOCATION_MATCH	Initialise
 009e9d40	?ToFileTime@CDateAndTime@@QBE?AU_FILETIME@@XZ	RELOCATION_MATCH	ToFileTime
 009e9db0	??0CDateAndTime@@QAE@ABU_FILETIME@@@Z	RELOCATION_MATCH	??0CDateAndTime@
-009e9fb0	?fn_009e9fb0@@YIDXZ	RELOCATION_MATCH	IsActive
-009e9fd0	?SetProgressDisplay@@YIXPAUCCountedProgressDisplay@@@Z	RELOCATION_MATCH	SetProgressDisplay
+009e9fb0	?IsActive@NProgressDisplay@@YI_NXZ	RELOCATION_MATCH	?IsActive@NProgressDisplay@@YI_NXZ
+009e9fd0	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z	RELOCATION_MATCH	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z
 009ea080	??0CVersion@@QAE@EEKK@Z	MATCH	??0CVersion@@QAE@EEKK@Z
 009ea190	?Init@CGenericVar@@UAEXABM@Z	MATCH	?Init@CGenericVar@@UAEXABM@Z
 009ea1b0	?Init@CGenericVar@@UAEXABJ@Z	MATCH	?Init@CGenericVar@@UAEXABJ@Z

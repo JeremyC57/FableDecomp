@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 19 landed candidate objects
+orphan check: preprocessor cache 19 hits, 0 preprocessed, 19 hits repeated in full, 0 differ
+orphan check: symbol cache 19 hits, 0 compiled ($S/orphan_cache)
+  ?IsActive@NProgressDisplay@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z: 0 landed objects define or reference it, 0 not cleared

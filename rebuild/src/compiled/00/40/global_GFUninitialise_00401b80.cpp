@@ -18,7 +18,7 @@ class CGame { public:
     void Uninitialise();                          // 0x00412F60 (Ego_r / FableWin ?Uninitialise@CGame@@QAEXXZ)
 };
 
-struct CBankFileManager {
+class CBankFileManager { public:
     void Close();                                 // 0x009A7990
 };
 
@@ -38,7 +38,7 @@ class CIME { public:
 }
 
 extern CGame GGame;                               // 0x013B83D0 (Ego_r / FableWin dynamic initializer 'GGame')
-extern CBankFileManager g_BankFileManager;        // 0x013CA79C
+namespace NBankFileManager { extern CBankFileManager GBankFileManager; }   // 0x013CA79C (Ego_r.pdb, FableWin.pdb)
 extern CThreadedFileManager g_ThreadedFileManager;   // 0x013BC870
 
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
@@ -50,7 +50,7 @@ void __cdecl GFUninitialise()
 {
     GGame.Uninitialise();
     CUserProfileManager::Release();
-    g_BankFileManager.Close();
+    NBankFileManager::GBankFileManager.Close();
     GFGetSystemManager()->Uninitialise();
     g_ThreadedFileManager.Uninitialise();
     UninitializeStreamingFontTextureCache();

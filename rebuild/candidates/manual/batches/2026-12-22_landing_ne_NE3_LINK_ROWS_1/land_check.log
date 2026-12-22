@@ -1,0 +1,129 @@
+[step 0] 23:19:46 +1s
+[step 0b] 23:23:54 +249s
+[step 0e] 23:24:06 +261s
+header snapshot: 23 staged sources / tests (0 new); HDR_AS_HEAD 11 rows
+[step 1] 23:24:07 +262s
+include_gate: 23 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 5 src/compiled include(s) checked in 42 file(s)
+placeholder_gate: 25 staged files, 0 new placeholder identifiers
+[step 1e] 23:24:39 +294s
+header policy: 23 staged sources / tests, 0 gained warnings, 3 notes (HDR_GATE.txt)
+[step 1b] 23:24:40 +295s
+oracle edits 0
+rows: 0; owners: 20
+[step 2] 23:24:40 +295s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 23:24:42 +297s
+table lines 18 to apply; 0 adds already in the table
+{'delete': 14, 'add': 4} misses 0
+multi-target before 32 after 32 new []
+self_symbols lines added 0 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 791, now 791; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+[step 3d] 23:24:43 +298s
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14363 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 2884 landed candidate objects
+orphan check: preprocessor cache 2574 hits, 310 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2883 hits, 1 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CStatic_009a7ac0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?IsActive@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetProgressDisplay@@YIXPAUCCountedProgressDisplay@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_009e9fb0@@YIDXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_9e9fb0@@3PAUGI2@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_BankFileManager@@3UCBankFileManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_BankFileManager@@3VCBankFileManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_FireheartMarkerNames@@3PAY03VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_ProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_bankFileManager@@3UCBankFileManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pointer_013caa38@@3UCCountedPointerStatic@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_prog@@3PAUProg@@A: 0 landed objects define or reference it, 0 not cleared
+  ?s_NoGroupAnimFilter_01382438@@3VCAnimFilterNoGroup@@A: 0 landed objects define or reference it, 0 not cleared
+  _s_NoGroupAnimFilter_01382438: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 23:25:35 +350s
+# residual binders: 0
+[step 4] 23:25:39 +354s
+regrade 20 / 20 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 23:26:01 +376s
+CALLTARGETS NE3_LINK_ROWS_1: 551 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 6 funclet rows left out
+[step 4b] 23:26:03 +378s
+header includers to check 536 via 28 headers
+header equivalence: 536 includers, 4 differ (kit rows only: yes)
+[step 4w] 23:26:18 +393s
+datum witnesses: none
+[step 4p] 23:26:18 +393s
+einit proc anchors: none; einit thunks: none
+[step 5] 23:26:18 +393s
+00401b80 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00402510 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004162b5 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00739e50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007e78e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009cb960 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009d06f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009d9a30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e9ef0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e9f20 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+009e9f40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009e9fb0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00b3b8e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0121e000 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+0121f2d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+01223ee0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+01224010 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+01229a10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0122a890 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+009e9fd0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 36 NOADDR 116 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 21 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 23:26:40 +415s
+vtgate2: 4 objects with a vftable, 4 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 23:26:46 +421s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 2 new selves (orphan cache census)
+strong-definition pre-check: 20 row objects, 35 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 40 candidate objects read (2 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 23:27:01 +436s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 23:27:01 +436s
+rename equality 00401b80: OBJEQ_RENAME PASS (1 map lines, 2 sections, 13 symbols)
+rename equality 00402510: OBJEQ_RENAME PASS (0 map lines, 85 sections, 246 symbols)
+rename equality 004162b5: OBJEQ_RENAME PASS (1 map lines, 2 sections, 9 symbols)
+rename equality 00739e50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 007e78e0: OBJEQ_RENAME PASS (1 map lines, 7 sections, 17 symbols)
+rename equality 009cb960: OBJEQ_RENAME PASS (1 map lines, 2 sections, 8 symbols)
+rename equality 009d06f0: OBJEQ_RENAME PASS (1 map lines, 14 sections, 23 symbols)
+rename equality 009d9a30: OBJEQ_RENAME PASS (1 map lines, 24 sections, 55 symbols)
+rename equality 009e9ef0: OBJEQ_RENAME PASS (1 map lines, 3 sections, 3 symbols)
+rename equality 009e9f40: OBJEQ_RENAME PASS (1 map lines, 3 sections, 4 symbols)
+rename equality 00b3b8e0: OBJEQ_RENAME PASS (1 map lines, 45 sections, 68 symbols)
+rename equality 0121f2d0: OBJEQ_RENAME PASS (1 map lines, 22 sections, 24 symbols)
+[step 7d] 23:27:05 +440s
+leaf equality 009e9f20: LEAFEQ PASS (21 bytes, 1 relocations, map 2 lines)
+leaf equality 009e9fb0: LEAFEQ PASS (18 bytes, 1 relocations, map 2 lines)
+leaf equality 0121e000: LEAFEQ PASS (12 bytes, 2 relocations, map 1 lines)
+leaf equality 01223ee0: LEAFEQ PASS (12 bytes, 2 relocations, map 1 lines)
+leaf equality 01224010: LEAFEQ PASS (22 bytes, 4 relocations, map 3 lines)
+leaf equality 01229a10: LEAFEQ PASS (11 bytes, 2 relocations, map 2 lines)
+leaf equality 0122a890: LEAFEQ PASS (57 bytes, 6 relocations, map 2 lines)
+leaf equality 009e9fd0: LEAFEQ_DATA_ADDEND +0xa ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C LEAFEQ_DATA_ADDEND +0x19 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C LEAFEQ_DATA_ADDEND +0x29 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C LEAFEQ_DATA_ADDEND +0x39 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C LEAFEQ_DATA_ADDEND +0x52 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C LEAFEQ_DATA_ADDEND +0x63 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C LEAFEQ_DATA_ADDEND +0x7a ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A 0x013CAA3C+0 == ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A 0x013CAA38+4 = 0x013CAA3C ; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R-B2-1)
+leaf equality 009e9fd0: LEAFEQ PASS (133 bytes, 12 relocations, map 2 lines)
+[step 7b] 23:27:09 +444s
+owner link: 20 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 23:27:10 +445s
+moves 5 expected 5
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 23:27:22 +457s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 23:27:22 +457s
+[step end] 23:27:22 +457s
+steps (s): 0=248 0b=12 0e=1 1=32 1e=1 1b=0 2=2 3=1 3d=52 3b=4 4=22 4c=2 4b=15 4w=0 4p=0 5=22 6=6 6b=15 7=0 7c=4 7d=4 7b=1 8=12 9=0 10=0 total=457
+KIT_NE3_LINK_ROWS_1_GATES_PASS
