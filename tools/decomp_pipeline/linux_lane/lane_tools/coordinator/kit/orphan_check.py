@@ -105,18 +105,8 @@ def tokens(sym):   # strongdef_check.py's, plus (N1_TOOLS3) every enclosing clas
     return [m.group(1)] if m else []
 bysrc = {}
 for x, kv in ent.items(): bysrc.setdefault('rebuild/src/compiled/' + kv.get('Source', '-'), set()).add(x)
-nc = {}
-def namers(tok):   # strongdef_check.py's: the rows whose source names tok or includes a header that names it (closed over includers)
-    if tok in nc: return nc[tok]
-    g = lambda args: subprocess.run(['grep', '-rl'] + args, capture_output=True, text=True).stdout.split()
-    hs = {os.path.basename(x) for x in g(['-w', tok, 'rebuild/include'])}; files = set(g(['-w', tok, 'rebuild/src/compiled']))
-    while hs:
-        more = {os.path.basename(x) for x in g(['-E', '#include *[<"]([^">]*/)?(%s)[">]' % '|'.join(re.escape(x) for x in sorted(hs)), 'rebuild/include'])}
-        if more <= hs: break
-        hs |= more
-    if hs: files |= set(g(['-E', '#\\s*include *[<"]([^">]*/)?(%s)[">]' % '|'.join(re.escape(x) for x in sorted(hs)), 'rebuild/src/compiled']))
-    nc[tok] = set().union(*[bysrc.get(f, set()) for f in files]) if files else set()
-    return nc[tok]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import namers as NM
+namers = NM.Namers(bysrc)   # the rows whose source names a token, or includes a header that names it (namers.py; one pass over the tree)
 # (N1_TOOLS5, advisor ruling on N1_K6O) An operator symbol (`??<x>` for x in OPTXT, and the compound assignments `??_0`..`??_6`) is
 # narrowed after the class-token census: only rows whose preprocessed text DEFINES that operator (its spelling, a parameter list, an
 # optional const, then a body) or whose own source spells it (a row-local model's declaration) can define or call a copy. A row that
@@ -169,6 +159,7 @@ def raw(a):
     except OSError: return ''
 narrow = {}
 cand = {}
+namers.prime([x for s in gone for x in tokens(s)])
 for s in gone:
     t = tokens(s); c = set.intersection(*[namers(x) for x in t]) if t else set()
     rx = op_rx(s)
