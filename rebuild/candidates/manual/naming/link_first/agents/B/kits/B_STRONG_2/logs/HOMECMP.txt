@@ -1,0 +1,20 @@
+comdat_cmp of every new self (and of the home 0x006B93A0) against the copy each landed row emits (rows listed as definers in the shared symbol cache) and each kit row emits.
+Copies compared are pick-any on both sides.
+
+0x005518E0 copies compared: 0, not IDENTICAL: 0  ?ConstructHorizontalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@
+0x00551BC0 copies compared: 0, not IDENTICAL: 0  ?ConstructVerticalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0
+0x00617970 copies compared: 1, not IDENTICAL: 0  ??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@
+0x006B93A0 copies compared: 1, not IDENTICAL: 0  ?GetPFaction@CFactionManager@@QBEPAVCFaction@@K@Z
+0x006B93D0 copies compared: 0, not IDENTICAL: 0  ?GetPFaction@CFactionManager@@QBEPAVCFaction@@ABVCCharString@@@Z
+0x00706C90 copies compared: 0, not IDENTICAL: 0  ?GetMeshesUsed@CTCHeroAttachableAppearanceModifiers@@UBEXAAV?$vector@VCMeshInfo@NGraphicAp
+0x00772790 copies compared: 0, not IDENTICAL: 0  ?GetDaysTillRestock@CTCShop@@QBEJJ@Z
+0x00777170 copies compared: 4, not IDENTICAL: 0  ??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem
+0x0089AC80 copies compared: 0, not IDENTICAL: 0  ?MsgOnLevelUnloaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCChar
+0x00A1D5D0 copies compared: 0, not IDENTICAL: 0  ?CalculateRouteFromTo@CNavigatorAStar@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@
+0x00A778D0 copies compared: 0, not IDENTICAL: 0  ?SaveToFile@CANavQuadTreeNode@@MBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVC
+0x00A7F830 copies compared: 1, not IDENTICAL: 0  ??$find@PBVCANavQuadTreeNode@@@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNo
+0x00BAC720 copies compared: 1, not IDENTICAL: 0  ?_M_insert_overflow@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVC
+total not IDENTICAL: 0
+
+0x006DEEE0 and 0x00BAC800 only reference 0x006B93A0 and 0x00BAC720; they define no copy.
+The full census of definers is gate step 6b (strongdef_check).
