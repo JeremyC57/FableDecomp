@@ -1,0 +1,9 @@
+006250b0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+006250b0.obj ??_7CParentDefClassBase@@6B@ retail 01230cbc slots 25 OK notes 0
+  0 OK 004303f0 ??_ECParentDefClassBase@@UAEPAXI@Z ??_G bytes EQ (54)
+006250b0.obj ??_7CUIStateDef@NUISystem@@6B@ retail 0125871c slots 25 BAD notes 0
+  0 OK 00625160 ??_ECUIStateDef@NUISystem@@UAEPAXI@Z ??_G bytes EQ (70)
+  RETAIL_LONGER next dword 00720050 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 25, 25 emitted (our table is short)
+GATE2 BAD

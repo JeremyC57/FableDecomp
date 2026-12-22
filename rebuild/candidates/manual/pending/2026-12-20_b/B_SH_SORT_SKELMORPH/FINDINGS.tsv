@@ -1,0 +1,3 @@
+address	source	move	note
+00471f97	tracker	split_unknown->split_fixable	measured by the build tracker check (0x0067C6D0 and 0x0067C9F0 bind its STLport name; its self spells the allocator as a struct, and 0x00471F60 keeps the stand-in); listed in EXPECTED_MOVES
+0125871c	tracker	rtti_conflict->split_fixable	measured by the build tracker check (0x006250B0 binds the vtable of NUISystem::CUIStateDef by its PDB name; 0x00630350 keeps the spelling without the namespace); listed in EXPECTED_MOVES
