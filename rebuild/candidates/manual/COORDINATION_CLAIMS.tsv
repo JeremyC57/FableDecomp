@@ -2614,3 +2614,4 @@ date	account	item	kind	status	note
 2026-12-22	B	0047d78b,00662430,006d41f0,006fd330	naming	claimed	freed by A on 2026-12-22 07:00 UTC (old claims of A that were never closed)
 2026-12-22	B	0046efb8,007355f0,0081be80	naming	released	left out of the planned kits while A has them in NE3_STL_1, GEN5 repair rows and NE3_NR6_A
 2026-12-22	B	00667450,007317d0,0079acc0,0079b6f0,007af0f0,007dd540,007f0b10,007fb6a0,007fb870,007fbb00,007fbe50,0080f5e0,0080f870,0080fad0,00845350,008455c0,008b74d0,008b8d30,008c0ea0,008c0fb0,008c1f70,008c4170,008c4b80,008c8180,008c8380,008c8550,008c87a0,008c9a40,008c9fe0,008ca310,008cb940,008d9870,008d9e30,008da0f0,008dacb0,008db620,008ddad0,008ddd70,008dec80,008e7a00,008eacb0,008ec260,008ec320	naming	claimed	sheets EFFECTSDEF_1 and EFFECTSDEF_2 (strong copies of CSpecialEffectsDef::GetEffectFromString)
+2026-12-22	B	009f5d70	naming	claimed	caller of 009f6fe0, for the last kit of builder B4
