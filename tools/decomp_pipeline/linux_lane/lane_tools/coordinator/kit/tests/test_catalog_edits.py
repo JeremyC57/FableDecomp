@@ -24,6 +24,9 @@ class T(unittest.TestCase):
     def test_remove_grade_and_record(self):
         r = self.run_kit('00cb0c10\tGrade\ttoolchain_library\t-\n', '00CB0C10\t_t@20\ta compiled function\n')
         self.assertEqual(r, (None, CAT.replace("        Grade = 'toolchain_library'\n", ''), LIB.replace('00cb0c10\t6\tw.lib\tW.dll\t_t@20\n', '')))
+    def test_library_row_to_compiled(self):   # no PassPattern in the block: Source, TestSource, PassPattern in the order of the lines
+        r = self.run_kit('00cb0c10\tSource\ta.cpp\tc.cpp\n00cb0c10\tGrade\ttoolchain_library\t-\n00cb0c10\tTestSource\t-\tt.cpp\n00cb0c10\tPassPattern\t-\tp PASS\n')
+        self.assertEqual(r, (None, CAT.replace("Source = 'a.cpp'\n        Grade = 'toolchain_library'\n", "Source = 'c.cpp'\n        TestSource = 't.cpp'\n        PassPattern = 'p PASS'\n"), LIB))
     def test_crlf(self):   # the real catalog has CRLF line ends
         t = CAT.replace('\n', '\r\n'); r = dict(address='00cb0c10', field='Grade', old='toolchain_library', new='-')
         self.assertEqual(C.edit(t, [r]), CAT.replace("        Grade = 'toolchain_library'\n", '').replace('\n', '\r\n'))
