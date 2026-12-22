@@ -1,0 +1,22 @@
+006fb1c0 EQUAL LEAFEQ PASS (52 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+006fb200 EQUAL LEAFEQ PASS (48 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006fc130 EQUAL LEAFEQ PASS (248 bytes, 7 relocations, map 3 lines) | NEQ at HEAD 2, new 0
+006fc520 EQUAL LEAFEQ PASS (72 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006fcc80 EQUAL LEAFEQ PASS (145 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+0086ab10 EQUAL LEAFEQ PASS (52 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0086ab50 EQUAL LEAFEQ PASS (48 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0086b900 EQUAL LEAFEQ PASS (200 bytes, 10 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0086d370 EQUAL LEAFEQ PASS (248 bytes, 7 relocations, map 3 lines) | NEQ at HEAD 2, new 0
+0086d7d0 EQUAL LEAFEQ PASS (72 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+009c8660 EQUAL LEAFEQ PASS (154 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+009c9cc0 EQUAL LEAFEQ PASS (50 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+009ca530 EQUAL LEAFEQ PASS (45 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+009cac00 EQUAL LEAFEQ PASS (50 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+009cad20 EQUAL LEAFEQ PASS (249 bytes, 7 relocations, map 3 lines) | NEQ at HEAD 2, new 0
+009cb5c0 EQUAL LEAFEQ PASS (245 bytes, 4 relocations, map 3 lines) | NEQ at HEAD 1, new 0
+009cb790 EQUAL LEAFEQ PASS (57 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+009ee0a0 EQUAL LEAFEQ PASS (86 bytes, 2 relocations, map 1 lines) | NEQ at HEAD 1, new 0
+009ee100 EQUAL LEAFEQ PASS (82 bytes, 2 relocations, map 1 lines) | NEQ at HEAD 1, new 0
+009efa50 EQUAL LEAFEQ PASS (299 bytes, 7 relocations, map 5 lines) | NEQ at HEAD 1, new 0
+00a55500 EQUAL LEAFEQ PASS (151 bytes, 4 relocations, map 3 lines) | NEQ at HEAD 1, new 0
+LEAFEQ 21 rows, 0 not equal

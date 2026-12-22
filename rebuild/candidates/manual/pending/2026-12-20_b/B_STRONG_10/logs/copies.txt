@@ -1,0 +1,16 @@
+home copy_in verdict symbol
+009ca530 009cb5c0 IDENTICAL ??$__uninitialized_copy@PAVCDataBankGroupEntry@NGameText@@PAV12@@std@@YIPAVCDataBankGroupEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
+009cac00 009cb5c0 IDENTICAL ??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z
+009c9cc0 009cad20 IDENTICAL ??$__uninitialized_fill_n@PAVCTextTag@NGameText@@IV12@@std@@YIPAVCTextTag@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z
+009ca190 009cad20 IDENTICAL ??$__uninitialized_copy@PAVCTextTag@NGameText@@PAV12@@std@@YIPAVCTextTag@NGameText@@PAV12@00ABU__false_type@0@@Z
+006fb1c0 006fc130 IDENTICAL ??$__uninitialized_copy@PAU?$pair@VCCharString@@M@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@00ABU__false_type@0@@Z
+006fb1c0 006fcc80 IDENTICAL ??$__uninitialized_copy@PAU?$pair@VCCharString@@M@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@00ABU__false_type@0@@Z
+006fb1c0 00a55500 IDENTICAL ??$__uninitialized_copy@PAU?$pair@VCCharString@@M@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@00ABU__false_type@0@@Z
+006fb200 006fc130 IDENTICAL ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@M@std@@IU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@IABU10@ABU__false_type@0@@Z
+006fb200 006fcc80 IDENTICAL ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@M@std@@IU12@@std@@YIPAU?$pair@VCCharString@@M@0@PAU10@IABU10@ABU__false_type@0@@Z
+006fc130 006fcc80 IDENTICAL ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@M@2@ABU32@ABU__false_type@2@I_N@Z
+0086ab10 0086d370 IDENTICAL ??$__uninitialized_copy@PAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@@std@@YIPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@00ABU__false_type@0@@Z
+0086ab50 0086d370 IDENTICAL ??$__uninitialized_fill_n@PAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@IV123@@std@@YIPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@PAV123@IABV123@ABU__false_type@0@@Z
+009ee0a0 009efa50 IDENTICAL ??$__uninitialized_copy@PAVCGenericVar@@PAV1@@std@@YIPAVCGenericVar@@PAV1@00ABU__false_type@0@@Z
+009ee100 009efa50 IDENTICAL ??$__uninitialized_fill_n@PAVCGenericVar@@IV1@@std@@YIPAVCGenericVar@@PAV1@IABV1@ABU__false_type@0@@Z
+COPIES 14, 0 not IDENTICAL
