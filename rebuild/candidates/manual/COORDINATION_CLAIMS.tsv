@@ -2853,3 +2853,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00c400d0,00c6d150,00c71270,00c708a0	naming	claimed	B_LINKREPAIR_1: rows that share its sound tables and names
 2026-12-22	B	rebuild/include/engine/CSalHrtf.h	naming	claimed	B_LINKREPAIR_1: add-only opt-in FABLE_RETAIL_FILTER3D
 2026-12-22	B	rebuild/include/engine/SalMacroFx.h	naming	claimed	B_LINKREPAIR_1: new header, the three tables of SalMacroFx.obj
+2026-12-22	B	009f20b0,009f2310,009f2390,009f2400,009f2450,009f2500,009f2610,009f2920	naming	claimed	B_LINKREPAIR_2: rows that bind CMemoryAllocator::AllocatorInfo
