@@ -178,19 +178,8 @@ def tokens(sym):
     return [m.group(1)] if m else []
 bysrc = {}
 for x, kv in ent.items(): bysrc.setdefault('rebuild/src/compiled/' + kv.get('Source', '-'), set()).add(x)
-namers_cache = {}
-def namers(tok):
-    """the catalog rows whose source names tok or includes a header under rebuild/include that names it (closed over includers)"""
-    if tok in namers_cache: return namers_cache[tok]
-    g = lambda args: subprocess.run(['grep', '-rl'] + args, capture_output=True, text=True).stdout.split()
-    hs = {os.path.basename(x) for x in g(['-w', tok, 'rebuild/include'])}; files = set(g(['-w', tok, 'rebuild/src/compiled']))
-    while hs:
-        more = {os.path.basename(x) for x in g(['-E', '#include *[<"]([^">]*/)?(%s)[">]' % '|'.join(re.escape(h) for h in sorted(hs)), 'rebuild/include'])}
-        if more <= hs: break
-        hs |= more
-    if hs: files |= set(g(['-E', '#\\s*include *[<"]([^">]*/)?(%s)[">]' % '|'.join(re.escape(h) for h in sorted(hs)), 'rebuild/src/compiled']))
-    namers_cache[tok] = set().union(*[bysrc.get(f, set()) for f in files]) if files else set()
-    return namers_cache[tok]
+import namers as NM
+namers = NM.Namers(bysrc)   # the rows whose source names a token, or includes a header that names it (namers.py; one pass over the tree)
 census = os.environ.get('CENSUS_CACHE') or os.path.join(os.environ.get('S', ''), 'census', 'cache')
 callers = {}; uncached = set()
 if newself:
@@ -214,6 +203,7 @@ if newself:
 # binder list above holds only callers; a pick-any copy a unit emits from its own `??_G` / vftable (the 8 Maze parents' copies of
 # `??1CAIStateGroup_MazeBase@@UAE@XZ`, N1_MZB: 0 candidates read) is no caller, and land_check does not pass --wide.
 # STRONGDEF_NO_DEFINERS=1 turns it off (the test's control).
+namers.prime([t_ for _, y in newself for t_ in tokens(y)])
 defsby = {}
 if newself and os.environ.get('STRONGDEF_NO_DEFINERS') != '1':
     sf = os.path.join(out, 'NEWSELF_SYMBOLS.txt'); od = os.path.join(out, 'newself_definers'); os.makedirs(od, exist_ok=True)
