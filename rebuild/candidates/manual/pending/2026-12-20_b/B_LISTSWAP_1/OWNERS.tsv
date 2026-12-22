@@ -1,0 +1,14 @@
+address	leaf
+004b8940	??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+004b96f0	??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+004e0064	?CTCTargetingAI_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+004e0080	??1CTCTargetingAI@@UAE@XZ
+004e0122	?CTCThingOwner_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+004e1261	?CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+004e1437	??1CTCKraken@@QAE@XZ
+004e1856	??1CTCAISummon@@UAE@XZ
+004e74f8	?_Dest_val_CSymbolInfo___@@YIXPAUPairType@@@Z
+0065b598	??1CTCVillage@@UAE@XZ
+006af080	?CTCRegionFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+006d58f0	?CTCFollowed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+00944730	?IsRunnable@CAIStateGroup_WorkSawingWood@@MAE_NXZ

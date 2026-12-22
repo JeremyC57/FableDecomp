@@ -6,9 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?FreeBuffer@CPointerArrayOwner_0059ac77@@QAEXXZ.
 // Model: the caller 0x005954AD's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1f209eb7c7).
-// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-//   0x005959AB binds this address as ??1?$deque@PAVCComponent@NUISystem@@@std@@QAE@XZ
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at ed8d2e285b).
 #define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
 #define FABLE_RETAIL_COBSERVER_DESTRUCTOR
 #define FABLE_RETAIL_CMANAGER_CLEAR
