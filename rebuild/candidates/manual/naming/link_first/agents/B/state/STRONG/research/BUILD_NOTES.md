@@ -115,3 +115,17 @@
 - LHNETWORKLIB part 2 waits: A is asked whether four referenced differing copies may be booked when today's rows hold strong duplicates.
 - OPEN_00C37BD0: a descriptive name is allowed (owner, 2026-11-25), listed in descriptive_names.tsv with its basis.
 - LIGHTNING (007a0d90 007a16f0 008023a0) goes to B7 after B_STRONG_35.
+
+## 2026-12-22 06:20 rulings on B5's sheets
+- 008e7040 belongs to the MELEEABIL kit; 00af5430 and 00af5770 to the PARTICLESYSTEM kit (both moved out of B7's lane).
+- The three new header opt-ins (TRIANGLE, BACKINS, PARTICLESYSTEM; texts in each sheet's src/HEADER_*.txt) go inside the kit that uses them: off by default, every other includer unchanged (HDR_AS_HEAD in the gate), listed in the README.
+
+## 2026-12-22 06:06 A's answers
+- PUSHBACK_IPTR: never an empty `class CBaseObject { };`. First engine/CThing.h; else derive the row's own CThing from the real base (engine/CBaseObject.h, opt-in FABLE_RETAIL_BASE_OBJECT for the polymorphic form); if neither matches, leave the row out and list what differs.
+- ctxdef: 00591b7f 00594c10 00594e15 are released to B. 00594e15 is its own row, not a thin row (A's thin try gave a differing pick-any copy).
+- 00401400 `??_I`: the compiler emits it, as landed 004038c0 does for `??_H`: the source destroys an array (member array or delete[]) of a shared-header class with a destructor, /O2 /Oy, no /GX. Self `??_I@YGXPAXIHP6EX0@Z@Z`, ordinary pick-any home. No table-only line.
+- LHNETWORKLIB part 2 (toLowerCase, StartsWith, GetHeader in 0083f650 0083fce0 00840b60): no debt line for a referenced differing copy. First only declare them there; else make the copy equal (optimize setting in force where it is DEFINED; template member: the setting at the end of the unit). A row that fails both ways stays out, with the measurement.
+
+## 2026-12-22 06:20 measured (SR13): which fix for a differing inline copy
+- Ordinary inline or member of a non-template class: move the size pragma below the includes (0057df85, operator!= 18 -> 22 bytes, equal). Template instance: make that member declaration-only (R4b); moving the pragma does not help (0064a3ed). A row-end optimize("", on) only if every template copy it changes ends up equal (R-NF409-2).
+- 00451b07 is ~_Rb_tree (its callers built from the shared headers reference that).
