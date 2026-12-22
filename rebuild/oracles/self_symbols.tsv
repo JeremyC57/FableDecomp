@@ -24021,6 +24021,7 @@ address	symbol	status	leaf_given
 00ca6bc0	?BreakConnect@CBaseRenderer@@UAEJXZ	RELOCATION_MATCH	?BreakConnect@CBaseRenderer@@
 00ca6e10	?Receive@CBaseRenderer@@UAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	Receive
 00ca6f90	?SendEndOfStream@CBaseRenderer@@UAEJXZ	RELOCATION_MATCH	?SendEndOfStream@CBaseRenderer@@
+00ca7200		LIBRARY_MATCH	??1CRendererInputPin@@UAE@XZ
 00ca7500	?NonDelegatingQueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CBaseFilter@@
 00ca7620	?GetClassID@CBaseFilter@@UAGJPAUGUID@@@Z	MATCH	?GetClassID@CBaseFilter
 00ca7680	?SetSyncSource@CBaseFilter@@UAGJPAUIReferenceClock@@@Z	RELOCATION_MATCH	SetSyncSource

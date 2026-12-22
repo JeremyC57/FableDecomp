@@ -1,0 +1,2 @@
+address	name	evidence
+00ca7200	CRendererInputPin::~CRendererInputPin	B_DSHOW_2 (account B): strmbase-dxsdk-sum2004 BaseClasses/renbase.cpp section ??1CRendererInputPin@@UAE@XZ (lib_verify --source MATCH); was _global::TailJmp__CVolume_00ca8940_00ca7200

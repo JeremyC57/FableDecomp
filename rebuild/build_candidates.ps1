@@ -77897,10 +77897,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca7200'
-        Module = '_global'
-        Source = '00/ca/CVolume_ReleaseVolume_00ca7200.cpp'
-        TestSource = '00/ca/CVolume_ReleaseVolume_00ca7200_test.cpp'
-        PassPattern = 'PASS_00ca7200'
+        Module = 'CRendererInputPin'
+        Source = '00/ca/CRendererInputPin_CRendererInputPin_00ca7200.cpp'
+        Grade = 'toolchain_library'
     }
     [pscustomobject]@{
         Address = '00ca85e0'
