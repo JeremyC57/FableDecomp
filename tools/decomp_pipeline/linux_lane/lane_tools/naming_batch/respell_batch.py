@@ -410,9 +410,9 @@ def build(a):
                 HDRC[c_] = [h_ for h_ in HDRS if pat.search(HDRT.setdefault(h_, open(h_, errors='replace').read()))]
             return HDRC[c_]
         pk = os.path.join(LT, 'pk_all/pk_all.py')
-        def neq_of(obj, row, leaf):   # pk_all --leaf NEQ copies, or None when pk_all fails (rc must be 0 and the TSV non-empty)
+        def neq_of(obj, row, leaf, strict=True):   # pk_all --leaf NEQ copies, or None when pk_all fails (rc must be 0, the TSV non-empty, and the leaf in the object)
             r_ = sh(['python3', '-I', '-B', pk, obj, row, '--leaf=' + leaf, '--tsv'])
-            if r_.returncode != 0 or not r_.stdout.strip(): return None
+            if r_.returncode != 0 or not r_.stdout.strip() or (strict and not leaf_named(r_.stdout, leaf)): return None
             return {(q[2], q[-1]) for q in (l.split('\t') for l in r_.stdout.splitlines()) if q and q[0] in ('NEQ', 'NEQ_AMBIG') and len(q) > 2}
         def head_obj(row, tag):   # the row's HEAD object (its HEAD text compiled at its own path; the worktree text restored)
             ob = O + '/%s.%s.obj' % (row, tag)
@@ -571,7 +571,7 @@ def build(a):
             gn = nn - hn; dbt = []
             if gn:   # (standing ruling: a thin row may book its parent TU's existing NEQ pick-any debt with PK_DEBT lines when each copy is
                      #  comdat_cmp IDENTICAL to the emitter's own HEAD copy; a T3 line names the parent's copy to fix)
-                pho = head_obj(par, 'hparent'); pn = neq_of(pho, o, nl) if pho else None
+                pho = head_obj(par, 'hparent'); pn = neq_of(pho, o, nl, False) if pho else None
                 if pn is None: revert('hthin: pk_all failed on the parent HEAD object'); continue
                 if gn - pn: revert('hthin: pk_all: NEQ pick-any copy %s new in the thin home TU (not the parent\'s HEAD debt)' % sorted(gn - pn)[0][1][:70]); continue
                 for ad_, s_ in sorted(gn):
@@ -626,7 +626,7 @@ def build(a):
                 revert('gthin: the row source is not the thin form (comments plus the one include of the home)'); continue
             r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, gl[o], gl[o], lf])
             if r2.returncode != 0: revert('gthin: thin row ??_G leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
-            hn, nn, hh = neq_of(ho, o, gl[o]), neq_of(no, o, gl[o]), neq_of(head_obj(hm, 'ghome') or ho, o, gl[o])
+            hn, nn, hh = neq_of(ho, o, gl[o]), neq_of(no, o, gl[o]), neq_of(head_obj(hm, 'ghome') or ho, o, gl[o], False)
             if hn is None or nn is None or hh is None: revert('gthin: pk_all failed on the thin row'); continue
             if nn - hn - hh: revert('gthin: pk_all: NEQ pick-any copy %s new in the thin row TU' % sorted(nn - hn - hh)[0][1][:70]); continue
             ok.append(o); leafeq.append((o, gl[o], gl[o])); continue
@@ -675,6 +675,8 @@ def build(a):
         sm = dict((x, p) for x, p, _ in mp); hl = P_.get(o + '#self') or ''; nl = sm.get(hl, hl)
         pk = os.path.join(LT, 'pk_all/pk_all.py')
         hk = sh(['python3', '-I', '-B', pk, ho, o, '--leaf=' + hl, '--tsv']).stdout; nk = sh(['python3', '-I', '-B', pk, no, o, '--leaf=' + nl, '--tsv']).stdout
+        lost = [w for w, x, lf_ in (('HEAD', hk, hl), ('new', nk, nl)) if not leaf_named(x, lf_)]
+        if lost: revert('pk_all: the row\'s own function is not in the %s object under the leaf given (%s): pk_all graded another function' % (lost[0], (hl if lost[0] == 'HEAD' else nl)[:90])); continue
         neq = lambda txt, m: {(q[2], m.get(q[-1], q[-1])) for q in (l.split('\t') for l in txt.splitlines()) if q and q[0] == 'NEQ' and len(q) > 2}
         gained = sorted(neq(nk, {}) - neq(hk, {}))   # not mapped: a NEQ copy the respell renames counts as gained (n06's reading of the gate)
         # (N1_TOOLS2) a moved X (its body now defined here) is read by pk_all against X's HEAD address, the target it no longer names; its
@@ -1042,6 +1044,12 @@ def emitter_obj(row, O, ent, hdrs):
         open(sp_, 'wb').write(cur)
         for h in hdrs: open(h, 'wb').write(hnew[h])
     return ob if okc else None
+
+def leaf_named(txt, leaf):
+    """True when pk_all's `# leaf` line names the leaf that was asked for (its --leaf is a substring; the ?A0x digits follow the build path). For a
+    leaf that names no function pk_all falls back to the largest one without an error (account B, 0x0071CF70, 2026-12-22), as gate step 5 checks too."""
+    m = re.search(r'^# leaf (\S+)', txt, re.M); an = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)
+    return not leaf or bool(m and an(leaf) in an(m.group(1)))
 
 def pk_debt_check(o, sym, new_obj, new_src, emitter, ent, emit_obj):
     """'' when the gained copy sym of row o may be booked as debt against emitter (coordinator ruling 2026-12-18), else the reason"""

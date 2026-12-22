@@ -78,7 +78,7 @@ class Cap(unittest.TestCase):
 class Gate(unittest.TestCase):
     def test_G1_land_check_passes_the_map(self):
         t = open(os.path.join(KT, 'land_check.sh')).read()
-        self.assertIn('lmap.py $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv', t)
+        self.assertIn('lmap.py --tables $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv', t)
         self.assertIn('lmap.py $L/own_head/$a.obj $L/own_leq/$a.obj $L/own_leq/lkey_$a.tsv', t)
         self.assertNotIn('len(calls) <= 2', open(os.path.join(HERE, 'respell_batch.py')).read())
 
