@@ -28,3 +28,5 @@ LF link-first kit. Built with `respell_batch.py prep / build --headers` (hand ro
 ## Landing
 - Queue subject: `land: Eleven template-instance stand-ins whose callers carry row-local models become explicit instantiations of the spellings those callers bind and emit, 11 rows, 11 tracker moves (LF kit LF23_TINST_B1R)`
 - Body: `Template helpers take the names their callers already use, generated from the callers' own declarations; rows that copy a caller's local class model are listed for cleanup. Built at 6e4e3690ea: 11 tracker moves expected (EXPECTED_MOVES.tsv).`
+
+**After the first gate run (2026-12-22).** NOHOME_BOOK.tsv added: the scalar deleting destructor of CParticleUpdateParamDesc, reached through the vftable 0x0125FEE4, is booked at 0x006E1AD0 (graded EQ with pk_all). No source changed.
