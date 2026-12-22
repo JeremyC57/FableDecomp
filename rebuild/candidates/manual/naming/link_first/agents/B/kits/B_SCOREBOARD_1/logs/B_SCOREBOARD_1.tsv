@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0055fb80	B6	self	self	hand_port	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	0055fb80	
+00569c50	B6	binder	binder	hand_port	??0LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ	0055fb80	
+00569d30	B6	binder	binder	hand_port	??1LHHttpHeaderStatus@LHNetworkLib@@QAE@XZ	0055fb80	
+00840b60	B6	binder	binder	hand_port	?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z	0055fb80	
+0083efe0	B6	binder	binder	hand_port	?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	0055fb80	
+00840740	B6	binder	binder	hand_port	?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	0055fb80	
+008405f0	B6	binder	binder	hand_port	?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	0055fb80	

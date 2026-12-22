@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	??0CHttpResponse@LHNetworkLib@@QAE@XZ	00569c50	0055fb80	respell_batch B_SCOREBOARD_1: every binder of this spelling is respelt (0055fb80)
+delete	??1CHttpResponse@LHNetworkLib@@QAE@XZ	00569d30	0055fb80	respell_batch B_SCOREBOARD_1: every binder of this spelling is respelt (0055fb80)
+delete	?ParseResponseLine@LHHttp2@LHNetworkLib@@QAEJPAUCHttpResponse@2@@Z	00840b60	0055fb80	respell_batch B_SCOREBOARD_1: every binder of this spelling is respelt (0055fb80)
+delete	?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAEJXZ	0083efe0	0055fb80	respell_batch B_SCOREBOARD_1: every binder of this spelling is respelt (0055fb80)
+delete	?ReceiveResponseHeaders@LHHttp2@LHNetworkLib@@QAEJXZ	00840740	0055fb80	respell_batch B_SCOREBOARD_1: every binder of this spelling is respelt (0055fb80)
+delete	?SendRequest@LHHttp2@LHNetworkLib@@QAEJXZ	008405f0	0055fb80	respell_batch B_SCOREBOARD_1: every binder of this spelling is respelt (0055fb80)

@@ -3032,3 +3032,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 8 of 8 rows recompiled. The differing copies left in 0x006CD890 (0x004DF532, 0x006CD2F0) and 0x00836260 (0x004ACB50) are at HEAD too.
   Please look at: 0x00EC2240 loses a strong copy of 0x00CDE280, and the callers of 0x00513160 lose their stand-in bodies (two of them strong).
   Order: none against the other waiting kits. B_NAVIF_1 (0x006CD970 and six more) follows after this one.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SCOREBOARD_1, 8 rows, 6 tracker moves (all agree_pdb), no header edit, Option S: eight thin rows of 0x00560D00, which is not edited. Full gate PASS at 5d829ed97b, kit_tests 8 rows, 0 not PASS.
+  B's separate review: 8 of 8 rows recompiled, no differing copy.
+  Please look at: CATALOG_EDITS.tsv gives 0x0055F090, 0x0055F140 and 0x0055FB80 the parent's flags (/Gr); the test of 0x00560BB0 now compiles the unit's source itself, with unchanged checks.
+  Left on purpose: UpdateTransaction (0x0055FB80) becomes private, as in both PDBs; five callers (0x00561450 0x005615C0 0x00561980 0x00561DC0 0x005621B0) keep the public spelling until B's LHSTRING kit moves them into the same file.
