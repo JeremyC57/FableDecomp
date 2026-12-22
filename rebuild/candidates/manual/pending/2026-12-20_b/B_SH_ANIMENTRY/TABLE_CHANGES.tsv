@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	?Dtor@CFlash@@QAEXH@Z	00451c83	00454404	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (00454404)
+delete	?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z	00749ac0	007498e0	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (007498e0)
+delete	?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@VCPlayerGuiDef@@@@@Z	004858b7	0047d5a3	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (0047d5a3)
+delete	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z	007cd760	008e6690	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (008e6690,008e6bb0,008e6c90)
+delete	?__copy@std@@YIPAU?$pair@KVCAnimationEntry@@@1@PBU21@0PAU21@ABUrandom_access_iterator_tag@1@PAH@Z	005e18b0	005e2c20	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (005e2c20)
+delete	?__copy_backward@std@@YIPAU?$pair@KVCAnimationEntry@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z	005e0e70	005e2c20	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (005e2c20)
+delete	?__destroy_aux@@YIXPAU?$pair@KVCAnimationEntry@@@@0ABU__false_type@@@Z	00454404	005e2b30	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (005e2b30)
+delete	?__destroy_aux@std@@YIXPAU?$pair@KVCAnimationEntry@@@1@0ABU__false_type@1@@Z	00454404	005e2c20	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (005e2c20)
+delete	?__destroy_aux@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@1@@Z	00a43f80	00a440f0	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (00a440f0)
+delete	?__uninitialized_copy@@YIPAU?$pair@KVCAnimationEntry@@@@PAU1@00ABU__false_type@@@Z	005e16f0	005e2b30	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (005e2b30)
+delete	?__uninitialized_copy@std@@YIPAU?$pair@KVCAnimationEntry@@@1@PBU21@0PAU21@ABU__false_type@1@@Z	005e16f0	005e2c20	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (005e2c20)
+delete	?equal_range@CVertexGroupTree@@QAE?AUSIteratorPair@@ABQAX@Z	005d8676	00ad9470	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (00ad9470)
+delete	?erase@CVertexGroupTree@@QAEXUCNodeIterator@@0@Z	005d8561	00ad9470	respell_batch B_SH_ANIMENTRY: every binder of this spelling is respelt (00ad9470)
+add	??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z	00451c83	00454404	respell_batch B_SH_ANIMENTRY: the PDB spelling, bound by 00454404
+add	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	004858b7	0047d5a3	respell_batch B_SH_ANIMENTRY: the PDB spelling, bound by 0047d5a3
+add	?reserve@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z	005e2b30	005e2b30	respell_batch B_SH_ANIMENTRY: the PDB spelling, bound by 005e2b30
+add	??$_M_range_insert@PAU?$pair@KVCAnimationEntry@@@std@@@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@1@00ABUforward_iterator_tag@1@@Z	005e2c20	005e2c20	respell_batch B_SH_ANIMENTRY: the PDB spelling, bound by 005e2c20
+add	??$GetDef@VCThingNoiseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingNoiseDef@@@@@Z	00749ac0	007498e0	respell_batch B_SH_ANIMENTRY: the PDB spelling, bound by 007498e0
+add	??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@AAVCThingCreatureBase@@0J@Z	008e6bb0	008e6bb0	respell_batch B_SH_ANIMENTRY: the PDB spelling, bound by 008e6bb0
+add	??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@AAVCThingCreatureBase@@J@Z	008e6c90	008e6c90	respell_batch B_SH_ANIMENTRY: the PDB spelling, bound by 008e6c90

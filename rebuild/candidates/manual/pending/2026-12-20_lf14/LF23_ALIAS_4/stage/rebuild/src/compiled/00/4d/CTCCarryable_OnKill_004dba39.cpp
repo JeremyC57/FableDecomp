@@ -6,7 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
 // Model: the caller 0x004E4C16's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 // Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 //   0x004DD3AD binds this address as ?CActiveFile_helper_004dba39@@YIXPAUCActiveFile@@@Z
 #define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY

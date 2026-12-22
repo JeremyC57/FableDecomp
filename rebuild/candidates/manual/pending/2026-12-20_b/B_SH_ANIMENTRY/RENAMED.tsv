@@ -1,0 +1,12 @@
+old_symbol	target
+?Destroy_range_flash@@YIXPAUCFlash@@0PAUAllocTag@@@Z	00454404
+?GetDef_004858b7@CDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	004858b7
+?CopyBackward_PairULongAnimationEntry_005e0e70@@YIPAUPairULongAnimationEntry@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	005e0e70
+?UninitCopy_PairULongAnimationEntry_005e16f0@@YIPAU?$pair@KVCAnimationEntry@@@std@@PBU12@0PAU12@ABU__false_type@@@Z	005e16f0
+?reserve@?$vector@U?$pair@KVCAnimationEntry@@@@@@QAEXI@Z	005e2b30
+??$_M_range_insert@PBU?$pair@KVCAnimationEntry@@@std@@@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@1@PBU21@1ABUforward_iterator_tag@1@@Z	005e2c20
+?GetDef_00749ac0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00749ac0
+?GetDef_007cd760@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	007cd760
+??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z	008e6bb0
+??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@PAVCThingCreatureBase@@J@Z	008e6c90
+?Destroy_StringRecordVector_00a43f80@@YIXPAUSStringRecordVector_00a43f80@@0ABU__false_type@@@Z	00a43f80

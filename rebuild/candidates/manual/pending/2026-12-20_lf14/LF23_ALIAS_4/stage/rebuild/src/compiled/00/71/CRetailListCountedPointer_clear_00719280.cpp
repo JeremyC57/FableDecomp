@@ -6,7 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?clear@CRetailList_CountedPointer@@QAEXXZ.
 // Model: the caller 0x00719C70's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 // Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 //   0x007193A0 binds this address as ?clear@list_T_007193a0@std@@QAEXXZ
 // Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).

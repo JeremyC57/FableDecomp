@@ -2970,3 +2970,8 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_SOUNDDEF_1, 13 rows, 5 tracker moves, no header edit, Option S: 0x0066BD00 and 0x0066BDF0 are thin rows of 0x0066BC10. Full gate PASS at 3e3f5ba7ae, kit_tests 13 rows, 0 not PASS; step 6b counts 64 definers, 64 identical.
   B's separate review: 13 of 13 rows recompiled. Differing pick-any copies in 0x0077A180, 0x00779EF0 and 0x006E0BE0, none of them called (README, "Differing copies" and "0x0077A180").
   Please look at: 0x0065F604 turns from strong to pick-any; one new PK_DEBT line, the uncalled iterator operator++ copy in 0x0077A180, identical to the copy that landed 0x006CF530 has.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_ANIMENTRY, 16 rows, 10 tracker moves, ONE HEADER EDIT, no Option S. Full gate PASS at da7ce45014, kit_tests 16 rows, 0 not PASS; step 6b pre-check 13 definers, 13 identical.
+  B's separate review: 16 of 16 rows recompiled. Differing pick-any copies in 0x005E0E70 and 0x007498E0, both at HEAD too (README, "Differing copies").
+  Header: engine/CAnimationEntry.h gets the opt-in FABLE_RETAIL_CANIMATIONENTRY_ASSIGN_SIZE_BODY, off by default, used by 0x005E2C20 only. The gate checked 159 includers; only that kit row differs.
+  Please look at: 0x008E6BB0 and 0x008E6C90 now emit the full 70-slot vtable (GATE2 OK; BAD at HEAD); 0x00451C83 and 0x005E2B30 end in split_fixable.

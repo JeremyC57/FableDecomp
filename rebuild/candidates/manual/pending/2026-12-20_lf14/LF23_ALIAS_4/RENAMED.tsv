@@ -9,7 +9,6 @@ old_symbol	target
 ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	004dbcd4
 ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	004e8212
 ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	00558aa0
-?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	00579ecc
 ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	00615360
 ?clear@CRetailList_CountedPointer@@QAEXXZ	00719280
 ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	00827e40

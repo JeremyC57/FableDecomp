@@ -1,0 +1,11 @@
+00405c10 P IDENTICAL ??2@YAPAXIPAX@Z 005e16f0,005e2b30,005e2c20
+00410de0 P IDENTICAL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z 008e6690
+00415d70 P IDENTICAL ?GetString@CDefString@@QBE?AVCCharString@@XZ 008e6690,008e6bb0,008e6c90
+00471a09 C1 DIFFERENT ??4CAnimationEntry@@QAEAAV0@ABV0@@Z 005e0e70,005e2c20
+005d8676 P IDENTICAL ?equal_range@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$all 00ad9470
+005e0e20 P IDENTICAL ??4?$pair@KVCAnimationEntry@@@std@@QAEAAU01@ABU01@@Z 005e0e70,005e2c20
+005e18b0 P IDENTICAL ??$__copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00 005e2c20
+007cd6d0 P IDENTICAL ?Release@?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QAEXXZ 007cd760,008e6690,008e6bb0,008e6c90
+007cd700 P IDENTICAL ??1?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QAE@XZ 008e6690,008e6bb0,008e6c90
+008e6e90 U IDENTICAL ??_GCCreatureAction_CastStrengthMultiStrikeProper@@UAEPAXI@Z 008e6bb0,008e6c90
+00a43e80 P IDENTICAL ??_GCLipSyncFrameData@@QAEPAXI@Z 00a43f80,00a440f0

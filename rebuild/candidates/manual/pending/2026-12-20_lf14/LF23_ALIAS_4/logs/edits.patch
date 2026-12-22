@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_004518a0.cpp b/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_004518a0.cpp
-index efebe5ac9d..fcb47e6f03 100644
+index efebe5ac9d..0c5920c4d0 100644
 --- a/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_004518a0.cpp
 +++ b/rebuild/src/compiled/00/45/CActiveFile_OnReadFinished_004518a0.cpp
 @@ -1,11 +1,52 @@
@@ -23,7 +23,7 @@ index efebe5ac9d..fcb47e6f03 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z.
 +// Model: the caller 0x00455DFF's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CCHARSTRING
@@ -68,7 +68,7 @@ index efebe5ac9d..fcb47e6f03 100644
 +#pragma optimize("s", on)
 +template  std::_Rb_tree<ECombatCreatureType, std::pair<ECombatCreatureType const, long>, std::_Select1st<std::pair<ECombatCreatureType const, long> >, std::less<ECombatCreatureType>, std::allocator<std::pair<ECombatCreatureType const, long> > >::~_Rb_tree<ECombatCreatureType, std::pair<ECombatCreatureType const, long>, std::_Select1st<std::pair<ECombatCreatureType const, long> >, std::less<ECombatCreatureType>, std::allocator<std::pair<ECombatCreatureType const, long> > >();
 diff --git a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db748.cpp b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db748.cpp
-index d00a4f979f..4945ddd71e 100644
+index d00a4f979f..d4a7c58519 100644
 --- a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db748.cpp
 +++ b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db748.cpp
 @@ -1,26 +1,17 @@
@@ -80,7 +80,7 @@ index d00a4f979f..4945ddd71e 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
 +// Model: the caller 0x004E4326's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x004DD118 binds this address as ?Helper_4db748@@YIXPAUCActiveFile@@@Z
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
@@ -116,7 +116,7 @@ index d00a4f979f..4945ddd71e 100644
 \ No newline at end of file
 +template void std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long> >, std::less<EQuestCardPrerequisite>, std::allocator<std::pair<EQuestCardPrerequisite const, long> > >::clear();
 diff --git a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db795.cpp b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db795.cpp
-index 9564376a4f..117a770a18 100644
+index 9564376a4f..d3f8ba7655 100644
 --- a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db795.cpp
 +++ b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db795.cpp
 @@ -1,26 +1,17 @@
@@ -128,7 +128,7 @@ index 9564376a4f..117a770a18 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
 +// Model: the caller 0x004E54CC's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x004DD159 binds this address as @helper_4db795@4
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
@@ -164,7 +164,7 @@ index 9564376a4f..117a770a18 100644
 \ No newline at end of file
 +template void std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long> >, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, long> > >::clear();
 diff --git a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db99f.cpp b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db99f.cpp
-index 7d6a7c57e4..9cf14df852 100644
+index 7d6a7c57e4..e815c57a50 100644
 --- a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db99f.cpp
 +++ b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004db99f.cpp
 @@ -1,26 +1,20 @@
@@ -176,7 +176,7 @@ index 7d6a7c57e4..9cf14df852 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
 +// Model: the caller 0x004EC219's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x004DD32B binds this address as @base_ORF@4
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
@@ -215,7 +215,7 @@ index 7d6a7c57e4..9cf14df852 100644
 \ No newline at end of file
 +template void std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CDefString>, std::_Select1st<std::pair<EObjectAugmentationType const, CDefString> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CDefString> > >::clear();
 diff --git a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dba39.cpp b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dba39.cpp
-index 9637ffec91..2649b52eaf 100644
+index 9637ffec91..b8b9760005 100644
 --- a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dba39.cpp
 +++ b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dba39.cpp
 @@ -1,26 +1,17 @@
@@ -227,7 +227,7 @@ index 9637ffec91..2649b52eaf 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
 +// Model: the caller 0x004E4C16's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x004DD3AD binds this address as ?CActiveFile_helper_004dba39@@YIXPAUCActiveFile@@@Z
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
@@ -263,7 +263,7 @@ index 9637ffec91..2649b52eaf 100644
 \ No newline at end of file
 +template void std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long> > >::clear();
 diff --git a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbad3.cpp b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbad3.cpp
-index a92b1d5c84..afd1c1f7a8 100644
+index a92b1d5c84..26010b4487 100644
 --- a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbad3.cpp
 +++ b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbad3.cpp
 @@ -1,26 +1,16 @@
@@ -275,7 +275,7 @@ index a92b1d5c84..afd1c1f7a8 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
 +// Model: the caller 0x004E4EEC's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x004DD42F binds this address as ?Helper_4dbad3@@YIXPAUCActiveFile@@@Z
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
@@ -310,7 +310,7 @@ index a92b1d5c84..afd1c1f7a8 100644
 \ No newline at end of file
 +template void std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float> >, std::less<long>, std::allocator<std::pair<long const, float> > >::clear();
 diff --git a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbc87.cpp b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbc87.cpp
-index 833e17bc98..0f403f5f9b 100644
+index 833e17bc98..6c6d0ff110 100644
 --- a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbc87.cpp
 +++ b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbc87.cpp
 @@ -1,26 +1,17 @@
@@ -322,7 +322,7 @@ index 833e17bc98..0f403f5f9b 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
 +// Model: the caller 0x004E6520's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x004DD5AD binds this address as ?clear@list_T_004dd5ad@std@@QAEXXZ
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
@@ -358,7 +358,7 @@ index 833e17bc98..0f403f5f9b 100644
 \ No newline at end of file
 +template void std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float> >, std::less<EQuakeStrength>, std::allocator<std::pair<EQuakeStrength const, float> > >::clear();
 diff --git a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbcd4.cpp b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbcd4.cpp
-index 08f8d0d809..8197f64364 100644
+index 08f8d0d809..5de7920cdf 100644
 --- a/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbcd4.cpp
 +++ b/rebuild/src/compiled/00/4d/CTCCarryable_OnKill_004dbcd4.cpp
 @@ -1,26 +1,17 @@
@@ -370,7 +370,7 @@ index 08f8d0d809..8197f64364 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
 +// Model: the caller 0x004E6645's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x004DD5EE binds this address as ?clear@list_T_004dd5ee@std@@QAEXXZ
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
@@ -406,7 +406,7 @@ index 08f8d0d809..8197f64364 100644
 \ No newline at end of file
 +template void std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float> >, std::less<EQuakeLength>, std::allocator<std::pair<EQuakeLength const, float> > >::clear();
 diff --git a/rebuild/src/compiled/00/4e/CTCCarryable_OnKill_004e8212.cpp b/rebuild/src/compiled/00/4e/CTCCarryable_OnKill_004e8212.cpp
-index 0bf6ecdfb7..4c7af8e926 100644
+index 0bf6ecdfb7..94eebe28c5 100644
 --- a/rebuild/src/compiled/00/4e/CTCCarryable_OnKill_004e8212.cpp
 +++ b/rebuild/src/compiled/00/4e/CTCCarryable_OnKill_004e8212.cpp
 @@ -1,26 +1,20 @@
@@ -418,7 +418,7 @@ index 0bf6ecdfb7..4c7af8e926 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
 +// Model: the caller 0x004EC33E's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x004EB98F binds this address as ?clear@list_T_004eb98f@std@@QAEXXZ
 +#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
@@ -457,7 +457,7 @@ index 0bf6ecdfb7..4c7af8e926 100644
 \ No newline at end of file
 +template void std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CObjectAugmentationParticleSet>, std::_Select1st<std::pair<EObjectAugmentationType const, CObjectAugmentationParticleSet> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CObjectAugmentationParticleSet> > >::clear();
 diff --git a/rebuild/src/compiled/00/55/CGuiControlTreePane_SortTreeRecursively_00558aa0.cpp b/rebuild/src/compiled/00/55/CGuiControlTreePane_SortTreeRecursively_00558aa0.cpp
-index a67764b480..08f1705324 100644
+index a67764b480..b7f86419c5 100644
 --- a/rebuild/src/compiled/00/55/CGuiControlTreePane_SortTreeRecursively_00558aa0.cpp
 +++ b/rebuild/src/compiled/00/55/CGuiControlTreePane_SortTreeRecursively_00558aa0.cpp
 @@ -1,45 +1,15 @@
@@ -515,115 +515,15 @@ index a67764b480..08f1705324 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z.
 +// Model: the caller 0x00558660's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x00558B00 binds this address as _ForwardTarget_00558aa0
 +//   0x00558B30 binds this address as ??1CKeyList_00558b30@NUISystem@@QAE@XZ
 +#include "engine/NUISystem_CKeyRedefiner.h"
 +
 +template  std::_List_base<EGameAction, std::allocator<EGameAction> >::~_List_base<EGameAction, std::allocator<EGameAction> >();
-diff --git a/rebuild/src/compiled/00/57/CTCCarryable_OnKill_00579ecc.cpp b/rebuild/src/compiled/00/57/CTCCarryable_OnKill_00579ecc.cpp
-index e4acd0c9f2..c388029306 100644
---- a/rebuild/src/compiled/00/57/CTCCarryable_OnKill_00579ecc.cpp
-+++ b/rebuild/src/compiled/00/57/CTCCarryable_OnKill_00579ecc.cpp
-@@ -1,26 +1,69 @@
-+// public: void __thiscall std::_Rb_tree<enum EHeroAbility, struct std::pair<enum EHeroAbility const, struct SExpSpendUndo>, struct std::_Select1st<struct std::pair<enum EHeroAbility const, struct SExpSp
-+// Leaf: ?clear@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@QAEXXZ
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00579ECC; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
-+// Identity (LF23, LF23_ALIAS_4; best evidence, one source): the retail caller 0x00577216 (CTCInventoryExperience::OpenInventoryInternal) binds this address under
-+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
-+//   set lists this instance (descriptive_names basis one-source:caller-binding).
-+//   Was the stand-in spelling ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z.
-+// Model: the caller 0x00577216's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
-+// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
-+//   0x00579FC1 binds this address as ?clear@list_T_00579fc1@std@@QAEXXZ
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CWIDESTRING
-+#define FABLE_RETAIL_CCLASS
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CDEFSTRINGTABLE
-+#define FABLE_RETAIL_CTCBASE
-+#define FABLE_RETAIL_CCOUNTEDPOINTER
-+#define FABLE_RETAIL_CTCHEROEXPERIENCE
-+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
-+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_VIRTUALS
-+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PRIVATE
-+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-+#define FABLE_RETAIL_CMANAGER
-+#define FABLE_RETAIL_CDELETION
-+#define FABLE_RETAIL_CACTION
-+#define FABLE_RETAIL_CACTIONPARAMSLONG
-+#define FABLE_RETAIL_CTEXT
-+#define FABLE_RETAIL_CMOVIE
-+#define FABLE_RETAIL_CDATABANK
-+#define FABLE_RETAIL_CGAMECOMPONENT
-+#define FABLE_RETAIL_CMAINGAMECOMPONENT
-+#define FABLE_RETAIL_SCOPED_PTR
-+#define FABLE_RETAIL_STLP_MAP
-+#define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
-+#define FABLE_RETAIL_CTCINVENTORYBASE
-+#define FABLE_RETAIL_CTCINVENTORYSTATS
-+#define FABLE_RETAIL_CPLAYERGUI
-+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
-+#define FABLE_RETAIL_CYESNO
-+#define FABLE_RETAIL_STLP_LIST
-+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
-+#include "engine/ETCInterfaceType.h"
-+#include "engine/CThing.h"
-+#include "engine/CTCHeroExperience.h"
-+#include "engine/CTCInventoryExperience.h"
-+#include "engine/NUISystem_CManager.h"
-+#include "engine/NUISystem_CList.h"
-+#include "engine/NUISystem_CViewport.h"
-+#include "engine/NUISystem_CDeletion.h"
-+#include "engine/NUISystem_CClickable.h"
-+#include "engine/NUISystem_CActionParamSLONG.h"
-+#include "engine/CText.h"
-+#include "engine/CMovie.h"
-+#include "engine/C2DCoordI.h"
-+#include "engine/CRGBFloatColour.h"
-+#include "engine/CTCInventoryStats.h"
-+#include "engine/CPlayerGui.h"
-+#include "engine/NHeroInformationScreens_CManager.h"
-+#include "engine/NUISystem_CYesNo.h"
-+#include "engine/NUISystem_CUIScreenUnitConverter.h"
-+#include "engine/C2DVector.h"
-+#include "fable_game_text_bank.h"
-+#include "fable_game.h"
-+CWideString __fastcall GFIntToWideString(long value);
-+using namespace NUISystem;
-+
- #pragma optimize("s", on)
--// Leaf: OnKill
--struct AutoTinyListNode
--{
--    void* reserved;
--    void* allocation;
--    AutoTinyListNode* next;
--    AutoTinyListNode* previous;
--};
--struct AutoTinyOwnedList
--{
--    AutoTinyListNode* head;
--    long count;
--};
--extern void __stdcall AutoTinyFreeListAllocation_00579dce(void* allocation);
--void __fastcall OnKill(AutoTinyOwnedList* self)
--{
--    if (self->count != 0)
--    {
--        AutoTinyFreeListAllocation_00579dce(self->head->allocation);
--        self->head->next = self->head;
--        self->head->allocation = 0;
--        self->head->previous = self->head;
--        self->count = 0;
--    }
--}
-\ No newline at end of file
-+template void std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo> >, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo> > >::clear();
 diff --git a/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_00615360.cpp b/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_00615360.cpp
-index a67764b480..d3f4c50219 100644
+index a67764b480..e014a0429a 100644
 --- a/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_00615360.cpp
 +++ b/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_00615360.cpp
 @@ -1,45 +1,49 @@
@@ -637,7 +537,7 @@ index a67764b480..d3f4c50219 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z.
 +// Model: the caller 0x00606300's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CWIDESTRING
 +#define FABLE_RETAIL_CCLASS
@@ -722,7 +622,7 @@ index a67764b480..d3f4c50219 100644
 \ No newline at end of file
 +template  std::_List_base<CThingMarker const *, std::allocator<CThingMarker const *> >::~_List_base<CThingMarker const *, std::allocator<CThingMarker const *> >();
 diff --git a/rebuild/src/compiled/00/71/CRetailListCountedPointer_clear_00719280.cpp b/rebuild/src/compiled/00/71/CRetailListCountedPointer_clear_00719280.cpp
-index 382f0b216d..4b7e06865b 100644
+index 382f0b216d..eb97dd74a8 100644
 --- a/rebuild/src/compiled/00/71/CRetailListCountedPointer_clear_00719280.cpp
 +++ b/rebuild/src/compiled/00/71/CRetailListCountedPointer_clear_00719280.cpp
 @@ -1,59 +1,93 @@
@@ -746,7 +646,7 @@ index 382f0b216d..4b7e06865b 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?clear@CRetailList_CountedPointer@@QAEXXZ.
 +// Model: the caller 0x00719C70's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Link: other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling):
 +//   0x007193A0 binds this address as ?clear@list_T_007193a0@std@@QAEXXZ
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
@@ -873,7 +773,7 @@ index 382f0b216d..4b7e06865b 100644
 +
 +template void std::_List_base<CCountedPointer<CTCScriptedControl::CActionBase>, std::allocator<CCountedPointer<CTCScriptedControl::CActionBase> > >::clear();
 diff --git a/rebuild/src/compiled/00/82/CGuiControlTreePane_SortTreeRecursively_00827e40.cpp b/rebuild/src/compiled/00/82/CGuiControlTreePane_SortTreeRecursively_00827e40.cpp
-index a67764b480..f226f8f4bc 100644
+index a67764b480..9aea8d8c77 100644
 --- a/rebuild/src/compiled/00/82/CGuiControlTreePane_SortTreeRecursively_00827e40.cpp
 +++ b/rebuild/src/compiled/00/82/CGuiControlTreePane_SortTreeRecursively_00827e40.cpp
 @@ -1,45 +1,162 @@
@@ -901,7 +801,7 @@ index a67764b480..f226f8f4bc 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z.
 +// Model: the caller 0x00828360's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* p);
 +inline void* operator new(unsigned int, void* where) { return where; }
@@ -1080,7 +980,7 @@ index a67764b480..f226f8f4bc 100644
 +
 +template  std::_List_base<CRegionConnectionNode const *, std::allocator<CRegionConnectionNode const *> >::~_List_base<CRegionConnectionNode const *, std::allocator<CRegionConnectionNode const *> >();
 diff --git a/rebuild/src/compiled/00/85/CGuiControlTreePane_SortTreeRecursively_008501e0.cpp b/rebuild/src/compiled/00/85/CGuiControlTreePane_SortTreeRecursively_008501e0.cpp
-index a67764b480..947f714945 100644
+index a67764b480..cc9a55d11c 100644
 --- a/rebuild/src/compiled/00/85/CGuiControlTreePane_SortTreeRecursively_008501e0.cpp
 +++ b/rebuild/src/compiled/00/85/CGuiControlTreePane_SortTreeRecursively_008501e0.cpp
 @@ -1,45 +1,32 @@
@@ -1113,7 +1013,7 @@ index a67764b480..947f714945 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z.
 +// Model: the caller 0x00850330's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +#include "stlport/fable_containers.h"
 +#include "engine/C3DVector.h"
@@ -1161,7 +1061,7 @@ index a67764b480..947f714945 100644
 \ No newline at end of file
 +template  std::_List_base<std::pair<float, long>, std::allocator<std::pair<float, long> > >::~_List_base<std::pair<float, long>, std::allocator<std::pair<float, long> > >();
 diff --git a/rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp b/rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp
-index a67764b480..bd429cb369 100644
+index a67764b480..bbd271e87b 100644
 --- a/rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp
 +++ b/rebuild/src/compiled/00/a2/CGuiControlTreePane_SortTreeRecursively_00a214c0.cpp
 @@ -1,45 +1,220 @@
@@ -1189,7 +1089,7 @@ index a67764b480..bd429cb369 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z.
 +// Model: the caller 0x00A1CB40's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at e3b1f7526e).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 90f6d1f654).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +extern "C" void __cdecl free(void* block);
 +#define FABLE_RETAIL_BASE_OBJECT

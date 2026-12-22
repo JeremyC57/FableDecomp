@@ -1,0 +1,5 @@
+address	field	old	new	evidence
+00454404	Module	_global	std	an STLport helper (README)
+005e0e70	Module	_global	std	an STLport helper (README)
+005e16f0	Module	_global	std	an STLport helper (README)
+00a43f80	Module	_global	std	an STLport helper (README)
