@@ -1,0 +1,6 @@
+00dfa080.n.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 BAD notes 0
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd270 is a manifest function start
+00dfa080.n.obj ??_7CQ_TraderConflictEvilScript@NScript@@6B@ retail 012de6a4 slots 5 OK notes 0
+  0 OK 00dfa080 ??_ECQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 BAD

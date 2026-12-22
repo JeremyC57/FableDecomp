@@ -1,0 +1,1 @@
+Reviewed 2026-12-22: 15 copies of the new selves differ from the homes. Each stands in a landed unit the kit does not touch, under the same name at HEAD (comdat_cmp IDENTICAL to HEAD's own copy, logs/OUTSIDE_COPIES.txt). The kit adds none; with the home landed the cut link keeps the home's body, which is retail's.

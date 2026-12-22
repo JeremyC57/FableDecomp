@@ -1,0 +1,5 @@
+00f270b0.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00f270b0.n.obj ??_7CHeroSoulsCreatureDef@@6B@ retail 012fb500 slots 25 OK notes 0
+  0 OK 00f270b0 ??_ECHeroSoulsCreatureDef@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

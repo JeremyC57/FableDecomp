@@ -1,0 +1,34 @@
+action	symbol	target	witness	note
+delete	??1CVector_008ac970@@QAE@XZ	008ac970	00e0e7b0	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00e0e7b0)
+delete	?AutoTinyFirstMemberDestructor_007add50@@YIXPAX@Z	007add50	00ea86c0	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00ea86c0)
+delete	?AutoTinyMemberDestructor_007add50@@YIXPAX@Z	007add50	00d87ab0	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00d87ab0)
+delete	?AutoTinySecondMemberDestructor_008ac970@@YIXPAX@Z	008ac970	00def730	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00def730,00dfa080)
+delete	?CLandscapeBackgroundPatch_dtor_00d27290@@YIXPAVCLandscapeBackgroundPatch@@@Z	00d27290	00d27270	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00d27270)
+delete	?CLandscapeBackgroundPatch_dtor_00d2f640@@YIXPAVCLandscapeBackgroundPatch@@@Z	00d2f640	00d2f620	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00d2f620)
+delete	?CLandscapeBackgroundPatch_dtor_00d83350@@YIXPAVCLandscapeBackgroundPatch@@@Z	00d83350	00d83330	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00d83330)
+delete	?CLandscapeBackgroundPatch_dtor_00dd1f40@@YIXPAVCLandscapeBackgroundPatch@@@Z	00dd1f40	00dd1f20	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00dd1f20)
+delete	?CLandscapeBackgroundPatch_dtor_00f270d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00f270d0	00f270b0	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00f270b0)
+delete	?CLandscapeBackgroundPatch_dtor_00f29530@@YIXPAVCLandscapeBackgroundPatch@@@Z	00f29530	00f29510	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00f29510)
+delete	?Dtor_009fc550@T@@QAEXXZ	009fc550	00f2d300	respell_batch NE3_SCRIPT_GDEL_1: every binder of this spelling is respelt (00f2d300)
+add	??_GCGameflowScript@NScript@@UAEPAXI@Z	00cef9a0	00cef9a0	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00cef9a0
+add	??_GCQ_DragonBossFightScript@NScript@@UAEPAXI@Z	00d27270	00d27270	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00d27270
+add	??1CQ_DragonBossFightScript@NScript@@UAE@XZ	00d27290	00d27270	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00d27270
+add	??_GCQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z	00d2f620	00d2f620	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00d2f620
+add	??1CQ_EndGameFocalSitesScript@NScript@@UAE@XZ	00d2f640	00d2f620	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00d2f620
+add	??_GCQ_HeroSoulsBriarScript@NScript@@UAEPAXI@Z	00d83330	00d83330	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00d83330
+add	??1CQ_HeroSoulsBriarScript@NScript@@UAE@XZ	00d83350	00d83330	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00d83330
+add	??_GCQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z	00d87ab0	00d87ab0	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00d87ab0
+add	??_GCQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z	00dc2540	00dc2540	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00dc2540
+add	??_GCQ_OrchardFarmRaidScript@NScript@@UAEPAXI@Z	00dd1f20	00dd1f20	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00dd1f20
+add	??1CQ_OrchardFarmRaidScript@NScript@@UAE@XZ	00dd1f40	00dd1f20	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00dd1f20
+add	??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z	00def730	00def730	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00def730
+add	??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z	00dfa080	00dfa080	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00dfa080
+add	??_GCQ_UndeadRisingScript@NScript@@UAEPAXI@Z	00e0e7b0	00e0e7b0	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00e0e7b0
+add	??_GCBodyGuard@CV_BodyGuardScript@NScript@@UAEPAXI@Z	00e5de50	00e5de50	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00e5de50
+add	?Init@CM_UndeadHere@CV_HauntedHouseScript@NScript@@EAEXXZ	00e95740	00e95740	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00e95740
+add	??_GCV_MazeResearchScript@NScript@@UAEPAXI@Z	00ea86c0	00ea86c0	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00ea86c0
+add	??_GCV_MurderTwistScript@NScript@@UAEPAXI@Z	00eae8e0	00eae8e0	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00eae8e0
+add	??_GCHeroSoulsCreatureDef@@UAEPAXI@Z	00f270b0	00f270b0	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00f270b0
+add	??_GCScriptDef@@UAEPAXI@Z	00f29510	00f29510	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00f29510
+add	??1CScriptDef@@UAE@XZ	00f29530	00f29510	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00f29510
+add	??_GCFeatDef@@UAEPAXI@Z	00f2d300	00f2d300	respell_batch NE3_SCRIPT_GDEL_1: the PDB spelling, bound by 00f2d300

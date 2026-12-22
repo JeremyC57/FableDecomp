@@ -1,0 +1,7 @@
+00eae8e0.n.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 BAD notes 0
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd270 is a manifest function start
+00eae8e0.n.obj ??_7CV_MurderTwistScript@NScript@@6B@ retail 012ee634 slots 5 BAD notes 0
+  0 OK 00eae8e0 ??_ECV_MurderTwistScript@NScript@@UAEPAXI@Z ??_G bytes EQ (40)
+  RETAIL_LONGER next dword 00ea87e0 is a manifest function start
+GATE2 BAD
