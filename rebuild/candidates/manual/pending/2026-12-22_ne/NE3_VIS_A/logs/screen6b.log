@@ -1,0 +1,28 @@
+scan of NE3_VIS_A in wt_ne3 at 2cfe2cfa6d 17:48:39
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 17 new selves (orphan cache census)
+strong-definition pre-check: 25 row objects, 20 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 17 new selves (0 homes define no copy, 0 anonymous-namespace), 400 candidate objects read (0 landed compiled, 0 not compilable), 32 define the self: 32 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+00c44da0 DIFFERS GATE2 BAD
+00c44e30 DIFFERS GATE2 BAD
+00c450a0 DIFFERS GATE2 BAD
+00c450b0 DIFFERS GATE2 BAD
+00c46ff0 DIFFERS GATE2 BAD
+00c47010 DIFFERS GATE2 BAD
+00c47030 DIFFERS GATE2 BAD
+00c47210 DIFFERS GATE2 BAD
+00c47260 DIFFERS GATE2 BAD
+00c472b0 DIFFERS GATE2 BAD
+00c47510 DIFFERS GATE2 BAD
+00c47520 DIFFERS GATE2 BAD
+00c47560 DIFFERS GATE2 BAD
+00c47570 DIFFERS GATE2 BAD
+00c475b0 DIFFERS GATE2 BAD
+00c475c0 DIFFERS GATE2 BAD
+01215357 DIFFERS GATE2 BAD
+0121563a DIFFERS GATE2 BAD
+0121564c DIFFERS GATE2 BAD
+0121565e DIFFERS GATE2 BAD
+VT NE3_VIS_A objects 20 ok 0 same_as_HEAD 0 differ 20
+GATE5 NE3_VIS_A rows 25 leaf_bad 0 reached_new 0 reached_changed 0
+STRONGDEF NE3_VIS_A EXIT 0 17:50:05

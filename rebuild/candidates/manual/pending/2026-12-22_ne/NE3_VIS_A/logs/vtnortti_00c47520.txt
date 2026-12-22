@@ -1,0 +1,8 @@
+00c47520 ??_7CAmbientChannelUpdateVisitor@@6B@ retail table 012b7e50 (stored by the constructor row 00c46ff0 of this kit)
+??_7CAmbientChannelUpdateVisitor@@6B@ retail 012b7e50 slots 2 BAD notes 0
+  1 OK 00c47520 ??_ECAmbientChannelUpdateVisitor@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00c46f70 is a manifest function start
+??_7CVtable_012b7e40@@6B@ retail 012b7e40 slots 2 BAD notes 0
+  1 OK 00c47540 ??_ECVtable_012b7e40@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD

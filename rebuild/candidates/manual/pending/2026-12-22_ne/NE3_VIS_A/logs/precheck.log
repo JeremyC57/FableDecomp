@@ -1,0 +1,35 @@
+pre-check at 1a111a9d07
+[step 0] 18:12:00 +2s
+[step 0b] 18:12:23 +25s
+[step 0e] 18:12:23 +25s
+header snapshot: 33 staged sources / tests (0 new); HDR_AS_HEAD 4 rows
+[step 1] 18:12:25 +27s
+include_gate: 33 changed path(s), 8 includer line(s) (0 not carried, 0 flags_differ); 8 src/compiled include(s) checked in 52 file(s)
+placeholder_gate: 35 staged files, 0 new placeholder identifiers
+[step 1e] 18:12:33 +35s
+header policy: 33 staged sources / tests, 0 gained warnings, 19 notes (HDR_GATE.txt)
+[step 1b] 18:12:33 +35s
+catalog edits 12
+oracle edits 0
+rows: 0; owners: 25
+[step 2] 18:12:34 +36s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 18:12:37 +39s
+table lines 49 to apply; 0 adds already in the table
+{'delete': 25, 'add': 24} misses 0
+multi-target before 34 after 34 new []
+self_symbols lines added 4 replaced (in-place rows) 13
+descriptive lines added/replaced 17 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 811, now 811; widened or new 0
+respelt selves 17; descriptive lines left on an old spelling 0
+[step 3b] 18:12:37 +39s
+# residual binders: 0
+[step 8] 18:12:51 +53s
+moves 28 expected 28
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 18:13:06 +68s
+KIT_NE3_VIS_A_PRECHECK_PASS

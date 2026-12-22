@@ -1,0 +1,8 @@
+00c47010 ??_7CAmbientTriggerPlaceVisitor@@6B@ retail table 012b7e58 (stored by the row at +8)
+??_7CAmbientTriggerPlaceVisitor@@6B@ retail 012b7e58 slots 2 BAD notes 0
+  1 OK 00c47570 ??_ECAmbientTriggerPlaceVisitor@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00c46f80 is a manifest function start
+??_7CVtable_012b7e48@@6B@ retail 012b7e48 slots 2 BAD notes 0
+  1 OK 00c47590 ??_ECVtable_012b7e48@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c46f60 is a manifest function start
+GATE2 BAD

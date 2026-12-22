@@ -1,0 +1,13 @@
+address	field	old	new	evidence
+00c44da0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c450a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c450b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c46ff0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c47010	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c47030	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c47510	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c47520	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c47560	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c47570	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c475b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
+00c475c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc	retail has the 30-byte deleting destructor that calls the destructor; VC7.1 emits the pair only under /EHsc (without: 31 bytes, destructor expanded)
