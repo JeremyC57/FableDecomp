@@ -1,0 +1,7 @@
+old_symbol	target
+?__uninitialized_copy@std@@YIPAU?$pair@UCCharString@FableCopy_0076f700@@U12@@FableCopy_0076f700@@PBU23@0PAU23@ABU__false_type@@@Z	0076f700
+??1CRetailVector_SPairCMember_0099eae08@@QAE@XZ	007701c0
+?_M_insert_overflow@CStringPairVector@@QAEXPAU?$pair@VCCharString@@V1@@@ABU2@ABU__false_type@@I_N@Z	007704a0
+??0CRetailVector_CClanMember_00f26e60@@QAE@ABU0@@Z	00f26e60
+??4?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEAAU01@ABU01@@Z	00f27bc0
+?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEPAUCHeroSoulsWaveDef@2@IPAU32@0@Z	00f27d50

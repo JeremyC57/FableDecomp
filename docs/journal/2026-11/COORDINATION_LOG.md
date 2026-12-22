@@ -3047,3 +3047,9 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 5 of 5 rows recompiled, no differing copy.
   Header: engine/CGroundNavigatorExternalInterface.h gets the declaration-only opt-in FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_COPY_CTOR, off by default, used by 0x006CE650 only. Step 4b passed; this header does not reach the 18 rows of the false stop.
   Order: none. B_NAVIF_2 (0x006CD890, 0x006CE710, 0x006CD7B0) lands after this kit and B_GETDEF_1.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_CONSTRUCT_1, 8 rows, 11 tracker moves, ONE HEADER EDIT, no Option S. Full gate PASS at c5ead71981, kit_tests 8 rows, 0 not PASS.
+  B's separate review: 8 of 8 rows recompiled. The seven differing copies left in 0x0076EB00 are at HEAD too; HEAD has two more.
+  Header: stlport/fable_containers.h, two opt-ins, off by default. FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL replaces ..._CONSTRUCT_FASTCALL_NOINLINE, which nothing outside that header names. Step 4b: 25,947 includers, 4 differ, all kit rows.
+  Please look at: one RESIDUAL_OK.tsv line was added by hand (old spelling of 0x0076F700). The text census also finds the landed row 0x00AD75F0; B's review confirms that this row instantiates the template for COptimisedSubMesh and does not bind the old spelling. MANIFEST_RELABEL.tsv has one line, 0x009F6FE0.
+  Order: early, please. Many rows reach this header, so a later landing means another long comparison.
