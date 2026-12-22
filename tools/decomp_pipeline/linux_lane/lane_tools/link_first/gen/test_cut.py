@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""test_cut.py --objdir <original objects> --cut <folder of gen_cut.py> --alias0 <alias.rsp of gen_alias.py> --pick <objects.txt> --link link.exe
-            --work <folder> [--lib <library> ...] [-- <the common arguments of check_link.py>]
+"""test_cut.py --objdir <original objects> --cut <folder of gen_cut.py> --link link.exe --work <folder> [--pick <objects.txt>] [--lib <library> ...]
+            -- <the common arguments of check_link.py>
 The real linker on a few objects, before and after gen_cut.py. The picked objects must be closed: the home of every name cut in one of
-them is in the list. Expected afterwards: no LNK2005 (/FORCE:MULTIPLE is not given), no name unresolved in an object that was not
+them is in the list. The script picks about 40 itself (pick.txt in the work folder); --pick gives a list of your own. Expected afterwards: no LNK2005 (/FORCE:MULTIPLE is not given), no name unresolved in an object that was not
 unresolved before, and in the map every function and table comes from the object check_link.py expects (its home). Then two deliberate
 mistakes: the home loses its definition too, and a foreign copy stays: both must be noticed."""
 import argparse
@@ -14,8 +14,55 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coffedit
 import lkcommon as L
+import uses as U
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def choose(objdir, cut, rest, n=40):
+    """about n objects, closed under `the home of a cut name`, by address; first those with exception funclets of their own"""
+    opt = dict(zip(rest[::2], rest[1::2]))
+    U.setup(objdir, opt["--rows"], opt["--self"], opt["--exe"], None)
+    at = {r: o for o, rs in U.G["covers"].items() for r in rs}
+    tsv = lambda f: [l.split("\t") for l in open(f"{cut}/{f}", encoding="utf-8").read().splitlines()[1:]]
+    # not wanted here: objects in which a use stays open on purpose (shared names, private functions)
+    skip = {q[0] for q in tsv("moved.tsv") if not q[3]} | {o for q in tsv("private.tsv") for o in q[3].split()}
+    need = {}
+    for o, name, kind, home in tsv("cut.tsv"):
+        v = need.setdefault(o, set())
+        if kind == "alias":
+            rows = U.G["addrs"].get(L.blank(home), ())
+            v.add("" if L.own_row(home) else at.get(next(iter(rows)), "?") if len(rows) == 1 else "?")
+        else:
+            v.add("" if home == "vft.obj" else "?" if " " in home else home)
+        v.discard("")
+
+    def closure(o):
+        got, todo = set(), [o]
+        while todo and len(got) <= 8:
+            x = todo.pop()
+            if x == "?" or x in skip:
+                return None
+            if x not in got:
+                got.add(x)
+                todo += need.get(x, ())
+        return got if len(got) <= 8 else None
+    pick, data = [], set()
+    for funclets in (True, False):
+        for o in sorted(need)[::7]:
+            if len(pick) >= (n * 2 // 3 if funclets else n):
+                break
+            c = closure(o)
+            if not c or o in pick or funclets and b".text$x" not in open(f"{objdir}/{o}.obj", "rb").read():
+                continue
+            new, v = sorted(c - set(pick)), []
+            for x in new:                                # two rows can define one variable: such a pair is not for this test
+                ob = L.Obj(open(f"{objdir}/{x}.obj", "rb").read())
+                v += [s[0] for s in ob.syms.values() if s[1] > 0 and s[3] == 2 and not ob.secs[s[1] - 1][9] & (coffedit.COMDAT | 0x20)]
+            if len(set(v)) == len(v) and not data & set(v):
+                pick += new
+                data |= set(v)
+    return pick
 
 
 def main():
@@ -24,8 +71,9 @@ def main():
         rest = argv[argv.index("--") + 1:]
         argv = argv[:argv.index("--")]
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for x in ("objdir", "cut", "alias0", "pick", "link", "work"):
+    for x in ("objdir", "cut", "link", "work"):
         ap.add_argument("--" + x, required=True)
+    ap.add_argument("--pick")
     ap.add_argument("--lib", action="append", default=[])
     a = ap.parse_args(argv)
     os.makedirs(a.work, exist_ok=True)
@@ -56,7 +104,11 @@ def main():
                 os.remove(f"{a.work}/{tag}{x}")
         return un, codes, m
 
-    pick = open(a.pick).read().split()
+    pick = open(a.pick).read().split() if a.pick else choose(a.objdir, a.cut, rest)
+    open(f"{a.work}/pick.txt", "w").write("\n".join(pick) + "\n")
+    alias0 = f"{a.work}/alias0.rsp"                      # for the original objects: without the names that only the copies define
+    with open(alias0, "w", encoding="utf-8") as f:
+        f.writelines(l for l in open(f"{a.cut}/alias.rsp", encoding="utf-8") if not L.own_row(l.strip().split("=", 1)[-1]))
     path = {os.path.basename(p)[:-4]: p for p in open(f"{a.cut}/objs.txt").read().split()}
     new = [path[o] for o in pick] + [path["vft"]]
     cuts, homes = {}, {}
@@ -76,12 +128,15 @@ def main():
         linked += sum(s[0] in {n for n, _, _ in v} and s[1] in to for s in x.syms.values())
     print(f"objects {len(pick)}, changed {len(cuts)}, names cut {sum(map(len, cuts.values()))} ({linked} with their own exception funclets); with funclets {sum(any(s[0].startswith(b'.text$x') for s in x.secs) for x in ob.values())}, "
           f"exception tables {sum(any(s[0].startswith(b'.xdata$x') for s in x.secs) for x in ob.values())}, frame data {sum(any(s[0].startswith(b'.debug$F') for s in x.secs) for x in ob.values())}")
-    b0, _, _ = link("before", [f"{a.objdir}/{o}.obj" for o in pick], a.alias0, "MULTIPLE,UNRESOLVED")
+    b0, _, _ = link("before", [f"{a.objdir}/{o}.obj" for o in pick], alias0, "MULTIPLE,UNRESOLVED")
     old = set().union(*b0.values())
     fails = []
     here = {s[0] for p in new for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
     al = dict(l.strip()[15:].split("=", 1) for l in open(f"{a.cut}/alias.rsp", encoding="utf-8") if l.startswith("/ALTERNATENAME:"))
     away = {n for n, t in al.items() if L.own_row(t) and t not in here}                   # an alias to a row whose object is not one of the picked
+    for p in new:                                        # and a weak name whose default is such a name
+        x = L.Obj(open(p, "rb").read())
+        away |= {n for i, n in x.weak.items() if x.syms[i][0] in away}
     old |= away
     print(f"  names that go to a row outside the picked objects, by an alias to its generated name: {len(away & set().union(*({n for n, _, _ in v} for v in cuts.values())))} of the cut ones")
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen_alias.py --exe Fable.exe --root <source root> --uses uses.tsv --unresolved unresolved.tsv --coff coff.tsv --rows rows.tsv
                 --self self.tsv --objdir <objects> --libnames <check>/names.tsv [--dropped dropped.txt] --out <dir>
-                [--defined] [--compare <alias.rsp> ...]
+                [--loose <vendor object> ...] [--defined] [--compare <alias.rsp> ...]
 Build-only: `/ALTERNATENAME:<name>=<self symbol of the landed row at the retail address>` for the unresolved names.
 
 The address comes from retail alone: what the bytes at every use hold (uses.py). A name is resolved when all readable uses give one
@@ -46,6 +46,7 @@ def main():
     for x in ("exe", "root", "uses", "unresolved", "coff", "rows", "self", "objdir", "libnames", "out"):
         ap.add_argument("--" + x, required=True)
     ap.add_argument("--dropped")
+    ap.add_argument("--loose", action="append", default=[], help="vendor objects of the link: they supply names like a library")
     ap.add_argument("--defined", action="store_true")
     ap.add_argument("--compare", action="append", default=[])
     a = ap.parse_args()
@@ -64,6 +65,8 @@ def main():
         q = l.split("\t")
         libres[q[0]] = q[2]
     claims = L.library_claims(a.root)
+    loose = L.loose_names(a.loose)
+    libres.update({c["symbol"]: "resolved" for c in claims.values() if c["symbol"] in loose})
     where = collections.defaultdict(list)
     T, unread = collections.defaultdict(lambda: collections.defaultdict(list)), collections.defaultdict(collections.Counter)
     for l in open(a.uses, encoding="utf-8").read().splitlines()[1:]:

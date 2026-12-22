@@ -11,7 +11,7 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `uses.py` | every use of a name at a place with a known retail address, and the address retail holds there |
 | `gen_implibs.py` (`implib.py`) | import libraries: takes the ones on disk, writes the missing ones from retail's import table |
 | `gen_vendor_objs.py` | vendor objects (CODA, LZO, zlib) behind names no library defines; written only when `lib_verify.py` says MATCH; `--stubs`: the vendor objects behind a list of landed stubs, cut down to exactly these names |
-| `test_vendor.py` | `--stubs` on rows whose source is on disk, and a changed byte that must keep every object out |
+| `test_vendor.py` | `--stubs` on rows whose source is on disk, a changed byte that must keep every object out, and with `--cut` the real linker on the objects that use these names |
 | `check_implibs.py` | imports and C runtime: names in / resolved / refused with the reason, retail's table both ways, a small test link |
 | `test_implibs.py` | eight inputs with one mistake each (seven for the check, one for the generator); each must be caught |
 | `gen_cut.py` | build-only object copies in which a name with a home row keeps only that row's definition, rows that share a name get one each, copies that differ become private, and the tables no object has right are written from the exe |
@@ -56,23 +56,34 @@ vftables in objects that say `_purecall` where retail has a function, `data_twin
 
 Slots, tables and one definition per name, after the steps above (`gen_dropped.py` needs `FABLE_THIRDPARTY` for the zlib and LZO proof;
 without it those objects are kept). `$COMMON` = `--exe "$FABLE_EXE" --root $FABLE_ROOT --rows $LP/rows.tsv --self $LP/self.tsv`,
-`$LOOSE` = `--loose $OUT/vendor/lzo1x_f1.obj --loose $OUT/vendor/inflate.obj`:
+`$LOOSE` = `--loose $OUT/vendor/lzo1x_f1.obj --loose $OUT/vendor/inflate.obj` and the three DirectShow base class objects made first. The class tables
+of those classes need them: `STUBS` = `rebuild/candidates/manual/naming/link_first/agents/B/handover/dshow_slots/vendor_stubs.tsv` (47 landed stubs). They
+need the unpacked SDK in `FABLE_THIRDPARTY` and `FABLE_WINDDK_INC` (`vendor_libs.tsv` says which). They are not given to check_implibs.py, which is
+about imports and the C runtime, nor to gen_dropped.py (`$WHOLE` = the first two), which leaves out objects that a whole vendor member replaces.
 
 ```
-python3 $G/gen_dropped.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --members $OUT/check/members.tsv $LOOSE --out $OUT/dropped
+python3 $G/gen_vendor_objs.py --exe "$FABLE_EXE" --root $FABLE_ROOT --stubs $STUBS --out $OUT/strmbase   # renbase.obj amfilter.obj ctlutil.obj
+```
+
+Then:
+
+```
+python3 $G/gen_dropped.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --members $OUT/check/members.tsv $WHOLE --out $OUT/dropped
 tail -n +2 $LP/unresolved.tsv | cut -f2 > $OUT/unres_names.txt                          # the names that need an address
 python3 $G/uses.py $LP/obj $LP/rows.tsv $LP/self.tsv "$FABLE_EXE" +$OUT/unres_names.txt $OUT/uses_all.tsv
 python3 $G/gen_alias.py $COMMON --uses $OUT/uses_all.tsv --defined --unresolved $LP/unresolved.tsv --coff $LP/coff.tsv --objdir $LP/obj \
-  --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt --out $OUT/alias
+  --libnames $OUT/check/names.tsv --dropped $OUT/dropped/dropped.txt $LOOSE --out $OUT/alias
 python3 $G/check_alias.py $FABLE_ROOT $LP/rows.tsv $CENSUS $OUT/alias/names_alias.tsv
 python3 $G/vft_census.py $LP/obj $LP/rows.tsv $LP/self.tsv "$FABLE_EXE" $OUT/alias/names_alias.tsv $OUT/check/names.tsv $FABLE_ROOT $OUT/vft \
-  --dropped $OUT/dropped/dropped.txt                                       # reads coff.tsv beside rows.tsv
+  --dropped $OUT/dropped/dropped.txt $LOOSE                                # reads coff.tsv beside rows.tsv
 python3 $G/gen_cut.py $COMMON --objdir $LP/obj --coff $LP/coff.tsv --alias $OUT/alias --vft $OUT/vft --libnames $OUT/check/names.tsv \
   --dropped $OUT/dropped/dropped.txt $LOOSE --pdb <Ego_r.pdb> --pdb <Ego_d.pdb> --pdb <FableWin.pdb> --out $OUT/cut     # 170 MB of objects
 python3 $G/check_link.py $COMMON --objdir $LP/obj --objs $OUT/cut/objs.txt --alias $OUT/cut/alias.rsp --libnames $OUT/check/names.tsv $LOOSE \
   --dropped $OUT/dropped/dropped.tsv --out $OUT/link                       # add --map link.map after a real link
 python3 $G/test_slots.py $LP $OUT $FABLE_ROOT $CENSUS <work folder>
-python3 $G/test_cut.py ...                                                 # the real linker on a few objects, see its header
+python3 $G/test_cut.py --objdir $LP/obj --cut $OUT/cut --link $FABLE_VC71/bin/link.exe --work <work folder> \
+  -- <the arguments of check_link.py without --objdir, --objs, --alias and --out>          # picks its objects itself
+python3 $G/test_vendor.py --exe "$FABLE_EXE" --root $FABLE_ROOT --stubs $STUBS --work <work folder> --cut $OUT/cut --link $FABLE_VC71/bin/link.exe
 python3 $G/test_names.py --cut $OUT/cut --link $FABLE_VC71/bin/link.exe --work <work folder> \
   -- <the arguments of check_link.py without --objs, --alias and --out>
 ```
@@ -94,7 +105,7 @@ python3 $G/check_link.py $COMMON $DATA $LOOSE --dropped $OUT/dropped/dropped.tsv
 retail holds an address (or a number that looks like one) there. A row that indexes past the end of its variable would read them.
 
 What link.exe 7.10 does, tested with small objects: names used only in a copy it throws away are still reported, so the copy must leave the
-object; it does not follow a chain of aliases (`a=b`, `b=c`), so `a` gets `c` itself; an alias on the command line and one inside an
+object; it does not follow a chain of aliases (`a=b`, `b=c`), so `a` gets `c` itself, but it does take an alias for the default of a weak name; an alias on the command line and one inside an
 object for the same name do not collide.
 
 Where a retail table starts and ends: every table is stored into an object by `mov dword ptr [reg+d], imm32`, and no word inside one is

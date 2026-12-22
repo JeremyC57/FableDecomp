@@ -72,8 +72,10 @@ def main():
         ncop.setdefault(q[0], []).append(q)
     t = next(q for q in names if q[7] == "all right" and int(ncop[q[0]][0][4]) >= 4)
     altered([(int(d[2].split()[0], 16), lambda x: x ^ 1), (int(t[1], 16) + 4, lambda x: x + 0x10)])
-    loose = [x for m in ("lzo1x_f1", "inflate") for x in ("--loose", f"{OUT}/vendor/{m}.obj")]
-    run("gen_dropped.py", "--exe", f"{W}/bad.exe", *common, "--members", f"{OUT}/check/members.tsv", *loose, "--out", f"{W}/dropped")
+    loose = [x for m in ("vendor/lzo1x_f1", "vendor/inflate", "strmbase/renbase", "strmbase/amfilter", "strmbase/ctlutil") for x in ("--loose", f"{OUT}/{m}.obj")
+             if os.path.exists(f"{OUT}/{m}.obj")]
+    whole = [x for m in ("lzo1x_f1", "inflate") for x in ("--loose", f"{OUT}/vendor/{m}.obj")]      # gen_dropped.py takes whole vendor members only
+    run("gen_dropped.py", "--exe", f"{W}/bad.exe", *common, "--members", f"{OUT}/check/members.tsv", *whole, "--out", f"{W}/dropped")
     now = {q[0]: q[4] for q in tsv(f"{W}/dropped/dropped.tsv")[1:]}
     say(all(now[q[0]] == "kept" for q in drop if q[1] == d[1]), f"one changed byte in a function of {d[1]}: none of its objects is left out")
     kept = next((q for q in drop if q[3] and "=" not in q[3] and q[4] == "left out" and not any(x in q[3] for x in ("_z_inflate ", "__RTC"))
@@ -81,7 +83,7 @@ def main():
     if kept:                                             # the extra helper name of a left-out object, used by an object that stays
         with open(f"{W}/coff.tsv", "w", encoding="latin-1") as f:
             f.write(open(f"{LP}/coff.tsv", encoding="latin-1").read() + f"00401067\tU\t{kept[3].split()[0]}\t\t\t\t\t1\n")
-        run("gen_dropped.py", "--exe", EXE, *[f"{W}/coff.tsv" if x == f"{LP}/coff.tsv" else x for x in common], "--members", f"{OUT}/check/members.tsv", *loose,
+        run("gen_dropped.py", "--exe", EXE, *[f"{W}/coff.tsv" if x == f"{LP}/coff.tsv" else x for x in common], "--members", f"{OUT}/check/members.tsv", *whole,
             "--out", f"{W}/dropped")
         os.remove(f"{W}/coff.tsv")
         say({q[0]: q[4] for q in tsv(f"{W}/dropped/dropped.tsv")[1:]}[kept[0]] == "kept", f"another object uses {kept[3]}: {kept[0]} is not left out")

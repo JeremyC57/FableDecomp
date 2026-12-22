@@ -154,7 +154,7 @@ def main():
     rows = L.read_rows(a.rows)
     claims = {"%08x" % t: c["symbol"] for t, c in L.library_claims(a.root).items()}
     libs = {q[0] for q in tsv(a.libnames) if q[2] == "resolved"}
-    vendor = {s[0] for p in a.loose for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
+    vendor = L.loose_names(a.loose)
     D, own = collections.defaultdict(list), collections.defaultdict(dict)       # code name -> objects; home object -> {blanked: name}
     T = collections.defaultdict(list)                                           # table name -> objects
     homes, inlink, lines = set(home.values()), set(objs), {}        # lines: the /alternatename lines inside the objects

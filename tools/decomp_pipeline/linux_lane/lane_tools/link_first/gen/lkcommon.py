@@ -169,6 +169,11 @@ def link_set(rows, objdir):
     return sorted(objs - set(fat_of)), covers
 
 
+def loose_names(paths):
+    """external names that vendor objects (gen_vendor_objs.py) define"""
+    return {s[0] for p in paths for s in Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
+
+
 def own_name(row):
     """The name a build copy gives to a function whose self name belongs to several rows: from its address, visibly generated."""
     return "__lkfn_" + row
@@ -185,12 +190,13 @@ def read_self(path):
 
 def library_claims(root):
     """{address: claim} of every landed row that is library code: the stub's `// Toolchain-library:` / `// Vendor-library:` line, the
-    `// Vendor-proof:` line of vendor source that landed as compiled C++, and library_signatures.tsv for CRT source that did."""
+    `// Vendor-proof:` line of vendor source that landed as compiled C++, and library_signatures.tsv for CRT source that did.
+    Of twins with equal bytes only the stub has the name: a compiled row whose proof names a stub's symbol is another function."""
     import sys
     sys.path.insert(0, f"{root}/tools/decomp_pipeline/libsig")
     import lib_verify as LV
     orc = lambda n: [l.split("\t") for l in open(f"{root}/rebuild/oracles/{n}", encoding="utf-8").read().splitlines()[1:]]
-    vendor, out = {q[0] for q in orc("vendor_signatures.tsv")}, {}
+    vendor, out, stub = {q[0] for q in orc("vendor_signatures.tsv")}, {}, set()
     ps = open(f"{root}/rebuild/build_candidates.ps1", encoding="utf-8-sig").read()
     for m in re.finditer(r"\[pscustomobject\]@\{(.*?)\n    \}", ps, re.S):
         kv = dict(re.findall(r"(\w+) = '([^']*)'", m.group(1)))
@@ -198,6 +204,9 @@ def library_claims(root):
             c = LV.parse_claim(open(f"{root}/rebuild/src/compiled/{kv['Source']}", encoding="utf-8", errors="replace").read())
             if c:
                 out[int(kv["Address"], 16)] = c
+                if kv.get("Grade") == "toolchain_library":
+                    stub.add(int(kv["Address"], 16))
     for q in orc("library_signatures.tsv"):
         out.setdefault(int(q[0], 16), dict(lib=q[2].split("/")[-1], member=q[3], symbol=q[4], length=int(q[1]), address=int(q[0], 16)))
-    return out
+    names = {(out[t]["lib"], out[t]["symbol"]) for t in stub}
+    return {t: c for t, c in out.items() if t in stub or (c["lib"], c["symbol"]) not in names}

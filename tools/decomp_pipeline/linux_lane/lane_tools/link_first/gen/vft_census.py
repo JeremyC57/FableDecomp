@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""vft_census.py <objdir> <rows.tsv> <self.tsv> <Fable.exe> <names_alias.tsv> <library names.tsv> <source root> <out dir> [--dropped dropped.txt] [--jobs N]
+"""vft_census.py <objdir> <rows.tsv> <self.tsv> <Fable.exe> <names_alias.tsv> <library names.tsv> <source root> <out dir> [--dropped dropped.txt] [--loose <vendor object> ...] [--jobs N]
 Counts only: which copies of each virtual table in the objects equal retail's table. The linker keeps one copy of a table and says
 nothing about the others, so a wrong copy that wins gives a wrong game.
 
@@ -119,6 +119,11 @@ def main(argv):
             i = argv.index(k)
             opt[k] = argv[i + 1]
             del argv[i:i + 2]
+    loose = []
+    while "--loose" in argv:
+        i = argv.index("--loose")
+        loose.append(argv[i + 1])
+        del argv[i:i + 2]
     if len(argv) != 8:
         sys.exit(__doc__)
     objs = U.setup(*argv[:4], None)
@@ -127,7 +132,7 @@ def main(argv):
     objs = [o for o in objs if o not in drop]
     G["alias"] = {q[0]: (q[2], q[3]) for q in (l.split("\t") for l in open(argv[4], encoding="utf-8").read().splitlines()[1:]) if q[2] != "library"}
     claims = L.library_claims(argv[6])
-    libs = {q[0] for q in (l.split("\t") for l in open(argv[5], encoding="utf-8").read().splitlines()[1:]) if q[2] == "resolved"}
+    libs = {q[0] for q in (l.split("\t") for l in open(argv[5], encoding="utf-8").read().splitlines()[1:]) if q[2] == "resolved"} | L.loose_names(loose)
     G["thunk"] = {c["symbol"]: t for t, c in claims.items() if c["symbol"] in libs}
     names, starts = rtti.tables(pe)
     jobs, ctx = int(opt.get("--jobs", 2)), mp.get_context("fork")

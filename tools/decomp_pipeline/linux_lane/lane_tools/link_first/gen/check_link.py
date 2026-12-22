@@ -10,7 +10,7 @@ slot at a place with a known retail address (uses.py) is followed to the functio
   no_row    a function that is not a landed row (retail's bytes unknown)
   open      nobody defines the name
 Uses of a function that is private to its object (storage class 3: the copies gen_cut.py makes private, and the rows' own static functions) are counted
-apart. A name that several rows claim must have no definition left (gen_cut.py names each by its address): the number is printed.
+apart. The vendor objects (--loose) are read as well: what they use, at the address of each of their landed stubs. A name that several rows claim must have no definition left (gen_cut.py names each by its address): the number is printed.
 Writes open.tsv (names nobody defines, number of objects), double.tsv (names with several strong definitions: LNK2005) and
 wrong.tsv (object, place, use, name, bound to, retail). --map: also compares with a map file of the real linker: the object that supplies each
 name must be the one played here, and every name the map lacks is reported. Exit 1 when the map disagrees."""
@@ -97,6 +97,12 @@ def follow(p):
         got = {(s[1], s[2]): [(s[2] + 4 * at[s[0]][1], at[s[0]][0], "written", s[0], None)] for s in ob.syms.values() if s[1] > 0}
         rel = {1: ob.relocs(1)}
         assert sum(m for _, m in at.values()) == len(rel[1]) and len(at) == len(got)
+    elif p in G["loose"]:                                # a vendor object: each landed stub of it says where its function is
+        at = {n: int(t, 16) for t, n in G["claims"].items()}
+        ext = [s for s in ob.syms.values() if s[1] > 0 and s[4]]
+        got = {(s[1], s[2]): [(min([x[2] for x in ext if x[1] == s[1] and x[2] > s[2]] + [len(ob.data(s[1]))]), at[s[0]], "vendor", s[0], None)]
+               for s in ext if s[3] == 2 and s[0] in at}
+        rel = {k: ob.relocs(k) for k in range(1, len(ob.secs) + 1)}
     else:
         got, rel = U.places(o, ob)
     weak = G["weak"].get(o, {})
@@ -108,7 +114,7 @@ def follow(p):
             tab = nm.startswith("??_7")
             if dif is not None or not (code or tab):
                 continue
-            what = "tables written" if kind == "written" else "table" if tab else "row" if kind == "row" else "other code"
+            what = "tables written" if kind == "written" else "vendor objects" if kind == "vendor" else "table" if tab else "row" if kind == "row" else "other code"
             for ra, si, rt in rel[sec]:
                 if not off <= ra < end or rt not in (6, 0x14):
                     continue
@@ -149,16 +155,18 @@ def main():
     a = ap.parse_args()
     U.setup(a.objdir, a.rows, a.self, a.exe, None)
     paths, ctx = open(a.objs).read().split(), mp.get_context("fork")
-    G["path"] = {os.path.basename(p)[:-4]: p for p in paths}
+    G["loose"] = a.loose
+    G["path"] = {os.path.basename(p)[:-4]: p for p in paths + a.loose}
     G["claims"] = {"%08x" % t: c["symbol"] for t, c in L.library_claims(a.root).items()}
     G["homeof"] = {r: o for o, rs in G["covers"].items() for r in rs}
     G["libs"] = {q[0] for q in (l.split("\t") for l in open(a.libnames, encoding="utf-8").read().splitlines()[1:]) if q[2] == "resolved"}
-    G["vendor"] = {s[0] for p in a.loose for s in L.Obj(open(p, "rb").read()).syms.values() if s[1] > 0 and s[3] == 2}
+    G["vendor"] = L.loose_names(a.loose)
     if a.dropped:                                        # names whose objects were left out because a library member supplies them
         for q in (l.split("\t") for l in open(a.dropped, encoding="utf-8").read().splitlines()[1:]):
             if q[4] == "left out":
                 G["libs"] |= {n for n in q[3].split() if "=" not in n}
     G["same"] = collections.defaultdict(set)             # library names that mean one address (__alloca_probe and __chkstk)
+    many = [n for n, k in collections.Counter(G["claims"].values()).items() if k > 1 and n in G["vendor"]]
     for t, n in G["claims"].items():
         G["same"][t] |= {n} | ({"__alloca_probe", "__chkstk"} if n in ("__alloca_probe", "__chkstk") else set())
     G["al"] = dict(l.strip()[15:].split("=", 1) for l in open(a.alias, encoding="utf-8") if l.startswith("/ALTERNATENAME:"))
@@ -183,6 +191,13 @@ def main():
                 G["weak"][o] = w
             for x, y in al:
                 G["al"].setdefault(x, y)
+    twice = sorted(G["vendor"] & {n for n in G["first"] if n in isfunc})
+    for path in a.loose:
+        o = os.path.basename(path)[:-4]
+        d, u, w, al = scan(path)
+        for nm in u - G["vendor"]:
+            need[nm].add(o)
+        G["weak"][o] = w
     os.makedirs(a.out, exist_ok=True)
     weakof = collections.defaultdict(dict)
     for o, w in G["weak"].items():
@@ -207,15 +222,17 @@ def main():
         f.writelines(f"{n}\t{count[n]}\t{' '.join(v[:8])}\n" for n, v in sorted(double.items()))
     print(f"objects {len(paths)}, names defined {len(G['first'])}, functions and tables defined more than once {sum(count[n] > 1 for n in isfunc)}, "
           f"names with a strong definition and another one {len(double)}, open names {len(op)}, names of several rows {len(shared)}, that still have a definition {len(left)}, that some other name supplies {sum(bind(n)[0] is not None for n in shared & set(need))}")
+    if a.loose:
+        print(f"vendor objects {len(a.loose)}: functions and constants {len(G['vendor'])}, functions that an object of the link defines too {len(twice)}, with more than one landed address {len(many)}" + "".join("\n   " + n for n in twice[:5]))
     for n in left[:5]:
         print("   still defined:", n)
     c = collections.Counter()
     with ctx.Pool(a.jobs) as p, open(f"{a.out}/wrong.tsv", "w", encoding="utf-8") as f:
         f.write("object\tplace\tuse\tkind\tresult\tname\tbound_to\tretail\n")
-        for r, bad in p.imap(follow, paths, chunksize=200):
+        for r, bad in p.imap(follow, paths + a.loose, chunksize=200):
             c += r
             f.writelines("\t".join(x) + "\n" for x in bad)
-    for w in ("row", "table", "tables written", "other code", "private"):
+    for w in ("row", "table", "tables written", "vendor objects", "other code", "private"):
         print(("  uses of private functions: " if w == "private" else f"  uses in {w}: ") + ", ".join(f"{r} {c[(w, r)]}" for r in ("right", "same", "other", "no_row", "open")))
     if not a.map:
         return 0
