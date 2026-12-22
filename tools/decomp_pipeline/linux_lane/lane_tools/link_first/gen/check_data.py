@@ -10,7 +10,10 @@ generator, and plays the link (check_link.py) to see which definition every name
             gen_data.py leads there) and retail's first value
   tables    an alias that leads to a virtual table: the table's own address (its direct uses, the list beside vft.obj, the type information) is
             the one retail holds at the uses of the alias
-  double    a name of data.obj that another object defines, or that lies on a variable which another object defines
+  double    a name of data.obj that another object defines, or that lies on a variable which another object defines; a file-local variable
+            that an object keeps although data.obj has a name at that place of retail (gen_vars.py)
+  startup   a start-up pointer (.CRT$XC*) that does not lead to a function of retail's start-up table in the object of that row, a function of the
+            table with two pointers, or one that has none although an object holds its row
   bytes     data.obj equals retail outside its relocations and the words set to zero; a relocation ends at retail's address
   words     a word whose retail value lies inside the image and that belongs to a name (from its start to its size by the PDB or the type in
             the name, at least to the last offset the code uses): it must be a relocation, or a number with retail's value, and the
@@ -28,6 +31,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_link as C
 import gen_data as D
+import gen_vars as V
 import lkcommon as L
 import uses as U
 
@@ -54,6 +58,24 @@ def uses(p):
     return sorted(out)
 
 
+def local(p):
+    """([(object, name, size, retail address of the variable, retail address of the use)] of the writable file-local variables, start-up pointers)"""
+    o = os.path.basename(p)[:-4]
+    if o in ("vft", "data"):
+        return [], []
+    ob, out = L.Obj(open(p, "rb").read()), []
+    got, rel = U.places(o, ob)
+    for (sec, off), ps in got.items():
+        for end, va, kind, nm, bad in ps:
+            for ra, si, rt in rel[sec] if bad is None else ():
+                s = ob.syms[si]
+                if off <= ra < end and rt == 6 and s[3] == 3 and s[1] > 0 and ob.secs[s[1] - 1][9] & 0x80000020 == 0x80000000:
+                    t = U.target(G["pe"], ob.data(sec), ra, rt, va + ra - off)
+                    if t is not None and s[0] != ob.secs[s[1] - 1][0].rstrip(b"\0").decode("latin-1"):
+                        out.append((o, s[0], D.width(ob, s), t, va + ra - off))
+    return out, [(o, f, t) for _, _, f, t in V.pointers(o, ob, got)]
+
+
 def arguments(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "data", "libnames", "out"):
@@ -61,6 +83,7 @@ def arguments(argv):
     ap.add_argument("--loose", action="append", default=[])
     ap.add_argument("--pdb", action="append", default=[])
     ap.add_argument("--pdb-exe")
+    ap.add_argument("--vars", help="vars.tsv of gen_vars.py: sizes of the variables taken out of objects")
     ap.add_argument("--jobs", type=int, default=2)
     return ap.parse_args(argv)
 
@@ -90,6 +113,12 @@ def collect(a):
     with ctx.Pool(a.jobs) as p:
         for r in p.imap(uses, paths, chunksize=200):
             R += r
+    G["local"], G["pointers"] = [], []
+    G["sizes"] = {q[0]: int(q[2]) for q in (l.split("\t") for l in open(a.vars, encoding="utf-8").read().split("\n")[1:] if l)} if a.vars else {}
+    with ctx.Pool(a.jobs) as p:
+        for x, y in p.imap(local, paths, chunksize=200):
+            G["local"] += x
+            G["pointers"] += y
     return defs, inner, R, D.Facts(a.pdb, a.pdb_exe, a.root)
 
 
@@ -187,6 +216,14 @@ def judge(state, data, alias):
         i = bisect.bisect_right(own, (base[k] + v, 1 << 40, "")) - 1
         if i >= 0 and own[i][0] <= base[k] + v < own[i][1]:
             err("double", x, "%08x lies on %s of an object" % (base[k] + v, own[i][2]))
+    table, lead = V.startup(pe), collections.Counter(t for _, _, t in G["pointers"])
+    n["start-up pointers"] = len(G["pointers"])
+    for o, f, t in G["pointers"]:
+        if t not in table:
+            err("startup", o, f + " is not a function of retail's table")
+    for t in table:
+        if lead[t] > 1 or not lead[t] and G["homeof"].get("%08x" % t) in G["path"]:
+            err("startup", "%08x" % t, f"{lead[t]} pointers")
     # which words belong to which name, and what they must be
     member, form, known, raw, same = collections.defaultdict(list), {}, {}, {}, collections.defaultdict(int)
     for x, at_ in mine.items():
@@ -201,6 +238,12 @@ def judge(state, data, alias):
         known[x] = facts.size(x) or raw.get(x) or (z if ty == "number" else 0) or (min(cls) if cls else 0) or same[(k, v)] or (4 if form[x] == "pointer" else 0)
         for w in range(v & ~3, v + max(known[x], most[x] + 1), 4) if body[k] else ():
             member[(k, w)].append(x)
+    n["file-local variables that objects keep"] = len({x[:2] + (x[3],) for x in G["local"]})
+    reach = sorted((base[k] + v, base[k] + v + max(known[x], G["sizes"].get(x, 0), 1), x) for x, (k, v) in mine.items())
+    for o, x, w, t, u in sorted(set(G["local"])):
+        for lo, hi, y in reach[:bisect.bisect_left(reach, (t + w,))]:
+            if hi > t:
+                err("double", y, f"{o} keeps {x} of its own at {t:08x}")
 
     def proof(k, w):
         """what the evidence says about a word: {True}, {False}, or something else"""
@@ -274,7 +317,7 @@ def main():
     for f, x in (("errors.tsv", errs), ("notes.tsv", notes)):
         open(f"{a.out}/{f}", "w", encoding="utf-8").writelines("\t".join(y) + "\n" for y in x)
     c = collections.Counter(x[0] for x in errs)
-    print("errors: " + ", ".join(f"{k} {c[k]}" for k in ("address", "object", "tables", "double", "bytes", "words", "gaps")))
+    print("errors: " + ", ".join(f"{k} {c[k]}" for k in ("address", "object", "tables", "double", "startup", "bytes", "words", "gaps")))
     for x in errs[:8]:
         print("  ", *x)
     print("CHECK " + ("FAILED" if errs else "OK"))

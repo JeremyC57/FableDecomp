@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen_data.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <objects> --coff coff.tsv --uses uses_all.tsv
                --alias <alias folder> --vft <census folder> --cut <folder of gen_cut.py> --open <open.tsv of check_link.py> --libnames names.tsv
-               --dropped dropped.txt [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe> --out <dir> [--jobs N]
+               --dropped dropped.txt [--vars <folder of gen_vars.py>] [--loose <vendor .obj> ...] --pdb <Ego_r.pdb> --pdb <FableWin.pdb> --pdb-exe <FableWin.exe> --out <dir> [--jobs N]
 The global data that rows use and nobody defines: one object, data.obj, with retail's layout and first values. Build-only: values come
 from the user's exe, types and sizes from the user's PDBs; neither ever goes into the repo.
 
@@ -12,6 +12,7 @@ Not made    a name at the start of a virtual table becomes an alias of its `??_7
             object defines (one external name; several copies only if they are pick-any copies with the same bytes) becomes an alias of
             that variable, if its size and first value fit retail. The variable must have one address in retail, unless it is a constant that
             the compiler makes and names after its value (__real@, __xmm@, __mask@): those are read only and one is as good as another.
+Taken out   with --vars also the variables that gen_vars.py took out of the objects: address and size come from there.
 Layout      one section per retail section (.rdata, .data, .bss = the part of .data that is not stored in the exe), every name at retail's
             distance from the others: members, elements and shared addresses need no special care.
 Size        a PDB variable (all PDBs agree; also of another name at the address), a class with its PDB size, a basic type in the name, a pointer
@@ -223,6 +224,7 @@ def main():
     ap.add_argument("--loose", action="append", default=[])
     ap.add_argument("--pdb", action="append", default=[])
     ap.add_argument("--pdb-exe")
+    ap.add_argument("--vars")
     ap.add_argument("--jobs", type=int, default=2)
     a = ap.parse_args()
     tsv = lambda p: [l.split("\t") for l in open(p, encoding="utf-8").read().splitlines()[1:]]
@@ -232,10 +234,15 @@ def main():
     G["cut"] = {(q[0], q[1]) for q in tsv(f"{a.cut}/cut.tsv")}
     opn = {q[0] for q in tsv(a.open)}
     N = {q[0]: int(q[3], 16) for q in tsv(f"{a.alias}/names_alias.tsv") if q[2] == "data" and q[0] in opn}
+    V = {q[0]: (int(q[1], 16), int(q[2])) for q in tsv(f"{a.vars}/vars.tsv")} if a.vars else {}
+    here = {(q[2], int(q[4]), int(q[5])): q[0] for q in tsv(f"{a.vars}/local.tsv")} if a.vars else {}
+    N.update({n: x for n, (x, _) in V.items()})
     R = []
     with mp.get_context("fork").Pool(a.jobs) as p:
         for r in p.imap(refs, objs, chunksize=200):
-            R += r
+            for x in r:                                  # a use of a variable that was taken out: it is a reference now
+                n = x[1] if x[3] == 2 and x[1] in V else here.get((x[6], x[7], x[8]))
+                R.append((x[0], n, "extern", 2, x[4], 0, x[6], 0, 0, x[9]) if n else x)
     data = next(s for s in pe.secs if s[0] == ".data")
     ZERO, END = data[1] + data[3], max(s[1] + max(s[2], s[3]) for s in pe.secs)
     inimage = lambda w: w is not None and pe.base <= w < END
@@ -275,7 +282,7 @@ def main():
         q = l.split("\t", 6)
         if q[1] == "D" and q[0] in homes and q[3].startswith(".text"):
             ext[q[0]][L.blank(q[2])] = q[2]
-        elif q[1] == "D" and q[3].startswith((".data", ".bss", ".rdata")) and not q[2].startswith("??_"):
+        elif q[1] == "D" and q[3].startswith((".data", ".bss", ".rdata")) and not q[2].startswith("??_") and q[2] not in V:
             sel[(q[0], q[2])] = q[4]
             if q[0] in homes:
                 first.setdefault(q[2], q[0])
@@ -302,6 +309,9 @@ def main():
         return base[i] if i < len(base) else x + 4
     owned = sorted((t, t + max(v[3] for v in x)) for t, x in own.items())
     forms = {n: facts.form(n, most[n], read[n]) for n in N}
+    size = collections.defaultdict(int)                  # address -> size of a variable that was taken out
+    for x, z in V.values():
+        size[x] = max(size[x], z)
     pdbsize = collections.defaultdict(set)
     for n in N:
         if facts.size(n):
@@ -366,7 +376,12 @@ def main():
         res[n], why[n] = r, w
     for n, x in N.items():
         i = bisect.bisect_right(owned, (x, 1 << 40)) - 1
-        if part(x) is None:
+        if n in V:
+            span[n] = (x, V[n][1], "variable of an object")
+            put(n, "made")
+            if x in own or i >= 0 and x < owned[i][1]:
+                put(n, "open", "an object still defines a variable there")
+        elif part(x) is None:
             put(n, "open", f"address in {pe.region(x)}")
         elif unread[n] and not fact[n]:
             put(n, "open", f"{unread[n]} unreadable uses stay and no second fact")
@@ -402,6 +417,8 @@ def main():
                 s, src = t, "basic type"
             if not s and len(pdbsize[x]) == 1:
                 s, src = next(iter(pdbsize[x])), "PDB variable, other name"
+            if not s and size[x] > most[n]:
+                s, src = size[x], "variable of an object"
             if not s and (forms[n] == "pointer" or k == "pointer" and forms[n] != "array" and n[n.index("@@") + 3:n.index("@@") + 5] == "P6"):
                 s, src = 4, "pointer"
             if not s and vertex_table(pe, n, x, after(x)):
@@ -478,6 +495,9 @@ def main():
             break
         for n, r in out.items():
             put(n, "open", r)
+    lost = [n for n in V if res[n] != "made"]
+    if lost:                                             # the objects have no definition any more
+        sys.exit("taken out of the objects and not made: " + "; ".join(f"{n}: {why[n]}" for n in lost[:10]))
     made = [n for n in span if res[n] == "made"]
     use = {w for n in made if part(N[n]) != 2 for w in range(N[n] & ~3, N[n] + span[n][1], 4)}
     rel = {w: target(w) for w in cover if w in use and word[w][0]}
@@ -545,9 +565,9 @@ def main():
                                to.get(n) or "", why[n])) + "\n")
     al = open(f"{a.cut}/alias.rsp", encoding="utf-8").read()
     open(f"{a.out}/alias.rsp", "w", encoding="utf-8").write(al + "".join(f"/ALTERNATENAME:{n}={to[n]}\n" for n in sorted(N) if res[n] == "alias"))
-    open(f"{a.out}/objs.txt", "w").write(open(f"{a.cut}/objs.txt").read() + f"{a.out}/data.obj\n")
+    open(f"{a.out}/objs.txt", "w").write(open(f"{a.vars or a.cut}/objs.txt").read() + f"{a.out}/data.obj\n")
     count = lambda x: ", ".join(f"{k} {v}" for k, v in collections.Counter(x).most_common())
-    print(f"open data names {len(N)}: {count(res.values())}; with a second fact {sum(bool(fact[n]) for n in N)}")
+    print(f"open data names {len(set(N) - set(V))}: {count(r for n, r in res.items() if n not in V)}; with a second fact {sum(bool(fact[n]) for n in N if n not in V)}; variables taken out of objects {len(V)}")
     print(f"  made, size from: {count(span[n][2] for n in made)}")
     print("  sections: " + ", ".join(f"{PARTS[k][0]} {sum(part(N[n]) == k for n in made)} names in {hi[k] - lo[k]} bytes" for k in ks))
     print("  alias of: " + count(re.sub(r"\d+", "N", why[n]) for n in N if res[n] == "alias"))

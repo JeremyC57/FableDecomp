@@ -1,42 +1,55 @@
-address	name_in_the_object	retail_address
-00427216	__real@3e12491b	01230788
-00661d70	__real@3fd657184ae74487	0125aae0
-007e1fc0	__real@41fae148	012700fc
-0080c140	__real@3fdbecde60000000	01272318
-00828360	?g_RegionSearchID@@3JA	013847bc
-00875b10	__real@401921fb54442d18	0124f2b8
-0088fc00	?TradingPriceMult@CTCAIScratchpad@@2MA	013833d4
-0099e260	?gApplicationLanguage@@3GA	0138e060
-00aeaa00	?g_maxDrawDistance@@3MA	01399508
-00c33400	?g_defaults_0139c988@@3USBlock160@@A	0139c988
-00c36150	?g_cmp@@3P6GHPAD0@ZA	0143feac
-00c599c0	__real@42652ee1	012b8f70
-00c78150	__real@3f169697	012bf1b0
-00c90d40	__real@443f2770	012bf260
-0056eb48	__real@bf800000	0122dedc
-00657240	__real@41200000	0123003c
-006d72d0	__real@3fe0000000000000	01237f00
-006d7430	__real@3fe0000000000000	01237f00
-006d77c0	__real@3fe0000000000000	01237f00
-006d7de0	__real@3fe0000000000000	01237f00
-006d7e10	__real@3fe0000000000000	01237f00
-006d7f20	__real@3fe0000000000000	01237f00
-006d80e0	__real@3fe0000000000000	01237f00
-006d86d0	__real@3fe0000000000000	01237f00
-0082fed0	__real@00000000	0129ba3c
-0082ff70	__real@00000000	0129ba3c
-00830000	__real@00000000	0129ba3c
-0087f3a0	__real@3d23d70a	01277d30
-008c6db0	__real@3ff0c15240000000	01281528
-009a25d0	__real@3b800000	0129ab28
-009a25d0	__real@3b800000	0129ab2c
-009a25d0	__real@3c800000	01230a5c
-00a57f70	__real@3727c5ac	0129ba3c
-00add920	__real@3fe0000000000000	0129f0b0
-00c0aad0	__real@42c80000	0122dedc
-00c78150	__real@3f666666	012bf1b4
-00cfd6c0	__real@bf800000	0122dedc
-00da4e30	__real@bf800000	0122dedc
-00c9dd40	__real@443f2770	012bf260
-00c9ef70	__real@443f2770	012bf260
-0080c140	__real@3fdbecde60000000	01272318
+address	name_in_the_object	retail_address	what_differs
+00427216	__real@3e12491b	01230788	first value
+0056eb48	__real@bf800000	0122dedc	first value
+00657240	__real@41200000	0123003c	first value
+00661d70	__real@3fd657184ae74487	0125aae0	first value
+006d72d0	__real@3fe0000000000000	01237f00	first value
+006d7430	__real@3fe0000000000000	01237f00	first value
+006d77c0	__real@3fe0000000000000	01237f00	first value
+006d7de0	__real@3fe0000000000000	01237f00	first value
+006d7e10	__real@3fe0000000000000	01237f00	first value
+006d7f20	__real@3fe0000000000000	01237f00	first value
+006d80e0	__real@3fe0000000000000	01237f00	first value
+006d86d0	__real@3fe0000000000000	01237f00	first value
+007e1fc0	__real@41fae148	012700fc	first value
+0080c140	__real@3fdbecde60000000	01272318	first value
+0080c140	__real@3fdbecde60000000	01272318	first value
+00828360	?g_RegionSearchID@@3JA	013847bc	first value
+0082fed0	__real@00000000	0129ba3c	first value
+0082ff70	__real@00000000	0129ba3c	first value
+00830000	__real@00000000	0129ba3c	first value
+00875b10	__real@401921fb54442d18	0124f2b8	first value
+0087f3a0	__real@3d23d70a	01277d30	first value
+0088fc00	?TradingPriceMult@CTCAIScratchpad@@2MA	013833d4	first value
+008c6db0	__real@3ff0c15240000000	01281528	first value
+0099e260	?gApplicationLanguage@@3GA	0138e060	first value
+009a25d0	__real@3b800000	0129ab28	first value
+009a25d0	__real@3b800000	0129ab2c	first value
+009a25d0	__real@3c800000	01230a5c	first value
+009e9f20	?g_prog@@3PAUProg@@A	013caa38	size: other objects use more there than its size (4, offset 4 in 009ea060, PDB size 8)
+009e9fd0	?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A	013caa38	size: other objects use more there than its size (4, offset 4 in 009ea060, PDB size 8)
+00a57f70	__real@3727c5ac	0129ba3c	first value
+00a86110	?SDividingPlaneNormalTable@?A0xed5c6fd8@@3PAVC3DVector@@A	01398658	size: another size than in the PDB (36, there 108)
+00add920	__real@3fe0000000000000	0129f0b0	first value
+00aeaa00	?g_maxDrawDistance@@3MA	01399508	first value
+00c0aad0	__real@42c80000	0122dedc	first value
+00c33400	?g_defaults_0139c988@@3USBlock160@@A	0139c988	first value
+00c36150	?g_cmp@@3P6GHPAD0@ZA	0143feac	first value
+00c599c0	__real@42652ee1	012b8f70	first value
+00c78150	__real@3f169697	012bf1b0	first value
+00c78150	__real@3f666666	012bf1b4	first value
+00c90d40	__real@443f2770	012bf260	first value
+00c9dd40	__real@443f2770	012bf260	first value
+00c9ef70	__real@443f2770	012bf260	first value
+00cfd6c0	__real@bf800000	0122dedc	first value
+00da4e30	__real@bf800000	0122dedc	first value
+0121e000	?g_CStatic_00687180_013ba89c@@3UCStatic_00687180@@A	013ba89c	size: other objects use more there than its size (1, offset 13 in 004ee23f)
+0121e260	?WifeAppearanceDialogueGroupStemNames@CTCWife@@2PAVCCharString@@A	013bab40	size: other objects use more there than its size (64, offset 64 in 01229480)
+0121f2d0	?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A	013baeb0	size: other objects use more there than its size (64, offset 64 in 007e78e0)
+01223ee0	?g_CStatic_009f9f70_013c5a80@@3UCStatic_009f9f70@@A	013c5a80	size: storages of several sizes at the address (1, 8)
+01224010	?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A	013ca79c	size: other objects use more there than its size (1, offset 20 in 009cb960)
+012240a0	?GDefStringTable@@3VCDefStringTable@@A	013ca828	size: other objects use more there than its size (1, offset 52 in 009d5080)
+01224b80	?g_CStatic_00c3c8a0_0143bc00@@3UCStatic_00c3c8a0@@A	0143bc00	size: other objects use more there than its size (1, offset 12 in 00c3cd00)
+01224ba0	?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A	0143bb58	size: other objects use more there than its size (1, offset 160 in 00c41990)
+01224bc0	?g_AudioContext@@3UCAudioContext@@A	0143bdb0	size: other objects use more there than its size (1, offset 436 in 00c56a40)
+0122a600	?GFontTextureCache@?A0x2e1fe75c@@3VCTexture@@A	013c5a80	size: storages of several sizes at the address (1, 8)
