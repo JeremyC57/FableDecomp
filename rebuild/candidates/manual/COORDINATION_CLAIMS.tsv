@@ -2624,3 +2624,4 @@ date	account	item	kind	status	note
 2026-12-22	B	009fa340	naming	claimed	CTexture::LoadFromBitmapFile, home row of B_SH_MORPHS
 2026-12-22	B	006cd970,006cda00,006cda50,006cdae0,006ce650	naming	claimed	kit B_NAVIF_1 (CGroundNavigatorExternalInterface slot rows)
 2026-12-22	B	007701c0,00f26e60,0045c95a,00520670,00521620,00632b90,004312b4,0046461d,004648a1	naming	claimed	B_CONSTRUCT_1 (007701c0 00f26e60) and CPersistTraits<unsigned long>::TransferBinaryIn definers (0045c95a 00520670 00521620 00632b90 with 004312b4 0046461d 004648a1)
+2026-12-22	B	00768210,00721f70	naming	claimed	with 00721f70, after A's TH1_THIN_F6_1 has landed (A, 08:54 UTC)
