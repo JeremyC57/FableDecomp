@@ -153,21 +153,8 @@ step 1e
 python3 $KT/hdr_gate.py check $NR $L/hdr_snap.json || stop "header policy: a row gains a SHARED_HEADER_AVAILABLE / GENERIC_STRUCT warning it lacks at HEAD"
 step 1b
 # 1b. catalog edits of landed rows (flags the census found, funclet names): the HEAD value must be the one the kit was built on
-if [ -s $NR/CATALOG_EDITS.tsv ]; then python3 - $NR/CATALOG_EDITS.tsv <<'PY' || stop catalog_edits
-import re, sys, csv
-p = 'rebuild/build_candidates.ps1'; raw = open(p, 'rb').read(); bom = raw[:3] == b'\xef\xbb\xbf'; t = raw.decode('utf-8-sig'); n = 0
-for r in csv.DictReader(open(sys.argv[1]), delimiter='\t', quoting=csv.QUOTE_NONE):
-    m = re.search(r"\[pscustomobject\]@\{(\r?\n)        Address = '%s'\r?\n" % r['address'].lower(), t); assert m, r['address']
-    nl = m.group(1); s = m.start(); e = t.index('    }', m.end()); blk = t[s:e]; f, old, new = r['field'], r['old'], r['new']
-    cur = re.search(r"^        %s = '([^']*)'\r?$" % f, blk, re.M)
-    if old == '-':
-        assert cur is None, (r['address'], f, 'present at HEAD'); i = blk.index('        PassPattern'); blk = blk[:i] + f"        {f} = '{new}'" + nl + blk[i:]
-    else:
-        assert cur and cur.group(1) == old, (r['address'], f, cur.group(1) if cur else None); blk = blk[:cur.start(1)] + new + blk[cur.end(1):]
-    t = t[:s] + blk + t[e:]; n += 1
-open(p, 'wb').write(('\ufeff' if bom else '').encode() + t.encode('utf-8')); print('catalog edits', n)
-PY
-fi
+#     (2026-12-22) kit/catalog_edits.py: NEW `-` removes a Grade toolchain_library line, LIBSIG_RETIRE.tsv (address symbol reason) takes the row's record out of library_signatures.tsv
+python3 $LC/kit/catalog_edits.py $NR || stop catalog_edits
 # 1d. catalog re-indent (CATALOG_REINDENT.txt: addresses; tools/catalog_reindent.py): blocks the regex readers of build_candidates.ps1
 #     merge into the next block are rewritten in the catalog's 4 / 8 / 4 form, one key per line, keys and values unchanged
 if [ -s $NR/CATALOG_REINDENT.txt ]; then python3 $KT/catalog_reindent.py $NR/CATALOG_REINDENT.txt || stop catalog_reindent; fi
