@@ -2547,3 +2547,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00c108e0,00c10940,00c13a00,01211400,01211420,012118c0	naming	claimed	std::logic_error, not CCardPositionsDef: kit B_LOGICERROR_1 (A approved)
 2026-12-22	B	0083ebd0,00841790,0099b220,00777db0,005693b0,007748e0	naming	claimed	kit B_CTRAITS_V_1, U to V (A approved); built after TH1_THIN_F6_1 has landed
 2026-12-22	B	00777f80	naming	claimed	kit B_CTRAITS_V_1: self and binding to V (A handed it over; A keeps only the row of 0x00567120)
+2026-12-22	B	00c109b0,00c10a10,00c13d20	naming	claimed	kit B_LOGICERROR_1: std::logic_error deleting destructor, std::length_error destructor and copy constructor (binders of the logic_error rows)
