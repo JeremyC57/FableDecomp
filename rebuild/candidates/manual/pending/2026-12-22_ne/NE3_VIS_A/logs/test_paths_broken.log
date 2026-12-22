@@ -1,0 +1,42 @@
+Tests of the four deleting destructors: each path broken on its own in a scratch copy (dtest_out.py = kit_tests.py on drafts, with the program's output shown).
+nofree: the flags-0 path expects g_freed 1 instead of 0. free: the flags-1 path expects g_freed 0 instead of 1. result: the returned pointer is compared with another block. The other paths stay as in the kit.
+== broken: nofree path
+   output: 00c450b0 FAIL no-free path exit 1
+00c450b0 FAIL
+   output: 00c47520 FAIL no-free path exit 1
+00c47520 FAIL
+   output: 00c47570 FAIL no-free path exit 1
+00c47570 FAIL
+   output: 00c475c0 FAIL no-free path exit 1
+00c475c0 FAIL
+KIT_TESTS t_brk_nofree 4 rows, 4 not PASS
+== broken: free path
+   output: 00c450b0 FAIL free path exit 1
+00c450b0 FAIL
+   output: 00c47520 FAIL free path exit 1
+00c47520 FAIL
+   output: 00c47570 FAIL free path exit 1
+00c47570 FAIL
+   output: 00c475c0 FAIL free path exit 1
+00c475c0 FAIL
+KIT_TESTS t_brk_free 4 rows, 4 not PASS
+== broken: result path
+   output: 00c450b0 FAIL result, flags 0 | 00c450b0 FAIL result, flags 1 exit 1
+00c450b0 FAIL
+   output: 00c47520 FAIL result, flags 0 | 00c47520 FAIL result, flags 1 exit 1
+00c47520 FAIL
+   output: 00c47570 FAIL result, flags 0 | 00c47570 FAIL result, flags 1 exit 1
+00c47570 FAIL
+   output: 00c475c0 FAIL result, flags 0 | 00c475c0 FAIL result, flags 1 exit 1
+00c475c0 FAIL
+KIT_TESTS t_brk_result 4 rows, 4 not PASS
+== the tests of the kit
+   output: PASS_00c450b0 exit 0
+00c450b0 PASS
+   output: PASS_00c47520 exit 0
+00c47520 PASS
+   output: PASS_00c47570 exit 0
+00c47570 PASS
+   output: CLandscapeBackgroundPatch_00c475c0_TEST PASS exit 0
+00c475c0 PASS
+KIT_TESTS t_brk_ok 4 rows, 0 not PASS

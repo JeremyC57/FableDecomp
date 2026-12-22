@@ -1,0 +1,9 @@
+00c475b0 ??_7CVtable_012b7e48@@6B@ retail table 012b7e48 (stored by the row at +2)
+00c475b0 ??_7CAmbientTriggerVolumeVisitor@@6B@ retail table 012b7e60 (stored by the constructor row 00c47030 of this kit)
+??_7CAmbientTriggerVolumeVisitor@@6B@ retail 012b7e60 slots 2 BAD notes 0
+  1 OK 00c475c0 ??_ECAmbientTriggerVolumeVisitor@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+??_7CVtable_012b7e48@@6B@ retail 012b7e48 slots 2 BAD notes 0
+  1 OK 00c47590 ??_ECVtable_012b7e48@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c46f60 is a manifest function start
+GATE2 BAD
