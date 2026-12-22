@@ -3,14 +3,12 @@ address	leaf
 007183e0	??$__uninitialized_fill_n@PAVCCameraTag@CSubtitledMessage@@IV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@IABV12@ABU__false_type@@@Z
 0071ed80	??$__copy_backward@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@PAU12@H@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
 0071f180	??$__uninitialized_copy@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@PAU12@@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@00ABU__false_type@0@@Z
-00738d10	?lower_bound@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@2@ABW4ECombatAbilityDataType@@@Z
 00776b60	??$__uninitialized_copy@PAUGoodsPlace@CTCShop@@PAU12@@std@@YIPAUGoodsPlace@CTCShop@@PAU12@00ABU__false_type@0@@Z
 00776bc0	??$__uninitialized_fill_n@PAUGoodsPlace@CTCShop@@IU12@@std@@YIPAUGoodsPlace@CTCShop@@PAU12@IABU12@ABU__false_type@0@@Z
 007789d0	??$__find@PBQBVCThing@@PBV1@@std@@YIPBQBVCThing@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z
 0077e2e0	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VC3DVector@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VC3DVector@@@0@PAU10@IABU10@ABU__false_type@0@@Z
 00786de0	??$__uninitialized_fill_n@PAVCSkeletalMorph@CTCSkeletalMorph@@IV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@IABV12@ABU__false_type@0@@Z
 007b51b0	??$__copy_aux@U?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@std@@V?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@U?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@0@0V10@ABU__false_type@0@@Z
-007d22f0	??$__uninitialized_copy@PAVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@00ABU__false_type@0@@Z
 007dc890	??1?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAE@XZ
 007f37e0	??$__uninitialized_copy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@PAV1@00ABU__false_type@0@@Z
 007f7970	??$__find@PAPAVCThing@@PAV1@@@YIPAPAVCThing@@PAPAV0@0ABQAV0@ABUrandom_access_iterator_tag@@@Z
@@ -32,7 +30,6 @@ address	leaf
 0086abf0	??$__uninitialized_copy@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PAU10@00ABU__false_type@0@@Z
 0086ef60	??$fill@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0ABU10@@Z
 0088ac20	??$__uninitialized_fill_n@PAVC3DSkeletalBoneMorph@@IV1@@std@@YIPAVC3DSkeletalBoneMorph@@PAV1@IABV1@ABU__false_type@0@@Z
-008ac180	??$__uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@0@@Z
 008f67c0	??$__uninitialized_copy@PBVCHeightMapCell@@PAV1@@std@@YIPAVCHeightMapCell@@PBV1@0PAV1@ABU__false_type@0@@Z
 00c13d40	??$copy_backward@PAPAUPKCStreamRequest@@PAPAU1@@std@@YIPAPAUPKCStreamRequest@@PAPAU1@00@Z
 00c13d70	??$copy_backward@PAPAUPKCRequest@@PAPAU1@@std@@YIPAPAUPKCRequest@@PAPAU1@00@Z

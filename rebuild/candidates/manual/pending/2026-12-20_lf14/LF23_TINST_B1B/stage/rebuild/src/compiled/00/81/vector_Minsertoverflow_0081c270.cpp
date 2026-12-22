@@ -6,7 +6,7 @@
 //   set lists this instance (descriptive_names basis one-source:caller-binding).
 //   Was the stand-in spelling ?_M_insert_overflow@?$vector@USRecord20@@@std@@IAEXPAUSRecord20@@ABU3@ABU__false_type@2@I_N@Z.
 // Model: the caller 0x0081D0B0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
 enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
 class CTextureMorphEntry {                            

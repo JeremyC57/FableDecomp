@@ -3,14 +3,12 @@ address	from	to
 007183e0	split_unknown	agree_descriptive
 0071ed80	split_unknown	agree_descriptive
 0071f180	split_unknown	agree_descriptive
-00738d10	split_unknown	agree_descriptive
 00776b60	split_unknown	agree_descriptive
 00776bc0	split_unknown	agree_descriptive
 007789d0	split_unknown	agree_descriptive
 0077e2e0	split_unknown	agree_descriptive
 00786de0	split_unknown	agree_descriptive
 007b51b0	split_unknown	agree_descriptive
-007d22f0	split_unknown	agree_descriptive
 007dc890	split_fixable	agree_pdb
 007f37e0	split_unknown	agree_descriptive
 007f7970	split_unknown	agree_descriptive
@@ -33,7 +31,6 @@ address	from	to
 0086abf0	split_unknown	agree_descriptive
 0086ef60	split_fixable	agree_pdb
 0088ac20	split_unknown	agree_descriptive
-008ac180	split_unknown	agree_descriptive
 008f67c0	split_unknown	agree_descriptive
 00c13d40	split_unknown	agree_descriptive
 00c13d70	split_unknown	agree_descriptive

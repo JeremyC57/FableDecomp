@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/71/global_CopyBackwardSElement120071ed80_0071ed80.cpp b/rebuild/src/compiled/00/71/global_CopyBackwardSElement120071ed80_0071ed80.cpp
-index 263463d503..1348d827ef 100644
+index 263463d503..535ef5c78d 100644
 --- a/rebuild/src/compiled/00/71/global_CopyBackwardSElement120071ed80_0071ed80.cpp
 +++ b/rebuild/src/compiled/00/71/global_CopyBackwardSElement120071ed80_0071ed80.cpp
 @@ -1,23 +1,47 @@
@@ -24,7 +24,7 @@ index 263463d503..1348d827ef 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CopyBackward_SElement12_0071ed80@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z.
 +// Model: the caller 0x007212D0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +class CDefString{public:long TablePos;};
 +class CSkeletalMorphs{public:class CEntry{public:CDefString MorphName;short Priority;bool SupressesLowerMorphs;};};
@@ -73,7 +73,7 @@ index 263463d503..1348d827ef 100644
 \ No newline at end of file
 +template std::pair<CSkeletalMorphs::CEntry, float> * __fastcall std::__copy_backward<std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, int>(std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, std::random_access_iterator_tag const &, int *);
 diff --git a/rebuild/src/compiled/00/71/global_CopyBackwardSSortedItemPtr007108a0_007108a0.cpp b/rebuild/src/compiled/00/71/global_CopyBackwardSSortedItemPtr007108a0_007108a0.cpp
-index 1b5d1eff64..d45950c742 100644
+index 1b5d1eff64..90873ab91f 100644
 --- a/rebuild/src/compiled/00/71/global_CopyBackwardSSortedItemPtr007108a0_007108a0.cpp
 +++ b/rebuild/src/compiled/00/71/global_CopyBackwardSSortedItemPtr007108a0_007108a0.cpp
 @@ -1,29 +1,109 @@
@@ -99,7 +99,7 @@ index 1b5d1eff64..d45950c742 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CopyBackward_SSortedItemPtr_007108a0@@YIPAPAUSSortedItem@@PAPAU1@00@Z.
 +// Model: the caller 0x00710D00's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +inline void* operator new(unsigned int, void* where) { return where; }
 +extern "C" void* __cdecl malloc(unsigned int size);
@@ -213,7 +213,7 @@ index 1b5d1eff64..d45950c742 100644
 +
 +template std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > * __fastcall std::copy_backward<std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > *, std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > *>(std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > *, std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > *, std::_List_iterator<CAnimSet, std::_Const_traits<CAnimSet> > *);
 diff --git a/rebuild/src/compiled/00/71/global_UninitCopy0071f180_0071f180.cpp b/rebuild/src/compiled/00/71/global_UninitCopy0071f180_0071f180.cpp
-index bb76b023ba..771ea18258 100644
+index bb76b023ba..e80fd96836 100644
 --- a/rebuild/src/compiled/00/71/global_UninitCopy0071f180_0071f180.cpp
 +++ b/rebuild/src/compiled/00/71/global_UninitCopy0071f180_0071f180.cpp
 @@ -1,24 +1,99 @@
@@ -240,7 +240,7 @@ index bb76b023ba..771ea18258 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?UninitCopy_0071f180@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z.
 +// Model: the caller 0x00720F40's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* block);
@@ -340,7 +340,7 @@ index bb76b023ba..771ea18258 100644
 +
 +template std::pair<CSkeletalMorphs::CEntry, float> * __fastcall std::__uninitialized_copy<std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *>(std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, std::pair<CSkeletalMorphs::CEntry, float> *, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/71/std_uninitializedfilln_007183e0.cpp b/rebuild/src/compiled/00/71/std_uninitializedfilln_007183e0.cpp
-index 077642e043..513a94c5f8 100644
+index 077642e043..3bb18560d5 100644
 --- a/rebuild/src/compiled/00/71/std_uninitializedfilln_007183e0.cpp
 +++ b/rebuild/src/compiled/00/71/std_uninitializedfilln_007183e0.cpp
 @@ -1,39 +1,112 @@
@@ -373,7 +373,7 @@ index 077642e043..513a94c5f8 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$__uninitialized_fill_n@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@IU12@@std@@YIPAU?$pair@W4EHer....
 +// Model: the caller 0x007196D0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +inline void* operator new(unsigned int, void* where) { return where; }
  struct __false_type { __false_type() {} };
@@ -491,242 +491,8 @@ index 077642e043..513a94c5f8 100644
 \ No newline at end of file
 +
 +template CSubtitledMessage::CCameraTag * __fastcall std::__uninitialized_fill_n<CSubtitledMessage::CCameraTag *, unsigned int, CSubtitledMessage::CCameraTag>(CSubtitledMessage::CCameraTag *, unsigned int, CSubtitledMessage::CCameraTag const &, __false_type const &);
-diff --git a/rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp b/rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp
-index b22573f054..8be6613dc3 100644
---- a/rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp
-+++ b/rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp
-@@ -1,123 +1,107 @@
--// multimap<ECombatAbilityDataType, pair<CCountedPointer<CCombatAbilityData>, CCombatAbility> >::lower_bound(const ECombatAbilityDataType& k) -- STLport tree lower_bound on CTCCombat::CombatAbilities: the first node whose key is not less than k (end() when none), returned through the hidden iterator pointer
--// Leaf: ?lower_bound@CCombatAbilityMap
--// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Count->Info are the header CCountedPointer's (same offsets).
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x00738D10, 43 bytes (48 with padding), thiscall `ret 8`.
--// Label correction: catalog "BinaryTree_FindLowerBound" -- callers are the four CTCCombat::ResetBlockPercentageChance<T>
--//   instantiations (0x007390B6 / 0x007391C6 / 0x007392D6 / 0x007393E6, `ecx` = CTCCombat+0x70 = CombatAbilities).
--// Callees: none.
--// Layout: STLport _Rb_tree: header node pointer first; node {colour, parent +4, left +8, right +0xc, key +0x10}.
--// Shape: STLport `lower_bound(k) { return iterator(_M_lower_bound(k)); }` with _M_lower_bound inlined: the key is read
--//   once into edx (`nop`-aligned loop), the candidate in ecx starts at the header; the iterator has a user
--//   constructor, so it is returned through the hidden pointer (`[esp+4]`).
--class CCombatAbilityData { public:                     // Ego_r.pdb, 0x18 bytes
--    void*  __vftable;                           // +0x00
--    long   PercentageChance;                    // +0x04
--    float  SecondsDuration;                     // +0x08
--    float  SecondsToWaitBeforeRepeat;           // +0x0c
--    void*  Anim;                                // +0x10 CDefString
--    long   InterfaceType;                       // +0x14 ECombatAbilityInterfaceType
--};
-+// public: struct std::_Rb_tree_iterator<struct std::pair<enum ECombatAbilityDataType const, struct std::pair<class CCountedPointer<class CCombatAbilityData>, class CCombatAbility>>, struct std::_Noncons
-+// Leaf: ?lower_bound@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@2@ABW4ECombatAbilityDataType@@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00738D10; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
-+// Identity (LF23, LF23_TINST_B1B; best evidence, one source): the retail caller 0x00739030 (CCombatAbilityBlockUnarmedAttackDef>) binds this address under
-+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
-+//   set lists this instance (descriptive_names basis one-source:caller-binding).
-+//   Was the stand-in spelling ?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z.
-+// Model: the caller 0x00739030's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
-+// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
-+#include "fable_compiler.h"
-+#define CTCCombat CTCCombat_HeaderLayout
-+#include "engine/CTCCombat.h"
-+#undef CTCCombat
-+#define CDefClassBase CDefClassBase_HeaderLayout
-+#include "engine/CDefClassBase.h"
-+#undef CDefClassBase
-+#define CCombatAbilityData CCombatAbilityData_HeaderLayout
-+#include "engine/CCombatAbilityData.h"
-+#undef CCombatAbilityData
-+#define CCombatAbilityBlockingData CCombatAbilityBlockingData_HeaderLayout
-+#include "engine/CCombatAbilityBlockingData.h"
-+#undef CCombatAbilityBlockingData
-+#define CIVCountedPointeeBase CIVCountedPointeeBase_HeaderLayout
-+#include "engine/CIVCountedPointeeBase.h"
-+#undef CIVCountedPointeeBase
-+#include "engine/CCombatAbility.h"
-+#ifndef _MSC_VER
-+#define __forceinline inline
-+#define __declspec(x)
-+#endif
-+class CMemoryDataInputStream;
-+class CDataOutputStream;
-+class CPersistContext;
-+class CDefinitionManager;
-+class CCPPointerInfo;
-+enum ECombatAbilityDataType{DescriptiveBlockingData=1};
-+enum EWeaponClass{DescriptiveWeaponZero=0};
-+enum ECombatAbilityInterfaceType{DescriptiveInterfaceZero=0};
-+enum EUnsheatheWeaponType{DescriptiveUnsheatheZero=0};
-+namespace std{
-+template<class A,class B>struct pair{A first;B second;pair(){}pair(const A&a,const B&b):first(a),second(b){}};
-+template<class T>class allocator{};
-+template<class T>struct less{bool operator()(const T&a,const T&b)const{return a<b;}};
-+template<class T>struct _Select1st{};
-+template<class T>struct _Identity{};
-+template<class T>struct _Nonconst_traits{typedef T& reference;typedef T* pointer;};
-+template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
-+template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
-+template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{};
-+struct _Rb_tree_node_base{bool _M_color;_Rb_tree_node_base* _M_parent;_Rb_tree_node_base* _M_left;_Rb_tree_node_base* _M_right;};
-+template<class V>struct _Rb_tree_node:public _Rb_tree_node_base{V _M_value_field;};
-+template<class Dummy>class _Rb_global{public:static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* node){if(node->_M_right){node=node->_M_right;while(node->_M_left)node=node->_M_left;}else{_Rb_tree_node_base* y=node->_M_parent;while(node==y->_M_right){node=y;y=y->_M_parent;}if(node->_M_right!=y)node=y;}return node;}};
-+struct _Rb_tree_base_iterator{_Rb_tree_node_base* _M_node;};
-+template<class V,class Traits>struct _Rb_tree_iterator:public _Rb_tree_base_iterator{typedef _Rb_tree_iterator<V,_Nonconst_traits<V> > iterator;typedef typename Traits::pointer pointer;typedef _Rb_tree_node<V>* _Link_type;_Rb_tree_iterator(){}_Rb_tree_iterator(_Link_type n){_M_node=n;}_Rb_tree_iterator(const iterator& i){_M_node=i._M_node;}pointer operator->()const{return &((_Rb_tree_node<V>*)_M_node)->_M_value_field;}_Rb_tree_iterator& operator++(){_M_node=_Rb_global<bool>::_M_increment(_M_node);return *this;}bool operator!=(const _Rb_tree_iterator&x)const{return _M_node!=x._M_node;}};
-+template<class V,class A>class _Rb_tree_base{protected:_STLP_alloc_proxy<_Rb_tree_node<V>*,_Rb_tree_node<V>,allocator<_Rb_tree_node<V> > > _M_header;};
-+template<class K,class V,class Select,class Compare,class A>class _Rb_tree:protected _Rb_tree_base<V,A>{public:typedef _Rb_tree_iterator<V,_Nonconst_traits<V> > iterator;unsigned int _M_node_count;Compare _M_key_compare;
-+__declspec(noinline) iterator lower_bound(const K& key){_Rb_tree_node_base* y=this->_M_header._M_data;_Rb_tree_node_base* x=y->_M_parent;while(x){if(!(((_Rb_tree_node<V>*)x)->_M_value_field.first<key)){y=x;x=x->_M_left;}else x=x->_M_right;}return iterator((_Rb_tree_node<V>*)y);}
-+FABLE_FORCEINLINE iterator upper_bound(const K& key){_Rb_tree_node_base* y=this->_M_header._M_data;_Rb_tree_node_base* x=y->_M_parent;while(x){if(key<((_Rb_tree_node<V>*)x)->_M_value_field.first){y=x;x=x->_M_left;}else x=x->_M_right;}return iterator((_Rb_tree_node<V>*)y);}};
-+template<class K,class V,class Compare=less<K>,class A=allocator<pair<const K,V> > >class multimap{public:typedef pair<const K,V> value_type;typedef _Rb_tree<K,value_type,_Select1st<value_type>,Compare,A> tree_type;typedef typename tree_type::iterator iterator;private:tree_type _M_t;public:FABLE_FORCEINLINE iterator lower_bound(const K& key){return _M_t.lower_bound(key);}FABLE_FORCEINLINE iterator upper_bound(const K& key){return _M_t.upper_bound(key);}};
-+template<class K,class Compare=less<K>,class A=allocator<K> >class set{private:_Rb_tree<K,K,_Identity<K>,Compare,A> _M_t;};
-+}
-+class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;void AddRef()const{++IVRefCount;}long GetRefCount()const{return (long)IVRefCount;}long Release()const{long result=(long)--IVRefCount;if(result==0)Delete();return result;}};
-+class CResourceList;
-+class CResource:public CIVCountedPointeeBase{public:CResourceList* ResourceList;CResource* PrevResource;CResource* NextResource;unsigned long ResourceSize,LastUsedFrame;CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}virtual ~CResource();};
-+class CDefPointeeBase:public CResource{public:virtual void Delete()const;};
-+enum ENullDef{ENullDef_DescriptiveNull=0};
-+template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
-+class CDefString{public:long TablePos;};
-+template<class T>class CArray:public std::vector<T>{};
-+template<class K,class V>class CKeyPairCompareLess{};
-+template<class K,class V,class C=CKeyPairCompareLess<K,V> >class CVectorMap{public:CArray<std::pair<K,V> > Data;C Compare;bool Dirty;};
-+#pragma pack(push,1)
-+class CDefClassBase:public CDefPointeeBase{public:class CSubDefInfo;CDefinitionManager* PDefManager;unsigned long GlobalIndex;unsigned char Setup:1;unsigned char Template:1;unsigned char DefaultValsApplied:1;private:friend class CSubDefClassBase;friend class CParentDefClassBase;CDefClassBase(){}public:virtual void UnknownDefSlot2(){}virtual void UnknownDefSlot3(){}virtual void UnknownDefSlot4(){}virtual void UnknownDefSlot5(){}virtual void UnknownDefSlot6(){}virtual void UnknownDefSlot7(){}virtual void UnknownDefSlot8(){}virtual void UnknownDefSlot9(){}virtual void UnknownDefSlot10(){}virtual void UnknownDefSlot11(){}virtual void UnknownDefSlot12(){}virtual void UnknownDefSlot13(){}virtual void UnknownDefSlot14(){}virtual void UnknownDefSlot15(){}virtual void UnknownDefSlot16(){}virtual void UnknownDefSlot17(){}virtual void UnknownDefSlot18(){}virtual void UnknownDefSlot19(){}virtual void UnknownDefSlot20(){} template<class T>__declspec(noinline) bool GetSubDef(CDefPointer<const T>*)const;};
-+class CSubDefClassBase:public CDefClassBase{};
-+class CParentDefClassBase:public CDefClassBase{public:CDefString InstantiationName;CVectorMap<unsigned long,CDefClassBase::CSubDefInfo> SubDefInfoMap;};
-+#pragma pack(pop)
-+class CCombatTypeDef:public CParentDefClassBase{};
-+class CCombatAbilityData{public:virtual ~CCombatAbilityData();virtual void TransferBinaryIn(CMemoryDataInputStream&,CCombatAbilityData&);virtual void TransferBinaryOut(CDataOutputStream&,const CCombatAbilityData&)const;virtual ECombatAbilityDataType GetCombatAbilityDataType()const;long PercentageChance;float SecondsDuration,SecondsToWaitBeforeRepeat;CDefString Anim;ECombatAbilityInterfaceType InterfaceType;};
-+class CCombatAbilityBlockingData:public CCombatAbilityData{public:float BlockAngle;bool BlockCanBeBroken,ForceRecoilWhenBlocking;std::set<EWeaponClass> ValidBlockWeaponTypes;EWeaponClass WeaponClass;};
-+class CCombatAbilityBlockDefBase:public CSubDefClassBase{public:CCombatAbilityBlockingData CombatAbility;};
-+class CCombatAbilityBlockUnarmedAttackDef:public CCombatAbilityBlockDefBase{};
- #include "engine/CCountedPointer.h"
--class CCombatAbility { public:                         // Ego_r.pdb, 8 bytes
--    long RepeatTimer;                           // +0x00
--    long ActiveTimer;                           // +0x04
--    void Reset()
--    {
--        ActiveTimer = -1;
--        RepeatTimer = -1;
--    }
--};
--struct _Rb_tree_node_base {
--    long                _M_color;               // +0x00
--    _Rb_tree_node_base* _M_parent;              // +0x04
--    _Rb_tree_node_base* _M_left;                // +0x08
--    _Rb_tree_node_base* _M_right;               // +0x0c
--};
--struct SCombatAbilityPair {                     // pair<CCountedPointer<CCombatAbilityData>, CCombatAbility>
--    CCountedPointer<CCombatAbilityData> first;  // +0x00
--    CCombatAbility                      second; // +0x08
--};
--struct SCombatAbilityValue {                    // pair<const ECombatAbilityDataType, SCombatAbilityPair>
--    long               first;                   // +0x00
--    SCombatAbilityPair second;                  // +0x04
--};
--struct _Rb_tree_node : _Rb_tree_node_base {
--    SCombatAbilityValue _M_value_field;         // +0x10
--};
--struct _Rb_global {                             // STLport 4.6 _Rb_global<bool> (tree.c), inlined
--    static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* _M_node)
--    {
--        if (_M_node->_M_right != 0) {
--            _M_node = _M_node->_M_right;
--            while (_M_node->_M_left != 0)
--                _M_node = _M_node->_M_left;
--        }
--        else {
--            _Rb_tree_node_base* y = _M_node->_M_parent;
--            while (_M_node == y->_M_right) {
--                _M_node = y;
--                y = y->_M_parent;
--            }
--            if (_M_node->_M_right != y)
--                _M_node = y;
--        }
--        return _M_node;
--    }
--};
--struct _Rb_tree_iterator {                      // STLport 4.x tree iterator: the node pointer
--    _Rb_tree_node_base* _M_node;
--    _Rb_tree_iterator() {}
--    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
--    SCombatAbilityValue& operator*() const { return ((_Rb_tree_node*)_M_node)->_M_value_field; }
--    SCombatAbilityValue* operator->() const { return &(operator*()); }
--    void _M_increment() { _M_node = _Rb_global::_M_increment(_M_node); }
--    _Rb_tree_iterator& operator++() { _M_increment(); return *this; }
--    bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
--    bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
--};
--template <class T1, class T2> struct pair {
--    T1 first;
--    T2 second;
--    pair(const T1& a, const T2& b) : first(a), second(b) {}
--};
--struct CCombatAbilityMap {                      // STLport multimap<ECombatAbilityDataType, SCombatAbilityPair>: 12 bytes
--    typedef _Rb_tree_iterator iterator;
--    _Rb_tree_node_base* _M_header;              // +0x00
--    unsigned long       _M_node_count;          // +0x04
--    unsigned long       _M_key_compare;         // +0x08 (empty less<>, padded)
--    iterator begin() { return iterator(_M_header->_M_left); }
--    iterator end() { return iterator(_M_header); }
--    _Rb_tree_node_base* _M_root() const { return _M_header->_M_parent; }
--    static const long& _S_key(_Rb_tree_node_base* x) { return ((_Rb_tree_node*)x)->_M_value_field.first; }
--    _Rb_tree_node_base* _M_lower_bound(const long& k) const
--    {
--        _Rb_tree_node_base* y = _M_header;      // last node which is not less than k
--        _Rb_tree_node_base* x = _M_root();
--        while (x != 0)
--            if (!(_S_key(x) < k))
--                y = x, x = x->_M_left;
--            else
--                x = x->_M_right;
--        return y;
--    }
--    _Rb_tree_node_base* _M_upper_bound(const long& k) const
--    {
--        _Rb_tree_node_base* y = _M_header;      // last node which is greater than k
--        _Rb_tree_node_base* x = _M_root();
--        while (x != 0)
--            if (k < _S_key(x))
--                y = x, x = x->_M_left;
--            else
--                x = x->_M_right;
--        return y;
--    }
--    iterator lower_bound(const long& k);        // out of line here
--    iterator upper_bound(const long& k) { return iterator(_M_upper_bound(k)); }
--    pair<iterator, iterator> equal_range(const long& k) { return pair<iterator, iterator>(lower_bound(k), upper_bound(k)); }
--};
-+typedef std::multimap<ECombatAbilityDataType,std::pair<CCountedPointer<CCombatAbilityData>,CCombatAbility> > AbilityMap;
-+template<class T>const T* QuerySubDefBoundary(const CDefClassBase*);
-+template<class T>__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out)const{const T* p=QuerySubDefBoundary<T>(this);if(!p)return false;out->Object=(CDefPointeeBase*)p;p->AddRef();return true;}
-+#include "engine/CBaseClass.h"                          
-+class CBaseClassNonCopyable:public CBaseClass{protected:CBaseClassNonCopyable(){}~CBaseClassNonCopyable(){}private:CBaseClassNonCopyable(const CBaseClassNonCopyable&);CBaseClassNonCopyable& operator=(const CBaseClassNonCopyable&);};
-+class CThing;
-+class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};
-+class CCombatManager;
-+class CThingCreatureBase;
-+class CMeleeCombatAbilityDef;
-+class CBaseObject;
-+struct CBaseObjectPointer;
-+class CBaseIntelligentPointer{public:CBaseObjectPointer* PData;};
-+template<class T>class CIntelligentPointer:public CBaseIntelligentPointer{};
-+class CTCCombat:public CTCBase{public:long ComboChainPos,ComboChainID,ComboChainGracePeriodCountdown,HandednessGracePeriodCountdown,UnarmedCombatIdleCountdown;CCombatManager* CombatManager;CThingCreatureBase* ParentCreature;CDefPointer<const CCombatTypeDef> PCombatTypeDef;std::vector<CDefPointer<const CMeleeCombatAbilityDef> > AbilityList,UsableAbilityList;long CurrentAbilityIndex;CDefPointer<const CMeleeCombatAbilityDef> PBlockCounterAbility,PFlourish360Ability;long BlockCounterTimer;std::vector<CIntelligentPointer<const CThing> > AlwaysBlockThings;bool PerformingAction,PerformingStrikeAction,StartingToBlock,Blocking;long BlockHoldTimer,BlockingNumFrames;EUnsheatheWeaponType UnsheathingWeaponType;AbilityMap CombatAbilities;template<class T>void ResetBlockPercentageChance();};
-+template<class T>void CTCCombat::ResetBlockPercentageChance(){CDefPointer<const T> def;if(((const CDefClassBase*)CDefPointer<const CCombatTypeDef>(PCombatTypeDef).Object)->GetSubDef<T>(&def)){EWeaponClass weapon=def->CombatAbility.WeaponClass;AbilityMap::iterator last=CombatAbilities.upper_bound(DescriptiveBlockingData);for(AbilityMap::iterator i=CombatAbilities.lower_bound(DescriptiveBlockingData);i!=last;++i){CCombatAbilityData* data=i->second.first.Data;if(data->GetCombatAbilityDataType()==DescriptiveBlockingData&&((CCombatAbilityBlockingData*)data)->WeaponClass==weapon)data->PercentageChance=def->CombatAbility.PercentageChance;}}}
-+#ifdef _MSC_VER
-+typedef char ProperCombatMapOffset[offsetof(CTCCombat,CombatAbilities)==112?1:-1];
-+typedef char ProperBlockWeaponOffset[offsetof(CCombatAbilityBlockingData,WeaponClass)==44?1:-1];
-+typedef char ProperDefinitionBase[sizeof(CDefClassBase)==37?1:-1];
-+typedef char ProperBlockDefOffset[offsetof(CCombatAbilityBlockDefBase,CombatAbility)==40?1:-1];
-+#endif
- 
--
--CCombatAbilityMap::iterator CCombatAbilityMap::lower_bound(const long& k)
--{
--    return iterator(_M_lower_bound(k));
--}
-\ No newline at end of file
-+template std::_Rb_tree_iterator<std::pair<ECombatAbilityDataType const, std::pair<CCountedPointer<CCombatAbilityData>, CCombatAbility> >, std::_Nonconst_traits<std::pair<ECombatAbilityDataType const, std::pair<CCountedPointer<CCombatAbilityData>, CCombatAbility> > > > std::_Rb_tree<ECombatAbilityDataType, std::pair<ECombatAbilityDataType const, std::pair<CCountedPointer<CCombatAbilityData>, CCombatAbility> >, std::_Select1st<std::pair<ECombatAbilityDataType const, std::pair<CCountedPointer<CCombatAbilityData>, CCombatAbility> > >, std::less<ECombatAbilityDataType>, std::allocator<std::pair<ECombatAbilityDataType const, std::pair<CCountedPointer<CCombatAbilityData>, CCombatAbility> > > >::lower_bound(ECombatAbilityDataType const &);
 diff --git a/rebuild/src/compiled/00/77/global_Find007789d0_007789d0.cpp b/rebuild/src/compiled/00/77/global_Find007789d0_007789d0.cpp
-index 541693cd1b..2a7c27a135 100644
+index 541693cd1b..b1554ed0a4 100644
 --- a/rebuild/src/compiled/00/77/global_Find007789d0_007789d0.cpp
 +++ b/rebuild/src/compiled/00/77/global_Find007789d0_007789d0.cpp
 @@ -1,41 +1,80 @@
@@ -752,7 +518,7 @@ index 541693cd1b..2a7c27a135 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?Find_007789d0@@YIPAJPAJ0ABJUCIteratorTag@@@Z.
 +// Model: the caller 0x00778AB0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +namespace std {
 +struct input_iterator_tag { };
@@ -845,7 +611,7 @@ index 541693cd1b..2a7c27a135 100644
 +
 +template CThing const *const * __fastcall std::__find<CThing const *const *, CThing const *>(CThing const *const *, CThing const *const *, CThing const *const &, std::random_access_iterator_tag const &);
 diff --git a/rebuild/src/compiled/00/77/global_UninitCopyKeyCameraRecord3600776b60_00776b60.cpp b/rebuild/src/compiled/00/77/global_UninitCopyKeyCameraRecord3600776b60_00776b60.cpp
-index 66d19c2983..e83e6681f0 100644
+index 66d19c2983..8eab02589a 100644
 --- a/rebuild/src/compiled/00/77/global_UninitCopyKeyCameraRecord3600776b60_00776b60.cpp
 +++ b/rebuild/src/compiled/00/77/global_UninitCopyKeyCameraRecord3600776b60_00776b60.cpp
 @@ -1,36 +1,125 @@
@@ -878,7 +644,7 @@ index 66d19c2983..e83e6681f0 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?UninitCopy_KeyCameraRecord36_00776b60@@YIPAUSKeyCameraRecord36@@PBU1@0PAU1@ABU__false_type@@@Z.
 +// Model: the caller 0x00777FE0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* p);
@@ -1009,7 +775,7 @@ index 66d19c2983..e83e6681f0 100644
 +
 +template CTCShop::GoodsPlace * __fastcall std::__uninitialized_copy<CTCShop::GoodsPlace *, CTCShop::GoodsPlace *>(CTCShop::GoodsPlace *, CTCShop::GoodsPlace *, CTCShop::GoodsPlace *, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/77/std_uninitializedfilln_00776bc0.cpp b/rebuild/src/compiled/00/77/std_uninitializedfilln_00776bc0.cpp
-index 8a154e3f18..c7fbdc3e5d 100644
+index 8a154e3f18..f4c842379f 100644
 --- a/rebuild/src/compiled/00/77/std_uninitializedfilln_00776bc0.cpp
 +++ b/rebuild/src/compiled/00/77/std_uninitializedfilln_00776bc0.cpp
 @@ -1,23 +1,125 @@
@@ -1035,7 +801,7 @@ index 8a154e3f18..c7fbdc3e5d 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z.
 +// Model: the caller 0x00777FE0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* p);
@@ -1160,7 +926,7 @@ index 8a154e3f18..c7fbdc3e5d 100644
 +
 +template CTCShop::GoodsPlace * __fastcall std::__uninitialized_fill_n<CTCShop::GoodsPlace *, unsigned int, CTCShop::GoodsPlace>(CTCShop::GoodsPlace *, unsigned int, CTCShop::GoodsPlace const &, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/77/std_uninitializedfilln_0077e2e0.cpp b/rebuild/src/compiled/00/77/std_uninitializedfilln_0077e2e0.cpp
-index 8ca13e9fd9..ad8fd239dc 100644
+index 8ca13e9fd9..2b1edac7f6 100644
 --- a/rebuild/src/compiled/00/77/std_uninitializedfilln_0077e2e0.cpp
 +++ b/rebuild/src/compiled/00/77/std_uninitializedfilln_0077e2e0.cpp
 @@ -1,26 +1,124 @@
@@ -1189,7 +955,7 @@ index 8ca13e9fd9..ad8fd239dc 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z.
 +// Model: the caller 0x0077EF30's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* p);
 +inline void* operator new(unsigned int, void* p) { return p; }
@@ -1313,7 +1079,7 @@ index 8ca13e9fd9..ad8fd239dc 100644
 +
 +template std::pair<CCharString, C3DVector> * __fastcall std::__uninitialized_fill_n<std::pair<CCharString, C3DVector> *, unsigned int, std::pair<CCharString, C3DVector> >(std::pair<CCharString, C3DVector> *, unsigned int, std::pair<CCharString, C3DVector> const &, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/78/STL_uninitializedfilln_00786de0.cpp b/rebuild/src/compiled/00/78/STL_uninitializedfilln_00786de0.cpp
-index d0ada70ec3..7398e60fdc 100644
+index d0ada70ec3..427a834012 100644
 --- a/rebuild/src/compiled/00/78/STL_uninitializedfilln_00786de0.cpp
 +++ b/rebuild/src/compiled/00/78/STL_uninitializedfilln_00786de0.cpp
 @@ -1,37 +1,127 @@
@@ -1338,7 +1104,7 @@ index d0ada70ec3..7398e60fdc 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?__uninitialized_fill_n@@YIPAUCSkeletalMorph@@PAU1@KABU1@ABU__false_type@@@Z.
 +// Model: the caller 0x00787380's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* p);
@@ -1477,7 +1243,7 @@ index d0ada70ec3..7398e60fdc 100644
 \ No newline at end of file
 +template CTCSkeletalMorph::CSkeletalMorph * __fastcall std::__uninitialized_fill_n<CTCSkeletalMorph::CSkeletalMorph *, unsigned int, CTCSkeletalMorph::CSkeletalMorph>(CTCSkeletalMorph::CSkeletalMorph *, unsigned int, CTCSkeletalMorph::CSkeletalMorph const &, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/7b/STL_copyaux_007b51b0.cpp b/rebuild/src/compiled/00/7b/STL_copyaux_007b51b0.cpp
-index 4cc2c0daab..5ce41d9d66 100644
+index 4cc2c0daab..a30190552d 100644
 --- a/rebuild/src/compiled/00/7b/STL_copyaux_007b51b0.cpp
 +++ b/rebuild/src/compiled/00/7b/STL_copyaux_007b51b0.cpp
 @@ -1,70 +1,159 @@
@@ -1502,7 +1268,7 @@ index 4cc2c0daab..5ce41d9d66 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$__copy_aux@U?$_Deque_iterator@VCCrimeWaitingForBribe@@@std@@V?$back_insert_iterator@V?$vector@VCCrimeWaitin....
 +// Model: the caller 0x007B52B0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +class CCrimeWaitingForBribe {                                
 +public:
@@ -1690,7 +1456,7 @@ index 4cc2c0daab..5ce41d9d66 100644
 \ No newline at end of file
 +template std::back_insert_iterator<std::vector<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe> > > __fastcall std::__copy_aux<std::_Deque_iterator<CCrimeWaitingForBribe, std::_Nonconst_traits<CCrimeWaitingForBribe> >, std::back_insert_iterator<std::vector<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe> > > >(std::_Deque_iterator<CCrimeWaitingForBribe, std::_Nonconst_traits<CCrimeWaitingForBribe> >, std::_Deque_iterator<CCrimeWaitingForBribe, std::_Nonconst_traits<CCrimeWaitingForBribe> >, std::back_insert_iterator<std::vector<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe> > >, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc890.cpp b/rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc890.cpp
-index 185a0b56c1..c788739d10 100644
+index 185a0b56c1..0b5e8fc317 100644
 --- a/rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc890.cpp
 +++ b/rebuild/src/compiled/00/7d/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_007dc890.cpp
 @@ -1,34 +1,78 @@
@@ -1712,7 +1478,7 @@ index 185a0b56c1..c788739d10 100644
 +//   tracker's PDB name set spells it so.
 +//   Was the stand-in spelling ??1CRetailVector_SBufferEntry12@@QAE@XZ.
 +// Model: the caller 0x007DCA90's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
  extern "C" void __cdecl free(void* block);
 -
@@ -1803,185 +1569,8 @@ index 185a0b56c1..c788739d10 100644
 +};
 +
 +template  std::vector<std::vector<CCard *, std::allocator<CCard *> >, std::allocator<std::vector<CCard *, std::allocator<CCard *> > > >::~vector<std::vector<CCard *, std::allocator<CCard *> >, std::allocator<std::vector<CCard *, std::allocator<CCard *> > > >();
-diff --git a/rebuild/src/compiled/00/7d/STL_uninitializedcopy_007d22f0.cpp b/rebuild/src/compiled/00/7d/STL_uninitializedcopy_007d22f0.cpp
-index 374d5b45b1..9f07e8bedf 100644
---- a/rebuild/src/compiled/00/7d/STL_uninitializedcopy_007d22f0.cpp
-+++ b/rebuild/src/compiled/00/7d/STL_uninitializedcopy_007d22f0.cpp
-@@ -1,46 +1,140 @@
--// std::__uninitialized_copy(const CShoveHaPennyRegionDef* first, const CShoveHaPennyRegionDef* last, CShoveHaPennyRegionDef* result, const __false_type&) -- STLport copy-construct a range of shove-ha'penny region defs into raw storage (base def copy, vptr, Start, Score); returns the end of the copies
--// Leaf: ??$__uninitialized_copy@
--// Retail: Fable.exe (TLC, VC7.1) @ 0x007D22F0, 64 bytes, /Gr __fastcall (first in ecx, last in edx, result and the
--//   tag reference on the stack, `ret 8`).
--// Identity: the 48-byte element's copy writes vtable 0x0124383C, which rtti-vtables.tsv gives to
--//   CShoveHaPennyRegionDef (Ego_r.pdb: 48 bytes, CDefClassBase then float Start +0x28, float Score +0x2c). Callers are
--//   the vector<CShoveHaPennyRegionDef> growth paths 0x007D23B0 / 0x007D24F0. The catalog label
--//   "_Copy_backward<CBrainUpdateZone*,CBrainUpdateZone*>" (and the callers' "CBrainUpdateZone" labels) are propagated.
--// Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C.
--// Layout: local model (engine/CDefClassBase.h is the flattened POD view; the copy needs the polymorphic class).
--// Shape: STLport `for (; __first != __last; ++__first, ++__cur) _Construct(&*__cur, *__first); return __cur;` (no EH:
--//   the try/unwind is compiled out) -- placement-new null test, the implicit copy constructor (base copy call, vptr,
--//   the two floats moved as dwords).
--inline void* operator new(unsigned int, void* p) { return p; }
--
--class CDefClassBase {
-+// class CShoveHaPennyRegionDef * __fastcall std::__uninitialized_copy<class CShoveHaPennyRegionDef *, class CShoveHaPennyRegionDef *>(class CShoveHaPennyRegionDef *, class CShoveHaPennyRegionDef *, clas
-+// Leaf: ??$__uninitialized_copy@PAVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@00ABU__false_type@0@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007D22F0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
-+// Identity (LF23, LF23_TINST_B1B; best evidence, one source): the retail caller 0x007D23B0 () binds this address under
-+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
-+//   set lists this instance (descriptive_names basis one-source:caller-binding).
-+//   Was the stand-in spelling ??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__fal....
-+// Model: the caller 0x007D23B0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
-+// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
-+class CResourceList;
-+class CResource {                                           
- public:
--    virtual ~CDefClassBase();
--    unsigned char _pad04[0x24];                         // +0x04 .. +0x27 (PDefManager +0x1c, GlobalIndex +0x20, flags +0x24)
--    CDefClassBase(const CDefClassBase& other);          // 0x0046644C
-+    virtual ~CResource();                                   
-+    long           m_refCount;                              
-+    CResourceList* ResourceList;                            
-+    CResource*     PrevResource;                            
-+    CResource*     NextResource;                            
-+    unsigned long  ResourceSize;                            
-+    unsigned long  LastUsedFrame;                           
- };
--
--class CShoveHaPennyRegionDef : public CDefClassBase {   // 48 bytes, vtable 0x0124383C
-+class CDefPointeeBase : public CResource {                  
- public:
--    virtual ~CShoveHaPennyRegionDef();
--    float Start;                                        // +0x28
--    float Score;                                        // +0x2c
-+    ~CDefPointeeBase() { }
- };
--
-+class CDefinitionManager;
-+#pragma pack(push, 1)
-+class CDefClassBase : public CDefPointeeBase {              
-+public:
-+    CDefinitionManager* PDefManager;                        
-+    unsigned long       GlobalIndex;                        
-+    unsigned char       Setup : 1;                          
-+    unsigned char       Template : 1;                       
-+    unsigned char       DefaultValsApplied : 1;             
-+    CDefClassBase(const CDefClassBase& other);              
-+};
-+#pragma pack(pop)
-+class CShoveHaPennyRegionDef : public CDefClassBase {       
-+public:
-+    float Start;                                            
-+    float Score;                                            
-+};
-+inline void* operator new(unsigned int, void* where) { return where; }
-+extern "C" void* __cdecl malloc(unsigned int size);
-+extern "C" void __cdecl free(void* p);
- namespace std {
- struct __false_type { __false_type() { } };
-+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
- template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
--
-+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-+template <class _ForwardIterator>
-+inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
-+{
-+    for (; __first != __last; ++__first)
-+        _Destroy(&*__first);
-+}
-+#pragma auto_inline(off)
- template <class _InputIter, class _ForwardIter>
--_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
--                                             const __false_type&)
-+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
-+                                                                  _ForwardIter __result, const __false_type&)    
- {
-     _ForwardIter __cur = __result;
-     for (; __first != __last; ++__first, ++__cur)
-         _Construct(&*__cur, *__first);
-     return __cur;
- }
-+template <class _ForwardIter, class _Size, class _Tp>
-+__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
-+                                                                    const __false_type&)                         
-+{
-+    _ForwardIter __cur = __first;
-+    for (; __n > 0; --__n, ++__cur)
-+        _Construct(&*__cur, __x);
-+    return __cur;
-+}
-+#pragma auto_inline(on)
-+template <class _Tp> class allocator {
-+public:
-+    allocator() { }
-+    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-+    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-+};
-+template <class _Value, class _Tp, class _MaybeReboundAlloc>
-+class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-+public:
-+    _Value _M_data;
-+};
-+template <class _Tp, class _Alloc> class _Vector_base {
-+public:
-+    _Tp* _M_start;
-+    _Tp* _M_finish;
-+    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-+};
-+template <class _Tp, class _Alloc = allocator<_Tp> >
-+class vector : protected _Vector_base<_Tp, _Alloc> {
-+public:
-+    typedef _Tp* pointer;
-+    typedef unsigned int size_type;
-+    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
-+    protected:
-+    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
-+                            bool __atend = false);
-+    public:
-+protected:
-+    void _M_clear()
-+    {
-+        _Destroy(this->_M_start, this->_M_finish);
-+        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
-+    }
-+    void _M_set(pointer __s, pointer __f, pointer __e)
-+    {
-+        this->_M_start = __s;
-+        this->_M_finish = __f;
-+        this->_M_end_of_storage._M_data = __e;
-+    }
-+};
-+template <class _Tp, class _Alloc>
-+void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
-+                                             size_type __fill_len, bool __atend)
-+{
-+    const size_type __old_size = size();
-+    const size_type __len = __old_size + (max)(__old_size, __fill_len);
-+
-+    pointer __new_start = this->_M_end_of_storage.allocate(__len);
-+    pointer __new_finish = __new_start;
-+    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
-+    if (__fill_len == 1) {
-+        _Construct(__new_finish, __x);
-+        ++__new_finish;
-+    }
-+    else
-+        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
-+    if (!__atend)
-+        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
-+    _M_clear();
-+    _M_set(__new_start, __new_finish, __new_start + __len);
-+}
-+}
- 
--template CShoveHaPennyRegionDef* __fastcall __uninitialized_copy<const CShoveHaPennyRegionDef*, CShoveHaPennyRegionDef*>(
--    const CShoveHaPennyRegionDef*, const CShoveHaPennyRegionDef*, CShoveHaPennyRegionDef*, const __false_type&);
--}
-\ No newline at end of file
-+template CShoveHaPennyRegionDef * __fastcall std::__uninitialized_copy<CShoveHaPennyRegionDef *, CShoveHaPennyRegionDef *>(CShoveHaPennyRegionDef *, CShoveHaPennyRegionDef *, CShoveHaPennyRegionDef *, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/7f/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_007f37e0.cpp b/rebuild/src/compiled/00/7f/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_007f37e0.cpp
-index 05e18f7bb6..e0c5d139a3 100644
+index 05e18f7bb6..74be0f8970 100644
 --- a/rebuild/src/compiled/00/7f/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_007f37e0.cpp
 +++ b/rebuild/src/compiled/00/7f/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_007f37e0.cpp
 @@ -1,11 +1,107 @@
@@ -2001,7 +1590,7 @@ index 05e18f7bb6..e0c5d139a3 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z.
 +// Model: the caller 0x007F47F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* block);
@@ -2104,7 +1693,7 @@ index 05e18f7bb6..e0c5d139a3 100644
 +
 +template CCountedPointer<CTCLightningNode::CLightningBranch> * __fastcall std::__uninitialized_copy<CCountedPointer<CTCLightningNode::CLightningBranch> *, CCountedPointer<CTCLightningNode::CLightningBranch> *>(CCountedPointer<CTCLightningNode::CLightningBranch> *, CCountedPointer<CTCLightningNode::CLightningBranch> *, CCountedPointer<CTCLightningNode::CLightningBranch> *, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/7f/global_Find007f7970_007f7970.cpp b/rebuild/src/compiled/00/7f/global_Find007f7970_007f7970.cpp
-index cf5051da13..90cacf8311 100644
+index cf5051da13..790dbf8cef 100644
 --- a/rebuild/src/compiled/00/7f/global_Find007f7970_007f7970.cpp
 +++ b/rebuild/src/compiled/00/7f/global_Find007f7970_007f7970.cpp
 @@ -1,41 +1,100 @@
@@ -2130,7 +1719,7 @@ index cf5051da13..90cacf8311 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?Find_007f7970@@YIPAJPAJ0ABJUCIteratorTag@@@Z.
 +// Model: the caller 0x007F7750's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);
 +class CThing;
@@ -2236,7 +1825,7 @@ index cf5051da13..90cacf8311 100644
 +
 +template CThing ** __fastcall __find<CThing **, CThing *>(CThing **, CThing **, CThing *const &, random_access_iterator_tag const &);
 diff --git a/rebuild/src/compiled/00/81/global_CopySElement2400819390_00819390.cpp b/rebuild/src/compiled/00/81/global_CopySElement2400819390_00819390.cpp
-index 054c3d46a4..2034c165b6 100644
+index 054c3d46a4..9ce7b3535b 100644
 --- a/rebuild/src/compiled/00/81/global_CopySElement2400819390_00819390.cpp
 +++ b/rebuild/src/compiled/00/81/global_CopySElement2400819390_00819390.cpp
 @@ -1,25 +1,32 @@
@@ -2261,7 +1850,7 @@ index 054c3d46a4..2034c165b6 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?Copy_SElement24_00819390@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z.
 +// Model: the caller 0x0081D920's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +#ifndef _MSC_VER
 +#define __fastcall
 +#define NOINLINE __attribute__((noinline))
@@ -2298,7 +1887,7 @@ index 054c3d46a4..2034c165b6 100644
 \ No newline at end of file
 +template std::pair<EHeroMorphType, CTextureMorphEntry> * __fastcall std::__copy<std::pair<EHeroMorphType, CTextureMorphEntry> *, std::pair<EHeroMorphType, CTextureMorphEntry> *, int>(std::pair<EHeroMorphType, CTextureMorphEntry> *, std::pair<EHeroMorphType, CTextureMorphEntry> *, std::pair<EHeroMorphType, CTextureMorphEntry> *, std::random_access_iterator_tag const &, int *);
 diff --git a/rebuild/src/compiled/00/81/global_UninitCopyCMorphEntryPair0081a1b0_0081a1b0.cpp b/rebuild/src/compiled/00/81/global_UninitCopyCMorphEntryPair0081a1b0_0081a1b0.cpp
-index a40ae893ec..066324558f 100644
+index a40ae893ec..6f03462913 100644
 --- a/rebuild/src/compiled/00/81/global_UninitCopyCMorphEntryPair0081a1b0_0081a1b0.cpp
 +++ b/rebuild/src/compiled/00/81/global_UninitCopyCMorphEntryPair0081a1b0_0081a1b0.cpp
 @@ -1,44 +1,120 @@
@@ -2330,7 +1919,7 @@ index a40ae893ec..066324558f 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?UninitCopy_CMorphEntryPair_0081a1b0@@YIPAUCMorphEntryPair@@PBU1@0PAU1@ABU__false_type@@@Z.
 +// Model: the caller 0x0081C890's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +inline void* operator new(unsigned int, void* where) { return where; }
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* p);
@@ -2463,7 +2052,7 @@ index a40ae893ec..066324558f 100644
 +
 +template std::pair<EHeroMorphType, CTextureMorphEntry> * __fastcall std::__uninitialized_copy<std::pair<EHeroMorphType, CTextureMorphEntry> *, std::pair<EHeroMorphType, CTextureMorphEntry> *>(std::pair<EHeroMorphType, CTextureMorphEntry> *, std::pair<EHeroMorphType, CTextureMorphEntry> *, std::pair<EHeroMorphType, CTextureMorphEntry> *, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/81/global_UninitFillNTwoPointerRecord008181e0_008181e0.cpp b/rebuild/src/compiled/00/81/global_UninitFillNTwoPointerRecord008181e0_008181e0.cpp
-index dda3038efa..8d567c7305 100644
+index dda3038efa..ebc30ee0c4 100644
 --- a/rebuild/src/compiled/00/81/global_UninitFillNTwoPointerRecord008181e0_008181e0.cpp
 +++ b/rebuild/src/compiled/00/81/global_UninitFillNTwoPointerRecord008181e0_008181e0.cpp
 @@ -1,42 +1,149 @@
@@ -2493,7 +2082,7 @@ index dda3038efa..8d567c7305 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?UninitFillN_TwoPointerRecord_008181e0@@YIPAUSTwoPointerRecord_008181e0@@PAU1@IABU1@ABU__false_type@@@Z.
 +// Model: the caller 0x00818CA0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +inline void* operator new(unsigned int, void* where) { return where; }
 +extern "C" void* __cdecl malloc(unsigned int size);
@@ -2656,7 +2245,7 @@ index dda3038efa..8d567c7305 100644
 +
 +template std::pair<NHitLocations::CHitLocation, long> * __fastcall std::__uninitialized_fill_n<std::pair<NHitLocations::CHitLocation, long> *, unsigned int, std::pair<NHitLocations::CHitLocation, long> >(std::pair<NHitLocations::CHitLocation, long> *, unsigned int, std::pair<NHitLocations::CHitLocation, long> const &, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/81/std_Pushheap_00819c30.cpp b/rebuild/src/compiled/00/81/std_Pushheap_00819c30.cpp
-index 9b6f12ea64..a16b998ccd 100644
+index 9b6f12ea64..746c0ca1c4 100644
 --- a/rebuild/src/compiled/00/81/std_Pushheap_00819c30.cpp
 +++ b/rebuild/src/compiled/00/81/std_Pushheap_00819c30.cpp
 @@ -1,34 +1,30 @@
@@ -2684,7 +2273,7 @@ index 9b6f12ea64..a16b998ccd 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$_Push_heap@PAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N00819c30@@@N00819c30@@HU12@U?$CKeyPairCompareL....
 +// Model: the caller 0x0081AC20's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +class CDefString { public: long TablePos; };
 +class CSkeletalMorphs { public: class CEntry { public: CDefString MorphName; short Priority; bool SupressesLowerMorphs; }; };
@@ -2724,7 +2313,7 @@ index 9b6f12ea64..a16b998ccd 100644
 +
 +template void __fastcall std::__push_heap<std::pair<unsigned long, CSkeletalMorphs::CEntry> *, int, std::pair<unsigned long, CSkeletalMorphs::CEntry>, CKeyPairCompareLess<unsigned long, CSkeletalMorphs::CEntry> >(std::pair<unsigned long, CSkeletalMorphs::CEntry> *, int, int, std::pair<unsigned long, CSkeletalMorphs::CEntry>, CKeyPairCompareLess<unsigned long, CSkeletalMorphs::CEntry>);
 diff --git a/rebuild/src/compiled/00/81/std_fillstdpairEHeroMorphTypeCParticleMorphsCEntryst_00819280.cpp b/rebuild/src/compiled/00/81/std_fillstdpairEHeroMorphTypeCParticleMorphsCEntryst_00819280.cpp
-index 30797f0d6e..c31c0eebcb 100644
+index 30797f0d6e..2f4c5d0d94 100644
 --- a/rebuild/src/compiled/00/81/std_fillstdpairEHeroMorphTypeCParticleMorphsCEntryst_00819280.cpp
 +++ b/rebuild/src/compiled/00/81/std_fillstdpairEHeroMorphTypeCParticleMorphsCEntryst_00819280.cpp
 @@ -1,17 +1,184 @@
@@ -2745,7 +2334,7 @@ index 30797f0d6e..c31c0eebcb 100644
 +//   tracker's PDB name set spells it so.
 +//   Was the stand-in spelling ?Fill_SElement40_00819280@@YIXPAUSElement40@@0ABU1@@Z.
 +// Model: the caller 0x0081CD00's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
 +enum EMeshLocationPoint { MESH_LOCATION_POINT_NONE };
@@ -2929,7 +2518,7 @@ index 30797f0d6e..c31c0eebcb 100644
 +
 +template void __fastcall std::fill<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> >(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> const &);
 diff --git a/rebuild/src/compiled/00/81/std_fillstdpairunsignedlongCSkeletalMorphsCEntrystdp_008192b0.cpp b/rebuild/src/compiled/00/81/std_fillstdpairunsignedlongCSkeletalMorphsCEntrystdp_008192b0.cpp
-index 788e0cd189..0f326cabe0 100644
+index 788e0cd189..f2a5ccccd7 100644
 --- a/rebuild/src/compiled/00/81/std_fillstdpairunsignedlongCSkeletalMorphsCEntrystdp_008192b0.cpp
 +++ b/rebuild/src/compiled/00/81/std_fillstdpairunsignedlongCSkeletalMorphsCEntrystdp_008192b0.cpp
 @@ -1,17 +1,133 @@
@@ -2953,7 +2542,7 @@ index 788e0cd189..0f326cabe0 100644
 +//   tracker's PDB name set spells it so.
 +//   Was the stand-in spelling ?Fill_008192b0@@YIXPAUSElement@@0ABU1@@Z.
 +// Model: the caller 0x0081CE50's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +inline void* operator new(unsigned int, void* p) { return p; }
 +namespace std {
@@ -3084,7 +2673,7 @@ index 788e0cd189..0f326cabe0 100644
 +
 +template void __fastcall std::fill<std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned long, CSkeletalMorphs::CEntry> >(std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned long, CSkeletalMorphs::CEntry> const &);
 diff --git a/rebuild/src/compiled/00/81/std_uninitializedcopy_00818180.cpp b/rebuild/src/compiled/00/81/std_uninitializedcopy_00818180.cpp
-index 3cd02678ba..990f30c513 100644
+index 3cd02678ba..721622f4e3 100644
 --- a/rebuild/src/compiled/00/81/std_uninitializedcopy_00818180.cpp
 +++ b/rebuild/src/compiled/00/81/std_uninitializedcopy_00818180.cpp
 @@ -1,49 +1,149 @@
@@ -3111,7 +2700,7 @@ index 3cd02678ba..990f30c513 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$__uninitialized_copy@PAUSParticleMorphRecord@@PAU1@@std@@YIPAUSParticleMorphRecord@@PAU1@00ABU__false_type@....
 +// Model: the caller 0x00818CA0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +inline void* operator new(unsigned int, void* where) { return where; }
 +extern "C" void* __cdecl malloc(unsigned int size);
@@ -3281,7 +2870,7 @@ index 3cd02678ba..990f30c513 100644
 +
 +template std::pair<NHitLocations::CHitLocation, long> * __fastcall std::__uninitialized_copy<std::pair<NHitLocations::CHitLocation, long> *, std::pair<NHitLocations::CHitLocation, long> *>(std::pair<NHitLocations::CHitLocation, long> *, std::pair<NHitLocations::CHitLocation, long> *, std::pair<NHitLocations::CHitLocation, long> *, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/81/std_uninitializedfilln_0081a200.cpp b/rebuild/src/compiled/00/81/std_uninitializedfilln_0081a200.cpp
-index a29d46da3f..6964b3201e 100644
+index a29d46da3f..a02ab319d4 100644
 --- a/rebuild/src/compiled/00/81/std_uninitializedfilln_0081a200.cpp
 +++ b/rebuild/src/compiled/00/81/std_uninitializedfilln_0081a200.cpp
 @@ -1,40 +1,120 @@
@@ -3305,7 +2894,7 @@ index a29d46da3f..6964b3201e 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$__uninitialized_fill_n@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@IU12@@std@@YIPAU?$pair@W4EHer....
 +// Model: the caller 0x0081C890's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +inline void* operator new(unsigned int, void* where) { return where; }
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* p);
@@ -3440,7 +3029,7 @@ index a29d46da3f..6964b3201e 100644
 +
 +template std::pair<EHeroMorphType, CTextureMorphEntry> * __fastcall std::__uninitialized_fill_n<std::pair<EHeroMorphType, CTextureMorphEntry> *, unsigned int, std::pair<EHeroMorphType, CTextureMorphEntry> >(std::pair<EHeroMorphType, CTextureMorphEntry> *, unsigned int, std::pair<EHeroMorphType, CTextureMorphEntry> const &, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/81/std_uninitializedfilln_0081a590.cpp b/rebuild/src/compiled/00/81/std_uninitializedfilln_0081a590.cpp
-index 156ca1a0be..9578c5f12b 100644
+index 156ca1a0be..21fbe7d3c2 100644
 --- a/rebuild/src/compiled/00/81/std_uninitializedfilln_0081a590.cpp
 +++ b/rebuild/src/compiled/00/81/std_uninitializedfilln_0081a590.cpp
 @@ -1,42 +1,134 @@
@@ -3466,7 +3055,7 @@ index 156ca1a0be..9578c5f12b 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$uninitialized_fill_n@PAU?$pair@KVCSoundPair@@@std@@IU12@@std@@YIPAU?$pair@KVCSoundPair@@@0@PAU10@IABU10@@Z.
 +// Model: the caller 0x0081CE50's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +inline void* operator new(unsigned int, void* p) { return p; }
 +namespace std {
@@ -3616,7 +3205,7 @@ index 156ca1a0be..9578c5f12b 100644
 +
 +template std::pair<unsigned long, CSkeletalMorphs::CEntry> * __fastcall std::uninitialized_fill_n<std::pair<unsigned long, CSkeletalMorphs::CEntry> *, unsigned int, std::pair<unsigned long, CSkeletalMorphs::CEntry> >(std::pair<unsigned long, CSkeletalMorphs::CEntry> *, unsigned int, std::pair<unsigned long, CSkeletalMorphs::CEntry> const &);
 diff --git a/rebuild/src/compiled/00/81/vector_Minsertoverflow_0081c270.cpp b/rebuild/src/compiled/00/81/vector_Minsertoverflow_0081c270.cpp
-index adfac2d88e..e1c45c008b 100644
+index adfac2d88e..7fe84d46a6 100644
 --- a/rebuild/src/compiled/00/81/vector_Minsertoverflow_0081c270.cpp
 +++ b/rebuild/src/compiled/00/81/vector_Minsertoverflow_0081c270.cpp
 @@ -1,119 +1,173 @@
@@ -3650,7 +3239,7 @@ index adfac2d88e..e1c45c008b 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?_M_insert_overflow@?$vector@USRecord20@@@std@@IAEXPAUSRecord20@@ABU3@ABU__false_type@2@I_N@Z.
 +// Model: the caller 0x0081D0B0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
 +enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
 +class CTextureMorphEntry {                            
@@ -3888,7 +3477,7 @@ index adfac2d88e..e1c45c008b 100644
 \ No newline at end of file
 +template void std::vector<CTextureMorphEntry, std::allocator<CTextureMorphEntry> >::_M_insert_overflow(CTextureMorphEntry *, CTextureMorphEntry const &, std::__false_type const &, unsigned int, bool);
 diff --git a/rebuild/src/compiled/00/86/global_CopyBackwardSElement120086a5c0_0086a5c0.cpp b/rebuild/src/compiled/00/86/global_CopyBackwardSElement120086a5c0_0086a5c0.cpp
-index b78a4df802..77a0cd3f28 100644
+index b78a4df802..3a4964dc27 100644
 --- a/rebuild/src/compiled/00/86/global_CopyBackwardSElement120086a5c0_0086a5c0.cpp
 +++ b/rebuild/src/compiled/00/86/global_CopyBackwardSElement120086a5c0_0086a5c0.cpp
 @@ -1,23 +1,81 @@
@@ -3913,7 +3502,7 @@ index b78a4df802..77a0cd3f28 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?CopyBackward_SElement12_0086a5c0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z.
 +// Model: the caller 0x0086C5C0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +#include "fable_compiler.h"
 +class CRandomAppearanceMorph
@@ -3996,7 +3585,7 @@ index b78a4df802..77a0cd3f28 100644
 +
 +template std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> * __fastcall std::__copy_backward<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, int>(std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::random_access_iterator_tag const &, int *);
 diff --git a/rebuild/src/compiled/00/86/global_CopySElement120086a530_0086a530.cpp b/rebuild/src/compiled/00/86/global_CopySElement120086a530_0086a530.cpp
-index 6e3e36ed2b..e5e037b27c 100644
+index 6e3e36ed2b..fca88229d1 100644
 --- a/rebuild/src/compiled/00/86/global_CopySElement120086a530_0086a530.cpp
 +++ b/rebuild/src/compiled/00/86/global_CopySElement120086a530_0086a530.cpp
 @@ -1,29 +1,85 @@
@@ -4024,7 +3613,7 @@ index 6e3e36ed2b..e5e037b27c 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?Copy_SElement12_0086a530@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z.
 +// Model: the caller 0x0086D900's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +class CRandomAppearanceMorph {
 +public:
@@ -4113,7 +3702,7 @@ index 6e3e36ed2b..e5e037b27c 100644
 +
 +template std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> * __fastcall std::__copy<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, int>(std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::random_access_iterator_tag const &, int *);
 diff --git a/rebuild/src/compiled/00/86/global_UninitCopyPairLongRecord120086abf0_0086abf0.cpp b/rebuild/src/compiled/00/86/global_UninitCopyPairLongRecord120086abf0_0086abf0.cpp
-index c6da3f5ac2..422a32ff99 100644
+index c6da3f5ac2..18c5c2d66a 100644
 --- a/rebuild/src/compiled/00/86/global_UninitCopyPairLongRecord120086abf0_0086abf0.cpp
 +++ b/rebuild/src/compiled/00/86/global_UninitCopyPairLongRecord120086abf0_0086abf0.cpp
 @@ -1,36 +1,115 @@
@@ -4146,7 +3735,7 @@ index c6da3f5ac2..422a32ff99 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?UninitCopy_PairLongRecord12_0086abf0@@YIPAUSPairLongRecord12_0086abf0@@PBU1@0PAU1@ABU__false_type@@@Z.
 +// Model: the caller 0x0086CC50's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* block);
@@ -4266,7 +3855,7 @@ index c6da3f5ac2..422a32ff99 100644
 +
 +template std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> * __fastcall std::__uninitialized_copy<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *>(std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/86/std_Pushheap_0086a770.cpp b/rebuild/src/compiled/00/86/std_Pushheap_0086a770.cpp
-index 2540ad7992..a220afccc6 100644
+index 2540ad7992..f290199b5d 100644
 --- a/rebuild/src/compiled/00/86/std_Pushheap_0086a770.cpp
 +++ b/rebuild/src/compiled/00/86/std_Pushheap_0086a770.cpp
 @@ -1,34 +1,29 @@
@@ -4294,7 +3883,7 @@ index 2540ad7992..a220afccc6 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$_Push_heap@PAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N0086a770@@@N0086a770@@HU12@U?$CKeyPairCompareL....
 +// Model: the caller 0x0086AFB0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +class CRandomAppearanceMorph { public: class CTextureMorph { public: unsigned long NewTexture,GroupID; }; };
 +#ifndef _MSC_VER
@@ -4333,7 +3922,7 @@ index 2540ad7992..a220afccc6 100644
 +
 +template void __fastcall std::__push_heap<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, int, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> >(std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, int, int, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>);
 diff --git a/rebuild/src/compiled/00/86/std_fillstdpairEExpressionTypeCExpressionSetCEntryst_0086ef60.cpp b/rebuild/src/compiled/00/86/std_fillstdpairEExpressionTypeCExpressionSetCEntryst_0086ef60.cpp
-index 23a3b48fcc..0c9afe4fb9 100644
+index 23a3b48fcc..4a303db559 100644
 --- a/rebuild/src/compiled/00/86/std_fillstdpairEExpressionTypeCExpressionSetCEntryst_0086ef60.cpp
 +++ b/rebuild/src/compiled/00/86/std_fillstdpairEExpressionTypeCExpressionSetCEntryst_0086ef60.cpp
 @@ -1,17 +1,129 @@
@@ -4357,7 +3946,7 @@ index 23a3b48fcc..0c9afe4fb9 100644
 +//   tracker's PDB name set spells it so.
 +//   Was the stand-in spelling ?Fill_0086ef60@@YIXPAUSElement@@0ABU1@@Z.
 +// Model: the caller 0x0086FD20's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +inline void* operator new(unsigned int, void* p) { return p; }
 +namespace std {
@@ -4484,7 +4073,7 @@ index 23a3b48fcc..0c9afe4fb9 100644
 +
 +template void __fastcall std::fill<std::pair<EExpressionType, CExpressionSet::CEntry> *, std::pair<EExpressionType, CExpressionSet::CEntry> >(std::pair<EExpressionType, CExpressionSet::CEntry> *, std::pair<EExpressionType, CExpressionSet::CEntry> *, std::pair<EExpressionType, CExpressionSet::CEntry> const &);
 diff --git a/rebuild/src/compiled/00/86/std_fillstdpairlongCRandomAppearanceMorphCSkeletalMo_0086a3f0.cpp b/rebuild/src/compiled/00/86/std_fillstdpairlongCRandomAppearanceMorphCSkeletalMo_0086a3f0.cpp
-index 1c52a2aff2..0fcd34c9e6 100644
+index 1c52a2aff2..cf5fa6c6af 100644
 --- a/rebuild/src/compiled/00/86/std_fillstdpairlongCRandomAppearanceMorphCSkeletalMo_0086a3f0.cpp
 +++ b/rebuild/src/compiled/00/86/std_fillstdpairlongCRandomAppearanceMorphCSkeletalMo_0086a3f0.cpp
 @@ -1,17 +1,139 @@
@@ -4508,7 +4097,7 @@ index 1c52a2aff2..0fcd34c9e6 100644
 +//   tracker's PDB name set spells it so.
 +//   Was the stand-in spelling ?Fill_0086a3f0@@YIXPAUSElement@@0ABU1@@Z.
 +// Model: the caller 0x0086CD70's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +inline void* operator new(unsigned int, void* p) { return p; }
 +class CDefString {
@@ -4645,7 +4234,7 @@ index 1c52a2aff2..0fcd34c9e6 100644
 +
 +template void __fastcall std::fill<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> >(std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> *, std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> const &);
 diff --git a/rebuild/src/compiled/00/86/std_fillstdpairunsignedlongCRandomAppearanceMorphCTe_0086a4f0.cpp b/rebuild/src/compiled/00/86/std_fillstdpairunsignedlongCRandomAppearanceMorphCTe_0086a4f0.cpp
-index 6e3c0fa5fc..116403d026 100644
+index 6e3c0fa5fc..89a6bdce29 100644
 --- a/rebuild/src/compiled/00/86/std_fillstdpairunsignedlongCRandomAppearanceMorphCTe_0086a4f0.cpp
 +++ b/rebuild/src/compiled/00/86/std_fillstdpairunsignedlongCRandomAppearanceMorphCTe_0086a4f0.cpp
 @@ -1,17 +1,128 @@
@@ -4669,7 +4258,7 @@ index 6e3c0fa5fc..116403d026 100644
 +//   tracker's PDB name set spells it so.
 +//   Was the stand-in spelling ?Fill_0086a4f0@@YIXPAUSElement@@0ABU1@@Z.
 +// Model: the caller 0x0086CEB0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +inline void* operator new(unsigned int, void* p) { return p; }
 +namespace std {
@@ -4795,7 +4384,7 @@ index 6e3c0fa5fc..116403d026 100644
 +
 +template void __fastcall std::fill<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> >(std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> const &);
 diff --git a/rebuild/src/compiled/00/88/std_uninitializedfilln_0088ac20.cpp b/rebuild/src/compiled/00/88/std_uninitializedfilln_0088ac20.cpp
-index 84a7491332..8f1044b0da 100644
+index 84a7491332..4039673349 100644
 --- a/rebuild/src/compiled/00/88/std_uninitializedfilln_0088ac20.cpp
 +++ b/rebuild/src/compiled/00/88/std_uninitializedfilln_0088ac20.cpp
 @@ -1,26 +1,128 @@
@@ -4824,7 +4413,7 @@ index 84a7491332..8f1044b0da 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z.
 +// Model: the caller 0x0088B4F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* p);
 +inline void* operator new(unsigned int, void* where) { return where; }
@@ -4951,174 +4540,8 @@ index 84a7491332..8f1044b0da 100644
 +}
 +
 +template C3DSkeletalBoneMorph * __fastcall std::__uninitialized_fill_n<C3DSkeletalBoneMorph *, unsigned int, C3DSkeletalBoneMorph>(C3DSkeletalBoneMorph *, unsigned int, C3DSkeletalBoneMorph const &, std::__false_type const &);
-diff --git a/rebuild/src/compiled/00/8a/global_UninitFillNCScriptThing008ac180_008ac180.cpp b/rebuild/src/compiled/00/8a/global_UninitFillNCScriptThing008ac180_008ac180.cpp
-index 88e171c160..ab94cd8d5f 100644
---- a/rebuild/src/compiled/00/8a/global_UninitFillNCScriptThing008ac180_008ac180.cpp
-+++ b/rebuild/src/compiled/00/8a/global_UninitFillNCScriptThing008ac180_008ac180.cpp
-@@ -1,50 +1,117 @@
--// _global::UninitFillN_CScriptThing_008ac180(CScriptThing* first, unsigned int n, const CScriptThing& x, const __false_type&) -- STLport __uninitialized_fill_n<CScriptThing*>: copy-construct n script-thing handles (share the implementation, add a reference), return first + n
--// Leaf: UninitFillN_CScriptThing_008ac180
--// Retail: Fable.exe (TLC, VC7.1) function @ 0x008AC180, length 54 bytes, `ret 8`.
--// Callers: one site, 0x008AD69A in the vector<CScriptThing> insert-range helper 0x008AD5F0.
--// Identity: the catalog label `_Uninit_fill_n<pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>*, ...>` is
--//   propagated. The vtable stored at +0 is 0x01238C8C = CScriptThing (rtti-vtables.tsv); the element copy is exactly the
--//   landed out-of-line CScriptThing::CScriptThing(const CScriptThing&) 0x004ABE90 inlined. engine/CScriptThing.h flattens the
--//   vptr into a plain `__vftable` word and has no constructors (its implicit copy would copy the vptr word, retail stores
--//   the constant), so the class is modelled locally with the header's member names, as the landed 0x004ABE90.
--// Shape: STLport 4.x `__uninitialized_fill_n(first, n, x, const __false_type&)`, `__fastcall` (first in ecx -> eax as `cur`,
--//   n in edx -> esi counted down, &x on the stack -> edx loaded once). CBase's vtable store is dead; CScriptThing's comes
--//   first, then the CCountedPointer<CScriptThing> PImp copy (Data, Info, `++Info->m_references` at +0 when non-null);
--//   placement-new null test; /O2 loop-head pad.
--inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
--
--struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
--
--class CCPPointerInfo { public:
--    long m_references;                          // +0 reference count
-+// class CScriptThing * __fastcall std::__uninitialized_fill_n<class CScriptThing *, unsigned int, class CScriptThing>(class CScriptThing *, unsigned int, class CScriptThing const &, struct std::__false_
-+// Leaf: ??$__uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@0@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008AC180; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
-+// Identity (LF23, LF23_TINST_B1B; best evidence, one source): the retail caller 0x008AD5F0 (CScriptThing>>::_M_insert_overflow) binds this address under
-+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
-+//   set lists this instance (descriptive_names basis one-source:caller-binding).
-+//   Was the stand-in spelling ?UninitFillN_CScriptThing_008ac180@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@@@Z.
-+// Model: the caller 0x008AD5F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
-+extern "C" void* __cdecl malloc(unsigned int size);
-+extern "C" void __cdecl free(void* p);
-+inline void* operator new(unsigned int, void* p) { return p; }
-+#include "engine/CBaseClass.h"                          
-+#include "engine/CCountedPointer.h"
-+#define FABLE_RETAIL_NSCRIPT
-+#include "engine/CScriptThing.h"
-+inline CScriptThing::~CScriptThing() { }
-+inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
-+inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-+namespace std {
-+struct __false_type { __false_type() { } };
-+template <class _Tp> class allocator {
-+public:
-+    allocator() { }
-+    allocator(const allocator&) { }
-+    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-+    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
- };
--
--struct CBase {
--    virtual ~CBase();                           // 0x0099A2E0
-+template <class _Value, class _Tp, class _MaybeReboundAlloc>
-+class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-+public:
-+    _Value _M_data;
- };
--
--class CScriptThing;
--
--struct CCountedPointer_CScriptThing {           // CCountedPointer<CScriptThing>
--    CScriptThing*   Data;                       // +0
--    CCPPointerInfo* Info;                       // +4
--    CCountedPointer_CScriptThing(const CCountedPointer_CScriptThing& other) : Data(other.Data), Info(other.Info)
-+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
-+template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-+template <class _T1, class _T2> inline void _Copy_Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-+template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
-+{
-+    for (; __first != __last; ++__first)
-+        _Destroy(&*__first);
-+}
-+#pragma auto_inline(off)
-+template <class _InputIter, class _ForwardIter>
-+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
-+                                                                  _ForwardIter __result, const __false_type&)
-+{                                                                                               
-+    _ForwardIter __cur = __result;
-+    for (; __first != __last; ++__first, ++__cur)
-+        _Construct(&*__cur, *__first);
-+    return __cur;
-+}
-+template <class _ForwardIter, class _Size, class _Tp>
-+__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
-+                                                                    const __false_type&)
-+{                                                                                               
-+    _ForwardIter __cur = __first;
-+    for (; __n > 0; --__n, ++__cur)
-+        _Construct(&*__cur, __x);
-+    return __cur;
-+}
-+#pragma auto_inline(on)
-+template <class _Tp, class _Alloc> class _Vector_base {
-+public:
-+    _Tp* _M_start;
-+    _Tp* _M_finish;
-+    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-+};
-+template <class _Tp, class _Alloc = allocator<_Tp> >
-+class vector : protected _Vector_base<_Tp, _Alloc> {
-+public:
-+    typedef unsigned int size_type;
-+    typedef _Tp* pointer;
-+    typedef const _Tp* const_pointer;
-+    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
-+protected:
-+    void _M_clear()
-+    {
-+        _Destroy(this->_M_start, this->_M_finish);
-+        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
-+    }
-+    void _M_set(pointer __s, pointer __f, pointer __e)
-     {
--        if (Info)
--            ++Info->m_references;
-+        this->_M_start = __s;
-+        this->_M_finish = __f;
-+        this->_M_end_of_storage._M_data = __e;
-     }
-+    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
-+                            bool __atend = false);
- };
-+template <class _Tp, class _Alloc>
-+void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
-+                                             size_type __fill_len, bool __atend)
-+{
-+    const size_type __old_size = size();
-+    const size_type __len = __old_size + (max)(__old_size, __fill_len);
- 
--class CScriptThing : public CBase { public:                   // vtable 0x01238C8C, 12 bytes
--    CCountedPointer_CScriptThing PImp;          // +0x04 (PImp_Data +4, PImp_Info +8)
--    CScriptThing(const CScriptThing& other) : PImp(other.PImp) { }
--    virtual ~CScriptThing();
--};
-+    pointer __new_start = this->_M_end_of_storage.allocate(__len);
-+    pointer __new_finish = __new_start;
-+    __new_finish = __uninitialized_copy((const_pointer)this->_M_start, (const_pointer)__position, __new_start,
-+                                        __false_type());
-+     
-+    if (__fill_len == 1) {
-+        _Copy_Construct(__new_finish, __x);
-+        ++__new_finish;
-+    } else
-+        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
-+    if (!__atend)
-+         
-+        __new_finish = __uninitialized_copy((const_pointer)__position, (const_pointer)this->_M_finish, __new_finish,
-+                                            __false_type());
-+    _M_clear();
-+    _M_set(__new_start, __new_finish, __new_start + __len);
-+}
-+}
- 
--CScriptThing* __fastcall UninitFillN_CScriptThing_008ac180(CScriptThing* first, unsigned int n, const CScriptThing& x, const __false_type&)
--{
--    CScriptThing* cur = first;
--    for (; n > 0; --n, ++cur)
--        new (cur) CScriptThing(x);
--    return cur;
--}
-\ No newline at end of file
-+template CScriptThing * __fastcall std::__uninitialized_fill_n<CScriptThing *, unsigned int, CScriptThing>(CScriptThing *, unsigned int, CScriptThing const &, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/8f/std_uninitializedcopy_008f67c0.cpp b/rebuild/src/compiled/00/8f/std_uninitializedcopy_008f67c0.cpp
-index 84798e4726..d58a934b18 100644
+index 84798e4726..3d31abc1b1 100644
 --- a/rebuild/src/compiled/00/8f/std_uninitializedcopy_008f67c0.cpp
 +++ b/rebuild/src/compiled/00/8f/std_uninitializedcopy_008f67c0.cpp
 @@ -1,32 +1,125 @@
@@ -5149,7 +4572,7 @@ index 84798e4726..d58a934b18 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$__uninitialized_copy@PAVCHeightMapCell@@PAV1@@std@@YIPAVCHeightMapCell@@PAV1@00ABU__false_type@0@@Z.
 +// Model: the caller 0x008F6A90's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +extern "C" void* __cdecl malloc(unsigned int size);
 +extern "C" void __cdecl free(void* p);
 +inline void* operator new(unsigned int, void* where) { return where; }
@@ -5277,7 +4700,7 @@ index 84798e4726..d58a934b18 100644
 +
 +template CHeightMapCell * __fastcall std::__uninitialized_copy<CHeightMapCell const *, CHeightMapCell *>(CHeightMapCell const *, CHeightMapCell const *, CHeightMapCell *, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/c1/CVector400c13ec0_Ucopy_00c13ec0.cpp b/rebuild/src/compiled/00/c1/CVector400c13ec0_Ucopy_00c13ec0.cpp
-index 28b71c0e62..f966f75d9d 100644
+index 28b71c0e62..cf52532130 100644
 --- a/rebuild/src/compiled/00/c1/CVector400c13ec0_Ucopy_00c13ec0.cpp
 +++ b/rebuild/src/compiled/00/c1/CVector400c13ec0_Ucopy_00c13ec0.cpp
 @@ -1,33 +1,50 @@
@@ -5315,7 +4738,7 @@ index 28b71c0e62..f966f75d9d 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?_Ucopy@CVector4_00c13ec0@@QAEPAKPAK00@Z.
 +// Model: the caller 0x00C14080's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +#include "fable_compiler.h"
 +#include <new>
 +#ifdef _MSC_VER
@@ -5364,7 +4787,7 @@ index 28b71c0e62..f966f75d9d 100644
 \ No newline at end of file
 +template PKCStreamRequest ** std::vector<PKCStreamRequest *, std::allocator<PKCStreamRequest *> >::_Ucopy(PKCStreamRequest **, PKCStreamRequest **, PKCStreamRequest **);
 diff --git a/rebuild/src/compiled/00/c1/CVector400c13ef0_Ucopy_00c13ef0.cpp b/rebuild/src/compiled/00/c1/CVector400c13ef0_Ucopy_00c13ef0.cpp
-index 8974c39e23..7b274adb13 100644
+index 8974c39e23..3b576cbe39 100644
 --- a/rebuild/src/compiled/00/c1/CVector400c13ef0_Ucopy_00c13ef0.cpp
 +++ b/rebuild/src/compiled/00/c1/CVector400c13ef0_Ucopy_00c13ef0.cpp
 @@ -1,33 +1,50 @@
@@ -5402,7 +4825,7 @@ index 8974c39e23..7b274adb13 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?_Ucopy@CVector4_00c13ef0@@QAEPAKPAK00@Z.
 +// Model: the caller 0x00C14270's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +#include "fable_compiler.h"
 +#include <new>
 +#ifdef _MSC_VER
@@ -5451,7 +4874,7 @@ index 8974c39e23..7b274adb13 100644
 \ No newline at end of file
 +template PKCRequest ** std::vector<PKCRequest *, std::allocator<PKCRequest *> >::_Ucopy(PKCRequest **, PKCRequest **, PKCRequest **);
 diff --git a/rebuild/src/compiled/00/c1/std_copybackward_00c13d40.cpp b/rebuild/src/compiled/00/c1/std_copybackward_00c13d40.cpp
-index 2add465489..725eb218cb 100644
+index 2add465489..57917a9c06 100644
 --- a/rebuild/src/compiled/00/c1/std_copybackward_00c13d40.cpp
 +++ b/rebuild/src/compiled/00/c1/std_copybackward_00c13d40.cpp
 @@ -1,37 +1,50 @@
@@ -5495,7 +4918,7 @@ index 2add465489..725eb218cb 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$copy_backward@PAKPAK@std@@YIPAKPAK00@Z.
 +// Model: the caller 0x00C14080's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +#include "fable_compiler.h"
 +#include <new>
 +#ifdef _MSC_VER
@@ -5542,7 +4965,7 @@ index 2add465489..725eb218cb 100644
 \ No newline at end of file
 +template PKCStreamRequest ** __fastcall std::copy_backward<PKCStreamRequest **, PKCStreamRequest **>(PKCStreamRequest **, PKCStreamRequest **, PKCStreamRequest **);
 diff --git a/rebuild/src/compiled/00/c1/std_copybackward_00c13d70.cpp b/rebuild/src/compiled/00/c1/std_copybackward_00c13d70.cpp
-index 2a29d79548..0d876779b4 100644
+index 2a29d79548..1e82760f2e 100644
 --- a/rebuild/src/compiled/00/c1/std_copybackward_00c13d70.cpp
 +++ b/rebuild/src/compiled/00/c1/std_copybackward_00c13d70.cpp
 @@ -1,37 +1,50 @@
@@ -5586,7 +5009,7 @@ index 2a29d79548..0d876779b4 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$copy_backward@PAJPAJ@std@@YIPAJPAJ00@Z.
 +// Model: the caller 0x00C14270's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +#include "fable_compiler.h"
 +#include <new>
 +#ifdef _MSC_VER
@@ -5633,7 +5056,7 @@ index 2a29d79548..0d876779b4 100644
 \ No newline at end of file
 +template PKCRequest ** __fastcall std::copy_backward<PKCRequest **, PKCRequest **>(PKCRequest **, PKCRequest **, PKCRequest **);
 diff --git a/rebuild/src/compiled/00/c1/stdvectorCUnprovenFillWord00C13FC0_Ufill_00c13fc0.cpp b/rebuild/src/compiled/00/c1/stdvectorCUnprovenFillWord00C13FC0_Ufill_00c13fc0.cpp
-index 4ddb254f04..485df4dae0 100644
+index 4ddb254f04..16c45570c2 100644
 --- a/rebuild/src/compiled/00/c1/stdvectorCUnprovenFillWord00C13FC0_Ufill_00c13fc0.cpp
 +++ b/rebuild/src/compiled/00/c1/stdvectorCUnprovenFillWord00C13FC0_Ufill_00c13fc0.cpp
 @@ -1,7 +1,50 @@
@@ -5653,7 +5076,7 @@ index 4ddb254f04..485df4dae0 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?_Ufill@?$vector@VCUnprovenFillWord_00C13FC0@@V?$allocator@VCUnprovenFillWord_00C13FC0@@@std@@@std@@IAEPAVCUnp....
 +// Model: the caller 0x00C14080's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +#include "fable_compiler.h"
 +#include <new>
 +#ifdef _MSC_VER
@@ -5696,7 +5119,7 @@ index 4ddb254f04..485df4dae0 100644
 +
 +template PKCStreamRequest ** std::vector<PKCStreamRequest *, std::allocator<PKCStreamRequest *> >::_Ufill(PKCStreamRequest **, unsigned int, PKCStreamRequest *const &);
 diff --git a/rebuild/src/compiled/00/c1/stdvectorCUnprovenFillWord00C13FF0_Ufill_00c13ff0.cpp b/rebuild/src/compiled/00/c1/stdvectorCUnprovenFillWord00C13FF0_Ufill_00c13ff0.cpp
-index 84f6281d8f..d39fb09839 100644
+index 84f6281d8f..9b07366511 100644
 --- a/rebuild/src/compiled/00/c1/stdvectorCUnprovenFillWord00C13FF0_Ufill_00c13ff0.cpp
 +++ b/rebuild/src/compiled/00/c1/stdvectorCUnprovenFillWord00C13FF0_Ufill_00c13ff0.cpp
 @@ -1,7 +1,50 @@
@@ -5716,7 +5139,7 @@ index 84f6281d8f..d39fb09839 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?_Ufill@?$vector@VCUnprovenFillWord_00C13FF0@@V?$allocator@VCUnprovenFillWord_00C13FF0@@@std@@@std@@IAEPAVCUnp....
 +// Model: the caller 0x00C14270's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +#include "fable_compiler.h"
 +#include <new>
 +#ifdef _MSC_VER
@@ -5759,7 +5182,7 @@ index 84f6281d8f..d39fb09839 100644
 +
 +template PKCRequest ** std::vector<PKCRequest *, std::allocator<PKCRequest *> >::_Ufill(PKCRequest **, unsigned int, PKCRequest *const &);
 diff --git a/rebuild/src/compiled/00/cb/CVectorMapunsignedint64_LowerBound_00cb9740.cpp b/rebuild/src/compiled/00/cb/CVectorMapunsignedint64_LowerBound_00cb9740.cpp
-index 12492315d9..828fd88ada 100644
+index 12492315d9..05ba615ab2 100644
 --- a/rebuild/src/compiled/00/cb/CVectorMapunsignedint64_LowerBound_00cb9740.cpp
 +++ b/rebuild/src/compiled/00/cb/CVectorMapunsignedint64_LowerBound_00cb9740.cpp
 @@ -1,45 +1,95 @@
@@ -5792,7 +5215,7 @@ index 12492315d9..828fd88ada 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?LowerBound@?$CVectorMap@_KUCPersistInfo@@V?$CKeyPairCompareLess@_KUCPersistInfo@@@@@@QAEPAU?$pair@_KUCPersist....
 +// Model: the caller 0x00CB82F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +#include "fable_compiler.h"
 +class CCharString {
@@ -5916,7 +5339,7 @@ index 12492315d9..828fd88ada 100644
 +
 +template std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> * CVectorMap<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo, CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> >::LowerBound(unsigned __int64 const &);
 diff --git a/rebuild/src/compiled/00/cb/CVectorMapunsignedint64_UpperBound_00cb98a0.cpp b/rebuild/src/compiled/00/cb/CVectorMapunsignedint64_UpperBound_00cb98a0.cpp
-index c17336dafd..25d1cacfb2 100644
+index c17336dafd..6c01231463 100644
 --- a/rebuild/src/compiled/00/cb/CVectorMapunsignedint64_UpperBound_00cb98a0.cpp
 +++ b/rebuild/src/compiled/00/cb/CVectorMapunsignedint64_UpperBound_00cb98a0.cpp
 @@ -1,41 +1,178 @@
@@ -5945,7 +5368,7 @@ index c17336dafd..25d1cacfb2 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?UpperBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pa....
 +// Model: the caller 0x00CB8170's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +void __cdecl operator delete(void* block);
 +extern "C" void __cdecl free(void* block);
@@ -6174,7 +5597,7 @@ index c17336dafd..25d1cacfb2 100644
 +
 +template std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > * CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > >::UpperBound(unsigned __int64 const &);
 diff --git a/rebuild/src/compiled/00/cb/global_CopyPairUInt64CountedPointer00cbb120_00cbb120.cpp b/rebuild/src/compiled/00/cb/global_CopyPairUInt64CountedPointer00cbb120_00cbb120.cpp
-index af8cbcaad0..34e11c1629 100644
+index af8cbcaad0..154904a37c 100644
 --- a/rebuild/src/compiled/00/cb/global_CopyPairUInt64CountedPointer00cbb120_00cbb120.cpp
 +++ b/rebuild/src/compiled/00/cb/global_CopyPairUInt64CountedPointer00cbb120_00cbb120.cpp
 @@ -1,58 +1,104 @@
@@ -6202,7 +5625,7 @@ index af8cbcaad0..34e11c1629 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?Copy_PairUInt64CountedPointer_00cbb120@@YIPAUPairUInt64CountedPointer@@PAU1@00USRandomAccessIteratorTag@@PAJ@....
 +// Model: the caller 0x00CB7F60's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +#include <stddef.h>
 +void __cdecl operator delete(void* block);
@@ -6334,7 +5757,7 @@ index af8cbcaad0..34e11c1629 100644
 +
 +template std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > * __fastcall std::__copy<std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > const *, std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > *, int>(std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > const *, std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > const *, std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > *, std::random_access_iterator_tag const &, int *);
 diff --git a/rebuild/src/compiled/00/cb/global_CopyPairUInt64PersistInfo00cb9c80_00cb9c80.cpp b/rebuild/src/compiled/00/cb/global_CopyPairUInt64PersistInfo00cb9c80_00cb9c80.cpp
-index d57adef330..76fbefbc3a 100644
+index d57adef330..a8c53cc86b 100644
 --- a/rebuild/src/compiled/00/cb/global_CopyPairUInt64PersistInfo00cb9c80_00cb9c80.cpp
 +++ b/rebuild/src/compiled/00/cb/global_CopyPairUInt64PersistInfo00cb9c80_00cb9c80.cpp
 @@ -1,41 +1,91 @@
@@ -6359,7 +5782,7 @@ index d57adef330..76fbefbc3a 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ?Copy_PairUInt64PersistInfo_00cb9c80@@YIPAUPairUInt64PersistInfo@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z.
 +// Model: the caller 0x00CBBDA0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +#include <stddef.h>
 +class CCharString {
@@ -6462,7 +5885,7 @@ index d57adef330..76fbefbc3a 100644
 +
 +template std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> * __fastcall std::__copy<std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *, std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *, int>(std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *, std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *, std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *, std::random_access_iterator_tag const &, int *);
 diff --git a/rebuild/src/compiled/00/cd/STL_destroyaux_00cdb640.cpp b/rebuild/src/compiled/00/cd/STL_destroyaux_00cdb640.cpp
-index 63b17274fe..1cde54d6b7 100644
+index 63b17274fe..7716b93fff 100644
 --- a/rebuild/src/compiled/00/cd/STL_destroyaux_00cdb640.cpp
 +++ b/rebuild/src/compiled/00/cd/STL_destroyaux_00cdb640.cpp
 @@ -1,42 +1,83 @@
@@ -6502,7 +5925,7 @@ index 63b17274fe..1cde54d6b7 100644
 +//   set lists this instance (descriptive_names basis one-source:caller-binding).
 +//   Was the stand-in spelling ??$__destroy_aux@PAVTeleportData@@@std@@YIXPAVTeleportData@@0ABU__false_type@0@@Z.
 +// Model: the caller 0x00CDBC90's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 +extern "C" void __cdecl free(void* block);
  namespace std {
@@ -6586,7 +6009,7 @@ index 63b17274fe..1cde54d6b7 100644
 \ No newline at end of file
 +template void __fastcall std::__destroy_aux<NScript::CQ_BountyHuntScript::TeleportData *>(NScript::CQ_BountyHuntScript::TeleportData *, NScript::CQ_BountyHuntScript::TeleportData *, std::__false_type const &);
 diff --git a/rebuild/src/compiled/00/f1/CLevelScriptBaseNScriptCQSunnyvaleMasterData_GetMasterData_00f14250.cpp b/rebuild/src/compiled/00/f1/CLevelScriptBaseNScriptCQSunnyvaleMasterData_GetMasterData_00f14250.cpp
-index 959f64b4ba..4a77006be6 100644
+index 959f64b4ba..07e236a738 100644
 --- a/rebuild/src/compiled/00/f1/CLevelScriptBaseNScriptCQSunnyvaleMasterData_GetMasterData_00f14250.cpp
 +++ b/rebuild/src/compiled/00/f1/CLevelScriptBaseNScriptCQSunnyvaleMasterData_GetMasterData_00f14250.cpp
 @@ -1,5 +1,88 @@
@@ -6603,7 +6026,7 @@ index 959f64b4ba..4a77006be6 100644
 +//   tracker's PDB name set spells it so.
 +//   Was the stand-in spelling ?DrawGetEnvironment@CWorld@@QAEPAXXZ.
 +// Model: the caller 0x00F0FB70's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
-+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1a94d2e63c).
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
 +#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_NSCRIPT
