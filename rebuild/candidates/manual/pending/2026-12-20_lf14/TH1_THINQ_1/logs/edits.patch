@@ -1,0 +1,543 @@
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_0045110c.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_0045110c.cpp
+@@ -1,30 +1,7 @@
+-#pragma optimize("gs",on)
+-// Leaf: OnKill
+-struct Node {
+-    Node* self0;
+-    unsigned f4;
+-    Node* f8;
+-    Node* fc;
+-};
+-
+-class CTCCarryable { public:
+-    Node* node;
+-    unsigned f4;
+-};
+-
+-extern void __stdcall ReleaseThing(unsigned arg);
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->f4 != 0) {
+-        Node* n = self->node;
+-        ReleaseThing(n->f4);
+-        Node* p = self->node;
+-        p->f8 = p;
+-        Node* q = self->node;
+-        q->f4 = 0;
+-        Node* r = self->node;
+-        r->fc = r;
+-        self->f4 = 0;
+-    }
+-}
+\ No newline at end of file
++// Leaf: ?clear@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x00451981 keeps `@CActiveFile_helper@4`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ?clear@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ as a pick-any COMDAT in the landed row 0x0045DD2C (stdRbtree_operator_0045dd2c.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/45/stdRbtree_operator_0045dd2c.cpp"
+--- a/rebuild/src/compiled/00/51/global_CopyCElement7200513bf0005150e0_005150e0.cpp
++++ b/rebuild/src/compiled/00/51/global_CopyCElement7200513bf0005150e0_005150e0.cpp
+@@ -1,4 +1,6 @@
+-// SGI __copy<CElement72_00513bf0*> (random-access, 72-byte elements assigned through operator= @ 0x00513BF0) -- counted forward copy, returns the advanced result
++// Leaf: ??$__copy@PBVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
++// CMapInfo * std::__copy<CMapInfo const *, CMapInfo *, int>(CMapInfo const *, CMapInfo const *, CMapInfo *, std::random_access_iterator_tag const &, int *) -- counted forward copy, returns the advanced result
++//   Was the stand-in label: SGI __copy<CElement72_00513bf0*> (random-access, 72-byte elements assigned through operator= @ 0x00513BF0) -- counted forward copy, returns the advanced result
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005150E0, oracle length 67 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -9,19 +11,9 @@
+ // is computed once, each element is assigned (`*result = *first`) and the advanced result is
+ // returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the stack).
+ // The manifest label (`_Copy_impl<...>`) is propagated from Dinkumware. One of 12 bodies.
+-struct CElement72_00513bf0 {
+-    unsigned char _body[0x48];
+-    CElement72_00513bf0& operator=(const CElement72_00513bf0& other);   // 0x00513BF0
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-CElement72_00513bf0* __fastcall Copy_CElement72_00513bf0_005150e0(CElement72_00513bf0* first, CElement72_00513bf0* last, CElement72_00513bf0* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n) {
+-        *result = *first;
+-        ++first;
+-        ++result;
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x0051B770 keeps `??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ??$__copy@PBVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z as a pick-any COMDAT in the landed row 0x00519CD0 (stdvectorCMapInfo_MrangeinsertconstCMapInfo_00519cd0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/51/stdvectorCMapInfo_MrangeinsertconstCMapInfo_00519cd0.cpp"
+--- a/rebuild/src/compiled/00/56/global_ResizeCRetailVector005697c0_005697c0.cpp
++++ b/rebuild/src/compiled/00/56/global_ResizeCRetailVector005697c0_005697c0.cpp
+@@ -1,4 +1,6 @@
+-// CRetailVector_005697c0::resize(unsigned long, const T&) -- 4-byte elements: shrinking copies the (empty) tail down with memmove through the inlined helper and moves `last`, growing calls InsertN @ 0x005686C0 at the end
++// Leaf: ?resize@?$vector@HV?$allocator@H@std@@@std@@QAEXIABH@Z
++// void std::vector<int, std::allocator<int>>::resize(unsigned int, int const &) -- 4-byte elements: shrinking copies the (empty) tail down with memmove through the inlined helper and moves `last`, growing calls InsertN @ 0x005686C0 at the end
++//   Was the stand-in label: CRetailVector_005697c0::resize(unsigned long, const T&) -- 4-byte elements: shrinking copies the (empty) tail down with memmove through the inlined helper and moves `l...
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005697C0, oracle length 87 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -10,27 +12,9 @@
+ // is the destination plus the byte count -- followed by the store of `last`; otherwise
+ // InsertN @ 0x005686C0 appends `n - size()` copies of the value at the end. The manifest label
+ // is propagated across element sizes; names are descriptive. One of 17 bodies of this shape.
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
+-
+-struct CRetailVector_005697c0 {
+-    long* first;                      // +0
+-    long* last;                       // +4
+-    long* end;                        // +8
+-    void InsertN(long* where, unsigned long count, const long& value);   // 0x005686C0
+-    static long* CopyDown(long* src, long* srcEnd, long* dest)
+-    {
+-        if (src == srcEnd)
+-            return dest;
+-        unsigned long bytes = (unsigned long)((char*)srcEnd - (char*)src);
+-        return (long*)((char*)memmove(dest, src, bytes) + bytes);
+-    }
+-    void Resize_CRetailVector_005697c0(unsigned long n, const long& value);
+-};
+-
+-void CRetailVector_005697c0::Resize_CRetailVector_005697c0(unsigned long n, const long& value)
+-{
+-    if (n < (unsigned long)(last - first))
+-        last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
+-    else
+-        InsertN(last, n - (last - first), value);
+-}
+\ No newline at end of file
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x00569B30 keeps `?resize@?$vector@UCQuestActivityRecord@@@std@@QAEXIABUCQuestActivityRecord@@@Z`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ?resize@?$vector@HV?$allocator@H@std@@@std@@QAEXIABH@Z as a pick-any COMDAT in the landed row 0x00569AF0 (CPersistContextTransferableVectorint_Resize_00569af0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/56/CPersistContextTransferableVectorint_Resize_00569af0.cpp"
+--- a/rebuild/src/compiled/00/64/CCountedPointer006409a0_Reset_00641eb0.cpp
++++ b/rebuild/src/compiled/00/64/CCountedPointer006409a0_Reset_00641eb0.cpp
+@@ -1,4 +1,6 @@
+-// CCountedPointer_006409a0::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
++// Leaf: ?Reset@?$CCountedPointer@VCLightInfo@CTCLight@@@@QAEXPAVCLightInfo@CTCLight@@@Z
++// void CCountedPointer<CTCLight::CLightInfo>::Reset(CTCLight::CLightInfo *) -- drop the shared count block (destroying the object on last reference), then adopt the new object
++//   Was the stand-in label: CCountedPointer_006409a0::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00641EB0, oracle length 103 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -11,32 +13,9 @@
+ // allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
+ // instantiation is named from the manifest label when unique, else from the destroy function.
+ // One of 74 bodies of this shape.
+-void __fastcall Destroy_006409a0(void* object);   // 0x006409A0: the per-type deleter stored in the block
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_006409a0), m_pObject(object) { }
+-};
+-
+-struct CCountedPointer_006409a0 {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    void Reset(void* object);
+-};
+-
+-void CCountedPointer_006409a0::Reset(void* object)
+-{
+-    if (m_pCount) {
+-        --m_pCount->m_references;
+-        if (m_pCount->m_references == 0) {
+-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-            delete m_pCount;
+-        }
+-    }
+-    m_pCount = 0;
+-    m_pObject = object;
+-    if (object)
+-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
+-}
+\ No newline at end of file
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x00640DF0 keeps `?Reset@?$CCountedPointer@UCLightInfo@@@@QAEXPAUCLightInfo@@@Z`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ?Reset@?$CCountedPointer@VCLightInfo@CTCLight@@@@QAEXPAVCLightInfo@CTCLight@@@Z as a pick-any COMDAT in the landed row 0x00641020 (CTCLight_OnSerialise_00641020.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/64/CTCLight_OnSerialise_00641020.cpp"
+--- a/rebuild/src/compiled/00/6b/CIDrawEnvironmentParamsCThemeChannel_CThemeChannel_006b5b80.cpp
++++ b/rebuild/src/compiled/00/6b/CIDrawEnvironmentParamsCThemeChannel_CThemeChannel_006b5b80.cpp
+@@ -1,4 +1,6 @@
+-// CBufferPairTriple_006b5b80::~CBufferPairTriple_006b5b80() -- destructor of a class whose only destructible member is an array of three buffer pairs at +0x1a8: the pairs are destroyed last to first, each freeing its second buffer then its first
++// Leaf: ??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ
++// CIDrawEnvironmentParams::CThemeChannel::~CThemeChannel(void) -- destructor of a class whose only destructible member is an array of three buffer pairs at +0x1a8: the pairs are destroyed last to first, each freeing its second buffer then its first
++//   Was the stand-in label: CBufferPairTriple_006b5b80::~CBufferPairTriple_006b5b80() -- destructor of a class whose only destructible member is an array of three buffer pairs at +0x1a8: the pair...
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B5B80, length 56 bytes.
+ // Callees: free @ 0x00BFEA14 (x2 per element). Shape: VC7.1 destroys a member array in reverse: esi starts one element past the end
+ // (`lea esi,[ecx+1F0h]` = +0x1a8 + 3*0x18), the loop reads the second buffer pointer through `[esi-0Ch]`, steps the pointer down by 0x18,
+@@ -6,26 +8,9 @@
+ // whose inline destructor is `if (p) free(p)` (the members of the pair are destroyed in reverse declaration order, hence +0xc before +0).
+ // The sibling body @ 0x006B5D80 is the same class shape with the array at +0x1ac. The manifest label
+ // "CEngineWaterBackgroundSubPatch::OnPostRelocation" is propagated; the class is named by address.
+-#include <stdlib.h>
+-
+-struct CRawBuffer_006b5b80 {                       // 12 bytes: a malloc'd block with its size and capacity
+-    void* m_pData;
+-    long  m_size;
+-    long  m_capacity;
+-    ~CRawBuffer_006b5b80() { if (m_pData) free(m_pData); }
+-};
+-
+-struct SBufferPair_006b5b80 {                      // 0x18 bytes
+-    CRawBuffer_006b5b80 m_first;                   // +0x00
+-    CRawBuffer_006b5b80 m_second;                  // +0x0c
+-};
+-
+-struct CBufferPairTriple_006b5b80 {
+-    unsigned char       _pad[0x1a8];
+-    SBufferPair_006b5b80 m_pairs[3];               // +0x1a8..+0x1f0
+-    ~CBufferPairTriple_006b5b80();
+-};
+-
+-CBufferPairTriple_006b5b80::~CBufferPairTriple_006b5b80()
+-{
+-}
+\ No newline at end of file
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x006B5D50 keeps `?Dtor_006b5b80@T@@QAEXXZ`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ as a pick-any COMDAT in the landed row 0x006B6B30 (stdvector_Mfillinsert_006b6b30.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/6b/stdvector_Mfillinsert_006b6b30.cpp"
+--- a/rebuild/src/compiled/00/6b/std_uninitializedfilln_006b6590.cpp
++++ b/rebuild/src/compiled/00/6b/std_uninitializedfilln_006b6590.cpp
+@@ -1,40 +1,14 @@
+-// std::uninitialized_fill_n(CThemeChannel* first, unsigned int n, const CThemeChannel& x) -- STLport three-argument front end: copy-construct n theme channels into raw storage, return first + n
+-// Leaf: ??$uninitialized_fill_n@
++// CIDrawEnvironmentParams::CThemeChannel * std::uninitialized_fill_n<CIDrawEnvironmentParams::CThemeChannel *, unsigned int, CIDrawEnvironmentParams::CThemeChannel>(CIDrawEnvironm... -- STLport three-argument front end: copy-construct n theme channels into raw storage, return first + n
++//   Was the stand-in label: std::uninitialized_fill_n(CThemeChannel* first, unsigned int n, const CThemeChannel& x) -- STLport three-argument front end: copy-construct n theme channels into raw s...
++// Leaf: ??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B6590, 45 bytes (+ int3 padding), `ret 4`.
+ // Callers: one site, 0x006B6BF7 (the vector<CThemeChannel> fill/resize helper).
+ // Callees: CThemeChannel::CThemeChannel(const CThemeChannel&) @ 0x006B6010 (out of line; catalog
+ //   "CFeatDef_CopySpecializedData" is propagated -- the landed 0x006B6500 uninitialized_copy calls it as the 0x1F0-byte
+ //   copy constructor).
+-// Shape: `ret 4` = the top-level `uninitialized_fill_n(first, n, x)` with `__uninitialized_fill_n(.., __false_type())`
+-//   inlined (`__forceinline`, GOTCHAS 00440180/007688b0): `__fastcall` (first ecx -> esi as `cur`, n edx -> edi counted
+-//   down, &x on the stack -> ebx loaded once), placement-new null test, the advanced pointer returned.
+ // Label correction: the catalog `_Fill_n<unsigned long*,unsigned int,unsigned long>` is propagated; the stride (0x1F0)
+ //   and the copy constructor name the element (NEnvironmentInternal CThemeChannel, as 0x006B6560 fill).
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-struct CThemeChannel {                                  // 496 bytes (0x1F0)
+-    unsigned char _body[0x1f0];
+-    CThemeChannel(const CThemeChannel& other);          // 0x006B6010
+-};
+-
+-struct __false_type { __false_type() { } };
+-
+-namespace std {
+-template <class ForwardIter, class Size, class T>
+-FABLE_FORCEINLINE ForwardIter __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
+-{
+-    ForwardIter cur = first;
+-    for (; n > 0; --n, ++cur)
+-        new (cur) T(x);
+-    return cur;
+-}
+-
+-template <class ForwardIter, class Size, class T>
+-ForwardIter __fastcall uninitialized_fill_n(ForwardIter first, Size n, const T& x)
+-{
+-    return __uninitialized_fill_n(first, n, x, __false_type());
+-}
+-
+-template CThemeChannel* __fastcall uninitialized_fill_n<CThemeChannel*, unsigned int, CThemeChannel>(CThemeChannel*, unsigned int, const CThemeChannel&);
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z as a pick-any COMDAT in the landed row 0x006B6B30 (stdvector_Mfillinsert_006b6b30.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/6b/stdvector_Mfillinsert_006b6b30.cpp"
+--- a/rebuild/src/compiled/00/81/global_CopyBackwardSElement1200819720_00819720.cpp
++++ b/rebuild/src/compiled/00/81/global_CopyBackwardSElement1200819720_00819720.cpp
+@@ -1,4 +1,6 @@
+-// SGI __copy_backward<SElement12*> (12-byte elements) -- counted backward copy, returns the moved-back result
++// Leaf: ??$__copy_backward@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
++// std::pair<unsigned long, CSkeletalMorphs::CEntry> * std::__copy_backward<std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned long, CSkeletalMorphs::CEntry> *... -- counted backward copy, returns the moved-back result
++//   Was the stand-in label: SGI __copy_backward<SElement12*> (12-byte elements) -- counted backward copy, returns the moved-back result
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00819720, oracle length 76 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -9,15 +11,9 @@
+ // result is returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the
+ // stack, `ret 0Ch`). The POD copy is a block move through pointer registers. The manifest
+ // label (`_Move_backward` / `_Copy_backward`) is propagated from Dinkumware. One of 9 bodies.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SElement12* __fastcall CopyBackward_SElement12_00819720(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x0081BE80 keeps `?__copy_backward@std@@YIPAU?$pair@KUSPayload8@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ??$__copy_backward@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z as a pick-any COMDAT in the landed row 0x0081C5F0 (std_insertionsortordinarySTLportalgorithmoveritsactu_0081c5f0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/81/std_insertionsortordinarySTLportalgorithmoveritsactu_0081c5f0.cpp"
+--- a/rebuild/src/compiled/00/85/stdliststdpairlongstdlistlong_clear_00850280.cpp
++++ b/rebuild/src/compiled/00/85/stdliststdpairlongstdlistlong_clear_00850280.cpp
+@@ -1,46 +1,15 @@
+-// std::list<std::pair<long, std::list<long> > >::clear() -- STLport clear of a list whose entries each hold a key and an inner list: free every inner node and sentinel, then every outer node, and reset the sentinel
+-// Leaf: ?clear@?$list@U?$pair@JV?$list@J
++// void std::_List_base<std::pair<float, std::list<C3DVector, std::allocator<C3DVector>>>, std::allocator<std::pair<float, std::list<C3DVector, std::allocator<C3DVector>>>>>::clear... -- STLport clear of a list whose entries each hold a key and an inner list: free every inner node and sentinel, then every outer node, and reset the sentinel
++//   Was the stand-in label: std::list<std::pair<long, std::list<long> > >::clear() -- STLport clear of a list whose entries each hold a key and an inner list: free every inner node and sentinel, ...
++// Leaf: ?clear@?$_List_base@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00850280, 111 bytes (+ int3 padding).
+ // Label correction: the catalog name CNavigatorQueueManager::FrameUpdate is propagated. Its callers 0x008502F0 / 0x00850310
+ //   (`clear(); if (sentinel) free(sentinel);` = the list destructor) and the destructors at 0x00850330 / 0x00850360 call it on an
+ //   embedded list; the nodes are next/prev + an entry whose second word is an inner STLport list (sentinel pointer).
+ //   The entry types are not pinned by the bytes (key and inner element are trivially destructible words).
+ // Callees: free @ 0x00BFEA14 (STLport malloc allocator) for every node and the inner sentinel.
+-// Shape: STLport clear -- the cursor advances BEFORE the node is destroyed; the inner list's destructor (its own clear, the
+-//   sentinel reset re-reading the member, the null-tested sentinel free) is inlined into the entry's implicit destructor.
+-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class T> struct _List_node : _List_node_base {
+-    T _M_data;
+-};
+-template <class T> struct list {                         // STLport list over the malloc allocator: the sentinel pointer only
+-    _List_node_base* _M_node;
+-    void clear()
+-    {
+-        _List_node<T>* cur = (_List_node<T>*)_M_node->_M_next;
+-        while (cur != _M_node) {
+-            _List_node<T>* tmp = cur;
+-            cur = (_List_node<T>*)cur->_M_next;
+-            tmp->_M_data.~T();
+-            free(tmp);
+-        }
+-        _M_node->_M_next = _M_node;
+-        _M_node->_M_prev = _M_node;
+-    }
+-    ~list()
+-    {
+-        clear();
+-        if (_M_node)
+-            free(_M_node);
+-    }
+-};
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-template struct list<pair<long, list<long> > >;
+-}
+\ No newline at end of file
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x00850310 keeps `?base_helper_850280@@YIXPAX@Z`; 0x008502F0 keeps `?clear@list_T_008502f0@std@@QAEXXZ`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ?clear@?$_List_base@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAEXXZ as a pick-any COMDAT in the landed row 0x00850330 (NCameraModesCPhysicsCollisionPointsObject_CPhysicsCollisionPointsObject_00850330.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/85/NCameraModesCPhysicsCollisionPointsObject_CPhysicsCollisionPointsObject_00850330.cpp"
+--- a/rebuild/src/compiled/00/9e/global_UninitCopyPairCharStringSymbolInfo009e6270_009e6270.cpp
++++ b/rebuild/src/compiled/00/9e/global_UninitCopyPairCharStringSymbolInfo009e6270_009e6270.cpp
+@@ -1,42 +1,15 @@
+-// _global::UninitCopy_PairCharStringSymbolInfo_009e6270(const SPairCharStringSymbolInfo* first, const SPairCharStringSymbolInfo* last, SPairCharStringSymbolInfo* result, const __false_type&) -- placement copy-construct [first, last) of (name, symbol info) pairs, return the advanced result
+-// Leaf: UninitCopy_PairCharStringSymbolInfo_009e6270
++// std::pair<CCharString, CSymbolMap::CSymbolInfo> * std::__uninitialized_copy<std::pair<CCharString, CSymbolMap::CSymbolInfo> const *, std::pair<CCharString, CSymbolMap::CSymbolIn... -- placement copy-construct [first, last) of (name, symbol info) pairs, return the advanced result
++//   Was the stand-in label: _global::UninitCopy_PairCharStringSymbolInfo_009e6270(const SPairCharStringSymbolInfo* first, const SPairCharStringSymbolInfo* last, SPairCharStringSymbolInfo* result,...
++// Leaf: ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E6270, length 102 bytes (`ret 8`).
+ // Identity: catalog `_Move<std::pair<CCharString,CSymbolMap::CSymbolInfo>*>` has the right element (16 bytes; the TU holds the
+ //   landed CVectorMap<CCharString,CSymbolInfo>::LowerBound 0x009E6910) but the wrong algorithm: this is the null-tested
+ //   placement copy `__uninitialized_copy`. Callers: fill_n 0x009E62E0, reserve 0x009E72C0, insert-range 0x009E73F0, push_back
+ //   0x009E77E0.
+ // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30 (three per element).
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)`, `__fastcall` (first in ecx, last in
+-//   edx, result + the tag reference on the stack, `ret 8`); the placement new keeps the `test eax,eax` null test on the
+-//   destination and the advanced result is returned.
+-//   `T* cur = result` form (result held in ebp from before the empty test, as 0x009F6C00); the nested
+-//   CSymbolInfo puts the induction pair at +0x0c (its Val word).
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+-
+-class CCharString { public:                            // 4-byte counted string handle
+-    void* m_pData;
+-    CCharString(const CCharString& other);      // 0x0099EC30
+-};
+-
+-namespace CSymbolMap {
+-class CSymbolInfo { public:                            // Ego_r.pdb, 12 bytes
+-    CCharString GroupName;                      // +0x00
+-    CCharString EntryName;                      // +0x04
+-    long        Val;                            // +0x08
+-};
+-}
+-
+-struct SPairCharStringSymbolInfo {              // std::pair<CCharString, CSymbolMap::CSymbolInfo>, 16 bytes
+-    CCharString             first;              // +0x00
+-    CSymbolMap::CSymbolInfo second;             // +0x04
+-};
+-
+-SPairCharStringSymbolInfo* __fastcall UninitCopy_PairCharStringSymbolInfo_009e6270(const SPairCharStringSymbolInfo* first, const SPairCharStringSymbolInfo* last, SPairCharStringSymbolInfo* result, const __false_type&)
+-{
+-    SPairCharStringSymbolInfo* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) SPairCharStringSymbolInfo(*first);
+-    return cur;
+-}
+\ No newline at end of file
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x009E73F0 keeps `??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@...`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PBU10@0PAU10@ABU__false_type@0@@Z as a pick-any COMDAT in the landed row 0x009E72C0 (STLvectorpairCCharStringCSymbolInfo_reserve_009e72c0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/9e/STLvectorpairCCharStringCSymbolInfo_reserve_009e72c0.cpp"
+--- a/rebuild/src/compiled/00/a8/unattributed_InsertUniqueCRetailTree00a819b0_00a819b0.cpp
++++ b/rebuild/src/compiled/00/a8/unattributed_InsertUniqueCRetailTree00a819b0_00a819b0.cpp
+@@ -1,4 +1,6 @@
+-// CRetailTree_00a819b0::InsertUnique(const SValue&) -- STLport insert_unique over unsigned long keys: descend from the root, step back through the out-of-line decrement @ 0x00A7E730 unless at begin, insert through the hidden-pointer _M_insert @ 0x00A80C20; returns {iterator, inserted} through the hidden pointer
++// Leaf: ?insert_unique@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@_N@2@ABU?$pair@QBVCANavQuadTreeNode@@J@2@@Z
++// std::pair<std::_Rb_tree_iterator<std::pair<CANavQuadTreeNode const *const, long>, std::_Nonconst_traits<std::pair<CANavQuadTreeNode const *const, long>>>, bool> std::_Rb_tree<CA... -- STLport insert_unique over unsigned long keys: descend from the root, step back through the out-of-line decrement @ 0x00A7E730 unless at begin, insert through the hidden-pointer _M_insert @ 0x00A80C20; returns {iterator, inserted} through the hidden pointer
++//   Was the stand-in label: CRetailTree_00a819b0::InsertUnique(const SValue&) -- STLport insert_unique over unsigned long keys: descend from the root, step back through the out-of-line decrement ...
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A819B0, oracle length 180 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -13,58 +15,9 @@
+ // the dead value-argument slot -- and returned) and the {iterator, bool} pair is written
+ // through the function's own hidden pointer. The node layout is STLport's (colour, parent, left, right,
+ // value at +0x10). Labels are propagated; names are descriptive. One of 18 bodies.
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-    unsigned long m_key;             // +0x10
+-};
+-
+-struct SValue {
+-    unsigned long m_key;
+-};
+-
+-namespace N_00a7e730 { struct SIterator {
+-    SNode* m_node;
+-    SIterator(SNode* node) : m_node(node) { }
+-    SIterator(const SIterator& other) : m_node(other.m_node) { }
+-    SIterator& operator--();               // 0x00A7E730
+-    bool operator==(const SIterator& other) const { return m_node == other.m_node; }
+-}; } using N_00a7e730::SIterator;
+-
+-struct SPairIB {
+-    SIterator first;
+-    bool second;
+-    SPairIB(const SIterator& it, bool inserted) : first(it), second(inserted) { }
+-};
+-
+-
+-struct CRetailTree_00a819b0 {
+-    SNode* m_header;                       // +0
+-    unsigned long m_size;                  // +4
+-    SIterator* Insert(SIterator* result, SNode* x, SNode* y, const SValue& value, SNode* w);   // 0x00A80C20
+-    SIterator begin() { return SIterator(m_header->m_left); }
+-    SPairIB InsertUnique_CRetailTree_00a819b0(const SValue& value);
+-};
+-
+-SPairIB CRetailTree_00a819b0::InsertUnique_CRetailTree_00a819b0(const SValue& value)
+-{
+-        SNode* y = m_header;
+-    SNode* x = m_header->m_parent;
+-    bool less = true;
+-    while (x != 0) {
+-        y = x;
+-        less = value.m_key < x->m_key;
+-        x = less ? x->m_left : x->m_right;
+-    }
+-    SIterator j(y);
+-    if (less) {
+-        if (j == begin())
+-            return SPairIB(*Insert(&j, y, y, value, 0), true);   // the new minimum: inserted to the left of y
+-        --j;
+-    }
+-    if (j.m_node->m_key < value.m_key)
+-        return SPairIB(*Insert(&j, x, y, value, 0), true);
+-    return SPairIB(j, false);
+-}
+\ No newline at end of file
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x00A787D0 keeps `?insert_unique@_Rep_type@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCAN...`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ?insert_unique@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@_N@2@ABU?$pair@QBVCANavQuadTreeNode@@J@2@@Z as a pick-any COMDAT in the landed row 0x00A78B20 (CNavQuadTree_SaveToFile_00a78b20.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/a7/CNavQuadTree_SaveToFile_00a78b20.cpp"
+--- a/rebuild/src/compiled/00/cb/SCountedRecord00cba520_operator_00cba520.cpp
++++ b/rebuild/src/compiled/00/cb/SCountedRecord00cba520_operator_00cba520.cpp
+@@ -1,39 +1,11 @@
+-// SCountedRecord_00cba520::operator=(const SCountedRecord_00cba520& other) -- copy the two words at +0/+4 and, when the count block (+0xc) differs, release the old one (destroy and delete at zero) and take the other's object (+8) and block (counted up)
++// Leaf: ??4?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAEAAU01@ABU01@@Z
++// std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>> & std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>::operator=(std::pair<unsigned __int... -- copy the two words at +0/+4 and, when the count block (+0xc) differs, release the old one (destroy and delete at zero) and take the other's object (+8) and block (counted up)
++//   Was the stand-in label: SCountedRecord_00cba520::operator=(const SCountedRecord_00cba520& other) -- copy the two words at +0/+4 and, when the count block (+0xc) differs, release the old one (...
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBA520, length 96 bytes.
+ // Callees: the block's destroy (+4, the object at +8 in ecx), operator delete @ 0x00BFE9BC. The chunk label "CItem::operator=" is propagated (the landed 0x00A7FAF0 is the 12-byte form); named by address.
+-// Shape: the other's object in ebx and block in edi read before the compare, `this` in esi, `mov eax,esi`, `ret 4`.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct SCountBlock_00cba520 {
+-    long  m_references;                            // +0x00
+-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
+-    void* m_pObject;                               // +0x08
+-};
+-struct SCountedRecord_00cba520 {
+-    long                   m_0;                    // +0x00
+-    long                   m_4;                    // +0x04
+-    void*                  m_pObject;              // +0x08
+-    SCountBlock_00cba520*  m_pCount;               // +0x0c
+-    SCountedRecord_00cba520& operator=(const SCountedRecord_00cba520& other);
+-};
+-
+-SCountedRecord_00cba520& SCountedRecord_00cba520::operator=(const SCountedRecord_00cba520& other)
+-{
+-    m_0 = other.m_0;
+-    m_4 = other.m_4;
+-    void* object = other.m_pObject;
+-    SCountBlock_00cba520* count = other.m_pCount;
+-    if (m_pCount != count) {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                operator delete(m_pCount);
+-            }
+-        }
+-        m_pObject = object;
+-        m_pCount = count;
+-        if (count)
+-            ++count->m_references;
+-    }
+-    return *this;
+-}
+\ No newline at end of file
++// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x00CBBA60 keeps `??4SScriptPair@@QAEAAU0@ABU0@@Z`.
++//   The tracker keeps this row open until those callers are respelt to this name.
++// TU: VC7.1 emits ??4?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAEAAU01@ABU01@@Z as a pick-any COMDAT in the landed row 0x00CBA7E0 (std_swap_00cba7e0.cpp), whose unit
++//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
++//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
++#include "../src/compiled/00/cb/std_swap_00cba7e0.cpp"
