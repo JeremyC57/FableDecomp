@@ -132,6 +132,7 @@ Disk was about 5 GB free; keep at least 4 GB.
 
 ## Resumed (23:00 UTC)
 - Census refresh 40 finished FINAL_OK at 70ffef6094 (18:55): 3,864 open (group 1 2,397, group 2 1,396, group 3 71); 70 fixed since census 39, none reopened.
+- Census refresh 42 finished FINAL_OK at ec29a3fd27 (2026-12-22 04:19): 3,325 open (group 1 1,891, group 2 1,363, group 3 71); 1,928 of 5,253 fixed. Count tool: `link_first/coordinator/lbcount.py`.
 - AUTO1's plan is final: `rebuild/candidates/manual/naming/link_first/research/auto1/PLAN.md`.
 - The coordinator runs census refresh 41 on the merged head, then restarts the landing queue with the 8 parked kits. GEN4, LF22 and PB1 stay stopped until the owner answers.
 

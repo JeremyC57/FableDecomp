@@ -1828,5 +1828,21 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 
 ## 2026-12-22 coordinator: every kit runs the new-self scan before it is handed over
 - Step 6b (`kit/strongdef_check.py`) stops a kit whose new self a landed unit already defines strongly, or as a different copy that is used. The pre-check does not test this, so builders run the scan for the kit's new selves before they report the kit ready, and give the result line.
-- A size-optimised unit emits a shorter copy of the same constructor (`or [eax],-1` for `mov [eax],-1`). Such a copy is compiler output, not a wrong model. It is booked as `pick-any debt (copy)` under the existing conditions: unreferenced, and the home links first. A referenced one is still fixed at once.
-- Tree-destructor pairs without a positive witness stay held (rule of LF15), also when class and type are proven. Order alone was measured: in the 31 landed pairs with constructors on both sides, `~_Rb_tree` is always the lower address. The other landed pairs were partly placed by order and are not evidence.
+- **A copy takes the optimize setting in force where the inline function is DEFINED** (TH1, compile table for 0x00457776; corrects this section's first version, which called such copies compiler output and booked them
+  as debt). VC7.1 compiles an inline function's out-of-line copy under the setting at its definition, and its inline expansion under the caller's setting. A local model or `#include` below `#pragma optimize("s", on)`
+  therefore gives a 6-byte `or [eax],-1` copy where retail has the 9-byte `mov [eax],-1`. Fix: move the definition above the pragma (or put the size pragma around the class when the home is size-optimised).
+  The unit's own function must stay equal, and every COMDAT of the object is compared before and after. Check this first for every differing copy in a unit with an optimize pragma.
+
+## 2026-12-22 advisor ruling (RC1): twin order of tree destructors from the compiler's own order
+Applies where nothing in retail refers to either twin. It amends the LF15 rule "Tree-dtor twin placed by the tree's own member run"; a real witness still outranks it.
+- Evidence:
+  - Compiler: in all 212 distinct object sets (70 tree types) that hold both twins with equal size, `~_Rb_tree` comes before the container's destructor.
+  - Retail: in the 31 landed pairs whose constructors on both sides fix the order, `~_Rb_tree` is always lower. 26 of them have an object of the exact type, and all 26 agree.
+- The lower twin takes `~_Rb_tree<...>` and the higher the container's destructor when:
+  1. no call, jump or address constant in the image refers to either twin;
+  2. both twins come from one object: they are adjacent, or the container's constructor stands directly before the higher twin;
+  3. the third-body check of LF15 passes.
+- The `~_Rb_tree` twin is descriptive. Its basis names both addresses and the two counts above.
+- Families that pass (20): 0047c6a0 004ae490 005286d0 00567980 00569a80 0056d440 005e1f30 006196d0 00696970 00738eb0 00792300 00797840 00869bb0 0098d120 009aa7c0 009aa880 009b40f0 009d3e80 009d8460 00bd8a10 (named by their `_M_erase`).
+- Held, because condition 2 fails (4): 006efc30 00824830 00824870 00b97580.
+- Lists are not covered. 0x0075F6C0 keeps its landed name, and 0x007193A0 / 0x007196B0 are not swapped on order alone.
