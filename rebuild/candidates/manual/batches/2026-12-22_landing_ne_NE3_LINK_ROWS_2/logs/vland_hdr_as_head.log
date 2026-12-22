@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00413120   RELOCATION_MATCH PASS   SetupProgressDisplay
+
+WINS: 1
+  00413120 RELOCATION_MATCH CGameInitialiser::?SetupProgressDisplay@CGameInitialiser@@QAE_NXZ
+addr       parity           behav  name
+0049e7c0   RELOCATION_MATCH PASS   StartAutoSaveProgress
+
+WINS: 1
+  0049e7c0 RELOCATION_MATCH CWorld::?StartAutoSaveProgress@CWorld@@IAEXXZ
+addr       parity           behav  name
+0049e8c0   RELOCATION_MATCH PASS   StopAutoSaveProgress
+
+WINS: 1
+  0049e8c0 RELOCATION_MATCH CWorld::?StopAutoSaveProgress@CWorld@@IAEXXZ

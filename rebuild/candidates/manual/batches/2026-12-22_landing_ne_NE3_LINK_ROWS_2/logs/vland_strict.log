@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0121a420   WARN RELOC_NAME: _$E2 -> 01228c60 labelled '_global::Release_013b89e0'
+0121a420   RELOCATION_MATCH PASS   g_CStatic_01228c60_01228c60
+0122a890   RELOCATION_MATCH PASS   Release_013caa38
+
+WINS: 2
+  0121a420 RELOCATION_MATCH _static_init::_$E1
+  0122a890 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+012241b0   WARN RELOC_NAME: _$E2 -> 0122a890 labelled '_global::Release_013caa38'
+012241b0   RELOCATION_MATCH PASS   g_CStatic_0122a890_0122a890
+
+WINS: 1
+  012241b0 RELOCATION_MATCH _static_init::_$E1
+addr       parity           behav  name
+01228c60   RELOCATION_MATCH PASS   Release_013b89e0
+
+WINS: 1
+  01228c60 RELOCATION_MATCH _global::_$E2

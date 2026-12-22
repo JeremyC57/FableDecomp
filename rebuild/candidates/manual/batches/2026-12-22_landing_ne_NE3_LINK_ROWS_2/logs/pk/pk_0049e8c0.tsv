@@ -1,0 +1,5 @@
+# leaf ?StopAutoSaveProgress@CWorld@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	00403790	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCAProgressDisplay@@@@QAEXXZ
+EQ	EQ	00403600	b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCAProgressDisplay@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	?Reset@?$CCountedPointer@VCAProgressDisplay@@@@QAEXPAVCAProgressDisplay@@@Z

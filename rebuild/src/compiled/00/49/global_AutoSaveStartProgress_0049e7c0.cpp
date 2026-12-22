@@ -1,12 +1,34 @@
-// 0049e7c0 AutoSave_StartProgress
-// Leaf: AutoSave_StartProgress
-// Flags: /O2 /Oy
-#include "engine/CAProgressDisplay.h"
-#include <new>
-// Layout: CProgressDisplay retail allocation136; counted info refs+0/deleter+4/data+8, pointer pair8bytes.
-struct CProgressDisplay:CAProgressDisplay{char rest[132];CProgressDisplay();};
-struct ProgressControl{int refs;void (__fastcall*destroy)(CAProgressDisplay*);CAProgressDisplay*data;};
-struct ProgressPointer{CAProgressDisplay*data;ProgressControl*info;ProgressPointer():data(0),info(0){}ProgressPointer(CAProgressDisplay*);ProgressPointer(const ProgressPointer&p):data(p.data),info(p.info){if(info)++info->refs;}~ProgressPointer(){if(info){--info->refs;if(info->refs==0){info->destroy(info->data);operator delete(info);}}}ProgressPointer&operator=(const ProgressPointer&p){ProgressControl* incoming=p.info;CAProgressDisplay* object=p.data;if(info!=incoming){if(info){--info->refs;if(info->refs==0){info->destroy(info->data);operator delete(info);}}data=object;info=incoming;if(info)++info->refs;}return *this;}};
-namespace NProgressDisplay{ProgressPointer __fastcall GetProgressDisplay();void __fastcall SetProgressDisplay(const ProgressPointer&);void __fastcall StartProgress(bool,bool,bool,bool,bool,bool);}
-extern bool gAutoSaveProgress_013b89c1;extern ProgressPointer gPreviousProgress_013b89e0;
-void AutoSave_StartProgress(){if(!gAutoSaveProgress_013b89c1){gPreviousProgress_013b89e0=NProgressDisplay::GetProgressDisplay();ProgressPointer display(new CProgressDisplay);NProgressDisplay::SetProgressDisplay(display);gAutoSaveProgress_013b89c1=true;NProgressDisplay::StartProgress(true,true,true,false,false,false);}}
+// CWorld::StartAutoSaveProgress() -- unless it is already up, keeps the installed progress display in GOldAutoSaveProgressDisplay, installs a fresh CProgressDisplay and starts it
+// Leaf: ?StartAutoSaveProgress@CWorld@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0049E7C0; `this` is never read.
+// Identity: Ego_r.pdb and FableWin.pdb ?StartAutoSaveProgress@CWorld@@IAEXXZ; called by CWorld::SaveGameStateInternal 0x0049F4C0 before the save, as StopAutoSaveProgress 0x0049E8C0 is after it.
+//   Was a global AutoSave_StartProgress on local pointer classes (NE3, 2026-12-22, kit NE3_LINK_ROWS_2).
+// Callees: GetProgressDisplay 0x009EA060, CProgressDisplay::CProgressDisplay 0x00499CE0, CCountedPointer(T*) 0x00403D20, SetProgressDisplay 0x009E9FD0, StartProgress 0x009E9EF0.
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_SAVEGAMESTATEINTERNAL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#include "engine/CWorld.h"
+#include "engine/CProgressDisplay.h"
+
+namespace NProgressDisplay {
+CCountedPointer<CAProgressDisplay> __fastcall GetProgressDisplay();                     // 0x009EA060
+void __fastcall SetProgressDisplay(CCountedPointer<CAProgressDisplay>& display);        // 0x009E9FD0
+void __fastcall StartProgress(bool, bool, bool, bool, bool, bool);                      // 0x009E9EF0
+}
+extern bool g_bAutoSaveProgressShown;                                                   // 0x013B89C1
+extern CCountedPointer<CAProgressDisplay> GOldAutoSaveProgressDisplay;                  // 0x013B89E0
+
+void CWorld::StartAutoSaveProgress()
+{
+    if (!g_bAutoSaveProgressShown) {
+        GOldAutoSaveProgressDisplay = NProgressDisplay::GetProgressDisplay();
+        CCountedPointer<CAProgressDisplay> display(new CProgressDisplay);
+        NProgressDisplay::SetProgressDisplay(display);
+        g_bAutoSaveProgressShown = true;
+        NProgressDisplay::StartProgress(true, true, true, false, false, false);
+    }
+}

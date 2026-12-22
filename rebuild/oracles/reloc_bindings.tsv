@@ -3240,8 +3240,6 @@ __imp__RemoveDirectoryW@4	0143fd54	009e4b70
 ?resize@CRetailVector_009e9730@@QAEXKABE@Z	00486189	009e9730
 __imp__FileTimeToSystemTime@8	0143fd50	009e9cb0
 __imp__SystemTimeToFileTime@8	0143fd4c	009e9d40
-?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A	013caa38	009e9fd0
-?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A	013caa3c	009e9fd0
 ??_7CGenericVar@@6B@	0129c3e4	009ea230
 ??_7CConsoleCommandLine@@6B@	0129c400	009ea2b0
 ?RevertToUserEntry@CConsole@@AAEXXZ	009ea660	009ea9e0
@@ -4933,7 +4931,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ??_7?$PKCStaticQueue@PAVCCodaFrame@@@@6B@	012b80c8	00c49af0
 ??1CFrontEndScreen@NUISystem@@QAE@XZ	00f35b40	00ce0ec0
 ??1CTimer@@QAE@XZ	00cd4470	00daabd0
-?g_pointer_013b89e0@@3UCCountedPointerStatic@@A	013b89e0	01228c60
 ?clear@CList_006e4b90@@QAEXXZ	006e4b90	01229510
 ?g_List_013baba0@@3UCList_006e4b90@@A	013baba0	01229510
 ?g_pointer_013babb4@@3UCCountedPointerStatic@@A	013babb4	01229560
@@ -6292,11 +6289,7 @@ _g_FableImeSymbolTranslucence_013B7CF1	013b7cf1	00405350
 ??0CAbilityTrackLevelDef@@QAE@ABV0@@Z	004787f6	004788ca
 ??4CAbilityTrackLevelDef@@QAEAAV0@ABV0@@Z	00478876	004788ca
 ??0CProgressDisplay@@QAE@XZ	00499ce0	0049e7c0
-?GetProgressDisplay@NProgressDisplay@@YI?AUProgressPointer@@XZ	009ea060	0049e7c0
-?SetProgressDisplay@NProgressDisplay@@YIXABUProgressPointer@@@Z	009e9fd0	0049e7c0
 ?StartProgress@NProgressDisplay@@YIX_N00000@Z	009e9ef0	0049e7c0
-?gAutoSaveProgress_013b89c1@@3_NA	013b89c1	0049e7c0
-?gPreviousProgress_013b89e0@@3UProgressPointer@@A	013b89e0	0049e7c0
 ?AllocateCopy@?$Vector@URecord40_004e711e@@@@QAEPAURecord40_004e711e@@IPBU2@0@Z	004e7279	004e711e
 ?Dispose@?$Vector@URecord40_004e711e@@@@QAEXXZ	004e726b	004e711e
 ?ClearList@@YIXPAX@Z	004b8050	0074ab00
@@ -6867,8 +6860,6 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ?resize@?$CRetailVector@VCActionInputControl@@@@QAEXIABVCActionInputControl@@@Z	004129f0	00412c70
 ?TransferBinaryIn@?$CPersistTraits@K@@QBEXAAUCMemoryDataInputStreamReader@@PAK@Z	0040fef0	00412d20
 ?resize@?$CRetailVector@K@@QAEXIABK@Z	00412a50	00412d20
-??0CCountedProgressDisplayPointer@@QAE@PAUCProgressDisplay@@@Z	00403d20	00413120
-?SetProgressDisplay@@YIXABUCCountedProgressDisplayPointer@@@Z	009e9fd0	00413120
 ?LowerBound@CControlsMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z	00447c80	00446b40
 ??$insert@U?$_List_iterator@VCStringParserCommentBoundaries@@U?$_Const_traits@VCStringParserCommentBoundaries@@@std@@@std@@@?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXU?$_List_iterator@VCStringParserCommentBoundaries@@U?$_Nonconst_traits@VCStringParserCommentBoundaries@@@std@@@1@U?$_List_iterator@VCStringParserCommentBoundaries@@U?$_Const_traits@VCStringParserCommentBoundaries@@@std@@@1@1@Z	004638a1	00463871
 ??0?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@ABV?$allocator@VCStringParserCommentBoundaries@@@1@@Z	00404690	00463871
@@ -10690,7 +10681,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetMeshBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCMeshDataBank@@@Z	004bbfd0	0049e620
 ?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	009e4bc0	0049e740
 ?GetAutoSaveCheckPointPathName@CUserProfileManager@@QBE?AVCWideString@@XZ	00408040	0049e740
-??0ProgressPointer@@QAE@PAVCAProgressDisplay@@@Z	00403d20	0049e7c0
 ?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z	004afdd0	0049ea40
 ??0CThingManager@@QAE@ABVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCNavigatorManager@@PAKKKK@Z	00523540	0049ebf0
 ??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QAE_NJAAPAVCEnvironmentThemeDaySetDef@@@Z	004aba00	0049f2d0
@@ -26403,8 +26393,6 @@ __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
 ?DEFAULT_FRONT_END_FONT@?A0xce4c03c6@@3VCCharString@@A	013b875c	0042ddb3
 ?ClearRenderTarget@CDisplayManager@@QAEXABVCRGBColour@@K@Z	009be420	0042ebb6
 ?SwapScreens@CDisplayManager@@QAE_NXZ	009beeb0	0042ebb6
-?GOldAutoSaveProgressDisplay@@3UCCountedPointer_CAProgressDisplay@@A	013b89e0	0049e8c0
-?SetProgressDisplay@@YIXPAUCCountedPointer_CAProgressDisplay@@@Z	009e9fd0	0049e8c0
 ?g_AutoSaveProgressEndTime@@3NA	013b89c8	0049e8c0
 ?g_bAutoSaveProgressShown@@3_NA	013b89c1	0049e8c0
 ?AutoSaveInternal@CWorld@@IAE_NABVCWideString@@_N@Z	004a0850	004a0ae0
@@ -47524,3 +47512,7 @@ _g_pFilterLibHeadphones	0143bc20	00c33770
 ?InitializeParameters@CSalOpenAL@@AAEXXZ	00c568f0	00c568f0
 ?Create@CSalSysMixerCtrl@@QAE_NPBD@Z	00c71430	00c56a40
 ?SetWaveOutVolume@CSalSysMixerCtrl@@QAEXM@Z	00c71640	00c56a40
+??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z	00403d20	00413120
+?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z	009e9fd0	00413120
+?GetProgressDisplay@NProgressDisplay@@YI?AV?$CCountedPointer@VCAProgressDisplay@@@@XZ	009ea060	0049e7c0
+?GOldAutoSaveProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	013b89e0	0049e7c0

@@ -1,0 +1,15 @@
+??0CCountedProgressDisplayPointer@@QAE@PAUCProgressDisplay@@@Z	00403d20
+??0ProgressPointer@@QAE@PAVCAProgressDisplay@@@Z	00403d20
+?AutoSave_StartProgress@@YAXXZ	0049e7c0
+?GOldAutoSaveProgressDisplay@@3UCCountedPointer_CAProgressDisplay@@A	013b89e0
+?GetProgressDisplay@NProgressDisplay@@YI?AUProgressPointer@@XZ	009ea060
+?Release_013b89e0@@YAXXZ	01228c60
+?Release_013caa38@@YAXXZ	0122a890
+?SetProgressDisplay@@YIXABUCCountedProgressDisplayPointer@@@Z	009e9fd0
+?SetProgressDisplay@@YIXPAUCCountedPointer_CAProgressDisplay@@@Z	009e9fd0
+?SetProgressDisplay@NProgressDisplay@@YIXABUProgressPointer@@@Z	009e9fd0
+?gAutoSaveProgress_013b89c1@@3_NA	013b89c1
+?gPreviousProgress_013b89e0@@3UProgressPointer@@A	013b89e0
+?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A	013caa38
+?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A	013caa3c
+?g_pointer_013b89e0@@3UCCountedPointerStatic@@A	013b89e0

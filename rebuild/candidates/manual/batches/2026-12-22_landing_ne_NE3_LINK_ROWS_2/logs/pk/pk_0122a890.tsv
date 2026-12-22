@@ -1,0 +1,4 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ
+EQ	EQ	00403cb0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	12	-	n	n	_$E1

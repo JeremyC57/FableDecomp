@@ -1,40 +1,6 @@
-// Release_013b89e0() -- drops the static counted pointer @ 0x013B89E0: Reset(0) inlined
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01228C60, oracle length 57 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[0x13b89e4] ; push esi ; xor esi,esi ; cmp eax,esi ; je Z ; dec dword ptr [eax] ; mov eax,[0x13b89e4] ; cmp [eax],esi ; jne Z ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[0x13b89e4] ; push eax ; call operator delete ; add esp,4 ; Z: mov [0x13b89e0],esi ; mov [0x13b89e4],esi ; pop esi ; ret
-// A static CCountedPointer {object @ 0x013B89E0, count block @ 0x013B89E4} being released: the
-// inlined Reset(0) decrements the block, destroys the object through the block's function pointer
-// and frees the block (operator delete @ 0x00BFE9BC) on the last reference, then nulls both
-// fields (the "adopt new object" half folds away for a null argument). One of 25 bodies.
-#include "fable_compiler.h"
-struct SCountBlock {
-    long m_references;
-    void (__fastcall* m_pfnDestroy)(void*);
-    void* m_pObject;
-};
-
-struct CCountedPointerStatic {
-    void* m_pObject;
-    SCountBlock* m_pCount;
-    FABLE_FORCEINLINE void Reset(void* object)
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = object;                 // retail stores the object word first
-        m_pCount = 0;
-    }
-};
-
-extern CCountedPointerStatic g_pointer_013b89e0;   // 0x013B89E0
-
-void Release_013b89e0()
-{
-    g_pointer_013b89e0.Reset(0);
-}
+// `dynamic atexit destructor for 'GOldAutoSaveProgressDisplay'' -- the inline ~CCountedPointer at exit: releases the display through its count block on the last reference, then clears both words
+// Leaf: _$E2
+// Retail: Fable.exe (TLC, VC7.1) @ 0x01228C60, 57 bytes; registered with atexit by the dynamic initializer 0x0121A420.
+// Identity: the variable at 0x013B89E0 is ?GOldAutoSaveProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A (Ego_d.pdb has the spelling, Ego_r.pdb and FableWin.pdb its `dynamic initializer` and `dynamic atexit destructor`). (NE3, 2026-12-22, kit NE3_LINK_ROWS_2)
+// TU (Option S, owner 0x0121A420): the compiler emits this function from the variable's definition in its initializer's translation unit, included below with no code of its own.
+#include "../src/compiled/01/21/staticinit_gCStatic01228c6001228c60_0121a420.cpp"

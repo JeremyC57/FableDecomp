@@ -1,0 +1,2 @@
+NOCOPY	0x01228C60: the home object defines no copy of its new self
+NOCOPY	0x0122A890: the home object defines no copy of its new self

@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 1831 landed candidate objects
+orphan check: preprocessor cache 1831 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1831 hits, 0 compiled ($S/orphan_cache)
+  ?StartAutoSaveProgress@CWorld@@IAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  _$E2: 12 landed objects define or reference it, 12 not cleared

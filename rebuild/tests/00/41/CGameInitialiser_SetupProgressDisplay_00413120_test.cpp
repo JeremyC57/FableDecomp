@@ -1,96 +1,46 @@
-#include <cstdio>
+// Behaviour test for CGameInitialiser::SetupProgressDisplay (0x00413120): if CInitBaseClass::Initialise succeeds, clears the two start-up fields, installs a new CProgressDisplay through a temporary
+// counted pointer (the installed pointer keeps the only reference) and returns true; otherwise nothing changes. Runs the row's own source.
+#include <stdio.h>
+#include <string.h>
+#include "../src/compiled/00/41/CGameInitialiser_SetupProgressDisplay_00413120.cpp"
 
-// Model of 0x00413120 CGameInitialiser::SetupProgressDisplay: if CInitBaseClass::Init succeeds, clear the two start-up
-// fields, wrap a new CProgressDisplay in a temporary counted pointer (ctor 0x00403D20: Info {RefCount 1, DeleteFunc,
-// Data}), publish it with SetProgressDisplay (which keeps its own reference) and release the temporary; true.
+// The parts of CProgressDisplay and its strings that the row's callees supply in the game.
 static int g_displaysAlive = 0;
-struct CProgressDisplay {
-    int Marker;
-    CProgressDisplay() : Marker(0x88) { ++g_displaysAlive; }
-    ~CProgressDisplay() { --g_displaysAlive; }
-};
-class CCPPointerInfo { public:
-    unsigned long RefCount;
-    void (*DeleteFunc)(void* data);
-    void* Data;
-};
-static void DeleteProgressDisplay(void* data) { delete static_cast<CProgressDisplay*>(data); }
-struct CCountedProgressDisplayPointer {
-    CProgressDisplay* Data;
-    CCPPointerInfo* Info;
-    explicit CCountedProgressDisplayPointer(CProgressDisplay* object) : Data(object), Info(new CCPPointerInfo)
-    {
-        Info->RefCount = 1;
-        Info->DeleteFunc = DeleteProgressDisplay;
-        Info->Data = object;
-    }
-    ~CCountedProgressDisplayPointer()
-    {
-        if (Info) {
-            --Info->RefCount;
-            if (Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-    }
-};
-static CProgressDisplay* g_published = 0;
-static CCPPointerInfo* g_publishedInfo = 0;
-static void SetProgressDisplay(const CCountedProgressDisplayPointer& display)
-{
-    g_published = display.Data;
-    g_publishedInfo = display.Info;
-    ++display.Info->RefCount;
-}
-class CInitBaseClass { public:
-    virtual ~CInitBaseClass() { }
-    bool Valid;
-    bool InitResult;
-    bool Init() { return InitResult; }
-};
-struct CGameInitialiser : CInitBaseClass {
-    unsigned long m_startupValue;
-    unsigned char m_startupFlag;
-    bool SetupProgressDisplay()
-    {
-        if (Init()) {
-            m_startupFlag = 0;
-            m_startupValue = 0;
-            CCountedProgressDisplayPointer display(new CProgressDisplay);
-            SetProgressDisplay(display);
-            return true;
-        }
-        return false;
-    }
-};
+CCharString::CCharString() { }
+CCharString::~CCharString() { }
+CWideString::CWideString() { }
+CWideString::~CWideString() { }
+void CTexture::Uninitialise() { }
+CProgressDisplay::CProgressDisplay() { ++g_displaysAlive; }
+CProgressDisplay::~CProgressDisplay() { --g_displaysAlive; }
+void CProgressDisplay::StartProgress(bool, bool, bool, bool, bool, bool) { }
+void CProgressDisplay::StopProgress(bool, bool) { }
+void CProgressDisplay::DisplayProgress(const CCharString&, float, bool, bool) { }
+void CProgressDisplay::InitialiseTextures(bool, bool) { }
+void CProgressDisplay::SetToDisplayText(bool) { }
+bool CProgressDisplay::IsActive() const { return true; }
+static void FABLE_FASTCALL DeleteDisplay(void* data) { delete static_cast<CAProgressDisplay*>(data); }
+template <> CCountedPointer<CAProgressDisplay>::CCountedPointer(CAProgressDisplay* data) : Data(data), Info(data ? new CCPPointerInfo(1, DeleteDisplay, data) : 0) { }
 
-static int Fail()
-{
-    std::printf("00413120_TEST FAIL\n");
-    return 1;
-}
+static bool g_initResult = false; static int g_initCalls = 0, g_sets = 0; static CInitBaseClass* g_initThis = 0;
+bool CInitBaseClass::Initialise() { ++g_initCalls; g_initThis = this; return g_initResult; }
+static CCountedPointer<CAProgressDisplay> g_installed;
+void __fastcall NProgressDisplay::SetProgressDisplay(CCountedPointer<CAProgressDisplay>& display) { ++g_sets; g_installed = display; }
+
+static int Fail(int step) { printf("00413120_TEST FAIL %d\n", step); return 1; }
 
 int main()
 {
-    CGameInitialiser init;
-    init.InitResult = false;
+    static double storage[(sizeof(CGameInitialiser) + 7) / 8];
+    CGameInitialiser& init = *reinterpret_cast<CGameInitialiser*>(storage);
     init.m_startupValue = 5;
     init.m_startupFlag = 1;
-    if (init.SetupProgressDisplay() || init.m_startupValue != 5 || init.m_startupFlag != 1 || g_published != 0)
-        return Fail();
-    init.InitResult = true;
-    if (!init.SetupProgressDisplay() || init.m_startupValue != 0 || init.m_startupFlag != 0)
-        return Fail();
-    if (g_published == 0 || g_published->Marker != 0x88 || g_publishedInfo->RefCount != 1 || g_displaysAlive != 1)
-        return Fail();
-    CProgressDisplay* first = g_published;
-    if (--g_publishedInfo->RefCount == 0) {        // drop the published reference: the display goes away
-        g_publishedInfo->DeleteFunc(g_publishedInfo->Data);
-        delete g_publishedInfo;
-    }
-    if (g_displaysAlive != 0 || first == 0)
-        return Fail();
-    std::printf("00413120_TEST PASS\n");
+    if (init.SetupProgressDisplay() || init.m_startupValue != 5 || init.m_startupFlag != 1 || g_sets != 0 || g_displaysAlive != 0 || g_initCalls != 1 || g_initThis != &init) return Fail(1);
+    g_initResult = true;
+    if (!init.SetupProgressDisplay() || init.m_startupValue != 0 || init.m_startupFlag != 0) return Fail(2);
+    if (g_sets != 1 || g_installed.Data == 0 || g_installed.Info->RefCount != 1 || g_installed.Info->Data != g_installed.Data || g_displaysAlive != 1) return Fail(3);
+    g_installed.Reset(0);                                                // drop the installed reference: the display goes away
+    if (g_displaysAlive != 0 || g_installed.Data != 0) return Fail(4);
+    printf("00413120_TEST PASS\n");
     return 0;
 }

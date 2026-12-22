@@ -1,18 +1,14 @@
-// dynamic initializer for CStatic_0122a890 g_CStatic_0122a890_0122a890 @ 0x0122A890 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x012241B0, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x122a890 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_0122a890
-// living at 0x0122A890: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x0122A890 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 43 bodies of this shape.
-struct CStatic_0122a890 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_0122a890();                // 0x00000000, reached through the atexit thunk
-};
+// `dynamic initializer for 'NProgressDisplay::PProgressDisplay'' -- the inline default constructor's zero stores fold away (the static is zero-initialised), so it only registers the atexit destructor
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) @ 0x012241B0, 12 bytes: push 0x0122A890 ; call _atexit 0x004012BC ; pop ecx ; ret.
+// Option S owner: VC7.1 emits the initializer (_$E1) and the atexit destructor (_$E2, 0x0122A890) of a variable from its one definition; 0x0122A890 is the thin row that includes this
+//   file, so the variable is defined once (the form of CMovieSubtitles::PFont 0x01224080 and CProgressDisplay::PFont 0x0121A3A0).
+// Identity: 0x0122A890 releases the counted pointer at 0x013CAA38, ?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A (Ego_d.pdb has the spelling, Ego_r.pdb and FableWin.pdb its `dynamic initializer` and `dynamic atexit destructor`).
+//   Was the stand-in g_CStatic_0122a890_0122a890 (NE3, 2026-12-22, kit NE3_LINK_ROWS_2).
+#define FABLE_RETAIL_CAPROGRESSDISPLAY
+#include "engine/CAProgressDisplay.h"
+#include "engine/CCountedPointer.h"
 
-CStatic_0122a890 g_CStatic_0122a890_0122a890;
+namespace NProgressDisplay {
+CCountedPointer<CAProgressDisplay> PProgressDisplay;                      // 0x013CAA38
+}

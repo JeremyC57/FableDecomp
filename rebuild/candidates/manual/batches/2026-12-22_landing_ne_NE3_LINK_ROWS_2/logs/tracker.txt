@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00403d20	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z
+MOVE	0049e7c0	split_fixable	->	agree_pdb	1	?StartAutoSaveProgress@CWorld@@IAEXXZ
+MOVE	009e9fd0	split_fixable	->	agree_pdb	1	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z
+MOVE	009ea060	split_fixable	->	agree_pdb	1	?GetProgressDisplay@NProgressDisplay@@YI?AV?$CCountedPointer@VCAProgressDisplay@@@@XZ
+MOVE	01228c60	split_unknown	->	standin	1	_$E2
+MOVE	0122a890	split_unknown	->	standin	1	_$E2
+MOVE	013b89e0	split_unknown	->	agree_pdb	1	
+MOVE	013caa38	split_fixable	->	agree_pdb	1	
+MOVE	013caa3c	standin	->	-	None	None
+addresses that gain a spelling outside EXPECTED_MOVES: 0

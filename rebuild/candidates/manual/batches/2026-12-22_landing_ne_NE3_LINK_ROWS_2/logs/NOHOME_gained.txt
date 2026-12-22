@@ -1,0 +1,7 @@
+0049e7c0	??4?$CCountedPointer@VCAProgressDisplay@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+0049e8c0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+0049e8c0	?Reset@?$CCountedPointer@VCAProgressDisplay@@@@QAEXPAVCAProgressDisplay@@@Z	listed: unbooked, unreached
+0121a420	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ	listed: unbooked, unreached
+012241b0	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ	listed: unbooked, unreached
+01228c60	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ	listed: unbooked, unreached
+0122a890	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ	listed: unbooked, unreached

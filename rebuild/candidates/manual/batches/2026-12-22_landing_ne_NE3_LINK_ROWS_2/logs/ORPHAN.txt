@@ -1,0 +1,20 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14355 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 11 landed candidate objects
+orphan check: preprocessor cache 11 hits, 0 preprocessed, 11 hits repeated in full, 0 differ
+orphan check: symbol cache 11 hits, 0 compiled ($S/orphan_cache)
+  ??0CCountedProgressDisplayPointer@@QAE@PAUCProgressDisplay@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0ProgressPointer@@QAE@PAVCAProgressDisplay@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoSave_StartProgress@@YAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GOldAutoSaveProgressDisplay@@3UCCountedPointer_CAProgressDisplay@@A: 0 landed objects define or reference it, 0 not cleared
+  ?GetProgressDisplay@NProgressDisplay@@YI?AUProgressPointer@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_013b89e0@@YAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_013caa38@@YAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetProgressDisplay@@YIXABUCCountedProgressDisplayPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetProgressDisplay@@YIXPAUCCountedPointer_CAProgressDisplay@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetProgressDisplay@NProgressDisplay@@YIXABUProgressPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?gAutoSaveProgress_013b89c1@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?gPreviousProgress_013b89e0@@3UProgressPointer@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pointer_013b89e0@@3UCCountedPointerStatic@@A: 0 landed objects define or reference it, 0 not cleared
