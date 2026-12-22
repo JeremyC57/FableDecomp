@@ -1,0 +1,2 @@
+home	definer	spelling	result_static	source_shows	action
+006a2fa0	006a2540	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCarryingDef@@@@@Z	HEAD: not compared (no object at hand) | recipe object: pickany IDENTICAL	includes fable_compiler.h; no optimize pragma; default flags	replaced by the kit

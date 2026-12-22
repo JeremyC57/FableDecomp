@@ -1,0 +1,26 @@
+home	definer	spelling	result
+00969760	009683a0	?WaitForMessage@CAIStateGroup_TavernKeeper@@QAEJJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@PAPAVCMessageEvent@@@Z	edited in this kit; the graded recipe emits a copy equal to retail, or none
+006af290	009415b0	??0CMessageEventFilter_IsOriginatedByThing@@QAE@PBVCThing@@@Z	edited in this kit; new copy IDENTICAL
+006af290	00919a70	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	compared in SR14: IDENTICAL
+006af290	0092a3f0	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	compared in SR14: IDENTICAL
+006af290	00930480	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	compared in SR14: IDENTICAL
+006af290	00947e20	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	compared in SR14: IDENTICAL
+006af290	00968460	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	compared in SR14: IDENTICAL
+006af290	00968510	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	compared in SR14: IDENTICAL
+006af290	0096df50	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	compared in SR14: IDENTICAL
+006af2b0	0090cc40	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z	landed copy EQUAL to retail (20 bytes, read from its object)
+006af2b0	00919a70	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z	landed copy EQUAL to retail (20 bytes, read from its object)
+006af2b0	0092a3f0	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z	landed copy EQUAL to retail (20 bytes, read from its object)
+006af2b0	00958770	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z	NOT COMPARED: row-local class with its own body, no shared header; run comdat_cmp first
+006af2b0	00968460	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z	landed copy EQUAL to retail (20 bytes, read from its object)
+006af2b0	00968510	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z	landed copy EQUAL to retail (20 bytes, read from its object)
+008d46d0	0092edc0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	compared in SR14: IDENTICAL
+008d46d0	0092f240	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	compared in SR14: IDENTICAL
+008d46d0	00930480	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	compared in SR14: IDENTICAL
+008d46d0	0094bfc0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	compared in SR14: IDENTICAL
+008d46d0	0091cdc0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	edited in this kit; the graded recipe emits a copy equal to retail, or none
+008d46d0	009226b0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	edited in this kit; the graded recipe emits a copy equal to retail, or none
+008d46d0	0092c5a0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	edited in this kit; the graded recipe emits a copy equal to retail, or none
+008d46d0	00922600	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	edited in this kit; the graded recipe emits a copy equal to retail, or none
+0090dee0	00939dd0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	compared in SR14: IDENTICAL
+0090dee0	0090ca60	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z	stand-in spelling, not a copy of the new name

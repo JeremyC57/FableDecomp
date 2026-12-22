@@ -1,0 +1,6 @@
+home	landed definer	spelling	what the source or object shows
+00a02170	00a02df0	?EndCritical@CHandleBasedMemoryPool@@AAEXXZ	not edited; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate
+0099b3c0	0099b560	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	not edited; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate
+0099b3c0	0099c120	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	not edited; own noinline body in the row, speed mode (home: speed mode); compare the objects with the home before the gate
+0099b3c0	0099c1e0	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	not edited; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate
+00a02140	00a02df0	?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z	not edited; body from a shared header or an own inline body, speed mode (home: speed mode); compare the objects with the home before the gate

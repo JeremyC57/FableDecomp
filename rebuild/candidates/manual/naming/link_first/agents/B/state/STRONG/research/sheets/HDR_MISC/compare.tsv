@@ -1,0 +1,20 @@
+home	landed definer	spelling	what the source or object shows
+00516180	004fe630	?ReadVar@CAFile@X_004fe630@@QAEXPAHPAX@Z	OWN speed; measured DIFFERENT (126 v 114 bytes)
+00516180	00a7af60	??$ReadVar@H@CAFile@@QAEXAAHPAVCASuspendableProcess@@@Z	HDR speed; measured DIFFERENT (129 v 114 bytes)
+004fab40	004ff150	?Overlapping@C2DBoxI@@QBE_NABV1@@Z	HDR speed; not measured
+004fab40	006384b0	?Overlapping@C2DBoxI@@QBE_NABV1@@Z	OWN speed; not measured
+00479449	00682810	?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z	HDR speed; measured DIFFERENT (77 v 29 bytes)
+00479449	00684610	?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z	HDR speed; not measured
+004cc220	01229260	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	HDR speed; not measured
+004cc220	004c8310	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	THIN defined in included row 004c73b0; not measured
+004cc220	004c9030	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	THIN defined in included row 004c73b0; not measured
+004cc220	004cd3e0	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	THIN defined in included row 004c9030; not measured
+004cc220	0052ac10	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	HDR speed; not measured
+004cc220	0052ad00	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	HDR speed; not measured
+004cc220	0052ad50	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	HDR speed; not measured
+004cc220	0083d460	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	HDR speed; not measured
+004cc220	0121e010	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	HDR speed; not measured
+00c9ec20	00c9ec40	?ilog@?A0xfe66213c@@YIHI@Z	IMPL definition not found in the text, no include; not measured
+00c9ec20	00c9ed80	?ilog@?A0xcc722bc2@@YIHI@Z	HDR speed; not measured
+00c9ec20	00c9ec40	?ilog@?A0xcc722bc2@@YIHI@Z	IMPL definition not found in the text, no include; not measured
+00c9ec20	00c9ed80	?ilog@?A0xfe66213c@@YIHI@Z	HDR speed; not measured

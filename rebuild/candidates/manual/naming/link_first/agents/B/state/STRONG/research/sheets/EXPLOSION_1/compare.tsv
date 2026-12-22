@@ -1,0 +1,2 @@
+home	landed definer	spelling	what the source or object shows
+0080c190	0080d300	?GetExplosionEffectInterpolate@?A0x6d5bfad3@@YIMABVCExplosionDef@@M@Z	own inline body in the row (clamp written as if / else if, home uses the Clamp template), speed mode in both: compare the objects before the gate; if they differ, replace the body in 0080d300 by the declaration

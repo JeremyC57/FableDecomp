@@ -1,0 +1,2 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?equal_range@CVertexGroupTree@@QAE?AUSIteratorPair@@ABQAX@Z | 005d8676	-	last binder respelt in this kit

@@ -1,0 +1,8 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00806c00 ?UninitCopy_CTargetPoint_00806c00@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@@@Z	00806c00 ??$__uninitialized_copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00806c00 _global / _global::UninitCopy_CTargetPoint_00806c00	00806c00 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00806c00 _global::UninitCopy_CTargetPoint_00806c00 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00806ea0 ?Copy_CTargetPoint_00806ea0@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	00806ea0 ??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00806ea0 _global / _global::Copy_CTargetPoint_00806ea0	00806ea0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00806ea0 _global::Copy_CTargetPoint_00806ea0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?InsertGrow@CRetailVector_CElement28_00806ae0@@QAEXPAUCElement28_00806ae0@@ABU2@ABUSScalarTag@@K_N@Z	still bound by 00809970

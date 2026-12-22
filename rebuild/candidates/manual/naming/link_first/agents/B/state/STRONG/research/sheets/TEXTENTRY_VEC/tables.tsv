@@ -1,0 +1,9 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	009ca4c0 ?UninitCopy_CountedPointerLong_009ca4c0@@YIPAUSCountedPointerLong_009ca4c0@@PBU1@0PAU1@ABU__false_type@@@Z	009ca4c0 ??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	009ca4c0 _global / _global::UninitCopy_CountedPointerLong_009ca4c0	009ca4c0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	009ca4c0 _global::UninitCopy_CountedPointerLong_009ca4c0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	009ca500 ??$__uninitialized_fill_n@PAUSCountedPointerLong@@IU1@@std@@YIPAUSCountedPointerLong@@PAU1@IABU1@ABU__false_type@0@@Z	009ca500 ??$__uninitialized_fill_n@PAVCDataBankTextEntry@NGameText@@IV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@IABV12@ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	009ca500 std / std::__uninitialized_fill_n	009ca500 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	009ca500 std::__uninitialized_fill_n (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?reserve@?$CArray@VCDataBankTextEntry@NGameText@@@@QAEXK@Z	still bound by 009c82c0
+rebuild/oracles/reloc_bindings.tsv	-	?reserve@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@QAEXI@Z <TAB> 009cb1f0 <TAB> (one respelt row as witness)	new line

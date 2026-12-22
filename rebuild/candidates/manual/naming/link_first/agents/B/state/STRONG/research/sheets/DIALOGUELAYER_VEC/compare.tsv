@@ -1,0 +1,3 @@
+home	definer	spelling	source_shows	action
+00450a14	00466281	??$_Destroy@U__false_type@std@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z	flags /O2 /Oy /W3 /O1 /Oy- | no optimize pragma (speed) | own bodies of: CDialogueLayerDef,__false_type,vector	edited in this kit: compare the NEW object with the new home object (no copy left = declaration only)
+00450a14	00472bdd	??$__destroy_aux@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z	line 18 #pragma optimize("y", off); line 19 #pragma optimize("s", on) | own bodies of: CDialogueLayerDef,__false_type,random_access_iterator_tag,vector	edited in this kit: compare the NEW object with the new home object (no copy left = declaration only)

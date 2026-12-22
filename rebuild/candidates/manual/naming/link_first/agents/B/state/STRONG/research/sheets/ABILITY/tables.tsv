@@ -1,0 +1,22 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	005f9495<TAB>?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	005f9495<TAB>?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z
+ghidra_out/labels_forge_autoname3.tsv	005f9495 Vector_CopyAndReallocate_UnsignedInt (old file: leave it, history)	new labels file of the kit: 005f9495 std::vector<EHeroAbility>::_M_insert_overflow
+ghidra_out/labels_forge_autoname3_revert.tsv	005f9495 FUN_005f9495 (old file: leave it, history)	new labels file of the kit: 005f9495 std::vector<EHeroAbility>::_M_insert_overflow
+rebuild/oracles/reloc_bindings.tsv	005f9495 ?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z   (line names row 005f9633)
+rebuild/oracles/self_symbols.tsv	(no line now)	only if the kit tool asks for one: the Leaf line carries the full name
+rebuild/oracles/reloc_bindings.tsv	005f79bd ?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PBW42@0PAW42@ABU__false_type@1@@Z	??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z   (line names row 005f9495)
+rebuild/oracles/reloc_bindings.tsv	005f79bd ?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PAW42@00ABU__false_type@1@@Z	??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z   (line names row 005f9633)
+rebuild/oracles/self_symbols.tsv	005f9633<TAB>?_M_fill_insert@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z	005f9633<TAB>?_M_fill_insert@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z
+ghidra_out/labels_forge_autoname3.tsv	005f9633 std_Vector_InsertSingleRealloc (old file: leave it, history)	new labels file of the kit: 005f9633 std::vector<EHeroAbility>::_M_fill_insert
+ghidra_out/labels_forge_autoname3_revert.tsv	005f9633 FUN_005f9633 (old file: leave it, history)	new labels file of the kit: 005f9633 std::vector<EHeroAbility>::_M_fill_insert
+rebuild/oracles/reloc_bindings.tsv	005f7c13 ?Helper@CForwarder_005f82fb@@QAEPAXPAXABUSScalarTag@@J@Z	??$__copy_backward@PAW4EHeroAbility@@PAW41@H@std@@YIPAW4EHeroAbility@@PAW41@00ABUrandom_access_iterator_tag@0@PAH@Z   (line names row 005f82fb)
+rebuild/oracles/reloc_bindings.tsv	005f7c13 ?__copy_backward@std@@YIPAW4EHeroAbility@@PAW42@00ABUrandom_access_iterator_tag@1@PAH@Z	??$__copy_backward@PAW4EHeroAbility@@PAW41@H@std@@YIPAW4EHeroAbility@@PAW41@00ABUrandom_access_iterator_tag@0@PAH@Z   (line names row 005f9633)
+rebuild/oracles/self_symbols.tsv	(no line now)	only if the kit tool asks for one: the Leaf line carries the full name
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005f8220 _global / _global::FillN_dword_005f8220	005f8220 std::uninitialized_fill_n
+ghidra_out/labels_landed_names_2026-10-24.tsv	005f8220 _global::FillN_dword_005f8220 (old file: leave it, history)	new labels file of the kit: 005f8220 std::uninitialized_fill_n
+ghidra_out/labels_landing_2026-11-15ga.tsv	005f8220 std::uninitialized_fill_n<EHeroAbility*,unsigned int,EHeroAbility> (old file: leave it, history)	new labels file of the kit: 005f8220 std::uninitialized_fill_n
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	005f8220 _global::FillN_dword_005f8220 (old file: leave it, history)	new labels file of the kit: 005f8220 std::uninitialized_fill_n
+rebuild/oracles/reloc_bindings.tsv	005f8220 ?uninitialized_fill_n@std@@YIPAW4EHeroAbility@@PAW42@IABW42@@Z	??$uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YIPAW4EHeroAbility@@PAW41@IABW41@@Z   (line names row 005f9633)
+rebuild/oracles/self_symbols.tsv	005f82fb<TAB>?Forward_CForwarder_005f82fb@CForwarder_005f82fb@@QAEPAXPAX0@Z	005f82fb<TAB>??$__copy_backward_ptrs@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005f82fb _unattributed / _unattributed::Forward_CForwarder_005f82fb	005f82fb std::__copy_backward_ptrs
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	005f82fb _unattributed::Forward_CForwarder_005f82fb (old file: leave it, history)	new labels file of the kit: 005f82fb std::__copy_backward_ptrs

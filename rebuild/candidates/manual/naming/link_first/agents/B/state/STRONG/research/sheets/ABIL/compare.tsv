@@ -1,0 +1,3 @@
+home	definer	spelling	result_static	source_shows	action
+005edea3	005eeee6	?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	nodup IDENTICAL, called in it	includes CTCHeroStats.h, CVectorMap.h, CThing.h; line 6 #pragma optimize("y", off)` + `optimize("s", on)`), `ret 4`.; line 24 #pragma optimize("s", on); line 95 #pragma optimize("y", off); default flags	replaced by the kit
+005edea3	005eef84	?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	nodup IDENTICAL, called in it	no shared header (own local body); line 2 #pragma optimize("s", on); line 43 #pragma optimize("y", off); line 57 #pragma optimize("y", on); default flags	replaced by the kit

@@ -1,0 +1,36 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	012294f0 ?DisplayProgress@@YIXXZ	012294f0 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	012294f0 _global / _global::FreeGlobal_0x13bab94_012294f0	012294f0 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	012294f0 _global::FreeGlobal_0x13bab94_012294f0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	012294f0 _global::FreeGlobal_0x13bab94_012294f0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	01229510 ?RenderMeshPrimitiveBlocks@@YIXXZ	01229510 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	01229510 _global / CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks	01229510 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	01229510 CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	01229530 ?DisplayProgress@@YIXXZ	01229530 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	01229530 _global / _global::FreeGlobal_0x13baba4_01229530	01229530 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	01229530 _global::FreeGlobal_0x13baba4_01229530 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	01229530 _global::FreeGlobal_0x13baba4_01229530 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	-	006e4b90 ?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006e4b90 std::_List_base / std::_List_base<CActiveDialogueInfo, std::allocator<CActiveDialogueInfo>>::clear	006e4b90 module / name of the new self	
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	006e4b90 std::_List_base<CActiveDialogueInfo, std::allocator<CActiveDialogueInfo>>::clear (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?clear@CList_006e4b90@@QAEXXZ <TAB> 006e4b90 <TAB> 01229510	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?clear@list_T_006e4d10@std@@QAEXXZ	still bound by 006e4d10
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?clear@list_T_006e4e60@std@@QAEXXZ	still bound by 006e4e60
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_LayerSpeakerCounts@NSpeechGainManager@@3V?$vector@F@std@@A	still bound by 006e2b70 006e37d0
+rebuild/oracles/reloc_bindings.tsv	?g_LayerSpeakerCounts@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A <TAB> 013bab94 <TAB> 006e3ec0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyOptionalObject_013bab94@@3PAXA <TAB> 013bab94 <TAB> 012294f0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_list_013baba0@@3UCRetailList_node0x20@@A <TAB> 013baba0 <TAB> 0121e3f0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_List_013baba0@@3UCList_006e4b90@@A <TAB> 013baba0 <TAB> 01229510	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@@std@@A	still bound by 006e37d0
+rebuild/oracles/reloc_bindings.tsv	?g_ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A <TAB> 013baba0 <TAB> 006e3ec0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_ResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@@std@@A	still bound by 006e3440
+rebuild/oracles/reloc_bindings.tsv	?g_ResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@A <TAB> 013baba4 <TAB> 006e3ec0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyOptionalObject_013baba4@@3PAXA <TAB> 013baba4 <TAB> 01229530	-	last binder respelt
+rebuild/oracles/descriptive_names.tsv	013bab8c | ?g_LastUpdateFrame@NSpeechGainManager@@3JA | style | descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest a	respell or drop	oracle line
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_LastUpdateFrame@NSpeechGainManager@@3JA	still bound by 006e37d0
+rebuild/oracles/reloc_bindings.tsv	-	?LayerCount@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A <TAB> 013bab94 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A <TAB> 013baba0 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?LayerResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@A <TAB> 013baba4 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?LastUpdateFrame@NSpeechGainManager@@3JA <TAB> 013bab8c <TAB> (one respelt row as witness)	new line
+rebuild/include/engine/NSpeechGainManager.h:12-16,108-111	extern long g_LastUpdateFrame; g_LayerSpeakerCounts; g_ActiveDialogue; g_ResponseTimes	extern long LastUpdateFrame; std::vector<unsigned short> LayerCount; std::list<CActiveDialogueInfo> ActiveDialogue; std::vector<CResponseTimes> LayerResponseTimes	Ego_d names; comment at line 14 ("descriptive names") changes
+kit OPTION_S.tsv / SELF_MULTI_OK.tsv / DATUM_WITNESSES.tsv	-	thin -> parent 012294f0 0121e3e0, 01229510 0121e3f0, 01229530 0121e410; one witness line per thin row with the datum name above	

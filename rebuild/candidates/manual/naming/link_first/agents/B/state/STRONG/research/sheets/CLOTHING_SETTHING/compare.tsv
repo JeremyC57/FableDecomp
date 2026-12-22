@@ -1,0 +1,2 @@
+home	landed definer	spelling	what the source or object shows
+005b406d	005b413d	?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z	own noinline NearSink body, DIFFERENT from the home (it only calls a sink). Leaves with SR5 recipe 005b413d.cpp (graded RELOCATION_MATCH), not in this kit

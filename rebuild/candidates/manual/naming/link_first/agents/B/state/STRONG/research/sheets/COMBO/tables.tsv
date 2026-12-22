@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	006d7080 | ?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCAttackList@@@Z | MATCH | IsComboSuccess	006d7080 | ?IsComboSuccess@CAttackHistoryCombo@@QBE_NABV?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@@Z | MATCH | ?IsComboSuccess@CAttackHistoryCombo@@QBE_NABV?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@@Z	respell_batch writes it
+rebuild/oracles/reloc_bindings.tsv	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z | 006d7080 | 006d7120	-	last binder respelt: 006d7120
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006d7080 CAttackHistoryCombo / CAttackHistoryCombo::IsComboSuccess	006d7080 module CAttackHistoryCombo / name IsComboSuccess	module / name (respell_batch / kitfin write catalog, manifest and labels; check only)

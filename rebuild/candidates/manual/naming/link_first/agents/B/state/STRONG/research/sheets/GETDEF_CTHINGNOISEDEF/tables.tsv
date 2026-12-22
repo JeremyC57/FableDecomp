@@ -1,0 +1,6 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00749ac0 <TAB> ?GetDef_00749ac0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z <TAB> RELOCATION_MATCH <TAB> GetDef_00749ac0	00749ac0 <TAB> ??$GetDef@VCThingNoiseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingNoiseDef@@@@@Z <TAB> RELOCATION_MATCH <TAB> ??$GetDef@VCThingNoiseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingNoiseDef@@@@@Z	self
+rebuild/build_candidates.ps1	Address 00749ac0: Module = 'CDefinitionManager'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/reloc_bindings.tsv	?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z <TAB> 00749ac0 <TAB> 007498e0	-	goes when its last binder is respelt
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	label lines of 00749ac0	none	leave: landed B_STRONG kits edit no label file (LABELS.tsv empty); the build says if one is needed
+rebuild/include/engine/CTCNoiseDef.h:39	#ifndef FABLE_RETAIL_CTCNOISEDEF_IMPLICIT_ASSIGN   // add-only opt-in (row 0x007498E0): the implicit member-wise assignment, expanded by CTCNoise::OnCreate	keep	information

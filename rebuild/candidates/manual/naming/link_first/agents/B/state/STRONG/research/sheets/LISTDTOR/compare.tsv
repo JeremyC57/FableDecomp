@@ -1,0 +1,12 @@
+home	definer	what the source shows	action
+006153c0	005fbd90	own local struct list at HEAD; the edited row emits a copy only if it calls the base	comdat_cmp after the edit
+00936910	00936c70	own ~list specialisation at HEAD (noinline, same text as the shared body)	comdat_cmp after the edit
+006f09d0	006ec850	shared header body or its noinline variant (not opened row by row)	home not changed: no comparison needed
+006f09d0	0078fd60	shared header body or its noinline variant (not opened row by row)	home not changed: no comparison needed
+006f09d0	00795300	shared header body or its noinline variant (not opened row by row)	home not changed: no comparison needed
+006f09d0	007a4660	shared header body or its noinline variant (not opened row by row)	home not changed: no comparison needed
+006f09d0	007c36a0	shared header body or its noinline variant (not opened row by row)	home not changed: no comparison needed
+006f09d0	007d46d0	shared header body or its noinline variant (not opened row by row)	home not changed: no comparison needed
+006f09d0	0080c6d0	shared header body or its noinline variant (not opened row by row)	home not changed: no comparison needed
+006f09d0	0080cd40	shared header body or its noinline variant (not opened row by row)	home not changed: no comparison needed
+006f09d0	0091a9b0	shared header body or its noinline variant (not opened row by row)	home not changed: no comparison needed

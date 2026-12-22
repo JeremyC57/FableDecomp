@@ -1,0 +1,2 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef_007f9330@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z\t007f9330\t007f90b0	(remove: no landed row uses this spelling after the kit)

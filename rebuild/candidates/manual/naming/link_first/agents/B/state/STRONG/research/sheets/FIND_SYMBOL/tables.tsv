@@ -1,0 +1,7 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	009e6a70 ??$__find_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@UCSymbolGroupEquals@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0UCSymbolGroupEquals@@ABUrandom_access_iterator_tag@0@@Z	009e6a70 ??$__find_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@VCPred_HasGroupName@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0VCPred_HasGroupName@@ABUrandom_access_iterator_tag@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	009e6a70 std / std::__find_if	009e6a70 module / name of the new self	
+ghidra_out/labels_forge_autoname_t5_low_candidates.tsv	009e6a70 std_binary_search_pair_by_string (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname_t6.tsv	009e6a70 ParticleMorphs_FindEntryByKey (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname_t6_all.tsv	009e6a70 ParticleMorphs_FindEntryByKey (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	009e6a70 std::__find_if (history: do not edit)	new labels line in the kit	

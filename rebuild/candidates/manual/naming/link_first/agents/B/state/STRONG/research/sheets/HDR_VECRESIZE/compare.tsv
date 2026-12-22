@@ -1,0 +1,20 @@
+home	landed definer	spelling	what the source or object shows
+00475e92	00475dfa	?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXIABVC2DVector@@@Z	HDR size: header included below the size pragma; not measured
+00475e92	00ae7b10	?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXIABVC2DVector@@@Z	OWN speed; not measured
+00476123	00476024	?resize@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXIABVCQuickAccessItemButtonGuiDef@@@Z	HDR size: header included below the size pragma; not measured
+00477dea	00477cd2	?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z	HDR size: header included below the size pragma; not measured
+00478be4	00478ae5	?resize@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXIABVCAbilityTrackLevelDef@@@Z	HDR size: header included below the size pragma; not measured
+004ed07d	004ed04d	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z	HDR size: header included below the size pragma; not measured
+004ed07d	004ecf6e	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z	HDR size: header included below the size pragma; not measured
+004eda6c	004eda32	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z	HDR size: header included below the size pragma; not measured
+004eda6c	004ed953	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z	HDR size: header included below the size pragma; not measured
+004f9d32	004f9c07	?resize@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXIABVCCardPositionsDef@@@Z	HDR size: header included below the size pragma; not measured
+00a97a50	00a90900	?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z	HDR speed; not measured
+00a97a50	00abd280	?resize@?$CArray@VC3DTriangle2@@@@QAEXKABVC3DTriangle2@@@Z	OWN speed; not measured
+00a97a50	00ae3c30	?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z	HDR speed; measured equal (85 bytes)
+00a97a50	00f3e120	?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z	HDR speed; measured equal (85 bytes)
+00a97a50	00f3f820	?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z	THIN defined in included row 00f3e120; measured equal (85 bytes)
+00a97a50	00f3f890	?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z	THIN defined in included row 00f3e120; measured equal (85 bytes)
+0051be20	00507650	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z	HDR speed; not measured
+0051be20	00507c30	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z	HDR speed; not measured
+00b2ec80	00b2d330	??0?$vector@VCGraphicFrame@@V?$allocator@VCGraphicFrame@@@std@@@std@@QAE@I@Z	HDR speed; not measured

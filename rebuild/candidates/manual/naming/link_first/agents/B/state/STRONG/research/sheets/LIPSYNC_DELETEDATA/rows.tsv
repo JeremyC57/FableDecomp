@@ -1,0 +1,3 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+00991e10	home EDIT	rebuild/src/compiled/00/99/gapscan_sub00991e10_00991e10.cpp	@DeleteIfSet@4	?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z	-	/opt/fable_lane/sr/sheets/LIPSYNC_DELETEDATA/src/00991e10.cpp	-	
+00992220	binder	rebuild/src/compiled/00/99/CCountedPointer00991e10_Reset_00992220.cpp	?Reset@?$CCountedPointer@VCLipSyncDataBank@@@@QAEXPAVCLipSyncDataBank@@@Z	same	-	-	-	binds 00991e10 under the right name: nothing

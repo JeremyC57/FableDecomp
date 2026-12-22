@@ -1,0 +1,19 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_audit.tsv	00516180 | 00516180 | RELOCATION_MATCH | RELOC_NAME: ??0CByteVector@@QAE@K@Z -> 00514e20 labelled 'std::vector::_Init' | 2	00516180 | keep	oracle line
+rebuild/oracles/reloc_bindings.tsv	00516180 | ?ReadVar@CAFile@X_004fe630@@QAEXPAHPAX@Z	00516180 | ??$ReadVar@H@CAFile@@QAEXAAHPAVCASuspendableProcess@@@Z	goes when its last binder is respelt; line names row 004fe630
+rebuild/oracles/self_symbols.tsv	004fab40 | ?Overlapping@C2DBoxI@@QBEHABV1@@Z	004fab40 | ?Overlapping@C2DBoxI@@QBE_NABV1@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004fab40 | C2DBoxI / C2DBoxI::Overlapping	004fab40 | ?Overlapping@C2DBoxI@@QBE_NABV1@@Z	module / name; check the label against the new self
+ghidra_out/labels_parked_retry2_sec1b_2026-10-31.tsv	004fab40 | C2DBoxI::Overlapping	-	label; respell or drop
+rebuild/oracles/self_symbols.tsv	00479449 | ?push_back@?$list@VCOpinionTransientOffset@@@std@@QAEXABVCOpinionTransientOffset@@@Z	00479449 | ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00479449 | std::list<COpinionTransientOffset> / std::list<COpinionTransientOffset>::push_back	00479449 | ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z	module / name; check the label against the new self
+ghidra_out/labels_forge_autoname.tsv	00479449 | LinkedList_Insert_CDanyalTestScriptsData	-	label; respell or drop
+ghidra_out/labels_forge_autoname_revert.tsv	00479449 | FUN_00479449	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00479449 | std::list<COpinionTransientOffset>::push_back	-	label; respell or drop
+rebuild/oracles/reloc_bindings.tsv	00479449 | ?push_back@?$list@VCOpinionTransientOffset@@@std@@QAEXABVCOpinionTransientOffset@@@Z	00479449 | ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z	goes when its last binder is respelt; line names row 00479369
+rebuild/oracles/self_symbols.tsv	004cc220 | ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	004cc220 | ??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004cc220 | std::list<CTCBase*,std::allocator<CTCBase*>> / std::list<CTCBase*,std::allocator<CTCBase*>>::~list	004cc220 | ??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	module / name; check the label against the new self
+ghidra_out/labels_landed_names_2026-10-24.tsv	004cc220 | _global::StdList_Clear_004cc220	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004cc220 | _global::StdList_Clear_004cc220	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	004cc220 | 004cc220 | RELOCATION_MATCH | - | 2	-	oracle line; respell or drop
+rebuild/oracles/reloc_alias_fixes.tsv	004cc220 | 004cc220 | fable_op_delete_7c8114 | free | APPLIED	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	-	00c9ec20 | ?ilog@?A0xcc722bc2@@YIHI@Z | one-source:caller-binding	name is in no PDB name set: STLport form as the callers spell it (check that no line exists)

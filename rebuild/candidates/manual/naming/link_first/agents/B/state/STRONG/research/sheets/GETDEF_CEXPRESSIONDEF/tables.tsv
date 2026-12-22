@@ -1,0 +1,5 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	0084b010<TAB>??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAXJABUCIVCountedPointer@@JJ@Z<TAB>RELOCATION_MATCH<TAB>??0CEventExpressionPerformedTo@	0084b010<TAB>??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0084b010 NEntityEvents::CEventExpressionPerformedTo / CEventExpressionPerformedTo	keep: the label already says the new name
+rebuild/oracles/reloc_bindings.tsv	?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z<TAB>00593666<TAB>008954a0	-
+rebuild/oracles/reloc_bindings.tsv	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z<TAB>0084b010<TAB>008954a0	-

@@ -1,0 +1,2 @@
+home	definer	spelling	source_shows	action
+004dfc27	007f47f0	??$__destroy_aux@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@YIXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@0ABU__false_type@0@@Z	no optimize pragma (speed) | own bodies of: CTCLightningNode,__false_type,allocator,_STLP_alloc_proxy,_Vector_base	edited in this kit: compare the NEW object with the new home object (no copy left = declaration only)

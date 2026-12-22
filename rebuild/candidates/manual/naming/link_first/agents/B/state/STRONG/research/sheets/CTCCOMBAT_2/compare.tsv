@@ -1,0 +1,9 @@
+home	definer	spelling	result
+00737f80	007363a0	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	edited in this kit; new copy IDENTICAL
+00737f80	00736640	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	compared in SR14: IDENTICAL
+00737f80	007366c0	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	edited in this kit; new copy IDENTICAL
+00737ff0	007363a0	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	edited in this kit; new copy IDENTICAL
+00738810	007366c0	?__find@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z	edited in this kit; the graded recipe emits a copy equal to retail, or none
+00738720	007366c0	?remove_copy@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z	edited in this kit; the graded recipe emits a copy equal to retail, or none
+00738c20	00736590	?DestroyRange@@YIXPAUCDefPointer@@0ABUSAllocatorTag@@@Z	stand-in spelling with its own body; not a copy of the new name
+00738c20	00739bc0	?_Destroy@FableIVVector_00739bc0@@YIXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@0ABU__false_type@1@@Z	stand-in spelling with its own body; not a copy of the new name

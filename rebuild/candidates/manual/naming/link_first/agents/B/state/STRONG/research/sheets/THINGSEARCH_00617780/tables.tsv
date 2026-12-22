@@ -1,0 +1,2 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z | 00617780	-	last binder respelt in this kit

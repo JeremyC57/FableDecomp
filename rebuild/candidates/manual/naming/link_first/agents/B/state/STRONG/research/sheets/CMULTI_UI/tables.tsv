@@ -1,0 +1,30 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	004298f3 | ?ScalarDeletingDestructor@CYesNo@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	004298f3 | ??_GCYesNo@NUISystem@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004298f3 NUISystem::CYesNo / `scalar_deleting_destructor'	004298f3 NUISystem::CYesNo / scalar deleting destructor	label
+rebuild/oracles/self_symbols.tsv	0042983f | ?Override_004298f3@CMulti_004298f3@@W3AEXXZ | RELOCATION_MATCH | Override_004298f3	0042983f | ??_ECYesNo@NUISystem@@W3AEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042983f _unattributed / Override_004298f3	0042983f NUISystem::CYesNo / vector deleting destructor adjustor{4}	label
+rebuild/oracles/self_symbols.tsv	00429847 | ?Override_004298f3@CMulti_004298f3@@WBI@AEXXZ | RELOCATION_MATCH | Override_004298f3	00429847 | ??_ECYesNo@NUISystem@@WBI@AEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00429847 _unattributed / Override_004298f3	00429847 NUISystem::CYesNo / vector deleting destructor adjustor{24}	label
+rebuild/oracles/self_symbols.tsv	0042990f | ?ScalarDeletingDestructor@COk@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	0042990f | ??_GCOk@NUISystem@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042990f NUISystem::COk / `scalar_deleting_destructor'	0042990f NUISystem::COk / scalar deleting destructor	label
+rebuild/oracles/self_symbols.tsv	0042984f | ?Override_0042990f@CMulti_0042990f@@W3AEXXZ | RELOCATION_MATCH | Override_0042990f	0042984f | ??_ECOk@NUISystem@@W3AEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042984f _unattributed / Override_0042990f	0042984f NUISystem::COk / vector deleting destructor adjustor{4}	label
+rebuild/oracles/self_symbols.tsv	00429857 | ?Override_0042990f@CMulti_0042990f@@WBI@AEXXZ | RELOCATION_MATCH | Override_0042990f	00429857 | ??_ECOk@NUISystem@@WBI@AEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00429857 _unattributed / Override_0042990f	00429857 NUISystem::COk / vector deleting destructor adjustor{24}	label
+rebuild/oracles/self_symbols.tsv	0042992b | ?ScalarDeletingDestructor@CControllerDisconnect@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'	0042992b | ??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042992b NUISystem::CControllerDisconnect / `scalar_deleting_destructor'	0042992b NUISystem::CControllerDisconnect / scalar deleting destructor	label
+rebuild/oracles/self_symbols.tsv	0042982f | ?Override_0042992b@CMulti_0042992b@@W3AEXXZ | RELOCATION_MATCH | Override_0042992b	0042982f | ??_ECControllerDisconnect@NUISystem@@W3AEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042982f _unattributed / Override_0042992b	0042982f NUISystem::CControllerDisconnect / vector deleting destructor adjustor{4}	label
+rebuild/oracles/self_symbols.tsv	00429837 | ?Override_0042992b@CMulti_0042992b@@WBI@AEXXZ | RELOCATION_MATCH | Override_0042992b	00429837 | ??_ECControllerDisconnect@NUISystem@@WBI@AEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00429837 _unattributed / Override_0042992b	00429837 NUISystem::CControllerDisconnect / vector deleting destructor adjustor{24}	label
+rebuild/oracles/self_symbols.tsv	0041cc11 | ?ProcessEvent@CControllerDisconnect@@QAEXH@Z | MATCH | ProcessEvent	0041cc11 | ?ProcessEvent@CControllerDisconnect@NUISystem@@UAEXW4EEvent@2@@Z | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0041cc11 NUISystem::CControllerDisconnect / ProcessEvent	0041cc11 NUISystem::CControllerDisconnect / ProcessEvent	label
+rebuild/oracles/reloc_bindings.tsv	?Override_004298f3@CMulti_004298f3@@UAEXXZ | 004298f3 | 0042983f	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Override_0042990f@CMulti_0042990f@@UAEXXZ | 0042990f | 0042984f	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Override_0042992b@CMulti_0042992b@@UAEXXZ | 0042992b | 0042982f	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??_GCYesNo@NUISystem@@UAEPAXI@Z | 004298f3 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??_GCOk@NUISystem@@UAEPAXI@Z | 0042990f | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z | 0042992b | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/include/engine/NUISystem_CYesNo.h	-	inside class CYesNo: #ifdef FABLE_RETAIL_CYESNO_OVERRIDES / public: / virtual void ProcessEvent(EEvent);   // 0x0041CB10 / virtual void ChangeState(unsigned long);   // 0x0042D604 / #endif	new opt-in, declarations only (both override base slots, no layout change)
+rebuild/include/engine/NUISystem_COk.h	-	the same under FABLE_RETAIL_COK_OVERRIDES: ProcessEvent 0x0041CB9D, ChangeState 0x0042D65B	new opt-in
+rebuild/include/engine/NUISystem_CControllerDisconnect.h	-	the same under FABLE_RETAIL_CCONTROLLERDISCONNECT_OVERRIDES: ProcessEvent 0x0041CC11, ChangeState 0x0042D6B2	new opt-in

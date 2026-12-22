@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?clear@CCutsceneArgMap@@QAEXXZ | 009aace0 | 00e2a900	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?clear@CCutsceneArgMap@Row00e80d60@@QAEXXZ | 009aace0 | 00e80d60	-	last binder respelt in this kit

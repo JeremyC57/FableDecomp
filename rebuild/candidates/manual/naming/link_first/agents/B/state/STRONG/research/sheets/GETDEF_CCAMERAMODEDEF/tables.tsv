@@ -1,0 +1,22 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	0056d0c0 <TAB> ?GetDef_0056d0c0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z <TAB> RELOCATION_MATCH <TAB> GetDef_0056d0c0	0056d0c0 <TAB> ??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z <TAB> RELOCATION_MATCH <TAB> ??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	self
+rebuild/build_candidates.ps1	Address 0056d0c0: Module = 'CDefinitionManager'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/self_symbols.tsv	00698840 <TAB> ?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z <TAB> RELOCATION_MATCH <TAB> PreparePendingMode	00698840 <TAB> ?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z <TAB> RELOCATION_MATCH <TAB> ?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	self
+rebuild/build_candidates.ps1	Address 00698840: Module = 'CGameCameraManager'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/reloc_bindings.tsv	??$GetDef@$$CBVCCameraModeDef@@@CGameDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z <TAB> 0056d0c0 <TAB> 0069a1a0	-	KEEP in this kit: 0069a1a0 still uses it
+rebuild/oracles/reloc_bindings.tsv	??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z <TAB> 0056d0c0 <TAB> 0069a010	-	KEEP in this kit: 0069a010 still uses it
+rebuild/oracles/reloc_bindings.tsv	?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z <TAB> 0056d0c0 <TAB> 00698e40	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z <TAB> 00698840 <TAB> 006988b0	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?PreparePendingMode@CGameCameraManager@@QAEXUCCameraDefPointer@@@Z <TAB> 00698840 <TAB> 00698c30	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?PlayCameraSoundThroughObservedThing@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z <TAB> 00698a30 <TAB> 00698e40	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	??0CCameraModePointer@@QAE@ABU0@@Z <TAB> 0056c050 <TAB> 00698e40	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z <TAB> 00697e20 <TAB> 00698e40	-	goes when its last binder is respelt
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	label lines of 0056d0c0 00698840	none	leave: landed B_STRONG kits edit no label file (LABELS.tsv empty); the build says if one is needed
+rebuild/include/engine/CGameCameraManager.h:232	// ?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z (0x00698840). Declarations only: no layout change.	comment names the address: keep	information
+rebuild/include/engine/CGameCameraManager.h:236	void PreparePendingMode(CDefPointer<const CCameraModeDef> def);                           // 0x00698840	comment names the address: keep	information
+rebuild/include/engine/CGameCameraManager.h:231	// Opt-in (row 0x00698E40): Ego_r.pdb / FableWin.pdb ?PushZTargetMode@CGameCameraManager@@QAEXXZ and the private	keep	information
+rebuild/include/engine/CGameCameraManager.h:234	void PushZTargetMode();                                                                   // 0x00698E40	keep	information
+rebuild/include/engine/CGameCameraManager.h:241	// (public const), ?PushCurrentManualMode@CGameCameraManager@@QAEXXZ (public, 0x006988B0, landed) and FableWin.pdb's private	keep	information
+rebuild/include/engine/CGameCameraManager.h:248	void PushCurrentManualMode();                                                             // 0x006988B0	keep	information
+rebuild/include/engine/CGameCameraManager.h:628	// ?PushCurrentManualMode@CGameCameraManager@@QAEXXZ (public), out of line at 0x006988B0 (landed; reloc_bindings.tsv binds it). Declaration only.	keep	information
+rebuild/include/engine/CGameCameraManager.h:630	void PushCurrentManualMode();                                         // 0x006988B0	keep	information

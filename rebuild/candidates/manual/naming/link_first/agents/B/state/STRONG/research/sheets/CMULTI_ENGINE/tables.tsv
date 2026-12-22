@@ -1,0 +1,13 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00a55400 | ?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ | RELOCATION_MATCH | Override_00a555c0	00a55400 | ??_EC3DAnimation2@@WCM@AEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a55400 _unattributed / Override_00a555c0	00a55400 C3DAnimation2 / vector deleting destructor adjustor{44}	label
+rebuild/oracles/self_symbols.tsv	00b38cc0 | ?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ | RELOCATION_MATCH | Override_00b38d10	00b38cc0 | ??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00b38cc0 _unattributed / Override_00b38d10	00b38cc0 CEnginePrimitiveRenderer / vector deleting destructor adjustor{616}	label
+rebuild/oracles/self_symbols.tsv	00b86510 | ?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ | RELOCATION_MATCH | Override_00b866a0	00b86510 | ??_ECEngineSubPrimitiveRenderer@@W3AEPAXI@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00b86510 _unattributed / Override_00b866a0	00b86510 CEngineSubPrimitiveRenderer / vector deleting destructor adjustor{4}	label
+rebuild/oracles/reloc_bindings.tsv	?Override_00a555c0@CMulti_00a555c0@@UAEXXZ | 00a555c0 | 00a55400	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Override_00b38d10@CMulti_00b38d10@@UAEXXZ | 00b38d10 | 00b38cc0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Override_00b866a0@CMulti_00b866a0@@UAEXXZ | 00b866a0 | 00b86510	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	??_GC3DAnimation2@@UAEPAXI@Z | 00a555c0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??_GCEnginePrimitiveRenderer@@UAEPAXI@Z | 00b38d10 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z | 00b866a0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

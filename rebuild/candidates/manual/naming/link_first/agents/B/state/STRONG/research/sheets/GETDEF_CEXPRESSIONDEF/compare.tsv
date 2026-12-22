@@ -1,0 +1,13 @@
+home	definer	spelling	result
+00593666	008954a0	?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z	edited here; recipe copy: pickany, IDENTICAL, home object strong (p9_b6/screen/obj/00593666.obj)
+00593666	00582a16	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	not edited; landed copy pickany, called: IDENTICAL (objects on disk)
+00593666	006ac390	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	not edited; landed copy pickany, called: IDENTICAL (objects on disk)
+00593666	009041a0	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	edited here by a DRAFT that was never compiled: compare after the build; landed copy today strong, called: IDENTICAL
+0084b010	008954a0	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z	edited here; recipe copy: pickany, home object not on disk: compare before the build
+0084b010	00593666	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z	edited here by a DRAFT that was never compiled: compare after the build
+0084b010	009041a0	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z	edited here by a DRAFT that was never compiled: compare after the build
+00668b60	008954a0	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | unreferenced
+004d6915	008954a0	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | unreferenced
+0057a502	008954a0	??_GCEventBase@NEntityEvents@@UAEPAXI@Z	recipe copy pickany of another home: home object not on disk src says plain body (strong?) | NEW | unreferenced
+004118c0	008954a0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | old | unreferenced
+0040f020	008954a0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@P	recipe copy pickany of another home: home object not on disk src says pick-any form | old | used

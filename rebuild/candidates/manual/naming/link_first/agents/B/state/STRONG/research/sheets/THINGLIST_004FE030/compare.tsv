@@ -1,0 +1,12 @@
+home	definer	spelling	result
+004ab490	004a3740	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	compared in SR14: IDENTICAL
+004ab490	005064c0	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	compared in SR14: DIFF(size:58/62,bytes,relocs)
+004ab490	006992a0	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	compared in SR14: IDENTICAL
+004ab490	0079a890	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	compared in SR14: IDENTICAL
+004ab490	007aa880	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	compared in SR14: IDENTICAL
+004ab490	0080cd40	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	compared in SR14: IDENTICAL
+004ab490	004b26b0	??1CThingList@@QAE@XZ	stand-in spelling, goes in GETALLTHINGS_004BAA50
+004ab490	004fe030	??1CThingList@@QAE@XZ	edited in this kit; the graded recipe emits a copy equal to retail, or none
+004ab490	0063e950	??1CThingList@@QAE@XZ	stand-in spelling, not a copy of the right name
+004ab490	006ac140	??1CThingList@@QAE@XZ	stand-in spelling, not a copy of the right name
+004ab490	00944e80	??1CThingList@@QAE@XZ	stand-in spelling, not a copy of the right name

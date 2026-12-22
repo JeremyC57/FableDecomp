@@ -1,0 +1,10 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	007640f0 ?Find_007640f0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	007640f0 ??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007640f0 _global / _global::Find_007640f0	007640f0 module / name of the new self	
+ghidra_out/labels_forge_autoname4.tsv	007640f0 Vector_Find_4ElementStride (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	007640f0 _global::Find_007640f0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@?$vector@PAVCTCShapeManager@@@std@@QAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z <TAB> 00765210 <TAB> 00762090	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?Dtor@CTCShapeManager@@QAEXXZ	still bound by 00765810
+rebuild/oracles/reloc_bindings.tsv	-	?_M_insert_overflow@?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@IAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z <TAB> 00765210 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	??1CTCShapeManager@@UAE@XZ <TAB> 00762110 <TAB> (one respelt row as witness)	new line
+rebuild/include/engine/CTCShapeManager.h	-	(added by ATEXIT_4) guarded opt-in FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS	only if this kit lands before ATEXIT_4

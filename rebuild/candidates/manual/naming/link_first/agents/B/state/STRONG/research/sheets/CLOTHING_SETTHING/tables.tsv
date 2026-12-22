@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	005b406d | ?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z | RELOCATION_MATCH | ?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z	005b406d | ?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005b406d CTCInventoryClothing / SetThingAsWearingSelectedClothes	005b406d CTCInventoryClothing / SetThingAsWearingSelectedClothes	label
+ghidra_out/labels_landing_2026-11-10s.tsv	005b406d ?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z (old labels file: leave it)	new labels file of the kit	history

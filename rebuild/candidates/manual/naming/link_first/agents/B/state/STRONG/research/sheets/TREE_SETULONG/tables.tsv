@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z | 004cf810 | 00ae7150	-	goes when its binder is respelt; the build writes the new pair
+rebuild/oracles/reloc_bindings.tsv	?Erase@?$CRbTree@K@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@K@2@@Z | 004cf810 | 00ad7400	-	goes when its binder is respelt; the build writes the new pair
+rebuild/oracles/reloc_bindings.tsv	?_M_erase@CStringSet@@QAEXPAU_Rb_tree_node_base@@@Z | 004cf810 | 008a0cb0	-	goes when its binder is respelt; the build writes the new pair
+rebuild/oracles/reloc_bindings.tsv	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z | 004cf810 | 00ad71b0	-	goes when its binder is respelt; the build writes the new pair

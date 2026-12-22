@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXPAUCTestQuestVector@@@Z | 0061a8a0 | 0061ab30	-	last binder respelt: 0061ab30 0061ac60
+rebuild/oracles/reloc_bindings.tsv	(stays) ?_Destroy@@YIXPAVCTestQuest@@0ABU__false_type@@@Z | 004abd90	-	line stays for 0061a8a0; witness row changes from 0061ab30

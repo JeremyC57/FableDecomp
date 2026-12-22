@@ -1,0 +1,11 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00613dd0 ??$__uninitialized_copy@PBVCUIMiniMapMarker@CTCInventoryMap@@PAV12@@std@@YIPAVCUIMiniMapMarker@CTCInventoryMap@@PBV12@0PAV12@ABU__false_type@0@@Z	00613dd0 ??$__uninitialized_copy@PAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@@std@@YIPAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@00ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00613dd0 std / std::__uninitialized_copy	00613dd0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00613dd0 std::__uninitialized_copy (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00613e30 ??$__uninitialized_fill_n@PAVCUIMiniMapMarker@CTCInventoryMap@@IV12@@std@@YIPAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@IABV12@ABU__false_type@@@Z	00613e30 ??$__uninitialized_fill_n@PAVCUIMiniMapMarker@CTCInventoryMap@@IV12@@std@@YIPAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@IABV12@ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00613e30 std / std::__uninitialized_fill_n	00613e30 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00613e30 std::__uninitialized_fill_n (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$__copy_backward_ptrs@VCUIRegionInfo@CTCInventoryMap@@@std@@YIPAVCUIRegionInfo@CTCInventoryMap@@PAV12@00ABU__false_type@0@@Z <TAB> 00614970 <TAB> 00618990	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?Insert@CRetailVector_elem28@@QAEXPAUSElement28@@KABU2@@Z	still bound by 00619050
+rebuild/oracles/reloc_bindings.tsv	-	??$__copy_backward_ptrs@PAVCUIRegionInfo@CTCInventoryMap@@PAV12@@std@@YIPAVCUIRegionInfo@CTCInventoryMap@@PAV12@00ABU__false_type@0@@Z <TAB> 00614970 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?_M_fill_insert@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXPAVCUIMiniMapMarker@CTCInventoryMap@@IABV34@@Z <TAB> 00618860 <TAB> (one respelt row as witness)	new line

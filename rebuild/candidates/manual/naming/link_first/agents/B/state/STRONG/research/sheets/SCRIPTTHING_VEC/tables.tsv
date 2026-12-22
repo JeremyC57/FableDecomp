@@ -1,0 +1,9 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	008ac140 ?UninitCopy_CScriptThing_008ac140@@YIPAVCScriptThing@@PBV1@0PAV1@ABU__false_type@@@Z	008ac140 ??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	008ac140 _global / _global::UninitCopy_CScriptThing_008ac140	008ac140 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	008ac140 _global::UninitCopy_CScriptThing_008ac140 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$__uninitialized_copy@PBVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PBV1@0PAV1@ABU__false_type@0@@Z <TAB> 008ac140 <TAB> 008acd30	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	008ac180 ?UninitFillN_CScriptThing_008ac180@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@@@Z	008ac180 ??$__uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	008ac180 _global / _global::UninitFillN_CScriptThing_008ac180	008ac180 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	008ac180 _global::UninitFillN_CScriptThing_008ac180 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z <TAB> 008ac140 <TAB> (one respelt row as witness)	new line

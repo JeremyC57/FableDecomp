@@ -1,0 +1,3 @@
+home	definer	spelling	source_shows	action
+007640f0	00762110	??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	line 63 #pragma auto_inline(off); line 80 #pragma auto_inline(on) | own bodies of: CTCBase,C2DBoxF,__false_type,input_iterator_tag,forward_iterator_tag,bidirectional_iterator_tag,random_access_iterator_tag,vector,CTCShapeMa	removed or respelt by this kit
+00765210	00762090	?_M_insert_overflow@?$vector@PAVCTCShapeManager@@@std@@QAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z	line 82 #pragma auto_inline(off); line 101 #pragma auto_inline(on) | own bodies of: CTCBase,C2DBoxF,__true_type,vector,CTCShapeManager	removed or respelt by this kit

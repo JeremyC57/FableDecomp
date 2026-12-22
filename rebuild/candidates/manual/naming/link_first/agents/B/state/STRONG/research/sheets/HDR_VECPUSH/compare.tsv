@@ -1,0 +1,11 @@
+home	landed definer	spelling	what the source or object shows
+004d18e0	004cdc40	?push_back@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@2@@Z	HDR speed; not measured
+004d18e0	004ce1b0	?push_back@?$CArray@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@Z	HDR speed; measured DIFFERENT (5 v 92 bytes)
+004d18e0	004d1eb0	?push_back@?$CArray@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@Z	HDR speed; measured DIFFERENT (5 v 92 bytes)
+00ae83d0	00ae3920	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	HDR speed; not measured
+00411b90	004085f0	??4?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEAAV01@ABV01@@Z	HDR speed; not measured
+00411b90	00408820	??4?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEAAV01@ABV01@@Z	HDR speed; not measured
+0040e350	004091c0	??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	HDR speed; not measured
+0040e350	00411b00	??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	HDR speed; not measured
+0040e350	0059aeaf	??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	OWN size; not measured
+0040e350	0047fe83	??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	HDR size: header included below the size pragma; not measured

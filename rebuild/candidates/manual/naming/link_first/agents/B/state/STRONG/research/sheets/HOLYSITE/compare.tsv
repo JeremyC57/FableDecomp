@@ -1,0 +1,5 @@
+home	landed definer	spelling	what the source or object shows
+0048d0d0	0048d5c0	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	row is EDITED in this kit: compare its NEW object with the new home [spelling also binds another address]
+0048d0d0	0080eb40	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	spelling ?_M_insert_overflow@?$vector@PAVCThing@@... belongs to another address there (group THINGVEC of SR13): not this home, nothing to compare [spelling also binds another address]
+0048d0d0	0080ebe0	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	as 0080eb40: THINGVEC, another address, nothing to compare [spelling also binds another address]
+0048d0d0	004adcb0	?_M_insert_overflow@CThingPtrVector@@QAEXPAPAVCThing@@ABQAV2@ABU__true_type@@I_N@Z	row is EDITED in this kit: compare its NEW object with the new home

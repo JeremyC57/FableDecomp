@@ -1,0 +1,25 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	006b6560 ??$fill@PAUCThemeChannel@@U1@@std@@YIXPAUCThemeChannel@@0ABU1@@Z	006b6560 ??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006b6560 std / std::fill	006b6560 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	006b6560 std::fill (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	-	0081a4f0 ??$__copy_backward_ptrs@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@PAU10@00ABU__false_type@0@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0081a4f0 std / std::__copy_backward_ptrs	0081a4f0 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0081a4f0 std::__copy_backward_ptrs (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	-	00a00460 ??$__copy_backward_ptrs@PAVCGraphicInfo@@PAV1@@std@@YIPAVCGraphicInfo@@PAV1@00ABU__false_type@0@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a00460 std / std::__copy_backward_ptrs<CGraphicInfo>	00a00460 module / name of the new self	
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	00a00460 std::__copy_backward_ptrs<CGraphicInfo> (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00a32170 ?__copy@std@@YIPAVC3DGeneratorObject@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	00a32170 ??$__copy@PAVC3DGeneratorObject@@PAV1@H@std@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a32170 std / std::__copy	00a32170 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a32170 std::__copy (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?CopyGeneratorObjects@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@@PAJ@Z <TAB> 00a32170 <TAB> 00a2ec40	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	-	00a39460 ??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a39460 std / std::copy<std::pair<unsigned long, long> const *, std::pair<unsigned long, long> *>	00a39460 module / name of the new self	
+ghidra_out/labels_chatgpt_pass8_2026-10-28.tsv	00a39460 std::copy (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	00a39460 std::copy<std::pair<unsigned long, long> const *, std::pair<unsigned long, long> *> (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_naming_wave1_2026-10-28.tsv	00a39460 std::copy<std::pair<unsigned long,long> *,std::pair<unsigned long,long> *> (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00af1b30 ?CopyBackward_ParticleEmitterInfo_00af1b30@@YIPAUCParticleEmitterInfo@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00af1b30 ??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00af1b30 _global / _global::CopyBackward_ParticleEmitterInfo_00af1b30	00af1b30 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00af1b30 _global::CopyBackward_ParticleEmitterInfo_00af1b30 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00af6e10 ?CopyBackward_PairPSCTypeComponentInstance_00af6e10@@YIPAUPairPSCTypeComponentInstance@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00af6e10 ??$__copy_backward@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00af6e10 _global / _global::CopyBackward_PairPSCTypeComponentInstance_00af6e10	00af6e10 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00af6e10 _global::CopyBackward_PairPSCTypeComponentInstance_00af6e10 (history: do not edit)	new labels line in the kit	

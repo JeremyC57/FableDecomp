@@ -1,0 +1,2 @@
+home	definer	spelling	source_shows	action
+0091ad70	0091b010	?remove@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z	no optimize pragma (speed) | own bodies of: allocator,_List_node,_List_base,C2DBoxI,CThing,CThingObject,CThingCreatureBase,CThingFilter_ObjectHasProperty,CThingFilter_In2DRange,CFilter	removed or respelt by this kit

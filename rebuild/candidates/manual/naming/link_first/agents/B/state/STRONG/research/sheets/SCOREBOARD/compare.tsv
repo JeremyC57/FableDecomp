@@ -1,0 +1,24 @@
+home	landed definer	spelling	what the source or object shows
+0055fb80	00560d00	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	object at HEAD compared with the home (screen, comdat_cmp): strong, called by its own code, STRONG (body DIFFERENT (same bytes, other callee names))
+0055e040	0055e2c0	?EncipherMorsel@?A0x@@YIXPAK00@Z	row becomes thin, its own copy goes [EDITED in this kit: compare the new object]
+0055e040	00560bb0	?EncipherMorsel@?A0x@@YIXPAK00@Z	row becomes thin, its own copy goes [EDITED in this kit: compare the new object]
+0055e040	00560d00	?EncipherMorsel@?A0x@@YIXPAK00@Z	owner: strong, equal to retail in bytes and targets (pk_all out file, read)
+0055e040	00563480	?EncipherMorsel@?A0x@@YIXPAK00@Z	strong in 00563480 at HEAD and after this kit (row not edited): second strong copy, HEAD debt; goes when 00563480 joins the unit
+0055e180	0055e2c0	?DecipherMorsel@?A0x@@YIXPAK00@Z	row becomes thin, its own copy goes [EDITED in this kit: compare the new object]
+0055e180	00560bb0	?DecipherMorsel@?A0x@@YIXPAK00@Z	row becomes thin, its own copy goes [EDITED in this kit: compare the new object]
+0055e180	00560d00	?DecipherMorsel@?A0x@@YIXPAK00@Z	owner: strong, equal to retail in bytes and targets (pk_all out file, read)
+0055e180	00563480	?DecipherMorsel@?A0x@@YIXPAK00@Z	strong in 00563480 at HEAD and after this kit (row not edited): second strong copy, HEAD debt; goes when 00563480 joins the unit
+0055e2c0	00560bb0	?CryptoMatic@?A0x@@YIHPBDPADH0D@Z	row becomes thin, its own copy goes [EDITED in this kit: compare the new object]
+0055e2c0	00560d00	?CryptoMatic@?A0x@@YIHPBDPADH0D@Z	owner: strong, equal to retail in bytes and targets (pk_all out file, read)
+0055e2c0	00563480	?CryptoMatic@?A0x@@YIHPBDPADH0D@Z	strong in 00563480 at HEAD and after this kit (row not edited): second strong copy, HEAD debt; goes when 00563480 joins the unit
+0055f090	00560d00	?StdEncryptString@?A0x@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z	owner: strong, equal to retail in bytes and targets (pk_all out file, read)
+0055f140	00560d00	?StdDecryptString@?A0x@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z	owner: strong, equal to retail in bytes and targets (pk_all out file, read)
+00560920	00560bb0	?Explode@?A0x@@YIHAAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@AAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z	row becomes thin, its own copy goes [EDITED in this kit: compare the new object]
+00560920	00560d00	?Explode@?A0x@@YIHAAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@AAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z	owner: strong, equal to retail in bytes and targets (pk_all out file, read)
+00560920	00563480	?Explode@?A0x@@YIHAAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@AAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z	strong in 00563480 at HEAD and after this kit (row not edited): second strong copy, HEAD debt; goes when 00563480 joins the unit
+00560bb0	00560d00	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	owner: strong, equal to retail in bytes and targets (pk_all out file, read)
+00560bb0	00563480	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	strong in 00563480 at HEAD and after this kit (row not edited): second strong copy, HEAD debt; goes when 00563480 joins the unit
+00560bb0	005615c0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	local LHStringVector stand-in, own spelling; belongs to group LHSTRING
+00560bb0	00561980	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	local LHStringVector stand-in, own spelling; belongs to group LHSTRING
+00560bb0	00561dc0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	local LHStringVector stand-in, own spelling; belongs to group LHSTRING
+00560bb0	005621b0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	local LHStringVector stand-in, own spelling; belongs to group LHSTRING

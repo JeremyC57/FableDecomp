@@ -1,0 +1,137 @@
+home	landed definer	spelling	what the source or object shows
+004115a0	004112a0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00419880	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	004a0d90	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; measured equal (88 bytes)
+004115a0	004afe20	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	004caa00	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	004fdcb0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	004fe630	??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z	OWN speed; measured DIFFERENT (41 v 88 bytes)
+004115a0	00501d30	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; measured equal (88 bytes)
+004115a0	00507c30	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	005a04f7	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: header included below the size pragma; not measured
+004115a0	005a4cdd	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: some headers included below the size pragma (ETCInterfaceType.h CThing.h CThingPlayerCreature.h CTCInventoryTrade.h CTCShop.h CTCHeroStats.h CTCInventoryStats.h CTCI); not measured
+004115a0	005a5b31	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: some headers included below the size pragma (ETCInterfaceType.h CThing.h CTCInventoryTrade.h CTCShop.h CTCHeroStats.h CTCInventoryStats.h CMainGameComponent.h CPlaye); not measured
+004115a0	005ac10e	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: some headers included below the size pragma (CDebugManager.h cassert); not measured
+004115a0	006238a0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; measured equal (88 bytes)
+004115a0	00648820	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: some headers included below the size pragma (fable_string.h C2DVector.h C2DBoxF.h C2DExtentsF.h C2DExtentsI.h C3DVector.h CRGBColour.h CIntelligentPointer.h CThingCr); not measured
+004115a0	0064a9c8	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: size pragma still on at the end of the file, template instances take it; not measured
+004115a0	0065a075	??8?$CBasicString@D@@QBE_NPBD@Z	OWN size; not measured
+004115a0	00677970	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; measured equal (88 bytes)
+004115a0	00678760	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	006a5d90	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	006c9490	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; measured equal (88 bytes)
+004115a0	007c0ad0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; measured equal (88 bytes)
+004115a0	007d2cc0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	008315c0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; measured equal (88 bytes)
+004115a0	00837570	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00837e40	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	0083c2d0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	0083d990	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00870e00	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00870fc0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00871290	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	009acee0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	009ae7c0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	009af1e0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	009bb110	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	009bc120	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	009e81e0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	009e84d0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	009e8c10	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00aad650	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00cbfb7d	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: header included below the size pragma; measured DIFFERENT (20 v 88 bytes)
+004115a0	00463334	??8?$CBasicString@D@@QBE_NPBD@Z	OWN size; not measured
+004115a0	00475026	??8?$CBasicString@D@@QBE_NPBD@Z	OWN size; not measured
+004115a0	0047550f	??8?$CBasicString@D@@QBE_NPBD@Z	OWN size; not measured
+004115a0	00580194	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: some headers included below the size pragma (string.h CPersistTraits.h); measured DIFFERENT (22 v 88 bytes)
+004115a0	005a94bd	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: some headers included below the size pragma (CThingPlayerCreature.h NUISystem_CUIMiscThingsDef.h); not measured
+004115a0	005c2118	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: header included below the size pragma; not measured
+004115a0	006159a0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00615e70	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	006251c0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; measured equal (88 bytes)
+004115a0	00625440	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; measured equal (88 bytes)
+004115a0	00cbf7fe	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00cbf9de	??8?$CBasicString@D@@QBE_NPBD@Z	HDR size: some headers included below the size pragma (string.h fable_string.h CCountedPointer.h CScriptThing.h CGameScriptInterface.h); not measured
+004115a0	00cfe030	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00d13580	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00d151d0	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00d1d7d0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00d1e3e0	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00d1eb80	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00d93c30	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00daf080	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00db97a0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00dbb310	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00dcd1d0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00ddb570	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00ddc6c0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00dde7f0	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00df2310	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00df2a40	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00df6010	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00df9b80	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00dfc320	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00dfe0f0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e01900	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e04bd0	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00e06440	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e07640	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e0a510	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e1fcf0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e1fef0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e2b090	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e2e520	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e2ec30	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e32080	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e36d50	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e39140	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e3ac70	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00e3bb70	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e3eb10	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e40e80	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e44ea0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e46d30	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e4fa20	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e50910	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e569d0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e57020	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e58d40	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e5b3b0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e5e5a0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e5f2b0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e693f0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e6a000	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e6a0b0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e6b750	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00e7c8e0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e7fd50	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e80f10	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e83230	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e87030	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e8bef0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e8ef80	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00e9cb20	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00ea0090	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00eb9980	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00ebcf70	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00ec1cd0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00ec2240	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; measured equal (88 bytes)
+004115a0	00ec2520	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00ecf7f0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00ed17d0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00ed7a40	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00edb190	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00edbd80	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00ee07e0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00ee2a80	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00eec410	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00f063b0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00f08590	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00f088e0	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00f0a470	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00f0a960	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00f0b130	??8?$CBasicString@D@@QBE_NPBD@Z	OWN speed; not measured
+004115a0	00f0c140	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00f0caa0	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00f0d630	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured
+004115a0	00f0fb70	??8?$CBasicString@D@@QBE_NPBD@Z	HDR speed; not measured

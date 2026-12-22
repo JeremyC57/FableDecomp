@@ -1,0 +1,9 @@
+home	landed_definer	spelling	what_is_known
+006e8520	006e8850	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	HEAD object of 006e8850 v home at HEAD: pickany not called IDENTICAL
+006e8520	006e89b0	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	HEAD object of 006e89b0 v home at HEAD: pickany not called IDENTICAL ; this row is edited in the kit, compare its new object
+006e8520	006e94d0	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	HEAD object of 006e94d0 v home at HEAD: strong called STRONG COPY body IDENTICAL ; this row is edited in the kit, compare its new object
+006e8520	006f2c00	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	HEAD object of 006f2c00 v home at HEAD: pickany not called IDENTICAL ; this row is edited in the kit, compare its new object
+006e8520	006f2de0	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	HEAD object of 006f2de0 v home at HEAD: pickany not called IDENTICAL ; this row is edited in the kit, compare its new object
+006f0250	006e93c0 (recipe object)	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (84)
+00526120	006e93c0 (recipe object)	??R?$less@_K@std@@QBE_NAB_K0@Z	NEW pickany copy; home is pick-any (source: explicit instantiation); home not compiled yet; bytes equal retail (37)
+00415a10	006e93c0 (recipe object)	?fabs@@YAMM@Z	NEW pickany copy; home is pick-any (source: header body + address helper); home not compiled yet; bytes equal retail (7)

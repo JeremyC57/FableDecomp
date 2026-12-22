@@ -129,3 +129,22 @@
 ## 2026-12-22 06:20 measured (SR13): which fix for a differing inline copy
 - Ordinary inline or member of a non-template class: move the size pragma below the includes (0057df85, operator!= 18 -> 22 bytes, equal). Template instance: make that member declaration-only (R4b); moving the pragma does not help (0064a3ed). A row-end optimize("", on) only if every template copy it changes ends up equal (R-NF409-2).
 - 00451b07 is ~_Rb_tree (its callers built from the shared headers reference that).
+
+## 2026-12-22 06:21 from A
+- A kit whose gate step 6b line reads fewer IDENTICAL copies than definers needs a DIFFCOPY_OK.txt that names the older differing copies (row and home) it leaves as at HEAD; without it the landing stops (A added one to B_LISTSWAP_1 for two copies in 005fd410).
+- strongdef_check.py now reads Leaf names that start with `?`, `@` or `_`: 6b sees about 450 more landed functions. Merge FullDecomp before the next pre-check.
+
+## 2026-12-22 06:22 rows released by A
+- Released to B: 00709660 00bf5ea0 00a73530 00a73840 006821e0 0052b300 00cd29f0 00cd3211 00cd22c0 00bef810 006a3f80 and the six CSalRender rows 00c554c0 00c554f0 00c55520 00c55550 00c55580 00c555b0. Sheets that say WAITS for them may go on.
+- CSalRender names: A's agents/NR/NR2/PROPOSALS.tsv; the GameCODA 2.10 SDK's CODAApi.lib defines ??_GCSalRenderPanSSE2@@UAEPAXI@Z and its siblings; 00c554c0 = ??_GCSalRenderPanDelaySSE2@@UAEPAXI@Z. One source: descriptive_names line.
+- 00cd29f0 has a long-key name for _M_erase at HEAD; correct it to the int key with sheet TREE_ERASE_3, if RunCutsceneMacro's declaration proves int.
+- In A's queue, bind to the new names after landing: 007b51b0 (LF23_TINST_B1B, __copy_aux of _Deque_iterator<CCrimeWaitingForBribe>), 00a819b0 (TH1_THINQ_1), 00be0bf0 (TH1_THIN_F6_1), 00bef9a0 and 006a3fa0 (LF23_CVM_1, ::Update).
+
+## 2026-12-22 06:30 rulings
+- SHADERSTATS: 0098dd10 0098dd90 01223ce0 0122a4b0 may be built; 0098de70 stays as at HEAD until A answers (a thin deleting-destructor row needs a one-row grant from A).
+- Unreached differing copies: no row-level specialization of a library template and no hand-written implicit member. In this order: existing header opt-in; PK_DEBT line with an identical emitter; new header opt-in, off by default.
+- 0041e6d3 (06:27): A edits it in NE3_STL_1 and again in NE3_NR6_A. No kit of B touches it before NE3_NR6_A has landed: B_GETSUBDEF_2 (home 0042b0a2), PLACEMENT_2, mfind_string and every other sheet that lists it.
+
+## 2026-12-22 06:38 no second header kit
+- Sheets that wait for "the second header kit" (ACTIVESCRIPT, OVF_PRONG, TARGETSORT, scalar_readers 004fde80 and 005079c0) do not wait: each new opt-in or friend line goes inside the kit that uses it, off by default, every other includer unchanged (HDR_AS_HEAD), listed in the README. A protected method stays protected (friend, not public).
+- Two spellings for one row in two sheets: 0070b240 takes TEXTUREDECAL's; 00ad54f0 uses FABLE_RETAIL_THEME_FILL_HELPERS_PASS30 (its callee ends in ret 8).

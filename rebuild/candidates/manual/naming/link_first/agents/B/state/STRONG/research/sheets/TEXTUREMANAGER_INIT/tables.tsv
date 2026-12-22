@@ -1,0 +1,8 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	00a6b620<TAB>??0?$CSTLportVector@USLinkPair@@@@QAE@K@Z<TAB>RELOCATION_MATCH<TAB>??0?$CSTLportVector@	00a6b620<TAB>??0?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAE@I@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a6b620 CSTLportVector<SLinkPair> / CSTLportVector	00a6b620 std::vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long>>> / vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long>>>
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a6b620 CSTLportVector<SLinkPair>::CSTLportVector (old file: leave it, history)	new labels file of the kit: 00a6b620 std::vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long>>>::vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long>>>
+rebuild/oracles/self_symbols.tsv	00a6aaa0<TAB>?Initialise@CTextureManager@@QAEXABU?$vector@UCTexturePoolSpec@@@@@Z<TAB>RELOCATION_MATCH<TAB>?Initialise@CTextureManager	00a6aaa0<TAB>?Initialise@CTextureManager@@QAEXABV?$CArray@VCTextureManagerPoolInfo@@@@@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a6aaa0 CTextureManager / Initialise	keep: the label already says the new name
+rebuild/oracles/reloc_bindings.tsv	??0CPoolSizeArray@@QAE@I@Z<TAB>00a6b620<TAB>00a6aaa0	-
+rebuild/oracles/reloc_bindings.tsv	?SortPoolSizes@@YIXPAUSPoolSize@@0@Z<TAB>00a6c080<TAB>00a6aaa0	-

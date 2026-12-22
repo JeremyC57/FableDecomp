@@ -1,0 +1,36 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00401490 | ?CEngineMap_PeekWaterHasType@@YI_NPAVCEngineMap@@H@Z	00401490 | ?GFStringsAreEqual@@YI_NPBG0@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00401490 | CEngineMap / CEngineMap::PeekWaterHasType	00401490 | ?GFStringsAreEqual@@YI_NPBG0@Z	module / name; check the label against the new self
+ghidra_out/labels_landing_2026-11-09c.tsv	00401490 | ?GFStringsAreEqual@@YI_NPB_W0@Z	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	00401490 | 00401490 | RELOCATION_MATCH | - | 1	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	-	00401490 | ?GFStringsAreEqual@@YI_NPBG0@Z | one-source:caller-binding	name is in no PDB name set: STLport form as the callers spell it (check that no line exists)
+rebuild/oracles/reloc_audit.tsv	0041c830 | 0041c830 | MATCH | - | 0	-	oracle line; respell or drop
+rebuild/oracles/descriptive_names.tsv	-	0041c830 | ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z | one-source:caller-binding	name is in no PDB name set: STLport form as the callers spell it (check that no line exists)
+rebuild/oracles/self_symbols.tsv	00519230 | ??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAEAAJABVCCharString@@@Z	00519230 | ??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAJABVCCharString@@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00519230 | std::map / std::map::operator[]	00519230 | ??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAJABVCCharString@@@Z	module / name; check the label against the new self
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00519230 | std::map::operator[]	-	label; respell or drop
+rebuild/oracles/reloc_bindings.tsv	00519230 | ?index@MapSub@@QAEPAPAXH@Z	00519230 | ??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAJABVCCharString@@@Z	goes when its last binder is respelt; line names row 004ff900
+rebuild/oracles/reloc_bindings.tsv	00519230 | ??ACStringOffsetMap@@QAEAAJABVCCharString@@@Z	00519230 | ??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAJABVCCharString@@@Z	goes when its last binder is respelt; line names row 009d4f10
+rebuild/oracles/reloc_bindings.tsv	00519230 | ??ACStringMap@@QAEAAJABVCCharString@@@Z	00519230 | ??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAJABVCCharString@@@Z	goes when its last binder is respelt; line names row 009d4f90
+rebuild/oracles/self_symbols.tsv	00cd3c8b | ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	00cd3c8b | ??1?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00cd3c8b | std::vector<CScreenFilterSThingByPass,std::allocator<CScreenFilterSThingByPass>> / std::vector<CScreenFilterSThingByPass,std::allocator<CScreenFilterSThingByPass>>::~vector	00cd3c8b | ??1?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@XZ	module / name; check the label against the new self
+ghidra_out/labels_landed_names_2026-10-24.tsv	00cd3c8b | _global::StdList_Dtor_00cd3c8b	-	label; respell or drop
+ghidra_out/labels_landing_2026-11-15ga.tsv	00cd3c8b | ??1?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@XZ	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00cd3c8b | _global::StdList_Dtor_00cd3c8b	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	00cd3c8b | 00cd3c8b | RELOCATION_MATCH | RELOC_CONFLICT: ?AutoTinyFinishRead@@YIXPAX0PAD@Z -> 00cd3625 here, 00454404 in landed 00471a4f | RELOC_NAME: ?AutoTinyFinishRead@@YIXPAX0PAD@Z -> 00cd3625 labelled 'std::_Destroy_range<std:	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	0042b144 | ?GetDef_0042b144@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	0042b144 | ??$GetDef@VCDefClassBase@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042b144 | CDefinitionManager / CDefinitionManager::GetDef<CDefClassBase>	0042b144 | ??$GetDef@VCDefClassBase@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	module / name; check the label against the new self
+ghidra_out/labels_landing_2026-11-11bi.tsv	0042b144 | GetDef<CDefClassBase>	-	label; respell or drop
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0042b144 | CDefinitionManager::GetDef_0042b144	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0042b144 | 0042b144 | RELOCATION_MATCH | - | 1	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	0042b636 | ?Count@List@@QBEHXZ	0042b636 | ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042b636 | _global / CBasicString<char>::CalcStringLength	0042b636 | ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ	module / name; check the label against the new self
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0042b636 | CBasicString<char>::CalcStringLength	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0042b636 | 0042b636 | MATCH | - | 0	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	0042b677 | ?Count@List@@QBEHXZ	0042b677 | ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0042b677 | _global / CBasicString<char>::CalcStringLength	0042b677 | ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ	module / name; check the label against the new self
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0042b677 | CBasicString<char>::CalcStringLength	-	label; respell or drop
+rebuild/oracles/reloc_audit.tsv	0042b677 | 0042b677 | MATCH | - | 0	-	oracle line; respell or drop
+rebuild/oracles/self_symbols.tsv	00401400 | ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z	00401400 | ??_I@YGXPAXIHP6EX0@Z@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00401400 | _global / _global::VectorDestructorIterator	00401400 | ??_I@YGXPAXIHP6EX0@Z@Z	module / name; check the label against the new self
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00401400 | _global::VectorDestructorIterator	-	label; respell or drop

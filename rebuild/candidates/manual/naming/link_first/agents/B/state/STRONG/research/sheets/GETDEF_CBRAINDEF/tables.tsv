@@ -1,0 +1,4 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/reloc_bindings.tsv	?InsertUnique@CSuspenderSet@@QAE?AUSSuspenderInsertResult@@ABQAX@Z\t00835560\t00833a10	(KEEP: still used by 00833ba0)
+rebuild/oracles/reloc_bindings.tsv	?Erase@CSuspenderSet@@QAEKABQAX@Z\t00835960\t00833a10	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@UCAIBrainDef@@@@@Z\t0079bd80\t00833a70	(remove: no landed row uses this spelling after the kit)

@@ -1,0 +1,6 @@
+home	landed definer	spelling	what the source or object shows
+005d8676	005d8978	?equal_range@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@U12@@2@ABK@Z	DIFFERENT, called (54 v 42 bytes, B6 screen). Source: FABLE_RETAIL_STLP_TREE_ERASE_KEY expands the bound walks inside equal_range; retail's equal_range calls _M_lower_bound / _M_upper_bound
+005d8676	00ad9470	?equal_range@CVertexGroupTree@@QAE?AUSIteratorPair@@ABQAX@Z	row is EDITED in this kit: compare its NEW object with the new home
+005d8561	005d8978	erase(iterator, iterator)	DIFFERENT, called, same cause
+005d8730	005d8978	erase(const unsigned long&)	emitted at HEAD; not emitted by the draft
+005d8561 005d8730	00ad9470	erase copies	0 differing copies in the trial

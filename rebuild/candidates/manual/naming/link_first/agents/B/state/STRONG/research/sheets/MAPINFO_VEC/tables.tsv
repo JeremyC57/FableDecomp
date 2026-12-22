@@ -1,0 +1,14 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00515250 ?_Destroy_range_CMapInfo@@YIXPAVCMapInfo@@0USAllocator@@@Z	00515250 ??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00515250 _global / _global::_Destroy_range_CMapInfo	00515250 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00515250 _global::_Destroy_range_CMapInfo (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?DestroyRange@@YIXPAVCMapInfo@@0ABU__false_type@@@Z <TAB> 00515250 <TAB> 005022f0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?DestroyMapInfoRange@@YIXPAVCMapInfo@@0ABUSAllocTag@@@Z <TAB> 00515250 <TAB> 00506940	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@@@Z <TAB> 00515250 <TAB> 0051a350	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00519800 ?reserve@?$vector@VCMapInfo@@@std@@QAEXI@Z	00519800 ?reserve@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00519800 vector<CMapInfo> / vector<CMapInfo>::reserve	00519800 module / name of the new self	
+ghidra_out/labels_forge_autoname3.tsv	00519800 Vector_Reserve_CMapInfo (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname3_revert.tsv	00519800 FUN_00519800 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00519800 vector<CMapInfo>::reserve (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?reserve@?$CArray@VCMapInfo@@@@QAEXK@Z <TAB> 00519800 <TAB> 0051b560	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	?reserve@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z <TAB> 00519800 <TAB> (one respelt row as witness)	new line

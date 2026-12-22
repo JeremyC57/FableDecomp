@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	004aba00 | ?GetDef_004aba00@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z | RELOCATION_MATCH | GetDef_004aba00	004aba00 | ??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@@Z | RELOCATION_MATCH | ??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@@Z	the builder writes it from SELF.tsv
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004aba00 CDefinitionManager / GetDef_004aba00	004aba00 bool CDefinitionManager::GetDef<class CEnvironmentThemeDaySetDef>	module / name; only if the gate asks
+rebuild/oracles/reloc_bindings.tsv	??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QAE_NJAAPAVCEnvironmentThemeDaySetDef@@@Z | 004aba00 | 0049f2d0	-	goes when its binder is respelt; the build writes the new pair

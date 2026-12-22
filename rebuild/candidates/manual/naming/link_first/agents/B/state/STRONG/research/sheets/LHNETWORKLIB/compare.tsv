@@ -1,0 +1,38 @@
+home	definer	spelling	result
+0083ebd0	0083ecf0	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	edited in this kit, not compiled yet: compare after the trial
+0083ebd0	0083ee10	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	edited in this kit, not compiled yet: compare after the trial
+0083ebd0	0083f420	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	edited in this kit, not compiled yet: compare after the trial
+0083ebd0	0083f650	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	292 v 281, stays different (flag /d2inlS11)
+0083ebd0	0083fce0	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	edited in this kit, not compiled yet: compare after the trial
+0083ebd0	00840740	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	edited in this kit, not compiled yet: compare after the trial
+0083ebd0	00840b60	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	edited in this kit, not compiled yet: compare after the trial
+00777db0	007748e0	?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	EQUAL to retail, under the U spelling
+00777db0	0083ebd0	?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	edited in this kit, not compiled yet: compare after the trial
+00777db0	0083ecf0	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	edited in this kit, not compiled yet: compare after the trial
+00777db0	00840740	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	edited in this kit, not compiled yet: compare after the trial
+00841790	0083f420	?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z	edited in this kit, not compiled yet: compare after the trial
+00841790	0083f650	?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z	42 v 84, see part 3
+00841790	0083fce0	?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z	edited in this kit, not compiled yet: compare after the trial
+00841790	00840b60	?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z	edited in this kit, not compiled yet: compare after the trial
+0083ee10	0083ecf0	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	edited in this kit, not compiled yet: compare after the trial
+0083ee10	0083f420	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	edited in this kit, not compiled yet: compare after the trial
+0083ee10	0083f650	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	140 v 194, stays different (flag /d2inlS11)
+0083ee10	0083fce0	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	edited in this kit, not compiled yet: compare after the trial
+0083ee10	00840740	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	edited in this kit, not compiled yet: compare after the trial
+0083ee10	00840b60	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	edited in this kit, not compiled yet: compare after the trial
+0083f650	0083f420	?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z	edited: the stand-in body goes
+0083f650	0083fce0	?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z	497 v 443, stays different
+0083f650	00840b60	?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z	562 v 443, stays different
+0083fc00	008400b0	?AddHeader@LHHttpHeaders@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	EQUAL to retail (219 bytes); strong today, not in this kit
+0083fc00	00840740	?AddHeader@LHHttpHeaders@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	EQUAL to retail (219 bytes); strong today, not in this kit
+0083f980	008405f0	?ResetRequest@LHHttp2@LHNetworkLib@@QAEXXZ	EQUAL to retail; strong today, not in this kit
+0083f8b0	008405f0	?SendRawData@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@PADKPAK_N@Z	differs; strong today, not in this kit
+00777f80	007748e0	?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	EQUAL to retail, under the U spelling
+00777f80	0083ebd0	?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	edited in this kit, not compiled yet: compare after the trial
+00777f80	0083ecf0	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	edited in this kit, not compiled yet: compare after the trial
+00777f80	0083ee10	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	edited in this kit, not compiled yet: compare after the trial
+00777f80	0083f420	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	edited in this kit, not compiled yet: compare after the trial
+00777f80	0083f650	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	EQUAL to retail (read)
+00777f80	0083fce0	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	edited in this kit, not compiled yet: compare after the trial
+00777f80	00840740	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	edited in this kit, not compiled yet: compare after the trial
+00777f80	00840b60	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	edited in this kit, not compiled yet: compare after the trial

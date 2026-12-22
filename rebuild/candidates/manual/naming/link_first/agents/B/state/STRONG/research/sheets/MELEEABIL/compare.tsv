@@ -1,0 +1,10 @@
+home	landed definer	spelling	what the source or object shows
+00737190	00739bc0	?__uninitialized_copy@FableIVVector_00739bc0@@YIPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@PBU21@0PAU21@ABU__false_type@1@@Z	row is EDITED in this kit: compare its NEW object with the new home
+00738c20	00736590	?DestroyRange@@YIXPAUCDefPointer@@0ABUSAllocatorTag@@@Z	row is EDITED in this kit: compare its NEW object with the new home
+00738c20	00739bc0	?_Destroy@FableIVVector_00739bc0@@YIXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@0ABU__false_type@1@@Z	row is EDITED in this kit: compare its NEW object with the new home
+00739bc0	007363a0	?_M_insert_overflow@?$CDefPointerVector@$$CBVCMeleeCombatAbilityDef@@@@QAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV2@ABU__false_type@@I_N@Z	NOT COMPARED: compare before the build
+00739bc0	00736640	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z	DIFFERENT, called (255 v 245, B6 screen). Source: engine/CTCCombat.h without the four STLport opt-ins the recipe of 00736590 has. The draft adds them; compare again
+00739bc0	00736590	?_M_insert_overflow@CDefPointerVector@@QAEXPAUCDefPointer@@ABU2@ABU__false_type@@K_N@Z	row is EDITED in this kit: compare its NEW object with the new home
+008e6fb0	008e7040	?find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	row is EDITED in this kit: compare its NEW object with the new home
+0040dce0	008e7040	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	strong stand-in body in the row (28 bytes, called), also at HEAD: debt, not made worse
+00429a45	008e7040	??_GCAnimFilterNoGroup@@UAEPAXI@Z	31 bytes, unreferenced, differs, also at HEAD

@@ -1,0 +1,30 @@
+home	landed definer	spelling	what the source or object shows
+00450a3c	0047616e	??$__destroy_aux@VCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z	local body with another template argument (value type, not iterator); compare after the edit, must be IDENTICAL (same loop, size mode in both: read) [EDITED in this kit: compare the new object]
+00450a3c	0046ed15	?DestroyRange@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABUEmptyTag@@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+00450ab2	0047a03c	??$__destroy_aux@PAVCAppearanceModifierScalingDef@@@std@@YIXPAVCAppearanceModifierScalingDef@@0ABU__false_type@0@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+00450ab2	0047832d	?DestroyRange@@YIXPAVCAppearanceModifierScalingDef@@0ABUEmptyTag@@@Z	recipe copy equals retail in bytes and targets (read); comdat_cmp it against the home [EDITED in this kit: compare the new object]
+00450ace	0047a452	??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+00450ace	0047857d	?DestroyRange@@YIXPAVCAbilityTrackDef@@0ABUEmptyTag@@@Z	recipe copy equals retail in bytes and targets (read); comdat_cmp it against the home [EDITED in this kit: compare the new object]
+00478751	004788ca	?DestroyRange@@YIXPAVCAbilityTrackLevelDef@@0@Z	the recipe object binds the home and emits no copy of its own under that name (read) [EDITED in this kit: compare the new object]
+0047616e	00476024	?erase@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEPAVCQuickAccessItemButtonGuiDef@@PAV3@0@Z	name unchanged by this kit; copy as at HEAD, nothing to do unless 0047616e / 0047889d change bytes (they must not)
+0047889d	0047a2f5	??4CAbilityTrackDef@@QAEAAV0@ABV0@@Z	name unchanged by this kit; copy as at HEAD, nothing to do unless 0047616e / 0047889d change bytes (they must not)
+00405c10	0046ed15	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; already emitted at HEAD
+0046ee2d	0046ed15	??0CQuickAccessItemButtonGuiDef@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x0046ee2d; NEW in this row
+0046ef6b	0046ed15	??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x0046ef6b; NEW in this row
+00405c10	0047832d	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; already emitted at HEAD
+0047848c	0047832d	??4CAppearanceModifierScalingDef@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x0047848c; NEW in this row
+004784b3	0047832d	??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004784b3; NEW in this row
+00478512	0047832d	??_GCAppearanceModifierScalingDef@@UAEPAXI@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00478512; NEW in this row
+00450ab2	0047832d	??$__destroy_aux@PAVCAppearanceModifierScalingDef@@@std@@YIXPAVCAppearanceModifierScalingDef@@0ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00450ab2; NEW in this row
+00405c10	0047857d	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; already emitted at HEAD
+0047889d	0047857d	??4CAbilityTrackDef@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x0047889d; NEW in this row
+004787f6	0047857d	??0CAbilityTrackLevelDef@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004787f6; NEW in this row
+00478743	0047857d	??1?$_Vector_base@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00478743; NEW in this row
+00450ace	0047857d	??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00450ace; NEW in this row
+00478855	0047857d	??_GCAbilityTrackLevelDef@@UAEPAXI@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00478855; NEW in this row
+0047876b	0047857d	??0?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@ABV01@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x0047876b; NEW in this row
+004786cf	0047857d	??0CAbilityTrackDef@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004786cf; NEW in this row
+00405c10	004788ca	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; already emitted at HEAD
+00478876	004788ca	??4CAbilityTrackLevelDef@@QAEAAV0@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00478876; NEW in this row
+004787f6	004788ca	??0CAbilityTrackLevelDef@@QAE@ABV0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004787f6; NEW in this row
+00478855	004788ca	??_GCAbilityTrackLevelDef@@UAEPAXI@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00478855; NEW in this row

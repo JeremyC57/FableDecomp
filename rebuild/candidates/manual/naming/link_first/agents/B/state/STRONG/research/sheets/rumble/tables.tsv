@@ -1,0 +1,6 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	??0CCharString@NFactory007f1b70@@QAE@PBDH@Z | 0099ebf0 | 007f1b70	-	last binder respelt: 007f1b70
+rebuild/oracles/reloc_bindings.tsv	??1CCharString@NFactory007f1b70@@QAE@XZ | 0099eae0 | 007f1b70	-	last binder respelt: 007f1b70
+rebuild/oracles/reloc_bindings.tsv	?GetDef@CGameDefinitionManager@NFactory007f1b70@@QAEXABUCCharString@2@AAPAUCThingBaseDef@2@@Z | 00528760 | 007f1b70	-	last binder respelt: 007f1b70
+rebuild/oracles/reloc_bindings.tsv	?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ | 0044c6b0 | 007f1b70	-	last binder respelt: 007f1b70
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z | 007f1ee0 | 007f1b70	-	last binder respelt: 007f1b70

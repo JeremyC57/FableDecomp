@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	0048ca60 | ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z | RELOCATION_MATCH | SortTreeRecursively	0048ca60 | ??1?$_List_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0048ca60 std::_List_base<C3DVector> / ~_List_base	0048ca60 std::_List_base<C3DVector> / ~_List_base	label
+rebuild/oracles/reloc_bindings.tsv	??1CList_0048ca60@@QAE@XZ | 0048ca60 | 006fe780	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??1CVectorList@@QAE@XZ | 0048ca60 | 008faa80	-	last binder respelt in this kit

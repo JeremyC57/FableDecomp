@@ -1,0 +1,4 @@
+home	definer	spelling	result_static	source_shows	action
+0056d0c0	0069a010	??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	not compared (no object at hand)	no shared header (own local body); no optimize pragma; default flags	nothing
+0056d0c0	0069a1a0	??$GetDef@$$CBVCCameraModeDef@@@CGameDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	not compared (no object at hand)	no shared header (own local body); no optimize pragma; default flags	nothing
+0056d0c0	00698e40	?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z	HEAD: not compared (no object at hand) | recipe object: pickany IDENTICAL	includes fable_compiler.h, CIntelligentPointer.h; no optimize pragma; default flags	replaced by the kit

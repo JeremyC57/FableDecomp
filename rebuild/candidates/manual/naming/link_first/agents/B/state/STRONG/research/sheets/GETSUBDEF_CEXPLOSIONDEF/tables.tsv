@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	??$GetSubDef@VCExplosionDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z | 00751190 | 00750be0	-	goes when its binder is respelt; the build writes the new pair
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@VCExplosionDef@@@@@Z | 00751190 | 0080c3c0	-	goes when its binder is respelt; the build writes the new pair

@@ -1,0 +1,34 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00440bd0 ??$__destroy_aux@PAUCRecordWithCharStringAtC@@@std@@YIXPAUCRecordWithCharStringAtC@@0ABU__false_type@0@@Z	00440bd0 ??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YIXPAU?$pair@VC3DVector@@VCCharString@@@0@0ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00440bd0 _global / _global::ForEachElem0x10__CCharString_00440bd0	00440bd0 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	00440bd0 _global::ForEachElem0x10__CCharString_00440bd0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00440bd0 _global::ForEachElem0x10__CCharString_00440bd0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?AutoTinyFinishRead_00440bd0@@YIXPAX0PAD@Z <TAB> 00440bd0 <TAB> 006568cf	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	-	004dbe8e ??$__destroy_aux@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0ABU__false_type@0@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004dbe8e _global / _global::ForEachElem0x10__Dest_val_std__allocator__004dbe8e	004dbe8e module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	004dbe8e _global::ForEachElem0x10__Dest_val_std__allocator__004dbe8e (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004dbe8e _global::ForEachElem0x10__Dest_val_std__allocator__004dbe8e (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?Consume_004dbe8e@@YIXPAX0PAD@Z <TAB> 004dbe8e <TAB> 004e1bfb	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	-	004e1c5c ??$__destroy_aux@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@@std@@YIXPAU?$pair@VCHitLocation@NHitLocations@@J@0@0ABU__false_type@0@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004e1c5c _global / _global::ForEachElem0x1c__CHitLocation_004da6c8_004e1c5c	004e1c5c module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	004e1c5c _global::ForEachElem0x1c__CHitLocation_004da6c8_004e1c5c (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004e1c5c _global::ForEachElem0x1c__CHitLocation_004da6c8_004e1c5c (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?AutoTinyFinishRead_004e1c5c@@YIXPAX0PAD@Z <TAB> 004e1c5c <TAB> 004e6dd2	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	006568cf ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	006568cf ?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006568cf _global / _global::StdList_Dtor_006568cf	006568cf module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	006568cf _global::StdList_Dtor_006568cf (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	006568cf _global::StdList_Dtor_006568cf (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXXZ <TAB> 006568cf <TAB> 00656d5e	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	004e1bfb ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	004e1bfb ?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004e1bfb _global / _global::StdList_Dtor_004e1bfb	004e1bfb module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	004e1bfb _global::StdList_Dtor_004e1bfb (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004e1bfb _global::StdList_Dtor_004e1bfb (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEXXZ <TAB> 004e1bfb <TAB> 004e3526	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	004e6dd2 ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	004e6dd2 ??1?$vector@U?$pair@VCHitLocation@NHitLocations@@J@std@@V?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@2@@std@@QAE@XZ	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004e6dd2 std::vector<std::pair<NHitLocations::CHitLocation,long>,std::allocator<std::pair<NHitLocations::CHitLocation,long>>> / std::vector<std::pair<NHitLocations::CHitLocation,long>,std::allocator<std::pair<NHitLocations::CHitLocation,long>>>::~vector	004e6dd2 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	004e6dd2 _global::StdList_Dtor_004e6dd2 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004e6dd2 _global::StdList_Dtor_004e6dd2 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?InsertGrow@CRetailVector_CElement16_00654dd4@@QAEXPAUCElement16_00654dd4@@ABU2@ABUSScalarTag@@K_N@Z	still bound by 00656ef2
+rebuild/oracles/reloc_bindings.tsv	-	?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ <TAB> 006568cf <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ <TAB> 004e1bfb <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@VCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z <TAB> 00656d5e <TAB> (one respelt row as witness)	new line

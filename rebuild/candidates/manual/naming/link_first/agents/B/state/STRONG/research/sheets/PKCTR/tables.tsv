@@ -1,0 +1,11 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00c32160 <TAB> ?FindIndex@CSortedPtrArray@@QAEJPBUCKeyComparator@@PBXPAK@Z <TAB> MATCH <TAB> FindIndex	00c32160 <TAB> ?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z <TAB> MATCH <TAB> ?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z	self
+rebuild/build_candidates.ps1	Address 00c32160: Module = 'CSortedPtrArray'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/descriptive_names.tsv	-	00c32160 <TAB> ?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z <TAB> style:libpk-PKCTRArray.cpp-__FILE__-string <TAB> binary search by value through the comparator slots of the typed list; callers 00c322e0 00c32470 00c32cd0 assert with .\PKCTRArray.cpp; no PDB / RTTI name found (libpk is in none of the three PDB name sets); insufficient naming evidence	add
+rebuild/oracles/reloc_bindings.tsv	?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z <TAB> 00c32160 <TAB> 00c32470	-	goes when its last binder is respelt
+ghidra_out/labels_forge_autoname2.tsv ghidra_out/labels_forge_autoname2_revert.tsv ghidra_out/labels_manifest_sync_2026-11-03.tsv	label lines of 00c32160	none	leave: landed B_STRONG kits edit no label file (LABELS.tsv empty); the build says if one is needed
+rebuild/include/libpk/PKCTRArray.h:4	// FindValueIndex 0x00C32160 / FindKeyIndex 0x00C32220 search through the list's comparator slots 0/1 and 2/3.	comment names the address: keep	information
+rebuild/include/libpk/PKCTRArray.h:25	int FindValueIndex(const CTypedListBase* comparator, const void* item, int* found) const;   // 0x00C32160	comment names the address: keep	information
+rebuild/include/libpk/PKCTRArray.h:16	virtual void Remove(void* owner, void* item);               // slot 6  0x00C322E0	keep	information
+rebuild/include/libpk/PKCTRArray.h:17	virtual void* Find(void* comparator, const void* item);     // slot 7  0x00C32470	keep	information
+rebuild/include/libpk/PKCTRArray.h:15	virtual void Add(void* owner, void* item);                  // slot 5  0x00C32CD0	keep	information

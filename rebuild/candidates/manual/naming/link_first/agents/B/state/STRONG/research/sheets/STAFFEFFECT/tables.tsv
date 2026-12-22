@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?AttachEffectToStaff@@YIPAVCThing@@PAVCThingCreatureBase@@ABVCCharString@@@Z | 008c9a40 | 008c9c80	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?AttachEffectToStaff@?A0x6299766f@@YIPAVCThing@@AAVCThingCreatureBase@@ABVCCharString@@@Z | 008c9a40 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

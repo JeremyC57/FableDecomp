@@ -1,0 +1,13 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	008039a0<TAB>?vfunc_38@CTCTargetingPlayer@@QAE_NK@Z<TAB>RELOCATION_MATCH<TAB>vfunc_38	008039a0<TAB>?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	008039a0 CTCTargetingPlayer / IsTargetedThingOfTypeInRange	008039a0 CTCTargetingPlayer / IsTargetedThingInRange
+ghidra_out/labels_chunk253_corrections_2026-10-21.tsv	008039a0 CTCTargetingPlayer::IsTargetedThingOfTypeInRange (old file: leave it, history)	new labels file of the kit: 008039a0 CTCTargetingPlayer::IsTargetedThingInRange
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	008039a0 CTCTargetingPlayer::IsTargetedThingOfTypeInRange (old file: leave it, history)	new labels file of the kit: 008039a0 CTCTargetingPlayer::IsTargetedThingInRange
+rebuild/oracles/self_symbols.tsv	007f59c0<TAB>?OnInitialActivate@CTCTargetingAI@@QAEXXZ<TAB>RELOCATION_MATCH<TAB>OnInitialActivate	007f59c0<TAB>?OnInitialActivate@CTCTargetingBase@@UAEXXZ<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007f59c0 CTCTargetingAI / OnInitialActivate	007f59c0 CTCTargetingBase / OnInitialActivate
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAPAUCSubDef@@@Z<TAB>007ea960<TAB>007f59c0	-
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@@@@Z<TAB>007ea960<TAB>007f98e0	-
+rebuild/oracles/reloc_bindings.tsv	?OnInitialActivate@CTCTargetingBase@@QAEXXZ<TAB>007f59c0<TAB>007f98e0	-
+rebuild/oracles/reloc_bindings.tsv	?OnInitialActivate@CTCTargetingAI@@QAEXXZ<TAB>007f59c0<TAB>008026a0	-
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCTargetingDef@@@@@Z<TAB>007ea960<TAB>008039a0	-
+rebuild/oracles/reloc_bindings.tsv	?GetTargetingRangeForTargetType@@YIMKPBVCTargetingDef@@PAVCThing@@1@Z<TAB>008028d0<TAB>008039a0	-

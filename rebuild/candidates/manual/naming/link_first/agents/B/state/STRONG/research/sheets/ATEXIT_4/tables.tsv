@@ -1,0 +1,50 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	01228f14 ?DisplayProgress@@YIXXZ	01228f14 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	01228f14 _global / _global::FreeGlobal_0x13b8b40_01228f14	01228f14 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	01228f14 _global::FreeGlobal_0x13b8b40_01228f14 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	01228f14 _global::FreeGlobal_0x13b8b40_01228f14 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	01229990 ?DisplayProgress@@YIXXZ	01229990 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	01229990 _global / _global::FreeGlobal_0x13bad18_01229990	01229990 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	01229990 _global::FreeGlobal_0x13bad18_01229990 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	01229990 _global::FreeGlobal_0x13bad18_01229990 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	01229ab0 ?DisplayProgress@@YIXXZ	01229ab0 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	01229ab0 _global / _global::FreeGlobal_0x13bad80_01229ab0	01229ab0 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	01229ab0 _global::FreeGlobal_0x13bad80_01229ab0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	01229ab0 _global::FreeGlobal_0x13bad80_01229ab0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0122a660 ?DisplayProgress@@YIXXZ	0122a660 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0122a660 _global / _global::FreeGlobal_0x13c5a88_0122a660	0122a660 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	0122a660 _global::FreeGlobal_0x13c5a88_0122a660 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0122a660 _global::FreeGlobal_0x13c5a88_0122a660 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0122aab0 ?DisplayProgress@@YIXXZ	0122aab0 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0122aab0 _global / _global::FreeGlobal_0x13d2d1c_0122aab0	0122aab0 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	0122aab0 _global::FreeGlobal_0x13d2d1c_0122aab0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0122aab0 _global::FreeGlobal_0x13d2d1c_0122aab0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0122aaf0 ?DisplayProgress@@YIXXZ	0122aaf0 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0122aaf0 _global / _global::FreeGlobal_0x13d2d48_0122aaf0	0122aaf0 module / name of the new self	
+ghidra_out/labels_landed_names_2026-10-24.tsv	0122aaf0 _global::FreeGlobal_0x13d2d48_0122aaf0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0122aaf0 _global::FreeGlobal_0x13d2d48_0122aaf0 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_itemButtonTable_first@@3PAUEntry@@A	still bound by 00581bde
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_itemButtonBegin@@3PAUItemButtonEntry@@A	still bound by 00581bfe
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?ContextSensitivePreferredItems@CTCInventory@@2UCPreferredItemVector@@A	still bound by 005829cd
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyOptionalObject@@3PAXA <TAB> 013b8b40 <TAB> 01228f14	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?ContextSensitivePreferredItems@CTCInventory@@2UCContextSensitiveItemVector@@A	still bound by 0058502d
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@2V?$vector@VCCameraTag@CSubtitledMessage@@@std@@A	still bound by 00712e40 007167e0
+rebuild/oracles/reloc_bindings.tsv	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@1V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A <TAB> 013bad18 <TAB> 00716b30	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyOptionalObject_013bad18@@3PAXA <TAB> 013bad18 <TAB> 01229990	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_ShapeManagers@@3V?$vector@PAVCTCShapeManager@@@std@@A	still bound by 00762090 00762110
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyOptionalObject_013bad80@@3PAXA <TAB> 013bad80 <TAB> 01229ab0	-	last binder respelt
+rebuild/oracles/descriptive_names.tsv	013c5a88 | ?GFontPixelLookupTable@?A0x837960d0@@3V?$CArray@E@@A | style | descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE 	respell or drop	oracle line
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyOptionalObject_013c5a88@@3PAXA <TAB> 013c5a88 <TAB> 0122a660	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyOptionalObject_013d2d1c@@3PAXA <TAB> 013d2d1c <TAB> 0122aab0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_mapStamps_013d2d48@@3UCRetailVector_long@@A	still bound by 00a86ea0
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?g_PhysicsFacesTriangleStamps@@3PAKA	still bound by 00a86e20
+rebuild/oracles/reloc_bindings.tsv	?g_AutoTinyOptionalObject_013d2d48@@3PAXA <TAB> 013d2d48 <TAB> 0122aaf0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@0V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A <TAB> 013bad18 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A <TAB> 013bad80 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?GFontPixelLookupTable@?A0x@@3V?$CArray@E@@A <TAB> 013c5a88 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?LastSearchIndex@CIPhysicsFacesSegmentBase@@1V?$CArray@J@@A <TAB> 013d2d48 <TAB> (one respelt row as witness)	new line
+rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h	-	#ifdef FABLE_RETAIL_CACTIONTALKBASE_DEFAULTCAMERATAGS\nprivate: static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;   // 0x013BAD18\nprotected:\n#endif	guarded, add-only
+rebuild/include/engine/CTCShapeManager.h	-	#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS: private static std::vector<CTCShapeManager*> RegisteredInstantiations;   // 0x013BAD80 (and stlport/fable_containers.h above the class)	guarded, add-only; ATEXIT_4 adds the opt-in, sheet FIND_SHAPE uses it
+rebuild/include/engine/CPhysicsMesh.h	-	#ifdef FABLE_RETAIL_CPHYSICSMESH_SINGLEINSTANCECOLLISIONSET: private static std::vector<long> SingleInstanceCollisionSet;   // 0x013D2D1C	guarded, add-only
+rebuild/include/engine/CIPhysicsFacesSegmentBase.h	-	#ifdef FABLE_RETAIL_CIPHYSICSFACESSEGMENTBASE_LASTSEARCH: protected static long LastSearchIdentifier (0x013D2D44); static CArray<long> LastSearchIndex (0x013D2D48); #include "engine/CArray.h"	guarded, add-only
+kit OPTION_S.tsv / SELF_MULTI_OK.tsv / DATUM_WITNESSES.tsv	-	one line per pair and one witness per thin row; datum names: 013b8b40 ?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A ; 013bad18 ?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@0V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A ; 013bad80 ?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A ; 013c5a88 ?GFontPixelLookupTable@?A0x@@3V?$CArray@E@@A ; 013d2d1c ?SingleInstanceCollisionSet@CPhysicsMesh@@0V?$vector@JV?$allocator@J@std@@@std@@A ; 013d2d48 ?LastSearchIndex@CIPhysicsFacesSegmentBase@@1V?$CArray@J@@A	

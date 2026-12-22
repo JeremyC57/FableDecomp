@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	0044ba90 | ?GetDef_0044ba90@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z | RELOCATION_MATCH | GetDef_0044ba90	0044ba90 | ??$GetDef@VCPlayerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCPlayerDef@@@@@Z | RELOCATION_MATCH | ??$GetDef@VCPlayerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCPlayerDef@@@@@Z	the builder writes it from SELF.tsv
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0044ba90 CDefinitionManager / GetDef_0044ba90	0044ba90 bool CDefinitionManager::GetDef<class CPlayerDef>	module / name; only if the gate asks
+rebuild/oracles/reloc_bindings.tsv	?GetDef@CGameDefinitionManager@@QAE_NJPAV?$CDefPointer@VCPlayerDef@@@@@Z | 0044ba90 | 0048a210	-	goes when its binder is respelt; the build writes the new pair
+rebuild/oracles/reloc_bindings.tsv	??$GetDef@VCPlayerDef@@@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCPlayerDef@@@@@Z | 0044ba90 | 00449d90	-	goes when its binder is respelt; the build writes the new pair

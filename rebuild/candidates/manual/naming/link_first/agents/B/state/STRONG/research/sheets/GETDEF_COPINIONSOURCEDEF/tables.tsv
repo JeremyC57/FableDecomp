@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	007719c0 | ?GetDef_007719c0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z | RELOCATION_MATCH | GetDef<COpinionSourceDef>	007719c0 | ??$GetDef@VCOpinionSourceDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionSourceDef@@@@@Z | RELOCATION_MATCH | ??$GetDef@VCOpinionSourceDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionSourceDef@@@@@Z	the builder writes it from SELF.tsv
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007719c0 CDefinitionManager / GetDef<COpinionSourceDef>	007719c0 bool CDefinitionManager::GetDef<class COpinionSourceDef>	module / name; only if the gate asks
+rebuild/oracles/reloc_bindings.tsv	??$GetDef@$$CBVCOpinionSourceDef@@@CGameDefinitionManager@@QBE_NJAAU?$CDefSlot@$$CBVCOpinionSourceDef@@@@@Z | 007719c0 | 007713c0	-	goes when its binder is respelt; the build writes the new pair

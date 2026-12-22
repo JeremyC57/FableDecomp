@@ -1,0 +1,3 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00809210 ??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z	00809210 ??RCThingFilter_ShotFiredByThing@?A0x58ed6966@@QBE_NABVCThing@@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00809210 CThingFilter_NoiseCameFromThing / CThingFilter_NoiseCameFromThing::operator()	00809210 module / name of the new self	

@@ -1,0 +1,10 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	007e1eb0<TAB>?vfunc_28@CTCCarriedActionUseRead@@QAEXPAVCThing@@@Z<TAB>RELOCATION_MATCH<TAB>vfunc_28	007e1eb0<TAB>?OnActionUse@CTCCarriedActionUseRead@@UAEXAAVCThing@@@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007e1eb0 CTCCarriedActionUseRead / vfunc_28	007e1eb0 CTCCarriedActionUseRead / OnActionUse
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	007e1eb0 CTCCarriedActionUseRead::vfunc_28 (old file: leave it, history)	new labels file of the kit: 007e1eb0 CTCCarriedActionUseRead::OnActionUse
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z<TAB>007e1d30<TAB>007e1eb0	-
+rebuild/oracles/reloc_bindings.tsv	(stays) ?OnUseFailed@CTCInterface1A@@QAEXXZ<TAB>005d8e50<TAB>007ed870	still bound by 007ed560: point the row column at one of them
+rebuild/oracles/reloc_bindings.tsv	(stays) ?SetCurrentAction@CThingAICreature@@QAE_NPAVCCreatureActionBase@@@Z<TAB>006644f0<TAB>007ed0a0	still bound by 007ed0a0 007ed170 007ed560
+rebuild/oracles/reloc_bindings.tsv	??0CCreatureAction_ShowItem@@QAE@PAVCThingCreatureBase@@PAVCThing@@1@Z<TAB>007ed780<TAB>007ed870	-
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z<TAB>007e1d30<TAB>007edbe0	-
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z<TAB>007e1d30<TAB>007edd60	-

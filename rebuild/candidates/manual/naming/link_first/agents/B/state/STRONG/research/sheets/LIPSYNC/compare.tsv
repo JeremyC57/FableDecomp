@@ -1,0 +1,4 @@
+home	landed definer	spelling	what the source or object shows
+00a43f80	00a495f0	??$__destroy_aux@PAVCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@0@@Z	IDENTICAL, called (B6 screen)
+00a43f80	00a440f0	?__destroy_aux@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@1@@Z	row is EDITED in this kit: compare its NEW object with the new home
+00a440f0	00a44130	??_GCLipSyncSampleData@@QAEPAXI@Z	row-local std::vector / CArray / CLipSyncSampleData models that spell the same steps; NOT COMPARED. 00a440f0 keeps its name and stays pick-any, so the difference (if any) is there at HEAD; compare and report

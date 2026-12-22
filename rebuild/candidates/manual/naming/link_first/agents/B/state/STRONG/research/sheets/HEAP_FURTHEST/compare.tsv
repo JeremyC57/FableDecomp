@@ -1,0 +1,4 @@
+home	landed definer	spelling	what the source shows / action
+007483e0	00748c10	??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z	this binder DEFINES the old spelling itself (own body); look
+007483e0	00749170	??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z	this binder DEFINES the old spelling itself (own body); look
+007483e0	00748c10 00749170 00749530	??RCCompare_FurthestFromInitPos2D@@QBE_NPAVCThing@@0@Z	information: other rows that define the OLD name (it stays theirs)

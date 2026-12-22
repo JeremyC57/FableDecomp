@@ -1,0 +1,6 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	007bd2a7\t?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@@QBEJXZ\tRELOCATION_MATCH\tGetWeaponTrailGraphic	007bd2a7\t?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ\tRELOCATION_MATCH\t?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ
+rebuild/build_candidates.ps1	007bd2a7: Name = '-', Module = 'NThingShot::CTCShotDefinitionMultiArrow'	007bd2a7: Name = NThingShot::CTCShotDefinitionMultiArrow::GetWeaponTrailGraphic   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	007bd2a7\tGetWeaponTrailGraphic\tNThingShot::CTCShotDefinitionMultiArrow	007bd2a7: Name = NThingShot::CTCShotDefinitionMultiArrow::GetWeaponTrailGraphic   (ORACLE_EDITS.tsv field name; now -)
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	007bd2a7\tNThingShot::CTCShotDefinitionMultiArrow::GetWeaponTrailGraphic	(keep: the landed B kits leave the label files alone, their LABELS.tsv are empty)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@$$CBUCMultiArrowDef@@@@@Z\t007be7ea\t007bd2a7	(remove: no landed row uses this spelling after the kit)

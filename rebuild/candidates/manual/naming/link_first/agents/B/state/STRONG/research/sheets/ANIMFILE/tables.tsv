@@ -1,0 +1,8 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?InsertGrow@CRetailVector_00aaf800@@QAEXPAUSRecord_00aaf800@@ABU2@ABUSScalarTag@@K_N@Z | 00aafe50	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?InsertGrow@CMatrixArray@@QAEXPAVCMatrix3x4@@ABV2@ABUSScalarTag@@K_N@Z | 00aafe50	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Reserve@CMatrixArray@@QAEXK@Z | 00aafd90	-	last binder respelt in this kit
+rebuild/oracles/self_symbols.tsv	00aaf800 | ?AddRecord@CRecordOwner_00aaf800@@QAEXABUSRecord_00aaf800@@@Z | RELOCATION_MATCH | AddMatrix	00aaf800 | ?AddMatrix@C3DAnimFileSequenceChunk@@QAEXABVCMatrix3x4@@@Z | RELOCATION_MATCH | ?AddMatrix@C3DAnimFileSequenceChunk@@QAEXABVCMatrix3x4@@@Z	the builder writes it from SELF.tsv
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00aaf800 C3DAnimFileSequenceChunk / C3DAnimFileSequenceChunk::AddMatrix	00aaf800 C3DAnimFileSequenceChunk::AddMatrix	function name column only; file path stays
+ghidra_out/labels_chunk591_2026-10-27.tsv	(leave, history) 00aaf800 C3DAnimFileSequenceChunk::AddMatrix	new labels file of the kit: 00aaf800 C3DAnimFileSequenceChunk::AddMatrix	label
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	(leave, history) 00aaf800 CRecordOwner_00aaf800::AddRecord	new labels file of the kit: 00aaf800 C3DAnimFileSequenceChunk::AddMatrix	label

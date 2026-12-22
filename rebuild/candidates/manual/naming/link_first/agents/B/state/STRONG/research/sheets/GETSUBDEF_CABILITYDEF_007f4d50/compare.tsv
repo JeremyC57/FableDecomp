@@ -1,0 +1,14 @@
+home	landed definer	spelling	what the source or object shows
+005936c2	00584b86	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+005936c2	0058807d	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+005936c2	00590f0b	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+005936c2	005f1b10	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+005936c2	00645292	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+005936c2	00652fa4	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+005936c2	007f4d50	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCAbilityDef@@@@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+00485033	007f4d50	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00485033; NEW in this row
+0048550c	007f4d50	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x0048550c; NEW in this row
+0040f020	007f4d50	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x0040f020; already emitted at HEAD
+005936c2	007f4d50	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x005936c2; NEW in this row
+00410de0	007f4d50	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00410de0; NEW in this row
+004118c0	007f4d50	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004118c0; NEW in this row

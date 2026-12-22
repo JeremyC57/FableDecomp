@@ -1,0 +1,4 @@
+home	definer	spelling	result_static	source_shows	action
+007cd760	008e6690	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z	HEAD: not compared (no object at hand) | recipe object: pickany IDENTICAL	includes CThing.h, CVectorMap.h, CIntelligentPointer.h; no optimize pragma; default flags	replaced by the kit
+007cd760	008e6bb0	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z	HEAD: not compared (no object at hand) | recipe object: pickany IDENTICAL	no shared header (own local body); no optimize pragma; default flags	replaced by the kit
+007cd760	008e6c90	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z	HEAD: not compared (no object at hand) | recipe object: pickany IDENTICAL	no shared header (own local body); no optimize pragma; default flags	replaced by the kit

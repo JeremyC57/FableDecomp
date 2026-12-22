@@ -1,0 +1,21 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	0040efb0<TAB>?TransferBinaryIn@?$CPersistTraits@M@@QBEXPAUCMemoryDataInputStreamReader@@PAM@Z<TAB>RELOCATION_MATCH<TAB>TransferBinaryIn	0040efb0<TAB>?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0040efb0 CPersistTraits<float> / TransferBinaryIn	keep: the label already says the new name
+rebuild/oracles/self_symbols.tsv	0040fe60<TAB>?TransferBinaryIn_0040fe60@@YGXPAVCMemoryDataInputStream@@PAJ@Z<TAB>RELOCATION_MATCH<TAB>TransferBinaryIn	0040fe60<TAB>?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0040fe60 CPersistTraits<long> / TransferBinaryIn	keep: the label already says the new name
+rebuild/oracles/self_symbols.tsv	00452335<TAB>?TransferBinaryIn_00452335@@YGXPAVCMemoryDataInputStream@@PAUSPersistValue4@@@Z<TAB>RELOCATION_MATCH<TAB>TransferBinaryIn_00452335	00452335<TAB>?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00452335 _unattributed / TransferBinaryIn_00452335	00452335 CPersistTraits<CDefIndex> / TransferBinaryIn
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00452335 _unattributed::TransferBinaryIn_00452335 (old file: leave it, history)	new labels file of the kit: 00452335 CPersistTraits<CDefIndex>::TransferBinaryIn
+rebuild/oracles/self_symbols.tsv	(no line now)	only if the kit tool asks for one: the Leaf line carries the full name
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00464d23 _global / GFSerialiseVectorBinaryIn<float>	keep: the label already says the new name
+rebuild/oracles/self_symbols.tsv	004522f4<TAB>?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAPAUCShadowArg@@@Z<TAB>RELOCATION_MATCH<TAB>UpdateShadowScene	004522f4<TAB>??$Transfer@VCDefIndex@@@CPersistContext@@QAEXAAVCDefIndex@@@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004522f4 _global / PersistTransfer_004522f4	004522f4 CPersistContext / Transfer<CDefIndex>
+rebuild/oracles/self_symbols.tsv	004e8997<TAB>?TransferBinary_004e8997@CPersistContext@@QAEXPAUSValue@@@Z<TAB>RELOCATION_MATCH<TAB>TransferBinary_004e8997	004e8997<TAB>??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z<TAB>(status and leaf as fix.py writes them)
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004e8997 CPersistContext / TransferBinary_004e8997	004e8997 CPersistContext / TransferVector<CDefIndex>
+rebuild/oracles/reloc_bindings.tsv	?Handle@CLocalHolder@@QAEXPAX0@Z<TAB>00452335<TAB>004522f4	-
+rebuild/oracles/reloc_bindings.tsv	?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAUCMemoryDataInputStreamReader@@PAM@Z<TAB>0040efb0<TAB>00464d23	-
+rebuild/oracles/reloc_bindings.tsv	?resize@?$vector@M@std@@QAEXIABM@Z<TAB>00442770<TAB>00464d23	-
+rebuild/oracles/reloc_bindings.tsv	?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z<TAB>004e89f7<TAB>004e8997	-
+rebuild/oracles/reloc_bindings.tsv	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z<TAB>00452335<TAB>005cc1e8	-
+rebuild/oracles/descriptive_names.tsv	-	004522f4<TAB>??$Transfer@VCDefIndex@@@CPersistContext@@QAEXAAVCDefIndex@@@Z<TAB>one-source:landed siblings 00431020 00431061 (one-argument Transfer<T>)<TAB>one-argument form in no PDB name set; body and caller 00469ab3 agree
+rebuild/oracles/descriptive_names.tsv	-	004e8997<TAB>??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z<TAB>one-source:landed siblings 00464841 00464cbf (one-argument TransferVector<T>)<TAB>one-argument form in no PDB name set; callees 004e89c5 / 004e89f7 give T

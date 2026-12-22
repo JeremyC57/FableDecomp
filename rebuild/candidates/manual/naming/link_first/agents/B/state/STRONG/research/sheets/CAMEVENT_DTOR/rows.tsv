@@ -1,0 +1,10 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+00cb01b0	home EDIT	rebuild/src/compiled/00/cb/CActiveFile_OnReadFinished_00cb01b0.cpp	?OnReadFinished@@YIXPAUS@@@Z	??1CAMEvent@@QAE@XZ	-	/opt/fable_lane/sr/sheets/CAMEVENT_DTOR/src/00cb01b0.cpp	-	
+00ca6370	binder	rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp	??1CBaseRenderer@@UAE@XZ	same	-	-	-	binds 00cb01b0 under the right name: nothing
+00caf580	binder	rebuild/src/compiled/00/ca/CCmdQueue_CCmdQueue_00caf580.cpp	??1CCmdQueue@@UAE@XZ	same	-	-	-	binds 00cb01b0 under the right name: nothing
+012169c8	binder	rebuild/src/compiled/01/21/global_Unwind012169c8_012169c8.cpp	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	same	-	-	-	binds 00cb01b0 under the right name: nothing
+012169d3	binder	rebuild/src/compiled/01/21/global_Unwind012169d3_012169d3.cpp	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	same	-	-	-	binds 00cb01b0 under the right name: nothing
+012169f8	binder	rebuild/src/compiled/01/21/global_Unwind012169f8_012169f8.cpp	??1CBaseRenderer@@UAE@XZ	same	-	-	-	binds 00cb01b0 under the right name: nothing
+01216a03	binder	rebuild/src/compiled/01/21/global_Unwind01216a03_01216a03.cpp	??1CBaseRenderer@@UAE@XZ	same	-	-	-	binds 00cb01b0 under the right name: nothing
+01216a0e	binder	rebuild/src/compiled/01/21/global_Unwind01216a0e_01216a0e.cpp	??1CBaseRenderer@@UAE@XZ	same	-	-	-	binds 00cb01b0 under the right name: nothing
+01217281	binder	rebuild/src/compiled/01/21/global_Unwind01217281_01217281.cpp	??1CCmdQueue@@UAE@XZ	same	-	-	-	binds 00cb01b0 under the right name: nothing

@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00513160 | ?GetDef_00513160@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z | RELOCATION_MATCH | GetDef<CThingCreatureDef>	00513160 | ??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z | RELOCATION_MATCH | ??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	respell_batch writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00513160 CDefinitionManager / CDefinitionManager::GetDef<CThingCreatureDef>	00513160 module CDefinitionManager / name GetDef<CThingCreatureDef>	module / name (respell_batch / kitfin write catalog, manifest and labels; check only)

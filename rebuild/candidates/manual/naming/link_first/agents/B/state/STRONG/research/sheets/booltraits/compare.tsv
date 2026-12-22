@@ -1,0 +1,16 @@
+home	landed definer	spelling	what the source or object shows
+00403ff0	00677970	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+00403ff0	006c9490	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, DIFFERENT (size 472 v 521)
+00403ff0	007ae3d0	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+00403ff0	008315c0	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, DIFFERENT (size 472 v 521)
+00403ff0	00cdd050	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	object at HEAD compared with the home (screen, comdat_cmp): pickany, called by its own code, IDENTICAL
+00403ff0	00580194	?TransferIn@?$CPersistTraits@_N@@QAEXPAVCPersistContext@@PAVCStringParser@@PA_N@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+004115a0	00580194	??8?$CBasicString@D@@QBE_NPBD@Z	copy in the recipe object (pickany, not reached): bytes and targets DIFFERENT from retail 0x004115a0; already emitted at HEAD
+00403a10	00580194	?GetAsCharArray@CCharString@@QBEPBDXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00403a10; already emitted at HEAD
+00403ff0	00580194	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00403ff0; NEW in this row
+004292c0	007ae3d0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004292c0; NEW in this row
+00403a10	007ae3d0	?GetAsCharArray@CCharString@@QBEPBDXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00403a10; NEW in this row
+00403ff0	007ae3d0	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00403ff0; already emitted at HEAD
+007adb30	007ae3d0	?find@?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@_N@std@@@2@@2@ABVCCharString@@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x007adb30; already emitted at HEAD
+004046b0	007ae3d0	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004046b0; NEW in this row
+004047a0	007ae3d0	??1CStringParser@@UAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x004047a0; already emitted at HEAD

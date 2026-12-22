@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?sort@std@@YIXPAUTHitLocationIntersectionElement@@0UCHitLocationIntersectionLess@@@Z | 00818c20 | 008169b0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetPBestHitLocationFromList@@YIPAVCHitLocation@NHitLocations@@PAUTHitLocationIntersectionElement@@KPBVC3DVector@@PAV4@2@Z | 00815f00 | 008168b0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetPBestHitLocationFromList@@YIPAVCHitLocation@NHitLocations@@PAUTHitLocationIntersectionElement@@KPAVC3DVector@@11@Z | 00815f00 | 008169b0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetPBestHitLocationFromList@?A0x32c1ed83@@YIPAVCHitLocation@NHitLocations@@PBUTHitLocationIntersectionElement@1@KABVC3DVector@@AAV5@2@Z | 00815f00 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

@@ -1,0 +1,16 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	004cd9d0 ??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z	004cd9d0 ??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@IABV?$allocator@VCCharString@@@1@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004cd9d0 std::_Vector_base / std::_Vector_base::_Vector_base	004cd9d0 module / name of the new self	
+ghidra_out/labels_def37_2026-12-07.tsv	004cd9d0 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_Vector_base (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname3.tsv	004cd9d0 std::vector_ctor (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname3_revert.tsv	004cd9d0 FUN_004cd9d0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	004cd9d0 std::_Vector_base::_Vector_base (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0065e412 ?LowerBound@?$CVectorMap@KUSValue8@@V?$CKeyPairCompareLess@KUSValue8@@@@@@QAEPAU?$pair@KUSValue8@@@@ABK@Z	0065e412 ?LowerBound@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@std@@ABK@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0065e412 CVectorMap<unsigned_long / _global::CVectorMap<unsigned_long::LowerBound	0065e412 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0065e412 CVectorMap<unsigned_long::LowerBound (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?LowerBound@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@@ABK@Z <TAB> 0065e412 <TAB> 0065fba4	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	0066ecbe ?CTCEnemy_SetFaction@@YIPAVCTCEnemy@@PAV1@HHHH@Z	0066ecbe ??0?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@IABQBVCBase@NHeroInformationScreens@@ABV?$allocator@PBVCBase@NHeroInformationScreens@@@1@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0066ecbe CTCEnemy / CTCEnemy::SetFaction	0066ecbe module / name of the new self	
+rebuild/oracles/reloc_bindings.tsv	??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@IABQBVCBase@1@ABUCAllocator@1@@Z <TAB> 0066ecbe <TAB> 0066eab7	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	?LowerBound@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@std@@ABK@Z <TAB> 0065e412 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	??0?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@IABQBVCBase@NHeroInformationScreens@@ABV?$allocator@PBVCBase@NHeroInformationScreens@@@1@@Z <TAB> 0066ecbe <TAB> (one respelt row as witness)	new line

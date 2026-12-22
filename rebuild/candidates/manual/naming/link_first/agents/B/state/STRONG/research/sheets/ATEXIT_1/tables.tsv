@@ -1,0 +1,16 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	0122ad00 ?ClearCachedDefs@@YIXXZ	0122ad00 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0122ad00 _global / CTCInventoryItem::ClearCachedDefs	0122ad00 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0122ad00 CTCInventoryItem::ClearCachedDefs (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0122ad20 ?ClearCachedDefs@@YIXXZ	0122ad20 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0122ad20 _global / CTCInventoryItem::ClearCachedDefs	0122ad20 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0122ad20 CTCInventoryItem::ClearCachedDefs (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0122ad40 ?ClearCachedDefs@@YIXXZ	0122ad40 _$E2	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0122ad40 _global / CTCInventoryItem::ClearCachedDefs	0122ad40 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0122ad40 CTCInventoryItem::ClearCachedDefs (history: do not edit)	new labels line in the kit	
+rebuild/oracles/datum_witnesses.tsv	-	0122ad00 <TAB> 01436ed0 <TAB> ?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A <TAB> row_sha1 of thin file + owner (naming_status.row_sha1)	R1b
+rebuild/oracles/datum_witnesses.tsv	-	0122ad20 <TAB> 01436fb0 <TAB> ?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A <TAB> row_sha1 of thin file + owner (naming_status.row_sha1)	R1b
+rebuild/oracles/datum_witnesses.tsv	-	0122ad40 <TAB> 01437450 <TAB> ?LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A <TAB> row_sha1 of thin file + owner (naming_status.row_sha1)	R1b
+rebuild/oracles/nohome_copies.tsv (kit NOHOME_BOOK)	-	??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z <TAB> addr:00b496b0	slot 0 of vftable 0x012A20E4; home row leaf is the same ??_G but has no self_symbols line, as the four booked by P5C_HEAP_2
+rebuild/oracles/nohome_copies.tsv (kit NOHOME_BOOK)	-	??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z <TAB> addr:00b49710	slot 0 of vftable 0x012A20FC
+kit SELF_MULTI_OK.tsv / OPTION_S.tsv	-	_$E2 at 0122ad00 0122ad20 0122ad40; thin -> parent 012246e0 01224730 01224780	per-TU compiler name

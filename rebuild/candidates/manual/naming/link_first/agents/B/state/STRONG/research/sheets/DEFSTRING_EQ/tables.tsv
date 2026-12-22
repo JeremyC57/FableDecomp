@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	@helper_4b7980@4 | 004b7980 | 006a7c00	-	goes when its binder is respelt; the build writes the new pair
+rebuild/oracles/reloc_bindings.tsv	??8CDefString@NErase005dcf70@@QBE_NABUCCharString@1@@Z | 004b7980 | 005dcf70	-	goes when its binder is respelt; the build writes the new pair
+rebuild/oracles/reloc_bindings.tsv	?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z | 009d49b0 | 005dcf70	-	goes when its binder is respelt; the build writes the new pair

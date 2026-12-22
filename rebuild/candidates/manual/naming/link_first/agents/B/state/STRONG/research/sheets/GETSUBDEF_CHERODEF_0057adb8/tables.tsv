@@ -1,0 +1,5 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	0057adb8\t?ResetTrainingStatus@CTCHeroStats_Retail@@QAEXXZ\tRELOCATION_MATCH\tResetTrainingStatus	0057adb8\t?ResetTrainingStatus@CTCHeroStats@@QAEXXZ\tRELOCATION_MATCH\t?ResetTrainingStatus@CTCHeroStats@@QAEXXZ
+rebuild/build_candidates.ps1	0057adb8: Name = '-', Module = 'CTCHeroStats'	0057adb8: Name = CTCHeroStats::ResetTrainingStatus   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	0057adb8\tResetTrainingStatus\tCTCHeroStats	0057adb8: Name = CTCHeroStats::ResetTrainingStatus   (ORACLE_EDITS.tsv field name; now -)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QBE_NPAUCHeroDefPointer@@@Z\t00580034\t0057adb8	(remove: no landed row uses this spelling after the kit)

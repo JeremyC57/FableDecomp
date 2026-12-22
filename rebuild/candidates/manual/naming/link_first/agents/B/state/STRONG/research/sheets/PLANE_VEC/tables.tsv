@@ -1,0 +1,5 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	00a11210 ?UninitCopy_SElement16_00a11210@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z	00a11210 ??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a11210 _global / std::__uninitialized_copy<CPlane*,CPlane*>	00a11210 module / name of the new self	
+ghidra_out/labels_cleanup1_2026-10-28.tsv	00a11210 ??$__uninitialized_copy@PAVCPlane@@PAVCPlane@@@std@@YAPAVCPlane@@PAV1@0PAV1@U?$__false_type@std@@@Z (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a11210 std::__uninitialized_copy<CPlane*,CPlane*> (history: do not edit)	new labels line in the kit	

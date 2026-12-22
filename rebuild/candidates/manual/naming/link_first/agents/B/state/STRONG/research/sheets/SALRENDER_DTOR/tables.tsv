@@ -1,0 +1,25 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c554c0 | ??_GCSalRenderPanDelaySSE2@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c554c0 CVtable_012b8a64 / vfunc_0	00c554c0 CSalRenderPanDelaySSE2 / `scalar_deleting_destructor	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c554f0 | ??_GCSalRenderPanSSE2@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c554f0 CVtable_012b8a78 / vfunc_0	00c554f0 CSalRenderPanSSE2 / `scalar_deleting_destructor	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c55520 | ??_GCSalRenderDisableSSE2@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c55520 CVtable_012b8a8c / vfunc_0	00c55520 CSalRenderDisableSSE2 / `scalar_deleting_destructor	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c55550 | ??_GCSalRenderPanDelayMMX@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c55550 CVtable_012b8aa0 / vfunc_0	00c55550 CSalRenderPanDelayMMX / `scalar_deleting_destructor	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c55580 | ??_GCSalRenderPanMMX@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c55580 CVtable_012b8ab4 / vfunc_0	00c55580 CSalRenderPanMMX / `scalar_deleting_destructor	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00c555b0 | ??_GCSalRenderDisableMMX@@UAEPAXI@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c555b0 CVtable_012b8ac8 / vfunc_0	00c555b0 CSalRenderDisableMMX / `scalar_deleting_destructor	label
+rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_00c554e0@@YIXPAVCLandscapeBackgroundPatch@@@Z | 00c554e0 | 00c554c0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_00c55510@@YIXPAVCLandscapeBackgroundPatch@@@Z | 00c55510 | 00c554f0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_00c55540@@YIXPAVCLandscapeBackgroundPatch@@@Z | 00c55540 | 00c55520	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_00c55570@@YIXPAVCLandscapeBackgroundPatch@@@Z | 00c55570 | 00c55550	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_00c555a0@@YIXPAVCLandscapeBackgroundPatch@@@Z | 00c555a0 | 00c55580	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?CLandscapeBackgroundPatch_dtor_00c555d0@@YIXPAVCLandscapeBackgroundPatch@@@Z | 00c555d0 | 00c555b0	-	last binder respelt in this kit
+rebuild/oracles/descriptive_names.tsv	-	00c554c0 | ??_GCSalRenderPanDelaySSE2@@UAEPAXI@Z | one-source:gamecoda-sdk | GameCODA SDK 2.10 CODAApi.lib SalSw3DVoice.obj defines this symbol; slot 0 of vftable 0x012B8A64, calls the landed ??1CSalRenderPanDelaySSE2 0x00C554E0; no PDB name	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c554f0 | ??_GCSalRenderPanSSE2@@UAEPAXI@Z | one-source:gamecoda-sdk | GameCODA SDK 2.10 CODAApi.lib SalSw3DVoice.obj defines this symbol; slot 0 of vftable 0x012B8A78, calls the landed ??1CSalRenderPanSSE2 0x00C55510; no PDB name	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c55520 | ??_GCSalRenderDisableSSE2@@UAEPAXI@Z | one-source:gamecoda-sdk | GameCODA SDK 2.10 CODAApi.lib SalSw3DVoice.obj defines this symbol; slot 0 of vftable 0x012B8A8C, calls the landed ??1CSalRenderDisableSSE2 0x00C55540; no PDB name	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c55550 | ??_GCSalRenderPanDelayMMX@@UAEPAXI@Z | one-source:gamecoda-sdk | GameCODA SDK 2.10 CODAApi.lib SalSw3DVoice.obj defines this symbol; slot 0 of vftable 0x012B8AA0, calls the landed ??1CSalRenderPanDelayMMX 0x00C55570; no PDB name	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c55580 | ??_GCSalRenderPanMMX@@UAEPAXI@Z | one-source:gamecoda-sdk | GameCODA SDK 2.10 CODAApi.lib SalSw3DVoice.obj defines this symbol; slot 0 of vftable 0x012B8AB4, calls the landed ??1CSalRenderPanMMX 0x00C555A0; no PDB name	descriptive name
+rebuild/oracles/descriptive_names.tsv	-	00c555b0 | ??_GCSalRenderDisableMMX@@UAEPAXI@Z | one-source:gamecoda-sdk | GameCODA SDK 2.10 CODAApi.lib SalSw3DVoice.obj defines this symbol; slot 0 of vftable 0x012B8AC8, calls the landed ??1CSalRenderDisableMMX 0x00C555D0; no PDB name	descriptive name

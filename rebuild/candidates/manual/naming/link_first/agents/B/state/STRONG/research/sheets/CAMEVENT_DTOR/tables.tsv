@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00cb01b0 | ?OnReadFinished@@YIXPAUS@@@Z | RELOCATION_MATCH | OnReadFinished	00cb01b0 | ??1CAMEvent@@QAE@XZ | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00cb01b0 CFileInstaller::CActiveFile / OnReadFinished	00cb01b0 CAMEvent / CAMEvent	label
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00cb01b0 CFileInstaller::CActiveFile::OnReadFinished (old labels file: leave it)	new labels file of the kit	history

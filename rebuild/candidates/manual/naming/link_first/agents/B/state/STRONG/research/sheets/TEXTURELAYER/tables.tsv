@@ -1,0 +1,10 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	-	00720270 ??$__uninitialized_copy@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@00ABU__false_type@0@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00720270 std / std::__uninitialized_copy	00720270 module / name of the new self	
+rebuild/oracles/self_symbols.tsv	00720310 ?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	00720310 ??$__uninitialized_fill_n@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@IU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@IABU10@ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00720310 std / std::__uninitialized_fill_n	00720310 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00720310 std::__uninitialized_fill_n (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?_M_insert_overflow@CTextureLayerMap@@QAEXPAUCTextureLayerPair@@ABU2@ABU__false_type@@K_N@Z	still bound by 0071d3b0 0071dbd0
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?_M_insert_overflow@?$vector@V?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@V?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@IAEXPAV?$pair@JVCTextureLayer@CTCHeroMorph@@@2@ABV32@ABV__false_type@2@I_N@Z	still bound by 00721a50
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?_M_insert_overflow@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@QAEXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@ABU32@ABU__false_type@2@I_N@Z	still bound by 00721740
+rebuild/oracles/reloc_bindings.tsv	-	?_M_insert_overflow@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@IAEXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@ABU32@ABU__false_type@2@I_N@Z <TAB> 00721060 <TAB> (one respelt row as witness)	new line

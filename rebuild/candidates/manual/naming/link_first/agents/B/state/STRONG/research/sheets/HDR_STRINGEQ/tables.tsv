@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_audit.tsv	004115a0 | 004115a0 | MATCH | - | 0	004115a0 | keep	oracle line
+rebuild/oracles/reloc_bindings.tsv	004115a0 | ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z	004115a0 | ??8?$CBasicString@D@@QBE_NPBD@Z	goes when its last binder is respelt; line names row 004fe630
+rebuild/oracles/reloc_bindings.tsv	004115a0 | ?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z	004115a0 | ??8?$CBasicString@D@@QBE_NPBD@Z	goes when its last binder is respelt; line names row 006d41f0

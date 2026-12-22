@@ -1,0 +1,38 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	0059266b ??$__copy@PAUCContextSensitiveItem@@PAU1@H@std@@YIPAUCContextSensitiveItem@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z	0059266b ??$__copy@PAVCContextSensitiveItem@CTCInventory@@PAV12@H@std@@YIPAVCContextSensitiveItem@CTCInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0059266b std / std::__copy<CContextSensitiveItem*, CContextSensitiveItem*, int>	0059266b module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0059266b std::__copy<CContextSensitiveItem*, CContextSensitiveItem*, int> (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?Helper@CForwarder_00592d0a@@QAEPAXPAXABUSScalarTag@@J@Z <TAB> 0059266b <TAB> 00592d0a	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00722c90 ?Copy_GenerationPos_00722c90@@YIPAUCGenerationPos@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00722c90 ??$__copy@PBVCGenerationPos@CTCSmokeGenerator@@PAV12@H@std@@YIPAVCGenerationPos@CTCSmokeGenerator@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00722c90 _global / _global::Copy_GenerationPos_00722c90	00722c90 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00722c90 _global::Copy_GenerationPos_00722c90 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00769c00 ?Copy_StringStringThing_00769c00@@YIPAUSStringStringThing@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00769c00 ??$__copy@PBUAttackParticleAndEndPoints@@PAU1@H@std@@YIPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00769c00 _global / _global::Copy_StringStringThing_00769c00	00769c00 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00769c00 _global::Copy_StringStringThing_00769c00 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0084f130 ?Move_CountedPointer_0084f130@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	0084f130 ??$__copy@PBV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0084f130 _global / _global::Move_CountedPointer_0084f130	0084f130 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0084f130 _global::Move_CountedPointer_0084f130 (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00a82000 ??$__copy@PAV?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@PAV12@H@std@@YIPAV?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAV10@00ABVrandom_access_iterator_tag@0@PAH@Z	00a82000 ??$__copy@PBU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@PAU12@H@std@@YIPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a82000 std / std::__copy	00a82000 module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a82000 std::__copy (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	00a82ac0 ??$__copy_ptrs@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PBV10@0PAV10@ABV__false_type@0@@Z	00a82ac0 ??$__copy_ptrs@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PBV10@0PAV10@ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00a82ac0 std / std::__copy_ptrs	00a82ac0 module / name of the new self	
+ghidra_out/labels_forge_autoname3.tsv	00a82ac0 Vector_AssignUninit_DestroyElements (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname3_revert.tsv	00a82ac0 FUN_00a82ac0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00a82ac0 std::__copy_ptrs (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$_M_allocate_and_copy@PBVC3DVector@@@?$vector@VC3DVector@@@std@@QAEPAVC3DVector@@IPBV2@0@Z <TAB> 0075b800 <TAB> 0075b8d0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	00592d0a ?Forward_CForwarder_00592d0a@CForwarder_00592d0a@@QAEPAXPAX0@Z	00592d0a ??$__copy_ptrs@PAVCContextSensitiveItem@CTCInventory@@PAV12@@std@@YIPAVCContextSensitiveItem@CTCInventory@@PAV12@00ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00592d0a _unattributed / _unattributed::Forward_CForwarder_00592d0a	00592d0a module / name of the new self	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00592d0a _unattributed::Forward_CForwarder_00592d0a (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	0075b8d0 ??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z	0075b8d0 ??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0075b8d0 std::vector / std::vector::operator=	0075b8d0 module / name of the new self	
+ghidra_out/labels_forge_autoname.tsv	0075b8d0 Std_Vector_Assign (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname_revert.tsv	0075b8d0 FUN_0075b8d0 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0075b8d0 std::vector::operator= (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z <TAB> 0075b8d0 <TAB> 00764e90	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??4CPointVector@@QAEAAU0@ABU0@@Z <TAB> 0075b8d0 <TAB> 00762e10	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z <TAB> 0075b8d0 <TAB> 00b21dd0	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ??4CElement12_0076b320@@QAEAAU0@ABU0@@Z	still bound by 0076bac0
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ??4?$vector@UAttackParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z	still bound by 007674a0
+rebuild/oracles/reloc_bindings.tsv	-	??$_M_allocate_and_copy@PBVC3DVector@@@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPBV2@0@Z <TAB> 0075b800 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	??4?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z <TAB> 0076b320 <TAB> (one respelt row as witness)	new line

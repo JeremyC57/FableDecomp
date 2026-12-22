@@ -1,0 +1,11 @@
+home	landed definer	spelling	what the source or object shows
+006f0640	006f3c20	?__copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	row is EDITED in this kit: compare its NEW object with the new home
+006f14a0	006f3c20	?__uninitialized_copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@@@Z	row is EDITED in this kit: compare its NEW object with the new home
+006f2b00	006f3c20	?_Destroy@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	row is EDITED in this kit: compare its NEW object with the new home
+006eff60	006f10f0	??0CProng@@QAE@ABU0@@Z	edited by B_CAMERATAG_1
+006eff60	006f1180	??0CProng@@QAE@ABU0@@Z	edited by B_CAMERATAG_1
+006eff60	006f14a0	??0CProng@@QAE@ABU0@@Z	row is EDITED in this kit: compare its NEW object with the new home
+006eff60	006f15e0	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z	own row-local models with C3DVector under #pragma pack(1), speed mode, plain copy constructor; B_CAMERATAG_1 covers this home and lists its emitters in logs/emitters.txt: read its result there
+006eff60	006f4d00	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z	edited by B_CAMERATAG_1 (it made the copy IDENTICAL)
+006f20a0	006f4d00	??0?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z	shared header body (stlport/fable_map.h, engine/CCombatantInfo.h), speed mode. DIFFERENT: 109 v 104 bytes (read from an object of HEAD's source): the shared copy constructor is expanded with another loop there
+006eff60	006f3c20 + 006f14a0 + 006f20a0	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z	the recipes newly emit this pick-any copy (shared header, packed C3DVector, CIntelligentPointer copy): compare with 006eff60 as B_CAMERATAG_1 lands it

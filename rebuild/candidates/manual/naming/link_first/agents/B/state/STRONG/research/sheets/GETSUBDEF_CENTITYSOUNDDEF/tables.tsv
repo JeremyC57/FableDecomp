@@ -1,0 +1,14 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	007c04a0\t?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@@QAEXXZ\tRELOCATION_MATCH\tUpdateCreatureAwarenessOfMe	007c04a0\t?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ\tRELOCATION_MATCH\t?UpdateCreatureAwarenessOfMe@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+rebuild/build_candidates.ps1	007c04a0: Name = '-', Module = 'CTCShotDefinitionBase'	007c04a0: Name = NThingShot::CTCShotDefinitionBase::UpdateCreatureAwarenessOfMe   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	007c04a0\tUpdateCreatureAwarenessOfMe\tCTCShotDefinitionBase	007c04a0: Name = NThingShot::CTCShotDefinitionBase::UpdateCreatureAwarenessOfMe   (ORACLE_EDITS.tsv field name; now -)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CThingCreatureDef@@QAE_NPAV?$CDefPointer@UCCreatureSoundSubDef@@@@@Z\t0065f604\t00665f90	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@UCSoundPlayerDef@@@@@Z\t0065f604\t0066b040	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z\t0065f604\t006e0be0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?RemoveDependentThing@CTCDependentThings@@QAEXPAVCThing@@@Z\t0071a940\t006e0be0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	(none)	?SetParticleAsAttached@CTCParticleAttachmentTracker@@QAEXAAVCThing@@@Z\t0071a940\t006e0be0   (add only if the build asks; it equals the self of 0071a940)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAUCSoundDefPtr@@@Z\t0065f604\t007c04a0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?PlaySound@CTCAI@@QAEXABEABVCSoundInit@@JJ@Z\t0066ace0\t007c04a0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABUCThingFilter_All@@AAUCThingVector@@@Z\t007197c0\t007c04a0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCThingVector@@@Z\t00725f10\t007c04a0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z\t00669580\t008ddd70	(KEEP: still used by 00845350 008455c0 008b74d0 008b8d30 008c0ea0 008c4170 008c8180 008c8380 008c8550 008c87a0 008c9fe0 008cb940 ...)

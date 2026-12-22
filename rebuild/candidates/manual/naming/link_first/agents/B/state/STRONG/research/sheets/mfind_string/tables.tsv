@@ -1,0 +1,23 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	0042bef2 <TAB> _SetMiniMapRegionExitTextOffsetX@8 <TAB> RELOCATION_MATCH <TAB> SetMiniMapRegionExitTextOffsetX	0042bef2 <TAB> ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z <TAB> RELOCATION_MATCH <TAB> ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z	self
+rebuild/build_candidates.ps1	Address 0042bef2: Module = 'CRegion'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/self_symbols.tsv	00666850 <TAB> ?vfunc_71@CThingPlayerCreature@@QAEPAXJ@Z <TAB> RELOCATION_MATCH <TAB> vfunc_71	00666850 <TAB> ?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z <TAB> RELOCATION_MATCH <TAB> ?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z	self
+rebuild/build_candidates.ps1	Address 00666850: Module = 'CThingPlayerCreature'	module of the new self	check only: earlier kits left CATALOG_EDITS empty unless the gate asked
+rebuild/oracles/reloc_bindings.tsv	?find@CStringMap@@QAEPAUSStringNode@@ABVCCharString@@@Z <TAB> 0042b467 <TAB> 009d4f90	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?find@CSubDefMap@@QAEPAUSSubDefMapNode@@J@Z <TAB> 0042b467 <TAB> 00666850	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?Helper592f92_0042b467@@YGHH@Z <TAB> 0042b467 <TAB> 0042bef2	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?find@CCharStringLongMap@@QAEPAUSGraphicNode@@ABVCCharString@@@Z <TAB> 0042b467 <TAB> 005beb57	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?find@CNameIndexMap@@QAEPAUCNameIndexNode@@ABVCCharString@@@Z <TAB> 0042b467 <TAB> 0098a9a0	-	goes when its last binder is respelt
+rebuild/oracles/reloc_bindings.tsv	?g_emptyString@@3QBDB <TAB> 0129aaf4 <TAB> 009d4f90	-	goes when its last binder is respelt -- KEEP while 009cc750 still binds it
+rebuild/oracles/reloc_bindings.tsv	??ACStringMap@@QAEAAJABVCCharString@@@Z <TAB> 00519230 <TAB> 009d4f90	-	goes when its last binder is respelt
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	label lines of 0042bef2 00666850	none	leave: landed B_STRONG kits edit no label file (LABELS.tsv empty); the build says if one is needed
+rebuild/include/stlport/fable_map.h:1373	// (both inline; retail calls the tree's _M_find<CCharString> 0x0042B467 on CSoundThemeDef::AtmosGroupMap and compares the node	keep	information
+rebuild/include/engine/CPlayerGuiDef.h:1011	// _Rb_tree<CCharString,...>::_M_find<CCharString> 0x0042B467 and reads the mapped long at node +0x14; the CPlayerGuiDef binder	keep	information
+rebuild/include/stlport/fable_map.h:1507	// speed-mode pick-any copy, while retail's linker kept the 21-byte size-mode copy 0x0042BEF2. Needs fable_string.h first, no use of	comment names the address: keep	information
+rebuild/include/stlport/fable_map.h:1623	// Both native caller 0064AA28 and the 20-byte 0042BEF2 copy call the same tree search.	comment names the address: keep	information
+rebuild/include/engine/CThingCreatureBase.h:763	virtual unsigned long GetPhonemeAnim(const CCharString&) const;      // slot 71, 0x00666850	comment names the address: keep	information
+rebuild/include/engine/CDefPointer.h:235	// Opt-in (row 0x00666850 CThingCreatureBase::GetPhonemeAnim), the _CDEFCLASSBASE_RELEASE_SIZE_BODY device for CDefPointer<const	comment names the address: keep	information
+rebuild/include/engine/NInventory_CTCInventoryBase.h:584	// ?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z, out of line in retail at 0x005BEB57 (`push region ; mov ecx,this ;	keep	information
+rebuild/include/engine/NInventory_CTCInventoryBase.h:586	unsigned long GetMiniMapGraphic(CRegion& region) const;                                     // 0x005BEB57	keep	information
+rebuild/include/stlport/fable_map.h:1505	// Opt-in (row 0x0098A9A0 CShaderRenderManager::CreatePixelShader), the _MAP_FIND_ULONG_LONG_SIZE_BODY device for the const	keep	information
+rebuild/include/engine/CShaderRenderManager.h:669	CPixelShader CreatePixelShader(const CArray<unsigned long>&, const CArray<CCharString>&, const CCharString&);   // 0x0098A9A0	keep	information

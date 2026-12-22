@@ -1,0 +1,9 @@
+home	definer	spelling	result
+004b74e0	004afd80	??$__find@PBQBVCRegion@@PBV1@@std@@YIPBQBVCRegion@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z	edited here by a DRAFT that was never compiled: compare after the build; landed copy today pickany, called: IDENTICAL
+004b74e0	004b01b0	??$__find@PBQBVCRegion@@PBV1@@std@@YIPBQBVCRegion@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z	edited here by a DRAFT that was never compiled: compare after the build; landed copy today pickany, called: IDENTICAL
+004b74e0	004afdd0	?Find_004b74e0@@YIPAUSMemberEntry_004afdd0@@PAU1@0ABU1@ABUrandom_access_iterator_tag_004afdd0@@@Z	edited here; recipe copy: pickany, IDENTICAL, home object strong (p9_b6/screen/obj/004b74e0.obj)
+004b7550	004b3860	?FindRegion@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z	edited here; recipe copy: pickany, IDENTICAL, home object strong (p9_b6/screen/obj/004b7550.obj)
+004ba640	004b3860	?_M_insert_overflow@CRegionVector@@QAEXPAPBVCRegion@@ABQBV2@ABU__true_type@@I_N@Z	edited here; recipe copy: pickany, IDENTICAL, home object pickany (p9_b6/screen/obj/004ba640.obj)
+004afd80	004b01b0	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z	edited here by a DRAFT that was never compiled: compare after the build
+0041c7c0	004afdd0	??9_List_iterator_base@std@@QBE_NABU01@@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | unreferenced
+0041c7a0	004afdd0	?_M_incr@_List_iterator_base@std@@QAEXXZ	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | unreferenced

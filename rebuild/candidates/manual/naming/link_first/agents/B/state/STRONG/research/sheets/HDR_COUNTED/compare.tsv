@@ -1,0 +1,24 @@
+home	landed definer	spelling	what the source or object shows
+005c04bf	005bf00b	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c0e41	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c12a1	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c1390	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c1946	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c19a3	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: some headers included below the size pragma (fable_string.h CGameDefinitionManager.h CMemoryDataInputStream.h fable_containers.h CCountedPointer.h); not measured
+005c04bf	005c20d8	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c2118	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c2831	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; measured equal (44 bytes)
+005c04bf	005c2a5c	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: size pragma still on at the end of the file, template instances take it; not measured
+005c04bf	005c2aa9	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c2ad8	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: some headers included below the size pragma (CMemoryDataInputStream.h CCountedPointer.h); not measured
+005c04bf	005bf91a	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005bf969	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c08e6	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c18c6	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: header included below the size pragma; not measured
+005c04bf	005c1ecc	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	HDR size: some headers included below the size pragma (stddef.h CCountedPointer.h); not measured
+0098ba10	0098b860	?DeleteData@?$CCountedPointer@VCShaderResource@@@@SIXPAX@Z	HDR speed; measured DIFFERENT (8 v 11 bytes)
+00443540	00444130	?DeleteData@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@SIXPAX@Z	HDR speed; not measured
+00443540	0043b570	?DeleteData@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@SIXPAX@Z	HDR speed; not measured
+004da6f7	007f2dc0	??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ	HDR speed; not measured
+004da6f7	007f3e90	??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ	HDR speed; not measured
+004da6f7	007f47f0	??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ	HDR speed; not measured

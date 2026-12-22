@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?_M_insert_overflow@CCoinVector@@QAEXPAVCoin@@ABV2@ABUSScalarTag@@K_N@Z | 008f0450	-	last binder respelt in this kit
+rebuild/oracles/self_symbols.tsv	008efa00 | ?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z | RELOCATION_MATCH | AddNewCoin	008efa00 | ?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC3DVector@@@Z | RELOCATION_MATCH | ?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC3DVector@@@Z	the builder writes it from SELF.tsv
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	008efa00 CTCTavernGameCoinBase / CTCTavernGameCoinBase::AddNewCoin	008efa00 CTCTavernGameCoinBase::AddNewCoin	function name column only; file path stays

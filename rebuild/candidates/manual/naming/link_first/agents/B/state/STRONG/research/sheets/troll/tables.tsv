@@ -1,0 +1,8 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/reloc_bindings.tsv	?SetValue@CTCDriverED@@QAEXJ@Z\t007fd3d0\t008c6b20	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z\t007fd4b0\t008c6b20	(KEEP: still used by 008f5220)
+rebuild/oracles/reloc_bindings.tsv	?CreateThing@@YIPAVCThing@@JPBVC3DVector@@@Z\t0080c460\t008c6b20	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z\t0080cbf0\t008c6b20	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollGroundPoundDef@@@@@Z\t008c79b0\t008c6b20	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z\t008c78f0\t008c74f0	(remove: no landed row uses this spelling after the kit)
+rebuild/oracles/reloc_bindings.tsv	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollThrowDef@@@@@Z\t008c78f0\t0094d680	(remove: no landed row uses this spelling after the kit)

@@ -1,0 +1,2 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/reloc_bindings.tsv	?GetPotentialCriteriaStrings@CTCSoundPlayer@@QAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z\t0066bc10\t0066bdf0	(remove: no landed row uses this spelling after the kit)

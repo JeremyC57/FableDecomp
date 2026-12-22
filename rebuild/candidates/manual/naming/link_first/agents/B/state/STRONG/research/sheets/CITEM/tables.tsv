@@ -1,0 +1,15 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	(no line now)	only if the kit tool asks for one: the Leaf line carries the full name
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005c1121 _global / _global::ForEachElem0x14_operator__005c1121	005c1121 std::fill
+ghidra_out/labels_landed_names_2026-10-24.tsv	005c1121 _global::ForEachElem0x14_operator__005c1121 (old file: leave it, history)	new labels file of the kit: 005c1121 std::fill
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	005c1121 _global::ForEachElem0x14_operator__005c1121 (old file: leave it, history)	new labels file of the kit: 005c1121 std::fill
+rebuild/oracles/reloc_bindings.tsv	005c1121 ?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z	??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z   (line names row 005c2831)
+rebuild/oracles/self_symbols.tsv	005c135e<TAB>??$__copy_backward@PAUCItem_Assignable@@PAU1@H@std@@YIPAUCItem_Assignable@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z	005c135e<TAB>??$__copy_backward@PAVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+rebuild/oracles/reloc_bindings.tsv	005c135e ?Helper@CForwarder_005c1489@@QAEPAXPAXABUSScalarTag@@J@Z	??$__copy_backward@PAVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z   (line names row 005c1489)
+rebuild/oracles/reloc_bindings.tsv	005c135e ?__copy_backward@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy_backward@PAVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z   (line names row 005c2831)
+rebuild/oracles/self_symbols.tsv	005c1489<TAB>?Forward_CForwarder_005c1489@CForwarder_005c1489@@QAEPAXPAX0@Z	005c1489<TAB>??$__copy_backward_ptrs@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005c1489 _unattributed / _unattributed::Forward_CForwarder_005c1489	005c1489 std::__copy_backward_ptrs
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	005c1489 _unattributed::Forward_CForwarder_005c1489 (old file: leave it, history)	new labels file of the kit: 005c1489 std::__copy_backward_ptrs
+rebuild/oracles/self_symbols.tsv	005c2831<TAB>?_M_fill_insert@CItemVector@@QAEXPAVCItem@NInventory@@IABV23@@Z	005c2831<TAB>?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXPAVCItem@NInventory@@IABV34@@Z
+ghidra_out/labels_forge_autoname3.tsv	005c2831 STL_VectorInsertRange (old file: leave it, history)	new labels file of the kit: 005c2831 std::vector<NInventory::CItem>::_M_fill_insert
+ghidra_out/labels_forge_autoname3_revert.tsv	005c2831 FUN_005c2831 (old file: leave it, history)	new labels file of the kit: 005c2831 std::vector<NInventory::CItem>::_M_fill_insert

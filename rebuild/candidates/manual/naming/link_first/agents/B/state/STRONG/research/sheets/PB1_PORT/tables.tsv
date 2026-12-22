@@ -1,0 +1,20 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00437a30 | ?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00437a30 _global / Forward_ToggleFlash_via0x1d8_00437a30	00437a30 CPlayerGui / FlashQuickAccessDPadIcon	label
+rebuild/oracles/self_symbols.tsv	00643fe4 | ?fn_00643fe4@@YIXPAUDF@@HHD@Z | MATCH | ToggleFlash	00643fe4 | ?ToggleFlash@CDrawQuickAccessIcons@NPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z | MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00643fe4 NPlayerGui::CDrawQuickAccessIcons / ToggleFlash	00643fe4 NPlayerGui::CDrawQuickAccessIcons / ToggleFlash	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	005819a7 | ?UseQuickAccessExpressionInCutscene@CTCInventory@@QAEXJ@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	005819a7 _global / Nop_ret4_005819a7	005819a7 CTCInventory / UseQuickAccessExpressionInCutscene	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00697b60 | ?SetLeftStickLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00697b60 _global / Forward_OnEngineSurveyLMBHeld_via0x98_00697b60	00697b60 CGameCameraManager / SetLeftStickLookAroundVector	label
+rebuild/oracles/self_symbols.tsv	(no line at HEAD)	00733180 | ?IsInMeleeAsAttacked@CTCCombat@@QBE_NXZ | status as built | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00733180 _global / Forward_IsCombatant_via0x24_00733180	00733180 CTCCombat / IsInMeleeAsAttacked	label
+rebuild/oracles/reloc_bindings.tsv	?Run_00643fe4@Sub@@QAEXXZ | 00643fe4 | 00437a30	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?UseQuickAccessItemInCutscene@CTCInventory@@QAEXJ@Z | 005819a7 | 0062ad90	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?SetFirstPersonLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z | 00697b60 | 0068d700	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?ToggleFlash@CDrawQuickAccessIcons@NPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z | 00643fe4 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?UseQuickAccessExpressionInCutscene@CTCInventory@@QAEXJ@Z | 005819a7 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?SetLeftStickLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z | 00697b60 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/include/engine/CPlayerGui.h	-	#ifdef FABLE_RETAIL_CPLAYERGUI_FLASHDPADICON | public: | void FlashQuickAccessDPadIcon(enum EXboxControllerButton button, bool flash);   // 0x00437A30 | #endif, behind the HP13_DECLS block; `enum EXboxControllerButton;` forward declared under the same opt-in above the class	declaration only
+rebuild/include/engine/NPlayerGui_CDrawQuickAccessIcons.h	-	#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_TOGGLEFLASH | void ToggleFlash(EXboxControllerButton button, bool flash);   // 0x00643FE4 | #endif, behind the HP15_DECLS block	declaration only
+rebuild/include/engine/CTCCombat.h	-	#ifdef FABLE_RETAIL_CTCCOMBAT_ISINMELEEASATTACKED | bool IsInMeleeAsAttacked() const;   // 0x00733180 | #endif, in front of the ISINMELEE block	declaration only

@@ -1,0 +1,26 @@
+home	landed definer	spelling	what the source or object shows
+007923c0	0078fd60	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	HDR speed; not measured
+007923c0	00795300	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	HDR speed; not measured
+007923c0	007be0f9	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	HDR size: some headers included below the size pragma (fable_string.h CDefClassBase.h CDefPointer.h CGameDefinitionManager.h CMessageEventDef.h ETCInterfaceType.h CVectorMap.h); not measured
+007923c0	00832e60	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	HDR speed; not measured
+007923c0	00849140	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	HDR speed; not measured
+007923c0	00936c70	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	HDR speed; not measured
+007923c0	009378f0	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	HDR speed; not measured
+007923c0	00958840	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	HDR speed; not measured
+007923c0	0097fea0	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	HDR speed; not measured
+00789238	0078d250	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR speed; not measured
+00789238	0078fd60	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR speed; not measured
+00789238	00795300	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR speed; not measured
+00789238	007a4660	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR speed; not measured
+00789238	007a56b0	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR speed; not measured
+00789238	007a7d20	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR speed; not measured
+00789238	007c3220	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR size: some headers included below the size pragma (CHitParameters.h); measured equal (178 bytes)
+00789238	007c81f0	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR size: some headers included below the size pragma (CHitParameters.h); not measured
+00789238	00854dd0	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR speed; not measured
+00789238	008dcc80	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	HDR speed; measured equal (178 bytes)
+0065f7b4	00659c7e	??$GetSubDef@VCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z	HDR size: size pragma still on at the end of the file, template instances take it; not measured
+0065f7b4	007b7140	??$GetSubDef@$$CBVCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z	OWN speed; not measured
+0065f7b4	00943cf0	??$GetSubDef@VCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z	HDR speed; not measured
+008e3240	008dd7e0	??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThunderBattleDef@@@@@Z	HDR speed; measured equal (182 bytes)
+008e3240	00909070	??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThunderBattleDef@@@@@Z	HDR speed; not measured
+008e3240	0096c2e0	??$GetSubDef@UCThunderDef@@@CDefClassBase@@QAE_NPAPAUCThunderDef@@@Z	OWN speed; measured DIFFERENT (29 v 182 bytes)

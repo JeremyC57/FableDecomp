@@ -1,0 +1,22 @@
+home	landed definer	spelling	what the source or object shows
+006f0e10	006ed270	?GetDef@CDefinitionManager@@QAE_NABVCCharString@@AAUCAttackPatternPointer@@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+006f0ef0	006ec4f0	?GetDef@CDefManager@@QAEXJPAV?$CDefPointer@VCCombatSequenceDef@@@@@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+006f42e0	006ec4f0	?_M_insert_overflow@CSequenceVector@@QAEXPAUCSequencePointer@@ABU2@ABU__false_type@@K_N@Z	recipe object against the home object (comdat_cmp, read): IDENTICAL [EDITED in this kit: compare the new object]
+006ee280	006f0e10	?Release@?$CDefPointer@$$CBVCAttackPatternDef@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x006ee280; NEW in this row
+006ee200	006f0ef0	?Release@?$CDefPointer@$$CBVCCombatSequenceDef@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x006ee200; NEW in this row
+00405c10	006ec4f0	??2@YAPAXIPAX@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00405c10; already emitted at HEAD
+0041c820	006ec4f0	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x0041c820; NEW in this row
+00415d70	006ec4f0	?GetString@CDefString@@QBE?AVCCharString@@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00415d70; NEW in this row
+006eec90	006ec4f0	??1?$CCountedPointer@VCCombatSequenceBase@@@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x006eec90; NEW in this row
+006ee200	006ec4f0	?Release@?$CDefPointer@$$CBVCCombatSequenceDef@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x006ee200; NEW in this row
+006ee3d0	006ec4f0	?DeleteData@?$CCountedPointer@VCCombatSequenceBase@@@@SIXPAX@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006ee3d0; NEW in this row
+006ef3d0	006ec4f0	??1?$CDefPointer@$$CBVCCombatSequenceDef@@@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x006ef3d0; NEW in this row
+006ef6f0	006ec4f0	??0?$CCountedPointer@VCCombatSequenceBase@@@@QAE@PAVCCombatSequenceBase@@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x006ef6f0; NEW in this row
+006efe50	006ec4f0	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCCombatSequenceBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@IABV1@ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006efe50; NEW in this row
+006f2300	006ec4f0	??$__destroy_aux@PAV?$CCountedPointer@VCCombatSequenceBase@@@@@std@@YIXPAV?$CCountedPointer@VCCombatSequenceBase@@@@0ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006f2300; NEW in this row
+006f42e0	006ec4f0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCCombatSequenceBase@@@@ABV3@ABU__false_type@2@I_N@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006f42e0; NEW in this row
+0041c820	006ed270	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x0041c820; already emitted at HEAD
+006ee280	006ed270	?Release@?$CDefPointer@$$CBVCAttackPatternDef@@@@QAEXXZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x006ee280; NEW in this row
+00526120	006ed270	??R?$less@_K@std@@QBE_NAB_K0@Z	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x00526120; already emitted at HEAD
+006ef460	006ed270	??1?$CDefPointer@$$CBVCAttackPatternDef@@@@QAE@XZ	copy in the recipe object (pickany, not reached): bytes and targets equal retail 0x006ef460; NEW in this row
+006f0250	006ed270	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006f0250; already emitted at HEAD

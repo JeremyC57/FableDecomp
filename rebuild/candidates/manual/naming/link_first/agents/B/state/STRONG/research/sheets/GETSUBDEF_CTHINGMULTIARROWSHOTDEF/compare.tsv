@@ -1,0 +1,14 @@
+home	landed_definer	spelling	what_is_known
+007be7ea	007bcf7f	??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z	HEAD object of 007bcf7f v home at HEAD: pickany called IDENTICAL
+007be7ea	007bdd77	??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z	HEAD object of 007bdd77 v home at HEAD: strong called STRONG COPY body IDENTICAL ; this row is edited in the kit, compare its new object
+007be7ea	007c1000	??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z	HEAD object of 007c1000 v home at HEAD: pickany called IDENTICAL
+007be7ea	007c22f0	??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z	HEAD object of 007c22f0 v home at HEAD: pickany called IDENTICAL
+007be7ea	007bd2a7 (recipe object)	??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z	NEW pickany copy; home is strong (HEAD object); comdat_cmp v HEAD home: IDENTICAL BODY; bytes equal retail (162)
+0048550c	007bd2a7 (recipe object)	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)
+00485033	007bd2a7 (recipe object)	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	NEW pickany copy; home is pickany (HEAD object); comdat_cmp v HEAD home: IDENTICAL; bytes equal retail (24)
+004a9760	007bdd77 (recipe object)	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	differs from retail at HEAD and still differs in the recipe object (not reached by this kit, not made worse): list it in the README
+004a96f0	007bdd77 (recipe object)	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	differs from retail at HEAD and still differs in the recipe object (not reached by this kit, not made worse): list it in the README
+004a9710	007bdd77 (recipe object)	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	differs from retail at HEAD and still differs in the recipe object (not reached by this kit, not made worse): list it in the README
+00410de0	007bdd77 (recipe object)	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	differs from retail at HEAD and still differs in the recipe object (not reached by this kit, not made worse): list it in the README
+004118c0	007bdd77 (recipe object)	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	differs from retail at HEAD and still differs in the recipe object (not reached by this kit, not made worse): list it in the README
+004acb50	007bdd77 (recipe object)	??$GetTCDriver@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z	differs from retail at HEAD and still differs in the recipe object (not reached by this kit, not made worse): list it in the README

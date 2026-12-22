@@ -1,0 +1,4 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?GetRenderPositionForThing@@YI?AVC3DVector@@ABVCThing@@M@Z | 004bbf00 | 004bd2e0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?GetRenderPositionForThing@NGraphicAppearance@@YI?AVC3DVector@@ABVCThing@@M@Z | 004bbf00 | 004bc670	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetRenderPositionForThing@?A0xf1fed120@@YI?AVC3DVector@@ABVCThing@@M@Z | 004bbf00 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

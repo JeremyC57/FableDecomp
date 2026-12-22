@@ -1,0 +1,15 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	0082cb70 ??$__uninitialized_copy@PBVCMinimapData@@PAV1@@std@@YIPAVCMinimapData@@PBV1@0PAV1@ABU__false_type@0@@Z	0082cb70 ??$__uninitialized_copy@PAVCMinimapData@@PAV1@@std@@YIPAVCMinimapData@@PAV1@00ABU__false_type@0@@Z	self line
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0082cb70 std / std::__uninitialized_copy	0082cb70 module / name of the new self	
+ghidra_out/labels_forge_autoname2.tsv	0082cb70 StdVector_CopyDeep (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname2_revert.tsv	0082cb70 FUN_0082cb70 (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	0082cb70 std::__uninitialized_copy (history: do not edit)	new labels line in the kit	
+rebuild/oracles/self_symbols.tsv	-	0082c450 ??$_M_allocate_and_copy@PBW4MinimapTheme@CMinimapData@@@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEPAW4MinimapTheme@CMinimapData@@IPBW423@0@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0082c450 std::vector<CMinimapData::MinimapTheme> / std::vector<CMinimapData::MinimapTheme, std::allocator<CMinimapData::MinimapTheme>>::_M_allocate_and_copy<CMinimapData::MinimapTheme const *>	0082c450 module / name of the new self	
+ghidra_out/labels_familypass6_2026-10-27.tsv	0082c450 std::vector<CMinimapData::MinimapTheme>::_M_allocate_and_copy<const CMinimapData::MinimapTheme*> (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_forge_autoname_t5.tsv	0082c450 std_Move_UintVector_Copy (history: do not edit)	new labels line in the kit	
+ghidra_out/labels_leaf_sync_2026-10-31.tsv	0082c450 std::vector<CMinimapData::MinimapTheme, std::allocator<CMinimapData::MinimapTheme>>::_M_allocate_and_copy<CMinimapData::MinimapTheme const *> (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	?_M_allocate_and_copy@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEPAW4MinimapTheme@CMinimapData@@IPBW434@0@Z <TAB> 0082c450 <TAB> 0082c980	-	last binder respelt
+rebuild/oracles/reloc_bindings.tsv	-	line STAYS: ?InsertGrow@CRetailVector_CElement60_0082cac0@@QAEXPAUCElement60_0082cac0@@ABU2@ABUSScalarTag@@K_N@Z	still bound by 0082cea0
+rebuild/oracles/reloc_bindings.tsv	-	??$_M_allocate_and_copy@PBW4MinimapTheme@CMinimapData@@@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEPAW4MinimapTheme@CMinimapData@@IPBW423@0@Z <TAB> 0082c450 <TAB> (one respelt row as witness)	new line
+rebuild/oracles/reloc_bindings.tsv	-	?_M_insert_overflow@?$vector@VCMinimapData@@V?$allocator@VCMinimapData@@@std@@@std@@IAEXPAVCMinimapData@@ABV3@ABU__false_type@2@I_N@Z <TAB> 0082cd80 <TAB> (one respelt row as witness)	new line

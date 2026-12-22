@@ -1,0 +1,4 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+008c9c80	caller/binder EDIT	rebuild/src/compiled/00/8c/CCreatureActionHobbeSpellcasterFire_PerformAction_008c9c80.cpp	?PerformAction@CCreatureAction_HobbeSpellcasterFire@@UAEXXZ	same	008c9a40: ?AttachEffectToStaff@@YIPAVCThing@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> ?AttachEffectToStaff@?A0x6299766f@@YIPAVCThing@@AAVCThingCreatureBase@@ABVCCharString@@@Z	/opt/fable_lane/sr/sheets/STAFFEFFECT/src/008c9c80.cpp	-	CL:2026-12-22/B/claimed
+008c9a40	home	rebuild/src/compiled/00/8c/global_AttachEffectToStaff_008c9a40.cpp	?AttachEffectToStaff@?A0x6299766f@@YIPAVCThing@@AAVCThingCreatureBase@@ABVCCharString@@@Z	same	-	-	-	no edit: self is right at HEAD
+008c9ba0	binder	rebuild/src/compiled/00/8c/CCreatureActionHobbeSpellcasterAim_Initialise_008c9ba0.cpp	?Initialise@CCreatureAction_HobbeSpellcasterAim@@UAEXXZ	same	-	-	-	binds 008c9a40 under the right name: nothing

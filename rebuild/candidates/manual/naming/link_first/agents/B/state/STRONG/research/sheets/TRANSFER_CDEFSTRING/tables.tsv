@@ -1,0 +1,2 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?Transfer@CPersistContext@@QAEXAAVCDefString@@@Z | 0045228f | 00463bff	(stays)	still used by 007e1e30

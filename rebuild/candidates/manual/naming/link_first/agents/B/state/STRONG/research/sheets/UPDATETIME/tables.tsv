@@ -1,0 +1,3 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?GetUpdateTimeForThing@@YIMPAVCThing@@PAVCWorld@@@Z | 00787c62 | 007888b4	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetUpdateTimeForThing@?A0xbacf6676@@YIMABVCThing@@ABVCWorld@@@Z | 00787c62 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound

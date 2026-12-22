@@ -1,0 +1,11 @@
+home	definer	spelling	result
+005f9495	005eeff2	?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	EQUAL to retail (read from its landed object)
+005f9495	005f1b10	?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	edited in this kit, not compiled yet: compare after the trial
+005f9495	005f519f	?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	edited in this kit, not compiled yet: compare after the trial
+005f9495	005f6e40	?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	edited in this kit, not compiled yet: compare after the trial
+005f79bd	005eeff2	??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z	EQUAL to retail (read from its landed object)
+005f79bd	005f9633	?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PAW42@00ABU__false_type@1@@Z	edited in this kit, not compiled yet: compare after the trial
+005f79bd	005f9495	?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PBW42@0PAW42@ABU__false_type@1@@Z	edited in this kit, not compiled yet: compare after the trial
+005f7c13	005f9633	?__copy_backward@std@@YIPAW4EHeroAbility@@PAW42@00ABUrandom_access_iterator_tag@1@PAH@Z	edited in this kit, not compiled yet: compare after the trial
+005f8220	005eeff2	??$uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YIPAW4EHeroAbility@@PAW41@IABW41@@Z	EQUAL to retail (read from its landed object)
+005f8220	005f9633	?uninitialized_fill_n@std@@YIPAW4EHeroAbility@@PAW42@IABW42@@Z	edited in this kit, not compiled yet: compare after the trial

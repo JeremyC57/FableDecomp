@@ -1,0 +1,7 @@
+home	definer	spelling	result
+008cbff0	008cb940	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSummonerDef@@@@@Z	edited here; recipe copy: pickany, IDENTICAL, home object pickany (p9_b6/screen/obj/008cbff0.obj)
+008cbff0	008cb250	??$GetSubDef@VCSummonerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonerDef@@@@@Z	not edited; landed copy pickany, called: IDENTICAL (objects on disk)
+008cbf90	008cb940	??1?$CDefPointer@$$CBVCSummonerDef@@@@QAE@XZ	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | unreferenced
+004118c0	008cb940	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | unreferenced
+0040f020	008cb940	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@P	recipe copy pickany of another home: home object not on disk src says pick-any form | old | used
+008cbf60	008cb940	?Release@?$CDefPointer@$$CBVCSummonerDef@@@@QAEXXZ	recipe copy pickany of another home: home object not on disk src says pick-any form | NEW | unreferenced

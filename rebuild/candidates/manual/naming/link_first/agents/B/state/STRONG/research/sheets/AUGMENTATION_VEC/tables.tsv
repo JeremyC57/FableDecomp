@@ -1,0 +1,9 @@
+file	remove	add	note
+rebuild/oracles/self_symbols.tsv	-	0076bd70 ??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0076bd70 std / std::__destroy_aux	0076bd70 module / name of the new self	
+ghidra_out/labels_chunk271_corrections_2026-10-21.tsv	0076bd70 __destroy_aux (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$DestroyAux@U?$vector@UParticleAndEndPoints@@@@@@YIXPAU?$vector@UParticleAndEndPoints@@@@0ABUFalseType@@@Z <TAB> 0076bd70 <TAB> 007674a0	-	last binder respelt
+rebuild/oracles/self_symbols.tsv	-	0076bdd0 ??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z	no self line now
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0076bdd0 std / std::__destroy_aux	0076bdd0 module / name of the new self	
+ghidra_out/labels_chunk271_corrections_2026-10-21.tsv	0076bdd0 __destroy_aux (history: do not edit)	new labels line in the kit	
+rebuild/oracles/reloc_bindings.tsv	??$DestroyAux@U?$vector@UAttackParticleAndEndPoints@@@@@@YIXPAU?$vector@UAttackParticleAndEndPoints@@@@0ABUFalseType@@@Z <TAB> 0076bdd0 <TAB> 007674a0	-	last binder respelt

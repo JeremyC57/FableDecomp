@@ -1,0 +1,8 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+005b406d	home EDIT	rebuild/src/compiled/00/5b/CTCInventoryClothing_SetThingAsWearingSelectedClothes_005b406d.cpp	?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z	?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z	-	/opt/fable_lane/sr/sheets/CLOTHING_SETTHING/src/005b406d.cpp	-	same pointer in the same slot: no byte should move; CL:2026-12-22/B/claimed
+005b40e6	binder	rebuild/src/compiled/00/5b/CTCInventoryClothing_RemoveAllClothing_005b40e6.cpp	?RemoveAllClothing@CTCInventoryClothing@@QAEXXZ	same	-	-	-	binds 005b406d under the right name: nothing
+005b413d	binder/definer	rebuild/src/compiled/00/5b/CTCInventoryClothing_SetAsWearing_005b413d.cpp	?SetAsWearing@CTCInventoryClothing@@QAEXABVCCharString@@@Z	same	-	-	-	binds 005b406d under the right name: nothing; defines a copy of 005b406d
+005b4340	binder	rebuild/src/compiled/00/5b/CTCInventoryClothing_RemoveItemFromInventory_005b4340.cpp	?RemoveItemFromInventory@CTCInventoryClothing@@UAEXJJ@Z	same	-	-	-	binds 005b406d under the right name: nothing
+005b48a2	binder	rebuild/src/compiled/00/5b/CTCInventoryClothing_OnItemSelected_005b48a2.cpp	?OnItemSelected@CTCInventoryClothing@@UAEXJAA_N@Z	same	-	-	-	binds 005b406d under the right name: nothing
+005b4a6e	binder	rebuild/src/compiled/00/5b/CTCInventoryClothing_OnItemDeselected_005b4a6e.cpp	?OnItemDeselected@CTCInventoryClothing@@UAEXJAA_N@Z	same	-	-	-	binds 005b406d under the right name: nothing
+005b5be6	binder	rebuild/src/compiled/00/5b/CTCInventoryClothing_OnItemHighlighted_005b5be6.cpp	?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z	same	-	-	-	binds 005b406d under the right name: nothing

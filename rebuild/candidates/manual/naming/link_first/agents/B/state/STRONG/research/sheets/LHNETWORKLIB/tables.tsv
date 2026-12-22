@@ -1,0 +1,19 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	(no line now)	only if the kit tool asks for one: the Leaf line carries the full name
+rebuild/oracles/self_symbols.tsv	00777db0<TAB>?reserve@basic_string@std@@QAEXI@Z	00777db0<TAB>?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+ghidra_out/labels_forge_autoname.tsv	00777db0 CString_Reserve (old file: leave it, history)	new labels file of the kit: 00777db0 std::basic_string<char>::reserve
+ghidra_out/labels_forge_autoname_revert.tsv	00777db0 FUN_00777db0 (old file: leave it, history)	new labels file of the kit: 00777db0 std::basic_string<char>::reserve
+ghidra_out/labels_naming_wave1_2026-10-28.tsv	00777db0 std::basic_string<char,std::char_traits<char>,std::allocator<char> >::reserve (old file: leave it, history)	new labels file of the kit: 00777db0 std::basic_string<char>::reserve
+rebuild/oracles/reloc_bindings.tsv	00777db0 ?reserve@basic_string@std@@QAEXI@Z	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z   (line names row 00777f80)
+rebuild/oracles/reloc_bindings.tsv	00777db0 ?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z   (line names row 0083ebd0)
+rebuild/oracles/self_symbols.tsv	00841790<TAB>?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z	00841790<TAB>?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00841790 basic_string<char> / basic_string<char>::find	00841790 std::basic_string<char>::find
+ghidra_out/labels_forge_autoname2.tsv	00841790 StringSearch_FindPatternInRange (old file: leave it, history)	new labels file of the kit: 00841790 std::basic_string<char>::find
+ghidra_out/labels_forge_autoname2_revert.tsv	00841790 FUN_00841790 (old file: leave it, history)	new labels file of the kit: 00841790 std::basic_string<char>::find
+ghidra_out/labels_manifest_sync_2026-11-03.tsv	00841790 basic_string<char>::find (old file: leave it, history)	new labels file of the kit: 00841790 std::basic_string<char>::find
+rebuild/oracles/self_symbols.tsv	00777f80<TAB>?push_back@basic_string@std@@QAEXD@Z	00777f80<TAB>?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z
+ghidra_out/labels_forge_autoname2.tsv	00777f80 CCharString_PushBack_Char (old file: leave it, history)	new labels file of the kit: 00777f80 std::basic_string<char>::push_back
+ghidra_out/labels_forge_autoname2_revert.tsv	00777f80 FUN_00777f80 (old file: leave it, history)	new labels file of the kit: 00777f80 std::basic_string<char>::push_back
+rebuild/oracles/reloc_bindings.tsv	00777f80 ?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	?push_back@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z   (line names row 007748e0)
+rebuild/oracles/reloc_bindings.tsv	00840740 ?ReceiveResponseHeaders@LHHttp2@LHNetworkLib@@QAEJXZ	?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ   (line names row 0055fb80)
+rebuild/oracles/reloc_bindings.tsv	00840b60 ?ParseResponseLine@LHHttp2@LHNetworkLib@@QAEJPAUCHttpResponse@2@@Z	?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z   (line names row 0055fb80)

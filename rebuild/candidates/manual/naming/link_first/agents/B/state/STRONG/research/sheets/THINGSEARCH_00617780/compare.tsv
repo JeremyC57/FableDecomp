@@ -1,0 +1,13 @@
+home	landed definer	spelling	what the source or object shows
+00617780	005fc620	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z	IDENTICAL, called (B6 screen)
+00617780	00603000	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z	DIFFERENT, called (174 v 144 bytes, B6 screen): landed debt, this kit does not touch it
+00617780	005fd1d0	?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	row is EDITED in this kit: compare its NEW object with the new home
+006a80a0	0050a650	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	route 1 does not need it. Route 2: NOT COMPARED; shared engine/CThingFilter_HasTC.h body (return thing.HasTC(Type)), speed mode
+006a80a0	005fbea0	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	route 1 does not need it. Route 2: NOT COMPARED; shared engine/CThingFilter_HasTC.h body (return thing.HasTC(Type)), speed mode
+006a80a0	005fbfa0	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	route 1 does not need it. Route 2: NOT COMPARED; shared engine/CThingFilter_HasTC.h body (return thing.HasTC(Type)), speed mode
+006a80a0	005fc620	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	route 1 does not need it. Byte-equal to retail 006a80a0 (56 bytes, read from an object of HEAD's source)
+006a80a0	00603000	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	route 1 does not need it. Route 2: NOT COMPARED; shared engine/CThingFilter_HasTC.h body (return thing.HasTC(Type)), speed mode
+006a80a0	00606300	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	as 005fc620: byte-equal
+006a80a0	00617780	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	as 005fc620: byte-equal
+006a80a0	00783850	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	route 1 does not need it. Route 2: NOT COMPARED; own row-local class CThingFilter_HasTC, must be ported first
+006a80a0	00785620	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	route 1 does not need it. Route 2: NOT COMPARED; shared engine/CThingFilter_HasTC.h body (return thing.HasTC(Type)), speed mode

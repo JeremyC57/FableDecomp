@@ -1,0 +1,2 @@
+home	definer	spelling	source_shows	action
+0070aa50	0070b240	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@@@Z	line 44 #pragma auto_inline(off); line 63 #pragma auto_inline(on) | own bodies of: __false_type,CCompositeBlendDescVector,CEngineTextureDecal,allocator,_STLP_alloc_proxy,vector	edited in this kit: compare the NEW object with the new home object (no copy left = declaration only)

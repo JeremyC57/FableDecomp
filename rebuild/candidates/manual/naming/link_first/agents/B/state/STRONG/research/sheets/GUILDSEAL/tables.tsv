@@ -1,0 +1,4 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	(no line for this address)	0049c9b0\t?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z\tRELOCATION_MATCH\t?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z
+rebuild/build_candidates.ps1	0049c9b0: Name = '-', Module = 'CTCCoopSpirit'	0049c9b0: Name = CWorld::SetGuildSealRecallPos   (ORACLE_EDITS.tsv field name; now -)
+rebuild/manifest/functions.tsv	0049c9b0\tApplyMovementVector\tCTCCoopSpirit	0049c9b0: Name = CWorld::SetGuildSealRecallPos   (ORACLE_EDITS.tsv field name; now -)

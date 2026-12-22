@@ -1,0 +1,5 @@
+file	remove	add
+rebuild/oracles/self_symbols.tsv	(no line now)	only if the kit tool asks for one: the Leaf line carries the full name
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	0075d940 CTCCameraPointBuilding / GetOwnerBuilding	keep: the label already says the new name
+rebuild/oracles/reloc_bindings.tsv	?GetOwnerBuilding@CTCCameraPointBuilding@@QAE_NPAPBVCThing@@@Z<TAB>0075d940<TAB>0075daa0	-
+rebuild/oracles/reloc_bindings.tsv	(stays) ?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAJAAPBVCThing@@J_N@Z<TAB>00877c40<TAB>0075daa0	still bound by 007fbe50: point the row column at one of them

@@ -1,0 +1,6 @@
+file	remove	add
+rebuild/oracles/reloc_bindings.tsv	(stays) ??0CPointVector@@QAE@ABU0@@Z<TAB>006f0810<TAB>00762e10	still bound by 00762ab0 00b12ef0: point the row column at one of them
+rebuild/oracles/reloc_bindings.tsv	??4CPointVector@@QAEAAU0@ABU0@@Z<TAB>0075b8d0<TAB>00762e10	-
+rebuild/oracles/reloc_bindings.tsv	?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z<TAB>007624e0<TAB>00762e10	-
+rebuild/oracles/reloc_bindings.tsv	?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z<TAB>00762580<TAB>00762e10	-
+rebuild/oracles/reloc_bindings.tsv	?erase@CShapeVector@@QAEPAUCShapePointer@@PAU2@@Z<TAB>00764d10<TAB>00762e10	-

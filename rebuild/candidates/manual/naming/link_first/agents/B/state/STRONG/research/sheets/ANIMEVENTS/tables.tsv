@@ -1,0 +1,5 @@
+file	line to remove	line to add	note
+rebuild/oracles/reloc_bindings.tsv	?Resize@CThingPropertyDialog@@QAEXKABUSElement@@@Z | 006fcf90	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?resize@EventPairVector@NAnimationEvents@@QAEXKABUEventPair@2@@Z | 006fcf90	-	last binder respelt in this kit
+rebuild/oracles/self_symbols.tsv	006fd170 | ?SetAsAttachingWithMode@CThingPropertyDialog@@QAEXK@Z | RELOCATION_MATCH | SetAsAttachingWithMode	006fd170 | ?resize@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXI@Z | RELOCATION_MATCH | ?resize@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXI@Z	the builder writes it from SELF.tsv
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	006fd170 CThingPropertyDialog / CThingPropertyDialog::SetAsAttachingWithMode	006fd170 std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > >::resize	function name column only; file path stays
