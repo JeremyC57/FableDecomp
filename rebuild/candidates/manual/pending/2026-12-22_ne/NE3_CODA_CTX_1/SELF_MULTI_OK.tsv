@@ -1,0 +1,16 @@
+symbol	address	reason
+??0CCodaContext@@QAE@XZ	00c3d7d0	the function itself; the other addresses are its EH unwind funclet rows
+??0CCodaContext@@QAE@XZ	01214fa0	EH unwind funclet row that only includes the source of 0x00C3D7D0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??0SExpSpendUndo_00c3d7d0@@QAE@XZ; it makes no binding at its own address
+??0CCodaContext@@QAE@XZ	01214fa8	EH unwind funclet row that only includes the source of 0x00C3D7D0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??0SExpSpendUndo_00c3d7d0@@QAE@XZ; it makes no binding at its own address
+??0CCodaContext@@QAE@XZ	01214fb3	EH unwind funclet row that only includes the source of 0x00C3D7D0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??0SExpSpendUndo_00c3d7d0@@QAE@XZ; it makes no binding at its own address
+??0CCodaContext@@QAE@XZ	01214fbe	EH unwind funclet row that only includes the source of 0x00C3D7D0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??0SExpSpendUndo_00c3d7d0@@QAE@XZ; it makes no binding at its own address
+??1CCodaContext@@UAE@XZ	00c3cb30	the function itself; the other addresses are its EH unwind funclet rows
+??1CCodaContext@@UAE@XZ	01214f00	EH unwind funclet row that only includes the source of 0x00C3CB30: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CTCFishingSpot@@QAE@XZ; it makes no binding at its own address
+??1CCodaContext@@UAE@XZ	01214f08	EH unwind funclet row that only includes the source of 0x00C3CB30: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CTCFishingSpot@@QAE@XZ; it makes no binding at its own address
+??1CCodaContext@@UAE@XZ	01214f13	EH unwind funclet row that only includes the source of 0x00C3CB30: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CTCFishingSpot@@QAE@XZ; it makes no binding at its own address
+??1CCodaContext@@UAE@XZ	01214f1e	EH unwind funclet row that only includes the source of 0x00C3CB30: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CTCFishingSpot@@QAE@XZ; it makes no binding at its own address
+??1CCodaContext@@UAE@XZ	01214f29	EH unwind funclet row that only includes the source of 0x00C3CB30: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CTCFishingSpot@@QAE@XZ; it makes no binding at its own address
+??1CCodaEAX@@UAE@XZ	00c4f220	the function itself; the other addresses are its EH unwind funclet rows
+??1CCodaEAX@@UAE@XZ	012160e0	EH unwind funclet row that only includes the source of 0x00C4F220: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CBankFile@@QAE@XZ; it makes no binding at its own address
+?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ	00c3df10	the function itself; the other addresses are its EH unwind funclet rows
+?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ	01215060	EH unwind funclet row that only includes the source of 0x00C3DF10: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?CreateIndexBuffer@CTCHeroStats_00c3df10@@QAEPAUCIndexBuffer_00c3df10@@XZ; it makes no binding at its own address

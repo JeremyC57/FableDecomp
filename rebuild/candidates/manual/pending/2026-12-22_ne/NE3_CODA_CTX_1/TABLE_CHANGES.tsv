@@ -1,0 +1,56 @@
+action	symbol	target	witness	note
+delete	??0CIndexBuffer_00c3df10@@QAE@_N@Z	00c4e2a0	00c3df10	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3df10)
+delete	??0CStatic_00c3c8a0@@QAE@XZ	00c3c8a0	01224b80	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (01224b80)
+delete	??0CStatic_00c3d7d0@@QAE@XZ	00c3d7d0	01224ba0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (01224ba0)
+rewitness	??1CSlot_00c3cb30@@QAE@XZ	00c3caa0	01214f08	respell_batch NE3_CODA_CTX_1: the witness is respelt; 4 binders remain
+delete	??2CIndexBuffer_00c3df10@@SAPAXI@Z	00c3c360	00c3df10	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3df10)
+delete	??_7CBankFile@@6B@	012b87f4	00c4f220	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c4f220)
+delete	??_7CBankFileBase_00c4f220@@6B@	012b5868	00c4f220	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c4f220)
+delete	??_7CTCFishingSpotBase_00c3cb30@@6B@	012b5868	00c3cb30	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3cb30)
+delete	??_7CVtable_012b87f4@@6B@	012b87f4	00c4e2a0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c4e2a0)
+delete	??_7SExpSpendUndo_00c3d7d0@@6B@	012b5870	00c3d7d0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3d7d0)
+rewitness	??_7T@@6B@	012b5868	00c557f0	respell_batch NE3_CODA_CTX_1: the witness is respelt; 3 binders remain
+delete	?CBankFile_dtor_00c4f220@@YIXPAVCBankFile@@@Z	00c4f220	00c4f200	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c4f200)
+delete	?CLandscapeBackgroundPatch_dtor_00c3e510@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3e510	00c3e4f0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3e4f0)
+delete	?Cleanup@CTCFishingSpot@@QAEXXZ	00c3d160	00c3cb30	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3cb30)
+delete	?Clear@CSlot_00c3cb30@@QAEXXZ	00c3c930	00c3d160	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3d160)
+delete	?Close@COwnedDevice@@QAEXXZ	00c4e2d0	00c3d160	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3d160)
+delete	?CreateIndexBuffer@CTCHeroStats_00c3df10@@QAEPAUCIndexBuffer_00c3df10@@XZ	00c3df10	00c42dd0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3df10,00c42dd0)
+delete	?Dtor_00c3cb30@T@@QAEXXZ	00c3cb30	00c3cbb0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3cbb0)
+delete	?Dtor_00c3e3c0@T@@QAEXXZ	00c3e3c0	00c3e3e0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3e3e0)
+delete	?HasEntries@CSlot_00c3cb30@@QAE_NXZ	00c3c980	00c3d160	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3d160)
+delete	?HasPhysicsMesh@CMesh_00c3df10@@QAE_NXZ	00c3eba0	00c3df10	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3df10)
+delete	?Invoke_00c3caa0@AutoTinyThunkTarget@@QAEXXZ	00c3caa0	0122ae10	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (0122ae10)
+delete	?Invoke_00c3cb30@AutoTinyThunkTarget@@QAEXXZ	00c3cb30	0122ae20	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (0122ae20)
+delete	?PushFree@CNodePool_00c3cde0@@QAEXPAUCPooledNode_00c3cde0@@@Z	00c3ca00	00c3cde0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3cde0)
+delete	?Release@CIndexBuffer_00c3df10@@QAEXXZ	00c4e2d0	00c3df10	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3df10)
+delete	?RemoveActive@CNodePool_00c3cde0@@QAEXPAUCPooledNode_00c3cde0@@@Z	00c3c9e0	00c3cde0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3cde0)
+delete	?Resize@CIndexBuffer_00c3df10@@QAEJXZ	00c52840	00c3df10	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3df10)
+delete	?g_AutoTinyThunkObject_0143bc00@@3UAutoTinyThunkTarget@@A	0143bc00	0122ae10	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (0122ae10)
+delete	?g_CStatic_00c3c8a0_0143bc00@@3UCStatic_00c3c8a0@@A	0143bc00	01224b80	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (01224b80)
+delete	?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A	0143bb58	01224ba0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (01224ba0)
+delete	?g_nodePool_0143bc00@@3UCNodePool_00c3cde0@@A	0143bc00	00c3cde0	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3cde0)
+delete	?g_slot_0143bc00@@3UCSlot_00c3cb30@@A	0143bc00	00c3d160	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c3d160)
+delete	_Callback_00C3CDE0	00c3cde0	00c36090	respell_batch NE3_CODA_CTX_1: every binder of this spelling is respelt (00c36090,00c3d160)
+add	?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z	00c3cde0	00c36090	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c36090
+add	??1CCodaContext@@UAE@XZ	00c3cb30	00c3cb30	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3cb30
+add	?Release@CCodaContext@@UAEXXZ	00c3d160	00c3cb30	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3cb30
+add	??_7CCodaContext@@6B@	012b5870	00c3cb30	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3cb30
+add	??_GCCodaContext@@UAEPAXI@Z	00c3cbb0	00c3cbb0	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3cbb0
+add	?CODA_Buffers@@3VCCodaObjectList@@A	0143bc00	00c3cde0	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3cde0
+add	?Release@CCodaEAX@@QAEXXZ	00c4e2d0	00c3d160	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3d160
+add	??0CCodaContext@@QAE@XZ	00c3d7d0	00c3d7d0	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3d7d0
+add	?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ	00c3df10	00c3df10	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3df10
+add	?HasEAXHardwareSupport@CSalPlatform@@QBE_NXZ	00c3eba0	00c3df10	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3df10
+add	??0CCodaEAX@@QAE@_N@Z	00c4e2a0	00c3df10	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3df10
+add	?Create@CCodaEAX@@QAEHXZ	00c52840	00c3df10	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3df10
+add	??1CSalOutputConfig@@UAE@XZ	00c3e3c0	00c3e3c0	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3e3c0
+add	??_GCSalOutputConfig@@UAEPAXI@Z	00c3e3e0	00c3e3e0	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3e3e0
+add	??_GCSalOutputConfigDs@@UAEPAXI@Z	00c3e4f0	00c3e4f0	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3e4f0
+add	??1CSalOutputConfigDs@@UAE@XZ	00c3e510	00c3e4f0	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c3e4f0
+add	??_7CCodaEAX@@6B@	012b87f4	00c4e2a0	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c4e2a0
+add	??_GCCodaEAX@@UAEPAXI@Z	00c4f200	00c4f200	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c4f200
+add	??1CCodaEAX@@UAE@XZ	00c4f220	00c4f200	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c4f200
+add	?Create@CSalOutputConfigDs@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	00c53260	00c53260	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c53260
+add	?Release@CSalOutputConfigDs@@UAEXXZ	00c53310	00c53310	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c53310
+add	?Update@CSalOutputConfigDs@@UAE_NXZ	00c53340	00c53340	respell_batch NE3_CODA_CTX_1: the PDB spelling, bound by 00c53340
