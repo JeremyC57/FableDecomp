@@ -47510,3 +47510,6 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ	00efc500	00efc500
 __imp___onexit	01440170	00401296
 ?CompatibleTimeSetEvent@@YGIIIP6GXIIKKK@ZKI@Z	00cb0c10	00ca6f90
+?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ	0092c520	0092c520
+?Clone@CCreatureAction_GetInBed@@UBEPAVCCreatureActionBase@@XZ	0092e7e0	0092e7e0
+?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z	00c174a0	00c174a0

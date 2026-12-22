@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0092c520   RELOCATION_MATCH PASS   IsInSleepTime
+0092e810   RELOCATION_MATCH PASS   CCreatureAction_GetInBed
+
+WINS: 2
+  0092c520 RELOCATION_MATCH CAIStateGroup_MinionSleep::?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ
+  0092e810 RELOCATION_MATCH CCreatureAction_GetInBed::??0CCreatureAction_GetInBed@@QAE@ABV0@@Z
+addr       parity           behav  name
+0092da20   RELOCATION_MATCH PASS   Update
+0092e300   RELOCATION_MATCH PASS   CCreatureAction_GetInBed
+
+WINS: 2
+  0092da20 RELOCATION_MATCH CAIStateGroup_MinionSleep::?Update@CAIStateGroup_MinionSleep@@UAEXXZ
+  0092e300 RELOCATION_MATCH CCreatureAction_GetInBed::??0CCreatureAction_GetInBed@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCAnimationEntry@@ABVCCharString@@JJ@Z
+addr       parity           behav  name
+0092e7e0   RELOCATION_MATCH PASS   Clone
+0092e3e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  0092e7e0 RELOCATION_MATCH CCreatureAction_GetInBed::?Clone@CCreatureAction_GetInBed@@UBEPAVCCreatureActionBase@@XZ
+  0092e3e0 RELOCATION_MATCH CCreatureAction_GetInBed::??_GCCreatureAction_GetInBed@@UAEPAXI@Z

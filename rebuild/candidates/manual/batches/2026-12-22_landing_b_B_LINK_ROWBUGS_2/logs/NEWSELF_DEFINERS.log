@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 849 landed candidate objects
+orphan check: preprocessor cache 846 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 846 hits, 3 compiled ($S/orphan_cache)
+  ?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z: 3 landed objects define or reference it, 3 not cleared

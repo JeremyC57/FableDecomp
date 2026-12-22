@@ -16,6 +16,8 @@
 //   (GetChecked) is fetched before the log is pushed / moved to edx, as retail does (with the log second the move to
 //   edx lands before the move to ecx). See NOTES: 0x00C17400 is landed as `__fastcall(context, log, ...)`, which
 //   emits the same callee bytes.
+void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22 (the inlined copy of 0x00C16F00 allocates its table as an array)
+void __cdecl operator delete[](void* block);       // 0x00BFEB1C
 void __fastcall WideToMultiByte(const unsigned short* source, char* dest, int destSize);   // 0x00C16760
 
 class CString { public:                                   // libpk's MFC-style string (one word)

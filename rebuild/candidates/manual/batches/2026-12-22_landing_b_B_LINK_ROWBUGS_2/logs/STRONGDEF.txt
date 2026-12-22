@@ -1,0 +1,4 @@
+NOCOPY	0x00C174A0: the home object defines no copy of its new self
+HEAD	00c174a0 (strong) v 0x00C17740 (strong): ?GetChecked@CAutoDeletePointer@@QAEPAXXZ
+HEAD	00c174a0 (strong) v 0x01211DAC (strong): ?GetChecked@CAutoDeletePointer@@QAEPAXXZ
+HEAD	00c174a0 (strong) v 0x01211EA0 (strong): ?GetChecked@CAutoDeletePointer@@QAEPAXXZ

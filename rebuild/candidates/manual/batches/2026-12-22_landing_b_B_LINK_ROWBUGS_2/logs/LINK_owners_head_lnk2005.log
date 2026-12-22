@@ -1,0 +1,5 @@
+0092da20.obj : error LNK2005: "public: bool __thiscall CAIStateGroup_MinionSleep::IsInSleepTime(void)const " (?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ) already defined in 0092c520.obj
+0092e7e0.obj : error LNK2005: "public: __thiscall CCreatureAction_GetInBed::CCreatureAction_GetInBed(class CCreatureAction_GetInBed const &)" (??0CCreatureAction_GetInBed@@QAE@ABV0@@Z) already defined in 0092da20.obj
+0092e7e0.obj : error LNK2005: "public: virtual class CCreatureActionBase * __thiscall CCreatureAction_GetInBed::Clone(void)const " (?Clone@CCreatureAction_GetInBed@@UBEPAVCCreatureActionBase@@XZ) already defined in 0092da20.obj
+0092e810.obj : error LNK2005: "public: __thiscall CCreatureAction_GetInBed::CCreatureAction_GetInBed(class CCreatureAction_GetInBed const &)" (??0CCreatureAction_GetInBed@@QAE@ABV0@@Z) already defined in 0092da20.obj
+0092e810.obj : error LNK2005: "public: virtual class CCreatureActionBase * __thiscall CCreatureAction_GetInBed::Clone(void)const " (?Clone@CCreatureAction_GetInBed@@UBEPAVCCreatureActionBase@@XZ) already defined in 0092da20.obj

@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00c174a0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c174a0   WARN SHARED_HEADER_AVAILABLE PKCAutoFile (libpk/PKCAutoFile.h)
+00c174a0   WARN SHARED_HEADER_AVAILABLE CScriptHost (libpk/CScriptHost.h)
+00c174a0   WARN SHARED_HEADER_AVAILABLE CBankProcessor (libpk/CBankProcessor.h)
+00c174a0   WARN SHARED_HEADER_AVAILABLE CSegmentFile (libpk/CSegmentFile.h)
+00c174a0   WARN RELOC_NAME: ?ProcessEntry@@YGXPBUSProcessorSettings_00c16ce0@@PAVCBankFile@@PAVCScriptHost@@PAVCLoadLog@@@Z -> 00c16d90 labelled 'ProcessBankEntry'
+00c174a0   WARN RELOC_NAME: ?LoadLookupTableBank@@YGXPAVCLoadLog@@PAVCBankFile@@PAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z -> 00c16f00 labelled '_global::ReadDeferredBank'
+00c174a0   WARN RELOC_NAME: ?DeleteTrackNodeCommand@@YGXPAVCLoadLog@@PAUCScriptContext@@PAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z -> 00c17400 labelled 'ReadMetadataBank'
+00c174a0   WARN RELOC_NAME: ??1PKCAutoFile@@QAE@XZ -> 00c31d90 labelled 'NUISystem::CChangingStateComponent::AddChildDynamically'
+00c174a0   RELOCATION_MATCH PASS   LoadBankFile
+01211e6d   RELOCATION_MATCH PASS   Unwind@01211e6d
+
+WINS: 2
+  00c174a0 RELOCATION_MATCH _global::?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z
+  01211e6d RELOCATION_MATCH _global::Unwind@01211e6d
+addr       parity           behav  name
+01211e57   RELOCATION_MATCH PASS   Unwind@01211e57
+
+WINS: 1
+  01211e57 RELOCATION_MATCH _global::Unwind@01211e57
+addr       parity           behav  name
+01211e62   RELOCATION_MATCH PASS   Unwind@01211e62
+
+WINS: 1
+  01211e62 RELOCATION_MATCH _global::Unwind@01211e62

@@ -1,0 +1,3 @@
+0092c520 pk debt (EXTRA_RULES 2026-11-24): ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z @ 005cc447 object-identical to landed 008dec80's copy
+0092e7e0 pk debt (EXTRA_RULES 2026-11-24): ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z @ 005cc447 object-identical to landed 008dec80's copy
+0092e810 pk debt (EXTRA_RULES 2026-11-24): ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z @ 005cc447 object-identical to landed 008dec80's copy
