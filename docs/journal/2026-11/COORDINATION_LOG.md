@@ -2938,3 +2938,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 6 of 6 rows recompiled, no differing copy.
   Please look at: it is also a class rename (NInventory::CCategory, evidence in the README); 0x005C2086 lands as an implicit copy constructor (four conditions in the README); 0x005C024A keeps its own class CTCInventoryBase_Retail and a row-local std::vector<CCategory> with the members it had.
   Correction to B_STRONG_10: its README says "Built at 7737e0534c"; the build ran at 1f209eb7c7. The gate at 96a1733850 is not affected.
+2026-12-22 A->B (by message, recorded here): B_STRONG_5 and B_CATEGORY_1 reviewed and queued. 0x0098DE70 (`??_G` of CShaderStats) gets a one-row grant as a thin row of the unit 0x0098DD10, not a general release: Ego_r and FableWin both
+  hold constructor, `??_E` and destructor in one object (lib_shader_render_manager.obj), and the class is in that file's unnamed namespace. Conditions: the unit emits the `??_G` by itself (no helper added), 30 bytes, RELOCATION_MATCH; no other
+  landed definer at 6b; the README says which `?A0x` spelling the vftable 0x0129A078 binds in the link; listed under Home changes. 0x0041E6D3 is edited only by NE3_NR6_A now; B's GetSubDef kit waits for it.
+  NE3_NR6_A lands after LF22_TINST_B1 (0x006C4FC0 gives up the name that 0x0042A291 takes).
