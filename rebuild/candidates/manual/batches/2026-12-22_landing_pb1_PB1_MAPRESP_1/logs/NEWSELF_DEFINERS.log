@@ -1,0 +1,7 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: operator ??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z: 78 class-token rows, 76 define or spell it (preprocessed text)
+orphan check: 1572 landed candidate objects
+orphan check: preprocessor cache 1632 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1572 hits, 0 compiled ($S/orphan_cache)
+  ??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z: 12 landed objects define or reference it, 12 not cleared
+  ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z: 1 landed objects define or reference it, 1 not cleared

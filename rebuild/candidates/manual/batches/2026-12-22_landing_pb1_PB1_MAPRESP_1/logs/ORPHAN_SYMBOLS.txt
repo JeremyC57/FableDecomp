@@ -1,0 +1,2 @@
+??RCMessageEventFilter_IsOriginatedByThing@@QAE_NPAVCMessageEvent@@@Z	006af1e0
+?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCDefString@@@Z	007e3930

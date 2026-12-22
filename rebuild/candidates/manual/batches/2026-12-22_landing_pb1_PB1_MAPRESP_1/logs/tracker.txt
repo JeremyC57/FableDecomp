@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	006af1e0	split_fixable	->	agree_pdb	1	??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

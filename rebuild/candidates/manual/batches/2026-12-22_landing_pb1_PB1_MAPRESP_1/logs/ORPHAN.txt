@@ -1,0 +1,8 @@
+orphan check: 2 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14820 live self addresses added)
+orphan check: 2 symbols lose their last address
+orphan check: operator ??RCMessageEventFilter_IsOriginatedByThing@@QAE_NPAVCMessageEvent@@@Z: 123 class-token rows, 119 define or spell it (preprocessed text)
+orphan check: 1615 landed candidate objects
+orphan check: preprocessor cache 1507 hits, 219 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1615 hits, 0 compiled ($S/orphan_cache)
+  ??RCMessageEventFilter_IsOriginatedByThing@@QAE_NPAVCMessageEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCDefString@@@Z: 0 landed objects define or reference it, 0 not cleared

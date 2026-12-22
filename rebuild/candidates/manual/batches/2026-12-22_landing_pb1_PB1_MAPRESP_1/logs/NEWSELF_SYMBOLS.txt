@@ -1,0 +1,2 @@
+??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z
+?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z

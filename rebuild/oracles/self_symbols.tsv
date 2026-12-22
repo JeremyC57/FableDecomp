@@ -8015,7 +8015,7 @@ address	symbol	status	leaf_given
 006af080	?CTCRegionFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006af180	??RCMessageEventFilter_OccuredBetween@@QBE_NABVCMessageEvent@@@Z	MATCH	??RCMessageEventFilter_OccuredBetween@@QBE_NABVCMessageEvent@@@Z
 006af1a0	?op@S@@QAEHPAUE@@@Z	MATCH	??RCMessageEventFilter_HasExtraData@
-006af1e0	??RCMessageEventFilter_IsOriginatedByThing@@QAE_NPAVCMessageEvent@@@Z	MATCH	??RCMessageEventFilter_IsOriginatedByThing@
+006af1e0	??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z	MATCH	??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z
 006af280	??RCMessageEventFilter_MessageIDGreaterThan@@QBE_NABVCMessageEvent@@@Z	MATCH	??RCMessageEventFilter_MessageIDGreaterThan@@QBE_NABVCMessageEvent@@@Z
 006af3f0	??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z	RELOCATION_MATCH	??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z
 006af570	??0C3DPositionInterpolator@@QAE@ABVC3DVector@@0@Z	RELOCATION_MATCH	??0C3DPositionInterpolator@
@@ -11264,7 +11264,7 @@ address	symbol	status	leaf_given
 007e3770	?GetClassTypeName@CTCAtmosPlayer@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCAtmosPlayer@@UBE?AVCCharString@@XZ
 007e37a0	?CTCAtmosPlayer_scalar_deleting_destructor@@YIPAXPAUCTCAtmosPlayer@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007e3820	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCDefString@@@Z	RELOCATION_MATCH	TransferIn
-007e3930	?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCDefString@@@Z	RELOCATION_MATCH	TransferOut
+007e3930	?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z
 007e4750	?Release@?$CDefPointer@$$CBVCWillResponseDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCWillResponseDef@@@@QAEXXZ
 007e47b0	??1?$CDefPointer@$$CBVCWillResponseDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCWillResponseDef@@@@QAE@XZ
 007e48a0	?GetClassTypeName@CTCWillResponse@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCWillResponse@@UBE?AVCCharString@@XZ

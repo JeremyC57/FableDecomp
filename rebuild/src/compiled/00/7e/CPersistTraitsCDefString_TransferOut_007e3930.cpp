@@ -1,4 +1,9 @@
 // CPersistTraits<CDefString>::TransferOut(CPersistContext*, CCharString*, const CDefString*) -- append the def string's text to the text save, quoted
+// Leaf: ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z
+// Name fix (PB1, kit PB1_MAPRESP_1): self respelt from the pointer form
+//   ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCDefString@@@Z to the Ego_r.pdb / FableWin.pdb
+//   reference form ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z (symbol map P1/P2)
+//   that the landed caller 0x007E3900 already binds (same code). 0x00F334A0 still binds a third made-up spelling (unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007E3930, 149 bytes (+ int3 padding), `ret 0Ch` (__fastcall, the empty traits `this` is unused).
 // Callees: CDefStringTable::GetString(long) @ 0x009D49B0 on GDefStringTable 0x013CA828 (hidden CCharString result),
 //   CCharString::CCharString(const char*, long) @ 0x0099EBF0, operator+(const CCharString&, const char*) @ 0x0099F600,
@@ -32,11 +37,11 @@ class CDefString { public:
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CDefString> {
-    void TransferOut(CPersistContext* context, CCharString* out, const CDefString* value);
+    void TransferOut(CPersistContext& context, CCharString& out, const CDefString& value);
 };
 
-void CPersistTraits<CDefString>::TransferOut(CPersistContext* context, CCharString* out, const CDefString* value)
+void CPersistTraits<CDefString>::TransferOut(CPersistContext& context, CCharString& out, const CDefString& value)
 {
-    CCharString text = GDefStringTable.GetString(value->Index);
-    *out += CCharString("") + "\"" + text + "\"";
+    CCharString text = GDefStringTable.GetString(value.Index);
+    out += CCharString("") + "\"" + text + "\"";
 }

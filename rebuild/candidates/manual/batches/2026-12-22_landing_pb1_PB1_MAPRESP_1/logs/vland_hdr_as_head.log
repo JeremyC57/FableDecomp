@@ -1,0 +1,10 @@
+addr       parity           behav  name
+006af1e0   WARN STANDIN_LEAF ??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z (catalog CMessageEventFilter_IsOriginatedByThing::operator(); names another function)
+006af1e0   MATCH            PASS   operator()
+007e3930   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+007e3930   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007e3930   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 2
+  006af1e0 MATCH CMessageEventFilter_IsOriginatedByThing::??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z
+  007e3930 RELOCATION_MATCH CPersistTraits<CDefString>::?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z
