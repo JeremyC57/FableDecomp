@@ -1,0 +1,10 @@
+old_symbol	target
+?CUnprovenForwarder_00c33990@@YGXPAX@Z	00c33990
+??1CScriptDefinitionManager@@QAE@XZ	00c3cec0
+??_ECListenerState@@UAEPAXI@Z	00c3d0f0
+?DiscardScreenEvent@CAudioEventManager_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	00c3d6a0
+?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	00c3dde0
+?CManager_ClearErrorMessage@@YIXPAUCManager@@HH@Z	00c3e730
+?SetProjection@CProjectionOwner_00c40830@@QAEXPBUSProjectionBlock@@@Z	00c40830
+?Reset@CEffectOwner_00c40750@@QAEJXZ	00c40750
+?ClearErrorMessage@CTextureOwner_00c40800@@QAEXXZ	00c40800

@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c33990	HAND	self	self	respell_existing_model	_CODA_EnvironmentRelease@4	00c1c230,00c33990	
+00c3c9e0	HAND	binding	binding	respell_existing_model	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3d6a0	
+00c3ca00	HAND	binding	binding	respell_existing_model	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3d6a0	
+00c3cec0	HAND	self	self	respell_existing_model	??1CCodaEnvironment@@UAE@XZ	00c3cec0,00c3d0f0	
+01214f60	HAND	self	self	respell_existing_model	??1CCodaEnvironment@@UAE@XZ	01214f60	
+00c3d0f0	HAND	self	self	respell_existing_model	??_ECCodaEnvironment@@UAEPAXI@Z	00c3d0f0	
+00c3d6a0	HAND	self	self	respell_existing_model	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z	00c33990,00c3d6a0,00c3dde0	
+00c3dde0	HAND	self	self	respell_existing_model	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ	00c3dde0,00c52980	
+01215040	HAND	self	self	respell_existing_model	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ	01215040	
+00c3e730	HAND	self	self	respell_existing_model	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z	00c3e730	
+00c40750	HAND	binding	binding	respell_existing_model	?Create@CCodaEnvironment@@QAEHXZ	00c3dde0	
+00c40800	HAND	binding	binding	respell_existing_model	?Release@CCodaEnvironment@@QAEXXZ	00c3cec0,00c3d6a0	
+00c40830	HAND	self	self	respell_existing_model	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	00c40830,00c4e3c0,00c52980	
+00c40d10	HAND	binding	binding	respell_existing_model	?Commit@CCodaEnvironment@@QAEXXZ	00c4e3c0,00c52980	
+00c4cf40	HAND	binding	binding	respell_existing_model	??1CCodaObject@@UAE@XZ	00c3cec0	
+012b5a84	HAND	binding	binding	respell_existing_model	??_7CCodaEnvironment@@6B@	00c3cec0,00c3dde0	
+0143bb48	HAND	binding	binding	respell_existing_model	?CODA_Error@@3HA	00c3dde0	
+0143bb58	HAND	binding	binding	respell_existing_model	?CODA@@3VCCodaContext@@A	00c33990,00c3dde0,00c52980	
+0143bc28	HAND	binding	binding	respell_existing_model	?m_ffSourceCommit@CCodaEnvironment@@0IA	00c40830	

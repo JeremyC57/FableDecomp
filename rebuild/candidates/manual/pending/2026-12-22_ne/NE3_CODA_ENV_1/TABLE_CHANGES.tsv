@@ -1,0 +1,28 @@
+action	symbol	target	witness	note
+delete	??1CListenerState@@UAE@XZ	00c3cec0	00c3d0f0	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c3d0f0)
+rewitness	??1CScriptDefinitionManagerBase@N_00c4cf40@@QAE@XZ	00c4cf40	01214f60	respell_batch NE3_CODA_ENV_1: the witness is respelt; 1 binders remain
+delete	??_7CListenerState@@6B@	012b5a84	00c3dde0	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c3dde0)
+delete	?CUnprovenForwarder_00c33990@@YGXPAX@Z	00c33990	00c1c230	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c1c230,00c33990)
+delete	?CUnprovenMethod_00c3d6a0@CUnprovenSingleton_0143bb58@@QAEXPAX@Z	00c3d6a0	00c33990	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c33990)
+delete	?Create@CListenerStateFactory@@QAEPAUCListenerState@@XZ	00c3dde0	00c52980	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c52980)
+delete	?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z	00c3d6a0	00c3dde0	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c3dde0)
+delete	?Init@CListenerState@@QAEJXZ	00c40750	00c3dde0	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c3dde0)
+delete	?PushFree@CNodePool_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	00c3ca00	00c3d6a0	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c3d6a0)
+delete	?Refresh@CListenerState@@QAEXXZ	00c40d10	00c52980	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c4e3c0,00c52980)
+delete	?ReleaseResource@CScreenEvent_00c3d6a0@@QAEXXZ	00c40800	00c3d6a0	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c3d6a0)
+delete	?RemoveActive@CNodePool_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	00c3c9e0	00c3d6a0	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c3d6a0)
+delete	?SetBlock@CListenerState@@QAEXPBUSListenerBlock@@@Z	00c40830	00c52980	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c4e3c0,00c52980)
+delete	?Shutdown_00c40800@CScriptDefinitionManager@@QAEXXZ	00c40800	00c3cec0	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c3cec0)
+delete	?g_listenerStateFactory@@3UCListenerStateFactory@@A	0143bb58	00c52980	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c52980)
+delete	?g_renderFlags_0143bc28@@3KA	0143bc28	00c40830	respell_batch NE3_CODA_ENV_1: every binder of this spelling is respelt (00c40830)
+add	_CODA_EnvironmentRelease@4	00c33990	00c1c230	respell_batch NE3_CODA_ENV_1: the PDB spelling, bound by 00c1c230
+add	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z	00c3d6a0	00c33990	respell_batch NE3_CODA_ENV_1: the PDB spelling, bound by 00c33990
+add	?Release@CCodaEnvironment@@QAEXXZ	00c40800	00c3cec0	respell_batch NE3_CODA_ENV_1: the PDB spelling, bound by 00c3cec0
+add	??_7CCodaEnvironment@@6B@	012b5a84	00c3cec0	respell_batch NE3_CODA_ENV_1: the PDB spelling, bound by 00c3cec0
+add	??_ECCodaEnvironment@@UAEPAXI@Z	00c3d0f0	00c3d0f0	respell_batch NE3_CODA_ENV_1: the PDB spelling, bound by 00c3d0f0
+add	?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ	00c3dde0	00c3dde0	respell_batch NE3_CODA_ENV_1: the PDB spelling, bound by 00c3dde0
+add	?Create@CCodaEnvironment@@QAEHXZ	00c40750	00c3dde0	respell_batch NE3_CODA_ENV_1: the PDB spelling, bound by 00c3dde0
+add	?ReleaseReverb@CSalPlatform@@QAEXPAVCSalReverb@@@Z	00c3e730	00c3e730	respell_batch NE3_CODA_ENV_1: the PDB spelling, bound by 00c3e730
+add	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	00c40830	00c40830	respell_batch NE3_CODA_ENV_1: the PDB spelling, bound by 00c40830
+delete	?g_pManager_0143bb5c@@3PAUCManager_00c3e730@@A	0143bb5c	00c40800
+delete	?ClearErrorMessage@CManager_00c3e730@@QAEXPAX@Z	00c3e730	00c40800

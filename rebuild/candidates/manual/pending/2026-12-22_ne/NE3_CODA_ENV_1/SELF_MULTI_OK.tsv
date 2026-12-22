@@ -1,0 +1,5 @@
+symbol	address	reason
+??1CCodaEnvironment@@UAE@XZ	00c3cec0	the function itself; the other addresses are its EH unwind funclet rows
+??1CCodaEnvironment@@UAE@XZ	01214f60	EH unwind funclet row that only includes the source of 0x00C3CEC0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CScriptDefinitionManager@@QAE@XZ; it makes no binding at its own address
+?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ	00c3dde0	the function itself; the other addresses are its EH unwind funclet rows
+?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ	01215040	EH unwind funclet row that only includes the source of 0x00C3DDE0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ; it makes no binding at its own address
