@@ -1,0 +1,21 @@
+orphan check: 17 symbols to census (--symbols)
+orphan check: 1863 landed candidate objects
+orphan check: preprocessor cache 1816 hits, 47 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1863 hits, 0 compiled ($S/orphan_cache)
+  ??_GCBodyGuard@CV_BodyGuardScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFeatDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCGameflowScript@NScript@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCHeroSoulsCreatureDef@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCQ_DragonBossFightScript@NScript@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCQ_HeroSoulsBriarScript@NScript@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCQ_OrchardFarmRaidScript@NScript@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCQ_UndeadRisingScript@NScript@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCScriptDef@@UAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GCV_MazeResearchScript@NScript@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCV_MurderTwistScript@NScript@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Init@CM_UndeadHere@CV_HauntedHouseScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared

@@ -1,0 +1,9 @@
+# leaf ??_GCQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	107	-	n	n	??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@PAUEmitVftable@01@@Z
+NOADDR	NOADDR	-	-	strong	40	-	n	n	?EmitScript@?A0x1d4806e8@@YAPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

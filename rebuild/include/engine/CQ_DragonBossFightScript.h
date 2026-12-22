@@ -27,6 +27,14 @@
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_DragonBossFightScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CQ_DRAGONBOSSFIGHTSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00D27270, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+    // the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+    virtual ~CQ_DragonBossFightScript();                                 // 0x00D27290; declared only, so this unit calls it as retail does
+#endif
 public:
     #ifdef FABLE_RETAIL_DRAGON_ORIGINAL_TYPES
     enum EDragonState { DS_HEALTH_HIGH, DS_HEALTH_MEDIUM, DS_HEALTH_LOW, DS_HEALTH_VERY_LOW, DS_DEAD };

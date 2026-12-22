@@ -1,0 +1,6 @@
+# leaf ??_GCHeroSoulsCreatureDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+EQ	EQ	00f27060	b	strong	57	57	n	n	??0CHeroSoulsCreatureDef@@QAE@ABV0@@Z
+EQ	EQ	00f270d0	a,b	pickany	33	33	y	y	??1CHeroSoulsCreatureDef@@UAE@XZ

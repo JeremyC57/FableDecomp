@@ -20,6 +20,13 @@ class CPersistContext;
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CGameflowScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CGAMEFLOWSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00CEF9A0, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+    // the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CGameflowScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+#endif
 public:
     virtual void RegisterMain();                                         // 0x00CE75B0 (slot 1)
     virtual void Main();                                                 // 0x00CE7670 (slot 2)
@@ -33,7 +40,7 @@ public:
     std::vector<CCharString> SavedCardDefNames;                          // +0x58
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CGameflowScript) == 0x64);
+FABLE_STATIC_ASSERT_AT(36, sizeof(NScript::CGameflowScript) == 0x64);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CGAMEFLOWSCRIPT_H

@@ -117168,7 +117168,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e95740'
-        Module = '_gapscan'
+        Module = 'NScript::CV_HauntedHouseScript::CM_UndeadHere'
         Source = '00/e9/gapscan_sub00e95740_00e95740.cpp'
         TestSource = '00/e9/gapscan_sub00e95740_00e95740_test.cpp'
         PassPattern = 'PASS_00e95740'

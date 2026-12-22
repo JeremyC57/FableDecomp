@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	007add50	split_fixable	->	agree_pdb	1	??1?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ
+MOVE	00cef9a0	standin	->	agree_pdb	1	??_GCGameflowScript@NScript@@UAEPAXI@Z
+MOVE	00d27270	standin	->	agree_pdb	1	??_GCQ_DragonBossFightScript@NScript@@UAEPAXI@Z
+MOVE	00d27290	split_fixable	->	agree_pdb	1	??1CQ_DragonBossFightScript@NScript@@UAE@XZ
+MOVE	00d2f620	standin	->	agree_pdb	1	??_GCQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+MOVE	00d2f640	split_fixable	->	agree_pdb	1	??1CQ_EndGameFocalSitesScript@NScript@@UAE@XZ
+MOVE	00d83330	standin	->	agree_pdb	1	??_GCQ_HeroSoulsBriarScript@NScript@@UAEPAXI@Z
+MOVE	00d83350	split_fixable	->	agree_pdb	1	??1CQ_HeroSoulsBriarScript@NScript@@UAE@XZ
+MOVE	00d87ab0	standin	->	agree_pdb	1	??_GCQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z
+MOVE	00dc2540	standin	->	agree_pdb	1	??_GCQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z
+MOVE	00dd1f20	standin	->	agree_pdb	1	??_GCQ_OrchardFarmRaidScript@NScript@@UAEPAXI@Z
+MOVE	00dd1f40	split_fixable	->	agree_pdb	1	??1CQ_OrchardFarmRaidScript@NScript@@UAE@XZ
+MOVE	00def730	standin	->	agree_pdb	1	??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+MOVE	00dfa080	standin	->	agree_pdb	1	??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z
+MOVE	00e0e7b0	standin	->	agree_pdb	1	??_GCQ_UndeadRisingScript@NScript@@UAEPAXI@Z
+MOVE	00e5de50	standin	->	agree_pdb	1	??_GCBodyGuard@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+MOVE	00e95740	standin	->	agree_pdb	1	?Init@CM_UndeadHere@CV_HauntedHouseScript@NScript@@EAEXXZ
+MOVE	00ea86c0	standin	->	agree_pdb	1	??_GCV_MazeResearchScript@NScript@@UAEPAXI@Z
+MOVE	00eae8e0	standin	->	agree_pdb	1	??_GCV_MurderTwistScript@NScript@@UAEPAXI@Z
+MOVE	00f270b0	standin	->	agree_pdb	1	??_GCHeroSoulsCreatureDef@@UAEPAXI@Z
+MOVE	00f270d0	split_fixable	->	agree_pdb	1	??1CHeroSoulsCreatureDef@@UAE@XZ
+MOVE	00f29510	standin	->	agree_pdb	1	??_GCScriptDef@@UAEPAXI@Z
+MOVE	00f29530	split_fixable	->	agree_pdb	1	??1CScriptDef@@UAE@XZ
+MOVE	00f2d300	standin	->	agree_pdb	1	??_GCFeatDef@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

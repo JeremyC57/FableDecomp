@@ -1,15 +1,19 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// NScript::CQ_HeroSoulsBriarScript::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
+// Leaf: ??_GCQ_HeroSoulsBriarScript@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00D83330.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_CQ_HEROSOULSBRIARSCRIPT_EMIT_VFTABLE
+#include "fable_string.h"
+#include "engine/CQ_HeroSoulsBriarScript.h"
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00d83350(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+namespace {
+// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+// vftable and with it the deleting destructor.
+CScriptBase* EmitScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {
-    CLandscapeBackgroundPatch_dtor_00d83350(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new NScript::CQ_HeroSoulsBriarScript(data, game, 0);
+}
 }

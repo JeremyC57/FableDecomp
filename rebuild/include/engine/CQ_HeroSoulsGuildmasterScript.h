@@ -23,6 +23,14 @@
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_HeroSoulsGuildmasterScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CQ_HEROSOULSGUILDMASTERSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00D87AB0, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+    // the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CQ_HeroSoulsGuildmasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+    virtual void OnPersist(CPersistContext& context);                  // slot 4 0x00D84CE0, the class's own; declared only
+#endif
 public:
     virtual void RegisterMain();                                         // 0x00D84C20 (slot 1)
     virtual void Main();                                                 // 0x00D84D60 (slot 2)

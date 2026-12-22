@@ -1,21 +1,24 @@
-#pragma optimize("t", on)
-// Leaf: ?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-// Naming wave 28 (family esb): the base destructor is ??1CEntityScriptBase@@UAE@XZ 0x00F35B40 (chunk 696: stores vtable 0x012C3224, the
-//   engine/CEntityScriptBase.h class; Ego_r.pdb + FableWin.pdb), called qualified. Was the free
-//   __fastcall ?AutoTinyCompositeDestructor_00f35b40@@YIXPAX@Z stand-in.
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+// NScript::CQ_SecretPassageScript::CSP_UndeadTrigger::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
+// Leaf: ??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00DEF730.
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CQ_SECRETPASSAGESCRIPT_UNDEADTRIGGER
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-extern void __fastcall AutoTinySecondMemberDestructor_008ac970(void* member);
-class CEntityScriptBase { public: virtual ~CEntityScriptBase(); };   // 0x00F35B40 (vtable 0x012C3224)
-void* __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/NScript_CQ_SecretPassageScript.h"
+
+namespace {
+// Fidelity: scaffolding, not retail -- copies an object, so that the unit emits the vftable and with it the deleting destructor.
+void* EmitScript(const NScript::CQ_SecretPassageScript::CSP_UndeadTrigger& other)
 {
-    reinterpret_cast<CScriptThing*>(static_cast<unsigned char*>(self) + 40)->CScriptThing::~CScriptThing();
-    AutoTinySecondMemberDestructor_008ac970(static_cast<unsigned char*>(self) + 28);
-    ((CEntityScriptBase*)(self))->CEntityScriptBase::~CEntityScriptBase();
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new NScript::CQ_SecretPassageScript::CSP_UndeadTrigger(other);
+}
 }

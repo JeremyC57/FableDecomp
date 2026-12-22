@@ -29,6 +29,14 @@ class CPersistContext;
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_HeroSoulsBriarScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CQ_HEROSOULSBRIARSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00D83330, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+    // the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CQ_HeroSoulsBriarScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+    virtual ~CQ_HeroSoulsBriarScript();                                 // 0x00D83350; declared only, so this unit calls it as retail does
+#endif
 public:
     virtual void RegisterMain();                                         // 0x00D80D50 (slot 1)
     virtual void Main();                                                 // 0x00D80E40 (slot 2)
@@ -58,8 +66,8 @@ public:
     class CHSB_MagicBarrier;                                             // Alloc 0x00D81B60
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsBriarScript) == 0x74);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsBriarScript::CBriarRose) == 0x20);
+FABLE_STATIC_ASSERT_AT(61, sizeof(NScript::CQ_HeroSoulsBriarScript) == 0x74);
+FABLE_STATIC_ASSERT_AT(62, sizeof(NScript::CQ_HeroSoulsBriarScript::CBriarRose) == 0x20);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_HEROSOULSBRIARSCRIPT_H

@@ -1,15 +1,18 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// NScript::CQ_EndGameFocalSitesScript::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
+// Leaf: ??_GCQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00D2F620.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_EMIT_VFTABLE
+#include "fable_string.h"
+#include "engine/CQ_EndGameFocalSitesScript.h"
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00d2f640(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+namespace {
+// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+// vftable and with it the deleting destructor.
+CScriptBase* EmitScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {
-    CLandscapeBackgroundPatch_dtor_00d2f640(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new NScript::CQ_EndGameFocalSitesScript(data, game, 0);
+}
 }

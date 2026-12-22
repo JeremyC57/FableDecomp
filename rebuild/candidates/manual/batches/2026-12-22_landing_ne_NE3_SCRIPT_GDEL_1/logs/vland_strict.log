@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00d87ab0   WARN RELOC_NAME: ??1?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ -> 007add50 labelled 'CRetailTree_erase007acc50::~CRetailTree_erase007acc50'
+00d87ab0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea86c0   WARN RELOC_NAME: ??1?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ -> 007add50 labelled 'CRetailTree_erase007acc50::~CRetailTree_erase007acc50'
+00ea86c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00d87ab0 RELOCATION_MATCH CVtable_012d4804::??_GCQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z
+  00ea86c0 RELOCATION_MATCH CVtable_012ee444::??_GCV_MazeResearchScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00dc2540   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eae8e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00dc2540 RELOCATION_MATCH CVtable_012d9e18::??_GCQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z
+  00eae8e0 RELOCATION_MATCH CVtable_012ee634::??_GCV_MurderTwistScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00e95740   MATCH            PASS   Init
+00f2d300   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00e95740 MATCH NScript::CV_HauntedHouseScript::CM_UndeadHere::?Init@CM_UndeadHere@CV_HauntedHouseScript@NScript@@EAEXXZ
+  00f2d300 RELOCATION_MATCH CVtable_012fb778::??_GCFeatDef@@UAEPAXI@Z

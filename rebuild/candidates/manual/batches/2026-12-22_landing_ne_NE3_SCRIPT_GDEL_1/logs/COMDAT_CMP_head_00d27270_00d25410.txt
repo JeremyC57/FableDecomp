@@ -1,0 +1,10 @@
+selection	2	2	same
+size	54	54	same
+value	0	0	same
+bytes	cb37307c660d5614a734c333ec57636530fafac5	cb37307c660d5614a734c333ec57636530fafac5	same
+relocs	4	4	same
+  reloc	+a	type 20	??1CTimer@@QAE@XZ
+  reloc	+15	type 20	??1CTimer@@QAE@XZ
+  reloc	+1c	type 20	??1CScriptBase@@UAE@XZ
+  reloc	+29	type 20	??3@YAXPAX@Z
+IDENTICAL

@@ -9,6 +9,13 @@
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_MurderTwistScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CV_MURDERTWISTSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00EAE8E0, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+    // the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CV_MurderTwistScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+#endif
 public:
     virtual void RegisterMain();
     virtual void Init();
@@ -120,6 +127,6 @@ public:
     };
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_MurderTwistScript)==0x60);
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_MurderTwistScript::CMurderTwistBrotherOlder)==0x20);
+FABLE_STATIC_ASSERT_AT(123, sizeof(NScript::CV_MurderTwistScript)==0x60);
+FABLE_STATIC_ASSERT_AT(124, sizeof(NScript::CV_MurderTwistScript::CMurderTwistBrotherOlder)==0x20);
 #endif

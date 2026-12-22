@@ -1,12 +1,18 @@
-#pragma optimize("t", on)
-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-extern void __fastcall AutoTinyMemberDestructor_007add50(void* member);
-extern void __fastcall AutoTinyCompositeDestructor_00cbd510(void* self);
-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+// NScript::CQ_HeroSoulsGuildmasterScript::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
+// Leaf: ??_GCQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00D87AB0.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CQ_HEROSOULSGUILDMASTERSCRIPT_EMIT_VFTABLE
+#include "fable_string.h"
+#include "engine/CQ_HeroSoulsGuildmasterScript.h"
+
+namespace {
+// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+// vftable and with it the deleting destructor.
+CScriptBase* EmitScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {
-    AutoTinyMemberDestructor_007add50(static_cast<unsigned char*>(self) + 88);
-    AutoTinyCompositeDestructor_00cbd510(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new NScript::CQ_HeroSoulsGuildmasterScript(data, game, 0);
+}
 }

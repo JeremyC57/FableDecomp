@@ -32,6 +32,13 @@ class CPersistContext;
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_UndeadRisingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00E0E7B0, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+    // the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CQ_UndeadRisingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+#endif
 public:
     virtual void RegisterMain();                                         // 0x00E0B0A0 (slot 1)
 #ifdef FABLE_RETAIL_FIREFLY_FIXTURE_PASS33

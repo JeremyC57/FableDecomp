@@ -1,0 +1,5 @@
+# leaf ??_GCBodyGuard@CV_BodyGuardScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CEntityScriptBase@@QAE@ABV0@@Z
+NOHOME_EQ	NOHOME_EQ	00cdebf0	nohome	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	105	-	n	n	??0CBodyGuard@CV_BodyGuardScript@NScript@@QAE@ABV012@@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?EmitScript@?A0x548803f3@@YAPAXABVCBodyGuard@CV_BodyGuardScript@NScript@@@Z

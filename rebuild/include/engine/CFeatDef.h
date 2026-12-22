@@ -10,6 +10,12 @@ enum EFeatAttackType { FAT_ATTACK_ANY = 0, FAT_ATTACK_SWORD = 1, FAT_ATTACK_BOW 
 class CFeatDef : public CSubDefClassBase {
 public:
     CFeatDef();
+#ifdef FABLE_RETAIL_CFEATDEF_EMIT_VFTABLE
+    // Opt-in (row 0x00F2D300, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that the unit
+    // emits the vftable and with it ??_G, and no copy of the real constructors, whose homes are their own rows.
+    struct EmitVftable;
+    CFeatDef(EmitVftable*) { }
+#endif
     CFeatDef(const CFeatDef&);
     CFeatDef& operator=(const CFeatDef&);
 #ifndef FABLE_RETAIL_CFEATDEF_IMPLICIT_DTOR

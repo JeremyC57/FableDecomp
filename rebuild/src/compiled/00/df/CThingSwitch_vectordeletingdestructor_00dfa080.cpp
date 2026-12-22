@@ -1,16 +1,19 @@
-#pragma optimize("t", on)
-// Leaf: ?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-class CTimer { public:
-    ~CTimer();   // 0x00CD4470 (Ego_r.pdb ??1CTimer@@QAE@XZ)
-};
-extern void __fastcall AutoTinySecondMemberDestructor_008ac970(void* member);
-extern void __fastcall AutoTinyCompositeDestructor_00cbd510(void* self);
-void* __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+// NScript::CQ_TraderConflictEvilScript::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
+// Leaf: ??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00DFA080.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_CQ_TRADERCONFLICTEVILSCRIPT_EMIT_VFTABLE
+#include "fable_string.h"
+#include "engine/CQ_TraderConflictEvilScript.h"
+
+namespace {
+// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+// vftable and with it the deleting destructor.
+CScriptBase* EmitScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {
-    ((CTimer*)(static_cast<unsigned char*>(self) + 108))->~CTimer();
-    AutoTinySecondMemberDestructor_008ac970(static_cast<unsigned char*>(self) + 72);
-    AutoTinyCompositeDestructor_00cbd510(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new NScript::CQ_TraderConflictEvilScript(data, game, 0);
+}
 }

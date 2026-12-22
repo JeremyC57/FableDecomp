@@ -1,0 +1,12 @@
+??1CVector_008ac970@@QAE@XZ	008ac970
+?AutoTinyFirstMemberDestructor_007add50@@YIXPAX@Z	007add50
+?AutoTinyMemberDestructor_007add50@@YIXPAX@Z	007add50
+?AutoTinySecondMemberDestructor_008ac970@@YIXPAX@Z	008ac970
+?CLandscapeBackgroundPatch_dtor_00d27290@@YIXPAVCLandscapeBackgroundPatch@@@Z	00d27290
+?CLandscapeBackgroundPatch_dtor_00d2f640@@YIXPAVCLandscapeBackgroundPatch@@@Z	00d2f640
+?CLandscapeBackgroundPatch_dtor_00d83350@@YIXPAVCLandscapeBackgroundPatch@@@Z	00d83350
+?CLandscapeBackgroundPatch_dtor_00dd1f40@@YIXPAVCLandscapeBackgroundPatch@@@Z	00dd1f40
+?CLandscapeBackgroundPatch_dtor_00f270d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00f270d0
+?CLandscapeBackgroundPatch_dtor_00f29530@@YIXPAVCLandscapeBackgroundPatch@@@Z	00f29530
+?Clear@T@@QAEXXZ	00e95740
+?Dtor_009fc550@T@@QAEXXZ	009fc550

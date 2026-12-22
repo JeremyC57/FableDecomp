@@ -38,6 +38,14 @@ class CScriptDataBase;
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_OrchardFarmRaidScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00DD1F20, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+    // the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+    virtual ~CQ_OrchardFarmRaidScript();                                 // 0x00DD1F40; declared only, so this unit calls it as retail does
+#endif
 public:
     enum ERaidComment { };                                               // enumerators unproven (W4ERaidComment@12@)
     class CCrateTeamManager {

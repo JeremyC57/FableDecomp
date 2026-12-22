@@ -1,0 +1,8 @@
+# leaf ??_GCFeatDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CFeatDef@@QAE@PAUEmitVftable@0@@Z
+NOADDR	NOADDR	-	-	strong	59	-	n	n	?EmitDef@?A0x98df7a5f@@YAPAVCDefClassBase@@XZ

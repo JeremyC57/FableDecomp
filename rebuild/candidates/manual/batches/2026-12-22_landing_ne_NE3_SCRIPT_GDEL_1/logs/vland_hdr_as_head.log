@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00cef9a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d83330   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dfa080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f270b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00cef9a0 RELOCATION_MATCH CVtable_012c3fa4::??_GCGameflowScript@NScript@@UAEPAXI@Z
+  00d83330 RELOCATION_MATCH CVtable_012d41bc::??_GCQ_HeroSoulsBriarScript@NScript@@UAEPAXI@Z
+  00dfa080 RELOCATION_MATCH CVtable_012de6a4::??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z
+  00f270b0 RELOCATION_MATCH CVtable_012fb500::??_GCHeroSoulsCreatureDef@@UAEPAXI@Z
+addr       parity           behav  name
+00d27270   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dd1f20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e0e7b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f29510   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00d27270 RELOCATION_MATCH CVtable_012cb70c::??_GCQ_DragonBossFightScript@NScript@@UAEPAXI@Z
+  00dd1f20 RELOCATION_MATCH CVtable_012daf78::??_GCQ_OrchardFarmRaidScript@NScript@@UAEPAXI@Z
+  00e0e7b0 RELOCATION_MATCH CVtable_012dfd3c::??_GCQ_UndeadRisingScript@NScript@@UAEPAXI@Z
+  00f29510 RELOCATION_MATCH CVtable_012fb5c8::??_GCScriptDef@@UAEPAXI@Z
+addr       parity           behav  name
+00d2f620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00def730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e5de50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00d2f620 RELOCATION_MATCH CVtable_012cbeb4::??_GCQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+  00def730 RELOCATION_MATCH CVtable_012ddf3c::??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00e5de50 RELOCATION_MATCH CVtable_012e701c::??_GCBodyGuard@CV_BodyGuardScript@NScript@@UAEPAXI@Z

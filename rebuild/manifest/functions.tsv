@@ -53486,7 +53486,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e95670	`scalar deleting destructor'	NScript::CV_HauntedHouseScript::CM_QuestControl	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e9\CLandscapeBackgroundPatch_vectordeletingdestructor_00e95670.cpp
 00e95690	Alloc	NScript::CV_HauntedHouseScript::CM_UndeadHere	__thiscall	undefined	1	CTriangleList *	0	yes	accepted									
 00e95730	sub_00e95730	_global	unknown	undefined	0		0			discovered	gapscan							
-00e95740	sub_00e95740	_global	unknown	undefined	0		0			discovered	gapscan							
+00e95740	Init	NScript::CV_HauntedHouseScript::CM_UndeadHere	unknown	undefined	0		0			discovered	gapscan							
 00e95750	`scalar deleting destructor'	NScript::CV_HauntedHouseScript::CM_UndeadHere	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e9\CLandscapeBackgroundPatch_vectordeletingdestructor_00e95750.cpp
 00e95770	Main	CM_UndeadHere	__thiscall	void	1	CM_UndeadHere *	1	yes	accepted									
 00e95bf0	Alloc	NScript::CV_HauntedHouseScript::CM_HeroInsideHouse	__thiscall	undefined	1	CTriangleList *	0	yes	accepted									

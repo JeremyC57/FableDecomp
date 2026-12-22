@@ -17628,7 +17628,7 @@ address	name	length	bytes
 00e46c30	NScript::CV_BanditCampPathScript::Init	5	c6414800c3
 00e4a240	NScript::CV_BanditTollScript::CSafeTrader::Init	9	32c088411c88411dc3
 00e83830	NScript::CV_FisticuffsClubScript::CRingFighter::Init	5	c6411c00c3
-00e95740	sub_00e95740	8	c7411c00000000c3
+00e95740	NScript::CV_HauntedHouseScript::CM_UndeadHere::Init	8	c7411c00000000c3
 00e96e60	NScript::CV_HeroDollsScript::Init	9	32c0884148884149c3
 00e9cf90	NScript::CV_IntroductionToTrophiesScript::CTrophiesIntroWatcher::Init	5	c6412000c3
 00ea7750	NScript::CV_MazeResearchScript::Init	9	32c0884148884149c3

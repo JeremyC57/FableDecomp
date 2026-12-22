@@ -22,6 +22,13 @@ class CPersistContext;
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_MazeResearchScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CV_MAZERESEARCHSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00EA86C0, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+    // the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CV_MazeResearchScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+#endif
 public:
     virtual void RegisterMain();                                         // 0x00EA7760 (slot 1)
     virtual void Main();                                                 // 0x00EA7800 (slot 2)
@@ -36,6 +43,6 @@ public:
     class CHistoryBookcase;                                              // Alloc 0x00EA7A60
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_MazeResearchScript) == 0x64);
+FABLE_STATIC_ASSERT_AT(39, sizeof(NScript::CV_MazeResearchScript) == 0x64);
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CV_MAZERESEARCHSCRIPT_H

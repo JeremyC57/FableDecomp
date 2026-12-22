@@ -11,6 +11,13 @@
 class CScriptDef : public CParentDefClassBase {
 public:
     CScriptDef();
+#ifdef FABLE_RETAIL_CSCRIPTDEF_EMIT_VFTABLE
+    // Opt-in (row 0x00F29510, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that the unit
+    // emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CScriptDef(EmitVftable*) { }
+    virtual ~CScriptDef();                                          // 0x00F29530; declared only, so this unit calls it as retail does
+#endif
     CScriptDef(const CScriptDef&);
 #ifndef FABLE_RETAIL_CSCRIPTDEF_IMPLICIT_ASSIGN
     CScriptDef& operator=(const CScriptDef&);
@@ -970,5 +977,5 @@ public:
     float DemonDoor_DoDamage_DamageLimit; // +0x1080
     float DemonDoor_EatPies_FatnessLevel; // +0x1084
 };
-FABLE_STATIC_ASSERT(sizeof(CScriptDef) == 0x1088);
+FABLE_STATIC_ASSERT_AT(973, sizeof(CScriptDef) == 0x1088);
 #endif

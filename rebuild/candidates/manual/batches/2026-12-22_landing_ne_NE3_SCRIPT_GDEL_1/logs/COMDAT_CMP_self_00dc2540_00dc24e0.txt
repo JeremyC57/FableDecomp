@@ -1,0 +1,10 @@
+selection	2	2	same
+size	48	30	DIFF
+value	0	0	same
+bytes	7f6a7abaedc7571259a32c9231c6a81451c8a1ba	6cfd6ed8ca1781a2ec278bd19e31575b7b8d2012	DIFF
+relocs	4	2	DIFF
+  reloc	+7	type 20	??1CScriptThing@@UAE@XZ
+  reloc	+f	type 20	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+  reloc	+16	type 20	??1CScriptBase@@UAE@XZ
+  reloc	+23	type 20	??3@YAXPAX@Z
+DIFFERENT

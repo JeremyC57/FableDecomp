@@ -1,0 +1,1 @@
+CALLTARGETS NE3_SCRIPT_GDEL_1: 49 references, 0 BAD, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -26,6 +26,14 @@
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_EndGameFocalSitesScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00D2F620, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+    // the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CQ_EndGameFocalSitesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+    virtual ~CQ_EndGameFocalSitesScript();                                 // 0x00D2F640; declared only, so this unit calls it as retail does
+#endif
 public:
 #ifdef FABLE_RETAIL_END_GAME_BATTLE_MINION_TEST_DECLS
     // Test only: Ego_r / FableWin ??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z.
@@ -175,7 +183,7 @@ protected:
     std::vector<CScriptThing> MyMarkerVector;                            // +0x28
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier) == 0x34);
+FABLE_STATIC_ASSERT_AT(178, sizeof(NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier) == 0x34);
 #endif
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_ENDGAMEFOCALSITESSCRIPT_H

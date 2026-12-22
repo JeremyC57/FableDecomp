@@ -1,0 +1,5 @@
+# leaf ??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CEntityScriptBase@@QAE@ABV0@@Z
+NOHOME_EQ	NOHOME_EQ	00cdebf0	nohome	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@ABV012@@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?EmitScript@?A0x794824b7@@YAPAXABVCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@@Z

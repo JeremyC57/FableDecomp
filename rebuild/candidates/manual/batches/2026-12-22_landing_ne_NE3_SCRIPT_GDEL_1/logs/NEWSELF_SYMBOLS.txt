@@ -1,0 +1,17 @@
+??_GCBodyGuard@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+??_GCFeatDef@@UAEPAXI@Z
+??_GCGameflowScript@NScript@@UAEPAXI@Z
+??_GCHeroSoulsCreatureDef@@UAEPAXI@Z
+??_GCQ_DragonBossFightScript@NScript@@UAEPAXI@Z
+??_GCQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+??_GCQ_HeroSoulsBriarScript@NScript@@UAEPAXI@Z
+??_GCQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z
+??_GCQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z
+??_GCQ_OrchardFarmRaidScript@NScript@@UAEPAXI@Z
+??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z
+??_GCQ_UndeadRisingScript@NScript@@UAEPAXI@Z
+??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+??_GCScriptDef@@UAEPAXI@Z
+??_GCV_MazeResearchScript@NScript@@UAEPAXI@Z
+??_GCV_MurderTwistScript@NScript@@UAEPAXI@Z
+?Init@CM_UndeadHere@CV_HauntedHouseScript@NScript@@EAEXXZ
