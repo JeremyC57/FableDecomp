@@ -2,7 +2,7 @@
 - SR1 ROUTES.tsv / README.md still list three rulings as pending: all three are settled, see SHARED.md. Do not run SR1/tools/mkprop.py (it would undo PROVEN on 00593800 / 0059382b).
 - 0057a3a2 (marriage group): the copy in 00580928 equals retail, but comdat_cmp against the home was NOT run. The kit must show IDENTICAL before the home becomes pick-any (rule 3).
 - SR12: 007a16f0 and 004fe630 are not solved: not for a kit. TARGETSORT keeps one differing copy (007f9660) that landed 008098b0 already emits: say so in the README.
-- On hold for A's answer: strong copy constructors 00592d97, 009f69b0, 00f28ba0 (SR2).
+- (released, see the OWNER line below) copy constructors 00592d97, 009f69b0, 00f28ba0.
 - SR3 R1: 0061a8a0 strong to pick-any: allowed (rule 3 form (b): guarded header body + address helper; copies must be comdat_cmp IDENTICAL).
 - SR3 R2: 006eff60 implicit CProng copy constructor: same open question as SR2's three; on hold for A.
 - SR3 R3: 005c2086 ??0CCategory@@ -> ??0CCategory@NInventory@@: a constructor class rename; asked A (class-rename trial). On hold.
@@ -16,7 +16,7 @@
 - Before each kit run hidden_binders.py and grep HIDDEN.tsv for the kit's homes: rows that use a wrong spelling outside their graded function are not in bind.tsv (004ae8a0 was found this way).
 - SR11, 0056be00: acceptable. Its three differing copies (004855a3, 00485aa7, 00485d25) are the ones landed 00621720 already emits (compiled and compared by main). Say so in the README.
 - SR11, libpk names 00c17740 `PKCAutoDelete<CBankData>::GetChecked` and 00c32160 `PKCTRArray::FindValueIndex`: accepted as DESCRIPTIVE; both classes are already landed spellings. Each needs its descriptive_names.tsv line.
-- SR11, GetEvent 008d48f0 / 008d49b0 (unit with 008d1130): on hold. EXTRA_RULES line 1327 makes these rows wait for their own proposal; asked A.
+- GetEvent 008d48f0 / 008d49b0: pilot kit B_GETEVENT_1 (B7); the other four GetEvent rows wait until it has landed.
 - SR11, recipes/homes/ (8 pick-any homes): graded by main, all RELOCATION_MATCH with no NEQ copy.
 - SR11 listed pending unlanded kits that hold its callers (00502170: P2_BF_1, CX1_PDBSELF_2; 0056be00: P4A_R11B2, LF6_CPCALL_2; 00c322e0 / 00c32470 / 00c32cd0: CX_D8_PKCTROperations_1; 008d1130: P4A_E3A). Ask A which still count before claiming.
 - Header patches use absolute paths ($S/sr/SRn/x/...): apply with `patch -p6` (SR11) or by header; `git apply --check` fails on the path only.
@@ -34,7 +34,7 @@
 - SR5 ruling 2, 009f03b0: try one declaration-only CCharString operator< opt-in first. If that does not match, the two unreferenced copies (0042aab3, 009e6530) are acceptable: landed 00490be0 emits both. Its landed object does not, so the README must list them as new.
 - SR5 ruling 3, strong homes 00ac0e50, 00ac0ee0, 00af5090 to pick-any: allowed (rule 3), copies must be comdat_cmp IDENTICAL.
 - 00af5090 / 00af5430 / 00af7c10 (SR5 PARTICLE, SR10 PARTICLESYSTEM) are the same source file family: one builder takes both.
-- Coordination with A is through docs/journal/2026-11/COORDINATION_LOG.md ONLY (A's request, 2026-12-22). Main sends no messages to A's session, kit-ready notices included.
+- Messages to A: see the later line; only main sends them.
 - SR6, libpk/PKCAutoDelete.h exists twice (SR6 and SR11 wrote different ones). Use SR11's (accessors defined after the class, no noinline attribute), add GetChecked / Release users of SR6 to it and regrade 00c2f070, 00c2f190, 00c2f2b0 on it. One builder takes all libpk kits. CThingFilter_HasFreeActionPoint.h is the same file in both: land once.
 - char_traits (settled 2026-12-22, replaces SR6's note): retail's spelling is `class` (V). STLport 4.6.2 stlport/stl/char_traits.h lines 207/213/248 declare `class char_traits`; the PDBs' `struct` (U) is Dinkumware's. stlport/fable_string.h stays as it is. SR6's proposals for 0055ecb0 and 0083ebd0 must be built with V?$char_traits, not U. Only the imported msvcp names (`__imp_...`) are U. Hold 0083ee10 and the 0083ebd0 group until A agrees to the small U -> V kit.
 - SR6, a register kept across a call means the callee was an ordinary function of the same TU: try an Option S unit, not a pick-any home. SR6 / SR10 both touch 0055ecb0, 005615c0: one builder.
