@@ -1,0 +1,15 @@
+old_symbol	target
+??$GFSerialiseVectorBinaryOut@VCCharString@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCharString@@@std@@@Z	00433227
+?SetMainMenuDefName@CFrontEndManager@NUISystem@@QAEXABVCCharString@@@Z	00595a06
+?UpdateFadingThings@CTCFadeOutAndIn@@QAEXXZ	006c3e80
+?Match@CReactionMatch_Sphere@@QAEMABVCOpinionSet@@@Z	00700400
+?TransformVector@CTCCameraPointDefinitionBase@@QBE?AVC3DVector@@ABV2@PBVCRightHandedSet@@@Z	0075c280
+?resize@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAEXI@Z	00770d60
+?WriteEntryData@CBankFile_Retail@@QAEXKAAVCDataInputStream@@KK@Z	009cd330
+?UpdateEntry@CBankFile_Retail@@QAEXKAAVCDataInputStream@@K0K_N@Z	009d1320
+?SetPerspectiveTransform@CRenderManagerCore_Methods@@QAEXMMMM@Z	00a0b320
+?MoveResource@CMovableResourceMemoryPool@@UAEXPAXJ00K@Z	00a62f30
+?CalculateChildrenNeighbours@CNavQuadTreeNode@@UAEXXZ	00a75da0
+?MakeRegion@CNavQuadTreeNode@@UAE_NPBVCNavRegion@@AAUCNavNodeList@@@Z	00a75fc0
+?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavQuadTreeNode@@UAE_NPBVCNavRegion@@AAUCNavNodeList@@@Z	00a76010
+?SaveToFile@CNavQuadTreeNode@@UBEXAAVCAFile@@ABV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	00a77d60

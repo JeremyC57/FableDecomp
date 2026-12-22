@@ -1,0 +1,3 @@
+compared 10 IDENTICAL 8 other 2 (defined functions without a landed home: 88 )
+   ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@I@Z 00429a79 00433227 size 12 15 DIFF; bytes 77aefc50cdb3f9384101b7d111147c9fdfe9bbcf 93f7ddd1deff2; DIFFERENT
+   ?clear@?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXXZ 004da1a4 00770d60 size 39 47 DIFF; bytes 247b8d7ac0b0a0092efed688be3ac181bbddc158 ef0a22db474a3; relocs 1 1 DIFF; DIFFERENT
