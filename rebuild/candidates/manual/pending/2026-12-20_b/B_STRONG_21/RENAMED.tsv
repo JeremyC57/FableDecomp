@@ -1,0 +1,6 @@
+old_symbol	target
+?ResetTrainingStatus@CTCHeroStats_Retail@@QAEXXZ	0057adb8
+?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@@QBEJXZ	007bd2a7
+?vfunc_28@CTCCarriedActionUseRead@@QAEXPAVCThing@@@Z	007e1eb0
+?Initialise@CTextureManager@@QAEXABU?$vector@UCTexturePoolSpec@@@@@Z	00a6aaa0
+??0?$CSTLportVector@USLinkPair@@@@QAE@K@Z	00a6b620

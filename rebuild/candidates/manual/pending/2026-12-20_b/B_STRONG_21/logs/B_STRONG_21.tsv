@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+007e1eb0	B6	self	self	hand_port	?OnActionUse@CTCCarriedActionUseRead@@UAEXAAVCThing@@@Z	007e1eb0	
+0057adb8	B6	self	self	hand_port	?ResetTrainingStatus@CTCHeroStats@@QAEXXZ	0057adb8	
+007bd2a7	B6	self	self	hand_port	?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ	007bd2a7	
+00a6b620	B6	self	self	hand_port	??0?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAE@I@Z	00a6b620	
+00a6aaa0	B6	self	self	hand_port	?Initialise@CTextureManager@@QAEXABV?$CArray@VCTextureManagerPoolInfo@@@@@Z	00a6aaa0	
+00403ff0	B6	binder	binder	hand_port	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z	00580194	
+0044c6b0	B6	binder	binder	hand_port	?Get@CGameDefinitionManager@@SIAAV1@XZ	007f1b70	
+00528760	B6	binder	binder	hand_port	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	007f1b70	
+00580034	B6	binder	binder	hand_port	??$GetSubDef@VCHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroDef@@@@@Z	0057adb8	
+005936c2	B6	binder	binder	hand_port	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z	007f4d50	
+005d8e50	B6	binder	binder	hand_port	?ReturnToInventory@CTCInventoryItem@@QAEXXZ	007ed870	
+006644f0	B6	binder	binder	hand_port	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	007ed870	
+0074f7d0	B6	binder	binder	hand_port	??$GetSubDef@VCChestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCChestDef@@@@@Z	00750050,00750540	
+007b5680	B6	binder	binder	hand_port	??$GetSubDef@VCActivateQuestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCActivateQuestDef@@@@@Z	007ef600	
+007be7ea	B6	binder	binder	hand_port	??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z	007bd2a7	
+007e1d30	B6	binder	binder	hand_port	??$GetSubDef@VCBonusItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z	007e1eb0,007ed870,007edbe0,007edd60	
+007ed780	B6	binder	binder	hand_port	??0CCreatureAction_ShowItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z	007ed870	
+007f1ee0	B6	binder	binder	hand_port	??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	007f1b70	
+0099eae0	B6	binder	binder	hand_port	??1CCharString@@QAE@XZ	007f1b70	
+0099ebf0	B6	binder	binder	hand_port	??0CCharString@@QAE@PBDJ@Z	007f1b70	
+00a6b620	B6	binder	binder	hand_port	??0?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAE@I@Z	00a6aaa0	
+00a6c080	B6	binder	binder	hand_port	??$sort@PAU?$pair@KK@std@@@std@@YIXPAU?$pair@KK@0@0@Z	00a6aaa0	
