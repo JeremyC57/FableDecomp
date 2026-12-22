@@ -1,0 +1,13 @@
+Row 0x0048CA00 (landed 56d3081e55, not yet in the census cache): text lines with the old spelling, then every function of its object at HEAD with its relocations.
+2:// Name fix (PB1, kit PB1_TINST_2): self respelt from ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z to
+00000000 <??1?$allocator@U?$_List_node@U?$pair@VC2DVector@@J@std@@@std@@@std@@QAE@XZ>:
+00000000 <?deallocate@?$allocator@U?$_List_node@U?$pair@VC2DVector@@J@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@VC2DVector@@J@std@@@2@I@Z>:
+			0000000a:  IMAGE_REL_I386_REL32	_free
+00000000 <??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@VC2DVector@@J@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@VC2DVector@@J@std@@@std@@@2@@std@@QAE@XZ>:
+00000000 <?clear@?$_List_base@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAEXXZ>:
+			00000016:  IMAGE_REL_I386_REL32	_free
+00000000 <??1?$_List_base@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAE@XZ>:
+			00000016:  IMAGE_REL_I386_REL32	_free
+			00000034:  IMAGE_REL_I386_REL32	_free
+Binding lines of 0x00A21250 or of the old spelling in reloc_bindings.tsv: 1
+??1CListMember_00a21250@@QAE@XZ	00a21250	00a22330
