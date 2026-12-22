@@ -1,0 +1,6 @@
+address	verdict
+0044c4ab	GATE2 BAD (the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; logs/vt_0044c4ab.expected)
+0044c4d5	GATE2 BAD (the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; logs/vt_0044c4d5.expected)
+00550820	GATE2 BAD (retail vftable not found only for the file-local scaffolding class CConcreteState_00550820, which has no table in retail; logs/vt_00550820.expected)
+0070c900	GATE2 BAD (the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; logs/vt_0070c900.expected)
+00737370	GATE2 BAD (the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; logs/vt_00737370.expected)

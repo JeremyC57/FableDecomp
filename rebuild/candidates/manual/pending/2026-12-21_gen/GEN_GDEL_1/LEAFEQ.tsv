@@ -1,0 +1,24 @@
+address	head_leaf	new_leaf	map_old	map_new
+0044b890	?TransferBinaryIn@?$CPersistTraits@_K@@QBEXPAUCMemoryDataInputStreamReader@@PA_K@Z	?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z
+0044c45b	?CCombatAbilityData_GetCombatAbilityDataType@@YI?AW4ECombatAbilityDataType@@PAVCCombatAbilityData@@@Z	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ
+0044c4a0	?CCombatAbilityMeleeAttackData_GetCombatAbilityDataType@@YIHXZ	?GetCombatAbilityDataType@CCombatAbilityMeleeAttackData@@UBE?AW4ECombatAbilityDataType@@XZ
+0044c4ab	??0CCombatAbilityStrafingData@@QAE@W4ECombatAbilityInterfaceType@@@Z	??0CCombatAbilityStrafingData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+0044c4ca	?CCombatAbilityStrafingData_GetCombatAbilityDataType@@YIHXZ	?GetCombatAbilityDataType@CCombatAbilityStrafingData@@UBE?AW4ECombatAbilityDataType@@XZ
+0044c4d5	??0CCombatAbilityProjectileAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z	??0CCombatAbilityProjectileAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+0044c4f8	?CCombatAbilityProjectileAttackData_GetCombatAbilityDataType@@YIHXZ	?GetCombatAbilityDataType@CCombatAbilityProjectileAttackData@@UBE?AW4ECombatAbilityDataType@@XZ
+0044fc80	??_GCCombatAbilityData@@UAEPAXI@Z	??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z
+0044fc9d	??_GCCombatAbilityData@@UAEPAXI@Z	??_GCCombatAbilityStrafingData@@UAEPAXI@Z
+0044fcba	??_GCCombatAbilityData@@UAEPAXI@Z	??_GCCombatAbilityProjectileAttackData@@UAEPAXI@Z
+00550820	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GC3DAnimationStateBase@@UAEPAXI@Z
+005df5d0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCAnimComponentBase@@UAEPAXI@Z
+00677620	??0CReactionMatch_AsymmetricPyramidRetail@@QAE@JJJMMMMMM@Z	??0CReactionMatch_AsymmetricPyramid@@QAE@W4EOpinionReactionType@@W4EOpinion@@1MMMMMM@Z	??_7CReactionMatch_AsymmetricPyramidRetail@@6B@	??_7CReactionMatch_AsymmetricPyramid@@6B@
+00677760	??0CReactionMatch_MoralityRenownBlob@@QAE@W4EOpinionReactionType@@MMMMMMM@Z	??0CReactionMatch_MoralityRenownBlob@@QAE@W4EOpinionReactionType@@MMMMMMM@Z	??0CReactionMatch_AsymmetricPyramidRetail@@QAE@W4EOpinionReactionType@@JJMMMMMM@Z	??0CReactionMatch_AsymmetricPyramid@@QAE@W4EOpinionReactionType@@W4EOpinion@@1MMMMMM@Z
+006782b0	?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
+0067a450	??_GCReactionMatch@@UAEPAXI@Z	??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z
+0067a470	??_GCReactionMatch@@UAEPAXI@Z	??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z
+0067a490	??_GCReactionMatch@@UAEPAXI@Z	??_GCReactionMatch_AsymmetricPyramid@@UAEPAXI@Z
+0067a4b0	??_GCReactionMatch@@UAEPAXI@Z	??_GCReactionMatch_MRPyramid@@UAEPAXI@Z
+0067a4d0	??_GCReactionMatch@@UAEPAXI@Z	??_GCReactionMatch_MoralityRenownBlob@@UAEPAXI@Z
+0070c900	?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z	?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z
+007355f0	?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
+00737370	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z
