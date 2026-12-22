@@ -41,3 +41,10 @@ dllimport	VC7.1 ignores __declspec(dllimport) placed after the * of a pointer re
 008e57d0	template argument <const CThing>	both PDBs have T = CThing: fixed in ROUGHAREA_BIND3 (SR18)	egor 0090dcf0, fablewin 02ae2a30	-
 00889290	(no catalog row)	CArray<CThemeWeight>::operator=, returns this; no caller in the exe (SR18)	calls 00888ee0	-
 00592701	(in flight at A)	scalar deleting destructor of std::pair<CCharString, CCharString> (SR18)	calls 00591f62 = ??1?$pair@VCCharString@@V1@@std@@QAE@XZ	-
+01228f2f	?GlobalMethodTailThunk_01228f2f@@YIXXZ	atexit function of (anonymous namespace)::BUY_SUBTITLE; its object is still g_AutoTinyThunkObject_<addr> (SR20)	registered by the landed initializer row, sheet SHOPSTRINGS	-
+01228f39	?GlobalMethodTailThunk_01228f39@@YIXXZ	atexit function of (anonymous namespace)::SELL_SUBTITLE; its object is still g_AutoTinyThunkObject_<addr> (SR20)	registered by the landed initializer row, sheet SHOPSTRINGS	-
+01228f43	?GlobalMethodTailThunk_01228f43@@YIXXZ	atexit function of (anonymous namespace)::WANTED_SUBTITLE; its object is still g_AutoTinyThunkObject_<addr> (SR20)	registered by the landed initializer row, sheet SHOPSTRINGS	-
+01228f4d	?GlobalMethodTailThunk_01228f4d@@YIXXZ	atexit function of (anonymous namespace)::WEAPONS_SUBTITLE; its object is still g_AutoTinyThunkObject_<addr> (SR20)	registered by the landed initializer row, sheet SHOPSTRINGS	-
+01228f57	?GlobalMethodTailThunk_01228f57@@YIXXZ	atexit function of (anonymous namespace)::CLOTHES_SUBTITLE; its object is still g_AutoTinyThunkObject_<addr> (SR20)	registered by the landed initializer row, sheet SHOPSTRINGS	-
+01228f61	?GlobalMethodTailThunk_01228f61@@YIXXZ	atexit function of (anonymous namespace)::ITEMS_SUBTITLE; its object is still g_AutoTinyThunkObject_<addr> (SR20)	registered by the landed initializer row, sheet SHOPSTRINGS	-
+01228fa7	?GlobalMethodTailThunk_01228fa7@@YIXXZ	atexit function of (anonymous namespace)::CATEGORY_CHILD_SELL_LIST_STRING; its object is still g_AutoTinyThunkObject_<addr> (SR20)	registered by the landed initializer row, sheet SHOPSTRINGS	-

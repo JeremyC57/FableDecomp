@@ -1,0 +1,7 @@
+home	landed definer	spelling	what the source or object shows
+007091a0	007e1990	?_M_insert_overflow@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@K_N@Z	edited here; own body `*p = x`, DIFFERENT; the draft takes the header body
+007091a0	00727c20	?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@K_N@Z	edited here; own body, DIFFERENT; the draft takes the header body
+007091a0	0077b2e0	?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@IAEXPAVCMeshInfo@NGraphicAppearance@@ABV34@ABU__false_type@2@I_N@Z	not edited; own model, same source text as the home
+007091a0	0077bc80	?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@IAEXPAVCMeshInfo@NGraphicAppearance@@ABV34@ABU__false_type@2@I_N@Z	not edited; own model, same source text as the home
+007091a0	007a6ab0	?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@IAEXPAVCMeshInfo@NGraphicAppearance@@ABV34@ABU__false_type@2@I_N@Z	not edited; own model, same source text as the home
+007091a0	00706c90	?_M_insert_overflow@CMeshInfoVector@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@I_N@Z	not edited; landed header copy, compared by kit B_STRONG_2

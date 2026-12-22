@@ -93,3 +93,4 @@ row	sheet	writer	note
 008884d0	BLENDTHEME_2	SR19	edited here, opt-ins only
 008886e0	BLENDTHEME_2	SR19	edited here, opt-ins only
 00889cb0	BLENDTHEME_2	SR19	replaces sheet BLENDTHEME
+005a94bd	SHOPSTRINGS	SR20	edited here: copy of 005a04f7 and its helpers dropped; also listed (definer, no edit) in HDR_MAPINDEX_3 HDR_STRINGEQ HDR_UITREE PLACEMENT_2 TIMERS_ITERATOR_NEXT TREE_ITER_NE

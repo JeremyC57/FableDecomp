@@ -1,0 +1,9 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00aebc90 | ?GetVisibleEmitterNames@CParticleEmitterManager@@QAEJAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z | RELOCATION_MATCH | ?GetVisibleEmitterNames@CParticleEmitterManager@@	00aebc90 | ?GetVisibleEmitterNames@CParticleEmitterManager@NParticleEngine@@QBEJAAV?$CArray@VCCharString@@@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00aebc90 CParticleEmitterManager / GetVisibleEmitterNames	module / function = the new name read by llvm-undname	label
+rebuild/oracles/self_symbols.tsv	004b8770 | ?erase@?$vector@VCCharString@@@std@@QAEPAVCCharString@@PAV3@@Z | RELOCATION_MATCH | erase	004b8770 | ?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	004b8770 std::vector<CCharString> / erase	module / function = the new name read by llvm-undname	label
+rebuild/oracles/reloc_bindings.tsv	?FindString@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z | 004b8e40 | 004b2fe0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z | 004b8e40 | 004b0160	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?erase@CCharStringVector@@QAEPAVCCharString@@PAV2@@Z | 004b8770 | 004b0160	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	??$FindString@PAVCCharString@@V1@USRandomAccessIteratorTag@@@@YIPAVCCharString@@PAV0@0ABV0@ABUSRandomAccessIteratorTag@@@Z | 004b8e40 | 00aebc90	-	last binder respelt in this kit

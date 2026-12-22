@@ -1,0 +1,2 @@
+symbol	address	reason
+_$E2	0122a4b0	compiler name of a file-static atexit thunk, one per translation unit (as 0x0122AC70)
