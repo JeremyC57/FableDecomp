@@ -1,0 +1,685 @@
+diff --git a/rebuild/src/compiled/00/4b/std_list_T_004b96f0_dtor_004b96f0.cpp b/rebuild/src/compiled/00/4b/std_list_T_004b96f0_dtor_004b96f0.cpp
+index bead55e687..c00299b528 100644
+--- a/rebuild/src/compiled/00/4b/std_list_T_004b96f0_dtor_004b96f0.cpp
++++ b/rebuild/src/compiled/00/4b/std_list_T_004b96f0_dtor_004b96f0.cpp
+@@ -1,19 +1,14 @@
+-// std::list<T_004b96f0>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x004B8050) then free the sentinel node
+-// Leaf: ??1list_T_004b96f0@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/4b/CActiveFile_OnReadFinished_004b96f0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004B8050) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004B96F0, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_004b96f0 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x004B8050 (_List_base::clear, out of line)
+-    ~list_T_004b96f0();
+-};
+-}
+-std::list_T_004b96f0::~list_T_004b96f0()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// std::list<CIntelligentPointer<CThing> >::~list() -- STLport list destructor with ~_List_base expanded in it: clear() out of line (0x004B8050), then free the header node
++// Leaf: ??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004B96F0, 25 bytes, thiscall, plain `ret`; speed-mode TU.
++// Identity: by elimination. 0x004B8940 has the same code and the same clear callee 0x004B8050; retail keeps both, so they are two functions, and
++//   0x004B8940 is ~_List_base (see that row). All four retail calls of this one (0x006AF086, 0x006D58FE, 0x0094491E, 0x00944930) come from
++//   speed-mode code that destroys a list<CIntelligentPointer<CThing> > (two Ego_r.pdb members, one local copy of such a list), so it is the other
++//   destructor of that list, ~list. The body is the shared header's ordinary `~list() { }`. The bytes alone do not separate the two names.
++// B_LISTSWAP_1 (2026-12-22): was a row-local std::list_T_004b96f0 with an unknown element type.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CThing;
++template std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >::~list();
+diff --git a/rebuild/src/compiled/00/4b/stdlist_list_004b8940.cpp b/rebuild/src/compiled/00/4b/stdlist_list_004b8940.cpp
+index 8cd7fbde42..62999d68c7 100644
+--- a/rebuild/src/compiled/00/4b/stdlist_list_004b8940.cpp
++++ b/rebuild/src/compiled/00/4b/stdlist_list_004b8940.cpp
+@@ -1,16 +1,15 @@
+-// std::list<CIntelligentPointer<CThing> >::~list() -- STLport list destructor: _List_base::clear() out of line (0x004B8050), then free the header node
+-// Leaf: ??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004B8940, thiscall, plain `ret`.
+-// Identity: ~CTCTargetingAI 0x004E0080 destroys ThingsToNotAttack (+0x48; Ego_r.pdb CTCTargetingAI member list<CIntelligentPointer<CThing> >,
+-//   engine/CTCTargetingAI.h) through it, and the landed binder 0x00699BF0 binds the clear callee 0x004B8050 as
+-//   ?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@...@std@@QAEXXZ. The catalog _global::StdList_Dtor_004b8940 and the self leaf
+-//   OnReadFinished were stand-ins. Descriptive-by-library (STLport spelling; both PDBs are Dinkumware).
+-// NF72 (round 7, q10902): was a local CActiveFile stand-in; re-authored as the explicit instantiation on stlport/fable_containers.h, the
+-//   0x0042ABCA form (FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE: clear declared only; FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST: clear + free in ~list).
++// std::_List_base<CIntelligentPointer<CThing> >::~_List_base() -- STLport list base destructor: clear() out of line (0x004B8050), then free the header node
++// Leaf: ??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004B8940, 25 bytes, thiscall, plain `ret`.
++// Identity: one of two byte-identical bodies over the same clear callee 0x004B8050; the other is ~list 0x004B96F0. All 13 retail calls of this one
++//   come from size-mode code that destroys a list<CIntelligentPointer<CThing> > member (Ego_r.pdb layouts). There VC7.1 expands STLport's
++//   `~list() { }` and calls ~_List_base: every size-mode caller matches retail with the shared header's ordinary inline bodies and that call.
++//   If ~list were called instead, its size-mode copy would be a 5-byte `jmp ~_List_base`, as 0x0042B6D2 is for 0x0042ABCA.
++//   The name is STLport's; the PDB builds use Dinkumware, which has no _List_base.
++// B_LISTSWAP_1 (2026-12-22): respelt from ~list<CIntelligentPointer<CThing> >, which is 0x004B96F0.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+ #include "stlport/fable_containers.h"
+ class CThing;
+-template std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >::~list();
++template std::_List_base<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/4e/CTCAISummon_CTCAISummon_004e1856.cpp b/rebuild/src/compiled/00/4e/CTCAISummon_CTCAISummon_004e1856.cpp
+index 2e0be7931b..4322ec0984 100644
+--- a/rebuild/src/compiled/00/4e/CTCAISummon_CTCAISummon_004e1856.cpp
++++ b/rebuild/src/compiled/00/4e/CTCAISummon_CTCAISummon_004e1856.cpp
+@@ -1,13 +1,14 @@
+-// CTCAISummon::~CTCAISummon() -- destroy the component's members (list<CIntelligentPointer<CThing> >::~list 0x004B8940 (MySummonedCreatures +0x10), the PSummonDef (+0x0C) release inline), then the CTCBase part
++// CTCAISummon::~CTCAISummon() -- destroy the component's members (_List_base<CIntelligentPointer<CThing> >::~_List_base 0x004B8940 (MySummonedCreatures +0x10), the PSummonDef (+0x0C) release inline), then the CTCBase part
+ // Leaf: ??1CTCAISummon@@UAE@XZ
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E1856, 40 bytes, thiscall, tail-jumps to ~CTCBase 0x00686830.
+ // Identity (proven): its only caller is the class's scalar deleting destructor 0x004E183A (landed, with the stand-in callee name
+ //   ?CTCAISummon_Destruct@@YIXPAX@Z); RTTI .?AVCTCAISummon@@ : CTCBase; the destroyed members are Ego_r.pdb CTCAISummon's at their retail offsets.
+-// Callees: list<CIntelligentPointer<CThing> >::~list 0x004B8940 (MySummonedCreatures +0x10), the PSummonDef (+0x0C) release inline; ~CTCBase 0x00686830 (tail jump).
++// Callees: _List_base<CIntelligentPointer<CThing> >::~_List_base 0x004B8940 (MySummonedCreatures +0x10), the PSummonDef (+0x0C) release inline; ~CTCBase 0x00686830 (tail jump).
+ // Shape (family K119, representative 0x004DC03D): an out-of-line destructor with no vptr store (the compiler-generated one,
+ //   kept out of line by the ??_G that calls it): members in reverse order, the CDefPointer's inline `if (Object) {
+ //   Object->Release(); Object = 0; }` (Release: `if (--RefCount == 0) Destroy();`), then the base destructor; size TU (`and [m],0`).
++// B_LISTSWAP_1 (2026-12-22): the row-local std::list gives way to stlport/fable_containers.h; this size-mode TU expands ~list and calls ~_List_base.
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+ class CDefPointeeBase {                                  // counted def object: vptr, reference count at +4
+@@ -35,14 +36,10 @@ public:
+ class CSummonDef;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {   // STLport, 4 bytes
+-public:
+-    ~list();                                             // 0x004B8940 for list<CIntelligentPointer<CThing> >
+-    void* _M_node;
+-};
+-}
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
++#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
+ class CThing;
+ class CTCBase {                                          // retail 0x0C bytes (Ego_r.pdb); engine/CTCBase.h has no virtual destructor
+ public:
+diff --git a/rebuild/src/compiled/00/4e/CTCKraken_CTCKraken_004e1437.cpp b/rebuild/src/compiled/00/4e/CTCKraken_CTCKraken_004e1437.cpp
+index c067a88ae9..b31507c2cf 100644
+--- a/rebuild/src/compiled/00/4e/CTCKraken_CTCKraken_004e1437.cpp
++++ b/rebuild/src/compiled/00/4e/CTCKraken_CTCKraken_004e1437.cpp
+@@ -11,6 +11,7 @@
+ //   ??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ (ported this round): the local
+ //   CThingPointerList became std::list<CIntelligentPointer<CThing> > from the shared stlport/fable_containers.h (LIST_DTOR_OUTOFLINE, the
+ //   0x005A887D form), and the local CIntelligentPointer stand-in the shared engine/CIntelligentPointer.h (retail branch), which the list needs.
++// B_LISTSWAP_1 (2026-12-22): 0x004B8940 is ~_List_base, which this size-mode TU calls after expanding ~list; the NF72 note above has the older ~list spelling.
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+ #define FORCEINLINE FABLE_FORCEINLINE
+@@ -46,10 +47,11 @@ struct CDefPointer {                        // CDefPointer<T>: the pointee's cou
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"   // CIntelligentPointer<CThing>: vptr +0x0, PData +0x4; ~CBaseIntelligentPointer 0x00A01C10
+-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+-#define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
++#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
+ #include "stlport/fable_containers.h"
+-typedef std::list<CIntelligentPointer<CThing> > CThingPointerList;   // STLport list (4 bytes); ~list 0x004B8940
++#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
++typedef std::list<CIntelligentPointer<CThing> > CThingPointerList;   // STLport list (4 bytes); ~_List_base 0x004B8940
+ 
+ class CTCKraken : public CTCBase { public:
+     CDefPointer PKrakenDef;                 // +0x0c
+diff --git a/rebuild/src/compiled/00/4e/CTCParticleAttachmentTracker_scalardeletingdestructor_004e1261.cpp b/rebuild/src/compiled/00/4e/CTCParticleAttachmentTracker_scalardeletingdestructor_004e1261.cpp
+index 29b0367341..9a64aa79bc 100644
+--- a/rebuild/src/compiled/00/4e/CTCParticleAttachmentTracker_scalardeletingdestructor_004e1261.cpp
++++ b/rebuild/src/compiled/00/4e/CTCParticleAttachmentTracker_scalardeletingdestructor_004e1261.cpp
+@@ -1,14 +1,24 @@
++// CTCParticleAttachmentTracker::`scalar deleting destructor'(unsigned int) -- the implicit destructor (AttachedParticles, then ~CTCBase 0x00686830), then free the object on flag bit 0
++// Leaf: ?CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E1261; size-optimised TU.
++// B_LISTSWAP_1 (2026-12-22): the member +0x0C is AttachedParticles, list<CIntelligentPointer<CThing> > (Ego_r.pdb CTCParticleAttachmentTracker). This
++//   size-mode TU expands ~list and calls ~_List_base 0x004B8940 (was the stand-in DestructMember_004b8940); CTCBase is the shared header's.
+ #pragma optimize("s", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-extern void __fastcall DestructMember_004b8940(void* member);
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
++#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
++
+ void* __fastcall CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor(void* tracker, int, unsigned int flags)
+ {
+-    DestructMember_004b8940(static_cast<unsigned char*>(tracker) + 12);
+-    ((CTCBase*)(tracker))->CTCBase::~CTCBase();
++    typedef std::list<CIntelligentPointer<CThing> > TThingPointerList;
++    reinterpret_cast<TThingPointerList*>(static_cast<unsigned char*>(tracker) + 12)->TThingPointerList::~TThingPointerList();   // AttachedParticles
++    static_cast<CTCBase*>(tracker)->CTCBase::~CTCBase();
+     if (flags & 1)
+         operator delete(tracker);
+     return tracker;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4e/CTCTargetingAI_CTCTargetingAI_004e0080.cpp b/rebuild/src/compiled/00/4e/CTCTargetingAI_CTCTargetingAI_004e0080.cpp
+index 32c2ce28c5..f53daa2972 100644
+--- a/rebuild/src/compiled/00/4e/CTCTargetingAI_CTCTargetingAI_004e0080.cpp
++++ b/rebuild/src/compiled/00/4e/CTCTargetingAI_CTCTargetingAI_004e0080.cpp
+@@ -1,4 +1,4 @@
+-// CTCTargetingAI::~CTCTargetingAI() -- the implicit destructor: ThingsToNotAttack (+0x48) through ~list<CIntelligentPointer<CThing> > 0x004B8940, PScriptTargetOverride (+0x40) and PBestEnemyCreatureForAttack (+0x38) through ~CBaseIntelligentPointer 0x00A01C10, then ~CTCTargetingBase 0x004DA8B7 (tail jump)
++// CTCTargetingAI::~CTCTargetingAI() -- the implicit destructor: ThingsToNotAttack (+0x48) through ~_List_base<CIntelligentPointer<CThing> > 0x004B8940, PScriptTargetOverride (+0x40) and PBestEnemyCreatureForAttack (+0x38) through ~CBaseIntelligentPointer 0x00A01C10, then ~CTCTargetingBase 0x004DA8B7 (tail jump)
+ // Leaf: ??1CTCTargetingAI@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0080, length 35 bytes; thiscall, size-optimised TU.
+ // Identity (agentNF69, found while porting q10855's binders): its only caller is the CTCTargetingAI ??_G 0x004E0064 (slot 0 of the
+@@ -8,9 +8,10 @@
+ //   Was the generated _unattributed::~CAggregate_004e0080 stand-in (CMember_004da8b7 / CMember_004b8940 members).
+ // Layout: engine/CTCTargetingAI.h (FABLE_RETAIL_CTCTARGETINGAI_ATTACK) on engine/CTCTargetingBase.h (FABLE_RETAIL_UPDATE_NEAREST_INTERESTING).
+ // Shape: no vtable store, the implicit destructor (hdr/ overlay opt-ins FABLE_RETAIL_CTCTARGETINGAI_IMPLICIT_DTOR and
+-//   FABLE_RETAIL_CTCTARGETINGBASE_IMPLICIT_DTOR leave out the PDB-generated user declarations); ~list out of line
+-//   (FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE, the landed COMDAT 0x004B8940); DestroyOne (a destruction by name, ungraded) makes VC7.1 emit
++//   FABLE_RETAIL_CTCTARGETINGBASE_IMPLICIT_DTOR leave out the PDB-generated user declarations); ~_List_base out of line
++//   (it calls ~_List_base 0x004B8940, a speed-mode copy); DestroyOne (a destruction by name, ungraded) makes VC7.1 emit
+ //   the out-of-line implicit ??1.
++// B_LISTSWAP_1 (2026-12-22): the call was spelt ~list; with the ordinary inline header bodies this size-mode TU expands ~list and calls ~_List_base.
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+@@ -24,10 +25,12 @@
+ #define FABLE_RETAIL_CTCTARGETINGBASE_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+ #define FABLE_RETAIL_CTCTARGETINGAI_IMPLICIT_DTOR
+-#define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
++#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
+ #include "engine/CThing.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "stlport/fable_containers.h"
++#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
+ #include "engine/CTCTargetingAI.h"
+ 
+ // Emission helper: destroying the object by name is what makes VC7.1 emit the out-of-line implicit ??1.
+diff --git a/rebuild/src/compiled/00/4e/CTCTargetingAI_scalardeletingdestructor_004e0064.cpp b/rebuild/src/compiled/00/4e/CTCTargetingAI_scalardeletingdestructor_004e0064.cpp
+index eb02da0793..d251f114c0 100644
+--- a/rebuild/src/compiled/00/4e/CTCTargetingAI_scalardeletingdestructor_004e0064.cpp
++++ b/rebuild/src/compiled/00/4e/CTCTargetingAI_scalardeletingdestructor_004e0064.cpp
+@@ -5,6 +5,7 @@
+ //   destructor of engine/CTCTargetingAI.h's class, see that row), called through the shared header instead of the CTCTargetingAI_Destruct
+ //   stand-in. The function's own spelling stays the landed free-function form (catalog name CTCTargetingAI::`scalar_deleting_destructor');
+ //   emitting the compiler's ??_GCTCTargetingAI@@UAEPAXI@Z needs a TU that emits the class's vtable (NOTES).
++// B_LISTSWAP_1 (2026-12-22): the ~CTCTargetingAI copy this TU emits calls ~_List_base 0x004B8940 for ThingsToNotAttack, as retail 0x004E0080 does.
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+@@ -18,10 +19,12 @@
+ #define FABLE_RETAIL_CTCTARGETINGBASE_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+ #define FABLE_RETAIL_CTCTARGETINGAI_IMPLICIT_DTOR
+-#define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
++#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
+ #include "engine/CThing.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "stlport/fable_containers.h"
++#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
+ #include "engine/CTCTargetingAI.h"
+ 
+ void* __fastcall CTCTargetingAI_ScalarDeletingDestructor(void* targetingAI, int, unsigned int flags)
+diff --git a/rebuild/src/compiled/00/4e/CTCThingOwner_scalardeletingdestructor_004e0122.cpp b/rebuild/src/compiled/00/4e/CTCThingOwner_scalardeletingdestructor_004e0122.cpp
+index e193ddb6c3..9ae0cc64fb 100644
+--- a/rebuild/src/compiled/00/4e/CTCThingOwner_scalardeletingdestructor_004e0122.cpp
++++ b/rebuild/src/compiled/00/4e/CTCThingOwner_scalardeletingdestructor_004e0122.cpp
+@@ -1,4 +1,4 @@
+-// CTCThingOwner::`scalar deleting destructor'(unsigned int) -- the implicit ~CTCThingOwner (ObjectList through ~list<CIntelligentPointer<CThing> > 0x004B8940, then ~CTCBase 0x00686830), then free the object on flag bit 0
++// CTCThingOwner::`scalar deleting destructor'(unsigned int) -- the implicit ~CTCThingOwner (ObjectList through ~_List_base<CIntelligentPointer<CThing> > 0x004B8940, then ~CTCBase 0x00686830), then free the object on flag bit 0
+ // Leaf: ?CTCThingOwner_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E0122; size-optimised TU.
+ // NF72 (round 7, q10902): the member destructor call @ 0x004B8940 now binds the STLport
+@@ -6,12 +6,14 @@
+ //   DestructMember_004b8940 stand-in, and the local CTCBase model is replaced by the shared engine/CTCThingOwner.h (Ego_r.pdb: ObjectList
+ //   list<CIntelligentPointer<CThing> > at +0x0C, reached through the header's public GetObjectList()). The function's own spelling stays the
+ //   landed free-function form (agentNF69's 0x004E1023 form): emitting the compiler's ??_G needs a TU that emits the class's vtable.
++// B_LISTSWAP_1 (2026-12-22): 0x004B8940 is ~_List_base, which this size-mode TU calls after expanding ~list; the NF72 note above has the older ~list spelling.
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+-#define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
++#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
+ #include "engine/CTCThingOwner.h"
++#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
+ 
+ void* __fastcall CTCThingOwner_CompositeScalarDeletingDestructor(void* owner, int, unsigned int flags)
+ {
+diff --git a/rebuild/src/compiled/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8.cpp b/rebuild/src/compiled/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8.cpp
+index 84181507d7..c875e587ff 100644
+--- a/rebuild/src/compiled/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8.cpp
++++ b/rebuild/src/compiled/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8.cpp
+@@ -12,6 +12,18 @@
+ // second member (CSymbolInfo, members at +0x0c and +0x24) and tail-calls the
+ // CCharString dtor of the first member at +0x0.
+ 
++// B_LISTSWAP_1 (2026-12-22): TailObj is the shared STLport list. The object is a CTCCarrying: the only caller is its scalar deleting destructor 0x004E74DC,
++//   and Ego_r.pdb has CarrySlots at +0x0C and ThingsInPrimarySlots (list<CIntelligentPointer<CThing> >) as the last member, retail +0x24. The pair
++//   model above is older and wrong; the function's own name and the other two members are left for a kit of their own.
++//   Size-mode like its neighbours 0x004E748A and 0x004E74DC: the call to ~_List_base comes from expanding ~list in that mode.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
++#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
++class CThing;
++
+ struct HeadStr {          // CCharString-like head at +0x00
+     char pad[0x0c];
+     ~HeadStr();           // -> 0x686830 (tail-called)
+@@ -20,15 +32,12 @@ struct MidObj {           // member at +0x0c
+     char pad[0x18];
+     ~MidObj();            // -> 0x4e34ec
+ };
+-struct TailObj {          // member at +0x24
+-    char pad[4];
+-    ~TailObj();           // -> 0x4b8940
+-};
++typedef std::list<CIntelligentPointer<CThing> > TThingPointerList;   // member at +0x24; ~_List_base 0x004B8940
+ 
+ struct PairType {
+     HeadStr first;        // +0x00
+     MidObj  mid;          // +0x0c
+-    TailObj tail;         // +0x24
++    TThingPointerList tail;   // +0x24
+ };
+ 
+ // Free fastcall helper: ecx = pointer to the pair to destroy.
+@@ -36,7 +45,7 @@ struct PairType {
+ // this symbol rather than the compiler's scalar-deleting-destructor thunks.
+ void __fastcall _Dest_val_CSymbolInfo___(PairType *self)
+ {
+-    self->tail.~TailObj();   // +0x24  -> 0x4b8940
++    self->tail.TThingPointerList::~TThingPointerList();   // +0x24  -> 0x4b8940
+     self->mid.~MidObj();     // +0x0c  -> 0x4e34ec
+     self->first.~HeadStr();  // +0x00  -> 0x686830 (tail-call)
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b598.cpp b/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b598.cpp
+index c4c512e53c..745c85e02e 100644
+--- a/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b598.cpp
++++ b/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b598.cpp
+@@ -1,4 +1,5 @@
+ // CTCVillage::~CTCVillage() -- detach every live villager from this village (village-member interface 35, SetPVillage(0)), then destroy the members in reverse order and chain to the CTCBase destructor
++// Leaf: ??1CTCVillage@@UAE@XZ
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed.
+ // Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+@@ -24,6 +25,8 @@
+ //   call at 0x0065B654 binds ??1?$_Rb_tree<long,...> 0x004AC140 by its STLport spelling (was the made-up ??1CCrimeSet@@QAE@XZ).
+ //   FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY keeps the tree destructor declared only, so this /Os TU references the /O2 COMDAT 0x004AC140
+ //   instead of emitting its own /Os copies of ~_Rb_tree / _M_erase (pick-any NEQ at 0x004AC140 / 0x004A9CB0 otherwise).
++// B_LISTSWAP_1 (2026-12-22): CThingPointerList (VillageTorches, VillageHorns, VillageGates, VillageCages, VillageCampfires, VillageDummies) is the shared STLport
++//   list; its six destructor calls bind ~_List_base 0x004B8940 (was the stand-in ??1CThingPointerList@@QAE@XZ).
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+ class CTCBase;
+@@ -31,9 +34,12 @@ class CBaseObject;
+ class CTCVillage;
+ 
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
++#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
+ #include "engine/CVectorMap.h"
+ #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+ #include "stlport/fable_map.h"
++#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ class CThing {
+@@ -69,7 +75,7 @@ struct SPersonNode {                            // STLport list node: next, prev
+     CBaseIntelligentPointer _M_data;            // CIntelligentPointer<CThingAICreature>
+ };
+ 
+-struct CThingPointerList          { void* _M_node; ~CThingPointerList(); };          // 0x004B8940 list<CIntelligentPointer<CThing>>
++typedef std::list<CIntelligentPointer<CThing> > CThingPointerList;                  // ~_List_base 0x004B8940
+ struct CMarkerPointerList         { void* _M_node; ~CMarkerPointerList(); };         // 0x0065F300 list<CIntelligentPointer<CThingMarker>>
+ struct CCrateTaskList             { void* _M_node; ~CCrateTaskList(); };             // 0x0066066D list<CCountedPointer<CVillageTaskCarryCrate>>
+ struct CSecuritySweepTaskList     { void* _M_node; ~CSecuritySweepTaskList(); };     // 0x00660656 list<CCountedPointer<CVillageTaskSecuritySweep>>
+diff --git a/rebuild/src/compiled/00/6a/CTCRegionFollower_scalardeletingdestructor_006af080.cpp b/rebuild/src/compiled/00/6a/CTCRegionFollower_scalardeletingdestructor_006af080.cpp
+index 5b02ac6770..11726612a8 100644
+--- a/rebuild/src/compiled/00/6a/CTCRegionFollower_scalardeletingdestructor_006af080.cpp
++++ b/rebuild/src/compiled/00/6a/CTCRegionFollower_scalardeletingdestructor_006af080.cpp
+@@ -1,14 +1,24 @@
++// CTCRegionFollower::`scalar deleting destructor'(unsigned int) -- the implicit destructor (Followers through ~list 0x004B96F0, then ~CTCBase 0x00686830), then free the object on flag bit 0
++// Leaf: ?CTCRegionFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006AF080; speed-optimised TU.
++// B_LISTSWAP_1 (2026-12-22): the member +0x0C is Followers, list<CIntelligentPointer<CThing> > (Ego_r.pdb CTCRegionFollower). Retail calls 0x004B96F0,
++//   which is ~list (was the stand-in DestructMember_004b96f0). FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE keeps ~list a call; without it VC7.1 expands
++//   it here. CTCBase is the shared header's.
+ #pragma optimize("t", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-extern void __fastcall DestructMember_004b96f0(void* member);
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++
+ void* __fastcall CTCRegionFollower_CompositeScalarDeletingDestructor(void* follower, int, unsigned int flags)
+ {
+-    DestructMember_004b96f0(static_cast<unsigned char*>(follower) + 12);
+-    ((CTCBase*)(follower))->CTCBase::~CTCBase();
++    typedef std::list<CIntelligentPointer<CThing> > TThingPointerList;
++    reinterpret_cast<TThingPointerList*>(static_cast<unsigned char*>(follower) + 12)->TThingPointerList::~TThingPointerList();   // Followers
++    static_cast<CTCBase*>(follower)->CTCBase::~CTCBase();
+     if (flags & 1)
+         operator delete(follower);
+     return follower;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCFollowed_scalardeletingdestructor_006d58f0.cpp b/rebuild/src/compiled/00/6d/CTCFollowed_scalardeletingdestructor_006d58f0.cpp
+index 195fa2a2a9..657fbb4402 100644
+--- a/rebuild/src/compiled/00/6d/CTCFollowed_scalardeletingdestructor_006d58f0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCFollowed_scalardeletingdestructor_006d58f0.cpp
+@@ -1,16 +1,26 @@
++// CTCFollowed::`scalar deleting destructor'(unsigned int) -- the implicit destructor (AIFollowers through 0x005142E0, Followers through ~list 0x004B96F0, then ~CTCBase 0x00686830), then free the object on flag bit 0
++// Leaf: ?CTCFollowed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D58F0; speed-optimised TU.
++// B_LISTSWAP_1 (2026-12-22): the member +0x0C is Followers, list<CIntelligentPointer<CThing> > (Ego_r.pdb CTCFollowed). Retail calls 0x004B96F0, which
++//   is ~list (was the stand-in DestructSecondMember_004b96f0). FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE keeps ~list a call. AIFollowers (+0x10) keeps
++//   its stand-in callee: 0x005142E0 is not part of this kit. CTCBase is the shared header's.
+ #pragma optimize("t", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
++#include "engine/CTCBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ extern void __fastcall DestructFirstMember_005142e0(void* member);
+-extern void __fastcall DestructSecondMember_004b96f0(void* member);
++
+ void* __fastcall CTCFollowed_CompositeScalarDeletingDestructor(void* followed, int, unsigned int flags)
+ {
+-    DestructFirstMember_005142e0(static_cast<unsigned char*>(followed) + 16);
+-    DestructSecondMember_004b96f0(static_cast<unsigned char*>(followed) + 12);
+-    ((CTCBase*)(followed))->CTCBase::~CTCBase();
++    typedef std::list<CIntelligentPointer<CThing> > TThingPointerList;
++    DestructFirstMember_005142e0(static_cast<unsigned char*>(followed) + 16);   // AIFollowers
++    reinterpret_cast<TThingPointerList*>(static_cast<unsigned char*>(followed) + 12)->TThingPointerList::~TThingPointerList();   // Followers
++    static_cast<CTCBase*>(followed)->CTCBase::~CTCBase();
+     if (flags & 1)
+         operator delete(followed);
+     return followed;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_IsRunnable_00944730.cpp b/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_IsRunnable_00944730.cpp
+index 4b7e680775..c01a326719 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_IsRunnable_00944730.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_IsRunnable_00944730.cpp
+@@ -14,9 +14,18 @@
+ // Layout / shape: the landed sibling CAIStateGroup_WorkHammerAnvil::IsRunnable 0x00944E80 (PSawHorse at +0x15 as PAnvil).
+ // Name fix (agentNF6 2026-11-10): CTCCreatureModeManager::GetCurrentMode 0x0073A6E0 is ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ (Ego_r.pdb / FableWin.pdb; engine/CTCCreatureModeManager.h): const, returns a reference to the nested CTCCreatureModeManager::CModeBase.
+ // Name fix (agentNF7 2026-11-10): the local CInterfaceMap stand-in replaced by the shared CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<...> > (engine/CVectorMap.h), so LowerBound binds the PDB spelling (0x0040F020 / const 0x004365B0).
++// B_LISTSWAP_1 (2026-12-22): the row-local list (namespace N_004b96f0) and pointer classes give way to stlport/fable_containers.h and
++//   engine/CIntelligentPointer.h. `objects` is a copy of CTCThingOwner::ObjectList; both exits call ~list 0x004B96F0.
++//   FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE keeps ~list a call (without it VC7.1 expands it here, 551 v 526 bytes), body visible.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
+ #include "fable_compiler.h"
+ class CTCBase;
+-extern "C" void __cdecl free(void* block);      // 0x00BFEA14
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;   // LowerBound 0x0040F020 / const 0x004365B0
+@@ -70,62 +79,9 @@ class CThing { public:
+         return false;
+     }
+ };
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-namespace N_004b96f0 { struct CThingList {                             // retail std::list<CIntelligentPointer<CThing>>: one sentinel pointer
+-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CIntelligentPointer<CThing> m_value; };
+-    SNode* m_pHead;
+-    struct _List_iterator_base {
+-        SNode* _M_node;
+-        _List_iterator_base(SNode* x) : _M_node(x) {}
+-        void _M_incr() { _M_node = _M_node->m_pNext; }
+-        bool operator==(const _List_iterator_base& y) const { return _M_node == y._M_node; }
+-        bool operator!=(const _List_iterator_base& y) const { return _M_node != y._M_node; }
+-    };
+-    struct iterator : _List_iterator_base {
+-        iterator(SNode* x) : _List_iterator_base(x) {}
+-        CIntelligentPointer<CThing>& operator*() const { return _M_node->m_value; }
+-        iterator& operator++() { _M_incr(); return *this; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-    iterator end() { return iterator(m_pHead); }
+-    CThingList(const CThingList& other);        // 0x00618DA0
+-    void clear();                               // 0x004B8050
+-    ~CThingList();                              // 0x004B96F0
+-}; } using N_004b96f0::CThingList;
+-void* ListCopySink_618DA0(const void* head);
+-#pragma auto_inline(off)
+-CThingList::CThingList(const CThingList& other)
+-{
+-    m_pHead = (SNode*)ListCopySink_618DA0(other.m_pHead);
+-}
+-void CThingList::clear()
+-{
+-    SNode* node = m_pHead->m_pNext;
+-    while (node != m_pHead) {
+-        SNode* next = node->m_pNext;
+-        free(node);
+-        node = next;
+-    }
+-    m_pHead->m_pNext = m_pHead;
+-    m_pHead->m_pPrev = m_pHead;
+-}
+-#pragma auto_inline(on)
+-
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++typedef std::list<CIntelligentPointer<CThing> > CThingList;   // both PDBs: the element of the CTCThingOwner / village lists
+ class CTCCreatureModeManager { public:
+     class CModeBase { public:
+     virtual void v00();
+@@ -162,15 +118,8 @@ struct CAIStateGroup_WorkSawingWood : CAIStateGroup_WorkBase<CAIStateGroupBase>
+     virtual bool IsRunnable();
+     public:
+ };
+-// R&D I-3 sweep: a same-TU auto_inline(off) body for the list dtor 0x004B96F0 (clears its own nodes and frees the
+-// sentinel) makes the copied list non-escaping, which gives retail's register and frame choices.
+-#pragma auto_inline(off)
+-CThingList::~CThingList()
+-{
+-    clear();
+-    free(m_pHead);
+-}
+-#pragma auto_inline(on)
++// The list copy constructor and destructor stay calls with their bodies visible: VC7.1 then knows the copied list does not escape, which
++// gives retail's register and frame choices.
+ #pragma pack(pop)
+ 
+ bool CAIStateGroup_WorkSawingWood::IsRunnable()
+@@ -180,14 +129,14 @@ bool CAIStateGroup_WorkSawingWood::IsRunnable()
+         PBrain->PCreature->GetInterface(&modes, 0x31);
+         long mode = modes->GetCurrentMode().GetModeType();
+         if (mode != 0x22 && mode != 6) {
+-            CThing* workplace = GetCreature()->PWorkplace.GetPItem();
++            CThing* workplace = (CThing*)GetCreature()->PWorkplace.GetPItem();
+             CTCThingOwner* owner;
+             if (workplace && static_cast<const CThing*>(workplace)->GetInterface(&owner, 0x21)) {
+                 CThing* best = 0;
+                 float bestDistance = 0.0f;
+                 CThingList objects(owner->ObjectList);
+                 for (CThingList::iterator it = objects.begin(); it != objects.end(); ++it) {
+-                    CThing* horse = (*it).GetPItem();
++                    CThing* horse = (CThing*)(*it).GetPItem();
+                     CTCUserActionPointBase* point;
+                     if (horse && !(horse->m_flags91 & 1) && horse->ThingClass == 5
+                         && (unsigned char)(horse->GetProperties() >> 4) & 1
+@@ -202,7 +151,7 @@ bool CAIStateGroup_WorkSawingWood::IsRunnable()
+                     }
+                 }
+                 if (best) {
+-                    PSawHorse.SetPItem(best);
++                    PSawHorse.SetPItem((CBaseObject*)best);
+                     return true;
+                 }
+             }
+diff --git a/rebuild/tests/00/4b/std_list_T_004b96f0_dtor_004b96f0_test.cpp b/rebuild/tests/00/4b/std_list_T_004b96f0_dtor_004b96f0_test.cpp
+index 2c55383da5..a45cfc6cbd 100644
+--- a/rebuild/tests/00/4b/std_list_T_004b96f0_dtor_004b96f0_test.cpp
++++ b/rebuild/tests/00/4b/std_list_T_004b96f0_dtor_004b96f0_test.cpp
+@@ -1,6 +1,39 @@
++// Behaviour test for 0x004B96F0 std::list<CIntelligentPointer<CThing> >::~list: the destructor calls the
++// out-of-line _List_base::clear (0x004B8050) on this, then frees the header node behind a null test.
+ #include <cstdio>
+-#include <cstdlib>
+-static int g_cleared = 0; static void* g_freed = 0;
+-static void MyFree(void* p) { g_freed = p; std::free(p); }
+-namespace std { struct list_T_004b96f0 { void* _M_node; void clear() { ++g_cleared; } ~list_T_004b96f0() { clear(); if (_M_node) MyFree(_M_node); } }; }
+-int main() { void* n = std::malloc(8); { std::list_T_004b96f0 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_T_004b96f0 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "004b96f0_TEST PASS\n" : "004b96f0_TEST FAIL\n"); return ok ? 0 : 1; }
++class CThing;
++template <class T> class CIntelligentPointer;
++namespace std {
++template <class T> class allocator;
++template <class T, class A> class _List_base { public: void clear(); };
++template <class T, class A> class list { public: void* _M_node; ~list(); };
++}
++typedef CIntelligentPointer<CThing> TPointer;
++typedef std::list<TPointer, std::allocator<TPointer> > TList;
++static int g_clears = 0;
++static void* g_clearThis = 0;
++template <> void std::_List_base<TPointer, std::allocator<TPointer> >::clear() { ++g_clears; g_clearThis = this; }
++static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
++static void* g_freed = (void*)-1;
++static int g_frees = 0;
++extern "C" void __cdecl free(void* p)
++{
++    if (!g_free_hook) return;
++    g_freed = p; ++g_frees;
++}
++int main()
++{
++    g_free_hook = 1;
++    static unsigned char raw[sizeof(TList)];
++    TList* l = (TList*)raw;
++    int header = 7;
++    l->_M_node = &header;
++    l->~TList();
++    bool ok1 = g_clears == 1 && g_clearThis == l && g_frees == 1 && g_freed == &header;
++    l->_M_node = 0; g_freed = (void*)-1;
++    l->~TList();
++    bool ok2 = g_clears == 2 && g_frees == 1 && g_freed == (void*)-1;
++    if (ok1 && ok2) std::printf("004b96f0_TEST PASS\n");
++    else std::printf("FAIL c=%d f=%d\n", g_clears, g_frees);
++    return 0;
++}
+diff --git a/rebuild/tests/00/4b/stdlist_list_004b8940_test.cpp b/rebuild/tests/00/4b/stdlist_list_004b8940_test.cpp
+index c7d7ce1612..9073310c59 100644
+--- a/rebuild/tests/00/4b/stdlist_list_004b8940_test.cpp
++++ b/rebuild/tests/00/4b/stdlist_list_004b8940_test.cpp
+@@ -1,15 +1,14 @@
+-// Behaviour test for 0x004B8940 std::list<CIntelligentPointer<CThing> >::~list (NF72 round 7, q10902): the destructor calls the
++// Behaviour test for 0x004B8940 std::_List_base<CIntelligentPointer<CThing> >::~_List_base: the destructor calls the
+ // out-of-line _List_base::clear (0x004B8050) on this, then frees the header node behind a null test.
+ #include <cstdio>
+ class CThing;
+ template <class T> class CIntelligentPointer;
+ namespace std {
+ template <class T> class allocator;
+-template <class T, class A> class _List_base { public: void clear(); };
+-template <class T, class A> class list { public: void* _M_node; ~list(); };
++template <class T, class A> class _List_base { public: void* _M_node; void clear(); ~_List_base(); };
+ }
+ typedef CIntelligentPointer<CThing> TPointer;
+-typedef std::list<TPointer, std::allocator<TPointer> > TList;
++typedef std::_List_base<TPointer, std::allocator<TPointer> > TList;
+ static int g_clears = 0;
+ static void* g_clearThis = 0;
+ template <> void std::_List_base<TPointer, std::allocator<TPointer> >::clear() { ++g_clears; g_clearThis = this; }
+diff --git a/rebuild/tests/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8_test.cpp b/rebuild/tests/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8_test.cpp
+index 17965ab82d..80477076f8 100644
+--- a/rebuild/tests/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8_test.cpp
++++ b/rebuild/tests/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8_test.cpp
+@@ -2,7 +2,13 @@
+ 
+ struct HeadStr { char pad[0x0c]; ~HeadStr(); };
+ struct MidObj  { char pad[0x18]; ~MidObj();  };
+-struct TailObj { char pad[4];    ~TailObj(); };
++class CThing;
++template <class T> class CIntelligentPointer;
++namespace std {
++template <class T> class allocator;
++template <class T, class A> class _List_base { public: void* _M_node; void clear(); };
++}
++typedef std::_List_base<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > > TailObj;   // list member; ~_List_base 0x004B8940 comes with the row
+ struct PairType { HeadStr first; MidObj mid; TailObj tail; };
+ 
+ void __fastcall _Dest_val_CSymbolInfo___(PairType *self);
+@@ -11,19 +17,21 @@ static int g_order[3];
+ static int g_n = 0;
+ HeadStr::~HeadStr() { g_order[g_n++] = 3; }
+ MidObj::~MidObj()   { g_order[g_n++] = 2; }
+-TailObj::~TailObj() { g_order[g_n++] = 1; }
++static void* g_clearThis = 0;
++template <> void TailObj::clear() { g_order[g_n++] = 1; g_clearThis = this; }   // the first call of ~_List_base
+ 
+ int main()
+ {
+     // Verify offsets match the disasm expectations.
+-    PairType p;
++    static unsigned char raw[sizeof(PairType)];   // zero: an empty list has no head node to free
++    PairType& p = *(PairType*)raw;
+     if (sizeof(HeadStr) != 0x0c) { printf("FAIL size head\n"); return 1; }
+     if (sizeof(PairType) < 0x28) { printf("FAIL size pair %d\n", (int)sizeof(PairType)); return 1; }
+ 
+     _Dest_val_CSymbolInfo___(&p);
+ 
+     // Expected destroy order: tail(1), mid(2), head(3).
+-    if (g_n == 3 && g_order[0] == 1 && g_order[1] == 2 && g_order[2] == 3) {
++    if (g_n == 3 && g_order[0] == 1 && g_order[1] == 2 && g_order[2] == 3 && g_clearThis == raw + 0x24) {
+         printf("DESTVAL_OK order=%d%d%d\n", g_order[0], g_order[1], g_order[2]);
+         return 0;
+     }
