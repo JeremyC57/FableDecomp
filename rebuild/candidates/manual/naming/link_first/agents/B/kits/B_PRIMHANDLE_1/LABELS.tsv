@@ -1,0 +1,2 @@
+address	name	evidence
+00b1ffc0	NParticleEngine::CPSCDecalRenderer::~CPSCDecalRenderer	Ego_r.pdb and FableWin.pdb; called by the deleting destructor 0x00B1FFA0, slot 0 of the vftable 0x012A09BC

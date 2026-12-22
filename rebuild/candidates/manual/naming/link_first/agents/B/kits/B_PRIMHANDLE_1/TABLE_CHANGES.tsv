@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z	00442350	00442350	respell_batch B_PRIMHANDLE_1: the PDB spelling, bound by 00442350
+add	?DrawAt@CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	006507d5	006507d5	respell_batch B_PRIMHANDLE_1: the PDB spelling, bound by 006507d5
+add	?DrawAt@CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	006509f8	006509f8	respell_batch B_PRIMHANDLE_1: the PDB spelling, bound by 006509f8
+add	?DrawAt@CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	00650e98	00650e98	respell_batch B_PRIMHANDLE_1: the PDB spelling, bound by 00650e98
+add	??1CPSCDecalRenderer@NParticleEngine@@UAE@XZ	00b1ffc0	00b1ffc0	respell_batch B_PRIMHANDLE_1: the PDB spelling, bound by 00b1ffc0
+add	?resize@CEnginePrimitiveHandleList@@QAEXK@Z	00bbdcb0	00bbdcb0	respell_batch B_PRIMHANDLE_1: the PDB spelling, bound by 00bbdcb0
+add	??0CObject@CLocalDetailLayer@@QAE@XZ	00bfbbc0	00bfbbc0	respell_batch B_PRIMHANDLE_1: the PDB spelling, bound by 00bfbbc0
+add	??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z	00bfbc80	00bfbc80	respell_batch B_PRIMHANDLE_1: the PDB spelling, bound by 00bfbc80

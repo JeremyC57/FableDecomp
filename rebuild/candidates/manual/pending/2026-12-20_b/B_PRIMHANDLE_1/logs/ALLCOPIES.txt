@@ -1,0 +1,12 @@
+compared 33 IDENTICAL 22 other 11 (defined functions without a landed home: 94 )
+   ??0CEnginePrimitiveHandle@@QAE@XZ 0041be50 0057cdb5 selection 1 2 DIFF; DIFFERENT
+   ??0CEnginePrimitiveHandle@@QAE@XZ 005bb9e4 0057cdb5 selection 1 2 DIFF; size 22 25 DIFF; bytes a5a04866fd89cf44c6b91e1a19e0fe3ed78b9d8a c67e7fc917d36; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00442350 selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 004dc9d2 selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 004dd728 selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 004de44d selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 0057cdb5 selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00b32e90 selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00bbdcb0 selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00bfbbc0 selection 1 2 DIFF; DIFFERENT
+   ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00bfbc80 selection 1 2 DIFF; DIFFERENT
