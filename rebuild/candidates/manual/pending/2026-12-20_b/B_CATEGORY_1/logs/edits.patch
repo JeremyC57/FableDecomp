@@ -1,0 +1,429 @@
+diff --git a/rebuild/src/compiled/00/5c/CCategory_CCategory_005c2086.cpp b/rebuild/src/compiled/00/5c/CCategory_CCategory_005c2086.cpp
+index 772473b9af..28bdd3d2bc 100644
+--- a/rebuild/src/compiled/00/5c/CCategory_CCategory_005c2086.cpp
++++ b/rebuild/src/compiled/00/5c/CCategory_CCategory_005c2086.cpp
+@@ -1,66 +1,27 @@
++// NInventory::CCategory::CCategory(const CCategory&) -- the implicit copy constructor: intelligent pointer copy, item vector copy, def pointer copy (AddRef), then the plain members
++// Leaf: ??0CCategory@NInventory@@QAE@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2086, 82 bytes, `ret 4`; size-optimised TU.
++// Name: Ego_r.pdb and FableWin.pdb both have ??0CCategory@NInventory@@QAE@ABV01@@Z.
++// Identity: the callers are members and helpers of std::vector<NInventory::CCategory>: _M_insert_overflow 0x005C2C65, push_back 0x005C2D32, __uninitialized_copy 0x005C2929 and
++//   __uninitialized_fill_n 0x005C2954; CTCInventoryBase::AddCategory 0x005C024A reaches them.
++// Callees: CIntelligentPointer<CThing>::CIntelligentPointer(const CIntelligentPointer&) 0x004A9730, vector<NInventory::CItem>::vector(const vector&) 0x005C140E.
++// Layout: engine/NInventory_CTCInventoryBase.h NInventory::CCategory (44 bytes; the PDB member names at the retail offsets).
++// Form: the class declares no copy constructor; the function below only makes the compiler emit it. It is scaffolding, not retail.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++typedef NInventory::CCategory TElement;
+ #pragma optimize("s", on)
+-// CCategory::CCategory(const CCategory&) -- copy constructor: intelligent pointer copy, item vector copy, def pointer copy (AddRef), then the plain members
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2086, length 82 bytes; size-optimised TU (`push 14h ; pop ecx` divisor, pass-through pushes).
+-// Callees: CIntelligentPointer<CThing>::CIntelligentPointer(const CIntelligentPointer&) @ 0x004A9730 (NF95 q11276: the vtable 0x01238C6C it
+-//   stores is CIntelligentPointer<CThing>'s, and Ego_r.pdb types PAssociatedThing CIntelligentPointer<CThing>; was a non-template stand-in), vector<CItem>::vector(const vector&) @ 0x005C140E (manifest "CExpressionSet::Add", propagated).
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte
+-// vector<CItem>; the shipped vector is {first, last, end} (12 bytes), so every member after
+-// ItemsInCategory sits 4 bytes lower than the header says: +0x14 PDef (CDefPointer<const
+-// CInventoryCategoryDef>), +0x18 PInventory, +0x1C GlobalDefIndex, +0x20 SelectedItemIndex,
+-// +0x24 HighlightedItemIndex, +0x28 Selected, +0x29 DisplayItems. The header therefore cannot
+-// model `this` here; the local CCategory view below carries the PDB names at the retail offsets.
+-// The CDefPointer copy is inline: store the object pointer, then AddRef it when non-null (retail stores before the null test).
+-class CThing;
+-
+-template <class T> class CIntelligentPointer { public:   // CIntelligentPointer<CThing>, 8 bytes
+-    void* m_pObject;
+-    void* m_pInfo;
+-    CIntelligentPointer(const CIntelligentPointer& other);   // 0x004A9730
+-};
+-
+-struct CItemVector {                             // retail std::vector<CItem>
+-    void* first;
+-    void* last;
+-    void* end_of_storage;
+-    CItemVector(const CItemVector& other);       // 0x005C140E
+-};
+-
+-struct CInventoryCategoryDef_Retail {
+-    virtual void v00();
+-    virtual void Destroy();                      // slot 1
+-    long m_refCount;                             // +0x04
+-    void AddRef() { ++m_refCount; }
+-};
+-
+-struct CDefPointer {                             // CDefPointer<const CInventoryCategoryDef>
+-    CInventoryCategoryDef_Retail* m_pObject;
+-    CDefPointer(const CDefPointer& other) : m_pObject(other.m_pObject) { if (m_pObject) m_pObject->AddRef(); }
+-};
+-
+-struct CTCInventoryBase;
+-
+-struct CCategory {
+-    CIntelligentPointer<CThing> PAssociatedThing;   // +0x00
+-    CItemVector         ItemsInCategory;         // +0x08
+-    CDefPointer         PDef;                    // +0x14
+-    CTCInventoryBase*   PInventory;              // +0x18
+-    long                GlobalDefIndex;          // +0x1C
+-    long                SelectedItemIndex;       // +0x20
+-    long                HighlightedItemIndex;    // +0x24
+-    bool                Selected;                // +0x28
+-    bool                DisplayItems;            // +0x29
+-    CCategory(const CCategory& other);
+-};
+-
+-CCategory::CCategory(const CCategory& other)
+-    : PAssociatedThing(other.PAssociatedThing)
+-    , ItemsInCategory(other.ItemsInCategory)
+-    , PDef(other.PDef)
+-    , PInventory(other.PInventory)
+-    , GlobalDefIndex(other.GlobalDefIndex)
+-    , SelectedItemIndex(other.SelectedItemIndex)
+-    , HighlightedItemIndex(other.HighlightedItemIndex)
+-    , Selected(other.Selected)
+-    , DisplayItems(other.DisplayItems)
+-{
+-}
+\ No newline at end of file
++void CopyCategory_005c2086(void* where, const TElement& other) { new (where) TElement(other); }
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryBase_AddCategory_005c024a.cpp b/rebuild/src/compiled/00/5c/CTCInventoryBase_AddCategory_005c024a.cpp
+index ce2346aaeb..89864797da 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryBase_AddCategory_005c024a.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryBase_AddCategory_005c024a.cpp
+@@ -1,4 +1,5 @@
+ // CTCInventoryBase::AddCategory(CTCInventoryBase* inventory, long defIndex, CThing* owner) -- looks up the category def and, when present, appends a CCategory built from it and hands the new back() its owner
++// Leaf: ?AddCategory@CTCInventoryBase_Retail@@QAEXPAU1@JPAVCThing@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C024A, length 119 bytes. Frame-pointer size TU: optimize("s", on).
+ // Callees: CGameDefinitionManager::Get() @ 0x0044C6B0, CDefinitionManager::GetDef<CInventoryCategoryDef>(long,
+ // CDefPointer*) @ 0x005C0C99 (manifest "GetDef<CSpecialAbilitiesDrunkennessDef>", byte twin), NInventory::CCategory::CCategory(
+@@ -58,13 +59,19 @@ class CCategory { public:
+     void SetCategoryThingAssociation(CThing* owner);              // 0x005BD183 (Ego_r + FableWin; NF292, was SetOwner)
+ };
+ }
+-struct CCategoryVector {
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc> class vector;
++template <> class vector<NInventory::CCategory, allocator<NInventory::CCategory> > {   // retail STLport, 12 bytes
++public:
+     NInventory::CCategory* _M_start;
+     NInventory::CCategory* _M_finish;
+     NInventory::CCategory* _M_end_of_storage;
+     void push_back(const NInventory::CCategory& category);        // 0x005C2D32
+     NInventory::CCategory& back() { return *(_M_finish - 1); }
+ };
++}
++typedef std::vector<NInventory::CCategory, std::allocator<NInventory::CCategory> > CCategoryVector;
+ struct CTCInventoryBase_Retail {
+     void* __vftable;                                              // +0x00
+     unsigned char _pad_0x04[0x1C];
+diff --git a/rebuild/src/compiled/00/5c/global_PushBackCElement44005c2086005c2d32_005c2d32.cpp b/rebuild/src/compiled/00/5c/global_PushBackCElement44005c2086005c2d32_005c2d32.cpp
+index 0d9db2bcfb..26f3bc5c00 100644
+--- a/rebuild/src/compiled/00/5c/global_PushBackCElement44005c2086005c2d32_005c2d32.cpp
++++ b/rebuild/src/compiled/00/5c/global_PushBackCElement44005c2086005c2d32_005c2d32.cpp
+@@ -1,40 +1,23 @@
+-#pragma optimize("s",on)
+-// CRetailVector_CElement44_005c2086::push_back(const CElement44_005c2086*) -- placement-copy at `last` when there is room (44-byte elements, copy ctor @ 0x005C2086), else InsertGrow @ 0x005C2C65
++// std::vector<NInventory::CCategory>::push_back -- STLport 4.6: append x, growing through _M_insert_overflow when full
++// Leaf: ?push_back@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEXABVCCategory@NInventory@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2D32, oracle length 56 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement44_005c2086::CElement44_005c2086(const CElement44_005c2086&) ; S: add dword ptr [esi+4],0x2c ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
+-// Retail vector push_back for 44-byte elements {first, last, end}: with spare capacity the element
+-// is copy-constructed in place at `last` (placement new, hence the null test) through the
+-// out-of-line copy constructor @ 0x005C2086 and `last` advances; when full, the reallocating
+-// insert @ 0x005C2C65 is called for one element with `noTail` set. Its third argument is a
+-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
+-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
+-// The element type is named from the copy constructor's label when unique. One of 12 bodies.
+-#include <new>
+-
+-struct CElement44_005c2086 {
+-    unsigned char _body[0x2c];
+-    CElement44_005c2086(const CElement44_005c2086& other);           // 0x005C2086
+-};
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
+-
+-struct CRetailVector_CElement44_005c2086 {
+-    CElement44_005c2086* first;
+-    CElement44_005c2086* last;
+-    CElement44_005c2086* end;
+-    void InsertGrow(CElement44_005c2086* where, const CElement44_005c2086& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x005C2C65
+-    void PushBack_CElement44_005c2086_005c2d32(const CElement44_005c2086& value);
+-};
+-
+-void CRetailVector_CElement44_005c2086::PushBack_CElement44_005c2086_005c2d32(const CElement44_005c2086& value)
+-{
+-    if (last != end) {
+-        new (last) CElement44_005c2086(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++typedef NInventory::CCategory TElement;
++#pragma optimize("s", on)
++template void std::vector<TElement>::push_back(const TElement&);
+diff --git a/rebuild/src/compiled/00/5c/global_UninitCopyCElement44005c2086005c2929_005c2929.cpp b/rebuild/src/compiled/00/5c/global_UninitCopyCElement44005c2086005c2929_005c2929.cpp
+index c1cd3bc041..f6a53ac684 100644
+--- a/rebuild/src/compiled/00/5c/global_UninitCopyCElement44005c2086005c2929_005c2929.cpp
++++ b/rebuild/src/compiled/00/5c/global_UninitCopyCElement44005c2086005c2929_005c2929.cpp
+@@ -1,28 +1,22 @@
+-#pragma optimize("s",on)
+-// _Uninit_copy<CElement44_005c2086*> -- placement-copy [first, last) to dest (44-byte elements, copy ctor @ 0x005C2086)
++// std::__uninitialized_copy for NInventory::CCategory -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAVCCategory@NInventory@@PAV12@@std@@YIPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2929, oracle length 43 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CElement44_005c2086::CElement44_005c2086(const CElement44_005c2086&) ; S: add esi,44 ; add edi,44 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
+-// dest on the stack): copy-constructs every element in place with placement new (hence the null
+-// test on the destination) through the out-of-line copy constructor @ 0x005C2086 and returns
+-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
+-// type is named from the copy constructor's label when unique. One of 21 bodies.
+-#include <new>
+-
+-struct CElement44_005c2086 {
+-    unsigned char _body[0x2c];
+-    CElement44_005c2086(const CElement44_005c2086& other);           // 0x005C2086
+-};
+-
+-struct CRetailAllocator { };
+-
+-CElement44_005c2086* __fastcall UninitCopy_CElement44_005c2086_005c2929(CElement44_005c2086* first, CElement44_005c2086* last, CElement44_005c2086* dest, CRetailAllocator allocator)
+-{
+-    CElement44_005c2086* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
+-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
+-        new (d) CElement44_005c2086(*first);
+-    return d;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++typedef NInventory::CCategory TElement;
++#pragma optimize("s", on)
++template TElement* __fastcall std::__uninitialized_copy(TElement*, TElement*, TElement*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/5c/global_UninitFillNCElement44005c2086005c2954_005c2954.cpp b/rebuild/src/compiled/00/5c/global_UninitFillNCElement44005c2086005c2954_005c2954.cpp
+index 330cb50cfe..5269296676 100644
+--- a/rebuild/src/compiled/00/5c/global_UninitFillNCElement44005c2086005c2954_005c2954.cpp
++++ b/rebuild/src/compiled/00/5c/global_UninitFillNCElement44005c2086005c2954_005c2954.cpp
+@@ -1,26 +1,22 @@
+-#pragma optimize("s",on)
+-// _Uninit_fill_n<CElement44_005c2086*> -- placement-copy `count` copies of value from first (44-byte elements, copy ctor @ 0x005C2086), return the advanced pointer
++// std::__uninitialized_fill_n for NInventory::CCategory -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
++// Leaf: ??$__uninitialized_fill_n@PAVCCategory@NInventory@@IV12@@std@@YIPAVCCategory@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2954, oracle length 38 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call CElement44_005c2086::CElement44_005c2086(const CElement44_005c2086&) ; S: add esi,0x2c ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// the value reference on the stack, then the by-value allocator): copy-constructs `count` elements in place with
+-// placement new (hence the null test on the destination) through the out-of-line copy
+-// constructor @ 0x005C2086 and returns the advanced destination. `ret 8` pops the value
+-// reference and the unused allocator. The element type is named from the copy constructor's label when
+-// unique. One of 26 bodies.
+-#include <new>
+-
+-struct CElement44_005c2086 {
+-    unsigned char _body[0x2c];
+-    CElement44_005c2086(const CElement44_005c2086& other);           // 0x005C2086
+-};
+-struct CRetailAllocator { };
+-CElement44_005c2086* __fastcall UninitFillN_CElement44_005c2086_005c2954(CElement44_005c2086* first, unsigned long count, const CElement44_005c2086& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) CElement44_005c2086(value);
+-    return first;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++typedef NInventory::CCategory TElement;
++#pragma optimize("s", on)
++template TElement* __fastcall std::__uninitialized_fill_n(TElement*, unsigned int, const TElement&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/5c/stdvectorCCategory_Minsertoverflow_005c2c65.cpp b/rebuild/src/compiled/00/5c/stdvectorCCategory_Minsertoverflow_005c2c65.cpp
+index 72044c2001..81120026a5 100644
+--- a/rebuild/src/compiled/00/5c/stdvectorCCategory_Minsertoverflow_005c2c65.cpp
++++ b/rebuild/src/compiled/00/5c/stdvectorCCategory_Minsertoverflow_005c2c65.cpp
+@@ -1,97 +1,26 @@
+-// std::vector<CCategory>::_M_insert_overflow(CCategory*, const CCategory&, const __false_type&, unsigned long,
+-// bool) -- the catalog's name for the STLport vector<CCategory>::_M_insert_overflow(pos, x, tag, fillLength, atEnd):
+-// grow to old + max(old, fillLength) elements, copy the head, construct the inserted copies, copy the tail unless
+-// appending, free the old block and adopt the new one.
++// std::vector<NInventory::CCategory>::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXPAVCCategory@NInventory@@ABV34@ABU__false_type@2@I_N@Z
++// Unit: `#pragma optimize("s", on)` with a frame pointer (`leave`).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2C65, length 177 bytes, `ret 14h`, size-optimised TU with a frame.
+ // Callees: malloc @ 0x00BFEA0E (0x2c-byte elements), __uninitialized_copy @ 0x005C2929 (__fastcall, twice),
+ // CCategory::CCategory(const CCategory&) @ 0x005C2086 (placement copy, null-tested), __uninitialized_fill_n
+ // @ 0x005C2954 (__fastcall), the vector's _M_clear @ 0x005C2C42 (landed under a propagated "OnReadFinished" label).
+-// Shape: STLport 4.x source; `(max)(old, fill)` through references (`lea ecx,&fill ; cmp ; jb ; lea ecx,&old`),
+-// allocate's `n ? malloc(n * 0x2c) : 0` reusing the old-size slot; the __false_type temporaries sit in the high byte
+-// of the atEnd argument slot (`lea eax,[ebp+1Bh]`); _M_set stores end of storage, finish, start.
+-// Flags: #pragma optimize("s", on) (frame pointer and `leave`, size TU).
+-#include "fable_compiler.h"
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++typedef NInventory::CCategory TElement;
+ #pragma optimize("s", on)
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-struct __false_type { __false_type() { } };     // user ctor: the tag temporaries take no stores
+-
+-struct CCategory {                                  // 0x2c bytes
+-    unsigned char _body[0x2c];
+-    CCategory(const CCategory& other);              // 0x005C2086
+-};
+-
+-CCategory* __fastcall UninitializedCopy(const CCategory* first, const CCategory* last, CCategory* result,
+-                                        const __false_type& isPOD);          // 0x005C2929
+-void* FindRef_free_UninitializedCopy_1();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+-// VC7.1 knows the caller's address-taken local does not escape the call.
+-#pragma auto_inline(off)
+-__declspec(noinline) CCategory* __fastcall UninitializedCopy(const CCategory* first, const CCategory* last, CCategory* result, const __false_type& isPOD)
+-{
+-    void* p = FindRef_free_UninitializedCopy_1();
+-    if (!p)
+-        return 0;
+-    *(void**)first = p;
+-    *(void**)last = p;
+-    *(void**)result = p;
+-    return 0;
+-}
+-#pragma auto_inline(on)
+-CCategory* __fastcall UninitializedFillN(CCategory* first, unsigned long count, const CCategory& value,
+-                                         const __false_type& isPOD);         // 0x005C2954
+-void* FindRef_free_UninitializedFillN_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+-// VC7.1 knows the caller's address-taken local does not escape the call.
+-#pragma auto_inline(off)
+-__declspec(noinline) CCategory* __fastcall UninitializedFillN(CCategory* first, unsigned long count, const CCategory& value, const __false_type& isPOD)
+-{
+-    void* p = FindRef_free_UninitializedFillN_0();
+-    if (!p)
+-        return 0;
+-    *(void**)first = p;
+-    *(void**)&value = p;
+-    return 0;
+-}
+-#pragma auto_inline(on)
+-
+-template<class T> FABLE_FORCEINLINE const T& Max(const T& a, const T& b) { return a < b ? b : a; }   // STLport (max)
+-
+-struct CCategoryVector {                            // STLport vector<CCategory>: start, finish, end of storage
+-    CCategory* _M_start;
+-    CCategory* _M_finish;
+-    CCategory* _M_end_of_storage;
+-    FABLE_FORCEINLINE unsigned long size() const { return _M_finish - _M_start; }
+-    static FABLE_FORCEINLINE CCategory* allocate(unsigned long n) { return n != 0 ? (CCategory*)malloc(n * sizeof(CCategory)) : 0; }
+-    void _M_clear();                                // 0x005C2C42
+-    FABLE_FORCEINLINE void _M_set(CCategory* start, CCategory* finish, CCategory* endOfStorage)
+-    {
+-        _M_start = start;
+-        _M_finish = finish;
+-        _M_end_of_storage = endOfStorage;
+-    }
+-    void _M_insert_overflow(CCategory* position, const CCategory& x, const __false_type& isPOD,
+-                            unsigned long fillLength, bool atEnd);
+-};
+-
+-void CCategoryVector::_M_insert_overflow(CCategory* position, const CCategory& x, const __false_type&,
+-                                         unsigned long fillLength, bool atEnd)
+-{
+-    const unsigned long oldSize = size();
+-    const unsigned long length = oldSize + Max(oldSize, fillLength);
+-    CCategory* newStart = allocate(length);
+-    CCategory* newFinish = UninitializedCopy(_M_start, position, newStart, __false_type());
+-    if (fillLength == 1) {
+-        new(newFinish) CCategory(x);
+-        ++newFinish;
+-    } else {
+-        newFinish = UninitializedFillN(newFinish, fillLength, x, __false_type());
+-    }
+-    if (!atEnd)
+-        newFinish = UninitializedCopy(position, _M_finish, newFinish, __false_type());
+-    _M_clear();
+-    _M_set(newStart, newFinish, newStart + length);
+-}
+\ No newline at end of file
++template void std::vector<TElement>::_M_insert_overflow(TElement*, const TElement&, const std::__false_type&, unsigned int, bool);

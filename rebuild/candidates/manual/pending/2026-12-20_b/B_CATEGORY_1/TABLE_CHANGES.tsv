@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	??0CCategory@@QAE@ABU0@@Z	005c2086	005c2c65	respell_batch B_CATEGORY_1: every binder of this spelling is respelt (005c2086,005c2c65)
+delete	??0CElement44_005c2086@@QAE@ABU0@@Z	005c2086	005c2929	respell_batch B_CATEGORY_1: every binder of this spelling is respelt (005c2929,005c2954,005c2d32)
+delete	??0CItemVector@@QAE@ABU0@@Z	005c140e	005c2086	respell_batch B_CATEGORY_1: every binder of this spelling is respelt (005c2086)
+delete	?InsertGrow@CRetailVector_CElement44_005c2086@@QAEXPAUCElement44_005c2086@@ABU2@ABUSScalarTag@@K_N@Z	005c2c65	005c2d32	respell_batch B_CATEGORY_1: every binder of this spelling is respelt (005c2d32)
+delete	?UninitializedCopy@@YIPAUCCategory@@PBU1@0PAU1@ABU__false_type@@@Z	005c2929	005c2c65	respell_batch B_CATEGORY_1: every binder of this spelling is respelt (005c2c65)
+delete	?UninitializedFillN@@YIPAUCCategory@@PAU1@KABU1@ABU__false_type@@@Z	005c2954	005c2c65	respell_batch B_CATEGORY_1: every binder of this spelling is respelt (005c2c65)
+delete	?_M_clear@CCategoryVector@@QAEXXZ	005c2c42	005c2c65	respell_batch B_CATEGORY_1: every binder of this spelling is respelt (005c2c65)
+delete	?push_back@CCategoryVector@@QAEXABVCCategory@NInventory@@@Z	005c2d32	005c024a	respell_batch B_CATEGORY_1: every binder of this spelling is respelt (005c024a)
+add	??0CCategory@NInventory@@QAE@ABV01@@Z	005c2086	005c2086	respell_batch B_CATEGORY_1: the PDB spelling, bound by 005c2086
+add	??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z	005c140e	005c2086	respell_batch B_CATEGORY_1: the PDB spelling, bound by 005c2086
+add	??$__uninitialized_copy@PAVCCategory@NInventory@@PAV12@@std@@YIPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z	005c2929	005c2929	respell_batch B_CATEGORY_1: the PDB spelling, bound by 005c2929
+add	??$__uninitialized_fill_n@PAVCCategory@NInventory@@IV12@@std@@YIPAVCCategory@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z	005c2954	005c2954	respell_batch B_CATEGORY_1: the PDB spelling, bound by 005c2954
+add	?_M_insert_overflow@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXPAVCCategory@NInventory@@ABV34@ABU__false_type@2@I_N@Z	005c2c65	005c2c65	respell_batch B_CATEGORY_1: the PDB spelling, bound by 005c2c65
+add	?_M_clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXXZ	005c2c42	005c2c65	respell_batch B_CATEGORY_1: the PDB spelling, bound by 005c2c65
