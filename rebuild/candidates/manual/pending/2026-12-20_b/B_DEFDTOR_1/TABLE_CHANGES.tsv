@@ -1,0 +1,49 @@
+action	symbol	target	witness	note
+delete	?CActiveFile_Notify@@YIXPAUCActiveFile@@@Z	00450fac	0045185f	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045185f)
+delete	?CActiveFile_Notify_004511f3@@YIXPAUCActiveFile@@@Z	004511f3	00451a44	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (00451a44)
+delete	?CDegradableDef_dtor@@YIXPAX@Z	0045460a	004545ee	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (004545ee)
+delete	?CHeroAbilityDef_dtor@CHeroAbilityDef@@QAEXXZ	004560a9	0045608d	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045608d)
+delete	?CLBP_dtor@@YIXPAVCSpecialAbilitiesAssassinRushDef@@@Z	004570b7	0045709b	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045709b)
+delete	?CMaterialDef_dtor@@YIXPAVCMaterialDef@@@Z	00455d44	00455d28	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (00455d28)
+delete	?CMember_dtor_0045185f@@YIXPAUCMember@@@Z	0045185f	00455d44	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (00455d44)
+delete	?CObjectFamilyDef_Destruct@@YIXPAX@Z	0045855a	0045853e	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045853e)
+delete	?CTCInventoryItem_vftable@@3QBXB	01230ba0	0045460a	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045460a)
+delete	?CUILocaleGraphicsDef_Destruct@@YIXPAX@Z	0045a133	0045a117	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045a117)
+delete	?Dtor@CSpecialAbilitiesEnflameDef@@QAEXXZ	0045775a	0045773e	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045773e)
+delete	?ReleaseThing@@YGXI@Z	004507fb	0045110c	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045110c)
+delete	?Sub3c_Notify@@YIXPAUSub3c@@@Z	0045180f	0045a133	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045a133)
+delete	?SubA_dtor@@YIXPAUSubA@@@Z	00451981	0045704a	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045704a)
+delete	?SubB_dtor@@YIXPAUSubB@@@Z	00451a44	0045704a	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045704a)
+delete	?clear@list_T_0045180f@std@@QAEXXZ	00450f50	0045180f	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045180f)
+delete	?dtor@COpinionSourceDef@@QAEXXZ	0045704a	0045702e	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045702e)
+delete	?dtor_0045185f@@YIXPAUCActiveFile@@@Z	0045185f	0045185f	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (0045185f)
+delete	?dtor_00451a44@@YIXPAUCActiveFile@@@Z	00451a44	00451a44	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (00451a44)
+delete	@CActiveFile_helper@4	0045110c	00451981	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (00451981)
+delete	@CCombatSequenceDef_dtor@4	004588e2	004588c6	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (004588c6)
+delete	@CSpecialAbilitiesElectrocutedEffectDef_dtor@4	00457ed6	00457eba	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (00457eba)
+delete	@Member_dtor@4	00451981	00456cff	respell_batch B_DEFDTOR_1: every binder of this spelling is respelt (00456cff)
+add	??1?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@XZ	0045180f	0045180f	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045180f
+add	??1?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@XZ	0045185f	0045185f	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045185f
+add	??1?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ	00451981	00451981	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 00451981
+add	??1?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ	00451a44	00451a44	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 00451a44
+add	??_GCDegradableDef@@UAEPAXI@Z	004545ee	004545ee	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 004545ee
+add	??1CDegradableDef@@UAE@XZ	0045460a	004545ee	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 004545ee
+add	??_GCMaterialDef@@UAEPAXI@Z	00455d28	00455d28	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 00455d28
+add	??1CMaterialDef@@UAE@XZ	00455d44	00455d28	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 00455d28
+add	??_GCHeroAbilityDef@@UAEPAXI@Z	0045608d	0045608d	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045608d
+add	??1CHeroAbilityDef@@UAE@XZ	004560a9	0045608d	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045608d
+add	??_GCOpinionSourceDef@@UAEPAXI@Z	0045702e	0045702e	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045702e
+add	??1COpinionSourceDef@@UAE@XZ	0045704a	0045702e	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045702e
+add	??_GCSpecialAbilitiesAssassinRushDef@@UAEPAXI@Z	0045709b	0045709b	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045709b
+add	??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ	004570b7	0045709b	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045709b
+add	??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z	0045773e	0045773e	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045773e
+add	??1CSpecialAbilitiesEnflameDef@@UAE@XZ	0045775a	0045773e	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045773e
+add	??_GCSpecialAbilitiesElectrocutedEffectDef@@UAEPAXI@Z	00457eba	00457eba	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 00457eba
+add	??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ	00457ed6	00457eba	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 00457eba
+add	??_GCObjectFamilyDef@@UAEPAXI@Z	0045853e	0045853e	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045853e
+add	??1CObjectFamilyDef@@UAE@XZ	0045855a	0045853e	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045853e
+add	??_GCCombatSequenceDef@@UAEPAXI@Z	004588c6	004588c6	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 004588c6
+add	??1CCombatSequenceDef@@UAE@XZ	004588e2	004588c6	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 004588c6
+add	?GetSizeofClass@CUILocaleGraphicsDef@NUISystem@@UAEKXZ	0045a113	0045a113	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045a113
+add	??_GCUILocaleGraphicsDef@NUISystem@@UAEPAXI@Z	0045a117	0045a117	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045a117
+add	??1CUILocaleGraphicsDef@NUISystem@@UAE@XZ	0045a133	0045a117	respell_batch B_DEFDTOR_1: the PDB spelling, bound by 0045a117
