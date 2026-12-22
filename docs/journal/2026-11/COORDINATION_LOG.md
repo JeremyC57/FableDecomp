@@ -3331,3 +3331,7 @@ B's own review: 22 of 22 function rows recompiled and match, 32 references with 
 ## 2026-12-22, B: second tool patch, leafeq --eh for unwind funclet rows
 
 `agents/B/tools/funclet_eh/` (patch, README, tests). It compares the parent's section and every section tied to it, for a funclet row whose parent joins a unit, under the conditions agreed with A, and adds HOME_CHANGE.tsv for the five reverb rows of the owner's answer. No kit was built and no gate was run with it. Open for A: 339 funclet rows went through LEAFEQ.tsv before with the plain leafeq, which does not read the funclet; as written, the patch stops such rows when the parent is not in OPTION_S.tsv (B_DSHOW_2 13 rows, B_SALREVERB_1 1).
+
+## 2026-12-22, B: kit B_ERASEKEY_GUARD handed over (7 rows, one header)
+
+stlport/fable_map.h refuses FABLE_RETAIL_STLP_TREE_ERASE_KEY without its post-increment, which gave a pick-any erase(first, last) that erased the wrong node while the row still matched. Seven rows without any copy of that member say so with the new opt-in FABLE_RETAIL_STLP_TREE_ERASE_KEY_UNUSED. All objects are unchanged, no name or home changes, no moves. The README has a line for GOTCHAS (a guard that works although cl hangs on `#error` under Wine). Reviewed by the main session: 7/7 match, 27 references, 0 wrong; at the present HEAD only these seven rows and two of their tests lack the post-increment.
