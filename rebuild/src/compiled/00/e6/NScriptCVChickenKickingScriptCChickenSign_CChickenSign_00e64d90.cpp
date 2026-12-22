@@ -20,26 +20,9 @@ class CCPPointerInfo;
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CLevelScriptBase.h"
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
-    _Tp* _M_start;                                          // +0x0
-    _Tp* _M_finish;                                         // +0x4
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
-};
-}
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_ChickenKickingScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
@@ -50,6 +33,10 @@ public:
         CV_ChickenKickingScript* ParentClass;                             // +0x14
         CQ_SunnyvaleMasterData* PMasterData;            // +0x18
         std::vector<CWideString> TextKeys;                       // +0x1C (STLport, 12 bytes)
+        virtual CScriptBase* GetParentScript() const;            // slot 3 0x00E64DE0
+    private:
+        virtual void Main();                                     // slot 1 0x00E64DF0
+        virtual void Init();                                     // slot 2 0x00E68DC0
     };
 };
 CV_ChickenKickingScript::CChickenSign::CChickenSign(CV_ChickenKickingScript& parent, CScriptDataBase* data, const CScriptThing& me)

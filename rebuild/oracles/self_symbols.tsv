@@ -28191,8 +28191,8 @@ address	symbol	status	leaf_given
 00c3d7b0	??1CCodaListener@@UAE@XZ	RELOCATION_MATCH	??1CCodaListener@@UAE@XZ
 0051df80	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	MATCH	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z
 0042da10	?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ	MATCH	?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ
-00d7c6d0	?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-00d84b20	?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+00d7c6d0	??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z
+00d84b20	??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z
 004525b3	??0CVillagePeopleDef@@QAE@XZ	RELOCATION_MATCH	??0CVillagePeopleDef@@QAE@XZ
 004de1df	??0CCreatureGeneratorDef@@QAE@XZ	RELOCATION_MATCH	??0CCreatureGeneratorDef@@QAE@XZ
 008c2490	?FinishAction@CCreatureAction_JackFall@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_JackFall@@UAEXXZ
@@ -33067,3 +33067,6 @@ address	symbol	status	leaf_given
 00c2ac20	??1CAllocateEmitterVisitor@@UAE@XZ	RELOCATION_MATCH	??1CAllocateEmitterVisitor@@UAE@XZ
 00c2ac70	??1CReleaseEmitterVisitor@@UAE@XZ	RELOCATION_MATCH	??1CReleaseEmitterVisitor@@UAE@XZ
 00c2ac80	??_GCReleaseEmitterVisitor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCReleaseEmitterVisitor@@UAEPAXI@Z
+00e64f80	??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z
+00eb62b0	??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+00eb62e0	??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z

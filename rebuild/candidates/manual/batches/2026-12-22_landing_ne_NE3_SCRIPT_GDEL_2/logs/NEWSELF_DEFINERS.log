@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 94 landed candidate objects
+orphan check: preprocessor cache 70 hits, 24 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 94 hits, 0 compiled ($S/orphan_cache)
+  ??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

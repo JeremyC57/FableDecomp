@@ -1,0 +1,9 @@
+# leaf ??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+NOHOME_EQ	NOHOME_EQ	00cdebf0	nohome	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+EQ	EQ	007e74d0	a,b	pickany	66	66	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??0CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@PAUEmitVftable@012@@Z
+NOADDR	NOADDR	-	-	strong	73	-	n	n	?EmitScript@?A0xf9cb985a@@YAPAXAAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z

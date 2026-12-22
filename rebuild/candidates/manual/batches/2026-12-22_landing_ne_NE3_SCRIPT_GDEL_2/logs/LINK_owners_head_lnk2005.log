@@ -1,0 +1,3 @@
+00e64f80.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00d7c6d0.obj
+00eb62b0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00d84b20.obj
+00eb62e0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00d84b20.obj

@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00d7c6d0	standin	->	agree_pdb	1	??_GCQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z
+MOVE	00d84b20	standin	->	agree_pdb	1	??_GCQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z
+MOVE	00e64f80	standin	->	agree_pdb	1	??_GCChickenSign@CV_ChickenKickingScript@NScript@@UAEPAXI@Z
+MOVE	00eb62b0	standin	->	agree_pdb	1	??_GCMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+MOVE	00eb62e0	standin	->	agree_pdb	1	??_GCMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

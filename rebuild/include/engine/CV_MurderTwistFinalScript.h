@@ -337,6 +337,12 @@ public:
 #endif
     class CMurderTwistSheriff : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_SHERIFFS_EMIT_VFTABLE
+        // Opt-in (rows 0x00EB62B0 and 0x00EB62E0, the deleting destructors). Fidelity: scaffolding, not retail -- a constructor without a retail
+        // counterpart, so that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+        struct EmitVftable;
+        CMurderTwistSheriff(CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me) { }
+#endif
 #ifdef FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_CMURDERTWISTSHERIFF_ALLOC_INCLASS
         // Opt-in (agent BEH4, 2026-12-06, row 0x00EAED10; coordinator ruling NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script
         // Alloc inline, 581 of 581): ?Alloc@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
@@ -372,6 +378,12 @@ public:
     };
     class CMurderTwistSheriffGuard : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_SHERIFFS_EMIT_VFTABLE
+        // Opt-in (rows 0x00EB62B0 and 0x00EB62E0, the deleting destructors). Fidelity: scaffolding, not retail -- a constructor without a retail
+        // counterpart, so that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+        struct EmitVftable;
+        CMurderTwistSheriffGuard(CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me) { }
+#endif
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_MurderTwistFinalScript&,CScriptDataBase*,const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;
     protected:

@@ -1,0 +1,10 @@
+??$?0V?$pair@$$CBVCCharString@@V1@@std@@@?$allocator@U?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAE@ABV?$allocator@V?$pair@$$CBVCCharString@@V1@@std@@@1@@Z
+??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+??0?$_Rb_tree@VCCharString@@V?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@V?$pair@$$CBVCCharString@@V1@@std@@@3@V?$less@VCCharString@@@3@V?$allocator@V?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@ABV?$less@VCCharString@@@1@ABV?$allocator@V?$pair@$$CBVCCharString@@V1@@std@@@1@@Z
+??0?$_Rb_tree_base@V?$pair@$$CBVCCharString@@V1@@std@@V?$allocator@V?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAE@ABV?$allocator@V?$pair@$$CBVCCharString@@V1@@std@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V1@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V1@@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V1@@std@@@std@@@1@PAU?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V1@@std@@@1@@Z
+??0?$allocator@V?$pair@$$CBVCCharString@@V1@@std@@@std@@QAE@XZ
+??0?$map@VCCharString@@V1@V?$less@VCCharString@@@std@@V?$allocator@V?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@XZ
+??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ
+?_M_empty_initialize@?$_Rb_tree@VCCharString@@V?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@V?$pair@$$CBVCCharString@@V1@@std@@@3@V?$less@VCCharString@@@3@V?$allocator@V?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@AAEXXZ
+?allocate@?$allocator@U?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V1@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@V?$pair@$$CBVCCharString@@V1@@std@@@2@I@Z

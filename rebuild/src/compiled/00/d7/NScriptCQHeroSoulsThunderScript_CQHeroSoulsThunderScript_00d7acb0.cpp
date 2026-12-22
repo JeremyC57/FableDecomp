@@ -11,87 +11,18 @@
 //   novtable intermediate base (Game +0x40, data +0x44 stored before the vtable); the map is the STLport
 //   `_Rb_tree(_Compare(), allocator_type())` with imm32 zero stores (too few zeros for a shared register). The
 //   plain-data members stay uninitialised.
-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
-
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 class CGameScriptInterfaceBase;
 class CScriptDataBase;
-class CCharString {                                         // 4 bytes
-public:
-    void* PStringData;
-};
 
-namespace std {
-template <class T> class allocator {
-public:
-    allocator() { }
-    template <class U> allocator(const allocator<U>&) { }
-    T* allocate(unsigned int n) { return (T*)malloc(n * sizeof(T)); }
-};
-template <class T> class less {
-public:
-    bool operator()(const T& a, const T& b) const;
-};
-template <class V, class Tp, class A> class _STLP_alloc_proxy : public A {
-public:
-    V _M_data;
-    _STLP_alloc_proxy(const A& a, V p) : A(a), _M_data(p) { }
-};
-struct _Rb_tree_node_base {
-    bool                _M_color;                           // +0x00
-    _Rb_tree_node_base* _M_parent;                          // +0x04
-    _Rb_tree_node_base* _M_left;                            // +0x08
-    _Rb_tree_node_base* _M_right;                           // +0x0C
-};
-template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
-    V _M_value_field;                                       // +0x10
-};
-template <class V, class A> class _Rb_tree_base {
-public:
-    typedef _Rb_tree_node<V> _Node;
-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
-    _Rb_tree_base(const A& a) : _M_header(allocator<_Node>(a), (_Node*)0)
-    {
-        _M_header._M_data = _M_header.allocate(1);
-    }
-};
-template <class K, class V, class KeyOfValue, class Compare, class A> class _Rb_tree : public _Rb_tree_base<V, A> {
-public:
-    unsigned int _M_node_count;
-    Compare      _M_key_compare;
-    _Rb_tree(const Compare& comp, const A& a) : _Rb_tree_base<V, A>(a), _M_node_count(0), _M_key_compare(comp)
-    {
-        _M_empty_initialize();
-    }
-    private:
-    void _M_empty_initialize()
-    {
-        this->_M_header._M_data->_M_color = false;          // red
-        this->_M_header._M_data->_M_parent = 0;
-        this->_M_header._M_data->_M_left = this->_M_header._M_data;
-        this->_M_header._M_data->_M_right = this->_M_header._M_data;
-    }
-    public:
-};
-template <class T1, class T2> class pair {
-public:
-    T1 first;
-    T2 second;
-};
-template <class P> struct _Select1st { };
-template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {
-public:
-    typedef pair<const K, T> value_type;
-    typedef _Rb_tree<K, value_type, _Select1st<value_type>, C, A> _Rep_type;
-    _Rep_type _M_t;
-    map() : _M_t(C(), A()) { }
-};
-} // namespace std
-
-class CScriptBase { public:                                        // 0x40 bytes, the quest-script root
-    virtual ~CScriptBase();
-    unsigned char _body[0x3c];                              // +0x04..+0x3f
-    CScriptBase();                                          // 0x00CB8110
-};
+// CScriptBase: the retail model from the shared headers (FABLE_RETAIL_NSCRIPT: class table 0x012C1648, 5 slots, 0x40).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptBase.h"
 template <class TData>
 struct __declspec(novtable) CLevelScriptBase : CScriptBase {
     CGameScriptInterfaceBase* Game;                         // +0x40
@@ -108,7 +39,11 @@ public:
     bool JackSpoken;                                        // +0x4a
     std::map<CCharString, CCharString> csargs;             // +0x4c
     CQ_HeroSoulsThunderScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_HeroSoulsThunderScript();
+    // no declared destructor: retail 0x00D7C6D0 (the deleting destructor) expands the implicit one
+    virtual void RegisterMain();                            // slot 1 0x00D7AD70
+    virtual void Main();                                    // slot 2 0x00D7AE80
+    virtual void Init();                                    // slot 3 0x00D7AD10
+    virtual void OnPersist(CPersistContext&);               // slot 4 0x00D7AE30
 };
 CQ_HeroSoulsThunderScript::CQ_HeroSoulsThunderScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
