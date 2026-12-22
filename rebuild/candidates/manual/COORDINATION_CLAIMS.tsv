@@ -2850,3 +2850,4 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CFloatLongReverb.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
 2026-12-22	B	rebuild/include/engine/CFloatReverbConstants.h	naming	claimed	B_REVERB_3: add-only opt-ins, off by default
 2026-12-22	B	00c69840	naming	claimed	B_REVERB_3: new row, constructor of CFloatReverbConstants
+2026-12-22	B	00c400d0,00c6d150,00c71270,00c708a0	naming	claimed	B_LINKREPAIR_1: rows that share its sound tables and names
