@@ -2791,3 +2791,6 @@ date	account	item	kind	status	note
 2026-12-22	B	009d5df0,00add1c0,00add240,0040dce0,004cc340,0047d9e3,0047e941,00583a92,005be119,005c36c2,005c552c,00788229,008e7040,007a91a0,008258d0	naming	claimed	B_DELDTOR_3 (009d5df0 00add1c0 00add240) and B_THINGALIVE_1 (the others)
 2026-12-22	B	00b05ad0,00b1ffa0,00afe5a0,004de431	naming	claimed	B_VTCURES_1: slot 0 of the kit's class tables
 2026-12-22	B	0040dce0,004cc340	naming	released	B_THINGALIVE_1: no edit needed, both have the right name and body; the kit has 10 rows
+2026-12-22	B	00add5d0,00451b07	naming	claimed	B_DELDTOR_3: deleting destructor of CLHFileCompletionCallback, and the home 00451b07 of the ~set binding it corrects
+2026-12-22	B	00c3e640	naming	released	to A: NE3 takes CSalPlatform::CreateReverb; B_SALREVERB_1 does not edit it
+2026-12-22	B	012169f0,012169f8,01216a03,01216a0e,01216a19,01216a24,01216a32,01216ad0,01216ad8,01216c00,01216dc0,01216e60,01217020	naming	claimed	B_DSHOW_2: unwind funclet rows that include a changed parent
