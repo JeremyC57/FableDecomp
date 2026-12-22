@@ -2622,3 +2622,4 @@ date	account	item	kind	status	note
 2026-12-22	B	0049b8d0	naming	claimed	sheet RETYPE_1; freed by A on 2026-12-22 08:14 UTC
 2026-12-22	B	01223cc0	naming	claimed	follow-up of SHADERSTATS: NoneStr is const in Ego_r.pdb
 2026-12-22	B	009fa340	naming	claimed	CTexture::LoadFromBitmapFile, home row of B_SH_MORPHS
+2026-12-22	B	006cd970,006cda00,006cda50,006cdae0,006ce650	naming	claimed	kit B_NAVIF_1 (CGroundNavigatorExternalInterface slot rows)
