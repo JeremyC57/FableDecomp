@@ -1,0 +1,17 @@
+??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	006f2b00
+??$__uninitialized_fill_n@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@IU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@IABU10@ABU__false_type@@@Z	004cfa70
+??0?$vector@UCProng@@@std@@QAE@ABU01@@Z	006f20a0
+??4CProngVector@@QAEAAU0@ABU0@@Z	006f3c20
+?Copy_FlaggedPosEmitter_006f0640@@YIPAUSFlaggedPosEmitter@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	006f0640
+?InsertGrow@CRetailVector_SPair28@@QAEXPAUSPair28@@ABU2@ABUSScalarTag@@K_N@Z	004d1360
+?PushBack_SPair28_004d18e0@CRetailVector_SPair28@@QAEXABUSPair28@@@Z	004d18e0
+?UninitCopy_CCameraTagPair_004cfa10@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@PBU12@0PAU12@ABU__false_type@@@Z	004cfa10
+?UninitCopy_CProng_006f14a0@@YIPAUCProng@@PBU1@0PAU1@ABU__false_type@@@Z	006f14a0
+?_Destroy@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	006f2b00
+?_M_clear@CProngVector@@QAEXXZ	006f3450
+?_M_insert_overflow@CCameraTagVector@@QAEXPAUSCameraTagEntry@@ABU2@ABU__false_type@@K_N@Z	004d1360
+?__copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	006f0640
+?__uninitialized_copy@@YIPAUSCameraTagEntry@@PAU1@00ABU__false_type@@@Z	004cfa10
+?__uninitialized_copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@@@Z	006f14a0
+?__uninitialized_copy@std@@YIPAUCProng@@PBU2@0PAU2@ABU__false_type@1@@Z	006f14a0
+?__uninitialized_fill_n@@YIPAUSCameraTagEntry@@PAU1@KABU1@ABU__false_type@@@Z	004cfa70

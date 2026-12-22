@@ -1,0 +1,20 @@
+# leaf ??4?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?capacity@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@IPBX@Z
+EQ	EQ	00668b80	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$_M_allocate_and_copy@PBVCProng@CDefendingCombatantInfo@@@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@IPBV23@0@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??4CProng@CDefendingCombatantInfo@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CProng@CDefendingCombatantInfo@@QAE@XZ
+EQ	EQ	006f0640	a,b,c	pickany	112	112	y	y	??$__copy@PBVCProng@CDefendingCombatantInfo@@PAV12@H@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCProng@CDefendingCombatantInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PBVCProng@CDefendingCombatantInfo@@PAV12@@std@@YAPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@00@Z
+EQ	EQ	006f2b00	a,b,c	pickany	34	34	y	y	??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z

@@ -6,6 +6,14 @@
 //   STLport 4.6.2 _tree.c (private member), descriptive-by-library (both PDBs are Dinkumware builds). Was the stand-in
 //   `CCombatantMap::Insert`; now the explicit instantiation of stlport/fable_map.h
 //   FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY (NF56's 0x0069D520 pattern; malloc 0x00BFEA0E is the STLport node allocator).
+// The member copies this object emits are pick-any copies of landed rows (0x006F20A0, 0x006F14A0, 0x006EFF60, 0x006F43C0, 0x006F46D0 and others). The opt-ins below give
+//   them the homes' form: STLport helpers and the map copy constructor out of line, the packed C3DVector, the real CIntelligentPointer copy.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG

@@ -1,0 +1,10 @@
+??0?$_STLP_alloc_proxy@PAVCProng@CDefendingCombatantInfo@@V12@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV?$allocator@VCProng@CDefendingCombatantInfo@@@1@PAVCProng@CDefendingCombatantInfo@@@Z
+??0?$_Vector_base@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@IABV?$allocator@VCProng@CDefendingCombatantInfo@@@1@@Z
+??0?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAE@ABV01@@Z
+??1?$_STLP_alloc_proxy@PAVCProng@CDefendingCombatantInfo@@V12@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+??1?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAE@XZ
+?allocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@IPBX@Z
+?deallocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEXPAVCProng@CDefendingCombatantInfo@@I@Z
+?get_allocator@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBE?AV?$allocator@VCProng@CDefendingCombatantInfo@@@2@XZ
+?size@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ

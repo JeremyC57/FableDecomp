@@ -1,0 +1,8 @@
+# leaf ??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CProng@CDefendingCombatantInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCProng@CDefendingCombatantInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@00@Z

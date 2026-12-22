@@ -1,0 +1,8 @@
+??0?$_STLP_alloc_proxy@UCProng@@@std@@QAE@ABU?$allocator@UCProng@@@1@PAUCProng@@@Z
+??0?$_Vector_base@UCProng@@@std@@QAE@IABU?$allocator@UCProng@@@1@@Z
+??0?$allocator@UCProng@@@std@@QAE@ABU01@@Z
+??0?$allocator@UCProng@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@UCProng@@@std@@QAEPAUCProng@@I@Z
+?get_allocator@?$vector@UCProng@@@std@@QBE?AU?$allocator@UCProng@@@2@XZ
+?size@?$vector@UCProng@@@std@@QBEIXZ

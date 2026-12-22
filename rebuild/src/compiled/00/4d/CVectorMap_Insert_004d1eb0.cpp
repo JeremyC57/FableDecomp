@@ -11,6 +11,9 @@
 // Shape: engine/CVectorMap.h's Insert(key, value) (FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE + _VALUE_TYPE: a value_type temporary,
 //   then push_back, then Dirty), explicitly instantiated; push_back stays out of line (FABLE_RETAIL_CARRAY_PUSHBACK_NOINLINE).
 //   CSubtitledMessage has no shared header: its nested CCameraTag (24 bytes, Ego_r.pdb member names) is the model of the landed 0x004CE1B0.
+// The STLport helpers are out of line, as retail calls them; the object's copy of _M_insert_overflow then equals its home 0x004D1360.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CARRAY_PUSHBACK_NOINLINE
 #define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE

@@ -1,0 +1,13 @@
+??$_Construct@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@U12@@std@@YAXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@ABU10@@Z
+??$_Destroy@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@std@@YAXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@0@Z
+??$_Destroy@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@std@@YAXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@@Z
+??$__destroy@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@U12@@std@@YAXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@00@Z
+??$__destroy_aux@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@std@@YAXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@0ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$pair@MVCCameraTag@CSubtitledMessage@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@IAEXXZ
+?_M_set@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@IAEXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@2@00@Z
+?allocate@?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@std@@QAEPAU?$pair@MVCCameraTag@CSubtitledMessage@@@2@IPBX@Z
+?deallocate@?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@std@@QAEXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@2@I@Z
+?size@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QBEIXZ

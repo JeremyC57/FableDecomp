@@ -1,0 +1,11 @@
+# leaf ??4CProngVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NEQ	NEQ	006f14a0	a	strong	53	131	y	y	?__uninitialized_copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@@@Z
+NEQ	NEQ	006f0640	a	strong	73	112	y	y	?__copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z
+NEQ	NEQ	006f2b00	a	strong	35	34	y	y	?_Destroy@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?__copy_ptrs@@YAPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@CProngVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?capacity@CProngVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@CProngVector@@QAEPAVCProng@CDefendingCombatantInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?_M_allocate_and_copy@CProngVector@@QAEPAVCProng@CDefendingCombatantInfo@@IPBV23@0@Z

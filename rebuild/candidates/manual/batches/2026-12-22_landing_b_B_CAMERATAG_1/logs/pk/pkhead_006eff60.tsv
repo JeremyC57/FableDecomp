@@ -1,0 +1,8 @@
+# leaf ??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CProngHead@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QAEXPAVCThingCreatureBase@@@Z
+EQ	EQ	006ef410	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z
+NOHOME_NEQ	NOHOME_NEQ	004d6915	nohome	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z

@@ -1,0 +1,19 @@
+addr       parity           behav  name
+004d1360   WARN RELOC_NAME: ??$__uninitialized_copy@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@PAU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@00ABU__false_type@0@@Z -> 004cfa10 labelled '_global::UninitCopy_CCameraTagPair_004cfa10'
+004d1360   RELOCATION_MATCH PASS   _M_insert_overflow
+006f4d00   RELOCATION_MATCH PASS   _M_insert
+
+WINS: 2
+  004d1360 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@IAEXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@2@ABU32@ABU__false_type@2@I_N@Z
+  006f4d00 RELOCATION_MATCH std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CCombatantInfo>, std::_Select1st<std::pair<unsigned __int64 const, CCombatantInfo> >, std::less<unsigned __int64 >, std::allocator<std::pair<unsigned __int64 const, CCombatantInfo> > >::?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KUCCombatantInfo@@@2@0@Z
+addr       parity           behav  name
+004d18e0   RELOCATION_MATCH PASS   push_back
+
+WINS: 1
+  004d18e0 RELOCATION_MATCH std::vector::?push_back@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@2@@Z
+addr       parity           behav  name
+006f20a0   WARN RELOC_NAME: ??$__uninitialized_copy@PBVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@0@@Z -> 006f14a0 labelled '_global::UninitCopy_CProng_006f14a0'
+006f20a0   RELOCATION_MATCH PASS   vector
+
+WINS: 1
+  006f20a0 RELOCATION_MATCH std::vector<CProng>::??0?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z

@@ -1,0 +1,4 @@
+# leaf ?Copy_FlaggedPosEmitter_006f0640@@YIPAUSFlaggedPosEmitter@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??4SFlaggedPos@@QAEAAU0@ABU0@@Z
+EQ	EQ	004a9760	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??4SFlaggedPosEmitter@@QAEAAU0@ABU0@@Z

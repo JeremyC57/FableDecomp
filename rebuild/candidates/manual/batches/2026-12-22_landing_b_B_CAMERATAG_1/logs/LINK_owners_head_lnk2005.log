@@ -1,0 +1,1 @@
+006f4d00.obj : error LNK2005: "public: __thiscall CDefendingCombatantInfo::CProng::CProng(class CDefendingCombatantInfo::CProng const &)" (??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z) already defined in 006eff60.obj

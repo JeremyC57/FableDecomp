@@ -14,6 +14,9 @@
 //   live in ebp / edi across the third lookup. The lookups are a nested positive `if` (failure blocks after the success path, the
 //   first lookup's exit merged with the ")" exit) with the second lookup's failure an early return inside it (its exit cross-jumps
 //   into the same block with ecx = &third preloaded, shared with operator!=).
+// The STLport helpers are out of line, as retail calls them; the object's copy of _M_insert_overflow then equals its home 0x004D1360.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CSTRINGPARSER

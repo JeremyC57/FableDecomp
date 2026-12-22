@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14601 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 35999 landed candidate objects
+orphan check: preprocessor cache 35978 hits, 21 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35978 hits, 21 compiled ($S/orphan_cache)
+  ??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@IU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@IABU10@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@UCProng@@@std@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CProngVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_FlaggedPosEmitter_006f0640@@YIPAUSFlaggedPosEmitter@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_SPair28@@QAEXPAUSPair28@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_SPair28_004d18e0@CRetailVector_SPair28@@QAEXABUSPair28@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CCameraTagPair_004cfa10@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@PBU12@0PAU12@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CProng_006f14a0@@YIPAUCProng@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CProngVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CCameraTagVector@@QAEXPAUSCameraTagEntry@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@@YIPAUSCameraTagEntry@@PAU1@00ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAUCProng@@PBU2@0PAU2@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@@YIPAUSCameraTagEntry@@PAU1@KABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,13 @@
+# leaf ?_M_insert_overflow@CCameraTagVector@@QAEXPAUSCameraTagEntry@@ABU2@ABU__false_type@@K_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0SCameraTagEntry@@QAE@ABU0@@Z
+NEQ	NEQ	004cfa10	a	strong	32	83	y	y	?__uninitialized_copy@@YIPAUSCameraTagEntry@@PAU1@00ABU__false_type@@@Z
+NEQ	NEQ	004cfa70	a	strong	26	76	y	y	?__uninitialized_fill_n@@YIPAUSCameraTagEntry@@PAU1@KABU1@ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@CCameraTagVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?allocate@CCameraTagVector@@SAPAUSCameraTagEntry@@K@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@CCameraTagVector@@SAXPAUSCameraTagEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@CCameraTagVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@CCameraTagVector@@QAEXPAUSCameraTagEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@K@@YAABKABK0@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??$_Construct@USCameraTagEntry@@@@YAXPAUSCameraTagEntry@@ABU0@@Z

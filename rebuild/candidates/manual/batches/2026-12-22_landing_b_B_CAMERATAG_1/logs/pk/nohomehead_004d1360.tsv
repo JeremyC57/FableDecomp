@@ -1,0 +1,9 @@
+??$_Construct@USCameraTagEntry@@@@YAXPAUSCameraTagEntry@@ABU0@@Z
+??$max@K@@YAABKABK0@Z
+??0SCameraTagEntry@@QAE@ABU0@@Z
+??0__false_type@@QAE@XZ
+?_M_clear@CCameraTagVector@@QAEXXZ
+?_M_set@CCameraTagVector@@QAEXPAUSCameraTagEntry@@00@Z
+?allocate@CCameraTagVector@@SAPAUSCameraTagEntry@@K@Z
+?deallocate@CCameraTagVector@@SAXPAUSCameraTagEntry@@@Z
+?size@CCameraTagVector@@QBEKXZ

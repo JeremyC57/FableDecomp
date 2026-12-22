@@ -1,0 +1,12 @@
+004a9730	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+006a2ba0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+006ef410	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z
+006eff60	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+006f19f0	??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@ABV01@@Z
+006f20a0	??0?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z
+006f33a0	??0?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@ABV01@@Z
+006f43c0	??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z
+006f46d0	??0CDefendingCombatantInfo@@QAE@ABV0@@Z
+006f48a0	??1CDefendingCombatantInfo@@QAE@XZ
+0080dec0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+0080e1a0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z

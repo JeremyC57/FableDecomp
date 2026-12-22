@@ -1,55 +1,22 @@
-// _global::UninitCopy_CProng_006f14a0(const CProng* first, const CProng* last, CProng* result, const __false_type&) -- STLport __uninitialized_copy<CDefendingCombatantInfo::CProng*>: placement copy-construct 28-byte combat-wheel prongs, return the advanced result
-// Leaf: UninitCopy_CProng_006f14a0
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F14A0, length 131 bytes, `ret 8`.
-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90.
-// Vtable: CIntelligentPointer<CThingCreatureBase> 0x0123E7D8 (stored after the base constructor).
-// Callers: the landed vector<CProng>::operator= @ 0x006F3C20 (as "SSlot") and three more vector<CProng> helpers.
-// Layout (Ego_r.pdb CDefendingCombatantInfo::CProng, 28 bytes; landed CProng::SetPOccupyingAttacker @ 0x006F17A0):
-//   Blocked bool +0x00, Prong C3DVector +0x01 (byte-packed: the C3DVector record has alignment 1), ProngBlockageTimer
-//   +0x10, POccupier CIntelligentPointer<CThingCreatureBase> +0x14.
-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` (`__fastcall`: first in ecx, last in
-// edx -- both spilled with result to the frame -- result + the tag reference on the stack). Placement new (null test on
-// the destination) of CProng's copy constructor: the bool byte, the packed vector's three words at +1/+5/+9, the timer,
-// then the pointer's copy (CBaseIntelligentPointer() + the derived vtable store + SetPItem(src.GetPItem())). The advanced
-// result is returned (kept in the result argument slot across the calls).
-// Label correction: the catalog's `_Copy_impl<NPlayerTargeting::CTargetPoint*,...>` is propagated.
-#include "fable_compiler.h"
-inline void* operator new(unsigned int, void* p) { return p; }
-
-class CBaseObject;
-class CThingCreatureBase;
-
-struct CBaseIntelligentPointer {
-    void* PData;                                 // +0x04
-    CBaseIntelligentPointer();                   // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();          // 0x00A01C10
-    CBaseObject* GetPItem() const;               // 0x00A01B50
-    void SetPItem(CBaseObject* item);            // 0x00A01B90
-};
-
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8 for CThingCreatureBase
-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
-};
-
-#pragma pack(push, 1)
-#include "engine/C3DVector.h"
-#pragma pack(pop)
-
-struct CProng {                                  // 0x1c bytes
-    bool                                    Blocked;              // +0x00
-    C3DVector                               Prong;                // +0x01
-    long                                    ProngBlockageTimer;   // +0x10
-    CIntelligentPointer<CThingCreatureBase> POccupier;            // +0x14
-};
-
-struct __false_type { __false_type() { } };
-
-CProng* __fastcall UninitCopy_CProng_006f14a0(const CProng* first, const CProng* last, CProng* result, const __false_type&)
-{
-    CProng* cur = result;
-    for (; first != last; ++first, ++cur)
-        new (cur) CProng(*first);
-    return cur;
-}
+// std::__uninitialized_copy<const CProng*, CProng*> -- STLport 4.6: copy-construct each prong into raw memory, return the advanced result
+// Leaf: ??$__uninitialized_copy@PBVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006F14A0, 131 bytes, `__fastcall`, `ret 8`.
+// Element: CDefendingCombatantInfo::CProng, 28 bytes, the element of CCombatRing::Prongs (Ego_r.pdb, FableWin.pdb): Blocked +0x00, Prong +0x01 (byte-packed),
+//   ProngBlockageTimer +0x10, POccupier +0x14.
+// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90. Vtable: 0x0123E7D8.
+// Callers: vector<CProng>::operator= 0x006F3C20 and the copy constructor 0x006F20A0, both from const iterators; the overflow 0x006F3F00 calls the
+//   non-const instance 0x006F10F0, which has the same body.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
+#include "stlport/fable_containers.h"
+#include "engine/CDefendingCombatantInfo.h"
+typedef CDefendingCombatantInfo::CProng TProng;
+template TProng* __fastcall std::__uninitialized_copy<const TProng*, TProng*>(const TProng*, const TProng*, TProng*, const std::__false_type&);

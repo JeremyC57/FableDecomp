@@ -1,61 +1,22 @@
-// _global::Copy_FlaggedPosEmitter_006f0640(SFlaggedPosEmitter*, SFlaggedPosEmitter*, SFlaggedPosEmitter*, const random_access_iterator_tag&, int*) -- SGI __copy over 0x1C-byte (flag, packed position, word, emitter pointer) records
-// Leaf: Copy_FlaggedPosEmitter_006f0640
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F0640, length 112 bytes.
-// SGI-STL random-access `__copy(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first
-// in ecx, last in edx, result + the tag reference + the distance pointer on the stack, `ret 0Ch`); the count is
-// (last - first) / 0x1C (`imul 92492493h ; add ; sar 4`), counted down; the advanced result is returned.
-// Element: 0x1C bytes = a byte +0 and a C3DVector at the UNALIGNED offset +1 (`lea ecx,[esi+1]` / `lea edx,[edi+1]`
-// pointer-register copy: a C3DVector with a user copy constructor and no operator=), so the two sit in a 1-byte-packed
-// 13-byte block with a memberwise user operator= (its implicit one block-copies 13 bytes: 3 dwords + 1 byte); then a long at +0x10 (the outer struct realigns) and a CIntelligentPointer at +0x14
-// (SetPItem(other.GetPItem()), CBaseIntelligentPointer @ 0x00A01B50 / 0x00A01B90). The manifest's
-// `CTCSmokeGenerator::CGenerationPos` label is propagated (that record is 0x14 bytes, see 0x00722C90).
-#include "fable_compiler.h"
-class CBaseObject;
-
-struct CBaseIntelligentPointer {             // 8 bytes: vtable + item
-    virtual void v00();
-    void* PData;                             // +0x04
-    CBaseObject* GetPItem() const;           // 0x00A01B50
-    void SetPItem(CBaseObject* item);        // 0x00A01B90
-};
-
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-#include "engine/C3DVector.h"
-
-#pragma pack(push, 1)
-struct SFlaggedPos {                         // 13 bytes, byte-packed in retail (the vector sits at +1)
-    bool      Flag;                          // +0x00
-    C3DVector Pos;                           // +0x01
-    SFlaggedPos& operator=(const SFlaggedPos& other)
-    {
-        Flag = other.Flag;
-        Pos = other.Pos;
-        return *this;
-    }
-};
-#pragma pack(pop)
-
-class CThing;
-
-struct SFlaggedPosEmitter {                  // 0x1C bytes
-    SFlaggedPos                 Where;       // +0x00
-    long                        Value;       // +0x10
-    CIntelligentPointer<CThing> PEmitter;    // +0x14
-};
-
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-SFlaggedPosEmitter* __fastcall Copy_FlaggedPosEmitter_006f0640(SFlaggedPosEmitter* first, SFlaggedPosEmitter* last, SFlaggedPosEmitter* result, const random_access_iterator_tag& tag, int* distance)
-{
-    for (int n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+// std::__copy<const CProng*, CProng*, int> -- STLport 4.6 random-access copy: assign (last - first) prongs in order, return the advanced result
+// Leaf: ??$__copy@PBVCProng@CDefendingCombatantInfo@@PAV12@H@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006F0640, 112 bytes, `__fastcall` (first in ecx, last in edx), `ret 0Ch`.
+// Element: CDefendingCombatantInfo::CProng, 28 bytes, the element of CCombatRing::Prongs (Ego_r.pdb, FableWin.pdb): Blocked +0x00, Prong +0x01 (byte-packed),
+//   ProngBlockageTimer +0x10, POccupier +0x14.
+// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, SetPItem 0x00A01B90.
+// Caller: vector<CProng>::operator= 0x006F3C20.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
+#include "stlport/fable_containers.h"
+#include "engine/CDefendingCombatantInfo.h"
+typedef CDefendingCombatantInfo::CProng TProng;
+template TProng* __fastcall std::__copy<const TProng*, TProng*, int>(const TProng*, const TProng*, TProng*, const std::random_access_iterator_tag&, int*);

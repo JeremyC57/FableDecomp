@@ -1,0 +1,34 @@
+addr       parity           behav  name
+004ce1b0   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+004ce1b0   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+004ce1b0   RELOCATION_MATCH PASS   AddMasterShotCameraTagFromText
+004d1eb0   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+004d1eb0   RELOCATION_MATCH PASS   Insert
+006f14a0   RELOCATION_MATCH PASS   UninitCopy_CProng_006f14a0
+
+WINS: 3
+  004ce1b0 RELOCATION_MATCH CSubtitledMessage::?AddMasterShotCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z
+  004d1eb0 RELOCATION_MATCH CVectorMap<float,CSubtitledMessage::CCameraTag>::?Insert@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXABMABVCCameraTag@CSubtitledMessage@@@Z
+  006f14a0 RELOCATION_MATCH _global::??$__uninitialized_copy@PBVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@0@@Z
+addr       parity           behav  name
+004cfa10   MATCH            PASS   UninitCopy_CCameraTagPair_004cfa10
+006eff60   RELOCATION_MATCH PASS   CProng
+006f2b00   WARN STANDIN_LEAF ??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z (catalog _Destroy_range<std::_Destroy_range<std::allocator<CSpeechFrame>_>; names another function)
+006f2b00   RELOCATION_MATCH PASS   allocator<CSpeechFrame>_>
+
+WINS: 3
+  004cfa10 MATCH _global::??$__uninitialized_copy@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@PAU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@00ABU__false_type@0@@Z
+  006eff60 RELOCATION_MATCH CDefendingCombatantInfo::CProng::??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+  006f2b00 RELOCATION_MATCH std::??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z
+addr       parity           behav  name
+004cfa70   MATCH            PASS   __uninitialized_fill_n
+006f0640   RELOCATION_MATCH PASS   Copy_FlaggedPosEmitter_006f0640
+006f3c20   WARN RELOC_NAME: ??$__uninitialized_copy@PBVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@0@@Z -> 006f14a0 labelled '_global::UninitCopy_CProng_006f14a0'
+006f3c20   WARN RELOC_NAME: ?_M_clear@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXXZ -> 006f3450 labelled 'CCombatWheel::ResetRings'
+006f3c20   WARN RELOC_NAME: ??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z -> 006f2b00 labelled '_Destroy_range<std::_Destroy_range<std::allocator<CSpeechFrame>_>'
+006f3c20   RELOCATION_MATCH PASS   operator=
+
+WINS: 3
+  004cfa70 MATCH std::??$__uninitialized_fill_n@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@IU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  006f0640 RELOCATION_MATCH _global::??$__copy@PBVCProng@CDefendingCombatantInfo@@PAV12@H@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+  006f3c20 RELOCATION_MATCH std::vector<CDefendingCombatantInfo::CProng>::??4?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEAAV01@ABV01@@Z

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	104	104	same
+value	0	0	same
+bytes	c24577611849ac6e42ea8f3569f9477baaea76e7	c24577611849ac6e42ea8f3569f9477baaea76e7	same
+relocs	2	2	same
+  reloc	+39	type 20	_malloc
+  reloc	+59	type 20	??$__uninitialized_copy@PBVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@0@@Z
+IDENTICAL

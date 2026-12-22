@@ -1,0 +1,7 @@
+selection	2	2	same
+size	92	92	same
+value	0	0	same
+bytes	3c61b33dc7e4d8278f0b119bc4289bfc90d7298c	3c61b33dc7e4d8278f0b119bc4289bfc90d7298c	same
+relocs	1	1	same
+  reloc	+55	type 20	?_M_insert_overflow@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@IAEXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

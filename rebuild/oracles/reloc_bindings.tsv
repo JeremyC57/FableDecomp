@@ -533,7 +533,6 @@ _FreeThing@4	00451b82	00453630
 ?__copy_backward@@YIPAUSFloatKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	004cf5c0	004d1000
 ?__unguarded_linear_insert@@YIXPAUSFloatKeyedRecord@@U1@USFloatKeyLess@@@Z	004cfd40	004d1000
 ?LinearInsert_004d0f10@@YIXPAUSElement8@@0U1@USCompare@@@Z	004d0f10	004d14a0
-?InsertGrow@CRetailVector_SPair28@@QAEXPAUSPair28@@ABU2@ABUSScalarTag@@K_N@Z	004d1360	004d18e0
 ??0?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAE@ABV01@@Z	004d08a0	004d1fe0
 ??0?$vector@U?$pair@MVCCharString@@@std@@V?$allocator@U?$pair@MVCCharString@@@std@@@2@@std@@QAE@ABV01@@Z	004d0830	004d1fe0
 ??0?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QAE@ABV01@@Z	004d07a0	004d1fe0
@@ -5669,8 +5668,6 @@ _wcscmp	00bfe94c	004fdab0
 ?ShowParticleEffects@CTCDegradableBase@@AAEXJ@Z	008eca50	008ecac0
 ??0CDisplayManagerInit@@QAE@XZ	004016f0	00403b10
 _strncpy	00bfe9c2	00403b10
-?__uninitialized_copy@@YIPAUSCameraTagEntry@@PAU1@00ABU__false_type@@@Z	004cfa10	004d1360
-?__uninitialized_fill_n@@YIPAUSCameraTagEntry@@PAU1@KABU1@ABU__false_type@@@Z	004cfa70	004d1360
 ?erase@CChangeTextList@CStatBar@NPlayerGui@@QAE?AUiterator@23@U423@@Z	00655a52	00646b12
 ?CleanUpEffects@CTCBattleCharge@@QAEXXZ	007a74a0	007a7bf0
 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	007ee540	007eacb0
@@ -5793,10 +5790,6 @@ __CIacos	00bfeba2	0084cdf0
 ?Erase@?$CRetailMap@UCRecompiledDefNode@@@@QAEXPAUCRecompiledDefNode@@@Z	009b40f0	009b02e0
 ?ReadFromInputStream@CMemoryDataOutputStream@@QAEXAAUCDataInputStreamReader@@J@Z	00996970	009d4ab0
 ?g_pStringTableData@@3PAXA	013ca824	009d4ab0
-?_Destroy@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	006f2b00	006f3c20
-?_M_clear@CProngVector@@QAEXXZ	006f3450	006f3c20
-?__copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	006f0640	006f3c20
-?__uninitialized_copy@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@@@Z	006f14a0	006f3c20
 ?SetAICast@CTCDrainLife@@QAEXJJ@Z	007c3040	008ba7f0
 ?Release@CString@@SGXPAUCStringData@@@Z	00c0b9f0	00c0c4b0
 ??$Transfer@W4EMinimapThemeType@@@CPersistContext@@QAEXAAW4EMinimapThemeType@@@Z	0045990b	0045979b
@@ -7641,7 +7634,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??0CombatDialogueManager@@QAE@XZ	008af220	006ed3f0
 ??_7CCombatManager@@6B@	01261eb4	006ed3f0
 ?RegisterCombatSequences@CCombatManager@@AAEXXZ	008b0d10	006ed3f0
-?__uninitialized_copy@std@@YIPAUCProng@@PBU2@0PAU2@ABU__false_type@1@@Z	006f14a0	006f20a0
 ??0CCompositeBlendDesc@@QAE@ABV0@@Z	005ba48a	006cb010
 ?__uninitialized_copy@std@@YIPAVCCompositeBlendDesc@@PAV2@00ABU__false_type@1@@Z	006cac20	006cb010
 ?__uninitialized_copy@std@@YIPAVCCompositeBlendDesc@@PBV2@0PAV2@ABU__false_type@1@@Z	005baf28	006cb170
@@ -47518,3 +47510,10 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?OnHitAtPos@CTCRockTrollShield@@QAEXPAVCThing@@ABVC3DVector@@1JAA_N@Z	007af0f0	007af0f0
 ?OnSerialise@CTCHeroOnlineScoreboard@@UAEXAAVCPersistContext@@_N@Z	00560720	00560720
 ??4?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00674300	00674300
+??$__uninitialized_copy@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@PAU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@00ABU__false_type@0@@Z	004cfa10	004cfa10
+??$__uninitialized_fill_n@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@IU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@IABU10@ABU__false_type@0@@Z	004cfa70	004cfa70
+?_M_insert_overflow@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@IAEXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@2@ABU32@ABU__false_type@2@I_N@Z	004d1360	004d1360
+??$__copy@PBVCProng@CDefendingCombatantInfo@@PAV12@H@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	006f0640	006f0640
+??$__uninitialized_copy@PBVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIPAVCProng@CDefendingCombatantInfo@@PBV12@0PAV12@ABU__false_type@0@@Z	006f14a0	006f14a0
+??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	006f2b00	006f2b00
+?_M_clear@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXXZ	006f3450	006f3c20
