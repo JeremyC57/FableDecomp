@@ -3184,3 +3184,9 @@ Class renames: kits that replace an invented class by its real one across its ro
   0x0040FE60 takes its FableWin.pdb name CPersistTraits<long>::TransferBinaryIn. Fourteen landed rows held it strong and fourteen copies differed (99 bytes, retail 129); all 28 copies are pick-any and identical now.
   B's separate review: 22 of 22 rows recompiled, all RELOCATION_MATCH, no differing referenced copy gained; 0x006DCFA0 and 0x00472896 lose one each.
   Left out: 0x0042B636 and 0x0042B677 (LISTSIZE_1), see B's message about step 6b.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_LISTBASE_1 (from LINK_OWN_NAMES.tsv and the strong copies), 17 rows, 7 tracker moves, no header edit, no Option S. Full gate PASS at ccf96d83de with step 4c, kit_tests 17 rows, 0 not PASS; local_models.py OK; calltargets.py 64 references, 0 BAD.
+  Nine strong copies of the one stand-in symbol SortTreeRecursively_00436900 become std::_List_base<T>::~_List_base under their own names, pick-any. CEngineManager, CPlayer, CClassFactory, CParticleSystem and CHoverable hold the real std::list.
+  B's separate review: 17 of 17 rows recompiled, all RELOCATION_MATCH, no differing referenced copy.
+  Please look at: one SELF_MULTI_OK.tsv line for 0x01228E50 (_$E2, a file-static atexit destructor, as the landed 0x01228E44 and as in B_SH_LISTCLEAR_1). DIFFCOPY_OK.txt: 0x00435530 holds an unreferenced 25-byte copy of 0x00436900, at HEAD already.
+  For A: 0x00616870 calls 0x00615420 and 0x00A37850 calls 0x00A376A0 under stand-in names; both rows are on A's in-flight list.
