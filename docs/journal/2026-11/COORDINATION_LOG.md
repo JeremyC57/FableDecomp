@@ -3165,3 +3165,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   0x0092C520, 0x0092E7E0 and 0x0092E810 are thin rows of the 0x0092DA20 unit; 0x0092C520 joined as A asked (both PDBs list it in that object, leaf equal, its test unchanged).
   B's separate review: 5 of 5 rows recompiled, all RELOCATION_MATCH. The wrong copies of 0x0092E3E0 and 0x0041CCE4 are gone; the three thin rows gain the unit's own unreferenced copy of GetTC<CTCCreatureModeManager> (PK_DEBT.tsv, emitter 0x008DEC80).
   Please look at: the tests of 0x0092E7E0 and 0x0092E810 compile engine/CCreatureAction_GetInBed_copy.inl themselves and no longer link the row object, so they check the source text and not the object (README, own paragraph; A agreed at 13:46).
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_RANGEHOMES_1, NEW VERSION, it replaces the copy you returned (same folder). 19 rows, 6 tracker moves, one shared header edit. Full gate PASS at bc8ee7efb0, kit_tests 19 rows, 0 not PASS; local_models.py OK, 0 new models.
+  The six list<CIntelligentPointer<T> >::remove rows have no local list model left: each is an explicit instantiation from stlport/fable_containers.h. New opt-in there, FABLE_RETAIL_STLP_LIST_ERASE_DECL, off by default: 26,255 rows include the header, only kit rows change.
+  B's separate review: 19 of 19 rows recompiled, all MATCH or RELOCATION_MATCH, no row holds a differing referenced copy any more. 0x007F47F0 loses 2 and 0x00591B7F loses 7 against HEAD.
+  Please look at: the pragmas "y off / s on" stand after the headers and before the instantiation. Before the headers, as in your trial, each object gains three differing copies (0x0041C780, 0x0041C7A0, 0x0041C7C0).
