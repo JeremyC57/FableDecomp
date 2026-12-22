@@ -1,0 +1,7 @@
+??$_Construct@VCTextureMorphEntry@@V1@@std@@YAXPAVCTextureMorphEntry@@ABV1@@Z
+??$_Destroy@PAVCTextureMorphEntry@@@std@@YAXPAVCTextureMorphEntry@@0@Z
+?_M_clear@?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@IAEXPAVCTextureMorphEntry@@00@Z
+?allocate@?$allocator@VCTextureMorphEntry@@@std@@QAEPAVCTextureMorphEntry@@I@Z
+?deallocate@?$allocator@VCTextureMorphEntry@@@std@@QAEXPAVCTextureMorphEntry@@I@Z
+?size@?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@QBEIXZ

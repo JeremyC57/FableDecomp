@@ -1,0 +1,10 @@
+??$_Construct@USRecord20@@U1@@std@@YAXPAUSRecord20@@ABU1@@Z
+??$_Destroy@PAUSRecord20@@@std@@YAXPAUSRecord20@@0@Z
+??$_Destroy@USRecord20@@@std@@YAXPAUSRecord20@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@USRecord20@@@std@@IAEXXZ
+?_M_set@?$vector@USRecord20@@@std@@IAEXPAUSRecord20@@00@Z
+?allocate@?$allocator@USRecord20@@@std@@QAEPAUSRecord20@@I@Z
+?deallocate@?$allocator@USRecord20@@@std@@QAEXPAUSRecord20@@I@Z
+?size@?$vector@USRecord20@@@std@@QBEIXZ

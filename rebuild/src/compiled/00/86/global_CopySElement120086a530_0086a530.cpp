@@ -1,29 +1,85 @@
-// SGI __copy<SElement12*> (random-access, 12-byte POD elements) -- counted forward copy, returns the advanced result
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086A530, oracle length 74 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; push esi ; mov edx,eax ; mov eax,[result] ; push edi ; L: (copy 12 bytes from [ecx] to [eax]) ; add ecx,0xc ; add eax,0xc ; dec edx ; jne L ; pop edi ; pop esi ; pop ebx ; ret 0Ch ; Z: mov eax,[result] ; ret 0Ch
-// SGI-STL `__copy(first, last, result, random_access_iterator_tag, Distance*)` for 12-byte
-// trivially-copyable elements: the signed element count is computed once (the compiler's
-// reciprocal multiply for the division by 12), the loop copies one element per iteration
-// (`*result = *first; ++first; ++result;`) and the advanced result is returned (the untouched
-// result for an empty range). The TU is compiled with /Gr (all free functions __fastcall):
-// first in ecx, last in edx, result + the two tag arguments on the stack (`ret 0Ch`). The
-// manifest label (`_Copy_impl<...>`) is propagated from Dinkumware; the body is SGI's.
-// One of 14 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
+// struct std::pair<unsigned long, class CRandomAppearanceMorph::CTextureMorph> * __fastcall std::__copy<struct std::pair<unsigned long, class CRandomAppearanceMorph::CTextureMorph> *, struct std::pair<u
+// Leaf: ??$__copy@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@PAU12@H@std@@YIPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086A530; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_TINST_B1B; best evidence, one source): the retail caller 0x0086D900 (CRandomAppearanceMorph::CTextureMorph>>>::resize) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?Copy_SElement12_0086a530@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z.
+// Model: the caller 0x0086D900's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
+// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
+class CRandomAppearanceMorph {
+public:
+    class CTextureMorph {                                   
+    public:
+        unsigned long NewTexture;                          
+        unsigned long GroupID;                             
+    };
 };
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SElement12* __fastcall Copy_SElement12_0086a530(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
+namespace std {
+template <class _T1, class _T2> struct pair {
+    _T1 first;                                             
+    _T2 second;                                            
+    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }    
+};
 }
+namespace std {
+struct __false_type { __false_type() { } };
+struct random_access_iterator_tag { random_access_iterator_tag() { } };
+#pragma auto_inline(off)
+template <class _InputIter, class _OutputIter, class _Distance>
+__declspec(noinline) _OutputIter __fastcall __copy(_InputIter __first, _InputIter __last, _OutputIter __result,
+                                                   const random_access_iterator_tag&, _Distance*)    
+{
+    for (_Distance __n = __last - __first; __n > 0; --__n) {
+        *__result = *__first;
+        ++__first;
+        ++__result;
+    }
+    return __result;
+}
+#pragma auto_inline()
+template <class _Tp> inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+{
+    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+{
+    for (; __first != __last; ++__first)
+        _Destroy(&*__first);
+}
+template <class _Tp> class allocator { public: allocator() { } };
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {      
+public:
+    typedef _Tp* iterator;
+    typedef unsigned int size_type;
+    _Tp* _M_start;                                          
+    _Tp* _M_finish;                                         
+    _Tp* _M_end_of_storage;                                 
+    iterator begin() { return this->_M_start; }
+    iterator end() { return this->_M_finish; }
+    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+    iterator erase(iterator __first, iterator __last)
+    {
+        _Tp* __i = __copy_ptrs(__last, this->_M_finish, __first, __false_type());
+        _Destroy(__i, this->_M_finish);
+        this->_M_finish = __i;
+        return __first;
+    }
+    void insert(iterator __pos, size_type __n, const _Tp& __x) { _M_fill_insert(__pos, __n, __x); }
+    void resize(size_type __new_size, const _Tp& __x)
+    {
+        if (__new_size < size())
+            erase(begin() + __new_size, end());
+        else
+            insert(end(), __new_size - size(), __x);
+    }
+protected:
+public:
+    void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);    
+protected:
+};
+}
+
+template std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> * __fastcall std::__copy<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, int>(std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::random_access_iterator_tag const &, int *);

@@ -1,0 +1,30 @@
+addr       parity           behav  name
+007b51b0   WARN SHARED_HEADER_AVAILABLE CCrimeWaitingForBribe (engine/CCrimeWaitingForBribe.h)
+007b51b0   RELOCATION_MATCH PASS   __copy_aux
+0081a590   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0081a590   MATCH            PASS   uninitialized_fill_n
+008f67c0   MATCH            PASS   __uninitialized_copy<CHeightMapCell *, CHeightMapCell *>
+00cb9740   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00cb9740   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00cb9740   MATCH            PASS   LowerBound
+00cb98a0   WARN SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+00cb98a0   WARN SHARED_HEADER_AVAILABLE CSpawnedFuncBase (engine/CSpawnedFuncBase.h)
+00cb98a0   WARN SHARED_HEADER_AVAILABLE CActiveEntityScriptBase (engine/CActiveEntityScriptBase.h)
+00cb98a0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00cb98a0   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00cb98a0   MATCH            PASS   UpperBound
+00cb9c80   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00cb9c80   RELOCATION_MATCH PASS   Copy_PairUInt64PersistInfo_00cb9c80
+00cbb120   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00cbb120   RELOCATION_MATCH PASS   Copy_PairUInt64CountedPointer_00cbb120
+00f14250   MATCH            PASS   GetMasterData
+
+WINS: 8
+  007b51b0 RELOCATION_MATCH std::??$__copy_aux@U?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@std@@V?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@U?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@0@0V10@ABU__false_type@0@@Z
+  0081a590 MATCH std::??$uninitialized_fill_n@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@IU12@@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@IABU10@@Z
+  008f67c0 MATCH std::??$__uninitialized_copy@PBVCHeightMapCell@@PAV1@@std@@YIPAVCHeightMapCell@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00cb9740 MATCH CVectorMap<unsigned___int64::?LowerBound@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@AB_K@Z
+  00cb98a0 MATCH CVectorMap<unsigned___int64::?UpperBound@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@AB_K@Z
+  00cb9c80 RELOCATION_MATCH _global::??$__copy@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@PAU12@H@std@@YIPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00cbb120 RELOCATION_MATCH _global::??$__copy@PBU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@H@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+  00f14250 MATCH CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>::?GetMasterData@?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAEPAVCQ_SunnyvaleMasterData@NScript@@XZ

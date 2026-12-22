@@ -1,0 +1,40 @@
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14772 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: 30790 landed candidate objects
+orphan check: preprocessor cache 30790 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30790 hits, 0 compiled ($S/orphan_cache)
+  ??$_Push_heap@PAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N00819c30@@@N00819c30@@HU12@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N00819c30@@@2@@N00819c30@@YIXPAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N00819c30@@@0@HHU10@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N00819c30@@@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Push_heap@PAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N0086a770@@@N0086a770@@HU12@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N0086a770@@@2@@N0086a770@@YIXPAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N0086a770@@@0@HHU10@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N0086a770@@@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_aux@U?$_Deque_iterator@VCCrimeWaitingForBribe@@@std@@V?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@0@U?$_Deque_iterator@VCCrimeWaitingForBribe@@@0@0V10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__destroy_aux@PAVTeleportData@@@std@@YIXPAVTeleportData@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAUSParticleMorphRecord@@PAU1@@std@@YIPAUSParticleMorphRecord@@PAU1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAUSRecord20@@PAU1@@std@@YIPAUSRecord20@@PAU1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@IU12@@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@IABU10@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAUSRecord20@@IU1@@std@@YIPAUSRecord20@@PAU1@IABU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$copy_backward@PAJPAJ@std@@YIPAJPAJ00@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$copy_backward@PAKPAK@std@@YIPAKPAK00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SElement12_0071ed80@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SElement12_0086a5c0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SSortedItemPtr_007108a0@@YIPAPAUSSortedItem@@PAPAU1@00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_PairUInt64CountedPointer_00cbb120@@YIPAUPairUInt64CountedPointer@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_PairUInt64PersistInfo_00cb9c80@@YIPAUPairUInt64PersistInfo@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_SElement12_0086a530@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_SElement24_00819390@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetEnvironment@CWorld@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fill_008192b0@@YIXPAUSElement@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fill_0086a3f0@@YIXPAUSElement@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fill_0086a4f0@@YIXPAUSElement@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fill_0086ef60@@YIXPAUSElement@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fill_SElement40_00819280@@YIXPAUSElement40@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_007789d0@@YIPAJPAJ0ABJUCIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_007f7970@@YIPAJPAJ0ABJUCIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_0071f180@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CMorphEntryPair_0081a1b0@@YIPAUCMorphEntryPair@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_KeyCameraRecord36_00776b60@@YIPAUSKeyCameraRecord36@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_PairLongRecord12_0086abf0@@YIPAUSPairLongRecord12_0086abf0@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_TwoPointerRecord_008181e0@@YIPAUSTwoPointerRecord_008181e0@@PAU1@IABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpperBound@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEPAU?$pair@_KPAVCANavQuadTreeNode@@@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@USRecord20@@@std@@IAEXPAUSRecord20@@ABU3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Ucopy@CVector4_00c13ec0@@QAEPAKPAK00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Ucopy@CVector4_00c13ef0@@QAEPAKPAK00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@@YIPAUCSkeletalMorph@@PAU1@KABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared

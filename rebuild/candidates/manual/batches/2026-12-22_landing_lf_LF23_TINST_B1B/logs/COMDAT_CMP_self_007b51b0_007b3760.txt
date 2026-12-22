@@ -1,0 +1,7 @@
+selection	2	2	same
+size	91	91	same
+value	0	0	same
+bytes	fd957fcd48b5fd29a7ff0c840c2626dc63951235	fd957fcd48b5fd29a7ff0c840c2626dc63951235	same
+relocs	1	1	same
+  reloc	+51	type 20	??$__copy@U?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@std@@V?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@2@H@std@@YI?AV?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@U?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@0@0V10@ABUrandom_access_iterator_tag@0@PAH@Z
+IDENTICAL

@@ -1,42 +1,149 @@
-// _global::UninitFillN_TwoPointerRecord_008181e0(STwoPointerRecord_008181e0* first, unsigned int n, const STwoPointerRecord_008181e0& x, const __false_type&) -- STLport __uninitialized_fill_n over 28-byte {long, two intrusive counted pointers, long, long, bool, long} records: copy-construct n copies (add-ref both pointees), return first + n
-// Leaf: UninitFillN_TwoPointerRecord_008181e0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008181E0, length 84 bytes (+12 int3 pad), `ret 8`.
-// Callers: one site, 0x00818D64 in the vector insert helper 0x00818CA0.
-// Identity: the catalog label `_Uninit_fill_n<pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>*, ...>` is
-//   propagated. The record: a word (+0), two CIVCountedPointer-style intrusive pointers (+4, +8; count at +4 of the
-//   pointee), two words (+0x0C, +0x10), a byte (+0x14) and a word (+0x18); not named by a landed relative -- descriptive.
-// Shape: STLport 4.x `__uninitialized_fill_n(first, n, x, const __false_type&)`, `__fastcall` (first in ecx -> eax as `cur`,
-//   n in edx -> esi counted down, &x on the stack -> ecx loaded once). A flat record: the implicit memberwise copy goes
-//   word by word through edx with the two pointers' user copy constructors (`if (P) ++P->RefCount`) inline -- no second
-//   induction register; placement-new null test; /O2 loop-head pad.
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
-
-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
-
-struct SRefCounted_008181e0 {                   // intrusively counted pointee
-    void* __vftable;                            // +0x00
-    long  RefCount;                             // +0x04
+// struct std::pair<class NHitLocations::CHitLocation, long> * __fastcall std::__uninitialized_fill_n<struct std::pair<class NHitLocations::CHitLocation, long> *, unsigned int, struct std::pair<class NHi
+// Leaf: ??$__uninitialized_fill_n@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@IU12@@std@@YIPAU?$pair@VCHitLocation@NHitLocations@@J@0@PAU10@IABU10@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008181E0; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_TINST_B1B; best evidence, one source): the retail caller 0x00818CA0 () binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?UninitFillN_TwoPointerRecord_008181e0@@YIPAUSTwoPointerRecord_008181e0@@PAU1@IABU1@ABU__false_type@@@Z.
+// Model: the caller 0x00818CA0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
+// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
+inline void* operator new(unsigned int, void* where) { return where; }
+extern "C" void* __cdecl malloc(unsigned int size);
+extern "C" void __cdecl free(void* p);
+class CThing;
+class CHitLocationDef;
+class CArmourDef;
+enum EActionRegisteredType { ACTION_REGISTERED_TYPE_NONE = 0 };
+template <class T> class CDefPointer {                
+public:
+    T* Object;
+    CDefPointer(const CDefPointer& other) : Object(other.Object)
+    {
+        if (Object)
+            ++*(long*)((char*)Object + 4);
+    }
+    ~CDefPointer();
 };
-
-struct SIVCountedPointer_008181e0 {             // CIVCountedPointer<T>, 4 bytes
-    SRefCounted_008181e0* P;
-    SIVCountedPointer_008181e0(const SIVCountedPointer_008181e0& x) : P(x.P) { if (P) ++P->RefCount; }
+namespace NHitLocations {
+class CHitLocation {                                  
+public:
+    CThing*                           POwnerThing;            
+    CDefPointer<const CHitLocationDef> PDef;                  
+    CDefPointer<const CArmourDef>      PArmourDef;            
+    EActionRegisteredType             HitResponseAction;      
+    EActionRegisteredType             BlockResponseAction;    
+    bool                              Enabled;                
 };
-
-struct STwoPointerRecord_008181e0 {             // 28 bytes
-    long                       m_0;             // +0x00
-    SIVCountedPointer_008181e0 m_first;         // +0x04
-    SIVCountedPointer_008181e0 m_second;        // +0x08
-    long                       m_c;             // +0x0C
-    long                       m_10;            // +0x10
-    bool                       m_14;            // +0x14
-    long                       m_18;            // +0x18
-};
-
-STwoPointerRecord_008181e0* __fastcall UninitFillN_TwoPointerRecord_008181e0(STwoPointerRecord_008181e0* first, unsigned int n, const STwoPointerRecord_008181e0& x, const __false_type&)
-{
-    STwoPointerRecord_008181e0* cur = first;
-    for (; n > 0; --n, ++cur)
-        new (cur) STwoPointerRecord_008181e0(x);
-    return cur;
 }
+namespace std {
+struct __false_type { __false_type() { } };
+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+#pragma auto_inline(off)
+template <class _ForwardIterator>
+__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+{
+    for (; __first != __last; ++__first)
+        _Destroy(&*__first);
+}
+template <class _InputIter, class _ForwardIter>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+                                                                  _ForwardIter __result, const __false_type&)
+{
+    _ForwardIter __cur = __result;
+    for (; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
+}
+template <class _ForwardIter, class _Size, class _Tp>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+                                                                    const __false_type&)
+{
+    _ForwardIter __cur = __first;
+    for (; __n > 0; --__n, ++__cur)
+        _Construct(&*__cur, __x);
+    return __cur;
+}
+#pragma auto_inline(on)
+template <class _ForwardIterator, class _Tp>
+inline void __destroy(_ForwardIterator __first, _ForwardIterator __last, _Tp*)
+{
+    __destroy_aux(__first, __last, __false_type());
+}
+template <class _ForwardIterator>
+inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+{
+    __destroy(__first, __last, &*__first);
+}
+template <class _T1, class _T2> struct pair {
+    _T1 first;
+    _T2 second;
+    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+};
+template <class _Tp> class allocator {
+public:
+    allocator() { }
+    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+};
+template <class _Value, class _Tp, class _MaybeReboundAlloc>
+class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+public:
+    _Value _M_data;
+};
+template <class _Tp, class _Alloc> class _Vector_base {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+};
+template <class _Tp, class _Alloc = allocator<_Tp> >
+class vector : protected _Vector_base<_Tp, _Alloc> {
+public:
+    typedef _Tp* pointer;
+    typedef unsigned int size_type;
+    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+    protected:
+    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+                            bool __atend = false);
+    public:
+protected:
+    void _M_clear()
+    {
+        _Destroy(this->_M_start, this->_M_finish);
+        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+    }
+    void _M_set(pointer __s, pointer __f, pointer __e)
+    {
+        this->_M_start = __s;
+        this->_M_finish = __f;
+        this->_M_end_of_storage._M_data = __e;
+    }
+};
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+                                             size_type __fill_len, bool __atend)
+{
+    const size_type __old_size = size();
+    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+
+    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+    pointer __new_finish = __new_start;
+    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+    if (__fill_len == 1) {
+        _Construct(__new_finish, __x);
+        ++__new_finish;
+    }
+    else
+        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+    if (!__atend)
+        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+    _M_clear();
+    _M_set(__new_start, __new_finish, __new_start + __len);
+}
+typedef pair<NHitLocations::CHitLocation, long> THitLocationEntry;
+}
+
+template std::pair<NHitLocations::CHitLocation, long> * __fastcall std::__uninitialized_fill_n<std::pair<NHitLocations::CHitLocation, long> *, unsigned int, std::pair<NHitLocations::CHitLocation, long> >(std::pair<NHitLocations::CHitLocation, long> *, unsigned int, std::pair<NHitLocations::CHitLocation, long> const &, std::__false_type const &);

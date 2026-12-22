@@ -8024,8 +8024,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?__adjust_heap@std@@YIXPAU?$pair@KUCTextureMorph@@@1@HHU21@UCKeyPairCompareLess@1@@Z	0081ac20	0081bbd0
 ?__copy_backward@std@@YIPAU?$pair@KUSPayload8@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z	00819720	0081be80
 ?__unguarded_linear_insert@std@@YIXPAU?$pair@KUSPayload8@@@1@U21@UCKeyPairCompareLess@1@@Z	00819a60	0081be80
-??$__uninitialized_copy@PAUSRecord20@@PAU1@@std@@YIPAUSRecord20@@PAU1@00ABU__false_type@0@@Z	0081a650	0081c270
-??$__uninitialized_fill_n@PAUSRecord20@@IU1@@std@@YIPAUSRecord20@@PAU1@IABU1@ABU__false_type@0@@Z	008195e0	0081c270
 ?__make_heap@std@@YIXPAU?$pair@JUSPayload36@@@1@0UCKeyPairCompareLess@1@0PAH@Z	0081bb50	0081d4d0
 ?sort_heap@std@@YIXPAU?$pair@JUSPayload36@@@1@0UCKeyPairCompareLess@1@@Z	0081c700	0081d4d0
 ?_M_insert_overflow@?$CRetailVector@V?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@@QAEXPAV?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@ABV23@ABU__false_type@@I_N@Z	0081c990	0081d820

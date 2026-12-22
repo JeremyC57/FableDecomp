@@ -1,0 +1,3 @@
+# leaf ?CopyBackward_SSortedItemPtr_007108a0@@YIPAPAUSSortedItem@@PAPAU1@00@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?__copy_backward@@YAPAPAUSSortedItem@@PAPAU1@00ABUrandom_access_iterator_tag@@PAH@Z
