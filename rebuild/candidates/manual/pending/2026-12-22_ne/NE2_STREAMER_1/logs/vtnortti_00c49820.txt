@@ -1,0 +1,8 @@
+??_7CCodaFrameStreamer@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b8138
+00c49820.obj ??_7CCodaFrameStreamer@@6B@ retail 012b8138 slots 7 OK notes 0
+  6 OK 00c4a170 ??_ECCodaFrameStreamer@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CFrameStreamer@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b80ac
+00c49820.obj ??_7CFrameStreamer@@6B@ retail 012b80ac slots 7 BAD notes 0
+  6 OK 00c493f0 ??_ECFrameStreamer@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c49f10 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

@@ -1,0 +1,35 @@
+symbol	address	reason
+??0?$PKCMailbox@PAVCCodaFrame@@@@QAE@PAV?$PKCQueue@PAVCCodaFrame@@@@J@Z	00c49b30	the function itself; the other addresses under this name are its own EH unwind funclets
+??0?$PKCMailbox@PAVCCodaFrame@@@@QAE@PAV?$PKCQueue@PAVCCodaFrame@@@@J@Z	01215ac0	EH unwind funclet of 0x00C49B30: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??0CCodaFrameStreamer@@QAE@KJKKM@Z	00c49820	the function itself; the other addresses under this name are its own EH unwind funclets
+??0CCodaFrameStreamer@@QAE@KJKKM@Z	01215bdd	EH unwind funclet of 0x00C49820: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??0CCodaFrameStreamer@@QAE@KJKKM@Z	01215be5	EH unwind funclet of 0x00C49820: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??0CCodaFrameStreamer@@QAE@KJKKM@Z	01215bf0	EH unwind funclet of 0x00C49820: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??0CCodaFrameStreamer@@QAE@KJKKM@Z	01215bfb	EH unwind funclet of 0x00C49820: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??0CCodaFrameStreamer@@QAE@KJKKM@Z	01215c06	EH unwind funclet of 0x00C49820: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??0CCodaFrameStreamer@@QAE@KJKKM@Z	01215c0e	EH unwind funclet of 0x00C49820: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??0CCodaFrameStreamer@@QAE@KJKKM@Z	01215c19	EH unwind funclet of 0x00C49820: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??0CLockedRingBuffer@@QAE@J@Z	00c49c90	the function itself; the other addresses under this name are its own EH unwind funclets
+??0CLockedRingBuffer@@QAE@J@Z	01215b20	EH unwind funclet of 0x00C49C90: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ	00c49a70	the function itself; the other addresses under this name are its own EH unwind funclets
+??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ	01215aa0	EH unwind funclet of 0x00C49A70: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??1CCodaFrameStreamer@@UAE@XZ	00c49650	the function itself; the other addresses under this name are its own EH unwind funclets
+??1CCodaFrameStreamer@@UAE@XZ	01215b9a	EH unwind funclet of 0x00C49650: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??1CCodaFrameStreamer@@UAE@XZ	01215ba2	EH unwind funclet of 0x00C49650: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??1CCodaFrameStreamer@@UAE@XZ	01215bad	EH unwind funclet of 0x00C49650: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??1CCodaFrameStreamer@@UAE@XZ	01215bb8	EH unwind funclet of 0x00C49650: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??1CCodaFrameStreamer@@UAE@XZ	01215bc3	EH unwind funclet of 0x00C49650: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??1CCodaFrameStreamer@@UAE@XZ	01215bcb	EH unwind funclet of 0x00C49650: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+??1CLockedRingBuffer@@QAE@XZ	00c49d00	the function itself; the other addresses under this name are its own EH unwind funclets
+??1CLockedRingBuffer@@QAE@XZ	01215b40	EH unwind funclet of 0x00C49D00: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+?GetCount@?$PKCMailbox@PAVCCodaFrame@@@@QAEJXZ	00c49c30	the function itself; the other addresses under this name are its own EH unwind funclets
+?GetCount@?$PKCMailbox@PAVCCodaFrame@@@@QAEJXZ	01215b00	EH unwind funclet of 0x00C49C30: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+?Pop@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEPAVCCodaFrame@@XZ	00c49f10	the function itself; the other addresses under this name are its own EH unwind funclets
+?Pop@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEPAVCCodaFrame@@XZ	01215c50	EH unwind funclet of 0x00C49F10: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+?Push@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEJPBQAVCCodaFrame@@@Z	00c49e30	the function itself; the other addresses under this name are its own EH unwind funclets
+?Push@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEJPBQAVCCodaFrame@@@Z	01215c30	EH unwind funclet of 0x00C49E30: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+?Receive@?$PKCMailbox@PAVCCodaFrame@@@@QAEPAVCCodaFrame@@XZ	00c49ff0	the function itself; the other addresses under this name are its own EH unwind funclets
+?Receive@?$PKCMailbox@PAVCCodaFrame@@@@QAEPAVCCodaFrame@@XZ	01215c70	EH unwind funclet of 0x00C49FF0: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+?Receive@?$PKCMailbox@PAVCCodaFrame@@@@QAEPAVCCodaFrame@@XZ	01215c78	EH unwind funclet of 0x00C49FF0: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
+?Send@?$PKCMailbox@PAVCCodaFrame@@@@QAEJPBQAVCCodaFrame@@@Z	00c49b90	the function itself; the other addresses under this name are its own EH unwind funclets
+?Send@?$PKCMailbox@PAVCCodaFrame@@@@QAEJPBQAVCCodaFrame@@@Z	01215ae0	EH unwind funclet of 0x00C49B90: its row includes the parent source, so its self line spells the parent (HEAD: the parent under its old name)
