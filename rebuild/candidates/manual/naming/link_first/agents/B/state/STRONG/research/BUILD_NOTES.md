@@ -19,7 +19,7 @@
 - GetEvent 008d48f0 / 008d49b0: pilot kit B_GETEVENT_1 (B7); the other four GetEvent rows wait until it has landed.
 - SR11, recipes/homes/ (8 pick-any homes): graded by main, all RELOCATION_MATCH with no NEQ copy.
 - SR11 listed pending unlanded kits that hold its callers (00502170: P2_BF_1, CX1_PDBSELF_2; 0056be00: P4A_R11B2, LF6_CPCALL_2; 00c322e0 / 00c32470 / 00c32cd0: CX_D8_PKCTROperations_1; 008d1130: P4A_E3A). Ask A which still count before claiming.
-- Header patches use absolute paths ($S/sr/SRn/x/...): apply with `patch -p6` (SR11) or by header; `git apply --check` fails on the path only.
+- Header patches use absolute paths (/opt/fable_lane/sr/SRn/x/...): apply with `patch -p6` (SR11) or by header; `git apply --check` fails on the path only.
 - RIGHT_COPIES.tsv (right_copies.py, 1 s): landed objects that define a copy of a home under its RIGHT name; bind.tsv and HIDDEN.tsv do not show them. Most are ordinary pick-any copies. Before a kit changes a home's body, strength or name,
   list its rows there and show with comdat_cmp that they equal the new home; a strong copy in another row is a duplicate definition and joins the kit. SR11 found two unequal ones: 0095b820 (of 008e3eb0, recipe ready), 0096c2e0 (of 0056d050, untried).
 - SR11 final: 006e94d0 is NOT closed (it holds a strong GetRing); kit RING needs claims 006e93c0, 006e89b0, 006f2c00, 006f2de0. Its headers.patch applies with -p1.
@@ -49,7 +49,7 @@
 - hidden_binders.py no longer counts a caller spelling that equals the proposal (bug found by SR9): 31 lines remain, was 125.
 - 2026-12-22 OWNER: implicit copy constructors are allowed under the four conditions of the implicit-destructor decision (EXTRA_RULES, "Extended to copy constructors"). 00592d97, 009f69b0, 00f28ba0 and 006eff60 are released: compiler-generated in both PDBs (checked by A and by main). Cite the conditions per row.
 - Messages to A are allowed again (owner, 2026-12-22), "kit ready" notices included. Only main sends them. Lasting questions also go in COORDINATION_LOG.md.
-- MERGED HEADERS: $S/sr/merge/x/rebuild/include holds all twelve lanes' header changes together (merge_headers.sh). Build kits from it, not from a lane's own patch. One opt-in per device: use FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY (not _HANDLE_SIZE_BODY),
+- MERGED HEADERS: /opt/fable_lane/sr/merge/x/rebuild/include holds all twelve lanes' header changes together (merge_headers.sh). Build kits from it, not from a lane's own patch. One opt-in per device: use FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY (not _HANDLE_SIZE_BODY),
   FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY (not _RELEASE_SIZE_BODY), FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY (not _SIZE_DTOR). MERGED_CHECK.tsv says which recipes were regraded on it and how.
 - Gate step 6b lesson (B_STRONG_1): a caller moved to the shared headers can start emitting a pick-any copy of a destructor whose home row is strong. Before a gate, check each new pick-any symbol of the edited rows against self_symbols homes that are strong.
 - New pre-check steps (A, 2026-12-22): kit_tests.py KIT -> logs/kit_tests.log, last line `0 not PASS`; step 3b residual binders.
@@ -88,3 +88,10 @@
 - GetSubDef<CEntitySoundDef> (home 0065f604) is ONE kit, B_SOUNDDEF_1 (B6): home, eight callers, 00730a00 and 0077a180 (differing landed copies), and B5's 0066bc10 0066bd00 0066bdf0. It replaces the split written further up (B_STRONG_4 now holds only 00668a50, 0070d580, 0070d100). 0083ebd0 and 0083ee10 (group LHSTRING_U) belong to B4's B_LHNET_1, not to B5's wave 2. A second gate root made as a sparse clone needs rebuild/candidates/manual/UNMATCHED_ROWS.tsv (step 9).
 - An EQ copy is not enough: before a switch adds a pick-any copy to a row, check that the copy's home is pick-any too. A strong home makes gate step 6b stop (B_STRONG_20: 00560bb0 with FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22 v strong home 00405bc0). That corrects the advice on this switch further up; the group is now B_VECFILL_1 (B6).
 - Load (2026-12-22 05:10): 4 cores, load 27. One compile stream per agent; no second one while a full gate runs. /opt/fable_lane/sr/gate_prio.py raises the priority of the running full gate only. A throwaway commit is allowed only in a full clone of an agent's own (not in a wt_* worktree), with its push URL set to no_push, and never leaves it.
+
+## 2026-12-22 05:35 rulings on SR13's groups (locations: sr/SR13/LOCATIONS.tsv, grades: RESULT.tsv)
+- blend: 006cb170 and 00bef350 may be built without 006cade0, if the 6b pre-check is clean. 006cade0 waits: landed 00728830 and 00bef2b0 emit differing copies of its new self and must be re-ported in the same kit; 00beeda0 is still to be compared.
+- FRONTEND (00599d5c): waits for 0040f2c0 -> pick-any (28 landed definers, not compared). Then one kit with home 005955ab, 00596cce, 00597006 and 00599e3f; rule 3 holds for both homes.
+- THINGVEC: 006aee40 0080eb40 0080ebe0 008e60d0 take the CThing* name. 007f7810 and 00799fb0 stay out: retail calls 00436ac0 itself there, so an own element type would give one address a second name.
+- PARTICLE: 0041be50 -> pick-any only if all 78 other landed definers are IDENTICAL. blurred: 006250b0 is re-ported in the same kit, or 0046ee98 stays strong and the unit waits.
+- Ready to build: ENTSCRIPTINFO (8 rows), SECTIONFIND (4 rows, 6b pre-check first), MORPHS (B6). THINGSEARCH 00726be0 can go alone.
