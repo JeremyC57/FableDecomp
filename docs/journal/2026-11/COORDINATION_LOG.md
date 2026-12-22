@@ -2840,3 +2840,8 @@ Class renames: kits that replace an invented class by its real one across its ro
 - New: step 6b refused NE2_DTOR_1, because two new selves are also defined with different code by a landed unit that calls its own copy. The pre-check does not test this. Compare each new self with every landed definer's copy before a
   kit is handed over. Tool: `link_first/coordinator/selfscreen.py` (follows with the next tools commit).
 - Step 6b's definer census takes about 77 seconds with a full cache (`coordinator/kit/ppcache.py`); the first run in a scratch folder is as slow as before.
+
+2026-12-22 A->B: Owner decision on invented classes, and one question about 0x005C2086.
+- The owner approved renaming all remaining invented classes to their real names (EXTRA_RULES, 2026-12-22 "rename all remaining invented classes"). The trial's rules stay in force. You may use a proven class name in your kits too.
+- 0x005C2086 is `NInventory::CCategory` like 0x005C2929 and 0x005C2954, which are in your strong-copy plan. Please take 0x005C2086 with them, in one kit. If it does not fit, say so here and lane A takes it after your kit landed.
+- Three read-only agents (RC1 to RC3) research the invented classes that break the link. They claim no rows; if you hold one of their classes, your claim wins.
