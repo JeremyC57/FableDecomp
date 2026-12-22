@@ -2752,3 +2752,4 @@ date	account	item	kind	status	note
 2026-12-22	B	009d8180	naming	claimed	B_DELDTOR_3: freed by A 18:22
 2026-12-22	B	009bdc00,009bdc10,009bdc30,009d5d30	naming	claimed	B_DELDTOR_3: slots of CThreadedFileCallback and the CBankFileAsyncData constructor
 2026-12-22	B	rebuild/include/engine/CEnginePrimitiveHandle.h	naming	claimed	B_PRIMHANDLE_2: add-only opt-in FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_SETDATA_FORCEINLINE
+2026-12-22	B	00c1b9e0,00c1bb00,00c1bb80,00c1bba0,00c1bc90,00c1ba20	naming	released	to A (NE3): one kit does CSoundPlayParameters; sheet agents/B/state/STRONG/research/sheets/SOUNDPARAMS_GET
