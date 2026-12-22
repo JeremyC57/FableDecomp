@@ -91,8 +91,9 @@ class PE:
 
 class Obj:
     """One i386 COFF object. secs: [(name, vsize, vaddr, size, raw, relptr, lineptr, nreloc, nline, characteristics)];
-    syms: {index: (name, section, value, storage class, is_function)}."""
-    __slots__ = ("b", "secs", "syms")
+    syms: {index: (name, section, value, storage class, is_function)}. weak: {index: the weak name itself}; syms gives its default, which
+    counts only when no object defines the weak name."""
+    __slots__ = ("b", "secs", "syms", "weak")
 
     def __init__(self, b):
         self.b = b
@@ -113,6 +114,7 @@ class Obj:
             self.syms[i] = (nm, sec, val, scl, (typ >> 4) == 2)
             if scl == 105 and sec == 0 and naux:
                 weak.append((i, struct.unpack_from("<I", b, symp + 18 * (i + 1))[0]))
+        self.weak = {i: self.syms[i][0] for i, _ in weak}
         for i, d in weak:                       # a weak name (`??_EX` for a class without new[]) stands for its default (`??_GX`) here
             if d in self.syms:
                 self.syms[i] = self.syms[d][:3] + (105, self.syms[d][4])

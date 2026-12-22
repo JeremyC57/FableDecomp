@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """uses.py <objdir> <rows.tsv> <self.tsv> <Fable.exe> <names.txt> <out.tsv> [--jobs N]
-Every use of the given names (one symbol per line; '-' = every undefined symbol) at a place whose retail address is known, with
+Every use of the given names (one symbol per line; '-' = every undefined symbol; '+<file>' = the names of the file and every external
+function that an object defines although it is not the self name of a landed row: inline copies and stand-ins) at a place whose retail address is known, with
 the retail address that use holds.
 
 Known places, per object:
@@ -24,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lkcommon as L
 import rtti
 
-G = {}
+G = {"defined": False}
 RANK = {"row": 0, "copy": 1, "rtti": 2, "via": 3}
 
 
@@ -106,7 +107,11 @@ def target(pe, data, ra, rt, use):
 def one(o):
     pe, names = G["pe"], G["names"]
     ob = L.Obj(open(f'{G["objdir"]}/{o}.obj', "rb").read())
-    want = {i for i, s in ob.syms.items() if s[1] == 0 and s[3] == 2 and s[2] == 0 and (names is None or s[0] in names)}
+    more = G["defined"]
+    want = {i for i, s in ob.syms.items() if s[1] == 0 and s[3] == 2 and s[2] == 0 and
+            (names is None or s[0] in names or more and s[4] and L.blank(s[0]) not in G["addrs"])}
+    if more:
+        want |= {i for i, s in ob.syms.items() if s[1] > 0 and s[3] in (2, 105) and ob.secs[s[1] - 1][9] & 0x20 and L.blank(s[0]) not in G["addrs"]}
     if not want:
         return []
     got, rel = places(o, ob)
@@ -122,7 +127,7 @@ def one(o):
             nm = ob.syms[si][0]
             f = [x for x in bysec.get(k, ()) if x[0] <= ra < x[1]]
             if not f:
-                none[nm] += 1
+                none[nm] += names is None or nm in names
                 continue
             b = min(f, key=lambda x: (x[5] is not None, RANK[x[3]]))
             for off, end, va, kind, n, bad in [x for x in f if x[0] == b[0] and x[4] == b[4]]:
@@ -136,7 +141,7 @@ def one(o):
                     v = target(pe, data, ra, rt, use)
                     t = "?outside" if v is None else "%08x" % v
                 out.append((nm, o, "%08x" % va, kind, "%08x" % use, "%02x" % rt, t, n))
-    out += [(nm, o, "", "none", "", "", "", str(c)) for nm, c in none.items()]
+    out += [(nm, o, "", "none", "", "", "", str(c)) for nm, c in none.items() if c]
     return out
 
 
@@ -160,7 +165,8 @@ def main(argv):
         del argv[i:i + 2]
     if len(argv) != 6:
         sys.exit(__doc__)
-    names = None if argv[4] == "-" else {x.split("\t")[0] for x in open(argv[4], encoding="utf-8").read().splitlines() if x}
+    G["defined"] = argv[4].startswith("+")
+    names = None if argv[4] == "-" else {x.split("\t")[0] for x in open(argv[4].lstrip("+"), encoding="utf-8").read().splitlines() if x}
     objs = setup(*argv[:4], names)
     st = collections.Counter()
     with mp.get_context("fork").Pool(jobs) as pool, open(argv[5], "w", encoding="utf-8") as f:

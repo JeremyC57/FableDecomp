@@ -37,7 +37,7 @@ def main():
     for a, s in slf.items():
         addr[L.blank(s)].add(a)
     home = {r: o for o, rs in cov.items() for r in rs}
-    names = {q[0]: q for q in tsv(f"{O}/alias/names_alias.tsv")}
+    names = {q[0]: q for q in tsv(f"{O}/alias/names_alias.tsv") if q[1] != "defined"}
     state = {q[0]: q for q in tsv(f"{O}/vft/vft_names.tsv")}
     copies = tsv(f"{O}/vft/vft_copies.tsv")
     D, own = collections.defaultdict(list), collections.defaultdict(set)

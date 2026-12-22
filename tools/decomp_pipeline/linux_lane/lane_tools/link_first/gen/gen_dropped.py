@@ -7,7 +7,9 @@ The members are the ones the link pulls in anyway (check_implibs.py members.tsv)
 object is left out when
   1. every landed row in it has a library claim for that member (the stub, `// Vendor-proof:`, or library_signatures.tsv),
   2. every external name it defines is a name of the member, or the self name of one of those rows (then the claim says which name
-     of the member it is, and an alias from the old name to it is written),
+     of the member it is, and an alias from the old name to it is written), or an extra name (a helper the row needed) that no
+     object left in the link refers to, when the retail range of every row in the object lies inside a function of the member that
+     lib_verify.py matched; the extra names are printed,
   3. lib_verify.py says MATCH for every claim of the member that retail has, not just for the rows in this object.
 Writes dropped.tsv (object, member, rows, names, result, reason), dropped.txt (the objects) and dropped_alias.rsp."""
 import argparse
@@ -57,13 +59,16 @@ def main():
     want = {t for o, rs in covers.items() for r in rs if of.get(int(r, 16)) for t in by[of[int(r, 16)]]}
     r = subprocess.run([sys.executable, f"{a.root}/tools/decomp_pipeline/libsig/lib_verify.py"] + ["%08x" % t for t in sorted(want)], capture_output=True, text=True)
     good = {int(x, 16) for x in re.findall(r"^([0-9a-f]{8}) MATCH ", r.stdout, re.M)}
-    ext = collections.defaultdict(set)
+    ext, users = collections.defaultdict(set), collections.defaultdict(set)
     cand = {o for o in objs if any(of.get(int(x, 16)) for x in covers[o])}
     for l in open(a.coff, encoding="utf-8", errors="replace"):
         q = l.rstrip("\n").split("\t")
         if q[0] in cand and q[1] in "DC":
             ext[q[0]].add(q[2])
-    out, al = [], []
+        elif q[1] == "U" or q[1] == "W":
+            users[q[2]].add(q[0])
+    inside = lambda x: any(t in good and t <= x and x + claims[x]["length"] <= t + claims[t]["length"] for t in by[of[x]])
+    out, al, extra = [], [], {}
     for o in sorted(cand):
         rs, ks = sorted(covers[o]), {of.get(int(x, 16)) for x in covers[o]}
         why, k, ren = "", next(iter(ks)), {}
@@ -75,8 +80,10 @@ def main():
                 if n not in mem[k]:
                     if n in selfs and selfs[n] in mem[k]:
                         ren[n] = selfs[n]
+                    elif not users[n] - {o} - set(cand) and all(inside(int(x, 16)) for x in rs):
+                        extra.setdefault(o, []).append(n)
                     else:
-                        why = f"defines {n}, which the member does not"
+                        why = f"defines {n}, which the member does not" + (" and other objects use" if users[n] - {o} else "")
             miss = [t for t in by[k] if t not in good]
             if miss:
                 why = "lib_verify does not say MATCH at " + " ".join("%08x" % t for t in miss)
@@ -84,6 +91,10 @@ def main():
             al += sorted(ren.items())
         out.append((o, "%s(%s)" % k if k else "", " ".join(rs), " ".join(n + ("=" + ren[n] if n in ren else "") for n in sorted(ext[o])),
                     "kept" if why else "left out", why or f"lib_verify MATCH for all {len(by[k])} functions of the member that retail has"))
+    gone = {x[0] for x in out if x[4] == "left out"}
+    for o, ns in extra.items():
+        if o in gone and any(users[n] - gone for n in ns):
+            sys.exit(f"{o}: an object that stays uses {ns}")
     os.makedirs(a.out, exist_ok=True)
     with open(f"{a.out}/dropped.tsv", "w", encoding="utf-8") as f:
         f.write("object\tmember\trows\tnames\tresult\tproof_or_reason\n")
@@ -92,6 +103,9 @@ def main():
     open(f"{a.out}/dropped_alias.rsp", "w").write("".join(f"/ALTERNATENAME:{x}={y}\n" for x, y in al))
     print(f"objects with a claim for a member of the link: {len(out)}; left out {sum(x[4] == 'left out' for x in out)}; aliases {len(al)}; "
           f"lib_verify MATCH {len(good)} of {len(want)}")
+    for o, ns in extra.items():
+        if o in gone:
+            print("  extra names no object uses:", o, " ".join(ns))
     for x in out:
         print("  ", x[0], x[4], x[1], "" if x[4] == "left out" else x[5])
 

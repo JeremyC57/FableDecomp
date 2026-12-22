@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen_alias.py --exe Fable.exe --root <source root> --uses uses.tsv --unresolved unresolved.tsv --coff coff.tsv --rows rows.tsv
                 --self self.tsv --objdir <objects> --libnames <check>/names.tsv [--dropped dropped.txt] --out <dir>
-                [--compare <alias.rsp> ...]
+                [--defined] [--compare <alias.rsp> ...]
 Build-only: `/ALTERNATENAME:<name>=<self symbol of the landed row at the retail address>` for the unresolved names.
 
 The address comes from retail alone: what the bytes at every use hold (uses.py). A name is resolved when all readable uses give one
@@ -13,9 +13,17 @@ names_alias.tsv: symbol, class, result, address, to, readable uses, uses that di
   data           the address is outside the code: for the data generator
   no_row         the retail address holds code without a landed row (hard stop: needs a body, not a name)
   contradiction  readable uses give several addresses
-  differs_only    used only in copies whose bytes differ from the landed row they repeat: goes away with those copies
+  shifted        used only in table slots, and no such table is good evidence (below)
+  differs_only   used only in copies whose bytes differ from the landed row they repeat: goes away with those copies
   no_address     used only in code whose retail address is unknown
   target         one address, but the row there cannot be named (reason)
+A table slot says only "retail's word at the same index", which is wrong when the object's table is shifted. So a name that no code
+uses is resolved only by a table with retail's number of slots, in which every other slot whose name has a known address (a landed
+row, an alias read in code, a library function, a function of this object with retail's bytes) holds that address, with at least
+one such slot unless the table has a single slot. slots.tsv: every name that only tables use, with the state of its best table.
+--defined (with a uses.tsv made with '+<names>'): also the external functions that objects define but that are not the self name of a landed
+row (class `defined`): an inline copy or a stand-in for a row that carries another name. gen_cut.py removes the copies of those that
+get an alias.
 --compare counts the names an older alias table sends elsewhere."""
 import argparse
 import collections
@@ -24,6 +32,8 @@ import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lkcommon as L
+import rtti
+import uses as U
 
 
 def main():
@@ -31,6 +41,7 @@ def main():
     for x in ("exe", "root", "uses", "unresolved", "coff", "rows", "self", "objdir", "libnames", "out"):
         ap.add_argument("--" + x, required=True)
     ap.add_argument("--dropped")
+    ap.add_argument("--defined", action="store_true")
     ap.add_argument("--compare", action="append", default=[])
     a = ap.parse_args()
     pe = L.PE(a.exe)
@@ -66,9 +77,48 @@ def main():
         q = l.split("\t", 3)
         if q[1] == "D" and q[0] not in dropped:
             defined.add(q[2])
+            if a.defined and q[3].startswith(".text") and q[2] not in libres and L.blank(q[2]) not in addr:
+                cls.setdefault(q[2], "defined")
             if q[0] in need:
                 ext[q[0]][L.blank(q[2])] = q[2]
-    out = []
+    code = lambda q: not q[7].startswith("??_7")
+    incode = {s: next(iter(u)) for s, u in T.items() if len(u) == 1 and any(code(q) for v in u.values() for q in v)}
+    thunk = {c["symbol"]: "%08x" % t for t, c in claims.items()}
+    U.setup(a.objdir, a.rows, a.self, a.exe, None)
+    starts, known, seen = rtti.stored(pe) | set(rtti.tables(pe)[1]), {int(r, 16) for r in rows}, {}
+    starts |= {int(q[2], 16) for u in T.values() for v in u.values() for q in v if not code(q)}
+
+    def table(o, nm, va):
+        """what the other slots say: {slot name: state of the table without that slot}"""
+        if (o, nm, va) in seen:
+            return seen[(o, nm, va)]
+        ob = L.Obj(open(f"{a.objdir}/{o}.obj", "rb").read())
+        sec, val = next(s[1:3] for s in ob.syms.values() if s[0] == nm and s[1] > 0)
+        cut = min((s[2] for s in ob.syms.values() if s[1] == sec and s[2] > val), default=len(ob.data(sec)))
+        rel, n, m = {r[0]: r[1] for r in ob.relocs(sec)}, (cut - val) // 4, rtti.length(pe, int(va, 16), starts, known)
+        got, st = None, []
+        for k in range(min(n, m)):
+            t, s = pe.u32(int(va, 16) + 4 * k), ob.syms.get(rel.get(val + 4 * k))
+            if not s:
+                st.append(("", "wrong"))
+                continue
+            at = addr.get(L.blank(s[0])) or {x for x in (incode.get(s[0]), thunk.get(s[0])) if x}
+            v = "" if not at else "agrees" if "%08x" % t in at else "wrong"
+            if v != "agrees" and s[1] > 0:
+                got = got or U.places(o, ob)[0]
+                if any(p[1] == t and p[4] is None for p in got.get((s[1], s[2]), ())):
+                    v = "agrees"
+            st.append((s[0], v))
+        r = {}
+        for k, (s, v) in enumerate(st):
+            rest = [w for j, (_, w) in enumerate(st) if j != k]
+            r[s] = "wrong length" if n != m else "another slot is wrong" if "wrong" in rest else \
+                "good" if "agrees" in rest else "single slot" if n == 1 else "no other slot has a known address"
+        seen[(o, nm, va)] = r
+        return r
+
+    out, slots = [], []
+    ORDER = ["good", "single slot", "no other slot has a known address", "another slot is wrong", "wrong length"]
     for s in sorted(cls):
         u, x = T.get(s, {}), unread[s]
         n = sum(map(len, u.values()))
@@ -105,17 +155,29 @@ def main():
                     res, why = "target", "is the row's own name"
                 else:
                     res, to = "alias", ext[o][L.blank(sym)]
+            if res == "alias" and s not in incode:
+                best = min((table(q[1], q[7], q[2]).get(s, "wrong length") for q in u[t]), key=ORDER.index)
+                slots.append((s, t, to, best))
+                if best not in ORDER[:2]:
+                    res, why = "shifted", best
         out.append((s, cls[s], res, t, to, str(n), str(x["differs"]), str(x["none"]), why))
     os.makedirs(a.out, exist_ok=True)
     with open(f"{a.out}/names_alias.tsv", "w", encoding="utf-8") as f:
         f.write("symbol\tclass\tresult\taddress\tto\treadable\tdiffer\tno_address\treason\n")
         f.writelines("\t".join(x) + "\n" for x in out)
     open(f"{a.out}/alias.rsp", "w").write("".join(f"/ALTERNATENAME:{x[0]}={x[4]}\n" for x in out if x[2] == "alias"))
-    c = collections.Counter(x[2] for x in out)
-    print(f"names {len(out)}: " + ", ".join(f"{k} {v}" for k, v in c.most_common()))
+    with open(f"{a.out}/slots.tsv", "w", encoding="utf-8") as f:
+        f.write("symbol\taddress\tto\tbest_table\n")
+        f.writelines("\t".join(x) + "\n" for x in slots)
+    for what in ("undefined", "defined"):
+        c = collections.Counter(x[2] for x in out if (x[1] == "defined") == (what == "defined"))
+        if c:
+            print(f"{what} names {sum(c.values())}: " + ", ".join(f"{k} {v}" for k, v in c.most_common()))
+    c = collections.Counter(x[3] for x in slots)
+    print(f"  names of rows that only tables use {len(slots)}: " + ", ".join(f"{k} {c[k]}" for k in ORDER))
     w = collections.Counter(re.sub(r" \d+ ", " N ", x[8]) for x in out if x[2] == "target")
     print("  target: " + "; ".join(f"{k} {v}" for k, v in w.most_common()))
-    bad = [x for x in out if x[2] == "alias" and x[4] not in defined and libres.get(x[4]) != "resolved" and not (home.get(x[3]) in dropped)]
+    bad = [x for x in out if x[2] == "alias" and (x[4] not in defined or x[0] == x[4]) and libres.get(x[4]) != "resolved" and not (home.get(x[3]) in dropped)]
     print(f"aliases to a name nobody defines: {len(bad)}")
     for p in a.compare:
         old = dict(l.strip()[15:].split("=", 1) for l in open(p) if l.startswith("/ALTERNATENAME:"))
