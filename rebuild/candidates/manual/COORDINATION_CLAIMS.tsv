@@ -2693,3 +2693,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00caa410	naming	claimed	B_DSHOW_1: ~CMemAllocator, vendor model of the parent of 00cabc60
 2026-12-22	B	004da6c8	naming	claimed	B_STLHOMES_1: ~CHitLocation
 2026-12-22	B	00678760,00bdfb50,00bfaa80,00bfac70,00bfbc50,005f4b30,005f64dd,0064db2b	naming	claimed	B_DELDTOR_1/_2: definers of two homes; callers of 005f9f14
+2026-12-22	B	004304e0,004317d0,00555120,00555130,00555140,006303c0,009cda70,00a8b990,00aca0c0,0053848f,005384dd,00818ca0	naming	claimed	B_TREE_ERASE_2/_3 and B_STLHOMES_1: opt-in lines in definers
