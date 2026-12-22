@@ -113,18 +113,9 @@ def main():
             blind[q[0]] += 1
         else:
             T[q[0]][int(q[6], 16)].append(q)
-    # ---- landed library rows: address -> (member, symbol). CRT source that landed as compiled C++ (`// Library:` rows) has its claim
-    # in library_signatures.tsv only; vendor source that landed as compiled C++ carries a `// Vendor-proof:` line
+    # ---- landed library rows: address -> (member, symbol)
+    claim = L.library_claims(a.root)
     orc = lambda n: [l.split("\t") for l in open(f"{a.root}/rebuild/oracles/{n}", encoding="utf-8").read().splitlines()[1:]]
-    vendor, claim = {q[0] for q in orc("vendor_signatures.tsv")}, {}
-    for m in re.finditer(r"\[pscustomobject\]@\{(.*?)\n    \}", open(f"{a.root}/rebuild/build_candidates.ps1", encoding="utf-8-sig").read(), re.S):
-        kv = dict(re.findall(r"(\w+) = '([^']*)'", m.group(1)))
-        if kv.get("Grade") == "toolchain_library" or kv.get("Address") in vendor:
-            c = LV.parse_claim(open(f"{a.root}/rebuild/src/compiled/{kv['Source']}", encoding="utf-8", errors="replace").read())
-            if c:
-                claim[int(kv["Address"], 16)] = c
-    for q in orc("library_signatures.tsv"):
-        claim.setdefault(int(q[0], 16), dict(lib=q[2].split("/")[-1], member=q[3], symbol=q[4], length=int(q[1])))
     orel = collections.defaultdict(set)           # C runtime name -> addresses in the relocation evidence of the landed CRT rows
     for q in orc("library_signatures.tsv"):
         for s, t in re.findall(r"\+[0-9a-f]+:[A-Z0-9]+:(\S+)=0x([0-9A-F]{8})\[", q[15]):

@@ -24,9 +24,11 @@ cover 10,457 of them; 5,551 remain. "Build-only" = a generated link input; no ro
 | 9 | System libraries | **done 2026-12-22**: 463 of 482 names resolve (306 of 310 imports, 148 of 162 C runtime names, 9 of 10 others); 14 of the 19 refused are vendor code or wrong rows | `lane_tools/link_first/gen/` (import libraries from retail's table, checked both ways; a test link gives exactly retail's 422 imports). Wrong rows it found: `link_first/LINK_ROWBUGS.tsv` | yes | A |
 | 10 | Start-up and the rest of the file | - | entry point 0x00401067 and the C runtime start-up, order of the static constructors, resources (`.rsrc`: icon, version, two named types), what the 138 KB `_PDATA` section holds | partly | nobody |
 
-- No referenced function lacks code any more (5 on 12-19).
+- **Real linker run of this snapshot (finished 2026-12-22 13:31, rc 0, 3 h 16 min):** 5,318 names unresolved with the two old alias tables and six libraries (5,707 on 12-18). The count from the name lists said 5,325; the 7 more are GUIDs that `uuid.lib` has. So the name lists are a safe way to count.
+- **Since then, by name lists:** 3,714 names open (1,852 data, 1,862 others) with aliases read from every use of a name (`link_first/gen/gen_alias.py`) and the libraries of row 9.
+- **The linker keeps the first copy of a function or table, always** (47,347 of 47,347 names). Of the 2,501 functions with one home row whose copies differ, 1,365 (55%) get a copy that is not the home's in address order (the probe's) and 979 (39%) in catalog order. The same for tables: 2,499 of 4,894 class tables have no right copy in any object, 658 a wrong one first. The linker reports none of this. So the link input must leave out every copy that is not the home's; then the order does not matter.
 - Naming moves rows 1 to 3 only. Rows 4 to 10 hardly changed between 12-19 and 12-22, because no kit works on them.
-- [ ] Generators for 5, 6, 7 and 9, each checked against retail addresses (owner go-ahead 2026-12-22). 9 is done; 6 and 7 next, then 5 and 8.
+- [ ] Generators for 5, 6, 7 and 9, each checked against retail addresses (owner go-ahead 2026-12-22). 9 is done; 6 and 7 are counted and have their aliases; next the cut of copies that are not the home's, class tables written from the user's exe at build time, then 5 and 8.
 - [ ] Fix the wrong rows of `rebuild/candidates/manual/naming/link_first/LINK_ROWBUGS.tsv` (the linker does not report most of them).
 - [ ] First complete link: rows 1 and 5 to 9 from generated inputs, duplicates by keeping the home copy.
 - [ ] Row 10, then the first start of the linked game.
