@@ -1,0 +1,7 @@
+??$_Destroy@UCEntityScriptInfo@NThingManager@@@std@@YAXPAUCEntityScriptInfo@NThingManager@@@Z
+??1?$CArray@E@@QAE@XZ
+??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ
+??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+??1CEntityScriptInfo@NThingManager@@QAE@XZ
+??_GCEntityScriptInfo@NThingManager@@QAEPAXI@Z
+?deallocate@?$allocator@E@std@@QAEXPAEI@Z

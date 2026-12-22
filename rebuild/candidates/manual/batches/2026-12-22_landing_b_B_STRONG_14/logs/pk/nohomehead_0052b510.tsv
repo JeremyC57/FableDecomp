@@ -1,0 +1,17 @@
+??$_Construct@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V123@@std@@YAXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@ABV123@@Z
+??$__uninitialized_copy@E@std@@YAPAEPBE0PAEABU__true_type@0@@Z
+??0?$CArray@E@@QAE@ABV0@@Z
+??0?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@ABV?$allocator@E@1@PAE@Z
+??0?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@IABV?$allocator@E@1@@Z
+??0?$allocator@E@std@@QAE@ABV01@@Z
+??0?$allocator@E@std@@QAE@XZ
+??0CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAE@ABV012@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CArray@E@@QAE@XZ
+??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ
+??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@E@std@@QAEPAEI@Z
+?deallocate@?$allocator@E@std@@QAEXPAEI@Z
+?get_allocator@?$vector@EV?$allocator@E@std@@@std@@QBE?AV?$allocator@E@2@XZ
+?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ

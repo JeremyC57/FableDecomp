@@ -226186,7 +226186,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052c4b0'
-        Module = 'CKeyedTablePair'
+        Module = 'NThingManager::CEntityRuntimePersistence'
         Source = '00/52/CKeyedTablePair_CKeyedTablePair_0052c4b0.cpp'
         TestSource = '00/52/CKeyedTablePair_CKeyedTablePair_0052c4b0_test.cpp'
         PassPattern = '0052c4b0_TEST PASS'
@@ -254553,7 +254553,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052c300'
-        Module = 'std::vector<SSymbolEntry>'
+        Module = 'std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>'
         Source = '00/52/stdvectorSSymbolEntry_Mfillinsert_0052c300.cpp'
         TestSource = '00/52/stdvectorSSymbolEntry_Mfillinsert_0052c300_test.cpp'
         PassPattern = '0052c300_TEST PASS'
@@ -274472,7 +274472,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052c150'
-        Module = 'STL::Vector24_symbol24'
+        Module = 'std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>'
         Source = '00/52/STLVector24symbol24_InsertGrow0052c150_0052c150.cpp'
         TestSource = '00/52/STLVector24symbol24_InsertGrow0052c150_0052c150_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -277105,7 +277105,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052c580'
-        Module = 'CArray<NThingManager::CEntityScriptInfo>'
+        Module = 'CArray<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>'
         Source = '00/52/CArrayNThingManagerCEntityScriptInfo_DeallocateMemory_0052c580.cpp'
         TestSource = '00/52/CArrayNThingManagerCEntityScriptInfo_DeallocateMemory_0052c580_test.cpp'
         PassPattern = '0052c580_TEST PASS'
@@ -282231,7 +282231,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052b640'
-        Module = '_global'
+        Module = 'std'
         Source = '00/52/global_CopyBackwardSSymbolInfo180052b640_0052b640.cpp'
         TestSource = '00/52/global_CopyBackwardSSymbolInfo180052b640_0052b640_test.cpp'
         PassPattern = '0052b640_TEST PASS'

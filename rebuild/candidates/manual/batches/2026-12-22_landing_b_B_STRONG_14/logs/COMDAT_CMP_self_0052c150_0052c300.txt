@@ -1,0 +1,14 @@
+selection	2	2	same
+size	259	259	same
+value	0	0	same
+bytes	a5729a651c3f64a25d2c3370a1ab273106a1d9d3	a5729a651c3f64a25d2c3370a1ab273106a1d9d3	same
+relocs	8	8	same
+  reloc	+41	type 20	_malloc
+  reloc	+5b	type 20	??$__uninitialized_copy@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@00ABU__false_type@0@@Z
+  reloc	+76	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+86	type 20	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z
+  reloc	+ac	type 20	??$__uninitialized_fill_n@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@IV123@@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@IABV123@ABU__false_type@0@@Z
+  reloc	+c8	type 20	??$__uninitialized_copy@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@00ABU__false_type@0@@Z
+  reloc	+d9	type 20	??$__destroy_aux@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@0ABU__false_type@0@@Z
+  reloc	+e5	type 20	_free
+IDENTICAL

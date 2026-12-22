@@ -1,0 +1,44 @@
+orphan check: 39 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14713 live self addresses added)
+orphan check: 39 symbols lose their last address
+orphan check: 43593 landed candidate objects
+orphan check: preprocessor cache 42863 hits, 730 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43024 hits, 569 compiled ($S/orphan_cache)
+  ??$__destroy_aux@PAUCEntityScriptInfo@NThingManager@@@std@@YIXPAUCEntityScriptInfo@NThingManager@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBUCEntityScriptInfo@NThingManager@@PAU12@@std@@YIPAUCEntityScriptInfo@NThingManager@@PBU12@0PAU12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$copy@U__false_type@X_0052bff0@@@X_0052bff0@@YIPAUCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@0@PAU1230@00ABU__false_type@0@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$uninitialized_copy@U__false_type@X_0052bff0@@@X_0052bff0@@YIPAUCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@0@PAU1230@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CLongVector@N_005290e0@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0Inner_0052c150@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CKeyedTablePair@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$CArray@E@@QAEAAV0@ABV0@@Z: 2 landed objects define or reference it, 0 not cleared
+  ??4?$vector@UCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@X_0052bff0@@@std@X_0052bff0@@QAEAAU012@ABU012@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SVector_005295b0@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SSymbolInfo18_0052b640@@YIPAUSSymbolInfo18@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyDown@@YIPAUCEntityScriptInfo@@PAU1@00ABUSCopyTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeallocateMemory@?$CArray@UCEntityScriptInfo@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeallocateMemory@CArray_EntityScriptInfo@NThingManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAUCEntityScriptInfo@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAUElement_0052c150@@0ABUTag_0052c150@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange_0052bd70@@YIXPAUSKeyedDefString@@0ABUSScalarTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_0052bd70@NThingManager@@YIXPAUCEntityScriptInfo@1@0ABUSAllocatorTag_005236f0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRbTree_0052c4b0@@QAEXPAUSRbNodeBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@?$Vector_0052c150@UElement_0052c150@@@@QAEXPAUElement_0052c150@@ABU2@ABUTag_0052c150@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Move_0052bd10@NThingManager@@YIPAUCEntityScriptInfo@1@PAU21@00ABUSMoveTag_005236f0@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedCopy@@YIPAUElement_0052c150@@PBU1@0PAU1@ABUTag_0052c150@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedFill@@YIPAUElement_0052c150@@PAU1@IABU1@ABUTag_0052c150@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Erase@CRetailDeadEntityMap@NThingManager@@QAEXPAUSDeadEntityNode@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@CSymbolEntryVector@@QAEXPAUSSymbolEntry@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CSymbolEntryVector@@QAEXPAUSSymbolEntry@@ABU2@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_rebalance_for_erase@CodeSections@@YAPAU_Rb_tree_node@1@PAU21@AAPAU21@11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@@YIPAUSSymbolEntry@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAUSDecalEntry@@00U1@UCKeyPairCompareLess@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@@YIPAUSSymbolEntry@@PAU1@00ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@@YIPAUSSymbolEntry@@PAU1@IABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CSectionIndexMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CStringSectionMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fill@@YIXPAUSSymbolEntry@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CStringSectionMap@CodeSections@@QAEPAU_Rb_tree_node@2@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort_heap@@YIXPAUSDecalEntry@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared

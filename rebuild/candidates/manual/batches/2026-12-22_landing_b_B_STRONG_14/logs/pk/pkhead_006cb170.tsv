@@ -1,0 +1,14 @@
+# leaf ??$__uninitialized_fill_n@PAVCEngineTextureMorph@@IV1@@std@@YIPAVCEngineTextureMorph@@PAV1@IABV1@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCompositeBlendDesc@@U?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEXPAVCCompositeBlendDesc@@I@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEPAVCCompositeBlendDesc@@I@Z
+NEQ	NEQ	005baf28	a,b	strong	46	43	y	y	?__uninitialized_copy@std@@YIPAVCCompositeBlendDesc@@PBV2@0PAV2@ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCompositeBlendDesc@@U?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$_Vector_base@VCCompositeBlendDesc@@U?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCCompositeBlendDesc@@U?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??0?$vector@VCCompositeBlendDesc@@U?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+NEQ	NEQ	005bb9fa	b	pickany	35	35	n	n	??0CEngineTextureMorph@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VCEngineTextureMorph@@V1@@std@@YAXPAVCEngineTextureMorph@@ABV1@@Z

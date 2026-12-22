@@ -10,11 +10,10 @@
 //          The not-found path constructs the static once (guard bit 0) and then clears Loaded and Size on EVERY call before returning it.
 // DEF77 (F-DEF73-2, queue line 3947): self on the two-PDB private spelling (was the public ?GetSectionDesc@CCodeSectionManager@@QAEABUCSectionDesc@@K@Z over
 //   a global-scope CSectionDesc); `this`, CSectionDesc and the map on engine/CCodeSectionManager.h (opt-in _GETSECTIONDESC) and stlport/fable_map.h
-//   (find declared only: FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30 + _OBJECT_FIND_DECL, the opaque out-of-line call retail makes). Was a row-local
+//   (find declared only: FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL, the opaque out-of-line call retail makes). Was a row-local
 //   pad model (CSectionMap::find, static s_empty, member Handle for the PDB Size). Bytes unchanged.
 #define FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
-#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
-#define FABLE_RETAIL_CTHREADEDFILE_OBJECT_FIND_DECL
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL
 #include "engine/CCodeSectionManager.h"
 
 CCodeSectionManager::CSectionDesc& CCodeSectionManager::GetSectionDesc(unsigned long handle)
