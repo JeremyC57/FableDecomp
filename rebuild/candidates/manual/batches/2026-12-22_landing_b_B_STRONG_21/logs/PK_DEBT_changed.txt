@@ -1,0 +1,4 @@
+00580194 no-home debt copy changed: ?TransferIn@CPersistTraitsSLONG@@SIJAAVCPersistContext@@AAVCStringParser@@@Z
+00847be0 no-home debt copy changed: ??$GetTC@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@@Z
+00847be0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCBonusItemDef@@@@QAE@XZ
+00847be0 no-home debt copy changed: ?IsDead@CThing@@QBE_NXZ

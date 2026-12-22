@@ -1,0 +1,9 @@
+??0?$CDefPointer@VCChestDef@@@@QAE@XZ
+??1?$CDefPointer@VCChestDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??C?$CDefPointer@VCChestDef@@@@QBEPAVCChestDef@@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?HasTC@CThing@@QBE_NJ@Z
+?IS_THING_ALIVE@@YA_NABUCBaseIntelligentPointer@@@Z
+?IsDead@CThing@@QBE_NXZ
+?SetOpened@COpenCloseHelper@@QAEXXZ

@@ -1,5 +1,5 @@
-// CTCCarriedActionUseRead::vfunc_28(CThing* user) -- the first read of a book applies its bonus-item def to the reader's hero stats, then the book's interface-0x1a component is notified
-// Leaf: vfunc_28
+// CTCCarriedActionUseRead::OnActionUse(CThing& user) -- the first read of a book applies its bonus-item def to the reader's hero stats, then the book's interface-0x1a component is notified
+// Leaf: ?OnActionUse@CTCCarriedActionUseRead@@UAEXAAVCThing@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E1EB0, 187 bytes (`ret 4`). OnActionUse(CThing&) slot 28.
 // Callees: CDefClassBase::GetSubDef<CBonusItemDef> @ 0x007E1D30, CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020
@@ -9,100 +9,46 @@
 // [+20h],10h`; type 0x1a = bit 26), component map +0x44, def +0x70.
 // Shape: the def object is taken out of the out pointer right after GetSubDef into a holder (ebx) whose destructor releases it
 // with `dec [ebx+4] ; jne` (GOTCHAS 24f/retry 8: a holder with a direct `--count`); the AlreadyRead store sits inside the block.
-#include "fable_compiler.h"
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Delete();                              // slot 1 (+0x04)
-    long m_refCount;                                    // +0x04
-};
-class CBonusItemDef : public CDefPointeeBase { public: };
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-template <class T> struct CDefHolder {                  // the def taken out of the out pointer, released at the end of the block
-    T* Object;
-    CDefHolder(T* object) : Object(object) { }
-    ~CDefHolder()
-    {
-        if (Object && --Object->m_refCount == 0)
-            Object->Delete();
-    }
-};
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CBonusItemDef>* out);    // 0x007E1D30
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CBonusItemDef>* out)
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-class CThing { public:
-    unsigned char  _pad00[0x20];
-    unsigned long  m_presentBits[9];                    // +0x20 interface-present bitset
-    CInterfaceMap  m_interfaces;                        // +0x44
-    unsigned char  _pad54[0x1c];
-    CDefClassBase* PDef;                                // +0x70
-    unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        if (it == map->end() || interfaceType < it->first)
-            it = map->end();
-        return it->second;
-    }
-    template <class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (HasTC(interfaceType)) {
-            *ppOut = (T*)GetTC(interfaceType);
-            return true;
-        }
-        return false;
-    }
-};
-class CTCHeroStats { public:
-    void ApplyBonusItemEffects(const CBonusItemDef& def);   // 0x0057C4F1
-};
-struct CTCShowableItem {
-};
-struct CTCCarriedActionUseRead {
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04 (CTCBase)
-    unsigned char _pad08[0x18 - 0x08];
-    bool AlreadyRead;                                   // +0x18
-    void vfunc_28(CThing* user);
-};
+// B_STRONG_21 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x007E1D30 is called under the home row's own name. The row takes its PDB name OnActionUse(CThing&), virtual (vtable slot 28), in place of vfunc_28.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CBONUSITEMDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CBONUSITEMDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_APPLYBONUSITEMEFFECTS
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CDEFPOINTER_CBONUSITEMDEF_SETDYNAMICCAST_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CBonusItemDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CTCInventoryItem.h"
+#include "engine/CTCCarriedActionUseRead.h"
 
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x005D8E50 ?ReturnToInventory@CTCInventoryItem@@QAEXXZ (was ?OnShowEnded@CTCShowableItem@@QAEXXZ)
-class CTCInventoryItem { public: void ReturnToInventory(); };
-void CTCCarriedActionUseRead::vfunc_28(CThing* user)
+void CTCCarriedActionUseRead::OnActionUse(CThing& user)
 {
     if (!AlreadyRead) {
         CTCHeroStats* stats;
-        CDefClassBase* thingDef = ParentThing->PDef;
-        CDefPointer<CBonusItemDef> out;
-        bool found = thingDef->GetSubDef(&out);
-        CDefHolder<CBonusItemDef> def(out.Object);
-        if (found && user->GetInterface(&stats, 4))
-            stats->ApplyBonusItemEffects(*def.Object);
+        CDefPointer<const CBonusItemDef> def;
+        if (ParentThing->PeekBaseDef().GetSubDef(&def) && user.GetTC(&stats))
+            stats->ApplyBonusItemEffects(*def);
         AlreadyRead = true;
     }
-    if (ParentThing->HasTC(0x1a))
-        reinterpret_cast<CTCInventoryItem*>(((CTCShowableItem*)ParentThing->GetTC(0x1a)))->ReturnToInventory();
+    CTCInventoryItem* item;
+    if (ParentThing->GetTC(&item))
+        item->ReturnToInventory();
 }

@@ -1,0 +1,6 @@
+# leaf ?OnActionUse@CTCActionUseActivateQuest@@UAEXAAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?CastToCreature@@YAPAVCThingCreatureBase@@PAVCThing@@@Z
+NEQ	NEQ	007b5680	a	strong	29	182	y	y	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCActivateQuestDef@@@@@Z
+EQ	EQ	00629060	b	pickany	33	33	n	n	??1CCreatureAction_ActivateQuest@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCActivateQuestDef@@@@QAE@XZ

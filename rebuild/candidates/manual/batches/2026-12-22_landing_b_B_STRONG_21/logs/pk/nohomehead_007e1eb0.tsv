@@ -1,0 +1,8 @@
+??$GetInterface@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@J@Z
+??0?$CDefHolder@VCBonusItemDef@@@@QAE@PAVCBonusItemDef@@@Z
+??0?$CDefPointer@VCBonusItemDef@@@@QAE@XZ
+??1?$CDefHolder@VCBonusItemDef@@@@QAE@XZ
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?HasTC@CThing@@QBEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

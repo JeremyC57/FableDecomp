@@ -210491,7 +210491,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6b620'
-        Module = 'CSTLportVector<SLinkPair>'
+        Module = 'std::vector<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long>>>'
         Source = '00/a6/CSTLportVectorSLinkPair_CSTLportVector_00a6b620.cpp'
         TestSource = '00/a6/CSTLportVectorSLinkPair_CSTLportVector_00a6b620_test.cpp'
         PassPattern = '00a6b620_TEST PASS'

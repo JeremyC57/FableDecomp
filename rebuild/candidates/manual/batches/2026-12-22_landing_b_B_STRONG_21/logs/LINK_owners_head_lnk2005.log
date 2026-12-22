@@ -1,0 +1,3 @@
+00750540.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CChestDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCChestDef@@@@@Z) already defined in 00750050.obj
+007be7ea.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CThingMultiArrowShotDef>(class CDefPointer<class CThingMultiArrowShotDef const> *)const " (??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z) already defined in 007bdd77.obj
+007ed870.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CBonusItemDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z) already defined in 007e1eb0.obj

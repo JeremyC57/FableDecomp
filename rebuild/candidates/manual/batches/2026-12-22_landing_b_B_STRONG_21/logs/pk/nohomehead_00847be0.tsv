@@ -1,0 +1,15 @@
+??$GetTC@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@@Z
+??0?$CDefPointer@$$CBVCBonusItemDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCBonusItemDef@@@@QAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??D?$CDefPointer@$$CBVCBonusItemDef@@@@QBEABVCBonusItemDef@@XZ
+??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?StatGetInterfaceType@CTCHeroStats@@SI?AW4ETCInterfaceType@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

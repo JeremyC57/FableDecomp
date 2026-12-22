@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 35722 landed candidate objects
+orphan check: preprocessor cache 35721 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35721 hits, 1 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCBonusItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAE@I@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CTextureManager@@QAEXABV?$CArray@VCTextureManagerPoolInfo@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnActionUse@CTCCarriedActionUseRead@@UAEXAAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetTrainingStatus@CTCHeroStats@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared

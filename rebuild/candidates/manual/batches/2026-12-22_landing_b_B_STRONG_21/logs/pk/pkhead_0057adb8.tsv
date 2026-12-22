@@ -1,0 +1,6 @@
+# leaf ?ResetTrainingStatus@CTCHeroStats_Retail@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CHeroDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CHeroDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CHeroDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCHeroDefPointer@@QBEPAVCHeroDef@@XZ
+NEQ	NEQ	00580034	a	strong	27	162	y	y	?GetSubDef@CDefClassBase@@QBE_NPAUCHeroDefPointer@@@Z

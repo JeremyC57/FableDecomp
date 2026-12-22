@@ -1,8 +1,5 @@
 // NThingShot::CTCShotDefinitionMultiArrow::GetWeaponTrailGraphic() -- loads the shot's multi-arrow sub-def into a local def pointer and returns its weapon-trail graphic id
-#include "fable_compiler.h"
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-// Leaf: GetWeaponTrailGraphic
+// Leaf: ?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007BD2A7, length 42 bytes. Vtable 0x0126DF34
 // (NThingShot::CTCShotDefinitionMultiArrow) slot 32, referenced from 0x0126DFB4; Ego_r.pdb names the virtual
 // `?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ` (const, returns long). The catalog label
@@ -15,59 +12,37 @@
 // `("s",on)`. The local def pointer's release reads the count through the object with no null test (the def is known
 // valid after the read of +0x3c): the destructor is an unconditional release through a LOCAL copy of the pointer (the
 // member form re-reads the slot for the compare: `dec [eax+4] ; mov ecx,[ebp-4] ; cmp [ecx+4],0`).
-struct CDefPointee {                         // counted def: count at +4, slot 1 destroys
-    virtual void v00();
-    virtual void Destroy() const;            // slot 1 (+4)
-    mutable long m_refCount;                 // +0x04
-    FABLE_FORCEINLINE void Release() const
-    {
-        if (--m_refCount == 0)
-            Destroy();
-    }
-};
+// B_STRONG_21 (2026-12-22): the row-local models are replaced by the shared headers; 0x007BE7EA is called under the home row's own name. The class is NThingShot::CTCShotDefinitionMultiArrow and the function is virtual.
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ONHITBYMELEE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
+#define FABLE_RETAIL_MULTIARROW_GRAPHICS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_SHOTACCESSORS
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CThingMultiArrowShotDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/NThingShot_CTCShotDefinitionMultiArrow.h"
 
-struct CMultiArrowDef : CDefPointee {
-    unsigned char _pad_0x08[0x34];
-    long          WeaponTrailGraphic;        // +0x3c
-};
-
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        Object->Release();
-    }
-    T* operator->() const { return Object; }
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<const CMultiArrowDef>* out);   // 0x007BE7EA
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const CMultiArrowDef>* out)
+long NThingShot::CTCShotDefinitionMultiArrow::GetWeaponTrailGraphic() const
 {
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-
-struct CTCShotDefinitionMultiArrow {
-    virtual void v00();
-    unsigned char  _pad_0x04[0x34];
-    CDefClassBase* PDef;                     // +0x38
-    long GetWeaponTrailGraphic() const;
-};
-
-long CTCShotDefinitionMultiArrow::GetWeaponTrailGraphic() const
-{
-    CDefPointer<const CMultiArrowDef> def;
-    PDef->GetSubDef(&def);
-    return def->WeaponTrailGraphic;
+    CDefPointer<const CThingMultiArrowShotDef> def;
+    GetShotDef().GetSubDef(&def);
+    return def->MultiArrowWeaponTrail;
 }

@@ -1,0 +1,44 @@
+addr       parity           behav  name
+0057adb8   RELOCATION_MATCH PASS   ResetTrainingStatus
+00750540   WARN RELOC_NAME: ?SetPushableByHero@CTCChest@@QAEX_N@Z -> 007504e0 labelled '_unattributed::SetInterface9Flag'
+00750540   RELOCATION_MATCH PASS   Open
+007be7ea   WARN SHARED_HEADER_AVAILABLE CThingMultiArrowShotDef (engine/CThingMultiArrowShotDef.h)
+007be7ea   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007be7ea   RELOCATION_MATCH PASS   GetSubDef<CThingMultiArrowShotDef>
+007edbe0   RELOCATION_MATCH PASS   OnActionUse
+007f1b70   RELOCATION_MATCH PASS   Create
+00a6aaa0   RELOCATION_MATCH PASS   Initialise
+
+WINS: 6
+  0057adb8 RELOCATION_MATCH CTCHeroStats::?ResetTrainingStatus@CTCHeroStats@@QAEXXZ
+  00750540 RELOCATION_MATCH CTCChest::?Open@CTCChest@@QAEXXZ
+  007be7ea RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z
+  007edbe0 RELOCATION_MATCH CTCCarriedActionUseFish::?OnActionUse@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z
+  007f1b70 RELOCATION_MATCH CTCDRumble::?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z
+  00a6aaa0 RELOCATION_MATCH CTextureManager::?Initialise@CTextureManager@@QAEXABV?$CArray@VCTextureManagerPoolInfo@@@@@Z
+addr       parity           behav  name
+00580194   RELOCATION_MATCH PASS   TransferIn
+007bd2a7   RELOCATION_MATCH PASS   GetWeaponTrailGraphic
+007e1eb0   RELOCATION_MATCH PASS   OnActionUse
+007edd60   RELOCATION_MATCH PASS   OnActionUse
+007f4d50   RELOCATION_MATCH PASS   OnActionUse
+
+WINS: 5
+  00580194 RELOCATION_MATCH CPersistTraits<CHeroMarriageInfo>::?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z
+  007bd2a7 RELOCATION_MATCH NThingShot::CTCShotDefinitionMultiArrow::?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ
+  007e1eb0 RELOCATION_MATCH CTCCarriedActionUseRead::?OnActionUse@CTCCarriedActionUseRead@@UAEXAAVCThing@@@Z
+  007edd60 RELOCATION_MATCH CTCCarriedActionUsePotion::?OnActionUse@CTCCarriedActionUsePotion@@UAEXAAVCThing@@@Z
+  007f4d50 RELOCATION_MATCH CTCCarriedActionUseAbility::?OnActionUse@CTCCarriedActionUseAbility@@UAEXAAVCThing@@@Z
+addr       parity           behav  name
+00750050   RELOCATION_MATCH PASS   GetNumberOfKeysToUnlock
+007bdd77   RELOCATION_MATCH PASS   InitAttachedEffects
+007ed870   RELOCATION_MATCH PASS   OnActionUse
+007ef600   RELOCATION_MATCH PASS   OnActionUse
+00847be0   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 5
+  00750050 RELOCATION_MATCH CTCChest::?GetNumberOfKeysToUnlock@CTCChest@@QBEJAAVCCharString@@@Z
+  007bdd77 RELOCATION_MATCH NThingShot::CTCShotDefinitionMultiArrow::?InitAttachedEffects@CTCShotDefinitionMultiArrow@NThingShot@@MAEXXZ
+  007ed870 RELOCATION_MATCH CTCCarriedActionUseShow::?OnActionUse@CTCCarriedActionUseShow@@UAEXAAVCThing@@@Z
+  007ef600 RELOCATION_MATCH CTCActionUseActivateQuest::?OnActionUse@CTCActionUseActivateQuest@@UAEXAAVCThing@@@Z
+  00847be0 RELOCATION_MATCH CCreatureAction_Drink::?PerformAction@CCreatureAction_Drink@@UAEXXZ
