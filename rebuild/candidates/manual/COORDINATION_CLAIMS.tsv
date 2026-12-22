@@ -2684,3 +2684,6 @@ date	account	item	kind	status	note
 2026-12-22	B	0041c4a0	naming	claimed	B_TREE_ERASE_2: ~CEnginePrimitiveHandle strong to pick-any
 2026-12-22	B	00ca7310	naming	claimed	B_DSHOW_1: ~CBaseVideoRenderer, /EHsc
 2026-12-22	B	004ec8c2	naming	claimed	B_SH_SCALAR_READERS: inline on one specialisation
+2026-12-22	B	00c6ac10,00c540e0,00c71740,00c71730,00c71820,00c71870,00c71750,00c77440,00c775a0	naming	claimed	CSalOpenALReverb table 012bedf4, released by A 15:38
+2026-12-22	B	004ee23f,0064dd9a,00cbfb7d	naming	claimed	B_VECCLEAR_1: one opt-in line each
+2026-12-22	B	004cb640	naming	claimed	B_OWN_1: __push_heap
