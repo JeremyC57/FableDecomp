@@ -106,6 +106,24 @@ def other_defs(x):
         cache[x] = defs(o) if os.path.exists(o) else None
     return cache[x]
 stops, debt, inlink, checked = [], [], [], 0
+# (2026-12-22) GATE_JOBS (default 3): the compiles and comdat_cmp runs that the loops below ask for are made ahead in parallel. The loops are unchanged:
+# they read the memo and compute whatever it lacks.
+JOBS = max(1, int(os.environ.get('GATE_JOBS', '3'))); cmpmemo = {}
+def ahead(fn, xs):
+    xs = sorted(xs)
+    if JOBS > 1 and len(xs) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(JOBS) as ex: list(ex.map(fn, xs))
+def cmpself(k):   # k = (symbol, home object, object): comdat_cmp's result
+    if k not in cmpmemo: cmpmemo[k] = subprocess.run(['python3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comdat_cmp.py')] + list(k), capture_output=True, text=True)
+    return cmpmemo[k]
+def rowhits():
+    hit = set()
+    for a in rows:
+        o = os.path.join(out, 'lv', a[:2], a[2:4], a, a + '.obj')
+        if os.path.exists(o): hit |= {x for sym in defs(o) for x in selfof.get(sym, set()) - kitrows - {a, par.get(a, '')} if U(x) != U(a)}
+    return hit
+ahead(other_defs, rowhits())
 # (tools02f, S2_SUBDEF-4; EXTRA_RULES "A caller copy identical to a NODUPLICATES home") HOME_FIX_NEXT.txt: the home addresses whose
 # selection fix is this agent's very next kit. A new pick-any copy identical to such a home's NODUPLICATES copy is booked (NEXTFIX) instead
 # of stopping, and its symbol is written to OUT/NEXTFIX_SYMBOLS.txt so the links of steps 7 / 7b excuse that symbol's gained definers.
@@ -247,6 +265,30 @@ def refs(path, want, code_only=False):
             va, si, ty = struct.unpack_from('<IIH', d, s[5] + 10 * j)
             if names.get(si) == want: hits.append((sn, k + 1)); break
     return hits
+def cand_of(a, sym):   # the landed and kit objects read against the new self `sym` of `a`, and those only the definer census found
+    if (a, sym) in candmemo: return candmemo[a, sym]
+    unit = {a, par.get(a, '')} | {t for t, pp in par.items() if pp in (a, par.get(a))} | {x for x in ent if U(x) == U(a)}
+    toks = tokens(sym); nm = set.intersection(*[namers(k) for k in toks]) if toks else None
+    land = callers.get(a, set()) | uncached | (nm if wide and nm is not None else set())
+    if nm is not None and os.environ.get('STRONGDEF_NO_FILTER') != '1': land &= nm   # a landed object that defines it names it (the test's control turns the filter off)
+    measured = defsby.get(NA(sym), set()) - land - set(rows)           # (N4_TOOLS3) found only by the definer census
+    cand = (land | set(rows) | measured) - unit                        # measured definers pass the name filter
+    candmemo[a, sym] = (measured, cand); return candmemo[a, sym]
+candmemo = {}
+def homeobj(a, sym):   # (the home's object, its kind there) when the loop below compares copies with it, else None
+    ho = os.path.join(out, 'lv', a[:2], a[2:4], a, a + '.obj')
+    if not os.path.exists(ho) or AN.search(sym): return None
+    hd_ = defs(ho); hk = hd_.get(sym) or next((k for s_, k in hd_.items() if NA(s_) == NA(sym)), None)
+    return (ho, hk) if hk else None
+if JOBS > 1:
+    hm = {(a, s_): homeobj(a, s_) for a, s_ in newself}; hm = {k: v for k, v in hm.items() if v}
+    ahead(other_defs, {x for k in hm for x in cand_of(*k)[1] if x not in rows})
+    want = set()
+    for (a, s_), (ho, hk) in hm.items():
+        for x in cand_of(a, s_)[1]:
+            o = os.path.join(out, 'lv', x[:2], x[2:4], x, x + '.obj') if x in rows else os.path.join(out, 'sd', x + '.obj')
+            if hk == 'pickany' and os.path.exists(o) and (defs(o) if x in rows else other_defs(x) or {}).get(s_) == 'pickany': want.add((s_, ho, o))
+    ahead(cmpself, want)
 order = None
 same, sdebt, nchk, ncomp, noself, nocomp, anon = [], [], 0, 0, [], [], []
 pre, outside = [], []   # (N4_TOOLS3) unreferenced DIFFERENT outside copies: pending the HEAD compile; then listed (pre-existing)
@@ -258,12 +300,7 @@ for a, sym in newself:
     hd_ = defs(ho); hk = hd_.get(sym) or next((k for s_, k in hd_.items() if NA(s_) == NA(sym)), None)   # (tools02e) ?A0x hashes follow the compile path
     if not hk: noself.append(a); continue                                     # the home defines no copy: nothing to collide with
     if AN.search(sym): anon.append(a); continue                               # (tools02e) an anonymous-namespace name is unique to its unit
-    unit = {a, par.get(a, '')} | {t for t, pp in par.items() if pp in (a, par.get(a))} | {x for x in ent if U(x) == U(a)}
-    toks = tokens(sym); nm = set.intersection(*[namers(k) for k in toks]) if toks else None
-    land = callers.get(a, set()) | uncached | (nm if wide and nm is not None else set())
-    if nm is not None and os.environ.get('STRONGDEF_NO_FILTER') != '1': land &= nm   # a landed object that defines it names it (the test's control turns the filter off)
-    measured = defsby.get(NA(sym), set()) - land - set(rows)           # (N4_TOOLS3) found only by the definer census
-    cand = (land | set(rows) | measured) - unit                        # measured definers pass the name filter
+    measured, cand = cand_of(a, sym)
     for x in sorted(cand):
         if x in rows:
             o = os.path.join(out, 'lv', x[:2], x[2:4], x, x + '.obj'); od = defs(o) if os.path.exists(o) else {}
@@ -275,7 +312,7 @@ for a, sym in newself:
         if not k2: continue
         line = '0x%s %s (%s) v 0x%s (%s): %s' % (a.upper(), 'selection 1 -> 2' if (a, sym) in selchg else 'new self', hk, x.upper(), k2, sym[:110])
         if hk == 'strong' or k2 == 'strong': stops.append(line + (' [tools02g: a landed object defines the symbol strongly]' if (a, sym) in selchg else ' [S2_CST-2: a landed object defines the new self]')); continue
-        r = subprocess.run(['python3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comdat_cmp.py'), sym, ho, o], capture_output=True, text=True)
+        r = cmpself((sym, ho, o))
         open(os.path.join(out, 'COMDAT_CMP_self_%s_%s.txt' % (a, x)), 'w').write(r.stdout + r.stderr)
         if r.returncode == 0: same.append(line + ' [comdat_cmp IDENTICAL]'); continue
         if order is None:

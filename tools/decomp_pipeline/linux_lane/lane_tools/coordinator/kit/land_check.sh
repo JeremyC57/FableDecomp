@@ -69,7 +69,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py lmap.py hdr_gate.py strongdef_check.py lnk_gained.py datum_witness.py einit_proc_anchor.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -80,6 +80,13 @@ step() { local t=$(date +%s); printf '%s\t%s\t%s\t%s\n' "$1" "$(date -u +%T)" $(
 headgrade() { local hs c g=; if git cat-file -e "HEAD:rebuild/src/compiled/$2" 2>/dev/null; then hs=$(git show "HEAD:rebuild/src/compiled/$2" | sha1sum | cut -c1-40); c=${CENSUS_CACHE:-$S/census/cache}/$1.$hs.tsv; [ -f "$c" ] && g=$(head -1 "$c" | cut -f2); fi
   [ -n "$g" ] || g=$(git show HEAD:rebuild/oracles/reloc_audit.tsv 2>/dev/null | awk -F'\t' -v a="$1" '$1""==a""{print $2}' | head -1); echo "$g"; }
 stop() { step "stop"; echo "CHAIN_STOP $*"; exit 1; }
+# (2026-12-22, owner: "try it") GATE_JOBS (default 3): the slow independent inputs of steps 0b, 3b, 4, 5, 6b, 7, 7b, 7c and 7d are made ahead in parallel; the
+# verdict code reads the same files as before, in the same order, and makes any file that is missing itself, one by one. GATE_JOBS=1 turns it off.
+export GATE_JOBS=${GATE_JOBS:-3}
+# ccpre PLAN DIR: compiles the plan's rows (addr, source, flags) into DIR/<addr>.obj, GATE_JOBS at a time. A failed compile leaves no object: the
+# serial loop behind it compiles the row again and stops with its own message.
+ccone() { local a src fl; IFS=$'\t' read -r a src fl <<< "$1"; python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $2/$a.obj $fl > $2/$a.log 2>&1 || rm -f $2/$a.obj; }
+ccpre() { [ $GATE_JOBS -gt 1 ] || return 0; export LT; export -f ccone; tr '\n' '\0' < $1 | xargs -0 -r -P $GATE_JOBS -I{} bash -c 'ccone "$1" "$2"' _ {} $2 || true; }
 pgrep -x wineserver32 >/dev/null || { (setsid wineserver -p </dev/null >/dev/null 2>&1 &); sleep 1; (setsid wine cmd /c echo boot </dev/null >/dev/null 2>&1 &); sleep 6; }
 [ -z "$(git status --porcelain -- rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1)" ] || stop "dirty tree under the landing paths"
 step 0
@@ -99,7 +106,7 @@ for a in open(sys.argv[1]).read().split():
 PY
 }
 if [ -n "$owners" ] && [ "${LAND_PRE:-0}" != 1 ]; then mkdir -p $L/own_head; echo $owners > $L/owners.txt; plan $L/owners.txt > $L/own_head/plan.tsv
-  while IFS=$'\t' read a src fl; do python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_head/$a.obj $fl > $L/own_head/$a.log 2>&1 || stop "HEAD owner $a does not compile"; done < $L/own_head/plan.tsv; fi
+  ccpre $L/own_head/plan.tsv $L/own_head; while IFS=$'\t' read a src fl; do [ -f $L/own_head/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_head/$a.obj $fl > $L/own_head/$a.log 2>&1 || stop "HEAD owner $a does not compile"; done < $L/own_head/plan.tsv; fi
 # 0c. header equivalence baseline: HEAD's include tree, when the kit replaces a shared header (step 4b compares includers against it)
 hdrs=$(awk -F'\t' '$5=="replace" && $1 ~ /^rebuild\/include\//{print $1}' $NR/FILES.tsv | tr '\n' ' ')
 if [ -n "$hdrs" ]; then mkdir -p $L/oldinc; git archive HEAD rebuild/include | tar -x -C $L/oldinc || stop "include snapshot"; fi
@@ -107,7 +114,7 @@ if [ -n "$hdrs" ]; then mkdir -p $L/oldinc; git archive HEAD rebuild/include | t
 #     excuses a gained NEQ copy of <symbol> in <address>'s object only when tools/comdat_cmp.py finds it object-identical to that emitter's
 #     copy (selection, size, bytes, relocation symbols). Every other gained NEQ still stops the run.
 if [ -s $NR/PK_DEBT.tsv ]; then mkdir -p $L/debt; awk -F'\t' 'NR>1 && $3!=""{print $3}' $NR/PK_DEBT.tsv | sort -u > $L/debt/emitters.txt; plan $L/debt/emitters.txt > $L/debt/plan.tsv
-  while IFS=$'\t' read a src fl; do python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/debt/$a.obj $fl > $L/debt/$a.log 2>&1 || stop "debt emitter $a does not compile"; done < $L/debt/plan.tsv; fi
+  ccpre $L/debt/plan.tsv $L/debt; while IFS=$'\t' read a src fl; do [ -f $L/debt/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/debt/$a.obj $fl > $L/debt/$a.log 2>&1 || stop "debt emitter $a does not compile"; done < $L/debt/plan.tsv; fi
 step 0e
 # 0e. (tools02) header-policy snapshot of the HEAD text of every staged row source / test (kit/hdr_gate.py); a new row in HDR_AS_HEAD.txt stops
 python3 $KT/hdr_gate.py snap $NR $L/hdr_snap.json || stop "header policy (new row in HDR_AS_HEAD.txt)"
@@ -298,13 +305,16 @@ bad = 0; print('old_symbol\ttarget\ttable_lines_left\tsources_outside_kit')
 todo = [(r['symbol'].split(' -> ')[0], r['target'].lower()) for r in csv.DictReader(open(sys.argv[1]), delimiter='\t', quoting=csv.QUOTE_NONE) if r['action'] in ('replace', 'delete')]
 if os.path.exists(sys.argv[4]): todo += [(q[0], q[1].lower()) for q in (l.split('\t') for l in open(sys.argv[4]).read().splitlines()[1:] if l.strip())]
 NA = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)   # (tools02f) table spellings compared up to the ?A0x hash
-for old, tgt in todo:
-    left = [q for q in tab if len(q) > 1 and NA(q[0]) == NA(old) and q[1].lower() == tgt]
+def scan(old):   # the undecorated name and the text hits of one old symbol
     dm = subprocess.run(['llvm-undname', old], capture_output=True, text=True).stdout.strip().splitlines()[-1]
     m = re.search(r'(\w+)::(~?\w+)\(', dm) or re.search(r'(\w+)::(\w+)$', dm)
     pat = r'\b%s::%s\b' % (m.group(1), m.group(2)) if m else re.escape(old)
-    hits = subprocess.run(['grep', '-rlE', pat, 'rebuild/src/compiled', 'rebuild/tests'], capture_output=True, text=True).stdout.split()
-    hits = [h for h in hits if h not in mine]
+    return subprocess.run(['grep', '-rlE', pat, 'rebuild/src/compiled', 'rebuild/tests'], capture_output=True, text=True).stdout.split()
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(int(os.environ.get('GATE_JOBS', '3'))) as ex: olds = sorted({o for o, _ in todo}); found = dict(zip(olds, ex.map(scan, olds)))
+for old, tgt in todo:
+    left = [q for q in tab if len(q) > 1 and NA(q[0]) == NA(old) and q[1].lower() == tgt]
+    hits = [h for h in found[old] if h not in mine]
     flag = (left or hits) and old not in ok; bad += bool(flag)
     print(old, tgt, len(left), ';'.join(hits[:8]) or '-', 'RESIDUAL' if flag else 'ok', sep='\t')
 print('# residual binders:', bad); sys.exit(1 if bad else 0)
@@ -315,10 +325,10 @@ step 4
 # 4. regrade
 hp=$(cat $NR/HDR_AS_HEAD.txt 2>/dev/null); st=$(grep -v -x -F -f <(grep . $NR/HDR_AS_HEAD.txt 2>/dev/null || echo NONE) $L/rows.txt | tr '\n' ' ')
 mkdir -p $L/rs; python3 $LT/recheck.py $L/rs --with-includers $st > $L/recheck.txt 2>&1 || stop recheck
-LANDVERIFY_CLEANUP_DIR=$NR LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1 timeout 9000 python3 -u $LT/vland.py $L/rs/payload.json $L/rs/oracle.tsv --recheck-landed > $L/vland_strict.log 2>&1 </dev/null
+LANDVERIFY_CLEANUP_DIR=$NR LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1 timeout 9000 python3 -u $KT/vland_par.py $L/rs/payload.json $L/rs/oracle.tsv --recheck-landed > $L/vland_strict.log 2>&1 </dev/null
 n=$(python3 -c "import json;print(len(json.load(open('$L/rs/payload.json'))['result']['authored']))"); logs=$L/vland_strict.log
 if [ -n "$hp" ]; then mkdir -p $L/rp; python3 $LT/recheck.py $L/rp --with-includers $hp >> $L/recheck.txt 2>&1 || stop recheck_hp
-  LANDVERIFY_STRICT_LEAF=1 timeout 6000 python3 -u $LT/vland.py $L/rp/payload.json $L/rp/oracle.tsv --recheck-landed > $L/vland_hdr_as_head.log 2>&1 </dev/null
+  LANDVERIFY_STRICT_LEAF=1 timeout 6000 python3 -u $KT/vland_par.py $L/rp/payload.json $L/rp/oracle.tsv --recheck-landed > $L/vland_hdr_as_head.log 2>&1 </dev/null
   n=$((n + $(python3 -c "import json;print(len(json.load(open('$L/rp/payload.json'))['result']['authored']))"))); logs="$logs $L/vland_hdr_as_head.log"; fi
 ok=$(cat $logs | grep -cE '^[0-9a-f]{8} +(MATCH|RELOCATION_MATCH) +PASS ')
 echo "regrade $ok / $n MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)"; [ "$ok" = "$n" ] || stop "regrade $ok/$n"
@@ -387,15 +397,22 @@ NQ='$1=="NEQ" || $1=="NEQ_AMBIG"'; NH=rebuild/oracles/nohome_copies.tsv; [ -f $N
 nohome_emitter() { local e=$1 sym=$2 obj=$3 pa src fl; mkdir -p $L/nohome; if [ ! -f $L/nohome/$e.obj ]; then echo $e > $L/nohome/$e.txt; plan $L/nohome/$e.txt > $L/nohome/$e.plan
     IFS=$'\t' read pa src fl < $L/nohome/$e.plan; python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/nohome/$e.obj $fl > $L/nohome/$e.log 2>&1 || return 1; fi
   python3 $KT/comdat_cmp.py "$sym" $obj $L/nohome/$e.obj > $L/nohome/CMP_${e}_$(echo "$sym" | sha1sum | cut -c1-8).txt 2>&1; }
-neq=0; debt=0; chg=0; eq=0; na=0; nhstop=0; nhlist=0; mkdir -p $L/pk; for a in $rows $owners; do o=$L/lv/${a:0:2}/${a:2:2}/$a/$a.obj; [ -f $o ] || stop "no object $a"
-  leaf=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/SELF_SYMBOLS.tsv $NR/OWNERS.tsv | head -1); python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv --nohome=$NH --reach-vtables > $L/pk/pk_$a.tsv 2>&1
+neq=0; debt=0; chg=0; eq=0; na=0; nhstop=0; nhlist=0; mkdir -p $L/pk
+# pkleaf / pkhleaf ADDR: the graded symbol of the kit's object and of HEAD's object; pknew / pkold write pk_all's readings of the two (made ahead by pkpre)
+pkleaf() { awk -F'\t' -v a=$1 '$1""==a""{print $2}' $NR/SELF_SYMBOLS.tsv $NR/OWNERS.tsv | head -1; }
+pkhleaf() { local h; h=$(awk -F'\t' -v a=$1 '$1""==a""{print $2}' $NR/HEAD_LEAF.tsv 2>/dev/null | head -1); [ -n "$h" ] || h=$(awk -F'\t' -v a=$1 '$2""==a""{print $1}' $NR/RENAMED.tsv 2>/dev/null | head -1 | sed -E 's/\?A0x[0-9a-f]{8}.*$/?A0x/'); [ -n "$h" ] || h=$(pkleaf $1); echo "$h"; }
+pknew() { python3 -I -B $LT/pk_all/pk_all.py $L/lv/${1:0:2}/${1:2:2}/$1/$1.obj $1 "--leaf=$(pkleaf $1)" --tsv --nohome=$NH --reach-vtables > $L/pk/pk_$1.tsv 2>&1; }
+pkold() { python3 -I -B $LT/pk_all/pk_all.py $L/own_head/$1.obj $1 "--leaf=$(pkhleaf $1)" --tsv --nohome=$NH --reach-vtables > $L/pk/pkhead_$1.tsv 2>&1; }
+pkpre() { [ -f $L/lv/${1:0:2}/${1:2:2}/$1/$1.obj ] && pknew $1; [[ " $owners " == *" $1 "* ]] && [ -f $L/own_head/$1.obj ] && pkold $1; return 0; }
+if [ $GATE_JOBS -gt 1 ]; then export LT NR NH L owners; export -f pkleaf pkhleaf pknew pkold pkpre; printf '%s\n' $rows $owners | sort -u | xargs -r -P $GATE_JOBS -I{} bash -c 'pkpre {}' || true; fi
+for a in $rows $owners; do o=$L/lv/${a:0:2}/${a:2:2}/$a/$a.obj; [ -f $o ] || stop "no object $a"
+  leaf=$(pkleaf $a); [ -s $L/pk/pk_$a.tsv ] || pknew $a
   pl=$(grep -m1 '^# leaf ' $L/pk/pk_$a.tsv | awk '{print $3}'); [ "$(echo "$pl" | sed -E 's/\?A0x[0-9a-f]{8}/?A0x/g')" = "$(echo "$leaf" | sed -E 's/\?A0x[0-9a-f]{8}/?A0x/g')" ] || stop "pk leaf line $a: $pl"   # anonymous-namespace hashes follow the compile directory
   awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany"{print $NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/nohome_$a.tsv
   if [[ " $owners " == *" $a "* ]]; then   # an owner: only NEQ copies its HEAD object lacks count (NF532-4 gained); the rest is HEAD's debt
     # advisor kits: HEAD's object defines the row under its HEAD spelling; a respelt row (RENAMED.tsv old_symbol -> address, or
     # HEAD_LEAF.tsv address substr) gives pk_all that leaf, so HEAD's pick-any copies are listed as copies, not taken for the leaf
-    hleaf=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/HEAD_LEAF.tsv 2>/dev/null | head -1); [ -n "$hleaf" ] || hleaf=$(awk -F'\t' -v a=$a '$2""==a""{print $1}' $NR/RENAMED.tsv 2>/dev/null | head -1 | sed -E 's/\?A0x[0-9a-f]{8}.*$/?A0x/'); [ -n "$hleaf" ] || hleaf=$leaf
-    python3 -I -B $LT/pk_all/pk_all.py $L/own_head/$a.obj $a "--leaf=$hleaf" --tsv --nohome=$NH --reach-vtables > $L/pk/pkhead_$a.tsv 2>&1
+    [ -s $L/pk/pkhead_$a.tsv ] || pkold $a
     # kits g57+: a HEAD copy whose symbol this kit respells (TABLE_CHANGES `replace old -> new`) is compared under its new spelling: the same
     # copy at the same target, renamed by the kit, is HEAD's debt, not a gained NEQ
     rmap() { python3 -c "import sys,csv
@@ -507,7 +524,7 @@ for a in open(sys.argv[1]).read().split():
     e = ent[a]; fl = [f for f in e.get('CompilerFlags', '').split() if f not in ('/O2', '/Oy', '/W3')]
     print(a, e['Source'], ' '.join(fl), sep='\t')
 PY
-while IFS=$'\t' read a src fl; do python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/def/$a.obj $fl > $L/def/$a.log 2>&1 || stop "definer $a does not compile"; done < $L/def/plan.tsv
+ccpre $L/def/plan.tsv $L/def; while IFS=$'\t' read a src fl; do [ -f $L/def/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/def/$a.obj $fl > $L/def/$a.log 2>&1 || stop "definer $a does not compile"; done < $L/def/plan.tsv
 dobjs=$(ls $L/def/*.obj 2>/dev/null | tr '\n' ' '); robjs=$(onetu $rows)
 # Option S thin rows (OPTION_S.tsv: thin parent): the thin row's object is its parent's translation unit, so in the row link it stands in for
 # the parent's definer object (one object per TU in link sets, OPTION_S_REVIEW / GOTCHAS 2026-11-24); the definers-alone link keeps the parent
@@ -529,8 +546,9 @@ step 7c
 #     RULINGS A4.3 / GOTCHAS R11). A respell that changes any byte or any relocation other than the mapped names stops here.
 #     (naming kits n01+) RENAME.tsv column 3, when set, is the owner address a line applies to (objeq_rename requires every map line used).
 if [ -s $NR/RENAME.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_new; plan $L/owners.txt > $L/own_new/plan.tsv
+  { grep -vP "^($(cut -f1 $NR/LEAFEQ.tsv 2>/dev/null | grep -P '^[0-9a-f]{8}$' | sort -u | paste -sd'|' | grep . || echo NONE))\t" $L/own_new/plan.tsv || true; } > $L/own_new/pre.tsv; ccpre $L/own_new/pre.tsv $L/own_new
   while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv 2>/dev/null && continue   # (n03+) a LEAFEQ.tsv owner is proven by 7d instead
-    python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_new/$a.obj $fl > $L/own_new/$a.log 2>&1 || stop "new owner $a does not compile"
+    [ -f $L/own_new/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_new/$a.obj $fl > $L/own_new/$a.log 2>&1 || stop "new owner $a does not compile"
     # (tools02) the kit's `$L` lines are dropped and the compiler-local label map is regenerated from the two objects (same section and
     # value, storage class 3): numbers pinned when the kit was built go stale when an included header lands first (n10)
     awk -F'\t' -v a=$a '(NR==1 || $3=="" || $3""==a"") && $1 !~ /^\$L/' $NR/RENAME.tsv > $L/own_new/RENAME_$a.tsv
@@ -548,8 +566,9 @@ step 7d
 #     alignment and not of HEAD's, and the row's step-4 grade equals HEAD's (reloc_audit.tsv); each accept prints a verdict line
 #     (LEAFEQ_R1C.txt). Anything else stays a stop.
 if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/owners.txt > $L/own_leq/plan.tsv
+  { grep -P "^($(cut -f1 $NR/LEAFEQ.tsv | grep -P '^[0-9a-f]{8}$' | sort -u | paste -sd'|' | grep . || echo NONE))\t" $L/own_leq/plan.tsv || true; } > $L/own_leq/pre.tsv; ccpre $L/own_leq/pre.tsv $L/own_leq
   while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv || continue
-    python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_leq/$a.obj $fl > $L/own_leq/$a.log 2>&1 || stop "new owner $a does not compile (7d)"
+    [ -f $L/own_leq/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_leq/$a.obj $fl > $L/own_leq/$a.log 2>&1 || stop "new owner $a does not compile (7d)"
     awk -F'\t' -v a=$a 'BEGIN{print "old\tnew"} $1""==a"" && NF>4{print $4"\t"$5}' $NR/LEAFEQ.tsv > $L/own_leq/map_$a.tsv
     hl=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/LEAFEQ.tsv | head -1); nl=$(awk -F'\t' -v a=$a '$1""==a""{print $3}' $NR/LEAFEQ.tsv | head -1)
     # (P3 tools patch 2026-12-18) lmap reads HEAD's leaf keys through the leaf pair and the callee pairs, so a respelt self keeps its `$L` map
@@ -574,7 +593,7 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/
 step 7b
 # 7b. the owner ports against the landed definers of what their new objects define, v HEAD's owner objects with the same definers
 if [ -n "$owners" ]; then mkdir -p $L/odef; plan $NR/OWNER_DEFINERS.txt > $L/odef/plan.tsv
-  while IFS=$'\t' read a src fl; do python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/odef/$a.obj $fl > $L/odef/$a.log 2>&1 || stop "owner definer $a does not compile"; done < $L/odef/plan.tsv
+  ccpre $L/odef/plan.tsv $L/odef; while IFS=$'\t' read a src fl; do [ -f $L/odef/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/odef/$a.obj $fl > $L/odef/$a.log 2>&1 || stop "owner definer $a does not compile"; done < $L/odef/plan.tsv
   odobjs=$(ls $L/odef/*.obj 2>/dev/null | tr '\n' ' '); nobjs=""; hobjs=""; for a in $owners; do hobjs="$hobjs $L/own_head/$a.obj"; done; nobjs=$(onetu $owners)
   python3 -I $LT/c32x/work/lnk.py $L/lnk_on $nobjs $odobjs > $L/LINK_owners_new.txt 2>&1; python3 -I $LT/c32x/work/lnk.py $L/lnk_oh $hobjs $odobjs > $L/LINK_owners_head.txt 2>&1
   [ -f $L/lnk_on/link.log ] && [ -f $L/lnk_oh/link.log ] || stop "owner link.log missing (lnk.py)"
