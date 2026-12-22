@@ -53,6 +53,7 @@ public:
     //   ?ToCharString@CWideString@@QBE?AVCCharString@@XZ, which the self row 0x0099B2C0 and 73 landed callers bind.
     CCharString ToCharString() const;              // 0x0099B2C0
 };
+enum EGameAction { GAME_ACTION_NONE = 0, GAME_ACTION_MOVEMENT = 0x3c };
 namespace std {
 template<class T> class allocator {};
 template<class Value,class T,class A> class _STLP_alloc_proxy : public A { public: Value _M_data; };
@@ -76,18 +77,20 @@ struct _Rb_tree_node_base {
 template <class Value> struct _Rb_tree_node : _Rb_tree_node_base {
     Value _M_value_field;                           // +0x10
 };
-template <class Key, class Value, class Compare> class _Rb_tree {   // the landed 0x00475861 model
+template <class Pair> struct _Select1st {};
+template <class Key, class Value, class KeyOfValue, class Compare, class Alloc> class _Rb_tree {   // STLport _tree.h, as 0x00475861
 public:
-    typedef _Rb_tree_node_base* _Base_ptr;
     _Rb_tree_node_base* _M_header;                  // +0x00
     unsigned int        _M_node_count;              // +0x04
     Compare             _M_key_compare;             // +0x08
-    _Base_ptr _M_find(const Key& k) const;          // 0x00475861
+private:
+    _Rb_tree_node<Value>* _M_find(const Key& k) const;   // 0x00475861
+    template <class K2, class T2> friend class map;
 };
 template <class Key, class T> class map {
 public:
     typedef pair<const Key, T> value_type;
-    typedef _Rb_tree<Key, value_type, less<Key> > _Rep_type;
+    typedef _Rb_tree<Key, value_type, _Select1st<value_type>, less<Key>, allocator<value_type> > _Rep_type;
     _Rep_type _M_t;
     class const_iterator { public:
         _Rb_tree_node_base* _M_node;
@@ -137,7 +140,6 @@ private:
     static bool __fastcall GetActionNameFromEmbeddedTag(const CWideString&, CWideString&);
 };
 FABLE_STATIC_ASSERT(sizeof(CSubtitleRenderer)==sizeof(CSubtitleRendererLayout));
-enum EGameAction { GAME_ACTION_NONE = 0, GAME_ACTION_MOVEMENT = 0x3c };
 class CActionInputControl { public:                // PDB 0x1c bytes (the landed AddTick 0x0064FB47 model)
     long GameAction;                               // +0x00
     long ControllerType;                           // +0x04
@@ -156,10 +158,11 @@ class CUserProfileManager { public:
     bool GetAssignedInputForAction(EGameAction action, bool primary, CActionInputControl* control);   // 0x00408C90
     bool GetAssignedInputForMovementAction(EGameAction action, bool primary, const C2DVector& direction, CActionInputControl& control);   // 0x00408D90
 };
-bool __fastcall GetActionName(const CActionInputControl& control, CWideString& name, bool shortName);   // 0x00446720
+#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME
+#include "engine/CGamePlayerInterface.h"                // GetActionName 0x00446720
 class CPlayerGuiDef { public:
     unsigned char _pad0[0x940];
-    std::map<CCharString, long> GameActionValues;  // +0x940 (PDB map<CCharString, EGameAction>; the landed tree model's key type)
+    std::map<CCharString, EGameAction> GameActionValues;   // +0x940 (Ego_r.pdb)
 };
 class CPlayerGui { public:
     static const CPlayerGuiDef& __fastcall PeekGuiDef();   // 0x00438570
@@ -169,13 +172,13 @@ class CPlayerGui { public:
 bool __fastcall CSubtitleRenderer::GetActionNameFromEmbeddedTag(const CWideString& tag, CWideString& actionName)
 {
     const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
-    std::map<CCharString, long>::const_iterator it = def.GameActionValues.find(tag.ToCharString());
+    std::map<CCharString, EGameAction>::const_iterator it = def.GameActionValues.find(tag.ToCharString());
     if (it != def.GameActionValues.end()) {
-        EGameAction action = (EGameAction)it->second;
+        EGameAction action = it->second;
         CActionInputControl control;
         if (CUserProfileManager::Get().GetAssignedInputForAction(action, true, &control)
             || CUserProfileManager::Get().GetAssignedInputForAction(action, false, &control)) {
-            if (GetActionName(control, actionName, false))
+            if (CGamePlayerInterface::GetActionName(control, actionName, false))
                 return true;
         }
     }
@@ -193,7 +196,7 @@ bool __fastcall CSubtitleRenderer::GetActionNameFromEmbeddedTag(const CWideStrin
             CActionInputControl control;
             if (CUserProfileManager::Get().GetAssignedInputForMovementAction(GAME_ACTION_MOVEMENT, true, direction, control)
                 || CUserProfileManager::Get().GetAssignedInputForMovementAction(GAME_ACTION_MOVEMENT, false, direction, control)) {
-                if (GetActionName(control, actionName, false))
+                if (CGamePlayerInterface::GetActionName(control, actionName, false))
                     return true;
             }
         }

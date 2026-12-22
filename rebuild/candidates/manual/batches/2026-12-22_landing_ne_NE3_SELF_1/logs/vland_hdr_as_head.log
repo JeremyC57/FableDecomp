@@ -1,0 +1,51 @@
+addr       parity           behav  name
+00453630   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@Z -> 00451b82 labelled 'LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray'
+00453630   RELOCATION_MATCH PASS   RbTree_Clear_00453630
+00472c2a   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00472c2a   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00472c2a   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00472c2a   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCDialogueLayerDef@NSpeechGainManager@@IV12@@std@@YIPAVCDialogueLayerDef@NSpeechGainManager@@PAV12@IABV12@@Z -> 00472e58 labelled '_global::UninitFillN_CDialogueLayerDef_00472e58'
+00472c2a   RELOCATION_MATCH PASS   _M_fill_insert
+004e2612   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e2612   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e2612   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationParticleSet (engine/CObjectAugmentationParticleSet.h)
+004e2612   WARN SHARED_HEADER_AVAILABLE CFloatRange (engine/CFloatRange.h)
+004e2612   WARN SHARED_HEADER_AVAILABLE CWeaponDef (engine/CWeaponDef.h)
+004e2612   WARN RELOC_NAME: ??0?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@QAE@XZ -> 004df8cb labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e2612   WARN RELOC_NAME: ??0?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@XZ -> 004df8e9 labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e2612   RELOCATION_MATCH PASS   CWeaponDef
+
+WINS: 3
+  00453630 RELOCATION_MATCH _global::?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAEXXZ
+  00472c2a RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXPAVCDialogueLayerDef@NSpeechGainManager@@IABV34@@Z
+  004e2612 RELOCATION_MATCH CWeaponDef::??0CWeaponDef@@QAE@XZ
+addr       parity           behav  name
+00466b93   WARN SHARED_HEADER_AVAILABLE CBrainUpdateZone (engine/CBrainUpdateZone.h)
+00466b93   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<CBrainUpdateZone>
+00475aa6   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn
+004e7cc3   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+004e7cc3   WARN RELOC_NAME: ??0CSuitPartMap@@QAE@XZ -> 004df7ff labelled 'std::map<T_004df7ff>::map'
+004e7cc3   WARN RELOC_NAME: ??0?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE@XZ -> 004e76df labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e7cc3   RELOCATION_MATCH PASS   CTCInventoryClothing
+
+WINS: 3
+  00466b93 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCBrainUpdateZone@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z
+  00475aa6 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@W4EGameAction@@VCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@@Z
+  004e7cc3 RELOCATION_MATCH CTCInventoryClothing::??0CTCInventoryClothing@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+00469c6c   WARN SHARED_HEADER_AVAILABLE CTextureReplacementDef (engine/CTextureReplacementDef.h)
+00469c6c   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+0049124e   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0049124e   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0049124e   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0049124e   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0049124e   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0049124e   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+0049124e   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0049124e   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0049124e   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0049124e   RELOCATION_MATCH PASS   GetActionNameFromEmbeddedTag
+
+WINS: 2
+  00469c6c RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCEntry@CTextureReplacementDef@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@@Z
+  0049124e RELOCATION_MATCH CSubtitleRenderer::?GetActionNameFromEmbeddedTag@CSubtitleRenderer@@CI_NABVCWideString@@AAV2@@Z

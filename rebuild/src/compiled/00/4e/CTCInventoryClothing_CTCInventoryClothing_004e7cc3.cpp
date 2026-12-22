@@ -53,10 +53,9 @@ struct CSuitPartMap {                           // map<EClothingSuitPart, long>
 };
 typedef std::map<long, CEnginePrimitiveHandle> CMorphHandleMap;                       // Ego_r.pdb MorphPrimitiveHandles
 template <> std::map<long, CEnginePrimitiveHandle>::map();                           // 0x004E76DF
-struct CComponentItemMap {                      // map<NUISystem::CComponent*, long>
-    void* _M_header; long _M_node_count; long _M_compare;
-    CComponentItemMap();                        // 0x004DF81D
-};
+namespace NUISystem { class CComponent; }
+typedef std::map<NUISystem::CComponent*, long> CComponentItemMap;                    // Ego_r.pdb ClothingItemMap
+template <> std::map<NUISystem::CComponent*, long>::map();                           // 0x004DF81D
 
 class CTCInventoryClothing : public CTCInventoryBase, public NHeroInformationScreens::CBase {   // vtables 0x0124356C / 0x01243558
 public:

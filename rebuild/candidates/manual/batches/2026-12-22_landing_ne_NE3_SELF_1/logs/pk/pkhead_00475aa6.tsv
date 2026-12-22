@@ -1,0 +1,14 @@
+# leaf ??$GFSerialiseMapBinaryIn@W4EGameAction@@VCCharString@@U?$less@VCCharString@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	97	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NEQ_AMBIG	NEQ	0040fe60	b	strong	18	129	n	n	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NEQ_AMBIG	NEQ	006148a0	b	strong	18	129	n	n	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@W4EGameAction@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@$$CBVCCharString@@W4EGameAction@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@W4EGameAction@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$pair@VCCharString@@W4EGameAction@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0?$pair@$$CBVCCharString@@W4EGameAction@@@std@@QAE@ABVCCharString@@ABW4EGameAction@@@Z

@@ -1,24 +1,13 @@
-#pragma optimize("s",on)
-// Leaf: OnReadFinished
-#include "rebuild_abi.h"
-
-struct CActiveFile_0046638b {
-    void* field0;   // +0x00
-    void* field4;   // +0x04
-};
-
-// First callee: fastcall taking ecx=[this+0], edx=[this+4], plus one stack arg (out byte ptr).
-extern void __fastcall sub_fastcall_0046638b(void* a, void* b, char* out);
-// Second callee: cdecl free function taking one pointer arg (caller cleans via pop ecx).
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-// 0x0046638b  CActiveFile::OnReadFinished  (__fastcall, void, 1 param)
-void __fastcall OnReadFinished_0046638b(CActiveFile_0046638b* thisptr)
-{
-    char local;
-    sub_fastcall_0046638b(thisptr->field0, thisptr->field4, &local);
-    void* p = thisptr->field0;
-    if (p) {
-        free(p);
-    }
-}
+// std::vector<NSpeechGainManager::CDialogueLayerDef>::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, free the block
+// Leaf: ?_M_clear@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046638B, size-optimised unit.
+// Identity: called by _M_insert_overflow 0x00472D79 and operator= 0x00466281; its destroy loop is 0x00450A14.
+// Was a function named OnReadFinished on a local struct of two pointers.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE_FASTCALL
+#include "stlport/fable_containers.h"
+#include "engine/NSpeechGainManager.h"
+#pragma optimize("s", on)
+typedef std::vector<NSpeechGainManager::CDialogueLayerDef> CLayerDefs;
+template void CLayerDefs::_M_clear();

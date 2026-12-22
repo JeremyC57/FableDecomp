@@ -1,0 +1,72 @@
+addr       parity           behav  name
+00429ab9   WARN STANDIN_LEAF ?erase@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@@Z (catalog DoublyLinkedList_Unlink; names another function)
+00429ab9   RELOCATION_MATCH PASS   DoublyLinkedList_Unlink
+0046638b   WARN RELOC_NAME: ??$__destroy_aux@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z -> 00450a14 labelled '_global::DestroyRange_Elem0x40_00450a14'
+0046638b   RELOCATION_MATCH PASS   StdList_Dtor_0046638b
+00472d79   WARN RELOC_NAME: ?_M_clear@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@IAEXXZ -> 0046638b labelled '_global::StdList_Dtor_0046638b'
+00472d79   RELOCATION_MATCH PASS   _M_insert_overflow
+004758e3   RELOCATION_MATCH PASS   insert_unique
+004dba15   WARN STANDIN_LEAF ??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@1@@Z (catalog Alloc_28ByteStruct_2; names another function)
+004dba15   RELOCATION_MATCH PASS   Alloc_28ByteStruct_2
+0057fda2   WARN STANDIN_LEAF ??0?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z (catalog CTCHeroStats_Constructor; names another function)
+0057fda2   RELOCATION_MATCH PASS   CTCHeroStats_Constructor
+007add50   WARN STANDIN_LEAF ??1?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ (catalog CRetailTree_erase007acc50::~CRetailTree_erase007acc50; names another function)
+007add50   RELOCATION_MATCH PASS   ~CRetailTree_erase007acc50
+00cb12e0   WARN STANDIN_LEAF ??0CBaseList@@QAE@PAG@Z (catalog SRecord_00cb12e0::SRecord_00cb12e0; names another function)
+00cb12e0   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb12e0   MATCH            PASS   SRecord_00cb12e0
+
+WINS: 8
+  00429ab9 RELOCATION_MATCH _global::?erase@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@@Z
+  0046638b RELOCATION_MATCH _global::?_M_clear@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@IAEXXZ
+  00472d79 RELOCATION_MATCH std::vector<NSpeechGainManager::CDialogueLayerDef>::?_M_insert_overflow@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@IAEXPAVCDialogueLayerDef@NSpeechGainManager@@ABV34@ABU__false_type@2@I_N@Z
+  004758e3 RELOCATION_MATCH std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@W4EGameAction@@@2@@Z
+  004dba15 RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@1@@Z
+  0057fda2 RELOCATION_MATCH _global::??0?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z
+  007add50 RELOCATION_MATCH CRetailTree_erase007acc50::??1?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ
+  00cb12e0 MATCH SRecord_00cb12e0::??0CBaseList@@QAE@PAG@Z
+addr       parity           behav  name
+00450a14   MATCH            PASS   DestroyRange_Elem0x40_00450a14
+00469d47   RELOCATION_MATCH PASS   TransferBinaryIn
+00472e58   RELOCATION_MATCH PASS   UninitFillN_CDialogueLayerDef_00472e58
+004759ad   RELOCATION_MATCH PASS   _M_insert
+004dd170   WARN RELOC_NAME: ??0?$_Rb_tree_base@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@1@@Z -> 004db7e2 labelled 'Alloc_28ByteStruct'
+004dd170   WARN STANDIN_LEAF ??0?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@1@@Z (catalog TextureFormat_Handler_01; names another function)
+004dd170   RELOCATION_MATCH PASS   TextureFormat_Handler_01
+0057fe26   WARN STANDIN_LEAF ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@1@@Z (catalog Alloc_88ByteStruct; names another function)
+0057fe26   RELOCATION_MATCH PASS   Alloc_88ByteStruct
+00824830   RELOCATION_MATCH PASS   _M_erase
+
+WINS: 7
+  00450a14 MATCH _global::??$__destroy_aux@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z
+  00469d47 RELOCATION_MATCH CPersistTraits<CWeaponTrailGraphicSet>::?TransferBinaryIn@?$CPersistTraits@VCEntry@CTextureReplacementDef@@@@QAEXAAVCMemoryDataInputStream@@AAVCEntry@CTextureReplacementDef@@@Z
+  00472e58 RELOCATION_MATCH _global::??$uninitialized_fill_n@PAVCDialogueLayerDef@NSpeechGainManager@@IV12@@std@@YIPAVCDialogueLayerDef@NSpeechGainManager@@PAV12@IABV12@@Z
+  004759ad RELOCATION_MATCH std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st<..>, less<CCharString>, allocator<..> >::?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@W4EGameAction@@@2@0@Z
+  004dd170 RELOCATION_MATCH _global::??0?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@1@@Z
+  0057fe26 RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@1@@Z
+  00824830 RELOCATION_MATCH _unattributed::?_M_erase@?$_Rb_tree@_K_KU?$_Identity@_K@std@@U?$less@_K@2@V?$allocator@_K@2@@std@@AAEXPAU?$_Rb_tree_node@_K@2@@Z
+addr       parity           behav  name
+00451b82   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@Z -> 00451b82 labelled 'LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray'
+00451b82   WARN STANDIN_LEAF ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@Z (catalog LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray; names another function)
+00451b82   RELOCATION_MATCH PASS   BuildTreeArray
+00472bdd   WARN RELOC_NAME: ??$__destroy_aux@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z -> 00450a14 labelled '_global::DestroyRange_Elem0x40_00450a14'
+00472bdd   RELOCATION_MATCH PASS   erase
+00475861   RELOCATION_MATCH PASS   _M_find
+004db7e2   WARN STANDIN_LEAF ??0?$_Rb_tree_base@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@1@@Z (catalog Alloc_28ByteStruct; names another function)
+004db7e2   RELOCATION_MATCH PASS   Alloc_28ByteStruct
+004dd342   WARN RELOC_NAME: ??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@1@@Z -> 004dba15 labelled 'Alloc_28ByteStruct_2'
+004dd342   WARN STANDIN_LEAF ??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@1@@Z (catalog TextureFormat_Handler_09; names another function)
+004dd342   RELOCATION_MATCH PASS   TextureFormat_Handler_09
+005805e3   WARN RELOC_NAME: ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@1@@Z -> 0057fe26 labelled 'Alloc_88ByteStruct'
+005805e3   WARN STANDIN_LEAF ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@1@@Z (catalog Container_InitLarge; names another function)
+005805e3   RELOCATION_MATCH PASS   Container_InitLarge
+00a72f40   RELOCATION_MATCH PASS   ForEach_AddDummyObjectName_00a72f40
+
+WINS: 7
+  00451b82 RELOCATION_MATCH LTextTreeWalkThrough::?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@Z
+  00472bdd RELOCATION_MATCH std::vector<NSpeechGainManager::CDialogueLayerDef>::?erase@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEPAVCDialogueLayerDef@NSpeechGainManager@@PAV34@0@Z
+  00475861 RELOCATION_MATCH std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@ABVCCharString@@@Z
+  004db7e2 RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@1@@Z
+  004dd342 RELOCATION_MATCH _global::??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@1@@Z
+  005805e3 RELOCATION_MATCH _global::??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@1@@Z
+  00a72f40 RELOCATION_MATCH _global::??$for_each@PBU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@@std@@YI?AV?$CPairToSingleFirst@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@PBU?$pair@VCCharString@@VC3DDummyObject@@@0@0V1@@Z

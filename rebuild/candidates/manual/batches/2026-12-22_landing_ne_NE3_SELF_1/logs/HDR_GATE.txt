@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/45/vectorCIntelligentPointerCThingconst_Destroy_00450a14_test.cpp: new local class SLayerDef (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046638b_test.cpp: new local class Access (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046638b_test.cpp: new local class CDialogueLayerDef (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046638b_test.cpp: new local class vector (no shared header)
+NOTE	rebuild/src/compiled/00/47/stdvector_Mfillinsert_00472c2a.cpp: new local class allocator (no shared header)
+NOTE	rebuild/src/compiled/00/49/CSubtitleRenderer_GetActionNameFromEmbeddedTag_0049124e.cpp: new local class _Select1st (no shared header)

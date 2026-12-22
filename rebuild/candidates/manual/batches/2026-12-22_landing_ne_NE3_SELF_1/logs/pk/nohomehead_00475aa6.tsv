@@ -1,0 +1,11 @@
+??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+??0?$CPersistTraits@W4EGameAction@@@@QAE@XZ
+??0?$pair@$$CBVCCharString@@W4EGameAction@@@std@@QAE@ABVCCharString@@ABW4EGameAction@@@Z
+??0?$pair@VCCharString@@W4EGameAction@@@std@@QAE@XZ
+??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+??1?$pair@$$CBVCCharString@@W4EGameAction@@@std@@QAE@XZ
+??1?$pair@VCCharString@@W4EGameAction@@@std@@QAE@XZ
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCCharString@@@Z

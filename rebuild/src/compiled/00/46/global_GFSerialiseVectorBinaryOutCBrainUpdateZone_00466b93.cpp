@@ -1,72 +1,38 @@
-// GFSerialiseVectorBinaryOut<CBrainUpdateZone>(CDataOutputStream& stream, vector<CBrainUpdateZone>& value) -- write the element count, then each zone's three longs through CPersistTraits<CBrainUpdateZone>
-// Leaf: ??$GFSerialiseVectorBinaryOut@VCBrainUpdateZone@@@@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00466B93, 88 bytes, __fastcall (stream in ecx, vector in edx), plain `ret`; size TU
-//         without a frame (`push 0Ch ; pop ecx` divisor, the loop counter in the `push ecx` stack word).
-// Callees: CDataOutputStream::WriteLong(long) @ 0x00993EB0 (the count and the three members; catalogued "WriteCBYTE").
-// Identity: Ego_r.pdb name set ??$GFSerialiseVectorBinaryOut@VCBrainUpdateZone@@@@YI...; PDB CBrainUpdateZone (12 bytes) =
-//   { long Distance; long UpdateFrequency; long InterruptionFrequency; }. Its only caller is the persist-context binary
-//   transfer 0x00466B65 (call site 0x00466B80), whose load arm calls GFSerialiseVectorBinaryIn<CBrainUpdateZone> 0x00466BEB
-//   (traits TransferBinaryIn 0x00466C8E, Ego_r ?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@). The catalog label
-//   <CActionInputControl> is propagated.
-// Layout: engine/CDataOutputStream.h with a methods view; retail STLport vector {start, finish, end_of_storage}.
-// Shape: the landed 0x005C12A1 template: count = size() (`idiv` by 12), WriteLong, then the inline traits transfer per element
-//   (three WriteLongs in member order); the zero-initialised traits is never read and folds away; the loop index becomes a
-//   byte offset (ebp) and a down-counter. The size TU keeps the three-call traits transfer out of line unless __forceinline.
-#include "fable_compiler.h"
-#pragma optimize("s", on)
-#define CDataOutputStream CDataOutputStreamLayout
+// GFSerialiseVectorBinaryOut<CBrainUpdateZone>(CDataOutputStream&, std::vector<CBrainUpdateZone>&) -- the count, then every element
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCBrainUpdateZone@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00466B93, size-optimised unit.
+// Identity: called by CPersistContext::TransferVector 0x00466B65 for vector<CBrainUpdateZone>; its reader is 0x00466BEB.
+// The template body is that of engine/CPersistTraits.h. Was a local copy with the made-up stream class CDataOutputStreamWriter.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
+#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"
-#undef CDataOutputStream
-
-class CDataOutputStream : public CDataOutputStreamLayout
-{
+#include "engine/CPersistTraits.h"
+class CBrainUpdateZone {                                   // 12 bytes (Ego_r.pdb); the constructor is the one resize(n) and the traits run here
 public:
-    void WriteSLONG(long);   // 0x00993EB0
-};
-
-struct CDataOutputStreamWriter : CDataOutputStream {
-};
-
-class CBrainUpdateZone {
-public:
-    long Distance;                      // +0x00
-    long UpdateFrequency;               // +0x04
-    long InterruptionFrequency;         // +0x08
+    long Distance;                                          // +0x00
+    long UpdateFrequency;                                   // +0x04
+    long InterruptionFrequency;                             // +0x08
     CBrainUpdateZone() : Distance(0), UpdateFrequency(0), InterruptionFrequency(0) {}
 };
-
-namespace std {
-template <class _Tp> class vector {
-public:
-    typedef unsigned int size_type;
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    _Tp* begin() { return _M_start; }
-    size_type size() const { return size_type(_M_finish - _M_start); }
-    _Tp& operator[](size_type __n) { return *(begin() + __n); }
-};
-}
-
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<CBrainUpdateZone> {
-    CBrainUpdateZone DefaultVal;
-    FABLE_FORCEINLINE void TransferBinaryOut(CDataOutputStreamWriter& stream, const CBrainUpdateZone* value) const
-    {
-        stream.WriteSLONG(value->Distance);
-        stream.WriteSLONG(value->UpdateFrequency);
-        stream.WriteSLONG(value->InterruptionFrequency);
-    }
-};
-
-template <class T>
-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std::vector<T>& value)
+template <> FABLE_FORCEINLINE void CPersistTraits<CBrainUpdateZone>::TransferBinaryOut(CDataOutputStream& os, const CBrainUpdateZone& value)
 {
-    CPersistTraits<T> traits;
-    long count = value.size();
-    stream.WriteSLONG(count);
-    for (long i = 0; i < count; ++i)
-        traits.TransferBinaryOut(stream, &value[i]);
+    os.WriteSLONG(value.Distance);
+    os.WriteSLONG(value.UpdateFrequency);
+    os.WriteSLONG(value.InterruptionFrequency);
 }
+#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
 
-template void __fastcall GFSerialiseVectorBinaryOut<CBrainUpdateZone>(CDataOutputStreamWriter& stream, std::vector<CBrainUpdateZone>& value);
+template void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream&, std::vector<CBrainUpdateZone>&);

@@ -1,3 +1,10 @@
-#pragma optimize("s",on)
-#include <stdlib.h>
-struct CircularNode_0057fda2{CircularNode_0057fda2* next;CircularNode_0057fda2* previous;};void** __fastcall CircularListInitialize_0057fda2(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_0057fda2* node=(CircularNode_0057fda2*)malloc(0x20);node->next=node;node->previous=node;*out=node;return out;}
+// std::_List_base<CHeroMarriageInfo>::_List_base(const allocator&) -- STLport 4.6 _list.h constructor: allocate the head node and link it to itself
+// Leaf: ??0?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0057FDA2, `ret 4`, size-optimised unit.
+// Identity: the constructor of CTCHeroStats 0x0057CDB5 calls it for the member Marriages, list<CHeroMarriageInfo> (Ego_r.pdb); the destructor of the same instance is 0x0057FDBD.
+// Form of the landed 0x0042AB58. Was a stand-in on untyped pointers.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "engine/CHeroMarriageInfo.h"
+template std::_List_base<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo> >::_List_base(const std::allocator<CHeroMarriageInfo>&);

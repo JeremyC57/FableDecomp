@@ -1,0 +1,14 @@
+# leaf ?GetActionNameFromEmbeddedTag@CSubtitleRenderer@@CI_NABVCWideString@@AAV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetSquaredMagnitude@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Length@CCharString@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?StartsWith@CCharString@@QBE_NABV1@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?EndsWith@CCharString@@QBE_NABV1@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CActionInputControl@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9const_iterator@?$map@VCCharString@@J@std@@QBE_NABV012@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Cconst_iterator@?$map@VCCharString@@J@std@@QBEPBU?$pair@$$CBVCCharString@@J@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0const_iterator@?$map@VCCharString@@J@std@@QAE@PAU_Rb_tree_node_base@2@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?find@?$map@VCCharString@@J@std@@QBE?AVconst_iterator@12@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@?$map@VCCharString@@J@std@@QBE?AVconst_iterator@12@XZ

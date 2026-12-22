@@ -58,10 +58,8 @@ enum EObjectAugmentationType;
 typedef std::map<EObjectAugmentationType, CWeaponTrailGraphicSet> CWeaponTrailMap;   // Ego_r.pdb CWeaponDef::WeaponTrails
 template <> std::map<EObjectAugmentationType, CWeaponTrailGraphicSet>::map();        // 0x004DF8CB
 
-struct CArrowTrailMap {               // map<EObjectAugmentationType, long>
-    void* _M_header[3];
-    CArrowTrailMap();                 // 0x004DF8E9
-};
+typedef std::map<EObjectAugmentationType, long> CArrowTrailMap;                     // Ego_r.pdb CWeaponDef::ArrowTrails
+template <> std::map<EObjectAugmentationType, long>::map();                          // 0x004DF8E9
 
 class CFloatRange { public:
     float HighValue;

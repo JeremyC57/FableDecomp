@@ -1,0 +1,5 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCEntry@CTextureReplacementDef@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCEntry@CTextureReplacementDef@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCEntry@CTextureReplacementDef@@@@QBEXAAUCDataOutputStreamWriter@@PBVCEntry@CTextureReplacementDef@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCEntry@CTextureReplacementDef@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCEntry@CTextureReplacementDef@@@std@@QAEPAVCEntry@CTextureReplacementDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCEntry@CTextureReplacementDef@@@std@@QAEAAVCEntry@CTextureReplacementDef@@I@Z

@@ -1,0 +1,41 @@
+orphan check: 36 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14558 live self addresses added)
+orphan check: 36 symbols lose their last address
+orphan check: 33447 landed candidate objects
+orphan check: preprocessor cache 33447 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33447 hits, 0 compiled ($S/orphan_cache)
+  ??$GFSerialiseMapBinaryIn@W4EGameAction@@VCCharString@@U?$less@VCCharString@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCBrainUpdateZone@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCBrainUpdateZone@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCEntry@CTextureReplacementDef@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCEntry@CTextureReplacementDef@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CArrowTrailMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CComponentItemMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CDialogueLayerDef@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SRecord_00cb12e0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_28ByteStruct@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_28ByteStruct_2@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_88ByteStruct@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CircularListInitialize_0057fda2@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup@SubObject@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Container_InitLarge@ListNodeOwner_005805e3@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoublyLinkedList_Unlink@@YGXPAPAULinkedListNodeOverlay@@PAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeTree_CTreeOwner_00824830@CTreeOwner_00824830@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd170@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd342@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_005805e3@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_0046638b@@YIXPAUCActiveFile_0046638b@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_01@ListNodeOwner_004dd170@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_09@ListNodeOwner_004dd342@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCWeaponTrailGraphicSet@@@@QAEXPAVCDataInputStream@@PAVCWeaponTrailGraphicSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4EGameAction@@@@QBEXAAUCMemoryDataInputStreamReader@@PAW4EGameAction@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CDialogueLayerDef_00472e58@@YIPAUCDialogueLayerDef@@PAU1@KABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy@@YIXPAUElement450a14@@0PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_decrement@_Rb_global_inst@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@QAEXPAVCDialogueLayerDef@NSpeechGainManager@@IABV34@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@J@2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@QAEXPAVCDialogueLayerDef@NSpeechGainManager@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABU?$pair@$$CBVCCharString@@W4EGameAction@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sub_fastcall_0046638b@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?uninitialized_fill_n@std@@YIPAVCDialogueLayerDef@NSpeechGainManager@@PAV23@IABV23@@Z: 0 landed objects define or reference it, 0 not cleared
+  _FreeThing@4: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,10 @@
+# leaf ?_M_insert_overflow@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@IAEXPAVCDialogueLayerDef@NSpeechGainManager@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?allocate@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@SAPAVCDialogueLayerDef@NSpeechGainManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@IAEXPAVCDialogueLayerDef@NSpeechGainManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCDialogueLayerDef@NSpeechGainManager@@V12@@std@@YAXPAVCDialogueLayerDef@NSpeechGainManager@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__uninitialized_fill_n@PAVCDialogueLayerDef@NSpeechGainManager@@IV12@@std@@YAPAVCDialogueLayerDef@NSpeechGainManager@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@PAVCDialogueLayerDef@NSpeechGainManager@@PAV12@@std@@YAPAVCDialogueLayerDef@NSpeechGainManager@@PAV12@00ABU__false_type@0@@Z

@@ -1,16 +1,14 @@
-#pragma optimize("s",on)
-// Leaf: OnKill
-struct Node { void* p0; void* p4; void* p8; void* pc; };
-class CTCCarryable { public: Node* node; int flag; };
-extern "C" void __stdcall FreeThing(void* p);
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->flag != 0)
-    {
-        FreeThing(self->node->p4);
-        self->node->p8 = self->node;
-        self->node->p4 = 0;
-        self->node->pc = self->node;
-        self->flag = 0;
-    }
-}
+// std::_Rb_tree<CCharString, pair<const CCharString, EGameAction>, ..>::clear() -- STLport 4.6 _tree.h: erase from the root, reset the header
+// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00453630, size-optimised unit.
+// Identity: the map<CCharString, EGameAction> of CPersistContext::TransferMap 0x0047550F (mode 4: map.clear()).
+// Was CTCCarryable::OnKill on a local node struct.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_TREE_MERASE_NOINLINE
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
+enum EGameAction { EGameAction_Force32 = 0x7fffffff };
+typedef std::pair<const CCharString, EGameAction> CActionEntry;
+typedef std::_Rb_tree<CCharString, CActionEntry, std::_Select1st<CActionEntry>, std::less<CCharString>, std::allocator<CActionEntry> > CActionTree;
+template void CActionTree::clear();

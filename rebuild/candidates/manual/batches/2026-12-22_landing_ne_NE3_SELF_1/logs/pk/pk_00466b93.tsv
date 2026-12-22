@@ -1,0 +1,7 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCBrainUpdateZone@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CBrainUpdateZone@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCDataOutputStream@@ABVCBrainUpdateZone@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CPersistTraits@VCBrainUpdateZone@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAEPAVCBrainUpdateZone@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAEAAVCBrainUpdateZone@@I@Z
