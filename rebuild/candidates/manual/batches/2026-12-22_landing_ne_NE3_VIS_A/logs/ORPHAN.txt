@@ -1,0 +1,32 @@
+orphan check: 27 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14421 live self addresses added)
+orphan check: 27 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ??0CVtable_012b7bbc@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b7e50@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b7e58@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b7e60@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b7bbc@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b7e50@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b7e58@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b7e60@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Add_00c257e0@@YI?AVC3DVector@@ABV1@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c450a0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c47510@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c47560@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c475b0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardMember_00c44c40@CClass_00c44c40@@QAEXPAUCTarget@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardMember_00c46f60@CClass_00c46f60@@QAEXPAUCTarget@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardMember_00c46f70@CClass_00c46f70@@QAEXPAUCTarget@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardMember_00c46f80@CClass_00c46f80@@QAEXPAUCTarget@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHandleTable@CHandleOwner_00c62460@@QAEPAUCHandleTable_00c62460@@PAUSContext_00c62460@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaceAt@CHandleOwner_00c62460@@QAEXPAUSContext_00c62460@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive_00c61f60@CTarget@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive_00c621b0@CTarget@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive_00c62460@CTarget@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive_00c624c0@CTarget@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c450b0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c47520@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c47570@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c475c0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

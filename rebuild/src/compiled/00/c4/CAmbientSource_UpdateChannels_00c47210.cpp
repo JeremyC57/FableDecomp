@@ -8,20 +8,10 @@
 // Shape (family L130): the visitor constructor is a same-TU noinline body compiled first, so VC7.1 keeps `this` in edx
 //   across the call (retail's `mov edx,ecx ; push edx` ... `mov eax,[edx+0x38]`); the visitor's inline destructor is
 //   dead (only the EH state 0 store remains).
-class CPKVisitor {                         // the visitor base (vtable 0x012B7E40: { _purecall, scalar deleting destructor })
-public:
-    virtual void Visit(void* item) = 0;     // slot 0
-    virtual ~CPKVisitor() { }
-};
+#include "libpk/CAmbientVisitors.h"
 
-struct CVtable_012b7e50 : CPKVisitor {        // vtable 0x012B7E50
-    void* m_first;                          // +0x4: the walking object
-    CVtable_012b7e50(void* first);
-    virtual void Visit(void* item);
-};
-
-__declspec(noinline) CVtable_012b7e50::CVtable_012b7e50(void* first)
-    : m_first(first)
+__declspec(noinline) CAmbientChannelUpdateVisitor::CAmbientChannelUpdateVisitor(CAmbientSource* source)
+    : m_pSource(source)
 {
 }
 
@@ -37,7 +27,7 @@ public:
     virtual void v07();
     virtual void Remove(void* item);        // slot 8
     virtual void Add(void* item);           // slot 9
-    virtual void ForEach(CPKVisitor& visitor);   // slot 10 (+0x28)
+    virtual void ForEach(CVtable_012b7e40& visitor);   // slot 10 (+0x28)
     virtual void* GetHead();                // slot 11
     void* m_pImpl;                          // +0x04
 };
@@ -60,6 +50,6 @@ public:
 
 void CAmbientSource::UpdateChannels()
 {
-    CVtable_012b7e50 visitor(this);
+    CAmbientChannelUpdateVisitor visitor(this);
     m_channels.ForEach(visitor);
 }

@@ -1,23 +1,13 @@
-// CClass_00c46f80::ForwardMember_00c46f80(CTarget*) -- calls the target's method @ 0x00C624C0 with the member at +0x4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C46F80, oracle length 16 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
+// CAmbientTriggerVolumeVisitor::Visit(CAmbientTrigger*) -- calls CAmbientTrigger::UpdateVolume with the source that sent the visitor
+// Leaf: ?Visit@CAmbientTriggerVolumeVisitor@@UAEXPAVCAmbientTrigger@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46F80, 16 bytes, thiscall `ret 4`.
 // Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov ecx, dword ptr [esp + 4] ; push eax ; call 0xc624c0 ; ret 4
-// Tiny-body shape `ForwardMember` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CTarget {
-    void Receive_00c624c0(long value);              // 0x00C624C0
-};
+// Identity: slot 0 of the vtable 0x012B7E60; CAmbientSource::Finish 0x00C472B0 builds the visitor with itself and hands it to its list. Callee: CAmbientTrigger::UpdateVolume 0x00C624C0.
+//   libpk has no PDB or RTTI; the class name is descriptive.
+#include "libpk/CAmbientTrigger.h"
+#include "libpk/CAmbientVisitors.h"
 
-struct CClass_00c46f80 {
-    unsigned char _pad[0x4];
-    long m_value;                          // +0x4
-    void ForwardMember_00c46f80(CTarget* target);
-};
-
-void CClass_00c46f80::ForwardMember_00c46f80(CTarget* target)
+void CAmbientTriggerVolumeVisitor::Visit(CAmbientTrigger* trigger)
 {
-    target->Receive_00c624c0(m_value);
+    trigger->UpdateVolume(m_pSource);
 }

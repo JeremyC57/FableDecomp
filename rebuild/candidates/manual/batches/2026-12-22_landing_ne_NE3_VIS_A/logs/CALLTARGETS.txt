@@ -1,0 +1,2 @@
+stand-in 00c62460 -> 00c62440 ?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource | home self ?SetMiniMapRegionExitTextOffsetY@CRegion@@QAEJJ@Z
+CALLTARGETS NE3_VIS_A: 42 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 4 funclet rows left out

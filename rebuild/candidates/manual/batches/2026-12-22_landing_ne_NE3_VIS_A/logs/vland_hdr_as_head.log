@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00c44e30   WARN SHARED_HEADER_AVAILABLE PKCTRList (libpk/PKCTRList.h)
+00c44e30   WARN RELOC_NAME: ??0CAmbientVoiceGainVisitor@@QAE@PAVCAmbientEmitter@@@Z -> 00c44da0 labelled 'CVtable_012b7bbc::CVtable_012b7bbc'
+00c44e30   RELOCATION_MATCH PASS   Finish
+00c472b0   WARN SHARED_HEADER_AVAILABLE PKCTRList (libpk/PKCTRList.h)
+00c472b0   WARN RELOC_NAME: ??0CAmbientTriggerVolumeVisitor@@QAE@PAVCAmbientSource@@@Z -> 00c47030 labelled 'CVtable_012b7e60::CVtable_012b7e60'
+00c472b0   RELOCATION_MATCH PASS   Finish
+00c47010   WARN STANDIN_LEAF ??0CAmbientTriggerPlaceVisitor@@QAE@PAVCAmbientSource@@@Z (catalog CVtable_012b7e58::CVtable_012b7e58; names another function)
+00c47010   RELOCATION_MATCH PASS   CVtable_012b7e58
+0121563a   RELOCATION_MATCH PASS   Unwind@0121563a
+
+WINS: 4
+  00c44e30 RELOCATION_MATCH CAmbientEmitter::?Finish@CAmbientEmitter@@QAEXXZ
+  00c472b0 RELOCATION_MATCH CAmbientSource::?Finish@CAmbientSource@@QAEXXZ
+  00c47010 RELOCATION_MATCH CVtable_012b7e58::??0CAmbientTriggerPlaceVisitor@@QAE@PAVCAmbientSource@@@Z
+  0121563a RELOCATION_MATCH _global::?UpdateChannels@CAmbientSource@@QAEXXZ
+addr       parity           behav  name
+00c47210   WARN SHARED_HEADER_AVAILABLE PKCTRList (libpk/PKCTRList.h)
+00c47210   WARN RELOC_NAME: ??0CAmbientChannelUpdateVisitor@@QAE@PAVCAmbientSource@@@Z -> 00c46ff0 labelled 'CVtable_012b7e50::CVtable_012b7e50'
+00c47210   RELOCATION_MATCH PASS   UpdateChannels
+00c44da0   WARN STANDIN_LEAF ??0CAmbientVoiceGainVisitor@@QAE@PAVCAmbientEmitter@@@Z (catalog CVtable_012b7bbc::CVtable_012b7bbc; names another function)
+00c44da0   RELOCATION_MATCH PASS   CVtable_012b7bbc
+00c47030   WARN STANDIN_LEAF ??0CAmbientTriggerVolumeVisitor@@QAE@PAVCAmbientSource@@@Z (catalog CVtable_012b7e60::CVtable_012b7e60; names another function)
+00c47030   RELOCATION_MATCH PASS   CVtable_012b7e60
+0121564c   RELOCATION_MATCH PASS   Unwind@0121564c
+
+WINS: 4
+  00c47210 RELOCATION_MATCH CAmbientSource::?UpdateChannels@CAmbientSource@@QAEXXZ
+  00c44da0 RELOCATION_MATCH CVtable_012b7bbc::??0CAmbientVoiceGainVisitor@@QAE@PAVCAmbientEmitter@@@Z
+  00c47030 RELOCATION_MATCH CVtable_012b7e60::??0CAmbientTriggerVolumeVisitor@@QAE@PAVCAmbientSource@@@Z
+  0121564c RELOCATION_MATCH _global::?UpdateTriggers@CAmbientSource@@QAEXXZ
+addr       parity           behav  name
+00c47260   WARN SHARED_HEADER_AVAILABLE PKCTRList (libpk/PKCTRList.h)
+00c47260   WARN RELOC_NAME: ??0CAmbientTriggerPlaceVisitor@@QAE@PAVCAmbientSource@@@Z -> 00c47010 labelled 'CVtable_012b7e58::CVtable_012b7e58'
+00c47260   RELOCATION_MATCH PASS   UpdateTriggers
+00c46ff0   WARN STANDIN_LEAF ??0CAmbientChannelUpdateVisitor@@QAE@PAVCAmbientSource@@@Z (catalog CVtable_012b7e50::CVtable_012b7e50; names another function)
+00c46ff0   RELOCATION_MATCH PASS   CVtable_012b7e50
+01215357   RELOCATION_MATCH PASS   Unwind@01215357
+0121565e   RELOCATION_MATCH PASS   Unwind@0121565e
+
+WINS: 4
+  00c47260 RELOCATION_MATCH CAmbientSource::?UpdateTriggers@CAmbientSource@@QAEXXZ
+  00c46ff0 RELOCATION_MATCH CVtable_012b7e50::??0CAmbientChannelUpdateVisitor@@QAE@PAVCAmbientSource@@@Z
+  01215357 RELOCATION_MATCH _global::?Finish@CAmbientEmitter@@QAEXXZ
+  0121565e RELOCATION_MATCH _global::?Finish@CAmbientSource@@QAEXXZ

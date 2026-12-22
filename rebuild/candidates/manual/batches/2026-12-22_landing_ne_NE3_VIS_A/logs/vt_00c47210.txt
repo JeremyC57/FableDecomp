@@ -1,0 +1,3 @@
+??_7CAmbientChannelUpdateVisitor@@6B@ retail vftable not found
+??_7CVtable_012b7e40@@6B@ retail vftable not found
+GATE2 BAD

@@ -1,0 +1,21 @@
+orphan check: 17 symbols to census (--symbols)
+orphan check: 2 landed candidate objects
+orphan check: preprocessor cache 2 hits, 0 preprocessed, 2 hits repeated in full, 0 differ
+orphan check: symbol cache 2 hits, 0 compiled ($S/orphan_cache)
+  ??0CAmbientChannelUpdateVisitor@@QAE@PAVCAmbientSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CAmbientTriggerPlaceVisitor@@QAE@PAVCAmbientSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CAmbientTriggerVolumeVisitor@@QAE@PAVCAmbientSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CAmbientVoiceGainVisitor@@QAE@PAVCAmbientEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAmbientChannelUpdateVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAmbientTriggerPlaceVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAmbientTriggerVolumeVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAmbientVoiceGainVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAmbientChannelUpdateVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAmbientTriggerPlaceVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAmbientTriggerVolumeVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAmbientVoiceGainVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaceAt@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CAmbientChannelUpdateVisitor@@UAEXPAVCAmbientChannel@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CAmbientTriggerPlaceVisitor@@UAEXPAVCAmbientTrigger@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CAmbientTriggerVolumeVisitor@@UAEXPAVCAmbientTrigger@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CAmbientVoiceGainVisitor@@UAEXPAVCPKVoiceHandle@@@Z: 0 landed objects define or reference it, 0 not cleared

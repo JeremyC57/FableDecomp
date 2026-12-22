@@ -1,0 +1,9 @@
+# leaf ?Finish@CAmbientSource@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CPKVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCPKVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPKVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	y	??1CVtable_012b7e60@@UAE@XZ
+EQ	EQ	00c47030	a	strong	18	18	y	y	??0CVtable_012b7e60@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCVtable_012b7e60@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L450
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Finish@CAmbientSource@@QAEXXZ

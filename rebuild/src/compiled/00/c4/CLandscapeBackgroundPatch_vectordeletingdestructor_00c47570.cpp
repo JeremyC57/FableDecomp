@@ -1,15 +1,15 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c47570@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c47570 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B7E58 (slot 1); the table's landed class name CVtable_012b7e58 is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c47560(); void* ScalarDeletingDestructor_00c47570(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c47570(unsigned flags) {
-    this->Dtor_00c47560();
-    if (flags & 1) ::operator delete(this);
-    return this;
+// CAmbientTriggerPlaceVisitor::`scalar deleting destructor'(unsigned int) -- calls the implicit destructor 0x00C47560, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCAmbientTriggerPlaceVisitor@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47570, 30 bytes, thiscall `ret 4`.
+// Identity: slot 1 of the vtable 0x012B7E58, whose slot 0 0x00C46F70 is CAmbientTriggerPlaceVisitor::Visit. libpk has no PDB or RTTI; the class name is descriptive.
+// Shape: /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+#include "libpk/CAmbientVisitors.h"
+
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the class's vtable and this row's leaf. File-local; never called.
+void* MakeOne(const CAmbientTriggerPlaceVisitor& other)
+{
+    return new CAmbientTriggerPlaceVisitor(other);
+}
 }

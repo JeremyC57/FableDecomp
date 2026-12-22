@@ -1,0 +1,10 @@
+# leaf ??0CAmbientVoiceGainVisitor@@QAE@PAVCAmbientEmitter@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b7bac@@UAE@XZ
+EQ	EQ	00c450d0	c	pickany	31	31	n	y	??_GCVtable_012b7bac@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b7bac@@QAE@XZ
+EQ	EQ	00c450a0	a2,b,c	pickany	7	7	n	y	??1CAmbientVoiceGainVisitor@@UAE@XZ
+EQ	EQ	00c450b0	b,c	pickany	30	30	n	y	??_GCAmbientVoiceGainVisitor@@UAEPAXI@Z
+EQ_AMBIG	EQ	00c44e30	b	strong	72	72	n	n	?Finish@CAmbientEmitter@@QAEXXZ
+EQ_AMBIG	NEQ	01215357	c	strong	72	8	n	n	?Finish@CAmbientEmitter@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L541
+EQ	EQ	0121535f	a2	static	10	-	n	n	__ehhandler$?Finish@CAmbientEmitter@@QAEXXZ

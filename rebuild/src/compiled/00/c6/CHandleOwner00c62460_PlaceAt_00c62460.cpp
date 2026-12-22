@@ -1,35 +1,32 @@
-// CHandleOwner_00c62460::PlaceAt(SContext* context) -- when the handle at +8 is not negative, add this owner's offset (+0xc) to the context target's position (+0x14 of the object at +0; C3DVector operator+ @ 0x00C257E0, `__fastcall` with the hidden result in ecx) and hand the handle and the position to the context's table (0x00C62440, a member getter) through virtual slot 27
+// CAmbientTrigger::PlaceAt(CAmbientSource* source) -- when the trigger plays (handle not negative), set its voice to the owner position plus the trigger's offset, through slot 27 (+0x6C) of the event table
+// Leaf: ?PlaceAt@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62460, length 96 bytes.
 // The chunk label "CItem::GetItemThings" is propagated; named by its effect. Shape: a 0x18-byte frame (the sum temporary at +8, the named position at +0x14), `ret 4`.
+// Identity: the only caller is slot 0 0x00C46F70 of the visitor that CAmbientSource::UpdateTriggers 0x00C47260 sends over the trigger list; sibling of CAmbientTrigger::UpdateVolume 0x00C624C0 (same +0x08 handle and +0x0C offset).
 #include "engine/C3DVector.h"
-C3DVector __fastcall Add_00c257e0(const C3DVector& a, const C3DVector& b);   // 0x00C257E0 (labelled "CQuadric::operator+=")
-struct CHandleTable_00c62460 {
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026();
-    virtual void Place(long handle, const C3DVector* position);   // slot 27 (+0x6c)
+#include "libpk/CAmbientTrigger.h"
+
+C3DVector __fastcall operator+(const C3DVector& a, const C3DVector& b);   // 0x00C257E0
+class CHandleTable { public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+    virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
+    virtual void SetPosition(long handle, const C3DVector* position);   // slot 27 (+0x6C)
 };
-struct STarget_00c62460 {
+struct CAmbientOwner_00c62530 {
     unsigned char _pad[0x14];
     C3DVector     m_position;                      // +0x14
 };
-struct SContext_00c62460 {
-    STarget_00c62460* m_pTarget;                   // +0x00
-};
-struct CHandleOwner_00c62460 {
-    unsigned char _pad[8];
-    long          m_handle;                        // +0x08
-    C3DVector     m_offset;                        // +0x0c
-    CHandleTable_00c62460* GetHandleTable(SContext_00c62460* context);   // 0x00C62440 (labelled "CRegion::SetMiniMapRegionExitTextOffsetY")
-    void PlaceAt(SContext_00c62460* context);
+class CAmbientSource { public:
+    CAmbientOwner_00c62530* m_pOwner;              // +0x00
 };
 
-void CHandleOwner_00c62460::PlaceAt(SContext_00c62460* context)
+void CAmbientTrigger::PlaceAt(CAmbientSource* source)
 {
     if (m_handle >= 0) {
-        C3DVector sum = Add_00c257e0(m_offset, context->m_pTarget->m_position);
+        C3DVector sum = operator+(*reinterpret_cast<const C3DVector*>(m_offset), source->m_pOwner->m_position);   // the free operator, not the class's member
         C3DVector position(sum);                   // the sum then its copy (both on the frame)
-        GetHandleTable(context)->Place(m_handle, &position);
+        GetHandleTable(source)->SetPosition(m_handle, &position);
     }
 }

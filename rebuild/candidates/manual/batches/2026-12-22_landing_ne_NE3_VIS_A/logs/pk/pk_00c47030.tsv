@@ -1,0 +1,10 @@
+# leaf ??0CAmbientTriggerVolumeVisitor@@QAE@PAVCAmbientSource@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b7e48@@UAE@XZ
+EQ	EQ	00c47590	c	pickany	31	31	n	y	??_GCVtable_012b7e48@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b7e48@@QAE@XZ
+EQ	EQ	00c475b0	a2,b,c	pickany	7	7	n	y	??1CAmbientTriggerVolumeVisitor@@UAE@XZ
+EQ	EQ	00c475c0	b,c	pickany	30	30	n	y	??_GCAmbientTriggerVolumeVisitor@@UAEPAXI@Z
+EQ_AMBIG	EQ	00c472b0	b	strong	72	72	n	n	?Finish@CAmbientSource@@QAEXXZ
+EQ_AMBIG	NEQ	0121565e	c	strong	72	8	n	n	?Finish@CAmbientSource@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L557
+EQ	EQ	01215666	a2	static	10	-	n	n	__ehhandler$?Finish@CAmbientSource@@QAEXXZ

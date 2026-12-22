@@ -56026,6 +56026,7 @@ $catalog = @(
         Module = 'CVtable_012b7e60'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c475c0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c475c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c475c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -82534,6 +82535,7 @@ $catalog = @(
         Module = 'CVtable_012b7bbc'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c450b0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c450b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c450b0'
     }
     [pscustomobject]@{
@@ -82570,6 +82572,7 @@ $catalog = @(
         Module = 'CVtable_012b7e50'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47520.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47520_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c47520'
     }
     [pscustomobject]@{
@@ -82577,6 +82580,7 @@ $catalog = @(
         Module = 'CVtable_012b7e58'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47570.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47570_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c47570'
     }
     [pscustomobject]@{
@@ -122544,6 +122548,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c4/CBase_CBase_00c450a0.cpp'
         TestSource = '00/c4/CBase_CBase_00c450a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c450a0'
     }
     [pscustomobject]@{
@@ -122609,6 +122614,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c4/CBase_CBase_00c47510.cpp'
         TestSource = '00/c4/CBase_CBase_00c47510_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c47510'
     }
     [pscustomobject]@{
@@ -122616,6 +122622,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c4/CBase_CBase_00c47560.cpp'
         TestSource = '00/c4/CBase_CBase_00c47560_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c47560'
     }
     [pscustomobject]@{
@@ -122623,6 +122630,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c4/CBase_CBase_00c475b0.cpp'
         TestSource = '00/c4/CBase_CBase_00c475b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c475b0'
     }
     [pscustomobject]@{
@@ -154294,6 +154302,7 @@ $catalog = @(
         Module = 'CVtable_012b7bbc'
         Source = '00/c4/CVtable012b7bbc_CVtable012b7bbc_00c44da0.cpp'
         TestSource = '00/c4/CVtable012b7bbc_CVtable012b7bbc_00c44da0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c44da0_TEST PASS'
     }
     [pscustomobject]@{
@@ -154301,6 +154310,7 @@ $catalog = @(
         Module = 'CVtable_012b7e50'
         Source = '00/c4/CVtable012b7e50_CVtable012b7e50_00c46ff0.cpp'
         TestSource = '00/c4/CVtable012b7e50_CVtable012b7e50_00c46ff0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c46ff0_TEST PASS'
     }
     [pscustomobject]@{
@@ -154308,6 +154318,7 @@ $catalog = @(
         Module = 'CVtable_012b7e58'
         Source = '00/c4/CVtable012b7e58_CVtable012b7e58_00c47010.cpp'
         TestSource = '00/c4/CVtable012b7e58_CVtable012b7e58_00c47010_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c47010_TEST PASS'
     }
     [pscustomobject]@{
@@ -154315,6 +154326,7 @@ $catalog = @(
         Module = 'CVtable_012b7e60'
         Source = '00/c4/CVtable012b7e60_CVtable012b7e60_00c47030.cpp'
         TestSource = '00/c4/CVtable012b7e60_CVtable012b7e60_00c47030_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c47030_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,10 @@
+# leaf ??0CAmbientChannelUpdateVisitor@@QAE@PAVCAmbientSource@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b7e40@@UAE@XZ
+EQ	EQ	00c47540	c	pickany	31	31	n	y	??_GCVtable_012b7e40@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b7e40@@QAE@XZ
+EQ	EQ	00c47510	a2,b,c	pickany	7	7	n	y	??1CAmbientChannelUpdateVisitor@@UAE@XZ
+EQ	EQ	00c47520	b,c	pickany	30	30	n	y	??_GCAmbientChannelUpdateVisitor@@UAEPAXI@Z
+EQ_AMBIG	EQ	00c47210	b	strong	72	72	n	n	?UpdateChannels@CAmbientSource@@QAEXXZ
+EQ_AMBIG	NEQ	0121563a	c	strong	72	8	n	n	?UpdateChannels@CAmbientSource@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L557
+EQ	EQ	01215642	a2	static	10	-	n	n	__ehhandler$?UpdateChannels@CAmbientSource@@QAEXXZ

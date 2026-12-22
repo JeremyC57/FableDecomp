@@ -1,0 +1,31 @@
+moves 28 expected 28
+
+MOVE	00c257e0	split_unknown	->	agree_unverified	1	??H@YI?AVC3DVector@@ABV0@0@Z
+MOVE	00c44c40	standin	->	agree_descriptive	1	?Visit@CAmbientVoiceGainVisitor@@UAEXPAVCPKVoiceHandle@@@Z
+MOVE	00c44da0	standin	->	agree_descriptive	1	??0CAmbientVoiceGainVisitor@@QAE@PAVCAmbientEmitter@@@Z
+MOVE	00c450a0	split_unknown	->	agree_descriptive	1	??1CAmbientVoiceGainVisitor@@UAE@XZ
+MOVE	00c450b0	generated_linkonly	->	agree_descriptive	1	??_GCAmbientVoiceGainVisitor@@UAEPAXI@Z
+MOVE	00c46f60	standin	->	agree_descriptive	1	?Visit@CAmbientChannelUpdateVisitor@@UAEXPAVCAmbientChannel@@@Z
+MOVE	00c46f70	standin	->	agree_descriptive	1	?Visit@CAmbientTriggerPlaceVisitor@@UAEXPAVCAmbientTrigger@@@Z
+MOVE	00c46f80	standin	->	agree_descriptive	1	?Visit@CAmbientTriggerVolumeVisitor@@UAEXPAVCAmbientTrigger@@@Z
+MOVE	00c46ff0	standin	->	agree_descriptive	1	??0CAmbientChannelUpdateVisitor@@QAE@PAVCAmbientSource@@@Z
+MOVE	00c47010	standin	->	agree_descriptive	1	??0CAmbientTriggerPlaceVisitor@@QAE@PAVCAmbientSource@@@Z
+MOVE	00c47030	standin	->	agree_descriptive	1	??0CAmbientTriggerVolumeVisitor@@QAE@PAVCAmbientSource@@@Z
+MOVE	00c47510	split_unknown	->	agree_descriptive	1	??1CAmbientChannelUpdateVisitor@@UAE@XZ
+MOVE	00c47520	generated_linkonly	->	agree_descriptive	1	??_GCAmbientChannelUpdateVisitor@@UAEPAXI@Z
+MOVE	00c47560	split_unknown	->	agree_descriptive	1	??1CAmbientTriggerPlaceVisitor@@UAE@XZ
+MOVE	00c47570	generated_linkonly	->	agree_descriptive	1	??_GCAmbientTriggerPlaceVisitor@@UAEPAXI@Z
+MOVE	00c475b0	split_unknown	->	agree_descriptive	1	??1CAmbientTriggerVolumeVisitor@@UAE@XZ
+MOVE	00c475c0	generated_linkonly	->	agree_descriptive	1	??_GCAmbientTriggerVolumeVisitor@@UAEPAXI@Z
+MOVE	00c61f60	split_unknown	->	agree_descriptive	1	?UpdateScaledParameter@CPKVoiceHandle@@QAEXPAVCAmbientEmitter@@@Z
+MOVE	00c621b0	split_unknown	->	agree_descriptive	1	?Update@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z
+MOVE	00c62460	split_unknown	->	agree_descriptive	1	?PlaceAt@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+MOVE	00c624c0	split_unknown	->	agree_descriptive	1	?UpdateVolume@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+MOVE	012b7bac	split_unknown	->	standin	1	
+MOVE	012b7bbc	standin	->	agree_descriptive	1	
+MOVE	012b7e40	split_unknown	->	standin	1	
+MOVE	012b7e48	split_unknown	->	standin	1	
+MOVE	012b7e50	standin	->	agree_descriptive	1	
+MOVE	012b7e58	standin	->	agree_descriptive	1	
+MOVE	012b7e60	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

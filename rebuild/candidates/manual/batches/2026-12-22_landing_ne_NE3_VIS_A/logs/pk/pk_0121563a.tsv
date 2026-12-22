@@ -1,0 +1,9 @@
+# leaf ?UpdateChannels@CAmbientSource@@QAEXXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b7e40@@UAE@XZ
+EQ	EQ	00c47540	c	pickany	31	31	n	y	??_GCVtable_012b7e40@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b7e40@@QAE@XZ
+EQ	EQ	00c47510	a,a2,b,c	pickany	7	7	y	y	??1CAmbientChannelUpdateVisitor@@UAE@XZ
+EQ	EQ	00c46ff0	b,c	strong	18	18	y	y	??0CAmbientChannelUpdateVisitor@@QAE@PAVCAmbientSource@@@Z
+EQ	EQ	00c47520	b,c	pickany	30	30	n	y	??_GCAmbientChannelUpdateVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L557
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateChannels@CAmbientSource@@QAEXXZ

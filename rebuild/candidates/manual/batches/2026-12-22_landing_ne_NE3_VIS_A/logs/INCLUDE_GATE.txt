@@ -1,0 +1,9 @@
+includer	00c44da0	rebuild/src/compiled/00/c4/CVtable012b7bbc_CVtable012b7bbc_00c44da0.cpp	../src/compiled/00/c4/CAmbientEmitter_Finish_00c44e30.cpp	rebuild/src/compiled/00/c4/CAmbientEmitter_Finish_00c44e30.cpp	carried
+includer	00c46ff0	rebuild/src/compiled/00/c4/CVtable012b7e50_CVtable012b7e50_00c46ff0.cpp	../src/compiled/00/c4/CAmbientSource_UpdateChannels_00c47210.cpp	rebuild/src/compiled/00/c4/CAmbientSource_UpdateChannels_00c47210.cpp	carried
+includer	00c47010	rebuild/src/compiled/00/c4/CVtable012b7e58_CVtable012b7e58_00c47010.cpp	../src/compiled/00/c4/CAmbientSource_UpdateTriggers_00c47260.cpp	rebuild/src/compiled/00/c4/CAmbientSource_UpdateTriggers_00c47260.cpp	carried
+includer	00c47030	rebuild/src/compiled/00/c4/CVtable012b7e60_CVtable012b7e60_00c47030.cpp	../src/compiled/00/c4/CAmbientSource_Finish_00c472b0.cpp	rebuild/src/compiled/00/c4/CAmbientSource_Finish_00c472b0.cpp	carried
+includer	01215357	rebuild/src/compiled/01/21/global_Unwind01215357_01215357.cpp	../src/compiled/00/c4/CAmbientEmitter_Finish_00c44e30.cpp	rebuild/src/compiled/00/c4/CAmbientEmitter_Finish_00c44e30.cpp	carried
+includer	0121563a	rebuild/src/compiled/01/21/global_Unwind0121563a_0121563a.cpp	../src/compiled/00/c4/CAmbientSource_UpdateChannels_00c47210.cpp	rebuild/src/compiled/00/c4/CAmbientSource_UpdateChannels_00c47210.cpp	carried
+includer	0121564c	rebuild/src/compiled/01/21/global_Unwind0121564c_0121564c.cpp	../src/compiled/00/c4/CAmbientSource_UpdateTriggers_00c47260.cpp	rebuild/src/compiled/00/c4/CAmbientSource_UpdateTriggers_00c47260.cpp	carried
+includer	0121565e	rebuild/src/compiled/01/21/global_Unwind0121565e_0121565e.cpp	../src/compiled/00/c4/CAmbientSource_Finish_00c472b0.cpp	rebuild/src/compiled/00/c4/CAmbientSource_Finish_00c472b0.cpp	carried
+include_gate: 33 changed path(s), 8 includer line(s) (0 not carried, 0 flags_differ); 8 src/compiled include(s) checked in 52 file(s)

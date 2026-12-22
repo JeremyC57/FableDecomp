@@ -1,23 +1,25 @@
-// CClass_00c44c40::ForwardMember_00c44c40(CTarget*) -- calls the target's method @ 0x00C61F60 with the member at +0x4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44C40, oracle length 16 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
+// CAmbientVoiceGainVisitor::Visit(CPKVoiceHandle*) -- calls CPKVoiceHandle::UpdateScaledParameter with the emitter that sent the visitor
+// Leaf: ?Visit@CAmbientVoiceGainVisitor@@UAEXPAVCPKVoiceHandle@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C44C40, 16 bytes, thiscall `ret 4`.
 // Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov ecx, dword ptr [esp + 4] ; push eax ; call 0xc61f60 ; ret 4
-// Tiny-body shape `ForwardMember` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CTarget {
-    void Receive_00c61f60(long value);              // 0x00C61F60
-};
+// Identity: slot 0 of the vtable 0x012B7BBC; CAmbientEmitter::Finish 0x00C44E30 builds the visitor with itself and hands it to its list. Callee: CPKVoiceHandle::UpdateScaledParameter 0x00C61F60.
+//   libpk has no PDB or RTTI; the class name is descriptive.
+#define FABLE_RETAIL_AMBIENT_HANDLE_GAIN_PASS33
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#define FABLE_RETAIL_AMBIENT_EVENT_PASS32
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CAmbientEvent.h"
+#include "libpk/CAmbientVisitors.h"
 
-struct CClass_00c44c40 {
-    unsigned char _pad[0x4];
-    long m_value;                          // +0x4
-    void ForwardMember_00c44c40(CTarget* target);
-};
-
-void CClass_00c44c40::ForwardMember_00c44c40(CTarget* target)
+void CAmbientVoiceGainVisitor::Visit(CPKVoiceHandle* handle)
 {
-    target->Receive_00c61f60(m_value);
+    handle->UpdateScaledParameter(m_pEmitter);
 }

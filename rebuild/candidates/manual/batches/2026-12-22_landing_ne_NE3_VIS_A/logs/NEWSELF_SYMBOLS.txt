@@ -1,0 +1,17 @@
+??0CAmbientChannelUpdateVisitor@@QAE@PAVCAmbientSource@@@Z
+??0CAmbientTriggerPlaceVisitor@@QAE@PAVCAmbientSource@@@Z
+??0CAmbientTriggerVolumeVisitor@@QAE@PAVCAmbientSource@@@Z
+??0CAmbientVoiceGainVisitor@@QAE@PAVCAmbientEmitter@@@Z
+??1CAmbientChannelUpdateVisitor@@UAE@XZ
+??1CAmbientTriggerPlaceVisitor@@UAE@XZ
+??1CAmbientTriggerVolumeVisitor@@UAE@XZ
+??1CAmbientVoiceGainVisitor@@UAE@XZ
+??_GCAmbientChannelUpdateVisitor@@UAEPAXI@Z
+??_GCAmbientTriggerPlaceVisitor@@UAEPAXI@Z
+??_GCAmbientTriggerVolumeVisitor@@UAEPAXI@Z
+??_GCAmbientVoiceGainVisitor@@UAEPAXI@Z
+?PlaceAt@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+?Visit@CAmbientChannelUpdateVisitor@@UAEXPAVCAmbientChannel@@@Z
+?Visit@CAmbientTriggerPlaceVisitor@@UAEXPAVCAmbientTrigger@@@Z
+?Visit@CAmbientTriggerVolumeVisitor@@UAEXPAVCAmbientTrigger@@@Z
+?Visit@CAmbientVoiceGainVisitor@@UAEXPAVCPKVoiceHandle@@@Z

@@ -1,0 +1,7 @@
+# leaf ??1CAmbientChannelUpdateVisitor@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b7e40@@UAE@XZ
+EQ	EQ	00c47540	c	pickany	31	31	n	y	??_GCVtable_012b7e40@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CVtable_012b7e40@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CAmbientChannelUpdateVisitor@@QAE@ABU0@@Z
+EQ	EQ	00c47520	b,c	pickany	30	30	n	n	??_GCAmbientChannelUpdateVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?MakeOne@?A0x53a5704c@@YAPAXABUCAmbientChannelUpdateVisitor@@@Z
