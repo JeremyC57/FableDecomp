@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c3c360	HAND	binding	binding	respell_existing_model	_CodaMalloc	00c3e640	
+00c3e640	HAND	self	self	respell_existing_model	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	00c3e640,00c40750	
+01215100	HAND	self	self	respell_existing_model	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	01215100	
+00c54090	HAND	binding	binding	respell_existing_model	??0CSalSwReverb@@QAE@XZ	00c3e640	

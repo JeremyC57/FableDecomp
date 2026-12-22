@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00c3e640	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	one-source:gamecoda-sdk	GameCODA 2.10 SDK CODAApi.lib, SalPlatform.obj, defines the symbol; its body allocates with CodaMalloc and calls ??0CSalSwReverb@@QAE@XZ, as retail does (0x00C3C360, 0x00C54090); called by CCodaEnvironment::Create 0x00C40750, whose SDK body calls it by this name

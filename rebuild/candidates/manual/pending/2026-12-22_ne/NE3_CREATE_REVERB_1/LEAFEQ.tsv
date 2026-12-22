@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c3e640	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	??2IRenderer_00c3e640@@SAPAXI@Z	_CodaMalloc
+00c3e640	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	??0IRenderer_00c3e640@@QAE@XZ	??0CSalSwReverb@@QAE@XZ
+00c3e640	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	__ehhandler$?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	__ehhandler$?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z
+01215100	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	__ehhandler$?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	__ehhandler$?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z
+01215100	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	??2IRenderer_00c3e640@@SAPAXI@Z	_CodaMalloc
+01215100	?InitializeRenderer@CAIStateGroupBase_00c3e640@@QAEJPAPAUIRenderer_00c3e640@@@Z	?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z	??0IRenderer_00c3e640@@QAE@XZ	??0CSalSwReverb@@QAE@XZ
