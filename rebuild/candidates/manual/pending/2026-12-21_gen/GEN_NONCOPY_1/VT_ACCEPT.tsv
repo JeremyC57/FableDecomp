@@ -1,0 +1,6 @@
+address	verdict
+00687050	GATE2 BAD (the parent unit 0x00686830's own verdict: the row is that unit; the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; logs/vt_00687050.expected)
+00a19c00	GATE2 BAD (the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; logs/vt_00a19c00.expected)
+00aa8d50	GATE2 BAD (the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; logs/vt_00aa8d50.expected)
+00ac6ae0	GATE2 BAD (the row-local model declares fewer slots than retail's table (RETAIL_LONGER / RTTI_SLOTS), every slot it declares reads OK; logs/vt_00ac6ae0.expected)
+00415940	GATE2 BAD (multiple inheritance, read by hand. CGameComponent main table 0x0122ECB0: locator 0x0132CFC8, type CGameComponent, offset 0; slots 0x00415940, 0x00415920, 0x00BFEA08, 0x00BFEA08, 0x00415930. Its CDeviceResetCallback table 0x0122ECA4: locator 0x0132CF78, type CGameComponent, offset 4, the mdisp of CDeviceResetCallback in the hierarchy; both slots 0x00BFEA08. Every slot agrees. CGameComponent_Concrete is the unit's scaffolding class without a table in retail; logs/vt_00415940.expected)

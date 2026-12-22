@@ -1,0 +1,6 @@
+00415940.obj ??_7CDeviceResetCallback@@6B@ retail 0122de50 slots 2 OK notes 0
+??_7CGameComponent@@6BCBaseClassNonCopyable@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CGameComponent@@6BCDeviceResetCallback@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CGameComponent_Concrete@@6BCBaseClassNonCopyable@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CGameComponent_Concrete@@6BCDeviceResetCallback@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD
