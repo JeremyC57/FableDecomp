@@ -1,0 +1,5 @@
+address	class	header
+00af6f90	CComponentInstance	engine/CComponentInstance.h
+00af2c50	CVectorMap	engine/CVectorMap.h
+00af2c50	CParticleUpdateParameters	engine/NParticleEngine_CParticleUpdateParameters.h
+00b05890	CParticleUpdateParameters	engine/NParticleEngine_CParticleUpdateParameters.h
