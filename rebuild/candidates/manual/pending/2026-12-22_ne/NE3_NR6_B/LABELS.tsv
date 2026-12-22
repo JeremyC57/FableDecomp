@@ -1,9 +1,0 @@
-address	name	evidence
-00453327	std::vector<CLensFlareElementDef>::~vector<CLensFlareElementDef>	the row's own symbol in this kit (Leaf line, self_symbols.tsv)
-0045334a	std::vector<CEngineLocalDetailLayerDef>::~vector<CEngineLocalDetailLayerDef>	the row's own symbol in this kit (Leaf line, self_symbols.tsv)
-004df907	std::vector<CShopItemDef>::~vector<CShopItemDef>	the row's own symbol in this kit (Leaf line, self_symbols.tsv)
-004e1b08	std::vector<std::pair<CIntelligentPointer<CThing>, long>>::~vector<std::pair<CIntelligentPointer<CThing>, long>>	the row's own symbol in this kit (Leaf line, self_symbols.tsv)
-004e40a0	std::vector<CCountedPointer<CTCLightningNode::CLightningBranch>>::~vector<CCountedPointer<CTCLightningNode::CLightningBranch>>	the row's own symbol in this kit (Leaf line, self_symbols.tsv)
-008ee900	Mass::~Mass	the row's own symbol in this kit (Leaf line, self_symbols.tsv)
-00a11810	CPhysicsMeshObject::GetAllDummyObjectNames	the row's own symbol in this kit (Leaf line, self_symbols.tsv)
-00aad110	CWaveLoader::CWaveLoader	the row's own symbol in this kit (Leaf line, self_symbols.tsv)
