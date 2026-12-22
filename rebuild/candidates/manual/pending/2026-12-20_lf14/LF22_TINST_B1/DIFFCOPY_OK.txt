@@ -1,0 +1,4 @@
+Reviewed 2026-12-22 (coordinator, all seven objects compiled at HEAD / from the kit and read):
+- ??A?$vector@VCCharString@@..@std@@ (0x00429A79): the kit's copy is retail's 12 bytes. Landed 0x00433273, 0x0057E2F1 and 0x005F6E40 emit a 15-byte copy (ebp frame) under this name at HEAD already.
+- ?erase@?$list@PAVCComponent@NUISystem@@..@std@@ (0x00429B52): the kit's copy is retail's 32 bytes. Landed 0x00531EC0 and 0x00534D30 emit a 34-byte copy (cleanup after _free) under this name at HEAD already.
+No section of those five objects references its own copy, no kit file changes those rows, and both homes come first in catalog order. The debt is theirs, not the kit's.
