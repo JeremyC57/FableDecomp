@@ -7228,7 +7228,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0046f68c'
-        Module = '_global'
+        Module = 'std::vector<CLensFlareElementDef>'
         Source = '00/46/global_OnReadFinished_0046f68c.cpp'
         TestSource = '00/46/global_OnReadFinished_0046f68c_test.cpp'
         PassPattern = 'PASS_0046f68c'
@@ -7494,7 +7494,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00460d67'
-        Module = '_global'
+        Module = 'std::vector<CAtmosBankEntry>'
         Source = '00/46/global_OnReadFinished_00460d67.cpp'
         TestSource = '00/46/global_OnReadFinished_00460d67_test.cpp'
         PassPattern = 'PASS_00460d67'
@@ -7515,7 +7515,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0046131b'
-        Module = '_global'
+        Module = 'std::vector<CObjectFamilyEntry>'
         Source = '00/46/global_OnReadFinished_0046131b.cpp'
         TestSource = '00/46/global_OnReadFinished_0046131b_test.cpp'
         PassPattern = 'OK_0046131b'
@@ -17505,14 +17505,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00478469'
-        Module = '_global'
+        Module = 'std::vector<CAppearanceModifierScalingDef>'
         Source = '00/47/CActiveFile_OnReadFinished_00478469.cpp'
         TestSource = '00/47/CActiveFile_OnReadFinished_00478469_test.cpp'
         PassPattern = 'AUTO_TINY_00478469_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004786ac'
-        Module = '_global'
+        Module = 'std::vector<CAbilityTrackDef>'
         Source = '00/47/CActiveFile_OnReadFinished_004786ac.cpp'
         TestSource = '00/47/CActiveFile_OnReadFinished_004786ac_test.cpp'
         PassPattern = 'AUTO_TINY_004786ac_TEST PASS'
@@ -21064,7 +21064,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006568cf'
-        Module = '_global'
+        Module = 'std::vector<std::pair<C3DVector,CCharString> >'
         Source = '00/65/CActiveFile_OnReadFinished_006568cf.cpp'
         TestSource = '00/65/CActiveFile_OnReadFinished_006568cf_test.cpp'
         PassPattern = 'AUTO_TINY_006568cf_TEST PASS'
@@ -21174,7 +21174,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007890c7'
-        Module = '_global'
+        Module = 'std::vector<std::pair<CIntelligentPointer<CThing>,long> >'
         Source = '00/78/CActiveFile_OnReadFinished_007890c7.cpp'
         TestSource = '00/78/CActiveFile_OnReadFinished_007890c7_test.cpp'
         PassPattern = 'AUTO_TINY_007890c7_TEST PASS'
@@ -48498,7 +48498,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00478a02'
-        Module = '_global'
+        Module = 'std::vector<CAbilityTrackLevelDef>'
         Source = '00/47/CActiveFile_OnReadFinished_00478a02.cpp'
         TestSource = '00/47/CActiveFile_OnReadFinished_00478a02_test.cpp'
         PassPattern = 'ONREADFINISHED_OK'
@@ -74478,14 +74478,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042b636'
-        Module = '_global'
+        Module = 'std::list<NUISystem::CActionParam*,std::allocator<NUISystem::CActionParam*>_>'
         Source = '00/42/global_CalcStringLength_0042b636.cpp'
         TestSource = '00/42/global_CalcStringLength_0042b636_test.cpp'
         PassPattern = 'PASS_0042b636'
     }
     [pscustomobject]@{
         Address = '0042b677'
-        Module = '_global'
+        Module = 'std::list<long,std::allocator<long>_>'
         Source = '00/42/global_CalcStringLength_0042b677.cpp'
         TestSource = '00/42/global_CalcStringLength_0042b677_test.cpp'
         PassPattern = 'PASS_0042b677'
@@ -91094,7 +91094,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e1bfb'
-        Module = '_global'
+        Module = 'std::vector<std::pair<CCharString,CTCBase::CRegisteredTCInfo> >'
         Source = '00/4e/CActiveFile_OnReadFinished_004e1bfb.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004e1bfb_test.cpp'
         PassPattern = 'PASS_004e1bfb'
@@ -274603,23 +274603,23 @@ $catalog = @(
         Module = 'std::vector<CAppearanceModifierScalingDef>'
         Source = '00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d.cpp'
         TestSource = '00/47/VectorCAppearanceModifierScalingDef_Assign_0047832d_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '0047832d_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0047857d'
-        Module = 'Vector<CAbilityTrackDef>'
+        Module = 'std::vector<CAbilityTrackDef>'
         Source = '00/47/VectorCAbilityTrackDef_Assign_0047857d.cpp'
         TestSource = '00/47/VectorCAbilityTrackDef_Assign_0047857d_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '0047857d_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004788ca'
-        Module = 'Vector<CAbilityTrackLevelDef>'
+        Module = 'std::vector<CAbilityTrackLevelDef>'
         Source = '00/47/VectorCAbilityTrackLevelDef_Assign_004788ca.cpp'
         TestSource = '00/47/VectorCAbilityTrackLevelDef_Assign_004788ca_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '004788ca_TEST PASS'
     }
     [pscustomobject]@{

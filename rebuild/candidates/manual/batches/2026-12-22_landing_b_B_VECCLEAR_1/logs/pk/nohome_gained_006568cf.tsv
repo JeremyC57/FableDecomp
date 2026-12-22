@@ -1,0 +1,4 @@
+??$_Destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0@Z
+??$__destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@U12@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@00@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@QAEXPAU?$pair@VC3DVector@@VCCharString@@@2@I@Z

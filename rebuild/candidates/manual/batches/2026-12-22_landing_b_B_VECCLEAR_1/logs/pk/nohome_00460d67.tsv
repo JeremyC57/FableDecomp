@@ -1,0 +1,6 @@
+??$_Destroy@PAVCAtmosBankEntry@@@std@@YAXPAVCAtmosBankEntry@@0@Z
+??$_Destroy@VCAtmosBankEntry@@@std@@YAXPAVCAtmosBankEntry@@@Z
+??$__destroy@PAVCAtmosBankEntry@@V1@@std@@YAXPAVCAtmosBankEntry@@00@Z
+??$__destroy_aux@PAVCAtmosBankEntry@@@std@@YAXPAVCAtmosBankEntry@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCAtmosBankEntry@@@std@@QAEXPAVCAtmosBankEntry@@I@Z

@@ -1,70 +1,60 @@
-#include "rebuild_abi.h"
+// Behaviour test for 0x0046F68C std::vector<CLensFlareElementDef>::_M_clear(): the elements are destroyed as one range (first, last), then the block is freed once, and an empty vector frees nothing.
+// Links with the row's object: the member is declared only; the range destroy and free is the hooked stub below.
 #include <stdio.h>
 
-struct CActiveFileReader;
+static int g_hook = 0;                       // the run-time library frees blocks of its own before main
+static int g_frees = 0;
+static void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
 
-struct CActiveFile
-{
-    CActiveFileReader* m_reader; // +0x00
-    fable_i32          m_status; // +0x04
+class CLensFlareElementDef;
+namespace std {
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_clear();
+};
+template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator, _ForwardIterator, const __false_type&);
+}
+typedef CLensFlareElementDef Element;
+
+static int g_ranges = 0;
+static void* g_first = 0;
+static void* g_last = 0;
+namespace std {
+template <> void __fastcall __destroy_aux<Element*>(Element* first, Element* last, const __false_type&) { ++g_ranges; g_first = first; g_last = last; if (g_frees) g_ranges = 100; }
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    void Clear() { _M_clear(); }
 };
 
-extern void FABLE_FASTCALL CActiveFile_OnReadFinished(CActiveFile* thisptr);
-
-// ---- captured effects ----
-static int   g_notifyCalls  = 0;
-static fable_i32 g_seenStatus = 0;
-static void* g_notifyThis   = 0;
-static int   g_releaseCalls = 0;
-static void* g_releasedPtr  = 0;
-
-void FABLE_FASTCALL CActiveFileReader_Notify(CActiveFileReader* thisptr,
-                                             fable_i32 status,
-                                             fable_u8* outByte)
+int main()
 {
-    g_notifyCalls++;
-    g_seenStatus = status;
-    g_notifyThis = (void*)thisptr;
-    if (outByte)
-        *outByte = 0xAB;
-}
+    static char block[64];
+    CTestVector v;
+    g_hook = 1;
+    v._M_start = (Element*)block;
+    v._M_finish = (Element*)(block + 48);
+    v._M_end_of_storage = (Element*)(block + 64);
+    v.Clear();
+    if (g_ranges != 1 || g_first != block || g_last != block + 48) { printf("FAIL range %d\n", g_ranges); return 1; }   // before the free
+    if (g_frees != 1 || g_freed != block) { printf("FAIL free %d\n", g_frees); return 1; }
 
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* reader_v)
-{
-    if (!g_free_hook) return;
-    CActiveFileReader* reader = (CActiveFileReader*)reader_v;
-    g_releaseCalls++;
-    g_releasedPtr = (void*)reader;
-}
-
-int main(void)
-{
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    // Case A: reader non-null -> notify + release both fire.
-    CActiveFile a;
-    a.m_reader = (CActiveFileReader*)0x12345678;
-    a.m_status = 7;
-    CActiveFile_OnReadFinished(&a);
-
-    // Case B: reader null -> notify fires, release does NOT.
-    CActiveFile b;
-    b.m_reader = 0;
-    b.m_status = 99;
-    CActiveFile_OnReadFinished(&b);
-
-    if (g_notifyCalls == 2 &&
-        g_seenStatus == 99 &&
-        g_notifyThis == (void*)0 &&
-        g_releaseCalls == 1 &&
-        g_releasedPtr == (void*)0x12345678)
-    {
-        printf("PASS_0046f68c\n");
-    }
-    else
-    {
-        printf("FAIL_0046f68c calls=%d status=%d rel=%d\n",
-               g_notifyCalls, (int)g_seenStatus, g_releaseCalls);
-    }
+    g_frees = 0;
+    g_ranges = 0;
+    v._M_start = 0;                          // no block
+    v._M_finish = 0;
+    v.Clear();
+    if (g_frees != 0) { printf("FAIL empty %d\n", g_frees); return 1; }
+    if (g_ranges != 1 || g_first != 0 || g_last != 0) { printf("FAIL empty range %d\n", g_ranges); return 1; }
+    g_hook = 0;
+    printf("PASS_0046f68c\n");
     return 0;
 }

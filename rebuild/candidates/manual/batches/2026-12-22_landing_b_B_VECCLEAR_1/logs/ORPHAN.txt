@@ -1,0 +1,32 @@
+orphan check: 27 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14359 live self addresses added)
+orphan check: 27 symbols lose their last address
+orphan check: 28436 landed candidate objects
+orphan check: preprocessor cache 23537 hits, 4899 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28397 hits, 39 compiled ($S/orphan_cache)
+  ??0CAbilityTrackLevelDefVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CAbilityTrackLevelDefVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ActiveFile_Dispatch@@YIXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateCopy@?$Vector@VCAbilityTrackDef@@@@QAEPAVCAbilityTrackDef@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateCopy@?$Vector@VCAbilityTrackLevelDef@@@@QAEPAVCAbilityTrackLevelDef@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateCopy@?$Vector@VCAppearanceModifierScalingDef@@@@QAEPAVCAppearanceModifierScalingDef@@IPBV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Assign@?$Vector@VCAbilityTrackDef@@@@QAEAAV1@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Assign@?$Vector@VCAbilityTrackLevelDef@@@@QAEAAV1@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Assign@?$Vector@VCAppearanceModifierScalingDef@@@@QAEAAV1@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_00440bd0@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_00450ab2@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_00450ace@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_004dbe73@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFileReader_Notify@@YIXPAUCActiveFileReader@@HPAE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Consume_004dbe8e@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Count@List@@QBEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAVCAbilityTrackDef@@0ABUEmptyTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAVCAbilityTrackLevelDef@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAVCAppearanceModifierScalingDef@@0ABUEmptyTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dispose@?$Vector@VCAbilityTrackDef@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dispose@?$Vector@VCAbilityTrackLevelDef@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dispose@?$Vector@VCAppearanceModifierScalingDef@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

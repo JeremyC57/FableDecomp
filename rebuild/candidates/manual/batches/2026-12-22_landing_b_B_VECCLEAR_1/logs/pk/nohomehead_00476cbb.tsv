@@ -1,0 +1,7 @@
+??$_Construct@VCLensFlareElementDef@@V1@@std@@YAXPAVCLensFlareElementDef@@ABV1@@Z
+??$__uninitialized_copy@VCLensFlareElementDef@@@std@@YAPAVCLensFlareElementDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@VCLensFlareElementDef@@@std@@YAPAVCLensFlareElementDef@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_set@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEXPAVCLensFlareElementDef@@00@Z
+?allocate@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@SAPAVCLensFlareElementDef@@I@Z
+?size@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QBEIXZ

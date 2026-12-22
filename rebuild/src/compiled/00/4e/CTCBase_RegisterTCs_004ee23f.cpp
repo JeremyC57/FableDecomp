@@ -46,6 +46,7 @@
 #define FABLE_RETAIL_CDEFINITIONMANAGER_ADDDEFCLASS
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CHITLOCATION_STATREGISTERCLASS
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // vector<..>::_M_insert_overflow 0x004E3526 is called out of line
 #include "engine/CTCBase.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CDefClassInit.h"

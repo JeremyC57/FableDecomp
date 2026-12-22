@@ -1,0 +1,4 @@
+??$_Destroy@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@YAXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0@Z
+??$__destroy@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@U12@@std@@YAXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@00@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@I@Z

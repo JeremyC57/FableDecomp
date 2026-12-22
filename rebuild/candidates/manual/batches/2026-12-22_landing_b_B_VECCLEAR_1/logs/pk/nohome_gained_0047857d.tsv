@@ -1,0 +1,12 @@
+??$_Construct@VCAbilityTrackDef@@V1@@std@@YAXPAVCAbilityTrackDef@@ABV1@@Z
+??$_Destroy@PAVCAbilityTrackDef@@@std@@YAXPAVCAbilityTrackDef@@0@Z
+??$_Destroy@VCAbilityTrackDef@@@std@@YAXPAVCAbilityTrackDef@@@Z
+??$__copy@PBVCAbilityTrackDef@@PAV1@H@std@@YAPAVCAbilityTrackDef@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCAbilityTrackDef@@PAV1@@std@@YAPAVCAbilityTrackDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCAbilityTrackDef@@V1@@std@@YAXPAVCAbilityTrackDef@@00@Z
+??$__uninitialized_copy@PBVCAbilityTrackDef@@PAV1@@std@@YAPAVCAbilityTrackDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEIXZ
+?size@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEIXZ

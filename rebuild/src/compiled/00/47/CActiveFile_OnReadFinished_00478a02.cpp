@@ -1,24 +1,13 @@
-#pragma optimize("s",on)
-// Leaf: OnReadFinished
-// CActiveFile::OnReadFinished @ 0x00478a02
-// __fastcall void OnReadFinished(CActiveFile* this)  (ecx = this)
-
-struct CActiveFile
-{
-    void* field0; // +0x00
-    void* DstFileHandle; // +0x04
-};
-
-// __fastcall helper at 0x478751: ecx = obj, edx = arg
-void __fastcall ActiveFile_Dispatch(void* obj, void* arg);
-
-// cdecl free/delete at 0xbfea14
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-// this-in-ecx modeled as __fastcall(self, edx-unused)
-void __fastcall OnReadFinished(CActiveFile* self)
-{
-    ActiveFile_Dispatch(self->field0, self->DstFileHandle);
-    if (self->field0)
-        free(self->field0);
-}
+// std::vector<CAbilityTrackLevelDef>::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
+// Leaf: ?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00478A02, 28 bytes, thiscall; size TU
+// Identity: called by operator= 0x004788CA and _M_insert_overflow 0x00478DD6 of this vector (CAbilityTrackDef::Abilities, Ego_r.pdb).
+//   Retail calls the two-argument range _Destroy out of line here (no tag is pushed), as the vector's erase 0x00478C2D does.
+// Callees: std::_Destroy<CAbilityTrackLevelDef*> 0x00478751 (__fastcall), free 0x00BFEA14.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_RANGE_FASTCALL_DECL
+#include "rebuild_abi.h"
+#include "engine/CAbilityTrackLevelDef.h"
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)
+template void std::vector<CAbilityTrackLevelDef>::_M_clear();

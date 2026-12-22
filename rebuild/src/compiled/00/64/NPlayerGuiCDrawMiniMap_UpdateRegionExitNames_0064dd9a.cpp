@@ -53,6 +53,7 @@
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_REGIONEXITS
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // vector<..>::_M_insert_overflow 0x00656D5E is called out of line
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "fable_string.h"

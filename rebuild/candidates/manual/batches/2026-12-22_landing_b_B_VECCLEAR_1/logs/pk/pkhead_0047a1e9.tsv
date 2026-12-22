@@ -1,0 +1,10 @@
+# leaf ?_M_insert_overflow@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXPAVCAppearanceModifierScalingDef@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXPAVCAppearanceModifierScalingDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCAppearanceModifierScalingDef@@@std@@QAEPAVCAppearanceModifierScalingDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCAppearanceModifierScalingDef@@V1@@std@@YAXPAVCAppearanceModifierScalingDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__uninitialized_fill_n@PAVCAppearanceModifierScalingDef@@IV1@@std@@YAPAVCAppearanceModifierScalingDef@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@PAVCAppearanceModifierScalingDef@@PAV1@@std@@YAPAVCAppearanceModifierScalingDef@@PAV1@00ABU__false_type@0@@Z

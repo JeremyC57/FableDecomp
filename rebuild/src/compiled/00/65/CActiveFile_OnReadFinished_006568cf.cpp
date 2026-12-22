@@ -1,16 +1,14 @@
+// std::vector<std::pair<C3DVector, CCharString> >::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
+// Leaf: ?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006568CF, 35 bytes, thiscall; size TU
+// Identity: its only caller is the landed _M_insert_overflow 0x00656D5E of this vector (FableWin.pdb has the vector, player_gui.obj).
+// Callees: __destroy_aux<pair<C3DVector, CCharString>*> 0x00440BD0, free 0x00BFEA14.
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_CCHARSTRING
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #pragma optimize("s", on)
-// Leaf: OnReadFinished
-struct AutoTinyActiveFile
-{
-    void* resource;
-    void* reader;
-};
-extern void __fastcall AutoTinyFinishRead_00440bd0(void* resource, void* reader, char* status);
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
-{
-    char status;
-    AutoTinyFinishRead_00440bd0(self->resource, self->reader, &status);
-    if (self->resource != 0)
-        free(self->resource);
-}
+template void std::vector<std::pair<C3DVector, CCharString> >::_M_clear();

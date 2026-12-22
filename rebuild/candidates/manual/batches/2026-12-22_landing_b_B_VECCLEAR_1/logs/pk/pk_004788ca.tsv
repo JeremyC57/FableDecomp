@@ -1,0 +1,12 @@
+# leaf ??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@VCAbilityTrackLevelDef@@V1@@std@@YAXPAVCAbilityTrackLevelDef@@ABV1@@Z
+EQ	EQ	00478876	a,b	pickany	39	39	y	y	??4CAbilityTrackLevelDef@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__uninitialized_copy@PBVCAbilityTrackLevelDef@@PAV1@@std@@YAPAVCAbilityTrackLevelDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy@PBVCAbilityTrackLevelDef@@PAV1@H@std@@YAPAVCAbilityTrackLevelDef@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??$__copy_ptrs@PBVCAbilityTrackLevelDef@@PAV1@@std@@YAPAVCAbilityTrackLevelDef@@PBV1@0PAV1@ABU__false_type@0@@Z

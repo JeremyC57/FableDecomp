@@ -1,0 +1,6 @@
+SAME	0x0042B677 new self (pickany) v 0x00576C4F (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x0042B677 new self (pickany) v 0x00576ED1 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x0042B677 new self (pickany) v 0x005A29F4 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x0042B677 new self (pickany) v 0x005A8C66 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x0042B677 new self (pickany) v 0x00647308 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x00478706 new self (pickany) v 0x004786CF (pickany): ??_GCAbilityTrackDef@@UAEPAXI@Z [comdat_cmp IDENTICAL]

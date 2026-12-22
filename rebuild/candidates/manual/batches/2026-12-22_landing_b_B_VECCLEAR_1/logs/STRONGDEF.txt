@@ -1,0 +1,13 @@
+OUTSIDE	0x0042B636 new self (pickany) v 0x0041E6D3 (pickany): ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0041E6D3's own copy at HEAD: pre-existing, listed; referenced (.text), reviewed: DIFFCOPY_REF.tsv]
+OUTSIDE	0x0042B677 new self (pickany) v 0x0041E6D3 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0041E6D3's own copy at HEAD: pre-existing, listed; referenced (.text), reviewed: DIFFCOPY_REF.tsv]
+OUTSIDE	0x0042B677 new self (pickany) v 0x00684610 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00684610's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00478706 new self (pickany) v 0x0047A3EA (pickany): ??_GCAbilityTrackDef@@UAEPAXI@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0047A3EA's own copy at HEAD: pre-existing, listed; reached by alias: ??_ECAbilityTrackDef@@UAEPAXI@Z (weak, default this copy) from .rdata]
+SAME	0x0042B677 new self (pickany) v 0x00576C4F (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x0042B677 new self (pickany) v 0x00576ED1 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x0042B677 new self (pickany) v 0x005A29F4 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x0042B677 new self (pickany) v 0x005A8C66 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x0042B677 new self (pickany) v 0x00647308 (pickany): ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ [comdat_cmp IDENTICAL]
+SAME	0x00478706 new self (pickany) v 0x004786CF (pickany): ??_GCAbilityTrackDef@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	004ee23f (pickany) v 0x004D6C66 (strong): ??0CRegisteredTCInfo@CTCBase@@QAE@ABV01@@Z
+HEAD	004ee23f (pickany) v 0x004D78C5 (strong): ??4CRegisteredTCInfo@CTCBase@@QAEAAV01@ABV01@@Z
+HEAD	00478706 (strong) v 0x00478722 (strong): ??1CAbilityTrackDef@@UAE@XZ

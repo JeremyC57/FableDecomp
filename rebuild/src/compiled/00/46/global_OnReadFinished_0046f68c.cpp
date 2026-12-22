@@ -1,43 +1,12 @@
-#pragma optimize("s",on)
-// Leaf: OnReadFinished
-#include "rebuild_abi.h"
-
-// CActiveFile::OnReadFinished @ 0x0046f68c
-//
-// thisptr (esi):
-//   +0x00  Reader*  m_reader   (object with a __fastcall member taking edx + &byte)
-//   +0x04  fable_i32 m_status   (passed in edx to the member call -> __fastcall 2nd reg)
-//
-// Sequence:
-//   edx = this->m_status;
-//   ecx = this->m_reader;
-//   Reader_Notify(ecx, edx, &localByte);      // __fastcall(obj, status, char*)
-//   r = this->m_reader;
-//   if (r) ReleaseReader(r);
-
-struct CActiveFileReader;
-
-struct CActiveFile
-{
-    CActiveFileReader* m_reader; // +0x00
-    fable_i32          m_status; // +0x04
-};
-
-// __fastcall member on the reader, modeled as free __fastcall so edx carries m_status.
-extern void FABLE_FASTCALL CActiveFileReader_Notify(CActiveFileReader* thisptr,
-                                                    fable_i32 status,
-                                                    fable_u8* outByte);
-
-// free release helper (single stack arg, __cdecl)
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-void FABLE_FASTCALL CActiveFile_OnReadFinished(CActiveFile* thisptr)
-{
-    fable_u8 localByte;
-
-    CActiveFileReader_Notify(thisptr->m_reader, thisptr->m_status, &localByte);
-
-    CActiveFileReader* r = thisptr->m_reader;
-    if (r)
-        free(r);
-}
+// std::vector<CLensFlareElementDef>::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
+// Leaf: ?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046F68C, 35 bytes, thiscall; size TU
+// Identity: called by the landed operator= 0x0046F565 and _M_insert_overflow 0x00476CBB of this vector (CSkyDef). Form of the landed 0x0046EE0A.
+// Callees: __destroy_aux<CLensFlareElementDef*> 0x00450A74, free 0x00BFEA14.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+#include "engine/CLensFlareElementDef.h"
+#pragma optimize("s", on)
+template void std::vector<CLensFlareElementDef>::_M_clear();

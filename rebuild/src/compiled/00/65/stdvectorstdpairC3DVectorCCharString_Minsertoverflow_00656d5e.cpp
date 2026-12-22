@@ -1,5 +1,5 @@
 // std::vector<std::pair<C3DVector, CCharString>>::_M_insert_overflow(std::pair<C3DVector, CCharString>* position, const std::pair<C3DVector, CCharString>& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth path: allocate old+max(old,n), copy the head, n copies of x and the tail unless inserting at the end, clear the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@
+// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@VCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00656D5E, 174 bytes, thiscall `ret 14h`; size TU with a frame pointer.
 // Identity (probable): its copy ctor 0x00654DD4 copies three dwords then a CCharString (0x0099EC30); the push_back 0x00656EF2 is called only by 0x0064DD9A, the NPlayerGui::CDrawMiniMap region-exit builder (SetRegion / ToggleCentering) -- Ego_r.pdb CDrawMiniMap::RegionExits is vector<pair<C3DVector, CCharString> >; caller push_back 0x00656EF2.
@@ -52,9 +52,9 @@ public:
     T* _M_end_of_storage;           // +0x08
     unsigned int size() const { return _M_finish - _M_start; }
     static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-    void _M_clear();                                    // 0x006568CF
     FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
 protected:
+    void _M_clear();                                    // 0x006568CF
     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
 };
 template <class T, class A> void vector<T, A>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)

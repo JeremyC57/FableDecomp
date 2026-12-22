@@ -18,10 +18,14 @@ public:
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19
     virtual unsigned long GetSizeofClass();                  // slot 20
+#ifdef FABLE_RETAIL_CAPPEARANCEMODIFIERSCALINGDEF_COPY_CTOR_DECL
+    // Retail opt-in (B4, row 0x0047832D vector<CAppearanceModifierScalingDef>::operator=): the out-of-line copy constructor 0x004784B3, landed as an ordinary definition. Declaration only.
+    CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef&);
+#endif
     float         Attractiveness;                           // +0x3C
     float         Scariness;                                // +0x40
     float         Goodstrength;                             // +0x44
 };
-FABLE_STATIC_ASSERT(sizeof(CAppearanceModifierScalingDef) == 0x48);
+FABLE_STATIC_ASSERT_AT(25, sizeof(CAppearanceModifierScalingDef) == 0x48);
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 #endif // FABLE_ENGINE_CAPPEARANCEMODIFIERSCALINGDEF_H

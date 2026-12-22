@@ -1,0 +1,5 @@
+# leaf ?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCLensFlareElementDef@@@std@@QAEXPAVCLensFlareElementDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCLensFlareElementDef@@V1@@std@@YAXPAVCLensFlareElementDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCLensFlareElementDef@@@std@@YAXPAVCLensFlareElementDef@@0@Z

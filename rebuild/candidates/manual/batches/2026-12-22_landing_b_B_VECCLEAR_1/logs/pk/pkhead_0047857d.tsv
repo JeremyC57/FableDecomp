@@ -1,0 +1,5 @@
+# leaf ?Assign@?$Vector@VCAbilityTrackDef@@@@QAEAAV1@ABV1@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	00450ace	a	strong	28	28	y	y	?DestroyRange@@YIXPAVCAbilityTrackDef@@0ABUEmptyTag@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Copy@?$Vector@VCAbilityTrackDef@@@@SAPAVCAbilityTrackDef@@PBV2@0PAV2@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Construct@?$Vector@VCAbilityTrackDef@@@@SAPAVCAbilityTrackDef@@PBV2@0PAV2@@Z

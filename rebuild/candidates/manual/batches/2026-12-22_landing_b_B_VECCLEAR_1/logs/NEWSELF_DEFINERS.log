@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 37917 landed candidate objects
+orphan check: preprocessor cache 37813 hits, 104 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37893 hits, 24 compiled ($S/orphan_cache)
+  ??4?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEAAV01@ABV01@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEAAV01@ABV01@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCAbilityTrackDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?_M_clear@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ: 7 landed objects define or reference it, 7 not cleared
+  ?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ: 1 landed objects define or reference it, 1 not cleared

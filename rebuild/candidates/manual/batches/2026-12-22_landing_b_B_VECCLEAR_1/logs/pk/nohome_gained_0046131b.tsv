@@ -1,0 +1,6 @@
+??$_Destroy@PAVCObjectFamilyEntry@@@std@@YAXPAVCObjectFamilyEntry@@0@Z
+??$_Destroy@VCObjectFamilyEntry@@@std@@YAXPAVCObjectFamilyEntry@@@Z
+??$__destroy@PAVCObjectFamilyEntry@@V1@@std@@YAXPAVCObjectFamilyEntry@@00@Z
+??$__destroy_aux@PAVCObjectFamilyEntry@@@std@@YAXPAVCObjectFamilyEntry@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCObjectFamilyEntry@@@std@@QAEXPAVCObjectFamilyEntry@@I@Z

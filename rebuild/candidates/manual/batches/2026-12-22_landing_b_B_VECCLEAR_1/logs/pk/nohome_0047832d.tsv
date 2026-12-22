@@ -1,0 +1,12 @@
+??$_Construct@VCAppearanceModifierScalingDef@@V1@@std@@YAXPAVCAppearanceModifierScalingDef@@ABV1@@Z
+??$_Destroy@PAVCAppearanceModifierScalingDef@@@std@@YAXPAVCAppearanceModifierScalingDef@@0@Z
+??$_Destroy@VCAppearanceModifierScalingDef@@@std@@YAXPAVCAppearanceModifierScalingDef@@@Z
+??$__copy@PBVCAppearanceModifierScalingDef@@PAV1@H@std@@YAPAVCAppearanceModifierScalingDef@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCAppearanceModifierScalingDef@@PAV1@@std@@YAPAVCAppearanceModifierScalingDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCAppearanceModifierScalingDef@@V1@@std@@YAXPAVCAppearanceModifierScalingDef@@00@Z
+??$__uninitialized_copy@PBVCAppearanceModifierScalingDef@@PAV1@@std@@YAPAVCAppearanceModifierScalingDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEIXZ
+?size@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEIXZ

@@ -1,0 +1,6 @@
+??$__distance@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@std@@YAHABU?$_List_iterator@JU?$_Const_traits@J@std@@@0@0ABUinput_iterator_tag@0@@Z
+??$distance@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@std@@YAHABU?$_List_iterator@JU?$_Const_traits@J@std@@@0@0@Z
+??0?$_List_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??E?$_List_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ
+?begin@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ
+?end@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ

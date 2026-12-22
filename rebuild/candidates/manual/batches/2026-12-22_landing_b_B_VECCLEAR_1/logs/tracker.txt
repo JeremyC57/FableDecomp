@@ -1,0 +1,26 @@
+moves 23 expected 23
+
+MOVE	0042b636	split_fixable	->	agree_pdb	1	?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ
+MOVE	0042b677	split_fixable	->	agree_pdb	1	?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ
+MOVE	00450a74	split_unknown	->	agree_std	1	??$__destroy_aux@PAVCLensFlareElementDef@@@std@@YIXPAVCLensFlareElementDef@@0ABU__false_type@0@@Z
+MOVE	00450ab2	split_unknown	->	agree_std	1	??$__destroy_aux@PAVCAppearanceModifierScalingDef@@@std@@YIXPAVCAppearanceModifierScalingDef@@0ABU__false_type@0@@Z
+MOVE	00450ace	split_unknown	->	agree_descriptive	1	??$__destroy_aux@PAVCAbilityTrackDef@@@std@@YIXPAVCAbilityTrackDef@@0ABU__false_type@0@@Z
+MOVE	00460d67	split_unknown	->	agree_std	1	?_M_clear@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXXZ
+MOVE	0046131b	split_unknown	->	agree_std	1	?_M_clear@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@IAEXXZ
+MOVE	0046f68c	split_unknown	->	agree_std	1	?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXXZ
+MOVE	0047832d	split_fixable	->	agree_pdb	1	??4?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00478469	split_unknown	->	agree_std	1	?_M_clear@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXXZ
+MOVE	00478533	split_unknown	->	agree_std	1	??$_M_allocate_and_copy@PBVCAppearanceModifierScalingDef@@@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEPAVCAppearanceModifierScalingDef@@IPBV2@0@Z
+MOVE	0047857d	split_fixable	->	agree_pdb	1	??4?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	004786ac	split_unknown	->	agree_std	1	?_M_clear@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@IAEXXZ
+MOVE	00478751	split_unknown	->	agree_std	1	??$_Destroy@PAVCAbilityTrackLevelDef@@@std@@YIXPAVCAbilityTrackLevelDef@@0@Z
+MOVE	0047876b	split_fixable	->	agree_pdb	1	??0?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@ABV01@@Z
+MOVE	004788ca	split_unknown	->	agree_pdb	1	??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00478a02	split_unknown	->	agree_std	1	?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXXZ
+MOVE	00478a1e	split_unknown	->	agree_std	1	??$_M_allocate_and_copy@PBVCAbilityTrackLevelDef@@@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEPAVCAbilityTrackLevelDef@@IPBV2@0@Z
+MOVE	00478a6d	split_unknown	->	agree_std	1	??$_M_allocate_and_copy@PBVCAbilityTrackDef@@@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@IAEPAVCAbilityTrackDef@@IPBV2@0@Z
+MOVE	004dbe73	split_unknown	->	agree_std	1	??$__destroy_aux@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0ABU__false_type@0@@Z
+MOVE	004e1bfb	split_unknown	->	agree_std	1	?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ
+MOVE	006568cf	split_unknown	->	agree_std	1	?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ
+MOVE	007890c7	split_unknown	->	agree_std	1	?_M_clear@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

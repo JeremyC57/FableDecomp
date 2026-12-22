@@ -1,0 +1,2 @@
+004786cf GATE2 OK
+00478706 GATE2 OK (owner: HEAD verdict unchanged)

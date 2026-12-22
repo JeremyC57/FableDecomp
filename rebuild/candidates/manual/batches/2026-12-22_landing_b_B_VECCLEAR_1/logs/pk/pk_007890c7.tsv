@@ -1,0 +1,5 @@
+# leaf ?_M_clear@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@U12@@std@@YAXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@YAXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@0@Z

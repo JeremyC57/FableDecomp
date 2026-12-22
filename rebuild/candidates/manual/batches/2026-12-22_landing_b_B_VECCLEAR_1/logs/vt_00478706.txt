@@ -1,0 +1,6 @@
+00478706.obj ??_7CAbilityTrackDef@@6B@ retail 0123649c slots 25 BAD notes 0
+  0 OK 00478706 ??_ECAbilityTrackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 00478ab7 __purecall want ?Transfer@CAbilityTrackDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 00478a68 __purecall want ?Copy@CAbilityTrackDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00478702 __purecall want ?GetSizeofClass@CAbilityTrackDef@@UAEKXZ
+GATE2 BAD

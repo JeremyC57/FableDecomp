@@ -1,5 +1,5 @@
 // std::vector<std::pair<CCharString, CTCBase::CRegisteredTCInfo>>::_M_insert_overflow(std::pair<CCharString, CTCBase::CRegisteredTCInfo>* position, const std::pair<CCharString, CTCBase::CRegisteredTCInfo>& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth path: allocate old+max(old,n), copy the head, n copies of x and the tail unless inserting at the end, clear the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@
+// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@ABU32@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E3526, 174 bytes, thiscall `ret 14h`; size TU with a frame pointer.
 // Identity (proven): its placement copies call 0x004D788D, bound ??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z (16-byte stride); caller push_back 0x004E40C3.
 // Callees: malloc 0x00BFEA0E, __uninitialized_copy 0x004DA4FA (__fastcall, head and tail), the copy constructor 0x004D788D
@@ -54,9 +54,9 @@ public:
     T* _M_end_of_storage;           // +0x08
     unsigned int size() const { return _M_finish - _M_start; }
     static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-    void _M_clear();                                    // 0x004E1BFB
     FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
 protected:
+    void _M_clear();                                    // 0x004E1BFB
     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
 };
 template <class T, class A> void vector<T, A>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)

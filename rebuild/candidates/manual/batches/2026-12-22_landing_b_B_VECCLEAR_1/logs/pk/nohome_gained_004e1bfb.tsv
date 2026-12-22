@@ -1,0 +1,4 @@
+??$_Destroy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0@Z
+??$__destroy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@00@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@QAEXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@I@Z

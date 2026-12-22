@@ -1,0 +1,9 @@
+# leaf ?_M_insert_overflow@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXPAVCLensFlareElementDef@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?allocate@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@SAPAVCLensFlareElementDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEXPAVCLensFlareElementDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCLensFlareElementDef@@V1@@std@@YAXPAVCLensFlareElementDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__uninitialized_fill_n@VCLensFlareElementDef@@@std@@YAPAVCLensFlareElementDef@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@VCLensFlareElementDef@@@std@@YAPAVCLensFlareElementDef@@PAV1@00ABU__false_type@0@@Z

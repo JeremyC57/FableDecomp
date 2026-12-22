@@ -76,7 +76,6 @@ public:
     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
 
     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    void _M_clear();                                                            // 0x00478A02
     FABLE_FORCEINLINE void _M_set(pointer __s, pointer __f, pointer __e)
     {
         _M_start = __s;
@@ -84,6 +83,7 @@ public:
         _M_end_of_storage._M_data = __e;
     }
 protected:
+    void _M_clear();                                                            // 0x00478A02
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
                             unsigned int __fill_len, bool __atend = false);
 public:

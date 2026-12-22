@@ -17,7 +17,11 @@ public:
     virtual void Copy(const CDefClassBase*);                 // slot 19
     virtual unsigned long GetSizeofClass();                  // slot 20
 #endif
+#ifdef FABLE_RETAIL_CABILITYTRACKLEVELDEF_COPY_CTOR_DECL
+    // Retail opt-in (B4, row 0x004788CA vector<CAbilityTrackLevelDef>::operator=): the out-of-line copy constructor 0x004787F6, landed as an ordinary definition. Declaration only.
+    CAbilityTrackLevelDef(const CAbilityTrackLevelDef&);
+#endif
     long ExperienceCost; EHeroAbility AbilityUnlocked; long Description;
 };
-FABLE_STATIC_ASSERT(sizeof(CAbilityTrackLevelDef)==0x48);
+FABLE_STATIC_ASSERT_AT(22, sizeof(CAbilityTrackLevelDef)==0x48);
 #endif

@@ -1,5 +1,5 @@
 // std::vector<CLensFlareElementDef>::_M_insert_overflow(CLensFlareElementDef* position, const CLensFlareElementDef& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth path: allocate old+max(old,n), copy-construct the head, n copies of x and the tail unless inserting at the end, clear the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@VCLensFlareElementDef@@
+// Leaf: ?_M_insert_overflow@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXPAVCLensFlareElementDef@@ABV3@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00476CBB, 226 bytes, thiscall `ret 14h`; size TU with a frame pointer.
 // Identity (proven): every placement copy calls 0x0046F6DC, bound ??0CLensFlareElementDef@@QAE@ABV0@@Z (the CLensFlareElementDef copy constructor, 0x4C-byte
 //   stride); the old block goes through _M_clear 0x0046F68C; its only caller is the vector's _M_fill_insert 0x00476B67 (resize 0x00476ACF).
@@ -45,9 +45,9 @@ public:
     T* _M_end_of_storage;           // +0x08
     unsigned int size() const { return _M_finish - _M_start; }
     static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-    void _M_clear();                                    // 0x0046F68C
     FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
 protected:
+    void _M_clear();                                    // 0x0046F68C
     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
 };
 template <class T, class A> void vector<T, A>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)

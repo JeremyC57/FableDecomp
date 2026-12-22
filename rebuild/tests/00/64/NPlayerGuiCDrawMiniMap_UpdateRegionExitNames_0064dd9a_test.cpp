@@ -143,6 +143,22 @@ static union { unsigned char b[0x160]; double align; } minimap;
 
 struct Label { C3DVector pos; CCharString name; };   // pair<C3DVector,CCharString>, 0x10 bytes
 
+// vector<pair<C3DVector,CCharString> >::_M_insert_overflow 0x00656D5E, called out of line by the row; the block below has room for every label, so it is never reached
+static int grow_calls;
+namespace std {
+struct __false_type { };
+template<class T1, class T2> struct pair { T1 first; T2 second; };
+template<class T> class allocator { };
+template<class T, class A = allocator<T> > class vector {
+public:
+    T* start; T* finish; T* end;
+protected:
+    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool at_end);
+};
+template<> void vector<pair<C3DVector, CCharString> >::_M_insert_overflow(pair<C3DVector, CCharString>*, const pair<C3DVector, CCharString>&,
+                                                                         const __false_type&, unsigned int, bool) { ++grow_calls; }
+}
+
 enum Kind { NONE, EXIT, HOOK };
 static void MakeThing(int i, Kind kind, long map, bool on, bool connected, const char* ename, const char* dname, bool scan = true, const char* cls = "CTCActionUseScriptedHook")
 {
@@ -215,6 +231,7 @@ int main()
     }
     check(offset_calls == 4 && name_calls == 4 && display_calls == 4, "one name / offset / display lookup per accepted thing");
     check(g_strings == strings_before - 2 + 4, "temporaries destroyed, stale labels destroyed");
+    check(grow_calls == 0, "the label block is not grown");
     printf(failures ? "0064dd9a_TEST FAIL\n" : "0064dd9a_TEST PASS\n");
     return failures ? 1 : 0;
 }

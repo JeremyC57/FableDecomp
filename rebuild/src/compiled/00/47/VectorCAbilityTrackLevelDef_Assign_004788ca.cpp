@@ -1,51 +1,24 @@
-// 004788ca Vector<CAbilityTrackLevelDef>::Assign
-// Flags: /O1 /Oy-
-// Leaf: Assign
-// Layout: retail 004788ca reads vector pointers at +0,+4,+8; signed pointer differences divide by 72. Element identity follows the constructor vtable and PDB; donor layout differs.
-#include "fable_compiler.h"
-#include <stddef.h>
-#include <new>
-// Layout: quarantined donor definition differs from retail; retail element size 72 from idiv and constructor increments.
-class CAbilityTrackLevelDef {
-public:
- virtual ~CAbilityTrackLevelDef();unsigned rest[17];
- CAbilityTrackLevelDef() {}
- CAbilityTrackLevelDef(const CAbilityTrackLevelDef&);
- CAbilityTrackLevelDef& operator=(const CAbilityTrackLevelDef&);
-};
-struct EmptyTag {};
-#pragma auto_inline(off)
-void __fastcall DestroyRange(CAbilityTrackLevelDef* first,CAbilityTrackLevelDef* last){for(;first!=last;++first)first->~CAbilityTrackLevelDef();}
-#pragma auto_inline(on)
-
-template<class T> class Vector {
-public:
- T *begin_, *end_, *limit_;
- T* AllocateCopy(unsigned n,const T* first,const T* last);
- void Dispose();
- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
-  return result;
- }
- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
-  T* current=result;
-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
-  return current;
- }
- Vector& Assign(const Vector& other) {
-  if(&other!=this) {
-   const unsigned n=other.end_-other.begin_;
-   if(n>unsigned(limit_-begin_)) {
-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
-   } else if(unsigned(end_-begin_)>=n) {
-    T* last=Copy(other.begin_,other.end_,begin_); DestroyRange(last,end_);
-   } else {
-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
-    Construct(other.begin_+(end_-begin_),other.end_,end_);
-   }
-   end_=begin_+n;
-  }
-  return *this;
- }
-};
-template Vector<CAbilityTrackLevelDef>& Vector<CAbilityTrackLevelDef>::Assign(const Vector<CAbilityTrackLevelDef>&);
+// std::vector<CAbilityTrackLevelDef>::operator=(const vector&) -- STLport 4.6 _vector.c
+// Leaf: ??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004788CA; size TU, thiscall, returns *this. The pointer differences divide by 72, the element size.
+// Callees: the range destroy 0x00478751, _M_clear 0x00478A02, _M_allocate_and_copy (declared only), the element's operator= and copy constructor.
+// Identity: the owner's constructor vtable and the PDB member type give the element. STLport spelling, in no PDB name set.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type; it was a made-up Vector<T>::Assign.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_COPY_CTOR_DECL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_STLP_FALSE_TAG_POD
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_RANGE_FASTCALL_DECL
+#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_VIRTUALS
+#include "fable_string.h"
+#include "engine/CAbilityTrackLevelDef.h"
+#include "stlport/fable_containers.h"
+template std::vector<CAbilityTrackLevelDef>& std::vector<CAbilityTrackLevelDef>::operator=(const std::vector<CAbilityTrackLevelDef>&);

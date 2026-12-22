@@ -1,0 +1,9 @@
+??$_Destroy@PAVCAbilityTrackLevelDef@@@std@@YAXPAVCAbilityTrackLevelDef@@0@Z
+??$_Destroy@VCAbilityTrackLevelDef@@@std@@YAXPAVCAbilityTrackLevelDef@@@Z
+??$__destroy@PAVCAbilityTrackLevelDef@@V1@@std@@YAXPAVCAbilityTrackLevelDef@@00@Z
+??$__destroy_aux@PAVCAbilityTrackLevelDef@@@std@@YAXPAVCAbilityTrackLevelDef@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCAbilityTrackLevelDef@@V1@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCAbilityTrackLevelDef@@@std@@QAE@XZ
+??1?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCAbilityTrackLevelDef@@@std@@QAEXPAVCAbilityTrackLevelDef@@I@Z
