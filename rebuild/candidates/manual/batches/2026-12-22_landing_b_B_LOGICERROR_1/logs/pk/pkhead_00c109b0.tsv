@@ -1,0 +1,7 @@
+# leaf ??_GCCardPositionsDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	strong	83	-	n	n	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L342
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+NEQ	NEQ	00c10940	a	pickany	78	84	y	y	??1CCardPositionsDef@@UAE@XZ
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L361
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$??1CCardPositionsDef@@UAE@XZ

@@ -1,0 +1,13 @@
+selection	2	2	same
+size	84	84	same
+value	0	0	same
+bytes	bd3ad7f8028728ba67df93f502677628b7ce7a98	bd3ad7f8028728ba67df93f502677628b7ce7a98	same
+relocs	7	7	same
+  reloc	+3	type 6	__ehhandler$??1logic_error@std@@UAE@XZ
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+1f	type 6	??_7logic_error@std@@6B@
+  reloc	+30	type 6	__imp_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+  reloc	+40	type 6	__imp_??1exception@@UAE@XZ
+  reloc	+4c	type 6	__except_list
+IDENTICAL

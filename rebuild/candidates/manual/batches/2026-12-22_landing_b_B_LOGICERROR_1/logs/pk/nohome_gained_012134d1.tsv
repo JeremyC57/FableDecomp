@@ -1,0 +1,13 @@
+??$_Allocate@PAUCHeader@@@std@@YIPAPAUCHeader@@IPAPAU1@@Z
+??$_Copy_backward_opt@PAPAUCHeader@@PAPAU1@@std@@YIPAPAUCHeader@@PAPAU1@00U_Scalar_ptr_iterator_tag@0@@Z
+??$_Destroy_range@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@YIXPAPAUCHeader@@0AAV?$allocator@PAUCHeader@@@0@@Z
+??$_Destroy_range@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@YIXPAPAUCHeader@@0AAV?$allocator@PAUCHeader@@@0@U_Scalar_ptr_iterator_tag@0@@Z
+??$_Ptr_cat@UCHeader@@@std@@YI?AU_Scalar_ptr_iterator_tag@0@PAPAUCHeader@@0@Z
+??$_Uninit_copy@PAUCHeader@@PAU1@@std@@YIPAPAUCHeader@@PAPAU1@00AAV?$allocator@PAUCHeader@@@0@U_Scalar_ptr_iterator_tag@0@@Z
+??$_Uninit_fill_n@PAUCHeader@@IPAU1@@std@@YIXPAPAUCHeader@@IABQAU1@AAV?$allocator@PAUCHeader@@@0@U_Scalar_ptr_iterator_tag@0@@Z
+??$_Uninitialized_copy@PAPAUCHeader@@PAPAU1@V?$allocator@PAUCHeader@@@std@@@std@@YIPAPAUCHeader@@PAPAU1@00AAV?$allocator@PAUCHeader@@@0@@Z
+??$_Uninitialized_fill_n@PAPAUCHeader@@IPAU1@V?$allocator@PAUCHeader@@@std@@@std@@YIXPAPAUCHeader@@IABQAU1@AAV?$allocator@PAUCHeader@@@0@@Z
+??$fill_n@PAPAUCHeader@@IPAU1@@std@@YIXPAPAUCHeader@@IABQAU1@@Z
+??Dconst_iterator@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QBEABQAUCHeader@@XZ
+??Giterator@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@QBEHABVconst_iterator@12@@Z
+?_Destroy@?$vector@PAUCHeader@@V?$allocator@PAUCHeader@@@std@@@std@@IAEXPAPAUCHeader@@0@Z

@@ -1,0 +1,6 @@
+# leaf ??1logic_error@std@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L5391
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1logic_error@std@@UAE@XZ
+EQ	EQ	00c109a0	b,c	pickany	14	14	n	y	?what@logic_error@std@@UBEPBDXZ
+EQ	EQ	00c109b0	b,c	pickany	30	30	n	y	??_Glogic_error@std@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitLogicErrorDestructor@?A0x9f33e88f@@YAXPAVlogic_error@std@@@Z

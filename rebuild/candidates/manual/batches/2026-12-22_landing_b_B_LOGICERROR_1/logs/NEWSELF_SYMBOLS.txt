@@ -1,0 +1,8 @@
+??0length_error@std@@QAE@ABV01@@Z
+??0logic_error@std@@QAE@ABV01@@Z
+??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+??1length_error@std@@UAE@XZ
+??1logic_error@std@@UAE@XZ
+??_Glength_error@std@@UAEPAXI@Z
+??_Glogic_error@std@@UAEPAXI@Z
+?what@logic_error@std@@UBEPBDXZ

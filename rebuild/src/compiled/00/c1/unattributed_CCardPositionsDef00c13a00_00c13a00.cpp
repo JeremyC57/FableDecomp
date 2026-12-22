@@ -1,39 +1,24 @@
-// CCardPositionsDef_00c13a00::CCardPositionsDef_00c13a00(const CCardPositionsDef_00c13a00&) -- EH-framed copy constructor: the imported base copied, own vtable (0x012B263C), the imported member at +0xc copied from the other's
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13A00, oracle length 89 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; push edi ; mov edi,[other] ; mov esi,ecx ; push edi ; mov [esp+0Ch],esi ; call [__imp_CBase::CBase(const CBase&)] ; add edi,0Ch ; push edi ; lea ecx,[esi+0Ch] ; mov dword ptr [esp+18h],0 ; mov dword ptr [esi],offset vtable ; call [__imp_CMember::CMember(const CMember&)] ; mov ecx,[esp+0Ch] ; pop edi ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
-// The copy-constructor counterpart of 0x00C108E0 (same vtable): the `exception` base (MSVCR71) and the
-// std::string member (MSVCP71) are copied through import-address-table slots. `other` is kept in edi
-// and advanced to its member. The class is named by address.
-// MSVCR71.dll exports `exception` (VC7.1 <exception>: `class _CRTIMP exception`, global namespace) and MSVCP71.dll the
-// std::string members; both are called through their IAT slots. Bodies are opaque (only the member offsets matter).
-class __declspec(dllimport) exception {
-public:
-    exception();                           // IAT 0x0143FFF8 = MSVCR71.dll!??0exception@@QAE@XZ
-    exception(const exception&);           // IAT 0x0143FFFC = MSVCR71.dll!??0exception@@QAE@ABV0@@Z
-    virtual ~exception();                  // IAT 0x01440028 = MSVCR71.dll!??1exception@@UAE@XZ
-private:
-    const char* _m_what;
-    int _m_doFree;
-};
-namespace std {
-template<class _Elem> struct char_traits;
-template<class _Ty> class allocator;
-template<class _Elem, class _Traits, class _Ax> class basic_string;
-template<> class __declspec(dllimport) basic_string<char, char_traits<char>, allocator<char> > {
-public:
-    basic_string(const basic_string&);     // IAT 0x0143FFA0 = MSVCP71.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
-    ~basic_string();                       // IAT 0x0143FF9C = MSVCP71.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
-private:
-    unsigned char _body[28];
-};
-}
+// std::logic_error::logic_error(const std::logic_error&) -- the implicit copy constructor
+// Leaf: ??0logic_error@std@@QAE@ABV01@@Z
+// Flags: /EHsc /MD
+// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
+//   libpk rows 0x00C28DC0 and 0x00C28E50. /MD makes `exception` the MSVCR71 import and basic_string<char> the MSVCP71 import.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13A00, 89 bytes.
+// Identity: vtable 0x012B263C is std::logic_error's: CatchableType 0x0136A9DC (type `.?AVlogic_error@std@@`, 0x28 bytes, copy function
+//   0x00C13A00) in the throw chain of ThrowInfo 0x0136AA24 (length_error : logic_error : exception).
+//   The former label CCardPositionsDef was propagated; the PDB class of that name (a definition class, 0x004EBE96) is unrelated.
+// Layout: exception {vptr, _m_what, _m_doFree} (0x0C bytes), then the message string _Str at +0x0C; 0x28 bytes in all.
+// Implicit member: <stdexcept> declares no copy constructor for the class, so the compiler generates this one, and the exe names it as the
+//   copy function of the class's CatchableType (0x0136A9DC). Ego_r.pdb, FableWin.pdb and Ego_d.pdb flag it compiler-generated too, on the
+//   record of a newer Dinkumware (another layout). It copies the base and _Str and stores the class's vtable.
+// Form: the body is generated from the class in <stdexcept>, so the object holds it as a pick-any copy; the function below only makes the compiler emit it.
+#include <new>
+#include <stdexcept>
 
-struct CCardPositionsDef_00c13a00 : exception {   // vtable 0x012B263C
-    std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_positions;   // +0xc
-    CCardPositionsDef_00c13a00(const CCardPositionsDef_00c13a00& other);
-};
-
-CCardPositionsDef_00c13a00::CCardPositionsDef_00c13a00(const CCardPositionsDef_00c13a00& other)
-    : exception(other), m_positions(other.m_positions)
+namespace {
+// Emits the graded copy; not part of retail.
+std::logic_error* EmitLogicErrorCopyConstructor(void* at, const std::logic_error& other)
 {
+    return new (at) std::logic_error(other);
+}
 }

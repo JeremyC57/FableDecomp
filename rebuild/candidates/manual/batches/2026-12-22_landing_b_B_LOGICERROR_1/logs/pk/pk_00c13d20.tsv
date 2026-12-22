@@ -1,0 +1,18 @@
+# leaf ??0length_error@std@@QAE@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??3@YAXPAX0@Z
+EQ	EQ	00c10940	a2,b,c	pickany	84	84	n	y	??1logic_error@std@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01211420	c	pickany	84	9	n	y	??1logic_error@std@@UAE@XZ
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L5414
+EQ	EQ	01211429	a2	static	10	-	n	y	__ehhandler$??1logic_error@std@@UAE@XZ
+EQ	EQ	00c109a0	b,c	pickany	14	14	n	y	?what@logic_error@std@@UBEPBDXZ
+EQ	EQ	00c109b0	b,c	pickany	30	30	n	y	??_Glogic_error@std@@UAEPAXI@Z
+EQ	EQ	00c13a00	a,b,c	pickany	89	89	y	y	??0logic_error@std@@QAE@ABV01@@Z
+EQ	ADDR_CONFLICT(NEQ)	012118c0	c	pickany	89	9	y	y	??0logic_error@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L5448
+EQ	EQ	012118c9	a2	static	10	-	n	y	__ehhandler$??0logic_error@std@@QAE@ABV01@@Z
+EQ	EQ	00c109f0	b,c	pickany	30	30	n	y	??_Glength_error@std@@UAEPAXI@Z
+EQ	EQ	00c10a10	a2,b,c	pickany	11	11	n	y	??1length_error@std@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	77	-	n	n	?EmitLengthErrorCopyConstructor@?A0xeaf3ec7a@@YAPAVlength_error@std@@PAXABV23@@Z
+NOADDR	NOADDR	-	-	static	17	-	n	n	$L5471
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitLengthErrorCopyConstructor@?A0xeaf3ec7a@@YAPAVlength_error@std@@PAXABV23@@Z

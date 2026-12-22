@@ -1,0 +1,18 @@
+rc=145 LNK2005/LNK1169 lines=17
+00c109b0.obj : error LNK2005: "public: __thiscall CCardPositionsDef::CCardPositionsDef(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)" (??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z) already defined in 00c108e0.obj
+00c13840.obj : error LNK2005: "public: virtual char const * __thiscall std::logic_error::what(void)const " (?what@logic_error@std@@UBEPBDXZ) already defined in 00c109a0.obj
+00c138f0.obj : error LNK2005: "public: virtual char const * __thiscall std::logic_error::what(void)const " (?what@logic_error@std@@UBEPBDXZ) already defined in 00c109a0.obj
+00c28870.obj : error LNK2005: "public: virtual char const * __thiscall std::logic_error::what(void)const " (?what@logic_error@std@@UBEPBDXZ) already defined in 00c109a0.obj
+01211400.obj : error LNK2005: "public: __thiscall CCardPositionsDef::CCardPositionsDef(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)" (??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z) already defined in 00c108e0.obj
+01211420.obj : error LNK2005: "public: virtual __thiscall CCardPositionsDef_00c10940::~CCardPositionsDef_00c10940(void)" (??1CCardPositionsDef_00c10940@@UAE@XZ) already defined in 00c10940.obj
+012118c0.obj : error LNK2005: "public: __thiscall CCardPositionsDef_00c13a00::CCardPositionsDef_00c13a00(struct CCardPositionsDef_00c13a00 const &)" (??0CCardPositionsDef_00c13a00@@QAE@ABU0@@Z) already defined in 00c13a00.obj
+01211880.obj : error LNK2005: "public: virtual char const * __thiscall std::logic_error::what(void)const " (?what@logic_error@std@@UBEPBDXZ) already defined in 00c109a0.obj
+01211889.obj : error LNK2005: "public: virtual char const * __thiscall std::logic_error::what(void)const " (?what@logic_error@std@@UBEPBDXZ) already defined in 00c109a0.obj
+012118a0.obj : error LNK2005: "public: virtual char const * __thiscall std::logic_error::what(void)const " (?what@logic_error@std@@UBEPBDXZ) already defined in 00c109a0.obj
+012118a9.obj : error LNK2005: "public: virtual char const * __thiscall std::logic_error::what(void)const " (?what@logic_error@std@@UBEPBDXZ) already defined in 00c109a0.obj
+012134d1.obj : error LNK2005: "public: virtual char const * __thiscall std::logic_error::what(void)const " (?what@logic_error@std@@UBEPBDXZ) already defined in 00c109a0.obj
+012134d1.obj : error LNK2005: "public: struct CHeader * __thiscall PKCHandleBasedMemoryPool::FindLargestFreeArea(void)" (?FindLargestFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@XZ) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: void __thiscall PKCHandleBasedMemoryPool::UpdateLargestFreeArea(void)" (?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: int __thiscall PKCHandleBasedMemoryPool::GrowFreeArea(struct CHeader * &)" (?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z) already defined in 00c28870.obj
+012134d1.obj : error LNK2005: "public: int __thiscall PKCHandleBasedMemoryPool::PartialDefragment(long)" (?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z) already defined in 00c28870.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_LOGICERROR_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

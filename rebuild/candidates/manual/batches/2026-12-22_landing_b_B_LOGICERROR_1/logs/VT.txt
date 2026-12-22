@@ -1,0 +1,19 @@
+00c108e0 GATE2 BAD
+00c10940 GATE2 BAD
+00c13a00 GATE2 BAD
+00c109b0 GATE2 BAD
+00c109f0 GATE2 BAD
+00c10a10 GATE2 BAD
+00c13d20 GATE2 BAD
+00c109a0 GATE2 BAD
+00c13840 GATE2 OK (owner: HEAD verdict unchanged)
+00c138f0 GATE2 OK (owner: HEAD verdict unchanged)
+00c28870 GATE2 OK (owner: HEAD verdict unchanged)
+01211400 GATE2 BAD
+01211420 GATE2 BAD
+012118c0 GATE2 BAD
+01211880 GATE2 OK (owner: HEAD verdict unchanged)
+01211889 GATE2 OK (owner: HEAD verdict unchanged)
+012118a0 GATE2 OK (owner: HEAD verdict unchanged)
+012118a9 GATE2 OK (owner: HEAD verdict unchanged)
+012134d1 GATE2 OK (owner: HEAD verdict unchanged)

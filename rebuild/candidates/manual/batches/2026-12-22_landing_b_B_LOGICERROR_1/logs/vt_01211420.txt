@@ -1,0 +1,2 @@
+??_7logic_error@std@@6B@ retail vftable not found
+GATE2 BAD

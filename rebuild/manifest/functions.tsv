@@ -44068,12 +44068,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c10840	`scalar deleting destructor'	CVtable_012b261c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c10840.cpp
 00c10860	`scalar deleting destructor'	CVtable_012b2624	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c10860.cpp
 00c108a0	SPKPlaybackRequest	SPKPlaybackRequest	__thiscall	undefined	1	pair<unsigned_long,C3DMeshVolume> *	0	yes	accepted									
-00c108e0	CCardPositionsDef	CCardPositionsDef	__thiscall	undefined	2	CCardPositionsDef *,CCardPositionsDef *	0	yes	accepted									
-00c10940	~CCardPositionsDef	CCardPositionsDef	__thiscall	void	2	CPersistContext_TransferableVector<CHeroMarriageInfo> *,long	1	yes	accepted									
+00c108e0	logic_error	std::logic_error	__thiscall	undefined	2	CCardPositionsDef *,CCardPositionsDef *	0	yes	accepted									
+00c10940	~logic_error	std::logic_error	__thiscall	void	2	CPersistContext_TransferableVector<CHeroMarriageInfo> *,long	1	yes	accepted									
 00c109a0	what	std::logic_error	unknown	undefined	0		0			discovered	gapscan							
 00c109b0	`scalar deleting destructor'	CCardPositionsDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c109b0.cpp
-00c109f0	`scalar deleting destructor'	CVtable_012b2644	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0.cpp
-00c10a10	~CVtable_012b2644	CVtable_012b2644	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CChunkedFileChunk_CChunkedFileChunk_00c10a10.cpp
+00c109f0	`scalar deleting destructor'	std::length_error	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0.cpp
+00c10a10	~length_error	std::length_error	__thiscall	void	1	CChunkedFileChunk *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CChunkedFileChunk_CChunkedFileChunk_00c10a10.cpp
 00c10a30	CPKVoiceParams	CPKVoiceParams	__thiscall	undefined	1	CScriptModuleBase *	0	yes	accepted									
 00c10a90	SetMode_00c10a90	_unattributed	__thiscall	void	1	CSimplePointBase *	1	yes	accepted									
 00c10b00	SetCodaMonitorAllowedPostStopTailDurationMS	CSoundEventManager	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
@@ -44148,10 +44148,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c13700	Get	PKCFrallocStatic<CPlaybackSlot>	unknown	undefined	0		0	yes	accepted									
 00c13840	_Xlen	std::vector	unknown	undefined	0		0	yes	accepted									
 00c138f0	_Xlen	std::vector	unknown	undefined	0		0	yes	accepted									
-00c13a00	CCardPositionsDef_00c13a00	_unattributed	__thiscall	undefined	3	CDrawQuickAccessIconsPC *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
+00c13a00	logic_error	std::logic_error	__thiscall	undefined	3	CDrawQuickAccessIconsPC *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
 00c13a80	fill	std	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\global_fillENavigatorTypeENavigatorType_00c13a80.cpp
 00c13aa0	fill	std	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\global_fillENavigatorTypeENavigatorType_00c13aa0.cpp
-00c13d20	CVtable_012b2644	CVtable_012b2644	unknown	undefined	0		0			discovered	gapscan							
+00c13d20	length_error	std::length_error	unknown	undefined	0		0			discovered	gapscan							
 00c13d40	copy_backward	std	__fastcall	EWeaponClass *	4	EWeaponClass *,EWeaponClass *,EWeaponClass *,_Scalar_ptr_iterator_tag	1	yes	accepted									
 00c13d70	copy_backward	std	__fastcall	EWeaponClass *	4	EWeaponClass *,EWeaponClass *,EWeaponClass *,_Scalar_ptr_iterator_tag	1	yes	accepted									
 00c13ec0	_Ucopy	CVector4_00c13ec0	__thiscall	CDataBankEntry * *	4	vector<NGameText::CDataBankEntry*,std::allocator<NGameText::CDataBankEntry*>_> *,CDataBankEntry * *,CDataBankEntry * *,CDataBankEntry * *	1	yes	accepted									

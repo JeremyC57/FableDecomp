@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	00c10940	split_fixable	->	agree_std	1	??1logic_error@std@@UAE@XZ
+MOVE	00c109b0	agree_pdb	->	agree_std	1	??_Glogic_error@std@@UAEPAXI@Z
+MOVE	00c109f0	standin	->	agree_std	1	??_Glength_error@std@@UAEPAXI@Z
+MOVE	00c10a10	split_unknown	->	agree_std	1	??1length_error@std@@UAE@XZ
+MOVE	00c13a00	split_unknown	->	agree_std	1	??0logic_error@std@@QAE@ABV01@@Z
+MOVE	00c13d20	standin	->	agree_std	1	??0length_error@std@@QAE@ABV01@@Z
+MOVE	01211420	standin	->	agree_std	1	??1logic_error@std@@UAE@XZ
+MOVE	012118c0	standin	->	agree_std	1	??0logic_error@std@@QAE@ABV01@@Z
+MOVE	012b263c	split_unknown	->	agree_std	1	
+MOVE	012b2644	split_unknown	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

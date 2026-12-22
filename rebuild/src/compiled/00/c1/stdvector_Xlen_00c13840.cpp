@@ -1,7 +1,9 @@
 // std::vector::_Xlen() const -- VC7.1 Dinkumware vector's length-overflow thrower: `throw length_error("vector<T> too long")` (the message becomes a std::string temporary, the logic_error base copies it into its _Str)
 // Bounds: int3-after-noreturn row, landed against the N+1 span: int3-after-noreturn: every instruction matches (relocations masked); VC7.1 emits the 0xCC after the final `call _CxxThrowException` that the chunk cutter stripped, land against the N+1 span
-// Leaf: ?_Xlen@?$vector@
-// Flags: /EHsc
+// Leaf: ?_Xlen@?$vector@PAUPKCRequest_00c14560@@V?$allocator@PAUPKCRequest_00c14560@@@std@@@std@@QBEXXZ
+// Flags: /EHsc /MD
+// Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
+//   libpk rows 0x00C28DC0 and 0x00C28E50.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C13840, 112 bytes + the int3 after the noreturn call, __fastcall
 //   (`this` unused), EH-framed (handler 0x01211892).
 // Identity: the libpk audio library uses VC7.1's own Dinkumware STL (MSVCP71 basic_string imports): the string
@@ -14,50 +16,9 @@
 //   the length_error vtable store before the throw; the string temporary lives at esp+0, the 0x28-byte length_error at
 //   esp+0x1c.
 // Label correction: the catalog's `StdVector_ThrowTooLongException` is descriptive; the PDB-style name is vector<T>::_Xlen.
-class exception {
-public:
-    __declspec(dllimport) exception();                       // MSVCR71 import 0x0143FFF8
-    __declspec(dllimport) exception(const exception&);
-    __declspec(dllimport) virtual ~exception();
-    __declspec(dllimport) virtual const char* what() const;
-private:
-    const char* _m_what;
-    int _m_doFree;
-};
+#include <stdexcept>
 
 namespace std {
-template<class _Elem> struct char_traits { };
-template<class _Ty> class allocator { };
-
-template<class _Elem, class _Traits, class _Ax> class basic_string {     // 0x1c bytes
-public:
-    __declspec(dllimport) basic_string(const _Elem* _Ptr);              // MSVCP71 import 0x0143FF98
-    __declspec(dllimport) basic_string(const basic_string& _Right);     // MSVCP71 import 0x0143FFA0
-    __declspec(dllimport) ~basic_string();
-    __declspec(dllimport) const _Elem* c_str() const;
-private:
-    _Ax _Alval;
-    union { _Elem _Buf[16]; _Elem* _Ptr; } _Bx;
-    unsigned int _Mysize;
-    unsigned int _Myres;
-};
-typedef basic_string<char, char_traits<char>, allocator<char> > string;
-
-class logic_error : public exception {                                   // vtable 0x012B263C
-public:
-    explicit logic_error(const string& _Message) : _Str(_Message) { }
-    virtual ~logic_error() throw() { }
-    virtual const char* what() const throw() { return (_Str.c_str()); }
-private:
-    string _Str;
-};
-
-class length_error : public logic_error {                                // vtable 0x012B2644
-public:
-    explicit length_error(const string& _Message) : logic_error(_Message) { }
-    virtual ~length_error() throw() { }
-};
-
 template<class _Ty, class _Ax = allocator<_Ty> > class vector {
 public:
     void _Xlen() const;

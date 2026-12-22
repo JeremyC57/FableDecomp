@@ -1,10 +1,20 @@
-#include "rebuild_abi.h"
+// Behaviour test for std::length_error::~length_error() @ 0x00C10A10: the base destructor releases the message copy, on the class of the genuine <stdexcept>.
 #include <cstdio>
-static int g_base=0;
-void *FableVtbl_CChunkedFileChunk_c10a10[4];
-class CChunkedFileChunk { public: void *vptr; void Dtor(); };
-extern "C" void FABLE_FASTCALL FableBaseDtor_c10a10(CChunkedFileChunk *self){ g_base=1; }
-void CChunkedFileChunk::Dtor(){ vptr=(void*)&FableVtbl_CChunkedFileChunk_c10a10; FableBaseDtor_c10a10(this); }
-int main(){ CChunkedFileChunk o; o.Dtor();
- if(o.vptr!=(void*)&FableVtbl_CChunkedFileChunk_c10a10||g_base!=1){std::printf("B1\n");return 1;}
- std::printf("DT_c10a10_OK\n"); return 0; }
+#include <cstring>
+#include <new>
+#include <stdexcept>
+
+#include <cstdlib>
+static int g_live = 0;
+void* operator new(std::size_t n) { ++g_live; return std::malloc(n); }
+void operator delete(void* p) { if (p) { --g_live; std::free(p); } }
+
+int main()
+{
+    int before;
+    { std::string text("a message that is longer than the small-string buffer"); before = g_live; { std::length_error e(text); if (g_live <= before) before = -1; } if (g_live != before) before = -1; }
+    if (!(before >= 0)) { std::printf("00c10a10 FAIL 3\n"); return 1; }
+    if (!(g_live == 0)) { std::printf("00c10a10 FAIL 4\n"); return 1; }
+    std::printf("DT_c10a10_OK\n");
+    return 0;
+}

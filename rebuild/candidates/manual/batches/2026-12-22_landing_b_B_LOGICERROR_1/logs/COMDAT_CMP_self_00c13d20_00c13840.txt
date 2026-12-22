@@ -1,0 +1,8 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	4bba99ae2f2cf301c737c9623002fb0dbbff9ac8	4bba99ae2f2cf301c737c9623002fb0dbbff9ac8	same
+relocs	2	2	same
+  reloc	+9	type 20	??0logic_error@std@@QAE@ABV01@@Z
+  reloc	+f	type 6	??_7length_error@std@@6B@
+IDENTICAL

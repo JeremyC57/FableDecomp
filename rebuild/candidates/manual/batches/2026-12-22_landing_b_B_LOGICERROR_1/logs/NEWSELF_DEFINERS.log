@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 3 landed candidate objects
+orphan check: preprocessor cache 3 hits, 0 preprocessed, 3 hits repeated in full, 0 differ
+orphan check: symbol cache 3 hits, 0 compiled ($S/orphan_cache)
+  ??0length_error@std@@QAE@ABV01@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0logic_error@std@@QAE@ABV01@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??1length_error@std@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1logic_error@std@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??_Glength_error@std@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_Glogic_error@std@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?what@logic_error@std@@UBEPBDXZ: 2 landed objects define or reference it, 2 not cleared

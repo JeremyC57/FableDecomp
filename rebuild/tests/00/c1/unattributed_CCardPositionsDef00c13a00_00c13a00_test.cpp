@@ -1,10 +1,17 @@
+// Behaviour test for std::logic_error's copy constructor @ 0x00C13A00: the message is copied and the vtable set, on the class of the genuine <stdexcept>.
 #include <cstdio>
-static int g_b = 0, g_m = 0; struct B { virtual void v() {} unsigned char b[8]; B() {} B(const B&) { ++g_b; } ~B() {} }; struct M { unsigned char b[4]; M() {} M(const M&) { ++g_m; } ~M() {} }; struct X : B { M m; X() {} X(const X& o) : B(o), m(o.m) {} };
-static bool Check() { X a; X b(a); return g_b == 1 && g_m == 1; }
+#include <cstring>
+#include <new>
+#include <stdexcept>
 
 int main()
 {
-    if (!Check()) { std::printf("00c13a00_TEST FAIL\n"); return 1; }
+    std::logic_error a((std::string("a message that is longer than the small-string buffer")));
+    std::logic_error b(a);
+    if (!(std::strcmp(b.what(), a.what()) == 0)) { std::printf("00c13a00 FAIL 3\n"); return 1; }
+    if (!(b.what() != a.what())) { std::printf("00c13a00 FAIL 4\n"); return 1; }
+    if (!(*(void**)&b == *(void**)&a)) { std::printf("00c13a00 FAIL 5\n"); return 1; }
+    if (!(sizeof(b) == 0x28)) { std::printf("00c13a00 FAIL 6\n"); return 1; }
     std::printf("00c13a00_TEST PASS\n");
     return 0;
 }

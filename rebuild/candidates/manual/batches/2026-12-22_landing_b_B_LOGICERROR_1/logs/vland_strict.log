@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00c10940   RELOCATION_MATCH PASS   ~logic_error
+00c13840   RELOCATION_MATCH PASS   _Xlen
+01211420   RELOCATION_MATCH PASS   Unwind@01211420
+01211889   RELOCATION_MATCH PASS   Unwind@01211889
+012134d1   RELOCATION_MATCH PASS   Unwind@012134d1
+
+WINS: 5
+  00c10940 RELOCATION_MATCH std::logic_error::??1logic_error@std@@UAE@XZ
+  00c13840 RELOCATION_MATCH std::vector::?_Xlen@?$vector@PAUPKCRequest_00c14560@@V?$allocator@PAUPKCRequest_00c14560@@@std@@@std@@QBEXXZ
+  01211420 RELOCATION_MATCH _global::Unwind@01211420
+  01211889 RELOCATION_MATCH _global::Unwind@01211889
+  012134d1 RELOCATION_MATCH _global::Unwind@012134d1
+addr       parity           behav  name
+00c13a00   RELOCATION_MATCH PASS   logic_error
+00c138f0   RELOCATION_MATCH PASS   _Xlen
+012118c0   RELOCATION_MATCH PASS   Unwind@012118c0
+012118a0   RELOCATION_MATCH PASS   Unwind@012118a0
+
+WINS: 4
+  00c13a00 RELOCATION_MATCH std::logic_error::??0logic_error@std@@QAE@ABV01@@Z
+  00c138f0 RELOCATION_MATCH std::vector::?_Xlen@?$vector@PAUPKCRequest_00c14630@@V?$allocator@PAUPKCRequest_00c14630@@@std@@@std@@QBEXXZ
+  012118c0 RELOCATION_MATCH _global::Unwind@012118c0
+  012118a0 RELOCATION_MATCH _global::Unwind@012118a0
+addr       parity           behav  name
+00c109a0   MATCH            PASS   what
+01211400   RELOCATION_MATCH PASS   Unwind@01211400
+01211880   RELOCATION_MATCH PASS   Unwind@01211880
+012118a9   RELOCATION_MATCH PASS   Unwind@012118a9
+
+WINS: 4
+  00c109a0 MATCH std::logic_error::?what@logic_error@std@@UBEPBDXZ
+  01211400 RELOCATION_MATCH _global::Unwind@01211400
+  01211880 RELOCATION_MATCH _global::Unwind@01211880
+  012118a9 RELOCATION_MATCH _global::Unwind@012118a9

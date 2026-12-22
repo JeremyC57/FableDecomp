@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00c108e0   RELOCATION_MATCH PASS   logic_error
+00c10a10   RELOCATION_MATCH PASS   ~length_error
+01211400   RELOCATION_MATCH PASS   Unwind@01211400
+
+WINS: 3
+  00c108e0 RELOCATION_MATCH std::logic_error::??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+  00c10a10 RELOCATION_MATCH std::length_error::??1length_error@std@@UAE@XZ
+  01211400 RELOCATION_MATCH _global::Unwind@01211400
+addr       parity           behav  name
+00c109b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c13d20   RELOCATION_MATCH PASS   length_error
+012134d1   RELOCATION_MATCH PASS   Unwind@012134d1
+
+WINS: 3
+  00c109b0 RELOCATION_MATCH std::logic_error::??_Glogic_error@std@@UAEPAXI@Z
+  00c13d20 RELOCATION_MATCH std::length_error::??0length_error@std@@QAE@ABV01@@Z
+  012134d1 RELOCATION_MATCH _global::Unwind@012134d1
+addr       parity           behav  name
+00c109f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c28870   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28870   RELOCATION_MATCH PASS   PartialDefragment
+
+WINS: 2
+  00c109f0 RELOCATION_MATCH std::length_error::??_Glength_error@std@@UAEPAXI@Z
+  00c28870 RELOCATION_MATCH PKCHandleBasedMemoryPool::?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z

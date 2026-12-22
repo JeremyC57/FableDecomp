@@ -22231,8 +22231,8 @@ address	symbol	status	leaf_given
 00c10740	??_GCItemVisitor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCItemVisitor@@UAEPAXI@Z
 00c10790	?CallSlot3_00c10790@@YGXPAUIObject@@@Z	MATCH	CallSlot3_00c10790
 00c107c0	?CallSlot3_00c107c0@@YGXPAUIObject@@@Z	MATCH	CallSlot3_00c107c0
-00c108e0	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	RELOCATION_MATCH	??0CCardPositionsDef@
-00c10940	??1CCardPositionsDef_00c10940@@UAE@XZ	RELOCATION_MATCH	??1CCardPositionsDef@
+00c108e0	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	RELOCATION_MATCH	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+00c10940	??1logic_error@std@@UAE@XZ	RELOCATION_MATCH	??1logic_error@std@@UAE@XZ
 00c10a90	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z	RELOCATION_MATCH	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z
 00c10b30	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z	RELOCATION_MATCH	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
 00c10d40	?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z	RELOCATION_MATCH	?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z
@@ -22250,8 +22250,8 @@ address	symbol	status	leaf_given
 00c133d0	?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z	RELOCATION_MATCH	Navigation_LoadAndInitializeLayer
 00c13840	?_Xlen@?$vector@PAUPKCRequest_00c14560@@V?$allocator@PAUPKCRequest_00c14560@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@
 00c138f0	?_Xlen@?$vector@PAUPKCRequest_00c14630@@V?$allocator@PAUPKCRequest_00c14630@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@
-00c13a00	??0CCardPositionsDef_00c13a00@@QAE@ABU0@@Z	RELOCATION_MATCH	CCardPositionsDef_00c13a00
-00c13d20	??0CVtable_012b2644@@QAE@PAVCPlayerGui@@@Z	RELOCATION_MATCH	??0CVtable_012b2644@
+00c13a00	??0logic_error@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0logic_error@std@@QAE@ABV01@@Z
+00c13d20	??0length_error@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0length_error@std@@QAE@ABV01@@Z
 00c13d40	??$copy_backward@PAPAUPKCStreamRequest@@PAPAU1@@std@@YIPAPAUPKCStreamRequest@@PAPAU1@00@Z	RELOCATION_MATCH	??$copy_backward@PAPAUPKCStreamRequest@@PAPAU1@@std@@YIPAPAUPKCStreamRequest@@PAPAU1@00@Z
 00c13d70	??$copy_backward@PAPAUPKCRequest@@PAPAU1@@std@@YIPAPAUPKCRequest@@PAPAU1@00@Z	RELOCATION_MATCH	??$copy_backward@PAPAUPKCRequest@@PAPAU1@@std@@YIPAPAUPKCRequest@@PAPAU1@00@Z
 00c13ec0	?_Ucopy@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@00@Z	RELOCATION_MATCH	?_Ucopy@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@00@Z
@@ -25724,8 +25724,8 @@ address	symbol	status	leaf_given
 012113dc	?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z	RELOCATION_MATCH	Unwind@012113dc
 012113e4	?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z	RELOCATION_MATCH	Unwind@012113e4
 012113ec	?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z	RELOCATION_MATCH	Unwind@012113ec
-01211400	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	RELOCATION_MATCH	Unwind@01211400
-01211420	??1CCardPositionsDef_00c10940@@UAE@XZ	RELOCATION_MATCH	Unwind@01211420
+01211400	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	RELOCATION_MATCH	Unwind@01211400
+01211420	??1logic_error@std@@UAE@XZ	RELOCATION_MATCH	Unwind@01211420
 01211440	?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z	RELOCATION_MATCH	Unwind@01211440
 01211452	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z	RELOCATION_MATCH	?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
 01211464	?GetSelected@CEditControlCentre_00c10ba0@@QAEPAXXZ	RELOCATION_MATCH	Unwind@01211464
@@ -25788,7 +25788,7 @@ address	symbol	status	leaf_given
 01211889	?_Xlen@?$vector@PAUPKCRequest_00c14560@@V?$allocator@PAUPKCRequest_00c14560@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	Unwind@01211889
 012118a0	?_Xlen@?$vector@PAUPKCRequest_00c14630@@V?$allocator@PAUPKCRequest_00c14630@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	Unwind@012118a0
 012118a9	?_Xlen@?$vector@PAUPKCRequest_00c14630@@V?$allocator@PAUPKCRequest_00c14630@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	Unwind@012118a9
-012118c0	??0CCardPositionsDef_00c13a00@@QAE@ABU0@@Z	RELOCATION_MATCH	Unwind@012118c0
+012118c0	??0logic_error@std@@QAE@ABV01@@Z	RELOCATION_MATCH	Unwind@012118c0
 012118e0	??1PKCWorkerQueue_00c14560@@QAE@XZ	RELOCATION_MATCH	Unwind@012118e0
 012118e8	??1PKCWorkerQueue_00c14560@@QAE@XZ	RELOCATION_MATCH	Unwind@012118e8
 012118f3	??1PKCWorkerQueue_00c14560@@QAE@XZ	RELOCATION_MATCH	Unwind@012118f3
@@ -32864,3 +32864,7 @@ address	symbol	status	leaf_given
 00ab13d0	??$__copy_backward_ptrs@PAVCSequenceInfo@N3DAnimationBuilder@@PAV12@@std@@YIPAVCSequenceInfo@N3DAnimationBuilder@@PAV12@00ABU__false_type@0@@Z	MATCH	??$__copy_backward_ptrs@PAVCSequenceInfo@N3DAnimationBuilder@@PAV12@@std@@YIPAVCSequenceInfo@N3DAnimationBuilder@@PAV12@00ABU__false_type@0@@Z
 00b7af60	??$__copy_backward_ptrs@PAUCPreTransposedBoneMatrix@@PAU1@@std@@YIPAUCPreTransposedBoneMatrix@@PAU1@00ABU__false_type@0@@Z	MATCH	??$__copy_backward_ptrs@PAUCPreTransposedBoneMatrix@@PAU1@@std@@YIPAUCPreTransposedBoneMatrix@@PAU1@00ABU__false_type@0@@Z
 00bdb670	??$__copy_ptrs@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z	MATCH	??$__copy_ptrs@PBVCVertexShaderConstant@@PAV1@@std@@YIPAVCVertexShaderConstant@@PBV1@0PAV1@ABU__false_type@0@@Z
+00c109b0	??_Glogic_error@std@@UAEPAXI@Z	RELOCATION_MATCH	??_Glogic_error@std@@UAEPAXI@Z
+00c109f0	??_Glength_error@std@@UAEPAXI@Z	RELOCATION_MATCH	??_Glength_error@std@@UAEPAXI@Z
+00c10a10	??1length_error@std@@UAE@XZ	RELOCATION_MATCH	??1length_error@std@@UAE@XZ
+00c109a0	?what@logic_error@std@@UBEPBDXZ	MATCH	?what@logic_error@std@@UBEPBDXZ

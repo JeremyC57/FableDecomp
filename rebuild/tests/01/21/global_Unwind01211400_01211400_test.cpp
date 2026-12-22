@@ -1,10 +1,18 @@
+// Behaviour test for the constructor 0x00C108E0 whose object holds the unwind funclet 0x01211400: the message is copied, on the class of the genuine <stdexcept>.
 #include <cstdio>
-static int g_b = 0, g_m = 0; struct B { virtual void v() {} unsigned char b[8]; B() { ++g_b; } ~B() {} }; struct M { unsigned char b[4]; M(void*) { ++g_m; } ~M() {} }; struct X : B { M m; X(void* s) : m(s) {} };
-static bool Check() { X x(0); return g_b == 1 && g_m == 1; }
+#include <cstring>
+#include <new>
+#include <stdexcept>
 
 int main()
 {
-    if (!Check()) { std::printf("00c108e0_TEST FAIL\n"); return 1; }
+    std::string text("a message that is longer than the small-string buffer");
+    std::logic_error e(text);
+    if (!(std::strcmp(e.what(), text.c_str()) == 0)) { std::printf("01211400 FAIL 3\n"); return 1; }
+    if (!(e.what() != text.c_str())) { std::printf("01211400 FAIL 4\n"); return 1; }
+    if (!(sizeof(e) == 0x28)) { std::printf("01211400 FAIL 5\n"); return 1; }
+    std::logic_error s(std::string("short"));
+    if (!(std::strcmp(s.what(), "short") == 0)) { std::printf("01211400 FAIL 7\n"); return 1; }
     std::printf("01211400_TEST PASS\n");
     return 0;
 }

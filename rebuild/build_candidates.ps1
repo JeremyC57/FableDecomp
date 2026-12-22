@@ -40812,9 +40812,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10a10'
-        Module = 'CVtable_012b2644'
+        Module = 'std::length_error'
         Source = '00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10.cpp'
         TestSource = '00/c1/CChunkedFileChunk_CChunkedFileChunk_00c10a10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = 'DT_c10a10_OK'
     }
     [pscustomobject]@{
@@ -55006,9 +55008,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c109f0'
-        Module = 'CVtable_012b2644'
+        Module = 'std::length_error'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c109f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = 'CLandscapeBackgroundPatch_00c109f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -81860,10 +81864,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c109b0'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
-        Module = 'CCardPositionsDef'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Module = 'std::logic_error'
         Source = '00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0.cpp'
         TestSource = '00/c1/CCardPositionsDef_scalardeletingdestructor_00c109b0_test.cpp'
+        Compiler = 'rtm-vs2003'
         PassPattern = 'PASS_00c109b0'
     }
     [pscustomobject]@{
@@ -147297,9 +147302,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c13d20'
-        Module = 'CVtable_012b2644'
+        Module = 'std::length_error'
         Source = '00/c1/CVtable012b2644_CVtable012b2644_00c13d20.cpp'
         TestSource = '00/c1/CVtable012b2644_CVtable012b2644_00c13d20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c13d20_TEST PASS'
     }
     [pscustomobject]@{
@@ -185701,18 +185708,20 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c108e0'
-        Module = 'CVtable_012b263c'
+        Module = 'std::logic_error'
         Source = '00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0.cpp'
         TestSource = '00/c1/CCardPositionsDef_CCardPositionsDef_00c108e0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c108e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c10940'
-        Module = '_unattributed'
+        Module = 'std::logic_error'
         Source = '00/c1/unattributed_CCardPositionsDef00c10940_00c10940.cpp'
         TestSource = '00/c1/unattributed_CCardPositionsDef00c10940_00c10940_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c10940_TEST PASS'
     }
     [pscustomobject]@{
@@ -185760,7 +185769,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211400_01211400.cpp'
         TestSource = '01/21/global_Unwind01211400_01211400_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01211400_TEST PASS'
     }
     [pscustomobject]@{
@@ -185768,7 +185778,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211420_01211420.cpp'
         TestSource = '01/21/global_Unwind01211420_01211420_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01211420_TEST PASS'
     }
     [pscustomobject]@{
@@ -186352,10 +186363,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c13a00'
-        Module = '_unattributed'
+        Module = 'std::logic_error'
         Source = '00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00.cpp'
         TestSource = '00/c1/unattributed_CCardPositionsDef00c13a00_00c13a00_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c13a00_TEST PASS'
     }
     [pscustomobject]@{
@@ -186427,7 +186439,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012118c0_012118c0.cpp'
         TestSource = '01/21/global_Unwind012118c0_012118c0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '012118c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -305327,7 +305340,8 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/c1/stdvector_Xlen_00c13840.cpp'
         TestSource = '00/c1/stdvector_Xlen_00c13840_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c13840_TEST PASS'
     }
     [pscustomobject]@{
@@ -305335,7 +305349,8 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/c1/stdvector_Xlen_00c138f0.cpp'
         TestSource = '00/c1/stdvector_Xlen_00c138f0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c138f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -348779,6 +348794,8 @@ $catalog = @(
         Module = 'std::logic_error'
         Source = '00/c1/stdlogicerror_what_00c109a0.cpp'
         TestSource = '00/c1/stdlogicerror_what_00c109a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c109a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -377203,7 +377220,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211880_01211880.cpp'
         TestSource = '01/21/global_Unwind01211880_01211880_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01211880_TEST PASS'
     }
     [pscustomobject]@{
@@ -377211,7 +377229,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211889_01211889.cpp'
         TestSource = '01/21/global_Unwind01211889_01211889_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01211889_TEST PASS'
     }
     [pscustomobject]@{
@@ -377219,7 +377238,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012118a0_012118a0.cpp'
         TestSource = '01/21/global_Unwind012118a0_012118a0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '012118a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -377227,7 +377247,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012118a9_012118a9.cpp'
         TestSource = '01/21/global_Unwind012118a9_012118a9_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '012118a9_TEST PASS'
     }
     [pscustomobject]@{
@@ -386828,7 +386849,8 @@ $catalog = @(
         Module = 'PKCHandleBasedMemoryPool'
         Source = '00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870.cpp'
         TestSource = '00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c28870_TEST PASS'
     }
     [pscustomobject]@{
@@ -388420,7 +388442,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012134d1_012134d1.cpp'
         TestSource = '01/21/global_Unwind012134d1_012134d1_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '012134d1_TEST PASS'
     }
     [pscustomobject]@{
