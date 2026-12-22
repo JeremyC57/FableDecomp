@@ -5,4 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121343B, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Leaf: ?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c2/unattributed_Rebind00c27a60_00c27a60.cpp"

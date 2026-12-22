@@ -1,4 +1,5 @@
 // Leaf: ?SetHeadphones@CAudioResources@@QAEX_N@Z
+// Flags: /O2 /Oy /W3 /EHsc
 #include "libpk/CAudioResources.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_soundLock;

@@ -1,21 +1,15 @@
-// CTCInventoryAbilities::AddLearnedExpression @ 0x00c222b0
-// void __fastcall CTCInventoryAbilities::AddLearnedExpression(long value)
-//   -> (subobject at this+0x318).Insert(&value)
-// value is a by-value parameter whose address is passed to Insert.
+// CSoundEventSet::ReturnGroup(CSoundEventGroup* group) -- give an event group back to its pool
+// Leaf: ?ReturnGroup@CSoundEventSet@@QAEXPAVCSoundEventGroup@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C222B0, 27 bytes (`ret 4`).
+// Identity: the pool at set +0x318 holds the groups; 0x00C21F20 takes one from it; called by 0x00C29EE0 on the manager's set (+0x2C) when the last event has left the group.
+// Name: descriptive (libpk has no PDB and no RTTI); the pool class is the library header that its messages name, "libpk\PKCFrallocStatic.h".
+#define FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_FREE
+#include "libpk/CSoundEventSet.h"
 
-struct LearnedSet {
-    void Insert(long* p);
-};
-
-class CTCInventoryAbilities { public:
-    char pad[0x318];
-    LearnedSet learned;   // at +0x318
-
-    void AddLearnedExpression(long value);
-};
-
-void CTCInventoryAbilities::AddLearnedExpression(long value)
+void CSoundEventSet::ReturnGroup(CSoundEventGroup* group)
 {
-    long expr = value;
-    learned.Insert(&expr);
+    CSoundEventGroup* object = group;
+    Groups.Free(object);
 }

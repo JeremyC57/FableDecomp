@@ -1,0 +1,5 @@
+00c24050.obj ??_7?$PKCFrallocStatic@VCSoundEventGroup@@@@6B@ retail 012b3aa4 slots 2 OK notes 0
+  BINDING_BY_KIT 012b3aa4: HEAD binds no such name; HEAD's names of this address: ??_7CEventSubscription_00c24050@@6B@, ??_7CVtable_012b3aa4@@6B@
+  BOUND 012b3aa4 from the landed bindings; stored by the instruction at 00c24073, 00c24247
+  END next table 012b3aac starts here, stored by the instruction at 00c2433c
+GATE2 OK

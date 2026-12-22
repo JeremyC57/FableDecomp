@@ -10,12 +10,14 @@
 //   embedded virtual player, +0xA0 the physical player, +0xA4 a channel. Chunk 431 and the landed 0x00C208E0 /
 //   0x00C21620 / 0x00C21330 use placeholder names for the same class (CPanelItem, CStateMachineObject, ...).
 // Callers: 0x00C215A0, 0x00C216E0, 0x00C21738. Counterpart: PlayPhysical 0x00C20A20 (1 -> 6).
-// Callees: CheckState @ 0x00C20720 (6), the physical player's ReadLevel slot 2 (+8) and Detach @ 0x00C27A60 (landed as
-//   CInventoryItem_00c27a60::Rebind), CStreamBuffer::Stop @ 0x00C26480.
+// Callees: CheckState @ 0x00C20720 (6), the physical player's ReadLevel slot 2 (+8) and CCodaPlayback::Detach @ 0x00C27A60, CStreamBuffer::Stop @ 0x00C26480.
 // Shape: the channel is a named local (ebx, the result); `m_priority * 2` is `shl eax,1`; the two null stores share
 //   one zeroed eax, channel first.
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#define FABLE_RETAIL_CCODAPLAYBACK_UPDATE
+#include "libpk/CCodaPlayback.h"
+
 struct CSoundEventManager;
-struct CSoundEvent;
 
 struct SEventLevel {                        // the 8-byte level record at +4
     float m_gain;                           // +0
@@ -68,11 +70,6 @@ struct CVirtualPlayer : CSoundPlayer {      // embedded at +0x78
     void Start(long sample, SEventLevel* level, float pitch);   // 0x00C351B0
 };
 
-struct CPhysicalPlayer : CSoundPlayer {
-    void Detach(CSoundEventManager* manager);   // 0x00C27A60
-    void Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SEventLevel* level, float pitch, float gain);   // 0x00C271F0
-};
-
 struct CStreamBuffer {
     void AddUsers(struct CPanel* panel, long priority);  // 0x00C26410
     void RemoveUsers(struct CPanel* panel, long priority);   // 0x00C26480
@@ -94,7 +91,7 @@ struct CSoundParams {                       // +0x38
     SEventRecord GetRecord() const;         // 0x00C34600 (hidden result)
 };
 
-struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no RTTI)
+class CSoundEvent { public:                 // 0xB4 bytes, vtable 0x012B3674 (no RTTI)
     void* __vftable;                        // +0x00
     SEventLevel m_level;                    // +0x04
     unsigned char _pad0c[0x14 - 0x0c];
@@ -102,7 +99,7 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
     CSampleRef m_sample;                    // +0x18
     CSoundParams m_params;                  // +0x38
     CVirtualPlayer m_virtualPlayer;          // +0x78
-    CPhysicalPlayer* m_pPhysicalPlayer;      // +0xA0
+    CCodaPlayback* m_pPhysicalPlayer;        // +0xA0
     CStreamBuffer* m_pChannel;              // +0xA4
     unsigned long m_dirty;                  // +0xA8
     unsigned short m_state;                 // +0xAC
@@ -118,7 +115,7 @@ struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no
 CStreamBuffer* CSoundEvent::StopPhysical(CSoundEventManager* manager)
 {
     CheckState(6);
-    m_pPhysicalPlayer->ReadLevel(manager, &m_level);
+    m_pPhysicalPlayer->GetPlayProgress((CPanel*)manager, (SPlayProgress*)&m_level);
     m_pPhysicalPlayer->Detach(manager);
     CStreamBuffer* channel = m_pChannel;
     channel->RemoveUsers((CPanel*)manager, m_priority * 2);

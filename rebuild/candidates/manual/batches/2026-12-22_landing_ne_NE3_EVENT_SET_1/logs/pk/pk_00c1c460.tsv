@@ -1,0 +1,9 @@
+# leaf ?UpdateSourcePositions@CAudioResources@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+EQ	EQ	00c1bff0	a,b	pickany	53	53	y	y	?Copy@C3DVector@@QBE?AU_CVECTOR@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+EQ	EQ	00c1bf00	a	static	174	174	y	y	?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z
+EQ	EQ	00c1c3f0	a	static	110	110	y	y	?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
+EQ	EQ	00c1c330	a	static	192	192	y	y	?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2270
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateSourcePositions@CAudioResources@@QAEXXZ

@@ -1,60 +1,15 @@
-// PKCFrallocStatic::Push(void* block) -- append a block to the fixed-capacity ring (asserting "Overflow" from PKCFrallocStatic.h line 85 when the ring is full), advance the write index modulo the capacity and count it
+// PKCFrallocStatic<CSoundEventGroup>::Return(CSoundEventGroup* object) -- put an object back into the ring of free pointers; "Overflow" is reported when the ring is full
+// Leaf: ?Return@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEXPAVCSoundEventGroup@@@Z
 // Flags: /EHsc
-// Leaf: Push
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22B40, 222 bytes (`ret 4`), built under /EHsc. Descriptive member names (no
-//   PDB covers the libpk audio library; the assert names the header "d:\dev\audio\ver_fable_1.5_b\libpk\
-//   PKCFrallocStatic.h"): the manifest's "NScript_EventMessageSet_Push" is propagated. The function is slot 2 of the
-//   vtable 0x012B3A9C stored by the constructor 0x00C23E00 (capacity +4, count +8, write index +0xC, +0x10, the
-//   block array +0x14); slot 1 (0x00C24020) is the matching Pop (reads data[(write - count) wrapped], --count).
-// Callees: the library log line (MFC-style CString over the shared empty buffer @ 0x0139C900): Append(const char*)
-//   @ 0x00C0DEC0 and AppendNumber(long) @ 0x00C0DF00 (both `__fastcall`, returning the string), ~CString
-//   @ 0x00C0BA40; the optional log sink @ 0x0143BB2C (`__fastcall`, the text); CDebugBreak @ 0x00C16750 (an empty
-//   temporary homed in the dead high byte of the log-line frame word, `lea ecx,[esp+7]`).
-// Shape: the assert is the library's warning block (`{ CString line; line.Append(__FILE__)->Append("(")->
-//   AppendNumber(__LINE__)->Append(") : ")->Append(text)->Append("\n"); if (sink) sink(line); } CDebugBreak();`), the
-//   string gets EH state 0 while it lives. The ring update reads the write index twice (store, then `(w + 1) % cap`
-//   through `div`), the count increment is stored before the new write index.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22B40, 222 bytes (`ret 4`), EH-framed.
+// Identity: slot 0 of the class table 0x012B3AA4, which the constructor 0x00C24050 stores; that constructor calls it for every element. Its report names line 85 of the header.
+// Name: descriptive (libpk has no PDB and no RTTI); the pool class is the library header that its messages name, "libpk\PKCFrallocStatic.h".
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
+#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_RETURN_BODY
+#include "libpk/CSoundEventGroup.h"
+#include "libpk/PKCFrallocStatic.h"
 
-typedef void (__fastcall* PFNLOGSINK)(const char* text);
-extern PFNLOGSINK g_pfnLogSink;                 // 0x0143BB2C
-extern char* _afxPchNil;                  // 0x0139C900 (the shared empty string buffer)
-
-class CString {                                 // the library's MFC-style string (one word)
-public:
-    char* m_pchData;
-    CString() : m_pchData(_afxPchNil) {}
-    ~CString();                                 // 0x00C0BA40
-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
-};
-
-struct CDebugBreak {                            // empty temporary whose constructor breaks into the debugger
-    CDebugBreak();                              // 0x00C16750
-};
-
-struct PKCFrallocStatic {                       // vtable 0x012B3A9C
-    virtual void v00();
-    virtual void* Pop();                        // slot 1 = 0x00C24020
-    virtual void Push(void* block);             // slot 2
-    unsigned long m_capacity;                   // +0x04
-    unsigned long m_count;                      // +0x08
-    unsigned long m_write;                      // +0x0C
-    unsigned long m_10;                         // +0x10
-    void**        m_pBlocks;                    // +0x14
-};
-
-void PKCFrallocStatic::Push(void* block)
-{
-    if (m_count >= m_capacity) {
-        {
-            CString line;
-            line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h" << "(" << 85L << ") : " << "Overflow" << "\n";
-            if (g_pfnLogSink)
-                g_pfnLogSink(line.m_pchData);
-        }
-        CDebugBreak();
-    }
-    m_pBlocks[m_write] = block;
-    m_write = (m_write + 1) % m_capacity;
-    ++m_count;
-}
+template void PKCFrallocStatic<CSoundEventGroup>::Return(CSoundEventGroup*);

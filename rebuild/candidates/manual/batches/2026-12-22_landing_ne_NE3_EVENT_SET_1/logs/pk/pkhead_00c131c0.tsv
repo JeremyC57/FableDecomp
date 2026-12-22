@@ -1,0 +1,3 @@
+# leaf ?PlaySoundList@CSoundSystem_00c131c0@@QAEJPAVISoundListSource_00c131c0@@PAUCSoundRequest_00c131c0@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L423
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PlaySoundList@CSoundSystem_00c131c0@@QAEJPAVISoundListSource_00c131c0@@PAUCSoundRequest_00c131c0@@@Z

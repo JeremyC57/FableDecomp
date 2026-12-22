@@ -1,44 +1,18 @@
-#include <stdio.h>
+// Behaviour test for 0x00C22040: the object goes to Free of the pool at set +0x1f8, by reference to a copy: the caller's own pointer is not cleared. The row's own source is compiled in.
+#include <cstdio>
+#include <cstdlib>
+#include "../src/compiled/00/c2/CTCInventoryAbilities_AddLearnedExpression_00c22040.cpp"
 
-struct SubObj1F8 {
-    void Add(long &value);
-};
-
-class CTCInventoryAbilities { public:
-    char pad0[0x1f8];
-    SubObj1F8 sub;
-    void AddLearnedExpression(long value);
-};
-
-// captured state from the forwarded call
-static long g_captured = 0;
-static void *g_thisSeen = 0;
-
-void SubObj1F8::Add(long &value)
-{
-    g_captured = value;
-    g_thisSeen = (void*)this;
-}
-
-void CTCInventoryAbilities::AddLearnedExpression(long value)
-{
-    long local = value;
-    sub.Add(local);
-}
-
+static void* g_pool = 0; static CCodaPlayback* g_object = 0; static int g_calls = 0;
+template<> void PKCFrallocStatic<CCodaPlayback>::Free(CCodaPlayback*& object) { g_pool = this; g_object = object; object = 0; ++g_calls; }
 int main()
 {
-    CTCInventoryAbilities obj;
-    obj.AddLearnedExpression(0x12345678);
-
-    bool ok = true;
-    // value forwarded by reference
-    if (g_captured != 0x12345678) ok = false;
-    // subobject 'this' must be base + 0x1f8
-    void *expected = (char*)&obj + 0x1f8;
-    if (g_thisSeen != expected) ok = false;
-
-    if (ok) printf("EXPR_FWD_OK captured=%08lx off=0x1f8\n", g_captured);
-    else    printf("FAIL captured=%08lx this=%p exp=%p\n", g_captured, g_thisSeen, expected);
+    int ok = 1;
+    CSoundEventSet* set = (CSoundEventSet*)std::calloc(1, 0x1000);   // no constructor: only the address of the pool is used
+    int body; CCodaPlayback* object = (CCodaPlayback*)&body;
+    set->ReturnPlayback(object);
+    if (g_calls != 1 || g_object != (CCodaPlayback*)&body || g_pool != (char*)set + 0x1f8) ok = 0;
+    if (object != (CCodaPlayback*)&body) ok = 0;
+    std::printf(ok ? "EXPR_FWD_OK\n" : "00c22040_TEST FAIL\n");
     return ok ? 0 : 1;
 }

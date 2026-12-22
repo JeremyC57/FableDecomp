@@ -1,0 +1,2 @@
+HEAD	00c1c460 (pickany) v 0x00C1BFF0 (strong): ?Copy@C3DVector@@QBE?AU_CVECTOR@@XZ
+HEAD	01212472 (pickany) v 0x00C1BFF0 (strong): ?Copy@C3DVector@@QBE?AU_CVECTOR@@XZ

@@ -1,0 +1,22 @@
+??_7CKeyedTreeBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01212b65.obj ??_7CVtable_012b3860@@6B@ retail 012b3860 slots 1 BAD notes 0
+  BOUND 012b3860 from the landed bindings; stored by the instruction at 00c22471, 00c225b3, 00c22f0d
+  0 BAD 00c230a0 ?v00@CVtable_012b3860@@UAEXXZ want ?IsEqual@CVtable_012b3860@@UBEHPBX0@Z
+  RETAIL_LONGER next dword 00c230c0 is a manifest function start
+01212b65.obj ??_7CVtable_012b38a8@@6B@ retail 012b38a8 slots 1 BAD notes 0
+  BOUND 012b38a8 from the landed bindings; stored by the instruction at 00c22493, 00c22590, 00c2313d
+  0 BAD 00c23200 ?v00@CVtable_012b38a8@@UAEXXZ want ?PKCTRList_IsEqual_00c23200@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c23220 is a manifest function start
+01212b65.obj ??_7CVtable_012b38f0@@6B@ retail 012b38f0 slots 1 BAD notes 0
+  BOUND 012b38f0 from the landed bindings; stored by the instruction at 00c224b5, 00c2256d, 00c2329d
+  0 BAD 00c23340 ?v00@CVtable_012b38f0@@UAEXXZ want ?PKCTRList_IsEqual_00c23340@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c23360 is a manifest function start
+01212b65.obj ??_7CVtable_012b3ba8@@6B@ retail 012b3ba8 slots 1 BAD notes 0
+  BOUND 012b3ba8 from the landed bindings; stored by the instruction at 00c2244f, 00c225d6, 00c249fd
+  0 BAD 00c24ac0 ?v00@CVtable_012b3ba8@@UAEXXZ want ?PKCTRList_IsEqual_00c24ac0@@YG_NPAUT@@0@Z
+  RETAIL_LONGER next dword 00c24ae0 is a manifest function start
+01212b65.obj ??_7CVtable_012b3ec8@@6B@ retail 012b3ec8 slots 1 BAD notes 0
+  BOUND 012b3ec8 from the landed bindings; stored by the instruction at 00c22300, 00c22745, 00c25260
+  0 BAD 00c24d10 ?v00@CVtable_012b3ec8@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z
+  RETAIL_LONGER next dword 00c24d40 is a manifest function start
+GATE2 BAD

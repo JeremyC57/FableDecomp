@@ -1,0 +1,7 @@
+# leaf ?TracePlaybacks@CSoundEventManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?TraceOutput@@YAXABVCString@@0@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetNumPlaybacks@CSoundEventManager@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetPlayback@CSoundEventManager@@QAEPAUCPlaybackSlot_00c127c0@@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L400
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L401
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?TracePlaybacks@CSoundEventManager@@QAEXXZ

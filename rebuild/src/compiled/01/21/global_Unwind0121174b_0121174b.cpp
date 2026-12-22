@@ -7,4 +7,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121174B, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Leaf: ?TracePlaybacks@CSoundEventManager@@QAEXXZ
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c1/CSoundEventManager_TracePlaybacks_00c127c0.cpp"

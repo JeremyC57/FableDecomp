@@ -1,24 +1,17 @@
-// CTCInventoryAbilities::AddLearnedExpression @ 00c21f30
-class CTCBase;
+// CSoundEventSet::ReturnEvent(CSoundEvent* event) -- give a sound event back to its pool
+// Leaf: ?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z
+// Naming (NE3, 2026-12-22): was AddLearnedExpression(CTCInventoryAbilities*, void*, long), a propagated catalog label; the landed caller 0x00C21620 binds this name.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C21F30, 24 bytes (`ret 4`).
+// Identity: the pool at set +0x30 holds the events (constructor 0x00C239B0). Its siblings are 0x00C22040 for the playbacks (+0x1F8) and 0x00C222B0 for the groups (+0x318).
+// Name: descriptive (libpk has no PDB and no RTTI); the pool class is the library header that its messages name, "libpk\PKCFrallocStatic.h".
+#define FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
+#define FABLE_RETAIL_STATE_OWNER_PASS33
+#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_FREE
+#include "libpk/CSoundEventSet.h"
 
-// std::list<CTCBase*>; remove() is a real thiscall member (ecx=this, one stack
-// arg by const-reference, callee-cleaned ret 4) matching callee @ 0xc22820.
-struct TList {
-    void* head;
-    void remove_00c22820(CTCBase* const& val);   // @ 0xc22820
-};
-
-class CTCInventoryAbilities { public:
-    char pad0[0x30];          // +0
-    TList learned;            // +0x30
-};
-
-// retail is __fastcall: this in ECX, `a` is a `long` STACK arg (ret 4). Add a
-// dummy EDX param to force `a` onto the stack. Passing the `long` as a
-// `CTCBase*` (a conversion) materializes a temporary into the reused arg slot
-// before its address is taken by-reference, reproducing retail's self-copy
-// (mov eax,[esp+4] ... mov [esp+8],eax).
-void __fastcall AddLearnedExpression(CTCInventoryAbilities* self, void* /*edx*/, long a)
+void CSoundEventSet::ReturnEvent(CSoundEvent* event)
 {
-    self->learned.remove_00c22820((CTCBase*)a);
+    CSoundEvent* object = event;
+    Events.Free(object);
 }

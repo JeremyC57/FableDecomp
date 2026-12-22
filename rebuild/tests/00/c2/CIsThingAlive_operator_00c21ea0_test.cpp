@@ -1,10 +1,23 @@
-#include "rebuild_abi.h"
+// Behaviour test for 0x00C21EA0: the playback goes to slot 8 (Remove) of the list at set +0x228, once. The row's own source is compiled in.
 #include <cstdio>
-static int g_hit=0;
-static void hit(){ g_hit=1; }
-struct V { virtual void s0(){} virtual void s1(){} virtual void s2(){} virtual void s3(){} virtual void s4(){} virtual void s5(){} virtual void s6(){} virtual void s7(){} virtual void s8(){ hit(); } };
-struct C { char pad[0x228]; V s; void ForwardToMemberVirtual_00c21ea0(); };
-void C::ForwardToMemberVirtual_00c21ea0(){ this->s.s8(); }
-int main(){ C o; V v; *(void**)&o.s = *(void**)&v; o.ForwardToMemberVirtual_00c21ea0();
- if(!g_hit){std::printf("B1");return 1;}
- std::printf("RB_c21ea0_OK\n"); return 0; }
+#include <cstdlib>
+#include "../src/compiled/00/c2/CIsThingAlive_operator_00c21ea0.cpp"
+
+static void* g_list = 0; static void* g_item = 0; static int g_calls = 0, g_other = 0;
+struct CListStandIn {                       // the slots up to Remove
+    virtual int s0() { return ++g_other; } virtual int s1() { return ++g_other; } virtual int s2() { return ++g_other; } virtual int s3() { return ++g_other; }
+    virtual int s4() { return ++g_other; } virtual int s5() { return ++g_other; } virtual int s6() { return ++g_other; } virtual int s7() { return ++g_other; }
+    virtual void Remove(void* item) { g_list = this; g_item = item; ++g_calls; }
+    virtual int s9() { return ++g_other; }
+};
+int main()
+{
+    int ok = 1;
+    CListStandIn list; int body;
+    CSoundEventSet* set = (CSoundEventSet*)std::calloc(1, 0x1000);
+    *(void**)((char*)set + 0x228) = *(void**)&list;
+    set->RemovePlayback((CCodaPlayback*)&body);
+    if (g_calls != 1 || g_other != 0 || g_list != (char*)set + 0x228 || g_item != &body) ok = 0;
+    std::printf(ok ? "RB_c21ea0_OK\n" : "00c21ea0_TEST FAIL\n");
+    return ok ? 0 : 1;
+}

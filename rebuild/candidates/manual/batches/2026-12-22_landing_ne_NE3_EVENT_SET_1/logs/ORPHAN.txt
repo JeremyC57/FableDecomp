@@ -1,0 +1,62 @@
+orphan check: 57 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14368 live self addresses added)
+orphan check: 57 symbols lose their last address
+orphan check: 386 landed candidate objects
+orphan check: preprocessor cache 374 hits, 12 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 386 hits, 0 compiled ($S/orphan_cache)
+  ??0CEventSubscription_00c239b0@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventSubscription_00c23e00@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventSubscription_00c24050@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTable_00c239b0@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTable_00c23c10@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTable_00c23e00@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTable_00c24050@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CView_00c252d0@@QAE@PAUCTable_00c23c10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CView_00c25370@@QAE@PAUCTable_00c23c10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CView_00c25410@@QAE@PAUCTable_00c23c10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CView_00c25460@@QAE@PAUCTable_00c23c10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CView_00c254b0@@QAE@PAUCTable_00c23c10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SEntry_00c23e00@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0SEntry_00c24050@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b3a94@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b3a9c@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012b3aa4@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1SEntry_00c23e00@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1SEntry_00c24050@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEventSubscription_00c239b0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEventSubscription_00c23e00@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEventSubscription_00c24050@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b3a94@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b3a9c@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b3aa4@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CRegistry_00c27a60@@QAEXPAUCInventoryItem_00c27a60@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@SubObj1F8@@QAEXAAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddGroup@CSteeringGroupList@@QAEXPAUCSteeringGroup@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddMember@CSoundGroup_00c29ec0@@QAEXPAUCSoundInstance_00c131c0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@CSoundGroupPool_00c21f20@@QAEPAVCSoundGroup_00c29ec0@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Bind@SNavigationRequest_00c13310@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMemberVirtual_00c21ea0@C@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Get@?$PKCFrallocStatic@UCPlaybackSlot@@@@QAEPAUCPlaybackSlot@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@CPlaybackPool_00c127c0@@QAEPAUCPlaybackSlot_00c127c0@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetStatus@CPlaybackSlot_00c127c0@@QAE?AVCString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CSoundGroup_00c29ec0@@QAEXPAVCSoundSystem_00c131c0@@JPAUCSoundInstance_00c131c0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitEntry@CEventSubscription_00c239b0@@QAEXPAUCSoundEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitEntry@CEventSubscription_00c23e00@@QAEXPAUSEntry_00c23e00@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitEntry@CEventSubscription_00c24050@@QAEXPAUSEntry_00c24050@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@LearnedSet@@QAEXPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Load@CNavigationHost_00c13310@@QAEJPAXPAUSNavigationRequest_00c13310@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadLayer@CNavigationHost_00c13310@@QAEJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LogStatus@CPlayback_00c27760@@QAE?AVCString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySoundList@CSoundSystem_00c131c0@@QAEJPAVISoundListSource_00c131c0@@PAUCSoundRequest_00c131c0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Push@PKCFrallocStatic@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Rebind@CInventoryItem_00c27a60@@QAEXPAUCOwner_00c27a60@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndClearArgument_00c22820@@YIJPAVCTexture@@HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndClearArgument_00c22a20@@YIJPAVCTexture@@HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAndClearArgument_00c22b20@@YIJPAVCTexture@@HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@CRegistry_00c27a60@@QAEXPAUCInventoryItem_00c27a60@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveAgent@CSteeringGroup@@QAEXPAUCSteeringWorld@@PAVCSteeringAgent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResolveEntry@CTCHeroExperience_00c133d0@@QAEJPAUCEntry_00c133d0@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Return@?$PKCFrallocStatic@VCUnprovenFrallocElement_00C22A40@@@@UAEXPAVCUnprovenFrallocElement_00C22A40@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartSound@CSoundSystem_00c131c0@@QAEPAUCSoundInstance_00c131c0@@PAX0PAUCSoundRequest_00c131c0@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CPlaybackSlot@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?remove_00c22820@TList@@QAEXABQAVCTCBase@@@Z: 0 landed objects define or reference it, 0 not cleared

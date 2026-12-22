@@ -1,0 +1,3 @@
+# leaf ?UpdatePlaybacks@CSoundEventManager@@QAEXXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1857
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdatePlaybacks@CSoundEventManager@@QAEXXZ

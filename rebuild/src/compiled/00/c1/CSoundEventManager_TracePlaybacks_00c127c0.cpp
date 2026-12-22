@@ -17,12 +17,16 @@
 //   EH state 0) after the manager's event refresh @ 0x00C11CB0 (landed as CSoundEventManager::UpdateItems). No PDB name set
 //   covers libpk: the classes are named by address, names descriptive.
 //   The playback pool is a second PKCFrallocStatic at +0x224 (count +0x228, accessor @ 0x00C13700, 0x2c-byte slots:
-//   the event at +4; the slot's status string @ 0x00C27760, landed as CPlayback::LogStatus: "CODA reports source IS
+//   the event at +4; the slot's status string @ 0x00C27760, CCodaPlayback::GetStatus: "CODA reports source IS
 //   playing(pos/len)").
 // Shape: the two-argument trace evaluates right to left: the event description first (temporary 1, EH state 1 while
 //   the status call runs), then the slot status (temporary 2, no state of its own); they die in reverse order.
 // Label correction: the catalog's `CTCInventory_DumpCombatActionDebug_c127c0` is propagated.
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#define FABLE_RETAIL_CCODAPLAYBACK_GETSTATUS
 #include "libpk/PKCProtectionInstance.h"
+#include "libpk/CCodaPlayback.h"
+#include "libpk/PKCFrallocStatic.h"
 extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
 extern char* _afxPchNil;            // 0x0139C900
 
@@ -37,28 +41,15 @@ inline void TraceOutput(const CString&, const CString&) { }   // the release bui
 
 struct CSoundEventManager;
 
-struct CSoundEvent {                  // 0xb4 bytes
+class CSoundEvent { public:                  // 0xb4 bytes
     CString Describe(CSoundEventManager* manager);   // 0x00C21040
-};
-
-struct CPlaybackSlot_00c127c0 {                // 0x2c bytes
-    long m_0;
-    CSoundEvent* m_pEvent;             // +0x04
-    unsigned char _body[0x24];
-    CString GetStatus();               // 0x00C27760
-};
-
-struct CPlaybackPool_00c127c0 {                // +0x224: PKCFrallocStatic<CPlaybackSlot>
-    long m_0;
-    unsigned long m_count;                 // +4 (= +0x228)
-    CPlaybackSlot_00c127c0* Get(unsigned long index);   // 0x00C13700
 };
 
 struct CSoundEventManager {
     unsigned char _pad[0x224];             // vtable 0x012B2748, the event set at +0x2c, the event pool at +0x5c
-    CPlaybackPool_00c127c0 m_playbacks;         // +0x224
+    PKCFrallocStatic<CCodaPlayback> m_playbacks;         // +0x224
     unsigned long GetNumPlaybacks() { return m_playbacks.m_count; }
-    CPlaybackSlot_00c127c0* GetPlayback(unsigned long index) { return m_playbacks.Get(index); }
+    CCodaPlayback* GetPlayback(unsigned long index) { return m_playbacks.Get(index); }
     void UpdateItems();                   // 0x00C11CB0
     void TracePlaybacks();
 };
@@ -68,8 +59,8 @@ void CSoundEventManager::TracePlaybacks()
     PKCProtectionInstance lock(&g_lock_0143bb14);
     UpdateItems();
     for (unsigned long i = 0; i < GetNumPlaybacks(); ++i) {
-        CPlaybackSlot_00c127c0* slot = GetPlayback(i);
-        if (slot->m_pEvent)
-            TraceOutput(slot->GetStatus(), slot->m_pEvent->Describe(this));
+        CCodaPlayback* slot = GetPlayback(i);
+        if (slot->PEvent)
+            TraceOutput(slot->GetStatus(), slot->PEvent->Describe(this));
     }
 }

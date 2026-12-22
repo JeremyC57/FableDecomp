@@ -14,6 +14,8 @@
 // Binder port (advisor kit r15, RULINGS 0x00C22A00 family kit): the seven 0x18-byte bank arrays are the shared libpk/PKCFrallocStatic.h
 //   node pools (was a local CBankArray model); their destructor 0x00C22A00 is ??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ (was
 //   ??1CBankArray@@QAE@XZ), the throw() specialisation the header declares under FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32.
+// Pools (NE3, 2026-12-22): the event, playback and group pools are the shared PKCFrallocStatic<T> (were CVtable_012b3a94, _012b3a9c and _012b3aa4). The list classes stay as they were until
+//   the kits of their class tables land.
 #define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
 #define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
 #define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
@@ -24,9 +26,9 @@
 #include "libpk/PKCHandleBasedMemoryPool.h"
 #include "libpk/PKCTRRedblackTree.h"
 #include "libpk/PKCFrallocStatic.h"   // the seven node pools: ~PKCFrallocStatic<PKCTRRedblackNode> 0x00C22A00, declared throw()
-struct CVtable_012b3a94 { unsigned char _b[0x18]; ~CVtable_012b3a94(); };     // 0x00C23BA0
-struct CVtable_012b3a9c { unsigned char _b[0x18]; ~CVtable_012b3a9c(); };     // 0x00C23FE0
-struct CVtable_012b3aa4 { unsigned char _b[0x1c]; ~CVtable_012b3aa4(); };     // 0x00C24240
+class CSoundEvent;
+struct CCodaPlayback;                          // libpk/CCodaPlayback.h
+class CSoundEventGroup;
 struct CVSConstantBase { virtual ~CVSConstantBase() { } long Register; };   // vtable 0x012B1AB0
 struct CVSConstantMain : CVSConstantBase { virtual ~CVSConstantMain() { } PKCTRRedblackTree Param; };
 struct CVSConstantAmbient : CVSConstantBase { virtual ~CVSConstantAmbient() { } PKCTRRedblackTree Param; };
@@ -43,7 +45,7 @@ struct CVSConstantEnv : CVSConstantBase { virtual ~CVSConstantEnv() { } PKCTRRed
 struct CVSConstantSpecular : CVSConstantBase { virtual ~CVSConstantSpecular() { } PKCTRRedblackTree Param; };
 struct CSoundEventSet {
     CVSConstantMain Main;
-    CVtable_012b3a94 ResA;
+    PKCFrallocStatic<CSoundEvent> ResA;             // ~ 0x00C23BA0
     PKCFrallocStatic<PKCTRRedblackNode> Bank0;
     PKCFrallocStatic<PKCTRRedblackNode> Bank1;
     PKCFrallocStatic<PKCTRRedblackNode> Bank2;
@@ -56,14 +58,15 @@ struct CSoundEventSet {
     CVSConstantPointA Point1;
     CVSConstantPointA Point2;
     CVSConstantPointB PointB;
-    CVtable_012b3a9c ResC;
+    PKCFrallocStatic<CCodaPlayback> ResC;           // ~ 0x00C23FE0
     PKCFrallocStatic<PKCTRRedblackNode> Bank6;
     CVSConstantSpot Spot;
     CVSConstantShadow Shadow;
     CVSConstantFog Fog;
     CVSConstantColour Colour;
     CVSConstantBump Bump;
-    CVtable_012b3aa4 ResD;
+    PKCFrallocStatic<CSoundEventGroup> ResD;        // ~ 0x00C24240
+    long Unrecovered330;
     PKCHandleBasedMemoryPool ResE;                       // the set's pool, destructor 0x00C287E0
     ~CSoundEventSet();
 };

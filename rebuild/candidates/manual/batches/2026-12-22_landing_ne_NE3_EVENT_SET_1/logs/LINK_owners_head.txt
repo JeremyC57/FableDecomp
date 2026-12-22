@@ -1,0 +1,89 @@
+rc=145 LNK2005/LNK1169 lines=88
+00c222b0.obj : error LNK2005: "public: void __thiscall CTCInventoryAbilities::AddLearnedExpression(long)" (?AddLearnedExpression@CTCInventoryAbilities@@QAEXJ@Z) already defined in 00c22040.obj
+01211440.obj : error LNK2005: "public: virtual void __thiscall CSoundEventManager::EnableHRTFHemisphereMirroring(bool)" (?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z) already defined in 00c10a90.obj
+01211452.obj : error LNK2005: "public: virtual void __thiscall CSoundEventManager::SetHeadroomBits(unsigned int)" (?SetHeadroomBits@CSoundEventManager@@UAEXI@Z) already defined in 00c10b30.obj
+01211488.obj : error LNK2005: "public: virtual int __thiscall CSoundEventManager::SetOutputConfig(enum LHA::CEngine::EOutputConfigs)" (?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z) already defined in 00c10d40.obj
+0121167d.obj : error LNK2005: "public: void __thiscall CSoundEventManager::UpdatePlaybacks(void)" (?UpdatePlaybacks@CSoundEventManager@@QAEXXZ) already defined in 00c11f50.obj
+01211743.obj : error LNK2005: "public: void __thiscall CSoundEventManager::TracePlaybacks(void)" (?TracePlaybacks@CSoundEventManager@@QAEXXZ) already defined in 00c127c0.obj
+0121174b.obj : error LNK2005: "public: void __thiscall CSoundEventManager::TracePlaybacks(void)" (?TracePlaybacks@CSoundEventManager@@QAEXXZ) already defined in 00c127c0.obj
+012117d4.obj : error LNK2005: "public: long __thiscall CSoundSystem_00c131c0::PlaySoundList(class ISoundListSource_00c131c0 *,struct CSoundRequest_00c131c0 *)" (?PlaySoundList@CSoundSystem_00c131c0@@QAEJPAVISoundListSource_00c131c0@@PAUCSoundRequest_00c131c0@@@Z) already defined in 00c131c0.obj
+012117e6.obj : error LNK2005: "public: long __thiscall CNavigationHost_00c13310::LoadLayer(void *,void *)" (?LoadLayer@CNavigationHost_00c13310@@QAEJPAX0@Z) already defined in 00c13310.obj
+012117f8.obj : error LNK2005: "public: long __thiscall CTCHeroExperience_00c133d0::ResolveSuitEntry(void *,void *)" (?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z) already defined in 00c133d0.obj
+01212472.obj : error LNK2005: "public: void __thiscall CAudioResources::UpdateSourcePositions(void)" (?UpdateSourcePositions@CAudioResources@@QAEXXZ) already defined in 00c1c460.obj
+01212ad0.obj : error LNK2005: "public: virtual void __thiscall PKCFrallocStatic::Push(void *)" (?Push@PKCFrallocStatic@@UAEXPAX@Z) already defined in 00c22b40.obj
+01212b4a.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b52.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b5a.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b65.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b70.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b7b.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b86.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b94.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212ba2.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bb0.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bbe.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bcc.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bda.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212be8.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bf6.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c04.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c12.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c20.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c2e.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c36.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c44.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c4c.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c5a.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c62.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c70.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c78.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c86.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c94.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212cac.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cb4.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cbf.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cca.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cd5.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212ce0.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cee.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cfc.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d0a.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d18.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d26.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d34.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d42.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d50.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d5e.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d6c.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d7a.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d88.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d96.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212da4.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212db2.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dc0.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dce.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dd6.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dde.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212de6.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dee.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212df6.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dfe.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e06.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e0e.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e16.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e1e.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e26.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212ee0.obj : error LNK2005: "public: __thiscall CEventSubscription_00c239b0::CEventSubscription_00c239b0(unsigned long)" (??0CEventSubscription_00c239b0@@QAE@K@Z) already defined in 00c239b0.obj
+01212eeb.obj : error LNK2005: "public: __thiscall CEventSubscription_00c239b0::CEventSubscription_00c239b0(unsigned long)" (??0CEventSubscription_00c239b0@@QAE@K@Z) already defined in 00c239b0.obj
+01212ef3.obj : error LNK2005: "public: __thiscall CEventSubscription_00c239b0::CEventSubscription_00c239b0(unsigned long)" (??0CEventSubscription_00c239b0@@QAE@K@Z) already defined in 00c239b0.obj
+01212f30.obj : error LNK2005: "public: __thiscall CEventSubscription_00c23e00::CEventSubscription_00c23e00(unsigned long)" (??0CEventSubscription_00c23e00@@QAE@K@Z) already defined in 00c23e00.obj
+01212f3b.obj : error LNK2005: "public: __thiscall CEventSubscription_00c23e00::CEventSubscription_00c23e00(unsigned long)" (??0CEventSubscription_00c23e00@@QAE@K@Z) already defined in 00c23e00.obj
+01212f43.obj : error LNK2005: "public: __thiscall CEventSubscription_00c23e00::CEventSubscription_00c23e00(unsigned long)" (??0CEventSubscription_00c23e00@@QAE@K@Z) already defined in 00c23e00.obj
+01212f60.obj : error LNK2005: "public: __thiscall CEventSubscription_00c24050::CEventSubscription_00c24050(unsigned long)" (??0CEventSubscription_00c24050@@QAE@K@Z) already defined in 00c24050.obj
+01212f6b.obj : error LNK2005: "public: __thiscall CEventSubscription_00c24050::CEventSubscription_00c24050(unsigned long)" (??0CEventSubscription_00c24050@@QAE@K@Z) already defined in 00c24050.obj
+01212f73.obj : error LNK2005: "public: __thiscall CEventSubscription_00c24050::CEventSubscription_00c24050(unsigned long)" (??0CEventSubscription_00c24050@@QAE@K@Z) already defined in 00c24050.obj
+012133f6.obj : error LNK2005: "public: class CString __thiscall CPlayback_00c27760::LogStatus(void)" (?LogStatus@CPlayback_00c27760@@QAE?AVCString@@XZ) already defined in 00c27760.obj
+012133fe.obj : error LNK2005: "public: class CString __thiscall CPlayback_00c27760::LogStatus(void)" (?LogStatus@CPlayback_00c27760@@QAE?AVCString@@XZ) already defined in 00c27760.obj
+01213406.obj : error LNK2005: "public: class CString __thiscall CPlayback_00c27760::LogStatus(void)" (?LogStatus@CPlayback_00c27760@@QAE?AVCString@@XZ) already defined in 00c27760.obj
+0121343b.obj : error LNK2005: "public: void __thiscall CInventoryItem_00c27a60::Rebind(struct COwner_00c27a60 *)" (?Rebind@CInventoryItem_00c27a60@@QAEXPAUCOwner_00c27a60@@@Z) already defined in 00c27a60.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_EVENT_SET_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

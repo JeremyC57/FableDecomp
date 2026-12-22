@@ -1,0 +1,283 @@
+addr       parity           behav  name
+00c10a90   RELOCATION_MATCH PASS   EnableHRTFHemisphereMirroring
+00c11f50   RELOCATION_MATCH PASS   UpdatePlaybacks
+00c133d0   WARN RELOC_NAME: ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z -> 00c13310 labelled '_global::CNavigationLayer_LoadAndInitialize'
+00c133d0   WARN STANDIN_LEAF ?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z (catalog _global::Navigation_LoadAndInitializeLayer; address-only name)
+00c133d0   RELOCATION_MATCH PASS   Navigation_LoadAndInitializeLayer
+00c1c3f0   MATCH            PASS   TransformHelperPoint
+00c1c6a0   RELOCATION_MATCH PASS   Update
+00c21f20   WARN STANDIN_LEAF ?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ (catalog CSoundGroupPool_00c21f20::Allocate; names another function)
+00c21f20   MATCH            PASS   Allocate
+00c230a0   MATCH            PASS   IsEqual
+00c23100   MATCH            PASS   IsKeyLess
+00c23ba0   WARN STANDIN_LEAF ??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ (catalog CVtable_012b3a94::~CVtable_012b3a94; names another function)
+00c23ba0   RELOCATION_MATCH PASS   ~CVtable_012b3a94
+00c24040   MATCH            PASS   GetReadIndex
+00c275e0   RELOCATION_MATCH PASS   SetSourceProperty20
+00c279e0   WARN RELOC_NAME: ?ProcessQueue_00c35c50@@YGXPAXJJ@Z -> 00c35c50 labelled '_global::DispatchNavigationUpdate_00c35c50'
+00c279e0   RELOCATION_MATCH PASS   ResetPlayback
+01211440   RELOCATION_MATCH PASS   Unwind@01211440
+0121167d   RELOCATION_MATCH PASS   Unwind@0121167d
+012117d4   RELOCATION_MATCH PASS   Unwind@012117d4
+01211860   RELOCATION_MATCH PASS   Unwind@01211860
+01212ad0   RELOCATION_MATCH PASS   Unwind@01212ad0
+01212b5a   RELOCATION_MATCH PASS   Unwind@01212b5a
+01212b7b   RELOCATION_MATCH PASS   Unwind@01212b7b
+01212ba2   RELOCATION_MATCH PASS   Unwind@01212ba2
+01212bcc   RELOCATION_MATCH PASS   Unwind@01212bcc
+01212bf6   RELOCATION_MATCH PASS   Unwind@01212bf6
+01212c20   RELOCATION_MATCH PASS   Unwind@01212c20
+01212c44   RELOCATION_MATCH PASS   Unwind@01212c44
+01212c62   RELOCATION_MATCH PASS   Unwind@01212c62
+01212c86   RELOCATION_MATCH PASS   Unwind@01212c86
+01212cb4   RELOCATION_MATCH PASS   Unwind@01212cb4
+01212cd5   RELOCATION_MATCH PASS   Unwind@01212cd5
+01212cfc   RELOCATION_MATCH PASS   Unwind@01212cfc
+01212d26   RELOCATION_MATCH PASS   Unwind@01212d26
+01212d50   RELOCATION_MATCH PASS   Unwind@01212d50
+01212d7a   RELOCATION_MATCH PASS   Unwind@01212d7a
+01212da4   RELOCATION_MATCH PASS   Unwind@01212da4
+01212dce   RELOCATION_MATCH PASS   Unwind@01212dce
+01212de6   RELOCATION_MATCH PASS   Unwind@01212de6
+01212dfe   RELOCATION_MATCH PASS   Unwind@01212dfe
+01212e16   RELOCATION_MATCH PASS   Unwind@01212e16
+01212ee0   RELOCATION_MATCH PASS   Unwind@01212ee0
+01212f30   RELOCATION_MATCH PASS   Unwind@01212f30
+01212f60   RELOCATION_MATCH PASS   Unwind@01212f60
+012133f6   RELOCATION_MATCH PASS   Unwind@012133f6
+0121343b   RELOCATION_MATCH PASS   Unwind@0121343b
+
+WINS: 42
+  00c10a90 RELOCATION_MATCH CSoundEventManager::?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z
+  00c11f50 RELOCATION_MATCH CSoundEventManager::?UpdatePlaybacks@CSoundEventManager@@QAEXXZ
+  00c133d0 RELOCATION_MATCH _unattributed::?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z
+  00c1c3f0 MATCH _global::?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
+  00c1c6a0 RELOCATION_MATCH CAudioResources::?Update@CAudioResources@@QAEXXZ
+  00c21f20 MATCH CSoundGroupPool_00c21f20::?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ
+  00c230a0 MATCH CVtable_012b3860::?IsEqual@CVtable_012b3860@@UBEHPBX0@Z
+  00c23100 MATCH CVtable_012b3860::?IsKeyLess@CVtable_012b3860@@UBEHPBX0@Z
+  00c23ba0 RELOCATION_MATCH CVtable_012b3a94::??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ
+  00c24040 MATCH PKCFrallocStatic<struct_CCodaPlayback>::?GetReadIndex@?$PKCFrallocStatic@UCCodaPlayback@@@@QBEJXZ
+  00c275e0 RELOCATION_MATCH CCodaPlayback::?SetSourceProperty20@CCodaPlayback@@UAEXM@Z
+  00c279e0 RELOCATION_MATCH CCodaPlayback::?ResetPlayback@CCodaPlayback@@UAEXXZ
+  01211440 RELOCATION_MATCH _global::Unwind@01211440
+  0121167d RELOCATION_MATCH _global::?UpdatePlaybacks@CSoundEventManager@@QAEXXZ
+  012117d4 RELOCATION_MATCH _global::?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z
+  01211860 RELOCATION_MATCH _global::?Get@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEPAUCCodaPlayback@@K@Z
+  01212ad0 RELOCATION_MATCH _global::?Return@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEXPAVCSoundEventGroup@@@Z
+  01212b5a RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b7b RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212ba2 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bcc RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bf6 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c20 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c44 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c62 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c86 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212cb4 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212cd5 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212cfc RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d26 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d50 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d7a RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212da4 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dce RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212de6 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dfe RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e16 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212ee0 RELOCATION_MATCH _global::??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+  01212f30 RELOCATION_MATCH _global::??0?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@K@Z
+  01212f60 RELOCATION_MATCH _global::??0?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@K@Z
+  012133f6 RELOCATION_MATCH _global::?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+  0121343b RELOCATION_MATCH _global::?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+addr       parity           behav  name
+00c10b30   RELOCATION_MATCH PASS   SetHeadroomBits
+00c131c0   WARN STANDIN_LEAF ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z (catalog CSoundSystem_00c131c0::PlaySoundList; names another function)
+00c131c0   RELOCATION_MATCH PASS   PlaySoundList
+00c1bf00   RELOCATION_MATCH PASS   BuildViewMatrix
+00c1c460   RELOCATION_MATCH PASS   UpdateSourcePositions
+00c1c700   WARN RELOC_NAME: ?QueryDevice@@YGXPAJ0@Z -> 00c33590 labelled '_global::AudioSystem_GetDeviceInfo'
+00c1c700   WARN RELOC_NAME: ?SetStreamFlags@@YGXJ@Z -> 00c33600 labelled 'CUnprovenForwarder_00c33600'
+00c1c700   WARN RELOC_NAME: ?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z -> 00c33400 labelled '_global::CODA_GetCaps'
+00c1c700   WARN RELOC_NAME: ?SetCallback@@YGXPAX@Z -> 00c33670 labelled '_global::Static_Enable2DSceneRendering_on_0143bb58_00c33670'
+00c1c700   WARN RELOC_NAME: ?CreateVoice@@YGPAXXZ -> 00c33810 labelled '_global::Static_CreateCharacterMorphAction_on_0143bb58_00c33810'
+00c1c700   WARN RELOC_NAME: ?Init@CAudioResources@@QAEXXZ -> 00c1c220 labelled '_unattributed::CallWith_00c1c220'
+00c1c700   RELOCATION_MATCH PASS   CAudioResources
+00c23010   MATCH            PASS   TransferAllFrom
+00c230c0   MATCH            PASS   IsLess
+00c23170   MATCH            PASS   TransferAllFrom
+00c23fe0   WARN STANDIN_LEAF ??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ (catalog CVtable_012b3a9c::~CVtable_012b3a9c; names another function)
+00c23fe0   RELOCATION_MATCH PASS   ~CVtable_012b3a9c
+00c24240   WARN STANDIN_LEAF ??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ (catalog CVtable_012b3aa4::~CVtable_012b3aa4; names another function)
+00c24240   RELOCATION_MATCH PASS   ~CVtable_012b3aa4
+00c27670   WARN RELOC_NAME: _CodaSource_SetPropertyFCUnlessAccepted@8 -> 00c35f20 labelled '_global::Enable2DSceneRenderingOnRejectingObject'
+00c27670   RELOCATION_MATCH PASS   SetSourcePropertyFC
+00c27a20   WARN RELOC_NAME: ?NotifyTarget@@YGXPAUCMailboxTarget@@JJ@Z -> 00c35c30 labelled '_unattributed::ForwardIfStateMask217'
+00c27a20   RELOCATION_MATCH PASS   Finish
+01211452   RELOCATION_MATCH PASS   Unwind@01211452
+01211743   RELOCATION_MATCH PASS   Unwind@01211743
+012117e6   RELOCATION_MATCH PASS   Unwind@012117e6
+01212472   RELOCATION_MATCH PASS   Unwind@01212472
+01212b4a   RELOCATION_MATCH PASS   Unwind@01212b4a
+01212b65   RELOCATION_MATCH PASS   Unwind@01212b65
+01212b86   RELOCATION_MATCH PASS   Unwind@01212b86
+01212bb0   RELOCATION_MATCH PASS   Unwind@01212bb0
+01212bda   RELOCATION_MATCH PASS   Unwind@01212bda
+01212c04   RELOCATION_MATCH PASS   Unwind@01212c04
+01212c2e   RELOCATION_MATCH PASS   Unwind@01212c2e
+01212c4c   RELOCATION_MATCH PASS   Unwind@01212c4c
+01212c70   RELOCATION_MATCH PASS   Unwind@01212c70
+01212c94   RELOCATION_MATCH PASS   Unwind@01212c94
+01212cbf   RELOCATION_MATCH PASS   Unwind@01212cbf
+01212ce0   RELOCATION_MATCH PASS   Unwind@01212ce0
+01212d0a   RELOCATION_MATCH PASS   Unwind@01212d0a
+01212d34   RELOCATION_MATCH PASS   Unwind@01212d34
+01212d5e   RELOCATION_MATCH PASS   Unwind@01212d5e
+01212d88   RELOCATION_MATCH PASS   Unwind@01212d88
+01212db2   RELOCATION_MATCH PASS   Unwind@01212db2
+01212dd6   RELOCATION_MATCH PASS   Unwind@01212dd6
+01212dee   RELOCATION_MATCH PASS   Unwind@01212dee
+01212e06   RELOCATION_MATCH PASS   Unwind@01212e06
+01212e1e   RELOCATION_MATCH PASS   Unwind@01212e1e
+01212eeb   RELOCATION_MATCH PASS   Unwind@01212eeb
+01212f3b   RELOCATION_MATCH PASS   Unwind@01212f3b
+01212f6b   RELOCATION_MATCH PASS   Unwind@01212f6b
+012133fe   RELOCATION_MATCH PASS   Unwind@012133fe
+01212487   RELOCATION_MATCH PASS   Unwind@01212487
+
+WINS: 42
+  00c10b30 RELOCATION_MATCH CSoundEventManager::?SetHeadroomBits@CSoundEventManager@@UAEXI@Z
+  00c131c0 RELOCATION_MATCH CSoundSystem_00c131c0::?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z
+  00c1bf00 RELOCATION_MATCH _global::?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z
+  00c1c460 RELOCATION_MATCH CAudioResources::?UpdateSourcePositions@CAudioResources@@QAEXXZ
+  00c1c700 RELOCATION_MATCH CAudioResources::??0CAudioResources@@QAE@PAX0@Z
+  00c23010 MATCH CVtable_012b3860::?TransferAllFrom@CVtable_012b3860@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z
+  00c230c0 MATCH CVtable_012b3860::?IsLess@CVtable_012b3860@@UBEHPBX0@Z
+  00c23170 MATCH CVtable_012b38a8::?TransferAllFrom@CVtable_012b38a8@@UAEXPAV?$PKCTRList@VCUnprovenListItem_012b3a38@@@@@Z
+  00c23fe0 RELOCATION_MATCH CVtable_012b3a9c::??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ
+  00c24240 RELOCATION_MATCH CVtable_012b3aa4::??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ
+  00c27670 RELOCATION_MATCH CCodaPlayback::?SetSourcePropertyFC@CCodaPlayback@@UAEXM@Z
+  00c27a20 RELOCATION_MATCH CCodaPlayback::?Finish@CCodaPlayback@@UAEXXZ
+  01211452 RELOCATION_MATCH _global::Unwind@01211452
+  01211743 RELOCATION_MATCH _global::?TracePlaybacks@CSoundEventManager@@QAEXXZ
+  012117e6 RELOCATION_MATCH _global::?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z
+  01212472 RELOCATION_MATCH _global::?UpdateSourcePositions@CAudioResources@@QAEXXZ
+  01212b4a RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b65 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b86 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bb0 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bda RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c04 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c2e RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c4c RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c70 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c94 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212cbf RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212ce0 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d0a RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d34 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d5e RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d88 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212db2 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dd6 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dee RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e06 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e1e RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212eeb RELOCATION_MATCH _global::??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+  01212f3b RELOCATION_MATCH _global::??0?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@K@Z
+  01212f6b RELOCATION_MATCH _global::??0?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@K@Z
+  012133fe RELOCATION_MATCH _global::?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+  01212487 RELOCATION_MATCH _global::Unwind@01212487
+addr       parity           behav  name
+00c10d40   RELOCATION_MATCH PASS   SetOutputConfig
+00c13310   WARN STANDIN_LEAF ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z (catalog _global::CNavigationLayer_LoadAndInitialize; names another function)
+00c13310   RELOCATION_MATCH PASS   CNavigationLayer_LoadAndInitialize
+00c1c330   RELOCATION_MATCH PASS   TransformPointThroughMirroredFrame
+00c1c620   RELOCATION_MATCH PASS   SetHeadphones
+00c21ea0   WARN STANDIN_LEAF ?RemovePlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z (catalog NScript::CIsThingAlive::operator(); names another function)
+00c21ea0   MATCH            PASS   operator()
+00c23080   MATCH            PASS   FindByKey
+00c230e0   MATCH            PASS   IsKeyEqual
+00c231e0   MATCH            PASS   FindByKey
+00c24020   RELOCATION_MATCH PASS   Take
+00c271d0   RELOCATION_MATCH PASS   ~CCodaPlayback
+00c279a0   RELOCATION_MATCH PASS   ResetLoopCount
+00c27a60   WARN RELOC_NAME: ?RemovePlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z -> 00c21ea0 labelled 'NScript::CIsThingAlive::operator()'
+00c27a60   WARN RELOC_NAME: ?FreeBlockC_00c35980@@YGXPAX@Z -> 00c35980 labelled '_global::Static_RecycleAction_on_0143bb58_00c35980'
+00c27a60   WARN RELOC_NAME: ?ReturnPlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z -> 00c22040 labelled 'CTCInventoryAbilities::AddLearnedExpression'
+00c27a60   WARN STANDIN_LEAF ?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z (catalog _global::CTCInventory_ProcessItemAddHelper; names another function)
+00c27a60   RELOCATION_MATCH PASS   CTCInventory_ProcessItemAddHelper
+01211488   RELOCATION_MATCH PASS   Unwind@01211488
+0121174b   RELOCATION_MATCH PASS   Unwind@0121174b
+012117f8   RELOCATION_MATCH PASS   Unwind@012117f8
+01212ab0   RELOCATION_MATCH PASS   Unwind@01212ab0
+01212b52   RELOCATION_MATCH PASS   Unwind@01212b52
+01212b70   RELOCATION_MATCH PASS   Unwind@01212b70
+01212b94   RELOCATION_MATCH PASS   Unwind@01212b94
+01212bbe   RELOCATION_MATCH PASS   Unwind@01212bbe
+01212be8   RELOCATION_MATCH PASS   Unwind@01212be8
+01212c12   RELOCATION_MATCH PASS   Unwind@01212c12
+01212c36   RELOCATION_MATCH PASS   Unwind@01212c36
+01212c5a   RELOCATION_MATCH PASS   Unwind@01212c5a
+01212c78   RELOCATION_MATCH PASS   Unwind@01212c78
+01212cac   RELOCATION_MATCH PASS   Unwind@01212cac
+01212cca   RELOCATION_MATCH PASS   Unwind@01212cca
+01212cee   RELOCATION_MATCH PASS   Unwind@01212cee
+01212d18   RELOCATION_MATCH PASS   Unwind@01212d18
+01212d42   RELOCATION_MATCH PASS   Unwind@01212d42
+01212d6c   RELOCATION_MATCH PASS   Unwind@01212d6c
+01212d96   RELOCATION_MATCH PASS   Unwind@01212d96
+01212dc0   RELOCATION_MATCH PASS   Unwind@01212dc0
+01212dde   RELOCATION_MATCH PASS   Unwind@01212dde
+01212df6   RELOCATION_MATCH PASS   Unwind@01212df6
+01212e0e   RELOCATION_MATCH PASS   Unwind@01212e0e
+01212e26   RELOCATION_MATCH PASS   Unwind@01212e26
+01212ef3   RELOCATION_MATCH PASS   Unwind@01212ef3
+01212f43   RELOCATION_MATCH PASS   Unwind@01212f43
+01212f73   RELOCATION_MATCH PASS   Unwind@01212f73
+01213406   RELOCATION_MATCH PASS   Unwind@01213406
+01212499   RELOCATION_MATCH PASS   Unwind@01212499
+
+WINS: 42
+  00c10d40 RELOCATION_MATCH CSoundEventManager::?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z
+  00c13310 RELOCATION_MATCH _unattributed::?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z
+  00c1c330 RELOCATION_MATCH _global::?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z
+  00c1c620 RELOCATION_MATCH CAudioResources::?SetHeadphones@CAudioResources@@QAEX_N@Z
+  00c21ea0 MATCH CIsThingAlive::?RemovePlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z
+  00c23080 MATCH CVtable_012b3860::?FindByKey@CVtable_012b3860@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z
+  00c230e0 MATCH CVtable_012b3860::?IsKeyEqual@CVtable_012b3860@@UBEHPBX0@Z
+  00c231e0 MATCH CVtable_012b38a8::?FindByKey@CVtable_012b38a8@@UAEPAVCUnprovenListItem_012b3a38@@PBX@Z
+  00c24020 RELOCATION_MATCH PKCFrallocStatic<struct_CCodaPlayback>::?Take@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@XZ
+  00c271d0 RELOCATION_MATCH CCodaPlayback::??1CCodaPlayback@@QAE@XZ
+  00c279a0 RELOCATION_MATCH CCodaPlayback::?ResetLoopCount@CCodaPlayback@@UAEXXZ
+  00c27a60 RELOCATION_MATCH _unattributed::?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+  01211488 RELOCATION_MATCH _global::Unwind@01211488
+  0121174b RELOCATION_MATCH _global::?TracePlaybacks@CSoundEventManager@@QAEXXZ
+  012117f8 RELOCATION_MATCH _global::?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z
+  01212ab0 RELOCATION_MATCH _global::?Return@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z
+  01212b52 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b70 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212b94 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212bbe RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212be8 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c12 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c36 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c5a RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212c78 RELOCATION_MATCH _global::??0CSoundEventSet@@QAE@JJJ@Z
+  01212cac RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212cca RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212cee RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d18 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d42 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d6c RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212d96 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dc0 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212dde RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212df6 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e0e RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212e26 RELOCATION_MATCH _global::??1CSoundEventSet@@QAE@XZ
+  01212ef3 RELOCATION_MATCH _global::??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+  01212f43 RELOCATION_MATCH _global::??0?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@K@Z
+  01212f73 RELOCATION_MATCH _global::??0?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@K@Z
+  01213406 RELOCATION_MATCH _global::?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+  01212499 RELOCATION_MATCH _global::Unwind@01212499

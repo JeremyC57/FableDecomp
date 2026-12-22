@@ -1,0 +1,3 @@
+00c271d0.obj ??_7CCodaPlayback@@6B@ retail 012b4034 slots 8 OK notes 0
+  BOUND 012b4034 from the landed bindings; stored by the instruction at 00c271d0, 00c27af4
+GATE2 OK

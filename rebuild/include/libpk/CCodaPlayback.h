@@ -25,7 +25,7 @@ struct CCodaPlayback {                          // vtable 0x012B4034 (landed row
     CCodaPlayback();
     ~CCodaPlayback();
     CSoundEvent* PEvent;
-    long Unrecovered08;
+    void* PSample;                              // +0x08 the CODA sample that Detach releases with 0x00C36090
 #else
     unsigned char _pad04[8];
 #endif
@@ -50,6 +50,13 @@ struct CCodaPlayback {                          // vtable 0x012B4034 (landed row
 #endif
     virtual void SetSourcePropertyFC(float value);                        // slot 6 (0x00C27670, landed)
     virtual void SetPosition(const C3DVector& position);                   // slot 7 (0x00C27550)
+#ifdef FABLE_RETAIL_CCODAPLAYBACK_UPDATE
+    void Update();                                                         // 0x00C276B0
+    void Detach(struct CSoundEventManager* manager);                       // 0x00C27A60
+#endif
+#ifdef FABLE_RETAIL_CCODAPLAYBACK_GETSTATUS
+    class CString GetStatus();                                             // 0x00C27760, the CODA state of the source as text
+#endif
 };
 
 #endif

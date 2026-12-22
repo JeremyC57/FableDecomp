@@ -1,0 +1,56 @@
+moves 53 expected 53
+
+MOVE	00c131c0	split_unknown	->	standin	1	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z
+MOVE	00c13310	split_unknown	->	standin	1	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z
+MOVE	00c21ea0	split_unknown	->	agree_descriptive	1	?RemovePlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z
+MOVE	00c21f20	standin	->	agree_descriptive	1	?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ
+MOVE	00c21f30	split_unknown	->	agree_descriptive	1	?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z
+MOVE	00c22040	split_fixable	->	agree_descriptive	1	?ReturnPlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z
+MOVE	00c222b0	split_fixable	->	agree_descriptive	1	?ReturnGroup@CSoundEventSet@@QAEXPAVCSoundEventGroup@@@Z
+MOVE	00c22820	split_unknown	->	agree_descriptive	1	?Free@?$PKCFrallocStatic@VCSoundEvent@@@@QAEXAAPAVCSoundEvent@@@Z
+MOVE	00c22840	split_unknown	->	agree_unverified	1	?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z
+MOVE	00c22a20	split_unknown	->	agree_descriptive	1	?Free@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEXAAPAUCCodaPlayback@@@Z
+MOVE	00c22a40	split_unknown	->	agree_descriptive	1	?Return@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z
+MOVE	00c22b20	split_unknown	->	agree_descriptive	1	?Free@?$PKCFrallocStatic@VCSoundEventGroup@@@@QAEXAAPAVCSoundEventGroup@@@Z
+MOVE	00c22b40	split_unknown	->	agree_descriptive	1	?Return@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEXPAVCSoundEventGroup@@@Z
+MOVE	00c239b0	split_unknown	->	agree_descriptive	1	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+MOVE	00c23ba0	standin	->	agree_descriptive	1	??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ
+MOVE	00c23e00	split_unknown	->	agree_descriptive	1	??0?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@K@Z
+MOVE	00c23fe0	standin	->	agree_descriptive	1	??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ
+MOVE	00c24050	split_unknown	->	agree_descriptive	1	??0?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@K@Z
+MOVE	00c24240	standin	->	agree_descriptive	1	??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ
+MOVE	00c252d0	split_unknown	->	standin	1	??0CVtable_012b3f10@@QAE@PAX@Z
+MOVE	00c25370	split_unknown	->	standin	1	??0CVtable_012b3f58@@QAE@PAX@Z
+MOVE	00c25410	split_unknown	->	standin	1	??0CVtable_012b3ac8@@QAE@PAX@Z
+MOVE	00c25460	split_unknown	->	standin	1	??0CVtable_012b3b10@@QAE@PAX@Z
+MOVE	00c254b0	split_unknown	->	standin	1	??0CVtable_012b3b58@@QAE@PAX@Z
+MOVE	00c271d0	split_unknown	->	agree_descriptive	1	??1CCodaPlayback@@QAE@XZ
+MOVE	00c276b0	split_unknown	->	agree_unverified	1	?Update@CCodaPlayback@@QAEXXZ
+MOVE	00c27760	split_unknown	->	agree_descriptive	1	?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+MOVE	00c27a60	split_unknown	->	agree_descriptive	1	?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+MOVE	00c27af0	split_unknown	->	agree_unverified	1	??0CCodaPlayback@@QAE@XZ
+MOVE	00c27c10	split_unknown	->	agree_descriptive	1	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z
+MOVE	00c29eb0	split_unknown	->	agree_descriptive	1	??1CSoundEventGroup@@QAE@XZ
+MOVE	00c29ec0	split_unknown	->	agree_descriptive	1	?AddMember@CSoundEventGroup@@QAEXPAUCSoundEvent@@@Z
+MOVE	00c29ee0	split_unknown	->	agree_descriptive	1	?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z
+MOVE	00c29f50	split_unknown	->	agree_descriptive	1	??0CSoundEventGroup@@QAE@XZ
+MOVE	00c29f70	split_unknown	->	agree_descriptive	1	?Initialise@CSoundEventGroup@@QAEXPAUCSoundEventManager@@JPAUCSoundEvent@@@Z
+MOVE	01212ab0	standin	->	agree_std	1	?Return@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z
+MOVE	01212ad0	agree_unverified	->	agree_std	1	?Return@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEXPAVCSoundEventGroup@@@Z
+MOVE	01212ee0	standin	->	agree_std	1	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+MOVE	01212eeb	standin	->	agree_std	1	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+MOVE	01212ef3	standin	->	agree_std	1	??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z
+MOVE	01212f30	standin	->	agree_std	1	??0?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@K@Z
+MOVE	01212f3b	standin	->	agree_std	1	??0?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@K@Z
+MOVE	01212f43	standin	->	agree_std	1	??0?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@K@Z
+MOVE	01212f60	standin	->	agree_std	1	??0?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@K@Z
+MOVE	01212f6b	standin	->	agree_std	1	??0?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@K@Z
+MOVE	01212f73	standin	->	agree_std	1	??0?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@K@Z
+MOVE	012133f6	standin	->	agree_std	1	?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+MOVE	012133fe	standin	->	agree_std	1	?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+MOVE	01213406	standin	->	agree_std	1	?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+MOVE	0121343b	standin	->	agree_std	1	?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+MOVE	012b3a94	split_unknown	->	agree_unverified	1	
+MOVE	012b3a9c	split_unknown	->	agree_unverified	1	
+MOVE	012b3aa4	split_unknown	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

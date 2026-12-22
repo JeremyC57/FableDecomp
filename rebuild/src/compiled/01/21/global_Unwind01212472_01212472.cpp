@@ -9,4 +9,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212472, oracle length 21 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Leaf: ?UpdateSourcePositions@CAudioResources@@QAEXXZ
+// Flags: /O2 /Oy /W3 /EHsc /Gr /d2inlT1
 #include "../src/compiled/00/c1/CAudioResources_UpdateSourcePositions_00c1c460.cpp"

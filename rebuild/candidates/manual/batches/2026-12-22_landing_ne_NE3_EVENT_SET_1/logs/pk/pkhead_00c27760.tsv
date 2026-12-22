@@ -1,0 +1,6 @@
+# leaf ?LogStatus@CPlayback_00c27760@@QAE?AVCString@@XZ  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L371
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L372
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L373
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?LogStatus@CPlayback_00c27760@@QAE?AVCString@@XZ

@@ -6,6 +6,8 @@
 #define FABLE_RETAIL_C3DVECTOR_LIBPK_CODA_COPY_PASS23
 #define FABLE_RETAIL_C3DVECTOR_LIBPK_OUTOFLINE
 #include "libpk/SoundPosition.h"
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#include "libpk/CCodaPlayback.h"
 
 #define FABLE_SOUND_BUILD_VIEW_MATRIX
 #define FABLE_SOUND_TRANSFORM_POINT
@@ -28,8 +30,8 @@ void CAudioResources::UpdateSourcePositions()
                 unsigned long count = PManager->m_events.Playbacks.m_count;
                 if (i >= count)
                     break;
-                CPlaybackSlot* slot = PManager->m_events.Playbacks.Get(i);
-                if (slot->PEvent && slot->PEvent->PPlayingData && slot->Positional) {
+                CCodaPlayback* slot = PManager->m_events.Playbacks.Get(i);
+                if (slot->PEvent && slot->PEvent->PPlayingData && slot->m_b3D) {
                     CSoundPosition event_position = slot->PEvent->PositionHolder.GetValue();
                     C3DVector listener_space;
                     C3DVector source = SwapYZ(event_position.Position);
@@ -39,7 +41,7 @@ void CAudioResources::UpdateSourcePositions()
                         listener_space = TransformPointThroughMirroredFrame(world_to_listener, listener_to_world, source);
                     CVECTOR coda_position;
                     coda_position = listener_space.Copy();
-                    CODA_3DSourceSetPosition(slot->SourceHandle, &coda_position);
+                    CODA_3DSourceSetPosition(slot->m_pSource, &coda_position);
                 }
             }
         }

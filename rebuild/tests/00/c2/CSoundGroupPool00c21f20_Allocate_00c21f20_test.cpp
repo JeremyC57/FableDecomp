@@ -1,23 +1,22 @@
-// Behaviour test for CSoundGroupPool_00c21f20::Allocate (0x00C21F20): the call forwards to the member free list's Pop (virtual slot 1): it hands back
-// the next free element while any is left and 0 once the pool is exhausted (the retail pop 0x(group list vtable 0x012B3AA4): `if (!count) return 0;
-// return items[index], --count`).
+// Behaviour test for 0x00C21F20: the group comes from slot 1 (Take) of the pool at set +0x318: a free element while any is left, 0 when the pool is empty. The row's own source is compiled in.
 #include <cstdio>
-struct FreeList {
-    void* items[4]; unsigned count;
-    virtual ~FreeList() {}
-    virtual void* Pop() { if (!count) return 0; --count; return items[count]; }
-};
-struct Owner {
-    FreeList m_pool;
-    void* Call() { return m_pool.Pop(); }
+#include <cstdlib>
+#include "../src/compiled/00/c2/CSoundGroupPool00c21f20_Allocate_00c21f20.cpp"
+
+static int g_other = 0; static void* g_pool = 0; static void* g_items[2]; static int g_count = 2;
+struct CPoolStandIn {
+    virtual void Return(void*) { ++g_other; }
+    virtual void* Take() { g_pool = this; if (!g_count) return 0; --g_count; return g_items[g_count]; }
 };
 int main()
 {
-    int a, b;
-    Owner o;
-    o.m_pool.items[0] = &a; o.m_pool.items[1] = &b; o.m_pool.count = 2;
-    if (o.Call() != &b || o.Call() != &a) { std::printf("00c21f20_TEST FAIL 1\n"); return 1; }
-    if (o.Call() != 0 || o.Call() != 0) { std::printf("00c21f20_TEST FAIL 2\n"); return 1; }
-    std::printf("00c21f20_TEST PASS\n");
-    return 0;
+    int ok = 1;
+    CPoolStandIn pool; int a, b; g_items[0] = &a; g_items[1] = &b;
+    CSoundEventSet* set = (CSoundEventSet*)std::calloc(1, 0x1000);
+    *(void**)((char*)set + 0x318) = *(void**)&pool;
+    if (set->AllocateGroup() != (CSoundEventGroup*)&b || set->AllocateGroup() != (CSoundEventGroup*)&a) ok = 0;
+    if (set->AllocateGroup() != 0 || set->AllocateGroup() != 0) ok = 0;
+    if (g_other != 0 || g_pool != (char*)set + 0x318) ok = 0;
+    std::printf(ok ? "00c21f20_TEST PASS\n" : "00c21f20_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

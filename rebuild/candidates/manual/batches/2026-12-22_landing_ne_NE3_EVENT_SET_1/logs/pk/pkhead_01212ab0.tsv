@@ -1,0 +1,4 @@
+# leaf ?Return@?$PKCFrallocStatic@VCUnprovenFrallocElement_00C22A40@@@@UAEXPAVCUnprovenFrallocElement_00C22A40@@@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L365
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Return@?$PKCFrallocStatic@VCUnprovenFrallocElement_00C22A40@@@@UAEXPAVCUnprovenFrallocElement_00C22A40@@@Z

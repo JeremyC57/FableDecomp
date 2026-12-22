@@ -1,12 +1,14 @@
-// PKCFrallocStatic<CUnprovenFrallocElement_00C22A40>::Return(object) -- return a pool object to the free-pointer ring and report overflow.
-// Leaf: ?Return@?$PKCFrallocStatic@VCUnprovenFrallocElement_00C22A40@@@@UAEXPAVCUnprovenFrallocElement_00C22A40@@@Z
+// PKCFrallocStatic<CCodaPlayback>::Return(CCodaPlayback* object) -- put an object back into the ring of free pointers; "Overflow" is reported when the ring is full
+// Leaf: ?Return@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z
 // Flags: /EHsc
-// Identity: probable; own literal d:\dev\audio\ver_fable_1.5_b\libpk\PKCFrallocStatic.h line85 with Overflow; own two-slot table Return atslot0 and Take00C24020 atslot1 (second entry is a real dequeue method, not destructor); actual Take decrementsAvailableCount and returns pointer fromFreeList+14. Return writes incomingpointer to ring, wrapsWriteIndex moduloCapacity, incrementsAvailableCount even after warning. Original element and interface/base identity and method names unproven; explicit distinct descriptive pointerelement types, original filename establishes probable template owner.
-// Layout: direct observed two-slot polymorphic pool projection; no original base is proven or invented, no fake destructor slot. Source-proven pointer storage, count/capacity/head and underlying object storage; no pointed element size accessed. All fields/base/API spellings except filename owner are descriptive. Scoped actual CString/assert-hook/debug-break family preserves EH lifetime. No shared libpk header.
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-extern char* _afxPchNil;typedef void(__fastcall* AssertHook)(const char*);extern AssertHook g_pfnAssertHook;
-class CString{public:char* m_pchData;CString():m_pchData(_afxPchNil){}~CString();CString& __fastcall operator<<(const char*);CString& __fastcall operator<<(long);};struct CDebugBreak{CDebugBreak();};
-class CUnprovenFrallocElement_00C22A40;template<class T>class PKCFrallocStatic{public:unsigned long Capacity,AvailableCount,WriteIndex;T* Storage;T** FreeList;virtual void Return(T*);virtual T* Take();};template<class T>void PKCFrallocStatic<T>::Return(T* object){if(AvailableCount>=Capacity){{CString text;text << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCFrallocStatic.h" << "(" << (long)85 << ") : " << "Overflow" << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}FreeList[WriteIndex]=object;WriteIndex=(WriteIndex+1)%Capacity;++AvailableCount;}
-template void PKCFrallocStatic<CUnprovenFrallocElement_00C22A40>::Return(CUnprovenFrallocElement_00C22A40*);
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22A40, 222 bytes (`ret 4`), EH-framed.
+// Identity: slot 0 of the class table 0x012B3A9C, which the constructor 0x00C23E00 stores; that constructor calls it for every element. Its report names line 85 of the header.
+// Name: descriptive (libpk has no PDB and no RTTI); the pool class is the library header that its messages name, "libpk\PKCFrallocStatic.h".
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
+#define FABLE_RETAIL_PK_FRALLOC_RETURN_BODY
+#include "libpk/CCodaPlayback.h"
+#include "libpk/PKCFrallocStatic.h"
+
+template void PKCFrallocStatic<CCodaPlayback>::Return(CCodaPlayback*);

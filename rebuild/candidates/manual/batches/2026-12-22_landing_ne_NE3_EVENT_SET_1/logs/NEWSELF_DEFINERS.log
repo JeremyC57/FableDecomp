@@ -1,0 +1,26 @@
+orphan check: 22 symbols to census (--symbols)
+orphan check: 411 landed candidate objects
+orphan check: preprocessor cache 408 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 411 hits, 0 compiled ($S/orphan_cache)
+  ??0?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCFrallocStatic@UCCodaPlayback@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCFrallocStatic@VCSoundEventGroup@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Free@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEXAAPAUCCodaPlayback@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Free@?$PKCFrallocStatic@VCSoundEvent@@@@QAEXAAPAVCSoundEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Free@?$PKCFrallocStatic@VCSoundEventGroup@@@@QAEXAAPAVCSoundEventGroup@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEPAUCCodaPlayback@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveEvent@CSoundEventGroup@@QAEXPAUCSoundEventManager@@PAVCSoundEvent@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?RemovePlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Return@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Return@?$PKCFrallocStatic@VCSoundEventGroup@@@@UAEXPAVCSoundEventGroup@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnEvent@CSoundEventSet@@QAEXPAVCSoundEvent@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ReturnGroup@CSoundEventSet@@QAEXPAVCSoundEventGroup@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnPlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,7 @@
+# leaf ??0CEventSubscription_00c23e00@@QAE@K@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L397
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L398
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L399
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CEventSubscription_00c23e00@@QAE@K@Z
+NOADDR	NOADDR	-	-	pickany	84	-	n	n	??_ESEntry_00c23e00@@QAEPAXI@Z

@@ -13,7 +13,7 @@ struct CSoundEventGroupList : PKCTRList<CSoundEventGroup> {
 #endif
 #ifdef FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
 #include "libpk/PKCFrallocStatic.h"
-#include "libpk/CPlaybackSlot.h"
+struct CCodaPlayback;                      // libpk/CCodaPlayback.h (was libpk/CPlaybackSlot.h, a second model of the same 0x2C-byte class)
 #endif
 #include "libpk/CSoundEventList.h"
 #ifdef FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
@@ -228,6 +228,9 @@ struct CSoundEventSet {
     PKCHandleBasedMemoryPool Pool;        // +0x334
     CSoundEventSet(long eventCount, long playbackCount, long poolSize);
     ~CSoundEventSet();
+#ifdef FABLE_RETAIL_CSOUNDEVENTSET_PLAYBACK_CALLS
+    void RemovePlayback(CCodaPlayback* playback);   // 0x00C21EA0, off the list at +0x228
+#endif
 };
 
 
@@ -274,6 +277,9 @@ struct CSoundEventSet:public PKCTRList<CPooledResource> {
  PKCFrallocStatic<CSoundEventGroup> Groups;
  unsigned long Unrecovered330;
  CSoundEventGroup* AllocateGroup();
+#ifdef FABLE_RETAIL_PK_FRALLOC_FREE
+ void ReturnGroup(CSoundEventGroup* group);                         // 0x00C222B0
+#endif
 #else
 #ifdef FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
  // NF63 (round 7, row 0x00C120A0): the fixed event pool at set+0x30 (manager+0x5C; count +0x60, accessor
@@ -323,7 +329,11 @@ struct CSoundEventSet:public PKCTRList<CPooledResource> {
 #ifdef FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
  // NativeC1C50B/C1C513 count atmanager+228; poolaccessC13700+10.
  unsigned char Unrecovered1d0[0x28];
- PKCFrallocStatic<CPlaybackSlot> Playbacks;
+ PKCFrallocStatic<CCodaPlayback> Playbacks;
+#ifdef FABLE_RETAIL_PK_FRALLOC_FREE
+ void ReturnPlayback(CCodaPlayback* playback);                      // 0x00C22040
+ void RemovePlayback(CCodaPlayback* playback);                      // 0x00C21EA0, from the list at +0x228
+#endif
  unsigned char Unrecovered20c[0x128];
 #else
 #ifdef FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33

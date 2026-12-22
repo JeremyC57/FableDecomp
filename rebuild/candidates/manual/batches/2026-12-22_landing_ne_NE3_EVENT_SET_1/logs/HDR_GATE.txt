@@ -1,0 +1,11 @@
+NOTE	rebuild/tests/00/c2/CIsThingAlive_operator_00c21ea0_test.cpp: new local class CListStandIn (no shared header)
+NOTE	rebuild/tests/00/c2/CSoundGroupPool00c21f20_Allocate_00c21f20_test.cpp: new local class CPoolStandIn (no shared header)
+NOTE	rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp: new local class CVtable_012b3ac8 (no shared header)
+NOTE	rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp: new local class CVtable_012b3b10 (no shared header)
+NOTE	rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp: new local class CVtable_012b3b58 (no shared header)
+NOTE	rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp: new local class CVtable_012b3f10 (no shared header)
+NOTE	rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp: new local class CVtable_012b3f58 (no shared header)
+NOTE	rebuild/src/compiled/00/c2/CEngineVSConstantBlockSet_CEngineVSConstantBlockSet_00c22520.cpp: 1 declarations added to the local model of CSoundEventSet, which has a shared header
+NOTE	rebuild/tests/00/c2/CTexture_GetNoLevels_00c22820_test.cpp: new local class CPoolStandIn (no shared header)
+NOTE	rebuild/tests/00/c2/CTexture_GetNoLevels_00c22a20_test.cpp: new local class CPoolStandIn (no shared header)
+NOTE	rebuild/tests/00/c2/CTexture_GetNoLevels_00c22b20_test.cpp: new local class CPoolStandIn (no shared header)

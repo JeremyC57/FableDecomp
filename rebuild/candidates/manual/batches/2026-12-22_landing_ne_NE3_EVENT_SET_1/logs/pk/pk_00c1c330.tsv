@@ -1,0 +1,4 @@
+# leaf ?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	static	110	-	n	n	?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
+NOADDR	NOADDR	-	-	strong	75	-	n	n	?CallTransformHelperPoint@@YIXPAVC3DVector@@ABVCMatrix3x4@@ABV1@1_N@Z

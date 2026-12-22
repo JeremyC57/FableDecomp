@@ -1,0 +1,21 @@
+stand-in 00c133d0 -> 00c196a0 ?Find@CClothingSuitMap_00c133d0@@QAEPAUCEntry_00c133d0@@PAX@Z | home self ?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c19
+stand-in 00c1c700 -> 00c33590 ?QueryDevice@@YGXPAJ0@Z | home self ?AudioSystem_GetDeviceInfo@@YGXPAK0@Z
+stand-in 00c1c700 -> 00c33600 ?SetStreamFlags@@YGXJ@Z | home self ?CUnprovenForwarder_00c33600@@YGXPAX@Z
+stand-in 00c1c700 -> 00c33400 ?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z | home self _CODA_GetCaps@4
+stand-in 00c1c700 -> 00c33400 ?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z | home self _CODA_GetCaps@4
+stand-in 00c1c700 -> 00c33670 ?SetCallback@@YGXPAX@Z | home self ?Cons_val_forwarder@@YIXPAUAlloc@@PAUPair@@1@Z
+stand-in 00c1c700 -> 00c33810 ?CreateVoice@@YGPAXXZ | home self ?GlobalMethodTailThunk_00c33810@@YIXXZ
+stand-in 00c1c700 -> 00c1c220 ?Init@CAudioResources@@QAEXXZ | home self ?CallWith_00c1c220@CClass_00c1c220@@QAEXXZ
+stand-in 00c222d0 -> 00c194f0 ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z | home self ??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z
+stand-in 00c222d0 -> 00c194f0 ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z | home self ??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z
+stand-in 00c222d0 -> 00c194f0 ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z | home self ??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z
+stand-in 00c222d0 -> 00c194f0 ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z | home self ??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z
+stand-in 00c222d0 -> 00c194f0 ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z | home self ??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z
+stand-in 00c23ba0 -> 00bfeed8 ??_M@YGXPAXIHP6EX0@Z@Z | home self ___ehvec_dtor@16
+stand-in 00c23fe0 -> 00bfeed8 ??_M@YGXPAXIHP6EX0@Z@Z | home self ___ehvec_dtor@16
+stand-in 00c24240 -> 00bfeed8 ??_M@YGXPAXIHP6EX0@Z@Z | home self ___ehvec_dtor@16
+stand-in 00c27670 -> 00c35f20 _CodaSource_SetPropertyFCUnlessAccepted@8 | home self ?Enable2DSceneRenderingOnRejectingObject@@YGXPAVCRenderTarget@@_N@Z
+stand-in 00c279e0 -> 00c35c50 ?ProcessQueue_00c35c50@@YGXPAXJJ@Z | home self ?DispatchNavigationUpdate_00c35c50@@YGXPAUCNavigation_00c35c50@@PAX1@Z
+stand-in 00c27a20 -> 00c35c30 ?NotifyTarget@@YGXPAUCMailboxTarget@@JJ@Z | home self ?ForwardIfStateMask217@@YGXPAUCStateObject@@JJ@Z
+stand-in 00c27a60 -> 00c35980 ?FreeBlockC_00c35980@@YGXPAX@Z | home self ?GlobalMethodTailThunk_00c35980@@YIXXZ
+CALLTARGETS NE3_EVENT_SET_1: 481 references, 0 BAD, 0 BAD VALUE, 20 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 88 funclet rows left out
