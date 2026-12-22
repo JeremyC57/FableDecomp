@@ -1,0 +1,73 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -271,7 +271,7 @@
+     decl = collections.defaultdict(set); a._decl = []; decl_skip = []; a._dapplied = set(); a._dnote = {}; a._dkind = {}; a._gthin = []; a._gcmp = {}; a._gleaf = {}
+     decl_home = {}; decl_inc = {}; decl_emit = set(); decl_cmp = {}; decl_call = {}; a._dcmp = decl_cmp; a._dcall = decl_call
+     gth = {}; gth_home = collections.defaultdict(list); decl_refused = {}
+-    a._pkdebt = []; a._pkwhy = {}; PKD = {}
++    a._pkdebt = []; a._pkwhy = {}; PKD = {}; a._vac = []
+     if a.pk_debt:
+         rows_, err = read_pkd(a.pk_debt)
+         if err: sys.exit('--pk-debt: ' + err)
+@@ -654,6 +654,8 @@
+             if len(xt) > 1: bad = '%s is bound at %d targets in this row (the rename would move all)' % (x[:60], len(xt)); break
+             if ln.get('maponly'): continue
+             far = tgt_of.get(p, set()) - {ln['target']}
++            if far and not PER_TU.match(p) and not standin(p):   # (account B, B_SH_PLACEMENT_2) a name that changes owner inside this build
++                vac = handed_over(p, far, B, wit, P_, rows, L, hand); far -= set(vac); a._vac += [(o, p, t_, need) for t_, need in sorted(vac.items())]
+             if far and not PER_TU.match(p) and not standin(p): bad = 'second target: %s is already bound at %s' % (p[:60], ','.join(sorted(far)[:3])); break
+         if bad: revert(bad); continue
+         # 3. proof
+@@ -739,6 +741,8 @@
+             ok.remove(o_); leafeq[:] = [x for x in leafeq if x[0] != o_]; selfs.pop(o_, None); renames[:] = [x for x in renames if x[2] != o_]
+             subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[o_]['Source']])
+             left.append((dict(owner=o_, target='-', X='-', P='-'), 'hthin: a callee row of this kit that a HAND pair of the home rests on did not prove (%s)' % ','.join(sorted(t_ for t_ in a._hdep[o_] if t_ not in ok))))
++    lost = handover_open(a._vac, ok)
++    if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
+     if hard: sys.exit('--headers: the changed headers reach rows that do not prove (%s); fix the headers or the rows and build again'
+                       % '; '.join('%s: %s' % (o, w[:100]) for o, w in hard[:5]))
+     # lines of rows the agent never edited
+@@ -798,6 +802,8 @@
+             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
+     tch, rok = residual_ok(tch, ent, files, P_, left, L, [(x, o) for o, (x, p) in selfs.items()])
+     tch = definer_check(tch, ok, out)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
++    lost = handover_open(a._vac, ok, tabset, tch)
++    if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
+     W('TABLE_CHANGES.tsv', 'action\tsymbol\ttarget\twitness\tnote\n', tch)
+     W('RESIDUAL_OK.tsv', 'symbol\treason\n', rok)
+     pkd = [d for d in getattr(a, '_pkdebt', []) if d[0] in ok]   # --pk-debt: the booked copies of rows that proved
+@@ -1051,6 +1057,34 @@
+     m = re.search(r'^# leaf (\S+)', txt, re.M); an = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)
+     return not leaf or bool(m and an(leaf) in an(m.group(1)))
+ 
++def handed_over(p, far, B, wit, P_, rows, L, hand):
++    """(account B, 2026-12-22; first case B_SH_PLACEMENT_2, _M_erase of the map<long, CCharString> tree) P is still bound at the addresses FAR. Such an
++    address T is no second target when this same build takes P away from it: every row that binds (P, T) at HEAD (census and table witness), and T's
++    own row when P is its self, is an edited row of the kit with a line that respells P there. Returns {T: the rows that have to prove}. A T that
++    keeps one binder, or has none on record, is not in it and stays a second target. handover_open checks the rows after the proofs."""
++    def gives(w, t):
++        if w not in rows: return False
++        if any(l['owner'] == w and l['X'] == p and l['P'] != p and l['target'] == t for l in L): return True
++        return any(old == p and new != p and (x == t or (w == t and P_.get(t + '#self') == p)) for old, new, x in hand.get(w, []))
++    out = {}
++    for t in far:
++        need = set(B.get((p, t), ())) | {w for w in re.split(r'[,\s]+', wit.get((p, t), '')) if re.fullmatch(r'[0-9a-f]{8}', w)}
++        if P_.get(t + '#self') == p: need.add(t)
++        if need and all(gives(w, t) for w in need): out[t] = need
++    return out
++
++def handover_open(vac, ok, tabset=None, tch=()):
++    """The hand-overs (taker, P, T, rows) of the proven takers that did not come about: a row at the old address did not prove, or (TABSET given) the
++    table keeps the line (P, T) because the kit has no delete for it. Any reason stops the build: the name would have two addresses."""
++    ok = set(ok); out = []
++    for o, p, t, need in vac:
++        if o not in ok: continue
++        miss = sorted(set(need) - ok)
++        if miss: out.append('%s takes %s from %s, but %s did not prove' % (o, p[:60], t, ','.join(miss)))
++        elif tabset is not None and (p, t) in tabset and not any(c[0] == 'delete' and c[1] == p and c[2] == t for c in tch):
++            out.append('%s takes %s from %s, but its table line there stays' % (o, p[:60], t))
++    return out
++
+ def pk_debt_check(o, sym, new_obj, new_src, emitter, ent, emit_obj):
+     """'' when the gained copy sym of row o may be booked as debt against emitter (coordinator ruling 2026-12-18), else the reason"""
+     if not emitter: return 'no --pk-debt line for this copy'
