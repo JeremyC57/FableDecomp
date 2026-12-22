@@ -1,0 +1,26 @@
+// Leaf: ?OnSetInLimbo@CTCAvoidRegionExit@@UAEX_N@Z
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DISTANCE
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#define FABLE_RETAIL_STLP_TREE_POSTINC
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_CALLS
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
+#define FABLE_RETAIL_CTCAVOIDREGIONEXIT_LIFECYCLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_compiler.h"
+#include "engine/CTCAvoidRegionExit.h"
+void CTCAvoidRegionExit::OnSetInLimbo(bool in_limbo)
+{
+    CTCBase::OnSetInLimbo(in_limbo);
+    if (in_limbo) {
+        DistMap.erase(&GetParentThing());
+        UpdateBestDist();
+    }
+}
