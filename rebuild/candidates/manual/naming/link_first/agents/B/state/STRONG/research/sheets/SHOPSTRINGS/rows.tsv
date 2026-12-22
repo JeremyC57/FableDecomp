@@ -1,0 +1,10 @@
+address	role	source	present_self	new_self	symbols_to_replace	recipe	header_opt_ins	note
+005a94bd	definer EDIT	rebuild/src/compiled/00/5a/CTCInventoryTrade_OpenInventory_005a94bd.cpp	?OpenInventory@CTCInventoryTrade@@UAEXXZ	same	-	src/005a94bd.cpp + src/005a94bd_test.cpp	none added; opt-ins used only by the copy are left in place	drop the copy of 005a04f7, its helpers and the seven strings
+005ac10e	definer, no edit	rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp	?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ	same	-	-	-	extern breaks its linked test (LINK_FAIL); needs the pick by address
+0121a952	home	rebuild/src/compiled/01/21/staticinit_BUYSUBTITLE_0121a952.cpp	_$E1	same	-	-	-	defines BUY_SUBTITLE 013b8b64; atexit row 01228f2f
+0121a96f	home	rebuild/src/compiled/01/21/staticinit_SELLSUBTITLE_0121a96f.cpp	_$E1	same	-	-	-	defines SELL_SUBTITLE 013b8b68; atexit row 01228f39
+0121a98c	home	rebuild/src/compiled/01/21/staticinit_WANTEDSUBTITLE_0121a98c.cpp	_$E1	same	-	-	-	defines WANTED_SUBTITLE 013b8b6c; atexit row 01228f43
+0121a9a9	home	rebuild/src/compiled/01/21/staticinit_WEAPONSSUBTITLE_0121a9a9.cpp	_$E1	same	-	-	-	defines WEAPONS_SUBTITLE 013b8b70; atexit row 01228f4d
+0121a9c6	home	rebuild/src/compiled/01/21/staticinit_CLOTHESSUBTITLE_0121a9c6.cpp	_$E1	same	-	-	-	defines CLOTHES_SUBTITLE 013b8b74; atexit row 01228f57
+0121a9e3	home	rebuild/src/compiled/01/21/staticinit_ITEMSSUBTITLE_0121a9e3.cpp	_$E1	same	-	-	-	defines ITEMS_SUBTITLE 013b8b78; atexit row 01228f61
+0121aaae	home	rebuild/src/compiled/01/21/staticinit_CATEGORYCHILDSELLLISTSTRING_0121aaae.cpp	_$E1	same	-	-	-	defines CATEGORY_CHILD_SELL_LIST_STRING 013b8b94; atexit row 01228fa7

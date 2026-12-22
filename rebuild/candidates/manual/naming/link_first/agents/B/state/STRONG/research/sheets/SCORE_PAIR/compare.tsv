@@ -1,0 +1,6 @@
+home	landed definer	spelling	what the source or object shows
+00565400	00563480	??$__uninitialized_copy@PAU?$pair@MVCWideString@@@std@@PAU12@@std@@YIPAU?$pair@MVCWideString@@@0@PAU10@00ABU__false_type@0@@Z	not edited; emits all three under the new names from the shared header (inline form, speed mode, /Gr): compare with the home before the gate
+00565400	00569450	?__uninitialized_copy@FableVector_00569450@@YIPAU?$pair@HVCWideString@@@1@PBU21@0PAU21@ABU__false_type@1@@Z	edited here; recipe copies IDENTICAL (SR13)
+00565440	00563480	??$__uninitialized_fill_n@PAU?$pair@MVCWideString@@@std@@IU12@@std@@YIPAU?$pair@MVCWideString@@@0@PAU10@IABU10@ABU__false_type@0@@Z	not edited; emits all three under the new names from the shared header (inline form, speed mode, /Gr): compare with the home before the gate
+00565440	00569450	?__uninitialized_fill_n@FableVector_00569450@@YIPAU?$pair@HVCWideString@@@1@PAU21@IABU21@ABU__false_type@1@@Z	edited here; recipe copies IDENTICAL (SR13)
+00569450	00563480	?_M_insert_overflow@?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@IAEXPAU?$pair@MVCWideString@@@2@ABU32@ABU__false_type@2@I_N@Z	not edited; emits all three under the new names from the shared header (inline form, speed mode, /Gr): compare with the home before the gate
