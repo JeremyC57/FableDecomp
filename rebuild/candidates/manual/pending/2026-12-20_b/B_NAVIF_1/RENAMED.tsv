@@ -1,0 +1,6 @@
+old_symbol	target
+?CGroundNavigatorExternalInterface_FindPosZAt@@YIMPAVCGroundNavigatorExternalInterface@@PAXABVC3DVector@@_N@Z	006cd970
+?GetNavigationLevelAt@CGroundNavigatorExternalInterface_Methods@@QAEXXZ	006cda00
+?PeekNavigatorOrientation@CGroundNavigatorExternalInterface_Methods@@QBE?AVC2DVector@@XZ	006cda50
+?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface_Methods@@QBEMJ@Z	006cdae0
+?Clone@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@XZ	006ce650

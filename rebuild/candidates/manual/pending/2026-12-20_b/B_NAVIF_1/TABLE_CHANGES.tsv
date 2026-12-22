@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?Construct@CGroundNavigatorExternalInterface_Methods@@QAEPAVCNavigatorExternalInterface@@PAVCGroundNavigatorExternalInterface@@@Z	006ce670	006ce650	respell_batch B_NAVIF_1: every binder of this spelling is respelt (006ce650)
+delete	?Run@CThingCreatureBase@@QAEXXZ	00661d20	006cda00	respell_batch B_NAVIF_1: every binder of this spelling is respelt (006cda00)
+add	?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z	006cd970	006cd970	respell_batch B_NAVIF_1: the PDB spelling, bound by 006cd970
+add	?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	006cda00	006cda00	respell_batch B_NAVIF_1: the PDB spelling, bound by 006cda00
+add	?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	006cda50	006cda50	respell_batch B_NAVIF_1: the PDB spelling, bound by 006cda50
+add	?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	006cdae0	006cdae0	respell_batch B_NAVIF_1: the PDB spelling, bound by 006cdae0
+add	?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ	006ce650	006ce650	respell_batch B_NAVIF_1: the PDB spelling, bound by 006ce650
+add	??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z	006ce670	006ce650	respell_batch B_NAVIF_1: the PDB spelling, bound by 006ce650
