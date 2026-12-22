@@ -1,0 +1,7 @@
+address	source	move	note
+00450e92	tracker	split_unknown->agree_descriptive	measured by the build tracker check (it has a descriptive line); listed in EXPECTED_MOVES
+0045322c	tracker	split_unknown->split_fixable	measured by the build tracker check (the PDB self; one caller keeps a stand-in); listed in EXPECTED_MOVES
+00453483	tracker	split_unknown->split_fixable	measured by the build tracker check (the PDB self; one caller keeps a stand-in); listed in EXPECTED_MOVES
+00461f3b	tracker	split_fixable->split_pdb_multi	measured by the build tracker check (~vector is the self; two callers call it ~CAnimationSet, a name of both PDBs, which the alias table resolves); listed in EXPECTED_MOVES
+004e34ec	tracker	split_fixable->split_pdb_multi	measured by the build tracker check (~vector is the self; one caller calls it ~CVectorMap, a PDB name, which the alias table resolves); listed in EXPECTED_MOVES
+00cb01b0	tracker	split_unknown->agree_std	measured by the build tracker check (the SDK self of all its callers); listed in EXPECTED_MOVES

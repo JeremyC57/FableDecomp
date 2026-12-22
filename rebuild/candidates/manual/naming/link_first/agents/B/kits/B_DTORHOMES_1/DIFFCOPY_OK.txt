@@ -1,0 +1,5 @@
+Step 6b: the landed definers of the homes that become pick-any are identical, but three. Each is a copy that the row's object holds at HEAD already; no header is edited, so no kit file is in its include closure, the kit does not change it, and nothing in the object refers to it.
+006768f0 (CCreatureDef constructor) holds a 66-byte copy of 004517a4 ~_Rb_tree<EHeroTrainableStatType, pair<.., float>>, against the 23 bytes of the home. Catalog order: home 452, copy 44761.
+006d1250 (CTCWife::CheckAppearanceChanges) holds a 42-byte copy of 005b31ac ~vector<CDefPointer<CThingBaseDef const>>, against 35 bytes. Catalog order: home 2995, copy 56174.
+007676a0 (CTCObjectAugmentations constructor) holds a 37-byte copy of 005b31ac, against 35 bytes. Catalog order: home 2995, copy 45418.
+The homes come first in catalog order, so the link keeps the homes' bodies, which are retail's.
