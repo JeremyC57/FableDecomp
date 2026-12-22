@@ -2719,3 +2719,4 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CBlendedParticleEffectSet.h	naming	claimed	BLENDEDPARTICLE_HDR: new header
 2026-12-22	B	008ee890,00450fac	naming	claimed	BLENDEDPARTICLE_HDR; freed by A 17:07
 2026-12-22	B	rebuild/include/libpk/IAudioStream.h	naming	claimed	B_OWN_2: add-only opt-in FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS
+2026-12-22	B	008a9e00,008aa050,008aa2b0,008aa510	naming	claimed	TREE_BOUNDS_3: callers of 008ae380 whose range erase passes the wrong node
