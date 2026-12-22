@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00441140	B4LC	self	self	hand_port	?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ	00441140	
+00442330	B4LC	self	self	hand_port	??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ	00442330	
+00443290	B4LC	self	self	hand_port	??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ	00443290	
+00592ba7	B4LC	self	self	hand_port	?clear@?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXXZ	00592ba7	
+005f8b7d	B4LC	self	self	hand_port	?clear@?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ	005f8b7d	
+0073e6a0	B4LC	self	self	hand_port	?clear@?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXXZ	0073e6a0	
+00742260	B4LC	self	self	hand_port	??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ	00742260	
+00743220	B4LC	self	self	hand_port	??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ	00743220	
+00a20e10	B4LC	self	self	hand_port	?clear@?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAEXXZ	00a20e10	
+00a31280	B4LC	self	self	hand_port	??$__unguarded_linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a31280	
+00a31480	B4LC	self	self	hand_port	??$__copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a31480	
+00a33780	B4LC	self	self	hand_port	??$__linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a33780	
+00a340f0	B4LC	self	self	hand_port	??$__insertion_sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a340f0	
+0122ad00	B4LC	self	self	hand_port	_$E2	0122ad00	
+0122ad20	B4LC	self	self	hand_port	_$E2	0122ad20	
+0122ad40	B4LC	self	self	hand_port	_$E2	0122ad40	
+0042ab01	B4LC	binder	binder	hand_port	??0?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z	005953e2	
+00441140	B4LC	binder	binder	hand_port	?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ	00442330,00443290	
+0073e6a0	B4LC	binder	binder	hand_port	?clear@?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXXZ	00742260,00743220	
+00a31280	B4LC	binder	binder	hand_port	??$__unguarded_linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a33780	
+00a31480	B4LC	binder	binder	hand_port	??$__copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a33780	
+00a33780	B4LC	binder	binder	hand_port	??$__linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a340f0	

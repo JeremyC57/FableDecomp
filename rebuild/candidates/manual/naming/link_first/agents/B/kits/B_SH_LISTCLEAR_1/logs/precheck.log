@@ -1,0 +1,54 @@
+[step 0] 08:09:32 +2s
+[step 0b] 08:09:56 +26s
+[step 0e] 08:09:58 +28s
+header snapshot: 20 staged sources / tests (0 new); HDR_AS_HEAD 6 rows
+[step 1] 08:10:00 +30s
+include_gate: 20 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 40 file(s)
+placeholder_gate: 20 staged files, 0 new placeholder identifiers
+[step 1e] 08:10:15 +45s
+header policy: 20 staged sources / tests, 0 gained warnings, 1 notes (HDR_GATE.txt)
+[step 1b] 08:10:16 +46s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 20
+[step 2] 08:10:17 +47s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 08:10:20 +50s
+table lines 14 to apply; 0 adds already in the table
+{'rewitness': 1, 'delete': 7, 'add': 6} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 2 replaced (in-place rows) 14
+descriptive lines added/replaced 4 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 862, now 860; widened or new 0
+respelt selves 16; descriptive lines left on an old spelling 0
+no-home bookings added 2 (already present 0 )
+[step 3b] 08:10:21 +51s
+# residual binders: 0
+[step 8] 08:10:45 +75s
+moves 16 expected 16
+UNEXPECTED 0122ad00 ('split_unknown', 'standin')
+UNEXPECTED 0122ad20 ('split_unknown', 'standin')
+UNEXPECTED 0122ad40 ('split_unknown', 'standin')
+MOVE	00441140	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ
+MOVE	00442330	standin	->	agree_descriptive	1	??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ
+MOVE	00443290	standin	->	agree_descriptive	1	??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ
+MOVE	00592ba7	split_unknown	->	agree_std	1	?clear@?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXXZ
+MOVE	005f8b7d	split_unknown	->	agree_std	1	?clear@?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ
+MOVE	0073e6a0	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXXZ
+MOVE	00742260	standin	->	agree_descriptive	1	??1?$_List_base@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
+MOVE	00743220	standin	->	agree_descriptive	1	??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
+MOVE	00a20e10	split_unknown	->	agree_std	1	?clear@?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAEXXZ
+MOVE	00a31280	split_unknown	->	agree_std	1	??$__unguarded_linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+MOVE	00a31480	split_unknown	->	agree_std	1	??$__copy_backward@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00a33780	split_unknown	->	agree_std	1	??$__linear_insert@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+MOVE	00a340f0	split_unknown	->	agree_std	1	??$__insertion_sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+MOVE	0122ad00	split_unknown	->	standin	1	_$E2
+MOVE	0122ad20	split_unknown	->	standin	1	_$E2
+MOVE	0122ad40	split_unknown	->	standin	1	_$E2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step stop] 08:11:07 +97s
+CHAIN_STOP tracker
