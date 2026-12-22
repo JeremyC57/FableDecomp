@@ -1,0 +1,22 @@
+action	symbol	target	witness	note
+delete	??0CVtable_012bf050@@QAE@XZ	00c74420	00c77440	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c69660,00c69720,00c697a0,00c69880,00c698d0,00c6a280,00c6a650,00c74420,00c75530,00c75980,00c77440)
+delete	??1CVtable_012bf050@@UAE@XZ	00c74450	00c69680	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c69680,00c69740,00c697c0,00c698a0,00c69930,00c69990,00c6a2e0,00c6a340,00c6a780,00c74450,00c775a0,012164e0,01216500,01216520,01216540,01216560,01216580,012167f0,01216810)
+delete	??_7CVtable_012BF050@@6B@	012bf050	00c74480	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74480)
+delete	??_7CVtable_012bf050@@6B@	012bf050	00c74420	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74420,00c74450)
+delete	?Backend_0143ccdc@@3PAUBackend@@A	0143ccdc	00c6a8b0	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c6a8b0)
+delete	?CacheEnabled_0143cce0@@3HA	0143cce0	00c6a8b0	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c6a8b0)
+delete	?CreateSharedOps@@YA_NXZ	00c74360	00c74420	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74360,00c74420)
+delete	?FreeSharedTable@@YAXPAX@Z	00c763d0	00c74450	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74450,00c74480)
+delete	?s_pOps@CDspObject@@2PAVCDspOps@@A	0143ccdc	00c74360	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74360)
+delete	?s_pSharedTable@CVtable_012BF050@@2PAXA	0143ccdc	00c74480	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74480)
+delete	?s_pSharedTable@CVtable_012bf050@@2PAXA	0143ccdc	00c74420	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74420,00c74450)
+delete	?s_refCount@CDspObject@@2JA	0143cce0	00c74360	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74360)
+delete	?s_refCount@CVtable_012BF050@@2JA	0143cce0	00c74480	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74480)
+delete	?s_refCount@CVtable_012bf050@@2JA	0143cce0	00c74420	respell_batch NE2_CLASS_3A: every binder of this spelling is respelt (00c74420,00c74450)
+add	??0CReverbDspProcessor@@QAE@XZ	00c74420	00c69660	respell_batch NE2_CLASS_3A: the PDB spelling, bound by 00c69660
+add	??1CReverbDspProcessor@@UAE@XZ	00c74450	00c69680	respell_batch NE2_CLASS_3A: the PDB spelling, bound by 00c69680
+add	?m_iDSP_ResourceCount@CReverbDspProcessor@@1HA	0143cce0	00c6a8b0	respell_batch NE2_CLASS_3A: the PDB spelling, bound by 00c6a8b0
+add	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	00c74360	00c74360	respell_batch NE2_CLASS_3A: the PDB spelling, bound by 00c74360
+add	??_7CReverbDspProcessor@@6B@	012bf050	00c74420	respell_batch NE2_CLASS_3A: the PDB spelling, bound by 00c74420
+add	??3CReverbFns@@SAXPAX@Z	00c763d0	00c74450	respell_batch NE2_CLASS_3A: the PDB spelling, bound by 00c74450
+add	??_GCReverbDspProcessor@@UAEPAXI@Z	00c74480	00c74480	respell_batch NE2_CLASS_3A: the PDB spelling, bound by 00c74480

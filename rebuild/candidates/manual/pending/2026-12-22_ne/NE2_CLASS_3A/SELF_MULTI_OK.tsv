@@ -1,0 +1,3 @@
+symbol	address	reason
+?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	00c74360	the function itself; its self line is new, the only other address is its own EH funclet 0x012167D0
+?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	012167d0	EH unwind funclet of 0x00C74360: its row includes the parent source, so its self line spells the parent (HEAD: the same line with ?CreateSharedOps@@YA_NXZ)
