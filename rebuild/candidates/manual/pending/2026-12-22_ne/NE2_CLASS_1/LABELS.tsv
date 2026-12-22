@@ -1,0 +1,5 @@
+address	name	evidence
+00c08720	LHA::CET::CET	LHA::CET type record in Ego_r.pdb and FableWin.pdb; stores or owns the one-slot vftable 0x012B1A54
+00c08750	LHA::CET::CET	LHA::CET type record in Ego_r.pdb and FableWin.pdb; stores or owns the one-slot vftable 0x012B1A54
+00c08780	LHA::CET::~CET	LHA::CET type record in Ego_r.pdb and FableWin.pdb; stores or owns the one-slot vftable 0x012B1A54
+00c08790	LHA::CET::`scalar deleting destructor'	LHA::CET type record in Ego_r.pdb and FableWin.pdb; stores or owns the one-slot vftable 0x012B1A54

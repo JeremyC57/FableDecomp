@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c08720	LHA::CET	CET	CVtable_012b1a54	CVtable_012b1a54
+00c08750	LHA::CET	CET	CVtable_012b1a54	CVtable_012b1a54
+00c08780	LHA::CET	~CET	SetMemberConst_00c08780	_global
+00c08790	LHA::CET	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b1a54
