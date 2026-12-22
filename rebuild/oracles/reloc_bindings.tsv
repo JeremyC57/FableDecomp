@@ -4694,9 +4694,6 @@ _Callback_00C3E260	00c3e260	00c33470
 ?SetPosition@CTrackedTransform_00c40450@@QAEXABUCTrackedVector@@@Z	00c40450	00c338c0
 ?SetDirection@CTrackedTransform_00c404a0@@QAEXABUCTrackedVector@@@Z	00c404a0	00c338f0
 ?SetRange@CRangedObject@@QAEXJJ@Z	00c417a0	00c33f20
-?Enable2DSceneRendering@CRenderTarget@@QAEX_N@Z	00c41440	00c34050
-?SetHeadTurnState@CLookTarget@@QAEXJ@Z	00c41530	00c34180
-?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z	00c41550	00c34180
 ??0COcclusionBase_00c20390@@QAE@XZ	00c20390	00c34320
 ??0SFloatRange_00c1bd20@@QAE@MM@Z	00c1bd20	00c34320
 ??1CBase_00c426e0@@QAE@XZ	00c426e0	00c34710
@@ -20536,8 +20533,6 @@ _drftb1@20	00c9b9f0	00c9bc30
 ?push_back@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAEXABU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@@Z	005e3110	005dd670
 ?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z	00c4a1a0	00c4a3b0
 ?SetDirect@C2DAudioObject@@QAEXJ@Z	00c44860	00c4ea30
-?SetDirect@CLibpkObject1D8@@QAEXJ@Z	00c415a0	00c4ea30
-?SetDirectHF@CLibpkObject1D8@@QAEXJ@Z	00c415c0	00c4ea30
 ?SetEAXParameters@CLibpkObject1D8@@QAEXABUSAudioEAXParameters@@@Z	00c41e40	00c4ea30
 ?SetRoom@C2DAudioObject@@QAEXJ@Z	00c44880	00c4ea30
 ?EnumerateAndOpenDevice@CAudioMixer@@QAE_NPBD@Z	00c71430	00c56a40
@@ -47599,3 +47594,17 @@ _ForwardCall_00616870	00616870	00616870
 ?ClearParentHandle@CParticle@NParticleEngine@@QAEXJ@Z	00af70d0	00af70d0
 ?ClearParentHandle@CDecal@NParticleEngine@@QAEXJ@Z	00af7170	00af7170
 ?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z	00f349b0	00f349b0
+_CODA_3DSourceSetMaxDistance@8	00c34050	00c34050
+?SetMaxDistance@CCoda3DSource@@QAEXM@Z	00c41440	00c34050
+_CODA_3DSourceSetConeAngles@12	00c34180	00c34180
+?SetConeInner@CCoda3DSource@@QAEXI@Z	00c41530	00c34180
+?SetConeOuter@CCoda3DSource@@QAEXI@Z	00c41550	00c34180
+?IsCreated@CCodaObjectList@@QBE_NXZ	00c3c980	00c3c980
+?SetMinDistance@CCoda3DSource@@QAEXM@Z	00c41470	00c41470
+?SetRefDistance@CCoda3DSource@@QAEXM@Z	00c414a0	00c414a0
+?SetRolloff@CCoda3DSource@@QAEXM@Z	00c414d0	00c414d0
+?SetDoppler@CCoda3DSource@@QAEXM@Z	00c41500	00c41500
+?SetConeOuterGain@CCoda3DSource@@QAEXM@Z	00c41570	00c41570
+?SetDirect@CCoda3DSource@@QAEXH@Z	00c415a0	00c415a0
+?SetDirectHF@CCoda3DSource@@QAEXH@Z	00c415c0	00c415c0
+?SetMacroFx@CCoda3DSource@@QAEXM@Z	00c415e0	00c415e0

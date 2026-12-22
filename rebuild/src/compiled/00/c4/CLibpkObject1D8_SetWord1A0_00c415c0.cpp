@@ -1,6 +1,13 @@
-// CLibpkObject1D8::SetWord1A0(long value) -- Store a changed parameter and raise its dirty bit.
-// Leaf: ?SetWord1A0@CLibpkObject1D8@@QAEXJ@Z
-// Identity: Own wrapper00c34229 and call00c4ee75 on libpk source object; neighboring float setters share dirty472. Parameter role unknown. All owner/function names descriptive, no original PDB recovery claimed.
-// Layout: no active shared header. Actual vptr0, parameter416, dirty472. Untouched prefix and intervening members not modeled.
-class CLibpkObject1D8{public:virtual void UnusedSlot0(){}virtual bool Accepts(){return true;}unsigned char Unmodeled04[412];long Parameter;unsigned char UnmodeledGap[52];unsigned long DirtyFlags;void SetWord1A0(long);};
-void CLibpkObject1D8::SetWord1A0(long value){if(Parameter!=value){Parameter=value;DirtyFlags|=0x400000;}}
+// CCoda3DSource::SetDirectHF(int value) -- keep a changed value and mark the parameter group for the next Commit
+// Leaf: ?SetDirectHF@CCoda3DSource@@QAEXH@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C415C0, thiscall.
+// Name (descriptive, one source: GameCODA SDK 2.10): CODAApi.lib Coda3DSource.obj exports this symbol with a byte-identical body, no relocations; the
+//   neighbours are the SDK members in SDK order. Field m_iDirectHF (retail +0x1A0), commit bit 0x400000.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_SOUND_POSITION_WRAPPERS   // the inline setters that SetParams 0x00C41C40 expands or calls; this is their out-of-line copy
+#include "engine/CCoda3DSource.h"
+
+namespace {   // Fidelity: scaffolding, not retail (emits the header's inline body as the pick-any COMDAT that SetParams' object has too; never called)
+typedef void (CCoda3DSource::*SetterPtr)(int);
+SetterPtr AddressOfSetter() { return &CCoda3DSource::SetDirectHF; }
+}

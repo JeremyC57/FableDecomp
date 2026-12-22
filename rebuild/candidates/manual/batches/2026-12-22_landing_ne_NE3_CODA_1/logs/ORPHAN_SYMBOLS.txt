@@ -1,0 +1,9 @@
+?Enable2DSceneRendering@CRenderTarget@@QAEX_N@Z	00c41440
+?Enable2DSceneRenderingOnAcceptingObject@@YGXPAVCRenderTarget@@_N@Z	00c34050
+?IsBetting@@YI_NPAVCTCTavernGame@@@Z	00c3c980
+?SetDirect@CLibpkObject1D8@@QAEXJ@Z	00c415a0
+?SetDirectHF@CLibpkObject1D8@@QAEXJ@Z	00c415c0
+?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	00c41530,00c415a0
+?SetHeadTurnState@CLookTarget@@QAEXJ@Z	00c41530
+?SetHeadTurnStatesOnAcceptingObject@@YGXPAUCLookTarget@@JJ@Z	00c34180
+?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z	00c41550

@@ -1,6 +1,13 @@
-// CLookTarget::SetHeadTurnTarget(long value) -- Store a changed parameter and raise its dirty bit.
-// Leaf: ?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z
-// Identity: Own wrapper00c34180 virtual slot1, existing exact callee binding ?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z. Head-turn role is unsupported libpk labeling; spelling retained only for binding consistency. All owner/function names descriptive, no original PDB recovery claimed.
-// Layout: no active shared header. Actual vptr0, parameter404, dirty472. Untouched prefix and intervening members not modeled.
-struct CLookTarget{public:virtual void UnusedSlot0(){}virtual bool Accepts(){return true;}unsigned char Unmodeled04[400];long Parameter;unsigned char UnmodeledGap[64];unsigned long DirtyFlags;void SetHeadTurnTarget(long);};
-void CLookTarget::SetHeadTurnTarget(long value){if(Parameter!=value){Parameter=value;DirtyFlags|=0x100000;}}
+// CCoda3DSource::SetConeOuter(unsigned int value) -- keep a changed value and mark the parameter group for the next Commit
+// Leaf: ?SetConeOuter@CCoda3DSource@@QAEXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C41550, thiscall.
+// Name (descriptive, one source: GameCODA SDK 2.10): CODAApi.lib Coda3DSource.obj exports this symbol with a byte-identical body, no relocations; the
+//   neighbours are the SDK members in SDK order. Field m_uiConeOuter (retail +0x194), commit bit 0x100000.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_SOUND_POSITION_WRAPPERS   // the inline setters that SetParams 0x00C41C40 expands or calls; this is their out-of-line copy
+#include "engine/CCoda3DSource.h"
+
+namespace {   // Fidelity: scaffolding, not retail (emits the header's inline body as the pick-any COMDAT that SetParams' object has too; never called)
+typedef void (CCoda3DSource::*SetterPtr)(unsigned int);
+SetterPtr AddressOfSetter() { return &CCoda3DSource::SetConeOuter; }
+}

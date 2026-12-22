@@ -1,0 +1,2 @@
+00c34050	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	listed: unbooked, unreached
+00c34180	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	listed: unbooked, unreached

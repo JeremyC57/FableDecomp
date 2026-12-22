@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14748 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 184 landed candidate objects
+orphan check: preprocessor cache 184 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 184 hits, 0 compiled ($S/orphan_cache)
+  ?Enable2DSceneRendering@CRenderTarget@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Enable2DSceneRenderingOnAcceptingObject@@YGXPAVCRenderTarget@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsBetting@@YI_NPAVCTCTavernGame@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDirect@CLibpkObject1D8@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDirectHF@CLibpkObject1D8@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHeadTurnState@CLookTarget@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHeadTurnStatesOnAcceptingObject@@YGXPAUCLookTarget@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHeadTurnTarget@CLookTarget@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared

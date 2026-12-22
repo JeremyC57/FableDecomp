@@ -1,0 +1,1 @@
+00c415a0.obj : error LNK2005: "void __fastcall SetHeadTurnState(class CTCLook *,int,long)" (?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z) already defined in 00c41530.obj

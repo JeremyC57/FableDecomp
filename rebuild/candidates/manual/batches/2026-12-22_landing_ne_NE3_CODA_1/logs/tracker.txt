@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	00c34050	agree_unverified	->	agree_descriptive	1	_CODA_3DSourceSetMaxDistance@8
+MOVE	00c34180	agree_unverified	->	agree_descriptive	1	_CODA_3DSourceSetConeAngles@12
+MOVE	00c41440	split_unknown	->	agree_descriptive	1	?SetMaxDistance@CCoda3DSource@@QAEXM@Z
+MOVE	00c41470	agree_unverified	->	agree_descriptive	1	?SetMinDistance@CCoda3DSource@@QAEXM@Z
+MOVE	00c414a0	agree_unverified	->	agree_descriptive	1	?SetRefDistance@CCoda3DSource@@QAEXM@Z
+MOVE	00c414d0	agree_unverified	->	agree_descriptive	1	?SetRolloff@CCoda3DSource@@QAEXM@Z
+MOVE	00c41500	agree_unverified	->	agree_descriptive	1	?SetDoppler@CCoda3DSource@@QAEXM@Z
+MOVE	00c41530	split_unknown	->	agree_descriptive	1	?SetConeInner@CCoda3DSource@@QAEXI@Z
+MOVE	00c41550	agree_unverified	->	agree_descriptive	1	?SetConeOuter@CCoda3DSource@@QAEXI@Z
+MOVE	00c41570	agree_unverified	->	agree_descriptive	1	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z
+MOVE	00c415a0	split_unknown	->	agree_descriptive	1	?SetDirect@CCoda3DSource@@QAEXH@Z
+MOVE	00c415c0	split_unknown	->	agree_descriptive	1	?SetDirectHF@CCoda3DSource@@QAEXH@Z
+MOVE	00c415e0	agree_unverified	->	agree_descriptive	1	?SetMacroFx@CCoda3DSource@@QAEXM@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

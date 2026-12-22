@@ -1,0 +1,47 @@
+addr       parity           behav  name
+00c34180   WARN RELOC_NAME: ?SetConeInner@CCoda3DSource@@QAEXI@Z -> 00c41530 labelled 'CTCLook::SetHeadTurnState'
+00c34180   WARN RELOC_NAME: ?SetConeOuter@CCoda3DSource@@QAEXI@Z -> 00c41550 labelled 'CLookTarget::SetHeadTurnTarget'
+00c34180   WARN STANDIN_LEAF _CODA_3DSourceSetConeAngles@12 (catalog _global::SetHeadTurnStatesOnAcceptingObject; names another function)
+00c34180   RELOCATION_MATCH PASS   SetHeadTurnStatesOnAcceptingObject
+00c414a0   WARN STANDIN_LEAF ?SetRefDistance@CCoda3DSource@@QAEXM@Z (catalog CLibpkObject1D8::SetFloat184; names another function)
+00c414a0   MATCH            PASS   SetFloat184
+00c41550   WARN STANDIN_LEAF ?SetConeOuter@CCoda3DSource@@QAEXI@Z (catalog CLookTarget::SetHeadTurnTarget; names another function)
+00c41550   MATCH            PASS   SetHeadTurnTarget
+00c415e0   WARN STANDIN_LEAF ?SetMacroFx@CCoda3DSource@@QAEXM@Z (catalog CLibpkObject1D8::SetFloat154; names another function)
+00c415e0   MATCH            PASS   SetFloat154
+
+WINS: 4
+  00c34180 RELOCATION_MATCH _global::_CODA_3DSourceSetConeAngles@12
+  00c414a0 MATCH CLibpkObject1D8::?SetRefDistance@CCoda3DSource@@QAEXM@Z
+  00c41550 MATCH CLookTarget::?SetConeOuter@CCoda3DSource@@QAEXI@Z
+  00c415e0 MATCH CLibpkObject1D8::?SetMacroFx@CCoda3DSource@@QAEXM@Z
+addr       parity           behav  name
+00c41440   WARN STANDIN_LEAF ?SetMaxDistance@CCoda3DSource@@QAEXM@Z (catalog CLibpkObject1D8::SetFloat17C; names another function)
+00c41440   MATCH            PASS   SetFloat17C
+00c414d0   WARN STANDIN_LEAF ?SetRolloff@CCoda3DSource@@QAEXM@Z (catalog CLibpkObject1D8::SetFloat188; names another function)
+00c414d0   MATCH            PASS   SetFloat188
+00c41570   WARN STANDIN_LEAF ?SetConeOuterGain@CCoda3DSource@@QAEXM@Z (catalog CLibpkObject1D8::SetFloat198; names another function)
+00c41570   MATCH            PASS   SetFloat198
+00c4ea30   WARN RELOC_NAME: ?SetDirect@CCoda3DSource@@QAEXH@Z -> 00c415a0 labelled 'CTCLook::SetHeadTurnState'
+00c4ea30   WARN RELOC_NAME: ?SetDirectHF@CCoda3DSource@@QAEXH@Z -> 00c415c0 labelled 'CLibpkObject1D8::SetWord1A0'
+00c4ea30   WARN RELOC_NAME: ?SetEAXParameters@CLibpkObject1D8@@QAEXABUSAudioEAXParameters@@@Z -> 00c41e40 labelled 'CCombatant::SetCombatParameters'
+00c4ea30   WARN RELOC_NAME: ?SetRoom@C2DAudioObject@@QAEXJ@Z -> 00c44880 labelled 'CRenderSetting_00c44880::SetValue'
+00c4ea30   RELOCATION_MATCH PASS   ApplyVoiceBufferProperties
+
+WINS: 4
+  00c41440 MATCH CLibpkObject1D8::?SetMaxDistance@CCoda3DSource@@QAEXM@Z
+  00c414d0 MATCH CLibpkObject1D8::?SetRolloff@CCoda3DSource@@QAEXM@Z
+  00c41570 MATCH CLibpkObject1D8::?SetConeOuterGain@CCoda3DSource@@QAEXM@Z
+  00c4ea30 RELOCATION_MATCH CEAXManager::?ApplyVoiceBufferProperties@CEAXManager@@QAEJPAUCEAXVoice@@KKPAXK@Z
+addr       parity           behav  name
+00c41470   WARN STANDIN_LEAF ?SetMinDistance@CCoda3DSource@@QAEXM@Z (catalog CLibpkObject1D8::SetFloat180; names another function)
+00c41470   MATCH            PASS   SetFloat180
+00c41500   WARN STANDIN_LEAF ?SetDoppler@CCoda3DSource@@QAEXM@Z (catalog CLibpkObject1D8::SetFloat18C; names another function)
+00c41500   MATCH            PASS   SetFloat18C
+00c415c0   WARN STANDIN_LEAF ?SetDirectHF@CCoda3DSource@@QAEXH@Z (catalog CLibpkObject1D8::SetWord1A0; names another function)
+00c415c0   MATCH            PASS   SetWord1A0
+
+WINS: 3
+  00c41470 MATCH CLibpkObject1D8::?SetMinDistance@CCoda3DSource@@QAEXM@Z
+  00c41500 MATCH CLibpkObject1D8::?SetDoppler@CCoda3DSource@@QAEXM@Z
+  00c415c0 MATCH CLibpkObject1D8::?SetDirectHF@CCoda3DSource@@QAEXH@Z

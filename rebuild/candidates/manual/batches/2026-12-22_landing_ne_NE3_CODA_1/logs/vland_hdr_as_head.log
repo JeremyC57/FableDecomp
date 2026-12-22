@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00c34050   WARN RELOC_NAME: ?SetMaxDistance@CCoda3DSource@@QAEXM@Z -> 00c41440 labelled 'CLibpkObject1D8::SetFloat17C'
+00c34050   WARN STANDIN_LEAF _CODA_3DSourceSetMaxDistance@8 (catalog _global::Enable2DSceneRenderingOnAcceptingObject; names another function)
+00c34050   RELOCATION_MATCH PASS   Enable2DSceneRenderingOnAcceptingObject
+00c415a0   WARN STANDIN_LEAF ?SetDirect@CCoda3DSource@@QAEXH@Z (catalog CTCLook::SetHeadTurnState; names another function)
+00c415a0   MATCH            PASS   SetHeadTurnState
+
+WINS: 2
+  00c34050 RELOCATION_MATCH _global::_CODA_3DSourceSetMaxDistance@8
+  00c415a0 MATCH CTCLook::?SetDirect@CCoda3DSource@@QAEXH@Z
+addr       parity           behav  name
+00c3c980   WARN STANDIN_LEAF ?IsCreated@CCodaObjectList@@QBE_NXZ (catalog CTCTavernGame::IsBetting; names another function)
+00c3c980   MATCH            PASS   IsBetting
+
+WINS: 1
+  00c3c980 MATCH CTCTavernGame::?IsCreated@CCodaObjectList@@QBE_NXZ
+addr       parity           behav  name
+00c41530   WARN STANDIN_LEAF ?SetConeInner@CCoda3DSource@@QAEXI@Z (catalog CTCLook::SetHeadTurnState; names another function)
+00c41530   MATCH            PASS   SetHeadTurnState
+
+WINS: 1
+  00c41530 MATCH CTCLook::?SetConeInner@CCoda3DSource@@QAEXI@Z

@@ -1,17 +1,16 @@
-// Enable2DSceneRenderingOnAcceptingObject(CRenderTarget*, bool) -- asks the object (virtual slot 1) whether it accepts, then calls the setter @ 0x00C41440 on the object or on null
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C34050, length 34 bytes. The chunk label "CDisplayViewManager::SetView" is propagated: the body is a
-// free two-argument `__stdcall` function (`ret 8`, ecx never read) in the 0x00C3xxxx module, the sibling of the landed SetRangeOnAcceptingObject
-// @ 0x00C33F20. Callees: the object's virtual slot 1 (bool), the setter @ 0x00C41440 (manifest "CEngine::Enable2DSceneRendering(bool)").
-// Shape: the bool is widened to a mask (`neg al ; sbb eax,eax ; and eax,esi`) and the setter's `this` is the masked pointer -- a conditional
-// (`accepts ? object : 0`) used as the call target; the argument is pushed before the mask is formed.
-class CRenderTarget { public:
-    virtual void v00();
-    virtual bool Accepts();                        // slot 1
-    void Enable2DSceneRendering(bool enable);      // 0x00C41440
-};
+// CODA_3DSourceSetMaxDistance(CHANDLE source, float maxDistance) -- set the maximum distance of a 3D source
+// Leaf: _CODA_3DSourceSetMaxDistance@8
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C34050, __stdcall.
+// Name (descriptive, one source: GameCODA SDK 2.10): the CODAApi.lib Api3DSource.obj export whose call goes to CCoda3DSource::SetMaxDistance 0x00C41440.
+//   Retail's fork makes the Is3D test once where the SDK build makes it twice; the rest of the body is the same. Neighbour of the landed
+//   CODA_3DSourceSetPosition 0x00C33FD0.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODA3DSOURCE_SETTERS
+#include "engine/CCoda3DSource.h"
+#include "engine/CodaPositionApi.h"
 
-void __stdcall Enable2DSceneRenderingOnAcceptingObject(CRenderTarget* object, bool enable)
+extern "C" void FABLE_STDCALL CODA_3DSourceSetMaxDistance(CHANDLE source, float maxDistance)
 {
-    CRenderTarget* target = object->Accepts() ? object : 0;
-    target->Enable2DSceneRendering(enable);
+    CCoda3DSource* spatial = static_cast<CCodaSource*>(source)->Get3D();
+    spatial->SetMaxDistance(maxDistance);
 }

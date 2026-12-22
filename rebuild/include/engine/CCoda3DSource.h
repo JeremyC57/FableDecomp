@@ -40,6 +40,21 @@ public:
  virtual void SetLPFilter(const _CLPFILTER* pFilter);
  virtual void SetEQFilter(const _CEQFILTER* pFilter);
 #endif
+#if defined(FABLE_RETAIL_CCODA3DSOURCE_SETTERS) && !defined(FABLE_RETAIL_SOUND_POSITION_WRAPPERS)
+ // Retail opt-in (rows 0x00C41440..0x00C415E0): the GameCODA SDK 2.10 change-tested setters, out of line in CODAApi.lib Coda3DSource.obj and
+ // byte-identical there. Declarations only, for the callers that call them; SetParams 0x00C41C40 and the setters' own rows see the bodies below.
+ void SetMaxDistance(float value);                         // 0x00C41440
+ void SetMinDistance(float value);                         // 0x00C41470
+ void SetRefDistance(float value);                         // 0x00C414A0
+ void SetRolloff(float value);                             // 0x00C414D0
+ void SetDoppler(float value);                             // 0x00C41500
+ void SetConeInner(unsigned int value);                    // 0x00C41530
+ void SetConeOuter(unsigned int value);                    // 0x00C41550
+ void SetConeOuterGain(float value);                       // 0x00C41570
+ void SetDirect(int value);                                // 0x00C415A0
+ void SetDirectHF(int value);                              // 0x00C415C0
+ void SetMacroFx(float value);                             // 0x00C415E0
+#endif
 #ifdef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
  void SetPosition(const CCodaVector&);
  void SetVelocity(const CCodaVector&);

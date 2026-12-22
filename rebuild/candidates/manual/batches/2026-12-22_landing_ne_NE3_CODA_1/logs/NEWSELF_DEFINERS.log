@@ -1,0 +1,18 @@
+orphan check: 14 symbols to census (--symbols)
+orphan check: 21415 landed candidate objects
+orphan check: preprocessor cache 21322 hits, 93 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 21410 hits, 5 compiled ($S/orphan_cache)
+  ?IsCreated@CCodaObjectList@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetConeInner@CCoda3DSource@@QAEXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetConeOuter@CCoda3DSource@@QAEXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetConeOuterGain@CCoda3DSource@@QAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetDirect@CCoda3DSource@@QAEXH@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetDirectHF@CCoda3DSource@@QAEXH@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetDoppler@CCoda3DSource@@QAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetMacroFx@CCoda3DSource@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMaxDistance@CCoda3DSource@@QAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetMinDistance@CCoda3DSource@@QAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetRefDistance@CCoda3DSource@@QAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetRolloff@CCoda3DSource@@QAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  _CODA_3DSourceSetConeAngles@12: 0 landed objects define or reference it, 0 not cleared
+  _CODA_3DSourceSetMaxDistance@8: 0 landed objects define or reference it, 0 not cleared

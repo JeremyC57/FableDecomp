@@ -23011,8 +23011,8 @@ address	symbol	status	leaf_given
 00c33cd0	?SelfIfVirtual1@CSelfQuery_Virtuals@@QAEPAU1@XZ	MATCH	IsOverrideableByActionOfSamePriority
 00c33dc0	?AudioSystem_SetModeFlags@@YGXK@Z	RELOCATION_MATCH	AudioSystem_SetModeFlags
 00c33f20	?SetRangeOnAcceptingObject@@YGXPAUCRangedObject@@JJ@Z	RELOCATION_MATCH	SetRangeOnAcceptingObject
-00c34050	?Enable2DSceneRenderingOnAcceptingObject@@YGXPAVCRenderTarget@@_N@Z	RELOCATION_MATCH	Enable2DSceneRenderingOnAcceptingObject
-00c34180	?SetHeadTurnStatesOnAcceptingObject@@YGXPAUCLookTarget@@JJ@Z	RELOCATION_MATCH	SetHeadTurnStatesOnAcceptingObject
+00c34050	_CODA_3DSourceSetMaxDistance@8	RELOCATION_MATCH	_CODA_3DSourceSetMaxDistance@8
+00c34180	_CODA_3DSourceSetConeAngles@12	RELOCATION_MATCH	_CODA_3DSourceSetConeAngles@12
 00c34320	??0COcclusion_00c21ba0@@QAE@XZ	RELOCATION_MATCH	??0COcclusion_00c21ba0@@QAE@XZ
 00c34530	?SetPosition@CPositionHolder@@QAE_NMM@Z	RELOCATION_MATCH	SetPosition
 00c34600	?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	MATCH	GetValue
@@ -23276,7 +23276,7 @@ address	symbol	status	leaf_given
 00c3c810	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 00c3c830	??1CCodaObjectBase@@UAE@XZ	RELOCATION_MATCH	??1CCodaObjectBase@@UAE@XZ
 00c3c840	??_GCCodaObjectBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCodaObjectBase@@UAEPAXI@Z
-00c3c980	?IsBetting@@YI_NPAVCTCTavernGame@@@Z	MATCH	IsBetting
+00c3c980	?IsCreated@CCodaObjectList@@QBE_NXZ	MATCH	?IsCreated@CCodaObjectList@@QBE_NXZ
 00c3cb30	??1CTCFishingSpot@@QAE@XZ	RELOCATION_MATCH	??1CTCFishingSpot@
 00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	RELOCATION_MATCH	?CreateCombatAction@CVtable_012b4f84
 00c3cde0	?RecycleGlobalNode_00c3cde0@@YAXPAUCPooledNode_00c3cde0@@@Z	RELOCATION_MATCH	?RecycleGlobalNode_00c3cde0@@
@@ -23357,8 +23357,8 @@ address	symbol	status	leaf_given
 00c40ee0	?MillibelsToAmplitude_00c40ee0@@YAMJ@Z	RELOCATION_MATCH	?MillibelsToAmplitude_00c40ee0@@
 00c40f50	?AmplitudeToMillibels@@YAJM@Z	RELOCATION_MATCH	?AmplitudeToMillibels@@
 00c41310	?SetIntMember_00c41310@T@@QAEXH@Z	MATCH	?SetIntMember_00c41310@T@@QAEXH@Z
-00c41530	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	MATCH	SetHeadTurnState
-00c415a0	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	MATCH	SetHeadTurnState
+00c41530	?SetConeInner@CCoda3DSource@@QAEXI@Z	MATCH	?SetConeInner@CCoda3DSource@@QAEXI@Z
+00c415a0	?SetDirect@CCoda3DSource@@QAEXH@Z	MATCH	?SetDirect@CCoda3DSource@@QAEXH@Z
 00c417a0	?SetRange@CRangedObject@@QAEXJJ@Z	MATCH	SetRange
 00c41c40	?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z	RELOCATION_MATCH	?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z
 00c41e40	?SetCombatParameters@CCombatant@@QAEXABUSCombatParameters@@@Z	MATCH	SetCombatParameters
@@ -32598,3 +32598,12 @@ address	symbol	status	leaf_given
 00c7b970	??0Is16vec8@@QAE@T__m128i@@@Z	RELOCATION_MATCH	??0Is16vec8@@QAE@T__m128i@@@Z
 006c9de0	?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z
 007b5310	?Resize@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEXJ@Z
+00c41440	?SetMaxDistance@CCoda3DSource@@QAEXM@Z	RELOCATION_MATCH	?SetMaxDistance@CCoda3DSource@@QAEXM@Z
+00c41470	?SetMinDistance@CCoda3DSource@@QAEXM@Z	RELOCATION_MATCH	?SetMinDistance@CCoda3DSource@@QAEXM@Z
+00c414a0	?SetRefDistance@CCoda3DSource@@QAEXM@Z	RELOCATION_MATCH	?SetRefDistance@CCoda3DSource@@QAEXM@Z
+00c414d0	?SetRolloff@CCoda3DSource@@QAEXM@Z	RELOCATION_MATCH	?SetRolloff@CCoda3DSource@@QAEXM@Z
+00c41500	?SetDoppler@CCoda3DSource@@QAEXM@Z	RELOCATION_MATCH	?SetDoppler@CCoda3DSource@@QAEXM@Z
+00c41550	?SetConeOuter@CCoda3DSource@@QAEXI@Z	RELOCATION_MATCH	?SetConeOuter@CCoda3DSource@@QAEXI@Z
+00c41570	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z	RELOCATION_MATCH	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z
+00c415c0	?SetDirectHF@CCoda3DSource@@QAEXH@Z	RELOCATION_MATCH	?SetDirectHF@CCoda3DSource@@QAEXH@Z
+00c415e0	?SetMacroFx@CCoda3DSource@@QAEXM@Z	RELOCATION_MATCH	?SetMacroFx@CCoda3DSource@@QAEXM@Z

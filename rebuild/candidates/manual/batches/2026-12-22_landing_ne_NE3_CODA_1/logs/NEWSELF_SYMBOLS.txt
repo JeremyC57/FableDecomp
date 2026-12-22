@@ -1,0 +1,14 @@
+?IsCreated@CCodaObjectList@@QBE_NXZ
+?SetConeInner@CCoda3DSource@@QAEXI@Z
+?SetConeOuter@CCoda3DSource@@QAEXI@Z
+?SetConeOuterGain@CCoda3DSource@@QAEXM@Z
+?SetDirect@CCoda3DSource@@QAEXH@Z
+?SetDirectHF@CCoda3DSource@@QAEXH@Z
+?SetDoppler@CCoda3DSource@@QAEXM@Z
+?SetMacroFx@CCoda3DSource@@QAEXM@Z
+?SetMaxDistance@CCoda3DSource@@QAEXM@Z
+?SetMinDistance@CCoda3DSource@@QAEXM@Z
+?SetRefDistance@CCoda3DSource@@QAEXM@Z
+?SetRolloff@CCoda3DSource@@QAEXM@Z
+_CODA_3DSourceSetConeAngles@12
+_CODA_3DSourceSetMaxDistance@8

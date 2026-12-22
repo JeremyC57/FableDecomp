@@ -8,7 +8,7 @@
 // (+0x1A8 the EAX30BUFFERPROPERTIES, +0x1F0 its CEAXBuffer, +0x21C the owning audio object); slot 1 of the audio object
 // (vtable 0x012B5A88) is Is3D. Descriptive name (libpk/CODA, no PDB/RTTI); the catalog's "CTCLook_ProcessHeadTurn" is a
 // propagated guess.
-// Callees (all change-tested setters that raise a dirty bit): 3D object (landed class CLibpkObject1D8) SetDirect 0x00C415A0
+// Callees (all change-tested setters that raise a dirty bit): 3D object (CCoda3DSource, GameCODA SDK) SetDirect 0x00C415A0
 // (+0x19C), SetDirectHF 0x00C415C0 (+0x1A0), SetEAXParameters 0x00C41E40 (the ten values at +0x1A4..+0x1C8); 2D object
 // (C2DAudioObject, its Open is 0x00C449C0) SetDirect 0x00C44860 (+0x100) and SetRoom 0x00C44880 (+0x104). The landed rows
 // carry propagated names (NAME_FIXES.tsv). The constants 1.0f / 0.0f / 10.0f are 0x0122DED8 / 0x0122DEDC / 0x01237F0C.
@@ -16,6 +16,9 @@
 // bits, the out-of-range arm picks the bound; a `?:` stored once and copied puts the value through the x87 stack); the
 // owner's type is re-tested for each cast as a checked downcast (`neg al / sbb / and`), once for the 3D path and per call
 // on the 2D path. A bool result keeps it in bl (retail: edi, `mov eax, edi`).
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODA3DSOURCE_SETTERS
+#include "engine/CCoda3DSource.h"
 #include "engine/EAXNativeTypes.h"
 
 extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
@@ -49,8 +52,6 @@ public:
 };
 class CLibpkObject1D8 : public CAudioObject {           // the 3D audio object
 public:
-    void SetDirect(long direct);                        // 0x00C415A0
-    void SetDirectHF(long directHF);                    // 0x00C415C0
     void SetEAXParameters(const SAudioEAXParameters& parameters);   // 0x00C41E40
 };
 class C2DAudioObject : public CAudioObject {
@@ -106,8 +107,9 @@ long CEAXManager::ApplyVoiceBufferProperties(CEAXVoice* voice, unsigned long ver
             result = 1;
             if (owner->Is3D()) {
                 CLibpkObject1D8* object = As3D(owner);
-                object->SetDirect(direct);
-                object->SetDirectHF(directHF);
+                CCoda3DSource* source = reinterpret_cast<CCoda3DSource*>(object);
+                source->SetDirect(direct);
+                source->SetDirectHF(directHF);
                 object->SetEAXParameters(parameters);
             } else {
                 As2D(owner)->SetDirect(direct);
