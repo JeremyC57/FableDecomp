@@ -11,3 +11,9 @@
 - Control: 24 landed rows with 37 constants, no line.
 
 `respell_batch_witness.patch` (2026-12-22, for tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py): definer_check picks a new witness by the spelling only. In B_OWN_1 it kept `?_Push_heap@@YIXPAUSPair@@JJU1@USLess@@@Z` -> 0x004CB640 with witness 0x004D04F0, which uses that spelling for 0x004CFD80. With the patch such a line goes and the line for the right address is added. `test_witness.py CHECKOUT PATCHED_FILE`: five cases on made-up tables.
+
+calltargets.py, third version (2026-12-22, A's two wishes after the scan of all rows; based on the gate's copy):
+
+- A `__real@` name at another address than its table line is no error when the value there is the same (0x00AEB8C0, 0x00B4AC10: 0.0).
+- The hash of an anonymous namespace (`?A0x` + 8 digits) is not compared, and an adjustor thunk `??_G..@@W..` is also looked for as `??_E`, the name VC7.1 gives it. Two anonymous functions of one name in different files count as one name, so a mix-up between those two is not reported.
+- Tested on eight rows with a hash and eight thunk rows that the second version did not read or was not asked to: all 16 read, no line; 0x00662410 (BAD) and 0x00C9DD40 (BAD VALUE) are still reported.
