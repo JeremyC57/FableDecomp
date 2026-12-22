@@ -1856,3 +1856,13 @@ Applies where nothing in retail refers to either twin. It amends the LF15 rule "
 - The tracker's open count is an upper bound: `link-only` self renames (GEN_SO_P1, 53 rows; GEN_SO_2, 16 rows) and Q1 link-fix rows clear a link item and stay open in it. The measure for this goal is a new full-link probe
   (`link_first/probe/README.md`); the last one is of 2026-12-19.
 
+
+## 2026-12-22 coordinator ruling: a row whose whole object changes on purpose (GEN_HAND_2, GEN_GDEL_1, GEN_GDEL_2)
+A rename kit proves an unrenamed row by its whole object (SAMEOBJ.tsv). VIRT.tsv, which compares only the row's own function, stays limited to classes
+that gain their real virtual functions. A row that fails SAMEOBJ is never moved to VIRT.tsv to get the build through. Two other kinds of row may change:
+- An include-only row of a parent unit: its own function equals HEAD's (bytes and relocations), and its whole object equals the parent unit's new
+  object, symbol by symbol, apart from anonymous-namespace hashes.
+- An emitter whose pick-any copies are repaired: its own function equals HEAD's, and a list DECLDIFF.tsv (address, symbol, `added` / `removed` / `changed`, reason) names
+  every symbol that differs. The build stops on a difference that is not declared and on a declared one that does not occur. Each `added` or
+  `changed` copy with a retail address must grade EQ there; one without an address is compared with every landed definer's copy.
+Both kinds are listed per row in the kit's README. The full gate runs unchanged.
