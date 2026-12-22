@@ -31,7 +31,7 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 | B_TREE_ERASE_2 | TREE_ERASE_2, TREE_ERASE_4 without 005794c3 | 30 | B7 | |
 | B_DEFDTOR_1 | DEFDTOR_1, DEFDTOR_2 | ~30 | B7 | |
 | B_TREEITER_1 | TREEITER_1 | 26 | free | |
-| B_TREE_BOUNDS_1 | TREE_BOUNDS, TREE_BOUNDS_2 (+ 004c3760 00a2adc0 and callers, coming) | 31 | free | |
+| B_TREE_BOUNDS_1 | TREE_BOUNDS, TREE_BOUNDS_2 (10 rows; the name of 00513420 in TREE_BOUNDS was corrected 15:10, read the sheet again) | 31 | free | |
 | B_SCRIPT_SLOTS_1 | SCRIPT_SLOTS (grants given) | 21 | free | |
 | B_OWN_2 | MAPCTOR_3, CODA_DTORS, SHORT_HOMES_29 (29 blocks) | 24 | free, early | |
 | B_OWN_3 | OWNNAMES_PLAIN, GUILDSEAL_QUEUE, FILTER_SHOTFIRED, ROUGHAREA_BIND3, LIBPK_RETURNEVENT, REPEATEDMESH, VORBIS_PACKCOMMENT | ~27 | free | |

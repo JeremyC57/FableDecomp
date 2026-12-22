@@ -25,7 +25,7 @@ Drafts for all 21 are in src/; no draft has been compiled. The recipe, the form 
 ## Open points with other sheets
 - 00475026: HDR_STRINGEQ edits it too (operator== only, same self). With differing copies allowed that edit is not needed for the link. Whoever builds second starts from the first landing. STLHOMES_1 lists it without an edit.
 - 00cba190: ACTIVESCRIPT names it as callee home with the same new name; the edit is here.
-- 004c3760 and 00a2adc0 also carry the old self ?find@CRetailTree_ulongkey@@.. of 00513420 / 008839e0. Both are held by A.
+- 004c3760 and 00a2adc0 also carry the old self ?find@CRetailTree_ulongkey@@.. of 00513420 / 008839e0. They are in TREE_BOUNDS_2.
 - 6 more rows define ?Compare_00411570@@YIJPBD0@Z strongly: they are in TREE_BOUNDS_2.
 ## Claims
 - All 21 are claimed by B (009b2190 since bc8ee7efb0); none is held by A.
