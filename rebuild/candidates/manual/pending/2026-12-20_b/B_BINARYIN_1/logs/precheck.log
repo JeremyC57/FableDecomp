@@ -1,0 +1,32 @@
+[step 0] 10:36:32 +0s
+[step 0b] 10:36:48 +16s
+[step 0e] 10:36:48 +16s
+header snapshot: 7 staged sources / tests (0 new); HDR_AS_HEAD 4 rows
+[step 1] 10:36:49 +17s
+include_gate: 7 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 14 file(s)
+placeholder_gate: 7 staged files, 0 new placeholder identifiers
+[step 1e] 10:36:54 +22s
+header policy: 7 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 10:36:54 +22s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 7
+[step 2] 10:36:55 +23s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 10:36:57 +25s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 850, now 850; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+[step 3b] 10:36:58 +26s
+# residual binders: 0
+[step 8] 10:36:58 +26s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 10:37:17 +45s
+KIT_B_BINARYIN_1_PRECHECK_PASS

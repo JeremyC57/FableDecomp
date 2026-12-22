@@ -1,0 +1,8 @@
+004312b4 EQUAL LEAFEQ PASS (175 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+0045c95a EQUAL LEAFEQ PASS (175 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 2, new 1
+0046461d EQUAL LEAFEQ PASS (179 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004648a1 EQUAL LEAFEQ PASS (144 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00520670 EQUAL LEAFEQ PASS (1524 bytes, 65 relocations, map 2 lines) | NEQ at HEAD 2, new 2, reached copy with no address: ??_GCMemoryDataInputStream@@UAEPAXI@Z ?GetPosition@CDataInputStream@@UBEKXZ
+00521620 EQUAL LEAFEQ PASS (1129 bytes, 44 relocations, map 2 lines) | NEQ at HEAD 3, new 3
+00632b90 EQUAL LEAFEQ PASS (253 bytes, 12 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+LEAFEQ 7 rows, 0 not equal
