@@ -1,0 +1,4 @@
+address	source	move	note
+00448380	tracker	split_pdb_multi->split_fixable	predicted no move
+00695d90	tracker	split_fixable->catalog_standin	predicted split_fixable->agree_pdb
+006f5260	tracker	split_fixable->catalog_standin	predicted split_fixable->agree_pdb

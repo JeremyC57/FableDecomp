@@ -1,0 +1,34 @@
+action	symbol	target	witness	note
+delete	?Erase_004672d6@CRetailVector_elem12@@QAEPAUSElement12@@PAU2@0@Z	004672d6	0046728d	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (0046728d)
+delete	?Erase_0058034c@CRetailVector_elem24@@QAEPAUSElement24@@PAU2@0@Z	0058034c	005811f1	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (005811f1)
+delete	?Erase_00f26500@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z	00f26500	00f26490	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (00f26490)
+delete	?Erase_00f288e0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z	00f288e0	00f28870	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (00f28870)
+delete	?Insert_0046730f@CRetailVector_elem12@@QAEXPAUSElement12@@KABU2@@Z	0046730f	0046728d	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (0046728d)
+delete	?Insert_00580928@CRetailVector_elem24@@QAEXPAUSElement24@@KABU2@@Z	00580928	005811f1	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (005811f1)
+delete	?Insert_00f26570@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z	00f26570	00f26490	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (00f26490)
+delete	?Insert_00f28990@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z	00f28990	00f28870	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (00f28870)
+delete	?_Insert_n_0046b1b8@CArrayPair@@QAEXPAUPair@@IABU2@@Z	0046b1b8	0046b144	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (0046b144)
+delete	?_Insert_n_0046c022@CArrayPair@@QAEXPAUPair@@IABU2@@Z	0046c022	0046bf98	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (0046bf98)
+delete	?_Insert_n_0046c4a4@CArrayPair@@QAEXPAUPair@@IABU2@@Z	0046c4a4	0046c430	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (0046c430)
+delete	?_Insert_n_006562e7@CArrayPair@@QAEXPAUPair@@IABU2@@Z	006562e7	00656d20	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (00656d20)
+delete	?erase_0046b182@CArrayPair@@QAEXPAUPair@@0@Z	0046b182	0046b144	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (0046b144)
+delete	?erase_0046bfe0@CArrayPair@@QAEXPAUPair@@0@Z	0046bfe0	0046bf98	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (0046bf98)
+delete	?erase_0046c46e@CArrayPair@@QAEXPAUPair@@0@Z	0046c46e	0046c430	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (0046c430)
+delete	?erase_004ac0f0@CArrayPair@@QAEXPAUPair@@0@Z	004ac0f0	00656d20	respell_batch B_VECMEMBERS_1: every binder of this spelling is respelt (00656d20)
+add	?resize@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEXIABVCBrainBehaviour@@@Z	0046728d	0046728d	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046728d
+add	?erase@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEPAVCBrainBehaviour@@PAV3@0@Z	004672d6	0046728d	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046728d
+add	?_M_fill_insert@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEXPAVCBrainBehaviour@@IABV3@@Z	0046730f	0046728d	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046728d
+add	?erase@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QAEPAVCAtmosBankEntry@@PAV3@0@Z	0046b182	0046b144	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046b144
+add	?_M_fill_insert@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QAEXPAVCAtmosBankEntry@@IABV3@@Z	0046b1b8	0046b144	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046b144
+add	?erase@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEPAVCReverbEnvironmentEntry@@PAV3@0@Z	0046bfe0	0046bf98	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046bf98
+add	?_M_fill_insert@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXPAVCReverbEnvironmentEntry@@IABV3@@Z	0046c022	0046bf98	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046bf98
+add	?resize@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAEXIABVCObjectFamilyEntry@@@Z	0046c430	0046c430	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046c430
+add	?erase@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAEPAVCObjectFamilyEntry@@PAV3@0@Z	0046c46e	0046c430	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046c430
+add	?_M_fill_insert@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAEXPAVCObjectFamilyEntry@@IABV3@@Z	0046c4a4	0046c430	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 0046c430
+add	?_M_clear@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ	00569a40	00569a40	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 00569a40
+add	?allocate@?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@QAEPAUExperienceSpendInfo@CTCInventoryExperience@@IPBX@Z	00578bde	00578bde	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 00578bde
+add	?erase@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@PAV3@0@Z	00a49f20	00a49f20	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 00a49f20
+add	?erase@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEPAVCArenaCreatureDef@@PAV3@0@Z	00f26500	00f26490	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 00f26490
+add	?_M_fill_insert@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEXPAVCArenaCreatureDef@@IABV3@@Z	00f26570	00f26490	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 00f26490
+add	?erase@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEPAVCHeroSoulsWaveDef@@PAV3@0@Z	00f288e0	00f28870	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 00f28870
+add	?_M_fill_insert@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEXPAVCHeroSoulsWaveDef@@IABV3@@Z	00f28990	00f28870	respell_batch B_VECMEMBERS_1: the PDB spelling, bound by 00f28870

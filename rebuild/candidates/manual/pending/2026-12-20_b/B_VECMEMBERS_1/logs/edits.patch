@@ -1,0 +1,1734 @@
+diff --git a/rebuild/include/engine/CTCInventoryExperience.h b/rebuild/include/engine/CTCInventoryExperience.h
+index 7243c4e37c..fa22e25ceb 100644
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -83,6 +83,15 @@ struct ExperienceSpendEvent {
+ #endif
+ class CTCInventoryExperience : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+ public:
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
++    // Opt-in (row 0x00578BDE std::allocator<ExperienceSpendInfo>::allocate): Ego_r.pdb CTCInventoryExperience::ExperienceSpendInfo, 12 bytes, the
++    // element of the three ExperienceSpendValues vectors (+0x1E0, +0x1EC, +0x1F8). No layout change.
++    struct ExperienceSpendInfo {
++        long currentSpend;                                                   // +0x0
++        long initialSpend;                                                   // +0x4
++        long levelUpSpend;                                                   // +0x8
++    };
++#endif
+ #ifdef FABLE_RETAIL_QUICKACCESS_MAGIC_TEST_PASS27
+     CTCInventoryExperience(CThing&);
+     virtual ~CTCInventoryExperience();
+diff --git a/rebuild/src/compiled/00/44/CRetailVectorpod8_erase_00440e00.cpp b/rebuild/src/compiled/00/44/CRetailVectorpod8_erase_00440e00.cpp
+index 25e8b97690..1ab3c6440e 100644
+--- a/rebuild/src/compiled/00/44/CRetailVectorpod8_erase_00440e00.cpp
++++ b/rebuild/src/compiled/00/44/CRetailVectorpod8_erase_00440e00.cpp
+@@ -1,35 +1,10 @@
+-// CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00440E00, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[f] ; push esi ; mov esi,[ecx+4] ; push edi ; mov edi,[l] ; sub esi,edi ; sar esi,3 ; test esi,esi ; mov edx,eax ; jle E ; sub edi,eax ; push ebx ; L: (copy 8 bytes from [edi+edx] to [edx]) ; add edx,0x8 ; dec esi ; jne L ; pop ebx ; E: pop edi ; mov [ecx+4],edx ; pop esi ; ret 8
+-// Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
+-// SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
+-// destination), then the first iterator is returned. One of 9 bodies of this shape.
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
++// std::vector<C2DVector>::erase(iterator first, iterator last) -- move the tail down with the counted copy, set the finish, return first
++// Leaf: ?erase@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEPAVC2DVector@@PAV3@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00440E00, 59 bytes, thiscall `ret 8`.
++// Identity: called by std::vector<C2DVector>::resize(n) 0x00AE7B10 (and resize(n, x) 0x00475E92), which fixes the element.
++// Form: the STLport 4.6 text of stlport/fable_containers.h, explicitly instantiated, as the landed 0x00515C20.
++#define FABLE_RETAIL_STLP_VECTOR
++#include "engine/C2DVector.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CRetailVector_pod8 {
+-    SElement8* first;
+-    SElement8* last;
+-    SElement8* end;
+-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
+-    {
+-        for (long n = l - f; n > 0; --n) {
+-            *result = *f;
+-            ++f;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    SElement8* erase(SElement8* f, SElement8* l);
+-};
+-
+-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
+-{
+-    SElement8* s = Copy(l, last, f);
+-    last = s;
+-    return f;
+-}
+\ No newline at end of file
++template C2DVector* std::vector<C2DVector >::erase(C2DVector*, C2DVector*);
+diff --git a/rebuild/src/compiled/00/44/stdpairlongCCountedPointerCRegionConnectionNode_operator_00448380.cpp b/rebuild/src/compiled/00/44/stdpairlongCCountedPointerCRegionConnectionNode_operator_00448380.cpp
+index 5aadad9921..aa982c20aa 100644
+--- a/rebuild/src/compiled/00/44/stdpairlongCCountedPointerCRegionConnectionNode_operator_00448380.cpp
++++ b/rebuild/src/compiled/00/44/stdpairlongCCountedPointerCRegionConnectionNode_operator_00448380.cpp
+@@ -1,22 +1,16 @@
+-// std::pair<long, CCountedPointer<CRegionConnectionNode> >::operator=(const pair&) -- the implicit copy assignment: the key, then the counted pointer (release old, share new)
+-// Leaf: ??4?$pair@
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe @ 0x00448380, 78 bytes, `ret 4`, returns this; callers 0x004489F6 / 0x00448EB4 in the heap/insertion sort
+-// code over this 12-byte element (with 0x00448910 / 0x004488B0). Catalog label NInventory::CItem::operator= is wrong.
+-// Body: first = o.first; CCountedPointer::operator=: if (Info != o.Info) { release ours (if Info, --RefCount, at zero
+-// DeleteFunc(Data) __fastcall + operator delete(Info) 0x00BFE9BC); Data = o.Data; Info = o.Info; if (Info) ++RefCount }.
+-// Layout: pair {long first +0, CCountedPointer second: Data +4, Info +8}; CCPPointerInfo {RefCount, DeleteFunc, Data}.
+-// Shape: /O2 (16-aligned entry); the source Data / Info read into locals first (retail loads both before the compare); the compiler-generated operator=, emitted out of line by an assignment in a helper.
++// std::pair<EGameAction, CCountedPointer<const CInputTypeBase> >::operator=(const pair&) -- copy first, then the counted pointer's assignment
++// Leaf: ??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00448380, 78 bytes, thiscall `ret 4`, returns this; speed mode.
++// Identity: called by std::__linear_insert 0x00448E90 and the heap helper 0x00448950 over the same entries; the first names it.
++// Shape: the implicit operator= of the shared std::pair over engine/CCountedPointer.h, emitted as in the landed 0x00A7FAF0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA    // the copy of ReleaseData as its home 0x00447760
++#include "stlport/fable_containers.h"
+ #include "engine/CCountedPointer.h"
+-class CRegionConnectionNode;
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
++#include "engine/EGameAction.h"
++class CInputTypeBase;
++typedef std::pair<EGameAction, CCountedPointer<const CInputTypeBase> > TInputEntry;
++namespace {   // Fidelity: scaffolding, not retail (emits the implicit operator= as this row's COMDAT; the form of 0x00A7FAF0)
++typedef TInputEntry& (TInputEntry::*AssignPtr)(const TInputEntry&);
++template<AssignPtr F> struct CAddressOfAssign { static AssignPtr Get() { return F; } };
++template struct CAddressOfAssign<&TInputEntry::operator=>;
+ }
+-typedef std::pair<long, CCountedPointer<CRegionConnectionNode> > CRegionNodeEntry;
+-void AssignRegionNodeEntry(CRegionNodeEntry& to, const CRegionNodeEntry& from)      // emission helper, not a retail function
+-{
+-    to = from;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/45/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00454b4c.cpp b/rebuild/src/compiled/00/45/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00454b4c.cpp
+index 3d3e1c4aee..2fda0d4404 100644
+--- a/rebuild/src/compiled/00/45/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00454b4c.cpp
++++ b/rebuild/src/compiled/00/45/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00454b4c.cpp
+@@ -1,15 +1,7 @@
+-struct Inner { void dtor(); };
+-// Leaf: ?Dest_val@@YIXPAUPair@@@Z
+-struct Pair { char pad[0x39]; Inner inner; void dtor(); };
+-
+-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x00450BA0 ??1CThingComponentSet@@QAE@XZ (was ?dtor@Inner@@QAEXXZ)
+-//   0x00430300 ??1CParentDefClassBase@@UAE@XZ (was ?dtor@Pair@@QAEXXZ)
+-class CThingComponentSet { public: ~CThingComponentSet(); };
+-class CParentDefClassBase { public: virtual ~CParentDefClassBase(); };
+-void __fastcall Dest_val(Pair* self)
+-{
+-    reinterpret_cast<CThingComponentSet*>(&(self->inner))->CThingComponentSet::~CThingComponentSet();
+-    reinterpret_cast<CParentDefClassBase*>(self)->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++// CThingBaseDef::~CThingBaseDef() -- compiler-generated: the component set at +0x39, then a tail jump to ~CParentDefClassBase
++// Leaf: ??1CThingBaseDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00454B4C, 19 bytes, thiscall, size-optimised TU; no vtable store.
++// Identity: FableWin.pdb ??1CThingBaseDef@@UAE@XZ; the deleting destructors of eight thing defs reach it (0x004592EC .. 0x0045951B) and ~CThingNoiseDef 0x0045C5F6 jumps to it.
++// Callees: ~CThingComponentSet 0x00450BA0, ~CParentDefClassBase 0x00430300 (tail).
++// Option S thin row: the landed unit 0x0045C5F6 emits this destructor as a pick-any COMDAT; it is included with no code of its own.
++#include "../src/compiled/00/45/CThingNoiseDef_CThingNoiseDef_0045c5f6.cpp"
+diff --git a/rebuild/src/compiled/00/46/CArraystdpairlong_pushback_0046b144.cpp b/rebuild/src/compiled/00/46/CArraystdpairlong_pushback_0046b144.cpp
+index f8ee2f4be6..771006a3c9 100644
+--- a/rebuild/src/compiled/00/46/CArraystdpairlong_pushback_0046b144.cpp
++++ b/rebuild/src/compiled/00/46/CArraystdpairlong_pushback_0046b144.cpp
+@@ -1,61 +1,17 @@
+-#pragma optimize("s",on)
+-// Byte-exact reconstruction of retail 0x00475e92
+-// CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
+-// the body is the classic resize(_Newsize, const T&) dispatch).
+-//
+-// Retail disasm:
+-//   mov edx,[ecx]          ; _First   (this+0x00)
+-//   mov eax,[esp+4]        ; _Newsize (stack arg 1)
+-//   push esi; push edi
+-//   mov esi,[ecx+4]        ; _Last    (this+0x04)
+-//   mov edi,esi; sub edi,edx; sar edi,3   ; size() = (_Last-_First)/8
+-//   cmp eax,edi; jae INSERT ; _Newsize < size() -> ERASE, else INSERT
+-// ERASE:
+-//   push esi               ; end()
+-//   lea eax,[edx+eax*8]    ; begin()+_Newsize
+-//   push eax
+-//   call erase(begin()+_Newsize, end())      ; this in ecx (kept)
+-//   jmp END
+-// INSERT:
+-//   mov esi,[ecx+4]        ; _Last reloaded (end())
+-//   push [esp+0x10]        ; &_Val (const T& reference, one dword)
+-//   mov edi,esi; sub edi,edx; sar edi,3      ; size() recomputed
+-//   sub eax,edi            ; _Newsize - size()
+-//   push eax
+-//   push esi               ; end()
+-//   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
+-// END:
+-//   pop edi; pop esi; ret 8
+-//
+-// Element stride is 8 bytes (std::pair<long,long>).  _Val is passed by const
+-// reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
+-// same container (this in ecx), declared but not defined here so cl emits the
+-// direct relocation-masked calls with ecx preserved as `this`.
++// std::vector<CAtmosBankEntry>::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
++// Leaf: ?resize@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QAEXIABVCAtmosBankEntry@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046B144, 62 bytes, thiscall `ret 8`; size-optimised TU.
++// Identity: its caller GFSerialiseVectorBinaryIn<CAtmosBankEntry> 0x0046B03A fixes the element; both callees belong to the same vector.
++// Callees: erase(first, last) 0x0046B182 and _M_fill_insert 0x0046B1B8, out of line.
++// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x00466D9C.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CSoundDef.h"
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
+ 
+-struct Pair {
+-    long first;   // +0
+-    long second;  // +4
+-};                // sizeof == 8
+-
+-struct CArrayPair {
+-    Pair* _First;  // +0x00
+-    Pair* _Last;   // +0x04
+-
+-    Pair* begin() const { return _First; }
+-    Pair* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this.
+-    void erase_0046b182(Pair* _F, Pair* _L);
+-    void _Insert_n_0046b1b8(Pair* _Where, unsigned int _Count, const Pair& _Val);
+-
+-    void resize(unsigned int _Newsize, const Pair& _Val);
+-};
+-
+-void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_0046b182(begin() + _Newsize, end());
+-    else
+-        _Insert_n_0046b1b8(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++template void std::vector<CAtmosBankEntry >::resize(std::vector<CAtmosBankEntry >::size_type, const CAtmosBankEntry&);
+diff --git a/rebuild/src/compiled/00/46/CArraystdpairlong_pushback_0046c430.cpp b/rebuild/src/compiled/00/46/CArraystdpairlong_pushback_0046c430.cpp
+index 915131e3e1..e09a65b467 100644
+--- a/rebuild/src/compiled/00/46/CArraystdpairlong_pushback_0046c430.cpp
++++ b/rebuild/src/compiled/00/46/CArraystdpairlong_pushback_0046c430.cpp
+@@ -1,61 +1,18 @@
+-#pragma optimize("s",on)
+-// Byte-exact reconstruction of retail 0x00475e92
+-// CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
+-// the body is the classic resize(_Newsize, const T&) dispatch).
+-//
+-// Retail disasm:
+-//   mov edx,[ecx]          ; _First   (this+0x00)
+-//   mov eax,[esp+4]        ; _Newsize (stack arg 1)
+-//   push esi; push edi
+-//   mov esi,[ecx+4]        ; _Last    (this+0x04)
+-//   mov edi,esi; sub edi,edx; sar edi,3   ; size() = (_Last-_First)/8
+-//   cmp eax,edi; jae INSERT ; _Newsize < size() -> ERASE, else INSERT
+-// ERASE:
+-//   push esi               ; end()
+-//   lea eax,[edx+eax*8]    ; begin()+_Newsize
+-//   push eax
+-//   call erase(begin()+_Newsize, end())      ; this in ecx (kept)
+-//   jmp END
+-// INSERT:
+-//   mov esi,[ecx+4]        ; _Last reloaded (end())
+-//   push [esp+0x10]        ; &_Val (const T& reference, one dword)
+-//   mov edi,esi; sub edi,edx; sar edi,3      ; size() recomputed
+-//   sub eax,edi            ; _Newsize - size()
+-//   push eax
+-//   push esi               ; end()
+-//   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
+-// END:
+-//   pop edi; pop esi; ret 8
+-//
+-// Element stride is 8 bytes (std::pair<long,long>).  _Val is passed by const
+-// reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
+-// same container (this in ecx), declared but not defined here so cl emits the
+-// direct relocation-masked calls with ecx preserved as `this`.
++// std::vector<CObjectFamilyEntry>::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
++// Leaf: ?resize@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAEXIABVCObjectFamilyEntry@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046C430, 62 bytes, thiscall `ret 8`; size-optimised TU.
++// Identity: its caller GFSerialiseVectorBinaryIn<CObjectFamilyEntry> 0x0046C31C fixes the element; both callees belong to the same vector.
++// Callees: erase(first, last) 0x0046C46E and _M_fill_insert 0x0046C4A4, out of line.
++// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x00466D9C.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_REWARD_PICKUP_PASS27
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CObjectFamilyDef.h"
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
+ 
+-struct Pair {
+-    long first;   // +0
+-    long second;  // +4
+-};                // sizeof == 8
+-
+-struct CArrayPair {
+-    Pair* _First;  // +0x00
+-    Pair* _Last;   // +0x04
+-
+-    Pair* begin() const { return _First; }
+-    Pair* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this.
+-    void erase_0046c46e(Pair* _F, Pair* _L);
+-    void _Insert_n_0046c4a4(Pair* _Where, unsigned int _Count, const Pair& _Val);
+-
+-    void resize(unsigned int _Newsize, const Pair& _Val);
+-};
+-
+-void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_0046c46e(begin() + _Newsize, end());
+-    else
+-        _Insert_n_0046c4a4(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++template void std::vector<CObjectFamilyEntry >::resize(std::vector<CObjectFamilyEntry >::size_type, const CObjectFamilyEntry&);
+diff --git a/rebuild/src/compiled/00/46/CArraystdpairunsignedlong_pushback_0046bf98.cpp b/rebuild/src/compiled/00/46/CArraystdpairunsignedlong_pushback_0046bf98.cpp
+index a84e11e69f..b469e86321 100644
+--- a/rebuild/src/compiled/00/46/CArraystdpairunsignedlong_pushback_0046bf98.cpp
++++ b/rebuild/src/compiled/00/46/CArraystdpairunsignedlong_pushback_0046bf98.cpp
+@@ -1,63 +1,19 @@
+-#pragma optimize("s",on)
+-// Byte-exact reconstruction of retail 0x004799c6
+-// CArray<std::pair<unsigned_long,...> >::resize  (manifest labels it "push_back";
+-// the body is the classic resize(_Newsize, const T&) dispatch, identical in
+-// shape to the byte-matched sibling 0x00475e92 but over an 0x54-byte element).
+-//
+-// Retail disasm:
+-//   mov ebx,[ecx+4]       ; _Last  (this+0x04)   loaded first
+-//   mov edi,[ecx]         ; _First (this+0x00)
+-//   mov eax,ebx; sub eax,edi          ; _Last - _First  (byte span)
+-//   push 0x54; pop esi; cdq; idiv esi ; size() = span / 0x54  (signed idiv)
+-//   mov esi,[esp+0x10]    ; _Newsize (stack arg 0)
+-//   cmp esi,eax; jae INSERT           ; _Newsize < size() -> ERASE, else INSERT
+-// ERASE (index < count):
+-//   imul esi,esi,0x54; add esi,edi    ; begin() + _Newsize
+-//   push ebx (end()); push esi (slot)
+-//   call erase(begin()+_Newsize, end())    ; this in ecx (kept)
+-//   jmp END
+-// INSERT (index >= count):
+-//   mov ebx,[ecx+4]       ; _Last reloaded (end())
+-//   push [esp+0x14]       ; &_Val (const T& reference, one dword)
+-//   sub eax,edi via recomputed span; push 0x54; pop edi; cdq; idiv edi  ; size()
+-//   sub esi,eax           ; _Newsize - size()
+-//   push esi; push ebx (end())
+-//   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
+-// END:
+-//   pop edi; pop esi; pop ebx; ret 8
+-//
+-// Element stride is 0x54 (84) bytes, so the (_Last-_First) pointer difference is
+-// a real signed division by 0x54 (cl materialises the 0x54 divisor via
+-// `push 0x54; pop reg` and the begin()+index scaling via `imul reg,reg,0x54`).
+-// _Val is passed by const reference (single dword pushed; ret 8).  erase and
+-// _Insert_n are members of the same container (this in ecx), declared but not
+-// defined here so cl emits the direct relocation-masked calls with ecx kept as
+-// `this`.
++// std::vector<CReverbEnvironmentEntry>::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
++// Leaf: ?resize@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXIABVCReverbEnvironmentEntry@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046BF98, 72 bytes, thiscall `ret 8`; size-optimised TU.
++// Identity: its caller std::vector<CReverbEnvironmentEntry>::resize(n) 0x0046BF72 fixes the element; both callees belong to the same vector.
++// Callees: erase(first, last) 0x0046BFE0 and _M_fill_insert 0x0046C022, out of line.
++// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x00466D9C.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
++#define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CSoundDef.h"
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
+ 
+-struct Pair {
+-    unsigned long first;   // +0x00
+-    char          second[80];  // +0x04 .. +0x53
+-};                         // sizeof == 0x54 (84), align 4
+-
+-struct CArrayPair {
+-    Pair* _First;   // +0x00
+-    Pair* _Last;    // +0x04
+-
+-    Pair* begin() const { return _First; }
+-    Pair* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this.
+-    void erase_0046bfe0(Pair* _F, Pair* _L);
+-    void _Insert_n_0046c022(Pair* _Where, unsigned int _Count, const Pair& _Val);
+-
+-    void resize(unsigned int _Newsize, const Pair& _Val);
+-};
+-
+-void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_0046bfe0(begin() + _Newsize, end());
+-    else
+-        _Insert_n_0046c022(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++template void std::vector<CReverbEnvironmentEntry >::resize(std::vector<CReverbEnvironmentEntry >::size_type, const CReverbEnvironmentEntry&);
+diff --git a/rebuild/src/compiled/00/46/CRetailVectorelem12_resize_0046728d.cpp b/rebuild/src/compiled/00/46/CRetailVectorelem12_resize_0046728d.cpp
+index 3521c40492..e4aacb9d5e 100644
+--- a/rebuild/src/compiled/00/46/CRetailVectorelem12_resize_0046728d.cpp
++++ b/rebuild/src/compiled/00/46/CRetailVectorelem12_resize_0046728d.cpp
+@@ -1,33 +1,18 @@
+-#pragma optimize("s",on)
+-// CRetailVector_elem12::resize(unsigned long, const T&) -- Erase @ 0x004672D6 of the tail or Insert @ 0x0046730F of the missing elements (12-byte elements, signed size)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0046728D, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0xc ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0xc ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail vector resize for 12-byte elements: the size is a signed element count (`cdq / idiv`),
+-// `n` below it erases the tail through Erase(first + n, last) @ 0x004672D6, otherwise
+-// Insert(last, n - size, value) @ 0x0046730F appends the missing elements (the size is
+-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+-// propagated. One of 9 bodies of this shape.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
++// std::vector<CBrainBehaviour>::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
++// Leaf: ?resize@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEXIABVCBrainBehaviour@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046728D, 73 bytes, thiscall `ret 8`; size-optimised TU.
++// Identity: its caller GFSerialiseVectorBinaryIn<CBrainBehaviour> 0x0046712B fixes the element; both callees belong to the same vector.
++// Callees: erase(first, last) 0x004672D6 and _M_fill_insert 0x0046730F, out of line.
++// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x00466D9C.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CBrainBehaviour.h"
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
+ 
+-struct CRetailVector_elem12 {
+-    SElement12* first;
+-    SElement12* last;
+-    SElement12* end;
+-    SElement12* Erase_004672d6(SElement12* f, SElement12* l);   // 0x004672D6
+-    void Insert_0046730f(SElement12* where, unsigned long count, const SElement12& value);   // 0x0046730F
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement12& value);
+-};
+-
+-void CRetailVector_elem12::resize(unsigned long n, const SElement12& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase_004672d6(first + n, last);
+-    else
+-        Insert_0046730f(last, n - size(), value);
+-}
+\ No newline at end of file
++template void std::vector<CBrainBehaviour >::resize(std::vector<CBrainBehaviour >::size_type, const CBrainBehaviour&);
+diff --git a/rebuild/src/compiled/00/47/global_GFSerialiseVectorBinaryInC2DVector_00475dfa.cpp b/rebuild/src/compiled/00/47/global_GFSerialiseVectorBinaryInC2DVector_00475dfa.cpp
+index 4d8da4fb82..5a5239710b 100644
+--- a/rebuild/src/compiled/00/47/global_GFSerialiseVectorBinaryInC2DVector_00475dfa.cpp
++++ b/rebuild/src/compiled/00/47/global_GFSerialiseVectorBinaryInC2DVector_00475dfa.cpp
+@@ -24,6 +24,7 @@
+ #define FABLE_RETAIL_CDATAINPUTSTREAM_READ2DVECTOR
+ #define FABLE_RETAIL_CPERSISTTRAITS_C2DVECTOR_BINARYIN
+ #define FABLE_RETAIL_GFSERIALISEVECTORBINARYIN
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // erase(first, last) is its own copy in retail, 0x00440E00
+ #include "engine/C2DVector.h"
+ #include "engine/CMemoryDataInputStream.h"
+ #include "engine/CDataOutputStream.h"
+diff --git a/rebuild/src/compiled/00/56/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00569a40.cpp b/rebuild/src/compiled/00/56/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00569a40.cpp
+index be8638f5d8..3630e3893f 100644
+--- a/rebuild/src/compiled/00/56/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00569a40.cpp
++++ b/rebuild/src/compiled/00/56/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00569a40.cpp
+@@ -1,34 +1,7 @@
+-// CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00569A40, oracle length 57 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx] ; push edi ; mov edi,[ebx+4] ; cmp esi,edi ; je F ; L: mov eax,[esi] ; test eax,eax ; je N ; push eax ; call free ; add esp,4 ; N: add esi,0xc ; cmp esi,edi ; jne L ; F: mov ebx,[ebx] ; test ebx,ebx ; je R ; push ebx ; call free ; add esp,4 ; R: pop edi ; pop esi ; pop ebx ; ret
+-// Destructor of a retail vector {first, last, end} of 12-byte entries whose first member is a
+-// malloc'd buffer: every element's inline destructor frees its buffer (free @ 0x00BFEA14,
+-// null-checked), then the element array itself is freed. `last` is cached in a named local
+-// because the loop body calls. The manifest label (`Vector_DeleteAllElements_Impl`) is
+-// propagated; the classes are named by shape. One of 13 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::vector<std::string>::_M_clear() -- destroy the strings (each frees its buffer), then free the array
++// Leaf: ?_M_clear@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00569A40, 57 bytes, thiscall, speed mode.
++// Identity: called only by std::vector<std::string>::_M_insert_overflow 0x00569E30; 12-byte element whose first word is a malloc block.
++#include "stlport/fable_string.h"
+ 
+-struct SBufferEntry12 {
+-    void* m_pBuffer;                       // +0
+-    unsigned char _rest[0x8];
+-    ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
+-};
+-
+-struct CRetailVector_SBufferEntry12 {
+-    SBufferEntry12* first;
+-    SBufferEntry12* last;
+-    SBufferEntry12* end;
+-    ~CRetailVector_SBufferEntry12();
+-};
+-
+-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
+-{
+-    SBufferEntry12* l = last;
+-    for (SBufferEntry12* p = first; p != l; ++p)
+-        p->~SBufferEntry12();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++template void std::vector<std::string>::_M_clear();
+diff --git a/rebuild/src/compiled/00/57/CRetailAllocator12_allocate_00578bde.cpp b/rebuild/src/compiled/00/57/CRetailAllocator12_allocate_00578bde.cpp
+index b9eeee393a..57b603ffd5 100644
+--- a/rebuild/src/compiled/00/57/CRetailAllocator12_allocate_00578bde.cpp
++++ b/rebuild/src/compiled/00/57/CRetailAllocator12_allocate_00578bde.cpp
+@@ -1,22 +1,11 @@
+-#pragma optimize("s",on)
+-// CRetailAllocator_12::allocate(count, hint) -- count ? malloc(count * 12) : 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00578BDE, oracle length 28 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[esp+4] ; test eax,eax ; je Z ; (eax *= 12) ; push eax ; call malloc ; pop ecx ; jmp R ; Z: xor eax,eax ; R: ret 8
+-// Retail std::allocator<T>::allocate for a 12-byte element type: returns null for a zero count,
+-// else one malloc'd block (malloc @ 0x00BFEA0E, landed-trusted) of count * 12 bytes. The hint
+-// argument and `this` are unused (`ret 8`). The element type is not recoverable from the body;
+-// the allocator is named by the element size. One of 10 bodies of this shape.
+-extern "C" void* __cdecl malloc(unsigned int size);
+-
+-struct CRetailAllocator_12 {
+-    struct element { unsigned char bytes[12]; };
+-    element* allocate(unsigned long count, const void* hint);
+-};
+-
+-CRetailAllocator_12::element* CRetailAllocator_12::allocate(unsigned long count, const void* hint)
+-{
+-    return count ? (element*)malloc(count * sizeof(element)) : 0;
+-}
+\ No newline at end of file
++// std::allocator<CTCInventoryExperience::ExperienceSpendInfo>::allocate(size_t n, const void*) -- n ? malloc(n * sizeof(T)) : 0 (12-byte element)
++// Leaf: ?allocate@?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@QAEPAUExperienceSpendInfo@CTCInventoryExperience@@IPBX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00578BDE, 28 bytes, thiscall `ret 8`; size-optimised TU.
++// Identity: called by std::vector<CTCInventoryExperience::ExperienceSpendInfo>::_M_insert_overflow 0x00579A4B.
++// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x005C0436.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
++#include "engine/CTCInventoryExperience.h"
++template CTCInventoryExperience::ExperienceSpendInfo* std::allocator<CTCInventoryExperience::ExperienceSpendInfo>::allocate(size_t, const void*);
+diff --git a/rebuild/src/compiled/00/58/CRetailVectorelem24_resize_005811f1.cpp b/rebuild/src/compiled/00/58/CRetailVectorelem24_resize_005811f1.cpp
+index a00d35e10c..028a3c96f7 100644
+--- a/rebuild/src/compiled/00/58/CRetailVectorelem24_resize_005811f1.cpp
++++ b/rebuild/src/compiled/00/58/CRetailVectorelem24_resize_005811f1.cpp
+@@ -1,33 +1,13 @@
+-#pragma optimize("s",on)
+-// CRetailVector_elem24::resize(unsigned long, const T&) -- Erase @ 0x0058034C of the tail or Insert @ 0x00580928 of the missing elements (24-byte elements, signed size)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005811F1, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0x18 ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0x18 ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail vector resize for 24-byte elements: the size is a signed element count (`cdq / idiv`),
+-// `n` below it erases the tail through Erase(first + n, last) @ 0x0058034C, otherwise
+-// Insert(last, n - size, value) @ 0x00580928 appends the missing elements (the size is
+-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+-// propagated. One of 9 bodies of this shape.
+-struct SElement24 {
+-    unsigned char _body[0x18];
+-};
++// std::vector<CHeroMarriageInfo>::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
++// Leaf: ?resize@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXIABVCHeroMarriageInfo@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005811F1, 73 bytes, thiscall `ret 8`; size-optimised TU.
++// Identity: its caller std::vector<CHeroMarriageInfo>::resize(n) 0x00581284 fixes the element; both callees belong to the same vector.
++// Callees: erase(first, last) 0x0058034C and _M_fill_insert 0x00580928, out of line.
++// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x00466D9C.
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/CHeroMarriageInfo.h"
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
+ 
+-struct CRetailVector_elem24 {
+-    SElement24* first;
+-    SElement24* last;
+-    SElement24* end;
+-    SElement24* Erase_0058034c(SElement24* f, SElement24* l);   // 0x0058034C
+-    void Insert_00580928(SElement24* where, unsigned long count, const SElement24& value);   // 0x00580928
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement24& value);
+-};
+-
+-void CRetailVector_elem24::resize(unsigned long n, const SElement24& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase_0058034c(first + n, last);
+-    else
+-        Insert_00580928(last, n - size(), value);
+-}
+\ No newline at end of file
++template void std::vector<CHeroMarriageInfo >::resize(std::vector<CHeroMarriageInfo >::size_type, const CHeroMarriageInfo&);
+diff --git a/rebuild/src/compiled/00/59/CRetailAllocator12_allocate_00592260.cpp b/rebuild/src/compiled/00/59/CRetailAllocator12_allocate_00592260.cpp
+index 892712dbc2..647d4ee0de 100644
+--- a/rebuild/src/compiled/00/59/CRetailAllocator12_allocate_00592260.cpp
++++ b/rebuild/src/compiled/00/59/CRetailAllocator12_allocate_00592260.cpp
+@@ -1,22 +1,7 @@
+-#pragma optimize("s",on)
+-// CRetailAllocator_12::allocate(count, hint) -- count ? malloc(count * 12) : 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00592260, oracle length 28 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[esp+4] ; test eax,eax ; je Z ; (eax *= 12) ; push eax ; call malloc ; pop ecx ; jmp R ; Z: xor eax,eax ; R: ret 8
+-// Retail std::allocator<T>::allocate for a 12-byte element type: returns null for a zero count,
+-// else one malloc'd block (malloc @ 0x00BFEA0E, landed-trusted) of count * 12 bytes. The hint
+-// argument and `this` are unused (`ret 8`). The element type is not recoverable from the body;
+-// the allocator is named by the element size. One of 10 bodies of this shape.
+-extern "C" void* __cdecl malloc(unsigned int size);
+-
+-struct CRetailAllocator_12 {
+-    struct element { unsigned char bytes[12]; };
+-    element* allocate(unsigned long count, const void* hint);
+-};
+-
+-CRetailAllocator_12::element* CRetailAllocator_12::allocate(unsigned long count, const void* hint)
+-{
+-    return count ? (element*)malloc(count * sizeof(element)) : 0;
+-}
+\ No newline at end of file
++// std::allocator<CTCInventory::CContextSensitiveItem>::allocate(size_t n, const void*) -- n ? malloc(n * sizeof(T)) : 0 (12-byte element)
++// Leaf: ?allocate@?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@QAEPAVCContextSensitiveItem@CTCInventory@@IPBX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00592260, 28 bytes, thiscall `ret 8`; size-optimised TU.
++// Identity: called by std::vector<CTCInventory::CContextSensitiveItem>::_M_insert_overflow 0x00593F39.
++// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x005C0436.
++// Option S thin row: the landed unit 0x00593F39 emits this member as a pick-any COMDAT; it is included with no code of its own.
++#include "../src/compiled/00/59/stdvectorCContextSensitiveItem_Minsertoverflow_00593f39.cpp"
+diff --git a/rebuild/src/compiled/00/63/CRetailVectorpod8_erase_00639050.cpp b/rebuild/src/compiled/00/63/CRetailVectorpod8_erase_00639050.cpp
+index e737cbb189..40e96f3d98 100644
+--- a/rebuild/src/compiled/00/63/CRetailVectorpod8_erase_00639050.cpp
++++ b/rebuild/src/compiled/00/63/CRetailVectorpod8_erase_00639050.cpp
+@@ -1,35 +1,19 @@
+-// CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00639050, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[f] ; push esi ; mov esi,[ecx+4] ; push edi ; mov edi,[l] ; sub esi,edi ; sar esi,3 ; test esi,esi ; mov edx,eax ; jle E ; sub edi,eax ; push ebx ; L: (copy 8 bytes from [edi+edx] to [edx]) ; add edx,0x8 ; dec esi ; jne L ; pop ebx ; E: pop edi ; mov [ecx+4],edx ; pop esi ; ret 8
+-// Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
+-// SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
+-// destination), then the first iterator is returned. One of 9 bodies of this shape.
+-struct SElement8 {
+-    unsigned char _body[0x8];
++// std::vector<NThingMap::CThingMapManager::CThingMapInfo>::erase(iterator first, iterator last) -- move the tail down with the counted copy, set the finish, return first
++// Leaf: ?erase@?$vector@VCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@VCThingMapInfo@CThingMapManager@NThingMap@@@std@@@std@@QAEPAVCThingMapInfo@CThingMapManager@NThingMap@@PAV345@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00639050, 59 bytes, thiscall `ret 8`.
++// Identity: called by std::vector<NThingMap::CThingMapManager::CThingMapInfo>::resize(n) 0x00639810, which fixes the element.
++// Form: the STLport 4.6 body of stlport/fable_containers.h.
++#define FABLE_RETAIL_CTHINGMAPMANAGER_PLACE_PASS27
++#define FABLE_RETAIL_MAP_VALIDATE
++#define FABLE_RETAIL_CTHINGMAPMANAGER
++#include "engine/CThingMapManager.h"
++namespace {   // Fidelity: scaffolding, not retail: the element type is protected, so a derived class makes VC7.1 emit the row's member. Never called.
++class CEmitErase : public NThingMap::CThingMapManager {
++public:
++    void Erase(CThingMapInfo* first, CThingMapInfo* last);
+ };
+-
+-struct CRetailVector_pod8 {
+-    SElement8* first;
+-    SElement8* last;
+-    SElement8* end;
+-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
+-    {
+-        for (long n = l - f; n > 0; --n) {
+-            *result = *f;
+-            ++f;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    SElement8* erase(SElement8* f, SElement8* l);
+-};
+-
+-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
++void CEmitErase::Erase(CThingMapInfo* first, CThingMapInfo* last)
+ {
+-    SElement8* s = Copy(l, last, f);
+-    last = s;
+-    return f;
+-}
+\ No newline at end of file
++    ThingMaps.erase(first, last);
++}
++}
+diff --git a/rebuild/src/compiled/00/65/CArraystdpairlong_pushback_00656d20.cpp b/rebuild/src/compiled/00/65/CArraystdpairlong_pushback_00656d20.cpp
+index 36d847ea9d..423fb86c01 100644
+--- a/rebuild/src/compiled/00/65/CArraystdpairlong_pushback_00656d20.cpp
++++ b/rebuild/src/compiled/00/65/CArraystdpairlong_pushback_00656d20.cpp
+@@ -1,61 +1,14 @@
+-#pragma optimize("s",on)
+-// Byte-exact reconstruction of retail 0x00475e92
+-// CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
+-// the body is the classic resize(_Newsize, const T&) dispatch).
+-//
+-// Retail disasm:
+-//   mov edx,[ecx]          ; _First   (this+0x00)
+-//   mov eax,[esp+4]        ; _Newsize (stack arg 1)
+-//   push esi; push edi
+-//   mov esi,[ecx+4]        ; _Last    (this+0x04)
+-//   mov edi,esi; sub edi,edx; sar edi,3   ; size() = (_Last-_First)/8
+-//   cmp eax,edi; jae INSERT ; _Newsize < size() -> ERASE, else INSERT
+-// ERASE:
+-//   push esi               ; end()
+-//   lea eax,[edx+eax*8]    ; begin()+_Newsize
+-//   push eax
+-//   call erase(begin()+_Newsize, end())      ; this in ecx (kept)
+-//   jmp END
+-// INSERT:
+-//   mov esi,[ecx+4]        ; _Last reloaded (end())
+-//   push [esp+0x10]        ; &_Val (const T& reference, one dword)
+-//   mov edi,esi; sub edi,edx; sar edi,3      ; size() recomputed
+-//   sub eax,edi            ; _Newsize - size()
+-//   push eax
+-//   push esi               ; end()
+-//   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
+-// END:
+-//   pop edi; pop esi; ret 8
+-//
+-// Element stride is 8 bytes (std::pair<long,long>).  _Val is passed by const
+-// reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
+-// same container (this in ecx), declared but not defined here so cl emits the
+-// direct relocation-masked calls with ecx preserved as `this`.
+-
+-struct Pair {
+-    long first;   // +0
+-    long second;  // +4
+-};                // sizeof == 8
+-
+-struct CArrayPair {
+-    Pair* _First;  // +0x00
+-    Pair* _Last;   // +0x04
+-
+-    Pair* begin() const { return _First; }
+-    Pair* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this.
+-    void erase_004ac0f0(Pair* _F, Pair* _L);
+-    void _Insert_n_006562e7(Pair* _Where, unsigned int _Count, const Pair& _Val);
+-
+-    void resize(unsigned int _Newsize, const Pair& _Val);
+-};
+-
+-void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_004ac0f0(begin() + _Newsize, end());
+-    else
+-        _Insert_n_006562e7(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++// std::vector<CIntelligentPointer<CThing> >::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
++// Leaf: ?resize@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCThing@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00656D20, 62 bytes, thiscall `ret 8`; size-optimised TU.
++// Identity: called by NPlayerGui::CDrawSpiritTargetingCursor::CDrawSpiritTargetingCursor 0x0064DD4D under this name.
++// Callees: erase(first, last) 0x004AC0F0 and _M_fill_insert 0x006562E7, out of line.
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
++
++template void std::vector<CIntelligentPointer<CThing> >::resize(std::vector<CIntelligentPointer<CThing> >::size_type, const CIntelligentPointer<CThing>&);
+diff --git a/rebuild/src/compiled/00/66/CRetailVectorpod8_erase_0066e210.cpp b/rebuild/src/compiled/00/66/CRetailVectorpod8_erase_0066e210.cpp
+index 87579d79e1..41b3dbcebe 100644
+--- a/rebuild/src/compiled/00/66/CRetailVectorpod8_erase_0066e210.cpp
++++ b/rebuild/src/compiled/00/66/CRetailVectorpod8_erase_0066e210.cpp
+@@ -1,35 +1,12 @@
+-// CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066E210, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[f] ; push esi ; mov esi,[ecx+4] ; push edi ; mov edi,[l] ; sub esi,edi ; sar esi,3 ; test esi,esi ; mov edx,eax ; jle E ; sub edi,eax ; push ebx ; L: (copy 8 bytes from [edi+edx] to [edx]) ; add edx,0x8 ; dec esi ; jne L ; pop ebx ; E: pop edi ; mov [ecx+4],edx ; pop esi ; ret 8
+-// Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
+-// SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
+-// destination), then the first iterator is returned. One of 12 bodies of this shape.
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
+-
+-struct CRetailVector_pod8 {
+-    SElement8* first;
+-    SElement8* last;
+-    SElement8* end;
+-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
+-    {
+-        for (long n = l - f; n > 0; --n) {
+-            *result = *f;
+-            ++f;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    SElement8* erase(SElement8* f, SElement8* l);
+-};
+-
+-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
+-{
+-    SElement8* s = Copy(l, last, f);
+-    last = s;
+-    return f;
+-}
+\ No newline at end of file
++// std::vector<CRegionMinimap::RegionMinimapCellData>::erase(iterator first, iterator last) -- move the tail down with the counted copy, set the finish, return first
++// Leaf: ?erase@?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAEPAURegionMinimapCellData@CRegionMinimap@@PAU34@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066E210, 59 bytes, thiscall `ret 8`.
++// Identity: called by std::vector<CRegionMinimap::RegionMinimapCellData>::resize(n) 0x0066E6D0, which fixes the element.
++// Form: the STLport 4.6 text of stlport/fable_containers.h, explicitly instantiated, as the landed 0x00515C20.
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_CREGIONMINIMAP
++#define FABLE_RETAIL_CREGIONMINIMAP_POPULATE
++#include "engine/CThingFilter_None.h"
++#include "engine/CRegionMinimap.h"
++template CRegionMinimap::RegionMinimapCellData* std::vector<CRegionMinimap::RegionMinimapCellData >::erase(CRegionMinimap::RegionMinimapCellData*, CRegionMinimap::RegionMinimapCellData*);
+diff --git a/rebuild/src/compiled/00/69/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_00695d90.cpp b/rebuild/src/compiled/00/69/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_00695d90.cpp
+index 98a04006f1..62de979ae0 100644
+--- a/rebuild/src/compiled/00/69/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_00695d90.cpp
++++ b/rebuild/src/compiled/00/69/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_00695d90.cpp
+@@ -1,28 +1,16 @@
+-// Leaf: ?Dest_val@@YIXPAUPair@@@Z
++// std::pair<const EActionRegisteredType, CCountedPointer<CCreatureActionBase> >::~pair() -- release the counted action
++// Leaf: ??1?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00695D90, 49 bytes, thiscall, speed mode.
++// Identity: FableWin.pdb has this instance; called eleven times by CCreatureActionBase::StatRegisterClass 0x006F5C10 for the value_type temporaries.
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/EActionRegisteredType.h"
++class CCreatureActionBase;
+ 
+-struct CtrlBlock {
+-    long refcount;      /* +0x0 */
+-    void (__fastcall* dtor)(void* self); /* +0x4 */
+-    void* obj;          /* +0x8 */
+-};
+-
+-struct Pair {
+-    unsigned long first; /* +0x0 */
+-    void* dummy;         /* +0x4 */
+-    CtrlBlock* ctrl;     /* +0x8 : CCountedPointer control block */
+-};
+-
+-void __fastcall Dest_val(Pair* self)
++typedef std::pair<const EActionRegisteredType, CCountedPointer<CCreatureActionBase> > TRegisteredAction;
++namespace {   // Fidelity: scaffolding, not retail (emits the implicit destructor as this row's COMDAT)
++void EmitRegisteredActionDestructor(TRegisteredAction* p)
+ {
+-    CtrlBlock* cb = self->ctrl;
+-    if (cb != 0) {
+-        --cb->refcount;
+-        cb = self->ctrl;
+-        if (cb->refcount == 0) {
+-            cb->dtor(cb->obj);
+-            operator delete(self->ctrl);
+-        }
+-    }
+-    self->dummy = 0;
+-    self->ctrl = 0;
+-}
+\ No newline at end of file
++    p->TRegisteredAction::~TRegisteredAction();
++}
++}
+diff --git a/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_006f5260.cpp b/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_006f5260.cpp
+index 98a04006f1..629128c838 100644
+--- a/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_006f5260.cpp
++++ b/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_006f5260.cpp
+@@ -1,28 +1,16 @@
+-// Leaf: ?Dest_val@@YIXPAUPair@@@Z
++// std::pair<EActionRegisteredType, CCountedPointer<CCreatureActionBase> >::~pair() -- release the counted action
++// Leaf: ??1?$pair@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F5260, 49 bytes, thiscall, speed mode.
++// Identity: FableWin.pdb has this instance; called eleven times by CCreatureActionBase::StatRegisterClass 0x006F5C10 for the pair temporaries.
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/EActionRegisteredType.h"
++class CCreatureActionBase;
+ 
+-struct CtrlBlock {
+-    long refcount;      /* +0x0 */
+-    void (__fastcall* dtor)(void* self); /* +0x4 */
+-    void* obj;          /* +0x8 */
+-};
+-
+-struct Pair {
+-    unsigned long first; /* +0x0 */
+-    void* dummy;         /* +0x4 */
+-    CtrlBlock* ctrl;     /* +0x8 : CCountedPointer control block */
+-};
+-
+-void __fastcall Dest_val(Pair* self)
++typedef std::pair<EActionRegisteredType, CCountedPointer<CCreatureActionBase> > TRegisteredAction;
++namespace {   // Fidelity: scaffolding, not retail (emits the implicit destructor as this row's COMDAT)
++void EmitRegisteredActionDestructor(TRegisteredAction* p)
+ {
+-    CtrlBlock* cb = self->ctrl;
+-    if (cb != 0) {
+-        --cb->refcount;
+-        cb = self->ctrl;
+-        if (cb->refcount == 0) {
+-            cb->dtor(cb->obj);
+-            operator delete(self->ctrl);
+-        }
+-    }
+-    self->dummy = 0;
+-    self->ctrl = 0;
+-}
+\ No newline at end of file
++    p->TRegisteredAction::~TRegisteredAction();
++}
++}
+diff --git a/rebuild/src/compiled/00/a4/CRetailVectorpod8_erase_00a49f20.cpp b/rebuild/src/compiled/00/a4/CRetailVectorpod8_erase_00a49f20.cpp
+index 38ce217332..422e6f7b69 100644
+--- a/rebuild/src/compiled/00/a4/CRetailVectorpod8_erase_00a49f20.cpp
++++ b/rebuild/src/compiled/00/a4/CRetailVectorpod8_erase_00a49f20.cpp
+@@ -1,35 +1,10 @@
+-// CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A49F20, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[f] ; push esi ; mov esi,[ecx+4] ; push edi ; mov edi,[l] ; sub esi,edi ; sar esi,3 ; test esi,esi ; mov edx,eax ; jle E ; sub edi,eax ; push ebx ; L: (copy 8 bytes from [edi+edx] to [edx]) ; add edx,0x8 ; dec esi ; jne L ; pop ebx ; E: pop edi ; mov [ecx+4],edx ; pop esi ; ret 8
+-// Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
+-// SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
+-// destination), then the first iterator is returned. One of 9 bodies of this shape.
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
++// std::vector<CComplexNumber>::erase(iterator first, iterator last) -- move the tail down with the counted copy, set the finish, return first
++// Leaf: ?erase@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@PAV3@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A49F20, 59 bytes, thiscall `ret 8`.
++// Identity: called by CSpeechFrame::ReadFromFile 0x00A49240 (on a CArray<CComplexNumber>, whose base is this vector), which fixes the element.
++// Form: the STLport 4.6 text of stlport/fable_containers.h, explicitly instantiated, as the landed 0x00515C20.
++#define FABLE_RETAIL_STLP_VECTOR
++class CComplexNumber { public: float Real; float Imaginary; };   // 8 bytes, as 0x00A49240
++#include "stlport/fable_containers.h"
+ 
+-struct CRetailVector_pod8 {
+-    SElement8* first;
+-    SElement8* last;
+-    SElement8* end;
+-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
+-    {
+-        for (long n = l - f; n > 0; --n) {
+-            *result = *f;
+-            ++f;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    SElement8* erase(SElement8* f, SElement8* l);
+-};
+-
+-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
+-{
+-    SElement8* s = Copy(l, last, f);
+-    last = s;
+-    return f;
+-}
+\ No newline at end of file
++template CComplexNumber* std::vector<CComplexNumber >::erase(CComplexNumber*, CComplexNumber*);
+diff --git a/rebuild/src/compiled/00/a7/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00a73ae0.cpp b/rebuild/src/compiled/00/a7/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00a73ae0.cpp
+index 470b809cc5..06594f3b8a 100644
+--- a/rebuild/src/compiled/00/a7/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00a73ae0.cpp
++++ b/rebuild/src/compiled/00/a7/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00a73ae0.cpp
+@@ -1,34 +1,17 @@
+-// CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A73AE0, oracle length 57 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx] ; push edi ; mov edi,[ebx+4] ; cmp esi,edi ; je F ; L: mov eax,[esi] ; test eax,eax ; je N ; push eax ; call free ; add esp,4 ; N: add esi,0xc ; cmp esi,edi ; jne L ; F: mov ebx,[ebx] ; test ebx,ebx ; je R ; push ebx ; call free ; add esp,4 ; R: pop edi ; pop esi ; pop ebx ; ret
+-// Destructor of a retail vector {first, last, end} of 12-byte entries whose first member is a
+-// malloc'd buffer: every element's inline destructor frees its buffer (free @ 0x00BFEA14,
+-// null-checked), then the element array itself is freed. `last` is cached in a named local
+-// because the loop body calls. The manifest label (`Vector_DeleteAllElements_Impl`) is
+-// propagated; the classes are named by shape. One of 13 bodies.
+-extern "C" void __cdecl free(void* block);
++// CArray<CArray<C2DLineF> >::~CArray() -- free each inner array, then the outer one
++// Leaf: ??1?$CArray@V?$CArray@VC2DLineF@@@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A73AE0, 57 bytes, thiscall, speed mode.
++// Identity: called only by CPhysicsMesh::~CPhysicsMesh 0x00A6D550, which names it.
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_FORCEINLINE // retail expands both vector destructors here
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#include "stlport/fable_containers.h"
++#include "engine/CArray.h"
++#include "engine/C2DLineF.h"
+ 
+-struct SBufferEntry12 {
+-    void* m_pBuffer;                       // +0
+-    unsigned char _rest[0x8];
+-    ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
+-};
+-
+-struct CRetailVector_SBufferEntry12 {
+-    SBufferEntry12* first;
+-    SBufferEntry12* last;
+-    SBufferEntry12* end;
+-    ~CRetailVector_SBufferEntry12();
+-};
+-
+-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
++typedef CArray<CArray<C2DLineF> > TLineArrays;
++namespace {   // Fidelity: scaffolding, not retail (emits the implicit destructor as this row's COMDAT)
++void EmitLineArraysDestructor(TLineArrays* p)
+ {
+-    SBufferEntry12* l = last;
+-    for (SBufferEntry12* p = first; p != l; ++p)
+-        p->~SBufferEntry12();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++    p->TLineArrays::~TLineArrays();
++}
++}
+diff --git a/rebuild/src/compiled/00/b8/global_FillCHeroMarriageInfoCHeroMarriageInfo_00b8e880.cpp b/rebuild/src/compiled/00/b8/global_FillCHeroMarriageInfoCHeroMarriageInfo_00b8e880.cpp
+index ddea7ee7aa..2716c52989 100644
+--- a/rebuild/src/compiled/00/b8/global_FillCHeroMarriageInfoCHeroMarriageInfo_00b8e880.cpp
++++ b/rebuild/src/compiled/00/b8/global_FillCHeroMarriageInfoCHeroMarriageInfo_00b8e880.cpp
+@@ -1,9 +1,9 @@
+-class CHeroMarriageInfo { public:
+-    int a, b, c, d, e, f, g;
+-};
+-
+-void __fastcall Fill(CHeroMarriageInfo* _First, CHeroMarriageInfo* _Last, const CHeroMarriageInfo& _Val)
+-{
+-    for (; _First != _Last; ++_First)
+-        *_First = _Val;
+-}
+\ No newline at end of file
++// std::fill(COccluderFlareEntry* first, COccluderFlareEntry* last, const COccluderFlareEntry& x) -- STLport 4.6 _algobase.h: assign x to every element of [first, last)
++// Leaf: ??$fill@PAUCOccluderFlareEntry@CEngineOcclusionManager@@U12@@std@@YIXPAUCOccluderFlareEntry@CEngineOcclusionManager@@0ABU12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B8E880, 40 bytes, /Gr TU, `ret 4`; 28-byte element.
++// Identity: called only by std::vector<CEngineOcclusionManager::COccluderFlareEntry>::_M_fill_insert 0x00B8F4E0, which names it.
++#define FABLE_RETAIL_STLP_FILL_FASTCALL
++#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
++#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_MEMBERS
++#include "engine/CEngineOcclusionManager.h"
++template void std::fill<CEngineOcclusionManager::COccluderFlareEntry*,CEngineOcclusionManager::COccluderFlareEntry>(CEngineOcclusionManager::COccluderFlareEntry*, CEngineOcclusionManager::COccluderFlareEntry*, const CEngineOcclusionManager::COccluderFlareEntry&);
+diff --git a/rebuild/src/compiled/00/f2/CRetailVectorelem56_resize_00f26490.cpp b/rebuild/src/compiled/00/f2/CRetailVectorelem56_resize_00f26490.cpp
+index 742f2aacb5..132bb1f7e4 100644
+--- a/rebuild/src/compiled/00/f2/CRetailVectorelem56_resize_00f26490.cpp
++++ b/rebuild/src/compiled/00/f2/CRetailVectorelem56_resize_00f26490.cpp
+@@ -1,32 +1,16 @@
+-// CRetailVector_elem56::resize(unsigned long, const T&) -- Erase @ 0x00F26500 of the tail or Insert @ 0x00F26570 of the missing elements (56-byte elements, signed size)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F26490, oracle length 105 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0x38 ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0x38 ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail vector resize for 56-byte elements: the size is a signed element count (`cdq / idiv`),
+-// `n` below it erases the tail through Erase(first + n, last) @ 0x00F26500, otherwise
+-// Insert(last, n - size, value) @ 0x00F26570 appends the missing elements (the size is
+-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+-// propagated. One of 9 bodies of this shape.
+-struct SElement56 {
+-    unsigned char _body[0x38];
+-};
++// std::vector<CArenaCreatureDef>::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
++// Leaf: ?resize@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEXIABVCArenaCreatureDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00F26490, 105 bytes, thiscall `ret 8`; speed mode.
++// Identity: its caller std::vector<CArenaCreatureDef>::resize(n) 0x00F26250 fixes the element; both callees belong to the same vector.
++// Callees: erase(first, last) 0x00F26500 and _M_fill_insert 0x00F26570, out of line.
++// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x00466D9C.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CArenaCreatureDef.h"
+ 
+-struct CRetailVector_elem56 {
+-    SElement56* first;
+-    SElement56* last;
+-    SElement56* end;
+-    SElement56* Erase_00f26500(SElement56* f, SElement56* l);   // 0x00F26500
+-    void Insert_00f26570(SElement56* where, unsigned long count, const SElement56& value);   // 0x00F26570
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement56& value);
+-};
+-
+-void CRetailVector_elem56::resize(unsigned long n, const SElement56& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase_00f26500(first + n, last);
+-    else
+-        Insert_00f26570(last, n - size(), value);
+-}
+\ No newline at end of file
++template void std::vector<CArenaCreatureDef >::resize(std::vector<CArenaCreatureDef >::size_type, const CArenaCreatureDef&);
+diff --git a/rebuild/src/compiled/00/f2/CRetailVectorelem56_resize_00f28870.cpp b/rebuild/src/compiled/00/f2/CRetailVectorelem56_resize_00f28870.cpp
+index 645dde83fd..a4e8624146 100644
+--- a/rebuild/src/compiled/00/f2/CRetailVectorelem56_resize_00f28870.cpp
++++ b/rebuild/src/compiled/00/f2/CRetailVectorelem56_resize_00f28870.cpp
+@@ -1,32 +1,16 @@
+-// CRetailVector_elem56::resize(unsigned long, const T&) -- Erase @ 0x00F288E0 of the tail or Insert @ 0x00F28990 of the missing elements (56-byte elements, signed size)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F28870, oracle length 105 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0x38 ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0x38 ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail vector resize for 56-byte elements: the size is a signed element count (`cdq / idiv`),
+-// `n` below it erases the tail through Erase(first + n, last) @ 0x00F288E0, otherwise
+-// Insert(last, n - size, value) @ 0x00F28990 appends the missing elements (the size is
+-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+-// propagated. One of 9 bodies of this shape.
+-struct SElement56 {
+-    unsigned char _body[0x38];
+-};
++// std::vector<CHeroSoulsWaveDef>::resize(size_type new_size, const T& x) -- erase the tail or append copies of x
++// Leaf: ?resize@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEXIABVCHeroSoulsWaveDef@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00F28870, 105 bytes, thiscall `ret 8`; speed mode.
++// Identity: its caller std::vector<CHeroSoulsWaveDef>::resize(n) 0x00F28810 fixes the element; both callees belong to the same vector.
++// Callees: erase(first, last) 0x00F288E0 and _M_fill_insert 0x00F28990, out of line.
++// Form: explicit instantiation on stlport/fable_containers.h, as the landed 0x00466D9C.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CHeroSoulsWaveDef.h"
+ 
+-struct CRetailVector_elem56 {
+-    SElement56* first;
+-    SElement56* last;
+-    SElement56* end;
+-    SElement56* Erase_00f288e0(SElement56* f, SElement56* l);   // 0x00F288E0
+-    void Insert_00f28990(SElement56* where, unsigned long count, const SElement56& value);   // 0x00F28990
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement56& value);
+-};
+-
+-void CRetailVector_elem56::resize(unsigned long n, const SElement56& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase_00f288e0(first + n, last);
+-    else
+-        Insert_00f28990(last, n - size(), value);
+-}
+\ No newline at end of file
++template void std::vector<CHeroSoulsWaveDef >::resize(std::vector<CHeroSoulsWaveDef >::size_type, const CHeroSoulsWaveDef&);
+diff --git a/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ce0.cpp b/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ce0.cpp
+index b1b4577447..ee833903f4 100644
+--- a/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ce0.cpp
++++ b/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f25ce0.cpp
+@@ -1,34 +1,12 @@
+-// CRetailVector_poly0x38::~CRetailVector_poly0x38() -- destroys the polymorphic 0x38-byte elements through vtable slot 0, frees the buffer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F25CE0, oracle length 50 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx] ; push edi ; mov edi,[ebx+4] ; cmp esi,edi ; je F ; L: mov eax,[esi] ; push 0 ; mov ecx,esi ; call [eax] ; add esi,0x38 ; cmp esi,edi ; jne L ; F: mov ebx,[ebx] ; test ebx,ebx ; je R ; push ebx ; call free ; add esp,4 ; R: pop edi ; pop esi ; pop ebx ; ret
+-// Destructor of a retail std::vector {first, last, end} whose elements are polymorphic: each
+-// element's virtual destructor (vtable slot 0, the deleting destructor called with flag 0 so the
+-// storage is not freed) runs over [first, last), then the buffer is released with free
+-// @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
+-// destructor. One of 19 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++// std::vector<CArenaCreatureDef>::~vector() -- destroy the elements through their virtual destructor, then free the array
++// Leaf: ??1?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00F25CE0, 50 bytes, thiscall, speed mode.
++// Identity: called under this name by 0x00F280A0, 0x00F281E0 and 0x00F28550 (CArenaWaveDef, whose Creatures member it destroys).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CArenaCreatureDef.h"
+ 
+-struct CPolyElement {
+-    virtual ~CPolyElement();
+-    unsigned char _body[0x38 - 4];
+-};
+-
+-struct CRetailVector_poly0x38 {
+-    CPolyElement* first;
+-    CPolyElement* last;
+-    CPolyElement* end;
+-    ~CRetailVector_poly0x38();
+-};
+-
+-CRetailVector_poly0x38::~CRetailVector_poly0x38()
+-{
+-    CPolyElement* p = first;
+-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
+-    for (; p != stop; ++p)
+-        p->~CPolyElement();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++template std::vector<CArenaCreatureDef>::~vector();
+diff --git a/rebuild/tests/00/46/CArraystdpairlong_pushback_0046b144_test.cpp b/rebuild/tests/00/46/CArraystdpairlong_pushback_0046b144_test.cpp
+index 3ca778c9a5..f6af77bf2c 100644
+--- a/rebuild/tests/00/46/CArraystdpairlong_pushback_0046b144_test.cpp
++++ b/rebuild/tests/00/46/CArraystdpairlong_pushback_0046b144_test.cpp
+@@ -1,101 +1,84 @@
++// Behaviour test of 0x0046B144 std::vector<CAtmosBankEntry>::resize(n, x), linked with the row's object. The two out-of-line members it
++// calls are recording stubs; the elements are raw storage, compared by address and byte.
+ #include <stdio.h>
+-
+-struct Pair {
+-    long first;
+-    long second;
+-};
+-
+-struct CArrayPair {
+-    Pair* _First;
+-    Pair* _Last;
+-
+-    Pair* begin() const { return _First; }
+-    Pair* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    void erase_0046b182(Pair* _F, Pair* _L);
+-    void _Insert_n_0046b1b8(Pair* _Where, unsigned int _Count, const Pair& _Val);
+-
+-    void resize(unsigned int _Newsize, const Pair& _Val);
+-};
+-
+-// Stub definitions of the masked members so the link resolves and the two
+-// dispatch branches are exercised.  These record which branch ran and with
+-// what arguments (offsets/counts), without doing real reallocation.
+-static int   g_eraseCalled;
+-static long  g_eraseFromIdx;   // begin()+_Newsize as an index
+-static long  g_eraseCount;     // end()-first, number erased
+-
++#include <string.h>
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY    // the resize under test is the one of the row's object
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CSoundDef.h"
++
++typedef CAtmosBankEntry TElement;
++typedef std::vector<TElement> TVector;
++
++static int          g_eraseCalled;
++static long         g_eraseFrom;      // first - begin(), in bytes
++static long         g_eraseTo;        // last - begin(), in bytes
+ static int          g_insertCalled;
++static long         g_insertAt;       // position - begin(), in bytes
+ static unsigned int g_insertCount;
+-static long         g_insertValFirst;
+-static long         g_insertValSecond;
++static const void*  g_insertValue;
++static const void*  g_this;
++static char*        g_begin;
+ 
+-void CArrayPair::erase_0046b182(Pair* _F, Pair* _L)
++namespace std {
++template<> TElement* TVector::erase(TElement* first, TElement* last)
+ {
+-    g_eraseCalled  = 1;
+-    g_eraseFromIdx = (long)(_F - _First);
+-    g_eraseCount   = (long)(_L - _F);
++    ++g_eraseCalled; g_this = this;
++    g_eraseFrom = (char*)first - g_begin;
++    g_eraseTo   = (char*)last - g_begin;
++    return first;
++}
++template<> void TVector::_M_fill_insert(TElement* position, size_t n, const TElement& x)
++{
++    ++g_insertCalled; g_this = this;
++    g_insertAt    = (char*)position - g_begin;
++    g_insertCount = n;
++    g_insertValue = &x;
++}
+ }
+ 
+-void CArrayPair::_Insert_n_0046b1b8(Pair* _Where, unsigned int _Count, const Pair& _Val)
++static double g_storage[64];
++static double g_value[8];
++
++static int Run(unsigned int size, unsigned int new_size)
+ {
+-    g_insertCalled    = 1;
+-    g_insertCount     = _Count;
+-    g_insertValFirst  = _Val.first;
+-    g_insertValSecond = _Val.second;
+-    // _Where should be end().
+-    if (_Where != _Last) g_insertCalled = 2;
++    char* rep[3];                     // _M_start, _M_finish, _M_end_of_storage
++    char* before[3];
++    int ok = 1;
++    memset(g_storage, 0x5a, sizeof(g_storage));
++    memset(g_value, 0x3c, sizeof(g_value));
++    g_begin = (char*)g_storage;
++    rep[0] = g_begin; rep[1] = g_begin + size * sizeof(TElement); rep[2] = g_begin + sizeof(g_storage);
++    memcpy(before, rep, sizeof(rep));
++    g_eraseCalled = g_insertCalled = 0; g_this = 0; g_insertValue = 0; g_insertCount = 999u; g_insertAt = g_eraseFrom = g_eraseTo = -1;
++    reinterpret_cast<TVector*>(rep)->resize(new_size, *reinterpret_cast<const TElement*>(g_value));
++    if (g_this != rep) ok = 0;
++    if (new_size < size) {            // erase [begin() + new_size, end())
++        if (g_eraseCalled != 1 || g_insertCalled != 0) ok = 0;
++        if (g_eraseFrom != (long)(new_size * sizeof(TElement)) || g_eraseTo != (long)(size * sizeof(TElement))) ok = 0;
++    } else {                          // insert new_size - size copies of x at end()
++        if (g_insertCalled != 1 || g_eraseCalled != 0) ok = 0;
++        if (g_insertAt != (long)(size * sizeof(TElement)) || g_insertCount != new_size - size || g_insertValue != g_value) ok = 0;
++    }
++    if (memcmp(before, rep, sizeof(rep)) != 0) ok = 0;                          // resize itself moves nothing
++    for (unsigned int i = 0; i < sizeof(g_storage); ++i) if (((unsigned char*)g_storage)[i] != 0x5a) ok = 0;
++    for (unsigned int j = 0; j < sizeof(g_value); ++j) if (((unsigned char*)g_value)[j] != 0x3c) ok = 0;
++    return ok;
+ }
+ 
+ int main()
+ {
+-    Pair buf[5];
+-    int i;
+-    for (i = 0; i < 5; ++i) { buf[i].first = i; buf[i].second = i * 10; }
+-
+-    Pair val;
+-    val.first = 0x1111;
+-    val.second = 0x2222;
+-
+     int ok = 1;
+-
+-    // Case 1: newsize (7) >= size (5) -> INSERT branch, count = 2.
+-    CArrayPair a;
+-    a._First = &buf[0];
+-    a._Last  = &buf[5];   // size == 5
+-    g_eraseCalled = g_insertCalled = 0;
+-    g_insertCount = 0;
+-    a.resize(7u, val);
+-    if (g_insertCalled != 1) ok = 0;            // ran and _Where==end()
+-    if (g_eraseCalled != 0) ok = 0;
+-    if (g_insertCount != 2u) ok = 0;            // 7 - 5
+-    if (g_insertValFirst != 0x1111) ok = 0;
+-    if (g_insertValSecond != 0x2222) ok = 0;
+-
+-    // Case 2: newsize (3) < size (5) -> ERASE branch, from idx 3, count 2.
+-    CArrayPair b;
+-    b._First = &buf[0];
+-    b._Last  = &buf[5];   // size == 5
+-    g_eraseCalled = g_insertCalled = 0;
+-    b.resize(3u, val);
+-    if (g_eraseCalled != 1) ok = 0;
+-    if (g_insertCalled != 0) ok = 0;
+-    if (g_eraseFromIdx != 3) ok = 0;            // begin()+3
+-    if (g_eraseCount != 2) ok = 0;              // end() - (begin()+3)
+-
+-    // Case 3: newsize == size (5) -> INSERT branch (jae), count 0.
+-    CArrayPair c;
+-    c._First = &buf[0];
+-    c._Last  = &buf[5];
+-    g_eraseCalled = g_insertCalled = 0;
+-    g_insertCount = 999u;
+-    c.resize(5u, val);
+-    if (g_insertCalled != 1) ok = 0;
+-    if (g_eraseCalled != 0) ok = 0;
+-    if (g_insertCount != 0u) ok = 0;
+-
++    if (!Run(5, 7)) ok = 0;           // append two
++    if (!Run(5, 3)) ok = 0;           // erase the last two
++    if (!Run(5, 5)) ok = 0;           // equal size: the insert branch with count 0
++    if (!Run(0, 4)) ok = 0;
++    if (!Run(6, 0)) ok = 0;
+     if (ok) printf("CARRAY_PAIR_RESIZE_0046B144_TEST PASS\n");
+-    else    printf("CARRAY_PAIR_RESIZE_00475E92_TEST FAIL\n");
++    else    printf("CARRAY_PAIR_RESIZE_0046B144_TEST FAIL\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/CArraystdpairlong_pushback_0046c430_test.cpp b/rebuild/tests/00/46/CArraystdpairlong_pushback_0046c430_test.cpp
+index 6adcef3523..48e17c38a9 100644
+--- a/rebuild/tests/00/46/CArraystdpairlong_pushback_0046c430_test.cpp
++++ b/rebuild/tests/00/46/CArraystdpairlong_pushback_0046c430_test.cpp
+@@ -1,101 +1,85 @@
++// Behaviour test of 0x0046C430 std::vector<CObjectFamilyEntry>::resize(n, x), linked with the row's object. The two out-of-line members it
++// calls are recording stubs; the elements are raw storage, compared by address and byte.
+ #include <stdio.h>
+-
+-struct Pair {
+-    long first;
+-    long second;
+-};
+-
+-struct CArrayPair {
+-    Pair* _First;
+-    Pair* _Last;
+-
+-    Pair* begin() const { return _First; }
+-    Pair* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    void erase_0046c46e(Pair* _F, Pair* _L);
+-    void _Insert_n_0046c4a4(Pair* _Where, unsigned int _Count, const Pair& _Val);
+-
+-    void resize(unsigned int _Newsize, const Pair& _Val);
+-};
+-
+-// Stub definitions of the masked members so the link resolves and the two
+-// dispatch branches are exercised.  These record which branch ran and with
+-// what arguments (offsets/counts), without doing real reallocation.
+-static int   g_eraseCalled;
+-static long  g_eraseFromIdx;   // begin()+_Newsize as an index
+-static long  g_eraseCount;     // end()-first, number erased
+-
++#include <string.h>
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_REWARD_PICKUP_PASS27
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY    // the resize under test is the one of the row's object
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CObjectFamilyDef.h"
++
++typedef CObjectFamilyEntry TElement;
++typedef std::vector<TElement> TVector;
++
++static int          g_eraseCalled;
++static long         g_eraseFrom;      // first - begin(), in bytes
++static long         g_eraseTo;        // last - begin(), in bytes
+ static int          g_insertCalled;
++static long         g_insertAt;       // position - begin(), in bytes
+ static unsigned int g_insertCount;
+-static long         g_insertValFirst;
+-static long         g_insertValSecond;
++static const void*  g_insertValue;
++static const void*  g_this;
++static char*        g_begin;
+ 
+-void CArrayPair::erase_0046c46e(Pair* _F, Pair* _L)
++namespace std {
++template<> TElement* TVector::erase(TElement* first, TElement* last)
+ {
+-    g_eraseCalled  = 1;
+-    g_eraseFromIdx = (long)(_F - _First);
+-    g_eraseCount   = (long)(_L - _F);
++    ++g_eraseCalled; g_this = this;
++    g_eraseFrom = (char*)first - g_begin;
++    g_eraseTo   = (char*)last - g_begin;
++    return first;
++}
++template<> void TVector::_M_fill_insert(TElement* position, size_t n, const TElement& x)
++{
++    ++g_insertCalled; g_this = this;
++    g_insertAt    = (char*)position - g_begin;
++    g_insertCount = n;
++    g_insertValue = &x;
++}
+ }
+ 
+-void CArrayPair::_Insert_n_0046c4a4(Pair* _Where, unsigned int _Count, const Pair& _Val)
++static double g_storage[64];
++static double g_value[8];
++
++static int Run(unsigned int size, unsigned int new_size)
+ {
+-    g_insertCalled    = 1;
+-    g_insertCount     = _Count;
+-    g_insertValFirst  = _Val.first;
+-    g_insertValSecond = _Val.second;
+-    // _Where should be end().
+-    if (_Where != _Last) g_insertCalled = 2;
++    char* rep[3];                     // _M_start, _M_finish, _M_end_of_storage
++    char* before[3];
++    int ok = 1;
++    memset(g_storage, 0x5a, sizeof(g_storage));
++    memset(g_value, 0x3c, sizeof(g_value));
++    g_begin = (char*)g_storage;
++    rep[0] = g_begin; rep[1] = g_begin + size * sizeof(TElement); rep[2] = g_begin + sizeof(g_storage);
++    memcpy(before, rep, sizeof(rep));
++    g_eraseCalled = g_insertCalled = 0; g_this = 0; g_insertValue = 0; g_insertCount = 999u; g_insertAt = g_eraseFrom = g_eraseTo = -1;
++    reinterpret_cast<TVector*>(rep)->resize(new_size, *reinterpret_cast<const TElement*>(g_value));
++    if (g_this != rep) ok = 0;
++    if (new_size < size) {            // erase [begin() + new_size, end())
++        if (g_eraseCalled != 1 || g_insertCalled != 0) ok = 0;
++        if (g_eraseFrom != (long)(new_size * sizeof(TElement)) || g_eraseTo != (long)(size * sizeof(TElement))) ok = 0;
++    } else {                          // insert new_size - size copies of x at end()
++        if (g_insertCalled != 1 || g_eraseCalled != 0) ok = 0;
++        if (g_insertAt != (long)(size * sizeof(TElement)) || g_insertCount != new_size - size || g_insertValue != g_value) ok = 0;
++    }
++    if (memcmp(before, rep, sizeof(rep)) != 0) ok = 0;                          // resize itself moves nothing
++    for (unsigned int i = 0; i < sizeof(g_storage); ++i) if (((unsigned char*)g_storage)[i] != 0x5a) ok = 0;
++    for (unsigned int j = 0; j < sizeof(g_value); ++j) if (((unsigned char*)g_value)[j] != 0x3c) ok = 0;
++    return ok;
+ }
+ 
+ int main()
+ {
+-    Pair buf[5];
+-    int i;
+-    for (i = 0; i < 5; ++i) { buf[i].first = i; buf[i].second = i * 10; }
+-
+-    Pair val;
+-    val.first = 0x1111;
+-    val.second = 0x2222;
+-
+     int ok = 1;
+-
+-    // Case 1: newsize (7) >= size (5) -> INSERT branch, count = 2.
+-    CArrayPair a;
+-    a._First = &buf[0];
+-    a._Last  = &buf[5];   // size == 5
+-    g_eraseCalled = g_insertCalled = 0;
+-    g_insertCount = 0;
+-    a.resize(7u, val);
+-    if (g_insertCalled != 1) ok = 0;            // ran and _Where==end()
+-    if (g_eraseCalled != 0) ok = 0;
+-    if (g_insertCount != 2u) ok = 0;            // 7 - 5
+-    if (g_insertValFirst != 0x1111) ok = 0;
+-    if (g_insertValSecond != 0x2222) ok = 0;
+-
+-    // Case 2: newsize (3) < size (5) -> ERASE branch, from idx 3, count 2.
+-    CArrayPair b;
+-    b._First = &buf[0];
+-    b._Last  = &buf[5];   // size == 5
+-    g_eraseCalled = g_insertCalled = 0;
+-    b.resize(3u, val);
+-    if (g_eraseCalled != 1) ok = 0;
+-    if (g_insertCalled != 0) ok = 0;
+-    if (g_eraseFromIdx != 3) ok = 0;            // begin()+3
+-    if (g_eraseCount != 2) ok = 0;              // end() - (begin()+3)
+-
+-    // Case 3: newsize == size (5) -> INSERT branch (jae), count 0.
+-    CArrayPair c;
+-    c._First = &buf[0];
+-    c._Last  = &buf[5];
+-    g_eraseCalled = g_insertCalled = 0;
+-    g_insertCount = 999u;
+-    c.resize(5u, val);
+-    if (g_insertCalled != 1) ok = 0;
+-    if (g_eraseCalled != 0) ok = 0;
+-    if (g_insertCount != 0u) ok = 0;
+-
++    if (!Run(5, 7)) ok = 0;           // append two
++    if (!Run(5, 3)) ok = 0;           // erase the last two
++    if (!Run(5, 5)) ok = 0;           // equal size: the insert branch with count 0
++    if (!Run(0, 4)) ok = 0;
++    if (!Run(6, 0)) ok = 0;
+     if (ok) printf("CARRAY_PAIR_RESIZE_0046C430_TEST PASS\n");
+-    else    printf("CARRAY_PAIR_RESIZE_00475E92_TEST FAIL\n");
++    else    printf("CARRAY_PAIR_RESIZE_0046C430_TEST FAIL\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/65/CArraystdpairlong_pushback_00656d20_test.cpp b/rebuild/tests/00/65/CArraystdpairlong_pushback_00656d20_test.cpp
+index fd798a86ef..6213cce2d1 100644
+--- a/rebuild/tests/00/65/CArraystdpairlong_pushback_00656d20_test.cpp
++++ b/rebuild/tests/00/65/CArraystdpairlong_pushback_00656d20_test.cpp
+@@ -1,101 +1,82 @@
++// Behaviour test of 0x00656D20 std::vector<CIntelligentPointer<CThing>>::resize(n, x), linked with the row's object. The two out-of-line members it
++// calls are recording stubs; the elements are raw storage, compared by address and byte.
+ #include <stdio.h>
+-
+-struct Pair {
+-    long first;
+-    long second;
+-};
+-
+-struct CArrayPair {
+-    Pair* _First;
+-    Pair* _Last;
+-
+-    Pair* begin() const { return _First; }
+-    Pair* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    void erase_004ac0f0(Pair* _F, Pair* _L);
+-    void _Insert_n_006562e7(Pair* _Where, unsigned int _Count, const Pair& _Val);
+-
+-    void resize(unsigned int _Newsize, const Pair& _Val);
+-};
+-
+-// Stub definitions of the masked members so the link resolves and the two
+-// dispatch branches are exercised.  These record which branch ran and with
+-// what arguments (offsets/counts), without doing real reallocation.
+-static int   g_eraseCalled;
+-static long  g_eraseFromIdx;   // begin()+_Newsize as an index
+-static long  g_eraseCount;     // end()-first, number erased
+-
++#include <string.h>
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY    // the resize under test is the one of the row's object
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++
++typedef CIntelligentPointer<CThing> TElement;
++typedef std::vector<TElement> TVector;
++
++static int          g_eraseCalled;
++static long         g_eraseFrom;      // first - begin(), in bytes
++static long         g_eraseTo;        // last - begin(), in bytes
+ static int          g_insertCalled;
++static long         g_insertAt;       // position - begin(), in bytes
+ static unsigned int g_insertCount;
+-static long         g_insertValFirst;
+-static long         g_insertValSecond;
++static const void*  g_insertValue;
++static const void*  g_this;
++static char*        g_begin;
+ 
+-void CArrayPair::erase_004ac0f0(Pair* _F, Pair* _L)
++namespace std {
++template<> TElement* TVector::erase(TElement* first, TElement* last)
+ {
+-    g_eraseCalled  = 1;
+-    g_eraseFromIdx = (long)(_F - _First);
+-    g_eraseCount   = (long)(_L - _F);
++    ++g_eraseCalled; g_this = this;
++    g_eraseFrom = (char*)first - g_begin;
++    g_eraseTo   = (char*)last - g_begin;
++    return first;
++}
++template<> void TVector::_M_fill_insert(TElement* position, size_t n, const TElement& x)
++{
++    ++g_insertCalled; g_this = this;
++    g_insertAt    = (char*)position - g_begin;
++    g_insertCount = n;
++    g_insertValue = &x;
++}
+ }
+ 
+-void CArrayPair::_Insert_n_006562e7(Pair* _Where, unsigned int _Count, const Pair& _Val)
++static double g_storage[64];
++static double g_value[8];
++
++static int Run(unsigned int size, unsigned int new_size)
+ {
+-    g_insertCalled    = 1;
+-    g_insertCount     = _Count;
+-    g_insertValFirst  = _Val.first;
+-    g_insertValSecond = _Val.second;
+-    // _Where should be end().
+-    if (_Where != _Last) g_insertCalled = 2;
++    char* rep[3];                     // _M_start, _M_finish, _M_end_of_storage
++    char* before[3];
++    int ok = 1;
++    memset(g_storage, 0x5a, sizeof(g_storage));
++    memset(g_value, 0x3c, sizeof(g_value));
++    g_begin = (char*)g_storage;
++    rep[0] = g_begin; rep[1] = g_begin + size * sizeof(TElement); rep[2] = g_begin + sizeof(g_storage);
++    memcpy(before, rep, sizeof(rep));
++    g_eraseCalled = g_insertCalled = 0; g_this = 0; g_insertValue = 0; g_insertCount = 999u; g_insertAt = g_eraseFrom = g_eraseTo = -1;
++    reinterpret_cast<TVector*>(rep)->resize(new_size, *reinterpret_cast<const TElement*>(g_value));
++    if (g_this != rep) ok = 0;
++    if (new_size < size) {            // erase [begin() + new_size, end())
++        if (g_eraseCalled != 1 || g_insertCalled != 0) ok = 0;
++        if (g_eraseFrom != (long)(new_size * sizeof(TElement)) || g_eraseTo != (long)(size * sizeof(TElement))) ok = 0;
++    } else {                          // insert new_size - size copies of x at end()
++        if (g_insertCalled != 1 || g_eraseCalled != 0) ok = 0;
++        if (g_insertAt != (long)(size * sizeof(TElement)) || g_insertCount != new_size - size || g_insertValue != g_value) ok = 0;
++    }
++    if (memcmp(before, rep, sizeof(rep)) != 0) ok = 0;                          // resize itself moves nothing
++    for (unsigned int i = 0; i < sizeof(g_storage); ++i) if (((unsigned char*)g_storage)[i] != 0x5a) ok = 0;
++    for (unsigned int j = 0; j < sizeof(g_value); ++j) if (((unsigned char*)g_value)[j] != 0x3c) ok = 0;
++    return ok;
+ }
+ 
+ int main()
+ {
+-    Pair buf[5];
+-    int i;
+-    for (i = 0; i < 5; ++i) { buf[i].first = i; buf[i].second = i * 10; }
+-
+-    Pair val;
+-    val.first = 0x1111;
+-    val.second = 0x2222;
+-
+     int ok = 1;
+-
+-    // Case 1: newsize (7) >= size (5) -> INSERT branch, count = 2.
+-    CArrayPair a;
+-    a._First = &buf[0];
+-    a._Last  = &buf[5];   // size == 5
+-    g_eraseCalled = g_insertCalled = 0;
+-    g_insertCount = 0;
+-    a.resize(7u, val);
+-    if (g_insertCalled != 1) ok = 0;            // ran and _Where==end()
+-    if (g_eraseCalled != 0) ok = 0;
+-    if (g_insertCount != 2u) ok = 0;            // 7 - 5
+-    if (g_insertValFirst != 0x1111) ok = 0;
+-    if (g_insertValSecond != 0x2222) ok = 0;
+-
+-    // Case 2: newsize (3) < size (5) -> ERASE branch, from idx 3, count 2.
+-    CArrayPair b;
+-    b._First = &buf[0];
+-    b._Last  = &buf[5];   // size == 5
+-    g_eraseCalled = g_insertCalled = 0;
+-    b.resize(3u, val);
+-    if (g_eraseCalled != 1) ok = 0;
+-    if (g_insertCalled != 0) ok = 0;
+-    if (g_eraseFromIdx != 3) ok = 0;            // begin()+3
+-    if (g_eraseCount != 2) ok = 0;              // end() - (begin()+3)
+-
+-    // Case 3: newsize == size (5) -> INSERT branch (jae), count 0.
+-    CArrayPair c;
+-    c._First = &buf[0];
+-    c._Last  = &buf[5];
+-    g_eraseCalled = g_insertCalled = 0;
+-    g_insertCount = 999u;
+-    c.resize(5u, val);
+-    if (g_insertCalled != 1) ok = 0;
+-    if (g_eraseCalled != 0) ok = 0;
+-    if (g_insertCount != 0u) ok = 0;
+-
++    if (!Run(5, 7)) ok = 0;           // append two
++    if (!Run(5, 3)) ok = 0;           // erase the last two
++    if (!Run(5, 5)) ok = 0;           // equal size: the insert branch with count 0
++    if (!Run(0, 4)) ok = 0;
++    if (!Run(6, 0)) ok = 0;
+     if (ok) printf("CARRAY_PAIR_RESIZE_00656D20_TEST PASS\n");
+-    else    printf("CARRAY_PAIR_RESIZE_00475E92_TEST FAIL\n");
++    else    printf("CARRAY_PAIR_RESIZE_00656D20_TEST FAIL\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}

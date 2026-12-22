@@ -1,0 +1,4 @@
+Step 6b (gate log, logs/): 34 landed copies of the kit's names outside the kit were compiled and compared with their homes; 28 are identical. The other 6 are in their objects at HEAD already, under exactly these names, and each is identical to HEAD's own copy (step 6b); the kit changes none and adds none.
+- home 0x00454B4C ??1CThingBaseDef@@UAE@XZ (catalog position 655): 0x00454D9E (46760), 0x00454DF4 (46761), 0x00454F32 (46762), 0x00459102 (46763), 0x00671100 (53137). Nothing in these objects refers to the copy.
+- home 0x00656D20 ?resize@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@ (catalog position 9198): 0x00739B40 (50214). Nothing in these objects refers to the copy.
+Link order: every home comes before these copies in catalog order.
