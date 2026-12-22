@@ -77,3 +77,4 @@
 - B_GETDEF_1 (B6, after B_STRONG_2 has landed): GetDef<CThingCreatureDef>(long), home 00513160 with 00836260 0089f4a0 006cc6b0 00894500 in one kit; 006cc6b0 and 00894500 call differing copies of their own. Taken out of B_STRONG_20.
 - Noted, not assigned to B: GetDef<CUIMiscThingsDef>, home 0042b312, strong copies in 005c770c 005ee3b3 005fb630 005fb7e0 (0041d8e7 belongs to the group; tell A when B's list is done).
 - B_CATEGORY_1 (B4, after B_STRONG_11, needs no header kit): 005c2086 005c2929 005c2954 005c2c65 005c2d32 005c024a.
+- B_ANIMFILTER_1 (B7, right after B_STRONG_30, before 31 and 32): 127 landed rows emit a ??_GCAnimFilterBase that differs from home 0041cce4 (122 of 31 bytes, 2 of 30, 3 of 32); 11 emitters stand before the home in catalog order. They may stay in B_STRONG_30 only under LF14_FIRESPAWN_1 (EXTRA_RULES 1414), which makes this kit the next one. Plan first; a changed header default needs A's consent.
