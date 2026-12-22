@@ -1,0 +1,26 @@
+address	field	old	new	evidence
+004ba740	Module	CActiveQuest	CQuestManager::CActiveQuest	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+004c4870	Module	_global	NGraphicAppearance::CPrimitive	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+004d1fc0	Module	_global	CSubtitledMessage	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+004dfd8a	Module	_global	NCreatureHitNotification::CFlash	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00512030	Module	CLevelFiles	CLevelLoader::CObject::CLevelFiles	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+0053e860	Module	_global	std::list<NUISystem::CActionParam *>	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00565530	Module	_global	LHNetworkLib::LHHttp2	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+005f8d31	Module	_global	std::pair<long, CDefPointer<CHeroAbilityDef const>>	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00656ecc	Module	_global	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+006685f0	Module	_global	CCreatureInteraction	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00668850	Module	_global	CThingBodyReorienter	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00675bc0	Module	_global	CRandomAppearanceMorph	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+006b6e70	Module	_global	NEnvironmentInternal::CEnvironmentThemePriorityStack	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+006ba760	Module	_global	CFaction	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+0076fde0	Module	_global	std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+007f3dc0	Module	CLightningBranch	CTCLightningNode::CLightningBranch	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+009c1810	Module	CPairedNodeLists	CVsyncCallbackTimer	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+009c65c0	Module	CBufferChunk	CFileInstaller::CBufferChunk	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+009c6ee0	Module	_global	CFileInstaller::CActiveFile	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00a81030	Module	_global	std::list<C2DLineF>	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00a82360	Module	_global	CNavConnectorNode	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00ab3620	Module	_global	C3DAnimationBuilder::CBoneInfo	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00ad5c30	Module	CTwoLongSets	QuadricOptimiserInternals::CUniqueVertex	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00ad79e0	Module	_global	QuadricOptimiserInternals::COptimisedSubMesh	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
+00aecc10	Module	_global	NParticleEngine::CParticleEmitterDatabase	NR2 2026-12-21: the deleting destructor of the class whose destructor it calls
