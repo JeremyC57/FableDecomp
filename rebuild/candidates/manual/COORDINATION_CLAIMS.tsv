@@ -2559,3 +2559,4 @@ date	account	item	kind	status	note
 2026-12-22	B	008d4a90,008d4b50,008d4c10,008d4e30,008d1330,008d1440,008d17b0	naming	claimed	kit B_GETEVENT_2: the other four GetEvent rows and their callers; ships after B_GETEVENT_1 has landed
 2026-12-22	B	00530ec0,00560bb0	naming	claimed	strong-copy kit B_STRONG_20: copies that differ from its homes (0x00560BB0 released by A on 2026-12-22)
 2026-12-22	B	005939c7,00593ebb	naming	released	not in B_STRONG_20: no evidence separates the two forwarders over 0x005930C4
+2026-12-22	B	005beaf5,005bdec1,00a0a940,00c1ba20,00c1bb80,00c1bba0,00c12940,007f9e70,007f9f00,007f9ff0,007fa0e0,007fa160,007fa450,007faa20,0080a140,00c19cb0,00c19d20,00c19d90,00c19b70,00c19c10,00c133d0,00c19ad0,00c199a0,00c11ac0,008771a0	naming	claimed	strong-copy kits B_STRONG_31 / B_STRONG_32: binders and unit members
