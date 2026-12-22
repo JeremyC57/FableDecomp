@@ -1,0 +1,2 @@
+self_symbols symbols at 2+ addresses: HEAD 857, now 857; widened or new 0
+respelt selves 5; descriptive lines left on an old spelling 0

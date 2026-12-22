@@ -11950,15 +11950,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c1f1f	_M_clear	std::vector<NInventory::CItem>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c1f1f.cpp
 005c1f42	operator=	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
 005c2013	reserve	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
-005c2086	CCategory	CCategory	__thiscall	undefined	2	CCategory *,CCategory *	0	yes	accepted									
+005c2086	CCategory	NInventory::CCategory	__thiscall	undefined	2	CCategory *,CCategory *	0	yes	accepted									
 005c20d8	TransferIn	CPersistContext_TransferableVector<NInventory::CItem>	__thiscall	void	4	CPersistContext_TransferableVector<NInventory::CItem> *,CPersistContext *,CCharString *,long	1	yes	accepted									
 005c2118	TransferIn	CPersistTraits<NInventory::CItem>	__thiscall	void	4	CPersistTraits<NInventory::CItem> *,CPersistContext *,CStringParser *,CItem *	1	yes	accepted									
 005c2739	~CCategory	NInventory::CCategory	__thiscall	void	1	CCreatureAction_FireMissileWeapon *	1	yes	accepted									
 005c276c	_M_insert_overflow	std::vector<NInventory::CItem, std::allocator<NInventory::CItem>>	unknown	undefined	0		0	yes	accepted									
 005c281c	DeleteData	CCountedPointer<std::vector<NInventory::CItem> >	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CTCMapwho_OnDie_005c281c.cpp
 005c2831	_M_fill_insert	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
-005c2929	UninitCopy_CElement44_005c2086_005c2929	_global	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	5	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-005c2954	UninitFillN_CElement44_005c2086_005c2954	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
+005c2929	__uninitialized_copy	std	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	5	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+005c2954	__uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 005c297a	ScalarDeletingDtor_005c297a	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c297a.cpp
 005c2996	push_back	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
 005c29ce	Reset	CCountedPointer	__thiscall	void	2	CCountedPointer<std::vector<CCharString,std::allocator<CCharString>_>_> *,vector<CCharString,std::allocator<CCharString>_> *	1	yes	accepted									
@@ -11970,7 +11970,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c2b8b	TransferVector<NInventory::CItem>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<unsigned_long,std::allocator<unsigned_long>_> *	1	yes	accepted									
 005c2c1f	~vector	std::vector<NInventory::CCategory>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c2c1f.cpp
 005c2c42	_M_clear	std::vector<NInventory::CCategory>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c2c42.cpp
-005c2c65	_M_insert_overflow	std::vector<CCategory>	unknown	undefined	0		0	yes	accepted									
+005c2c65	_M_insert_overflow	std::vector<NInventory::CCategory>	unknown	undefined	0		0	yes	accepted									
 005c2d16	`scalar_deleting_destructor'	NInventory::CTCInventoryBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c2d16.cpp
 005c2d32	push_back	std::vector<NInventory::CCategory>	unknown	undefined	0		0	yes	accepted									
 005c2de1	GetWeaponDescriptionString	CTCInventoryWeapons	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\global_AddChildPrimitive_005c2de1.cpp

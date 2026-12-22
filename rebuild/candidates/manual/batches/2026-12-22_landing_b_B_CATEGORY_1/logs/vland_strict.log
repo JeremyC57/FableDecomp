@@ -1,0 +1,15 @@
+addr       parity           behav  name
+005c2929   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 1
+  005c2929 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCCategory@NInventory@@PAV12@@std@@YIPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z
+addr       parity           behav  name
+005c2954   RELOCATION_MATCH PASS   __uninitialized_fill_n
+
+WINS: 1
+  005c2954 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCCategory@NInventory@@IV12@@std@@YIPAVCCategory@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z
+addr       parity           behav  name
+005c2d32   RELOCATION_MATCH PASS   push_back
+
+WINS: 1
+  005c2d32 RELOCATION_MATCH _global::?push_back@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEXABVCCategory@NInventory@@@Z

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	82	82	same
+value	0	0	same
+bytes	afe40b685acf92ab62acd26590ae128479d5eb98	afe40b685acf92ab62acd26590ae128479d5eb98	same
+relocs	2	2	same
+  reloc	+a	type 20	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+  reloc	+16	type 20	??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

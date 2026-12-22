@@ -1,0 +1,17 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14729 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 1225 landed candidate objects
+orphan check: preprocessor cache 1213 hits, 12 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1213 hits, 12 compiled ($S/orphan_cache)
+  ??0CCategory@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement44_005c2086@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CItemVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement44_005c2086@@QAEXPAUCElement44_005c2086@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement44_005c2086_005c2d32@CRetailVector_CElement44_005c2086@@QAEXABUCElement44_005c2086@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement44_005c2086_005c2929@@YIPAUCElement44_005c2086@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CElement44_005c2086_005c2954@@YIPAUCElement44_005c2086@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedCopy@@YIPAUCCategory@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedFillN@@YIPAUCCategory@@PAU1@KABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CCategoryVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CCategoryVector@@QAEXPAUCCategory@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CCategoryVector@@QAEXABVCCategory@NInventory@@@Z: 0 landed objects define or reference it, 0 not cleared

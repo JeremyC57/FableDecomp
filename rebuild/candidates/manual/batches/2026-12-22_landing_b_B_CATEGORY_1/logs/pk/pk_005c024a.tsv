@@ -1,0 +1,4 @@
+# leaf ?AddCategory@CTCInventoryBase_Retail@@QAEXPAU1@JPAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDefPointer@@QAE@PAVCInventoryCategoryDef@@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEAAVCCategory@NInventory@@XZ

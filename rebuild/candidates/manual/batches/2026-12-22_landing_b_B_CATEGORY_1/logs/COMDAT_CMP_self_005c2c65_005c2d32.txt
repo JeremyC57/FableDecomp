@@ -1,0 +1,12 @@
+selection	2	2	same
+size	177	177	same
+value	0	0	same
+bytes	038514c8e9e34cf3c5ea3673fde7f9ace05e1909	038514c8e9e34cf3c5ea3673fde7f9ace05e1909	same
+relocs	6	6	same
+  reloc	+2f	type 20	_malloc
+  reloc	+4a	type 20	??$__uninitialized_copy@PAVCCategory@NInventory@@PAV12@@std@@YIPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z
+  reloc	+62	type 20	??0CCategory@NInventory@@QAE@ABV01@@Z
+  reloc	+75	type 20	??$__uninitialized_fill_n@PAVCCategory@NInventory@@IV12@@std@@YIPAVCCategory@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+8d	type 20	??$__uninitialized_copy@PAVCCategory@NInventory@@PAV12@@std@@YIPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z
+  reloc	+96	type 20	?_M_clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXXZ
+IDENTICAL

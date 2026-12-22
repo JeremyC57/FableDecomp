@@ -1,0 +1,18 @@
+addr       parity           behav  name
+005c024a   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005c024a   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+005c024a   WARN SHARED_HEADER_AVAILABLE CCategory (engine/CCategory.h)
+005c024a   RELOCATION_MATCH PASS   AddCategory
+
+WINS: 1
+  005c024a RELOCATION_MATCH CTCInventoryBase::?AddCategory@CTCInventoryBase_Retail@@QAEXPAU1@JPAVCThing@@@Z
+addr       parity           behav  name
+005c2086   RELOCATION_MATCH PASS   CCategory
+
+WINS: 1
+  005c2086 RELOCATION_MATCH NInventory::CCategory::??0CCategory@NInventory@@QAE@ABV01@@Z
+addr       parity           behav  name
+005c2c65   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 1
+  005c2c65 RELOCATION_MATCH std::vector<NInventory::CCategory>::?_M_insert_overflow@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXPAVCCategory@NInventory@@ABV34@ABU__false_type@2@I_N@Z

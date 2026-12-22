@@ -156423,7 +156423,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c2929'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5c/global_UninitCopyCElement44005c2086005c2929_005c2929.cpp'
         TestSource = '00/5c/global_UninitCopyCElement44005c2086005c2929_005c2929_test.cpp'
         PassPattern = '005c2929_TEST PASS'
@@ -165352,7 +165352,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c2954'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5c/global_UninitFillNCElement44005c2086005c2954_005c2954.cpp'
         TestSource = '00/5c/global_UninitFillNCElement44005c2086005c2954_005c2954_test.cpp'
         PassPattern = '005c2954_TEST PASS'
@@ -192799,7 +192799,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c2086'
-        Module = 'CCategory'
+        Module = 'NInventory::CCategory'
         Source = '00/5c/CCategory_CCategory_005c2086.cpp'
         TestSource = '00/5c/CCategory_CCategory_005c2086_test.cpp'
         PassPattern = '005c2086_TEST PASS'
@@ -248727,7 +248727,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c2c65'
-        Module = 'std::vector<CCategory>'
+        Module = 'std::vector<NInventory::CCategory>'
         Source = '00/5c/stdvectorCCategory_Minsertoverflow_005c2c65.cpp'
         TestSource = '00/5c/stdvectorCCategory_Minsertoverflow_005c2c65_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 #pragma optimize("y", off) + ("s", on) (frame pointer and `leave`, size TU).'

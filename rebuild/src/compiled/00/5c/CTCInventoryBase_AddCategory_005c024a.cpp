@@ -1,4 +1,5 @@
 // CTCInventoryBase::AddCategory(CTCInventoryBase* inventory, long defIndex, CThing* owner) -- looks up the category def and, when present, appends a CCategory built from it and hands the new back() its owner
+// Leaf: ?AddCategory@CTCInventoryBase_Retail@@QAEXPAU1@JPAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C024A, length 119 bytes. Frame-pointer size TU: optimize("s", on).
 // Callees: CGameDefinitionManager::Get() @ 0x0044C6B0, CDefinitionManager::GetDef<CInventoryCategoryDef>(long,
 // CDefPointer*) @ 0x005C0C99 (manifest "GetDef<CSpecialAbilitiesDrunkennessDef>", byte twin), NInventory::CCategory::CCategory(
@@ -58,13 +59,19 @@ class CCategory { public:
     void SetCategoryThingAssociation(CThing* owner);              // 0x005BD183 (Ego_r + FableWin; NF292, was SetOwner)
 };
 }
-struct CCategoryVector {
+namespace std {
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc> class vector;
+template <> class vector<NInventory::CCategory, allocator<NInventory::CCategory> > {   // retail STLport, 12 bytes
+public:
     NInventory::CCategory* _M_start;
     NInventory::CCategory* _M_finish;
     NInventory::CCategory* _M_end_of_storage;
     void push_back(const NInventory::CCategory& category);        // 0x005C2D32
     NInventory::CCategory& back() { return *(_M_finish - 1); }
 };
+}
+typedef std::vector<NInventory::CCategory, std::allocator<NInventory::CCategory> > CCategoryVector;
 struct CTCInventoryBase_Retail {
     void* __vftable;                                              // +0x00
     unsigned char _pad_0x04[0x1C];

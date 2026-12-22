@@ -1287,8 +1287,6 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?Helper@CForwarder_005c13f9@@QAEPAXPAXABUSScalarTag@@J@Z	005c12fa	005c13f9
 ?Helper@CForwarder_005c1489@@QAEPAXPAXABUSScalarTag@@J@Z	005c135e	005c1489
 ??0CLongVector@@QAE@ABU0@@Z	00514160	005c14c4
-??0CElement44_005c2086@@QAE@ABU0@@Z	005c2086	005c2929
-?InsertGrow@CRetailVector_CElement44_005c2086@@QAEXPAUCElement44_005c2086@@ABU2@ABUSScalarTag@@K_N@Z	005c2c65	005c2d32
 ?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ	005bd4ea	005c2f27
 ??0CBase@NHeroInformationScreens@@QAE@XZ	0066e734	005cd2a6
 ??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@	01254ac4	005cd2a6
@@ -5690,10 +5688,6 @@ _wcscmp	00bfe94c	004fdab0
 ?erase@?$vector@M@@QAEPAMPAM0@Z	00440550	00d766c0
 ??_9@$BKM@AE	005271b0	00525cd0
 ?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	005252b0	00525cd0
-??0CCategory@@QAE@ABU0@@Z	005c2086	005c2c65
-?UninitializedCopy@@YIPAUCCategory@@PBU1@0PAU1@ABU__false_type@@@Z	005c2929	005c2c65
-?UninitializedFillN@@YIPAUCCategory@@PAU1@KABU1@ABU__false_type@@@Z	005c2954	005c2c65
-?_M_clear@CCategoryVector@@QAEXXZ	005c2c42	005c2c65
 ?InsertOverflow@CEntryVector@@QAEXPAUSKeyedEntry@@ABU2@ABUSScalarTag@@K_N@Z	005e29d0	005e3620
 ?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z	007222f0	007275c0
 ?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z	007713c0	007714b0
@@ -11756,7 +11750,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetCategoryName@CCategory_Retail@@QBE?AVCWideString@@XZ	005bdac5	005bdb68
 ?GetPFirstLeafThing@CThingSearchTools@@QAE_NABVCThingFilter_HasTC@@PAPAVCThing@@@Z	005c0d9d	005bdc77
 ?UpdateItemStatsForThing@CTCInventoryBase_Retail@@QAEXABVCThing@@@Z	005bf414	005bf4ed
-?push_back@CCategoryVector@@QAEXABVCCategory@NInventory@@@Z	005c2d32	005c024a
 ?TransferBinaryOut@?$CPersistTraits@VCItem@NInventory@@@@QBEXAAUCDataOutputStreamWriter@@PBVCItem@NInventory@@@Z	005c0a98	005c12a1
 ?resize@?$vector@VCItem@NInventory@@@std@@QAEXIABVCItem@NInventory@@@Z	005c2a13	005c2aa9
 ?TransferBinaryIn@?$CPersistTraits@VCItem@NInventory@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCItem@NInventory@@@Z	005c19a3	005c2ad8
@@ -30443,7 +30436,6 @@ _kRadiansPerHz	012bed78	00c6c000
 ?Set_ShelfLfHf@CFloatFilterParams@@QAEXMMMMI@Z	00c74850	00c77800
 ?SetName@CDrawNPCName@NPlayerGui@@QAEXABVCWideString@@@Z	00657230	004379d0
 ?GetStyleCardsListUIComponentPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z	00589402	0058a729
-??0CItemVector@@QAE@ABU0@@Z	005c140e	005c2086
 ??$__adjust_heap@PAU?$pair@KVCAnimationEntry@@@std@@HU12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@HHU10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e1cb0	005e21f0
 ??$__pop_heap@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@H@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@00U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@PAH@Z	005e21f0	005e2fb0
 ??$__make_heap@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@U12@H@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@0PAH@Z	005e2320	005e3550
@@ -47575,3 +47567,9 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??$__find_if@U?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@VCIsMarkerBoundToThing@CMiniMapDisplay@@@std@@YI?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@0@U10@0VCIsMarkerBoundToThing@CMiniMapDisplay@@ABUinput_iterator_tag@0@@Z	0082c720	0082a340
 ??$GetPBestThing@V?$CFilter_Bind4@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@V?$unary_negate@VCThingFilter_In3DRange@@@std@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind4@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@V?$unary_negate@VCThingFilter_In3DRange@@@std@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	009650c0	009650c0
 ?GetMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z	00ac1160	00ac1160
+??0CCategory@NInventory@@QAE@ABV01@@Z	005c2086	005c2086
+??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z	005c140e	005c2086
+??$__uninitialized_copy@PAVCCategory@NInventory@@PAV12@@std@@YIPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z	005c2929	005c2929
+??$__uninitialized_fill_n@PAVCCategory@NInventory@@IV12@@std@@YIPAVCCategory@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z	005c2954	005c2954
+?_M_insert_overflow@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXPAVCCategory@NInventory@@ABV34@ABU__false_type@2@I_N@Z	005c2c65	005c2c65
+?_M_clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXXZ	005c2c42	005c2c65

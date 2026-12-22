@@ -1,0 +1,9 @@
+# leaf ?_M_insert_overflow@CCategoryVector@@QAEXPAUCCategory@@ABU2@ABU__false_type@@K_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NEQ	NEQ	005c2929	a	strong	32	43	y	y	?UninitializedCopy@@YIPAUCCategory@@PBU1@0PAU1@ABU__false_type@@@Z
+NEQ	NEQ	005c2954	a	strong	26	38	y	y	?UninitializedFillN@@YIPAUCCategory@@PAU1@KABU1@ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CCategoryVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?allocate@CCategoryVector@@SAPAUCCategory@@K@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@CCategoryVector@@QAEXPAUCCategory@@00@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Max@K@@YAABKABK0@Z
