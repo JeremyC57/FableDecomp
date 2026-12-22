@@ -1,0 +1,2 @@
+symbol	reason
+??RCMessageEventFilter_IsOriginatedByThing@@QAE_NPAVCMessageEvent@@@Z	respell_batch: the text census greps `CMessageEventFilter_IsOriginatedByThing::operator`, which also matches 4 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006AF1E0

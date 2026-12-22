@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+006af1e0	??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z	pdb	symbol map P2 ??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z (egor+fablewin); was ??RCMessageEventFilter_IsOriginatedByThing@@QAE_NPAVCMessageEvent@@@Z	A
+007e3930	?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z	pdb	symbol map P2 ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z (egor+fablewin); was ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCDefString@@@Z	A
