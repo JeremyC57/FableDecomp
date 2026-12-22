@@ -1,0 +1,9 @@
+symbol	reason
+?CThingNoiseDef_baseTransfer@@YIXPAX@Z	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C39D30
+?M@SubObj@@QAEXPAVCThingNoiseDef@@H@Z	respell_batch: the text census greps `SubObj::M`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C39610
+??1T@@QAE@XZ	respell_batch: the text census greps `T::~T`, which also matches 168 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C10730
+??1T@@QAE@XZ	respell_batch: the text census greps `T::~T`, which also matches 168 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C10760
+??1T@@QAE@XZ	respell_batch: the text census greps `T::~T`, which also matches 168 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C10770
+??1T@@QAE@XZ	respell_batch: the text census greps `T::~T`, which also matches 168 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C2ABD0
+?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	respell_batch: the text census greps `CThingNoiseDef::Transfer`, which also matches 1 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C3A760
+?Transfer@CThingNoiseDef@@QAIPAV1@PAVCPersistContext@@@Z	respell_batch: the text census greps `CThingNoiseDef::Transfer`, which also matches 1 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C3A780
