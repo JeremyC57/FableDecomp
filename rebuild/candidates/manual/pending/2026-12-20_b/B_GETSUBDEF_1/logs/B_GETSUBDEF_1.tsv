@@ -1,0 +1,21 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042b0a2	B7	binder	binder	hand_port	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	004bfd10	
+0042b0a2	B7	binder	binder	hand_port	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	005b37f7	
+0042b0a2	B7	binder	binder	hand_port	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	005cd767	
+0042b0a2	B7	binder	binder	hand_port	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	007306c0	
+0042b0a2	B7	binder	binder	hand_port	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	00730c00	
+005dc340	B7	binder	binder	hand_port	?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z	00730c00	
+0042b0a2	B7	binder	binder	hand_port	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	00730dd0	
+0042b0a2	B7	binder	binder	hand_port	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	007502d0	
+00766050	B7	self	self	hand_port	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	00766050	
+0042b248	B7	binder	binder	hand_port	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	00766050	
+007660c0	B7	self	self	hand_port	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	007660c0	
+0042b248	B7	binder	binder	hand_port	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	007660c0	
+0042b248	B7	binder	binder	hand_port	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	00766140	
+0042b248	B7	binder	binder	hand_port	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	00766260	
+0042b248	B7	binder	binder	hand_port	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	00766330	
+0042b248	B7	binder	binder	hand_port	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	00766400	
+0042b0a2	B7	binder	binder	hand_port	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	00779d20	
+0077c160	B7	self	self	hand_port	?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	0077c160	
+007091a0	B7	binder	binder	hand_port	?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@IAEXPAVCMeshInfo@NGraphicAppearance@@ABV34@ABU__false_type@2@I_N@Z	0077c160	
+0129aaf4	B7	binder	binder	hand_port	?NullChar@CCharString@@1DB	00861e60	
