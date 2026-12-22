@@ -1,0 +1,12 @@
+address	field	old	new
+004dd641	name	CRetailList_CValue_00a01c10::clear	std::_List_base::clear
+004dfa66	name	_global::StdList_Dtor_004dfa66	std::vector::~vector
+004dfb47	name	_global::StdList_Dtor_004dfb47	std::_List_base::~_List_base
+0058060d	name	CTCCarryable::OnKill	std::_Rb_tree::clear
+00580a64	name	_global::StdList_Dtor_00580a64	std::_Rb_tree::~_Rb_tree
+0066a1c0	name	_global::StdList_Dtor_0066a1c0	std::_List_base::~_List_base
+0067ca70	name	_global::UninitFillN_CBlurredAttitudesDef_0067ca70	std::__uninitialized_fill_n
+0086c620	name	CCompressorZlib::SetupStream	std::__linear_insert
+0086c830	name	_global::InsertionSort_0086c830	std::__insertion_sort
+0086dd80	name	_global::Sort_SElement16_0086dd80	std::sort
+0086de90	name	CVectorMap<T_16_0086de90>::Sort	CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>::Sort
