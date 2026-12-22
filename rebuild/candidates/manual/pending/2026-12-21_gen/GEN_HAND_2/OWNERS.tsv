@@ -2,6 +2,7 @@ address	leaf
 00c10400	?RunAllItems@CItemDispatcher@@QAEXXZ
 00c10720	?Visit@CCollectAllItems@@UAEXPAUCListItem@@@Z
 00c10730	??1CCollectFreeMatchesA@@UAE@XZ
+00c10740	??_GCItemVisitor@@UAEPAXI@Z
 00c10760	??1CCollectFreeMatchesB@@UAE@XZ
 00c10770	??1CCollectAllItems@@UAE@XZ
 00c2a620	??0CNavigatorStateMessage@@QAE@E@Z

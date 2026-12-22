@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+00476505	CompilerFlags	-	/O2 /Oy /W3 /Gr	the STLport instance takes its arguments in registers (?? .. @@YI..); without /Gr the row is not equal, with it it is (logs/flag_00476505.log); 1,415 landed rows carry the flag

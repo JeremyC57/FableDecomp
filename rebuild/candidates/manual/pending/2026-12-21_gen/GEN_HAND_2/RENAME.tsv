@@ -1,6 +1,8 @@
 old	new	address	note
 ??1T@@QAE@XZ	??1CCollectFreeMatchesA@@UAE@XZ	00c10730	the self (respell_batch)
 ??_7T@@6B@	??_7CItemVisitor@@6B@	00c10730	the call / reference to 0x012B260C (respell_batch)
+??_7CVtable_012b260c@@6B@	??_7CItemVisitor@@6B@	00c10740	the call / reference to 0x012B260C (respell_batch)
+??_GCVtable_012b260c@@UAEPAXI@Z	??_GCItemVisitor@@UAEPAXI@Z	00c10740	the self (respell_batch)
 ??1T@@QAE@XZ	??1CCollectFreeMatchesB@@UAE@XZ	00c10760	the self (respell_batch)
 ??_7T@@6B@	??_7CItemVisitor@@6B@	00c10760	the call / reference to 0x012B260C (respell_batch)
 ??1T@@QAE@XZ	??1CCollectAllItems@@UAE@XZ	00c10770	the self (respell_batch)

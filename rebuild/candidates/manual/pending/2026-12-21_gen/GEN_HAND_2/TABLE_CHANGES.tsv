@@ -1,4 +1,5 @@
 action	symbol	target	witness	note
+delete	??_7CVtable_012b260c@@6B@	012b260c	00c10740	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c10740)
 rewitness	??_7T@@6B@	012b260c	00c107a0	respell_batch GEN_HAND_2: the witness is respelt; 4 binders remain
 delete	??_7T@@6B@	012b4158	00c2abd0	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c2abd0)
 delete	?BaseChain@@YIXPAVCThingNoiseDef@@@Z	00c3a110	00c3a740	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a740)
@@ -12,6 +13,7 @@ delete	?Transfer@CThingNoiseSub@@QAEXPAXH@Z	00c39290	00c3a700	respell_batch GEN_
 delete	?Transfer_00c39450@CThingNoiseSub@@QAEXPAXH@Z	00c39450	00c3a720	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a720)
 delete	?Transfer_00c3a520@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	00c3a520	00c3a780	respell_batch GEN_HAND_2: every binder of this spelling is respelt (00c3a780)
 add	??1CCollectFreeMatchesA@@UAE@XZ	00c10730	00c10730	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c10730
+add	??_GCItemVisitor@@UAEPAXI@Z	00c10740	00c10740	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c10740
 add	??1CCollectFreeMatchesB@@UAE@XZ	00c10760	00c10760	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c10760
 add	??1CCollectAllItems@@UAE@XZ	00c10770	00c10770	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c10770
 add	??1CGridCursorUpdateVisitor@@UAE@XZ	00c2abd0	00c2abd0	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c2abd0
@@ -20,3 +22,4 @@ add	??0CInstanceFormatChannel@@QAE@XZ	00c3a720	00c3a720	respell_batch GEN_HAND_2
 add	??0CInstanceFrameChannel@@QAE@XZ	00c3a740	00c3a740	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c3a740
 add	??0CInstanceStartChannel@@QAE@XZ	00c3a760	00c3a760	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c3a760
 add	??0CInstanceStopChannel@@QAE@XZ	00c3a780	00c3a780	respell_batch GEN_HAND_2: the PDB spelling, bound by 00c3a780
+add	??0CActivationReceptor_00c38b20@@QAE@XZ	00c39130	00c3a700	the landed leaf of 0x00C39130; it had no table line, and the five channel units include that unit (gate step 5)

@@ -8,3 +8,4 @@ address	field	old	new
 00c3a740	name	CThingNoiseDef::Transfer	CInstanceFrameChannel::CInstanceFrameChannel
 00c3a760	name	CThingNoiseDef::Transfer	CInstanceStartChannel::CInstanceStartChannel
 00c3a780	name	CThingNoiseDef::Transfer	CInstanceStopChannel::CInstanceStopChannel
+00c10740	name	CVtable_012b260c::ScalarDeletingDestructor	CItemVisitor::ScalarDeletingDestructor
