@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042bef2	B4PL	self	self	hand_port	?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z	0042bef2	
+004509d9	B4PL	self	self	hand_port	??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z	004509d9	
+00451b4b	B4PL	self	self	hand_port	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z	00451b4b	
+00453607	B4PL	self	self	hand_port	?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAEXXZ	00453607	
+00666850	B4PL	self	self	hand_port	?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z	00666850	
+00cd22c0	B4PL	self	self	hand_port	??_G?$pair@$$CBHVCCharString@@@std@@QAEPAXI@Z	00cd22c0	
+00cd29f0	B4PL	self	self	hand_port	?_M_erase@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@@Z	00cd29f0	
+00cd2ddc	B4PL	self	self	hand_port	?clear@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAEXXZ	00cd2ddc	
+00cd3211	B4PL	self	self	hand_port	??1?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@XZ	00cd3211	
+00cd3625	B4PL	self	self	hand_port	??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z	00cd3625	
+00cd3c8b	B4PL	self	self	hand_port	??1?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@XZ	00cd3c8b	
+004509d9	B4PL	binder	binder	hand_port	??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z	00451b4b	
+00451b4b	B4PL	binder	binder	hand_port	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z	00453607,009f9020,00693ef0	
+00cd22c0	B4PL	binder	binder	hand_port	??_G?$pair@$$CBHVCCharString@@@std@@QAEPAXI@Z	00cd29f0	
+00cd29f0	B4PL	binder	binder	hand_port	?_M_erase@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@@Z	00cd2ddc	
+00cd2ddc	B4PL	binder	binder	hand_port	?clear@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAEXXZ	00cd3211	
+00cd3625	B4PL	binder	binder	hand_port	??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z	00cd3c8b	

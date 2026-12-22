@@ -1,0 +1,1490 @@
+diff --git a/rebuild/src/compiled/00/42/CRegion_SetMiniMapRegionExitTextOffsetX_0042bef2.cpp b/rebuild/src/compiled/00/42/CRegion_SetMiniMapRegionExitTextOffsetX_0042bef2.cpp
+index b507f027ee..8e8bd73fc2 100644
+--- a/rebuild/src/compiled/00/42/CRegion_SetMiniMapRegionExitTextOffsetX_0042bef2.cpp
++++ b/rebuild/src/compiled/00/42/CRegion_SetMiniMapRegionExitTextOffsetX_0042bef2.cpp
+@@ -1,23 +1,14 @@
+-#pragma optimize("s",on)
+-// Byte-exact reconstruction of 0x005937e1 CRegion::SetMiniMapRegionExitTextOffsetX
+-// Disasm:
+-//   push [esp+8]      ; forward stack arg2 (the float)
+-//   call 0x592f92     ; helper cleans its 4-byte arg, returns eax
+-//   mov ecx,[esp+4]   ; reload stack arg1 (dst ptr)
+-//   mov [ecx],eax     ; *dst = eax
+-//   mov eax,ecx       ; return dst
+-//   ret 8             ; stdcall-clean the 2 stack args
+-//
+-// Incoming ecx is never used -> not a real thiscall body. Two stack args
+-// cleaned via ret 8 -> __stdcall. Value-returning forwarder keeps call;ret.
++// std::map<CCharString, long>::find(const CCharString& key) const -- STLport 4.6: forward to the tree's _M_find, return the iterator through the hidden pointer
++// Leaf: ?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0042BEF2, 20 bytes, `ret 8`, size TU.
++// Identity: calls 0x0042B467, _Rb_tree<CCharString, pair<const CCharString, long>, ...>::_M_find<CCharString>; the landed NUISystem::CManager::Action 0x0041E6D3 binds the const find here.
++//   The old name, CRegion::SetMiniMapRegionExitTextOffsetX, came from a byte twin.
++// Form: explicit instantiation of the shared stlport/fable_map.h template.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#include "fable_string.h"
++#include "stlport/fable_map.h"
+ 
+-class CCharString;
+-
+-// Helper at 0x592f92: takes the forwarded raw dword and cleans it (stdcall).
+-extern int __stdcall Helper592f92_0042b467(int f);
+-
+-extern "C" CCharString* __stdcall SetMiniMapRegionExitTextOffsetX(CCharString* dst, int f)
+-{
+-    *(int*)dst = Helper592f92_0042b467(f);
+-    return dst;
+-}
+\ No newline at end of file
++template std::map<CCharString, long>::const_iterator std::map<CCharString, long>::find(const CCharString&) const;
+diff --git a/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509d9.cpp b/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509d9.cpp
+index eaefe16560..9f31657e77 100644
+--- a/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509d9.cpp
++++ b/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509d9.cpp
+@@ -1,19 +1,16 @@
+-#pragma optimize("s",on)
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-
+-class CLandscapeBackgroundPatch { public:
+-    int f0;
+-    int Parent;
+-    void* f8;
+-};
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx, unsigned int flags) {
+-    ((CCharString*)((char*)self + 4))->~CCharString();
+-    if (flags & 1) {
+-        operator delete(self);
+-    }
+-    return self;
+-}
+\ No newline at end of file
++// std::pair<const long, CCharString>::`scalar deleting destructor'(unsigned int flags) -- destroy the string, then operator delete when bit 0 is set
++// Leaf: ??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004509D9, 31 bytes, thiscall, `ret 4`; size TU
++// Identity: called with 0 by _M_erase 0x00451B4B of the map<long, CCharString> tree. Form of the landed 0x004DBE39.
++// Fidelity: scaffolding, not retail: the helper below only makes this object emit the compiler-generated COMDAT. Never called.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++namespace {
++typedef std::pair<const long, CCharString> CLongStringPair;
++void EmitLongStringPairDeletingDestructor(CLongStringPair* member)
++{
++    member->~CLongStringPair();
++}
++}
+diff --git a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00453607.cpp b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00453607.cpp
+index bb2b5ae88b..0b15c87611 100644
+--- a/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00453607.cpp
++++ b/rebuild/src/compiled/00/45/CTCCarryable_OnKill_00453607.cpp
+@@ -1,24 +1,11 @@
+-#pragma optimize("sy",on)
+-// Leaf: OnKill
+-struct Node {
+-    void* pad0;
+-    void* data;
+-    Node* next;
+-    Node* prev;
+-};
+-class CTCCarryable { public:
+-    Node* head;
+-    int count;
+-};
+-extern void __stdcall FreeNode_00451b4b(void* data);
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->count != 0) {
+-        Node* n = self->head;
+-        FreeNode_00451b4b(n->data);
+-        n = self->head; n->next = n;
+-        n = self->head; n->data = 0;
+-        n = self->head; n->prev = n;
+-        self->count = 0;
+-    }
+-}
+\ No newline at end of file
++// std::_Rb_tree<long, pair<const long, CCharString>, ...>::clear() -- STLport 4.6: erase every node, then reset the header to the empty state
++// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00453607, 41 bytes, thiscall, size TU.
++// Identity: the landed 0x00472896 binds this name here. It calls 0x00451B4B, the _M_erase of the map<long, CCharString> tree. The twin 0x00CD2DDC belongs to the map<int, CCharString> tree.
++// Form: explicit instantiation of the shared stlport/fable_map.h template.
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++// the size pragma follows the includes (GOTCHAS 624, sheet TREE_ITER_NE): template members take the state at end of file, inline members of the headers stay speed
++#pragma optimize("s", on)
++template void std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString> >, std::less<long>, std::allocator<std::pair<long const, CCharString> > >::clear();
+diff --git a/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b.cpp b/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b.cpp
+index 03216aa599..ad9e1b98e1 100644
+--- a/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b.cpp
++++ b/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b.cpp
+@@ -1,29 +1,13 @@
+-#pragma optimize("s",on)
+-struct CInner {
+-    void Destroy(int flag);  // __fastcall member at node+0x10
+-};
+-
+-struct CTextTreeNode {
+-    char pad0[8];
+-    CTextTreeNode* next;    // +0x8
+-    CTextTreeNode* child;   // +0xc
+-    CInner inner;           // +0x10
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-class LTextTreeWalkThrough {
+-public:
+-    void BuildTreeArray(CTextTreeNode* node);
+-};
+-
+-void LTextTreeWalkThrough::BuildTreeArray(CTextTreeNode* node)
+-{
+-    while (node) {
+-        this->BuildTreeArray(node->child);
+-        CTextTreeNode* nxt = node->next;
+-        node->inner.Destroy(0);
+-        free(node);
+-        node = nxt;
+-    }
+-}
+\ No newline at end of file
++// std::_Rb_tree<long, pair<const long, CCharString>, ...>::_M_erase(node) -- STLport 4.6: free the subtree under node without rebalancing
++// Leaf: ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451B4B, 55 bytes, size TU.
++// Identity: ~CProfileManager 0x009F9020 (IDToProfileName) and ~CCreatureActionBase 0x00693EF0 (CutSceneEvents) call it on a map<long, CCharString> (Ego_r.pdb members), and so does
++//   the tree's clear 0x00453607. The map<int, CCharString> tree of RunCutsceneMacro 0x00CBFB7D has its own instance, 0x00CD29F0.
++// Callees: itself (right subtree), the pair's scalar deleting destructor 0x004509D9 with 0, free 0x00BFEA14.
++// Form: explicit instantiation of the shared stlport/fable_map.h template.
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++// the size pragma follows the includes (GOTCHAS 624, sheet TREE_ITER_NE): template members take the state at end of file, inline members of the headers stay speed
++#pragma optimize("s", on)
++template void std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString> >, std::less<long>, std::allocator<std::pair<long const, CCharString> > >::_M_erase(std::_Rb_tree_node<std::pair<long const, CCharString> >*);
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_GetMiniMapGraphic_005beb57.cpp b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_GetMiniMapGraphic_005beb57.cpp
+index ceb948d278..ba7f330aef 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_GetMiniMapGraphic_005beb57.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_GetMiniMapGraphic_005beb57.cpp
+@@ -20,37 +20,17 @@
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+ //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+ #define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++typedef std::map<CCharString, long> CGraphicMap;
+ #include "engine/CThing.h"
+-struct SGraphicNode {                           // STLport _Rb_tree_node<pair<const CCharString, long> >
+-    unsigned char _base[0x10];
+-    CCharString   Key;                          // +0x10
+-    long          Value;                        // +0x14
+-};
+-struct CCharStringLongMap {                     // STLport map<CCharString, long> (12 bytes)
+-    SGraphicNode* _M_header;
+-    unsigned long _M_node_count;
+-    unsigned long _M_compare;
+-    SGraphicNode* find(const CCharString& key); // 0x0042B467
+-    SGraphicNode* end() const { return _M_header; }
+-};
+-int CompareCharStrings(const CCharString& a, const CCharString& b);
+-// Same-TU stand-in for the STLport map<CCharString,long>::find 0x0042B467 (a template instantiation retail's TU had): reads the key.
+-#pragma auto_inline(off)
+-__declspec(noinline) SGraphicNode* CCharStringLongMap::find(const CCharString& key)
+-{
+-    SGraphicNode* y = _M_header;
+-    SGraphicNode* x = *(SGraphicNode**)(_M_header->_base + 4);
+-    while (x) {
+-        if (CompareCharStrings(x->Key, key) >= 0) { y = x; x = *(SGraphicNode**)(x->_base + 8); }
+-        else x = *(SGraphicNode**)(x->_base + 0xc);
+-    }
+-    return (y == _M_header || CompareCharStrings(key, y->Key) < 0) ? _M_header : y;
+-}
+-#pragma auto_inline(on)
+ class CPlayerGuiDef { public:
+     unsigned char      _pad00[0x94c];
+-    CCharStringLongMap MiniMapGraphics;         // +0x94c
++    CGraphicMap        MiniMapGraphics;         // +0x94c
+ };
+ // Naming (NF481 gen): 0x00438570 ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (was ?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ, STATIC)
+ class CPlayerGui { public: static CPlayerGuiDef const & __fastcall PeekGuiDef(void); };  /* NF481: PDB declaration (bodiless, r3) */         // 0x00438570
+@@ -89,13 +69,13 @@ class CTCInventoryBase : public CTCBase { public:
+ };
+ unsigned long CTCInventoryBase::GetMiniMapGraphic(CRegion& region) const
+ {
+-    CPlayerGuiDef* guiDef = const_cast<CPlayerGuiDef *>(&CPlayerGui::PeekGuiDef());
++    const CPlayerGuiDef* guiDef = &CPlayerGui::PeekGuiDef();
+     long graphic = 0;
+     bool isPrisonCourtyard = false;
+-    SGraphicNode* found = guiDef->MiniMapGraphics.find(region.MiniMapGraphic);
++    CGraphicMap::const_iterator found = guiDef->MiniMapGraphics.find(region.MiniMapGraphic);
+     if (found != guiDef->MiniMapGraphics.end()) {
+-        graphic = found->Value;
+-        SGraphicNode* courtyard;
++        graphic = found->second;
++        CGraphicMap::const_iterator courtyard;
+         {
+             CCharString name("MINIMAP_PRISONCOURTYARD1");
+             courtyard = guiDef->MiniMapGraphics.find(name);
+@@ -103,18 +83,18 @@ unsigned long CTCInventoryBase::GetMiniMapGraphic(CRegion& region) const
+         {
+             CCharString name("MINIMAP_EXECUTIONTREE");
+         }
+-        if (graphic == courtyard->Value)
++        if (graphic == courtyard->second)
+             isPrisonCourtyard = true;
+     }
+     {
+         const CThingPlayerCreature* hero = PeekPlayerManager().GetMainPlayer().PeekPControlledCreature();
+         if (IS_THING_ALIVE(hero) && isPrisonCourtyard && hero->GetPos().Z > g_mapEdgeZ) {
+-            SGraphicNode* upperCourtyard;
++            CGraphicMap::const_iterator upperCourtyard;
+             {
+                 CCharString name("MINIMAP_PRISONCOURTYARD2");
+                 upperCourtyard = guiDef->MiniMapGraphics.find(name);
+             }
+-            graphic = upperCourtyard->Value;
++            graphic = upperCourtyard->second;
+         }
+     }
+     return graphic;
+diff --git a/rebuild/src/compiled/00/62/CCreatureActionBase_CCreatureActionBase_0062ebc0.cpp b/rebuild/src/compiled/00/62/CCreatureActionBase_CCreatureActionBase_0062ebc0.cpp
+index 62af28536a..14d9a1086b 100644
+--- a/rebuild/src/compiled/00/62/CCreatureActionBase_CCreatureActionBase_0062ebc0.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionBase_CCreatureActionBase_0062ebc0.cpp
+@@ -20,6 +20,8 @@
+ #define FABLE_RETAIL_STLP_LIST_CTORS_PASS22
+ #define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+ #include "engine/CThingCreatureBase.h"
+ #include "engine/CMeleeCombatAbilityDef.h"
+ #include "engine/CCombatActionBase.h"
+diff --git a/rebuild/src/compiled/00/66/CThingPlayerCreature_vfunc71_00666850.cpp b/rebuild/src/compiled/00/66/CThingPlayerCreature_vfunc71_00666850.cpp
+index 736cbcc1a9..e6ae1bb678 100644
+--- a/rebuild/src/compiled/00/66/CThingPlayerCreature_vfunc71_00666850.cpp
++++ b/rebuild/src/compiled/00/66/CThingPlayerCreature_vfunc71_00666850.cpp
+@@ -1,52 +1,41 @@
+-// CThingPlayerCreature::vfunc_71(long) -- fetches the base def's sub-def and returns the value its map holds for `key`, or 0
+-// Retail: Fable.exe 0x00666850, 74 bytes (CThingPlayerCreature vtable 0x012457FC slot 71).
+-// Callees: CDefClassBase::GetSubDef<T>(CDefPointer<T>*) 0x00485815 on the thing's PBaseDef (CThing +0x70
+-// in retail, PDB +0x80; the template argument is a propagated label), the sub-def map's find
+-// 0x0042B467 (returns the node; end() is the head word at the map's +0), the def release through
+-// vtable slot 1 (+4).
+-// Shape: a default-constructed CDefPointer local (its zero store scheduled after the address push),
+-// the map reached through a pointer local (esi), the found value or 0 selected into esi, then a release
+-// with NO null test through the def kept in edi across the find call (`dec [edi+4] ; jne ; call [edx+4]`).
+-struct SSubDefMapNode {
+-    SSubDefMapNode* m_pLeft;
+-    SSubDefMapNode* m_pParent;
+-    SSubDefMapNode* m_pRight;
+-    long            m_colour;
+-    long            m_key;                               // +0x10
+-    void*           m_pValue;                            // +0x14
+-};
++// CThingCreatureBase::GetPhonemeAnim(const CCharString& name) const -- the animation that the creature def maps to a phoneme name, or 0
++// Leaf: ?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00666850, 74 bytes, slot 71 of the CThingPlayerCreature vtable 0x012457FC.
++// Name: Ego_r.pdb and FableWin.pdb ?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z.
++// Callees: CDefClassBase::GetSubDef on the thing's PBaseDef 0x00485815, the map's _M_find 0x0042B467, the def's release through vtable slot 1.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_VSLOTS2
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP_CCHARSTRING_LONG_CONSTFIND_SIZE_BODY
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/EMovementType.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CCreatureDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CThingCreatureBase.h"
+ 
+-struct CSubDefMap {
+-    SSubDefMapNode* m_pHead;                             // +0x00 end()
+-    SSubDefMapNode* find(long key);                      // 0x0042B467
+-    SSubDefMapNode* end() const { return m_pHead; }
+-};
+-
+-class CCreatureDef { public:
+-    virtual void v000();
+-    virtual void Destroy();                              // slot 1 (+4)
+-    long          m_refCount;                            // +0x04
+-    unsigned char _pad08[0x58];
+-    CSubDefMap    m_map;                                 // +0x60
+-};
+-
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* m_pDef;
+-    CDefPointer() : m_pDef(0) {}
+-    ~CDefPointer() { if (m_pDef) { if (--m_pDef->m_refCount == 0) m_pDef->Destroy(); } }
+-    typename CDefNonConst<T>::Type* operator->() const { return m_pDef; }
+-};
+-
+-class CDefClassBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00485815 GetSubDef<CCreatureDef> (Ego_r.pdb member template)
+-};
+ void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
++// Stand-in body, as before (the real one is out of line in retail, 0x00485815): it writes the out slot only inline, so VC7.1 knows the def
++// pointer's address does not escape the call (the landed 0x00848730 idiom). The other landed rows that define this template do so strongly
++// too; the shared header's pick-any body would clash with them at link.
+ #pragma auto_inline(off)
+ template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
+ {
+@@ -58,21 +47,10 @@ template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDe
+ }
+ #pragma auto_inline(on)
+ 
+-class CThingPlayerCreature { public:
+-    unsigned char               _pad00[0x70];
+-    CDefClassBase*              PBaseDef;                // +0x70
+-    void* vfunc_71(long key);
+-};
+-
+-void* CThingPlayerCreature::vfunc_71(long key)
++unsigned long CThingCreatureBase::GetPhonemeAnim(const CCharString& name) const
+ {
+-    CDefPointer<const CCreatureDef> subDef;
+-    PBaseDef->GetSubDef(&subDef);
+-    CCreatureDef* def = subDef.m_pDef;
+-    CSubDefMap* map = &def->m_map;
+-    SSubDefMapNode* it = map->find(key);
+-    void* result = it != map->end() ? it->m_pValue : 0;
+-    if (--def->m_refCount == 0) def->Destroy();
+-    subDef.m_pDef = 0;
+-    return result;
+-}
+\ No newline at end of file
++    CDefPointer<const CCreatureDef> creatureDef;
++    PBaseDef->GetSubDef(&creatureDef);
++    std::map<CCharString, long>::const_iterator it = creatureDef->PhonemeAnim.find(name);
++    return it != creatureDef->PhonemeAnim.end() ? it->second : 0;
++}
+diff --git a/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693ef0.cpp b/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693ef0.cpp
+index 2a3ab6fdc9..a4f7c42e12 100644
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693ef0.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693ef0.cpp
+@@ -52,32 +52,51 @@ template <class T> struct COutOfLineDestroyVector : CVectorBase<T> {   // vector
+     ~COutOfLineDestroyVector() { std::__destroy_aux(this->_M_start, this->_M_finish, std::__false_type()); }
+ };
+ 
+-struct SRbTreeNodeBase {                                // STLport _Rb_tree_node_base
+-    bool             _M_color;
+-    SRbTreeNodeBase* _M_parent;
+-    SRbTreeNodeBase* _M_left;
+-    SRbTreeNodeBase* _M_right;
++class CCharString;
++struct CCutSceneEventMap;
++namespace std {                                          // STLport 4.6 shapes and spellings (names only; the nodes stay opaque)
++template <class _Tp> class allocator;
++template <class _Tp> struct less;
++template <class _T1, class _T2> struct pair;
++template <class _Tp> struct _Identity;
++template <class _Pair> struct _Select1st;
++struct _Rb_tree_node_base {
++    bool                _M_color;                        // +0x00
++    _Rb_tree_node_base* _M_parent;                       // +0x04
++    _Rb_tree_node_base* _M_left;                         // +0x08
++    _Rb_tree_node_base* _M_right;                        // +0x0c
+ };
+-struct CCutSceneEventMap {                              // map<long, CCharString>, 12 bytes
+-    SRbTreeNodeBase* _M_header;
+-    unsigned long    _M_node_count;
+-    unsigned char    _M_key_compare;
+-    void _M_erase(SRbTreeNodeBase* x);                  // 0x00451B4B
++template <class _Value> struct _Rb_tree_node;
++template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc> class _Rb_tree {
++public:
++    _Rb_tree_node_base* _M_header;                       // +0x00
++    unsigned int        _M_node_count;                   // +0x04
++    unsigned long       _M_key_compare;                  // +0x08 (empty functor, padded)
++private:
++    void _M_erase(_Rb_tree_node<_Value>* __x);           // per instance, out of line
++    friend struct ::CCutSceneEventMap;
++};
++}
++typedef std::pair<const long, CCharString> CCutSceneEventValue;
++// map<long, CCharString> (Ego_r CCreatureActionBase::CutSceneEvents). Retail expands the tree's clear and destructor here; they are members of this local type, so that
++// the object holds no speed copy of the out-of-line clear 0x00453607.
++struct CCutSceneEventMap {
++    std::_Rb_tree<long, CCutSceneEventValue, std::_Select1st<CCutSceneEventValue>, std::less<long>, std::allocator<CCutSceneEventValue> > _M_t;
+     void clear()
+     {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_header->_M_parent);
+-            _M_header->_M_left = _M_header;
+-            _M_header->_M_parent = 0;
+-            _M_header->_M_right = _M_header;
+-            _M_node_count = 0;
++        if (_M_t._M_node_count != 0) {
++            _M_t._M_erase((std::_Rb_tree_node<CCutSceneEventValue>*)_M_t._M_header->_M_parent);   // 0x00451B4B
++            _M_t._M_header->_M_left = _M_t._M_header;
++            _M_t._M_header->_M_parent = 0;
++            _M_t._M_header->_M_right = _M_t._M_header;
++            _M_t._M_node_count = 0;
+         }
+     }
+     ~CCutSceneEventMap()
+     {
+         clear();
+-        if (_M_header)
+-            free(_M_header);
++        if (_M_t._M_header)
++            free(_M_t._M_header);
+     }
+ };
+ 
+@@ -121,4 +140,4 @@ public:
+ 
+ CCreatureActionBase::~CCreatureActionBase()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp b/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp
+index 3d0ab6a279..46eb809d4d 100644
+--- a/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp
++++ b/rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp
+@@ -18,7 +18,15 @@
+ // a named CPixelShader copied out (no NRVO) and destroyed through the inline release (DecRef / GetRefCount / delete
+ // this, the landed SetQuestInfoText ReleaseTemporary idiom). The same-TU noinline growth-insert stand-in is what lets
+ // VC7.1 home push_back's empty tag over the live CCharString in the dead `code` slot (declared-only: frame 0x1C).
+-#include <new>
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_STLP_MAP_CCHARSTRING_LONG_CONSTFIND_SIZE_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CArray.h"
+ #include <stdlib.h>
+ struct IDirect3DPixelShader9;
+ struct IDirect3DDevice9;
+@@ -28,87 +36,18 @@ struct IDirect3DDevice9Vtbl {
+ };
+ struct IDirect3DDevice9 { IDirect3DDevice9Vtbl* lpVtbl; };
+ 
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);      // 0x0099EC30
+-    ~CCharString();                             // 0x0099EAE0
+-};
+ 
+ 
+ 
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-struct __true_type { __true_type() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector { // CArray<long>
+-public:
+-    _Tp* first; _Tp* last; _Tp* end_of_storage;
+-    vector() : first(0), last(0), end_of_storage(0) { }
+-    ~vector() { if (first) free(first); }
+-protected:
+-    void _M_insert_overflow(_Tp* where, const _Tp& value, const __true_type& tag, unsigned int count, bool noTail);   // 0x00440990
+-public:
+-    void push_back(const _Tp& value)
+-    {
+-        if (last != end_of_storage) {
+-            new (last) _Tp(value);
+-            ++last;
+-        }
+-        else
+-            _M_insert_overflow(last, value, __true_type(), 1, true);
+-    }
+-};
+-}
+ 
+ 
+-#pragma auto_inline(off)
+-// Same-TU stand-in for the STLport growth insert 0x00440990 (_M_insert_overflow): VC7.1 sees it never reads the tag.
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* where, const _Tp& value, const std::__true_type& tag, unsigned int count, bool noTail)
+-{
+-    unsigned long size = last - first;
+-    unsigned long len = size + (size > count ? size : count);
+-    long* start = (long*)operator new(len * sizeof(long));
+-    long* finish = start;
+-    for (long* p = first; p != where; ++p, ++finish)
+-        *finish = *p;
+-    for (unsigned long n = 0; n < count; ++n, ++finish)
+-        *finish = value;
+-    if (!noTail)
+-        for (long* p = where; p != last; ++p, ++finish)
+-            *finish = *p;
+-    if (first)
+-        free(first);
+-    first = start;
+-    last = finish;
+-    end_of_storage = start + len;
+-}
+-#pragma auto_inline(on)
+-
+-template<class T> class CArray : public std::vector<T, std::allocator<T> > { public:   // Fable's CArray over the STLport vector
+-    unsigned long Size() const { return (unsigned long)(this->last - this->first); }
+-    const T& operator[](unsigned long i) const { return this->first[i]; }
+-    const T* GetData() const { return Size() > 0 ? this->first : (const T*)this; }
+-};
+-
+-struct CNameIndexNode {                          // STLport _Rb_tree_node<pair<const CCharString, long>>
+-    long            color;
+-    CNameIndexNode* parent;
+-    CNameIndexNode* left;
+-    CNameIndexNode* right;
+-    CCharString     key;                         // +0x10
+-    long            index;                       // +0x14
+-};
+ 
+-struct CNameIndexMap {                           // map<CCharString, long>
+-    CNameIndexNode* header;                      // +0x00 end()
+-    unsigned long   count;
+-    unsigned long   compare;
+-    CNameIndexNode* find(const CCharString& name);   // 0x0042B467
+-    long GetIndex(const CCharString& name)
++struct CNameIndexMap : std::map<CCharString, long> {
++    long GetIndex(const CCharString& name) const
+     {
+-        CNameIndexNode* it = find(name);
+-        if (it != header)
+-            return it->index;
++        const_iterator it = find(name);
++        if (it != end())
++            return it->second;
+         return -1;
+     }
+ };
+@@ -157,9 +96,9 @@ private:                                        // private (Ego_r.pdb / FableWin
+ CPixelShader CShaderRenderManager::CreatePixelShader(const CArray<unsigned long>& code, const CArray<CCharString>& constNames, const CCharString& name)
+ {
+     IDirect3DPixelShader9* shader = 0;
+-    D3DDevice->lpVtbl->CreatePixelShader(D3DDevice, code.GetData(), &shader);
++    D3DDevice->lpVtbl->CreatePixelShader(D3DDevice, code.GetAsCArray(), &shader);
+     CArray<long> indices;
+-    for (unsigned long i = 0; i < constNames.Size(); ++i) {
++    for (unsigned long i = 0; i < constNames.size(); ++i) {
+         CCharString constName(constNames[i]);
+         long index = PSConstIndexMap.GetIndex(constName);
+         if (index != -1)
+diff --git a/rebuild/src/compiled/00/9d/CDefStringTable_AddString_009d4f90.cpp b/rebuild/src/compiled/00/9d/CDefStringTable_AddString_009d4f90.cpp
+index 4f7cd88e02..e2e09186d3 100644
+--- a/rebuild/src/compiled/00/9d/CDefStringTable_AddString_009d4f90.cpp
++++ b/rebuild/src/compiled/00/9d/CDefStringTable_AddString_009d4f90.cpp
+@@ -1,5 +1,5 @@
+ // CDefStringTable::AddString(const CCharString& text) -- return the stream offset of a string in the table, appending it (CRC word + NUL-terminated text) and recording it in the map when new; empty strings give -1
+-// Leaf: AddString
++// Leaf: ?AddString@CDefStringTable@@QAEJABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D4F90, length 204 bytes (+ int3 padding), `ret 4`.
+ // Callees: CDefStringTable::Unlock @ 0x009D4F10, the STLport map<CCharString,long> find (node result) @ 0x0042B467,
+ // CMemoryDataOutputStream size getter @ 0x00994B40 (`last - first`, catalog "CCreatureActionBase::GetFramesRemaining", a
+@@ -15,16 +15,12 @@
+ // the end); the CRC call's arguments come from two null-first CCharString accessors (length evaluated first, then the
+ // text with the "" fallback); the CRC is written through an inlined WriteULong whose parameter is homed in the dead
+ // `text` argument slot; the shared-string path returns the node's value straight from the find result.
+-class CCharStringData { public:
+-    char* Text;                                    // +0x00
+-    long Length;                                   // +0x04
+-};
+-extern const char g_emptyString[];                 // 0x0129AAF4 ""
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    long GetLength() const { return PStringData == 0 ? 0 : PStringData->Length; }
+-    const char* GetPString() const { return PStringData == 0 ? g_emptyString : PStringData->Text; }
+-};
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++typedef std::map<CCharString, long> CStringMap;
+ class CCRC {
+ public:
+     static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+@@ -58,21 +54,6 @@ private: public:                   // 0x18 bytes, vtable 0x0129A788
+     void WriteULong(unsigned long value) { Write(&value, 4); }
+ };
+ 
+-struct SStringNode {
+-    long Color;
+-    SStringNode* Parent;
+-    SStringNode* Left;
+-    SStringNode* Right;
+-    CCharString Key;                               // +0x10
+-    long Offset;                                   // +0x14
+-};
+-struct CStringMap {                                // STLport map<CCharString, long>
+-    SStringNode* Header;                           // +0x00
+-    unsigned long NodeCount;                       // +0x04
+-    unsigned long Compare;                         // +0x08
+-    SStringNode* find(const CCharString& key);     // 0x0042B467
+-    long& operator[](const CCharString& key);      // 0x00519230
+-};
+ 
+ extern unsigned char* g_pDefStringTableData;       // 0x013CA824
+ 
+@@ -96,15 +77,15 @@ long CDefStringTable::AddString(const CCharString& text)
+         return -1;
+     if (Locked)
+         Unlock();
+-    SStringNode* node = StringMap.find(text);
+-    if (node != StringMap.Header) {
++    CStringMap::iterator node = StringMap.find(text);
++    if (node != StringMap.end()) {
+         ++SharedCount;
+-        return node->Offset;
++        return node->second;
+     }
+     if (((CMemoryDataOutputStream*)&StringStream)->GetLength() == 0)
+         reinterpret_cast<CDataOutputStream*>(&(StringStream))->WriteRepeatedByte(0, 4);
+     long offset = ((CMemoryDataOutputStream*)&StringStream)->GetLength();
+-    StringStream.WriteULong(CCRC::Calc(0, text.GetPString(), text.GetLength()));
++    StringStream.WriteULong(CCRC::Calc(0, text.GetAsCharArray(), text.GetLength()));
+     StringStream.WriteNullTerminatedString(text);
+     StringMap[text] = offset;
+     ++StringCount;
+diff --git a/rebuild/src/compiled/00/9d/CDefStringTable_Unlock_009d4f10.cpp b/rebuild/src/compiled/00/9d/CDefStringTable_Unlock_009d4f10.cpp
+index 1cab76f475..12541fc178 100644
+--- a/rebuild/src/compiled/00/9d/CDefStringTable_Unlock_009d4f10.cpp
++++ b/rebuild/src/compiled/00/9d/CDefStringTable_Unlock_009d4f10.cpp
+@@ -1,5 +1,5 @@
+ // CDefStringTable::Unlock() -- leave the locked state: unless read-only, rebuild the name -> offset map from the string blob (each record: a 4-byte header, the characters and their terminator) and clear Locked
+-// Leaf: Unlock
++// Leaf: ?Unlock@CDefStringTable@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D4F10, length 119 bytes.
+ // Callees: CMemoryDataOutputStream::PeekData @ 0x00995E70 and ::GetLength @ 0x00994B40 on the stream at +0xc (the manifest's
+ // "CCreatureActionBase::GetFramesRemaining" for 0x00994B40 is propagated), CCharString::CCharString(const char*, long)
+@@ -10,21 +10,9 @@
+ // Shape: the two flag tests are early-outs; the stream sub-object is addressed once (`lea esi,[edi+0Ch]`); the blob base
+ // and size are fetched before the rotated `offset < size` loop (unsigned); each record's name is a scoped CCharString built
+ // at blob + offset + 4, its length read through the null-case-first accessor for the `+ 5` step.
+-class CCharStringData { public:
+-    const char*   m_pChars;                         // +0x00
+-    unsigned long m_length;                         // +0x04
+-};
+-class CCharString { public:
+-    CCharStringData* m_pStringData;
+-    CCharString(const char* text, long length);     // 0x0099EBF0
+-    ~CCharString();                                 // 0x0099EAE0
+-    unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
+-};
+-
+-struct CStringOffsetMap {                           // map<CCharString, long> (STLport, 12 bytes)
+-    unsigned char _tree[0xc];
+-    long& operator[](const CCharString& key);       // 0x00519230
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
+ 
+ class CMemoryDataOutputStream { public:
+     unsigned long GetLength() const;                        // 0x00994B40 ?GetLength@CMemoryDataOutputStream@@QBEKXZ (Ego_r / FableWin.pdb; naming wave 20)
+@@ -32,7 +20,7 @@ class CMemoryDataOutputStream { public:
+ };
+ 
+ struct CDefStringTable {
+-    CStringOffsetMap        StringMap;              // +0x00
++    std::map<CCharString, long> StringMap;            // +0x00
+     CMemoryDataOutputStream StringStream;           // +0x0c (24 bytes)
+     unsigned char           _stream[0x18 - sizeof(CMemoryDataOutputStream)];
+     unsigned long           StringCount;            // +0x24
+diff --git a/rebuild/src/compiled/00/9f/CProfileManager_CProfileManager_009f9020.cpp b/rebuild/src/compiled/00/9f/CProfileManager_CProfileManager_009f9020.cpp
+index 82385aec7e..4dfbe91b61 100644
+--- a/rebuild/src/compiled/00/9f/CProfileManager_CProfileManager_009f9020.cpp
++++ b/rebuild/src/compiled/00/9f/CProfileManager_CProfileManager_009f9020.cpp
+@@ -109,19 +109,17 @@ template <class _Tp, class _Alloc>
+ class _Rb_tree_base {
+ public:
+     typedef _Rb_tree_node<_Tp> _Node;
+-    ~_Rb_tree_base()
+-    {
+-        if (_M_header._M_data != 0)
+-            _M_header.deallocate(_M_header._M_data, 1);
+-    }
+     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+ };
+ 
+-template <class _Key, class _Value, class _Compare, class _Alloc>
++template <class _Pair> struct _Select1st;
++template <class _Key, class _Tp, class _Compare, class _Alloc> class map;
++template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+ class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+ public:
+     typedef _Rb_tree_node<_Value>* _Link_type;
+-    ~_Rb_tree() { clear(); }
++    template <class _K, class _T, class _C, class _A> friend class map;   // the inline bodies are in map below, so that this object holds no speed copy of the clears
++                                                                          // 0x00453607 and 0x0043027A and of the tree destructor 0x004302CD
+     protected:
+     _Rb_tree_node_base*& _M_root() const { return this->_M_header._M_data->_M_parent; }
+     public:
+@@ -134,16 +132,6 @@ public:
+     private:
+     void _M_erase(_Link_type __x);
+     public:
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase((_Link_type)_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+     unsigned int _M_node_count;
+     _Compare _M_key_compare;
+ };
+@@ -152,8 +140,23 @@ template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = all
+ class map {
+ public:
+     typedef pair<const _Key, _Tp> value_type;
+-    void clear() { _M_t.clear(); }
+-    _Rb_tree<_Key, value_type, _Compare, _Alloc> _M_t;
++    void clear()
++    {
++        if (_M_t._M_node_count != 0) {
++            _M_t._M_erase((_Rb_tree_node<value_type>*)_M_t._M_root());
++            _M_t._M_leftmost() = _M_t._M_header._M_data;
++            _M_t._M_root() = 0;
++            _M_t._M_rightmost() = _M_t._M_header._M_data;
++            _M_t._M_node_count = 0;
++        }
++    }
++    ~map()
++    {
++        clear();
++        if (_M_t._M_header._M_data != 0)
++            _M_t._M_header.deallocate(_M_t._M_header._M_data, 1);
++    }
++    _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _M_t;
+ };
+ 
+ template <class _Tp, class _Alloc = allocator<_Tp> >
+@@ -250,4 +253,4 @@ CProfileManager::~CProfileManager()
+     ProfileTree.clear();
+     IDToProfileName.clear();
+     ProfileNameToID.clear();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp b/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+index 110a8eca10..8b884d2122 100644
+--- a/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
++++ b/rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+@@ -47,6 +47,7 @@
+ #define FABLE_RETAIL_CUTSCENE_SPEED_SET_DTOR_PASS30
+ #define FABLE_RETAIL_CUTSCENE_SET_INSERT_PASS30
+ #define FABLE_RETAIL_CUTSCENE_SET_CONSTRUCTION_PASS30
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY   // the tree erase functions are called out of line (0x00CD29F0, 0x007ACC50, 0x00CD344A)
+ #include "stlport/fable_map.h"
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE
+@@ -97,6 +98,7 @@ typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsc
+ //   body would emit a differing 38-byte pick-any copy (destroy loop expanded; retail 35 bytes calls __destroy_aux 0x00CD2725), so this unit
+ //   declares it, as the landed 0x00D67890 does.
+ template<> std::vector<CScriptGameResourceObjectScriptedThingBase>::~vector();   // 0x00CD319B
++template<> std::vector<CScreenFilterSThingByPass>::~vector();                    // 0x00CD3C8B, for the same reason
+ 
+ CDefinitionManager* GFGetPDefinitionManager();                                   // 0x00CD3EF0
+ extern CGameScriptInterfaceBase* pDSTGame;                                        // 0x0143E8F8
+diff --git a/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22c0.cpp b/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22c0.cpp
+index eaefe16560..0b9a66d46c 100644
+--- a/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22c0.cpp
++++ b/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22c0.cpp
+@@ -1,19 +1,16 @@
+-#pragma optimize("s",on)
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-
+-class CLandscapeBackgroundPatch { public:
+-    int f0;
+-    int Parent;
+-    void* f8;
+-};
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx, unsigned int flags) {
+-    ((CCharString*)((char*)self + 4))->~CCharString();
+-    if (flags & 1) {
+-        operator delete(self);
+-    }
+-    return self;
+-}
+\ No newline at end of file
++// std::pair<const int, CCharString>::`scalar deleting destructor'(unsigned int flags) -- destroy the string, then operator delete when bit 0 is set
++// Leaf: ??_G?$pair@$$CBHVCCharString@@@std@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD22C0, 31 bytes, thiscall, `ret 4`; size TU
++// Identity: called with 0 by _M_erase 0x00CD29F0 of the map<int, CCharString> tree of RunCutsceneMacro 0x00CBFB7D. Form of the landed 0x004DBE39.
++// Fidelity: scaffolding, not retail: the helper below only makes this object emit the compiler-generated COMDAT. Never called.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++namespace {
++typedef std::pair<const int, CCharString> CIntStringPair;
++void EmitIntStringPairDeletingDestructor(CIntStringPair* member)
++{
++    member->~CIntStringPair();
++}
++}
+diff --git a/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625.cpp b/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625.cpp
+index 0ee64f86c9..4bba0c0487 100644
+--- a/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625.cpp
++++ b/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625.cpp
+@@ -1,32 +1,16 @@
+-#pragma optimize("s",on)
+-// Leaf: ?Destroy_range@@YIXPAUAnimPair@@0PAUAnimAlloc@@@Z
+-// Reconstruction of std::_Destroy_range<allocator<pair<unsigned long, CAnimationEntry>>>
+-// retail 0x00cd3625, __fastcall(first /*ecx*/, last /*edx*/, allocator* /*stack, ret 4*/)
++// std::__destroy_aux<CScreenFilterSThingByPass*>(first, last, const __false_type&) -- STLport 4.6 range destructor: run the CScriptThing destructor of each 16-byte element
++// Leaf: ??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD3625, size TU, `__fastcall`, `ret 4`.
++// Identity: called by ~vector<CScreenFilterSThingByPass> 0x00CD3C8B; stride 16 is that struct (CScriptThing +0x00, bool +0x0c), and the element destructor called is ~CScriptThing 0x004AA840.
++//   STLport template name: in no PDB (those builds use Dinkumware), so descriptive.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x00CD2725.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CScreenFilterSThingByPass.h"
++#pragma optimize("s", on)
+ 
+-class CAnimationEntry { public:
+-    // 12 bytes of members so the pair is 16 bytes total (key u32 + 12)
+-    unsigned long a;
+-    unsigned long b;
+-    unsigned long c;
+-    // destructor is the call target at 0x4aa840
+-    ~CAnimationEntry();
+-};
+-
+-struct AnimPair {
+-    unsigned long first;
+-    CAnimationEntry second;
+-};
+-
+-struct AnimAlloc {
+-    char dummy;
+-};
+-
+-// The element destroy helper (call [0x4aa840]); modeled as a __fastcall taking this in ecx.
+-void __fastcall DestroyPair(AnimPair* self);
+-
+-void __fastcall Destroy_range(AnimPair* first, AnimPair* last, AnimAlloc* al)
+-{
+-    (void)al;
+-    for (; first != last; ++first)
+-        DestroyPair(first);
+-}
+\ No newline at end of file
++template void __fastcall std::__destroy_aux<CScreenFilterSThingByPass*>(CScreenFilterSThingByPass* first, CScreenFilterSThingByPass* last, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/cd/Rbtree_Merase_00cd29f0.cpp b/rebuild/src/compiled/00/cd/Rbtree_Merase_00cd29f0.cpp
+index 0500e48a12..7315e03a30 100644
+--- a/rebuild/src/compiled/00/cd/Rbtree_Merase_00cd29f0.cpp
++++ b/rebuild/src/compiled/00/cd/Rbtree_Merase_00cd29f0.cpp
+@@ -1,15 +1,15 @@
+-// _Rb_tree::_M_erase(_Rb_tree_node* x) -- STLport red-black tree erase without rebalancing for map<long, CCharString>: free the subtree under x (right subtrees recursively, left children iteratively), destroying each value
++// _Rb_tree::_M_erase(_Rb_tree_node* x) -- STLport red-black tree erase without rebalancing for map<int, CCharString>: free the subtree under x (right subtrees recursively, left children iteratively), destroying each value
+ #pragma optimize("s", on)
+ #ifdef _MSC_VER
+ #pragma inline_recursion(on)
+ #endif
+-// Leaf: ?_M_erase@
++// Leaf: ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD29F0, 129 bytes, `__fastcall` (tree in ecx, the node on the stack: `ret 4`);
+-//   callers: its clear() @ 0x00CD2DDC (landed as CTCCarryable::OnKill_00cd2ddc), the tree destructor @ 0x00CD3211.
++//   callers: its clear() @ 0x00CD2DDC, the tree destructor @ 0x00CD3211.
+ // Label: the catalog name "CLandscapeBackgroundPatch_DestroyRecursiveTree" is descriptive; the body is the STLport `_Rb_tree<...>::_M_erase` instantiation
+ //   (node: colour +0, parent +4, left +8, right +0xC, value +0x10).
+-// Callees: itself (the innermost right subtree), the pair's scalar deleting destructor @ 0x00CD22C0 called with 0 (catalogued as CLandscapeBackgroundPatch::`vector deleting destructor'), free @ 0x00BFEA14 (the nodes).
+-// Value: its pair<const long, CCharString> has an implicit destructor that VC7.1 reaches through `??_G(0)` (`push 0 ; call`) for a trivial first member; the ??_G destroys the string at +4.
++// Callees: itself (the innermost right subtree), the pair's scalar deleting destructor @ 0x00CD22C0 called with 0, free @ 0x00BFEA14 (the nodes).
++// Value: its pair<const int, CCharString> has an implicit destructor that VC7.1 reaches through `??_G(0)` (`push 0 ; call`) for a trivial first member; the ??_G destroys the string at +4.
+ // Shape: the STLport 4.6 `_Rb_tree::_M_erase` (_tree.c) as written, in a size TU with `#pragma inline_recursion(on)`:
+ //   VC7.1 expands the right-subtree recursion twice inside the out-of-line copy (three nested loops; the innermost
+ //   level calls this function). The expansion count is set by the inline budget: with the real allocator chain
+@@ -85,5 +85,5 @@ void _Rb_tree<K, V, KoV, C, A>::_M_erase(_Link_type x)    // erase without rebal
+         x = y;
+     }
+ }
+-template class _Rb_tree<long, pair<const long, CCharString>, _Select1st<pair<const long, CCharString> >, less<long>, allocator<pair<const long, CCharString> > >;
+-}
+\ No newline at end of file
++template class _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>, allocator<pair<const int, CCharString> > >;
++}
+diff --git a/rebuild/src/compiled/00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_Rbtree_00cd3211.cpp b/rebuild/src/compiled/00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_Rbtree_00cd3211.cpp
+index 8d318d2cc1..7e793b54dd 100644
+--- a/rebuild/src/compiled/00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_Rbtree_00cd3211.cpp
++++ b/rebuild/src/compiled/00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_Rbtree_00cd3211.cpp
+@@ -1,10 +1,10 @@
+-// _Rb_tree<long,pair<const long,CCharString>,...>::~_Rb_tree() -- STLport map<long,CCharString> tree destructor: clear(), then free the header node
+-// Leaf: ??1?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@XZ
++// _Rb_tree<int,pair<const int,CCharString>,...>::~_Rb_tree() -- STLport map<int,CCharString> tree destructor: clear(), then free the header node
++// Leaf: ??1?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CD3211, 23 bytes, thiscall, size TU (pragma optimize s):
+ //   `push esi ; mov esi,ecx ; call clear ; mov esi,[esi] ; test esi,esi ; je ; push esi ; call free ; pop ecx` --
+ //   ~_Rb_tree_base's `_M_header.deallocate(_M_header._M_data, 1)` through allocator::deallocate's null test.
+ // Identity (sweep1, 2026-10-25; FINDINGS chunk 452 / hand452 README: the landed "CActiveFile::OnReadFinished" row is the tree ~_Rb_tree):
+-//   callees clear 0x00CD2DDC (renamed this pass from CTCCarryable::OnKill), free 0x00BFEA14; callers ~map<long,CCharString> 0x00CD3677 (a bare `jmp 0x00CD3211`) and a stack map at [ebp-0xC] destroyed at 0x00CD1E94.
++//   callees clear 0x00CD2DDC (renamed this pass from CTCCarryable::OnKill), free 0x00BFEA14; callers ~map<int,CCharString> 0x00CD3677 (a bare `jmp 0x00CD3211`) and a stack map at [ebp-0xC] destroyed at 0x00CD1E94.
+ //   Node {colour +0, parent +4, left +8, right +0xC}; tree {header +0, node count +4, compare +8}: STLport 4.6 _tree.h,
+ //   the same model as the landed _M_erase rows of this TU (reloc_bindings names them ?_M_erase@?$_Rb_tree@...@std@@).
+ #pragma optimize("s", on)
+@@ -84,5 +84,5 @@ std::_Rb_tree<K, V, KoV, C, A>::~_Rb_tree()            // _tree.h: clear(), then
+     clear();
+ }
+ namespace std {
+-template _Rb_tree<long, pair<const long, CCharString>, _Select1st<pair<const long, CCharString> >, less<long>, allocator<pair<const long, CCharString> > >::~_Rb_tree();
++template _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>, allocator<pair<const int, CCharString> > >::~_Rb_tree();
+ }
+diff --git a/rebuild/src/compiled/00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_clear_00cd2ddc.cpp b/rebuild/src/compiled/00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_clear_00cd2ddc.cpp
+index 2c148b2b79..f45c2d93d0 100644
+--- a/rebuild/src/compiled/00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_clear_00cd2ddc.cpp
++++ b/rebuild/src/compiled/00/cd/STLRbtreelongpairlongconstCCharStringSelect1stpairlongconstCCharStringlesslongal_clear_00cd2ddc.cpp
+@@ -1,10 +1,10 @@
+-// _Rb_tree<long,pair<const long,CCharString>,...>::clear() -- STLport map<long,CCharString> clear: erase every node, then reset the header to the empty state
+-// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAEXXZ
++// _Rb_tree<int,pair<const int,CCharString>,...>::clear() -- STLport map<int,CCharString> clear: erase every node, then reset the header to the empty state
++// Leaf: ?clear@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CD2DDC, 41 bytes, thiscall, size TU (pragma optimize s):
+ //   `push esi ; mov esi,ecx ; cmp [esi+4],0 ; je ; mov eax,[esi] ; push [eax+4] ; call _M_erase ; [eax+8] = header ;
+ //   [eax+4] = 0 ; [eax+0xC] = header ; [esi+4] = 0` -- the header pointer is reloaded for each store (the stores go through it).
+ // Identity (sweep1, 2026-10-25; FINDINGS chunk 452 / hand452 README: the landed "CTCCarryable::OnKill" row is the tree clear):
+-//   callees 0x00CD29F0 (the map<long,CCharString> _M_erase, landed Rbtree_Merase_00cd29f0); callers its tree destructor 0x00CD3211 (call at 0x00CD3214, the only caller).
++//   callees 0x00CD29F0 (the map<int,CCharString> _M_erase, landed Rbtree_Merase_00cd29f0); callers its tree destructor 0x00CD3211 (call at 0x00CD3214, the only caller).
+ //   Node {colour +0, parent +4, left +8, right +0xC}; tree {header +0, node count +4, compare +8}: STLport 4.6 _tree.h,
+ //   the same model as the landed _M_erase rows of this TU (reloc_bindings names them ?_M_erase@?$_Rb_tree@...@std@@).
+ #pragma optimize("s", on)
+@@ -90,5 +90,5 @@ void std::_Rb_tree<K, V, KoV, C, A>::clear()           // _tree.h
+     }
+ }
+ namespace std {
+-template void _Rb_tree<long, pair<const long, CCharString>, _Select1st<pair<const long, CCharString> >, less<long>, allocator<pair<const long, CCharString> > >::clear();
++template void _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>, allocator<pair<const int, CCharString> > >::clear();
+ }
+diff --git a/rebuild/src/compiled/00/cd/stdvectorCScreenFilterSThingByPassstdallocatorCScreenFilterSThingByPass_vector_00cd3c8b.cpp b/rebuild/src/compiled/00/cd/stdvectorCScreenFilterSThingByPassstdallocatorCScreenFilterSThingByPass_vector_00cd3c8b.cpp
+index 963ca16a69..9348b2b2f2 100644
+--- a/rebuild/src/compiled/00/cd/stdvectorCScreenFilterSThingByPassstdallocatorCScreenFilterSThingByPass_vector_00cd3c8b.cpp
++++ b/rebuild/src/compiled/00/cd/stdvectorCScreenFilterSThingByPassstdallocatorCScreenFilterSThingByPass_vector_00cd3c8b.cpp
+@@ -1,16 +1,17 @@
++// std::vector<CScreenFilterSThingByPass>::~vector() -- destroy the elements through the out-of-line __destroy_aux, then free the block
++// Leaf: ??1?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD3C8B, 35 bytes, thiscall, size TU.
++// Name: Ego_r.pdb and FableWin.pdb; RunCutsceneMacro 0x00CBFB7D binds it here for its screen filter list.
++// Callees: the range destructor std::__destroy_aux<CScreenFilterSThingByPass*> 0x00CD3625, free 0x00BFEA14.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x00CD319B.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CScreenFilterSThingByPass.h"
+ #pragma optimize("s", on)
+-// Leaf: OnReadFinished
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-extern void __fastcall AutoTinyFinishRead_00cd3625(void* resource, void* reader, char* status);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_00cd3625(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++
++template std::vector<CScreenFilterSThingByPass>::~vector();
+diff --git a/rebuild/tests/00/45/CTCCarryable_OnKill_00453607_test.cpp b/rebuild/tests/00/45/CTCCarryable_OnKill_00453607_test.cpp
+index a77e4c87a6..5a1a0023ae 100644
+--- a/rebuild/tests/00/45/CTCCarryable_OnKill_00453607_test.cpp
++++ b/rebuild/tests/00/45/CTCCarryable_OnKill_00453607_test.cpp
+@@ -1,35 +1,44 @@
++// Behaviour test for 0x00453607 std::_Rb_tree<long, pair<const long, CCharString>, ...>::clear: a filled tree is erased from its root and the header goes back to the
++// empty state; an empty tree is left alone.
+ #include <cstdio>
+-struct Node {
+-    void* pad0;
+-    void* data;
+-    Node* next;
+-    Node* prev;
++
++struct CTreeNode {
++    char color;
++    CTreeNode* parent;                              // the header's parent is the root
++    CTreeNode* left;
++    CTreeNode* right;
+ };
+-class CTCCarryable { public:
+-    Node* head;
+-    int count;
++
++static int g_eraseCalls = 0;
++static CTreeNode* g_erased = 0;
++
++struct CStringTree {
++    CTreeNode* _M_header;
++    unsigned int _M_node_count;
++    void _M_erase(CTreeNode* x) { ++g_eraseCalls; g_erased = x; }     // 0x00451B4B
++    void clear()
++    {
++        if (_M_node_count != 0) {
++            _M_erase(_M_header->parent);
++            _M_header->left = _M_header;
++            _M_header->parent = 0;
++            _M_header->right = _M_header;
++            _M_node_count = 0;
++        }
++    }
+ };
+-void* g_freed = (void*)0;
+-void __stdcall FreeNode_00451b4b(void* data){ g_freed = data; }
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
++
++int main()
+ {
+-    if (self->count != 0) {
+-        Node* n = self->head;
+-        FreeNode_00451b4b(n->data);
+-        n = self->head; n->next = n;
+-        n = self->head; n->data = 0;
+-        n = self->head; n->prev = n;
+-        self->count = 0;
+-    }
+-}
+-int main(){
+-    Node node; node.pad0=(void*)1; node.data=(void*)0x1234; node.next=(Node*)7; node.prev=(Node*)9;
+-    CTCCarryable c; c.head=&node; c.count=5;
+-    CTCCarryable_OnKill(&c);
+-    if (c.count!=0){ std::printf("FAIL count\n"); return 1; }
+-    if (g_freed!=(void*)0x1234){ std::printf("FAIL freed\n"); return 1; }
+-    if (node.next!=&node || node.prev!=&node){ std::printf("FAIL links\n"); return 1; }
+-    if (node.data!=(void*)0){ std::printf("FAIL data\n"); return 1; }
++    CTreeNode root = { 1, 0, 0, 0 };
++    CTreeNode header = { 0, &root, &root, &root };
++    CStringTree tree = { &header, 5 };
++    tree.clear();
++    if (tree._M_node_count != 0) { std::printf("FAIL count\n"); return 1; }
++    if (g_eraseCalls != 1 || g_erased != &root) { std::printf("FAIL erase\n"); return 1; }
++    if (header.left != &header || header.right != &header || header.parent != 0) { std::printf("FAIL header\n"); return 1; }
++    tree.clear();
++    if (g_eraseCalls != 1) { std::printf("FAIL empty\n"); return 1; }
+     std::printf("CTCCarryable_00453607_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b_test.cpp b/rebuild/tests/00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b_test.cpp
+index ec97bb1485..3fadf71cc4 100644
+--- a/rebuild/tests/00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b_test.cpp
++++ b/rebuild/tests/00/45/LTextTreeWalkThrough_BuildTreeArray_00451b4b_test.cpp
+@@ -1,73 +1,59 @@
++// Behaviour test for 0x00451B4B std::_Rb_tree<long, pair<const long, CCharString>, ...>::_M_erase: the right subtree by recursion, the left one by iteration;
++// every node's value is destroyed once and its block freed once, without rebalancing.
+ #include <cstdio>
+ #include <cstdlib>
+ 
+ static int g_destroyCount = 0;
+ static int g_freeCount = 0;
+ 
+-struct CInner {
+-    int marker;
+-    void Destroy(int flag);
++struct CMapValue {                                  // pair<const long, CCharString>
++    long key;
++    void* text;
++    void Destroy() { ++g_destroyCount; }
+ };
+ 
+-struct CTextTreeNode {
+-    char pad0[8];
+-    CTextTreeNode* next;    // +0x8
+-    CTextTreeNode* child;   // +0xc
+-    CInner inner;           // +0x10
++struct CTreeNode {
++    char color;
++    CTreeNode* parent;                              // +0x04
++    CTreeNode* left;                                // +0x08
++    CTreeNode* right;                               // +0x0c
++    CMapValue value;                                // +0x10
+ };
+ 
+-extern "C" void __cdecl FreeTreeNode(void* p);
+-
+-class LTextTreeWalkThrough {
+-public:
+-    void BuildTreeArray(CTextTreeNode* node);
++static void FreeTreeNode(void* p) { ++g_freeCount; std::free(p); }
++
++struct CStringTree {
++    void _M_erase(CTreeNode* x)
++    {
++        while (x != 0) {
++            _M_erase(x->right);
++            CTreeNode* y = x->left;
++            x->value.Destroy();
++            FreeTreeNode(x);
++            x = y;
++        }
++    }
+ };
+ 
+-void CInner::Destroy(int flag) {
+-    (void)flag;
+-    g_destroyCount++;
+-}
+-
+-extern "C" void __cdecl FreeTreeNode(void* p) {
+-    g_freeCount++;
+-    std::free(p);
+-}
+-
+-void LTextTreeWalkThrough::BuildTreeArray(CTextTreeNode* node)
++static CTreeNode* mk(CTreeNode* left, CTreeNode* right)
+ {
+-    while (node) {
+-        this->BuildTreeArray(node->child);
+-        CTextTreeNode* nxt = node->next;
+-        node->inner.Destroy(0);
+-        FreeTreeNode(node);
+-        node = nxt;
+-    }
+-}
+-
+-static CTextTreeNode* mk(CTextTreeNode* next, CTextTreeNode* child) {
+-    CTextTreeNode* n = (CTextTreeNode*)std::calloc(1, sizeof(CTextTreeNode));
+-    n->next = next;
+-    n->child = child;
++    CTreeNode* n = (CTreeNode*)std::calloc(1, sizeof(CTreeNode));
++    n->left = left;
++    n->right = right;
+     return n;
+ }
+ 
+-int main() {
+-    // Build a small tree:
+-    //   root -> next -> (null)
+-    //   root has child -> grandchild
+-    // Total nodes: root, sibling, child, grandchild = 4
+-    CTextTreeNode* grandchild = mk(0, 0);
+-    CTextTreeNode* child = mk(0, grandchild);
+-    CTextTreeNode* sibling = mk(0, 0);
+-    CTextTreeNode* root = mk(sibling, child);
+-
+-    LTextTreeWalkThrough walker;
+-    walker.BuildTreeArray(root);
++int main()
++{
++    CStringTree tree;
++    tree._M_erase(0);
++    if (g_freeCount != 0 || g_destroyCount != 0) { std::printf("FAIL empty\n"); return 1; }
+ 
++    tree._M_erase(mk(mk(0, 0), mk(0, mk(0, 0))));   // root, a left child, a right child with a right child of its own
+     if (g_freeCount == 4 && g_destroyCount == 4) {
+         std::printf("LTextTreeWalkThrough_00451b4b_TEST PASS\n");
+         return 0;
+     }
+     std::printf("FAIL free=%d destroy=%d\n", g_freeCount, g_destroyCount);
+     return 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/66/CThingPlayerCreature_vfunc71_00666850_test.cpp b/rebuild/tests/00/66/CThingPlayerCreature_vfunc71_00666850_test.cpp
+index 0120b39e95..80c2e36ea6 100644
+--- a/rebuild/tests/00/66/CThingPlayerCreature_vfunc71_00666850_test.cpp
++++ b/rebuild/tests/00/66/CThingPlayerCreature_vfunc71_00666850_test.cpp
+@@ -1,4 +1,4 @@
+-// Behaviour test for 00666850: body copied from src/00666850.cpp (CThingPlayerCreature::vfunc_71), callees stubbed.
++// Behaviour test for 0x00666850 CThingCreatureBase::GetPhonemeAnim: a model of the function with its callees stubbed. The map keys are numbers here, phoneme names in the game.
+ #include <cstdio>
+ #include <cstring>
+ static int fails = 0;
+@@ -12,7 +12,7 @@ struct SSubDefMapNode {
+     void*           m_pValue;
+ };
+ static SSubDefMapNode g_nodes[3]; static SSubDefMapNode g_head; static int g_findCalls = 0;
+-struct CSubDefMap {
++struct CPhonemeAnimMap {
+     SSubDefMapNode* m_pHead;
+     SSubDefMapNode* find(long key) { ++g_findCalls; for (int i = 0; i < 3; ++i) if (g_nodes[i].m_key == key) return &g_nodes[i]; return m_pHead; }
+     SSubDefMapNode* end() const { return m_pHead; }
+@@ -23,19 +23,19 @@ struct CSubDef {
+     virtual void Destroy() { ++g_destroyed; }
+     long          m_refCount;
+     unsigned char _pad08[0x58];
+-    CSubDefMap    m_map;
++    CPhonemeAnimMap    m_map;
+ };
+-template <class T> class CDefPointer { public:
++template <class T> struct SDefPointerModel {
+     T* m_pDef;
+-    CDefPointer() : m_pDef(0) {}
+-    ~CDefPointer() { if (m_pDef) { if (--m_pDef->m_refCount == 0) m_pDef->Destroy(); } }
++    SDefPointerModel() : m_pDef(0) {}
++    ~SDefPointerModel() { if (m_pDef) { if (--m_pDef->m_refCount == 0) m_pDef->Destroy(); } }
+     T* operator->() const { return m_pDef; }
+ };
+ static CSubDef* g_subDef = 0; static int g_getSubDef = 0;
+-class CDefClassBase { public:
+-    bool GetSubDef(CDefPointer<CSubDef>* out);
++struct SBaseDefModel {
++    bool GetSubDef(SDefPointerModel<CSubDef>* out);
+ };
+-bool CDefClassBase::GetSubDef(CDefPointer<CSubDef>* out)
++bool SBaseDefModel::GetSubDef(SDefPointerModel<CSubDef>* out)
+ {
+     ++g_getSubDef;
+     if (!g_subDef)
+@@ -44,17 +44,17 @@ bool CDefClassBase::GetSubDef(CDefPointer<CSubDef>* out)
+     out->m_pDef = g_subDef;
+     return true;
+ }
+-class CThingPlayerCreature { public:
++struct SPhonemeAnimCreature {
+     unsigned char               _pad00[0x70];
+-    CDefClassBase*              PBaseDef;
+-    void* vfunc_71(long key);
++    SBaseDefModel*              PBaseDef;
++    void* GetPhonemeAnim(long key);
+ };
+-void* CThingPlayerCreature::vfunc_71(long key)
++void* SPhonemeAnimCreature::GetPhonemeAnim(long key)
+ {
+-    CDefPointer<CSubDef> subDef;
++    SDefPointerModel<CSubDef> subDef;
+     PBaseDef->GetSubDef(&subDef);
+     CSubDef* def = subDef.m_pDef;
+-    CSubDefMap* map = &def->m_map;
++    CPhonemeAnimMap* map = &def->m_map;
+     SSubDefMapNode* it = map->find(key);
+     void* result = it != map->end() ? it->m_pValue : 0;
+     if (--def->m_refCount == 0) def->Destroy();
+@@ -63,13 +63,13 @@ void* CThingPlayerCreature::vfunc_71(long key)
+ }
+ int main()
+ {
+-    static CSubDef sub; static CDefClassBase base; static int values[3];
++    static CSubDef sub; static SBaseDefModel base; static int values[3];
+     sub.m_refCount = 1; sub.m_map.m_pHead = &g_head; g_subDef = &sub;
+     for (int i = 0; i < 3; ++i) { g_nodes[i].m_key = 10 + i; g_nodes[i].m_pValue = &values[i]; }
+-    CThingPlayerCreature pc; memset(&pc, 0, sizeof(pc)); pc.PBaseDef = &base;
+-    CHECK(pc.vfunc_71(11) == &values[1]); CHECK(g_getSubDef == 1 && g_findCalls == 1); CHECK(sub.m_refCount == 1 && g_destroyed == 0);
+-    CHECK(pc.vfunc_71(99) == 0); CHECK(sub.m_refCount == 1);
+-    sub.m_refCount = 0; CHECK(pc.vfunc_71(12) == &values[2]); CHECK(g_destroyed == 1 && sub.m_refCount == 0);
++    SPhonemeAnimCreature pc; memset(&pc, 0, sizeof(pc)); pc.PBaseDef = &base;
++    CHECK(pc.GetPhonemeAnim(11) == &values[1]); CHECK(g_getSubDef == 1 && g_findCalls == 1); CHECK(sub.m_refCount == 1 && g_destroyed == 0);
++    CHECK(pc.GetPhonemeAnim(99) == 0); CHECK(sub.m_refCount == 1);
++    sub.m_refCount = 0; CHECK(pc.GetPhonemeAnim(12) == &values[2]); CHECK(g_destroyed == 1 && sub.m_refCount == 0);
+     if (fails == 0) printf("00666850_TEST PASS\n"); else printf("00666850_TEST FAIL\n");
+     return fails;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625_test.cpp b/rebuild/tests/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625_test.cpp
+index 8cdeb2e13d..a2bcc649f2 100644
+--- a/rebuild/tests/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625_test.cpp
++++ b/rebuild/tests/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd3625_test.cpp
+@@ -1,54 +1,41 @@
++// Behaviour test for 0x00CD3625 std::__destroy_aux<CScreenFilterSThingByPass*>: every element of [first, last) has its CScriptThing destroyed once, in order.
++// Links with the row's object: the template is declared only, and the destructor that the row calls (0x004AA840) is the counting stub below.
+ #include <cstdio>
+ 
+-class CAnimationEntry { public:
+-    unsigned long a;
+-    unsigned long b;
+-    unsigned long c;
+-    ~CAnimationEntry();
+-};
+-
+-struct AnimPair {
+-    unsigned long first;
+-    CAnimationEntry second;
+-};
+-
+-struct AnimAlloc { char dummy; };
+-
+ static int g_destroyCount = 0;
+-
+-void __fastcall DestroyPair(AnimPair* self);
+-
+-void __fastcall Destroy_range(AnimPair* first, AnimPair* last, AnimAlloc* al);
+-
+-// provide the helper for the standalone link
+-void __fastcall DestroyPair(AnimPair* self)
+-{
+-    self->first = 0xDEAD;
+-    ++g_destroyCount;
++static void* g_destroyed[8];
++
++#define FABLE_TEST_LINK_SUBJECT
++#define FABLE_TEST_FIREHEART_VILLAGER_PASS33                           // CScriptThing without its table: the stub destructor stores no vftable
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CScreenFilterSThingByPass.h"
++CBaseClass::~CBaseClass() { }
++CScriptThing::~CScriptThing() { g_destroyed[g_destroyCount++ & 7] = this; }
++
++namespace std {
++struct __false_type { };
++template <class _ForwardIterator> void __fastcall __destroy_aux(_ForwardIterator first, _ForwardIterator last, const __false_type&);
+ }
+ 
+-// CAnimationEntry dtor is referenced only by declaration; provide a stub
+-CAnimationEntry::~CAnimationEntry() {}
+-
+ int main()
+ {
+-    AnimPair arr[4];
+-    for (int i = 0; i < 4; ++i) arr[i].first = (unsigned long)(i + 1);
+-
+-    AnimAlloc al;
+-    Destroy_range(arr, arr + 4, &al);
++    static unsigned long storage[4][4];                                // four 16-byte elements
++    CScreenFilterSThingByPass* things = (CScreenFilterSThingByPass*)storage;
++    std::__false_type tag;
+ 
+-    bool ok = (g_destroyCount == 4);
+-    for (int i = 0; i < 4; ++i) if (arr[i].first != 0xDEAD) ok = false;
++    std::__destroy_aux<CScreenFilterSThingByPass*>(things, things + 4, tag);
++    bool ok = g_destroyCount == 4;
++    for (int i = 0; i < 4; ++i)
++        if (g_destroyed[i] != &things[i]) ok = false;
+ 
+-    // empty-range case
+-    g_destroyCount = 0;
+-    Destroy_range(arr, arr, &al);
++    g_destroyCount = 0;                                                // an empty range destroys nothing
++    std::__destroy_aux<CScreenFilterSThingByPass*>(things, things, tag);
+     if (g_destroyCount != 0) ok = false;
+ 
+-    if (sizeof(AnimPair) != 16) ok = false;
+-
+     if (ok) printf("DESTROY_RANGE_OK\n");
+     else printf("DESTROY_RANGE_FAIL count=%d\n", g_destroyCount);
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/cd/stdvectorCScreenFilterSThingByPassstdallocatorCScreenFilterSThingByPass_vector_00cd3c8b_test.cpp b/rebuild/tests/00/cd/stdvectorCScreenFilterSThingByPassstdallocatorCScreenFilterSThingByPass_vector_00cd3c8b_test.cpp
+index 88a0f4819d..907bfba115 100644
+--- a/rebuild/tests/00/cd/stdvectorCScreenFilterSThingByPassstdallocatorCScreenFilterSThingByPass_vector_00cd3c8b_test.cpp
++++ b/rebuild/tests/00/cd/stdvectorCScreenFilterSThingByPassstdallocatorCScreenFilterSThingByPass_vector_00cd3c8b_test.cpp
+@@ -1,47 +1,35 @@
++// Behaviour test for 0x00CD3C8B std::vector<CScreenFilterSThingByPass>::~vector(): the range [start, finish) goes to the range destructor 0x00CD3625, then the
++// block is freed, unless there is none.
+ #include <cstdio>
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
++
++struct SFilterThing { unsigned long words[4]; };                       // 16 bytes, the size of CScreenFilterSThingByPass
++
++static int g_destroyCalls = 0, g_freeCalls = 0;
++static void *g_first = 0, *g_last = 0, *g_freed = 0;
++
++static void destroy_aux(SFilterThing* first, SFilterThing* last) { ++g_destroyCalls; g_first = first; g_last = last; }
++static void free_block(void* block) { ++g_freeCalls; g_freed = block; }
++
++struct CThingVector {
++    SFilterThing *_M_start, *_M_finish, *_M_end_of_storage;
++    CThingVector(SFilterThing* start, SFilterThing* finish) : _M_start(start), _M_finish(finish), _M_end_of_storage(finish) {}
++    ~CThingVector()
++    {
++        destroy_aux(_M_start, _M_finish);
++        if (_M_start != 0)
++            free_block(_M_start);
++    }
+ };
+-static int g_AutoTinyFinishReadCalls = 0;
+-static int g_AutoTinyReleaseResourceCalls = 0;
+-static void* g_AutoTinyFinishedResource = 0;
+-static void* g_AutoTinyFinishedReader = 0;
+-void __fastcall AutoTinyFinishRead_00cd3625(void* resource, void* reader, char* status)
+-{
+-    ++g_AutoTinyFinishReadCalls;
+-    g_AutoTinyFinishedResource = resource;
+-    g_AutoTinyFinishedReader = reader;
+-    *status = 1;
+-}
+-void __cdecl AutoTinyReleaseResource(void*)
+-{
+-    ++g_AutoTinyReleaseResourceCalls;
+-}
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_00cd3625(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        AutoTinyReleaseResource(self->resource);
+-}
++
+ int main()
+ {
+-    int resource = 0;
+-    int reader = 0;
+-    AutoTinyActiveFile present = {&resource, &reader};
+-    OnReadFinished(&present);
+-    if (g_AutoTinyFinishReadCalls != 1 ||
+-        g_AutoTinyReleaseResourceCalls != 1 ||
+-        g_AutoTinyFinishedResource != &resource ||
+-        g_AutoTinyFinishedReader != &reader)
++    static SFilterThing things[3];
++    { CThingVector filled(things, things + 3); }
++    if (g_destroyCalls != 1 || g_first != things || g_last != things + 3 || g_freeCalls != 1 || g_freed != things)
+         return 1;
+-    AutoTinyActiveFile absent = {0, &reader};
+-    OnReadFinished(&absent);
+-    if (g_AutoTinyFinishReadCalls != 2 ||
+-        g_AutoTinyReleaseResourceCalls != 1)
++    { CThingVector empty(0, 0); }
++    if (g_destroyCalls != 2 || g_first != 0 || g_last != 0 || g_freeCalls != 1)
+         return 1;
+     std::printf("AUTO_TINY_00cd3c8b_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

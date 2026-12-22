@@ -3124,3 +3124,8 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_SH_MORPHS, 21 rows, 22 tracker moves, no header edit, four Option S rows on 0x0071DE80. Full gate PASS at 49b94083e8, kit_tests 21 rows, 0 not PASS.
   B's separate review on current FullDecomp (b7a3c6f181): 21 of 21 rows recompiled, all MATCH or RELOCATION_MATCH, no differing copy of a home in any of them.
   Please look at: 0x005BA48A and 0x006CABA0 turn from strong to pick-any (one differing copy at HEAD in 0x00BEEDA0, not referred to, after the home: DIFFCOPY_OK.txt); two table lines that repeat another one apart from the ?A0x digits are left out (README, "Table lines").
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_PLACEMENT_2, 19 rows, 7 tracker moves, no header edit, no Option S. Full gate PASS at 7b3722b940, kit_tests 19 rows, 0 not PASS.
+  B's separate review on current FullDecomp (b7a3c6f181): 19 of 19 rows recompiled, all RELOCATION_MATCH; no row gains a differing copy, 0x00CBFB7D loses four (62 to 58), 0x0098A9A0, 0x005BEB57 and 0x00666850 lose one each.
+  Please look at: the _M_erase name of the `long` tree moves from 0x00CD29F0 to 0x00451B4B inside the kit (README, "The name that changes owner"; built with a private copy of respell_batch.py that allows it only when every binder at the old address gives the name up in the same build); 0x004509D9 and 0x00CD22C0 go from written functions to compiler-generated ones (four conditions with the PDB flags); one hand-written RESIDUAL_OK line (0x00453607); eleven unreferenced differing copies of 0x0042BEF2 (DIFFCOPY_OK.txt).
+  Left for later kits: GetSubDef<CCreatureDef> 0x00485815 is strong in 25 landed rows (list in the README); 0x00519230 needs a new opt-in.
