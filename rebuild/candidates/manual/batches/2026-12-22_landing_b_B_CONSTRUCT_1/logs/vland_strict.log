@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0076eb00   RELOCATION_MATCH PASS   InitialiseTrails
+007704a0   WARN RELOC_NAME: ?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ -> 007701c0 labelled 'CRetailVector_SPairCMember_0099eae08::~CRetailVector_SPairCMember_0099eae08'
+007704a0   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 2
+  0076eb00 RELOCATION_MATCH CTCWeaponTrail::?InitialiseTrails@CTCWeaponTrail@@AAEXXZ
+  007704a0 RELOCATION_MATCH std::vector<pair<CCharString,CCharString> >::?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V1@@2@ABU32@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+0076f700   RELOCATION_MATCH PASS   __uninitialized_copy
+00f26e60   RELOCATION_MATCH PASS   vector
+
+WINS: 2
+  0076f700 RELOCATION_MATCH std::??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00ABU__false_type@0@@Z
+  00f26e60 RELOCATION_MATCH std::vector<CHeroSoulsWaveDef,std::allocator<CHeroSoulsWaveDef>>::??0?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV01@@Z
+addr       parity           behav  name
+007701c0   WARN STANDIN_LEAF ?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ (catalog CRetailVector_SPairCMember_0099eae08::~CRetailVector_SPairCMember_0099eae08; names another function)
+007701c0   RELOCATION_MATCH PASS   ~CRetailVector_SPairCMember_0099eae08
+
+WINS: 1
+  007701c0 RELOCATION_MATCH CRetailVector_SPairCMember_0099eae08::?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ

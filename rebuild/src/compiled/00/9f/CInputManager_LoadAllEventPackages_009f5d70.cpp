@@ -19,10 +19,13 @@
 // lane schedules the `this` home store after the header Read and the state-0 store after `push esi`); EH frame (state
 // -1 at entry); the try block starts at function entry, so `this` is spilled to [ebp-14h]
 // right after the prologue for the catch continuation; GetLength is called before GetPosition (right operand
-// first) and kept in ebx. Read, GetPosition, GetLength and push_back are declared non-throwing, so the try state 0
-// is first stored just before the package constructor (the only call that can throw), the package needs no state
+// first) and kept in ebx. Read, GetPosition and GetLength are declared non-throwing, so the try state 0
+// is first stored just before the package constructor (the first call that can throw), the package needs no state
 // of its own, and -1 is restored right after its destructor. The catch body is empty: its continuation
 // (0x009F5DEF) reloads `this` and falls into the index reset after the loop.
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#include "stlport/fable_containers.h"
+
 class CVersion { public:                                  // 12 bytes, read straight from the file
     long Major;
     long Minor;
@@ -48,17 +51,10 @@ class CInputEventPackage { public:                        // 48 bytes: one frame
     CInputEventPackage(CAFile& file);              // 0x009F5690 ??0CInputEventPackage@@QAE@AAVCAFile@@@Z (Ego_r + FableWin; agentNF187 q5031: was CAFile*)
     ~CInputEventPackage();                         // 0x009F6A70
 };
-struct CInputEventPackageVector {                  // vector<CInputEventPackage> (12 bytes)
-    CInputEventPackage* m_start;
-    CInputEventPackage* m_finish;
-    CInputEventPackage* m_end_of_storage;
-    void push_back(const CInputEventPackage& package) throw();   // 0x009F6FE0 (grow-and-copy, treated as non-throwing)
-};
-
 class CInputManager { public:
     virtual void v00();
     unsigned char            _pad04[0x48];         // +0x04 vectors, counters, devices, flags, Checksum
-    CInputEventPackageVector LoadedEventPackages;  // +0x4c
+    std::vector<CInputEventPackage> LoadedEventPackages;   // +0x4c
     long                     CurrentFilePackageIndex;   // +0x58 next package to play back
     protected:
     void LoadAllEventPackages(const CVersion& version, CAFile& file);

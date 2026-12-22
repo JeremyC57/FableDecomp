@@ -1,0 +1,5 @@
+SAME	0x0076F700 new self (pickany) v 0x0076EB00 (pickany): ??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00A [comdat_cmp IDENTICAL]
+SAME	0x0076F700 new self (pickany) v 0x007704A0 (pickany): ??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00A [comdat_cmp IDENTICAL]
+SAME	0x007701C0 new self (pickany) v 0x007704A0 (pickany): ?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x007704A0 new self (pickany) v 0x0076EB00 (pickany): ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@st [comdat_cmp IDENTICAL]
+HEAD	0076eb00 (pickany) v 0x0042B1A6 (strong): ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z

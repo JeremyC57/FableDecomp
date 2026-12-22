@@ -1,0 +1,19 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14619 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 35428 landed candidate objects
+orphan check: preprocessor cache 18667 hits, 16761 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35419 hits, 9 compiled ($S/orphan_cache)
+  ??0CRetailVectorBase_CClanMember@@QAE@KABUCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailVector_CClanMember_00f26e60@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailVector_SPairCMember_0099eae08@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEAAU01@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructCopy_CClanMember@@YIXPAUCClanMember@@ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEPAUCHeroSoulsWaveDef@2@IPAU32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@CStringPairVector@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CStringPairVector@@QAEXPAU?$pair@VCCharString@@V1@@@ABU2@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_ptrs@N00f27bc0@@YIPAUCHeroSoulsWaveDef@1@PBU21@0PAU21@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@@YIPAU?$pair@VCCharString@@V1@@@PAU1@00ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@@YIPAU?$pair@VCCharString@@V1@@@PAU1@IABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CInputEventPackageVector@@QAEXABVCInputEventPackage@@@Z: 0 landed objects define or reference it, 0 not cleared

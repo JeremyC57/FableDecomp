@@ -1,0 +1,10 @@
+00433530	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z
+00440f00	?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+00467686	?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z
+004676bb	?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N0@Z
+004676ef	?_M_fill_insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEXPA_NIAB_N@Z
+00467831	?_M_insert_overflow@?$vector@_NV?$allocator@_N@std@@@std@@IAEXPA_NAB_NABU__true_type@2@I_N@Z
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+007701c0	?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ
+007704a0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V1@@2@ABU32@ABU__false_type@2@I_N@Z

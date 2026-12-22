@@ -1,0 +1,9 @@
+# leaf ?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@VCCharString@@V1@@std@@@std@@QAEXPAU?$pair@VCCharString@@V1@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$pair@VCCharString@@V1@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@U?$pair@VCCharString@@V1@@std@@@std@@YAXPAU?$pair@VCCharString@@V1@@0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__destroy_aux@PAU?$pair@VCCharString@@V1@@std@@@std@@YAXPAU?$pair@VCCharString@@V1@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__destroy@PAU?$pair@VCCharString@@V1@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@V1@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Destroy@PAU?$pair@VCCharString@@V1@@std@@@std@@YAXPAU?$pair@VCCharString@@V1@@0@0@Z

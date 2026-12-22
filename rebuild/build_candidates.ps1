@@ -166293,7 +166293,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f6fe0'
-        Module = '_global'
+        Module = 'std::vector<CInputEventPackage, std::allocator<CInputEventPackage>>'
         Source = '00/9f/global_PushBackCElement48009f69b0009f6fe0_009f6fe0.cpp'
         TestSource = '00/9f/global_PushBackCElement48009f69b0009f6fe0_009f6fe0_test.cpp'
         PassPattern = '009f6fe0_TEST PASS'

@@ -1,0 +1,8 @@
+# leaf ??4?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?capacity@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_copy@PBVCHeroSoulsWaveDef@@PAV1@@std@@YAPAVCHeroSoulsWaveDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCHeroSoulsWaveDef@@@std@@YAXPAVCHeroSoulsWaveDef@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCHeroSoulsWaveDef@@@std@@YAXPAVCHeroSoulsWaveDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCHeroSoulsWaveDef@@V1@@std@@YAXPAVCHeroSoulsWaveDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCHeroSoulsWaveDef@@@std@@YAXPAVCHeroSoulsWaveDef@@0@Z

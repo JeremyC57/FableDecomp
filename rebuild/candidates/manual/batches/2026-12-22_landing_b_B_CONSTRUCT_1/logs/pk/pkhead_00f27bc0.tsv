@@ -1,0 +1,6 @@
+# leaf ??4?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEAAU01@ABU01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	00f26f00	a	strong	11	43	y	y	?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z
+NEQ	NEQ	00f27d50	a	pickany	76	74	y	y	?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEPAUCHeroSoulsWaveDef@2@IPAU32@0@Z
+EQ	EQ	00f27d10	a	pickany	50	50	y	y	?_M_clear@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@YAXPAUCHeroSoulsWaveDef@0@0@Z

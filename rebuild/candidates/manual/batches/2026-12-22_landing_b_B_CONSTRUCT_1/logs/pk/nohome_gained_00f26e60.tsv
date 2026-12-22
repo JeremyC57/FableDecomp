@@ -1,0 +1,9 @@
+??$__uninitialized_copy@PBVCHeroSoulsWaveDef@@PAV1@@std@@YAPAVCHeroSoulsWaveDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0?$allocator@VCHeroSoulsWaveDef@@@std@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCHeroSoulsWaveDef@@V1@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCHeroSoulsWaveDef@@@std@@QAE@XZ
+?deallocate@?$allocator@VCHeroSoulsWaveDef@@@std@@QAEXPAVCHeroSoulsWaveDef@@I@Z
+?get_allocator@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QBE?AV?$allocator@VCHeroSoulsWaveDef@@@2@XZ
+?size@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QBEIXZ

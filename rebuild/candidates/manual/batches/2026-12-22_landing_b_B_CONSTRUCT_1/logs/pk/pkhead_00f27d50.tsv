@@ -1,0 +1,4 @@
+# leaf ?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEPAUCHeroSoulsWaveDef@2@IPAU32@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	00f26f00	a	strong	11	43	y	y	?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_copy@PAUCHeroSoulsWaveDef@N00f27bc0@@PAU12@@N00f27bc0@@YAPAUCHeroSoulsWaveDef@0@PAU10@00ABU__false_type@0@@Z

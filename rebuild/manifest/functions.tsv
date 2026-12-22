@@ -35360,7 +35360,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f6e00	Destroy_009f6e00	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 009f6ed0	_M_insert_overflow	std::vector<CInputEventPackage>	unknown	undefined	0		0	yes	accepted									
 009f6fc0	`scalar deleting destructor'	CInputManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CLandscapeBackgroundPatch_vectordeletingdestructor_009f6fc0.cpp
-009f6fe0	PushBack_CElement48_009f69b0_009f6fe0	_global	unknown	undefined	0		0	yes	accepted									
+009f6fe0	push_back	std::vector<CInputEventPackage, std::allocator<CInputEventPackage>>	unknown	undefined	0		0	yes	accepted									
 009f7020	CVsyncCallbackTimerInfo	CVsyncCallbackTimerInfo	__thiscall	undefined	1	CVsyncCallbackTimerInfo *	0	yes	accepted									
 009f7050	GetInfo	CVsyncCallbackTimer	__thiscall	CVsyncCallbackTimerInfo	1	CVsyncCallbackTimer *	1	yes	accepted									
 009f70e0	CVsyncCallbackTimer	CVsyncCallbackTimer	unknown	undefined	0		0	yes	accepted									

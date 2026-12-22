@@ -1,0 +1,5 @@
+# leaf ??0CRetailVector_CClanMember_00f26e60@@QAE@ABU0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRetailAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@CRetailVector_CClanMember_00f26e60@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@CRetailVector_CClanMember_00f26e60@@QBE?AUCRetailAllocator@@XZ
+NOADDR	NOADDR	-	-	static	40	-	n	n	?UninitializedCopy_CClanMember@@YAPAUCClanMember@@PBU1@0PAU1@@Z

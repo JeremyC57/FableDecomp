@@ -464,12 +464,11 @@ inline void FABLE_FASTCALL _Destroy(char*,char*) { }
 // NF87 opt-in (row 0x007AE0C0, the out-of-line _Construct of pair<const CCharString, vector<CCharString> >): the /Gr TU's _construct.h
 // _Construct as a __fastcall COMDAT (p in ecx, the value in edx; the placement-new null test, then the pair's two copy constructors).
 // The default branch's text with __fastcall on _Construct only.
-#if defined(FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_NOINLINE) && defined(_MSC_VER)
-// Nested opt-in (rows 0x00F27BC0 operator= and 0x00F27D50 _M_allocate_and_copy of vector<CHeroSoulsWaveDef>): the same body kept out
-// of line; retail expands the __uninitialized_copy loop there and calls _Construct 0x00F26F00 from it (0x00F27CE4 / 0x00F27D85).
-#pragma auto_inline(off)
-template<class T,class U> __declspec(noinline) void __fastcall _Construct(T* p,const U& v) { new(p) T(v); }
-#pragma auto_inline(on)
+#ifdef FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
+// Nested opt-in (rows 0x00F27BC0 operator= and 0x00F27D50 _M_allocate_and_copy of vector<CHeroSoulsWaveDef>): declaration only.
+// Retail expands the __uninitialized_copy loop there and calls _Construct 0x00F26F00 from it (0x00F27CE4 / 0x00F27D85). A visible
+// body would bring in copies of the element copy constructor, whose home 0x00F28BA0 is strong.
+template<class T,class U> void __fastcall _Construct(T* p,const U& v);
 #else
 template<class T,class U> inline void __fastcall _Construct(T* p,const U& v) { new(p) T(v); }
 #endif
@@ -736,6 +735,18 @@ template<class I,class N,class T> inline I __uninitialized_fill_n(I first,N n,co
 template<class I,class N,class T> inline I __uninitialized_fill_n(I first,N n,const T& x,const __true_type&) {
     return std::fill_n(first,n,x);
 }
+#ifdef FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE
+// Opt-in for a unit that also sets FABLE_STLP_OUTOFLINE_UNINIT_COPY / _FILL_N (row 0x0076EB00 CTCWeaponTrail::InitialiseTrails), which
+// pushes back into two vectors. Retail calls the two helpers for pair<CCharString,CCharString> (0x0076F700 / 0x0076F740, from
+// 0x007704A0) and expands them for CCharString (0x00433530). The specializations have the text of the general form. The pair's
+// _M_clear 0x007701C0, also called from 0x007704A0, is declared only (after struct pair below).
+template<> FABLE_FORCEINLINE CCharString* __fastcall __uninitialized_copy(CCharString* first,CCharString* last,CCharString* result,const __false_type&) {
+    CCharString* cur=result;for(;first!=last;++first,++cur) _Construct(&*cur,*first);return cur;
+}
+template<> FABLE_FORCEINLINE CCharString* __fastcall __uninitialized_fill_n(CCharString* first,unsigned int n,const CCharString& x,const __false_type&) {
+    CCharString* cur=first;for(;n>0;--n,++cur) _Construct(&*cur,x);return cur;
+}
+#endif
 #ifdef FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_DECL_ONLY
 // NF212 opt-in (2026-11-21, row 0x004333B3 vector<CCharString>::_M_fill_insert): declaration only. That size TU (frame pointer on)
 // calls uninitialized_fill_n<CCharString*, unsigned int, CCharString> 0x00433504 out of line as a __fastcall COMDAT (first in ecx,
@@ -1860,6 +1871,9 @@ template<class _T1,class _T2> struct pair {
     template<class U1,class U2> pair(const pair<U1,U2>& p):first(p.first),second(p.second){}
 #endif
 };
+#ifdef FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE
+template<> void vector<pair<CCharString,CCharString> >::_M_clear();   // 0x007701C0, see the opt-in above
+#endif
 template<class _T1,class _T2> inline pair<_T1,_T2> __cdecl make_pair(const _T1& a,const _T2& b) { return pair<_T1,_T2>(a,b); }
 #ifdef FABLE_RETAIL_STLP_MAKE_PAIR_ARRAYS
 // Retail branch (chunk 880, row 0x0058AF10 CTCInventory::OpenPCOptionsMenu): STLport 4.6 _pair.h's string-literal make_pair

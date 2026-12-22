@@ -1,0 +1,1 @@
+00f27d50.obj : error LNK2005: "void __fastcall N00f27bc0::_Construct(struct N00f27bc0::CHeroSoulsWaveDef *,struct N00f27bc0::CHeroSoulsWaveDef const *)" (?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z) already defined in 00f27bc0.obj

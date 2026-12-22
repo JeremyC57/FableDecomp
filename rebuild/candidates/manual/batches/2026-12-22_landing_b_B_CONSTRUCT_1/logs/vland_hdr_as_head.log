@@ -1,0 +1,21 @@
+addr       parity           behav  name
+009f5d70   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009f5d70   WARN SHARED_HEADER_AVAILABLE CInputEventPackage (engine/CInputEventPackage.h)
+009f5d70   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+009f5d70   WARN RELOC_NAME: ??1CInputEventPackage@@QAE@XZ -> 009f6a70 labelled 'std::vector<CInputEvent, std::allocator<CInputEvent>>::~vector'
+009f5d70   RELOCATION_MATCH PASS   LoadAllEventPackages
+
+WINS: 1
+  009f5d70 RELOCATION_MATCH CInputManager::?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z
+addr       parity           behav  name
+00f27bc0   WARN RELOC_NAME: ?_M_clear@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXXZ -> 00f27d10 labelled 'CRetailVector_poly0x38::~CRetailVector_poly0x38'
+00f27bc0   WARN STANDIN_LEAF ??4?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEAAV01@ABV01@@Z (catalog std::std::vector_assign_CClanMember; names another function)
+00f27bc0   RELOCATION_MATCH PASS   vector_assign_CClanMember
+
+WINS: 1
+  00f27bc0 RELOCATION_MATCH std::??4?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+addr       parity           behav  name
+00f27d50   RELOCATION_MATCH PASS   _M_allocate_and_copy
+
+WINS: 1
+  00f27d50 RELOCATION_MATCH N00f27bc0::vector<CHeroSoulsWaveDef>::??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z

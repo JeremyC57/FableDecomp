@@ -5153,8 +5153,6 @@ _rand	00bfeb16	00d2c530
 ??0CArenaCreatureDefVector@@QAE@ABU0@@Z	00f25d20	00f25f50
 ??_7CArenaWaveDef@@6B@	012fb2f0	00f25c60
 ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z	00f25f90	00f25ca0
-??0CRetailVectorBase_CClanMember@@QAE@KABUCRetailAllocator@@@Z	00f26ec0	00f26e60
-?ConstructCopy_CClanMember@@YIXPAUCClanMember@@ABU1@@Z	00f26f00	00f26e60
 ?Erase@CRetailVector_elem60@@QAEPAUSElement60@@PAU2@0@Z	00f28170	00f28100
 ?Insert@CRetailVector_elem60@@QAEXPAUSElement60@@KABU2@@Z	00f281e0	00f28100
 ??_7CFeatDef@@6B@	012fb778	00f2d270
@@ -6871,10 +6869,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?clear@CCutsceneArgMap@Row00e80d60@@QAEXXZ	009aace0	00e80d60
 ?CopyBase@CScriptGameResourceObjectScriptedThingBase@Row00e80d60@@QAEXABU12@@Z	0099a3b0	00e80d60
 ?_M_erase@CCutsceneCastMap@Row00e80d60@@QAEXPAU_Rb_tree_node@2@@Z	00cd344a	00e80d60
-?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEPAUCHeroSoulsWaveDef@2@IPAU32@0@Z	00f27d50	00f27bc0
-?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z	00f26f00	00f27bc0
-?__copy_ptrs@N00f27bc0@@YIPAUCHeroSoulsWaveDef@1@PBU21@0PAU21@ABU__false_type@1@@Z	00f27da0	00f27bc0
-?_M_clear@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEXXZ	00f27d10	00f27bc0
 ??$_M_insert_overflow@U__false_type@NRemap006a23e0@@@vector@NRemap006a23e0@@QAEXPAUEntry@1@ABU21@ABU__false_type@1@HH@Z	006a3950	006a23e0
 ??0CBaseIntelligentPointer@NRemap006a23e0@@QAE@XZ	00a01b10	006a23e0
 ??1CBaseIntelligentPointer@NRemap006a23e0@@UAE@XZ	00a01c10	006a23e0
@@ -7755,7 +7749,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??$__unguarded_partition@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@0U10@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	0076aa30	0076c080
 ?CalculateEnemyTC@CTCEnemy@@CI_NABVCThing@@PAPBV1@AAPBV2@_N@Z	0076cfe0	0076d4f0
 ?IsAllyOf@CTCEnemy@@ABE_NABVCThing@@@Z	0076d460	0076d4f0
-?_M_clear@CStringPairVector@@QAEXXZ	007701c0	007704a0
 ??$__push_heap@PAJHJU?$less@J@std@@@std@@YIXPAJHHJU?$less@J@0@@Z	00776750	00776e50
 ?_M_throw_length_error@basic_string@std@@QBEXXZ	00565a30	00777db0
 ??$__adjust_heap@PAJHJU?$less@J@std@@@std@@YIXPAJHHJU?$less@J@0@@Z	00776e50	007781b0
@@ -12042,8 +12035,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?remove@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	0076d7b0	0076cc00
 ?push_back@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	0065617d	0076d1b0
 ?FindThingInListImpl@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z	0076d5d0	0076d6f0
-?__uninitialized_copy@@YIPAU?$pair@VCCharString@@V1@@@PAU1@00ABU__false_type@@@Z	0076f700	007704a0
-?__uninitialized_fill_n@@YIPAU?$pair@VCCharString@@V1@@@PAU1@IABU1@ABU__false_type@@@Z	0076f740	007704a0
 ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V1@@2@ABU32@ABU__false_type@2@I_N@Z	007704a0	007706a0
 ?DrawPreparePrimitivesForRendering@CTCGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	004be4e0	00771230
 ?GetPFaction@CFactionManager@@QBEPAVCFaction@@ABVCCharString@@@Z	006b93d0	00771540
@@ -32322,7 +32313,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ?GetBestHoverState@CModeHoverBase@NCreatureMode@@ABEPBVCHoverState@12@ABVC3DVector@@0@Z	008ea930	008ea9f0
 ??0CInputEventPackage@@QAE@AAVCAFile@@@Z	009f5690	009f5d70
 ??1CInputEventPackage@@QAE@XZ	009f6a70	009f5d70
-?push_back@CInputEventPackageVector@@QAEXABVCInputEventPackage@@@Z	009f6fe0	009f5d70
 ?IsAnyPartOfNodeWithinDistOfPos@CNavigatorBase@@IBE_NPBVCANavQuadTreeNode@@MABVC3DVector@@AAVC2DVector@@@Z	00a471d0	00a1bca0
 ?IsConnectedToRegion@CNavRegion@@QBE_NABV1@@Z	00a77780	00a1bca0
 ?ContainsPoint@C2DBoxF@@QBE_NABVC2DVector@@@Z	00535cd0	00a1bee0
@@ -47520,3 +47510,10 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??$__linear_insert@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@YIXPAVCSortElement@CEngineSubPrimitiveRenderer@@0V12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@0@@Z	00b85870	00b85b30
 ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@2@0@Z	00be0b20	00be0bf0
 ??F?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAEAAU01@XZ	00be0310	00be0bf0
+??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00ABU__false_type@0@@Z	0076f700	0076f700
+?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ	007701c0	007701c0
+??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V1@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@IABU10@ABU__false_type@0@@Z	0076f740	007704a0
+??0?$_Vector_base@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@IABV?$allocator@VCHeroSoulsWaveDef@@@1@@Z	00f26ec0	00f26e60
+??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z	00f27d50	00f27bc0
+?_M_clear@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXXZ	00f27d10	00f27bc0
+??$__copy_ptrs@PBVCHeroSoulsWaveDef@@PAV1@@std@@YIPAVCHeroSoulsWaveDef@@PBV1@0PAV1@ABU__false_type@0@@Z	00f27da0	00f27bc0

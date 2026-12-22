@@ -16,6 +16,10 @@
 //   END_WEAPON_POINT_NAME_2 "weapon_pos_d"
 //   (the landed static initialisers 0x0121E640..0x0121E6A0); the prefix literal "weapon_pos_" 0x0126A5A4.
 // Header overlay (FABLE_HDR_OVERLAY=$A/hdr): engine/NGraphicAppearance_CTCGraphicAppearance.h opt-in FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES.
+// The STLport helpers are out of line for the string pair, as retail calls them; the object's copy of _M_insert_overflow then equals its home 0x007704A0.
+#define FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL
 #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES
@@ -50,7 +54,6 @@
 #include "engine/CGlobalDef.h"
 #include "engine/CGameDefinitionManager.h"
 #include "stlport/fable_algorithm.h"
-
 extern const CCharString START_WEAPON_POINT_NAME;   // "weapon_pos_a"
 extern const CCharString END_WEAPON_POINT_NAME;   // "weapon_pos_b"
 extern const CCharString START_WEAPON_POINT_NAME_2;   // "weapon_pos_c"

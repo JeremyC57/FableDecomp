@@ -1,0 +1,8 @@
+??$_Destroy@PAU?$pair@VCCharString@@V1@@std@@@std@@YAXPAU?$pair@VCCharString@@V1@@0@0@Z
+??$_Destroy@U?$pair@VCCharString@@V1@@std@@@std@@YAXPAU?$pair@VCCharString@@V1@@0@@Z
+??$__destroy@PAU?$pair@VCCharString@@V1@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@V1@@0@00@Z
+??$__destroy_aux@PAU?$pair@VCCharString@@V1@@std@@@std@@YAXPAU?$pair@VCCharString@@V1@@0@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$pair@VCCharString@@V1@@std@@QAE@XZ
+??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+?deallocate@?$allocator@U?$pair@VCCharString@@V1@@std@@@std@@QAEXPAU?$pair@VCCharString@@V1@@2@I@Z

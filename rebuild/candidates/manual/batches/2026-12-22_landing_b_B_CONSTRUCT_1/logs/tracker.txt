@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	0076f700	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00ABU__false_type@0@@Z
+MOVE	0076f740	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V1@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@IABU10@ABU__false_type@0@@Z
+MOVE	007701c0	split_unknown	->	agree_std	1	?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ
+MOVE	007704a0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V1@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	009f6fe0	split_fixable	->	agree_pdb	1	?push_back@?$vector@VCInputEventPackage@@V?$allocator@VCInputEventPackage@@@std@@@std@@QAEXABVCInputEventPackage@@@Z
+MOVE	00f26e60	split_fixable	->	agree_pdb	1	??0?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV01@@Z
+MOVE	00f26ec0	split_unknown	->	agree_std	1	??0?$_Vector_base@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@IABV?$allocator@VCHeroSoulsWaveDef@@@1@@Z
+MOVE	00f26f00	split_unknown	->	agree_std	1	??$_Construct@VCHeroSoulsWaveDef@@V1@@std@@YIXPAVCHeroSoulsWaveDef@@ABV1@@Z
+MOVE	00f27bc0	split_fixable	->	agree_pdb	1	??4?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00f27d50	agree_unverified	->	agree_std	1	??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z
+MOVE	00f27da0	split_unknown	->	agree_std	1	??$__copy_ptrs@PBVCHeroSoulsWaveDef@@PAV1@@std@@YIPAVCHeroSoulsWaveDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
