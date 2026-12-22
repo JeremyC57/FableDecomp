@@ -2739,3 +2739,4 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CEnginePrimitiveHandle.h	naming	claimed	B_PRIMHANDLE_1: add-only opt-in FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
 2026-12-22	B	rebuild/include/stlport/fable_map.h	naming	claimed	B_TREE_ERASE_3: add-only nested opt-in FABLE_RETAIL_STLP_TREE_ULONG_ULONG_DTOR_SIZE_OWNER
 2026-12-22	B	00c55f00	naming	claimed	B_SALREVERB_1: caller of 00c71710, landed with NE3_NR6_D (b5fa1b14ce)
+2026-12-22	B	00839940	naming	claimed	PRIMITIVEHANDLE_LOCAL_2: double Delete in 00839940
