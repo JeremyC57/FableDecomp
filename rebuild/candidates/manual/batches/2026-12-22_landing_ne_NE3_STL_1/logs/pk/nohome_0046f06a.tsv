@@ -1,0 +1,12 @@
+??$_Construct@VCAbilityButtonGuiDef@@V1@@std@@YAXPAVCAbilityButtonGuiDef@@ABV1@@Z
+??$_Destroy@PAVCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@0@Z
+??$_Destroy@VCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@@Z
+??$__copy@PBVCAbilityButtonGuiDef@@PAV1@H@std@@YAPAVCAbilityButtonGuiDef@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCAbilityButtonGuiDef@@PAV1@@std@@YAPAVCAbilityButtonGuiDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCAbilityButtonGuiDef@@V1@@std@@YAXPAVCAbilityButtonGuiDef@@00@Z
+??$__uninitialized_copy@PBVCAbilityButtonGuiDef@@PAV1@@std@@YAPAVCAbilityButtonGuiDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ

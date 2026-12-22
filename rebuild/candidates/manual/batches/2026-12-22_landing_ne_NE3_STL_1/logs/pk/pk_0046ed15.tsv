@@ -1,0 +1,10 @@
+# leaf ??4?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCQuickAccessItemButtonGuiDef@@V1@@std@@YAXPAVCQuickAccessItemButtonGuiDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$_Destroy@VCQuickAccessItemButtonGuiDef@@@std@@YAXPAVCQuickAccessItemButtonGuiDef@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@PBVCQuickAccessItemButtonGuiDef@@PAV1@@std@@YAPAVCQuickAccessItemButtonGuiDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+EQ	EQ	00450a3c	a,b	pickany	28	28	y	y	??$__destroy_aux@PAVCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCQuickAccessItemButtonGuiDef@@V1@@std@@YAXPAVCQuickAccessItemButtonGuiDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCQuickAccessItemButtonGuiDef@@@std@@YAXPAVCQuickAccessItemButtonGuiDef@@0@Z

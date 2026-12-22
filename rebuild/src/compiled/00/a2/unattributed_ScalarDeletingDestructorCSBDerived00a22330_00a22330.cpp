@@ -1,3 +1,4 @@
+// Leaf: ??_GCSB_Derived_00a22330@@UAEPAXI@Z
 // CSB_Derived_00a22330::`scalar deleting destructor'(unsigned int) -- the list member at +0x18 cleared out of line (@ 0x00A21250), the CSB vtable stored by the inlined base destructor, flag-tested delete
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A22330, oracle length 39 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -9,10 +10,11 @@
 // (0x0129CC1C, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
 // delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
 // is named by its base. One of 14 bodies of this shape.
-struct CListMember_00a21250 {
-    void* m_head;
-    ~CListMember_00a21250();            // 0x00A21250
-};
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_SB_CORRIDOR_PASS29
+#include "engine/CWall.h"
+template <> std::_List_base<CWall, std::allocator<CWall> >::~_List_base();   // 0x00A21250
 
 class CSB { public:
     virtual ~CSB() { }
@@ -20,7 +22,7 @@ class CSB { public:
 };
 
 struct CSB_Derived_00a22330 : CSB {
-    CListMember_00a21250 m_18;        // +0x18
+    std::list<CWall> Walls;           // +0x18 (Ego_r.pdb CSBCCorridor::Walls)
 };
 
 // Constructing the class emits its vtable (and with it the scalar deleting destructor); the

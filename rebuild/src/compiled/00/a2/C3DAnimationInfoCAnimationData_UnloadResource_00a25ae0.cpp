@@ -1,4 +1,5 @@
 // C3DAnimationInfo::CAnimationData::UnloadResource() -- when the data may be unloaded, drop the info block's shared data and report "not resident"
+// Leaf: ?UnloadResource@CAnimationData@C3DAnimationInfo@@UAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A25AE0, length 55 bytes (+ int3 padding). Vtable slot 2 of
 // C3DAnimationInfo::CAnimationData (0x0129CE50).
 // Callees: CAnimationData::CanUnload() @ 0x00A25A70; virtual slot 1 (+0x04) of the pointee (Destroy) when its
@@ -36,18 +37,17 @@ template<class T> class CIVCountedPointer { public:
 class C3DAnimationInfo { public:
     unsigned char _pad[0x0c];
     CIVCountedPointer<CIVCountedPointeeBase> m_data;    // +0x0c the shared animation data block
+    class CAnimationData { public:                      // nested in both PDBs
+        virtual void v0();
+        virtual void v1();
+        virtual bool UnloadResource();          // slot 2
+        unsigned char _pad[0x34];               // +0x04 .. +0x37 (bank/map/counted pointers)
+        C3DAnimationInfo* AnimInfo;             // +0x38
+        bool CanUnload() const;                 // 0x00A25A70
+    };
 };
 
-struct CAnimationData {
-    virtual void v0();
-    virtual void v1();
-    virtual bool UnloadResource();              // slot 2
-    unsigned char _pad[0x34];                   // +0x04 .. +0x37 (bank/map/counted pointers)
-    C3DAnimationInfo* AnimInfo;                 // +0x38
-    bool CanUnload();                           // 0x00A25A70
-};
-
-bool CAnimationData::UnloadResource()
+bool C3DAnimationInfo::CAnimationData::UnloadResource()
 {
     if (CanUnload()) {
         AnimInfo->m_data = 0;

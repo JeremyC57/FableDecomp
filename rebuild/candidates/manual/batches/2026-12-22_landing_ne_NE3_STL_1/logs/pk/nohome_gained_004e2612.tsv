@@ -1,0 +1,7 @@
+??$_Destroy@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@std@@YAXPAU?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@0@@Z
+??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@@std@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@std@@@std@@QAE@XZ
+??1?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@2@I@Z

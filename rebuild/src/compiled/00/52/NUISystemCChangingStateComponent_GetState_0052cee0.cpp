@@ -14,38 +14,15 @@
 // Shape: the map's address kept in esi across the call, the iterator returned into the dead `push ecx` slot, `end()`
 // (the header) read after the call, `&it->second` = node + 0x14; the found
 // arm written first (`if (it != end()) return &it->second; return 0;`) keeps retail's block order.
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+#include "engine/NUISystem_CUIState.h"
+typedef std::pair<const unsigned long, NUISystem::CUIState> CStateEntry;
+typedef std::_Rb_tree<unsigned long, CStateEntry, std::_Select1st<CStateEntry>, std::less<unsigned long>, std::allocator<CStateEntry> > CStateTree;
+template <> CStateTree::const_iterator CStateTree::find(const unsigned long&) const;   // 0x0052D6B0
 namespace NUISystem {
-class CUIState {
-public:
-    unsigned long m_word0;
-};
-
-struct _Rb_tree_node_base {
-    unsigned char       _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-struct SStateNode : _Rb_tree_node_base {          // pair<const unsigned long, CUIState>
-    unsigned long first;                          // +0x10
-    CUIState      second;                         // +0x14
-};
-class CStateMap {                                 // map<unsigned long, CUIState>
-public:
-    struct iterator {
-        SStateNode* _M_node;
-        iterator() {}
-        iterator(SStateNode* node) : _M_node(node) {}
-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
-        SStateNode* operator->() const { return _M_node; }
-    };
-    typedef iterator const_iterator;
-    SStateNode*   _M_header;
-    unsigned long _M_node_count;
-    unsigned char _M_key_compare;
-    const_iterator find(const unsigned long& key) const;   // 0x0052D6B0
-    const_iterator end() const { return const_iterator(_M_header); }
-};
+// Ego_r.pdb: map<unsigned long, CUIState>. Its tree is named here: map::find 0x0042B6DC is another retail body and must not be emitted from this file.
+typedef CStateTree CStateMap;
 
 class CChangingStateComponent {
 public:

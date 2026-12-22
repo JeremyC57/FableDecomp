@@ -1,18 +1,9 @@
-#pragma optimize("s",on)
-// Leaf: ?Clear@List@@QAEXXZ
-// Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
-// __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
-// The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
-struct Node { Node* next; Node* prev; };
-struct List { Node* head; void Clear(); };
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-void List::Clear() {
-    Node* n = this->head->next;
-    while (n != this->head) {
-        Node* cur = n;
-        n = n->next;
-        free(cur);
-    }
-    this->head->next = this->head;
-    this->head->prev = this->head;
-}
+// std::_List_base<CHeroMarriageInfo>::clear() -- free every node, relink the head
+// Leaf: ?clear@?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0057F58E.
+// Identity: landed CTCHeroStats::OnSerialise 0x0057E2F1 binds this spelling; member CTCHeroStats::Marriages is list<CHeroMarriageInfo>.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE
+#include "stlport/fable_containers.h"
+#include "engine/CHeroMarriageInfo.h"
+template void std::_List_base<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo> >::clear();

@@ -1,0 +1,12 @@
+??0?$allocator@VCHeroMarriageInfo@@@std@@QAE@XZ
+??0?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z
+??0CDrunkennessDefPointer@@QAE@XZ
+??0CHousePositionVector@@QAE@XZ
+??0CLongVector@@QAE@XZ
+??1?$allocator@VCHeroMarriageInfo@@@std@@QAE@XZ
+??1?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@XZ
+??1?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAE@XZ
+??1CEnginePrimitiveHandle@@UAE@XZ
+??_GCTCHeroStats@@UAEPAXI@Z
+?GetHeroStatsDef@CTCHeroStats@@QBEPBVCHeroStatsDef@@XZ
+?size@CRenownLevelVector@@QBEKXZ

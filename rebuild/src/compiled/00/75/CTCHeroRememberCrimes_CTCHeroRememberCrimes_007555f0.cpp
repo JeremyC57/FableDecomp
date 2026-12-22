@@ -13,38 +13,28 @@
 // _M_empty_initialize() writes colour red (0), root 0, leftmost/rightmost = header. Every header store re-reads the
 // member (the node pointer stores may alias it); the zero register (ebx) is shared with the bool.
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 class CThing;
-extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
 
-struct CRetailLess { };
-
-struct CCrimeMap {                                      // map<CCharString, pair<long,long>>
-    struct node {
-        char colour;                                    // +0x00
-        node* parent;                                   // +0x04
-        node* left;                                     // +0x08
-        node* right;                                    // +0x0C
-        unsigned char value[0xC];                       // +0x10 pair<const CCharString, pair<long,long>>
-    };
-    node*         m_header;                             // +0x00
-    unsigned long m_nodeCount;                          // +0x04
-    CRetailLess   m_compare;                            // +0x08
-    CCrimeMap() : m_header(0)
-    {
-        m_header = (node*)malloc(sizeof(node));
-        m_nodeCount = 0;
-        m_header->colour = 0;
-        m_header->parent = 0;
-        m_header->left = m_header;
-        m_header->right = m_header;
-    }
-};
+typedef std::map<CCharString, std::pair<long, long> > CCrimeMap;
 
 class CTCHeroRememberCrimes : public CTCBase { public:          // vtable 0x0126980C
     CCrimeMap RegionNamesToCrimeDurationAndFine;        // +0x0C
     bool      HasPaidTheFine;                           // +0x18
     CTCHeroRememberCrimes(CThing& parent);
+    virtual void OnInitialActivate();                       // 0x007555D0
+    virtual bool HasFrameUpdate() const;                    // 0x00756BC0
+    virtual void FrameUpdate();                             // 0x007555E0
+    virtual ETCInterfaceType GetInterfaceType() const;      // 0x00756B90
+    virtual CCharString GetClassTypeName() const;           // 0x00756BA0
+    virtual bool IsComponentSerialisable() const;           // 0x00756BD0
+protected:
+    virtual void OnSerialise(CPersistContext& context, bool loading);   // 0x007556B0
 };
 
 CTCHeroRememberCrimes::CTCHeroRememberCrimes(CThing& parent)

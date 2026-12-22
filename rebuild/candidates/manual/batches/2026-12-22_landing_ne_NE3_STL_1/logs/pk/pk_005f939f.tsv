@@ -1,0 +1,5 @@
+# leaf ??$__destroy_aux@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+EQ	EQ	005f861e	a,b	pickany	42	42	y	y	??_G?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z

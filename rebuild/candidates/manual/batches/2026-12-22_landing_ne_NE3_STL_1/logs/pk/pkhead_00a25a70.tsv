@@ -1,0 +1,6 @@
+# leaf ?CanUnload@CAnimationData@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$CRetailMap@KV?$CCountedPointer@VC3DAnimation2@@@@@@QBE?AViterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailMap@KV?$CCountedPointer@VC3DAnimation2@@@@@@QBE?AViterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?IsShared@?$CCountedPointer@VC3DAnimation2@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Citerator@?$CRetailMap@KV?$CCountedPointer@VC3DAnimation2@@@@@@QBEPAUSNode@1@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CRetailMap@KV?$CCountedPointer@VC3DAnimation2@@@@@@QBE_NABV01@@Z

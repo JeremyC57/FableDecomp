@@ -1,0 +1,15 @@
+0065b400.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 1
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0065b400.obj ??_7CTCVillage@@6B@ retail 0125a9ac slots 29 BAD notes 1
+  0 BAD 0066126b ??_ECTCVillage@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 0065ce9b ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z want ?OnSerialise@;?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z
+  4 BAD 00659164 ?OnCreate@CTCBase@@UAEXXZ want ?OnCreate@CTCVillage;?OnCreate@CTCVillage@@UAEXXZ
+  6 BAD 0065ce88 ?OnInitialActivate@CTCBase@@UAEXXZ want ?OnInitialActivate@CTCVillage@@UAEXXZ
+  8 BAD 00661245 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCVillage@@UBE_NXZ
+  9 BAD 0065c781 ?FrameUpdate@CTCBase@@UAEXXZ want ?FrameUpdate@CTCVillage@@UAEXXZ
+  14 BAD 0065b0b4 ?OnKill@CTCBase@@UAEXXZ want ?OnKill@CTCVillage;?OnKill@CTCVillage@@UAEXXZ
+  21 BAD 0066122a __purecall want ?GetInterfaceType@CTCVillage@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 0066122e __purecall want ?GetClassTypeName@CTCVillage@@UBE?AVCCharString@@XZ
+  23 BAD 00661248 ?IsComponentSerialisable@CTCBase@@UBE_NXZ want ?IsComponentSerialisable@CTCVillage@@UBE_NXZ
+  28 BAD retail slot 40f00000 is not a code address in .text (our vftable longer than retail?)
+GATE2 BAD

@@ -77,6 +77,7 @@ public:
 template <class T, class Sequence = deque<T> > class queue {
 public:
     Sequence c;                                             // +0x00
+    queue();                                                // 0x00494168 for CSubtitleRenderer::CSetTextInfo
 };
 } // namespace std
 

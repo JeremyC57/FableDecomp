@@ -1,0 +1,18 @@
+# leaf ??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@UCEmbeddedGraphic@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@UCEmbeddedHighlight@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@VCWideString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@VCEnginePrimitiveHandle@@@@QAE@ABU?$CAllocator@VCEnginePrimitiveHandle@@@@PAVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@UCEmbeddedGraphic@@@@QAE@ABU?$CAllocator@UCEmbeddedGraphic@@@@PAUCEmbeddedGraphic@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@UCEmbeddedHighlight@@@@QAE@ABU?$CAllocator@UCEmbeddedHighlight@@@@PAUCEmbeddedHighlight@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@VCWideString@@@@QAE@ABU?$CAllocator@VCWideString@@@@PAVCWideString@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VCEnginePrimitiveHandle@@@@QAE@ABU?$CAllocator@VCEnginePrimitiveHandle@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@UCEmbeddedGraphic@@@@QAE@ABU?$CAllocator@UCEmbeddedGraphic@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@UCEmbeddedHighlight@@@@QAE@ABU?$CAllocator@UCEmbeddedHighlight@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VCWideString@@@@QAE@ABU?$CAllocator@VCWideString@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCEmbeddedGraphic@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCEmbeddedHighlight@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCWideString@@@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	004942a2	nohome	pickany	28	28	n	y	??_GCSubtitleRenderer@@UAEPAXI@Z

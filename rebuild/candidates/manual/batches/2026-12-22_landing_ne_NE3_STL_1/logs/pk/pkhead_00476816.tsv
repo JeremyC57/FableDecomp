@@ -1,0 +1,9 @@
+# leaf ?_M_insert_overflow@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@IAEXPAVCAbilityButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	0043cac0	c	pickany	12	29	n	n	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?allocate@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@SAPAVCAbilityButtonGuiDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEXPAVCAbilityButtonGuiDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCAbilityButtonGuiDef@@V1@@std@@YAXPAVCAbilityButtonGuiDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__uninitialized_fill_n@VCAbilityButtonGuiDef@@@std@@YAPAVCAbilityButtonGuiDef@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@VCAbilityButtonGuiDef@@@std@@YAPAVCAbilityButtonGuiDef@@PAV1@00ABU__false_type@0@@Z

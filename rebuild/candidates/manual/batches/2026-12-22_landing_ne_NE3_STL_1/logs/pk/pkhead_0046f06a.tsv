@@ -1,0 +1,7 @@
+# leaf ??4?$vector@VCAbilityButtonGuiDef@@@std@@IAEAAU01@ABU01@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$_Copy@VCAbilityButtonGuiDef@@@std@@YAPAVCAbilityButtonGuiDef@@PAV1@00@Z
+EQ	EQ	00450a58	a	pickany	28	28	y	y	??$_Destroy@U__false_type@std@@@std@@YIXPAVCAbilityButtonGuiDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$_UninitializedCopy@VCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@00@Z

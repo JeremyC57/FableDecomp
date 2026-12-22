@@ -1,0 +1,17 @@
+0042b6dc.obj : error LNK2005: _SetMiniMapRegionExitTextOffsetX@8 already defined in 0042b402.obj
+004532e6.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004532c3.obj
+0046ee0a.obj : error LNK2005: "void __fastcall CActiveFile_OnReadFinished(struct CActiveFile *)" (?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z) already defined in 004532c3.obj
+004e76df.obj : error LNK2005: "public: class CTexture * __thiscall CDisplayManager::CopyBackBufferToTexture(void)" (?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ) already defined in 004df8cb.obj
+0052e1e0.obj : error LNK2005: "public: __thiscall CRetailTree_erase0052dca0::~CRetailTree_erase0052dca0(void)" (??1CRetailTree_erase0052dca0@@QAE@XZ) already defined in 0052e050.obj
+0059b310.obj : error LNK2005: "public: class CGameEvent * __thiscall CGameEvent::AddUBYTE(void)" (?AddUBYTE@CGameEvent@@QAEPAV1@XZ) already defined in 00494168.obj
+005f9f37.obj : error LNK2005: "void __fastcall OnReadFinished(struct AutoTinyActiveFile *)" (?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) already defined in 005f9f14.obj
+00655aa4.obj : error LNK2005: "void __fastcall pop_front(struct MyList *)" (?pop_front@@YIXPAUMyList@@@Z) already defined in 00655a86.obj
+0065f1df.obj : error LNK2005: "void * * __fastcall DoublyLinkedList_InitializeEmpty(void * *,void *,void *)" (?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 0065f1ad.obj
+0065f211.obj : error LNK2005: "void * * __fastcall DoublyLinkedList_InitializeEmpty(void * *,void *,void *)" (?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 0065f1ad.obj
+0065f243.obj : error LNK2005: "void * * __fastcall DoublyLinkedList_InitializeEmpty(void * *,void *,void *)" (?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 0065f1ad.obj
+0065f25e.obj : error LNK2005: "void * * __fastcall DoublyLinkedList_InitializeEmpty(void * *,void *,void *)" (?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 0065f1ad.obj
+0065f279.obj : error LNK2005: "void * * __fastcall DoublyLinkedList_InitializeEmpty(void * *,void *,void *)" (?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 0065f1ad.obj
+0065f294.obj : error LNK2005: "void * * __fastcall DoublyLinkedList_InitializeEmpty(void * *,void *,void *)" (?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 0065f1ad.obj
+0065f2af.obj : error LNK2005: "void * * __fastcall DoublyLinkedList_InitializeEmpty(void * *,void *,void *)" (?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 0065f1ad.obj
+0065f2ca.obj : error LNK2005: "void * * __fastcall DoublyLinkedList_InitializeEmpty(void * *,void *,void *)" (?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 0065f1ad.obj
+0065f2e5.obj : error LNK2005: "void * * __fastcall DoublyLinkedList_InitializeEmpty(void * *,void *,void *)" (?DoublyLinkedList_InitializeEmpty@@YIPAPAXPAPAXPAX1@Z) already defined in 0065f1ad.obj

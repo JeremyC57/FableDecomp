@@ -1,48 +1,26 @@
-// 0046ed15 Vector<CQuickAccessItemButtonGuiDef>::Assign
-// Flags: /O1 /Oy-
-// Leaf: Assign
-// Layout: retail 0046ed15 reads vector pointers at +0,+4,+8; signed pointer differences divide by 80. Element identity follows the constructor vtable and PDB; donor layout differs.
-#include "fable_compiler.h"
-#include <stddef.h>
-#include <new>
-// Layout: quarantined donor definition differs from retail; retail element size 80 from idiv and constructor increments.
+// std::vector<CQuickAccessItemButtonGuiDef>::operator=(const std::vector<CQuickAccessItemButtonGuiDef>&) -- STLport 4.6 _vector.c vector assignment
+// Leaf: ??4?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+// Flags: /O2 /Oy /W3 /O1 /Oy-
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046ED15; element size 0x50 bytes.
+// Identity: CPlayerGuiDef::operator= 0x0046CE2D calls it for its members of this type; _M_clear is 0x0046EE0A, the element copy constructor 0x0046EE2D.
+// Form of the landed 0x0046F565 (vector<CLensFlareElementDef>).
+#include "rebuild_abi.h"
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_FALSE_TAG_POD
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+
 class CQuickAccessItemButtonGuiDef {
 public:
- virtual ~CQuickAccessItemButtonGuiDef();unsigned rest[19];
- CQuickAccessItemButtonGuiDef() {}
- CQuickAccessItemButtonGuiDef(const CQuickAccessItemButtonGuiDef&);
- CQuickAccessItemButtonGuiDef& operator=(const CQuickAccessItemButtonGuiDef&);
+    CQuickAccessItemButtonGuiDef(const CQuickAccessItemButtonGuiDef& other);                 // 0x0046EE2D
+    CQuickAccessItemButtonGuiDef& operator=(const CQuickAccessItemButtonGuiDef& other);
+    virtual ~CQuickAccessItemButtonGuiDef();
+    unsigned char _body[0x50 - 4];
 };
-struct EmptyTag {};
-#pragma auto_inline(off)
-void __fastcall DestroyRange(CQuickAccessItemButtonGuiDef* first,CQuickAccessItemButtonGuiDef* last,const EmptyTag&){for(;first!=last;++first)first->~CQuickAccessItemButtonGuiDef();}
-#pragma auto_inline(on)
-
-template<class T> class Vector {
-public:
- T *begin_, *end_, *limit_;
- T* AllocateCopy(unsigned n,const T* first,const T* last);
- void Dispose();
- static T* __fastcall Copy(const T* first,const T* last,T* result,const EmptyTag& tag=EmptyTag());
- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
-  T* current=result;
-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
-  return current;
- }
- Vector& Assign(const Vector& other) {
-  if(&other!=this) {
-   const unsigned n=other.end_-other.begin_;
-   if(n>unsigned(limit_-begin_)) {
-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
-   } else if(unsigned(end_-begin_)>=n) {
-    T* last=Copy(other.begin_,other.end_,begin_); DestroyRange(last,end_,EmptyTag());
-   } else {
-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
-    Construct(other.begin_+(end_-begin_),other.end_,end_);
-   }
-   end_=begin_+n;
-  }
-  return *this;
- }
-};
-template Vector<CQuickAccessItemButtonGuiDef>& Vector<CQuickAccessItemButtonGuiDef>::Assign(const Vector<CQuickAccessItemButtonGuiDef>&);
+template std::vector<CQuickAccessItemButtonGuiDef>& std::vector<CQuickAccessItemButtonGuiDef>::operator=(const std::vector<CQuickAccessItemButtonGuiDef>&);

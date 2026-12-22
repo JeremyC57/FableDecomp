@@ -12,6 +12,10 @@
 // (Button1TextOverridden +0xE3 is left uninitialised by retail), SkipCutsceneTimer +0xE8, ButtonPulseTimer +0x104.
 // Shape: a size-optimised TU (`#pragma optimize("s", on)`: `or [esi+2Ch],-1`, `fldz ; fstp` float zeros, immediate byte
 // stores); the four empty vectors are the STLport `_Vector_base` + `_STLP_alloc_proxy` model (`lea eax ; mov [eax],ebx` x3).
+#define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR
+#define FABLE_RETAIL_STLP_QUEUE
+#define FABLE_RETAIL_STLP_QUEUE_CTOR_DECL
+#include "stlport/fable_deque.h"
 #pragma optimize("s", on)
 class CGraphicDataBank;
 class CFontBank;
@@ -28,10 +32,6 @@ protected:
 class CWideString { public:
     CWideStringData* PStringData;
     CWideString();                                            // 0x0099AED0
-};
-struct CSetTextInfoQueue {
-    unsigned char _body[0x28];
-    CSetTextInfoQueue();                                      // 0x00494168
 };
 struct CEnginePrimitiveHandleVector {
     void* m_first; void* m_last; void* m_end;
@@ -59,13 +59,20 @@ struct CFadeTimer {
 };
 
 class CSubtitleRenderer : public CBaseClassNonCopyable { public:
+    class CSetTextInfo {                                       // 0x1C bytes (Ego_r.pdb; engine/CSubtitleRenderer.h)
+    public:
+        CWideString   Text, Button1Text, Button2Text, Button3Text;
+        unsigned long DisplayFlags;
+        float         DisplayTime;
+        bool          UpdateWhilePaused, ChangePlayerMode;
+    };
     float                                 VWindow[4];                       // +0x04
     float                                 VTelevisionWindow[4];             // +0x14
     long                                  TextCharactersShowing;            // +0x24
     bool                                  TextGroupHasEntriesRemaining;     // +0x28
     long                                  TextGroupIndex;                   // +0x2c
     CWideString                           TextGroupTag;                     // +0x30
-    CSetTextInfoQueue                     TextInfoQueue;                    // +0x34
+    std::queue<CSetTextInfo>              TextInfoQueue;                    // +0x34
     CWideString                           Text;                             // +0x5c
     CWideString                           NameText;                         // +0x60
     CWideString                           Button1Text;                      // +0x64
@@ -102,7 +109,11 @@ class CSubtitleRenderer : public CBaseClassNonCopyable { public:
     CFadeTimer                            SkipCutsceneTimer;                // +0xe8
     CFadeTimer                            ButtonPulseTimer;                 // +0x104
     CSubtitleRenderer(const CGraphicDataBank& graphics);
+    virtual ~CSubtitleRenderer();                                             // 0x00443E20
 };
+
+typedef std::deque<CSubtitleRenderer::CSetTextInfo> CTextInfoDeque;
+template <> CTextInfoDeque::~deque();                                  // 0x004427D0
 
 CSubtitleRenderer::CSubtitleRenderer(const CGraphicDataBank& graphics)
     : TextCharactersShowing(0), TextGroupHasEntriesRemaining(false), TextGroupIndex(-1),

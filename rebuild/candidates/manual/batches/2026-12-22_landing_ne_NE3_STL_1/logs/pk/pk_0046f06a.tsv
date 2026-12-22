@@ -1,0 +1,16 @@
+# leaf ??4?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+EQ	EQ	0043cac0	c	pickany	29	29	n	n	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy@PBVCAbilityButtonGuiDef@@PAV1@H@std@@YAPAVCAbilityButtonGuiDef@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCAbilityButtonGuiDef@@V1@@std@@YAXPAVCAbilityButtonGuiDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$_Destroy@VCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$__copy_ptrs@PBVCAbilityButtonGuiDef@@PAV1@@std@@YAPAVCAbilityButtonGuiDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@PBVCAbilityButtonGuiDef@@PAV1@@std@@YAPAVCAbilityButtonGuiDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+EQ	EQ	00450a58	a,b	pickany	28	28	y	y	??$__destroy_aux@PAVCAbilityButtonGuiDef@@@std@@YIXPAVCAbilityButtonGuiDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCAbilityButtonGuiDef@@V1@@std@@YAXPAVCAbilityButtonGuiDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@0@Z

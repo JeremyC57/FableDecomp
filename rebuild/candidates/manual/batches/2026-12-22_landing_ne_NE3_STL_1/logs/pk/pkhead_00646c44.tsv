@@ -1,0 +1,4 @@
+# leaf ?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?empty@CUpdateList@CMultiStatBar@NPlayerGui@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@CUpdateList@CMultiStatBar@NPlayerGui@@QAEAAVCStatUpdate@23@XZ

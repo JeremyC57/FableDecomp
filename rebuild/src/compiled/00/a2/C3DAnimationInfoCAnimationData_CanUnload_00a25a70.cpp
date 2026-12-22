@@ -1,4 +1,5 @@
 // C3DAnimationInfo::CAnimationData::CanUnload() -- an animation data block may be unloaded when its pending file read (if any) has finished, or, with no read pending, when neither the shared animation nor any per-id animation is referenced from elsewhere
+// Leaf: ?CanUnload@CAnimationData@C3DAnimationInfo@@QBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A25A70, 99 bytes (+13 int3), __fastcall, returns bool.
 // Callees: CBankFileAsyncData::IsFinished 0x009D54E0, the map iterator increment 0x00A29E70 (out of line,
 // on the iterator local; labelled rbtree_predecessor).
@@ -12,71 +13,30 @@
 // (unsigned: `jbe`). The map's end() is taken into a local before the loop, so the head stays in esi
 // (the `it != Animations.end()` form re-reads it after every out-of-line increment); the iterator lives
 // in the `push ecx` frame word.
-class CBankFileAsyncData {
-public:
-public:
-    bool IsFinished() const;   // 0x009D54E0
-};
-class C3DAnimation2;
+// Model: engine/C3DAnimationInfo.h (its map node, counted pointers and CBankFileAsyncData).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/C3DAnimationInfo.h"
+#include "engine/CBankFileAsyncData.h"
 
-template <class T>
-class CCountedPointer {
-public:
-    T* m_pObject;
-    unsigned long* m_pCount;
-    bool IsShared() const { return m_pCount && *m_pCount > 1; }
-};
+typedef std::pair<const unsigned long, CCountedPointer<C3DAnimation2> > CAnimationEntry;
+template <> std::_Rb_tree_iterator<CAnimationEntry, std::_Const_traits<CAnimationEntry> >& std::_Rb_tree_iterator<CAnimationEntry, std::_Const_traits<CAnimationEntry> >::operator++();   // 0x00A29E70
 
-template <class K, class V>
-class CRetailMap {                                   // VC6-era Dinkumware map: {head, size}
-public:
-    struct SNode {
-        unsigned char colour;
-        SNode* parent;
-        SNode* left;
-        SNode* right;
-        K first;
-        V second;
-    };
-    class iterator {
-    public:
-        SNode* m_node;
-        iterator& operator++();                      // 0x00A29E70
-        SNode* operator->() const { return m_node; }
-        bool operator!=(const iterator& other) const { return m_node != other.m_node; }
-    };
-    SNode* m_head;
-    unsigned long m_size;
-    iterator begin() const { iterator it; it.m_node = m_head->left; return it; }
-    iterator end() const { iterator it; it.m_node = m_head; return it; }
-};
+template <class T> static inline bool IsShared(const CCountedPointer<T>& pointer) { return pointer.Info && pointer.Info->RefCount > 1; }
 
-class CResource {
-public:
-    virtual void v00();
-    unsigned char _body[0x18];                       // +0x04..+0x1B
-};
-
-class CAnimationData : public CResource {
-public:
-    CRetailMap<unsigned long, CCountedPointer<C3DAnimation2> > Animations;   // +0x1C
-    unsigned char _pad_0x24[4];                      // +0x24 (map comparator/allocator slot)
-    CCountedPointer<C3DAnimation2> SharedAnimation;  // +0x28
-    CCountedPointer<CBankFileAsyncData> FileData;    // +0x30
-    void* AnimInfo;                                  // +0x38 C3DAnimationInfo*
-    bool CanUnload();
-};
-
-bool CAnimationData::CanUnload()
+bool C3DAnimationInfo::CAnimationData::CanUnload() const
 {
-    if (!FileData.m_pObject) {
-        if (SharedAnimation.IsShared())
+    if (!FileData.Data) {
+        if (IsShared(SharedAnimation))
             return false;
-        CRetailMap<unsigned long, CCountedPointer<C3DAnimation2> >::iterator end = Animations.end();
-        for (CRetailMap<unsigned long, CCountedPointer<C3DAnimation2> >::iterator it = Animations.begin(); it != end; ++it)
-            if (it->second.IsShared())
+        std::map<unsigned long, CCountedPointer<C3DAnimation2> >::const_iterator end = Animations.end();
+        for (std::map<unsigned long, CCountedPointer<C3DAnimation2> >::const_iterator it = Animations.begin(); it != end; ++it)
+            if (IsShared(it->second))
                 return false;
         return true;
     }
-    return FileData.m_pObject->IsFinished() ? true : false;
+    return FileData.Data->IsFinished() ? true : false;
 }

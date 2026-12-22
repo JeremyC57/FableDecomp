@@ -1,0 +1,12 @@
+# leaf ??0CTCHeroStats@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CLongVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CHousePositionVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CDrunkennessDefPointer@@QAE@XZ
+NEQ	NEQ	0041be50	c	pickany	22	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMarriageAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CRenownLevelVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetHeroStatsDef@CTCHeroStats@@QBEPBVCHeroStatsDef@@XZ
+NEQ	NEQ	0041c500	c	pickany	31	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCTCHeroStats@@UAEPAXI@Z
+NEQ	NEQ	005814e5	b	pickany	33	241	n	y	??1CTCHeroStats@@UAE@XZ

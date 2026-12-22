@@ -1,0 +1,18 @@
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046ee0a_test.cpp: new local class Access (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046ee0a_test.cpp: new local class __false_type (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046ee0a_test.cpp: new local class allocator (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046ee0a_test.cpp: new local class vector (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046f191_test.cpp: new local class Access (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046f191_test.cpp: new local class __false_type (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046f191_test.cpp: new local class allocator (no shared header)
+NOTE	rebuild/tests/00/46/global_OnReadFinished_0046f191_test.cpp: new local class vector (no shared header)
+NOTE	rebuild/src/compiled/00/49/CSubtitleRenderer_CSubtitleRenderer_0049166e.cpp: new local class CSetTextInfo (no shared header)
+NOTE	rebuild/src/compiled/00/49/CSubtitleRenderer_CSubtitleRenderer_0049166e.cpp: 2 declarations added to the local model of CSubtitleRenderer, which has a shared header
+NOTE	rebuild/src/compiled/00/52/NUISystemCObserver_scalardeletingdestructor_0052e2f0.cpp: 8 declarations added to the local model of CObserver, which has a shared header
+NOTE	rebuild/src/compiled/00/57/CTCHeroStats_CTCHeroStats_0057cdb5.cpp: 2 declarations added to the local model of CTCHeroStats, which has a shared header
+NOTE	rebuild/src/compiled/00/57/CTCHeroStats_CTCHeroStats_0057cdb5.cpp: new local class MirroredCriminalStatus (no shared header)
+NOTE	rebuild/tests/00/58/global_CopyBackBufferToTexture_00581114_test.cpp: new local class Node (no shared header)
+NOTE	rebuild/tests/00/58/global_CopyBackBufferToTexture_00581114_test.cpp: new local class PlacementTag (no shared header)
+NOTE	rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b400.cpp: 1 declarations added to the local model of CTCVillage, which has a shared header
+NOTE	rebuild/src/compiled/00/75/CTCHeroRememberCrimes_CTCHeroRememberCrimes_007555f0.cpp: 7 declarations added to the local model of CTCHeroRememberCrimes, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_UnloadResource_00a25ae0.cpp: 1 declarations added to the local model of C3DAnimationInfo, which has a shared header

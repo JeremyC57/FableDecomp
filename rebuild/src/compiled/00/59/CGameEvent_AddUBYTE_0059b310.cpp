@@ -1,32 +1,11 @@
-// CGameEvent::AddUBYTE  @ retail 0x0059b310
-// Faithful VC7.1 model.
-//
-// Retail disasm:
-//   push ecx            ; reserve 1 local dword (buf)
-//   push esi            ; save esi
-//   push 0              ; arg n = 0
-//   lea  eax,[esp+0xb]  ; &buf (byte inside the reserved dword)
-//   push eax            ; arg p = &buf
-//   mov  esi,ecx        ; esi = this
-//   call 0x59aef9       ; this->Helper(&buf, 0)   (__fastcall, ecx=this)
-//   mov  eax,esi        ; return this
-//   pop  esi
-//   pop  ecx            ; free local
-//   ret                 ; no stack args to clean
-//
-// The trailing `ret` (not `ret 4`) proves the compiled body takes no stack
-// parameter; the byte value comes from a local buffer. The result in eax is
-// `this`, so the modelled return type is CGameEvent*.
-
-class CGameEvent
-{ public:
-    void Helper_0059aef9(void* p, int n);      // retail 0x0059aef9  (__fastcall)
-    CGameEvent* AddUBYTE();
-};
-
-CGameEvent* CGameEvent::AddUBYTE()
-{
-    unsigned char buf;
-    Helper_0059aef9(&buf, 0);
-    return this;
-}
+// std::stack<NUISystem::CComponent*>::stack() -- an empty stack (the deque base constructor with count 0)
+// Leaf: ??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0059B310.
+// Identity: no-argument constructor of member CFrontEndManager::m_stackScreens, a stack in Ego_r.pdb.
+// Callee: _Deque_base<NUISystem::CComponent*>::_Deque_base(const allocator&, size_t) 0x0059AEF9.
+#define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR
+#define FABLE_RETAIL_STLP_DEQUE_ALLOCATOR_CTOR
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
+#include "stlport/fable_deque.h"
+namespace NUISystem { class CComponent; }
+template std::stack<NUISystem::CComponent*>::stack();

@@ -1,0 +1,88 @@
+addr       parity           behav  name
+0042a82b   MATCH            PASS   _M_find
+0052ceb0   RELOCATION_MATCH PASS   vfunc_135
+0052d6b0   WARN STANDIN_LEAF ?find@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Const_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z (catalog CRetailTree_ulongkey::find; names another function)
+0052d6b0   MATCH            PASS   find
+0057f58e   RELOCATION_MATCH PASS   clear
+005954ad   WARN RELOC_NAME: ??1?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ -> 0059ac77 labelled '_unattributed::FreeBuffer'
+005954ad   WARN RELOC_NAME: ??1?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ -> 0052e050 labelled 'CRetailTree_erase0052dca0::~CRetailTree_erase0052dca0'
+005954ad   RELOCATION_MATCH PASS   ~CFrontEndManager
+005f9f37   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@0ABU__false_type@0@@Z -> 005f939f labelled '_global::ForEachElem0x4__scalar_deleting_destruct_005f939f'
+005f9f37   RELOCATION_MATCH PASS   StdList_Dtor_005f9f37
+0065f1ad   RELOCATION_MATCH PASS   StdList_Ctor_0065f1ad
+0065f243   RELOCATION_MATCH PASS   StdList_Ctor_0065f243
+0065f294   RELOCATION_MATCH PASS   StdList_Ctor_0065f294
+0065f2e5   RELOCATION_MATCH PASS   StdList_Ctor_0065f2e5
+00a29e70   WARN STANDIN_LEAF ??E?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Const_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Increment; names another function)
+00a29e70   MATCH            PASS   Increment
+
+WINS: 11
+  0042a82b MATCH std::_Rb_tree::??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@ABK@Z
+  0052ceb0 RELOCATION_MATCH NUISystem::CChangingStateComponent::?GetState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@K@Z
+  0052d6b0 MATCH CRetailTree_ulongkey::?find@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Const_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+  0057f58e RELOCATION_MATCH _global::?clear@?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXXZ
+  005954ad RELOCATION_MATCH NUISystem::CFrontEndManager::??1CFrontEndManager@NUISystem@@UAE@XZ
+  005f9f37 RELOCATION_MATCH _global::?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+  0065f1ad RELOCATION_MATCH _global::??0?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@1@@Z
+  0065f243 RELOCATION_MATCH _global::??0?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@1@@Z
+  0065f294 RELOCATION_MATCH _global::??0?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@1@@Z
+  0065f2e5 RELOCATION_MATCH _global::??0?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@1@@Z
+  00a29e70 MATCH CRetailTreeIterator::??E?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Const_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAEAAU01@XZ
+addr       parity           behav  name
+0042b402   WARN STANDIN_LEAF ?find@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z (catalog std::map::find; names another function)
+0042b402   RELOCATION_MATCH PASS   find
+0052cee0   RELOCATION_MATCH PASS   vfunc_134
+0052e050   WARN STANDIN_LEAF ??1?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ (catalog CRetailTree_erase0052dca0::~CRetailTree_erase0052dca0; names another function)
+0052e050   RELOCATION_MATCH PASS   ~CRetailTree_erase0052dca0
+0057fdbd   WARN STANDIN_LEAF ??1list_T_0057fdbd@std@@QAE@XZ (catalog std::list<T_0057fdbd>::~list; address-only name)
+0057fdbd   RELOCATION_MATCH PASS   ~list
+005f939f   WARN RELOC_NAME: ??_G?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEPAXI@Z -> 005f861e labelled 'CDefPointer<CHeroAbilityDef const>::`scalar deleting destructor''
+005f939f   RELOCATION_MATCH PASS   ForEachElem0x4__scalar_deleting_destruct_005f939f
+00655a86   WARN RELOC_NAME: ?erase@?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VCStatUpdate@CMultiStatBar@NPlayerGui@@U?$_Nonconst_traits@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@2@U32@@Z -> 006553d0 labelled 'std_list_node_unlink_and_free'
+00655a86   RELOCATION_MATCH PASS   pop_front
+0065f1df   RELOCATION_MATCH PASS   StdList_Ctor_0065f1df
+0065f25e   RELOCATION_MATCH PASS   StdList_Ctor_0065f25e
+0065f2af   RELOCATION_MATCH PASS   StdList_Ctor_0065f2af
+0074f4b0   MATCH            PASS   _STLP_alloc_proxy
+
+WINS: 10
+  0042b402 RELOCATION_MATCH std::map::?find@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+  0052cee0 RELOCATION_MATCH NUISystem::CChangingStateComponent::?GetState@CChangingStateComponent@NUISystem@@UBEPBVCUIState@2@K@Z
+  0052e050 RELOCATION_MATCH CRetailTree_erase0052dca0::??1?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ
+  0057fdbd RELOCATION_MATCH std::??1list_T_0057fdbd@std@@QAE@XZ
+  005f939f RELOCATION_MATCH _global::??$__destroy_aux@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@0ABU__false_type@0@@Z
+  00655a86 RELOCATION_MATCH list<NUISystem::CList*::?pop_front@?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+  0065f1df RELOCATION_MATCH _global::??0?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@1@@Z
+  0065f25e RELOCATION_MATCH _global::??0?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@1@@Z
+  0065f2af RELOCATION_MATCH _global::??0?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@1@@Z
+  0074f4b0 MATCH std::_STLP_alloc_proxy::??0?$_STLP_alloc_proxy@PAU?$pair@JVCCharString@@@std@@U12@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JVCCharString@@@std@@@1@PAU?$pair@JVCCharString@@@1@@Z
+addr       parity           behav  name
+0042b6dc   WARN STANDIN_LEAF ?find@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z (catalog CRegion::SetMiniMapRegionExitTextOffsetX; names another function)
+0042b6dc   RELOCATION_MATCH PASS   SetMiniMapRegionExitTextOffsetX
+0052cf10   RELOCATION_MATCH PASS   GetCurrentState
+0052e1e0   WARN STANDIN_LEAF ??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ (catalog CRetailTree_erase0052dca0::~CRetailTree_erase0052dca0; names another function)
+0052e1e0   RELOCATION_MATCH PASS   ~CRetailTree_erase0052dca0
+00581114   WARN RELOC_NAME: ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@1@@Z -> 005805e3 labelled 'Container_InitLarge'
+00581114   WARN STANDIN_LEAF ??0?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAE@XZ (catalog CDisplayManager::CopyBackBufferToTexture; names another function)
+00581114   RELOCATION_MATCH PASS   CopyBackBufferToTexture
+005f9f14   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@0ABU__false_type@0@@Z -> 005f939f labelled '_global::ForEachElem0x4__scalar_deleting_destruct_005f939f'
+005f9f14   WARN STANDIN_LEAF ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z (catalog std::vector<CDefPointer<CHeroAbilityDef const>,std::allocator<CDefPointer<CHeroAbilityDef const>>>::~vector; names another function)
+005f9f14   RELOCATION_MATCH PASS   ~vector
+00655aa4   WARN RELOC_NAME: ?erase@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@U?$_Nonconst_traits@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@U32@@Z -> 006553fd labelled 'std_list_node_unlink_and_free'
+00655aa4   RELOCATION_MATCH PASS   pop_front
+0065f211   RELOCATION_MATCH PASS   StdList_Ctor_0065f211
+0065f279   RELOCATION_MATCH PASS   StdList_Ctor_0065f279
+0065f2ca   RELOCATION_MATCH PASS   StdList_Ctor_0065f2ca
+00a21250   RELOCATION_MATCH PASS   StdList_Clear_00a21250
+
+WINS: 10
+  0042b6dc RELOCATION_MATCH CRegion::?find@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+  0052cf10 RELOCATION_MATCH NUISystem::CChangingStateComponent::?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ
+  0052e1e0 RELOCATION_MATCH CRetailTree_erase0052dca0::??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ
+  00581114 RELOCATION_MATCH _global::??0?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAE@XZ
+  005f9f14 RELOCATION_MATCH std::vector<CDefPointer<CHeroAbilityDef const>,std::allocator<CDefPointer<CHeroAbilityDef const>>>::?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+  00655aa4 RELOCATION_MATCH list<NUISystem::CList*::?pop_front@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXXZ
+  0065f211 RELOCATION_MATCH _global::??0?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@1@@Z
+  0065f279 RELOCATION_MATCH _global::??0?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@1@@Z
+  0065f2ca RELOCATION_MATCH _global::??0?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@1@@Z
+  00a21250 RELOCATION_MATCH _global::??1?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAE@XZ

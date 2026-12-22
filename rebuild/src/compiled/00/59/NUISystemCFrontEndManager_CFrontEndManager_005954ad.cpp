@@ -5,6 +5,7 @@
 #define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
 #define FABLE_RETAIL_COBSERVER_DESTRUCTOR
 #define FABLE_RETAIL_CMANAGER_CLEAR
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY   // ~_Rb_tree stays out of line, as retail calls it (0x0052E050, 0x0059B098, 0x00485E45): no size-form copy of 0x0052E050
 #include "engine/CFrontEndManager.h"
 #include "engine/NUISystem_CManager.h"
 NUISystem::CFrontEndManager::~CFrontEndManager()

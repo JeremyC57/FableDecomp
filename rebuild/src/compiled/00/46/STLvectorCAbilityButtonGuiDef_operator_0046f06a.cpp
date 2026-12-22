@@ -1,32 +1,33 @@
-// 0046f06a std::vector<CAbilityButtonGuiDef>::operator=
+// std::vector<CAbilityButtonGuiDef>::operator=(const std::vector<CAbilityButtonGuiDef>&) -- STLport 4.6 _vector.c vector assignment
+// Leaf: ??4?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEAAV01@ABV01@@Z
 // Flags: /O2 /Oy /W3 /O1 /Oy-
-// Leaf: ??4?$vector@VCAbilityButtonGuiDef@@@std@@IAEAAU01@ABU01@@Z
-#include "fable_compiler.h"
-#include <stdlib.h>
-#include <new>
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046F06A; element size 0x5c bytes.
+// Identity: CPlayerGuiDef::operator= 0x0046CE2D calls it for its members of this type; _M_clear is 0x0046F191, the element copy constructor 0x0046F1B4.
+// Form of the landed 0x0046F565 (vector<CLensFlareElementDef>).
+#include "rebuild_abi.h"
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
+#include "stlport/fable_containers.h"
 
-// Layout: vtable slot0 is a genuine virtual destructor; opaque payload follows vptr. Retail copy assignment and ctor operate on 92-byte CAbilityButtonGuiDef; active header absent; quarantined donor sizeof0x60 conflicts with retail stride0x5c.
-class CAbilityButtonGuiDef { public:unsigned data[22];CAbilityButtonGuiDef();CAbilityButtonGuiDef(const CAbilityButtonGuiDef&);virtual ~CAbilityButtonGuiDef();CAbilityButtonGuiDef&operator=(const CAbilityButtonGuiDef&);};
-
-namespace std {
-struct __false_type{__false_type(){}};
-template<class Tag> __declspec(noinline) void __fastcall _Destroy(CAbilityButtonGuiDef*a,CAbilityButtonGuiDef*b,const Tag&){while(a!=b){a->~CAbilityButtonGuiDef();++a;}}
-template<class T>FABLE_FORCEINLINE T*_Copy(T*first,T*last,T*out){for(int n=last-first;n>0;--n,++first,++out)*out=*first;return out;}
-template<class T>FABLE_FORCEINLINE void _Construct(T*p,const T&v){if(p)new(p)T(v);}
-template<class T>FABLE_FORCEINLINE void _UninitializedCopy(T*out,T*first,T*last){while(first!=last){_Construct(out,*first++);++out;}}
-template<class T>struct vector{T*_M_start,*_M_finish,*_M_end_of_storage;
- protected:
- T*_M_allocate_and_copy(unsigned,T*,T*);void _M_clear();vector&operator=(const vector&);
- public:
+class CAbilityButtonGuiDef {
+public:
+    CAbilityButtonGuiDef(const CAbilityButtonGuiDef& other);                 // 0x0046F1B4
+    CAbilityButtonGuiDef& operator=(const CAbilityButtonGuiDef& other);
+    virtual ~CAbilityButtonGuiDef();
+    unsigned char _body[0x5c - 4];
 };
-template<class T>vector<T>&vector<T>::operator=(const vector&rhs){
- if(&rhs!=this){unsigned count=rhs._M_finish-rhs._M_start;
-  if(count>unsigned(_M_end_of_storage-_M_start)){T*fresh=_M_allocate_and_copy(count,rhs._M_start,rhs._M_finish);_M_clear();_M_start=fresh;_M_end_of_storage=fresh+count;}
-  else if(unsigned(_M_finish-_M_start)>=count){_Destroy(_Copy(rhs._M_start,rhs._M_finish,_M_start),_M_finish,__false_type());}
-  else{_Copy(rhs._M_start,rhs._M_start+(_M_finish-_M_start),_M_start);_UninitializedCopy(_M_finish,rhs._M_start+(_M_finish-_M_start),rhs._M_finish);}
-  _M_finish=_M_start+count;
- }return *this;
+// Fidelity: scaffolding, not retail. size() is expanded in the operator; the unreferenced copy this file emits is the speed-optimised one of its home 0x0043CAC0
+#pragma optimize("s", off)
+#pragma optimize("t", on)
+template<> FABLE_FORCEINLINE std::vector<CAbilityButtonGuiDef>::size_type std::vector<CAbilityButtonGuiDef>::size() const
+{
+    return size_type(this->_M_finish - this->_M_start);
 }
-
-template struct vector<CAbilityButtonGuiDef>;
-}
+#pragma optimize("s", on)
+template std::vector<CAbilityButtonGuiDef>& std::vector<CAbilityButtonGuiDef>::operator=(const std::vector<CAbilityButtonGuiDef>&);

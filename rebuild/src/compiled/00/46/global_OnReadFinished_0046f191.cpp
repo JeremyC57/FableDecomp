@@ -1,38 +1,12 @@
-#pragma optimize("s",on)
-// Leaf: OnReadFinished
-#include "rebuild_abi.h"
-
-// 0x0046f191 CActiveFile::OnReadFinished (35 bytes)
-// __fastcall modeled as free __fastcall(thisptr).
-//
-// Layout inferred from disasm:
-//   this+0x0 -> a pointer (member object); reloaded twice.
-//   this+0x4 -> a dword passed as edx to the first (fastcall) callee.
-//
-// First call: __fastcall(obj /*ecx*/, arg /*edx*/, char* /*stack*/)
-//   ecx = *(this)          (the member object pointer)
-//   edx = *(this+4)
-//   pushed = &local byte
-// Second call: single stack arg (esi), caller cleans (pop ecx) -> __cdecl,
-//   invoked only if *(this) is non-null.
-
-struct CActiveFile_obj;
-
-extern "C" void __fastcall sub_first(CActiveFile_obj* self, unsigned int a2, char* out);
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-struct CActiveFile {
-    CActiveFile_obj* m_obj;   // +0x00
-    unsigned int     m_arg;   // +0x04
-};
-
-void __fastcall OnReadFinished_0046f191(CActiveFile* thisptr)
-{
-    char local;
-    sub_first(thisptr->m_obj, thisptr->m_arg, &local);
-
-    CActiveFile_obj* p = thisptr->m_obj;
-    if (p != 0) {
-        free(p);
-    }
-}
+// std::vector<CAbilityButtonGuiDef>::_M_clear() -- destroy the elements, free the block (STLport 4.6 _vector.h, protected)
+// Leaf: ?_M_clear@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046F191.
+// Identity: STLport 4.6 _vector.h _M_clear (destroy, then free): called from landed vector<CAbilityButtonGuiDef>::_M_insert_overflow and operator=; the destructor of the same vector is another body.
+// Form of the landed 0x004773CE.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+#include "engine/CAbilityButtonGuiDef.h"
+#pragma optimize("s", on)
+template void std::vector<CAbilityButtonGuiDef>::_M_clear();

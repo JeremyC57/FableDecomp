@@ -1,5 +1,5 @@
 // CWeaponDef::CWeaponDef() -- weapon definition default constructor: base sub-def, then every member with a constructor
-// Leaf: ??0CWeaponDef
+// Leaf: ??0CWeaponDef@@QAE@XZ
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E2612, length 164 bytes, `ret`.
 // The manifest label "CEngineVSConstantLayoutLights::CEngineVSConstantLayoutLights" is propagated: the body stores
@@ -18,6 +18,8 @@
 // NextWeaponForBoss +0xC8, MeleeTargetingArc +0xCC, NeedsLoading +0xD0, the four sheathe/unsheathe anims +0xD4..+0xE0.
 // Shape: size-optimised TU (`fldz ; fstp` float zeros, `or [m],-1`, `lea` address formation): every member object
 // has an inline constructor; the plain scalars are left uninitialised.
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
 #pragma optimize("s", on)
 
 class CCharString { public:
@@ -52,10 +54,9 @@ class CWeaponTrailGraphicSet { public:
     CWeaponTrailGraphicSet() : Attack(-1), Knockdown(-1) {}
 };
 
-struct CWeaponTrailMap {              // map<EObjectAugmentationType, CWeaponTrailGraphicSet>
-    void* _M_header[3];
-    CWeaponTrailMap();                // 0x004DF8CB
-};
+enum EObjectAugmentationType;
+typedef std::map<EObjectAugmentationType, CWeaponTrailGraphicSet> CWeaponTrailMap;   // Ego_r.pdb CWeaponDef::WeaponTrails
+template <> std::map<EObjectAugmentationType, CWeaponTrailGraphicSet>::map();        // 0x004DF8CB
 
 struct CArrowTrailMap {               // map<EObjectAugmentationType, long>
     void* _M_header[3];

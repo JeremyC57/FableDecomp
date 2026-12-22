@@ -1,0 +1,64 @@
+SAME	0x0042A82B new self (pickany) v 0x0041E6D3 (pickany): ??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISyste [comdat_cmp IDENTICAL]
+SAME	0x0042A82B new self (pickany) v 0x0042B402 (pickany): ??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISyste [comdat_cmp IDENTICAL]
+SAME	0x0042A82B new self (pickany) v 0x0042B6DC (pickany): ??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISyste [comdat_cmp IDENTICAL]
+SAME	0x0042A82B new self (pickany) v 0x0052D6B0 (pickany): ??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISyste [comdat_cmp IDENTICAL]
+SAME	0x0042B402 new self (pickany) v 0x0041E6D3 (pickany): ?find@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std [comdat_cmp IDENTICAL]
+SAME	0x0042B402 new self (pickany) v 0x0042B6DC (pickany): ?find@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std [comdat_cmp IDENTICAL]
+SAME	0x0042B6DC new self (pickany) v 0x0041E6D3 (pickany): ?find@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@ [comdat_cmp IDENTICAL]
+SAME	0x0052E050 new self (pickany) v 0x0052E1A0 (pickany): ??1?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V [comdat_cmp IDENTICAL]
+SAME	0x0052E050 new self (pickany) v 0x0052E1E0 (pickany): ??1?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V [comdat_cmp IDENTICAL]
+SAME	0x0052E050 new self (pickany) v 0x0052E2F0 (pickany): ??1?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V [comdat_cmp IDENTICAL]
+SAME	0x0052E050 new self (pickany) v 0x00532D90 (pickany): ??1?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V [comdat_cmp IDENTICAL]
+SAME	0x0052E1E0 new self (pickany) v 0x0052E2F0 (pickany): ??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@X [comdat_cmp IDENTICAL]
+SAME	0x0052E1E0 new self (pickany) v 0x00532D90 (pickany): ??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@X [comdat_cmp IDENTICAL]
+SAME	0x0074F4B0 new self (pickany) v 0x004D9C5D (pickany): ??0?$_STLP_alloc_proxy@PAU?$pair@JVCCharString@@@std@@U12@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@Q [comdat_cmp IDENTICAL]
+SAME	0x0074F4B0 new self (pickany) v 0x0074EC50 (pickany): ??0?$_STLP_alloc_proxy@PAU?$pair@JVCCharString@@@std@@U12@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@Q [comdat_cmp IDENTICAL]
+SAME	0x0074F4B0 new self (pickany) v 0x0074EE90 (pickany): ??0?$_STLP_alloc_proxy@PAU?$pair@JVCCharString@@@std@@U12@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@Q [comdat_cmp IDENTICAL]
+SAME	0x0074F4B0 new self (pickany) v 0x0074F680 (pickany): ??0?$_STLP_alloc_proxy@PAU?$pair@JVCCharString@@@std@@U12@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@Q [comdat_cmp IDENTICAL]
+SAME	0x00A29E70 new self (pickany) v 0x00A25B20 (pickany): ??E?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Const_traits@U?$pair@$$CBKV [comdat_cmp IDENTICAL]
+DEBT	0x0052E1E0 new self (pickany) v 0x005954AD (pickany): ??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@X [comdat_cmp DIFFERENT, unreferenced; T3 pick-any debt, the home links first]
+HEAD	004e2612 (pickany) v 0x004E25F1 (strong): ??1CObjectAugmentationParticleSet@@QAE@XZ
+HEAD	0052e2f0 (pickany) v 0x0052D9E0 (strong): ??0CObserver@NUISystem@@QAE@XZ
+HEAD	0057cdb5 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0057cdb5 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0057cdb5 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	005f9f14 (strong) v 0x00473023 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x00478469 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x004786AC (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x004940E3 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x004DF907 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x004DFA66 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x004E1B08 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x004E34EC (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x004E40A0 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x004E6DD2 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x00594C10 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x005B31AC (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x005BC080 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x005BC0A3 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x006568CF (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x007890C7 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x00CD325F (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x00CD3C8B (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f14 (strong) v 0x00CD3D0B (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x00473023 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x00478469 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x004786AC (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x004940E3 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x004DF907 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x004DFA66 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x004E1B08 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x004E34EC (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x004E40A0 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x004E6DD2 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x00594C10 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x005B31AC (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x005BC080 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x005BC0A3 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x006568CF (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x007890C7 (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x00CD325F (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x00CD3C8B (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	005f9f37 (strong) v 0x00CD3D0B (strong): ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+HEAD	00646dbd (strong) v 0x0042B040 (pickany): ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+HEAD	00646dbd (strong) v 0x005BADE1 (strong): ??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z

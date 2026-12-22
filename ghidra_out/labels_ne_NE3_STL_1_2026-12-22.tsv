@@ -1,0 +1,3 @@
+address	name	evidence
+004532c3	std::vector<CQuickAccessItemButtonGuiDef>::~vector<CQuickAccessItemButtonGuiDef>	NR3 list, Ego_r.pdb (kit NE3_STL_1)
+004532e6	std::vector<CAbilityButtonGuiDef>::~vector<CAbilityButtonGuiDef>	NR3 list, Ego_r.pdb (kit NE3_STL_1)

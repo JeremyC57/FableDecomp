@@ -1,0 +1,4 @@
+# leaf ??_GCObserver@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CObserverBase_0052e2f0@@QAE@XZ
+NEQ	NEQ	0052d9e0	b	pickany	9	59	n	n	??0CObserver@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne_0052e2f0@@YAPAXXZ

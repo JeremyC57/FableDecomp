@@ -1,0 +1,8 @@
+??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCInventoryItemDef@@@@QBEPAVCInventoryItemDef@@XZ
+??C?$CDefPointer@$$CBVCThingObjectDef@@@@QBEPAVCThingObjectDef@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?empty@CRetailList_AutoPickup@NPlayerGui@@QBE_NXZ
+?front@CRetailList_AutoPickup@NPlayerGui@@QAEAAUCAutoPickup@2@XZ

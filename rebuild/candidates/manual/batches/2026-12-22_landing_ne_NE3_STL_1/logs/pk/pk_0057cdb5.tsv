@@ -1,0 +1,15 @@
+# leaf ??0CTCHeroStats@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CLongVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CHousePositionVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CDrunkennessDefPointer@@QAE@XZ
+NEQ	NEQ	0041be50	c	pickany	22	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CRenownLevelVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetHeroStatsDef@CTCHeroStats@@QBEPBVCHeroStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCHeroMarriageInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCHeroMarriageInfo@@@std@@QAE@XZ
+NEQ	NEQ	0041c500	c	pickany	31	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCTCHeroStats@@UAEPAXI@Z

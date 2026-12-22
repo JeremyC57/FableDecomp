@@ -23,6 +23,12 @@
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -35,10 +41,6 @@ class CCharString { public:
 };
 namespace { extern CCharString DEFAULT_DEATH_RECOVERY_MARKER_NAME; }        // 0x013B8B0C ("HERO_GUILD_RECOVERY_MARKER")
 
-struct CCrimeMap {                                   // map<CCharString, MirroredCriminalStatus> (retail 12 bytes)
-    void* _M_header[3];
-    CCrimeMap();                                     // 0x00581114
-};
 struct CLongVector {                                 // STLport vector<long> (retail 12 bytes)
     long* _M_start;
     long* _M_finish;
@@ -63,12 +65,7 @@ class CEnginePrimitiveHandle : public CBaseClass { public:   // vtable 0x0122F59
     long Handle;                                     // +0x04
     FABLE_FORCEINLINE CEnginePrimitiveHandle() : Handle(0) {}
 };
-struct CMarriageAllocator { CMarriageAllocator() {} };
-struct CMarriageList {                               // STLport list<CHeroMarriageInfo>
-    void* _M_node;
-    CMarriageList(const CMarriageAllocator& allocator = CMarriageAllocator());   // 0x0057FDA2
-    void Reset();                                    // 0x0057F58E (descriptive)
-};
+class CHeroMarriageInfo;
 
 struct CRenownLevelVector { long* _M_start; long* _M_finish; long* _M_end_of_storage;
     unsigned long size() const { return _M_finish - _M_start; } };
@@ -93,7 +90,9 @@ class CWorld { public: unsigned long* GetWorldSeed() const;     // 0x0049D810
 float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
 
 class CTCHeroStats : public CTCBase { public:
-    CCrimeMap                OutstandingCrimes;             // +0xc
+    ~CTCHeroStats();                                // 0x005814E5, a function of its own
+    struct MirroredCriminalStatus { unsigned char _body[0x44]; };        // Ego_r.pdb: 68 bytes
+    std::map<CCharString, MirroredCriminalStatus> OutstandingCrimes;   // +0xc
     CLongVector              ExperienceSpentOn;             // +0x18
     long                     NumberOfDecapitations;
     long                     Morality;
@@ -201,7 +200,7 @@ class CTCHeroStats : public CTCBase { public:
     float                    VCounter;
     float                    RotCounter;
     bool                     IsInCutSceneFirstTime;         // +0x1d4
-    CMarriageList            Marriages;                     // +0x1d8
+    std::list<CHeroMarriageInfo> Marriages;                   // +0x1d8
     CTCHeroStats(CThing& owner);
     const CHeroStatsDef* GetHeroStatsDef() const { return GetDefinitionManager().PHeroStatsDef; }
     private:
@@ -209,6 +208,8 @@ class CTCHeroStats : public CTCBase { public:
     public:
    // 0x0057A60A
 };
+
+template <> std::map<CCharString, CTCHeroStats::MirroredCriminalStatus>::map();   // 0x00581114
 
 CTCHeroStats::CTCHeroStats(CThing& owner)
     : CTCBase(owner), OutstandingCrimes(), ExperienceSpentOn(), NumberOfDecapitations(0), Morality(0), MoralityChangingEnabled(true),
@@ -247,5 +248,5 @@ CTCHeroStats::CTCHeroStats(CThing& owner)
     Age = GetHeroStatsDef()->StartAge;
     Stamina = MaxStamina = GetHeroStatsDef()->MaxStamina + ExtraMaxStamina;
     RenownMaxLevel = GetHeroStatsDef()->RenownLevels.size();
-    Marriages.Reset();
+    Marriages.clear();
 }

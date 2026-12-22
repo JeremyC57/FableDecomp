@@ -1,0 +1,3 @@
+??_7CTCInventoryClothing@@6BCBase@NHeroInformationScreens@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CTCInventoryClothing@@6BCTCInventoryBase@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

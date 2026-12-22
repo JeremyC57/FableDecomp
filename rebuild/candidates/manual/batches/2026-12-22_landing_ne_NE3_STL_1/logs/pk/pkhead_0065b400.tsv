@@ -1,0 +1,9 @@
+# leaf ??0CTCVillage@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CEmptyAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CVillageDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+EQ	EQ	004d67e3	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCTCVillage@@UAEPAXI@Z
+NEQ	NEQ	0065b598	b,c	pickany	33	325	n	y	??1CTCVillage@@UAE@XZ

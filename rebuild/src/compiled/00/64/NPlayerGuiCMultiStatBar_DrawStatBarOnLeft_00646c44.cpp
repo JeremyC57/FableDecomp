@@ -5,7 +5,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00646C44, length 330 bytes (unaligned: a size-optimised TU), `ret 1Ch`.
 // Ego_r.pdb: `?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z`.
 // Pragma: #pragma optimize("s", on) (as the landed sibling AddStatUpdate 0x00647457).
-// Callees: list<CStatUpdate>::pop_front @ 0x00655A86 (manifest owner label propagated).
+// Callees: list<CStatUpdate>::pop_front @ 0x00655A86.
 // Globals: the game @ 0x013B86A0 (+0x24 the game state, paused byte +0xa4), 0.0f @ 0x0122DEDC.
 // Layout: as the landed AddStatUpdate: DisplayMode +0x28 (0 showing, 1 waiting, 2 updating, 3 done), Updates (STLport list, the
 //   4-byte sentinel pointer) +0x68, CurrentType +0x6c, CurrentColour +0x70, CurrentGraphic +0x74, CurrentEffect +0x78,
@@ -15,6 +15,8 @@
 // Shape: the front node is re-read from the sentinel for each use; both countdowns are `t -= frameTime / period` stored with
 //   `fst` and tested `<= 0`.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
 
 class CRGBColour { public:
     unsigned char B, G, R, A;
@@ -69,23 +71,12 @@ class CMultiStatBar { public:
         long            Change;
         float           TimeRemaining;
     };
-    struct CUpdateNode {                   // STLport _List_node<CStatUpdate>
-        CUpdateNode* _M_next;
-        CUpdateNode* _M_prev;
-        CStatUpdate  _M_data;
-    };
-    struct CUpdateList {                   // STLport list<CStatUpdate>: the sentinel pointer
-        CUpdateNode* _M_node;
-        bool empty() const { return _M_node->_M_next == _M_node; }
-        CStatUpdate& front() { return _M_node->_M_next->_M_data; }
-        void pop_front();                  // 0x00655A86
-    };
 
     CStatBarOwner*  POwner;                // +0x04
     unsigned char   _pad0[0x20];
     long            DisplayMode;           // +0x28
     unsigned char   _pad1[0x3c];
-    CUpdateList     Updates;               // +0x68
+    std::list<CStatUpdate> Updates;        // +0x68
     EStatUpdateType CurrentType;           // +0x6c
     CRGBColour      CurrentColour;         // +0x70
     long            CurrentGraphic;        // +0x74
@@ -96,6 +87,10 @@ class CMultiStatBar { public:
     virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank& bank, const C2DVector& pos,
                            const C2DVector& size, const CRGBColour& colour, unsigned char alpha, bool flash);
 };
+
+}
+namespace std { template <> void list<NPlayerGui::CMultiStatBar::CStatUpdate>::pop_front(); }   // 0x00655A86, called out of line
+namespace NPlayerGui {
 
 void CMultiStatBar::DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank&, const C2DVector&,
                                       const C2DVector&, const CRGBColour&, unsigned char, bool)

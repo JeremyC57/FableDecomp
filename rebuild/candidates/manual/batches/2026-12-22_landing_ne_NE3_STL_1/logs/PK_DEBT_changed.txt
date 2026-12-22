@@ -1,0 +1,3 @@
+0049166e no-home debt copy changed: ??_GCSubtitleRenderer@@UAEPAXI@Z
+007555f0 no-home debt copy changed: ??_GCTCHeroRememberCrimes@@UAEPAXI@Z
+00a22330 no-home debt copy changed: ??0CSB_Derived_00a22330@@QAE@XZ

@@ -1,0 +1,7 @@
+005954ad.obj ??_7CFrontEndManager@NUISystem@@6B@ retail 012521a8 slots 9 BAD notes 0
+  0 OK 0059b641 ??_ECFrontEndManager@NUISystem@@UAEPAXI@Z ??_G bytes EQ (28)
+  1 BAD 0059b5c2 ?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z want ?Update@CFrontEndManager@@QAEXH@Z
+  8 BAD 0059a238 ?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z want ?Action@CFrontEndManager@NUISystem;?Action@CFrontEndManager@NUISystem@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+005954ad.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 BAD notes 1
+  0 BAD 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (37; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

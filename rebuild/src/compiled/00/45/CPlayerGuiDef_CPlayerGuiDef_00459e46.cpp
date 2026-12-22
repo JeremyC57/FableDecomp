@@ -1,6 +1,6 @@
 // CPlayerGuiDef::~CPlayerGuiDef() -- compiler-generated member teardown: the strings, the POD vectors (inline free) and the
 // container members with out-of-line destructors, in reverse declaration order, then the CParentDefClassBase part
-// Leaf: ??1CPlayerGuiDef
+// Leaf: ??1CPlayerGuiDef@@UAE@XZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00459E46.
 // Pragma: #pragma optimize("s", on) -- the def module is size-optimised (`pop ecx` after each free).
@@ -12,6 +12,7 @@
 // Shape: empty user destructor (no vtable store of its own: `__declspec(novtable)` on the derived def, as 0x0047747C),
 // `__forceinline` POD-vector destructors.
 #include "fable_compiler.h"
+#include "stlport/fable_containers.h"
 #pragma optimize("s", on)
 extern "C" void __cdecl free(void* memory);        // 0x00BFEA14
 // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
@@ -50,14 +51,11 @@ struct CRGBColourVector {                          // retail std::vector<CRGBCol
     CRGBColour* m_end;
     FABLE_FORCEINLINE ~CRGBColourVector() { if (m_first) free(m_first); }
 };
-struct CQuickAccessItemButtonGuiDefVector {        // retail vector<CQuickAccessItemButtonGuiDef,std::allocator<CQuickAccessItemButtonGuiDef> (12 bytes)
-    void* m_words[3];
-    ~CQuickAccessItemButtonGuiDefVector();         // 0x004532C3
-};
-struct CAbilityButtonGuiDefVector {                // retail vector<CAbilityButtonGuiDef,std::allocator<CAbilityButtonGuiDef>> (12 bytes)
-    void* m_words[3];
-    ~CAbilityButtonGuiDefVector();                 // 0x004532E6
-};
+class CQuickAccessItemButtonGuiDef; class CAbilityButtonGuiDef;
+template <> std::vector<CQuickAccessItemButtonGuiDef>::~vector();   // 0x004532C3
+template <> std::vector<CAbilityButtonGuiDef>::~vector();           // 0x004532E6
+typedef std::vector<CQuickAccessItemButtonGuiDef> CQuickAccessItemButtonGuiDefVector;
+typedef std::vector<CAbilityButtonGuiDef> CAbilityButtonGuiDefVector;
 namespace std {
 template <class _Tp> class allocator;
 template <class _Tp, class _Alloc = allocator<_Tp> > class vector;

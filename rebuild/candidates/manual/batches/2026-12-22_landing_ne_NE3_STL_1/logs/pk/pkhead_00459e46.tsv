@@ -1,0 +1,5 @@
+# leaf ??1CPlayerGuiDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CLongVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1C2DVectorVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CFloatVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CRGBColourVector@@QAE@XZ

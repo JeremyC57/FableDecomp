@@ -4020,14 +4020,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004532c3'
-        Module = '_global'
+        Module = 'std::vector<CQuickAccessItemButtonGuiDef>'
         Source = '00/45/CActiveFile_OnReadFinished_004532c3.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_004532c3_test.cpp'
         PassPattern = 'CActiveFile_004532c3_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004532e6'
-        Module = '_global'
+        Module = 'std::vector<CAbilityButtonGuiDef>'
         Source = '00/45/CActiveFile_OnReadFinished_004532e6.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_004532e6_test.cpp'
         PassPattern = 'CActiveFile_004532e6_TEST PASS'

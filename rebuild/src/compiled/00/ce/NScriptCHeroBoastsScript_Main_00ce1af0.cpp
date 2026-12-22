@@ -1,5 +1,5 @@
 // NScript::CHeroBoastsScript::Main() -- boast dispatcher: every script frame collect the boasts the hero has just made and spawn a "ControlNewBoast" thread for each (boast type and quest name), until the script terminates
-// Leaf: Main
+// Leaf: ?Main@CHeroBoastsScript@NScript@@UAEXXZ
 // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
 //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CE1AF0, length 376 bytes.
@@ -27,7 +27,7 @@ void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A
 namespace std {
 template <class T> class allocator { public: allocator() { } };
 template <class T1, class T2> struct pair { T1 first; T2 second; };
-template <class V, class A> struct _STLP_alloc_proxy : A {
+template <class V, class T, class A> struct _STLP_alloc_proxy : A {
     V _M_data;
     _STLP_alloc_proxy(const A& a, V p);                 // 0x0074F4B0
 };
@@ -35,7 +35,7 @@ template <class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;
     T* _M_finish;
-    _STLP_alloc_proxy<T*, A> _M_end_of_storage;
+    _STLP_alloc_proxy<T*, T, A> _M_end_of_storage;
     vector() : _M_start(0), _M_finish(0), _M_end_of_storage(A(), (T*)0) { }
     ~vector();                                          // 0x004E34B2
     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }

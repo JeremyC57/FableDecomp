@@ -1,35 +1,28 @@
-// CRetailTree_ulongkey::find(const unsigned long&) -- lower-bound walk, then end() unless the key matches
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0052D6B0, oracle length 71 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov ecx,[ecx] ; mov eax,[ecx+4] ; test eax,eax ; push esi ; push edi ; mov edi,[esp+10h] ; mov edx,ecx ; je E ; mov esi,[edi] ; L: cmp [eax+10h],esi ; jb R ; mov edx,eax ; mov eax,[eax+8] ; jmp T ; R: mov eax,[eax+0Ch] ; T: test eax,eax ; jne L ; E: cmp edx,ecx ; je H ; mov eax,[edi] ; cmp eax,[edx+10h] ; jae F ; H: (result = head) ; ret 8 ; F: (result = node) ; ret 8
-// std::map/set::find on the retail tree with an unsigned 32-bit key at +0x10: lower_bound descends
-// from head->parent (right when node->key < key, else remember the node and go left), then the
-// result is end() (the head) when nothing was found or key < found->key. The iterator is returned
-// through the hidden pointer (`ret 8`: result pointer + key reference). One of 12 bodies.
-struct CRetailTree_ulongkey {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned long key; };
-    struct iterator { node* current; iterator(node* n) : current(n) { } };
-    node* head;
-    unsigned long size;
-    iterator find(const unsigned long& key);
-};
-
-CRetailTree_ulongkey::iterator CRetailTree_ulongkey::find(const unsigned long& key)
+// std::_Rb_tree<unsigned long, std::pair<const unsigned long, NUISystem::CUIState>, ...>::find(const unsigned long&) const -- STLport find, _M_find expanded
+// Leaf: ?find@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Const_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0052D6B0.
+// Identity: caller is the landed const method CChangingStateComponent::GetState 0x0052CEE0 (?GetState@CChangingStateComponent@NUISystem@@UBEPBVCUIState@2@K@Z) on its CUIState map.
+// Form of the landed 0x00AD25D0.
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+#include "engine/NUISystem_CUIState.h"
+typedef std::pair<const unsigned long, NUISystem::CUIState> CStateEntry;
+typedef std::_Rb_tree<unsigned long, CStateEntry, std::_Select1st<CStateEntry>, std::less<unsigned long>, std::allocator<CStateEntry> > CStateTree;
+// Fidelity: scaffolding, not retail: the lookup, written here so that the unit's unused copy of it is built for size, as the home 0x0042A82B is; find itself is built for speed.
+#pragma optimize("s", on)
+template<> template<> FABLE_FORCEINLINE std::_Rb_tree_node<CStateEntry>* CStateTree::_M_find<unsigned long>(const unsigned long& key) const
 {
-    node* result = head;
-    node* n = head->parent;
-    while (n) {
-        if (!(n->key < key)) {            // Dinkumware _Lbound: `if (!comp(key(node), k))`
-            result = n;
-            n = n->left;
-        }
+    _Link_type y = this->_M_header._M_data;
+    _Link_type x = _M_root();
+    while (x != 0)
+        if (!_M_key_compare(_S_key(x), key))
+            y = x, x = _S_left(x);
         else
-            n = n->right;
-    }
-    node* found = result;
-    if (found == head || key < found->key)
-        found = head;                      // end(): a single return through one pointer keeps retail's block order
-    return iterator(found);
+            x = _S_right(x);
+    if (y == this->_M_header._M_data || _M_key_compare(key, _S_key(y)))
+        y = this->_M_header._M_data;
+    return y;
 }
+#pragma optimize("", on)
+template CStateTree::const_iterator CStateTree::find(const unsigned long&) const;

@@ -1,0 +1,9 @@
+# leaf ??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@std@@QAEXPAU?$_Rb_tree_node@W4EEvent@NUISystem@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4EEvent@NUISystem@@@std@@YAXPAW4EEvent@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@U12@V?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	0052dca0	a,a2,b	pickany	51	51	y	y	?_M_erase@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@AAEXPAU?$_Rb_tree_node@W4EEvent@NUISystem@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@W4EEvent@NUISystem@@V?$allocator@W4EEvent@NUISystem@@@std@@@std@@QAE@XZ
+EQ	EQ	0052e050	b,c	pickany	66	66	n	n	??1?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ

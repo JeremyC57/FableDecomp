@@ -18,6 +18,12 @@
 // Size-optimised TU (`#pragma optimize("s", on)`: `push dword ptr [esp+10h]`, unaligned address).
 // Shape: initialiser list in declaration order; the vector is the STLport _Vector_base with an _STLP_alloc_proxy
 // end-of-storage member (three plain pointers schedule the last zero store before the map's `lea`); the vector zero words share ebx with the later zero members.
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CEnginePrimitiveHandle.h"
 #pragma optimize("s", on)
 class CThing;
 struct CComponent;
@@ -45,10 +51,8 @@ struct CSuitPartMap {                           // map<EClothingSuitPart, long>
     void* _M_header; long _M_node_count; long _M_compare;
     CSuitPartMap();                             // 0x004DF7FF
 };
-struct CMorphHandleMap {                        // map<long, CEnginePrimitiveHandle>
-    void* _M_header; long _M_node_count; long _M_compare;
-    CMorphHandleMap();                          // 0x004E76DF
-};
+typedef std::map<long, CEnginePrimitiveHandle> CMorphHandleMap;                       // Ego_r.pdb MorphPrimitiveHandles
+template <> std::map<long, CEnginePrimitiveHandle>::map();                           // 0x004E76DF
 struct CComponentItemMap {                      // map<NUISystem::CComponent*, long>
     void* _M_header; long _M_node_count; long _M_compare;
     CComponentItemMap();                        // 0x004DF81D

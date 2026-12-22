@@ -1,5 +1,5 @@
-// std::__copy_ptrs(CQuickAccessItemButtonGuiDef* first, CQuickAccessItemButtonGuiDef* last, CQuickAccessItemButtonGuiDef* result, const __false_type&) -- STLport: assign [first, last) over result element by element (the non-memmove copy), return the end of the destination
-// Leaf: __copy_ptrs
+// std::__copy_ptrs(const CQuickAccessItemButtonGuiDef* first, const CQuickAccessItemButtonGuiDef* last, CQuickAccessItemButtonGuiDef* result, const __false_type&) -- STLport: assign [first, last) over result element by element (the non-memmove copy), return the end of the destination
+// Leaf: ??$__copy_ptrs@PBVCQuickAccessItemButtonGuiDef@@PAV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PBV1@0PAV1@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046EFB8, 104 bytes, `ret 8` (__fastcall: first in ecx, last in edx; result and the
 //   __false_type tag on the stack).
 // Identity: the catalog's "Vector_CopyElements" is behavioural. Both callers are vector<CQuickAccessItemButtonGuiDef>::operator=
@@ -68,6 +68,7 @@ OutputIter __fastcall __copy_ptrs(InputIter first, InputIter last, OutputIter re
     return __copy(first, last, result, random_access_iterator_tag(), (int*)0);
 }
 
-template CQuickAccessItemButtonGuiDef* __fastcall __copy_ptrs(CQuickAccessItemButtonGuiDef* first, CQuickAccessItemButtonGuiDef* last,
+// The source is const: its only callers pass the iterators of operator='s const argument. The copy with a mutable source is 0x004761AA.
+template CQuickAccessItemButtonGuiDef* __fastcall __copy_ptrs(const CQuickAccessItemButtonGuiDef* first, const CQuickAccessItemButtonGuiDef* last,
                                                               CQuickAccessItemButtonGuiDef* result, const __false_type&);
 }

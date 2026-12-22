@@ -1,0 +1,3 @@
+007555f0.obj ??_7CTCHeroRememberCrimes@@6B@ retail 0126980c slots 28 OK notes 0
+  0 OK 00756cc0 ??_ECTCHeroRememberCrimes@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

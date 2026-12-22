@@ -1,0 +1,7 @@
+??$_Destroy@PAVCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@0@Z
+??$__destroy@PAVCAbilityButtonGuiDef@@V1@@std@@YAXPAVCAbilityButtonGuiDef@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCAbilityButtonGuiDef@@V1@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCAbilityButtonGuiDef@@@std@@QAE@XZ
+?deallocate@?$allocator@VCAbilityButtonGuiDef@@@std@@QAEXPAVCAbilityButtonGuiDef@@I@Z

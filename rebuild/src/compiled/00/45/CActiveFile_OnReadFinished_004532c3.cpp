@@ -1,17 +1,12 @@
-#pragma optimize("s",on)
-// Leaf: OnReadFinished
-struct CActiveFile {
-    void* p0; // +0x0
-    void* p1; // +0x4
-};
-
-extern void __fastcall Handler(void* a, void* b, char* c);
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
-{
-    char local;
-    Handler(self->p0, self->p1, &local);
-    if (self->p0)
-        free(self->p0);
-}
+// std::vector<CQuickAccessItemButtonGuiDef>::~vector() -- destroy the elements, free the block
+// Leaf: ??1?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004532C3.
+// Identity: called twice by ~CPlayerGuiDef 0x00459E46 for the vector members QuickAccessItemButtons and ContextSensitiveItemButtons.
+// Form of the landed 0x004DF9CC.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+#include "engine/CQuickAccessItemButtonGuiDef.h"
+#pragma optimize("s", on)
+template std::vector<CQuickAccessItemButtonGuiDef>::~vector();

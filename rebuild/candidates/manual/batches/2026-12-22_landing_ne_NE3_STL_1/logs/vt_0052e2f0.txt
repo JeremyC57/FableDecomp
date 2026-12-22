@@ -1,0 +1,3 @@
+0052e2f0.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 OK notes 0
+  0 OK 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z ??_G bytes EQ (39)
+GATE2 OK

@@ -32,21 +32,34 @@ class CBaseObjectPointer;
 #include "engine/CIntelligentPointer.h"
 class CThingAICreature;
 #pragma pack(pop)
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // the _List_base constructors are called out of line
+#include "stlport/fable_containers.h"
+class CThingBuilding;
+class CThingObject;
+class CThingTrackNode;
+class CVillageTaskTorch;
+class CVillageTaskHorn;
+class CVillageTaskPatrol;
+class CVillageTaskPickCrops;
+class CVillageTaskSecuritySweep;
+class CVillageTaskCarryCrate;
+class CThingMarker;
 struct CEmptyAllocator {                        // std::allocator<T> (empty)
     CEmptyAllocator() {}
 };
-struct CBuildingList {      void* _M_node; CBuildingList(const CEmptyAllocator& a = CEmptyAllocator());      };  // 0x0065F1AD
+typedef std::list<CIntelligentPointer<CThingBuilding> > CBuildingList; // _List_base ctor 0x0065F1AD
 struct CCreatureList {      void* _M_node; CCreatureList(const CEmptyAllocator& a = CEmptyAllocator());      };  // 0x00512870
 struct CThingList {         void* _M_node; CThingList(const CEmptyAllocator& a = CEmptyAllocator());         };  // 0x004B8920
-struct CObjectList {        void* _M_node; CObjectList(const CEmptyAllocator& a = CEmptyAllocator());        };  // 0x0065F1DF
-struct CTrackNodeList {     void* _M_node; CTrackNodeList(const CEmptyAllocator& a = CEmptyAllocator());     };  // 0x0065F211
-struct CTorchTaskList {     void* _M_node; CTorchTaskList(const CEmptyAllocator& a = CEmptyAllocator());     };  // 0x0065F243
-struct CHornTaskList {      void* _M_node; CHornTaskList(const CEmptyAllocator& a = CEmptyAllocator());      };  // 0x0065F25E
-struct CPatrolTaskList {    void* _M_node; CPatrolTaskList(const CEmptyAllocator& a = CEmptyAllocator());    };  // 0x0065F279
-struct CCropTaskList {      void* _M_node; CCropTaskList(const CEmptyAllocator& a = CEmptyAllocator());      };  // 0x0065F294
-struct CSweepTaskList {     void* _M_node; CSweepTaskList(const CEmptyAllocator& a = CEmptyAllocator());     };  // 0x0065F2AF
-struct CCrateTaskList {     void* _M_node; CCrateTaskList(const CEmptyAllocator& a = CEmptyAllocator());     };  // 0x0065F2CA
-struct CMarkerList {        void* _M_node; CMarkerList(const CEmptyAllocator& a = CEmptyAllocator());        };  // 0x0065F2E5
+typedef std::list<CIntelligentPointer<CThingObject> > CObjectList; // _List_base ctor 0x0065F1DF
+typedef std::list<CIntelligentPointer<CThingTrackNode> > CTrackNodeList; // _List_base ctor 0x0065F211
+typedef std::list<CCountedPointer<CVillageTaskTorch> > CTorchTaskList; // _List_base ctor 0x0065F243
+typedef std::list<CCountedPointer<CVillageTaskHorn> > CHornTaskList; // _List_base ctor 0x0065F25E
+typedef std::list<CCountedPointer<CVillageTaskPatrol> > CPatrolTaskList; // _List_base ctor 0x0065F279
+typedef std::list<CCountedPointer<CVillageTaskPickCrops> > CCropTaskList; // _List_base ctor 0x0065F294
+typedef std::list<CCountedPointer<CVillageTaskSecuritySweep> > CSweepTaskList; // _List_base ctor 0x0065F2AF
+typedef std::list<CCountedPointer<CVillageTaskCarryCrate> > CCrateTaskList; // _List_base ctor 0x0065F2CA
+typedef std::list<CIntelligentPointer<CThingMarker> > CMarkerList; // _List_base ctor 0x0065F2E5
 struct CLongSet {                               // set<long> (retail 12 bytes)
     void* _M_header; long _M_node_count; long _M_key_compare;
     CLongSet();                                 // 0x005157F0
@@ -59,6 +72,7 @@ struct CVillageDefPointer {
 #include "engine/C3DVector.h"
 
 class CTCVillage : public CTCBase { public:
+    ~CTCVillage();                                  // 0x0065B598, a function of its own
     long             TorchTasksUpdateFrame;                  // +0x0c
     long             FrameStartedSecuritySweep;              // +0x10
     C3DVector        PositionPlayerWasInWhenSecuritySweepCalculated; // +0x14

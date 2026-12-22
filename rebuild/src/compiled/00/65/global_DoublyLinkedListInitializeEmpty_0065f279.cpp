@@ -1,4 +1,12 @@
-#pragma optimize("s",on)
-// Leaf: DoublyLinkedList_InitializeEmpty
-#include <stdlib.h>
-struct CircularNode_0065f279{CircularNode_0065f279* next;CircularNode_0065f279* previous;};void** __fastcall DoublyLinkedList_InitializeEmpty(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_0065f279* node=(CircularNode_0065f279*)malloc(0x10);node->next=node;node->previous=node;*out=node;return out;}
+// std::_List_base<CCountedPointer<CVillageTaskPatrol> >::_List_base(const allocator&) -- allocate the head node and link it to itself
+// Leaf: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0065F279.
+// Identity: CTCVillage::CTCVillage 0x0065B400 constructs its member PatrolTasks (Ego_r.pdb std::list<CCountedPointer<CVillageTaskPatrol> >) through this call; the member order separates
+//   the ten byte-identical constructors. STLport 4.6 _list.h spelling, form of the landed 0x0053C94A.
+// Callee: malloc 0x00BFEA0E. Was the propagated label DoublyLinkedList_InitializeEmpty.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+class CVillageTaskPatrol;
+template std::_List_base<CCountedPointer<CVillageTaskPatrol>, std::allocator<CCountedPointer<CVillageTaskPatrol> > >::_List_base(const std::allocator<CCountedPointer<CVillageTaskPatrol> >&);

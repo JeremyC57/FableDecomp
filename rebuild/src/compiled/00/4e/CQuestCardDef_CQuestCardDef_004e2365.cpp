@@ -12,7 +12,9 @@
 // class is `__declspec(novtable)` (its own vtable store never appears), the members are destroyed in
 // reverse declaration order, and a non-virtual destructor beside a virtual function keeps the
 // lander on the plain `??1` body.
-// Leaf: ??1CQuestCardDef
+// Leaf: ??1CQuestCardDef@@UAE@XZ
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
 #pragma optimize("s", on)
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
@@ -27,11 +29,10 @@ struct CRetailVectorLong {                                  // std::vector<long>
     }
 };
 
-struct CRetailMapPrerequisites {                            // std::map<EQuestCardPrerequisite, long>
-    void* m_pHead;
-    unsigned char _rest[0xc];
-    ~CRetailMapPrerequisites();                             // 0x004DD118
-};
+enum EQuestCardPrerequisite;
+typedef std::map<EQuestCardPrerequisite, long> CPrerequisiteMap;                    // Ego_r.pdb CQuestCardDef::Prerequisites
+typedef std::pair<const EQuestCardPrerequisite, long> CPrerequisite;
+template <> std::_Rb_tree<EQuestCardPrerequisite, CPrerequisite, std::_Select1st<CPrerequisite>, std::less<EQuestCardPrerequisite>, std::allocator<CPrerequisite> >::~_Rb_tree();   // 0x004DD118
 
 class CResource { public:                                    // engine/CResource.h: the root of every def
     virtual void v00();
@@ -50,7 +51,7 @@ struct __declspec(novtable) CQuestCardDef : CDefPointeeBase {
     bool                    IsVignette;                     // +0x59
     bool                    IsExclusive;                    // +0x5a
     bool                    MakeVignetteRouteAppearOnMinimap; // +0x5b
-    CRetailMapPrerequisites Prerequisites;                  // +0x5c
+    CPrerequisiteMap        Prerequisites;                  // +0x5c
     virtual void v00();
     ~CQuestCardDef();
 };

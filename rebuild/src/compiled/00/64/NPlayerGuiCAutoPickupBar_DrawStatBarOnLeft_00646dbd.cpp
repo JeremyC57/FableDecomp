@@ -1,10 +1,10 @@
 // NPlayerGui::CAutoPickupBar::DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank& bank, const C2DVector& pos, const C2DVector& size, const CRGBColour& colour, unsigned char alpha, bool flash) -- advance the auto-pickup queue by the frame time (show the front pickup for the display time, then wait and drop it), point the bar at the front pickup's inventory graphic and count, then draw it as a stat bar
-// Leaf: DrawStatBarOnLeft
+// Leaf: ?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00646DBD, 381 bytes (size TU, frame pointer), `ret 1Ch`; Ego_r.pdb
 //   ?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z.
-// Callees: list<CAutoPickup>::pop_front 0x00655AA4 (catalog owner label propagated), CMainGameComponent::PeekDefinitionManager
+// Callees: list<CAutoPickup>::pop_front 0x00655AA4, CMainGameComponent::PeekDefinitionManager
 //   0x00415FBC (catalog "GFGetPreMainMemoryUsed"), CDefinitionManager::GetDef<CObjectDef> 0x0042B040 and
 //   CDefClassBase::GetSubDef<CInventoryItemDef> 0x005BADE1 (catalog labels propagated; same-TU out-only stand-ins),
 //   CStatBar::DrawStatBarOnLeft 0x00646762; the defs' slot 1.
@@ -14,6 +14,8 @@
 // Shape: the countdowns as the landed CMultiStatBar::DrawStatBarOnLeft 0x00646C44 (`t -= frameTime / period`, tested <= 0),
 //   the paused test repeated per statement; the defs held by CDefPointer locals.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -107,24 +109,6 @@ struct CStatBarInfo {
     float PickupWaitTime;                                   // +0x524
 };
 
-struct CAutoPickup {
-    long  DefIndex;                                         // +0
-    long  Count;                                            // +4
-    float TimeRemaining;                                    // +8
-};
-
-struct CRetailList_AutoPickup {                             // retail list<CAutoPickup>: the sentinel pointer
-    struct SNode {
-        SNode*      next;
-        SNode*      prev;
-        CAutoPickup value;
-    };
-    SNode* Node;
-    bool empty() const { return Node->next == Node; }
-    CAutoPickup& front() { return Node->next->value; }
-    void pop_front();                                       // 0x00655AA4
-};
-
 class CStatBar { public:                                           // vtable pointer +0x00
     CStatBarInfo* m_pInfo;                                  // +0x04
     unsigned char _pad_0x08[0x10 - 0x08];
@@ -139,7 +123,12 @@ class CStatBar { public:                                           // vtable poi
 };
 
 class CAutoPickupBar : public CStatBar { public:
-    CRetailList_AutoPickup Pickups;                         // +0x68
+    class CAutoPickup { public:                             // 12 bytes (Ego_r.pdb)
+        long  DefIndex;                                     // +0
+        long  Count;                                        // +4
+        float TimeRemaining;                                // +8
+    };
+    std::list<CAutoPickup> Pickups;                         // +0x68
     long  CurrentDefIndex;                                  // +0x6C
     long  CurrentCount;                                     // +0x70
     float CurrentTimeLeft;                                  // +0x74
@@ -147,6 +136,10 @@ class CAutoPickupBar : public CStatBar { public:
     virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank& bank, const C2DVector& pos,
                                    const C2DVector& size, const CRGBColour& colour, unsigned char alpha, bool flash);
 };
+
+}
+namespace std { template <> void list<NPlayerGui::CAutoPickupBar::CAutoPickup>::pop_front(); }   // 0x00655AA4, called out of line
+namespace NPlayerGui {
 
 void CAutoPickupBar::DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank& bank, const C2DVector& pos,
                                        const C2DVector& size, const CRGBColour& colour, unsigned char alpha, bool flash)

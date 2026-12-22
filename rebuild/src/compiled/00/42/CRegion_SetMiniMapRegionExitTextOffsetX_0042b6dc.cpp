@@ -1,23 +1,11 @@
-#pragma optimize("s",on)
-// Byte-exact reconstruction of 0x005937e1 CRegion::SetMiniMapRegionExitTextOffsetX
-// Disasm:
-//   push [esp+8]      ; forward stack arg2 (the float)
-//   call 0x592f92     ; helper cleans its 4-byte arg, returns eax
-//   mov ecx,[esp+4]   ; reload stack arg1 (dst ptr)
-//   mov [ecx],eax     ; *dst = eax
-//   mov eax,ecx       ; return dst
-//   ret 8             ; stdcall-clean the 2 stack args
-//
-// Incoming ecx is never used -> not a real thiscall body. Two stack args
-// cleaned via ret 8 -> __stdcall. Value-returning forwarder keeps call;ret.
+// std::map<unsigned long, NUISystem::CUIState>::find(const unsigned long& key) -- STLport 4.6 _map.h: the tree's find, expanded over the out-of-line _M_find 0x0042A82B
+// Leaf: ?find@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0042B6DC; size-optimised TU.
+// Name: NUISystem::CManager::Action 0x0041E6D3 binds this address with it. The callee 0x0042A82B is the landed _M_find of the same tree.
+// Was modelled as a stdcall forwarder (CRegion::SetMiniMapRegionExitTextOffsetX): find passes its this on in ecx untouched.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+#include "engine/NUISystem_CUIState.h"
 
-class CCharString;
-
-// Helper at 0x592f92: takes the forwarded raw dword and cleans it (stdcall).
-extern int __stdcall Helper592f92(int f);
-
-extern "C" CCharString* __stdcall SetMiniMapRegionExitTextOffsetX(CCharString* dst, int f)
-{
-    *(int*)dst = Helper592f92(f);
-    return dst;
-}
+template std::map<unsigned long, NUISystem::CUIState>::iterator std::map<unsigned long, NUISystem::CUIState>::find(const unsigned long&);

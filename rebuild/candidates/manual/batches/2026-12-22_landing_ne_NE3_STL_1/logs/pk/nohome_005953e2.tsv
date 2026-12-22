@@ -1,0 +1,13 @@
+??0?$_STLP_alloc_proxy@PAJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+??0?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@PAPAVCComponent@NUISystem@@@Z
+??0?$_STLP_alloc_proxy@PAVCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z
+??0?$_STLP_alloc_proxy@PAVCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAE@ABV?$allocator@VCDateAndTime@@@1@PAVCDateAndTime@@@Z
+??0?$allocator@J@std@@QAE@XZ
+??0?$allocator@PAVCActionParam@NUISystem@@@std@@QAE@XZ
+??0?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ
+??0?$allocator@VCCharString@@@std@@QAE@XZ
+??0?$allocator@VCDateAndTime@@@std@@QAE@XZ
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+??0?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+??0?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAE@ABV?$allocator@VCDateAndTime@@@1@@Z
+??_GCFrontEndManager@NUISystem@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+# leaf ??1?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCWall@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCWall@@@std@@@std@@QAEXPAU?$_List_node@VCWall@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCWall@@@std@@U12@V?$allocator@U?$_List_node@VCWall@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00a20e10	b,c	pickany	47	47	n	n	?clear@?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAEXXZ

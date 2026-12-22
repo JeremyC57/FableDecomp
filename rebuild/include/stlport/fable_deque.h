@@ -93,7 +93,13 @@ public:
  _Deque_base(const A& a,size_t count):_M_start(),_M_finish(),_M_map(allocator<T*>(),0),_M_map_size(a,0){_M_initialize_map(count);}
 #endif
  _Deque_base(const A& a):_M_start(),_M_finish(),_M_map(allocator<T*>(),0),_M_map_size(a,0){}
+#ifdef FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
+ // Per-TU opt-in (rows 0x00494168 queue(), 0x0059B310 stack()): declared only, here and in deque; the adaptors' constructors do not call it,
+ // and retail keeps the instances out of line (0x0059AC77 _Deque_base<NUISystem::CComponent*>, 0x004427D0 deque<CSubtitleRenderer::CSetTextInfo>).
+ ~_Deque_base();
+#else
  ~_Deque_base(){if(_M_map._M_data){_M_destroy_nodes(_M_start._M_node,this->_M_finish._M_node+1);_M_map.deallocate(_M_map._M_data,_M_map_size._M_data);}}
+#endif
 protected:
  void _M_initialize_map(size_t count){
   size_t nodes=count/buffer_size()+1;
@@ -147,7 +153,13 @@ public:
  reference front(){return *this->_M_start;}
  size_type size()const{return this->_M_finish._M_subtract(this->_M_start);}
 #endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_ALLOCATOR_CTOR
+ // Per-TU opt-in (rows 0x00494168 queue(), 0x0059B310 stack()): STLport 4.6 _deque.h's own spelling of this constructor,
+ // `explicit deque(const allocator_type& __a = allocator_type())`; the adaptors' no-argument constructors expand it.
+ explicit deque(const A& a=A()):_Deque_base<T,A>(a,0){}
+#else
  deque():_Deque_base<T,A>(A(),0){}
+#endif
 #ifdef FABLE_RETAIL_STLP_DEQUE_COPY_CTOR
  // NF84 per-TU opt-in (round 7, row 0x0059B4FE): STLport 4.6 _deque.h deque(const deque&) -- the base sized from the source
  // (`__x.get_allocator(), __x.size()`; size() is the out-of-line _M_subtract 0x0059A8F3 through the inline operator-, so this
@@ -185,7 +197,11 @@ public:
  size_type size()const{return this->_M_finish-this->_M_start;}
 #endif
 #endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
+ ~deque();
+#else
  ~deque(){std::_Destroy(this->_M_start,this->_M_finish);}
+#endif
 #if defined(FABLE_RETAIL_STLP_DEQUE_PUSH_BACK_OUTOFLINE) && !defined(FABLE_STLPORT_DEQUE_PUSH_BACK)
  // Opt-in (wf13, row 0x00492973 CSubtitleRenderer::SetText): STLport 4.6 push_back, declared only: retail calls the
  // deque<CSubtitleRenderer::CSetTextInfo> instance out of line (0x004941C0, from the inline queue::push).
@@ -246,6 +262,14 @@ template<class T,class A> void deque<T,A>::_M_push_back_aux_v(const value_type& 
 // sequence c), push only: `void push(const value_type& __x) { c.push_back(__x); }`.
 template<class T,class Sequence=deque<T> >class queue {
 public:
+#ifdef FABLE_RETAIL_STLP_QUEUE_CTOR_DECL
+ // Per-TU opt-in (row 0x0049166E CSubtitleRenderer::CSubtitleRenderer): the constructor below, declared only (retail calls 0x00494168).
+ queue();
+#elif defined(FABLE_RETAIL_STLP_QUEUE_CTOR)
+ // Per-TU opt-in (row 0x00494168): STLport 4.6 _queue.h `queue() : c() {}`; the queue<CSubtitleRenderer::CSetTextInfo> copy is
+ // out of line at 0x00494168.
+ queue():c(){}
+#endif
 #ifdef FABLE_RETAIL_DISPLAYNEXTMESSAGE_PASS30
  typename Sequence::reference front(){ return c.front(); }
 #endif

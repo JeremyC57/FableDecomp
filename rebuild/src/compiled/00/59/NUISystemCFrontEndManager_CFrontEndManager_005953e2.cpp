@@ -3,7 +3,7 @@
 // Retail: Fable.exe @ 0x005953E2, 203 bytes, returns this.
 // Body: CObserver() base (0x0052D9E0, 0x14 bytes); vptr 0x012521A8 (RTTI CFrontEndManager : CObserver); member ctors in
 // declaration order: MediaPlayerErrorString (CWideString() 0x0099AED0), UIActionParams (the _List_base ctor 0x0042AB01 of its std::list, with a
-// default allocator temporary), m_stackScreens (deque ctor 0x0059B310), m_vComponents (inline zero), m_mapScreens (map ctor
+// default allocator temporary), m_stackScreens (stack ctor 0x0059B310), m_vComponents (inline zero), m_mapScreens (map ctor
 // 0x0059B32A), m_pVirtualKeyboard = 0, m_bStartNewGame = false, the four file vectors (inline zero), the screen pointers
 // and GoToKeyboard cleared, GameToLoad / ProfileToDelete (CWideString()), m_bQuitFromGame = false, Signatures (map ctor
 // 0x00486055), InstallationPaused = FinalInstallationNeverPause = false. PGameComponent, the three block / save counts and
@@ -39,14 +39,14 @@ template <class T, class A = allocator<T> > class list : public _List_base<T, A>
 public:
     explicit list(const A& a = A()) : _List_base<T, A>(a) {}
 };
-template <class T> class deque {
+template <class T, class A = allocator<T> > class deque {
 public:
     unsigned char _body[0x28];
-    deque();                                             // 0x0059B310 for NUISystem::CComponent*
 };
 template <class T, class C = deque<T> > class stack {
 public:
     C c;
+    stack();                                             // 0x0059B310 for NUISystem::CComponent*
 };
 template <class T, class A> struct _STLP_alloc_proxy {
     T _M_data;

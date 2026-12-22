@@ -1,0 +1,16 @@
+??$_Destroy@W4EEvent@NUISystem@@@std@@YAXPAW4EEvent@NUISystem@@@Z
+??0?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@ABU?$less@W4EEvent@NUISystem@@@1@ABV?$allocator@W4EEvent@NUISystem@@@1@@Z
+??0?$_Rb_tree_base@W4EEvent@NUISystem@@V?$allocator@W4EEvent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@W4EEvent@NUISystem@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@U12@V?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@1@PAU?$_Rb_tree_node@W4EEvent@NUISystem@@@1@@Z
+??0?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@std@@QAE@XZ
+??0?$allocator@W4EEvent@NUISystem@@@std@@QAE@XZ
+??0?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ
+??1?$_Rb_tree_base@W4EEvent@NUISystem@@V?$allocator@W4EEvent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@U12@V?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$allocator@W4EEvent@NUISystem@@@std@@QAE@XZ
+?_M_empty_initialize@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@AAEXXZ
+?allocate@?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@std@@QAEPAU?$_Rb_tree_node@W4EEvent@NUISystem@@@2@IPBX@Z
+?clear@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_Rb_tree_node@W4EEvent@NUISystem@@@std@@@std@@QAEXPAU?$_Rb_tree_node@W4EEvent@NUISystem@@@2@I@Z

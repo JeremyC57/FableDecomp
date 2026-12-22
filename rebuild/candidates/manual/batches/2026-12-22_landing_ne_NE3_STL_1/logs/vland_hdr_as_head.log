@@ -1,0 +1,172 @@
+addr       parity           behav  name
+00443e20   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00443e20   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00443e20   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00443e20   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00443e20   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00443e20   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00443e20   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+00443e20   RELOCATION_MATCH PASS   ~CSubtitleRenderer
+00459e46   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00459e46   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00459e46   WARN RELOC_NAME: ??1CStringLongMap@@QAE@XZ -> 004302cd labelled 'std::list<T_004302cd>::~list'
+00459e46   WARN RELOC_NAME: ??1CStringGameActionMap@@QAE@XZ -> 004543c6 labelled 'std::list<T_004543c6>::~list'
+00459e46   RELOCATION_MATCH PASS   ~CPlayerGuiDef
+0046efb8   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0046efb8   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+0046efb8   WARN SHARED_HEADER_AVAILABLE CQuickAccessItemButtonGuiDef (engine/CQuickAccessItemButtonGuiDef.h)
+0046efb8   RELOCATION_MATCH PASS   __copy_ptrs
+00476816   WARN SHARED_HEADER_AVAILABLE CAbilityButtonGuiDef (engine/CAbilityButtonGuiDef.h)
+00476816   WARN RELOC_NAME: ?_M_clear@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@IAEXXZ -> 0046f191 labelled '_global::StdList_Dtor_0046f191'
+00476816   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@IAEXPAVCAbilityButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z (catalog _global::AbilityButton_AllocCopyInsert; names another function)
+00476816   RELOCATION_MATCH PASS   AbilityButton_AllocCopyInsert
+004dd118   RELOCATION_MATCH PASS   StdList_Dtor_004dd118
+004e2612   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e2612   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e2612   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationParticleSet (engine/CObjectAugmentationParticleSet.h)
+004e2612   WARN SHARED_HEADER_AVAILABLE CFloatRange (engine/CFloatRange.h)
+004e2612   WARN SHARED_HEADER_AVAILABLE CWeaponDef (engine/CWeaponDef.h)
+004e2612   WARN RELOC_NAME: ??0?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@QAE@XZ -> 004df8cb labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e2612   WARN RELOC_NAME: ??0CArrowTrailMap@@QAE@XZ -> 004df8e9 labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e2612   RELOCATION_MATCH PASS   CWeaponDef
+0052e2f0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0052e2f0   WARN RELOC_NAME: ??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ -> 0052e1e0 labelled 'CRetailTree_erase0052dca0::~CRetailTree_erase0052dca0'
+0052e2f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0059b310   WARN STANDIN_LEAF ??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAE@XZ (catalog CGameEvent::AddUBYTE; names another function)
+0059b310   RELOCATION_MATCH PASS   AddUBYTE
+0065b400   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@1@@Z -> 0065f1ad labelled '_global::StdList_Ctor_0065f1ad'
+0065b400   WARN RELOC_NAME: ??0CCreatureList@@QAE@ABUCEmptyAllocator@@@Z -> 00512870 labelled 'std::list<T_0x8_00512870>::list'
+0065b400   WARN RELOC_NAME: ??0CThingList@@QAE@ABUCEmptyAllocator@@@Z -> 004b8920 labelled 'std::list<T_0x8_004b8920>::list'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@1@@Z -> 0065f1df labelled '_global::StdList_Ctor_0065f1df'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@1@@Z -> 0065f211 labelled '_global::StdList_Ctor_0065f211'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@1@@Z -> 0065f243 labelled '_global::StdList_Ctor_0065f243'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@1@@Z -> 0065f25e labelled '_global::StdList_Ctor_0065f25e'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@1@@Z -> 0065f279 labelled '_global::StdList_Ctor_0065f279'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@1@@Z -> 0065f294 labelled '_global::StdList_Ctor_0065f294'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@1@@Z -> 0065f2af labelled '_global::StdList_Ctor_0065f2af'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@1@@Z -> 0065f2ca labelled '_global::StdList_Ctor_0065f2ca'
+0065b400   WARN RELOC_NAME: ??0CLongSet@@QAE@XZ -> 005157f0 labelled 'std::_Rb_tree<T_node0x14_005157f0>::_Rb_tree'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@1@@Z -> 0065f2e5 labelled '_global::StdList_Ctor_0065f2e5'
+0065b400   RELOCATION_MATCH PASS   CTCVillage
+00a25a70   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Const_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAEAAU01@XZ -> 00a29e70 labelled 'CRetailTreeIterator::Increment'
+00a25a70   RELOCATION_MATCH PASS   CanUnload
+
+WINS: 10
+  00443e20 RELOCATION_MATCH CSubtitleRenderer::??1CSubtitleRenderer@@UAE@XZ
+  00459e46 RELOCATION_MATCH CPlayerGuiDef::??1CPlayerGuiDef@@UAE@XZ
+  0046efb8 RELOCATION_MATCH std::??$__copy_ptrs@PBVCQuickAccessItemButtonGuiDef@@PAV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00476816 RELOCATION_MATCH std::vector<CAbilityButtonGuiDef>::?_M_insert_overflow@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@IAEXPAVCAbilityButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z
+  004dd118 RELOCATION_MATCH _global::??1?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ
+  004e2612 RELOCATION_MATCH CWeaponDef::??0CWeaponDef@@QAE@XZ
+  0052e2f0 RELOCATION_MATCH NUISystem::CObserver::??_GCObserver@NUISystem@@UAEPAXI@Z
+  0059b310 RELOCATION_MATCH CGameEvent::??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAE@XZ
+  0065b400 RELOCATION_MATCH CTCVillage::??0CTCVillage@@QAE@AAVCThing@@@Z
+  00a25a70 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::?CanUnload@CAnimationData@C3DAnimationInfo@@QBE_NXZ
+addr       parity           behav  name
+004532c3   WARN RELOC_NAME: ??$__destroy_aux@PAVCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z -> 00450a3c labelled '_global::DestroyRange_Elem0x50_00450a3c'
+004532c3   RELOCATION_MATCH PASS   ~vector<CQuickAccessItemButtonGuiDef>
+0046ed15   WARN SHARED_HEADER_AVAILABLE CQuickAccessItemButtonGuiDef (engine/CQuickAccessItemButtonGuiDef.h)
+0046ed15   WARN RELOC_NAME: ?_M_clear@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@IAEXXZ -> 0046ee0a labelled '_global::StdList_Dtor_0046ee0a'
+0046ed15   WARN RELOC_NAME: ??$__destroy_aux@PAVCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z -> 00450a3c labelled '_global::DestroyRange_Elem0x50_00450a3c'
+0046ed15   WARN STANDIN_LEAF ??4?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEAAV01@ABV01@@Z (catalog Vector<CQuickAccessItemButtonGuiDef>::Assign; names another function)
+0046ed15   RELOCATION_MATCH PASS   Assign
+0046f06a   WARN SHARED_HEADER_AVAILABLE CAbilityButtonGuiDef (engine/CAbilityButtonGuiDef.h)
+0046f06a   WARN RELOC_NAME: ?_M_clear@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@IAEXXZ -> 0046f191 labelled '_global::StdList_Dtor_0046f191'
+0046f06a   RELOCATION_MATCH PASS   operator=
+0049166e   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0049166e   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0049166e   WARN RELOC_NAME: ??0?$queue@VCSetTextInfo@CSubtitleRenderer@@V?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@QAE@XZ -> 00494168 labelled 'CGameEvent::AddUBYTE'
+0049166e   WARN RELOC_NAME: ??0CEnginePrimitiveHandleVector@@QAE@K@Z -> 00485d30 labelled 'std::vector::vector'
+0049166e   WARN RELOC_NAME: ??0CFadeTimer@@QAE@XZ -> 00436560 labelled 'CFadeInFadeOutBase::CFadeInFadeOutBase'
+0049166e   RELOCATION_MATCH PASS   CSubtitleRenderer
+004df8cb   WARN RELOC_NAME: ??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@1@@Z -> 004dd342 labelled 'TextureFormat_Handler_09'
+004df8cb   WARN STANDIN_LEAF ??0?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@QAE@XZ (catalog CDisplayManager::CopyBackBufferToTexture; names another function)
+004df8cb   RELOCATION_MATCH PASS   CopyBackBufferToTexture
+004e76df   WARN RELOC_NAME: ??0?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@1@@Z -> 004dd170 labelled 'TextureFormat_Handler_01'
+004e76df   WARN STANDIN_LEAF ??0?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE@XZ (catalog CDisplayManager::CopyBackBufferToTexture; names another function)
+004e76df   RELOCATION_MATCH PASS   CopyBackBufferToTexture
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057cdb5   WARN RELOC_NAME: ??0?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAE@XZ -> 00581114 labelled 'CDisplayManager::CopyBackBufferToTexture'
+0057cdb5   WARN RELOC_NAME: ??0?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z -> 0057fda2 labelled 'CTCHeroStats_Constructor'
+0057cdb5   RELOCATION_MATCH PASS   CTCHeroStats
+00646c44   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00646c44   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00646c44   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+00646c44   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00646c44   WARN SHARED_HEADER_AVAILABLE CMultiStatBar (engine/NPlayerGui_CMultiStatBar.h)
+00646c44   RELOCATION_MATCH PASS   DrawStatBarOnLeft
+007555f0   WARN SHARED_HEADER_AVAILABLE CTCHeroRememberCrimes (engine/CTCHeroRememberCrimes.h)
+007555f0   RELOCATION_MATCH PASS   CTCHeroRememberCrimes
+00a25ae0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a25ae0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a25ae0   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+00a25ae0   RELOCATION_MATCH PASS   UnloadResource
+
+WINS: 10
+  004532c3 RELOCATION_MATCH std::vector<CQuickAccessItemButtonGuiDef>::??1?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAE@XZ
+  0046ed15 RELOCATION_MATCH Vector<CQuickAccessItemButtonGuiDef>::??4?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0046f06a RELOCATION_MATCH std::vector<CAbilityButtonGuiDef>::??4?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0049166e RELOCATION_MATCH CSubtitleRenderer::??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
+  004df8cb RELOCATION_MATCH _global::??0?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@QAE@XZ
+  004e76df RELOCATION_MATCH _global::??0?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE@XZ
+  0057cdb5 RELOCATION_MATCH CTCHeroStats::??0CTCHeroStats@@QAE@AAVCThing@@@Z
+  00646c44 RELOCATION_MATCH NPlayerGui::CMultiStatBar::?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+  007555f0 RELOCATION_MATCH CTCHeroRememberCrimes::??0CTCHeroRememberCrimes@@QAE@AAVCThing@@@Z
+  00a25ae0 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::?UnloadResource@CAnimationData@C3DAnimationInfo@@UAE_NXZ
+addr       parity           behav  name
+004532e6   RELOCATION_MATCH PASS   ~vector<CAbilityButtonGuiDef>
+0046ee0a   WARN RELOC_NAME: ??$__destroy_aux@PAVCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z -> 00450a3c labelled '_global::DestroyRange_Elem0x50_00450a3c'
+0046ee0a   RELOCATION_MATCH PASS   StdList_Dtor_0046ee0a
+0046f191   RELOCATION_MATCH PASS   StdList_Dtor_0046f191
+00494168   WARN STANDIN_LEAF ??0?$queue@VCSetTextInfo@CSubtitleRenderer@@V?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@QAE@XZ (catalog CGameEvent::AddUBYTE; names another function)
+00494168   RELOCATION_MATCH PASS   AddUBYTE
+004e2365   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e2365   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e2365   WARN RELOC_NAME: ??1?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ -> 004dd118 labelled '_global::StdList_Dtor_004dd118'
+004e2365   RELOCATION_MATCH PASS   ~CQuestCardDef
+004e7cc3   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+004e7cc3   WARN RELOC_NAME: ??0CSuitPartMap@@QAE@XZ -> 004df7ff labelled 'std::map<T_004df7ff>::map'
+004e7cc3   WARN RELOC_NAME: ??0?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE@XZ -> 004e76df labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e7cc3   WARN RELOC_NAME: ??0CComponentItemMap@@QAE@XZ -> 004df81d labelled 'std::map<class_NUISystem::CComponent_*,_long,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>::map<class_NUISystem::CComponent_*,_long,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>'
+004e7cc3   RELOCATION_MATCH PASS   CTCInventoryClothing
+005953e2   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005953e2   WARN SHARED_HEADER_AVAILABLE CFrontEndManager (engine/CFrontEndManager.h)
+005953e2   WARN RELOC_NAME: ??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAE@XZ -> 0059b310 labelled 'CGameEvent::AddUBYTE'
+005953e2   RELOCATION_MATCH PASS   CFrontEndManager
+00646dbd   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CInventoryItemDef (engine/CInventoryItemDef.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CThingObjectDef (engine/CThingObjectDef.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CAutoPickupBar (engine/NPlayerGui_CAutoPickupBar.h)
+00646dbd   RELOCATION_MATCH PASS   DrawStatBarOnLeft
+00a22330   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a22330   WARN RELOC_NAME: ??1?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAE@XZ -> 00a21250 labelled '_global::StdList_Clear_00a21250'
+00a22330   WARN STANDIN_LEAF ??_GCSB_Derived_00a22330@@UAEPAXI@Z (catalog _unattributed::ScalarDeletingDestructor_CSB_Derived_00a22330; address-only name)
+00a22330   RELOCATION_MATCH PASS   ScalarDeletingDestructor_CSB_Derived_00a22330
+00ce1af0   WARN SHARED_HEADER_AVAILABLE CSpawnedFunc2 (engine/CSpawnedFunc2.h)
+00ce1af0   RELOCATION_MATCH PASS   Main
+
+WINS: 10
+  004532e6 RELOCATION_MATCH std::vector<CAbilityButtonGuiDef>::??1?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAE@XZ
+  0046ee0a RELOCATION_MATCH _global::?_M_clear@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@IAEXXZ
+  0046f191 RELOCATION_MATCH _global::?_M_clear@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@IAEXXZ
+  00494168 RELOCATION_MATCH CGameEvent::??0?$queue@VCSetTextInfo@CSubtitleRenderer@@V?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@QAE@XZ
+  004e2365 RELOCATION_MATCH CQuestCardDef::??1CQuestCardDef@@UAE@XZ
+  004e7cc3 RELOCATION_MATCH CTCInventoryClothing::??0CTCInventoryClothing@@QAE@AAVCThing@@@Z
+  005953e2 RELOCATION_MATCH NUISystem::CFrontEndManager::??0CFrontEndManager@NUISystem@@QAE@XZ
+  00646dbd RELOCATION_MATCH NPlayerGui::CAutoPickupBar::?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+  00a22330 RELOCATION_MATCH _unattributed::??_GCSB_Derived_00a22330@@UAEPAXI@Z
+  00ce1af0 RELOCATION_MATCH NScript::CHeroBoastsScript::?Main@CHeroBoastsScript@NScript@@UAEXXZ
