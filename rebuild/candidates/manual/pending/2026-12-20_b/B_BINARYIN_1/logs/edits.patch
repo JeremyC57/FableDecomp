@@ -1,0 +1,537 @@
+diff --git a/rebuild/src/compiled/00/43/global_GFSerialiseMapBinaryIn_004312b4.cpp b/rebuild/src/compiled/00/43/global_GFSerialiseMapBinaryIn_004312b4.cpp
+index 534229fa48..8bc77c0a0c 100644
+--- a/rebuild/src/compiled/00/43/global_GFSerialiseMapBinaryIn_004312b4.cpp
++++ b/rebuild/src/compiled/00/43/global_GFSerialiseMapBinaryIn_004312b4.cpp
+@@ -9,107 +9,22 @@
+ //   has a constructor and a destructor; the constructor value-initialises DefaultVal), clear, the count through the inline ReadSLONG (CDataInputStream::Read:
+ //   64-bit range check, memcpy from the source chunk, else ReadWithSrcChunkOverflow), then per element a zeroed pair<K, V>, the two traits reads and
+ //   map::insert of the converted value_type; the counted loop runs down a register.
+-// Model: both traits bodies (0x0040F8A0, 0x0040F8A0) were compiled earlier in the retail TU, so they are visible here (explicit member specializations as the device): neither traits object needs a store, and both share the homed map pointer's slot.
+-#include "fable_compiler.h"
++// Model: the persist-traits body (0x0040F8A0) was compiled earlier in the retail TU, so it is visible here: neither traits object needs a store, and both share the homed map pointer's slot.
++// Form: explicit instantiation of the shared engine/CPersistTraits.h template; the copy of CPersistTraits<unsigned long>::TransferBinaryIn is the pick-any one of 0x0040F8A0 (speed settings).
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
++#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
++#define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CDataOutputStream.h"
++#include "stlport/fable_map.h"
++#include "engine/CPersistTraits.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-#define CDataInputStream CDataInputStreamPdb
+-#include "engine/CDataInputStream.h"
+-#undef CDataInputStream
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-class CDataInputStream : public CDataInputStreamPdb {      // engine/CDataInputStream.h is data-only: the reader is added here
+-public:
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)       // FableWin.pdb ?Read@CDataInputStream@@QAEXPAXJ@Z (inline here)
+-    {
+-        __int64 newPosition = (__int64)(unsigned long)(StreamPos + size);
+-        if (newPosition < 0 || newPosition > 0x7fffffff)
+-            return;
+-        if (SourceChunkBytesRemaining >= size) {
+-            memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
+-            SourceChunkBytesRemaining -= size;
+-            StreamPos += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE long ReadSLONG() { long value; Read(&value, sizeof(value)); return value; }                          // FableWin.pdb ?ReadSLONG@CDataInputStream@@QAEJXZ
+-    unsigned long ReadULONG() { unsigned long value; Read(&value, sizeof(value)); return value; }        // FableWin.pdb ?ReadULONG@CDataInputStream@@QAEKXZ
+-private:
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0
+-};
+-class CMemoryDataInputStream : public CDataInputStream {
+-public:
+-    unsigned char* StreamSource;                           // +0x18
+-};
+-template <class T> class CPersistTraits {
+-public:
+-    T DefaultVal;
+-    CPersistTraits() : DefaultVal() { }
+-    ~CPersistTraits() { }
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);
+-};
+-#pragma auto_inline(off)
+-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value)
+-{
+-    unsigned long temp;
+-    stream.Read(&temp, sizeof(temp));
+-    value = temp;
+-}
+-#pragma auto_inline(on)
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp> struct less { bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; } };
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-};
+-struct _Rb_tree_node_base;
+-struct _Rb_tree_base_iterator { _Rb_tree_node_base* _M_node; };
+-template <class _Tp> struct _Nonconst_traits { };
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) { _M_node = __it._M_node; }
+-};
+-template <class _Pair> struct _Select1st { };
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+-    _Rb_tree_node_base* _M_header;
+-    unsigned int        _M_node_count;
+-    _Compare            _M_key_compare;
+-    void clear();                                          // 0x00430046
+-    pair<iterator, bool> insert_unique(const _Value& __x);   // 0x00431363
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;
+-    void clear() { _M_t.clear(); }
+-    pair<iterator, bool> insert(const value_type& __x) { return _M_t.insert_unique(__x); }
+-};
+-}
+-template <class V, class K, class C>
+-void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& stream, std::map<K, V, C>& out)
+-{
+-    CPersistTraits<K> keyTraits;
+-    CPersistTraits<V> valueTraits;
+-    out.clear();
+-    long count = stream.ReadSLONG();
+-    for (long i = 0; i < count; ++i) {
+-        std::pair<K, V> value;
+-        keyTraits.TransferBinaryIn(stream, value.first);
+-        valueTraits.TransferBinaryIn(stream, value.second);
+-        out.insert(value);
+-    }
+-}
+-template void __fastcall GFSerialiseMapBinaryIn<unsigned long, unsigned long, std::less<unsigned long > >(CMemoryDataInputStream&, std::map<unsigned long, unsigned long, std::less<unsigned long > >&);
+\ No newline at end of file
++template void FABLE_FASTCALL GFSerialiseMapBinaryIn<unsigned long, unsigned long, std::less<unsigned long> >(CMemoryDataInputStream& is, std::map<unsigned long, unsigned long, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, unsigned long> > >& m);
+diff --git a/rebuild/src/compiled/00/45/global_GFSerialiseMapBinaryIn_0045c95a.cpp b/rebuild/src/compiled/00/45/global_GFSerialiseMapBinaryIn_0045c95a.cpp
+index cdd1bcd77d..97aa29cc4f 100644
+--- a/rebuild/src/compiled/00/45/global_GFSerialiseMapBinaryIn_0045c95a.cpp
++++ b/rebuild/src/compiled/00/45/global_GFSerialiseMapBinaryIn_0045c95a.cpp
+@@ -10,112 +10,23 @@
+ //   64-bit range check, memcpy from the source chunk, else ReadWithSrcChunkOverflow), then per element a zeroed pair<K, V>, the two traits reads and
+ //   map::insert of the converted value_type; the counted loop runs down a register.
+ // Model: both traits bodies (0x0040F8A0, 0x0040FE60) were compiled earlier in the retail TU, so they are visible here (explicit member specializations as the device): neither traits object needs a store, and both share the homed map pointer's slot.
+-#include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
++#define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CDataOutputStream.h"
++#include "stlport/fable_map.h"
++#include "engine/CPersistTraits.h"
++// The two readers, visible to the caller. unsigned long: the pick-any copy of 0x0040F8A0, compiled for speed as that row is.
++template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& is, unsigned long& val) { unsigned long tval; is.Read(&tval, sizeof(unsigned long)); val = tval; }
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-#define CDataInputStream CDataInputStreamPdb
+-#include "engine/CDataInputStream.h"
+-#undef CDataInputStream
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-class CDataInputStream : public CDataInputStreamPdb {      // engine/CDataInputStream.h is data-only: the reader is added here
+-public:
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)       // FableWin.pdb ?Read@CDataInputStream@@QAEXPAXJ@Z (inline here)
+-    {
+-        __int64 newPosition = (__int64)(unsigned long)(StreamPos + size);
+-        if (newPosition < 0 || newPosition > 0x7fffffff)
+-            return;
+-        if (SourceChunkBytesRemaining >= size) {
+-            memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
+-            SourceChunkBytesRemaining -= size;
+-            StreamPos += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE long ReadSLONG() { long value; Read(&value, sizeof(value)); return value; }                          // FableWin.pdb ?ReadSLONG@CDataInputStream@@QAEJXZ
+-    unsigned long ReadULONG() { unsigned long value; Read(&value, sizeof(value)); return value; }        // FableWin.pdb ?ReadULONG@CDataInputStream@@QAEKXZ
+-private:
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0
+-};
+-class CMemoryDataInputStream : public CDataInputStream {
+-public:
+-    unsigned char* StreamSource;                           // +0x18
+-};
+-template <class T> class CPersistTraits {
+-public:
+-    T DefaultVal;
+-    CPersistTraits() : DefaultVal() { }
+-    ~CPersistTraits() { }
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);
+-};
+ #pragma auto_inline(off)
+-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value)
+-{
+-    unsigned long temp;
+-    stream.Read(&temp, sizeof(temp));
+-    value = temp;
+-}
+-template <> void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream, long& value)
+-{
+-    long temp;
+-    stream.Read(&temp, sizeof(temp));
+-    value = temp;
+-}
++template<> void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& is, long& val) { long tval; is.Read(&tval, sizeof(long)); val = tval; }   // 0x0040FE60
+ #pragma auto_inline(on)
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp> struct less { bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; } };
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-};
+-struct _Rb_tree_node_base;
+-struct _Rb_tree_base_iterator { _Rb_tree_node_base* _M_node; };
+-template <class _Tp> struct _Nonconst_traits { };
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) { _M_node = __it._M_node; }
+-};
+-template <class _Pair> struct _Select1st { };
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+-    _Rb_tree_node_base* _M_header;
+-    unsigned int        _M_node_count;
+-    _Compare            _M_key_compare;
+-    void clear();                                          // 0x00451046
+-    pair<iterator, bool> insert_unique(const _Value& __x);   // 0x0045CA09
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;
+-    void clear() { _M_t.clear(); }
+-    pair<iterator, bool> insert(const value_type& __x) { return _M_t.insert_unique(__x); }
+-};
+-}
+-template <class V, class K, class C>
+-void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& stream, std::map<K, V, C>& out)
+-{
+-    CPersistTraits<K> keyTraits;
+-    CPersistTraits<V> valueTraits;
+-    out.clear();
+-    long count = stream.ReadSLONG();
+-    for (long i = 0; i < count; ++i) {
+-        std::pair<K, V> value;
+-        keyTraits.TransferBinaryIn(stream, value.first);
+-        valueTraits.TransferBinaryIn(stream, value.second);
+-        out.insert(value);
+-    }
+-}
+-template void __fastcall GFSerialiseMapBinaryIn<long, unsigned long, std::less<unsigned long > >(CMemoryDataInputStream&, std::map<unsigned long, long, std::less<unsigned long > >&);
+\ No newline at end of file
++template void FABLE_FASTCALL GFSerialiseMapBinaryIn<long, unsigned long, std::less<unsigned long> >(CMemoryDataInputStream& is, std::map<unsigned long, long, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, long> > >& m);
+diff --git a/rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryIn_0046461d.cpp b/rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryIn_0046461d.cpp
+index 2f6efb816d..254a6513d7 100644
+--- a/rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryIn_0046461d.cpp
++++ b/rebuild/src/compiled/00/46/global_GFSerialiseMapBinaryIn_0046461d.cpp
+@@ -9,108 +9,23 @@
+ //   has a constructor and a destructor; the constructor value-initialises DefaultVal), clear, the count through the inline ReadSLONG (CDataInputStream::Read:
+ //   64-bit range check, memcpy from the source chunk, else ReadWithSrcChunkOverflow), then per element a zeroed pair<K, V>, the two traits reads and
+ //   map::insert of the converted value_type; the counted loop runs down a register.
+-// Model: the key traits body (0x004646D0) is emitted after this function in retail, so VC7.1 compiled this body without it: the key traits object keeps its own zeroed slot ([ebp-0Ch]); the value traits body (0x0040F8A0), compiled earlier in the TU, is visible here (an explicit member specialization is the device), so its object needs no store and shares the homed map pointer's slot.
+-#include "fable_compiler.h"
++// Model: the key traits body (0x004646D0) is emitted after this function in retail, so it is only declared here and the key traits object keeps its own zeroed slot ([ebp-0Ch]); the value traits body (0x0040F8A0),
++//   compiled earlier in the TU, is visible, so its object needs no store and shares the homed map pointer's slot.
++// Form: explicit instantiation of the shared engine/CPersistTraits.h template; the copy of CPersistTraits<unsigned long>::TransferBinaryIn is the pick-any one of 0x0040F8A0 (speed settings).
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
++#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
++#define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CDataOutputStream.h"
++#include "stlport/fable_map.h"
++enum EWorldMapNameGraphic;
++#include "engine/CPersistTraits.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-#define CDataInputStream CDataInputStreamPdb
+-#include "engine/CDataInputStream.h"
+-#undef CDataInputStream
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-class CDataInputStream : public CDataInputStreamPdb {      // engine/CDataInputStream.h is data-only: the reader is added here
+-public:
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)       // FableWin.pdb ?Read@CDataInputStream@@QAEXPAXJ@Z (inline here)
+-    {
+-        __int64 newPosition = (__int64)(unsigned long)(StreamPos + size);
+-        if (newPosition < 0 || newPosition > 0x7fffffff)
+-            return;
+-        if (SourceChunkBytesRemaining >= size) {
+-            memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
+-            SourceChunkBytesRemaining -= size;
+-            StreamPos += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE long ReadSLONG() { long value; Read(&value, sizeof(value)); return value; }                          // FableWin.pdb ?ReadSLONG@CDataInputStream@@QAEJXZ
+-    unsigned long ReadULONG() { unsigned long value; Read(&value, sizeof(value)); return value; }        // FableWin.pdb ?ReadULONG@CDataInputStream@@QAEKXZ
+-private:
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0
+-};
+-class CMemoryDataInputStream : public CDataInputStream {
+-public:
+-    unsigned char* StreamSource;                           // +0x18
+-};
+-enum EWorldMapNameGraphic { };                    // Ego_r.pdb (enumerators not needed)
+-template <class T> class CPersistTraits {
+-public:
+-    T DefaultVal;
+-    CPersistTraits() : DefaultVal() { }
+-    ~CPersistTraits() { }
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);
+-};
+-#pragma auto_inline(off)
+-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value)
+-{
+-    unsigned long temp;
+-    stream.Read(&temp, sizeof(temp));
+-    value = temp;
+-}
+-#pragma auto_inline(on)
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp> struct less { bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; } };
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-};
+-struct _Rb_tree_node_base;
+-struct _Rb_tree_base_iterator { _Rb_tree_node_base* _M_node; };
+-template <class _Tp> struct _Nonconst_traits { };
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) { _M_node = __it._M_node; }
+-};
+-template <class _Pair> struct _Select1st { };
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+-    _Rb_tree_node_base* _M_header;
+-    unsigned int        _M_node_count;
+-    _Compare            _M_key_compare;
+-    void clear();                                          // 0x00450F50
+-    pair<iterator, bool> insert_unique(const _Value& __x);   // 0x00464733
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;
+-    void clear() { _M_t.clear(); }
+-    pair<iterator, bool> insert(const value_type& __x) { return _M_t.insert_unique(__x); }
+-};
+-}
+-template <class V, class K, class C>
+-void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& stream, std::map<K, V, C>& out)
+-{
+-    CPersistTraits<K> keyTraits;
+-    CPersistTraits<V> valueTraits;
+-    out.clear();
+-    long count = stream.ReadSLONG();
+-    for (long i = 0; i < count; ++i) {
+-        std::pair<K, V> value;
+-        keyTraits.TransferBinaryIn(stream, value.first);
+-        valueTraits.TransferBinaryIn(stream, value.second);
+-        out.insert(value);
+-    }
+-}
+-template void __fastcall GFSerialiseMapBinaryIn<unsigned long, EWorldMapNameGraphic, std::less<EWorldMapNameGraphic > >(CMemoryDataInputStream&, std::map<EWorldMapNameGraphic, unsigned long, std::less<EWorldMapNameGraphic > >&);
+\ No newline at end of file
++template void FABLE_FASTCALL GFSerialiseMapBinaryIn<unsigned long, EWorldMapNameGraphic, std::less<EWorldMapNameGraphic> >(CMemoryDataInputStream& is, std::map<EWorldMapNameGraphic, unsigned long, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<const EWorldMapNameGraphic, unsigned long> > >& m);
+diff --git a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryIn_004648a1.cpp b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryIn_004648a1.cpp
+index 9af8d7e390..53295a7737 100644
+--- a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryIn_004648a1.cpp
++++ b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryIn_004648a1.cpp
+@@ -8,80 +8,22 @@
+ // Shape: FableWin.pdb ??$GFSerialiseVectorBinaryIn@<T>: one traits object for the call (CPersistTraits<T> has a constructor and a destructor), the count
+ //   through the inline ReadSLONG (CDataInputStream::Read: 64-bit range check, memcpy from the source chunk, else ReadWithSrcChunkOverflow), resize with a
+ //   default element, then each element read in place; the count stays in its stack slot (no register left), the index in esi.
+-// Model: the traits body (0x0040F8A0) was compiled earlier in the retail TU, so it is visible here (an explicit member specialization is the device): the
+-//   traits object needs no store and shares the homed vector pointer's slot, as in GFSerialiseMapBinaryIn (families J047 / J060).
+-#include "fable_compiler.h"
++// Model: the traits body (0x0040F8A0) was compiled earlier in the retail TU, so it is visible here: the traits object needs no store and shares the homed vector pointer's slot.
++// Form: explicit instantiation of the shared engine/CPersistTraits.h template; the copy of CPersistTraits<unsigned long>::TransferBinaryIn is the pick-any one of 0x0040F8A0 (speed settings).
++#define FABLE_RETAIL_PALETTE_BUILD_PASS30
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
++#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
++#define FABLE_RETAIL_GFSERIALISEVECTORBINARYIN
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CDataOutputStream.h"
++#include "stlport/fable_containers.h"
++#include "engine/CPersistTraits.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-#define CDataInputStream CDataInputStreamPdb
+-#include "engine/CDataInputStream.h"
+-#undef CDataInputStream
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-class CDataInputStream : public CDataInputStreamPdb {      // engine/CDataInputStream.h is data-only: the reader is added here
+-public:
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)       // FableWin.pdb ?Read@CDataInputStream@@QAEXPAXJ@Z (inline here)
+-    {
+-        __int64 newPosition = (__int64)(unsigned long)(StreamPos + size);
+-        if (newPosition < 0 || newPosition > 0x7fffffff)
+-            return;
+-        if (SourceChunkBytesRemaining >= size) {
+-            memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
+-            SourceChunkBytesRemaining -= size;
+-            StreamPos += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE long ReadSLONG() { long value; Read(&value, sizeof(value)); return value; }                          // FableWin.pdb ?ReadSLONG@CDataInputStream@@QAEJXZ
+-    unsigned long ReadULONG() { unsigned long value; Read(&value, sizeof(value)); return value; }        // FableWin.pdb ?ReadULONG@CDataInputStream@@QAEKXZ
+-private:
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0
+-};
+-class CMemoryDataInputStream : public CDataInputStream {
+-public:
+-    unsigned char* StreamSource;                           // +0x18
+-};
+-template <class T> class CPersistTraits {
+-public:
+-    T DefaultVal;
+-    CPersistTraits() : DefaultVal() { }
+-    ~CPersistTraits() { }
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);
+-};
+-#pragma auto_inline(off)
+-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value)
+-{
+-    unsigned long temp;
+-    stream.Read(&temp, sizeof(temp));
+-    value = temp;
+-}
+-#pragma auto_inline(on)
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> struct _STLP_alloc_proxy { _Value _M_data; };
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp& reference;
+-    typedef unsigned int size_type;
+-    reference operator[](size_type __n) { return *(this->_M_start + __n); }
+-    void resize(size_type __new_size, const _Tp& __x);     // 0x00464931
+-};
+-}
+-template <class T>
+-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T>& out)
+-{
+-    CPersistTraits<T> traits;
+-    long count = stream.ReadSLONG();
+-    out.resize(count, T());
+-    for (long i = 0; i < count; ++i)
+-        traits.TransferBinaryIn(stream, out[i]);
+-}
+-template void __fastcall GFSerialiseVectorBinaryIn<unsigned long >(CMemoryDataInputStream&, std::vector<unsigned long >&);
+\ No newline at end of file
++template void FABLE_FASTCALL GFSerialiseVectorBinaryIn<unsigned long>(CMemoryDataInputStream& is, std::vector<unsigned long, std::allocator<unsigned long> >& vec);
+diff --git a/rebuild/src/compiled/00/52/CThingManager_LoadHeroStateBinary_00520670.cpp b/rebuild/src/compiled/00/52/CThingManager_LoadHeroStateBinary_00520670.cpp
+index 23e0a73089..199d82d2d7 100644
+--- a/rebuild/src/compiled/00/52/CThingManager_LoadHeroStateBinary_00520670.cpp
++++ b/rebuild/src/compiled/00/52/CThingManager_LoadHeroStateBinary_00520670.cpp
+@@ -54,7 +54,7 @@ namespace NProgressDisplay {
+ #pragma auto_inline(off)
+ // 0x0040FE60 / 0x0040F8A0: the scalar traits readers (an inline ReadType<T> of 4 bytes each).
+ template<> void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream,long& val) { val=stream.ReadSLONG(); }
+-template<> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream,unsigned long& val) { val=stream.ReadULONG(); }
++template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream,unsigned long& val) { val=stream.ReadULONG(); }
+ #pragma auto_inline(on)
+ template<> inline void CPersistContext::Transfer<long>(long& val) {
+     CheckCRC("");
+diff --git a/rebuild/src/compiled/00/52/NThingManagerCEntityRuntimePersistence_SaveToGameStateBinary_00521620.cpp b/rebuild/src/compiled/00/52/NThingManagerCEntityRuntimePersistence_SaveToGameStateBinary_00521620.cpp
+index 6f89eb98c7..eb062766a0 100644
+--- a/rebuild/src/compiled/00/52/NThingManagerCEntityRuntimePersistence_SaveToGameStateBinary_00521620.cpp
++++ b/rebuild/src/compiled/00/52/NThingManagerCEntityRuntimePersistence_SaveToGameStateBinary_00521620.cpp
+@@ -57,7 +57,7 @@ __uninitialized_copy(NThingManager::CEntityRuntimePersistence::CPersistedDeadEnt
+ }
+ // 0x0040FE60 / 0x0040F8A0 / 0x0044B890: the scalar traits readers.
+ template<> void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream,long& val) { val=stream.ReadSLONG(); }
+-template<> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream,unsigned long& val) { val=stream.ReadULONG(); }
++template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream,unsigned long& val) { val=stream.ReadULONG(); }
+ #define FABLE_RETAIL_ENTITY_SAVE_BINARY_U64_READER
+ #include "engine/fable_runtime_persistence_binary.h"
+ #pragma auto_inline(on)
+diff --git a/rebuild/src/compiled/00/63/global_GFSerialiseMapBinaryInCCharStringunsignedlongles_00632b90.cpp b/rebuild/src/compiled/00/63/global_GFSerialiseMapBinaryInCCharStringunsignedlongles_00632b90.cpp
+index 3ae1b2f05a..7b0e8ee5db 100644
+--- a/rebuild/src/compiled/00/63/global_GFSerialiseMapBinaryInCCharStringunsignedlongles_00632b90.cpp
++++ b/rebuild/src/compiled/00/63/global_GFSerialiseMapBinaryInCCharStringunsignedlongles_00632b90.cpp
+@@ -14,6 +14,7 @@
+ //   value traits' frame word) and the inline CCharString traits read (FABLE_RETAIL_CPERSISTTRAITS_CCHARSTRING_BINARYIN).
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM

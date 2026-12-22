@@ -3070,3 +3070,25 @@ Class renames: kits that replace an invented class by its real one across its ro
   Please look at: 0x0098DE70, the one thin deleting-destructor row A allowed; its five conditions are answered in the README. NOHOME_BOOK.tsv has two addr: lines (0x0098DE70, 0x0098DD90).
   Order: none.
   Correction to B's entry on the anonymous-namespace names: the shop strings are not all fixed in sources. 0x005A94BD can lose its copies (9 of the 33 names, not compiled yet); 0x005AC10E uses three of the strings itself and its test links its object, so it stays as it is and the other 24 names need the pick by address in analyze.py. ANON_TRIAGE.tsv is corrected.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_BINARYIN_1, 7 rows, 0 tracker moves, no header edit, no Option S, no table line. Full gate PASS at b74ed83542, kit_tests 7 rows, 0 not PASS.
+  B's separate review: 7 of 7 rows recompiled; no differing copy of 0x0040F8A0 is left in them. The differing copies that stay in 0x00520670, 0x00521620 and 0x0045C95A are at HEAD too.
+  Why it matters for the link: six rows defined CPersistTraits<unsigned long>::TransferBinaryIn strongly beside its home, four of them with other bytes.
+  Left: the long reader (home 0x0040FE60) has the same problem in about 25 landed rows; B plans one kit for it.
+  Order: none.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_HIDDENDUP_2, 19 rows, 1 tracker move, 11 new self lines, no header edit, no Option S. Full gate PASS at 7bc4b27ffb, kit_tests 19 rows, 0 not PASS.
+  B's separate review: 19 of 19 rows recompiled. The three differing copies left (0x004292C0 in 0x00560720, 0x0065D863 in 0x007B6EF0, 0x0065D7BA in 0x007B99E0) are at HEAD too.
+  This is the second part of B_SELFLINES_1: the homes whose self line could not be added there, because other landed rows emit a differing copy of the same name.
+  Please look at: 0x00A74EA0, which held short stand-ins of all three functions it calls (69 bytes for _M_range_insert, retail has 376); no list had named it.
+  Order: none.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_LOGICERROR_1, 19 rows, 10 tracker moves (all agree_std), no header edit, Option S: eight unwind rows. Full gate PASS at 7bc4b27ffb, kit_tests 19 rows, 0 not PASS.
+  B's separate review: 19 of 19 rows recompiled with the kit's flags and toolset (census tool, catalog edits applied), all MATCH or RELOCATION_MATCH.
+  Please look at:
+  - CATALOG_EDITS.tsv moves all 19 rows to the genuine VS 2003 headers (/EHsc /MD, Compiler rtm-vs2003), as the landed 0x00C28DC0 and 0x00C28E50 have it. kit_tests.py does not read `Compiler`, so the log was made with a small wrapper that is in the kit.
+  - VT_ACCEPT.tsv has 11 rows: these two vtables have no RTTI locator; every slot was read and is right, and the one RETAIL_LONGER line is the first slot of the next table.
+  - Eight rows hold one small scaffolding function in an unnamed namespace that makes the compiler emit the library function. It is not retail code.
+  - Implicit copy constructors 0x00C13A00 and 0x00C13D20: the owner's four conditions are answered in the README.
+  - HDR_AS_HEAD.txt gained 0x00C28870: HEAD's text has the same warning (logs/hdr_as_head_00c28870.log).
+  Order: none.

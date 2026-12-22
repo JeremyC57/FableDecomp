@@ -254,7 +254,7 @@ with open(f'{D}/wrong_bindings.tsv', 'w') as f:
 # ---- alias table
 if alias_out:
     defined = set(defs)
-    al = []; drop = collections.Counter(); dropl = []
+    al = []; drop = collections.Counter(); dropl = []; anonhow = collections.Counter()
     for s in sorted(s for s in cls if cls[s] in ('a_split', 'a_split_multi_target')):
         landed = sorted(set(t for t in (tgt.get(s, set()) | names_sym.get(s, set())) if objof.get(t)))
         tos = sorted(set(selfsym.get(t) for t in landed if selfsym.get(t)))
@@ -272,10 +272,34 @@ if alias_out:
     anidx = collections.defaultdict(set)
     for d_ in defined:
         if '?A0x' in d_: anidx[AN.sub('?A0x', d_)].add(d_)
+    # (B's proposal, 2026-12-22) the retail address the referencing row binds decides: census pairs are read with the hash blanked, because the
+    # census compiled the rows under other paths. target row -> its self; data / no self -> the candidate whose own object binds that address
+    mp = collections.defaultdict(lambda: collections.defaultdict(set))   # object -> masked symbol -> retail addresses
+    for a, ps_ in pairs.items():
+        o_ = objof.get(a)
+        if not o_: continue
+        for x, t in ps_:
+            if '?A0x' in x: mp[o_][AN.sub('?A0x', x)].add(t)
+        if '?A0x' in selfsym.get(a, ''): mp[o_][AN.sub('?A0x', selfsym[a])].add(a)
     for s in sorted(s for s in cls if cls[s] == 'd_anon_namespace_cross_tu'):
-        c_ = anidx.get(AN.sub('?A0x', s), set())
-        if len(c_) == 1: al.append((s, next(iter(c_)), 'anon'))
-        else: drop['anon_' + ('no_candidate' if not c_ else 'ambiguous')] += 1; dropl.append(('anon_' + ('no_candidate' if not c_ else 'ambiguous'), s, '', ' '.join(sorted(c_))[:300]))
+        k_ = AN.sub('?A0x', s); c_ = anidx.get(k_, set()); ts = set()
+        for o_ in undef_by.get(s, ()): ts |= mp.get(o_, {}).get(k_, set())
+        to = how = None
+        if len(ts) == 1:
+            t = next(iter(ts)); own = objof.get(t); in_home = sorted(c for c in c_ if own and any(x[0] == own for x in defs[c]))
+            by_addr = sorted(c for c in c_ if any(t in mp.get(x[0], {}).get(k_, ()) for x in defs[c]))
+            tself = selfsym.get(t, ''); ms = AN.sub('?A0x', tself)
+            if in_home: to, how = in_home[0], 'anon:home object of ' + t
+            elif own and tself in defined: to, how = tself, 'anon:self of ' + t
+            elif own and '?A0x' in tself and [d_ for d_ in anidx.get(ms, ()) if any(x[0] == own for x in defs[d_])]:
+                to, how = sorted(d_ for d_ in anidx[ms] if any(x[0] == own for x in defs[d_]))[0], 'anon:self of ' + t
+            elif by_addr: to, how = by_addr[0], f'anon:definer that binds {t} ({len(by_addr)} definers)'
+        if not to and len(c_) == 1 and not ts: to, how = next(iter(c_)), 'anon:only candidate, no address'
+        if to: al.append((s, to, how)); anonhow[re.sub(r'[0-9a-f]{8}|\(.*', '', how).strip()] += 1
+        else:
+            r_ = 'anon_' + ('several_targets' if len(ts) > 1 else 'candidate_elsewhere' if c_ and ts else 'no_candidate' if not c_ else 'ambiguous'); drop[r_] += 1
+            dropl.append((r_, s, ','.join(sorted(ts)), ' '.join(sorted(c_))))
+    say('anonymous-namespace aliases: ' + ', '.join(f'{k} {v}' for k, v in anonhow.items()))
     open(alias_out, 'w').write(''.join(f'/ALTERNATENAME:{s}={to}\n' for s, to, _ in al))
     with open(f'{D}/alias_table.tsv', 'w') as f:
         f.write('from\tto\ttarget\n'); f.writelines(f'{s}\t{to}\t{t}\n' for s, to, t in al)

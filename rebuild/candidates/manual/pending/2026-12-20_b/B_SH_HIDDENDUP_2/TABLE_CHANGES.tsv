@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?__uninitialized_fill_n@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@IABV1@ABU__false_type@@@Z	0074cd10	00799cd0	respell_batch B_SH_HIDDENDUP_2: every binder of this spelling is respelt (00799cd0)
+add	?OnSerialise@CTCHeroOnlineScoreboard@@UAEXAAVCPersistContext@@_N@Z	00560720	00560720	respell_batch B_SH_HIDDENDUP_2: the PDB spelling, bound by 00560720
+add	??4?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00674300	00674300	respell_batch B_SH_HIDDENDUP_2: the PDB spelling, bound by 00674300

@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c108e0	LOGICERROR	self	self	hand_port	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	00c108e0,01211400	
+00c10940	LOGICERROR	self	self	hand_port	??1logic_error@std@@UAE@XZ	00c10940,00c109b0,00c10a10,01211420	
+00c13a00	LOGICERROR	self	self	hand_port	??0logic_error@std@@QAE@ABV01@@Z	00c13a00,00c13d20,012118c0	
+00c109b0	LOGICERROR	self	self	hand_port	??_Glogic_error@std@@UAEPAXI@Z	00c109b0	
+00c109f0	LOGICERROR	self	self	hand_port	??_Glength_error@std@@UAEPAXI@Z	00c109f0	
+00c10a10	LOGICERROR	self	self	hand_port	??1length_error@std@@UAE@XZ	00c10a10,00c109f0	
+00c13d20	LOGICERROR	self	self	hand_port	??0length_error@std@@QAE@ABV01@@Z	00c13d20	
