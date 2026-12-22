@@ -1,2 +1,4 @@
 symbol	shape	source	note
 ??1?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAE@XZ	addr:00756ab0	NE3_STL_1	the map member of CTCHeroRememberCrimes: its deleting destructor 0x00756CC0 (slot 0 of the class table 0x0126980C that 0x007555F0 stores) calls 0x00756AB0 on the member at +0x0C; that row has a stand-in name until kit NE3_TREE_1; grades EQ there
+??_GCSubtitleRenderer@@UAEPAXI@Z	addr:004942a2	NE3_STL_1	slot 0 of the class table 0x012384BC (RTTI CSubtitleRenderer) that 0x0049166E stores; the copy calls ~CSubtitleRenderer 0x00443E20 now that the row declares it; grades EQ (28 bytes)
+??_GCTCHeroRememberCrimes@@UAEPAXI@Z	addr:00756cc0	NE3_STL_1	slot 0 of the class table 0x0126980C (RTTI CTCHeroRememberCrimes) that 0x007555F0 stores; the copy destroys the map member through 0x00756AB0 and the base through 0x00686830; the landed row has a stand-in name; grades EQ (40 bytes)
