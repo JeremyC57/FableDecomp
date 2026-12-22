@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+004adf40	Module	_global	std::vector<CTestQuest, std::allocator<CTestQuest>>	Ego_r.pdb 0x004B3B00 and FableWin.pdb 0x01B54590 (world.obj); caller CWorld::LoadQuestsFromFile 0x004A0D90
