@@ -1,0 +1,7 @@
+selection	2	2	same
+size	70	70	same
+value	0	0	same
+bytes	04fc8079d6e49ad07255f95d159580ba43ee3ecf	04fc8079d6e49ad07255f95d159580ba43ee3ecf	same
+relocs	1	1	same
+  reloc	+33	type 20	?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@2@AB_K@Z
+IDENTICAL

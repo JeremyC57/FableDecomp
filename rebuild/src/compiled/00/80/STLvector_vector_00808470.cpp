@@ -1,78 +1,95 @@
-// std::vector::vector(const vector& x) -- STLport vector<NPlayerTargeting::CTargetPoint> copy constructor: allocate x.size() target points and copy-construct x's elements into them
-// Leaf: ??0?$vector@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808470, 104 bytes, __fastcall, `ret 4`, returns this.
-// Name: Ego_r.pdb `std::vector<NPlayerTargeting::CTargetPoint>::vector(const vector&)` (donor 0x008039F0, Dinkumware);
-//   retail is the STLport 4.x copy constructor. The catalog's "NPlayerTargeting_AllocateCopyTargetPoints" is
-//   descriptive.
-// Callees: MSVCR71 malloc 0x00BFEA0E (the retail STLport allocator), STLport __uninitialized_copy(first, last, result,
-//   const __false_type&) 0x00807980 (landed, __fastcall).
-// Layout: 12-byte STLport vector (_M_start, _M_finish, _M_end_of_storage) of 0x1c-byte NPlayerTargeting::CTargetPoint.
-// Shape: STLport `vector(const vector& x) : _Vector_base(x.size(), x.get_allocator()) { _M_finish =
-//   __uninitialized_copy(x._M_start, x._M_finish, _M_start, _IsPODType()); }` with `_Vector_base(n, a) : _M_start(0),
-//   _M_finish(0), _M_end_of_storage(a, 0) { _M_start = allocate(n); _M_finish = _M_start; _M_end_of_storage._M_data =
-//   _M_start + n; }` -- the three zero stores share `mov eax,0` (the size's flags still live for the `n != 0` test);
-//   the empty tag is homed in the `x` argument slot (x itself lives in ebx).
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-
-class CThing;
-#include "engine/C3DVector.h"
-
+// public: __thiscall std::vector<class NPlayerTargeting::CTargetPoint, class std::allocator<class NPlayerTargeting::CTargetPoint>>::vector<class NPlayerTargeting::CTargetPoint, class std::allocator<clas
+// Leaf: ??0?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAE@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808470; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Name (PDB, pdb): the retail caller 0x00804020 (CTCTargetingPlayer::UpdateTargetList) binds this address under this spelling (census) and the
+//   tracker's PDB name set spells it so.
+//   Was the stand-in spelling ??0?$vector@VCTargetPoint@NPlayerTargeting@@@std@@QAE@ABV01@@Z.
+// Model: the caller 0x00804020's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 61ffd082fe).
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#define FABLE_RETAIL_CBASEOBJECT_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_SUBTRACT_ASSIGN
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTCENEMY_QUERIES
+#define FABLE_RETAIL_EXPRESSION_FRAME
+#define FABLE_RETAIL_CTHING_PEEKPLAYER
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCSTOCKITEM_TARGETING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_RAW_NOT_EQUAL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW
+#define FABLE_RETAIL_UPDATE_NEAREST_INTERESTING
+#define FABLE_RETAIL_CTCTARGETINGPLAYER
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_LASTPOSITION
+#define FABLE_RETAIL_CTCTARGETED
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CAIGAMECAMERABASE
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_LOOKAROUND
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_MAP_VALIDATE
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_FILTER_BIND3_FUNCTION
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL
+#include "engine/EPlayerMode.h"
+#include "engine/CThing.h"
+#include "engine/ThingAlive.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCTargetingPlayer.h"
+#include "engine/CTargetingDef.h"
+#include "engine/CPlayer.h"
+#include "engine/CGamePlayerInterface.h"
+#include "engine/CWorld.h"
+#include "engine/CCamera.h"
+#include "engine/CAIGameCameraBase.h"
+#include "engine/CGameCameraManager.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCTargeted.h"
+#include "engine/CTCCarrying.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CTCMapwho.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_IsNot.h"
+#include "engine/CThingFilter_EnemyCreature.h"
+#include "engine/CTCEnemy.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CTCAIScratchpad.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/CTCStockItem.h"
+#include "engine/TargetingPlayerSupport.h"
+#include "stlport/targeting_algorithms.h"
+extern const float DELTA_NOTIONAL_ZERO;
+#include "engine/CMainGameComponent.h"
 
-namespace NPlayerTargeting {
-class CTargetPoint {                           // 0x1c bytes
-public:
-    CIntelligentPointer<CThing> PThing;        // +0x00
-    long Index;                                // +0x08
-    C3DVector TargetingPosition;               // +0x0c
-    long FrameRejected;                        // +0x18
-};
-}
-
-namespace std {
-struct __false_type { __false_type() { } };
-
-template <class _InputIter, class _ForwardIter>
-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
-                                             const __false_type&);   // 0x00807980
-
-template <class _Tp> class allocator {
-public:
-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-};
-
-template <class _Value, class _Tp> class _STLP_alloc_proxy : public _Tp {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _Tp& __a, _Value __p) : _Tp(__a), _M_data(__p) { }
-};
-
-template <class _Tp> class _Vector_base {
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, allocator<_Tp> > _M_end_of_storage;
-    _Vector_base(unsigned int __n, const allocator<_Tp>& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
-    {
-        _M_start = _M_end_of_storage.allocate(__n);
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + __n;
-    }
-};
-
-template <class _Tp> class vector : public _Vector_base<_Tp> {
-public:
-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
-    allocator<_Tp> get_allocator() const { return this->_M_end_of_storage; }
-    vector(const vector& __x) : _Vector_base<_Tp>(__x.size(), __x.get_allocator())
-    {
-        this->_M_finish = __uninitialized_copy((const _Tp*)__x._M_start, (const _Tp*)__x._M_finish, this->_M_start,
-                                               __false_type());
-    }
-};
-
-template class vector<NPlayerTargeting::CTargetPoint>;
-}
+template  std::vector<NPlayerTargeting::CTargetPoint, std::allocator<NPlayerTargeting::CTargetPoint> >::vector<NPlayerTargeting::CTargetPoint, std::allocator<NPlayerTargeting::CTargetPoint> >(std::vector<NPlayerTargeting::CTargetPoint, std::allocator<NPlayerTargeting::CTargetPoint> > const &);

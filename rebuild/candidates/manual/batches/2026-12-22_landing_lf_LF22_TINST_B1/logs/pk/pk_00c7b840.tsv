@@ -1,0 +1,5 @@
+# leaf ??0Is32vec4@@QAE@T__m128i@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0M128@@QAE@T__m128i@@@Z
+EQ	EQ	00c7b810	b,c	pickany	37	37	n	n	??0I32vec4@@QAE@T__m128i@@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	strong	67	-	n	n	?AutoEmit_00c7b840@?A0xdc5e2ec2@@YAXPAXT__m128i@@@Z

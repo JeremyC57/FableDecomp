@@ -1,0 +1,6 @@
+# leaf ??$__reverse@PAU?$pair@MVCWideString@@@std@@@std@@YIXPAU?$pair@MVCWideString@@@0@0ABUrandom_access_iterator_tag@0@@Z  source_a=yes  
+EQ	EQ	00564b20	b	pickany	29	29	n	n	??0?$pair@MVCWideString@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@MVCWideString@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4?$pair@MVCWideString@@@std@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	??$swap@U?$pair@MVCWideString@@@std@@@std@@YAXAAU?$pair@MVCWideString@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$iter_swap@PAU?$pair@MVCWideString@@@std@@PAU12@@std@@YAXPAU?$pair@MVCWideString@@@0@0@Z

@@ -1,0 +1,33 @@
+addr       parity           behav  name
+004ea57f   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004ea57f   MATCH            PASS   uninitialized_fill_n
+0065d639   MATCH            PASS   IS_THING_DEAD<CThingAICreature*>
+0069c740   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+0069c740   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0069c740   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0069c740   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+0069c740   WARN SHARED_HEADER_AVAILABLE CSoundMap (engine/CSoundMap.h)
+0069c740   MATCH            PASS   LowerBound
+006a3180   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006a3180   RELOCATION_MATCH PASS   __uninitialized_fill_n
+006b6610   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+006b6610   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+006b6610   WARN SHARED_HEADER_AVAILABLE CIDrawEnvironmentTextureSet (engine/CIDrawEnvironmentTextureSet.h)
+006b6610   RELOCATION_MATCH PASS   __destroy_aux
+006f40f0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00708b60   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00708b60   MATCH            PASS   __uninitialized_copy<CModifierGraphic*,CModifierGraphic*>
+00708ba0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00708ba0   MATCH            PASS   __uninitialized_fill_n<CModifierGraphic*,unsigned int,CModifierGraphic>
+007ca090   MATCH            PASS   Destroy_007ca090
+
+WINS: 9
+  004ea57f MATCH std::??$uninitialized_fill_n@PAVCEngineGraphic@@IV1@@std@@YIPAVCEngineGraphic@@PAV1@IABV1@@Z
+  0065d639 MATCH _global::??$IS_THING_DEAD@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z
+  0069c740 MATCH CVectorMap<unsigned_long::?LowerBound@?$CVectorMap@KVCDefString@@V?$CKeyPairCompareLess@KVCDefString@@@@@@QBEPBU?$pair@KVCDefString@@@@ABK@Z
+  006a3180 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@IU123@@std@@YIPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@PAU123@IABU123@ABU__false_type@0@@Z
+  006b6610 RELOCATION_MATCH std::??$__destroy_aux@PAUCThemeChannel@CIDrawEnvironmentParams@@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU__false_type@0@@Z
+  006f40f0 RELOCATION_MATCH std::??$__uninitialized_fill_n@VCCombatRing@CDefendingCombatantInfo@@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z
+  00708b60 MATCH std::??$__uninitialized_copy@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PBV12@0PAV12@ABU__false_type@0@@Z
+  00708ba0 MATCH std::??$__uninitialized_fill_n@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@IABV12@ABU__false_type@0@@Z
+  007ca090 MATCH _global::??$__destroy_aux@PAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@0ABU__false_type@0@@Z

@@ -1,43 +1,136 @@
-// std::__uninitialized_fill_n(CActivateQuestInfo* first, unsigned int n, const CActivateQuestInfo& x, const __false_type&) -- copy-construct n quest activation records into raw storage at first and return first + n
-// Leaf: ??$__uninitialized_fill_n@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004B81D0, 60 bytes, __fastcall (first ecx, n edx; x and the empty tag on the stack, `ret 8`).
-// Callers: one caller, 0x004BB38C (the vector's grow path at 0x004BB2E0).
-// Element: Ego_r.pdb CActivateQuestInfo (0xC bytes): CCharString QuestName +0x0, CScriptInfo* PScriptInfo +0x4, bool GameScript +0x8, bool LoadResources +0x9;
-//   implicit memberwise copy constructor (the CCharString member through its out-of-line copy constructor 0x0099EC30).
-// Label: catalog "vector<unsigned __int64>::_Ufill" is propagated across the byte-identical-shaped STLport helpers.
-// Shape: STLport 4.6 __uninitialized_fill_n verbatim (`for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x);`, unsigned
-//   n so `jbe`), the placement new keeping its null test (`test esi,esi ; je`).
+// class CQuestManager::CActivateQuestInfo * __fastcall std::__uninitialized_fill_n<class CQuestManager::CActivateQuestInfo *, unsigned int, class CQuestManager::CActivateQuestInfo>(class CQuestManager::
+// Leaf: ??$__uninitialized_fill_n@PAVCActivateQuestInfo@CQuestManager@@IV12@@std@@YIPAVCActivateQuestInfo@CQuestManager@@PAV12@IABV12@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B81D0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF22_TINST_B1; best evidence, one source): the retail caller 0x004BB2E0 () binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ??$__uninitialized_fill_n@PAVCActivateQuestInfo@@IV1@@std@@YIPAVCActivateQuestInfo@@PAV1@IABV1@ABU__false_type....
+// Model: the caller 0x004BB2E0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 61ffd082fe).
+// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
+extern "C" void* __cdecl malloc(unsigned int size);
+extern "C" void __cdecl free(void* block);
 inline void* operator new(unsigned int, void* p) { return p; }
-
-class CCharStringData;
 class CCharString {
 public:
-    CCharStringData* PStringData;               // +0x0
-    CCharString(const CCharString& other);      // 0x0099EC30
+    void* PStringData;
+    CCharString(const CCharString& other);             
+    ~CCharString();                                    
 };
 class CScriptInfo;
-
-class CActivateQuestInfo {                              // 0xC bytes
+class CQuestManager {
 public:
-    CCharString   QuestName;                    // +0x0
-    CScriptInfo*  PScriptInfo;                  // +0x4
-    bool          GameScript;                   // +0x8
-    bool          LoadResources;                // +0x9
+    class CActivateQuestInfo {                         
+    public:
+        CCharString  QuestName;                        
+        CScriptInfo* PScriptInfo;                      
+        bool         GameScript;                       
+        bool         LoadResources;                    
+    };
 };
-
 namespace std {
 struct __false_type { __false_type() { } };
-
+template <class _Tp> class allocator {
+public:
+    allocator() { }
+    allocator(const allocator&) { }
+    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+    void deallocate(_Tp* __p, unsigned int) { if (__p) free(__p); }
+};
+template <class _Value, class _Tp, class _MaybeReboundAlloc>
+class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+public:
+    _Value _M_data;
+    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+};
+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-template <class _ForwardIter, class _Size, class _Tp>
-inline _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+template <class _T1, class _T2> inline void _Copy_Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+template <class _ForwardIterator>
+inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
 {
+    for ( ; __first != __last; ++__first)
+        _Destroy(&*__first);
+}
+template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+{
+    __destroy_aux(__first, __last, __false_type());
+}
+#pragma auto_inline(off)
+template <class _InputIter, class _ForwardIter>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+                                                                  _ForwardIter __result, const __false_type&)
+{                                                                                  
+    _ForwardIter __cur = __result;
+    for ( ; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
+}
+template <class _ForwardIter, class _Size, class _Tp>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+                                                                    const __false_type&)
+{                                                                                  
     _ForwardIter __cur = __first;
-    for (; __n > 0; --__n, ++__cur)
+    for ( ; __n > 0; --__n, ++__cur)
         _Construct(&*__cur, __x);
     return __cur;
 }
+#pragma auto_inline(on)
+template <class _Tp, class _Alloc> class _Vector_base {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+};
+template <class _Tp, class _Alloc = allocator<_Tp> >
+class vector : protected _Vector_base<_Tp, _Alloc> {
+public:
+    typedef unsigned int size_type;
+    typedef _Tp* pointer;
+    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+    protected:
+    void _M_clear()
+    {
+        _Destroy(this->_M_start, this->_M_finish);
+        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+    }
+    public:
+    protected:
+    void _M_set(pointer __s, pointer __f, pointer __e)
+    {
+        this->_M_start = __s;
+        this->_M_finish = __f;
+        this->_M_end_of_storage._M_data = __e;
+    }
+    public:
+    protected:
+    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+                            bool __atend = false);
+    public:
+};
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+                                             size_type __fill_len, bool __atend)
+{
+    const size_type __old_size = size();
+    const size_type __len = __old_size + (max)(__old_size, __fill_len);
 
-template CActivateQuestInfo* __fastcall __uninitialized_fill_n(CActivateQuestInfo*, unsigned int, const CActivateQuestInfo&, const __false_type&);
+    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+    pointer __new_finish = __new_start;
+    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+     
+    if (__fill_len == 1) {
+        _Copy_Construct(__new_finish, __x);
+        ++__new_finish;
+    } else
+        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+    if (!__atend)
+         
+        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+    _M_clear();
+    _M_set(__new_start, __new_finish, __new_start + __len);
 }
+}
+
+template CQuestManager::CActivateQuestInfo * __fastcall std::__uninitialized_fill_n<CQuestManager::CActivateQuestInfo *, unsigned int, CQuestManager::CActivateQuestInfo>(CQuestManager::CActivateQuestInfo *, unsigned int, CQuestManager::CActivateQuestInfo const &, std::__false_type const &);

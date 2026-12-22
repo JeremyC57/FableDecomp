@@ -1,0 +1,8 @@
+selection	2	2	same
+size	56	56	same
+value	0	0	same
+bytes	575ac9a2a2ef8ca27b61b79d3a62470406d3e3a9	575ac9a2a2ef8ca27b61b79d3a62470406d3e3a9	same
+relocs	2	2	same
+  reloc	+16	type 20	??0CEmbeddedHighlight@CSubtitleRenderer@@QAE@ABV01@@Z
+  reloc	+2f	type 20	?_M_insert_overflow@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@IAEXPAVCEmbeddedHighlight@CSubtitleRenderer@@ABV34@ABU__false_type@2@I_N@Z
+IDENTICAL

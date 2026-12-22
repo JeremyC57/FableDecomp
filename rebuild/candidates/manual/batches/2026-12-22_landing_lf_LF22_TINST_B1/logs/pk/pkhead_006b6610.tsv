@@ -1,0 +1,8 @@
+# leaf ??$__destroy_aux@PAUCThemeChannel@@@std@@YIXPAUCThemeChannel@@0ABU__false_type@@@Z  source_a=yes  
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@M@@QAE@XZ
+EQ	EQ	006b5b00	b,c	pickany	36	36	n	n	??1CIDrawEnvironmentTextureSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??1CThemeChannel@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCThemeChannel@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@UCThemeChannel@@@std@@YAXPAUCThemeChannel@@@Z

@@ -1,0 +1,11 @@
+selection	2	2	same
+size	283	283	same
+value	0	0	same
+bytes	a29e9a7b7fd3a64bb8d1138d9ffe489e9793c588	a29e9a7b7fd3a64bb8d1138d9ffe489e9793c588	same
+relocs	5	5	same
+  reloc	+30	type 20	?_M_erase@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@Z
+  reloc	+a7	type 20	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+  reloc	+c6	type 20	_free
+  reloc	+ec	type 20	_free
+  reloc	+f9	type 20	_free
+IDENTICAL

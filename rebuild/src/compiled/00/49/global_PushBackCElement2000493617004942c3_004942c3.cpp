@@ -1,40 +1,102 @@
-#pragma optimize("s",on)
-// CRetailVector_CElement20_00493617::push_back(const CElement20_00493617*) -- placement-copy at `last` when there is room (20-byte elements, copy ctor @ 0x00493617), else InsertGrow @ 0x004941F2
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004942C3, oracle length 56 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement20_00493617::CElement20_00493617(const CElement20_00493617&) ; S: add dword ptr [esi+4],0x14 ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
-// Retail vector push_back for 20-byte elements {first, last, end}: with spare capacity the element
-// is copy-constructed in place at `last` (placement new, hence the null test) through the
-// out-of-line copy constructor @ 0x00493617 and `last` advances; when full, the reallocating
-// insert @ 0x004941F2 is called for one element with `noTail` set. Its third argument is a
-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
-// The element type is named from the copy constructor's label when unique. One of 12 bodies.
-#include <new>
-
-struct CElement20_00493617 {
-    unsigned char _body[0x14];
-    CElement20_00493617(const CElement20_00493617& other);           // 0x00493617
-};
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
-
-struct CRetailVector_CElement20_00493617 {
-    CElement20_00493617* first;
-    CElement20_00493617* last;
-    CElement20_00493617* end;
-    void InsertGrow(CElement20_00493617* where, const CElement20_00493617& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x004941F2
-    void PushBack_CElement20_00493617_004942c3(const CElement20_00493617& value);
-};
-
-void CRetailVector_CElement20_00493617::PushBack_CElement20_00493617_004942c3(const CElement20_00493617& value)
-{
-    if (last != end) {
-        new (last) CElement20_00493617(value);
-        ++last;
-    }
-    else
-        InsertGrow(last, value, SScalarTag(), 1, true);
+// public: void __thiscall std::vector<class CSubtitleRenderer::CEmbeddedHighlight, class std::allocator<class CSubtitleRenderer::CEmbeddedHighlight>>::push_back(class CSubtitleRenderer::CEmbeddedHighlig
+// Leaf: ?push_back@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAEXABVCEmbeddedHighlight@CSubtitleRenderer@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004942C3; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Name (PDB, pdb): the retail caller 0x00491AD2 (CSubtitleRenderer::ProcessEmbeddedHighlightTags) binds this address under this spelling (census) and the
+//   tracker's PDB name set spells it so.
+//   Was the stand-in spelling ?PushBack_CElement20_00493617_004942c3@CRetailVector_CElement20_00493617@@QAEXABUCElement20_00493617@@@Z.
+// Model: the caller 0x00491AD2's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 61ffd082fe).
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28
+#ifdef _MSC_VER
+#endif
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING_TEXT_EQ
+#define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
+#define FABLE_RETAIL_CWIDESTRING_SUBSTRING
+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
+#define FABLE_RETAIL_CFONTBANK
+#define FABLE_RETAIL_CFONTBANK_STRING_HELPERS
+#define FABLE_RETAIL_CFONTBANK_STRINGWIDTH_TEXT
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED
+#define FABLE_RETAIL_CSUBTITLERENDERER_GRAPHICTAG
+#define FABLE_RETAIL_CWSTRINGPARSER_READUNTIL
+#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_string.h"
+#ifdef _MSC_VER
+#endif
+namespace std {
+#ifdef _MSC_VER
+#pragma auto_inline(off)
+#endif
+template<> int __cdecl __char_traits_base<unsigned short,unsigned short>::compare(const unsigned short* left, const unsigned short* right, size_t n);
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#endif
 }
+namespace std {
+#ifdef _MSC_VER
+#pragma auto_inline(off)
+#endif
+template<> bool __cdecl operator==(const basic_string<unsigned short>& x,const basic_string<unsigned short>& y);
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#endif
+}
+#ifdef _MSC_VER
+#endif
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DVector.h"
+#include "engine/C2DBoxF.h"
+#include "engine/C2DExtentsF.h"
+#include "engine/C2DExtentsI.h"
+#include "engine/CFontBank.h"
+#include "engine/CGraphicDataBank.h"
+#include "engine/CWStringParser.h"
+#include "engine/CPlayerGuiDef.h"
+#define FABLE_RETAIL_CSUBTITLERENDERER_PROCESSHIGHLIGHT_PASS28
+#define FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDEDHIGHLIGHT_NATURAL_PACK
+#include "engine/CSubtitleRenderer.h"
+#include "engine/CPlayerGui.h"
+#include "engine/Direct3D9Types.h"
+#include "engine/CDisplayManager.h"
+#ifdef _MSC_VER
+#pragma auto_inline(off)
+#endif
+namespace std {
+template<> inline vector<CSubtitleRenderer::CEmbeddedHighlight>::~vector();
+}
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#endif
+namespace std {
+template<> void vector<CWideString>::push_back(const CWideString&);
+}
+extern CDisplayManager* GPDisplayManager;
+extern double VIRTUAL_SCREEN_HEIGHT;
+extern bool g_bLeftAlignText;
+float __fastcall GFVXToAX(float x);
+long __fastcall GetNumberOfCharactersOfTypeInString(const CWideString& text, unsigned short character);
+
+#pragma optimize("s", on)
+template void std::vector<CSubtitleRenderer::CEmbeddedHighlight, std::allocator<CSubtitleRenderer::CEmbeddedHighlight> >::push_back(CSubtitleRenderer::CEmbeddedHighlight const &);

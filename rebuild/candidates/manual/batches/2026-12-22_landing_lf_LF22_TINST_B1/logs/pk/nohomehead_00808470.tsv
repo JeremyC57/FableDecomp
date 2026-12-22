@@ -1,0 +1,6 @@
+??0?$_STLP_alloc_proxy@PAVCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAE@ABV?$allocator@VCTargetPoint@NPlayerTargeting@@@1@PAVCTargetPoint@NPlayerTargeting@@@Z
+??0?$_Vector_base@VCTargetPoint@NPlayerTargeting@@@std@@QAE@IABV?$allocator@VCTargetPoint@NPlayerTargeting@@@1@@Z
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@I@Z
+?get_allocator@?$vector@VCTargetPoint@NPlayerTargeting@@@std@@QBE?AV?$allocator@VCTargetPoint@NPlayerTargeting@@@2@XZ
+?size@?$vector@VCTargetPoint@NPlayerTargeting@@@std@@QBEIXZ

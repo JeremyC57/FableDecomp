@@ -1,60 +1,103 @@
-// std::__uninitialized_fill_n(CCombatRing* first, unsigned int n, const CCombatRing& x, const __false_type&) -- copy-construct n combat rings from x into raw storage
-// Leaf: ??$__uninitialized_fill_n@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006F40F0, 68 bytes, `ret 8` (/Gr).
-// Label correction: catalog "fill<CTextureManagerPoolInfo*,CTextureManagerPoolInfo>" is propagated; this is
-//   std::__uninitialized_fill_n<CCombatRing*, unsigned int, CCombatRing>.
-// Callees: vector<CProng>::vector(const vector&) 0x006F20A0.
-// Shape: STLport `for (; n > 0; --n, ++cur) _Construct(&*cur, x);` (`test edx,edx ; jbe` for the unsigned count).
-extern "C" void* __cdecl malloc(unsigned int size);      // MSVCR71 import thunk 0x00BFEA0E
+// class CDefendingCombatantInfo::CCombatRing * __fastcall std::__uninitialized_fill_n<class CDefendingCombatantInfo::CCombatRing>(class CDefendingCombatantInfo::CCombatRing *, unsigned int, class CDefen
+// Leaf: ??$__uninitialized_fill_n@VCCombatRing@CDefendingCombatantInfo@@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F40F0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF22_TINST_B1; best evidence, one source): the retail caller 0x006F4750 () binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ??$__uninitialized_fill_n@PAVCCombatRing@CDefendingCombatantInfo@@IV12@@std@@YIPAVCCombatRing@CDefendingCombat....
+// Model: the caller 0x006F4750's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 61ffd082fe).
+extern "C" void* __cdecl malloc(unsigned int size);
+extern "C" void __cdecl free(void* block);
 inline void* __cdecl operator new(unsigned int, void* where) { return where; }
-
+namespace CDefendingCombatantInfo {
+class CProng;
+class CProngVector {                            
+public:
+    CProng* _M_start;
+    CProng* _M_finish;
+    CProng* _M_end_of_storage;
+    CProngVector(const CProngVector& x);        
+    ~CProngVector() { if (_M_start) free(_M_start); }
+};
+class CCombatRing {                             
+public:
+    float RotationAngle;                        
+    float DeltaRotation;                        
+    long  Index;                                
+    float RingThickness;                        
+    CProngVector Prongs;                        
+};
+}
 namespace std {
 struct __false_type { __false_type() {} };
-
-template<class T1, class T2> inline void _Construct(T1* pointer, const T2& value) { new (pointer) T1(value); }
-
+template<class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+template<class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
 template<class T> class allocator {
 public:
     allocator() {}
     T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+    void deallocate(T* p, unsigned int) { if (p) free(p); }
 };
-
+#pragma auto_inline(off)
+template<class T> __declspec(noinline) T* __fastcall __uninitialized_copy(const T* first, const T* last, T* result, const __false_type&)
+{
+    for (; first != last; ++first, ++result)
+        _Construct(result, *first);
+    return result;
+}
+template<class T> __declspec(noinline) T* __fastcall __uninitialized_fill_n(T* first, unsigned int n, const T& x, const __false_type&)
+{
+    for (; n > 0; --n, ++first)
+        _Construct(first, x);
+    return first;
+}
+template<class T> __declspec(noinline) void __fastcall __destroy_aux(T* first, T* last, const __false_type&)
+{
+    for (; first != last; ++first)
+        first->~T();
+}
+#pragma auto_inline(on)
+template<class T> inline void _Destroy(T* first, T* last) { __destroy_aux(first, last, __false_type()); }
 template<class T, class Alloc = allocator<T> > class vector {
 public:
-    T* _M_start;                                          // +0x00
-    T* _M_finish;                                         // +0x04
-    T* _M_end_of_storage;                                 // +0x08
-    vector(const vector<T, Alloc>& x);
+    T* _M_start;                                 
+    T* _M_finish;                                
+    T* _M_end_of_storage;                        
+    Alloc _M_alloc() const { return Alloc(); }
+    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+    void _M_clear()
+    {
+        _Destroy(_M_start, _M_finish);
+        _M_alloc().deallocate(_M_start, (unsigned int)(_M_end_of_storage - _M_start));
+    }
+    void _M_set(T* s, T* f, T* e)
+    {
+        _M_start = s;
+        _M_finish = f;
+        _M_end_of_storage = e;
+    }
+    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);
 };
-}
-
-class CDefendingCombatantInfo {
-public:
-    class CProng;
-    class CCombatRing {                                   // Ego_r.pdb (retail 0x1c: 12-byte STLport vector)
-    public:
-        float RotationAngle;                              // +0x00
-        float DeltaRotation;                              // +0x04
-        long Index;                                       // +0x08
-        float RingThickness;                              // +0x0c
-        std::vector<CProng> Prongs;                       // +0x10
-    };
-};
-
-namespace std {
-template<> vector<CDefendingCombatantInfo::CProng>::vector(const vector<CDefendingCombatantInfo::CProng>& x);   // 0x006F20A0
-}
-
-namespace std {
-template<class ForwardIter, class Size, class T>
-ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
+template<class T, class Alloc>
+void vector<T, Alloc>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend)
 {
-    ForwardIter cur = first;
-    for (; n > 0; --n, ++cur)
-        _Construct(&*cur, x);
-    return cur;
+    const unsigned int old_size = size();
+    const unsigned int len = old_size + (max)(old_size, fill_len);
+
+    T* new_start = _M_alloc().allocate(len);
+    T* new_finish = __uninitialized_copy(_M_start, position, new_start, __false_type());
+    if (fill_len == 1) {
+        _Construct(new_finish, x);
+        ++new_finish;
+    }
+    else
+        new_finish = __uninitialized_fill_n(new_finish, fill_len, x, __false_type());
+    if (!atend)
+        new_finish = __uninitialized_copy(position, _M_finish, new_finish, __false_type());
+    _M_clear();
+    _M_set(new_start, new_finish, new_start + len);
+}
 }
 
-template CDefendingCombatantInfo::CCombatRing* __fastcall __uninitialized_fill_n(CDefendingCombatantInfo::CCombatRing* first, unsigned int n,
-                                                                                 const CDefendingCombatantInfo::CCombatRing& x, const __false_type&);
-}
+template CDefendingCombatantInfo::CCombatRing * __fastcall std::__uninitialized_fill_n<CDefendingCombatantInfo::CCombatRing>(CDefendingCombatantInfo::CCombatRing *, unsigned int, CDefendingCombatantInfo::CCombatRing const &, std::__false_type const &);

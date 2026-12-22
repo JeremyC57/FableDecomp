@@ -1,196 +1,203 @@
-// std::_Rb_tree<long, pair<const long, list<long> >, ...>::erase(iterator first, iterator last) -- STLport map erase(first, last): clear() when the range is the whole tree, else erase(first++) node by node (each node's list destroyed and freed)
-// Leaf: ?erase@?$_Rb_tree@JU?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@0@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0051AF80, 288 bytes, thiscall `ret 8` (two 4-byte iterators by value). Callers:
-//   0x005034F6 (a local map in the CWorldMap level-loading TU) and 0x0051B8C4 (map::erase(const key&): equal_range,
-//   distance, erase(first, last)). The catalog label "TreeNode_EraseRange" is descriptive. Key and list element types are
-//   descriptive (4-byte key, trivially destructible list element): only the node layout is evidenced.
-// Callees: _M_erase(root) @ 0x00519970 (the recursive clear), _Rb_global<bool>::_Rebalance_for_erase @ 0x0042A34E
-//   (__cdecl, the header's parent/left/right links by reference), free @ 0x00BFEA14 (list nodes, the list header, the
-//   tree node).
-// Layout: node {colour, parent +4, left +8, right +0xC, pair<const long, list<long>> +0x10}: key +0x10, the list's header
-//   node pointer +0x14 (STLport list = 4 bytes).
-// Shape: STLport 4.6 `erase(first, last)` verbatim: `first == leftmost && last == header` -> clear() (leftmost, root,
-//   rightmost, count in source order); else `while (first != last) erase(first++)`. The post-increment inlines the
-//   template `_Rb_global<bool>::_M_increment` (its body must be visible in the TU), erase(iterator) inlines
-//   `_Destroy(&value)` = ~list (_List_base::clear: free each node, re-link the header; then the null-tested header
-//   deallocate) and the null-tested node deallocate.
-// Leaf choice: the TU also emits erase(iterator); the range overload is the larger symbol, which the leaf prefix selects.
-extern "C" void __cdecl free(void* block);            // 0x00BFEA14
-
+// public: void __thiscall std::_Rb_tree<class CThingBuilding *, struct std::pair<class CThingBuilding *const, class std::list<class CThingAICreature *, class std::allocator<class CThingAICreature *>>>, 
+// Leaf: ?erase@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@2@0@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0051AF80; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF22_TINST_B1; best evidence, one source): the retail caller 0x00502E90 (CWorldMap::PopulateRegionWithVillagers) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?erase@?$_Rb_tree@JU?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$list@JV....
+// Model: the caller 0x00502E90's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 61ffd082fe).
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
+#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_RELATIONS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_SCRIPTSUPERVISION
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_BULLETTIMEOVERRIDE
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CTHINGBUILDING
+#define FABLE_RETAIL_CTHINGBUILDING_PEEKSIMDEF
+#define FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
+#define FABLE_RETAIL_CTHINGCREATUREDEF_SEX_TYPED
+#define FABLE_RETAIL_CTHINGBUILDING_RESIDENCY
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_TCI
+#define FABLE_RETAIL_CTCVILLAGE_GAYVILLAGERS
+#define FABLE_RETAIL_CTCVILLAGE_PEEKVILLAGEPEOPLE
+#define FABLE_RETAIL_CTCVILLAGE_PEEKVILLAGEBUILDINGS
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_POPULATE
+#define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_PEEKDEFINITIONMANAGER_INLINE
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CWORLDMAP_POPULATE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_CALLS
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DISTANCE
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#define FABLE_RETAIL_CSIMBUILDINGDEF
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTCBUYABLEHOUSE
+#define FABLE_RETAIL_CTCBUYABLEHOUSE_GETPDEF
+#define FABLE_RETAIL_CTCTHINGOWNER
+#define FABLE_RETAIL_CTCTALK_GETDIALOGUEVOICE
+#define FABLE_RETAIL_CTCDUMMYVILLAGER_STAT_INLINE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY                       
+#define FABLE_RETAIL_STLP_TREE_POSTINC                          
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY          
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CThingCreatureDef.h"
+#include "engine/CTCBase.h"
+#include "engine/CTCOwnedEntity.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CTCVillage.h"
+#include "engine/CWorld.h"
+#include "engine/CWorldMap.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CSimBuildingDef.h"
+#include "engine/CShopDef.h"
+#include "engine/CTCBuyableHouse.h"
+#include "engine/CTCThingOwner.h"
+#include "engine/CTCTalk.h"
+#include "engine/CTCDummyVillager.h"
+namespace NProgressDisplay {
+void __fastcall DisplayProgress(const CCharString& text, float progress, bool a, bool b);
+}
+#include "engine/GFRandom.h"
+CCharString __fastcall GFIntToCharString(long value);
+CCharString __fastcall operator+(const CCharString& a, const CCharString& b);
+#define FABLE_RETAIL_CTCWIFE
+#define FABLE_RETAIL_CTCWIFE_MALEVOICE
+#include "engine/CTCWife.h"     
+enum ESimBuildingProperty
+{
+    SIM_BUILDING_PROPERTY_NULL                = 0,
+    SIM_BUILDING_PROPERTY_HOME                = 1,
+    SIM_BUILDING_PROPERTY_WORK_PLACE          = 2,
+    SIM_BUILDING_PROPERTY_SCHOOL              = 4,
+    SIM_BUILDING_PROPERTY_WAREHOUSE           = 8,
+    SIM_BUILDING_PROPERTY_SHOP                = 16,
+    SIM_BUILDING_PROPERTY_TAVERN              = 32,
+    SIM_BUILDING_PROPERTY_GUARD_HUT           = 64,
+    SIM_BUILDING_PROPERTY_FOOD_HALL           = 128,
+    SIM_BUILDING_PROPERTY_MARKET_STALL        = 256,
+    SIM_BUILDING_PROPERTY_SERVANTS_QUARTERS   = 512,
+    SIM_BUILDING_PROPERTY_APPRENTICE_QUARTERS = 1024,
+    SIM_BUILDING_PROPERTY_GAMING_AREA         = 2048,
+};
+enum ESex { SEX_NULL, SEX_MALE, SEX_FEMALE, NO_OF_SEXES };
+#include "engine/ECreatureType.h"
+#include "fable_assert.h"
+bool __fastcall BuildingHasVolume(const CThingBuilding* building);
+#define FABLE_RETAIL_CREATE_VILLAGER_PASS27
+#include "engine/CVillagePeopleDef.h"     
+#include "engine/CBuyableHouseDef.h"
+class CTCDNone {
+public:
+    static CThing* __fastcall Create(long defIndex, const C3DVector& pos, bool flag);    
+};
+#define FABLE_RETAIL_CTHINGAICREATUREINIT_CTOR_BODY
+#include "engine/CThingAICreatureInit.h"     
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+#include "engine/ThingAlive.h"
+class CIsHouseLargerThan : public std::binary_function<const CThingBuilding*, const CThingBuilding*, bool> {
+public:
+    bool operator()(const CThingBuilding* a, const CThingBuilding* b) const;
+};
+float __fastcall GFFloatRandom(float range, unsigned long* seed);
+extern "C" int __cdecl rand(void);
+namespace {
+struct RandFunc {
+    RandFunc(unsigned long* seed) : Seed(seed) {}
+    unsigned long* Seed;
+    long operator()(long n) { return (long)GFFloatRandom((float)n, Seed); }
+};
+}
 namespace std {
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-
-// ---- list<_Tp> (4 bytes: the header node pointer) ----
-struct _List_node_base {
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-template <class _Tp> struct _List_node : public _List_node_base {
-    _Tp _M_data;
-};
-template <class _Tp, class _Alloc> class _List_base {
-public:
-    typedef _List_node<_Tp> _Node;
-    _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
-    ~_List_base()
-    {
-        clear();
-        _M_node.deallocate((_Node*)_M_node._M_data, 1);
-    }
-    void clear()
-    {
-        _Node* __cur = (_Node*)this->_M_node._M_data->_M_next;
-        while (__cur != this->_M_node._M_data) {
-            _Node* __tmp = __cur;
-            __cur = (_Node*)__cur->_M_next;
-            _Destroy(&__tmp->_M_data);
-            this->_M_node.deallocate(__tmp, 1);
-        }
-        this->_M_node._M_data->_M_next = this->_M_node._M_data;
-        this->_M_node._M_data->_M_prev = this->_M_node._M_data;
-    }
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };
-
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-};
-template <class _Tp> struct less { };
-template <class _Pair> struct _Select1st { };
-
-// ---- _Rb_tree ----
-struct _Rb_tree_node_base {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    bool      _M_color;                               // +0x00
-    _Base_ptr _M_parent;                              // +0x04
-    _Base_ptr _M_left;                                // +0x08
-    _Base_ptr _M_right;                               // +0x0C
-};
-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
-    _Value _M_value_field;                            // +0x10
-};
-
-template <class _Dummy> class _Rb_global {
-public:
-    typedef _Rb_tree_node_base* _Base_ptr;
-    static _Base_ptr __cdecl _Rebalance_for_erase(_Base_ptr __z, _Base_ptr& __root, _Base_ptr& __leftmost,
-                                                  _Base_ptr& __rightmost);           // 0x0042A34E
-    static _Base_ptr __cdecl _M_increment(_Base_ptr);
-};
-template <class _Dummy>
-_Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
+template <class ForwardIter1, class ForwardIter2, class T>
+inline void __iter_swap(ForwardIter1 i1, ForwardIter2 i2, T*)
 {
-    if (_M_node->_M_right != 0) {
-        _M_node = _M_node->_M_right;
-        while (_M_node->_M_left != 0)
-            _M_node = _M_node->_M_left;
-    } else {
-        _Base_ptr __y = _M_node->_M_parent;
-        while (_M_node == __y->_M_right) {
-            _M_node = __y;
-            __y = __y->_M_parent;
-        }
-        if (_M_node->_M_right != __y)
-            _M_node = __y;
-    }
-    return _M_node;
+    T tmp = *i1;
+    *i1 = *i2;
+    *i2 = tmp;
 }
-typedef _Rb_global<bool> _Rb_global_inst;
-
-struct _Rb_tree_base_iterator {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    _Base_ptr _M_node;
-    bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
-    bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
-};
-template <class _Value> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
-    typedef _Rb_tree_iterator<_Value> _Self;
-    _Rb_tree_iterator() { _M_node = 0; }
-    _Rb_tree_iterator(_Rb_tree_node<_Value>* __x) { _M_node = __x; }
-    _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
-    _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
-    _Self operator++(int)
-    {
-        _Self __tmp = *this;
-        _M_node = _Rb_global_inst::_M_increment(_M_node);
-        return __tmp;
-    }
-};
-
-template <class _Tp, class _Alloc> class _Rb_tree_base {
-public:
-    typedef _Rb_tree_node<_Tp> _Node;
-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
-};
-
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
-public:
-    typedef _Rb_tree_node_base* _Base_ptr;
-    typedef _Rb_tree_node<_Value> _Node;
-    typedef _Node* _Link_type;
-    typedef _Rb_tree_iterator<_Value> iterator;
-    unsigned int _M_node_count;
-    _Compare _M_key_compare;
-
-    protected:
-    _Base_ptr& _M_root() const { return this->_M_header._M_data->_M_parent; }
-    public:
-    protected:
-    _Base_ptr& _M_leftmost() const { return this->_M_header._M_data->_M_left; }
-    public:
-    protected:
-    _Base_ptr& _M_rightmost() const { return this->_M_header._M_data->_M_right; }
-    public:
-
-private:
-    void _M_erase(_Link_type __x);                    // 0x00519970
-public:
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase((_Link_type)_M_root());
-            _M_leftmost() = this->_M_header._M_data;
-            _M_root() = 0;
-            _M_rightmost() = this->_M_header._M_data;
-            _M_node_count = 0;
-        }
-    }
-    void erase(iterator __position)
-    {
-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
-                                                                           this->_M_header._M_data->_M_parent,
-                                                                           this->_M_header._M_data->_M_left,
-                                                                           this->_M_header._M_data->_M_right);
-        _Destroy(&__y->_M_value_field);
-        this->_M_header.deallocate(__y, 1);
-        --_M_node_count;
-    }
-    void erase(iterator __first, iterator __last);
-};
-
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-void _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::erase(iterator __first, iterator __last)
+template <class ForwardIter1, class ForwardIter2>
+inline void iter_swap(ForwardIter1 i1, ForwardIter2 i2)
 {
-    if (__first._M_node == _M_leftmost() && __last._M_node == this->_M_header._M_data)
-        clear();
-    else
-        while (__first != __last) erase(__first++);
+    __iter_swap(i1, i2, i1);
 }
+template <class _Distance> inline _Distance __random_number(_Distance __n) { return rand() % __n; }
+template <class RandomAccessIter>
+void __fastcall random_shuffle(RandomAccessIter first, RandomAccessIter last)        
+{
+    if (first == last) return;
+    for (RandomAccessIter i = first + 1; i != last; ++i)
+        iter_swap(i, first + __random_number((i - first) + 1));
+}
+template <class RandomAccessIter, class RandomNumberGenerator>
+void __fastcall random_shuffle(RandomAccessIter first, RandomAccessIter last, RandomNumberGenerator& rand)    
+{
+    if (first == last) return;
+    for (RandomAccessIter i = first + 1; i != last; ++i)
+        iter_swap(i, first + rand((i - first) + 1));
+}
+template <class InputIter, class T>
+InputIter __fastcall __find(InputIter first, InputIter last, const T& val, const input_iterator_tag&)    
+{
+    while (first != last && !(*first == val))
+        ++first;
+    return first;
+}
+template <class InputIter, class T>
+inline InputIter __fastcall find(InputIter first, InputIter last, const T& val)
+{
+    return __find(first, last, val, typename iterator_traits<InputIter>::iterator_category());
+}
+}
+inline CThingBuilding* CThingAICreature::GetHomeBuilding() const { return HomeBuilding.Get(); }
+inline CThingBuilding* CThingAICreature::GetWorkBuilding() const { return WorkBuilding.Get(); }
+typedef std::map<CThingBuilding*, std::list<CThingAICreature*> > CBuildingCreatureMap;
 
-typedef pair<const long, list<long> > SListEntry;
-template void _Rb_tree<long, SListEntry, _Select1st<SListEntry>, less<long> >::erase(iterator, iterator);
-}
+template void std::_Rb_tree<CThingBuilding *, std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *> > >, std::_Select1st<std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *> > > >, std::less<CThingBuilding *>, std::allocator<std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *> > > > >::erase(std::_Rb_tree_iterator<std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *> > >, std::_Nonconst_traits<std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *> > > > >, std::_Rb_tree_iterator<std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *> > >, std::_Nonconst_traits<std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *> > > > >);

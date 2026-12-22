@@ -1,0 +1,7 @@
+# leaf ?_Destroy@std@@YIXPAU?$CRetailVector@K@FableDestroy_007094d0@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$DestroyRange@K@FableDestroy_007094d0@@YAXPAK0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@K@FableDestroy_007094d0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_G?$CRetailVector@K@FableDestroy_007094d0@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Destroy@U?$CRetailVector@K@FableDestroy_007094d0@@@std@@YAXPAU?$CRetailVector@K@FableDestroy_007094d0@@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__destroy_aux@U?$CRetailVector@K@FableDestroy_007094d0@@@std@@YAXPAU?$CRetailVector@K@FableDestroy_007094d0@@0ABU__false_type@@@Z

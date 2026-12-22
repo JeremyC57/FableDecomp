@@ -1,0 +1,7 @@
+selection	2	2	same
+size	68	68	same
+value	0	0	same
+bytes	bdb18962cd83ce1c2b7857c1fe6913019fcd1b35	bdb18962cd83ce1c2b7857c1fe6913019fcd1b35	same
+relocs	1	1	same
+  reloc	+32	type 20	??0CProngVector@CDefendingCombatantInfo@@QAE@ABV01@@Z
+IDENTICAL

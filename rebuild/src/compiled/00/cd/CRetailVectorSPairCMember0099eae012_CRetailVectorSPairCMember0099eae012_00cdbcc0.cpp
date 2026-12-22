@@ -1,40 +1,46 @@
-// CRetailVector_SPairCMember_0099eae012::~CRetailVector_SPairCMember_0099eae012() -- destroy each 12-byte element's two CCharString members (+0x4 then +0, destructor @ 0x0099EAE0), then free the array
-// Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CDBCC0, oracle length 57 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx] ; push edi ; mov edi,[ebx+4] ; cmp esi,edi ; je F ; L: lea ecx,[esi+0x4] ; call CCharString::~CCharString ; mov ecx,esi ; call CCharString::~CCharString ; add esi,0xc ; cmp esi,edi ; jne L ; F: mov ebx,[ebx] ; test ebx,ebx ; je R ; push ebx ; call free ; add esp,4 ; R: pop edi ; pop esi ; pop ebx ; ret
-// Destructor of a retail vector {first, last, end} of 12-byte entries whose first two members
-// are CCharString objects (destructor @ 0x0099EAE0): every element's implicit destructor runs
-// (members in reverse declaration order), then the element array is freed (free @ 0x00BFEA14).
-// `last` is cached in a named local because the loop body calls. The manifest label is
-// propagated; the classes are named by shape. One of 10 bodies.
-extern "C" void __cdecl free(void* block);
-
-class CCharString { public:
-    void* m_data;
-    ~CCharString();                             // 0x0099EAE0
-};
-
-struct SPairCMember_0099eae012 {
-    CCharString m_first;                        // +0
-    CCharString m_second;                       // +0x4
-    unsigned char _rest[0x4];
-};
-
-struct CRetailVector_SPairCMember_0099eae012 {
-    SPairCMember_0099eae012* first;
-    SPairCMember_0099eae012* last;
-    SPairCMember_0099eae012* end;
-    ~CRetailVector_SPairCMember_0099eae012();
-};
-
-CRetailVector_SPairCMember_0099eae012::~CRetailVector_SPairCMember_0099eae012()
-{
-    SPairCMember_0099eae012* l = last;
-    for (SPairCMember_0099eae012* p = first; p != l; ++p)
-        p->~SPairCMember_0099eae012();
-    if (first)
-        free(first);
+// protected: void __thiscall std::vector<class CDataMarkerOutput::CElement, class std::allocator<class CDataMarkerOutput::CElement>>::_M_clear(void)
+// Leaf: ?_M_clear@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CDBCC0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF22_TINST_B1; best evidence, one source): the retail caller 0x00CDBDC0 (CDataMarkerOutput::CElement>>::_M_insert_overflow) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ??1CRetailVector_SPairCMember_0099eae012@@QAE@XZ.
+// Model: the caller 0x00CDBDC0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 61ffd082fe).
+#include "fable_compiler.h"
+#include <new>
+#include <stdlib.h>
+#ifndef _MSC_VER
+#define __fastcall
+#define __forceinline inline
+#define __declspec(x)
+#endif
+namespace std {
+struct __false_type {__false_type(){}};
+template<class T>class allocator{};
+template<class V,class T,class A>class _STLP_alloc_proxy:public A {public:V _M_data;};
+template<class T,class A>class _Vector_base {public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
+template<class T,class U>FABLE_FORCEINLINE void _Construct(T* p,const U& value){new(p)T(value);}
+template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){for(;first!=last;++first,++result)_Construct(result,*first);return result;}
+template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
+template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
+template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
+__declspec(noinline) void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
+const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
+T* start=length?(T*)malloc(length*sizeof(T)):0;
+T* finish=__uninitialized_copy(this->_M_start,position,start,__false_type());
+if(count==1){new(finish)T(value);++finish;}else finish=__uninitialized_fill_n(finish,count,value,__false_type());
+if(!atEnd)finish=__uninitialized_copy(position,this->_M_finish,finish,__false_type());
+_M_clear();
+this->_M_finish=finish;this->_M_start=start;this->_M_end_of_storage._M_data=start+length;
 }
+void push_back(const T& value){if(this->_M_finish!=this->_M_end_of_storage._M_data){new(this->_M_finish)T(value);++this->_M_finish;}else _M_insert_overflow(this->_M_finish,value,__false_type(),1,true);}
+protected:__declspec(noinline) void _M_clear(){T* last=this->_M_finish;for(T* p=this->_M_start;p!=last;++p)p->~T();if(this->_M_start)free(this->_M_start);}
+};
+}
+class CCharStringData;
+class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);~CCharString();};
+class CDataMarkerOutput{public:class CElement{public:CCharString VariableName,DataAsString;unsigned long DataAsULONG;};};
+typedef CDataMarkerOutput::CElement Element;
+
+template void std::vector<CDataMarkerOutput::CElement, std::allocator<CDataMarkerOutput::CElement> >::_M_clear();

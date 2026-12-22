@@ -1,31 +1,26 @@
-// std::map<T_00453465>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451998); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_00453465@std@@
-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_00453465.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451998 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
-
-
-namespace std {
-struct map_T_00453465 {
-    void _Rb_tree_00451998(char* a, char* b);
-    map_T_00453465* map();
+// public: __thiscall std::map<enum EOpinionDeedType, bool, struct std::less<enum EOpinionDeedType>, class std::allocator<struct std::pair<enum EOpinionDeedType const, bool>>>::map<enum EOpinionDeedType,
+// Leaf: ??0?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00453465; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Name (PDB, pdb): the retail caller 0x00456D25 (COpinionDeedMaskDef::COpinionDeedMaskDef) binds this address under this spelling (census) and the
+//   tracker's PDB name set spells it so.
+//   Was the stand-in spelling ?map@map_T_00453465@std@@QAEPAU12@XZ.
+// Model: the caller 0x00456D25's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 61ffd082fe).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CParentDefClassBase.h"
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+#include "engine/EOpinionDeedType.h"
+class CPersistContext;
+class COpinionDeedMaskDef : public CParentDefClassBase {
+public:
+    static CDefClassBase* FABLE_FASTCALL Alloc();
+    COpinionDeedMaskDef();                                    
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+    std::map<EOpinionDeedType, bool> DeedEnabled;
 };
-}
 
-std::map_T_00453465* std::map_T_00453465::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    _Rb_tree_00451998(p, q);
-    return (map_T_00453465*)this;
-}
+#pragma optimize("s", on)
+template  std::map<EOpinionDeedType, bool, std::less<EOpinionDeedType>, std::allocator<std::pair<EOpinionDeedType const, bool> > >::map<EOpinionDeedType, bool, std::less<EOpinionDeedType>, std::allocator<std::pair<EOpinionDeedType const, bool> > >();

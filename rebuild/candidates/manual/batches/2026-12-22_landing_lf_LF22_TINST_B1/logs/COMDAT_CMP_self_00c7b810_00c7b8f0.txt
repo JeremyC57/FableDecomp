@@ -1,0 +1,8 @@
+selection	2	2	same
+size	37	37	same
+value	0	0	same
+bytes	8ca5a2457916a10e33106fca4381da24b86fc8d8	8ca5a2457916a10e33106fca4381da24b86fc8d8	same
+relocs	2	2	same
+  reloc	+a	type 6	___security_cookie
+  reloc	+1d	type 20	@__security_check_cookie@4
+IDENTICAL

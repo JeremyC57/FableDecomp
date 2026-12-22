@@ -6895,7 +6895,7 @@ address	name	length	bytes
 005d97d0	CTCInventoryItem::GetPDef	28	568bf18bcae8d6fcffffa1188c3b0185c089067403ff40048bc65ec3
 005db3b0	CAnimComponentCombatFlourishTargetOffset::Clone	28	568bf18b06ff50108a4e088848088b56098950098b4e0d89480d5ec3
 005db4a0	CAnimComponentStrikeResponseAnim::Clone	28	568bf18b0657ff50108bf883c608568d4f08e8f93a3c008bc75f5ec3
-0065d639	_global::IsThingAlive_ptr_0065d639	21	8b0185c0740cf6809100000001750332c0c3b001c3
+0065d639	_global::IS_THING_DEAD<CThingAICreature*>	21	8b0185c0740cf6809100000001750332c0c3b001c3
 0065f0fa	CIsHornTaskWithThisHorn::CIsHornTaskWithThisHorn	28	568d442408508bf1e829a6e4ff8d4c2408e8002b3a008bc65ec20800
 0066a6f0	CThingCreatureBase::`scalar_deleting_destructor'	28	568bf1e8b8bafffff64424080174078bcee8aacce5ff8bc65ec20400
 006b8350	NScript::GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	28	8b442408568b742408505681c190000000e8fa8b1c008bc65ec20800
@@ -9708,7 +9708,7 @@ address	name	length	bytes
 0083e1b0	CFourierAnalysis::CFourierAnalysis	3	8bc1c3
 0094b730	ReturnTrue_0094b730	3	b001c3
 00987670	C4DVector::C4DVector	3	8bc1c3
-00987700	ReturnParam_Identity_00987700	3	8bc1c3
+00987700	CMatrix4x4::CMatrix4x4	3	8bc1c3
 0099a3b0	CBaseObject::operator=	5	8bc1c20400
 009b98a0	CParsedItem::GetFloat	4	d94104c3
 009d50f0	CMovableResource::CanRelocateData	5	b001c20400
@@ -23985,7 +23985,7 @@ address	name	length	bytes
 00ad25d0	std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>::find	71	8b098b410485c056578b7c24108bd174158b3739701072078bd08b4008eb038b400c85c075ed3bd174078b073b4210730b8b44240c5f89085ec208008b44240c5f89105ec20800
 00b83520	std::_Rb_tree<unsigned_long,_struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>,_struct_std::_Select1st<struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>>,_struct_std::less<unsigned_long>,_class_std::allocator<struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>>>::find	71	8b098b410485c056578b7c24108bd174158b3739701072078bd08b4008eb038b400c85c075ed3bd174078b073b4210730b8b44240c5f89085ec208008b44240c5f89105ec20800
 0049417d	std::vector<CSubtitleRenderer::CEmbeddedGraphic>::push_back	56	558bec568bf18b4e043b4e08741285c97408ff7508e861f4ffff83460410eb136a016a018d450b50ff7508518bcee848feffff5e5dc20400
-004942c3	_global::PushBack_CElement20_00493617_004942c3	56	558bec568bf18b4e043b4e08741285c97408ff7508e83af3ffff83460414eb136a016a018d450b50ff7508518bcee8fcfeffff5e5dc20400
+004942c3	std::vector<CSubtitleRenderer::CEmbeddedHighlight, std::allocator<CSubtitleRenderer::CEmbeddedHighlight> >::push_back	56	558bec568bf18b4e043b4e08741285c97408ff7508e83af3ffff83460414eb136a016a018d450b50ff7508518bcee8fcfeffff5e5dc20400
 004e40c3	std::vector::push_back	56	558bec568bf18b4e043b4e08741285c97408ff7508e8b037ffff83460410eb136a016a018d450b50ff7508518bcee830f4ffff5e5dc20400
 00580500	_global::PushBack_CHeroMarriageInfo_00580500	56	558bec568bf18b4e043b4e08741285c97408ff7508e8889effff83460418eb136a016a018d450b50ff7508518bcee817ffffff5e5dc20400
 00581132	_global::PushBack_CElement16_0057f092_00581132	56	558bec568bf18b4e043b4e08741285c97408ff7508e846dfffff83460410eb136a016a018d450b50ff7508518bcee816f9ffff5e5dc20400

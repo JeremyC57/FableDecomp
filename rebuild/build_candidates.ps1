@@ -68394,7 +68394,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00987700'
-        Module = 'ReturnParam_Identity_00987700'
+        Module = 'CMatrix4x4'
         Source = '00/98/ReturnParamIdentity00987700_ReturnParamIdentity00987700_00987700.cpp'
         TestSource = '00/98/ReturnParamIdentity00987700_ReturnParamIdentity00987700_00987700_test.cpp'
         PassPattern = 'OK_00987700'
@@ -168473,7 +168473,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004942c3'
-        Module = '_global'
+        Module = 'std::vector<CSubtitleRenderer::CEmbeddedHighlight, std::allocator<CSubtitleRenderer::CEmbeddedHighlight> >'
         Source = '00/49/global_PushBackCElement2000493617004942c3_004942c3.cpp'
         TestSource = '00/49/global_PushBackCElement2000493617004942c3_004942c3_test.cpp'
         PassPattern = '004942c3_TEST PASS'
