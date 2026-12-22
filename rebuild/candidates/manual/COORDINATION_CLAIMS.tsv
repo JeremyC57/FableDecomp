@@ -2637,3 +2637,4 @@ date	account	item	kind	status	note
 2026-12-22	B	0081b300	naming	claimed	sheet SORT_MORPHENTRY, certain row
 2026-12-22	B	00a74ea0,00a74940	naming	claimed	B_SH_HIDDENDUP_2, two more rows
 2026-12-22	B	005e3110,007435e0	naming	claimed	sheet ANIMCOMP_005E29D0 with 005e3620 (A freed it); sheet MODECTORS follow-up, thin row allowed by A
+2026-12-22	B	00569c30	naming	claimed	B_LHSTRING_1, include row of 00560d00
