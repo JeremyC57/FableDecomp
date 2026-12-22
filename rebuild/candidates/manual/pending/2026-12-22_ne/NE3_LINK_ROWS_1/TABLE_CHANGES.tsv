@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	??0CStatic_009a7ac0@@QAE@XZ	009a7ac0	01224010	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (01224010)
+delete	?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A	013baeb0	0121f2d0	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (0121f2d0)
+delete	?IsActive@@YI_NXZ	009e9fb0	004162b5	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (004162b5)
+delete	?g_9e9fb0@@3PAUGI2@@A	013caa38	009e9fb0	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (009e9fb0)
+delete	?g_BankFileManager@@3UCBankFileManager@@A	013ca79c	00401b80	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (00401b80)
+delete	?g_BankFileManager@@3VCBankFileManager@@A	013ca79c	00b3b8e0	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (009d06f0,00b3b8e0)
+delete	?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A	013ca79c	01224010	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (01224010)
+delete	?g_FireheartMarkerNames@@3PAY03VCCharString@@A	013baeb0	007e78e0	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (007e78e0)
+delete	?g_ProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	013caa38	009e9ef0	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (009e9ef0,009e9f40)
+delete	?g_bankFileManager@@3UCBankFileManager@@A	013ca79c	009cb960	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (009cb960,009d9a30)
+delete	?g_pointer_013caa38@@3UCCountedPointerStatic@@A	013caa38	0122a890	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (0122a890)
+delete	?g_prog@@3PAUProg@@A	013caa38	009e9f20	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (009e9f20)
+delete	?s_NoGroupAnimFilter_01382438@@3VCAnimFilterNoGroup@@A	01382438	00739e50	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (00739e50)
+delete	_s_NoGroupAnimFilter_01382438	01382438	01229a10	respell_batch NE3_LINK_ROWS_1: every binder of this spelling is respelt (01229a10)
+add	?IsActive@NProgressDisplay@@YI_NXZ	009e9fb0	004162b5	respell_batch NE3_LINK_ROWS_1: the PDB spelling, bound by 004162b5
+add	?BaseFilter@CModeBase@CTCCreatureModeManager@@1VCAnimFilterNoGroup@@A	01382438	00739e50	respell_batch NE3_LINK_ROWS_1: the PDB spelling, bound by 00739e50
+add	?BlockNames@CTCFireheartMinigame@@0PAY03VCCharString@@A	013baeb0	007e78e0	respell_batch NE3_LINK_ROWS_1: the PDB spelling, bound by 007e78e0
+add	??0CBankFileManager@@QAE@XZ	009a7ac0	01224010	respell_batch NE3_LINK_ROWS_1: the PDB spelling, bound by 01224010

@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009a7ac0	HAND	binding	binding	respell_existing_model	??0CBankFileManager@@QAE@XZ	01224010	
+009e9fb0	HAND	self	self	respell_existing_model	?IsActive@NProgressDisplay@@YI_NXZ	004162b5,009e9fb0	
+01382438	HAND	binding	binding	respell_existing_model	?BaseFilter@CModeBase@CTCCreatureModeManager@@1VCAnimFilterNoGroup@@A	00739e50,01229a10	
+013baeb0	HAND	binding	binding	respell_existing_model	?BlockNames@CTCFireheartMinigame@@0PAY03VCCharString@@A	007e78e0,0121f2d0	
+013ca79c	HAND	binding	binding	respell_existing_model	?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A	00401b80,009cb960,009d06f0,009d9a30,00b3b8e0,01224010	
+013caa38	HAND	binding	binding	respell_existing_model	?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	009e9ef0,009e9f20,009e9f40,009e9fb0,0122a890	

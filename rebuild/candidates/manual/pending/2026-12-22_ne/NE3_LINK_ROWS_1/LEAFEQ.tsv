@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+009e9f20	?StopProgress@NProgressDisplay@@YIX_N0@Z	?StopProgress@NProgressDisplay@@YIX_N0@Z	?g_prog@@3PAUProg@@A	?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A
+009e9fb0	?fn_009e9fb0@@YIDXZ	?IsActive@NProgressDisplay@@YI_NXZ	?g_9e9fb0@@3PAUGI2@@A	?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A
+0121e000	_$E1	_$E1
+01223ee0	_$E1	_$E1
+01224010	_$E1	_$E1	??0CStatic_009a7ac0@@QAE@XZ	??0CBankFileManager@@QAE@XZ
+01224010	_$E1	_$E1	?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A	?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A
+01229a10	_$E2	_$E2	_s_NoGroupAnimFilter_01382438	?BaseFilter@CModeBase@CTCCreatureModeManager@@1VCAnimFilterNoGroup@@A
+0122a890	?Release_013caa38@@YAXXZ	?Release_013caa38@@YAXXZ	?g_pointer_013caa38@@3UCCountedPointerStatic@@A	?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A
+009e9fd0	?SetProgressDisplay@@YIXPAUCCountedProgressDisplay@@@Z	?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z	?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A	?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A
