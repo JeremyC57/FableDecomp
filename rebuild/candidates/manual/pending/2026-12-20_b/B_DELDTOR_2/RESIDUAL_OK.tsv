@@ -1,0 +1,7 @@
+symbol	reason
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 18 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00594BE8
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 15 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00594C10
+?Set@C@@QAEXAAUP@@@Z	respell_batch: the text census greps `C::Set`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A5EE40
+??_GCBankStateBlock@@UAEPAXI@Z	respell_batch: the text census greps `?::?`, which also matches 5 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A5EE70
+?Set@C@@QAEXAAUP@@@Z	respell_batch: the text census greps `C::Set`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A632F0
+??_GCBankStateBlock@@UAEPAXI@Z	respell_batch: the text census greps `?::?`, which also matches 5 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A63320
