@@ -1,0 +1,44 @@
+orphan check: 39 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14520 live self addresses added)
+orphan check: 39 symbols lose their last address
+orphan check: 35616 landed candidate objects
+orphan check: preprocessor cache 35578 hits, 38 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35594 hits, 22 compiled ($S/orphan_cache)
+  ??0CAttitudeVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CAttitudeVector@FableCopy_0067c9f0@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDefClassBase@FableCopy_0067c9f0@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSubDefInfoVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSubDefInfoVector@FableCopy_0067c9f0@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CUIStateDef@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CComponentTrapList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCriminalStatusMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAU01@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@W4EOpinionAttitudeType@@@std@@QAEAAU01@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@W4EOpinionAttitudeType@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CBlurredAttitudesDef@FableCopy_0067c9f0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CParentDefClassBase@FableCopy_0067c9f0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_004da655@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildTreeArray_0057fefb@T@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_setter@@YIXHHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMember_dtor_004dfa66@@YIXPAUCMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructFirstMember_0066a1c0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CUIStateDef@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_0086c830@@YIXPAUSElement16@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_0086c830@@YIXPAUSPair@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_0086db30@@YIXPAUSElement16@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearInsert_0086c620@@YIXPAUSPair@@0U1@USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_12@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_15@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_16_0086de90@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement16_0086dd80@@YIXPAUSElement16@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_0086af60@@YIXPAUSElement16@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CBlurredAttitudesDef_0067ca70@@YIPAVCBlurredAttitudesDef@@PAV1@KABV1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CBlurredAttitudesDefVector@@QAEXPAVCBlurredAttitudesDef@@ABV2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward_0086a4a0@@YIPAUSElement16@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert_0086a6e0@@YIXPAUSElement16@@U1@USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@@YIPAVCBlurredAttitudesDef@@PAV1@KABV1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?base_read@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@CRetailList_CValue_00a01c10@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  @Helper_OnReadFinished_12@4: 0 landed objects define or reference it, 0 not cleared
+  @helper_4dd641@4: 0 landed objects define or reference it, 0 not cleared

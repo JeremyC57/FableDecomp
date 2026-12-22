@@ -1,0 +1,6 @@
+??$copy_backward@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YAPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PAU10@00@Z
+??0?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@QAE@ABU01@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??R?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@QBE_NABU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@0@Z

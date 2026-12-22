@@ -1,0 +1,49 @@
+addr       parity           behav  name
+0046ee98   RELOCATION_MATCH PASS   CParentDefClassBase
+0058060d   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@@Z -> 0057fefb labelled 'LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray'
+0058060d   RELOCATION_MATCH PASS   clear
+006250b0   RELOCATION_MATCH PASS   CUIStateDef
+0067c720   RELOCATION_MATCH PASS   fill
+0067c9f0   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 5
+  0046ee98 RELOCATION_MATCH CParentDefClassBase::??0CParentDefClassBase@@QAE@ABV0@@Z
+  0058060d RELOCATION_MATCH std::?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAEXXZ
+  006250b0 RELOCATION_MATCH NUISystem::CUIStateDef::??0CUIStateDef@NUISystem@@QAE@ABV01@@Z
+  0067c720 RELOCATION_MATCH std::??$fill@PAVCBlurredAttitudesDef@@V1@@std@@YIXPAVCBlurredAttitudesDef@@0ABV1@@Z
+  0067c9f0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCBlurredAttitudesDef@@PAV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@0@@Z
+addr       parity           behav  name
+004dfb47   RELOCATION_MATCH PASS   ~_List_base
+00580a64   RELOCATION_MATCH PASS   ~_Rb_tree
+0066a1c0   RELOCATION_MATCH PASS   ~_List_base
+0067c7e0   RELOCATION_MATCH PASS   __copy
+0067ca70   RELOCATION_MATCH PASS   __uninitialized_fill_n
+
+WINS: 5
+  004dfb47 RELOCATION_MATCH std::??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@XZ
+  00580a64 RELOCATION_MATCH std::??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@QAE@XZ
+  0066a1c0 RELOCATION_MATCH std::??1?$_List_base@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ
+  0067c7e0 RELOCATION_MATCH std::??$__copy@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0067ca70 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCBlurredAttitudesDef@@IV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@IABV1@ABU__false_type@0@@Z
+addr       parity           behav  name
+004e4045   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e4045   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004e4045   WARN RELOC_NAME: ??1CThingPointerVector@@QAE@XZ -> 004406d0 labelled 'std::vector<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::~vector'
+004e4045   RELOCATION_MATCH PASS   ~CTCDExplosiveTrail
+005814e5   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+005814e5   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+005814e5   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+005814e5   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005814e5   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005814e5   WARN RELOC_NAME: ??1CMarriageList@@QAE@XZ -> 0057fdbd labelled 'std::list<T_0057fdbd>::~list'
+005814e5   RELOCATION_MATCH PASS   ~CTCHeroStats
+0067c6d0   RELOCATION_MATCH PASS   CBlurredAttitudesDef
+0067c8b0   RELOCATION_MATCH PASS   __copy_backward
+0067cb20   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 5
+  004e4045 RELOCATION_MATCH CTCDExplosiveTrail::??1CTCDExplosiveTrail@@UAE@XZ
+  005814e5 RELOCATION_MATCH CTCHeroStats::??1CTCHeroStats@@UAE@XZ
+  0067c6d0 RELOCATION_MATCH CBlurredAttitudesDef::??0CBlurredAttitudesDef@@QAE@ABV0@@Z
+  0067c8b0 RELOCATION_MATCH std::??$__copy_backward@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0067cb20 RELOCATION_MATCH std::vector<CBlurredAttitudesDef>::?_M_insert_overflow@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@IAEXPAVCBlurredAttitudesDef@@ABV3@ABU__false_type@2@I_N@Z

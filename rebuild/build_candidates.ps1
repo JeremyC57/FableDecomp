@@ -17561,7 +17561,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dfa66'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/CActiveFile_OnReadFinished_004dfa66.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004dfa66_test.cpp'
         PassPattern = 'AUTO_TINY_004dfa66_TEST PASS'
@@ -42981,7 +42981,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dfb47'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/CActiveFile_OnReadFinished_004dfb47.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004dfb47_test.cpp'
         PassPattern = 'OK_004dfb47'
@@ -43016,7 +43016,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00580a64'
-        Module = '_global'
+        Module = 'std'
         Source = '00/58/CActiveFile_OnReadFinished_00580a64.cpp'
         TestSource = '00/58/CActiveFile_OnReadFinished_00580a64_test.cpp'
         PassPattern = 'OK_00580a64'
@@ -44754,7 +44754,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0066a1c0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/66/CActiveFile_OnReadFinished_0066a1c0.cpp'
         TestSource = '00/66/CActiveFile_OnReadFinished_0066a1c0_test.cpp'
         PassPattern = '0066a1c0_TEST PASS'
@@ -45616,7 +45616,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086de90'
-        Module = 'CVectorMap<T_16_0086de90>'
+        Module = 'CVectorMap'
         Source = '00/86/CVectorMap_T_16_0086de90_Sort_0086de90.cpp'
         TestSource = '00/86/CVectorMap_T_16_0086de90_Sort_0086de90_test.cpp'
         PassPattern = '0086de90_TEST PASS'
@@ -84481,7 +84481,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0058060d'
-        Module = 'CTCCarryable'
+        Module = 'std'
         Source = '00/58/CTCCarryable_OnKill_0058060d.cpp'
         TestSource = '00/58/CTCCarryable_OnKill_0058060d_test.cpp'
         PassPattern = 'PASS_0058060d'
@@ -170665,7 +170665,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086dd80'
-        Module = '_global'
+        Module = 'std'
         Source = '00/86/global_SortSElement160086dd80_0086dd80.cpp'
         TestSource = '00/86/global_SortSElement160086dd80_0086dd80_test.cpp'
         PassPattern = '0086dd80_TEST PASS'
@@ -173377,7 +173377,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd641'
-        Module = 'CRetailList_CValue_00a01c10'
+        Module = 'std'
         Source = '00/4d/CRetailListCValue00a01c10_clear_004dd641.cpp'
         TestSource = '00/4d/CRetailListCValue00a01c10_clear_004dd641_test.cpp'
         PassPattern = '004dd641_TEST PASS'
@@ -199566,7 +199566,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067ca70'
-        Module = '_global'
+        Module = 'std'
         Source = '00/67/global_UninitFillNCBlurredAttitudesDef0067ca70_0067ca70.cpp'
         TestSource = '00/67/global_UninitFillNCBlurredAttitudesDef0067ca70_0067ca70_test.cpp'
         PassPattern = '0067ca70_TEST PASS'
@@ -223480,7 +223480,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086c620'
-        Module = 'CCompressorZlib'
+        Module = 'std'
         Source = '00/86/CCompressorZlib_SetupStream_0086c620.cpp'
         TestSource = '00/86/CCompressorZlib_SetupStream_0086c620_test.cpp'
         PassPattern = '0086c620_TEST PASS'
@@ -285251,7 +285251,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086c830'
-        Module = '_global'
+        Module = 'std'
         Source = '00/86/global_InsertionSort0086c830_0086c830.cpp'
         TestSource = '00/86/global_InsertionSort0086c830_0086c830_test.cpp'
         PassPattern = '0086c830_TEST PASS'

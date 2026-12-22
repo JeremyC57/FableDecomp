@@ -1,0 +1,5 @@
+# leaf ?UninitFillN_CBlurredAttitudesDef_0067ca70@@YIPAVCBlurredAttitudesDef@@PAV1@KABV1@UCRetailAllocator@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CSubDefInfoMap@@QAE@ABU0@@Z
+NEQ	NEQ	0046ee98	b,c	pickany	55	55	n	n	??0CParentDefClassBase@@QAE@ABV0@@Z
+EQ	EQ	0067c6d0	b,c	pickany	75	75	n	n	??0CBlurredAttitudesDef@@QAE@ABV0@@Z

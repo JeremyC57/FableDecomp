@@ -1,0 +1,13 @@
+# leaf ?_M_insert_overflow@CBlurredAttitudesDefVector@@QAEXPAVCBlurredAttitudesDef@@ABV2@ABU__false_type@@K_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	0067c9f0	a	strong	32	94	y	y	?__uninitialized_copy@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@@@Z
+NEQ	NEQ	0067ca70	a	strong	26	91	y	y	?__uninitialized_fill_n@@YIPAVCBlurredAttitudesDef@@PAV1@KABV1@ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@CBlurredAttitudesDefVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?allocate@CBlurredAttitudesDefVector@@SAPAVCBlurredAttitudesDef@@K@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@CBlurredAttitudesDefVector@@SAXPAVCBlurredAttitudesDef@@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@CBlurredAttitudesDefVector@@QAEXPAVCBlurredAttitudesDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCBlurredAttitudesDef@@@@YAXPAVCBlurredAttitudesDef@@0@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@K@@YAABKABK0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCBlurredAttitudesDef@@@@YAXPAVCBlurredAttitudesDef@@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?_M_clear@CBlurredAttitudesDefVector@@QAEXXZ

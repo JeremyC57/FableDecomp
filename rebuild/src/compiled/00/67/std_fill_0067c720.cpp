@@ -1,5 +1,5 @@
 // std::fill(CBlurredAttitudesDef* first, CBlurredAttitudesDef* last, const CBlurredAttitudesDef& val) -- assign val to every blurred-attitudes def of [first, last)
-// Leaf: fill
+// Leaf: ??$fill@PAVCBlurredAttitudesDef@@V1@@std@@YIXPAVCBlurredAttitudesDef@@0ABV1@@Z
 // Retail: Fable.exe @ 0x0067C720, 192 bytes, `ret 4`: __fastcall (first ecx -> esi, last edx -- spilled to the `push ecx`
 // frame word -- and the value reference on the stack -> edi). Only call site 0x0067CD45 in the landed
 // CBlurredAttitudesDefVector::_M_fill_insert 0x0067CC50, which names this body as its `fill` callee.
@@ -19,73 +19,32 @@
 // the three flag bits by read-modify-write, the unaligned InstantiationName word, the map's vector assignment call
 // (source address hoisted into ebx), nothing for the empty comparator, the Dirty byte, then the Attitudes assignment
 // call (source address hoisted into ebp).
-namespace std {
-template <class T>
-struct vector {                                 // STLport vector: 12 bytes
-    T* _M_start;                                // +0x00
-    T* _M_finish;                               // +0x04
-    T* _M_end_of_storage;                       // +0x08
-    vector<T>& operator=(const vector<T>& x);   // out of line
-};
-template <class T1, class T2>
-struct pair {
-    T1 first;
-    T2 second;
-};
-}
-template <class K, class V>
-class CKeyPairCompareLess { public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-template <class K, class V, class Compare>
-class CVectorMap { public:                             // retail 16 bytes
-    std::vector<std::pair<K, V> > Data;         // +0x00
-    Compare                       Comparator;   // +0x0C (empty)
-    bool                          Dirty;        // +0x0D
-};
-
-class CResourceList;
-class CResource { public:                              // 28 bytes
-    virtual void v00();
-    long           m_refCount;                  // +0x04
-    CResourceList* ResourceList;                // +0x08
-    CResource*     PrevResource;                // +0x0C
-    CResource*     NextResource;                // +0x10
-    unsigned long  ResourceSize;                // +0x14
-    unsigned long  LastUsedFrame;               // +0x18
-};
-class CDefinitionManager;
-class CDefString { public:                             // one word (Ego_r.pdb: TablePos)
-    long TablePos;                              // +0x00
-};
-#pragma pack(push, 1)
-class CDefPointeeBase : public CResource { public:
-};
-class CDefClassBase : public CDefPointeeBase { public:        // 0x25 bytes
-    class CSubDefInfo { public: long m_0; long m_4; };
-    CDefinitionManager* PDefManager;            // +0x1C
-    unsigned long       GlobalIndex;            // +0x20
-    unsigned char       Setup : 1;              // +0x24 bit 0
-    unsigned char       Template : 1;           // +0x24 bit 1
-    unsigned char       DefaultValsApplied : 1; // +0x24 bit 2
-};
-class CParentDefClassBase : public CDefClassBase { public:    // 0x39 bytes in retail
-    CDefString InstantiationName;               // +0x25
-    CVectorMap<unsigned long, CDefClassBase::CSubDefInfo,
-               CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
-};
-#pragma pack(pop)
-enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE };
-class CBlurredAttitudesDef : public CParentDefClassBase { public:   // 0x48 bytes
-    std::vector<EOpinionAttitudeType> Attitudes; // +0x3C
-};
-
-namespace std {
-template <class ForwardIter, class T>
-void __fastcall fill(ForwardIter first, ForwardIter last, const T& val)
-{
-    for (; first != last; ++first)
-        *first = val;
-}
-template void __fastcall fill(CBlurredAttitudesDef*, CBlurredAttitudesDef*, const CBlurredAttitudesDef&);
-}
+// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
+#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
+#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
+#define FABLE_RETAIL_CVECTORMAP_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_PDCB_TYPED_MEMBERS
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CBlurredAttitudesDef.h"
+template void std::vector<CBlurredAttitudesDef>::resize(unsigned int);
+template void std::vector<CBlurredAttitudesDef >::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const std::__false_type&, unsigned int, bool);

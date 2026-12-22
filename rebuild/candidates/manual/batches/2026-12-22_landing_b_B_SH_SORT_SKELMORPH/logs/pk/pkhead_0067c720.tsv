@@ -1,0 +1,7 @@
+# leaf ??$fill@PAVCBlurredAttitudesDef@@V1@@std@@YIXPAVCBlurredAttitudesDef@@0ABV1@@Z  source_a=yes  
+EQ	EQ	006313a0	b,c	pickany	27	27	n	n	??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00431f60	b	pickany	45	45	n	n	??4CResource@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??4CDefPointeeBase@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	00431f10	a2,b	pickany	102	77	n	n	??4CDefClassBase@@QAEAAV0@ABV0@@Z
+EQ	EQ	00431ed0	b,c	pickany	49	49	n	n	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+EQ	EQ	0067c490	b,c	pickany	63	63	n	n	??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z

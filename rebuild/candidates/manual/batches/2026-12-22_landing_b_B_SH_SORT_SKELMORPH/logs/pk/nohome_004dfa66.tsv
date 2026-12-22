@@ -1,0 +1,7 @@
+??$_Destroy@PAVCMultiStaticMeshEntryDef@@@std@@YAXPAVCMultiStaticMeshEntryDef@@0@Z
+??$__destroy@PAVCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCMultiStaticMeshEntryDef@@V1@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAE@XZ
+?deallocate@?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAEXPAVCMultiStaticMeshEntryDef@@I@Z

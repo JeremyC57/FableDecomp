@@ -1,0 +1,12 @@
+selection	2	2	same
+size	257	257	same
+value	0	0	same
+bytes	3a11f8e37dc04debc25c496d621f844d8cd015e0	3a11f8e37dc04debc25c496d621f844d8cd015e0	same
+relocs	6	6	same
+  reloc	+45	type 20	_malloc
+  reloc	+6d	type 20	??$__uninitialized_copy@PAVCBlurredAttitudesDef@@PAV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@0@@Z
+  reloc	+84	type 20	??0CBlurredAttitudesDef@@QAE@ABV0@@Z
+  reloc	+9c	type 20	??$__uninitialized_fill_n@PAVCBlurredAttitudesDef@@IV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@IABV1@ABU__false_type@0@@Z
+  reloc	+b6	type 20	??$__uninitialized_copy@PAVCBlurredAttitudesDef@@PAV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@0@@Z
+  reloc	+dc	type 20	_free
+IDENTICAL

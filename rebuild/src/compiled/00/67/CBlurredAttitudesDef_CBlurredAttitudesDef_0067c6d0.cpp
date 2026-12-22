@@ -1,5 +1,5 @@
 // CBlurredAttitudesDef::CBlurredAttitudesDef(const CBlurredAttitudesDef&) -- copy constructor: the CParentDefClassBase copy (CDefClassBase(other), InstantiationName, SubDefInfoMap) inlined, own vtable, then the Attitudes vector by its copy constructor
-// Leaf: ??0CBlurredAttitudesDef
+// Leaf: ??0CBlurredAttitudesDef@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067C6D0, length 75 bytes.
 // Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C,
 //          vector<pair<unsigned long, CDefClassBase::CSubDefInfo> > copy constructor @ 0x0046EECF,
@@ -16,68 +16,36 @@
 // Layout: pack(1) def classes (InstantiationName unaligned at +0x25, SubDefInfoMap at +0x29); the
 // derived member starts at the aligned +0x3c. The generated header engine/CParentDefClassBase.h is
 // the Ego layout (opaque 0x14-byte map), so the classes are modelled locally.
-
-#pragma pack(push, 1)
-class CDefClassBase { public:
-    virtual void v00();
-    unsigned char _body[0x21];                                            // +0x04..+0x25
-    CDefClassBase(const CDefClassBase& other);                            // 0x0046644C
-};
-#pragma pack(pop)
-
-class CDefString { public:
-    long TablePos;
-};
-
-struct CSubDefInfoVector {                                                // retail std::vector (12 bytes)
-    void* m_first;
-    void* m_last;
-    void* m_end;
-    CSubDefInfoVector(const CSubDefInfoVector& other);                    // 0x0046EECF
-};
-
-struct CKeyPairCompareLess {
-};
-
-struct CSubDefInfoMap {                                                   // CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, ...>
-    CSubDefInfoVector   Vector;                                           // +0x00
-    CKeyPairCompareLess Compare;                                          // +0x0c
-    bool                Dirty;                                            // +0x0d
-    CSubDefInfoMap(const CSubDefInfoMap& other)
-        : Vector(other.Vector), Compare(other.Compare), Dirty(other.Dirty)
-    {
-    }
-};
-
-#pragma pack(push, 1)
-class CParentDefClassBase : public CDefClassBase { public:                              // vtable 0x01230CBC
-    CDefString     InstantiationName;                                     // +0x25
-    CSubDefInfoMap SubDefInfoMap;                                         // +0x29
-    virtual void v00();
-    CParentDefClassBase(const CParentDefClassBase& other)
-        : CDefClassBase(other)
-        , InstantiationName(other.InstantiationName)
-        , SubDefInfoMap(other.SubDefInfoMap)
-    {
-    }
-};
-#pragma pack(pop)
-
-struct CAttitudeVector {                                                  // retail std::vector<EOpinionAttitudeType> (12 bytes)
-    long* m_first;
-    long* m_last;
-    long* m_end;
-    CAttitudeVector(const CAttitudeVector& other);                        // 0x00471F97
-};
-
-class CBlurredAttitudesDef : public CParentDefClassBase { public:                       // vtable 0x0125B8AC
-    CAttitudeVector Attitudes;                                            // +0x3c
-    virtual void v00();
-    CBlurredAttitudesDef(const CBlurredAttitudesDef& other);
-};
-
-CBlurredAttitudesDef::CBlurredAttitudesDef(const CBlurredAttitudesDef& other)
-    : CParentDefClassBase(other)
-    , Attitudes(other.Attitudes)
-{
+// B_SH_SORT_SKELMORPH (2026-12-22): the row-local models the notes above mention are replaced by the shared headers. Bytes unchanged.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
+#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
+#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
+#define FABLE_RETAIL_CVECTORMAP_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_PDCB_TYPED_MEMBERS
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_PARENTDEF_ORIGINAL_COPY_BODY_PASS33
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE_SUBDEF_MAP_COPY_PASS33
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CBlurredAttitudesDef.h"
+template void std::vector<CBlurredAttitudesDef >::_M_insert_overflow(CBlurredAttitudesDef*, const CBlurredAttitudesDef&, const std::__false_type&, unsigned int, bool);
+namespace {
+// Fidelity: scaffolding, not retail: with a local object destroyed in this TU, VC7.1 expands ~CBlurredAttitudesDef in the pick-any
+// `??_G` copy that the vtable pulls in, as the home 0x0067C520 has it. Internal to this TU; never called.
+void CopyLocal(const CBlurredAttitudesDef& other) { CBlurredAttitudesDef local(other); }
 }

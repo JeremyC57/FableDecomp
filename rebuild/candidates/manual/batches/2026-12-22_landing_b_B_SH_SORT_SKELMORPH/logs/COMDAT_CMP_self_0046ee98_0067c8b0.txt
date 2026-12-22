@@ -1,0 +1,9 @@
+selection	2	2	same
+size	55	55	same
+value	0	0	same
+bytes	c5b4f6d9ae2082dbf5e56d4d1dfcf5a534c413bf	c5b4f6d9ae2082dbf5e56d4d1dfcf5a534c413bf	same
+relocs	3	3	same
+  reloc	+b	type 20	??0CDefClassBase@@QAE@ABV0@@Z
+  reloc	+11	type 6	??_7CParentDefClassBase@@6B@
+  reloc	+25	type 20	??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV01@@Z
+IDENTICAL

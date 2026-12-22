@@ -20,9 +20,12 @@
 //   release through a local copy of the pointer -- releasing through the member reloads it and gives the long form -- and
 //   STLport vector dtors), all `__forceinline` (the size TU otherwise calls them out of line), and the two out-of-line
 //   container destructors; ~CTCBase is a tail jump.
-#include "fable_compiler.h"
+// B_SH_SORT_SKELMORPH (2026-12-22): OutstandingCrimes is std::map<CCharString, MirroredCriminalStatus>, so the call binds ~_Rb_tree 0x00580A64 by its name; CCharString is the shared one. Bytes unchanged.
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void* block);          // 0x00BFEA14
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
+#include "fable_string.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 class CEnginePrimitiveHandle;
 class CEnginePersistentPrimitiveBase { public:
@@ -77,10 +80,6 @@ template <class T> class CDefPointer { public:
         }
     }
 };
-class CCharString { public:
-    void* m_pStringData;
-    ~CCharString();                                 // 0x0099EAE0
-};
 template <class T> struct CVectorStorage {          // STLport vector<T> (retail 12 bytes)
     T* _M_start;
     T* _M_finish;
@@ -90,10 +89,6 @@ template <class T> struct CVectorStorage {          // STLport vector<T> (retail
 class CRegion;
 #include "engine/C3DVector.h"
 struct SHousePosition { const CRegion* Region; C3DVector Position; };   // pair<const CRegion*, C3DVector>
-struct CCriminalStatusMap {                         // map<CCharString, CTCHeroStats::MirroredCriminalStatus>
-    unsigned char _body[0xc];
-    ~CCriminalStatusMap();                          // 0x00580A64
-};
 struct CMarriageList {                              // list<CHeroMarriageInfo>
     unsigned char _body[0x8];
     ~CMarriageList();                               // 0x0057FDBD
@@ -109,7 +104,8 @@ public:
 };
 class __declspec(novtable) CTCHeroStats : public CTCBase {
 public:
-    CCriminalStatusMap      OutstandingCrimes;      // +0x0c
+    struct MirroredCriminalStatus;
+    std::map<CCharString, MirroredCriminalStatus> OutstandingCrimes;   // +0x0c
     CVectorStorage<long>    ExperienceSpentOn;      // +0x18
     unsigned char           _pad24[0x118 - 0x24];   // NumberOfDecapitations .. TrainingStatus
     CVectorStorage<long>    HeroStatsExperience;    // +0x118

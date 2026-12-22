@@ -1,0 +1,11 @@
+selection	2	2	same
+size	94	94	same
+value	0	0	same
+bytes	baa6b849637969993195f34a1a391c1747ba75d6	baa6b849637969993195f34a1a391c1747ba75d6	same
+relocs	5	5	same
+  reloc	+18	type 20	??0CDefClassBase@@QAE@ABV0@@Z
+  reloc	+21	type 6	??_7CParentDefClassBase@@6B@
+  reloc	+30	type 20	??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV01@@Z
+  reloc	+43	type 6	??_7CBlurredAttitudesDef@@6B@
+  reloc	+48	type 20	??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

@@ -1,0 +1,7 @@
+stand-in 004e4045 -> 004406d0 ??1CThingPointerVector@@QAE@XZ | home self ??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelli
+stand-in 005814e5 -> 0057fdbd ??1CMarriageList@@QAE@XZ | home self ??1list_T_0057fdbd@std@@QAE@XZ
+stand-in 0067c6d0 -> 00471f97 ??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeTyp | home self ??0?$vector@W4EOpinionAttitudeType@@U?$allocator@W4EOpinionAttitudeTyp
+stand-in 0067c9f0 -> 00471f97 ??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeTyp | home self ??0?$vector@W4EOpinionAttitudeType@@U?$allocator@W4EOpinionAttitudeTyp
+stand-in 0067ca70 -> 00471f97 ??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeTyp | home self ??0?$vector@W4EOpinionAttitudeType@@U?$allocator@W4EOpinionAttitudeTyp
+stand-in 00719cb0 -> 0099a300 ?CActionFireProjectileWeapon_Destruct@@YIXPAX@Z | home self ??1CBaseClassNonCopyable@@MAE@XZ
+CALLTARGETS B_SH_SORT_SKELMORPH: 77 references, 0 BAD, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
