@@ -1,0 +1,43 @@
+addr       parity           behav  name
+00c09e80   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c09e80   WARN STANDIN_LEAF ?Remove_00c09e80@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z (catalog CVtable_012b1c00::vfunc_8; address-only name)
+00c09e80   MATCH            PASS   vfunc_8
+00c0f2f0   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c0f2f0   WARN STANDIN_LEAF ?Remove_00c0f2f0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z (catalog CVtable_012b22c8::vfunc_8; address-only name)
+00c0f2f0   MATCH            PASS   vfunc_8
+00c0f3e0   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c0f3e0   WARN STANDIN_LEAF ?Find_00c0f3e0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z (catalog CVtable_012b2308::vfunc_7; address-only name)
+00c0f3e0   MATCH            PASS   vfunc_7
+00c23590   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c23590   WARN STANDIN_LEAF ?Remove_00c23590@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z (catalog CVtable_012b3938::vfunc_8; address-only name)
+00c23590   MATCH            PASS   vfunc_8
+00c237b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c237b0   WARN STANDIN_LEAF ?Remove_00c237b0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z (catalog CVtable_012b39b8::vfunc_8; address-only name)
+00c237b0   MATCH            PASS   vfunc_8
+00c238a0   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c238a0   WARN STANDIN_LEAF ?Find_00c238a0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z (catalog CVtable_012b39f8::vfunc_7; address-only name)
+00c238a0   MATCH            PASS   vfunc_7
+00c28050   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28050   WARN STANDIN_LEAF ?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ (catalog PKCHandleBasedMemoryPool::FindLargestFreeArea; address-only name)
+00c28050   MATCH            PASS   FindLargestFreeArea
+00c2af80   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c2af80   WARN STANDIN_LEAF ?Remove_00c2af80@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z (catalog CVtable_012b4210::vfunc_8; address-only name)
+00c2af80   MATCH            PASS   vfunc_8
+00c2dd30   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c2dd30   WARN STANDIN_LEAF ?Remove_00c2dd30@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z (catalog CVtable_012b4740::vfunc_8; address-only name)
+00c2dd30   MATCH            PASS   vfunc_8
+00c45140   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+00c45140   WARN STANDIN_LEAF ?Find_00c45140@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z (catalog CVtable_012b7bc8::vfunc_7; address-only name)
+00c45140   MATCH            PASS   vfunc_7
+
+WINS: 10
+  00c09e80 MATCH CVtable_012b1c00::?Remove_00c09e80@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
+  00c0f2f0 MATCH CVtable_012b22c8::?Remove_00c0f2f0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
+  00c0f3e0 MATCH CVtable_012b2308::?Find_00c0f3e0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
+  00c23590 MATCH CVtable_012b3938::?Remove_00c23590@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
+  00c237b0 MATCH CVtable_012b39b8::?Remove_00c237b0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
+  00c238a0 MATCH CVtable_012b39f8::?Find_00c238a0@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
+  00c28050 MATCH PKCHandleBasedMemoryPool::?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ
+  00c2af80 MATCH CVtable_012b4210::?Remove_00c2af80@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
+  00c2dd30 MATCH CVtable_012b4740::?Remove_00c2dd30@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z
+  00c45140 MATCH CVtable_012b7bc8::?Find_00c45140@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z

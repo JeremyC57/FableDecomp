@@ -18,7 +18,7 @@ class CTCCreatureNavigation { public:
 // retail: ecx=this->f4, args (this, v) on the stack, slot 6 (offset 0x18).
 typedef bool (__fastcall *Vfn6)(Delegate* self, int edx, CTCCreatureNavigation* orig, C3DVector* pos);
 
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int edx, C3DVector* pos)
+bool __fastcall Remove_00c09e80(CTCCreatureNavigation* self, int edx, C3DVector* pos)
 {
     Delegate* d = self->ParentThing;
     Vfn6 fn = (Vfn6)d->vptr[6];
@@ -61,10 +61,10 @@ int main()
     g_hits = 0;
 
     g_ret = true;
-    bool r1 = IsNewDestinationGoingToResetNavigation(&nav, 0, &vec);
+    bool r1 = Remove_00c09e80(&nav, 0, &vec);
 
     g_ret = false;
-    bool r2 = IsNewDestinationGoingToResetNavigation(&nav, 0, &vec);
+    bool r2 = Remove_00c09e80(&nav, 0, &vec);
 
     if (r1 == true && r2 == false && g_hits == 2) {
         printf("OK_00c09e80\n");

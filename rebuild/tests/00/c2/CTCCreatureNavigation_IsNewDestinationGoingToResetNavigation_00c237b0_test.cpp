@@ -17,15 +17,15 @@ struct Helper {
     }
 };
 class CTCCreatureNavigation { public: void* pad0; Helper* helper; };
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int, C3DVector* dest);
+bool __fastcall Remove_00c237b0(CTCCreatureNavigation* self, int, C3DVector* dest);
 int main() {
     Helper h;
     CTCCreatureNavigation nav; nav.pad0 = 0; nav.helper = &h;
     C3DVector v; v.x = 1; v.y = 2; v.z = 3;
     g_ret = true;
-    bool r1 = IsNewDestinationGoingToResetNavigation(&nav, 0, &v);
+    bool r1 = Remove_00c237b0(&nav, 0, &v);
     g_ret = false;
-    bool r2 = IsNewDestinationGoingToResetNavigation(&nav, 0, &v);
+    bool r2 = Remove_00c237b0(&nav, 0, &v);
     if (g_calls != 2) { printf("FAIL calls\n"); return 1; }
     if (g_seenNav != (void*)&nav) { printf("FAIL nav\n"); return 1; }
     if (g_seenDest != &v) { printf("FAIL dest\n"); return 1; }

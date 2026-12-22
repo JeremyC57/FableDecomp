@@ -28,7 +28,7 @@ class CTCCreatureNavigation { public:
     Delegate* ParentThing;
 };
 
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int edx, C3DVector* vec)
+bool __fastcall Find_00c238a0(CTCCreatureNavigation* self, int edx, C3DVector* vec)
 {
     return self->ParentThing->v7(self, vec);
 }
@@ -45,9 +45,9 @@ int main()
     g_expect_vec = &v;
 
     g_ret = true;
-    if (IsNewDestinationGoingToResetNavigation(&nav, 0, &v) != true) { printf("FAIL true\n"); return 1; }
+    if (Find_00c238a0(&nav, 0, &v) != true) { printf("FAIL true\n"); return 1; }
     g_ret = false;
-    if (IsNewDestinationGoingToResetNavigation(&nav, 0, &v) != false) { printf("FAIL false\n"); return 1; }
+    if (Find_00c238a0(&nav, 0, &v) != false) { printf("FAIL false\n"); return 1; }
     if (g_calls != 2) { printf("FAIL calls\n"); return 1; }
 
     printf("OK_00c238a0\n");

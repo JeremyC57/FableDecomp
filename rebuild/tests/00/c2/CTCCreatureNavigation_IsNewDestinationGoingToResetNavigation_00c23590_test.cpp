@@ -18,7 +18,7 @@ class CTCCreatureNavigation { public:
     Helper* nav;
 };
 
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int /*edx*/, C3DVector* pos)
+bool __fastcall Remove_00c23590(CTCCreatureNavigation* self, int /*edx*/, C3DVector* pos)
 {
     return self->nav->slot6(self, pos);
 }
@@ -47,9 +47,9 @@ int main()
     g_expect_nav = &obj; g_expect_pos = &pos;
 
     g_ret = true; g_called = 0;
-    bool r1 = IsNewDestinationGoingToResetNavigation(&obj, 0, &pos);
+    bool r1 = Remove_00c23590(&obj, 0, &pos);
     g_ret = false;
-    bool r2 = IsNewDestinationGoingToResetNavigation(&obj, 0, &pos);
+    bool r2 = Remove_00c23590(&obj, 0, &pos);
 
     if (r1 == true && r2 == false && g_called == 2) {
         printf("OK_00c23590\n");
