@@ -1,5 +1,0 @@
-address	verdict
-00c10730	GATE2 BAD (no RTTI: vtgate2 cannot find the table; HEAD said the same of ??_7T@@6B@. Read by hand at 0x012B260C: slot 0 agrees, slot 1 0x00C10740 is ??_GCItemVisitor here and ??_GCVtable_012b260c in its landed row; logs/vt_00c10730.expected)
-00c10760	GATE2 BAD (no RTTI: vtgate2 cannot find the table; HEAD said the same of ??_7T@@6B@. Read by hand at 0x012B260C: slot 0 agrees, slot 1 0x00C10740 is ??_GCItemVisitor here and ??_GCVtable_012b260c in its landed row; logs/vt_00c10760.expected)
-00c10770	GATE2 BAD (no RTTI: vtgate2 cannot find the table; HEAD said the same of ??_7T@@6B@. Read by hand at 0x012B260C: slot 0 agrees, slot 1 0x00C10740 is ??_GCItemVisitor here and ??_GCVtable_012b260c in its landed row; logs/vt_00c10770.expected)
-00c2abd0	GATE2 BAD (no RTTI: vtgate2 cannot find the table; HEAD said the same of ??_7T@@6B@. Read by hand at 0x012B4158: both slots agree; logs/vt_00c2abd0.expected)
