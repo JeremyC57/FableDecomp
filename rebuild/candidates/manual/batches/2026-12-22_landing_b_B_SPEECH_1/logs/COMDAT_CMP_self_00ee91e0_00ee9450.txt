@@ -1,0 +1,34 @@
+selection	2	2	same
+size	613	613	same
+value	0	0	same
+bytes	f32972218168785a69e095d0a111f48d450f0201	f32972218168785a69e095d0a111f48d450f0201	same
+relocs	28	28	same
+  reloc	+18	type 6	??_7CScriptThing@@6B@
+  reloc	+51	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+6c	type 20	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@K@1@@Z
+  reloc	+8d	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+9a	type 20	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ
+  reloc	+a3	type 20	??1CScriptThing@@UAE@XZ
+  reloc	+c1	type 20	??0CBaseObject@@IAE@XZ
+  reloc	+d7	type 6	??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+  reloc	+fb	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+117	type 20	?GFIntToCharString@@YI?AVCCharString@@J@Z
+  reloc	+12a	type 20	??1CCharString@@QAE@XZ
+  reloc	+148	type 20	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z
+  reloc	+151	type 20	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+  reloc	+16b	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+178	type 20	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+  reloc	+183	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+18d	type 20	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+  reloc	+1a5	type 20	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+  reloc	+1b2	type 20	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+  reloc	+1bb	type 20	?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ
+  reloc	+1c4	type 20	??1?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@XZ
+  reloc	+1cd	type 20	??1CScriptThing@@UAE@XZ
+  reloc	+1ea	type 20	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+  reloc	+1f3	type 20	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ
+  reloc	+21b	type 20	??1CCharString@@QAE@XZ
+  reloc	+229	type 6	??_7CScriptThing@@6B@
+  reloc	+245	type 20	??3@YAXPAX@Z
+  reloc	+259	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

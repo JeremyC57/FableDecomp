@@ -1,33 +1,13 @@
-// CRetailTree_erase004cf810::~CRetailTree_erase004cf810() -- std::map/set destructor: erase all nodes through 0x004CF810, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D0740, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x004CF810 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
-
-struct CRetailTree_erase004cf810 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x004CF810
-    ~CRetailTree_erase004cf810();
-};
-
-CRetailTree_erase004cf810::~CRetailTree_erase004cf810()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+// std::_Rb_tree<unsigned long, unsigned long, _Identity<unsigned long>, less<unsigned long>, allocator<unsigned long> >::~_Rb_tree() -- STLport 4.6 destructor of the set<unsigned long> tree: clear() (inline) erases every node and re-links the header, then the base frees the header node
+// Leaf: ??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ
+// Flags: /O2 /Oy /W3
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D0740, 66 bytes, thiscall plain `ret`. One direct caller: 0x00EE9279, in 0x00EE91E0.
+// Identity: CGlobal_DebugCycleThroughSpeechScript::Main 0x00EE91E0 calls it at +0x9A, where its set<unsigned long> local dies on the first
+//   cancellation exit with ~set expanded; FableWin.pdb's Main destroys the same local through ??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ. Only
+//   this order of ~_Rb_tree and ~set gives retail's 613 bytes there (exchanged: 622). The set<long> pair 0x004AC140 / 0x004AC8A0 has the same order.
+// Name: STLport 4.6.2 `_Rb_tree::~_Rb_tree` (`_tree.h`), the repo's STLport spelling. Was the made-up ??1CRetailTree_erase004cf810@@QAE@XZ,
+//   shared with 0x004D0E20 and 0x00AE7150.
+// Callees: std::_Rb_tree<unsigned long,...>::_M_erase 0x004CF810, free 0x00BFEA14 (allocator<_Node>::deallocate).
+// Model: the shared stlport/fable_map.h tree and its STLport destructor (explicit instantiation), as in the landed 0x004AC140 row.
+#include "stlport/fable_map.h"
+template std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> >::~_Rb_tree();

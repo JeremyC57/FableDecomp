@@ -1,0 +1,6 @@
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15008 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ?HilightGuildTeleporter@CV_TrophyDealerScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -5431,7 +5431,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004d04f0	_Adjust_heap	_global	__fastcall	void	5	pair<float,EConversationAttitude> *,int,int,pair<float,enum_EConversationAttitude> *,CKeyPairCompareLess<float,EConversationAttitude>	1	yes	accepted									
 004d0590	_Adjust_heap	_global	__fastcall	void	5	pair<float,CCharString> *,int,int,pair<float,class_CCharString> *,CKeyPairCompareLess<float,CCharString>	1	yes	accepted									
 004d0660	__adjust_heap	std	__fastcall	void	4	CDebugBox *,int,int,CDebugBox *	1	yes	accepted									
-004d0740	~CRetailTree_erase004cf810	CRetailTree_erase004cf810	unknown	undefined	0		0	yes	accepted									
+004d0740	~_Rb_tree	std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> >	unknown	undefined	0		0	yes	accepted									
 004d07a0	vector	std::vector<std::pair<float, EConversationAttitude>, std::allocator<std::pair<float, EConversationAttitude>>>	unknown	undefined	0		0	yes	accepted									
 004d0830	vector	std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>>	__thiscall	void	1	std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>> const &	1	yes	accepted									
 004d08a0	vector	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>>	__thiscall	void	1	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>> const &	1	yes	accepted									
@@ -5442,7 +5442,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004d0c40	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 004d0c90	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 004d0d60	__pop_heap_aux	_global	__fastcall	void	4	pair<long,CMusicManager::CRegisteredMusicEntry> *,pair<long,CMusicManager::CRegisteredMusicEntry> *,CKeyPairCompareLess<long,CMusicManager::CRegisteredMusicEntry>,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted									
-004d0e20	~CRetailTree_erase004cf810	CRetailTree_erase004cf810	unknown	undefined	0		0	yes	accepted									
+004d0e20	~set	std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long> >	unknown	undefined	0		0	yes	accepted									
 004d0ee0	_Destroy<std::pair<float, CCharString> *>	std	__fastcall	void	2	std::pair<float, CCharString> *,std::pair<float, CCharString> *	1	yes	accepted									
 004d0f10	__linear_insert	std	unknown	undefined	0		0	yes	accepted									
 004d0f80	__linear_insert	std	unknown	undefined	0		0	yes	accepted									

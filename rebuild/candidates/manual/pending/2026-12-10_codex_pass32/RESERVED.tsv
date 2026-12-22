@@ -188,7 +188,7 @@ address	name	set	length	note
 00e93eb0	NScript::CV_HauntedHouseScript::Main	UNMATCHED	5328	landed 2026-12-19 batches/2026-12-19_landing_adv_MC2_HH_1 (was: Codex pass 32 (owner 2026-12-10))
 00eb55d0	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::Main	UNMATCHED	384	landed 2026-12-18 batches/2026-12-18_landing_adv_a11_eb55d0 (was: Codex pass 32 (owner 2026-12-10))
 00ee82d0	_gapscan::sub_00ee82d0	UNMATCHED	192	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
-00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript::Main	UNMATCHED	672	Codex pass 32 (owner 2026-12-10)
+00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript::Main	UNMATCHED	672	landed 2026-12-22 batches/2026-12-22_landing_adv_B_SPEECH_1 (was: Codex pass 32 (owner 2026-12-10))
 00ef9280	NScript::Cjoss_test_scriptsScript::Main	UNMATCHED	3168	landed 2026-12-14 batches/2026-12-14_landing_pass33_g05 (was: Codex pass 32 (owner 2026-12-10))
 00f1eed0	CQ_ArenaScript::PlayWave	UNMATCHED	9264	landed 2026-12-14 batches/2026-12-14_landing_pass33_g07 (was: Codex pass 32 (owner 2026-12-10))
 00f277f0	std::vector<CHeroSoulsCreatureDef>::_M_fill_insert	UNMATCHED	496	landed 2026-12-14 batches/2026-12-14_landing_pass33_g03 (was: Codex pass 32 (owner 2026-12-10))

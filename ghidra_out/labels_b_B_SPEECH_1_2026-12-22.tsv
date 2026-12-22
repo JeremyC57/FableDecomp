@@ -1,0 +1,4 @@
+address	name	evidence
+00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript::Main	landed self (Ego_r + FableWin), kit B_SPEECH_1
+004d0740	std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> >::~_Rb_tree	call +0x9A of 0x00EE91E0, order proven by the 613-byte match
+004d0e20	std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long> >::~set	FableWin.pdb; call +0x1F3 of 0x00EE91E0, order proven by the 613-byte match

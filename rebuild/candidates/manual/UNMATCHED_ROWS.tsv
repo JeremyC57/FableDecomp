@@ -1,3 +1,2 @@
 address	module	name	length_estimate	status	best_grade_on_record	grades_on_record	closest_version	catalogue
 00c64420	CEaxContext	SetPrimaryFXSlotID	432	reserved (Codex pass 32, 2026-12-10; owner released every claim for it; was: reserved (acctB B12B, 2026-12-08; was: parked))		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand601/differ/00c64420.cpp	original
-00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript	Main	672	reserved (Codex pass 32, 2026-12-10; owner released every claim for it; was: reserved (acctB B12A, 2026-12-08; was: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: parked))))	DIFFER(575v613)	2	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec6/hdr/00ee91e0.cpp	original

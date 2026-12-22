@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	004d0740	standin	->	agree_std	1	??1?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ
+MOVE	004d0e20	standin	->	agree_pdb	1	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ
+MOVE	00ae7150	standin	->	agree_unverified	1	??1CRetailTree_erase004cf810@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

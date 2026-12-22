@@ -1,0 +1,8 @@
+selection	2	2	same
+size	34	34	same
+value	0	0	same
+bytes	fe780586d3731083228cccb4e41afdc5ba536aab	fe780586d3731083228cccb4e41afdc5ba536aab	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CScriptBase@@QAE@XZ
+  reloc	+18	type 6	??_7CV_TrophyDealerScript@NScript@@6B@
+IDENTICAL

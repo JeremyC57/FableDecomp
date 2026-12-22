@@ -1,0 +1,8 @@
+selection	2	2	same
+size	66	5	DIFF
+value	0	0	same
+bytes	78d41f36614f931207f32569298fdcc9238ffe8a	1c6805f0905b4f0651666bbd7d1c393e82239b4c	DIFF
+relocs	2	1	DIFF
+  reloc	+13	type 20	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z
+  reloc	+39	type 20	_free
+DIFFERENT

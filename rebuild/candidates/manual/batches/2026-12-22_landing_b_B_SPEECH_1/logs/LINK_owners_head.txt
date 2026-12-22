@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00ee6d30.obj : error LNK2005: "public: __thiscall NScript::CV_TrophyDealerScript::CV_TrophyDealerScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CV_TrophyDealerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00ee80a0.obj
+00ee80e0.obj : error LNK2005: "public: __thiscall NScript::CV_TrophyDealerScript::CV_TrophyDealerScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CV_TrophyDealerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00ee80a0.obj
+004d0e20.obj : error LNK2005: "public: __thiscall CRetailTree_erase004cf810::~CRetailTree_erase004cf810(void)" (??1CRetailTree_erase004cf810@@QAE@XZ) already defined in 004d0740.obj
+00ae7150.obj : error LNK2005: "public: __thiscall CRetailTree_erase004cf810::~CRetailTree_erase004cf810(void)" (??1CRetailTree_erase004cf810@@QAE@XZ) already defined in 004d0740.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_SPEECH_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

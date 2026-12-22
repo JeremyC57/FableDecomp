@@ -119,7 +119,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00ee3140	NScript::CV_TravellingHeroesScript::CTH_Whisper::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1350v1366)	original	1376			
 00ee4dd0	NScript::CV_TourGuideScript::CTourGuideFollower::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1925v1946)	original	1952			
 00ee8390	DoMission_OakValeRevisited	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1224v1240)	original	1248			
-00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript::Main	parked (in the pool)	differs at base: DIFFER(593v613)	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: parked))	DIFFER(575v613)	original	672			
 00eeaef0	NScript::CExpression_PickpocketScript::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1860v1906)	original	1920			
 00f0a960	NScript::CQ_AmbushTradersScript::CAT_BanditContact::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2015v1985)	gapscan	2000			
 00f3ea50	CTriangleStripifier2::GenerateTriangleListAndStrip	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2379v2379)	original	2384			2026-12-04: the stripifier compiland (0x00F3E120 TU) emits it at retail length; new 23-mesh fixture passes; see pending/2026-12-04_stripifier_tu
