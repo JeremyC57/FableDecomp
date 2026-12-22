@@ -2564,3 +2564,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00c28870,012134d1	naming	claimed	B_LOGICERROR_1: 0x00C28870's hand-written logic_error copies and its unwind row (0x00C28870 lands first with B_STRONG_30)
 2026-12-22	B	005c2086	naming	claimed	SR3:CATEGORY: constructor of NInventory::CCategory, hold lifted by the owner's class-rename decision (builder B4, wave 2)
 2026-12-22	B	00747450	naming	claimed	strong-copy kit B_STRONG_3, STEALTH unit: the only binder of home 0x00748690 (builder B5)
+2026-12-22	B	008af5f0	naming	claimed	strong-copy kit B_STRONG_3, STEALTH unit: caller of 0x00747450 under a made-up name (builder B5)
