@@ -1,9 +1,9 @@
-00415050.n.obj ??_7CConsoleClasslessCommand@@6B@ retail 0122e65c slots 6 BAD notes 0
+00415050.obj ??_7CConsoleClasslessCommand@@6B@ retail 0122e65c slots 6 BAD notes 0
   0 OK 00415050 ??_ECConsoleClasslessCommand@@UAEPAXI@Z ??_G bytes EQ (30)
   END next dword 00730075 is in .text but no manifest function start (A4.1)
   RTTI_SLOTS the RTTI manifest lists a code slot 9, 6 emitted (our table is short)
-00415050.n.obj ??_7CConsoleCommandBase@@6B@ retail 0122e638 slots 6 OK notes 0
+00415050.obj ??_7CConsoleCommandBase@@6B@ retail 0122e638 slots 6 OK notes 0
   0 OK 00414fc0 ??_ECConsoleCommandBase@@UAEPAXI@Z ??_G bytes EQ (61)
-00415050.n.obj ??_7CConsoleInputBase@@6B@ retail 0122e5b0 slots 5 OK notes 0
+00415050.obj ??_7CConsoleInputBase@@6B@ retail 0122e5b0 slots 5 OK notes 0
   0 OK 00413480 ??_ECConsoleInputBase@@UAEPAXI@Z ??_G bytes EQ (39)
 GATE2 BAD
