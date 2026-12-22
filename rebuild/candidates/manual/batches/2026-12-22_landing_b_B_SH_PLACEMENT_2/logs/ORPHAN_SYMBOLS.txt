@@ -1,0 +1,14 @@
+??ACStringMap@@QAEAAJABVCCharString@@@Z	00519230
+??ACStringOffsetMap@@QAEAAJABVCCharString@@@Z	00519230
+?Destroy@CInner@@QAEXH@Z	004509d9
+?DestroyPair@@YIXPAUAnimPair@@@Z	004aa840
+?FreeNode_00451b4b@@YGXPAX@Z	00451b4b
+?Helper592f92_0042b467@@YGHH@Z	0042b467
+?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z	00451b4b
+?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z	0043020a
+?_M_erase@CCutSceneEventMap@@QAEXPAUSRbTreeNodeBase@@@Z	00451b4b
+?find@CCharStringLongMap@@QAEPAUSGraphicNode@@ABVCCharString@@@Z	0042b467
+?find@CNameIndexMap@@QAEPAUCNameIndexNode@@ABVCCharString@@@Z	0042b467
+?find@CStringMap@@QAEPAUSStringNode@@ABVCCharString@@@Z	0042b467
+?find@CSubDefMap@@QAEPAUSSubDefMapNode@@J@Z	0042b467
+?vfunc_71@CThingPlayerCreature@@QAEPAXJ@Z	00666850

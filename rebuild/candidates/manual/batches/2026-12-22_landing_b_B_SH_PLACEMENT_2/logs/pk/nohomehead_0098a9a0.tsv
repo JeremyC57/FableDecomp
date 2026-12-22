@@ -1,0 +1,16 @@
+??0?$CArray@J@@QAE@XZ
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+??0CPixelShader@@QAE@ABV0@@Z
+??0CShaderBase@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+??1?$CArray@J@@QAE@XZ
+??1CPixelShader@@UAE@XZ
+??1CShaderBase@@UAE@XZ
+??A?$CArray@VCCharString@@@@QBEABVCCharString@@K@Z
+?DecRef@CPixelShaderData@@QAEXXZ
+?GetData@?$CArray@K@@QBEPBKXZ
+?GetIndex@CNameIndexMap@@QAEJABVCCharString@@@Z
+?GetRefCount@CPixelShaderData@@QBEKXZ
+?ReleaseTemporary@CPixelShaderData@@QAEXXZ
+?Size@?$CArray@K@@QBEKXZ
+?Size@?$CArray@VCCharString@@@@QBEKXZ

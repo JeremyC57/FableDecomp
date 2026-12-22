@@ -1,15 +1,15 @@
-// _Rb_tree::_M_erase(_Rb_tree_node* x) -- STLport red-black tree erase without rebalancing for map<long, CCharString>: free the subtree under x (right subtrees recursively, left children iteratively), destroying each value
+// _Rb_tree::_M_erase(_Rb_tree_node* x) -- STLport red-black tree erase without rebalancing for map<int, CCharString>: free the subtree under x (right subtrees recursively, left children iteratively), destroying each value
 #pragma optimize("s", on)
 #ifdef _MSC_VER
 #pragma inline_recursion(on)
 #endif
-// Leaf: ?_M_erase@
+// Leaf: ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD29F0, 129 bytes, `__fastcall` (tree in ecx, the node on the stack: `ret 4`);
-//   callers: its clear() @ 0x00CD2DDC (landed as CTCCarryable::OnKill_00cd2ddc), the tree destructor @ 0x00CD3211.
+//   callers: its clear() @ 0x00CD2DDC, the tree destructor @ 0x00CD3211.
 // Label: the catalog name "CLandscapeBackgroundPatch_DestroyRecursiveTree" is descriptive; the body is the STLport `_Rb_tree<...>::_M_erase` instantiation
 //   (node: colour +0, parent +4, left +8, right +0xC, value +0x10).
-// Callees: itself (the innermost right subtree), the pair's scalar deleting destructor @ 0x00CD22C0 called with 0 (catalogued as CLandscapeBackgroundPatch::`vector deleting destructor'), free @ 0x00BFEA14 (the nodes).
-// Value: its pair<const long, CCharString> has an implicit destructor that VC7.1 reaches through `??_G(0)` (`push 0 ; call`) for a trivial first member; the ??_G destroys the string at +4.
+// Callees: itself (the innermost right subtree), the pair's scalar deleting destructor @ 0x00CD22C0 called with 0, free @ 0x00BFEA14 (the nodes).
+// Value: its pair<const int, CCharString> has an implicit destructor that VC7.1 reaches through `??_G(0)` (`push 0 ; call`) for a trivial first member; the ??_G destroys the string at +4.
 // Shape: the STLport 4.6 `_Rb_tree::_M_erase` (_tree.c) as written, in a size TU with `#pragma inline_recursion(on)`:
 //   VC7.1 expands the right-subtree recursion twice inside the out-of-line copy (three nested loops; the innermost
 //   level calls this function). The expansion count is set by the inline budget: with the real allocator chain
@@ -85,5 +85,5 @@ void _Rb_tree<K, V, KoV, C, A>::_M_erase(_Link_type x)    // erase without rebal
         x = y;
     }
 }
-template class _Rb_tree<long, pair<const long, CCharString>, _Select1st<pair<const long, CCharString> >, less<long>, allocator<pair<const long, CCharString> > >;
+template class _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>, allocator<pair<const int, CCharString> > >;
 }

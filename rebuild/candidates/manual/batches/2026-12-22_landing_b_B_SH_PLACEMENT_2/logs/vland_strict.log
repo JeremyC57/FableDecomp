@@ -1,0 +1,43 @@
+addr       parity           behav  name
+0042bef2   RELOCATION_MATCH PASS   find
+009f9020   RELOCATION_MATCH PASS   ~CProfileManager
+00cd2ddc   RELOCATION_MATCH PASS   clear
+
+WINS: 3
+  0042bef2 RELOCATION_MATCH std::map<CCharString,long>::?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z
+  009f9020 RELOCATION_MATCH CProfileManager::??1CProfileManager@@QAE@XZ
+  00cd2ddc RELOCATION_MATCH std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString>>, std::less<int>, std::allocator<std::pair<int const, CCharString>>>::?clear@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAEXXZ
+addr       parity           behav  name
+00451b4b   WARN RELOC_NAME: ??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@Z -> 004509d9 labelled 'std::pair<long const,CCharString>::`scalar deleting destructor''
+00451b4b   RELOCATION_MATCH PASS   _M_erase
+00cbfb7d   WARN RELOC_NAME: __chkstk -> 00bfea30 labelled '__chkstk'
+00cbfb7d   WARN RELOC_NAME: ?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ -> 00cd3ef0 labelled '_global::GetGlobal_0143e920_00cd3ef0'
+00cbfb7d   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00cbfb7d   WARN RELOC_NAME: ?find@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@ABVCCharString@@@Z -> 00cd3187 labelled 'CRegion::SetMiniMapRegionExitTextOffsetX'
+00cbfb7d   WARN RELOC_NAME: ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z -> 0041c820 labelled 'CPixelFormat::IsEquivalent'
+00cbfb7d   WARN RELOC_NAME: ?HACK_GameInfoString@@3VCWideString@@A -> 0143e908 labelled 'g_ScriptFormattedText'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z -> 00414de0 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@ABV?$allocator@UCScreenFilterSThingByPass@@@1@@Z -> 00cd2d28 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z -> 008ac5a0 labelled 'CIndexBuffer::CIndexBuffer'
+00cbfb7d   WARN RELOC_NAME: ?begin@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@XZ -> 00cd2790 labelled 'operator--'
+00cbfb7d   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAEAAU01@XZ -> 00cd2410 labelled '_global::RbTreeIterator_PreIncrement_00cd2410'
+00cbfb7d   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ -> 007adb50 labelled 'CRetailTree_erase007acc50::~CRetailTree_erase007acc50'
+00cbfb7d   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -> 004302cd labelled 'std::list<T_004302cd>::~list'
+00cbfb7d   RELOCATION_MATCH PASS   RunCutsceneMacro
+00cd3211   RELOCATION_MATCH PASS   ~_Rb_tree
+
+WINS: 3
+  00451b4b RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>, std::allocator<std::pair<long const, CCharString>>>::?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z
+  00cbfb7d RELOCATION_MATCH _global::?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z
+  00cd3211 RELOCATION_MATCH std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString>>, std::less<int>, std::allocator<std::pair<int const, CCharString>>>::??1?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@XZ
+addr       parity           behav  name
+0062ebc0   WARN STANDIN_LEAF ??0CCreatureActionBase@@QAE@ABV0@@Z (catalog CCreatureActionBase::CCreatureActionBase(const CCreatureActionBase&); names another function)
+0062ebc0   RELOCATION_MATCH PASS   CCreatureActionBase(const CCreatureActionBase&)
+00cd29f0   WARN RELOC_NAME: ??_G?$pair@$$CBHVCCharString@@@std@@QAEPAXI@Z -> 00cd22c0 labelled 'std::pair<int const,CCharString>::`scalar deleting destructor''
+00cd29f0   RELOCATION_MATCH PASS   _M_erase
+00cd3c8b   RELOCATION_MATCH PASS   ~vector
+
+WINS: 3
+  0062ebc0 RELOCATION_MATCH CCreatureActionBase::??0CCreatureActionBase@@QAE@ABV0@@Z
+  00cd29f0 RELOCATION_MATCH std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString>>, std::less<int>, std::allocator<std::pair<int const, CCharString>>>::?_M_erase@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@@Z
+  00cd3c8b RELOCATION_MATCH std::vector<CScreenFilterSThingByPass,std::allocator<CScreenFilterSThingByPass>>::??1?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@XZ

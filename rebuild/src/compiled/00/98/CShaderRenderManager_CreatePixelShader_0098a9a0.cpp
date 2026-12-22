@@ -18,7 +18,15 @@
 // a named CPixelShader copied out (no NRVO) and destroyed through the inline release (DecRef / GetRefCount / delete
 // this, the landed SetQuestInfoText ReleaseTemporary idiom). The same-TU noinline growth-insert stand-in is what lets
 // VC7.1 home push_back's empty tag over the live CCharString in the dead `code` slot (declared-only: frame 0x1C).
-#include <new>
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_STLP_MAP_CCHARSTRING_LONG_CONSTFIND_SIZE_BODY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#include "engine/CArray.h"
 #include <stdlib.h>
 struct IDirect3DPixelShader9;
 struct IDirect3DDevice9;
@@ -28,87 +36,18 @@ struct IDirect3DDevice9Vtbl {
 };
 struct IDirect3DDevice9 { IDirect3DDevice9Vtbl* lpVtbl; };
 
-class CCharString { public:
-    void* PStringData;
-    CCharString(const CCharString& other);      // 0x0099EC30
-    ~CCharString();                             // 0x0099EAE0
-};
 
 
 
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-struct __true_type { __true_type() { } };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector { // CArray<long>
-public:
-    _Tp* first; _Tp* last; _Tp* end_of_storage;
-    vector() : first(0), last(0), end_of_storage(0) { }
-    ~vector() { if (first) free(first); }
-protected:
-    void _M_insert_overflow(_Tp* where, const _Tp& value, const __true_type& tag, unsigned int count, bool noTail);   // 0x00440990
-public:
-    void push_back(const _Tp& value)
+
+
+
+struct CNameIndexMap : std::map<CCharString, long> {
+    long GetIndex(const CCharString& name) const
     {
-        if (last != end_of_storage) {
-            new (last) _Tp(value);
-            ++last;
-        }
-        else
-            _M_insert_overflow(last, value, __true_type(), 1, true);
-    }
-};
-}
-
-
-#pragma auto_inline(off)
-// Same-TU stand-in for the STLport growth insert 0x00440990 (_M_insert_overflow): VC7.1 sees it never reads the tag.
-template <class _Tp, class _Alloc>
-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* where, const _Tp& value, const std::__true_type& tag, unsigned int count, bool noTail)
-{
-    unsigned long size = last - first;
-    unsigned long len = size + (size > count ? size : count);
-    long* start = (long*)operator new(len * sizeof(long));
-    long* finish = start;
-    for (long* p = first; p != where; ++p, ++finish)
-        *finish = *p;
-    for (unsigned long n = 0; n < count; ++n, ++finish)
-        *finish = value;
-    if (!noTail)
-        for (long* p = where; p != last; ++p, ++finish)
-            *finish = *p;
-    if (first)
-        free(first);
-    first = start;
-    last = finish;
-    end_of_storage = start + len;
-}
-#pragma auto_inline(on)
-
-template<class T> class CArray : public std::vector<T, std::allocator<T> > { public:   // Fable's CArray over the STLport vector
-    unsigned long Size() const { return (unsigned long)(this->last - this->first); }
-    const T& operator[](unsigned long i) const { return this->first[i]; }
-    const T* GetData() const { return Size() > 0 ? this->first : (const T*)this; }
-};
-
-struct CNameIndexNode {                          // STLport _Rb_tree_node<pair<const CCharString, long>>
-    long            color;
-    CNameIndexNode* parent;
-    CNameIndexNode* left;
-    CNameIndexNode* right;
-    CCharString     key;                         // +0x10
-    long            index;                       // +0x14
-};
-
-struct CNameIndexMap {                           // map<CCharString, long>
-    CNameIndexNode* header;                      // +0x00 end()
-    unsigned long   count;
-    unsigned long   compare;
-    CNameIndexNode* find(const CCharString& name);   // 0x0042B467
-    long GetIndex(const CCharString& name)
-    {
-        CNameIndexNode* it = find(name);
-        if (it != header)
-            return it->index;
+        const_iterator it = find(name);
+        if (it != end())
+            return it->second;
         return -1;
     }
 };
@@ -157,9 +96,9 @@ private:                                        // private (Ego_r.pdb / FableWin
 CPixelShader CShaderRenderManager::CreatePixelShader(const CArray<unsigned long>& code, const CArray<CCharString>& constNames, const CCharString& name)
 {
     IDirect3DPixelShader9* shader = 0;
-    D3DDevice->lpVtbl->CreatePixelShader(D3DDevice, code.GetData(), &shader);
+    D3DDevice->lpVtbl->CreatePixelShader(D3DDevice, code.GetAsCArray(), &shader);
     CArray<long> indices;
-    for (unsigned long i = 0; i < constNames.Size(); ++i) {
+    for (unsigned long i = 0; i < constNames.size(); ++i) {
         CCharString constName(constNames[i]);
         long index = PSConstIndexMap.GetIndex(constName);
         if (index != -1)

@@ -1,10 +1,10 @@
-// _Rb_tree<long,pair<const long,CCharString>,...>::~_Rb_tree() -- STLport map<long,CCharString> tree destructor: clear(), then free the header node
-// Leaf: ??1?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@XZ
+// _Rb_tree<int,pair<const int,CCharString>,...>::~_Rb_tree() -- STLport map<int,CCharString> tree destructor: clear(), then free the header node
+// Leaf: ??1?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CD3211, 23 bytes, thiscall, size TU (pragma optimize s):
 //   `push esi ; mov esi,ecx ; call clear ; mov esi,[esi] ; test esi,esi ; je ; push esi ; call free ; pop ecx` --
 //   ~_Rb_tree_base's `_M_header.deallocate(_M_header._M_data, 1)` through allocator::deallocate's null test.
 // Identity (sweep1, 2026-10-25; FINDINGS chunk 452 / hand452 README: the landed "CActiveFile::OnReadFinished" row is the tree ~_Rb_tree):
-//   callees clear 0x00CD2DDC (renamed this pass from CTCCarryable::OnKill), free 0x00BFEA14; callers ~map<long,CCharString> 0x00CD3677 (a bare `jmp 0x00CD3211`) and a stack map at [ebp-0xC] destroyed at 0x00CD1E94.
+//   callees clear 0x00CD2DDC (renamed this pass from CTCCarryable::OnKill), free 0x00BFEA14; callers ~map<int,CCharString> 0x00CD3677 (a bare `jmp 0x00CD3211`) and a stack map at [ebp-0xC] destroyed at 0x00CD1E94.
 //   Node {colour +0, parent +4, left +8, right +0xC}; tree {header +0, node count +4, compare +8}: STLport 4.6 _tree.h,
 //   the same model as the landed _M_erase rows of this TU (reloc_bindings names them ?_M_erase@?$_Rb_tree@...@std@@).
 #pragma optimize("s", on)
@@ -84,5 +84,5 @@ std::_Rb_tree<K, V, KoV, C, A>::~_Rb_tree()            // _tree.h: clear(), then
     clear();
 }
 namespace std {
-template _Rb_tree<long, pair<const long, CCharString>, _Select1st<pair<const long, CCharString> >, less<long>, allocator<pair<const long, CCharString> > >::~_Rb_tree();
+template _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>, allocator<pair<const int, CCharString> > >::~_Rb_tree();
 }

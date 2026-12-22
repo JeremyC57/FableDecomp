@@ -20,37 +20,17 @@
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+typedef std::map<CCharString, long> CGraphicMap;
 #include "engine/CThing.h"
-struct SGraphicNode {                           // STLport _Rb_tree_node<pair<const CCharString, long> >
-    unsigned char _base[0x10];
-    CCharString   Key;                          // +0x10
-    long          Value;                        // +0x14
-};
-struct CCharStringLongMap {                     // STLport map<CCharString, long> (12 bytes)
-    SGraphicNode* _M_header;
-    unsigned long _M_node_count;
-    unsigned long _M_compare;
-    SGraphicNode* find(const CCharString& key); // 0x0042B467
-    SGraphicNode* end() const { return _M_header; }
-};
-int CompareCharStrings(const CCharString& a, const CCharString& b);
-// Same-TU stand-in for the STLport map<CCharString,long>::find 0x0042B467 (a template instantiation retail's TU had): reads the key.
-#pragma auto_inline(off)
-__declspec(noinline) SGraphicNode* CCharStringLongMap::find(const CCharString& key)
-{
-    SGraphicNode* y = _M_header;
-    SGraphicNode* x = *(SGraphicNode**)(_M_header->_base + 4);
-    while (x) {
-        if (CompareCharStrings(x->Key, key) >= 0) { y = x; x = *(SGraphicNode**)(x->_base + 8); }
-        else x = *(SGraphicNode**)(x->_base + 0xc);
-    }
-    return (y == _M_header || CompareCharStrings(key, y->Key) < 0) ? _M_header : y;
-}
-#pragma auto_inline(on)
 class CPlayerGuiDef { public:
     unsigned char      _pad00[0x94c];
-    CCharStringLongMap MiniMapGraphics;         // +0x94c
+    CGraphicMap        MiniMapGraphics;         // +0x94c
 };
 // Naming (NF481 gen): 0x00438570 ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (was ?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ, STATIC)
 class CPlayerGui { public: static CPlayerGuiDef const & __fastcall PeekGuiDef(void); };  /* NF481: PDB declaration (bodiless, r3) */         // 0x00438570
@@ -89,13 +69,13 @@ class CTCInventoryBase : public CTCBase { public:
 };
 unsigned long CTCInventoryBase::GetMiniMapGraphic(CRegion& region) const
 {
-    CPlayerGuiDef* guiDef = const_cast<CPlayerGuiDef *>(&CPlayerGui::PeekGuiDef());
+    const CPlayerGuiDef* guiDef = &CPlayerGui::PeekGuiDef();
     long graphic = 0;
     bool isPrisonCourtyard = false;
-    SGraphicNode* found = guiDef->MiniMapGraphics.find(region.MiniMapGraphic);
+    CGraphicMap::const_iterator found = guiDef->MiniMapGraphics.find(region.MiniMapGraphic);
     if (found != guiDef->MiniMapGraphics.end()) {
-        graphic = found->Value;
-        SGraphicNode* courtyard;
+        graphic = found->second;
+        CGraphicMap::const_iterator courtyard;
         {
             CCharString name("MINIMAP_PRISONCOURTYARD1");
             courtyard = guiDef->MiniMapGraphics.find(name);
@@ -103,18 +83,18 @@ unsigned long CTCInventoryBase::GetMiniMapGraphic(CRegion& region) const
         {
             CCharString name("MINIMAP_EXECUTIONTREE");
         }
-        if (graphic == courtyard->Value)
+        if (graphic == courtyard->second)
             isPrisonCourtyard = true;
     }
     {
         const CThingPlayerCreature* hero = PeekPlayerManager().GetMainPlayer().PeekPControlledCreature();
         if (IS_THING_ALIVE(hero) && isPrisonCourtyard && hero->GetPos().Z > g_mapEdgeZ) {
-            SGraphicNode* upperCourtyard;
+            CGraphicMap::const_iterator upperCourtyard;
             {
                 CCharString name("MINIMAP_PRISONCOURTYARD2");
                 upperCourtyard = guiDef->MiniMapGraphics.find(name);
             }
-            graphic = upperCourtyard->Value;
+            graphic = upperCourtyard->second;
         }
     }
     return graphic;
