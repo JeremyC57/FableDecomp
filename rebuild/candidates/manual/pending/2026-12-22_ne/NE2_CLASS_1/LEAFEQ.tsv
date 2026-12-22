@@ -1,8 +1,0 @@
-address	head_leaf	new_leaf	map_old	map_new
-00a3f860	?FindFirstSetBit@@YIHKK@Z	?FindFirstSetBit@@YIHKK@Z
-00aabd50	?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z	?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z	??0CSampleQueryLH@@QAE@PAXPBX@Z	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z
-00aabd50	?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z	?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z	??1CSampleQueryLH@@QAE@XZ	??1CET@LHA@@UAE@XZ
-00c08720	??0CVtable_012b1a54@@QAE@PAX0@Z	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z	??_7CVtable_012b1a54@@6B@	??_7CET@LHA@@6B@
-00c08750	??0CVtable_012b1a54@@QAE@PAXJJ@Z	??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z	??_7CVtable_012b1a54@@6B@	??_7CET@LHA@@6B@
-00c08780	??1T@@QAE@XZ	??1CET@LHA@@UAE@XZ	??_7T@@6B@	??_7CET@LHA@@6B@
-00c08790	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCET@LHA@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c08780@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CET@LHA@@UAE@XZ
