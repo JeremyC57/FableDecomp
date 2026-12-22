@@ -2554,3 +2554,4 @@ date	account	item	kind	status	note
 2026-12-22	B	0052b300,00594e15,00828710,007677e0	naming	released	kept by A (COORDINATION_LOG, "the strong-copy plan and B_STRONG_HDR_1"); B does not edit them
 2026-12-22	B	0084b010,00721a50	naming	claimed	strong-copy kits; released to B by A
 2026-12-22	B	009efa50	naming	claimed	strong-copy kits (SR2 genericvar); no longer on A's list
+2026-12-22	B	00c109f0	naming	claimed	kit B_LOGICERROR_1: std::length_error deleting destructor (A handed it over)
