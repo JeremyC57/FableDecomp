@@ -1,0 +1,13 @@
+# leaf ??1CVertexStreamFormat@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAEXPAVCDataElement@CVertexStreamFormat@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCDataElement@CVertexStreamFormat@@V12@@std@@YAXPAVCDataElement@CVertexStreamFormat@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Destroy@?$CImplicitDestructorEmission@VCVertexStreamFormat@@@?A0x9ad03175@@SAXPAVCVertexStreamFormat@@@Z

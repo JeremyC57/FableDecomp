@@ -1,0 +1,8 @@
+rc=145 LNK2005/LNK1169 lines=7
+007b5310.obj : error LNK2005: "public: virtual void __thiscall CPersistContext_TransferableVector::Resize(unsigned long)" (?Resize@CPersistContext_TransferableVector@@UAEXK@Z) already defined in 006c9de0.obj
+00a39550.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 006b5aa0.obj
+00ab3fb0.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 006b5aa0.obj
+00ae6430.obj : error LNK2005: "public: struct SElement8 * __thiscall CRetailVector_pod8::erase(struct SElement8 *,struct SElement8 *)" (?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z) already defined in 006b5aa0.obj
+00af7170.obj : error LNK2005: "public: void __thiscall CEngineInternalPrimitive2DViewport::ClearChildPrimitive(unsigned long)" (?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z) already defined in 00af70d0.obj
+00f349b0.obj : error LNK2005: "public: virtual void __thiscall CPersistContext_TransferableVector::Resize(unsigned long)" (?Resize@CPersistContext_TransferableVector@@UAEXK@Z) already defined in 006c9de0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_BODY_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,8 @@
+# leaf ?Resize@CPersistContext_TransferableVector@@UAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0COpinionDeedRecord@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@COpinionDeedRecordVector@@QAEPAUCOpinionDeedRecord@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@COpinionDeedRecordVector@@QAEPAUCOpinionDeedRecord@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@COpinionDeedRecordVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@COpinionDeedRecordVector@@QAEXPAUCOpinionDeedRecord@@KABU2@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@COpinionDeedRecordVector@@QAEXKABUCOpinionDeedRecord@@@Z
+NOADDR	NOADDR	-	-	pickany	85	-	n	n	?resize@COpinionDeedRecordVector@@QAEXK@Z

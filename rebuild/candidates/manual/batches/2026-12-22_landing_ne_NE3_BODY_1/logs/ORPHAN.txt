@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14756 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 1768 landed candidate objects
+orphan check: preprocessor cache 1768 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1768 hits, 0 compiled ($S/orphan_cache)
+  ??0CDefRecord64@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CPersistContext_TransferableVector@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@CCrimeWaitingForBribeVector@@QAEXPAVCCrimeWaitingForBribe@@KABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@COpinionDeedRecordVector@@QAEXPAUCOpinionDeedRecord@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CCrimeWaitingForBribeVector@@QAEPAVCCrimeWaitingForBribe@@PAV2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@COpinionDeedRecordVector@@QAEPAUCOpinionDeedRecord@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CDefRecordVector@@QAEXKABUCDefRecord64@@@Z: 0 landed objects define or reference it, 0 not cleared

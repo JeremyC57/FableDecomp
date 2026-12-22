@@ -1,0 +1,24 @@
+addr       parity           behav  name
+006c9de0   RELOCATION_MATCH PASS   Resize
+00af70d0   WARN STANDIN_LEAF ?ClearParentHandle@CParticle@NParticleEngine@@QAEXJ@Z (catalog CEngineInternalPrimitive2DViewport::ClearChildPrimitive; names another function)
+00af70d0   RELOCATION_MATCH PASS   ClearChildPrimitive
+
+WINS: 2
+  006c9de0 RELOCATION_MATCH CPersistContext_TransferableVector<COpinionDeedRecord>::?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z
+  00af70d0 RELOCATION_MATCH CEngineInternalPrimitive2DViewport::?ClearParentHandle@CParticle@NParticleEngine@@QAEXJ@Z
+addr       parity           behav  name
+007b5310   RELOCATION_MATCH PASS   Resize
+00af7170   WARN STANDIN_LEAF ?ClearParentHandle@CDecal@NParticleEngine@@QAEXJ@Z (catalog CEngineInternalPrimitive2DViewport::ClearChildPrimitive; names another function)
+00af7170   RELOCATION_MATCH PASS   ClearChildPrimitive
+
+WINS: 2
+  007b5310 RELOCATION_MATCH CPersistContext_TransferableVector<CCrimeWaitingForBribe>::?Resize@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEXJ@Z
+  00af7170 RELOCATION_MATCH CEngineInternalPrimitive2DViewport::?ClearParentHandle@CDecal@NParticleEngine@@QAEXJ@Z
+addr       parity           behav  name
+00a5e650   WARN STANDIN_LEAF ??1CVertexStreamFormat@@UAE@XZ (catalog CTCInventoryItem::OnDie; names another function)
+00a5e650   RELOCATION_MATCH PASS   OnDie
+00f349b0   RELOCATION_MATCH PASS   Resize
+
+WINS: 2
+  00a5e650 RELOCATION_MATCH CTCInventoryItem::??1CVertexStreamFormat@@UAE@XZ
+  00f349b0 RELOCATION_MATCH CPersistContext_TransferableVector::?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z

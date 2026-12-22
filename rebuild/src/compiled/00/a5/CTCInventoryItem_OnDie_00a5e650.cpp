@@ -1,23 +1,17 @@
-// CTCInventoryItem::OnDie @ 00a5e650
-// push esi; mov esi,ecx; mov eax,[esi+4]; test eax,eax; je +;
-// push eax; call 0xbfea14; add esp,4; mov ecx,esi; pop esi; jmp 0x99a2e0
+// CVertexStreamFormat::~CVertexStreamFormat() -- the compiler-generated destructor: frees DataElements (+0x04), then ~CBaseClass
+// Leaf: ??1CVertexStreamFormat@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5E650.
+// Identity: Ego_r.pdb layout (CArray<CDataElement> DataElements +0x04; base CBaseClass); the body sits next to the class's own deleting destructor.
+// Callees: free 0x00BFEA14, ~CBaseClass 0x0099A2E0 (tail jump).
+// Form: the class type record in Ego_r.pdb and FableWin.pdb flags the destructor compiler-generated (compgen=1), and the retail body stores no
+//   vftable, so it is the implicit destructor. Was the propagated label CTCInventoryItem::OnDie.
+#include "engine/CVertexStreamFormat.h"
 
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-class CTCInventoryItem
-{ public:
-    void* m_field0;                           // +0
-    void* m_thing;                            // +4
-    void OnDie();
+// Emission harness (owner 2026-12-19, compiler-generated destructors land in their implicit form); not a retail function.
+namespace {
+template <class T>
+struct CImplicitDestructorEmission {
+    static void Destroy(T* object) { object->T::~T(); }
 };
-
-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's destructor stand-in calls to the PDB destructor (T1 tracker;
-//   target self rows' Leaf), as a qualified destructor call on a bodiless declaration (no layout; rulings r2/r3):
-//   0x0099A2E0 ??1CBaseClass@@UAE@XZ (was ?BaseOnDie@CTCInventoryItem@@QAEXXZ)
-class CBaseClass { public: virtual ~CBaseClass(); };
-void CTCInventoryItem::OnDie()
-{
-    if (this->m_thing)
-        free(this->m_thing);
-    reinterpret_cast<CBaseClass*>(this)->CBaseClass::~CBaseClass();
+template struct CImplicitDestructorEmission<CVertexStreamFormat >;
 }

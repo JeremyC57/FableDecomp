@@ -1,0 +1,8 @@
+selection	2	2	same
+size	27	27	same
+value	0	0	same
+bytes	f98e5cf25d1def3c4eb7c26fd29d0e615ee123ab	f98e5cf25d1def3c4eb7c26fd29d0e615ee123ab	same
+relocs	2	2	same
+  reloc	+c	type 20	_free
+  reloc	+17	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

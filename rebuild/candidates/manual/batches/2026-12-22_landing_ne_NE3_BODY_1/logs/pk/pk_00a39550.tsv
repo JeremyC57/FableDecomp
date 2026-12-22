@@ -1,0 +1,11 @@
+# leaf ?erase@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEPAU?$pair@KJ@2@PAU32@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__copy@PAU?$pair@KJ@std@@PAU12@H@std@@YIPAU?$pair@KJ@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KJ@std@@@std@@YAXPAU?$pair@KJ@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@PAU?$pair@KJ@std@@PAU12@@std@@YAPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@KJ@std@@@std@@YAXPAU?$pair@KJ@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@KJ@std@@U12@@std@@YAXPAU?$pair@KJ@0@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@KJ@std@@@std@@YAXPAU?$pair@KJ@0@0@Z

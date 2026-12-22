@@ -1,0 +1,10 @@
+??$_Destroy@PAU_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@0@Z
+??$_Destroy@U_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@@Z
+??$__copy@PAU_D3DVERTEXELEMENT9@@PAU1@H@std@@YIPAU_D3DVERTEXELEMENT9@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAU_D3DVERTEXELEMENT9@@PAU1@@std@@YAPAU_D3DVERTEXELEMENT9@@PAU1@00ABU__false_type@0@@Z
+??$__destroy@PAU_D3DVERTEXELEMENT9@@U1@@std@@YAXPAU_D3DVERTEXELEMENT9@@00@Z
+??$__destroy_aux@PAU_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

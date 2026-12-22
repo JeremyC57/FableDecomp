@@ -1,0 +1,8 @@
+# leaf ?Resize@CPersistContext_TransferableVector@@UAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCrimeWaitingForBribe@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CCrimeWaitingForBribeVector@@QAEPAVCCrimeWaitingForBribe@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CCrimeWaitingForBribeVector@@QAEPAVCCrimeWaitingForBribe@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CCrimeWaitingForBribeVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@CCrimeWaitingForBribeVector@@QAEXPAVCCrimeWaitingForBribe@@KABV2@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@CCrimeWaitingForBribeVector@@QAEXKABVCCrimeWaitingForBribe@@@Z
+NOADDR	NOADDR	-	-	pickany	85	-	n	n	?resize@CCrimeWaitingForBribeVector@@QAEXK@Z

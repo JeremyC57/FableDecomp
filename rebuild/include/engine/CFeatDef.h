@@ -12,7 +12,9 @@ public:
     CFeatDef();
     CFeatDef(const CFeatDef&);
     CFeatDef& operator=(const CFeatDef&);
+#ifndef FABLE_RETAIL_CFEATDEF_IMPLICIT_DTOR
     virtual ~CFeatDef();
+#endif
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
     static CDefClassBase* __fastcall Alloc();
@@ -34,5 +36,5 @@ public:
     bool GF_NoTeleporting; // +0x005c
     CDefString CO_ItemName; // +0x0060
 };
-FABLE_STATIC_ASSERT(sizeof(CFeatDef) == 0x64);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CFeatDef) == 0x64);
 #endif

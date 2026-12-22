@@ -1,0 +1,17 @@
+addr       parity           behav  name
+006b5aa0   MATCH            PASS   erase
+00ae6430   MATCH            PASS   erase
+
+WINS: 2
+  006b5aa0 MATCH CRetailVector_pod8::?erase@?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAEPAU?$pair@JM@2@PAU32@0@Z
+  00ae6430 MATCH CRetailVector_pod8::?erase@?$vector@VC3DQuad2@@V?$allocator@VC3DQuad2@@@std@@@std@@QAEPAVC3DQuad2@@PAV3@0@Z
+addr       parity           behav  name
+00a39550   MATCH            PASS   erase
+
+WINS: 1
+  00a39550 MATCH CRetailVector_pod8::?erase@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEPAU?$pair@KJ@2@PAU32@0@Z
+addr       parity           behav  name
+00ab3fb0   MATCH            PASS   erase
+
+WINS: 1
+  00ab3fb0 MATCH CRetailVector_pod8::?erase@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEPAU_D3DVERTEXELEMENT9@@PAU3@0@Z

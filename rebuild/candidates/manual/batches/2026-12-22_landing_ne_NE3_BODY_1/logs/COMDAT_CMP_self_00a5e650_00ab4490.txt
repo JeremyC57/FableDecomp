@@ -1,0 +1,8 @@
+selection	2	2	same
+size	27	11	DIFF
+value	0	0	same
+bytes	f98e5cf25d1def3c4eb7c26fd29d0e615ee123ab	fda4704fce0cf34f8c3553a301f3079b690be697	DIFF
+relocs	2	2	DIFF
+  reloc	+c	type 20	_free
+  reloc	+17	type 20	??1CBaseClass@@UAE@XZ
+DIFFERENT

@@ -1,0 +1,8 @@
+??0CDefRecord64@@QAE@XZ	00f344c0
+?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	00af70d0,00af7170
+?Resize@CPersistContext_TransferableVector@@UAEXK@Z	00f349b0
+?_M_fill_insert@CCrimeWaitingForBribeVector@@QAEXPAVCCrimeWaitingForBribe@@KABV2@@Z	007b4e00
+?_M_fill_insert@COpinionDeedRecordVector@@QAEXPAUCOpinionDeedRecord@@KABU2@@Z	006c8610
+?erase@CCrimeWaitingForBribeVector@@QAEPAVCCrimeWaitingForBribe@@PAV2@0@Z	007b48e0
+?erase@COpinionDeedRecordVector@@QAEPAUCOpinionDeedRecord@@PAU2@0@Z	006c7fe0
+?resize@CDefRecordVector@@QAEXKABUCDefRecord64@@@Z	00f34580

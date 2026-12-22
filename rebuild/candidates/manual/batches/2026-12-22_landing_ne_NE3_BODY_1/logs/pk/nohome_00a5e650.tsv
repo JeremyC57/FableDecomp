@@ -1,0 +1,12 @@
+??$_Destroy@PAVCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@0@Z
+??$_Destroy@VCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@@Z
+??$__destroy@PAVCDataElement@CVertexStreamFormat@@V12@@std@@YAXPAVCDataElement@CVertexStreamFormat@@00@Z
+??$__destroy_aux@PAVCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ
+??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ
+??1?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ
+?Destroy@?$CImplicitDestructorEmission@VCVertexStreamFormat@@@?A0x9ad03175@@SAXPAVCVertexStreamFormat@@@Z
+?deallocate@?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAEXPAVCDataElement@CVertexStreamFormat@@I@Z

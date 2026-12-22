@@ -1,0 +1,10 @@
+??4CIVCountedPointer@@QAEAAV0@H@Z
+??ACHandleVector@@QAEAAVCEnginePrimitiveHandle@@K@Z
+??ACVectorArray@@QAEAAUCPODVector@@K@Z
+??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?CopyTrivial@@YAPAXPBX0PAX@Z
+?IsUnique@CIVCountedPointer@@QBE_NXZ
+?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+?clear@CPODVector@@QAEXXZ
+?erase@CPODVector@@QAEPAEPAE0@Z
+?size@CHandleVector@@QBEKXZ

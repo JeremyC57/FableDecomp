@@ -24,6 +24,10 @@ public:
         unsigned long         Register;                                  // +0x00
         EVertexStreamDataType DataType;                                  // +0x04
     };
+#ifdef FABLE_RETAIL_CVERTEXSTREAMFORMAT_DTOR_DECL
+    // Opt-in (kit NE3_BODY_1, test of row 0x00A5E650): the compiler-generated destructor, declared so that a caller calls the row's body instead of its own copy.
+    virtual ~CVertexStreamFormat();                                      // 0x00A5E650
+#endif
     void AddDataElement(unsigned long reg, EVertexStreamDataType type);  // 0x00AB3810
     unsigned long GetElementCount() const { return DataElements.size(); }
     unsigned long GetElementRegister(unsigned long index) const { return DataElements[index].Register; }
@@ -52,5 +56,5 @@ public:
 private:
     CArray<CDataElement> DataElements;                                   // +0x04
 };
-FABLE_STATIC_ASSERT(sizeof(CVertexStreamFormat) == 0x10);
+FABLE_STATIC_ASSERT_AT(55, sizeof(CVertexStreamFormat) == 0x10);
 #endif
