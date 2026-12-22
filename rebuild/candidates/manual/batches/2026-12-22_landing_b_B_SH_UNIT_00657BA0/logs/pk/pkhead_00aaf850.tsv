@@ -1,0 +1,12 @@
+# leaf ?ReadFromFile@C3DAnimFileSequenceChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadLong@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULong@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadFloat@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?ReadUByte@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Clear@CMatrixArray@@QAEXK@Z
+NEQ	NEQ	00aafe50	a	strong	3	305	y	y	?InsertGrow@CMatrixArray@@QAEXPAVCMatrix3x4@@ABV2@ABUSScalarTag@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@CMatrixArray@@QAEXABVCMatrix3x4@@@Z

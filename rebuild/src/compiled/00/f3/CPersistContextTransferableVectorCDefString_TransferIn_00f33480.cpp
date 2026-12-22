@@ -1,5 +1,5 @@
 // CPersistContext_TransferableVector<CDefString>::TransferIn(CPersistContext& context, CStringParser& parser, long index) -- parses element `index` of the CDefString vector through an empty CPersistTraits<CDefString> (tail-jumps to 0x007E3820)
-// Leaf: ?TransferIn@?$CPersistContext_TransferableVector
+// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F33480, a slot of the no-RTTI vtable at 0x01301C1C (slots: Size
 // 0x00F33470, Resize, TransferOut 0x00F334A0, TransferIn 0x00F33480 -- the PDB method set of
 // CPersistContext_TransferableVector<CDefString>, `?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@...`).
@@ -10,59 +10,24 @@
 // dead index slot, which also becomes the callee's third argument. VC7.1 only emits that tail jump when the traits
 // reader's body sits EARLIER in the same TU (an out-of-line `#pragma auto_inline(off)` stand-in that never touches
 // `this`); with the reader only declared it keeps `push ; push ; push ; call ; ret 0Ch` (35 bytes v 25).
-class CPersistContext;
-class CStringParser;
-class CCharString;
-
-class CDefString {
-public:
-    long Index;
-};
-
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<CDefString> {      // no members: retail never builds a DefaultVal for it here
-    void TransferIn(CPersistContext& context, CStringParser& parser, CDefString* value);   // 0x007E3820
-    void TransferOut(CPersistContext& context, CCharString& out, CDefString* value);       // 0x007E3930
-};
-
-// Same-TU stand-in for the retail reader 0x007E3820 (it parses a def name and resolves it to the index); the
-// lander binds the call to the retail address.
-void ParseDefStringValue(CPersistContext& context, CStringParser& parser, CDefString* value);
-#pragma auto_inline(off)
-void CPersistTraits<CDefString>::TransferIn(CPersistContext& context, CStringParser& parser, CDefString* value)
-{
-    ParseDefStringValue(context, parser, value);
-}
-#pragma auto_inline(on)
-
-template <class T> struct vector {                   // STLport, 12 bytes in retail
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    long size() const { return _M_finish - _M_start; }
-    T& operator[](long index) { return _M_start[index]; }
-};
-
-class CPersistContext_TransferableVectorGenericType { public:
-    virtual long Size() = 0;
-    virtual void Resize(long count) = 0;
-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index) = 0;
-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index) = 0;
-};
-
-template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {
-    vector<T>* TransVector;                          // +0x4
-    virtual long Size();
-    virtual void Resize(long count);
-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index);
-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index);
-};
-
-template <class T>
-void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+// B_SH_UNIT_00657BA0 (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x007E3820 is called by its own name, and this private virtual is EAE, as in both PDBs.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_CDEFSTRING_CTOR_SETSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CPERSISTTRAITS_CDEFSTRING_TRANSFERIN_BODY
+#include "fable_string.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableVector.h"
+template<class T> void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
 {
     CPersistTraits<T> traits;
-    traits.TransferIn(context, parser, &(*TransVector)[index]);
+    traits.TransferIn(context, parser, (*TransVector)[index]);
 }
-
-template void CPersistContext_TransferableVector<CDefString>::TransferIn(CPersistContext& context, CStringParser& parser, long index);
+template void CPersistContext_TransferableVector<CDefString>::TransferIn(CPersistContext&, CStringParser&, long);

@@ -13,6 +13,7 @@
 //   assignment with a ?: orientation argument evaluates the conditional before the scale (DIFFER 204v214).
 // Layout: retail CTCGraphicAppearance: ParentThing +0x04, Scale +0x34, MainGraphic +0x44 (BankIndex +0x44, RenderSizeX
 //   +0x4C, Type +0x51); retail CThing::PhysicsTC +0x60; retail CWorld::PMainMeshBank +0x3C.
+// B_SH_UNIT_00657BA0 (2026-12-22): GetRenderPositionForThing (0x004BBF00) is declared in the global anonymous namespace, as both PDBs have it.
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
 #include "engine/C3DVector.h"
@@ -73,8 +74,8 @@ protected:
     const CWorld& PeekWorld() const;                        // 0x00686A80
 };
 
+namespace { C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation); }   // 0x004BBF00 (file-static)
 namespace NGraphicAppearance {
-C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation);   // 0x004BBF00 (file-static)
 
 class CTCGraphicAppearance : public CTCBase {
 public:

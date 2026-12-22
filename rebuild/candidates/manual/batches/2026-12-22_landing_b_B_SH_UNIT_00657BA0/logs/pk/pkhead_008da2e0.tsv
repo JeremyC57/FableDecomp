@@ -1,0 +1,12 @@
+# leaf ?OnActivate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ  source_a=yes  
+NEQ	NEQ	008c5a50	a,b	strong	29	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCScorpionKingBattleDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCScorpionKingBattleDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@VCScorpionKingBattleDef@@@@QAE@PAVCScorpionKingBattleDef@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$CDefHolder@VCScorpionKingBattleDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefHolder@VCScorpionKingBattleDef@@@@QBEPAVCScorpionKingBattleDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@UCTCActiveFlag@@@CThing@@QAEPAUCTCActiveFlag@@J@Z

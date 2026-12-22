@@ -16,6 +16,9 @@
 //   right after SetText, before the event; the handle loops are the inline CEnginePrimitiveHandle::Clear() (notify at count 1, Reset(0)).
 // Leaf: ?FrameUpdate@CTCBetting@@UAEXXZ
 // Flags: /GS
+// B_SH_UNIT_00657BA0 (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x007E5820 GetSubDef<CBettingDef> is called by its own name.
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS
@@ -50,17 +53,6 @@
 #define FABLE_RETAIL_SCOPED_PTR
 #include "engine/CBettingDef.h"
 #include "engine/CDefinitionManager.h"
-template <>
-bool CDefClassBase::GetSubDef<CBettingDef>(CDefPointer<const CBettingDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CBettingDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
 #include "engine/CEnginePrimitiveHandle.h"
 #include "engine/CTCBetting.h"
 #include "engine/CThing.h"

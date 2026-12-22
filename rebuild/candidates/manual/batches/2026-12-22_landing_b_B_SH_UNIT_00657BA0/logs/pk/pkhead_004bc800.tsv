@@ -1,0 +1,8 @@
+# leaf ?GetPositionMatrix@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVCMatrix3x4@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ
+EQ	EQ	004c24c0	b	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ
+EQ	EQ	004c31e0	c	pickany	29	29	n	n	??0C3DMeshObject@@QAE@XZ
+EQ	EQ	004c3200	b	pickany	66	66	n	n	??1C3DMeshObject@@UAE@XZ
+EQ	EQ	004c3250	c	pickany	87	87	n	y	??_GC3DMeshObject@@UAEPAXI@Z

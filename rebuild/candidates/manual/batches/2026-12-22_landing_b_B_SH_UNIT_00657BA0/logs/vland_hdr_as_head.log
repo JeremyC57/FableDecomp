@@ -1,0 +1,46 @@
+addr       parity           behav  name
+004bc670   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+004bc670   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bc670   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004bc670   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004bc670   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+004bc670   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004bc670   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004bc670   RELOCATION_MATCH PASS   GetRenderMeshObject
+007e3820   RELOCATION_MATCH PASS   TransferIn
+008c44b0   RELOCATION_MATCH PASS   Initialise
+00aaf850   RELOCATION_MATCH PASS   ReadFromFile
+
+WINS: 4
+  004bc670 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetRenderMeshObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NAAVC3DMeshObject@@M@Z
+  007e3820 RELOCATION_MATCH CPersistTraits<CDefString>::?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z
+  008c44b0 RELOCATION_MATCH CCreatureAction_ScorpionChargeInto::?Initialise@CCreatureAction_ScorpionChargeInto@@UAEXXZ
+  00aaf850 RELOCATION_MATCH C3DAnimFileSequenceChunk::?ReadFromFile@C3DAnimFileSequenceChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+addr       parity           behav  name
+004bc800   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bc800   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+004bc800   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004bc800   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004bc800   RELOCATION_MATCH PASS   GetPositionMatrix
+007e50c0   RELOCATION_MATCH PASS   GetBet
+008c4680   RELOCATION_MATCH PASS   Initialise
+00f33480   RELOCATION_MATCH PASS   TransferIn
+
+WINS: 4
+  004bc800 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetPositionMatrix@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVCMatrix3x4@@M@Z
+  007e50c0 RELOCATION_MATCH CTCBetting::?GetBet@CTCBetting@@QAE?AVCWideString@@XZ
+  008c4680 RELOCATION_MATCH CCreatureAction_ScorpionCharge::?Initialise@CCreatureAction_ScorpionCharge@@UAEXXZ
+  00f33480 RELOCATION_MATCH CPersistContext_TransferableVector<CDefString>::?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+addr       parity           behav  name
+004bd2e0   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+004bd2e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004bd2e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004bd2e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004bd2e0   RELOCATION_MATCH PASS   IsToReduceLODForDummiesAndHelpers
+007e5680   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+008da2e0   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 3
+  004bd2e0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?IsToReduceLODForDummiesAndHelpers@CTCGraphicAppearance@NGraphicAppearance@@IBE_NXZ
+  007e5680 RELOCATION_MATCH CTCBetting::?DrawPreparePrimitivesForRendering@CTCBetting@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  008da2e0 RELOCATION_MATCH NCreatureMode::CModeScorpionKingExhausted::?OnActivate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ

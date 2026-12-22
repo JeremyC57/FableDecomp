@@ -1,0 +1,13 @@
+??$GetInterface@VCTCPhysicalShieldSpell@@@CThing@@QAE_NPAPAVCTCPhysicalShieldSpell@@J@Z
+??0?$DefPointer@VCScorpionKingBattleDef@@@@QAE@XZ
+??1?$DefPointer@VCScorpionKingBattleDef@@@@QAE@XZ
+??B?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??C?$DefPointer@VCScorpionKingBattleDef@@@@QBEPAVCScorpionKingBattleDef@@XZ
+?Assign@?$DefPointer@VCScorpionKingBattleDef@@@@QAEXABU1@@Z
+?GetDelete@NativeCountedDef@@QBEP81@BEXXZXZ
+?IsValid@?$CIntelligentPointer@VCThing@@@@QBE_NXZ
+?Release@NativeCountedDef@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

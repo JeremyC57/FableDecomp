@@ -1,0 +1,2 @@
+00c3b500.obj : error LNK2005: "public: unsigned long const & __thiscall CUnprovenComparisonRecord_00C3B0B0::KeyAtOffset4(void)" (?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ) already defined in 00c3b4d0.obj
+00c3b520.obj : error LNK2005: "public: unsigned long const & __thiscall CUnprovenComparisonRecord_00C3B0B0::KeyAtOffset4(void)" (?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ) already defined in 00c3b4d0.obj

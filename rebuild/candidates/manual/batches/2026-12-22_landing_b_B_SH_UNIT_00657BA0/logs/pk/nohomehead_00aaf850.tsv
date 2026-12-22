@@ -1,0 +1,9 @@
+??0SScalarTag@@QAE@XZ
+?Clear@CMatrixArray@@QAEXK@Z
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadFloat@CDataInputStream@@QAEMXZ
+?ReadLong@CDataInputStream@@QAEJXZ
+?ReadUByte@CDataInputStream@@QAEEXZ
+?ReadULong@CDataInputStream@@QAEKXZ
+?push_back@CMatrixArray@@QAEXABVCMatrix3x4@@@Z

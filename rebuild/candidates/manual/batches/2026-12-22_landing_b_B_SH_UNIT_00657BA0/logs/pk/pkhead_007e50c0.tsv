@@ -1,0 +1,7 @@
+# leaf ?GetBetText@CTCBetting@@QAE?AVCWideString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@UCDefBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCBettingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCBettingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCBettingDef@@@@QBEPAVCBettingDef@@XZ
+NEQ	NEQ	007e5820	a	strong	178	182	y	y	?GetSubDef_007e5820@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBettingDef@@@@@Z

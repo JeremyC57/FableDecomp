@@ -1,11 +1,5 @@
-// CSampleIndexComparator::EqualKey(left,right) -- compare the unsigned key of middleware records.
-// Leaf: ?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z
-// Identity: descriptive; Own concrete comparator table012b5608 slots0/1/2 are value equality/unsigned less/raw-key equality; four comparator slots then virtual deleting destructor. Original abstract table012b1ab0 has four pure slots and destructor00c09890 atslot4; destructor transitions prove genuine base. Actual getter00C3B0B0 returns reference/pointer to record+4 and preservesEDX; same-TU visible noinline body retains its genuine effect. Constructors store collection pointer+4; record unusedprefix/complete extent and all library type/API names are explicit descriptive projections; original PDB names unavailable.
-// Layout: actual polymorphic comparator base and four operations plus destructor, collection pointer4; record prefix contains only observed word0/key4 and does not assert full original size. Same interface as PKCTRArray binary searches. No applicable shared engine header.
-class CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*)=0;virtual int LessValue(const void*,const void*)=0;virtual int EqualKey(const void*,const void*)=0;virtual int LessKey(const void*,const void*)=0;virtual ~CUnprovenArrayComparator(){};};
-class CUnprovenComparisonRecord_00C3B0B0{public:unsigned long UnprovenPrefix,Key;const unsigned long& KeyAtOffset4();};
-class CSampleIndexComparator:public CUnprovenArrayComparator{public:void* Collection;virtual int EqualValue(const void*,const void*);virtual int LessValue(const void*,const void*);virtual int EqualKey(const void*,const void*);virtual int LessKey(const void*,const void*);virtual ~CSampleIndexComparator(){};};
-#pragma auto_inline(off)
-const unsigned long& CUnprovenComparisonRecord_00C3B0B0::KeyAtOffset4(){return Key;}
-#pragma auto_inline(on)
-int CSampleIndexComparator::EqualKey(const void* left,const void* right){return *(const unsigned long*)left == ((CUnprovenComparisonRecord_00C3B0B0*)right)->KeyAtOffset4();}
+// CSampleIndexMap::IsKeyEqual(const void*, const void*) const
+// Leaf: ?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z
+// Option S thin row: an ordinary function of the translation unit of SSampleIndexNode::GetKey 0x00C3B0B0; that unit holds the body and this row has no code of its own.
+// B_SH_UNIT_00657BA0 (2026-12-22): this row is now an Option S thin row of 0x00C3B0B0 (SSampleIndexNode::GetKey), whose file holds the body; the notes above describe the former row-local text.
+#include "../src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3b0b0.cpp"

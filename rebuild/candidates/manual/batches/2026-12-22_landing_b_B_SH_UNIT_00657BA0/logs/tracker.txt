@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	004bbf00	split_fixable	->	agree_pdb	1	?GetRenderPositionForThing@?A0xf1fed120@@YI?AVC3DVector@@ABVCThing@@M@Z
+MOVE	007e3820	split_fixable	->	agree_pdb	1	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z
+MOVE	007e50c0	agree_descriptive	->	agree_pdb	1	?GetBet@CTCBetting@@QAE?AVCWideString@@XZ
+MOVE	007e5820	split_fixable	->	agree_pdb	1	??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z
+MOVE	00aaf800	split_fixable	->	agree_pdb	1	?AddMatrix@C3DAnimFileSequenceChunk@@QAEXABVCMatrix3x4@@@Z
+MOVE	00aafd10	split_unknown	->	agree_std	1	?erase@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QAEPAVCMatrix3x4@@PAV3@0@Z
+MOVE	00aafd90	split_fixable	->	agree_pdb	1	?reserve@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QAEXI@Z
+MOVE	00aafe50	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@IAEXPAVCMatrix3x4@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00c3b0b0	split_unknown	->	agree_descriptive	1	?GetKey@SSampleIndexNode@@QBEABKXZ
+MOVE	00c3b540	standin	->	agree_descriptive	1	?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z
+MOVE	00f33480	agree_unverified	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

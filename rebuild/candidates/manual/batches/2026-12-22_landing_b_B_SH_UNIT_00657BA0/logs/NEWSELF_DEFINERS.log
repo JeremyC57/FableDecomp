@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 25959 landed candidate objects
+orphan check: preprocessor cache 25959 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 25959 hits, 0 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?AddMatrix@C3DAnimFileSequenceChunk@@QAEXABVCMatrix3x4@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetBet@CTCBetting@@QAE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@SSampleIndexNode@@QBEABKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsEqual@CSampleIndexMap@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@CSampleIndexMap@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z: 3 landed objects define or reference it, 3 not cleared

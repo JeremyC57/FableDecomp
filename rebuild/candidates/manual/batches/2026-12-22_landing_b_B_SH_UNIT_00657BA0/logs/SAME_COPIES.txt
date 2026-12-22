@@ -1,0 +1,6 @@
+SAME	0x007E3820 new self (pickany) v 0x00F33480 (pickany): ?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007E4E30 selection 1 -> 2 (pickany) v 0x007E50C0 (pickany): ??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007E4E30 selection 1 -> 2 (pickany) v 0x007E5230 (pickany): ??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007E4E30 selection 1 -> 2 (pickany) v 0x007E5570 (pickany): ??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007E4E30 selection 1 -> 2 (pickany) v 0x007E5680 (pickany): ??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x007E4E30 selection 1 -> 2 (pickany) v 0x007E5820 (pickany): ??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z [comdat_cmp IDENTICAL]
