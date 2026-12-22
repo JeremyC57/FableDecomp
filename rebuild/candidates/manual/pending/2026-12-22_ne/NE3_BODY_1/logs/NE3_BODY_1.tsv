@@ -1,0 +1,17 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006b5aa0	HAND	self	self	respell_existing_model	?erase@?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAEPAU?$pair@JM@2@PAU32@0@Z	006b5aa0	
+006c7fe0	HAND	binding	binding	respell_existing_model	?erase@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEPAU?$pair@JPAVCOpinionDeed@@@2@PAU32@0@Z	006c9de0	
+006c8610	HAND	binding	binding	respell_existing_model	?_M_fill_insert@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXPAU?$pair@JPAVCOpinionDeed@@@2@IABU32@@Z	006c9de0	
+006c9de0	HAND	self	self	respell_existing_model	?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z	006c9de0	
+007b48e0	HAND	binding	binding	respell_existing_model	?erase@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEPAVCCrimeWaitingForBribe@@PAV3@0@Z	007b5310	
+007b4e00	HAND	binding	binding	respell_existing_model	?_M_fill_insert@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXPAVCCrimeWaitingForBribe@@IABV3@@Z	007b5310	
+007b5310	HAND	self	self	respell_existing_model	?Resize@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEXJ@Z	007b5310	
+00a39550	HAND	self	self	respell_existing_model	?erase@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEPAU?$pair@KJ@2@PAU32@0@Z	00a39550	
+00a5e650	HAND	self	self	respell_existing_model	??1CVertexStreamFormat@@UAE@XZ	00a5e650	
+00ab3fb0	HAND	self	self	respell_existing_model	?erase@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEPAU_D3DVERTEXELEMENT9@@PAU3@0@Z	00ab3fb0	
+00ae6430	HAND	self	self	respell_existing_model	?erase@?$vector@VC3DQuad2@@V?$allocator@VC3DQuad2@@@std@@@std@@QAEPAVC3DQuad2@@PAV3@0@Z	00ae6430	
+00af70d0	HAND	self	self	respell_existing_model	?ClearParentHandle@CParticle@NParticleEngine@@QAEXJ@Z	00af70d0	
+00af7170	HAND	self	self	respell_existing_model	?ClearParentHandle@CDecal@NParticleEngine@@QAEXJ@Z	00af7170	
+00f344c0	HAND	binding	binding	respell_existing_model	??0CFeatDef@@QAE@XZ	00f349b0	
+00f34580	HAND	binding	binding	respell_existing_model	?resize@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@QAEXIABVCFeatDef@@@Z	00f349b0	
+00f349b0	HAND	self	self	respell_existing_model	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z	00f349b0	

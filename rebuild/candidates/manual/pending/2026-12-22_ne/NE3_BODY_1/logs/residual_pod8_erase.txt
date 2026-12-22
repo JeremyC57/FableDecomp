@@ -1,0 +1,32 @@
+Every landed row whose text names CRetailVector_pod8::erase was compiled at HEAD 2f12dd74aa (resid.py): does its object have the old spelling as an undefined symbol?
+Symbol: ?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z
+00440e00 defines its own
+00515c20 not in the object
+00529f50 not in the object
+00639050 defines its own
+00639810 not in the object
+0066e210 defines its own
+0066e6d0 not in the object
+00680d80 defines its own
+006b5aa0 defines its own
+006c7fe0 not in the object
+006c9d50 not in the object
+006e4ea0 not in the object
+00786410 not in the object
+007b48e0 defines its own
+0081c080 not in the object
+0081df50 not in the object
+009b4b40 defines its own
+00a39550 defines its own
+00a49f20 defines its own
+00a96ae0 defines its own
+00ab3fb0 defines its own
+00abea40 defines its own
+00ab44d0 not in the object
+00ac41d0 not in the object
+00ae6430 defines its own
+00b6c0d0 not in the object
+00b85ae0 defines its own
+00bbd7b0 defines its own
+RESID CRetailVector_pod8(::erase|@@)|erase@CRetailVector_pod8 files 28 binders or failures 0
+Lines of reloc_bindings.tsv with this spelling: 0

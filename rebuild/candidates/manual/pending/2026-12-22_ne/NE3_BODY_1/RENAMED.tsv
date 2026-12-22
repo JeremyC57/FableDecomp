@@ -1,0 +1,11 @@
+old_symbol	target
+?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	006b5aa0
+?Resize@CPersistContext_TransferableVector@@UAEXK@Z	006c9de0
+?Resize@CPersistContext_TransferableVector@@UAEXK@Z	007b5310
+?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	00a39550
+?OnDie@CTCInventoryItem@@QAEXXZ	00a5e650
+?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	00ab3fb0
+?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	00ae6430
+?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	00af70d0
+?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	00af7170
+?Resize@CPersistContext_TransferableVector@@UAEXK@Z	00f349b0
