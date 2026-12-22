@@ -1,0 +1,3 @@
+?AutoTinyFreeListAllocation_005ba7cc@@YGXPAX@Z	005ba7cc
+?OnReadFinished_4@@YIXPAUCActiveFile@@@Z	005bb090
+@CActiveFile_Helper_005bac05@4	005bac05
