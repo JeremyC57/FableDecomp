@@ -1,32 +1,26 @@
+// Behaviour test for 0x00C497E0: a frame in flight loses its buffer and goes to the free frames; none: nothing happens; the row's own source is compiled in.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include "../src/compiled/00/c4/CCodaFrameStreamer_OnFrameDone_00c497e0.cpp"
 
-static int g_frees = 0; static void* g_freed = 0;
-static void FreeBlock(void* block) { ++g_frees; g_freed = block; }
-struct SFrame { int id; void* m_pData; };
-struct CFrameStack { SFrame* m_next; SFrame* Pop() { SFrame* f = m_next; m_next = 0; return f; } };
-struct CMailboxQueue { SFrame* m_posted; int m_count; long ProcessMessage(void* message) { m_posted = *(SFrame**)message; ++m_count; return 0; } };
-struct CFrameStreamer {
-    CMailboxQueue m_doneQueue; CFrameStack m_freeFrames;
-    static void OnFrameDone(void*, void*, CFrameStreamer* streamer)
-    {
-        SFrame* frame = streamer->m_freeFrames.Pop();
-        if (frame) {
-            FreeBlock(frame->m_pData);
-            frame->m_pData = 0;
-            streamer->m_doneQueue.ProcessMessage(&frame);
-        }
-    }
-};
+static void* Zeroed(unsigned long size) { return std::calloc(1, size); }   // no constructor: the members are set by hand
+static void* g_freed = 0; static int g_frees = 0;
+void __stdcall StdcallForward_00c3cde0(void* block) { ++g_frees; g_freed = block; }
+static CCodaFrame* g_next = 0; static void* g_ring = 0;
+CCodaFrame* CLockedRingBuffer::Pop() { CCodaFrame* frame = g_next; g_next = 0; g_ring = this; return frame; }
+static CCodaFrame* g_sent = 0; static int g_sends = 0; static void* g_box = 0;
+template<class T> long PKCMailbox<T>::Send(const T* item) { g_sent = *item; ++g_sends; g_box = this; return 0; }
 int main()
 {
-    static char block[16];
-    SFrame f; f.id = 4; f.m_pData = block;
-    CFrameStreamer s; s.m_doneQueue.m_posted = 0; s.m_doneQueue.m_count = 0; s.m_freeFrames.m_next = &f;
-    CFrameStreamer::OnFrameDone(0, 0, &s);
-    if (g_frees != 1 || g_freed != block || f.m_pData != 0 || s.m_doneQueue.m_count != 1 || s.m_doneQueue.m_posted != &f) { std::printf("00c497e0_TEST FAIL\n"); return 1; }
-    CFrameStreamer::OnFrameDone(0, 0, &s);
-    if (g_frees != 1 || s.m_doneQueue.m_count != 1) { std::printf("00c497e0_TEST FAIL\n"); return 1; }
-    std::printf("00c497e0_TEST PASS\n");
-    return 0;
+    int ok = 1;
+    CCodaFrameStreamer* streamer = (CCodaFrameStreamer*)Zeroed(sizeof(CCodaFrameStreamer));
+    CCodaFrame frame; std::memset(&frame, 0, sizeof frame); frame.m_hBuffer = &ok; g_next = &frame;
+    CCodaFrameStreamer::OnFrameDone(0, 0, streamer);
+    if (g_frees != 1 || g_freed != &ok || frame.m_hBuffer != 0 || g_sends != 1 || g_sent != &frame) ok = 0;
+    if (g_ring != (char*)streamer + 0x48 || g_box != (char*)streamer + 0x1c) ok = 0;
+    CCodaFrameStreamer::OnFrameDone(0, 0, streamer);
+    if (g_frees != 1 || g_sends != 1) ok = 0;
+    std::printf(ok ? "00c497e0_TEST PASS\n" : "00c497e0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

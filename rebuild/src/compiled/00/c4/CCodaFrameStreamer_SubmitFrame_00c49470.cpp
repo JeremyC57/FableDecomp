@@ -29,7 +29,7 @@ void CCodaFrameStreamer::SubmitFrame(CCodaFrame* frame)
  --m_framesOut;
  if(frame->m_samples==0 || frame->m_channels!=m_channels){
   CCodaFrame* returned=frame;
-  m_freeFrames.ProcessMessage(&returned);
+  m_freeFrames.Send(&returned);
   return;
  }
 

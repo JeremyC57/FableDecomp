@@ -41,7 +41,7 @@ void CCodaFrameStreamer::SubmitFrame(CCodaFrame* frame)
  --m_framesOut;
  if(frame->m_samples==0 || frame->m_channels!=m_channels){
   CCodaFrame* returned=frame;
-  m_freeFrames.ProcessMessage(&returned);
+  m_freeFrames.Send(&returned);
   return;
  }
 
@@ -83,10 +83,11 @@ PKCSemaphore::PKCSemaphore(long initial,long maximum):m_hSemaphore(0){check(init
 PKCSemaphore::~PKCSemaphore(){}
 template<class T> PKCStaticQueue<T>::PKCStaticQueue(long capacity):m_capacity(capacity),m_pSlots(0),m_used(0),m_writeIndex(0){}
 template<class T> T PKCStaticQueue<T>::Pop(){check(false);return T();}
-template<class T> void PKCStaticQueue<T>::Push(const T*){check(false);}
-template<class T> long PKCStaticQueue<T>::GetCount(){check(false);return 0;}
+template<class T> long PKCStaticQueue<T>::Push(const T*){check(false);return 0;}
+template<class T> PKCStaticQueue<T>::~PKCStaticQueue(){}
+template<class T> unsigned long PKCStaticQueue<T>::GetCount(){check(false);return 0;}
 template<class T> long PKCStaticQueue<T>::IsFull(){check(false);return 0;}
-CMailboxQueue::CMailboxQueue(void* queue,long capacity):m_pQueue(static_cast<PKCStaticQueue<CCodaFrame*>*>(queue)),m_semaphore(0,capacity){}
+template<class T> PKCMailbox<T>::PKCMailbox(PKCQueue<T>* queue,long capacity):m_pQueue(queue),m_available(0,capacity){}
 CCodaFrameStreamer::CCodaFrameStreamer(unsigned long channels,long rate,unsigned long frames,unsigned long frameSamples,float volume):m_freeQueue(frames),m_freeFrames(&m_freeQueue,frames){
  check(frameSamples==16&&volume==1.0f);m_pSource=this;m_frames=frames;m_rate=rate;m_channels=channels;m_framesOut=0;
  m_inFlight.m_capacity=frames;m_inFlight.m_pSlots=0;m_inFlight.m_count=0;m_inFlight.m_tail=0;
@@ -125,11 +126,11 @@ extern "C" int __stdcall CODA_SourceQueueBuffer(void* source,void* buffer,CREFTI
 void CLockedRingBuffer::Push(CCodaFrame* frame){check(locked&&this==&active->m_inFlight&&frame==current&&queued==1);++pushed;step(8);}
 extern "C" int __stdcall CODA_SourceIsPlaying(void* source){check(locked&&source==active->m_pSource&&pushed==1);++queried;step(9);return isPlaying;}
 extern "C" void __stdcall CODA_SourcePlay(void* source,int looping){check(locked&&source==active->m_pSource&&queried==1&&looping==1&&!isPlaying);++played;step(10);}
-long CMailboxQueue::ProcessMessage(void* message){check(!locked&&this==&active->m_freeFrames&&*static_cast<CCodaFrame**>(message)==current&&active->m_framesOut==initialOut-1);++returned;step(11);return 0;}
+template<class T> long PKCMailbox<T>::Send(const T* message){check(!locked&&this==&active->m_freeFrames&&*message==current&&active->m_framesOut==initialOut-1);++returned;step(11);return 0;}
 static void reset(){appended=destroyed=reported=broken=entered=left=got=created=queued=pushed=queried=played=returned=locked=eventCount=0;trace[0]=0;}
 int main(){
 #ifdef _MSC_VER
- check(sizeof(CCodaFrame)==20&&sizeof(CCodaFrameStreamer)==116&&sizeof(CMailboxQueue)==32&&sizeof(CLockedRingBuffer)==40);
+ check(sizeof(CCodaFrame)==20&&sizeof(CCodaFrameStreamer)==116&&sizeof(PKCMailbox<CCodaFrame*>)==32&&sizeof(CLockedRingBuffer)==40);
  check(offsetof(CCodaFrameStreamer,m_freeQueue)==8&&offsetof(CCodaFrameStreamer,m_freeFrames)==0x1c&&offsetof(CCodaFrameStreamer,m_inFlight)==0x48&&offsetof(CCodaFrameStreamer,m_framesOut)==0x70);
 #endif
  short samples[32];memset(samples,0,sizeof(samples));int cases=0;const long outs[3]={0,1,3};const unsigned long counts[3]={0,1,8};

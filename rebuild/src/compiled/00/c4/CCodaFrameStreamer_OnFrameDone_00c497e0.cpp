@@ -27,6 +27,6 @@ void __stdcall CCodaFrameStreamer::OnFrameDone(void*, void*, CCodaFrameStreamer*
     if (frame) {
         StdcallForward_00c3cde0(frame->m_hBuffer);
         frame->m_hBuffer = 0;
-        streamer->m_freeFrames.ProcessMessage(&frame);
+        streamer->m_freeFrames.Send(&frame);
     }
 }

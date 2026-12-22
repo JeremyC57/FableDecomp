@@ -1,30 +1,18 @@
-// CV_StatueMasterScript::GetAngleBasedOnTimeOfDay() -- EH-framed: guard object (ctor @ 0x00C0FFC0, dtor @ 0x00C0FFE0) around a virtual slot-2 call on the object at +0x18
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+// PKCMailbox<CCodaFrame*>::GetCount() -- the queue's item count (slot 2), read under the mailbox lock.
+// Leaf: ?GetCount@?$PKCMailbox@PAVCCodaFrame@@@@QAEJXZ
+// Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C49C30, oracle length 90 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
 // Retail bytes:  (EH prologue) ; sub esp,8 ; push esi ; mov esi,ecx ; push esi ; lea ecx,[esp+8] ; call CGuard::CGuard ; mov ecx,[esi+0x18] ; mov eax,[ecx] ; mov dword ptr [esp+14h],0 ; call [eax+0x8] ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+14h],-1 ; call CGuard::~CGuard ; mov ecx,[esp+0Ch] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
-// Built with C++ exceptions enabled (/EHsc). An 8-byte guard is constructed from `this`
-// @ 0x00C0FFC0, the result of virtual slot 2 of the object at +0x18 is kept in esi
-// while the guard is destroyed out of line @ 0x00C0FFE0 (state -1), then returned. Classes other
-// than the labelled one are placeholders. One of 5 bodies of this shape.
+// Class: PKCMailbox<CCodaFrame*> of libpk/PKCMailbox.h, the mailbox of free frames at CCodaFrameStreamer +0x1c; descriptive (no PDB covers libpk).
+// Called for the member at +0x1c by the streamer's slots 1 and 2 (0x00C49610, 0x00C49620); the landed twin 0x00C4BE10 has the same name.
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+#include "libpk/CCodaFrameStreamer.h"
 #include "libpk/PKCProtectionInstance.h"
 
-struct CQueried {
-    virtual void v00();
-    virtual void slot01();
-    virtual long Query();                  // slot 2
-};
-
-struct CV_StatueMasterScript {
-    unsigned char _pad[0x18];
-    CQueried* m_pObject;                   // +0x18
-    long GetAngleBasedOnTimeOfDay();
-};
-
-long CV_StatueMasterScript::GetAngleBasedOnTimeOfDay()
+template<class T> long PKCMailbox<T>::GetCount()
 {
-    PKCProtectionInstance guard((PKCCriticalSection*)this);
-    return m_pObject->Query();
+    PKCProtectionInstance lock(&m_lock);
+    return m_pQueue->GetCount();
 }
+
+template long PKCMailbox<CCodaFrame*>::GetCount();

@@ -1,0 +1,58 @@
+moves 55 expected 55
+
+MOVE	00c491b0	split_unknown	->	agree_descriptive	1	??1CCodaFrame@@QAE@XZ
+MOVE	00c491e0	agree_unverified	->	agree_descriptive	1	??0CCodaFrame@@QAE@KK@Z
+MOVE	00c493e0	standin	->	agree_descriptive	1	??1CFrameStreamer@@UAE@XZ
+MOVE	00c493f0	standin	->	agree_descriptive	1	??_GCFrameStreamer@@UAEPAXI@Z
+MOVE	00c49410	generated_linkonly	->	agree_descriptive	1	?GetSampleRate@CCodaFrameStreamer@@UAEJXZ
+MOVE	00c49420	standin	->	agree_descriptive	1	?SetSourceVolume@CCodaFrameStreamer@@UAEXM@Z
+MOVE	00c49610	standin	->	agree_descriptive	1	?GetFreeFrameCount@CCodaFrameStreamer@@UAEJXZ
+MOVE	00c49640	generated_linkonly	->	agree_descriptive	1	?GetFrame@CCodaFrameStreamer@@UAEPAVCCodaFrame@@XZ
+MOVE	00c49650	split_unknown	->	agree_descriptive	1	??1CCodaFrameStreamer@@UAE@XZ
+MOVE	00c497e0	split_unknown	->	agree_descriptive	1	?OnFrameDone@CCodaFrameStreamer@@SGXPAX0PAV1@@Z
+MOVE	00c49820	standin	->	agree_descriptive	1	??0CCodaFrameStreamer@@QAE@KJKKM@Z
+MOVE	00c49a70	standin	->	agree_descriptive	1	??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+MOVE	00c49ac0	generated_linkonly	->	agree_descriptive	1	??_GCCodaFrame@@QAEPAXI@Z
+MOVE	00c49af0	split_unknown	->	agree_descriptive	1	??1?$PKCStaticQueue@PAVCCodaFrame@@@@QAE@XZ
+MOVE	00c49b10	generated_linkonly	->	agree_descriptive	1	?GetCount@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEKXZ
+MOVE	00c49b20	generated_linkonly	->	agree_descriptive	1	?IsFull@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEJXZ
+MOVE	00c49b30	split_unknown	->	agree_descriptive	1	??0?$PKCMailbox@PAVCCodaFrame@@@@QAE@PAV?$PKCQueue@PAVCCodaFrame@@@@J@Z
+MOVE	00c49b90	agree_unverified	->	agree_descriptive	1	?Send@?$PKCMailbox@PAVCCodaFrame@@@@QAEJPBQAVCCodaFrame@@@Z
+MOVE	00c49c30	split_unknown	->	agree_descriptive	1	?GetCount@?$PKCMailbox@PAVCCodaFrame@@@@QAEJXZ
+MOVE	00c49c90	agree_unverified	->	agree_descriptive	1	??0CLockedRingBuffer@@QAE@J@Z
+MOVE	00c49d00	split_unknown	->	agree_descriptive	1	??1CLockedRingBuffer@@QAE@XZ
+MOVE	00c49e30	standin	->	agree_descriptive	1	?Push@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEJPBQAVCCodaFrame@@@Z
+MOVE	00c49f10	standin	->	agree_descriptive	1	?Pop@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEPAVCCodaFrame@@XZ
+MOVE	00c49fe0	split_unknown	->	agree_descriptive	1	?OldestIndex@?$PKCStaticQueue@PAVCCodaFrame@@@@QAEHXZ
+MOVE	00c49ff0	split_unknown	->	agree_descriptive	1	?Receive@?$PKCMailbox@PAVCCodaFrame@@@@QAEPAVCCodaFrame@@XZ
+MOVE	00c4a170	standin	->	agree_descriptive	1	??_GCCodaFrameStreamer@@UAEPAXI@Z
+MOVE	01215a70	agree_unverified	->	agree_std	1	??0CCodaFrame@@QAE@KK@Z
+MOVE	01215a78	agree_unverified	->	agree_std	1	??0CCodaFrame@@QAE@KK@Z
+MOVE	01215a80	agree_unverified	->	agree_std	1	??0CCodaFrame@@QAE@KK@Z
+MOVE	01215aa0	standin	->	agree_std	1	??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+MOVE	01215ac0	standin	->	agree_std	1	??0?$PKCMailbox@PAVCCodaFrame@@@@QAE@PAV?$PKCQueue@PAVCCodaFrame@@@@J@Z
+MOVE	01215ae0	agree_unverified	->	agree_std	1	?Send@?$PKCMailbox@PAVCCodaFrame@@@@QAEJPBQAVCCodaFrame@@@Z
+MOVE	01215b00	agree_unverified	->	agree_std	1	?GetCount@?$PKCMailbox@PAVCCodaFrame@@@@QAEJXZ
+MOVE	01215b20	agree_unverified	->	agree_std	1	??0CLockedRingBuffer@@QAE@J@Z
+MOVE	01215b40	standin	->	agree_std	1	??1CLockedRingBuffer@@QAE@XZ
+MOVE	01215b9a	standin	->	agree_std	1	??1CCodaFrameStreamer@@UAE@XZ
+MOVE	01215ba2	standin	->	agree_std	1	??1CCodaFrameStreamer@@UAE@XZ
+MOVE	01215bad	standin	->	agree_std	1	??1CCodaFrameStreamer@@UAE@XZ
+MOVE	01215bb8	standin	->	agree_std	1	??1CCodaFrameStreamer@@UAE@XZ
+MOVE	01215bc3	standin	->	agree_std	1	??1CCodaFrameStreamer@@UAE@XZ
+MOVE	01215bcb	standin	->	agree_std	1	??1CCodaFrameStreamer@@UAE@XZ
+MOVE	01215bdd	standin	->	agree_std	1	??0CCodaFrameStreamer@@QAE@KJKKM@Z
+MOVE	01215be5	standin	->	agree_std	1	??0CCodaFrameStreamer@@QAE@KJKKM@Z
+MOVE	01215bf0	standin	->	agree_std	1	??0CCodaFrameStreamer@@QAE@KJKKM@Z
+MOVE	01215bfb	standin	->	agree_std	1	??0CCodaFrameStreamer@@QAE@KJKKM@Z
+MOVE	01215c06	standin	->	agree_std	1	??0CCodaFrameStreamer@@QAE@KJKKM@Z
+MOVE	01215c0e	standin	->	agree_std	1	??0CCodaFrameStreamer@@QAE@KJKKM@Z
+MOVE	01215c19	standin	->	agree_std	1	??0CCodaFrameStreamer@@QAE@KJKKM@Z
+MOVE	01215c30	standin	->	agree_std	1	?Push@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEJPBQAVCCodaFrame@@@Z
+MOVE	01215c50	standin	->	agree_std	1	?Pop@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEPAVCCodaFrame@@XZ
+MOVE	01215c70	standin	->	agree_std	1	?Receive@?$PKCMailbox@PAVCCodaFrame@@@@QAEPAVCCodaFrame@@XZ
+MOVE	01215c78	standin	->	agree_std	1	?Receive@?$PKCMailbox@PAVCCodaFrame@@@@QAEPAVCCodaFrame@@XZ
+MOVE	012b80ac	split_unknown	->	agree_descriptive	1	
+MOVE	012b80c8	agree_unverified	->	agree_descriptive	1	
+MOVE	012b8138	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

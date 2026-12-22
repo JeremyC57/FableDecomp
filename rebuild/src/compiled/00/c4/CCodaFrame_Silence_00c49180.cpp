@@ -10,17 +10,11 @@
 #include <string.h>
 #pragma intrinsic(memset)
 
-struct CCodaFrame {
-    unsigned long m_channels;                   // +0x00
-    unsigned long m_samples;                    // +0x04 capacity in samples per channel
-    unsigned long m_validSamples;               // +0x08
-    unsigned long m_position;                   // +0x0c
-    short*        m_pData;                      // +0x10 interleaved 16-bit PCM
-    void Silence();
-};
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+#include "libpk/CCodaFrameStreamer.h"
 
 void CCodaFrame::Silence()
 {
-    memset(m_pData, 0, m_channels * m_samples * sizeof(short));
-    m_validSamples = m_samples;
+    memset(m_pData, 0, m_channels * m_capacity * sizeof(short));
+    m_samples = m_capacity;
 }

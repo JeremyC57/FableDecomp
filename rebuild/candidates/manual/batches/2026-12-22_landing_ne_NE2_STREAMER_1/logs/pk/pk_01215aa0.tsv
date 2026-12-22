@@ -1,0 +1,5 @@
+# leaf ??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L516
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$PKCMailbox@PAVCCodaFrame@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitMailboxDestructor@?A0x60a02f65@@YAXPAV?$PKCMailbox@PAVCCodaFrame@@@@@Z

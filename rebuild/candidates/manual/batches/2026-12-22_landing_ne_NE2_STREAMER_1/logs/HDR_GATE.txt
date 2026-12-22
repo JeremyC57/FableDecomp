@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/c4/CBase_CBase_00c493e0_test.cpp: new local class CProbe (no shared header)
+NOTE	rebuild/tests/00/c4/CVtable012b80ac_ScalarDeletingDestructor_00c493f0_test.cpp: new local class CProbe (no shared header)
+NOTE	rebuild/tests/00/c4/CMailboxQueue_ProcessMessage_00c49b90_test.cpp: new local class CQueue (no shared header)
+NOTE	rebuild/tests/00/c4/CVStatueMasterScript_GetAngleBasedOnTimeOfDay_00c49c30_test.cpp: new local class CQueue (no shared header)
+NOTE	rebuild/tests/00/c4/unattributed_GetResult00c49ff0_00c49ff0_test.cpp: new local class CQueue (no shared header)

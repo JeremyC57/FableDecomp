@@ -1,0 +1,5 @@
+# leaf ?Pop@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEPAVCCodaFrame@@XZ  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+EQ	EQ	00c49fe0	b,c	pickany	12	12	y	y	?OldestIndex@?$PKCStaticQueue@PAVCCodaFrame@@@@QAEHXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L573
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Pop@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEPAVCCodaFrame@@XZ

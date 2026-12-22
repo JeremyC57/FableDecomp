@@ -1,9 +1,13 @@
-struct Sub; extern void __fastcall sub_00c49ff0(Sub* p);
-// Leaf: ?CallMemberAndCount_00c49640@S@@QAEXXZ
-// Name: CallMemberAndCount_00c49640 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (CallMemberAndCount) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token S is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct S { char pad[0x70]; int cnt; void CallMemberAndCount_00c49640(); };
-void S::CallMemberAndCount_00c49640(){ sub_00c49ff0((Sub*)((char*)this+0x1c)); this->cnt++; }
+// CCodaFrameStreamer::GetFrame() -- slot 3: wait for a free frame, count it as handed out and return it.
+// Leaf: ?GetFrame@CCodaFrameStreamer@@UAEPAVCCodaFrame@@XZ
+// Class: CCodaFrameStreamer of libpk/CCodaFrameStreamer.h, table 0x012B8138; its trace strings name .\CCodaFrameStreamer.cpp. Member names are descriptive.
+// SubmitFrame 0x00C49470 checks and lowers the same count (+0x70) when the frame comes back.
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+#include "libpk/CCodaFrameStreamer.h"
+
+CCodaFrame* CCodaFrameStreamer::GetFrame()
+{
+    CCodaFrame* frame = m_freeFrames.Receive();
+    ++m_framesOut;
+    return frame;
+}

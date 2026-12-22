@@ -1,0 +1,5 @@
+# leaf ?Take@?$PKCStaticQueue@W4CUnprovenStaticQueueWord_00C49E30@@@@UAE?AW4CUnprovenStaticQueueWord_00C49E30@@XZ  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	y	y	?OldestIndex@?$PKCStaticQueue@W4CUnprovenStaticQueueWord_00C49E30@@@@QAEHXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L407
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Take@?$PKCStaticQueue@W4CUnprovenStaticQueueWord_00C49E30@@@@UAE?AW4CUnprovenStaticQueueWord_00C49E30@@XZ

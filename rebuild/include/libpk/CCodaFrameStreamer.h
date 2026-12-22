@@ -1,8 +1,10 @@
 #ifndef FABLE_LIBPK_CCODAFRAMESTREAMER_H
 #define FABLE_LIBPK_CCODAFRAMESTREAMER_H
 #ifdef FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
-#include "libpk/PKCCriticalSection.h"
-#include "libpk/PKCSemaphore.h"
+#ifndef FABLE_RETAIL_PKCMAILBOX_TEMPLATE
+#define FABLE_RETAIL_PKCMAILBOX_TEMPLATE
+#endif
+#include "libpk/PKCMailbox.h"
 // Identity: native source-file traces CCodaFrame.cpp and CCodaFrameStreamer.cpp.
 // No original libpk PDB names exist in either supplied PDB or the CODA SDK.
 // Member and operation names below are descriptive unless separately documented.
@@ -10,38 +12,29 @@
 // The C491D0 getter and SubmitFrame's PCM byte count corroborate the data type.
 class CCodaFrame {
 public:
+#ifdef FABLE_RETAIL_CCODAFRAMESTREAMER_CONSTRUCTOR
+ CCodaFrame(unsigned long channels,unsigned long samples); // 0x00C491E0
+#endif
+#ifdef FABLE_RETAIL_CCODAFRAMESTREAMER_DESTRUCTOR
+ ~CCodaFrame(); // 0x00C491B0
+#endif
+ void Silence(); // 0x00C49180
  unsigned long m_channels,m_capacity,m_samples;
  void* m_hBuffer;
  short* m_pData;
  short* GetData();
 };
-// Layout: C49E00 allocates capacity*4 bytes; C49E30/C49F10 access the pointer queue.
-// Four slots at12b80c8: Pop, Push, GetCount, IsFull. Descriptive template operations.
-template<class T> class PKCStaticQueue {
-public:
- PKCStaticQueue(long capacity);
- virtual T Pop();
- virtual void Push(const T*);
- virtual long GetCount();
- virtual long IsFull();
- unsigned long m_capacity;
- T* m_pSlots;
- unsigned long m_used,m_writeIndex;
-};
-// Layout: C49B30 constructs the section at0, stores queue+18 and semaphore+1c.
-// C49B90 locks, tests the queue's slot3, signals and calls slot1. The existing
-// CMailboxQueue binding denotes this distinct concrete mailbox, not C4BC20.
-class CMailboxQueue {
-public:
- CMailboxQueue(void* queue,long capacity);
- PKCCriticalSection m_criticalSection;
- PKCStaticQueue<CCodaFrame*>* m_pQueue;
- PKCSemaphore m_semaphore;
- long ProcessMessage(void* message);
-};
+// The free frames wait in a PKCStaticQueue<CCodaFrame*> (table 012b80c8) behind a PKCMailbox<CCodaFrame*>:
+// constructor C49B30, Receive C49FF0, Send C49B90, GetCount C49C30.
 // Layout: C49D50 guards this, reads capacity+18, slots+1c, count+20, tail+24.
 class CLockedRingBuffer {
 public:
+#ifdef FABLE_RETAIL_CCODAFRAMESTREAMER_CONSTRUCTOR
+ CLockedRingBuffer(long capacity); // 0x00C49C90
+#endif
+#if defined(FABLE_RETAIL_CCODAFRAMESTREAMER_CONSTRUCTOR) || defined(FABLE_RETAIL_CCODAFRAMESTREAMER_DESTRUCTOR)
+ ~CLockedRingBuffer(); // 0x00C49D00
+#endif
  PKCCriticalSection m_criticalSection;
  long m_capacity;
  CCodaFrame** m_pSlots;
@@ -56,9 +49,21 @@ public:
  long GetHeadIndex(); // 0x00C49DD0
 #endif
 };
+// Table 012b80ac: six pure slots and the destructor 00c493f0. The streamer's constructor and destructor store it, and
+// CInstance::Update 00c38d60 drives its streamer through these slots. Descriptive name.
+class CFrameStreamer {
+public:
+ virtual void SubmitFrame(CCodaFrame* frame)=0;
+ virtual long GetFreeFrameCount()=0;
+ virtual long GetQueuedFrameCount()=0;
+ virtual CCodaFrame* GetFrame()=0;
+ virtual long GetSampleRate()=0;
+ virtual void SetSourceVolume(float volume)=0;
+ virtual ~CFrameStreamer() { }
+};
 // Layout: C49820 initializes all members, C49650 destroys the same members.
 // Seven slots at12b8138; the destructor is last, not first.
-class CCodaFrameStreamer {
+class CCodaFrameStreamer : public CFrameStreamer {
 public:
  CCodaFrameStreamer(unsigned long channels,long rate,unsigned long frames,unsigned long frameSamples,float volume);
 #ifdef FABLE_RETAIL_CCODAFRAMESTREAMER_ONFRAMEDONE
@@ -74,7 +79,7 @@ public:
  virtual ~CCodaFrameStreamer();
  void* m_pSource;
  PKCStaticQueue<CCodaFrame*> m_freeQueue;
- CMailboxQueue m_freeFrames;
+ PKCMailbox<CCodaFrame*> m_freeFrames;
  unsigned long m_frames;
  long m_rate;
  unsigned long m_channels;

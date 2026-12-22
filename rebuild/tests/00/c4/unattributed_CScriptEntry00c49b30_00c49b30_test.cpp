@@ -1,10 +1,26 @@
+// Behaviour test for 0x00C49B30: the queue is kept, the semaphore starts at 0 out of the capacity; the row's own source is compiled in.
 #include <cstdio>
-static long g_z = 1; struct B { void* d; B() : d(0) {} ~B() {} }; struct M { void* d; M(long z, void* v) : d(v) { g_z = z; } };
-struct X : B { unsigned char pad[0x14]; void* f; M m; X(void* a, void* b) : B(), f(a), m(0, b) {} };
+#include <cstdlib>
+#include <cstring>
+#include "../src/compiled/00/c4/unattributed_CScriptEntry00c49b30_00c49b30.cpp"
+
+PKCCriticalSection::PKCCriticalSection() { }
+static int g_sections = 0;                              // critical sections destroyed
+PKCCriticalSection::~PKCCriticalSection() { ++g_sections; }
+static long g_initial = -1, g_maximum = -1; static int g_waits = 0, g_signals = 0, g_closed = 0;
+PKCSemaphore::PKCSemaphore(long initialCount, long maximumCount) { g_initial = initialCount; g_maximum = maximumCount; m_hSemaphore = this; }
+PKCSemaphore::~PKCSemaphore() { ++g_closed; }
+void PKCSemaphore::Wait() { ++g_waits; }
+void PKCSemaphore::Release() { ++g_signals; }
 int main()
 {
-    int p, q; X x(&p, &q); if (x.f != &p || x.m.d != &q || g_z != 0) { std::printf("00c49b30_TEST FAIL\n"); return 1; }
-
-    std::printf("00c49b30_TEST PASS\n");
-    return 0;
+    int ok = 1;
+    {
+        PKCQueue<CCodaFrame*>* queue = (PKCQueue<CCodaFrame*>*)&ok;
+        PKCMailbox<CCodaFrame*> box(queue, 12);
+        if (box.m_pQueue != queue || g_initial != 0 || g_maximum != 12) ok = 0;
+    }
+    if (g_closed != 1 || g_sections != 1 || sizeof(PKCMailbox<CCodaFrame*>) != 0x20) ok = 0;
+    std::printf(ok ? "00c49b30_TEST PASS\n" : "00c49b30_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

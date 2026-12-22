@@ -1,11 +1,11 @@
-#include "rebuild_abi.h"
-// Leaf: IsFinished
-// CScriptModuleSelfTerminate::IsFinished @ 0x00c49620
-// push esi; esi=ecx; lea ecx,[esi+0x1c]; call helper; ecx=[esi+0x3c]; sub ecx,eax; eax=ecx; ret
-struct Sub1c;
-extern "C" long FABLE_FASTCALL FableCount_c49620(Sub1c *s);
-struct CScriptModuleSelfTerminate { char pad1c[0x1c]; char m_sub[0x20]; long m_target; long IsFinished(); };
-long CScriptModuleSelfTerminate::IsFinished()
+// CCodaFrameStreamer::GetQueuedFrameCount() -- slot 2: all frames less the free ones.
+// Leaf: ?GetQueuedFrameCount@CCodaFrameStreamer@@UAEJXZ
+// Class: CCodaFrameStreamer of libpk/CCodaFrameStreamer.h, table 0x012B8138; its trace strings name .\CCodaFrameStreamer.cpp. Member names are descriptive.
+// Was CScriptModuleSelfTerminate::IsFinished, a propagated label: the only reference is slot 2 of the table.
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+#include "libpk/CCodaFrameStreamer.h"
+
+long CCodaFrameStreamer::GetQueuedFrameCount()
 {
-    return m_target - FableCount_c49620((Sub1c*)&m_sub[0]);
+    return m_frames - m_freeFrames.GetCount();
 }

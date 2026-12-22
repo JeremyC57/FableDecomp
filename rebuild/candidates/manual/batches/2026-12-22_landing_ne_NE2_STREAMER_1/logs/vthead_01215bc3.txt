@@ -1,0 +1,3 @@
+??_7CCodaFrameStreamer_00c49650@@6B@ retail vftable not found
+??_7CStreamerBase_00c49650@@6B@ retail vftable not found
+GATE2 BAD

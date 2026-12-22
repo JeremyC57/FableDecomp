@@ -1,19 +1,40 @@
-#include <stdio.h>
-#include <string.h>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-extern char* _afxPchNil;typedef void(__fastcall* AssertHook)(const char*);extern AssertHook g_pfnAssertHook;
-class CString{public:char* m_pchData;CString():m_pchData(_afxPchNil){}~CString();CString& __fastcall operator<<(const char*);CString& __fastcall operator<<(long);};struct CDebugBreak{CDebugBreak();};
-enum CUnprovenStaticQueueWord_00C49E30{CUnprovenStaticQueueWord_00C49E30_UnprovenMin=-2147483647-1,CUnprovenStaticQueueWord_00C49E30_UnprovenMax=2147483647};
-template<class T>class CUnprovenStaticQueueInterface{public:virtual T Take()=0;virtual void Put(const T&)=0;virtual unsigned int Count()=0;virtual int IsFull()=0;};
-template<class T>class PKCStaticQueue:public CUnprovenStaticQueueInterface<T>{public:unsigned int Capacity;T* Entries;unsigned int Used,WriteIndex;virtual T Take();virtual void Put(const T&);virtual unsigned int Count(){return Used;}virtual int IsFull(){return Used>=Capacity;}
-#ifdef _MSC_VER
-__declspec(noinline)
-#endif
-int OldestIndex();};
-template<class T>int PKCStaticQueue<T>::OldestIndex(){int index=(int)(WriteIndex-Used);if(index<0)index+=Capacity;return index;}
-template<class T>T PKCStaticQueue<T>::Take(){if(!Used){{CString text;text << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCStaticQueue.h" << "(" << (long)67 << ") : " << "Nothing in this queue - you should have checked first!" << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}int index=OldestIndex();--Used;return Entries[index];}
-template CUnprovenStaticQueueWord_00C49E30 PKCStaticQueue<CUnprovenStaticQueueWord_00C49E30>::Take();
-template<class T>void PKCStaticQueue<T>::Put(const T&){}
-char* _afxPchNil=(char*)"";AssertHook g_pfnAssertHook;static int bad,logged,destroyed,broken;static char text[512];CString& CString::operator<<(const char* p){if(m_pchData==_afxPchNil)text[0]=0;strcat(text,p);m_pchData=text;return *this;}CString& CString::operator<<(long n){char b[32];sprintf(b,"%ld",n);return (*this)<<b;}CString::~CString(){++destroyed;}CDebugBreak::CDebugBreak(){if(destroyed!=broken+1)bad=1;++broken;}static void __fastcall Log(const char* p){++logged;if(strcmp(p,"d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCStaticQueue.h(67) : Nothing in this queue - you should have checked first!\n"))bad=1;}int main(){PKCStaticQueue<CUnprovenStaticQueueWord_00C49E30> queue;CUnprovenStaticQueueWord_00C49E30 values[3],input;for(int i=0;i<3;++i)values[i]=(CUnprovenStaticQueueWord_00C49E30)(100+i);input=(CUnprovenStaticQueueWord_00C49E30)900;queue.Capacity=3;queue.Entries=values;queue.Used=2;queue.WriteIndex=1;g_pfnAssertHook=Log;if(queue.Take()!=102||queue.Used!=1||queue.WriteIndex!=1)goto fail;if(logged||destroyed||broken||bad)goto fail;queue.Used=0;queue.WriteIndex=0;if(queue.Take()!=100||queue.Used!=0xFFFFFFFFU)goto fail;if(logged!=1||destroyed!=1||broken!=1||bad)goto fail;g_pfnAssertHook=0;queue.Used=0;queue.Take();if(logged!=1||destroyed!=2||broken!=2||bad)goto fail;puts("00c49f10_TEST PASS");return 0;fail:puts("00c49f10_TEST FAIL");return 1;}
+// Behaviour test for 0x00C49F10: the item at the oldest index is returned and counted off; an empty ring is traced; the row's own source is compiled in.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include "../src/compiled/00/c4/PKCStaticQueueCUnprovenStaticQueueWord00C49E30_Take_00c49f10.cpp"
+
+PKCCriticalSection::PKCCriticalSection() { }
+static int g_sections = 0;                              // critical sections destroyed
+PKCCriticalSection::~PKCCriticalSection() { ++g_sections; }
+static long g_initial = -1, g_maximum = -1; static int g_waits = 0, g_signals = 0, g_closed = 0;
+PKCSemaphore::PKCSemaphore(long initialCount, long maximumCount) { g_initial = initialCount; g_maximum = maximumCount; m_hSemaphore = this; }
+PKCSemaphore::~PKCSemaphore() { ++g_closed; }
+void PKCSemaphore::Wait() { ++g_waits; }
+void PKCSemaphore::Release() { ++g_signals; }
+static char g_empty[1] = { 0 }; char* _afxPchNil = g_empty;
+static char g_text[256]; static char g_said[256]; static int g_breaks = 0;
+CString::~CString() { }
+CString& __fastcall CString::operator<<(const char* text) { if (m_pchData == _afxPchNil) { g_text[0] = 0; m_pchData = g_text; } std::strcat(g_text, text); return *this; }
+CString& __fastcall CString::operator<<(long value) { std::sprintf(g_text + std::strlen(g_text), "%ld", value); return *this; }
+CDebugBreak::CDebugBreak() { ++g_breaks; }
+static void __fastcall Said(const char* text) { std::strcpy(g_said, text); }
+PFNASSERTHOOK g_pfnAssertHook = Said;
+template<class T> PKCStaticQueue<T>::PKCStaticQueue(long capacity) : m_capacity(capacity), m_pSlots(0), m_used(0), m_writeIndex(0) { }
+template<class T> PKCStaticQueue<T>::~PKCStaticQueue() { }
+template<class T> long PKCStaticQueue<T>::Push(const T*) { return 0; }
+template<class T> unsigned long PKCStaticQueue<T>::GetCount() { return 0; }
+template<class T> long PKCStaticQueue<T>::IsFull() { return 0; }
+int main()
+{
+    int ok = 1;
+    CCodaFrame* slots[3]; slots[0] = (CCodaFrame*)&slots[0]; slots[1] = (CCodaFrame*)&slots[1]; slots[2] = 0;
+    PKCStaticQueue<CCodaFrame*> ring(3); ring.m_pSlots = slots; ring.m_used = 2; ring.m_writeIndex = 0;      // the oldest of two is slot 1
+    if (ring.Pop() != slots[1] || ring.m_used != 1 || g_breaks != 0) ok = 0;
+    ring.m_writeIndex = 1;
+    if (ring.Pop() != slots[0] || ring.m_used != 0 || g_breaks != 0) ok = 0;
+    ring.Pop();
+    if (g_breaks != 1 || std::strcmp(g_said, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCStaticQueue.h(67) : Nothing in this queue - you should have checked first!\n") != 0) ok = 0;
+    std::printf(ok ? "00c49f10_TEST PASS\n" : "00c49f10_TEST FAIL\n");
+    return ok ? 0 : 1;
+}

@@ -1,0 +1,12 @@
+selection	2	2	same
+size	76	76	same
+value	0	0	same
+bytes	ade6e8e642acf3af4d4cb4c11fd55e08556a35ea	ade6e8e642acf3af4d4cb4c11fd55e08556a35ea	same
+relocs	6	6	same
+  reloc	+3	type 6	__ehhandler$??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+29	type 20	??1PKCSemaphore@@QAE@XZ
+  reloc	+38	type 20	??1PKCCriticalSection@@QAE@XZ
+  reloc	+44	type 6	__except_list
+IDENTICAL

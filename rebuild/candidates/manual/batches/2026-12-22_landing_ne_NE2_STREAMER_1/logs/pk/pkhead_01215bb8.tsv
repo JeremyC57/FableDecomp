@@ -1,0 +1,16 @@
+# leaf ??1CCodaFrameStreamer_00c49650@@UAE@XZ  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??1CFrameQueue_00c49650@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L514
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CFrameQueue_00c49650@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CStreamerBase_00c49650@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCStreamerBase_00c49650@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCFrame_00c49650@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L544
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L545
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L546
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L547
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L549
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L558
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CCodaFrameStreamer_00c49650@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCCodaFrameStreamer_00c49650@@UAEPAXI@Z

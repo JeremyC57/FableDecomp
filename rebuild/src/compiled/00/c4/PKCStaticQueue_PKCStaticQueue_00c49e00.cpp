@@ -12,35 +12,14 @@
 //   scheduled after the size push; one `xor eax,eax` serves both zero stores.
 void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22
 
-class CCodaFrame;                               // the GameCODA streamed frame (.\CCodaFrameStreamer.cpp)
-
-template<class T> class PKCQueue {              // the queue interface PKCMailbox drives (4 pure slots, no destructor slot)
-public:
-    virtual void Pop(T* item) = 0;              // slot 0
-    virtual long Push(const T* item) = 0;       // slot 1
-    virtual unsigned long GetCount() = 0;       // slot 2
-    virtual long IsFull() = 0;                  // slot 3
-};
-
-template<class T> class PKCStaticQueue : public PKCQueue<T> {   // 0x14 bytes (libpk PKCStaticQueue.h)
-public:
-    PKCStaticQueue(long capacity);              // 0x00C49E00
-    virtual void Pop(T* item);                  // slot 0 (0x00C49F10)
-    virtual long Push(const T* item);           // slot 1 (0x00C49E30)
-    virtual unsigned long GetCount();           // slot 2 (0x00C49B10)
-    virtual long IsFull();                      // slot 3 (0x00C49B20)
-    long m_capacity;                            // +0x04
-    T*   m_pRecords;                            // +0x08
-    long m_count;                               // +0x0c
-    long m_head;                                // +0x10
-    ~PKCStaticQueue();                          // 0x00C49AF0 (non-virtual: no destructor slot)
-};
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+#include "libpk/CCodaFrameStreamer.h"
 
 template<class T> PKCStaticQueue<T>::PKCStaticQueue(long capacity)
     : m_capacity(capacity),
-      m_pRecords(new T[capacity]),
-      m_count(0),
-      m_head(0)
+      m_pSlots(new T[capacity]),
+      m_used(0),
+      m_writeIndex(0)
 {
 }
 

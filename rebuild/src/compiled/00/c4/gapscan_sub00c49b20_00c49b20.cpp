@@ -1,17 +1,9 @@
-// Leaf: ?CompareMembersGreaterEqual_00c49b20@T@@QAEHXZ
-// Name: CompareMembersGreaterEqual_00c49b20 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (CompareMembersGreaterEqual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// `return this->[0xc] >= this->[0x4];` (unsigned: cmp / sbb / inc).
-#pragma pack(push,1)
-struct T {
-    char pad_0[0x4];
-    unsigned int f_4;
-    char pad_8[0x4];
-    unsigned int f_c;
-    int CompareMembersGreaterEqual_00c49b20();
-};
-#pragma pack(pop)
-int T::CompareMembersGreaterEqual_00c49b20() { return this->f_c >= this->f_4; }
+// PKCStaticQueue<CCodaFrame*>::IsFull() -- slot 3: has the count reached the capacity?
+// Leaf: ?IsFull@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEJXZ
+// Class: PKCStaticQueue<CCodaFrame*> of libpk/PKCStaticQueue.h, table 0x012B80C8; descriptive (no PDB covers libpk).
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+#include "libpk/CCodaFrameStreamer.h"
+
+template<class T> long PKCStaticQueue<T>::IsFull() { return m_used >= m_capacity; }
+
+template long PKCStaticQueue<CCodaFrame*>::IsFull();

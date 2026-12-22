@@ -1,0 +1,6 @@
+# leaf ?GetResult@PKCMailbox@@QAEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L604
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L605
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetResult@PKCMailbox@@QAEKXZ

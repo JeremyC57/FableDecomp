@@ -1,18 +1,16 @@
-struct CAIStateGroup_HoverHornetQueen
-{
-    void* vfptr_unused_00;
-    long m_circleTotal_04;
-    long ScriptAIPriority;
-    long m_circleMax_0c;
-    long m_circleCur_10;
+// PKCStaticQueue<CCodaFrame*>::OldestIndex() -- the write index minus the count, wrapped by the capacity.
+// Leaf: ?OldestIndex@?$PKCStaticQueue@PAVCCodaFrame@@@@QAEHXZ
+// Class: PKCStaticQueue<CCodaFrame*> of libpk/PKCStaticQueue.h, table 0x012B80C8; descriptive (no PDB covers libpk).
+// Called by Pop 0x00C49F10. Was CAIStateGroup_HoverHornetQueen::GetNextCirclePoint_g, a propagated label.
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+#include "libpk/CCodaFrameStreamer.h"
 
-    long __fastcall GetNextCirclePoint_g();
-};
-
-long __fastcall CAIStateGroup_HoverHornetQueen::GetNextCirclePoint_g()
+template<class T> int PKCStaticQueue<T>::OldestIndex()
 {
-    long result = m_circleCur_10 - m_circleMax_0c;
-    if (result < 0)
-        result += m_circleTotal_04;
-    return result;
+    int index = (int)(m_writeIndex - m_used);
+    if (index < 0)
+        index += m_capacity;
+    return index;
 }
+
+template int PKCStaticQueue<CCodaFrame*>::OldestIndex();

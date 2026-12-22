@@ -9,12 +9,11 @@
 // Flags: /EHsc
 #define FABLE_RETAIL_PKCMAILBOX_BUFFEREDREADER_PASS23
 #define FABLE_RETAIL_PKCBUFFEREDREADER_RETURN_CONTEXT_PASS23
-#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
 #include "libpk/PKCMailbox.h"
-#include "libpk/CCodaFrameStreamer.h"
+#include "libpk/PKCStaticQueue.h"
 #include "libpk/PKCProtectionInstance.h"
 #include "engine/CString.h"
 

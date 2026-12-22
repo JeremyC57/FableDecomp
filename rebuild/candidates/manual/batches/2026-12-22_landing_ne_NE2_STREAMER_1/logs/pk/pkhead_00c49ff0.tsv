@@ -1,0 +1,5 @@
+# leaf ?GetResult@CMailbox_00c49ff0@@QAEPAXXZ  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L395
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L396
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetResult@CMailbox_00c49ff0@@QAEPAXXZ

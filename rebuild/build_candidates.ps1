@@ -32958,7 +32958,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49fe0'
-        Module = 'CAIStateGroup_HoverHornetQueen'
+        Module = 'PKCStaticQueue<CCodaFrame *>'
         Source = '00/c4/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointg_00c49fe0.cpp'
         TestSource = '00/c4/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointg_00c49fe0_test.cpp'
         PassPattern = 'HOVERHORNET_QUEEN_CIRCLE_OK'
@@ -35279,7 +35279,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49640'
-        Module = 'CVtable_012b8138'
+        Module = 'CCodaFrameStreamer'
         Source = '00/c4/CTCTrophy_OnShowTrophyInitialise_00c49640.cpp'
         TestSource = '00/c4/CTCTrophy_OnShowTrophyInitialise_00c49640_test.cpp'
         PassPattern = '00c49640_TEST PASS'
@@ -40833,7 +40833,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49620'
-        Module = 'CVtable_012b8138'
+        Module = 'CCodaFrameStreamer'
         Source = '00/c4/CScriptModuleSelfTerminateBase_IsFinished_00c49620.cpp'
         TestSource = '00/c4/CScriptModuleSelfTerminateBase_IsFinished_00c49620_test.cpp'
         PassPattern = 'IF_c49620_OK'
@@ -44270,7 +44270,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c491b0'
-        Module = 'CLocalDetailCacheMap'
+        Module = 'CCodaFrame'
         Source = '00/c4/CLocalDetailCacheMap_CloseStaticMap_00c491b0.cpp'
         TestSource = '00/c4/CLocalDetailCacheMap_CloseStaticMap_00c491b0_test.cpp'
         PassPattern = '00c491b0_TEST PASS'
@@ -82530,16 +82530,17 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49ac0'
-        Module = '_global'
+        Module = 'CCodaFrame'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c49ac0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c49ac0_test.cpp'
         PassPattern = 'PASS_00c49ac0'
     }
     [pscustomobject]@{
         Address = '00c4a170'
-        Module = 'CVtable_012b8138'
+        Module = 'CCodaFrameStreamer'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c4a170.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c4a170_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c4a170'
     }
     [pscustomobject]@{
@@ -107414,14 +107415,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49410'
-        Module = '_gapscan'
+        Module = 'CCodaFrameStreamer'
         Source = '00/c4/gapscan_sub00c49410_00c49410.cpp'
         TestSource = '00/c4/gapscan_sub00c49410_00c49410_test.cpp'
         PassPattern = 'PASS_00c49410'
     }
     [pscustomobject]@{
         Address = '00c49b10'
-        Module = '_gapscan'
+        Module = 'PKCStaticQueue<CCodaFrame *>'
         Source = '00/c4/gapscan_sub00c49b10_00c49b10.cpp'
         TestSource = '00/c4/gapscan_sub00c49b10_00c49b10_test.cpp'
         PassPattern = 'PASS_00c49b10'
@@ -117384,7 +117385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49b20'
-        Module = '_gapscan'
+        Module = 'PKCStaticQueue<CCodaFrame *>'
         Source = '00/c4/gapscan_sub00c49b20_00c49b20.cpp'
         TestSource = '00/c4/gapscan_sub00c49b20_00c49b20_test.cpp'
         PassPattern = 'PASS_00c49b20'
@@ -122551,7 +122552,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c493e0'
-        Module = '_global'
+        Module = 'CFrameStreamer'
         Source = '00/c4/CBase_CBase_00c493e0.cpp'
         TestSource = '00/c4/CBase_CBase_00c493e0_test.cpp'
         PassPattern = 'PASS_00c493e0'
@@ -139837,7 +139838,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c493f0'
-        Module = 'CVtable_012b80ac'
+        Module = 'CFrameStreamer'
         Source = '00/c4/CVtable012b80ac_ScalarDeletingDestructor_00c493f0.cpp'
         TestSource = '00/c4/CVtable012b80ac_ScalarDeletingDestructor_00c493f0_test.cpp'
         PassPattern = '00c493f0_TEST PASS'
@@ -159705,7 +159706,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49a70'
-        Module = '_unattributed'
+        Module = 'PKCMailbox<CCodaFrame *>'
         Source = '00/c4/unattributed_CPair00c49a70_00c49a70.cpp'
         TestSource = '00/c4/unattributed_CPair00c49a70_00c49a70_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159833,7 +159834,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49b30'
-        Module = '_unattributed'
+        Module = 'PKCMailbox<CCodaFrame *>'
         Source = '00/c4/unattributed_CScriptEntry00c49b30_00c49b30.cpp'
         TestSource = '00/c4/unattributed_CScriptEntry00c49b30_00c49b30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159929,7 +159930,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49c30'
-        Module = 'CV_StatueMasterScript'
+        Module = 'PKCMailbox<CCodaFrame *>'
         Source = '00/c4/CVStatueMasterScript_GetAngleBasedOnTimeOfDay_00c49c30.cpp'
         TestSource = '00/c4/CVStatueMasterScript_GetAngleBasedOnTimeOfDay_00c49c30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182241,7 +182242,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49b90'
-        Module = 'CMailboxQueue'
+        Module = 'PKCMailbox<CCodaFrame *>'
         Source = '00/c4/CMailboxQueue_ProcessMessage_00c49b90.cpp'
         TestSource = '00/c4/CMailboxQueue_ProcessMessage_00c49b90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185565,7 +185566,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49d00'
-        Module = '_unattributed'
+        Module = 'CLockedRingBuffer'
         Source = '00/c4/unattributed_SPair00c49d00_00c49d00.cpp'
         TestSource = '00/c4/unattributed_SPair00c49d00_00c49d00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187040,7 +187041,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49c90'
-        Module = 'CLocalDetailPrimitiveRepeatedMesh'
+        Module = 'CLockedRingBuffer'
         Source = '00/c4/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00c49c90.cpp'
         TestSource = '00/c4/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00c49c90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194318,7 +194319,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49ff0'
-        Module = '_unattributed'
+        Module = 'PKCMailbox<CCodaFrame *>'
         Source = '00/c4/unattributed_GetResult00c49ff0_00c49ff0.cpp'
         TestSource = '00/c4/unattributed_GetResult00c49ff0_00c49ff0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -211248,7 +211249,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49420'
-        Module = 'CCodaPlayback_00c49420'
+        Module = 'CCodaFrameStreamer'
         Source = '00/c4/CCodaPlayback00c49420_SetSourceVolume_00c49420.cpp'
         TestSource = '00/c4/CCodaPlayback00c49420_SetSourceVolume_00c49420_test.cpp'
         PassPattern = '00c49420_TEST PASS'
@@ -360257,7 +360258,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49e30'
-        Module = 'PKCStaticQueue<CUnprovenStaticQueueWord_00C49E30>'
+        Module = 'PKCStaticQueue<CCodaFrame *>'
         Source = '00/c4/PKCStaticQueueCUnprovenStaticQueueWord00C49E30_Put_00c49e30.cpp'
         TestSource = '00/c4/PKCStaticQueueCUnprovenStaticQueueWord00C49E30_Put_00c49e30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -360273,7 +360274,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49f10'
-        Module = 'PKCStaticQueue<CUnprovenStaticQueueWord_00C49E30>'
+        Module = 'PKCStaticQueue<CCodaFrame *>'
         Source = '00/c4/PKCStaticQueueCUnprovenStaticQueueWord00C49E30_Take_00c49f10.cpp'
         TestSource = '00/c4/PKCStaticQueueCUnprovenStaticQueueWord00C49E30_Take_00c49f10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -383515,7 +383516,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49820'
-        Module = 'CCodaFrameStreamer_00c49650'
+        Module = 'CCodaFrameStreamer'
         Source = '00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp'
         TestSource = '00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -389299,7 +389300,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c49610'
-        Module = 'CCodaFrameStreamer_00c49650'
+        Module = 'CCodaFrameStreamer'
         Source = '00/c4/CCodaFrameStreamer00c49650_GetFreeFrameCount_00c49610.cpp'
         TestSource = '00/c4/CCodaFrameStreamer00c49650_GetFreeFrameCount_00c49610_test.cpp'
         PassPattern = '00c49610_TEST PASS'

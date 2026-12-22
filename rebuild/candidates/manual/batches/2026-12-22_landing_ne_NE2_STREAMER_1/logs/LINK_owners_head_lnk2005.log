@@ -1,0 +1,32 @@
+01214aaa.obj : error LNK2005: "public: void __thiscall CInstance::Update(unsigned long,unsigned long,unsigned long)" (?Update@CInstance@@QAEXKKK@Z) already defined in 00c38d60.obj
+01214ab5.obj : error LNK2005: "public: void __thiscall CInstance::Update(unsigned long,unsigned long,unsigned long)" (?Update@CInstance@@QAEXKKK@Z) already defined in 00c38d60.obj
+01214abd.obj : error LNK2005: "public: void __thiscall CInstance::Update(unsigned long,unsigned long,unsigned long)" (?Update@CInstance@@QAEXKKK@Z) already defined in 00c38d60.obj
+01215a70.obj : error LNK2005: "public: __thiscall CCodaFrame::CCodaFrame(unsigned long,unsigned long)" (??0CCodaFrame@@QAE@KK@Z) already defined in 00c491e0.obj
+01215a78.obj : error LNK2005: "public: __thiscall CCodaFrame::CCodaFrame(unsigned long,unsigned long)" (??0CCodaFrame@@QAE@KK@Z) already defined in 00c491e0.obj
+01215a80.obj : error LNK2005: "public: __thiscall CCodaFrame::CCodaFrame(unsigned long,unsigned long)" (??0CCodaFrame@@QAE@KK@Z) already defined in 00c491e0.obj
+01215aa0.obj : error LNK2005: "public: __thiscall CPair_00c49a70::~CPair_00c49a70(void)" (??1CPair_00c49a70@@QAE@XZ) already defined in 00c49a70.obj
+01215ac0.obj : error LNK2005: "public: __thiscall CScriptEntry_00c49b30::CScriptEntry_00c49b30(void *,void *)" (??0CScriptEntry_00c49b30@@QAE@PAX0@Z) already defined in 00c49b30.obj
+01215ae0.obj : error LNK2005: "public: long __thiscall CMailboxQueue::ProcessMessage(void *)" (?ProcessMessage@CMailboxQueue@@QAEJPAX@Z) already defined in 00c49b90.obj
+01215b00.obj : error LNK2005: "public: long __thiscall CV_StatueMasterScript::GetAngleBasedOnTimeOfDay(void)" (?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ) already defined in 00c49c30.obj
+01215b20.obj : error LNK2005: "public: __thiscall CFrameStack::CFrameStack(long)" (??0CFrameStack@@QAE@J@Z) already defined in 00c49c90.obj
+01215b40.obj : error LNK2005: "public: __thiscall SPair_00c49d00::~SPair_00c49d00(void)" (??1SPair_00c49d00@@QAE@XZ) already defined in 00c49d00.obj
+01215b80.obj : error LNK2005: "public: virtual void __thiscall CCodaFrameStreamer::SubmitFrame(class CCodaFrame *)" (?SubmitFrame@CCodaFrameStreamer@@UAEXPAVCCodaFrame@@@Z) already defined in 00c49470.obj
+01215b88.obj : error LNK2005: "public: virtual void __thiscall CCodaFrameStreamer::SubmitFrame(class CCodaFrame *)" (?SubmitFrame@CCodaFrameStreamer@@UAEXPAVCCodaFrame@@@Z) already defined in 00c49470.obj
+01215b9a.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer_00c49650::~CCodaFrameStreamer_00c49650(void)" (??1CCodaFrameStreamer_00c49650@@UAE@XZ) already defined in 00c49650.obj
+01215ba2.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer_00c49650::~CCodaFrameStreamer_00c49650(void)" (??1CCodaFrameStreamer_00c49650@@UAE@XZ) already defined in 00c49650.obj
+01215bad.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer_00c49650::~CCodaFrameStreamer_00c49650(void)" (??1CCodaFrameStreamer_00c49650@@UAE@XZ) already defined in 00c49650.obj
+01215bb8.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer_00c49650::~CCodaFrameStreamer_00c49650(void)" (??1CCodaFrameStreamer_00c49650@@UAE@XZ) already defined in 00c49650.obj
+01215bc3.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer_00c49650::~CCodaFrameStreamer_00c49650(void)" (??1CCodaFrameStreamer_00c49650@@UAE@XZ) already defined in 00c49650.obj
+01215bcb.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer_00c49650::~CCodaFrameStreamer_00c49650(void)" (??1CCodaFrameStreamer_00c49650@@UAE@XZ) already defined in 00c49650.obj
+01215bdd.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer_00c49650::CCodaFrameStreamer_00c49650(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer_00c49650@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215be5.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer_00c49650::CCodaFrameStreamer_00c49650(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer_00c49650@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215bf0.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer_00c49650::CCodaFrameStreamer_00c49650(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer_00c49650@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215bfb.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer_00c49650::CCodaFrameStreamer_00c49650(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer_00c49650@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215c06.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer_00c49650::CCodaFrameStreamer_00c49650(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer_00c49650@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215c0e.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer_00c49650::CCodaFrameStreamer_00c49650(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer_00c49650@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215c19.obj : error LNK2005: "public: __thiscall CCodaFrameStreamer_00c49650::CCodaFrameStreamer_00c49650(unsigned long,long,unsigned long,unsigned long,float)" (??0CCodaFrameStreamer_00c49650@@QAE@KJKKM@Z) already defined in 00c49820.obj
+01215c70.obj : error LNK2005: "public: void * __thiscall CMailbox_00c49ff0::GetResult(void)" (?GetResult@CMailbox_00c49ff0@@QAEPAXXZ) already defined in 00c49ff0.obj
+01215c78.obj : error LNK2005: "public: void * __thiscall CMailbox_00c49ff0::GetResult(void)" (?GetResult@CMailbox_00c49ff0@@QAEPAXXZ) already defined in 00c49ff0.obj
+01215c90.obj : error LNK2005: "public: class CCodaFrame * __thiscall CLockedRingBuffer::Pop(void)" (?Pop@CLockedRingBuffer@@QAEPAVCCodaFrame@@XZ) already defined in 00c4a0e0.obj
+01215e90.obj : error LNK2005: "public: unsigned long __thiscall PKCMailbox::GetResult(void)" (?GetResult@PKCMailbox@@QAEKXZ) already defined in 00c4bc80.obj
+01215e98.obj : error LNK2005: "public: unsigned long __thiscall PKCMailbox::GetResult(void)" (?GetResult@PKCMailbox@@QAEKXZ) already defined in 00c4bc80.obj

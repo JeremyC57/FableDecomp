@@ -1,10 +1,21 @@
+// Behaviour test for 0x00C49D00: the slots are freed, then the section goes; the row's own source is compiled in.
 #include <cstdio>
-static int g_r = 0, g_f = 0; static void __cdecl Rel(void*) { ++g_r; } struct F { unsigned char b[0x1c]; ~F() { ++g_f; } }; struct H { void* p; ~H() { Rel(p); } }; struct P { F f; H h; ~P() {} };
-static bool Check() { { P p; p.h.p = 0; } return g_r == 1 && g_f == 1; }
+#include <cstdlib>
+#include <cstring>
+#include "../src/compiled/00/c4/unattributed_SPair00c49d00_00c49d00.cpp"
 
+static void* Zeroed(unsigned long size) { return std::calloc(1, size); }   // no constructor: the members are set by hand
+PKCCriticalSection::PKCCriticalSection() { }
+static int g_sections = 0;                              // critical sections destroyed
+PKCCriticalSection::~PKCCriticalSection() { ++g_sections; }
+static void* g_freed = 0; static int g_early = 0;
+void __cdecl operator delete[](void* block) { g_freed = block; g_early = g_sections == 0; }
 int main()
 {
-    if (!Check()) { std::printf("00c49d00_TEST FAIL\n"); return 1; }
-    std::printf("00c49d00_TEST PASS\n");
-    return 0;
+    int ok = 1;
+    CLockedRingBuffer* ring = (CLockedRingBuffer*)Zeroed(sizeof(CLockedRingBuffer)); ring->m_pSlots = (CCodaFrame**)&ok;
+    ring->~CLockedRingBuffer();
+    if (g_freed != &ok || g_early != 1 || g_sections != 1) ok = 0;
+    std::printf(ok ? "00c49d00_TEST PASS\n" : "00c49d00_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

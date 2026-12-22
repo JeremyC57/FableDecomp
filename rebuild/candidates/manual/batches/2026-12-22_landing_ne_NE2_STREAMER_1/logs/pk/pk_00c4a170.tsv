@@ -1,0 +1,12 @@
+# leaf ??_GCCodaFrameStreamer@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c493e0	b,c	pickany	7	7	n	n	??1CFrameStreamer@@UAE@XZ
+EQ	EQ	00c493f0	b,c	pickany	31	31	n	n	??_GCFrameStreamer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CFrameStreamer@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	00c49a70	b,c	pickany	76	76	n	n	??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+EQ_AMBIG	NEQ	01215aa0	c	pickany	76	8	n	n	??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L551
+EQ	EQ	01215aa8	a2	static	10	-	n	n	__ehhandler$??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$PKCQueue@PAVCCodaFrame@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0?$PKCStaticQueue@PAVCCodaFrame@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	106	-	n	n	??0CCodaFrameStreamer@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	29	-	n	n	?EmitStreamerTable@?A0x01cfc11d@@YAXABVCCodaFrameStreamer@@@Z

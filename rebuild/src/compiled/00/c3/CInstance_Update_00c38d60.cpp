@@ -15,9 +15,9 @@
 //   (start flag, stop flag out, optional 8-byte format out), CheckFrameStreamer 0x00C388A0, Current 0x00C38AC0, Stop 0x00C38AF0,
 //   Final 0x00C38B10; the registry's Attach 0x00C483A0 (landed as CAIStateGroup_BirdFlyToFood_00c483a0::Update(SPair), a
 //   propagated label) and Detach 0x00C48560; CRampedParam_00c3a8f0::IsSettledAtZero 0x00C3A8F0 (tested as a bool: `test al,al`)
-//   and the ramp step 0x00C3A7D0; operator new 0x00BFEA1A / delete 0x00BFE9BC; CCodaFrameStreamer_00c49650 ctor 0x00C49820
+//   and the ramp step 0x00C3A7D0; operator new 0x00BFEA1A / delete 0x00BFE9BC; CCodaFrameStreamer ctor 0x00C49820
 //   (the landed definer's spelling); CCodaFrame::Silence 0x00C49180; streamer slots 0 (take a frame back), 2, 3 (free frame),
-//   4 (position), 6 (deleting dtor); the assert stream CString 0x00C0DEC0 / 0x00C0DF00 / 0x00C0BA40, CDebugBreak 0x00C16750,
+//   4 (sample rate), 6 (deleting dtor); the assert stream CString 0x00C0DEC0 / 0x00C0DF00 / 0x00C0BA40, CDebugBreak 0x00C16750,
 //   _afxPchNil, g_pfnLogSink_0143bb2c.
 // Shape: a `done`-flag loop around the switch (VC7.1 then jumps back to the state load instead of rotating the dispatch to the
 //   loop bottom), with explicit `done = true` cases 0 and 6 beside the default (so the table spans 0..6 with no `dec eax`);
@@ -39,24 +39,9 @@ struct CDebugBreak {
     CDebugBreak();                                          // 0x00C16750
 };
 
-struct CCodaFrame {
-    void Silence();                                         // 0x00C49180
-};
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+#include "libpk/CCodaFrameStreamer.h"
 struct SItem_00c38b20 { long m_0; long m_4; long m_8; };
-
-class CFrameStreamer { public:
-    virtual void Take(void* frame);                         // slot 0
-    virtual long IsReady();                                 // slot 1
-    virtual long IsPlaying();                               // slot 2
-    virtual CCodaFrame* GetFreeFrame();                     // slot 3
-    virtual long GetPosition();                             // slot 4
-    virtual void SetScale(float scale);                     // slot 5
-    virtual ~CFrameStreamer();                              // slot 6
-};
-class CCodaFrameStreamer_00c49650 : public CFrameStreamer { public:
-    unsigned char _body[0x70];
-    CCodaFrameStreamer_00c49650(unsigned long channels, long rate, unsigned long frames, unsigned long samples, float volume);   // 0x00C49820
-};
 
 struct SStreamFormat { unsigned long m_channels; long m_rate; };
 
@@ -123,7 +108,7 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
                 }
                 return;
             }
-            m_pFrameStreamer = new CCodaFrameStreamer_00c49650(format.m_channels, format.m_rate, frames, samples, m_scale);
+            m_pFrameStreamer = new CCodaFrameStreamer(format.m_channels, format.m_rate, frames, samples, m_scale);
             if (!m_pFrameStreamer) {
                 {
                     CString line;
@@ -144,9 +129,9 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
                 CDebugBreak();
             }
             for (unsigned long i = 0; i < prime; ++i) {
-                CCodaFrame* frame = m_pFrameStreamer->GetFreeFrame();
+                CCodaFrame* frame = m_pFrameStreamer->GetFrame();
                 frame->Silence();
-                m_pFrameStreamer->Take(frame);
+                m_pFrameStreamer->SubmitFrame(frame);
             }
             m_state = 2;
             break;
@@ -169,14 +154,14 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
                 m_state = 4;
                 m_registry.Detach(&m_d8);
             }
-            m_138.Advance(item, m_pFrameStreamer->GetPosition());
-            m_pFrameStreamer->Take(item);
+            m_138.Advance(item, m_pFrameStreamer->GetSampleRate());
+            m_pFrameStreamer->SubmitFrame(reinterpret_cast<CCodaFrame*>(item));
             break;
         }
         case 4:
             if (!m_d8.HasMessage())
                 return;
-            if (m_pFrameStreamer && m_pFrameStreamer->IsPlaying())
+            if (m_pFrameStreamer && m_pFrameStreamer->GetQueuedFrameCount())
                 return;
             Stop();
             if (m_pFrameStreamer) {

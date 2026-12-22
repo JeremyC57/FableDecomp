@@ -1,0 +1,28 @@
+orphan check: 24 symbols to census (--symbols)
+orphan check: 338 landed candidate objects
+orphan check: preprocessor cache 338 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 338 hits, 0 compiled ($S/orphan_cache)
+  ??0?$PKCMailbox@PAVCCodaFrame@@@@QAE@PAV?$PKCQueue@PAVCCodaFrame@@@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCodaFrameStreamer@@QAE@KJKKM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CLockedRingBuffer@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCodaFrame@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCodaFrameStreamer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFrameStreamer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLockedRingBuffer@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCodaFrame@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCodaFrameStreamer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFrameStreamer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCMailbox@PAVCCodaFrame@@@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFrame@CCodaFrameStreamer@@UAEPAVCCodaFrame@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFreeFrameCount@CCodaFrameStreamer@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetQueuedFrameCount@CCodaFrameStreamer@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSampleRate@CCodaFrameStreamer@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsFull@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OldestIndex@?$PKCStaticQueue@PAVCCodaFrame@@@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Pop@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEPAVCCodaFrame@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Push@?$PKCStaticQueue@PAVCCodaFrame@@@@UAEJPBQAVCCodaFrame@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@?$PKCMailbox@PAVCCodaFrame@@@@QAEPAVCCodaFrame@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Send@?$PKCMailbox@PAVCCodaFrame@@@@QAEJPBQAVCCodaFrame@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSourceVolume@CCodaFrameStreamer@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,3 +1,23 @@
+#if defined(FABLE_RETAIL_PKCMAILBOX_TEMPLATE) && !defined(FABLE_LIBPK_PKCMAILBOX_TEMPLATE_H)
+#define FABLE_LIBPK_PKCMAILBOX_TEMPLATE_H
+// PKCMailbox<T> -- a thread-safe front of a PKCQueue<T>. Identity: Receive's trace string names the file ("...\\libpk\\PKCMailbox.h",
+//   line 63, "the queue is out of step with the mailbox handler"); one body shape per item type. Names descriptive (no PDB, no RTTI).
+//   The destructor is the compiler's own: retail expands it in the owner's destructor and keeps one copy for the unwind code.
+// This and the untyped PKCMailbox below (one instance under its older model) cannot meet in one unit.
+#include "libpk/PKCCriticalSection.h"
+#include "libpk/PKCSemaphore.h"
+#include "libpk/PKCStaticQueue.h"
+template<class T> class PKCMailbox {            // 0x20 bytes
+public:
+    PKCMailbox(PKCQueue<T>* queue, long capacity);
+    T Receive();                                // waits for an item and takes it
+    long Send(const T* item);                   // 1 when the queue is full, else 0
+    long GetCount();
+    PKCCriticalSection m_lock;                  // +0x00
+    PKCQueue<T>* m_pQueue;                      // +0x18
+    PKCSemaphore m_available;                   // +0x1c counts the queued items
+};
+#endif
 #ifndef FABLE_LIBPK_PKCMAILBOX_H
 #define FABLE_LIBPK_PKCMAILBOX_H
 #ifdef FABLE_RETAIL_PKCMAILBOX_BUFFEREDREADER_PASS23

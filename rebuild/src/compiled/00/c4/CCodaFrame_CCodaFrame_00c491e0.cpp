@@ -20,17 +20,12 @@ class CString { public:                  // MFC-style string: one word, the shar
 struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
     CDebugBreak();                         // 0x00C16750
 };
-struct CCodaFrame {
-    unsigned long m_channels;                   // +0x00
-    unsigned long m_samples;                    // +0x04 capacity in samples per channel
-    unsigned long m_validSamples;               // +0x08
-    unsigned long m_position;                   // +0x0c
-    short*        m_pData;                      // +0x10 interleaved 16-bit PCM
-    CCodaFrame(unsigned long channels, unsigned long samples);
-};
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+#define FABLE_RETAIL_CCODAFRAMESTREAMER_CONSTRUCTOR
+#include "libpk/CCodaFrameStreamer.h"
 
 CCodaFrame::CCodaFrame(unsigned long channels, unsigned long samples)
-    : m_channels(channels), m_samples(samples), m_validSamples(0), m_position(0), m_pData(0)
+    : m_channels(channels), m_capacity(samples), m_samples(0), m_hBuffer(0), m_pData(0)
 {
     if (m_channels == 0) {
         {
@@ -41,7 +36,7 @@ CCodaFrame::CCodaFrame(unsigned long channels, unsigned long samples)
         }
         CDebugBreak();
     }
-    if (m_samples == 0) {
+    if (m_capacity == 0) {
         {
             CString line;
             line << ".\\CFrame.cpp" << "(" << 12L << ") : " << "Expecting frame to contain at least one sample!" << "\n";
@@ -50,7 +45,7 @@ CCodaFrame::CCodaFrame(unsigned long channels, unsigned long samples)
         }
         CDebugBreak();
     }
-    m_pData = new short[m_samples * m_channels];
+    m_pData = new short[m_capacity * m_channels];
     if (m_pData == 0) {
         {
             CString line;

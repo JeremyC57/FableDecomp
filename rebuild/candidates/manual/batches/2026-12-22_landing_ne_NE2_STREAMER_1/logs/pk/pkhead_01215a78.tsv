@@ -1,0 +1,6 @@
+# leaf ??0CCodaFrame@@QAE@KK@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L363
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L364
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L365
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CCodaFrame@@QAE@KK@Z
