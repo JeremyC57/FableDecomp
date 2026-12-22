@@ -2981,3 +2981,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   Please look at: (1) NOHOME_BOOK.tsv books the implicit CArray<unsigned char>::operator= at 0x0052AAB0, an unreferenced retail copy without a landed row; the wrong table line that bound the name to 0x005295B0 goes, and 0x005295B0 moves to agree_pdb.
   (2) One new PK_DEBT line: 0x009F03B0 has an uncalled copy of CCharString::operator< that differs from 0x009E6530, identical to the copy landed 0x009A80B0 has.
   (3) 0x0052C4B0 is ~CEntityRuntimePersistence (both PDBs); its landed name was a made-up class.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SELFLINES_1, tables only: 266 lines of self_symbols.tsv (142 new, 124 replaced) and one descriptive line; 10 tracker moves; no source, header, test, catalog or manifest change. Full gate PASS at 1ce12e7c12 with the new step 6b, kit_tests 124 rows, 0 not PASS.
+  B's separate review: each of the 266 symbols compared with the symbol the row's object defines (census of the present sources): 266 of 266 agree; 15 of them differ only in the anonymous-namespace hash, which depends on the build path.
+  Please look at: eight moves go from standin to split_unknown. Nothing gets worse: the callers bind another stand-in than the home defines, which the tracker could not see while the line was missing.
+  Left out: 49 lines (logs/LEFT_OUT.tsv), among them 11 real duplicates; B fixes those in B_SH_HIDDENDUP_2.
