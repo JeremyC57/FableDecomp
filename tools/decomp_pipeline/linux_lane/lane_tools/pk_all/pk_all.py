@@ -37,9 +37,13 @@ weak-external aliases (a slot's ??_E alias reaches the ??_G copy), so a virtual 
 vftable names reads reach=y. Without it the reach column is unchanged.
 (a11_db1f00, EXTRA_RULES 2026-12-18) --reach-stop=FILE (one symbol per line): reach still marks each listed copy, but does not walk on
 from it, so a copy reached only through a listed copy (land_check: this row's PK_DEBT copies) reads reach=n.
+(2026-12-22) EH unwind funclet rows: the row is a slice of the `$L` block of its parent's object, not the function the leaf names. When the
+row's source (rebuild/src/compiled/01/2x/*_<row>.cpp) states a `funclet block offset`, source a and the leaf references come from the
+relocations of that slice (verify_and_land.funclet_pairs, the slice the grader compares); before, the first block of the row's length was
+read, which gave false addresses for every row with two funclets of one length. --funclet still turns the leaf off altogether.
 Exit 0. With --tsv the same fields are tab-separated (no header).
 Run with python3 -I -B (reads Fable.exe; imports verify_and_land / reloc_identity read-only)."""
-import os, re, struct, sys, csv, collections, contextlib, io
+import os, re, struct, sys, csv, collections, contextlib, io, glob
 
 ROOT = os.environ.get('FABLE_ROOT', '/home/user/FableDecomp')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
@@ -176,6 +180,14 @@ def nohome_shape(nohome, s):
     m = {v for k, v in nohome.items() if '?A0x' in k and ANON_TOKEN.sub('?A0x@', k) == ANON_TOKEN.sub('?A0x@', s)}
     return m.pop() if len(m) == 1 else None
 
+def funclet_offset(row):
+    """The `funclet block offset` the row's source states, or None (not an EH funclet row)."""
+    a = f'{row:08x}'
+    for f in glob.glob(os.path.join(ROOT, 'rebuild', 'src', 'compiled', a[:2], a[2:4], f'*_{a}.cpp')):
+        m = re.search(r'funclet block offset (0x[0-9a-fA-F]+|\d+)', open(f, encoding='utf-8', errors='replace').read())
+        if m: return int(m.group(1), 0)
+    return None
+
 def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=None, overrides=None, merge_anon=False, fold_eg=False, nohome=None,
           reach_vtables=False, reach_stop=None):
     """Return dict(leaf=symbol|None, leaf_note=str, lines=[dict(...)])."""
@@ -207,7 +219,17 @@ def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=N
     addr = collections.defaultdict(dict)         # symbol -> {address: set(sources)}
     def add(sym, t, src): addr[sym].setdefault(t, set()).add(src)
     leaf_ok = False
-    if leafsym and use_leaf_relocs:
+    foff = funclet_offset(row) if leafsym and not row_length else None; fsyms = set()   # an EH funclet row: read its own slice
+    if foff is not None and use_leaf_relocs:
+        n = tables()[2].get(f'{row:08x}'); retail = rd(row, n) if n else None
+        try:
+            if retail is None: raise RuntimeError('row length or bytes unknown')
+            for off, k, s, t in V.funclet_pairs(obj, f'{row:08x}', retail, foff, None, leafsym):
+                fsyms.add(s)
+                if s in fns: add(s, t, 'a')
+            leaf_ok = True; note.append('EH funclet slice')
+        except Exception as ex: note.append(f'source a unavailable: funclet slice ({type(ex).__name__}: {ex})')
+    elif leafsym and use_leaf_relocs:
         n = row_length or tables()[2].get(f'{row:08x}')
         if not n: note.append('row length unknown: source a unavailable')
         else:
@@ -241,7 +263,7 @@ def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=N
     leafrefs = set()
     if leafsec is not None:
         lsec, l0, l1, _ = fns[leafsym]
-        leafrefs = {n for o, n, _ in relocs(lsec) if l0 <= o < l1}
+        leafrefs = {n for o, n, _ in relocs(lsec) if l0 <= o < l1} | fsyms
     graph = {}
     for s, (sec, a0, a1, cls) in fns.items():
         graph[s] = {n for o, n, _ in relocs(sec) if a0 <= o < a1 and n in fns}
