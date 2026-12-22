@@ -1,0 +1,51 @@
+diff -ru a/rebuild/include/engine/CHeroMarriageInfo.h b/rebuild/include/engine/CHeroMarriageInfo.h
+--- a/rebuild/include/engine/CHeroMarriageInfo.h	2026-12-21 23:51:26.123614582 +0000
++++ b/rebuild/include/engine/CHeroMarriageInfo.h	2026-12-22 00:03:54.083640622 +0000
+@@ -23,6 +23,11 @@
+     // EMarriageState (the row compares it with 5, 0x00683049). Same layout.
+     CHeroMarriageInfo() : WifeUID(0), MaritalHomeUID(0), State((EMarriageState)0), GayMarriage(false) { }
+ #endif
++#if defined(FABLE_RETAIL_CHEROMARRIAGEINFO_COPY_CTOR_BODY)
++    CHeroMarriageInfo(const CHeroMarriageInfo& other) : WifeUID(other.WifeUID), MaritalHomeUID(other.MaritalHomeUID), State(other.State), GayMarriage(other.GayMarriage) { }
++#elif defined(FABLE_RETAIL_CHEROMARRIAGEINFO_COPY_CTOR)
++    CHeroMarriageInfo(const CHeroMarriageInfo& other);
++#endif
+     unsigned __int64 WifeUID;                                // +0x00
+     unsigned __int64 MaritalHomeUID;                         // +0x08
+ #if defined(FABLE_RETAIL_CHEROMARRIAGEINFO_CTOR) || defined(FABLE_RETAIL_CHEROMARRIAGEINFO_STATE)
+diff -ru a/rebuild/include/engine/CTCHeroMorph.h b/rebuild/include/engine/CTCHeroMorph.h
+--- a/rebuild/include/engine/CTCHeroMorph.h	2026-12-21 23:51:26.163614584 +0000
++++ b/rebuild/include/engine/CTCHeroMorph.h	2026-12-22 00:21:20.649038016 +0000
+@@ -85,7 +85,14 @@
+     unsigned char _unmodelled_0c[0x10];
+ #endif
+     std::vector<CDefPointer<const CThingBaseDef> > Tattoos;
+-#ifdef FABLE_RETAIL_HERO_APPEARANCE_UPDATE_PASS30
++#ifdef FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
++    // Row 0x0071D7C0 AddTattoo(const CThing&) writes both: FrameTattoosChanged +0x34, Changed +0x3d (Ego_r.pdb members). No layout change.
++    unsigned char _unmodelled_28[0x0c];
++    long FrameTattoosChanged;
++    unsigned char _unmodelled_38[5];
++    bool Changed;
++    unsigned char _unmodelled_3e[2];
++#elif defined(FABLE_RETAIL_HERO_APPEARANCE_UPDATE_PASS30)
+     unsigned char _unmodelled_28[0x0c];
+     long FrameTattoosChanged;
+     unsigned char _unmodelled_38[8];
+diff -ru a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+--- a/rebuild/include/stlport/fable_containers.h	2026-12-21 23:51:26.221987887 +0000
++++ b/rebuild/include/stlport/fable_containers.h	2026-12-22 00:33:55.404525498 +0000
+@@ -3291,7 +3291,12 @@
+ template<class _RandomAccessIterator,class _Distance,class _Tp,class _Compare>
+ void __fastcall __adjust_heap(_RandomAccessIterator first,_Distance holeIndex,_Distance len,_Tp val,_Compare comp);
+ #endif
+-#if !defined(FABLE_RETAIL_STLP_HEAP)
++#if defined(FABLE_RETAIL_STLP_SORT_HEAP_POP_HEAP_DECL) && !defined(FABLE_RETAIL_STLP_HEAP)
++// Row 0x00BEF350 (sort_heap over pair<pair<long,long>,CEngineTextureDecal>): that TU calls __pop_heap out of line (0x00BEEDA0), so it is
++// only declared here; the body stays with its owner row.
++template<class _RandomAccessIterator,class _Tp,class _Compare,class _Distance>
++void __fastcall __pop_heap(_RandomAccessIterator first,_RandomAccessIterator last,_RandomAccessIterator result,_Tp val,_Compare comp,_Distance*);
++#elif !defined(FABLE_RETAIL_STLP_HEAP)
+ template<class _RandomAccessIterator,class _Tp,class _Compare,class _Distance>
+ inline void __pop_heap(_RandomAccessIterator first,_RandomAccessIterator last,_RandomAccessIterator result,_Tp val,_Compare comp,_Distance*) {
+     *result=*first;

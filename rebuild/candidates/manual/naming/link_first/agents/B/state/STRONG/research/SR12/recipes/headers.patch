@@ -1,0 +1,174 @@
+--- a/rebuild/include/engine/CAIStateGroup_TavernKeeper.h
++++ b/rebuild/include/engine/CAIStateGroup_TavernKeeper.h
+@@ -11,6 +11,10 @@
+ public:
+  bool GetPaymentFinishedMessage();
+  bool GetPaymentCancelledMessage();
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_GETPAYMENTREQUEST
++ // Opt-in: Ego_r.pdb / FableWin.pdb ?GetPaymentRequest@CAIStateGroup_TavernKeeper@@QAE_NXZ, public, out of line. Declaration only.
++ bool GetPaymentRequest();                                    // 0x009683A0
++#endif
+ #ifdef FABLE_RETAIL_TAVERN_FILL_JUG_PASS30
+  bool FillJug();
+ #endif
+--- a/rebuild/include/engine/CAttackHistoryCombo.h
++++ b/rebuild/include/engine/CAttackHistoryCombo.h
+@@ -16,6 +16,10 @@
+ #endif
+ class CAttackHistoryCombo {
+ public:
++#ifdef FABLE_RETAIL_CATTACKHISTORYCOMBO_ISCOMBOSUCCESS
++    // Opt-in (rows 0x006D7080 / 0x006D7120): both PDBs, public const. Declaration only. Needs FABLE_RETAIL_STLP_LIST.
++    bool IsComboSuccess(const std::list<std::pair<EDamageAttribute,long> >& history) const;   // 0x006D7080
++#endif
+     std::vector<std::pair<EAttackHistoryType,EDamageAttribute> > AttackCombo;   // +0x00
+     float Multiplier;                                                             // +0x0C
+ };
+--- a/rebuild/include/engine/CMemoryAllocatorFixedSize.h
++++ b/rebuild/include/engine/CMemoryAllocatorFixedSize.h
+@@ -18,6 +18,40 @@
+ class CMemoryAllocatorFixedSize : public CMemoryAllocatorBase {
+ protected:
+     class CMemoryAreaChunk;
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CHUNKS
++    // Retail opt-in: the two nested records (Ego_r.pdb: CMemoryArea 4 bytes, CMemoryAreaChunk 24 bytes) and the protected chunk-list
++    // methods (Ego_r.pdb / FableWin.pdb, IAE / IBE). Declarations only; retail bodies 0x00A65E70 .. 0x00A66450.
++    class CMemoryArea {
++    public:
++        unsigned char AreaID;                    // +0x00
++        unsigned char NextAreaID;                // +0x01 (0xff: none)
++        unsigned char PreviousAreaID;            // +0x02
++        unsigned char AllocatorID;               // +0x03
++        // PDB names (FableWin.pdb, QAEXE@Z); inline in retail.
++        FABLE_FORCEINLINE void SetNextAreaID(unsigned char id) { NextAreaID = id; }
++        FABLE_FORCEINLINE void SetPreviousAreaID(unsigned char id) { PreviousAreaID = id; }
++        // Descriptive (from the landed 0x00A662A0): the neighbouring area, or null for id 0xff.
++        FABLE_FORCEINLINE CMemoryArea* GetNext(unsigned long size) { return NextAreaID != 255 ? (CMemoryArea*)((char*)this + (NextAreaID - AreaID) * size) : 0; }
++        FABLE_FORCEINLINE CMemoryArea* GetPrevious(unsigned long size) { return PreviousAreaID != 255 ? (CMemoryArea*)((char*)this + (PreviousAreaID - AreaID) * size) : 0; }
++    };
++    class CMemoryAreaChunk {
++    public:
++        void*             ThisChunkMem;          // +0x00
++        long              NoAllocatedAreas;      // +0x04
++        CMemoryAreaChunk* PNextChunk;            // +0x08
++        CMemoryAreaChunk* PPreviousChunk;        // +0x0c
++        CMemoryArea*      PFirstFreeArea;        // +0x10
++        CMemoryArea*      PFirstAllocatedArea;   // +0x14
++    };
++    void RemoveChunkFromList(CMemoryAreaChunk* chunk);            // 0x00A65E70
++    void InsertChunkAtListHead(CMemoryAreaChunk* chunk);          // 0x00A65EC0
++    void InsertChunkAtListTail(CMemoryAreaChunk* chunk);          // 0x00A65F00
++    unsigned long InternalAlloc(unsigned long size, void** mem);  // 0x00A65F40
++    void DeleteChunk(CMemoryAreaChunk* chunk);                    // 0x00A66160
++    CMemoryAreaChunk* CreateChunk(void* mem);                     // 0x00A661D0
++    void Validate(CMemoryAreaChunk* chunk);                       // 0x00A66260
++    CMemoryAreaChunk* NewChunk();                                 // 0x00A663D0
++#endif
+     CMemoryAreaChunk* PFirstChunk;               // +0xc1c
+     CMemoryAreaChunk* PLastChunk;                // +0xc20
+     CMemoryAreaChunk* PCurrentAllocatorChunk;    // +0xc24
+--- a/rebuild/include/engine/CTCHeroExperience.h
++++ b/rebuild/include/engine/CTCHeroExperience.h
+@@ -44,6 +44,11 @@
+ class CHitParameters;
+ #endif
+ class CTCHeroExperience:public CTCBase{
++#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_GETATTACKVARIATIONMULTIPLIER
++private:
++    // Opt-in (row 0x006D7120): both PDBs, private const (ABEMXZ). Declaration only.
++    float GetAttackVariationMultiplier() const;                          // 0x006D7120
++#endif
+ #ifdef FABLE_RETAIL_BED_GLOBAL_UPDATE_PASS29
+ public: void ResetExperiencePickUpMultiplier();
+ #endif
+--- a/rebuild/include/engine/CTCTargetingPlayer.h
++++ b/rebuild/include/engine/CTCTargetingPlayer.h
+@@ -22,6 +22,11 @@
+ #include "engine/NPlayerTargeting.h"
+ #endif
+ class CTCTargetingPlayer : public CTCTargetingBase {
++#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET
++public:
++    // Opt-in (row 0x007A16F0): both PDBs, public. Declaration only.
++    void SetAsPickUpNewLockTarget();                                     // 0x008023A0
++#endif
+ #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+ public:
+     // Original public overrides in both complete PDB types; existing base slots.
+--- a/rebuild/include/engine/CTCWound.h
++++ b/rebuild/include/engine/CTCWound.h
+@@ -2,8 +2,29 @@
+ #define FABLE_ENGINE_CTCWOUND_H
+ // Original classes/signatures: both PDB type records in evidence/00839940.
+ #include "engine/CTCBase.h"
++#ifdef FABLE_RETAIL_CTCWOUND_CWOUND
++#include "engine/CWoundMorphs.h"
++class CTCTextureDecal;
++#endif
+ // Declared callable interface only; no instance is constructed or sized by this row.
+ class CTCWound:public CTCBase {public:
++#ifdef FABLE_RETAIL_CTCWOUND_CWOUND
++ // Retail opt-in: the nested wound record (Ego_r.pdb, 68 bytes) and its methods in the PDB spellings (Ego_r.pdb / FableWin.pdb:
++ // the strength getters and UpdateDecal protected, Update public). Declarations only.
++ class CWound {
++ public:
++  void Update(CTCTextureDecal& decals);                                                                       // 0x00757570
++ protected:
++  float GetWoundStrength() const;                                                                             // 0x007572D0
++  float GetScarStrength() const;                                                                              // 0x00757340
++  void UpdateDecal(CTCTextureDecal& decals,long& entry_id,long decal,long texture_index,float strength);      // 0x00757440
++  CWoundMorphs::CEntry Desc;                                                                                  // +0x00
++  unsigned long Duration;                                                                                     // +0x28
++  long WoundTextureDecalEntryID,WoundBumpDecalEntryID,ScarTextureDecalEntryID,ScarBumpDecalEntryID;           // +0x2C..+0x38
++  long MorphIndex;                                                                                            // +0x3C
++  bool Dead,HadUpdate;                                                                                        // +0x40 / +0x41
++ };
++#endif
+  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_WOUND;}
+  bool AddPossibleWoundGivenStrikePoint(const C3DVector&);
+ };
+--- a/rebuild/include/engine/NCameraModes_CPhysicsForceModelBase.h
++++ b/rebuild/include/engine/NCameraModes_CPhysicsForceModelBase.h
+@@ -139,6 +139,42 @@
+  }
+ #elif defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_CALLER_PASS30) || defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_DECL_PASS30) || defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_ATTRACTORS)
+  template<class T> FABLE_FORCE_SCAN_NOINLINE void UpdateScan(CPhysicsCollisionPointsObject& phys_obj,T& collision_objects,const C3DVector& origin,long test_type,float scale);
++#elif defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_WORLDMAP_SCAN_BODY)
++ // Opt-in (rows 0x008FC430 / 0x008FAC30 / 0x008FADB0): the retail body of ??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAE...
++ // (the landed 0x008FC430 text): one shared body, so the instance row and both callers emit the same pick-any copy.
++ template<class T> FABLE_FORCE_SCAN_NOINLINE void UpdateScan(CPhysicsCollisionPointsObject& points,T& container,const C3DVector& centre,long flags,float radius) {
++    unsigned long frame = CWorld::GetFrame();
++    long density = points.ScanDensity;
++    long step = frame % density;
++    TriggerFrame = frame;
++    float phase = (float)step / density;
++    if (TriggerFrame < frame + points.ScanDensity)
++    {
++        for (float theta = points.StartTheta; theta <= DELTA_NOTIONAL_ZERO + 0.5f; theta += points.DeltaTheta)
++        {
++            long count = (long)((1.0f - (theta - 0.25f) * (theta - 0.25f) * 14.3f) * points.ScanDensity);
++            if (frame % (points.ScanDensity / count) != 0)
++                continue;
++            std::list<std::pair<float, std::list<C3DVector> > >::iterator it = points.SmartPointList.begin();
++            bool found = false;
++            while (it != points.SmartPointList.end() && !found)
++            {
++                float ringTheta = (*it++).first;
++                if (ringTheta > theta - DELTA_NOTIONAL_ZERO && ringTheta < DELTA_NOTIONAL_ZERO + theta)
++                    found = true;
++            }
++            --it;
++            std::list<C3DVector>& ring = (*it).second;
++            if (ring.size() == (unsigned long)count)
++                ring.pop_front();
++            // the parentheses fix c2's scheduling region (see the row 0x008FC430)
++            C3DVector end = centre + UnitSet[2] * radius * ((cos(phase * 6.2831854820251465))) * (sin(theta * 6.2831854820251465))
++                                   + UnitSet[1] * radius * (sin(phase * 6.2831854820251465)) * (sin(theta * 6.2831854820251465))
++                                   + UnitSet[3] * radius * ((cos(theta * 6.2831854820251465)));
++            ring.push_back(end);
++        }
++    }
++ }
+ #else
+  template<class T> FABLE_FORCE_SCAN_NOINLINE void UpdateScan(CPhysicsCollisionPointsObject& phys_obj,T& collision_objects,const C3DVector& origin,long test_type,float scale) {
+   unsigned long wf=GetCameraManager().GetWorld().GetFrame();

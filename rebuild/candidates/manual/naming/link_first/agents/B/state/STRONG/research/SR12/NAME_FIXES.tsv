@@ -1,0 +1,38 @@
+address	landed	right name	evidence
+0049c9b0	?CTCCoopSpirit_ApplyMovementVector@@YIXPAVCTCCoopSpirit@@HPBVC3DVector@@@Z	?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z	own row: PDB spelling; body stores a C3DVector at CWorld+0x154 = GuildSealRecallPos (struct_layouts_egor)
+0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	own row: PDB spelling (private); symbol map P1 (cf,refx)
+005bc450	?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z	?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z	own row: PDB spelling; symbol map P2 (byt,ref)
+005bc99c	?CCategory_GetHighlightedItem@@YIJPBUCCategory@@@Z	?GetSelectedItem@CCategory@NInventory@@QBEJXZ	own row: PDB spelling; caller 005bca87 is IsItemSelected (compares its argument with the result)
+006d7080	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCAttackList@@@Z	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABV?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@@Z	own row: PDB spelling (both sets); walks a list of pair<EDamageAttribute,long> against the AttackCombo vector
+007572d0	?GetWoundStrength@CWound@@QBEMXZ	?GetWoundStrength@CWound@CTCWound@@IBEMXZ	own row: PDB spelling (protected nested class)
+00757340	?GetScarStrength@CWound@@QBEMXZ	?GetScarStrength@CWound@CTCWound@@IBEMXZ	own row: PDB spelling (protected nested class)
+00856780	?IsValidStrikeEventName@?A0x00b0161b@@YI_NABVCCharString@@AA_N111@Z	?IsValidStrikeEventName@?A0xad05d24c@@YI_NABVCCharString@@AA_N111@Z	own row: PDB name (Ego_r / FableWin anonymous-namespace function; only the per-TU hash differs, ruled one spelling)
+00969760	?WaitForMessageEvent@CAIStateGroupBase@@QAEJJABUCFilter_Bind2@@PAPBVCMessageEvent@@@Z	??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z	own row: PDB spelling in both PDBs; symbol map P1
+00a65e70	?DeleteChunk@CMemoryAllocatorFixedSize@@QAEXPAUSFixedChunk_00a65e70@@@Z	?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	own row: PDB spelling (protected); unlinks a chunk from the area list
+00a65ec0	?AddWindow@CGuiWindowManager@@QAEXPAVCGuiWindow@@@Z	?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	own row: PDB spelling (protected); links a chunk in front of the head
+00c2ecd0	?IsSubAnimationName@@YIHABVCString@@@Z	?IsSubEventName@@YI_NABVCString@@@Z	own row: tests whether the name ends in "_SUB"
+00c5c130	?MillibelsToAmplitude_00c5c130@@YAMJ@Z	?sal_levelToGain@@YAMH@Z	own row: CODAApi.lib SalSw2DVoice.obj has its own static sal_levelToGain; only caller 00c5ca60 is that object's CalcParams
+00c5c980	?SpeakerToChannelIndex@@YAJK@Z	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z	own row: CODAApiDbg.lib names the private static of CSalSw2DVoice; caller 00c5ca60 CalcParams uses it twice
+005bca87	?IsItemSelected@CTCInventoryBase_Retail@@QAE_NJ@Z	?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z	exact PDB spelling; compares its argument with GetSelectedItem
+005bc988	?CCategory_GetHighlightedItem@@YIPAXPAUCCategory@@@Z	?GetHighlightedItem@CCategory@NInventory@@QBEJXZ	exact PDB spelling; just before GetSelectedItem in the PDB and in retail; binder 005bcae3 GetHandle@InvItem is wrong
+00757440	?UpdateDecal@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@AAJJJM@Z	?UpdateDecal@CWound@CTCWound@@IAEXAAVCTCTextureDecal@@AAJJJM@Z	both PDBs, protected
+00a65f00	?AddWindowToFront@CGuiWindowManager@@QAEXPAVCGuiWindow@@@Z	?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	both PDBs; follows InsertChunkAtListHead
+00a66160	?DeleteChunk@CMemoryAllocatorFixedSize@@QAEXPAUCMemoryAreaChunk@@@Z	?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z	both PDBs; Ego_r order
+00a661d0	?CreateChunk@CMemoryAllocatorFixedSize@@QAEPAUCMemoryAreaChunk@@PAX@Z	?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z	both PDBs; Ego_r order
+00a663d0	?NewChunk@CMemoryAllocatorFixedSizeChunks@@QAEPAUCMemoryAreaChunk@@XZ	?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ	both PDBs; Ego_r order
+00a662a0	?Deallocate@FixedSizeAllocator@@QAEXPAX@Z	?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z	class virtual; grades in the shared unit
+00a66450	?Allocate@FixedSizeAllocator@@QAEPAXK@Z	?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z	class virtual; grades in the shared unit
+00a07900	?Init@CRenderStateManager_Methods@@QAEXPAUIDirect3DDevice9@@@Z	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z	PDB name; binder 00a0a940 uses RenderStateManagerInit@CRenderManagerCore_Init
+008fadb0	?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ	PDB name; caller of UpdateScan
+007f9e70	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QBEMPAVCThing@@@Z	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	PDB name and shared header (private, const CThing*); landed QBEMPAV
+008023a0	?CTCTargetingPlayer_SetAsPickUpNewLockTarget@@YIXPAVCTCTargetingPlayer@@@Z	?SetAsPickUpNewLockTarget@CTCTargetingPlayer@@QAEXXZ	both PDBs; landed free-function form
+006af1e0	??RCMessageEventFilter_IsOriginatedByThing@@QAE_NPAVCMessageEvent@@@Z	??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z	called by the IsTargettedAtThing filter; landed IsOriginatedByThing
+006af290	??0CMessageEventFilter_IsOriginatedByThing@@QAE@PBVCThing@@@Z	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	ctor used by GetPaymentRequest 009683a0; binders 0091cdc0 009226b0 0092c5a0 009683a0 wrong
+0080b9f0	??$sort_heap@PAUCTargetPoint@NPlayerTargeting@N0080b9f0@@UCThingCompare_BestForTargeting2@3@@N0080b9f0@@YIXPAUCTargetPoint@NPlayerTargeting@0@0UCThingCompare_BestForTargeting2@0@@Z	??$sort_heap@PAVCTargetPoint@NPlayerTargeting@@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0VCThingCompare_BestForTargeting2@@@Z	STLport name; landed in an invented namespace N0080b9f0
+0080a480	?_Push_heap@@YIXPAVCTargetPoint@NPlayerTargeting@@JJV12@VCThingCompare_BestForTargeting2@@@Z	??$__push_heap@PAVCTargetPoint@NPlayerTargeting@@HV12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@HHV12@VCThingCompare_BestForTargeting2@@@Z	STLport name; landed _Push_heap
+00c1bb80	?TreeInsert_A@@YIXPAUSelf@@HPAX@Z	?SetMinDist@CSoundPlayParameters@@QAEXM@Z	descriptive: sibling setter of the unit
+00c1bba0	?TreeInsert_B@Node@@QAEXPAX@Z	?SetMaxDist@CSoundPlayParameters@@QAEXM@Z	descriptive: sibling setter of the unit
+00c1bc90	?Init@CChickenSign@@QAEXXZ	?Initialise@CSoundPlayParameters@@QAEXXZ	descriptive: sets every field through the setters
+00c265e0	?OnEventOne@CMember@NUnprovenLibraryState@@UAEXPAVCContext@2@@Z	?EventStop@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	descriptive: header slot name
+00c26630	?OnEventFour@CMember@NUnprovenLibraryState@@UAEXPAVCContext@2@@Z	?EventRelease@CPooledResource@@UAEXPAUCSoundEventManager@@@Z	descriptive: header slot name
+00c196a0	?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z	?Find@CObjectMap@@QAEPAUCNamedEntry@@PBUSObjectKey@@@Z	descriptive: drops the address suffixes
