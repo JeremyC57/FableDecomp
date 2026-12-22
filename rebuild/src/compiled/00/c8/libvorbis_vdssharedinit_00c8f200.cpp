@@ -97,7 +97,18 @@ typedef struct vorbis_func_residue {
 } vorbis_func_residue;
 extern vorbis_func_floor* _floor_P[];                   // 0x013A3DC8
 extern vorbis_func_residue* _residue_P[];               // 0x013A3DD0
-int __fastcall ilog2(unsigned int v);                   // 0x00C8F060
+// block.c's own static: retail has one ilog2 per file (0x00C8DB60 info.c, 0x00C8F060 block.c, 0x00CA17A0 floor1.c)
+static __declspec(noinline) int __fastcall ilog2(unsigned int v)   // 0x00C8F060
+{
+    int ret = 0;
+    if (v)
+        --v;
+    while (v) {
+        ret++;
+        v >>= 1;
+    }
+    return (ret);
+}
 void __fastcall mdct_init(mdct_lookup* lookup, int n);  // 0x00C9BCD0
 void __fastcall drft_init(drft_lookup* l, int n);       // 0x00C9BC50
 int __fastcall vorbis_book_init_encode(codebook* dest, const static_codebook* source);   // 0x00C954A0

@@ -1,0 +1,4 @@
+# leaf @vorbis_analysis_init@8  source_a=yes  
+EQ	EQ	00c8f060	a2	static	24	24	n	y	@ilog2@4
+EQ	EQ	00c8f200	a,a2	static	1007	1007	y	y	__vds_shared_init@12
+EQ	EQ	00c8ff00	b	strong	33	33	n	n	@vorbis_synthesis_init@8

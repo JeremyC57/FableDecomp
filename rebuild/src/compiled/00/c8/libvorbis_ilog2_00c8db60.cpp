@@ -7,14 +7,6 @@
 // Identity (proven): its caller 0x00C8E6E0 is info.c's _vorbis_pack_info: after the 32-bit rate / bitrate writes it calls this twice (0x00C8E75B, 0x00C8E76E) and writes each result with 4 bits -- `oggpack_write(opb, ilog2(ci->blocksizes[0]), 4)` and blocksizes[1]. Each libvorbis file that needs it has its own static copy (no identical-code folding).
 // Shape (family L136): the libvorbis body verbatim; `if (v) --v;` folds into `test ecx,ecx ; je ; dec ecx ; je`, the loop
 //   head aligned with a 7-byte `lea esp,[esp]`.
-extern "C" int __fastcall ilog2(unsigned int v)
-{
-    int ret = 0;
-    if (v)
-        --v;
-    while (v) {
-        ret++;
-        v >>= 1;
-    }
-    return (ret);
-}
+// TU: a file static of info.c, compiled with its caller 0x00C8E6E0, whose source is included below with no code of its own (Option S). Internal linkage:
+//   the other copies of ilog2 in retail belong to other files of the library.
+#include "../src/compiled/00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp"

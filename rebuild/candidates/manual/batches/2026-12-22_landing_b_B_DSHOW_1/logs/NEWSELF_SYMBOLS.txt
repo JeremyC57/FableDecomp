@@ -1,0 +1,8 @@
+??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ
+??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ
+??1CBaseDispatch@@QAE@XZ
+??1CMediaPosition@@UAE@XZ
+?BeginFlush@CBaseOutputPin@@UAGJXZ
+?EndFlush@CBaseOutputPin@@UAGJXZ
+?EndOfStream@CBaseOutputPin@@UAGJXZ
+?Free@CMemAllocator@@MAEXXZ

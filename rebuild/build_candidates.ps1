@@ -77910,7 +77910,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caeea0'
-        Module = '_global'
+        Module = 'CGenericList<CDeferredCommand>'
         Source = '00/ca/CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00caeea0.cpp'
         TestSource = '00/ca/CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00caeea0_test.cpp'
         PassPattern = 'PASS_00caeea0'
@@ -107841,21 +107841,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca8880'
-        Module = '_gapscan'
+        Module = 'CBaseOutputPin'
         Source = '00/ca/gapscan_sub00ca8880_00ca8880.cpp'
         TestSource = '00/ca/gapscan_sub00ca8880_00ca8880_test.cpp'
         PassPattern = 'PASS_00ca8880'
     }
     [pscustomobject]@{
         Address = '00ca8890'
-        Module = '_gapscan'
+        Module = 'CBaseOutputPin'
         Source = '00/ca/gapscan_sub00ca8890_00ca8890.cpp'
         TestSource = '00/ca/gapscan_sub00ca8890_00ca8890_test.cpp'
         PassPattern = 'PASS_00ca8890'
     }
     [pscustomobject]@{
         Address = '00ca88a0'
-        Module = '_gapscan'
+        Module = 'CBaseOutputPin'
         Source = '00/ca/gapscan_sub00ca88a0_00ca88a0.cpp'
         TestSource = '00/ca/gapscan_sub00ca88a0_00ca88a0_test.cpp'
         PassPattern = 'PASS_00ca88a0'
@@ -107869,7 +107869,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caa3b0'
-        Module = '_gapscan'
+        Module = 'CMemAllocator'
         Source = '00/ca/gapscan_sub00caa3b0_00caa3b0.cpp'
         TestSource = '00/ca/gapscan_sub00caa3b0_00caa3b0_test.cpp'
         PassPattern = 'PASS_00caa3b0'
@@ -127141,14 +127141,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caa6e0'
-        Module = 'CTexture'
+        Module = 'QzCComPtr<IPinConnection>'
         Source = '00/ca/CTexture_Uninitialise_00caa6e0.cpp'
         TestSource = '00/ca/CTexture_Uninitialise_00caa6e0_test.cpp'
         PassPattern = 'TEXTURE_UNINITIALISE PASS'
     }
     [pscustomobject]@{
         Address = '00cacd60'
-        Module = 'CTexture'
+        Module = 'CBaseDispatch'
         Source = '00/ca/CTexture_Uninitialise_00cacd60.cpp'
         TestSource = '00/ca/CTexture_Uninitialise_00cacd60_test.cpp'
         PassPattern = 'TEXTURE_UNINITIALISE PASS'
@@ -254687,7 +254687,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caefb0'
-        Module = 'CBase_00caefb0'
+        Module = 'CMediaPosition'
         Source = '00/ca/CBase00caefb0_CBase00caefb0_00caefb0.cpp'
         TestSource = '00/ca/CBase00caefb0_CBase00caefb0_00caefb0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -342318,6 +342318,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_ilog2_00ca17a0.cpp'
         TestSource = '00/ca/libvorbis_ilog2_00ca17a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ca17a0_TEST PASS'
     }
     [pscustomobject]@{

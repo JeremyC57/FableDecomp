@@ -1,0 +1,2 @@
+?Get@T@@QAEHH@Z	00ca8880,00ca8890,00ca88a0
+?Hook@T@@QAEXXZ	00caa3b0

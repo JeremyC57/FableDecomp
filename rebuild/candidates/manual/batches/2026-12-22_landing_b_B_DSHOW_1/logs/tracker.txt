@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00ca8880	standin	->	agree_descriptive	1	?EndOfStream@CBaseOutputPin@@UAGJXZ
+MOVE	00ca8890	standin	->	agree_descriptive	1	?BeginFlush@CBaseOutputPin@@UAGJXZ
+MOVE	00ca88a0	standin	->	agree_descriptive	1	?EndFlush@CBaseOutputPin@@UAGJXZ
+MOVE	00caa3b0	standin	->	agree_descriptive	1	?Free@CMemAllocator@@MAEXXZ
+MOVE	00caa6e0	agree_pdb	->	agree_descriptive	1	??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ
+MOVE	00cacd60	agree_pdb	->	agree_unverified	1	??1CBaseDispatch@@QAE@XZ
+MOVE	00caeea0	standin	->	agree_descriptive	1	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ
+MOVE	012171c7	-	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

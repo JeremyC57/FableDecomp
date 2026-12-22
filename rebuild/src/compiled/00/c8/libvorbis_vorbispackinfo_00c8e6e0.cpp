@@ -5,7 +5,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C8E6E0, 175 bytes. libpk's statically linked Xiph libvorbis 20030909 (lib/info.c). Retail
 // convention: opb arrives in EAX and vi in ESI (neither is loaded in the body), and it calls _v_writestring 0x00C8DB80 with opb
 // in EBX, the string in ECX and the length in EAX; with _v_writestring's body in the TU as a static VC7.1 /O2 picks both itself.
-// ilog2 0x00C8DB60 stays the landed extern "C" __fastcall declaration (v in ECX).
+// ilog2 0x00C8DB60 is info.c's static too (v in ECX): retail has one copy per file (0x00C8DB60, 0x00C8F060, 0x00CA17A0), so its body stands here.
 // Identity: the "vorbis" literal 0x012BF238 with length 6, the 8/32/8/32/32/32/32/4/4/1 field widths and OV_EFAULT (-129) are
 // info.c _vorbis_pack_info exactly; ilog2 0x00C8DB60 and _v_writestring 0x00C8DB80 are info.c's statics. Catalogued as gap-scan.
 // Callees: oggpack_write @ 0x00C90FC0, _v_writestring @ 0x00C8DB80, ilog2 @ 0x00C8DB60.
@@ -32,9 +32,20 @@ typedef struct codec_setup_info {      // codec_internal.h (leading members)
 } codec_setup_info;
 
 extern "C" void __fastcall oggpack_write(oggpack_buffer* b, unsigned long value, int bits);   // 0x00C90FC0
-extern "C" int __fastcall ilog2(unsigned int v);                                              // 0x00C8DB60
 
 extern "C" {
+static __declspec(noinline) int __fastcall ilog2(unsigned int v)   // 0x00C8DB60
+{
+    int ret = 0;
+    if (v)
+        --v;
+    while (v) {
+        ret++;
+        v >>= 1;
+    }
+    return (ret);
+}
+
 static __declspec(noinline) void _v_writestring(oggpack_buffer* o, const char* s, int bytes)   // 0x00C8DB80
 {
     while (bytes--) {

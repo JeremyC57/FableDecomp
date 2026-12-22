@@ -24055,9 +24055,9 @@ address	symbol	status	leaf_given
 00ca87c0	?GetDeliveryBuffer@CBaseOutputPin@@UAEJPAPAUIMediaSample@@PA_J1K@Z	MATCH	?GetDeliveryBuffer@CBaseOutputPin
 00ca87f0	?Deliver@CBaseOutputPin@@UAEJPAUIMediaSample@@@Z	MATCH	?Deliver@CBaseOutputPin
 00ca8820	?DeliverEndOfStream@CBaseOutputPin@@UAEJXZ	MATCH	?DeliverEndOfStream@CBaseOutputPin
-00ca8880	?Get@T@@QAEHH@Z	MATCH	sub_00ca8880
-00ca8890	?Get@T@@QAEHH@Z	MATCH	sub_00ca8890
-00ca88a0	?Get@T@@QAEHH@Z	MATCH	sub_00ca88a0
+00ca8880	?EndOfStream@CBaseOutputPin@@UAGJXZ	MATCH	?EndOfStream@CBaseOutputPin@@UAGJXZ
+00ca8890	?BeginFlush@CBaseOutputPin@@UAGJXZ	MATCH	?BeginFlush@CBaseOutputPin@@UAGJXZ
+00ca88a0	?EndFlush@CBaseOutputPin@@UAGJXZ	MATCH	?EndFlush@CBaseOutputPin@@UAGJXZ
 00ca88f0	?DeliverNewSegment@CBaseOutputPin@@UAEJ_J0N@Z	MATCH	?DeliverNewSegment@CBaseOutputPin
 00ca8940	??1CBaseInputPin@@UAE@XZ	RELOCATION_MATCH	??1CBaseInputPin@@UAE@XZ
 00ca89a0	?NonDelegatingQueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CBaseInputPin
@@ -24096,9 +24096,9 @@ address	symbol	status	leaf_given
 00caa040	?GetFreeCount@CBaseAllocator@@UAGJPAJ@Z	RELOCATION_MATCH	?GetFreeCount@CBaseAllocator
 00caa080	?ReleasePending@CSemaphoreOwner_00caa080@@QAEXXZ	RELOCATION_MATCH	ReleasePending
 00caa160	?Decommit@CBaseAllocator@@UAGJXZ	RELOCATION_MATCH	?Decommit@CBaseAllocator
-00caa3b0	?Hook@T@@QAEXXZ	MATCH	sub_00caa3b0
+00caa3b0	?Free@CMemAllocator@@MAEXXZ	MATCH	?Free@CMemAllocator@@MAEXXZ
 00caa3c0	?ReallyFree@CMemAllocator@@QAEXXZ	RELOCATION_MATCH	?ReallyFree@CMemAllocator
-00caa6e0	?Uninitialise@CTexture@@QAEXXZ	MATCH	Uninitialise
+00caa6e0	??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ	MATCH	??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ
 00caa750		LIBRARY_MISMATCH	QueryInterface`adjustor{148}'
 00caa760		LIBRARY_MISMATCH	AddRef`adjustor{148}'
 00caa790	??1CVolume_00caa790@@UAE@XZ	RELOCATION_MATCH	??1CVolume_00caa790@
@@ -24127,7 +24127,7 @@ address	symbol	status	leaf_given
 00caccb0	?NonDelegatingQueryInterface@CUnknown@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CUnknown
 00cacd00	?NonDelegatingAddRef@CUnknown@@UAGKXZ	RELOCATION_MATCH	NonDelegatingAddRef
 00cacd20	?NonDelegatingRelease@CUnknown@@UAGKXZ	RELOCATION_MATCH	?NonDelegatingRelease@CUnknown
-00cacd60	?Uninitialise@CTexture@@QAEXXZ	MATCH	Uninitialise
+00cacd60	??1CBaseDispatch@@QAE@XZ	MATCH	??1CBaseDispatch@@QAE@XZ
 00cacd90	?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z	RELOCATION_MATCH	?GetTypeInfo@CBaseDispatch
 00cad290	?GetTypeInfoCount@CMediaPosition@@UAGJPAI@Z	MATCH	?GetTypeInfoCount@CMediaPosition
 00cad2b0	?GetTypeInfo@CMediaPosition@@UAGJIKPAPAUITypeInfo@@@Z	RELOCATION_MATCH	?GetTypeInfo@CMediaPosition
@@ -33218,3 +33218,5 @@ address	symbol	status	leaf_given
 00a8b990	?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z	RELOCATION_MATCH	?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z
 00aca0c0	?RemoveBones@COptimisedMesh@QuadricOptimiserInternals@@UAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	RELOCATION_MATCH	?RemoveBones@COptimisedMesh@QuadricOptimiserInternals@@UAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z
 00a632d0	?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	RELOCATION_MATCH	?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+00caeea0	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	RELOCATION_MATCH	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ
+00caefb0	??1CMediaPosition@@UAE@XZ	RELOCATION_MATCH	??1CMediaPosition@@UAE@XZ

@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00c8db60   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c8db60   MATCH            PASS   ilog2
+00c8f200   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c8f200   RELOCATION_MATCH PASS   _vds_shared_init
+00ca17a0   MATCH            PASS   ilog2
+00ca8890   MATCH            PASS   BeginFlush
+00caeea0   RELOCATION_MATCH PASS   ~CGenericList<CDeferredCommand>
+
+WINS: 5
+  00c8db60 MATCH libvorbis::@ilog2@4
+  00c8f200 RELOCATION_MATCH libvorbis::__vds_shared_init@12
+  00ca17a0 MATCH libvorbis::@ilog2@4
+  00ca8890 MATCH CBaseOutputPin::?BeginFlush@CBaseOutputPin@@UAGJXZ
+  00caeea0 RELOCATION_MATCH CGenericList<CDeferredCommand>::??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ
+addr       parity           behav  name
+00c8e6e0   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c8e6e0   RELOCATION_MATCH PASS   _vorbis_pack_info
+00c8f5f0   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c8f5f0   RELOCATION_MATCH PASS   vorbis_analysis_init
+00ca17c0   RELOCATION_MATCH PASS   floor1_pack
+00ca88a0   MATCH            PASS   EndFlush
+00caefb0   RELOCATION_MATCH PASS   ~CMediaPosition
+
+WINS: 5
+  00c8e6e0 RELOCATION_MATCH libvorbis::__vorbis_pack_info
+  00c8f5f0 RELOCATION_MATCH _global::@vorbis_analysis_init@8
+  00ca17c0 RELOCATION_MATCH _global::@floor1_pack@8
+  00ca88a0 MATCH CBaseOutputPin::?EndFlush@CBaseOutputPin@@UAGJXZ
+  00caefb0 RELOCATION_MATCH CMediaPosition::??1CMediaPosition@@UAE@XZ
+addr       parity           behav  name
+00c8f060   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c8f060   MATCH            PASS   ilog2
+00c8ff00   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00c8ff00   RELOCATION_MATCH PASS   vorbis_synthesis_init
+00ca8880   MATCH            PASS   EndOfStream
+00caa3b0   MATCH            PASS   Free
+012171a0   RELOCATION_MATCH PASS   Unwind@012171a0
+
+WINS: 5
+  00c8f060 MATCH libvorbis::@ilog2@4
+  00c8ff00 RELOCATION_MATCH _global::@vorbis_synthesis_init@8
+  00ca8880 MATCH CBaseOutputPin::?EndOfStream@CBaseOutputPin@@UAGJXZ
+  00caa3b0 MATCH CMemAllocator::?Free@CMemAllocator@@MAEXXZ
+  012171a0 RELOCATION_MATCH _global::Unwind@012171a0

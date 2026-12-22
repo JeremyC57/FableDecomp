@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/ca/gapscan_sub00caa3b0_00caa3b0.cpp: new local class CMemAllocator (no shared header)
+NOTE	rebuild/src/compiled/00/ca/CTexture_Uninitialise_00caa6e0.cpp: new local class IPinConnection (no shared header)
+NOTE	rebuild/src/compiled/00/ca/CTexture_Uninitialise_00caa6e0.cpp: new local class QzCComPtr (no shared header)
+NOTE	rebuild/src/compiled/00/ca/CTexture_Uninitialise_00cacd60.cpp: new local class CBaseDispatch (no shared header)
+NOTE	rebuild/src/compiled/00/ca/CTexture_Uninitialise_00cacd60.cpp: new local class ITypeInfo (no shared header)

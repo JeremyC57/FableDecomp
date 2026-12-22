@@ -1,0 +1,9 @@
+address	name	evidence
+00ca8880	CBaseOutputPin::EndOfStream	DirectShow BaseClasses (dxsdk-sum2004), vendor object with equal bytes; slot 14 of the IPin vftable 0x012BF760
+00ca8890	CBaseOutputPin::BeginFlush	DirectShow BaseClasses (dxsdk-sum2004), vendor object with equal bytes; slot 15 of the IPin vftable 0x012BF760
+00ca88a0	CBaseOutputPin::EndFlush	DirectShow BaseClasses (dxsdk-sum2004), vendor object with equal bytes; slot 16 of the IPin vftable 0x012BF760
+00caa3b0	CMemAllocator::Free	DirectShow BaseClasses (dxsdk-sum2004), vendor object with equal bytes; slot 4 of vftable 0x012BF83C, before the landed CMemAllocator::Alloc 0x00CAC640
+00caa6e0	QzCComPtr<IPinConnection>::~QzCComPtr<IPinConnection>	DirectShow BaseClasses (dxsdk-sum2004), vendor object with equal bytes; called by the unwind funclet 0x01216FE0 only, which uses this name
+00cacd60	CBaseDispatch::~CBaseDispatch	DirectShow BaseClasses (dxsdk-sum2004), vendor object with equal bytes; vendor proof line of the row; called by the unwind funclet 0x012171F3 of CDeferredCommand's constructor
+00caeea0	CGenericList<CDeferredCommand>::~CGenericList<CDeferredCommand>	DirectShow BaseClasses (dxsdk-sum2004), vendor object with equal bytes; called by four unwind funclets of CCmdQueue, which use this name
+00caefb0	CMediaPosition::~CMediaPosition	DirectShow BaseClasses (dxsdk-sum2004), vendor object with equal bytes; vendor proof line of the row; called by the vendor destructors 0x00CAF070 and 0x00CAFD90

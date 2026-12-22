@@ -1,0 +1,3 @@
+# leaf __vds_shared_init@12  source_a=yes  
+NOADDR	NOADDR	-	-	strong	83	-	n	n	@vorbis_analysis_init@8
+EQ	EQ	00c8ff00	b	strong	33	33	n	n	@vorbis_synthesis_init@8

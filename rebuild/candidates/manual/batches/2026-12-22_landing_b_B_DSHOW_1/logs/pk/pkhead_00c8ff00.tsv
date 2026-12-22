@@ -1,0 +1,3 @@
+# leaf @vorbis_synthesis_init@8  source_a=yes  
+EQ	EQ	00c8f200	a	static	1007	1007	y	y	__vds_shared_init@12
+NOADDR	NOADDR	-	-	strong	83	-	n	n	@vorbis_analysis_init@8

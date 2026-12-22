@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 141 landed candidate objects
+orphan check: preprocessor cache 129 hits, 12 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 129 hits, 12 compiled ($S/orphan_cache)
+  ??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CBaseDispatch@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CMediaPosition@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BeginFlush@CBaseOutputPin@@UAGJXZ: 7 landed objects define or reference it, 7 not cleared
+  ?EndFlush@CBaseOutputPin@@UAGJXZ: 7 landed objects define or reference it, 7 not cleared
+  ?EndOfStream@CBaseOutputPin@@UAGJXZ: 7 landed objects define or reference it, 7 not cleared
+  ?Free@CMemAllocator@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared

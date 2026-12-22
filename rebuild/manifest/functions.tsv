@@ -48332,9 +48332,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ca87c0	GetDeliveryBuffer	CBaseOutputPin	unknown	undefined	0		0			discovered	gapscan							
 00ca87f0	Deliver	CBaseOutputPin	unknown	undefined	0		0			discovered	gapscan							
 00ca8820	DeliverEndOfStream	CBaseOutputPin	unknown	undefined	0		0			discovered	gapscan							
-00ca8880	sub_00ca8880	_global	unknown	undefined	0		0			discovered	gapscan							
-00ca8890	sub_00ca8890	_global	unknown	undefined	0		0			discovered	gapscan							
-00ca88a0	sub_00ca88a0	_global	unknown	undefined	0		0			discovered	gapscan							
+00ca8880	EndOfStream	CBaseOutputPin	unknown	undefined	0		0			discovered	gapscan							
+00ca8890	BeginFlush	CBaseOutputPin	unknown	undefined	0		0			discovered	gapscan							
+00ca88a0	EndFlush	CBaseOutputPin	unknown	undefined	0		0			discovered	gapscan							
 00ca88f0	DeliverNewSegment	CBaseOutputPin	unknown	undefined	0		0			discovered	gapscan							
 00ca8940	~CVolume_00ca8940	_unattributed	__thiscall	void	1	CVolume *	1	yes	accepted									
 00ca89a0	NonDelegatingQueryInterface	CBaseInputPin	unknown	undefined	0		0			discovered	gapscan							
@@ -48396,12 +48396,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00caa0a0	Commit	CBaseAllocator	unknown	undefined	0		0			discovered	gapscan							
 00caa160	Decommit	CBaseAllocator	unknown	undefined	0		0	yes	accepted									
 00caa290	SetProperties	CMemAllocator	unknown	undefined	0		0	yes	accepted									
-00caa3b0	sub_00caa3b0	_global	unknown	undefined	0		0			discovered	gapscan							
+00caa3b0	Free	CMemAllocator	unknown	undefined	0		0			discovered	gapscan							
 00caa3c0	ReallyFree	CMemAllocator	unknown	undefined	0		0	yes	accepted									
 00caa410	~CMemAllocator	CMemAllocator	__thiscall	void	1	CScriptDefinitionManager *	1	yes	accepted									
 00caa470	QueryInterface	CBaseAllocator	unknown	undefined	0		0			discovered	gapscan							
 00caa4a0	AMovieSetupRegisterFilter	_global	unknown	undefined	0		0	yes	accepted									
-00caa6e0	Uninitialise	_global	__thiscall	void	1	CTexture *	1	yes	accepted									
+00caa6e0	~QzCComPtr<IPinConnection>	QzCComPtr<IPinConnection>	__thiscall	void	1	CTexture *	1	yes	accepted									
 00caa720	sub_00caa720	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00caa730	sub_00caa730	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00caa740	sub_00caa740	_gapscan	unknown	undefined	0		0			discovered	gapscan							
@@ -48460,7 +48460,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00caccb0	NonDelegatingQueryInterface	CUnknown	unknown	undefined	0		0	yes	accepted									
 00cacd00	NonDelegatingAddRef	CUnknown	__thiscall	long	1	CTCTavernGameCardPairs *	1	yes	accepted									
 00cacd20	NonDelegatingRelease	CUnknown	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00cacd60	Uninitialise	_global	__thiscall	void	1	CTexture *	1	yes	accepted									
+00cacd60	~CBaseDispatch	CBaseDispatch	__thiscall	void	1	CTexture *	1	yes	accepted									
 00cacd90	GetTypeInfo	CBaseDispatch	unknown	undefined	0		0	yes	accepted									
 00cace70	GetIDsOfNames	CBaseDispatch	unknown	undefined	0		0			discovered	gapscan							
 00cad290	GetTypeInfoCount	CMediaPosition	unknown	undefined	0		0			discovered	gapscan							
@@ -48508,7 +48508,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00caecc0	GetHResult	CDeferredCommand	unknown	undefined	0		0			discovered	gapscan							
 00caecf0	Postpone	CDeferredCommand	unknown	undefined	0		0			discovered	gapscan							
 00caed50	Invoke	CDeferredCommand	unknown	undefined	0		0	yes	accepted									
-00caeea0	TailJmp__CEngineLandscapePatch_00cb1890_00caeea0	_global	__thiscall	void	1	CEngineLandscapePatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00caeea0.cpp
+00caeea0	~CGenericList<CDeferredCommand>	CGenericList<CDeferredCommand>	__thiscall	void	1	CEngineLandscapePatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00caeea0.cpp
 00caef40	vcall{40}	IMediaSeeking	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
 00caef50	vcall{76}	IMediaSeeking	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
 00caef60	vcall{44}	IMediaSeeking	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
@@ -48516,7 +48516,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00caef80	func_00caef80	CThingFilter_IsValid	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
 00caef90	func_00caef90	CThingFilter_IsValid	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
 00caefa0	func_00caefa0	CThingFilter_IsValid	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
-00caefb0	~CBase_00caefb0	CBase_00caefb0	__thiscall	void	1	CVolume *	1	yes	accepted									
+00caefb0	~CMediaPosition	CMediaPosition	__thiscall	void	1	CVolume *	1	yes	accepted									
 00caf070	AddLineToDrawBuffer	CRenderManager2D	__thiscall	void	5	CRenderManager2D *,CTVertexRHWColSpecTex1 *,CTVertexRHWColSpecTex1 *,ulong,CTexture *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\CRenderManager2D_AddLineToDrawBuffer_00caf070.cpp
 00caf090	GetCurrentPosition	CPosPassThru	unknown	undefined	0		0	yes	accepted									
 00caf0e0	GetStopPosition	CPosPassThru	unknown	undefined	0		0			discovered	gapscan							
