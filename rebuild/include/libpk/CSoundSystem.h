@@ -20,8 +20,7 @@ public:
 // (0x00AAC14F `call [edx+38h]`) and slot 16 (+0x40) sample query (0x00AAC112 `call [ebx+40h]`), spelled as the landed CSoundEmitterLH rows
 // spell them (descriptive). The engine bank and the sample query stay the callers' classes.
 class CEngineBankLH;
-class CSampleQueryLH;
-namespace LHA { class CEventPlayOptions; }
+namespace LHA { class CET; class CEventPlayOptions; }
 #endif
 class CSoundEventManager {
 public:
@@ -32,7 +31,7 @@ public:
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual long PlayBankSample(CEngineBankLH* bank, long group, long index, const LHA::CEventPlayOptions& options);   // slot 14 (+0x38)
     virtual void v15();
-    virtual long PlayEvent(const CSampleQueryLH& query, const LHA::CEventPlayOptions& options);                         // slot 16 (+0x40)
+    virtual long PlayEvent(const LHA::CET& query, const LHA::CEventPlayOptions& options);                         // slot 16 (+0x40)
 #endif
 };
 #ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32

@@ -1,0 +1,2 @@
+includer	00c08790	rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c08790.cpp	../src/compiled/00/c0/CBase_CBase_00c08780.cpp	rebuild/src/compiled/00/c0/CBase_CBase_00c08780.cpp	carried
+include_gate: 19 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 23 file(s)

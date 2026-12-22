@@ -43693,10 +43693,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c08130	lzo1x_999_compress	_global	__cdecl	undefined	0		0	yes	accepted									
 00c08170	lzo1x_decompress_safe	_global	__cdecl	undefined	0		0	yes	accepted									
 00c08530	lzo_assert	_global	__cdecl	undefined	0		0	yes	accepted									
-00c08720	CVtable_012b1a54	CVtable_012b1a54	__thiscall	undefined	2	CActionParamSLONG *,long	0	yes	accepted									
-00c08750	CVtable_012b1a54	CVtable_012b1a54	__thiscall	undefined	4	CTreeElement *,float,float,float	0	yes	accepted									
-00c08780	SetMemberConst_00c08780	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CBase_CBase_00c08780.cpp
-00c08790	`scalar deleting destructor'	CVtable_012b1a54	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CLandscapeBackgroundPatch_vectordeletingdestructor_00c08790.cpp
+00c08720	CET	LHA::CET	__thiscall	undefined	2	CActionParamSLONG *,long	0	yes	accepted									
+00c08750	CET	LHA::CET	__thiscall	undefined	4	CTreeElement *,float,float,float	0	yes	accepted									
+00c08780	~CET	LHA::CET	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CBase_CBase_00c08780.cpp
+00c08790	`scalar deleting destructor'	LHA::CET	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CLandscapeBackgroundPatch_vectordeletingdestructor_00c08790.cpp
 00c087b0	CBase	NHeroInformationScreens::CBase	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CBase_CBase_00c087b0.cpp
 00c087c0	SetChannel	CSoundSystemConfig	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted									
 00c08800	CSoundSystemConfig	CSoundSystemConfig	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\Init_Init_00c08800.cpp

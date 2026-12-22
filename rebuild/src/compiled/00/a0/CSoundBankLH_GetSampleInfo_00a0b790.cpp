@@ -8,18 +8,8 @@
 // ecx/edx before the lookup's `push 0 ; push 0`), `unsigned char` result; the range is read into two locals
 // (`lea ecx,[esp+10h]` / `lea edx,[esp+10h]` after one push) and copied out first/last, then rate and format are stored
 // straight from the two calls. The "no sample" and "range < 0" exits share one tail (`jl` back into it).
-// Leaf: GetSampleInfo
-class CSampleQueryLH {                        // vtable 0x012B1A54 (no RTTI; the landed CVtable_012b1a54), 0x14 bytes
-public:
-    virtual void v00();
-    long        m_group;                      // +0x04
-    long        m_sample;                     // +0x08
-    const void* m_pName;                      // +0x0c
-    void*       m_pBank;                      // +0x10
-    CSampleQueryLH(void* bank, long group, long sample);   // 0x00C08750
-    CSampleQueryLH(void* bank, const void* name);          // 0x00C08720 (group and sample -1)
-    ~CSampleQueryLH();                                     // 0x00C08780 (stores the vtable back)
-};
+// Leaf: ?GetSampleInfo@CSoundBankLH@@QAEEJJPAJ000@Z
+#include "engine/LHA_CET.h"
 class CSampleLH {                             // a sample record of the engine's library (descriptive slot names)
 public:
     virtual long  GetValue();                                    // slot 0
@@ -31,7 +21,7 @@ public:
 class CSampleLibraryLH {
 public:
     virtual void v00();
-    virtual CSampleLH* Find(const CSampleQueryLH& query, long a, long b);   // slot 1 (+0x04)
+    virtual CSampleLH* Find(const LHA::CET& query, long a, long b);   // slot 1 (+0x04)
 };
 class CSoundEngineLH {
 public:
@@ -49,7 +39,7 @@ public:
     long            m_4;                      // +0x04
     long            m_8;                      // +0x08
     CSoundSystemLH* m_pSystem;                // +0x0c
-    void*           m_pBank;                  // +0x10 the engine's handle of the loaded bank
+    LHA::CBank*     m_pBank;                  // +0x10 the engine's handle of the loaded bank
     unsigned char GetSampleInfo(long sample, long channel, long* rate, long* format, long* first, long* last);
 };
 
@@ -57,7 +47,7 @@ unsigned char CSoundBankLH::GetSampleInfo(long sample, long channel, long* rate,
 {
     CSoundSystemLH* system = m_pSystem;
     if (system->m_pEngine) {
-        CSampleLH* found = system->m_pEngine->GetSampleLibrary()->Find(CSampleQueryLH(m_pBank, 0, sample), 0, 0);
+        CSampleLH* found = system->m_pEngine->GetSampleLibrary()->Find(LHA::CET(m_pBank, LHA::CET::E_TYPE_NUM_ID, sample), 0, 0);
         if (!found)
             return false;
         long rangeFirst, rangeLast;

@@ -2845,7 +2845,7 @@ va	section	kind	evidence
 0x012B1898	.rdata	bound	?lext@?1??inflate_table@@9@4QBGB (witness 00c064d0)
 0x012B18D8	.rdata	bound	?dbase@?1??inflate_table@@9@4QBGB (witness 00c064d0)
 0x012B1918	.rdata	bound	?dext@?1??inflate_table@@9@4QBGB (witness 00c064d0)
-0x012B1A54	.rdata	bound	??_7CVtable_012b1a54@@6B@ (witness 00c08720)
+0x012B1A54	.rdata	bound	??_7CET@LHA@@6B@ (witness 00c08720)
 0x012B1A64	.rdata	bound	??_7CActionBase_00c09380@@6B@ (witness 00c09380)
 0x012B1AA0	.rdata	bound	??_7CRequest_00c09110@@6B@ (witness 00c09110)
 0x012B1AA8	.rdata	bound	??_7CVtable_012b1aa8@@6B@ (witness 00c09b40)

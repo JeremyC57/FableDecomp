@@ -1,0 +1,36 @@
+addr       parity           behav  name
+00a0b790   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00a0b790   RELOCATION_MATCH PASS   GetSampleInfo
+00a0ba40   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00a0ba40   RELOCATION_MATCH PASS   IsSoundEventValid
+00c08790   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00a0b790 RELOCATION_MATCH CSoundBankLH::?GetSampleInfo@CSoundBankLH@@QAEEJJPAJ000@Z
+  00a0ba40 RELOCATION_MATCH CSoundBankLH::?IsSoundEventValid@CSoundBankLH@@UAEEABVCCharString@@@Z
+  00c08790 RELOCATION_MATCH LHA::CET::??_GCET@LHA@@UAEPAXI@Z
+addr       parity           behav  name
+00a0b850   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00a0b850   RELOCATION_MATCH PASS   GetSampleValue
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabd50   RELOCATION_MATCH PASS   PlaySoundEvent
+
+WINS: 2
+  00a0b850 RELOCATION_MATCH CSoundBankLH::?GetSampleValue@CSoundBankLH@@QAEEJPAJ@Z
+  00aabd50 RELOCATION_MATCH CSoundEmitterLH::?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z
+addr       parity           behav  name
+00a0b900   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00a0b900   RELOCATION_MATCH PASS   GetSampleLength
+00aabf60   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00aabf60   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabf60   WARN RELOC_NAME: ?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z -> 00c0a860 labelled 'CAnimateThing::SetAsFinished'
+00aabf60   WARN RELOC_NAME: ?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z -> 00c0a880 labelled 'CAnimateThing::SetAsFinished'
+00aabf60   RELOCATION_MATCH PASS   PlaySample
+
+WINS: 2
+  00a0b900 RELOCATION_MATCH CSoundBankLH::?GetSampleLength@CSoundBankLH@@UAEMJ@Z
+  00aabf60 RELOCATION_MATCH CSoundEmitterLH::?PlaySample@CSoundEmitterLH@@UAEKAAVCASoundBank@@J_NABVCSoundInit@@1@Z

@@ -7,18 +7,8 @@
 // Layout: as the landed constructor 0x00A0BAC0 -- the sound system at +0x0c (its engine at +0x40), the bank handle at +0x10.
 // Shape: as GetSampleValue 0x00A0B850 -- the sound system in a NAMED local (eax vtable loads, sample/bank hoisted into
 // ecx/edx before the lookup's `push 0 ; push 0`); the found sample's float result returned straight from the call.
-// Leaf: GetSampleLength
-class CSampleQueryLH {                        // vtable 0x012B1A54 (no RTTI; the landed CVtable_012b1a54), 0x14 bytes
-public:
-    virtual void v00();
-    long        m_group;                      // +0x04
-    long        m_sample;                     // +0x08
-    const void* m_pName;                      // +0x0c
-    void*       m_pBank;                      // +0x10
-    CSampleQueryLH(void* bank, long group, long sample);   // 0x00C08750
-    CSampleQueryLH(void* bank, const void* name);          // 0x00C08720 (group and sample -1)
-    ~CSampleQueryLH();                                     // 0x00C08780 (stores the vtable back)
-};
+// Leaf: ?GetSampleLength@CSoundBankLH@@UAEMJ@Z
+#include "engine/LHA_CET.h"
 class CSampleLH {                             // a sample record of the engine's library (descriptive slot names)
 public:
     virtual long  GetValue();                                    // slot 0
@@ -30,7 +20,7 @@ public:
 class CSampleLibraryLH {
 public:
     virtual void v00();
-    virtual CSampleLH* Find(const CSampleQueryLH& query, long a, long b);   // slot 1 (+0x04)
+    virtual CSampleLH* Find(const LHA::CET& query, long a, long b);   // slot 1 (+0x04)
 };
 class CSoundEngineLH {
 public:
@@ -48,7 +38,7 @@ public:
     long            m_4;                      // +0x04
     long            m_8;                      // +0x08
     CSoundSystemLH* m_pSystem;                // +0x0c
-    void*           m_pBank;                  // +0x10 the engine's handle of the loaded bank
+    LHA::CBank*     m_pBank;                  // +0x10 the engine's handle of the loaded bank
     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual float GetSampleLength(long sample);   // slot 6 (+0x18)
 };
@@ -57,7 +47,7 @@ float CSoundBankLH::GetSampleLength(long sample)
 {
     CSoundSystemLH* system = m_pSystem;
     if (system->m_pEngine) {
-        CSampleLH* found = system->m_pEngine->GetSampleLibrary()->Find(CSampleQueryLH(m_pBank, 0, sample), 0, 0);
+        CSampleLH* found = system->m_pEngine->GetSampleLibrary()->Find(LHA::CET(m_pBank, LHA::CET::E_TYPE_NUM_ID, sample), 0, 0);
         if (!found)
             return 0.0f;
         return found->GetLength();

@@ -4207,7 +4207,6 @@ __imp__real_puts_target	0144013c	00bfeaf2
 __imp__toupper	014400dc	00c8dd30
 ___imp__wgetcwd	014400c0	00bfed40
 __imp___wsplitpath	014400b4	00bfed4c
-??_7CVtable_012b1a54@@6B@	012b1a54	00c08720
 __except_list	00000000	00c088d0
 ?Handle@CHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z	00c12140	00c08940
 ?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z	00c104f0	00c08940
@@ -8331,9 +8330,6 @@ _g_TimerInitialised	013caa10	009e1bc0
 ?insert_unique@?$map@KUCSectionDesc@@U?$less@K@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@@2@U32@ABU?$pair@$$CBKUCSectionDesc@@@2@@Z	009f1180	009f1470
 _isspace	00bfedbe	009f1c80
 ?_M_insert_overflow@?$CArray@VCHandleInfo@CHandleBasedMemoryPool@@@@QAEXPAVCHandleInfo@CHandleBasedMemoryPool@@ABV23@ABUSScalarTag@@K_N@Z	00a03900	00a03af0
-??0CSampleQueryLH@@QAE@PAXJJ@Z	00c08750	00a0b790
-??1CSampleQueryLH@@QAE@XZ	00c08780	00a0b790
-??0CSampleQueryLH@@QAE@PAXPBX@Z	00c08720	00a0ba40
 __imp__GetSystemDefaultLangID@0	0143fe60	00a0da70
 ?GetThousandsSeparator@@YAGXZ	00a0da70	00a0dac0
 __itow	00bfedee	00a0dac0
@@ -41998,7 +41994,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_0099b510@@YIXPAVCLandscapeBackgroundPatch@@@Z	0099b510	004b7630
 ?CLandscapeBackgroundPatch_dtor_00a851e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00a851e0	00a857b0
 ?CLandscapeBackgroundPatch_dtor_00aeca80@@YIXPAVCLandscapeBackgroundPatch@@@Z	00aeca80	00aecb60
-?CLandscapeBackgroundPatch_dtor_00c08780@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c08780	00c08790
 ?CLandscapeBackgroundPatch_dtor_00c098d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c098d0	00c09f10
 ?CLandscapeBackgroundPatch_dtor_00c09f30@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c09f30	00c0a450
 ?CLandscapeBackgroundPatch_dtor_00c0a0f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c0a0f0	00c0a140
@@ -43600,7 +43595,6 @@ _sub	004292c0	005925ca
 ??_7CTBaseSingleton@@6B@	0129c75c	009f0710
 ??_7T@@6B@	01288230	008ee900
 ??_7T@@6B@	0129d264	00c16620
-??_7T@@6B@	012b1a54	00c08780
 ??_7T@@6B@	012b1a64	00c09770
 ??_7T@@6B@	012b1aa0	00c09ad0
 ??_7T@@6B@	012b1aa8	00c09b10
@@ -47608,3 +47602,8 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?SetDirect@CCoda3DSource@@QAEXH@Z	00c415a0	00c415a0
 ?SetDirectHF@CCoda3DSource@@QAEXH@Z	00c415c0	00c415c0
 ?SetMacroFx@CCoda3DSource@@QAEXM@Z	00c415e0	00c415e0
+??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z	00c08750	00a0b790
+??1CET@LHA@@UAE@XZ	00c08780	00a0b790
+??0CET@LHA@@QAE@PAVCBank@1@PBD@Z	00c08720	00a0ba40
+??_7CET@LHA@@6B@	012b1a54	00c08720
+??_GCET@LHA@@UAEPAXI@Z	00c08790	00c08790

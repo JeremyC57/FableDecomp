@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00a3f860   MATCH            PASS   FindFirstSetBit
+00c08780   RELOCATION_MATCH PASS   ~CET
+
+WINS: 2
+  00a3f860 MATCH _global::?FindFirstSetBit@@YIHKK@Z
+  00c08780 RELOCATION_MATCH LHA::CET::??1CET@LHA@@UAE@XZ
+addr       parity           behav  name
+00c08720   RELOCATION_MATCH PASS   CET
+00c08790   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00c08720 RELOCATION_MATCH LHA::CET::??0CET@LHA@@QAE@PAVCBank@1@PBD@Z
+  00c08790 RELOCATION_MATCH LHA::CET::??_GCET@LHA@@UAEPAXI@Z
+addr       parity           behav  name
+00c08750   RELOCATION_MATCH PASS   CET
+
+WINS: 1
+  00c08750 RELOCATION_MATCH LHA::CET::??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z

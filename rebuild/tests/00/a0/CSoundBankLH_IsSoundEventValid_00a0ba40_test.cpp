@@ -1,16 +1,16 @@
 // Behaviour test for 0x00A0BA40 CSoundBankLH::IsSoundEventValid: needs an engine and a loaded bank, then a by-name library lookup.
 #include <cstdio>
 
-class CSampleQueryLH {
+class CET {
 public:
     virtual void v00() { }
     long        m_group;
     long        m_sample;
     const void* m_pName;
     void*       m_pBank;
-    CSampleQueryLH(void* bank, long group, long sample) : m_group(group), m_sample(sample), m_pName(0), m_pBank(bank) { }
-    CSampleQueryLH(void* bank, const void* name) : m_group(-1), m_sample(-1), m_pName(name), m_pBank(bank) { }
-    ~CSampleQueryLH() { }
+    CET(void* bank, long group, long sample) : m_group(group), m_sample(sample), m_pName(0), m_pBank(bank) { }
+    CET(void* bank, const void* name) : m_group(-1), m_sample(-1), m_pName(name), m_pBank(bank) { }
+    ~CET() { }
 };
 class CSampleLH {
 public:
@@ -33,7 +33,7 @@ public:
     void*       m_bank;
     int         m_finds;
     virtual void v00() { }
-    virtual CSampleLH* Find(const CSampleQueryLH& query, long a, long b)
+    virtual CSampleLH* Find(const CET& query, long a, long b)
     {
         ++m_finds;
         if (query.m_pBank != m_bank || a != 0 || b != 0) return 0;
@@ -92,7 +92,7 @@ unsigned char CSoundBankLH::IsSoundEventValid(const CCharString& name)
 {
     CSoundSystemLH* system = m_pSystem;
     if (system->m_pEngine && m_pBank) {
-        CSampleLH* found = system->m_pEngine->GetSampleLibrary()->Find(CSampleQueryLH(m_pBank, name.GetPString()), 0, 0);
+        CSampleLH* found = system->m_pEngine->GetSampleLibrary()->Find(CET(m_pBank, name.GetPString()), 0, 0);
         return found != 0;
     }
     return false;

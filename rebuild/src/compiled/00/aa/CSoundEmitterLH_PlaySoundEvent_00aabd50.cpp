@@ -4,7 +4,7 @@
 //   send-fader bits, the position from the manager's head vector or the emitter, the emitter id or init's override id), start it
 //   through the system's event manager with a sample query of (engine bank handle, event name), and on success track it as a new
 //   counted CActiveSound; Playing is set either way; returns the event handle.
-// Leaf: ?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@_N@Z
+// Leaf: ?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AABD50, 515 bytes, thiscall `ret 14h`; vtable 0x0129E6EC (CSoundEmitterLH) slot 4, the
 //   engine/CASoundEmitter.h slot name (Anniversary 360 PDB + Ego_r/FableWin ?PlaySoundEvent@CThingSoundEmitter forwarder 0x0082A550).
 // Callees: LHA::CEventPlayOptions::CEventPlayOptions 0x00C0A790, its send-fader setters 0x00C0A8A0 / 0x00C0A8C0 (landed as
@@ -12,7 +12,7 @@
 //   method names descriptive), FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once out of line for
 //   the pitch loop -- retail's argument there is the exhausted gain mask; the loop is written like the gain loop and VC7.1 hoists
 //   the invariant call by itself; FindFirstSetBit is a descriptive name, no PDB name found), CSoundSystem::GetEventManager
-//   0x00C0A590 (slot 6, descriptive as in the landed PlayAtmos 0x00AAC1D0; landed body gapscan_sub00c0a590), the event manager's slot 16 (+0x40), CSampleQueryLH ctor/dtor 0x00C08720 / 0x00C08780, operator new
+//   0x00C0A590 (slot 6, descriptive as in the landed PlayAtmos 0x00AAC1D0; landed body gapscan_sub00c0a590), the event manager's slot 16 (+0x40), LHA::CET ctor/dtor 0x00C08720 / 0x00C08780, operator new
 //   0x00BFEA1A, GFGetTime 0x009E1BC0, CActiveSound ctor 0x00AAB8B0, CCountedPointer<CActiveSound>(T*) 0x00AAC820 / dtor 0x00AAC870,
 //   list::push_back 0x00AACCC0 (FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE).
 // Model: as the landed PlayAtmos 0x00AAC1D0 (descriptive audio members, no PDB). Shape facts: the head-relative position copies
@@ -43,23 +43,14 @@ inline int __fastcall FindFirstSetBit(unsigned long mask, unsigned long numBytes
     return -1;
 }
 
-class CSampleQueryLH {                        // vtable 0x012B1A54, 0x14 bytes
-public:
-    virtual void v00();
-    long        m_group;
-    long        m_sample;
-    const void* m_pName;
-    void*       m_pBank;
-    CSampleQueryLH(void* bank, const void* name);          // 0x00C08720
-    ~CSampleQueryLH();                                     // 0x00C08780
-};
+#include "engine/LHA_CET.h"
 
 class CSoundEventManager {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual long PlayEvent(const CSampleQueryLH& query, const LHA::CEventPlayOptions& options);   // slot 16 (+0x40) (descriptive)
+    virtual long PlayEvent(const LHA::CET& query, const LHA::CEventPlayOptions& options);   // slot 16 (+0x40) (descriptive)
 };
 
 class CSoundSystem {
@@ -71,8 +62,8 @@ public:
 class CSoundBankLH : public CASoundBank {
 public:
     void* m_pSystem;                                      // +0x0C
-    void* m_pBank;                                        // +0x10
-    void* GetEngineBank() const { return m_pBank; }      // (descriptive)
+    LHA::CBank* m_pBank;                                  // +0x10
+    LHA::CBank* GetEngineBank() const { return m_pBank; }      // (descriptive)
 };
 
 class CSoundManagerLH : public CASoundManager {
@@ -133,7 +124,7 @@ unsigned long CSoundEmitterLH::PlaySoundEvent(CASoundBank& bank, const CCharStri
         options.Pos.Z = Position.Z;
     }
     options.EmitterId = (init.OverrideID == -1) ? EmitterID : init.OverrideID;
-    long handle = PManager->m_pSoundSystem->GetEventManager()->PlayEvent(CSampleQueryLH(static_cast<CSoundBankLH&>(bank).GetEngineBank(), name.GetAsCharArray()), options);
+    long handle = PManager->m_pSoundSystem->GetEventManager()->PlayEvent(LHA::CET(static_cast<CSoundBankLH&>(bank).GetEngineBank(), name.GetAsCharArray()), options);
     if (handle >= 0)
         ActiveSounds.push_back(CCountedPointer<CActiveSound>(new CActiveSound(handle, bank, name, (float)GFGetTime(), options.Is3D, options.HeadRelative)));
     Playing = true;

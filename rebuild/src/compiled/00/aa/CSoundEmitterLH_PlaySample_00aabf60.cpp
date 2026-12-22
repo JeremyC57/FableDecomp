@@ -11,7 +11,7 @@
 // Callees: LHA::CEventPlayOptions ctor 0x00C0A790, SetLoopCount 0x00C0A860 / SetInterruptable 0x00C0A880 (descriptive, new opt-in),
 //   SetFlag16 0x00C0A8A0 / SetFlag 0x00C0A8C0, FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once for the pitch loop,
 //   as the landed sibling PlaySoundEvent 0x00AABD50), CSoundSystem::GetEventManager 0x00C0A590 (slot 6), the engine bank's slot 4
-//   (+0x10) and the event manager's slots 14 (+0x38) and 16 (+0x40), CSampleQueryLH(bank, group, sample) 0x00C08750 / dtor 0x00C08780,
+//   (+0x10) and the event manager's slots 14 (+0x38) and 16 (+0x40), LHA::CET(bank, group, sample) 0x00C08750 / dtor 0x00C08780,
 //   operator new 0x00BFEA1A, GFGetTime 0x009E1BC0, CActiveSound(handle, bank, sample, time, is3D, headRelative) 0x00AAB850,
 //   CCountedPointer<CActiveSound>(T*) 0x00AAC820 / dtor 0x00AAC870, list::push_back 0x00AACCC0.
 // Model: the landed sibling PlaySoundEvent 0x00AABD50 (same includes and opt-ins, its descriptive audio classes; the engine-bank
@@ -49,16 +49,7 @@ inline int __fastcall FindFirstSetBit(unsigned long mask, unsigned long numBytes
     return -1;
 }
 
-class CSampleQueryLH {                        // vtable 0x012B1A54, 0x14 bytes
-public:
-    virtual void v00();
-    long        m_group;
-    long        m_sample;
-    const void* m_pName;
-    void*       m_pBank;
-    CSampleQueryLH(void* bank, long group, long sample);   // 0x00C08750
-    ~CSampleQueryLH();                                     // 0x00C08780
-};
+#include "engine/LHA_CET.h"
 
 class CEngineBankLH {                         // the libpk bank behind CSoundBankLH (descriptive)
 public:
@@ -130,7 +121,7 @@ unsigned long CSoundEmitterLH::PlaySample(CASoundBank& bank, long sample, bool l
     long group, index;
     long handle = static_cast<CSoundBankLH&>(bank).GetEngineBank()->FindSample(sample, &group, &index);
     if (handle <= -1) {
-        handle = PManager->SoundSystem->GetEventManager()->PlayEvent(CSampleQueryLH(static_cast<CSoundBankLH&>(bank).GetEngineBank(), 0, sample), options);
+        handle = PManager->SoundSystem->GetEventManager()->PlayEvent(LHA::CET((LHA::CBank*)static_cast<CSoundBankLH&>(bank).GetEngineBank(), LHA::CET::E_TYPE_NUM_ID, sample), options);
     } else {
         options.SetInterruptable(true);
         handle = PManager->SoundSystem->GetEventManager()->PlayBankSample(static_cast<CSoundBankLH&>(bank).GetEngineBank(), group, index, options);

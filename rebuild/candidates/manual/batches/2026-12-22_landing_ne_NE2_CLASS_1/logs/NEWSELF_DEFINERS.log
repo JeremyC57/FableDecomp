@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 186 landed candidate objects
+orphan check: preprocessor cache 186 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 186 hits, 0 compiled ($S/orphan_cache)
+  ??0CET@LHA@@QAE@PAVCBank@1@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CET@LHA@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCET@LHA@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindFirstSetBit@@YIHKK@Z: 1 landed objects define or reference it, 1 not cleared

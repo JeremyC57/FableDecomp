@@ -54832,7 +54832,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08790'
-        Module = 'CVtable_012b1a54'
+        Module = 'LHA::CET'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c08790.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c08790_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c08790_TEST PASS'
@@ -121226,7 +121226,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08780'
-        Module = '_global'
+        Module = 'LHA::CET'
         Source = '00/c0/CBase_CBase_00c08780.cpp'
         TestSource = '00/c0/CBase_CBase_00c08780_test.cpp'
         PassPattern = 'PASS_00c08780'
@@ -190724,7 +190724,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08720'
-        Module = 'CVtable_012b1a54'
+        Module = 'LHA::CET'
         Source = '00/c0/CVtable012b1a54_CVtable012b1a54_00c08720.cpp'
         TestSource = '00/c0/CVtable012b1a54_CVtable012b1a54_00c08720_test.cpp'
         PassPattern = '00c08720_TEST PASS'
@@ -220436,7 +220436,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08750'
-        Module = 'CVtable_012b1a54'
+        Module = 'LHA::CET'
         Source = '00/c0/CVtable012b1a54_CVtable012b1a54_00c08750.cpp'
         TestSource = '00/c0/CVtable012b1a54_CVtable012b1a54_00c08750_test.cpp'
         PassPattern = '00c08750_TEST PASS'

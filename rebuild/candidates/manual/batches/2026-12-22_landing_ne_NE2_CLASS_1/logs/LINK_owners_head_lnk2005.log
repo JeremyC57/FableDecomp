@@ -1,0 +1,2 @@
+00aabd50.obj : error LNK2005: "int __fastcall FindFirstSetBit(unsigned long,unsigned long)" (?FindFirstSetBit@@YIHKK@Z) already defined in 00a3f860.obj
+00aabf60.obj : error LNK2005: "int __fastcall FindFirstSetBit(unsigned long,unsigned long)" (?FindFirstSetBit@@YIHKK@Z) already defined in 00a3f860.obj

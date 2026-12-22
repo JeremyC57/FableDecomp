@@ -25,12 +25,16 @@ public:
         CActiveSound(long sampleID, CASoundBank& bank, long sample, float startTime, bool is3D, bool headRelative);
     };
 };
-class CSampleQueryLH {
+namespace LHA {
+class CBank;
+class CET {
 public:
-    long rec[5];                                       // 0x14 bytes
-    CSampleQueryLH(void* bank, long group, long sample);
-    ~CSampleQueryLH();
+    enum ETypes { E_TYPE_NUM_ID = 0, E_TYPE_HASHED_TEXT = 1 };
+    CET(CBank* bank, ETypes type, unsigned int numId);
+    virtual ~CET();
+    long rec[4];                                       // 0x14 bytes with the vptr
 };
+}
 namespace LHA {
 class CEventPlayOptions {
 public:
@@ -83,9 +87,9 @@ void LHA::CEventPlayOptions::SetFlag(unsigned long i, bool v) { MaskBit(raw, i, 
 
 static const long QMAGIC = 0x51515151;
 static int g_liveQueries;
-CSampleQueryLH::CSampleQueryLH(void* bank, long group, long sample)
-{ rec[0] = QMAGIC; rec[1] = (long)bank; rec[2] = group; rec[3] = sample; rec[4] = 0; ++g_liveQueries; Log('Q', (long)bank, group, sample); }
-CSampleQueryLH::~CSampleQueryLH() { Log('q', (long)this); rec[0] = 0; --g_liveQueries; }
+LHA::CET::CET(CBank* bank, ETypes group, unsigned int sample)
+{ rec[0] = QMAGIC; rec[1] = (long)bank; rec[2] = group; rec[3] = sample; ++g_liveQueries; Log('Q', (long)bank, group, sample); }
+LHA::CET::~CET() { Log('q', (long)this); rec[0] = 0; --g_liveQueries; }
 
 static const long AMAGIC = 0x41414141;
 CSoundEmitterLH::CActiveSound::CActiveSound(long id, CASoundBank& bank, long sample, float t, bool is3D, bool head)
@@ -105,7 +109,7 @@ static long __fastcall FindSample(void* self, int, long sample, long* g, long* i
 { Log('F', (long)self, sample); *g = g_G; *i = g_I; return g_findRet; }
 static long __fastcall PlayBankSample(void* self, int, void* bank, long g, long i, const unsigned char* o)
 { Ev& e = Log('B', (long)self, (long)bank, g, i); memcpy(e.opt, o, 0x5C); return g_playRet; }
-static long __fastcall PlayEvent(void* self, int, const CSampleQueryLH* q, const unsigned char* o)
+static long __fastcall PlayEvent(void* self, int, const LHA::CET* q, const unsigned char* o)
 {
     Ev& e = Log('V', (long)self, q->rec[0] == QMAGIC ? q->rec[1] : -77, q->rec[0] == QMAGIC ? q->rec[2] : -77, q->rec[3]);
     e.f = (float)(long)q; memcpy(e.opt, o, 0x5C); return g_playRet;

@@ -1,24 +1,16 @@
-// CVtable_012b1a54::CVtable_012b1a54(void* first, void* second) -- constructor: two -1 members at +4/+8, own vtable, second argument at +0xc, first at +0x10
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C08720, length 48 bytes.
-// Callees: none (leaf constructor, ret 8).
-// The manifest calls this CActionParamSLONG::CActionParamSLONG, a propagated label: the vtable
-// stored, 0x012B1A54, has no RTTI locator (quest-script module), hence the CVtable_<va> name.
-// Shape: `or ecx,-1` feeds both -1 stores before the vtable store (the store sinks below the
-// constant stores that share one register, as in the landed CActionDropGenericBox ctor), then the
-// two arguments are stored: second at +0xc, first at +0x10 (declaration order).
-struct CVtable_012b1a54 {                                        // vtable 0x012B1A54
-    virtual void v00();
-    long  m_index;                                               // +0x04 = -1
-    long  m_frame;                                               // +0x08 = -1
-    void* m_pSecond;                                             // +0x0c
-    void* m_pFirst;                                              // +0x10
-    CVtable_012b1a54(void* first, void* second);
-};
+// LHA::CET::CET(CBank* bank, const char* textId) -- a text event key: no number type and no number id (-1 / -1), the text and its bank
+// Leaf: ??0CET@LHA@@QAE@PAVCBank@1@PBD@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C08720, 34 bytes, thiscall, `ret 8`. Callers: 0x00A0BA85 (CSoundBankLH), 0x00AABECA (CSoundEmitterLH).
+// Name: Ego_r.pdb and FableWin.pdb hold the type record of LHA::CET (0x14 bytes, one virtual, NumType / NumId / TextId / Bank) with this constructor.
+//   The body stores exactly those members and the one-slot vftable 0x012B1A54 (no RTTI). No PDB lists a function symbol of the class.
+//   Was the stand-in class CVtable_012b1a54.
+// Shape: `or ecx,-1` feeds both -1 stores ahead of the vftable store.
+#include "engine/LHA_CET.h"
 
-CVtable_012b1a54::CVtable_012b1a54(void* first, void* second)
-    : m_index(-1)
-    , m_frame(-1)
-    , m_pSecond(second)
-    , m_pFirst(first)
+LHA::CET::CET(CBank* bank, const char* textId)
+    : NumType(-1)
+    , NumId(-1)
+    , TextId(textId)
+    , Bank(bank)
 {
 }

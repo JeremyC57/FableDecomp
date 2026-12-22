@@ -1,0 +1,8 @@
+NOTE	rebuild/tests/00/a0/CSoundBankLH_GetSampleInfo_00a0b790_test.cpp: new local class CET (no shared header)
+NOTE	rebuild/tests/00/a0/CSoundBankLH_GetSampleValue_00a0b850_test.cpp: new local class CET (no shared header)
+NOTE	rebuild/tests/00/a0/CSoundBankLH_GetSampleLength_00a0b900_test.cpp: new local class CET (no shared header)
+NOTE	rebuild/tests/00/a0/CSoundBankLH_IsSoundEventValid_00a0ba40_test.cpp: new local class CET (no shared header)
+NOTE	rebuild/tests/00/aa/CSoundEmitterLH_PlaySample_00aabf60_test.cpp: new local class CET (no shared header)
+NOTE	rebuild/tests/00/c0/CVtable012b1a54_CVtable012b1a54_00c08720_test.cpp: new local class CET (no shared header)
+NOTE	rebuild/tests/00/c0/CVtable012b1a54_CVtable012b1a54_00c08750_test.cpp: new local class CET (no shared header)
+NOTE	rebuild/tests/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c08790_test.cpp: new local class CET (no shared header)
