@@ -2580,3 +2580,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00668a50	naming	claimed	B_STRONG_4: homes to pick-any with the units of 0x0070D580 and 0x0066BC10 (builder B5)
 2026-12-22	B	00b8f370,00b8eed0,00b8e930	naming	claimed	B_CAMERATAG_1: occluder-flare rows that hold the camera-tag names (builder B4)
 2026-12-22	B	0041e6d3,004bfc50,0077bec0,0077c160	naming	claimed	B GetSubDef<CAppearanceDef> kit: landed definers of home 0x0042B0A2 (builder B7)
+2026-12-22	B	005ba48a,009f69b0,006d2bd0,0076e4d0,0076eb00,00a50bf0	naming	claimed	B_STRONG_12: homes and landed emitters of the groups taken out of B_STRONG_10 (builder B4)
