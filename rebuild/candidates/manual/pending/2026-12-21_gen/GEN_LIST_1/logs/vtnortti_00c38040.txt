@@ -1,0 +1,8 @@
+??_7?$PKCTRList@VCAmbientSource@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b5298
+00c38040.obj ??_7?$PKCTRList@VCAmbientSource@@@@6B@ retail 012b5298 slots 16 OK notes 0
+  4 OK 00c38040 ??_E?$PKCTRList@VCAmbientSource@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b52d8 starts here: its address is stored by the instruction at 00c3808c
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c38040.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
