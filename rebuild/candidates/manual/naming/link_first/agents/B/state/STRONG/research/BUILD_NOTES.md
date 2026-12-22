@@ -47,3 +47,9 @@
 - SR9 camera unit (owner 0069ae80, five thin rows): Parents first applies.
 - SR9: 0071da70 (tattoo) uses SR1's opt-in for 0071d7c0: one builder takes both.
 - hidden_binders.py no longer counts a caller spelling that equals the proposal (bug found by SR9): 31 lines remain, was 125.
+- 2026-12-22 OWNER: implicit copy constructors are allowed under the four conditions of the implicit-destructor decision (EXTRA_RULES, "Extended to copy constructors"). 00592d97, 009f69b0, 00f28ba0 and 006eff60 are released: compiler-generated in both PDBs (checked by A and by main). Cite the conditions per row.
+- Messages to A are allowed again (owner, 2026-12-22), "kit ready" notices included. Only main sends them. Lasting questions also go in COORDINATION_LOG.md.
+- MERGED HEADERS: $S/sr/merge/x/rebuild/include holds all twelve lanes' header changes together (merge_headers.sh). Build kits from it, not from a lane's own patch. One opt-in per device: use FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY (not _HANDLE_SIZE_BODY),
+  FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY (not _RELEASE_SIZE_BODY), FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY (not _SIZE_DTOR). MERGED_CHECK.tsv says which recipes were regraded on it and how.
+- Gate step 6b lesson (B_STRONG_1): a caller moved to the shared headers can start emitting a pick-any copy of a destructor whose home row is strong. Before a gate, check each new pick-any symbol of the edited rows against self_symbols homes that are strong.
+- New pre-check steps (A, 2026-12-22): kit_tests.py KIT -> logs/kit_tests.log, last line `0 not PASS`; step 3b residual binders.
