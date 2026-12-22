@@ -1,0 +1,12 @@
+address	leaf
+00534760	??$__uninitialized_copy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@00ABU__false_type@0@@Z
+00543810	??$__uninitialized_copy@PAUCEmbeddedIcon@CIconText@NUISystem@@PAU123@@std@@YIPAUCEmbeddedIcon@CIconText@NUISystem@@PAU123@00ABU__false_type@0@@Z
+005790c3	??$__uninitialized_copy@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z
+00623700	??$__uninitialized_copy@PBVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABU__false_type@0@@Z
+006a3130	??$__uninitialized_copy@PAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@PAU123@@std@@YIPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@PAU123@00ABU__false_type@0@@Z
+006b7b70	??$__uninitialized_copy@PBVCGameMapCell@@PAV1@@std@@YIPAVCGameMapCell@@PBV1@0PAV1@ABU__false_type@0@@Z
+006e1f80	??$__uninitialized_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+006e65a0	??$__uninitialized_copy@PAUCConversationLine@@PAU1@@std@@YIPAUCConversationLine@@PAU1@00ABU__false_type@0@@Z
+006efe10	??$__uninitialized_copy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@00ABU__false_type@0@@Z
+006efec0	??$__uninitialized_copy@PAU?$pair@VC3DVector@@_N@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@_N@0@PAU10@00ABU__false_type@0@@Z
+00b85ae0	?erase@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAEPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV34@0@Z

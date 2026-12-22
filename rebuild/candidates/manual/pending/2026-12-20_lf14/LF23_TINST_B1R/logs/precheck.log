@@ -1,0 +1,38 @@
+FABLE_ROOT=$S/wt_lf3 GATED_AT=6e4e3690ea
+/dev/vda        252G   65G  4.4G  94% /
+[step 0] 07:41:44 +2s
+[step 0b] 07:42:12 +30s
+[step 0e] 07:42:13 +30s
+header snapshot: 11 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 07:42:14 +32s
+include_gate: 11 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 22 file(s)
+placeholder_gate: 11 staged files, 0 new placeholder identifiers
+[step 1e] 07:42:36 +54s
+owner cleanup exception: rebuild/src/compiled/00/54/std_uninitializedcopy_00543810.cpp: SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+owner cleanup exception: rebuild/src/compiled/00/57/std_uninitializedcopy_005790c3.cpp: SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+header policy: 11 staged sources / tests, 0 gained warnings, 58 notes (HDR_GATE.txt)
+[step 1b] 07:42:37 +55s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 11
+[step 2] 07:42:38 +56s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 07:42:42 +60s
+table lines 7 to apply; 0 adds already in the table
+{'delete': 7} misses 0
+multi-target before 39 after 39 new []
+self_symbols lines added 8 replaced (in-place rows) 3
+descriptive lines added/replaced 11 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 864, now 864; widened or new 0
+respelt selves 11; descriptive lines left on an old spelling 0
+[step 3b] 07:42:43 +61s
+# residual binders: 0
+[step 8] 07:43:07 +85s
+moves 11 expected 11
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 07:43:30 +108s
+KIT_LF23_TINST_B1R_PRECHECK_PASS

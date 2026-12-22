@@ -1,0 +1,1604 @@
+diff --git a/rebuild/src/compiled/00/53/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00534760.cpp b/rebuild/src/compiled/00/53/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00534760.cpp
+index 05e18f7bb6..8a0d09d488 100644
+--- a/rebuild/src/compiled/00/53/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00534760.cpp
++++ b/rebuild/src/compiled/00/53/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00534760.cpp
+@@ -1,11 +1,108 @@
+-// _Uninit_copy<pair<u64-ish 8B stride, refcounted 2nd dword>>. __fastcall first=ecx,last=edx,
+-// dest+tag on stack (ret 8). base /O2 /Oy (no pragma). family len50 x31 (template 004477c0).
+-struct Elem { void* a; long* b; };
+-struct Tag {};
+-Elem* __fastcall Uninit_copy(Elem* first, Elem* last, Elem* dest, Tag t) {
+-    while (first != last) {
+-        if (dest) { dest->a=first->a; long* p=first->b; dest->b=p; if(p) ++*p; }
+-        ++first; ++dest;
++// class CCountedPointer<class NUISystem::CComponent> * __fastcall std::__uninitialized_copy<class CCountedPointer<class NUISystem::CComponent> *, class CCountedPointer<class NUISystem::CComponent> *>(cl
++// Leaf: ??$__uninitialized_copy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00534760; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x005359D0 () binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z.
++// Model: the caller 0x005359D0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++extern "C" void* __cdecl malloc(unsigned int size);
++extern "C" void __cdecl free(void* block);
++inline void* operator new(unsigned int, void* p) { return p; }
++#include "engine/CCountedPointer.h"
++namespace NUISystem {
++class CComponent;
++}
++namespace std {
++struct __false_type { __false_type() { } };
++template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
++                                                                  const __false_type&)
++{
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIter, class _Size, class _Tp>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
++                                                                    const __false_type&)
++{
++    _ForwardIter __cur = __first;
++    for (; __n > 0; --__n, ++__cur)
++        _Construct(&*__cur, __x);
++    return __cur;
++}
++template <class _ForwardIterator>
++__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
++{
++    for (; __first != __last; ++__first)
++        _Destroy(&*__first);
++}
++template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
++{
++    __destroy_aux(__first, __last, __false_type());
++}
++template <class _Tp> class allocator {
++public:
++    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
++};
++template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
++public:
++    _Value _M_data;
++};
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;                                           
++    _Tp* _M_finish;                                          
++    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;       
++};
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
++public:
++    typedef _Tp* pointer;
++    typedef unsigned int size_type;
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++protected:
++    void _M_clear()
++    {
++        _Destroy(this->_M_start, this->_M_finish);
++        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+     }
+-    return dest;
+-}
+\ No newline at end of file
++    void _M_set(pointer __s, pointer __f, pointer __e)
++    {
++        this->_M_start = __s;
++        this->_M_finish = __f;
++        this->_M_end_of_storage._M_data = __e;
++    }
++    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
++                            bool __atend = false);
++};
++template <class _Tp, class _Alloc>
++void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
++                                             size_type __fill_len, bool __atend)
++{
++    const size_type __old_size = size();
++    const size_type __len = __old_size + (max)(__old_size, __fill_len);
++    pointer __new_start = this->_M_end_of_storage.allocate(__len);
++    pointer __new_finish = __new_start;
++    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
++     
++    if (__fill_len == 1) {
++        _Construct(__new_finish, __x);
++        ++__new_finish;
++    } else
++        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
++    if (!__atend)
++         
++        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
++    _M_clear();
++    _M_set(__new_start, __new_finish, __new_start + __len);
++}
++}
++
++template CCountedPointer<NUISystem::CComponent> * __fastcall std::__uninitialized_copy<CCountedPointer<NUISystem::CComponent> *, CCountedPointer<NUISystem::CComponent> *>(CCountedPointer<NUISystem::CComponent> *, CCountedPointer<NUISystem::CComponent> *, CCountedPointer<NUISystem::CComponent> *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/54/std_uninitializedcopy_00543810.cpp b/rebuild/src/compiled/00/54/std_uninitializedcopy_00543810.cpp
+index 42ce422a68..a007f1c658 100644
+--- a/rebuild/src/compiled/00/54/std_uninitializedcopy_00543810.cpp
++++ b/rebuild/src/compiled/00/54/std_uninitializedcopy_00543810.cpp
+@@ -1,48 +1,117 @@
+-// std::__uninitialized_copy(const SKeyedRecord1C* first, const SKeyedRecord1C* last, SKeyedRecord1C* result, const __false_type&) -- 28-byte {key, three words + C3DVector} records: copy the key, then the record memberwise, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord18@FableCopy_00543810@@@FableCopy_00543810@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00543810, length 81 bytes, `ret 8`.
+-// Element: 28 bytes = a key dword +0 and a 24-byte record +4 (three dwords, then a C3DVector at +0x10) with a
+-// memberwise user copy constructor: VC7.1 keeps the second src/dst pointer pair at &vector + 8 = +0x18
+-// (`lea edi,[eax+18h] ; lea esi,[ecx+18h]`) and copies +4..+0x18 relative to it; a flat six-word record puts the
+-// pair at +0xC (graded). The record's class is not established (caller 0x00543B70, manifest-labelled
+-// CAnimatedBlockArray::Allocate; 28-byte PDB candidates such as CCylinder are unproven): descriptive names.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_00543810 {
+-#pragma pack(push, 1)
+-#include "engine/C3DVector.h"
+-#pragma pack(pop)
+-struct SRecord18 {                                      // 24 bytes
+-    long      m_word0;                                  // +0x00
+-    long      m_word4;                                  // +0x04
+-    long      m_word8;                                  // +0x08
+-    C3DVector m_vector;                                 // +0x0C
+-    SRecord18(const SRecord18& other)
+-        : m_word0(other.m_word0), m_word4(other.m_word4), m_word8(other.m_word8), m_vector(other.m_vector) { }
+-};
+-template <class T1, class T2>
+-struct pair {                                           // STLport pair: explicit memberwise copy constructor
+-    T1 first;
+-    T2 second;
+-    pair(const pair& other) : first(other.first), second(other.second) { }
++// struct NUISystem::CIconText::CEmbeddedIcon * __fastcall std::__uninitialized_copy<struct NUISystem::CIconText::CEmbeddedIcon *, struct NUISystem::CIconText::CEmbeddedIcon *>(struct NUISystem::CIconTex
++// Leaf: ??$__uninitialized_copy@PAUCEmbeddedIcon@CIconText@NUISystem@@PAU123@@std@@YIPAUCEmbeddedIcon@CIconText@NUISystem@@PAU123@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00543810; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x00543B70 (NUISystem::CIconText::CEmbeddedIcon>>::_M_insert_overflow) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord18@FableCopy_00543810@@@FableCopy_00543810@@PBU23@0PAU23@ABU__....
++// Model: the caller 0x00543B70's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
++#include "fable_compiler.h"
++extern "C" void* __cdecl malloc(unsigned int size);
++extern "C" void __cdecl free(void* block);
++inline void* operator new(unsigned int, void* p) { return p; }
++class C2DVector { public: float X, Y; C2DVector(const C2DVector& o) : X(o.X), Y(o.Y) { } };
++namespace NUISystem {
++class CIconText {
++public:
++    enum EIconFlags { ICON_FLAGS_NONE = 0 };
++    struct CEmbeddedIcon {                                
++        long Graphic;
++        long CharIndex;
++        EIconFlags Flags;
++        C2DVector Size;
++        C2DVector Offset;
++    };
+ };
+-typedef pair<long, SRecord18> SKeyedRecord1C;
+ }
+ namespace std {
+-FableCopy_00543810::SKeyedRecord1C* __fastcall __uninitialized_copy(const FableCopy_00543810::SKeyedRecord1C* first, const FableCopy_00543810::SKeyedRecord1C* last,
+-    FableCopy_00543810::SKeyedRecord1C* result, const __false_type&)
++struct __true_type { };
++struct __false_type { __false_type() { } };
++template <class _T1, class _T2> struct pair {
++    typedef _T1 first_type;
++    typedef _T2 second_type;
++    _T1 first;
++    _T2 second;
++    pair() : first(_T1()), second(_T2()) { }
++    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
++    pair(const pair& __o) : first(__o.first), second(__o.second) { }    
++};
++template <class _Tp> FABLE_FORCEINLINE const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
++template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+ {
+-    FableCopy_00543810::SKeyedRecord1C* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_00543810::SKeyedRecord1C(*first);
+-    return cur;
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIter, class _Size, class _Tp>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
++{
++    _ForwardIter __cur = __first;
++    for (; __n > 0; --__n, ++__cur)
++        _Construct(&*__cur, __x);
++    return __cur;
++}
++template <class _Tp> class allocator {
++public:
++    FABLE_FORCEINLINE _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++    FABLE_FORCEINLINE void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
++};
++template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
++public:
++    _Value _M_data;
++};
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;                                           
++    _Tp* _M_finish;                                          
++    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;       
++};
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
++public:
++    typedef _Tp* pointer;
++    typedef unsigned int size_type;
++    FABLE_FORCEINLINE size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++protected:
++    FABLE_FORCEINLINE void _M_clear()
++    {
++        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
++    }
++    FABLE_FORCEINLINE void _M_set(pointer __s, pointer __f, pointer __e)
++    {
++        this->_M_start = __s;
++        this->_M_finish = __f;
++        this->_M_end_of_storage._M_data = __e;
++    }
++    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
++                            bool __atend = false);
++};
++template <class _Tp, class _Alloc>
++void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
++                                             size_type __fill_len, bool __atend)
++{
++    const size_type __old_size = size();
++    const size_type __len = __old_size + (max)(__old_size, __fill_len);
++
++    pointer __new_start = this->_M_end_of_storage.allocate(__len);
++    pointer __new_finish = __new_start;
++    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
++     
++    if (__fill_len == 1) {
++        _Construct(__new_finish, __x);
++        ++__new_finish;
++    } else
++        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
++    if (!__atend)
++         
++        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
++    _M_clear();
++    _M_set(__new_start, __new_finish, __new_start + __len);
++}
+ }
+-}
+\ No newline at end of file
++
++template NUISystem::CIconText::CEmbeddedIcon * __fastcall std::__uninitialized_copy<NUISystem::CIconText::CEmbeddedIcon *, NUISystem::CIconText::CEmbeddedIcon *>(NUISystem::CIconText::CEmbeddedIcon *, NUISystem::CIconText::CEmbeddedIcon *, NUISystem::CIconText::CEmbeddedIcon *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/57/std_uninitializedcopy_005790c3.cpp b/rebuild/src/compiled/00/57/std_uninitializedcopy_005790c3.cpp
+index 757bff28ee..764a021516 100644
+--- a/rebuild/src/compiled/00/57/std_uninitializedcopy_005790c3.cpp
++++ b/rebuild/src/compiled/00/57/std_uninitializedcopy_005790c3.cpp
+@@ -1,35 +1,121 @@
+-// std::__uninitialized_copy(const SRecord0C* first, const SRecord0C* last, SRecord0C* result, const __false_type&) -- a 12-byte plain record: block-copy three dwords per element (`movsd` x3), return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAUSRecord0C@FableCopy_005790c3@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005790C3, length 36 bytes, `ret 8`.
+-// Element: a 12-byte POD of three dwords; its implicit copy is a block copy, which the size-optimised TU emits
+-// as `mov esi,ecx ; mov edi,eax ; movsd ; movsd ; movsd` (the /O2 build copies through ebx instead). The record's
+-// class is not established (callers 0x00579A4B / 0x00579B3C): descriptive name.
+-// Size TU: no loop-head alignment and the movsd block copy -- `#pragma optimize("s", on)`.
+-// Byte twin: 0x005924D0 (separate COMDAT copy; distinct element namespace keeps one symbol per address).
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-#pragma optimize("s", on)
+-inline void* operator new(unsigned int, void* where) { return where; }
++// struct CTCInventoryExperience::ExperienceSpendInfo * __fastcall std::__uninitialized_copy<struct CTCInventoryExperience::ExperienceSpendInfo *, struct CTCInventoryExperience::ExperienceSpendInfo *>(st
++// Leaf: ??$__uninitialized_copy@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005790C3; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x00579A4B () binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAUSRecord0C@FableCopy_005790c3@@PBU23@0PAU23@ABU__false_type@@@Z.
++// Model: the caller 0x00579A4B's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
++extern "C" void __cdecl free(void* block);
++inline void* operator new(unsigned int, void* p) { return p; }
++class CTCInventoryExperience {
++public:
++    struct ExperienceSpendInfo {
++    public:
++        long currentSpend;                           
++        long initialSpend;                           
++        long levelUpSpend;                           
++    };
++};
++namespace std {
+ struct __false_type { __false_type() { } };
+-namespace FableCopy_005790c3 {
+-struct SRecord0C {                                      // 12-byte plain record
+-    long m_word0;
+-    long m_word4;
+-    long m_word8;
++template <class _Tp> class allocator {
++public:
++    allocator() { }
++    allocator(const allocator&) { }
++    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+ };
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
++    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
++    _Tp* allocate(unsigned int __n, const void* __hint = 0);                     
++};
++template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
++template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
++template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
++{
++    for (; __first != __last; ++__first)
++        _Destroy(&*__first);
+ }
+-namespace std {
+-FableCopy_005790c3::SRecord0C* __fastcall __uninitialized_copy(const FableCopy_005790c3::SRecord0C* first, const FableCopy_005790c3::SRecord0C* last,
+-    FableCopy_005790c3::SRecord0C* result, const __false_type&)
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _T1, class _T2> inline void _Copy_Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
++                                                                  _ForwardIter __result, const __false_type&)
++{                                                                                
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIter, class _Size, class _Tp>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
++                                                                    const __false_type&)
++{                                                                                
++    _ForwardIter __cur = __first;
++    for (; __n > 0; --__n, ++__cur)
++        _Construct(&*__cur, __x);
++    return __cur;
++}
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
++};
++template <class _Tp, class _Alloc = allocator<_Tp> >
++class vector : protected _Vector_base<_Tp, _Alloc> {
++public:
++    typedef unsigned int size_type;
++    typedef _Tp* pointer;
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++    protected:
++    void _M_clear()
++    {
++        _Destroy(this->_M_start, this->_M_finish);
++        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
++    }
++    public:
++    protected:
++    void _M_set(pointer __s, pointer __f, pointer __e)
++    {
++        this->_M_start = __s;
++        this->_M_finish = __f;
++        this->_M_end_of_storage._M_data = __e;
++    }
++    public:
++    protected:
++    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
++                            bool __atend = false);
++    public:
++};
++template <class _Tp, class _Alloc>
++void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
++                                             size_type __fill_len, bool __atend)
+ {
+-    FableCopy_005790c3::SRecord0C* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_005790c3::SRecord0C(*first);
+-    return cur;
++    const size_type __old_size = size();
++    const size_type __len = __old_size + (max)(__old_size, __fill_len);
++
++    pointer __new_start = this->_M_end_of_storage.allocate(__len);
++    pointer __new_finish = __new_start;
++    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
++     
++    if (__fill_len == 1) {
++        _Copy_Construct(__new_finish, __x);
++        ++__new_finish;
++    } else
++        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
++    if (!__atend)
++         
++        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
++    _M_clear();
++    _M_set(__new_start, __new_finish, __new_start + __len);
++}
+ }
+-}
+\ No newline at end of file
++
++#pragma optimize("s", on)
++template CTCInventoryExperience::ExperienceSpendInfo * __fastcall std::__uninitialized_copy<CTCInventoryExperience::ExperienceSpendInfo *, CTCInventoryExperience::ExperienceSpendInfo *>(CTCInventoryExperience::ExperienceSpendInfo *, CTCInventoryExperience::ExperienceSpendInfo *, CTCInventoryExperience::ExperienceSpendInfo *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/62/std_uninitializedcopy_00623700.cpp b/rebuild/src/compiled/00/62/std_uninitializedcopy_00623700.cpp
+index cf8eb3eb63..75426ff6ad 100644
+--- a/rebuild/src/compiled/00/62/std_uninitializedcopy_00623700.cpp
++++ b/rebuild/src/compiled/00/62/std_uninitializedcopy_00623700.cpp
+@@ -1,42 +1,145 @@
+-// std::__uninitialized_copy(const CTestQuest* first, const CTestQuest* last, CTestQuest* result, const __false_type&) -- CTestQuest elements: six string copies and the colour index, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAUCTestQuest@FableCopy_00623700@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00623700, length 112 bytes, `ret 8`.
+-// Element: CTestQuest (Ego_r.pdb, 28 bytes: QuestName +0, HSPName +4, ColourIndex (long) +8, DisplayName +0xC,
+-// IniFile +0x10, OutiFile +0x14, QuestCardDefName +0x18 -- the only 28-byte PDB record with strings at +0/+4/+0xC..+0x18),
+-// the element of CWorld::ActiveTestQuests. Implicit copy constructor: six out-of-line string copies and one dword.
+-// Callers: 0x00623AF0 (landed tree lookup TU) and the vector assign 0x00624A30 (manifest "vector_assign_questpair").
+-// Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
++// class CTestQuest * __fastcall std::__uninitialized_copy<class CTestQuest const *, class CTestQuest *>(class CTestQuest const *, class CTestQuest const *, class CTestQuest *, struct std::__false_type c
++// Leaf: ??$__uninitialized_copy@PBVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00623700; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x00624A30 (public: class std::vector<class CTestQuest, class std::allocator<class CTestQuest>> & __th) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAUCTestQuest@FableCopy_00623700@@PBU23@0PAU23@ABU__false_type@@@Z.
++// Model: the caller 0x00624A30's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
++extern "C" void* __cdecl malloc(unsigned int size);
++extern "C" void __cdecl free(void* block);
++inline void* operator new(unsigned int, void* p) { return p; }
++class CCharStringData;
++class CCharString { public:
++    CCharStringData* PStringData;
++    CCharString(const CCharString& other);                   
++    ~CCharString();                                          
++    const CCharString& operator=(const CCharString& other);
++};
++class CTestQuest { public:                                   
++    CCharString QuestName;                                   
++    CCharString HSPName;                                     
++    long        ColourIndex;                                 
++    CCharString DisplayName;                                 
++    CCharString IniFile;                                     
++    CCharString OutiFile;                                    
++    CCharString QuestCardDefName;                            
++};
++namespace std {
+ struct __false_type { __false_type() { } };
+-namespace FableCopy_00623700 {
+-struct CCharString {                                    // 4 bytes: the shared string-data pointer
+-    void* m_pData;
+-    CCharString(const CCharString& other);              // 0x0099EC30 (out of line)
++struct input_iterator_tag { input_iterator_tag() { } };
++struct output_iterator_tag { output_iterator_tag() { } };
++struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
++struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
++struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() { } };
++template <class _Tp> class allocator {
++public:
++    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+ };
+-struct CTestQuest {                                     // Ego_r.pdb, 28 bytes
+-    CCharString QuestName;                              // +0x00
+-    CCharString HSPName;                                // +0x04
+-    long        ColourIndex;                            // +0x08
+-    CCharString DisplayName;                            // +0x0C
+-    CCharString IniFile;                                // +0x10
+-    CCharString OutiFile;                               // +0x14
+-    CCharString QuestCardDefName;                       // +0x18
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
+ };
++template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _ForwardIterator>
++__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
++{                                                                                               
++    for (; __first != __last; ++__first)
++        _Destroy(&*__first);
+ }
+-namespace std {
+-FableCopy_00623700::CTestQuest* __fastcall __uninitialized_copy(const FableCopy_00623700::CTestQuest* first, const FableCopy_00623700::CTestQuest* last,
+-    FableCopy_00623700::CTestQuest* result, const __false_type&)
++template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+ {
+-    FableCopy_00623700::CTestQuest* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_00623700::CTestQuest(*first);
+-    return cur;
++    __destroy_aux(__first, __last, __false_type());
++}
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
++                                                                  _ForwardIter __result, const __false_type&)
++{                                                                                               
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _RandomAccessIter, class _OutputIter, class _Distance>
++__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
++                                                   _OutputIter __result, const random_access_iterator_tag&, _Distance*)
++{                                                                                               
++    for (_Distance __n = __last - __first; __n > 0; --__n) {
++        *__result = *__first;
++        ++__first;
++        ++__result;
++    }
++    return __result;
++}
++template <class _InputIter, class _OutputIter>
++inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
++{
++    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;                                          
++    _Tp* _M_finish;                                         
++    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   
++};
++template <class _Tp, class _Alloc = allocator<_Tp> >
++class vector : protected _Vector_base<_Tp, _Alloc> {
++public:
++    typedef _Tp* pointer;
++    typedef const _Tp* const_pointer;
++    typedef const _Tp* const_iterator;
++    typedef unsigned int size_type;
++    typedef __false_type _TrivialAss;
++    typedef __false_type _IsPODType;
++    const_iterator begin() const { return this->_M_start; }
++    const_iterator end() const { return this->_M_finish; }
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
++    vector<_Tp, _Alloc>& operator=(const vector<_Tp, _Alloc>& __x);
++protected:
++    void _M_clear()
++    {
++        _Destroy(this->_M_start, this->_M_finish);
++        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
++    }
++    pointer _M_allocate_and_copy(size_type __n, const_pointer __first, const_pointer __last)
++    {
++        pointer __result = this->_M_end_of_storage.allocate(__n);
++        __uninitialized_copy(__first, __last, __result, _IsPODType());
++        return __result;
++    }
++};
++template <class _Tp, class _Alloc>
++vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& __x)
++{
++    if (&__x != this) {
++        const size_type __xlen = __x.size();
++        if (__xlen > capacity()) {
++            pointer __tmp = _M_allocate_and_copy(__xlen, (const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0);
++            _M_clear();
++            this->_M_start = __tmp;
++            this->_M_end_of_storage._M_data = this->_M_start + __xlen;
++        }
++        else if (size() >= __xlen) {
++            pointer __i = __copy_ptrs((const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0,
++                                      (pointer)this->_M_start, _TrivialAss());
++            _Destroy(__i, this->_M_finish);
++        }
++        else {
++            __copy_ptrs((const_pointer)__x._M_start, (const_pointer)__x._M_start + size(), (pointer)this->_M_start,
++                        _TrivialAss());
++            __uninitialized_copy((const_pointer)__x._M_start + size(), (const_pointer)__x._M_finish + 0,
++                                 this->_M_finish, _IsPODType());
++        }
++        this->_M_finish = this->_M_start + __xlen;
++    }
++    return *this;
++}
+ }
+-}
+\ No newline at end of file
++
++template CTestQuest * __fastcall std::__uninitialized_copy<CTestQuest const *, CTestQuest *>(CTestQuest const *, CTestQuest const *, CTestQuest *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/6a/std_uninitializedcopy_006a3130.cpp b/rebuild/src/compiled/00/6a/std_uninitializedcopy_006a3130.cpp
+index 0c422c2dfb..5ac52d6526 100644
+--- a/rebuild/src/compiled/00/6a/std_uninitializedcopy_006a3130.cpp
++++ b/rebuild/src/compiled/00/6a/std_uninitializedcopy_006a3130.cpp
+@@ -1,50 +1,135 @@
+-// std::__uninitialized_copy(const CThingGraphicArgPasser* first, const CThingGraphicArgPasser* last, CThingGraphicArgPasser* result, const __false_type&) -- NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser elements: thing pointer copy + bypass flag
+-// Leaf: ?__uninitialized_copy@std@@YIPAUCThingGraphicArgPasser@FableCopy_006a3130@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3130, length 72 bytes, `ret 8`.
+-// Element: CThingGraphicArgPasser (9 bytes, byte-packed: CIntelligentPointer<CThing> thing +0, bool bypassSet +8 --
+-// one of the two 9-byte {CIntelligentPointer<CThing>, bool} records in Ego_r.pdb; its constructor is the landed
+-// neighbour 0x006A2F00 of this TU). The implicit copy runs CIntelligentPointer<CThing>'s copy constructor (base
+-// constructor 0x00A01B10, the vtable 0x01238C6C store, SetPItem(other.GetPItem())) then the flag byte.
+-// Callers: 0x006A3950 (vector insert; reached from CGameScriptInterface::ScreenFilterFadeTo 0x008A9880).
+-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_006a3130 {
+-#pragma pack(push, 1)
+-class CThing;
++// struct NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser * __fastcall std::__uninitialized_copy<struct NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser *, struct NScre
++// Leaf: ??$__uninitialized_copy@PAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@PAU123@@std@@YIPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@PAU123@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3130; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x006A3950 () binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAUCThingGraphicArgPasser@FableCopy_006a3130@@PBU23@0PAU23@ABU__false_type@@@Z.
++// Model: the caller 0x006A3950's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
++extern "C" void* __cdecl malloc(unsigned int size);
++extern "C" void __cdecl free(void* p);
++inline void* operator new(unsigned int, void* p) { return p; }
+ class CBaseObject;
+-struct CBaseIntelligentPointer {                        // 8 bytes: vtable + item
+-    void* PData;                                        // +0x04
+-    CBaseIntelligentPointer();                          // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CBaseObject* GetPItem() const;                      // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
++class CThing;
++#pragma pack(push, 1)
++class CBaseIntelligentPointer {                              
++public:
++    CBaseIntelligentPointer();                               
++    virtual ~CBaseIntelligentPointer();                      
++    CBaseObject* GetPItem() const;                           
++    void SetPItem(CBaseObject* item);                        
++    void* PData;                                             
+ };
+-template <class T>
+-struct CIntelligentPointer : CBaseIntelligentPointer {  // vtable 0x01238C6C for CIntelligentPointer<CThing>
+-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
++template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {    
++public:
++    CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+-struct CThingGraphicArgPasser {                         // 9 bytes (byte-packed)
+-    CIntelligentPointer<CThing> thing;                  // +0x00
+-    bool                        bypassSet;              // +0x08
++namespace NScreenEffect {
++class CScreenEffectPriorityStack {
++public:
++    struct CThingGraphicArgPasser {                          
++        CIntelligentPointer<CThing> thing;                   
++        bool                        bypassSet;               
++    };
+ };
+-#pragma pack(pop)
+ }
++#pragma pack(pop)
+ namespace std {
+-FableCopy_006a3130::CThingGraphicArgPasser* __fastcall __uninitialized_copy(const FableCopy_006a3130::CThingGraphicArgPasser* first, const FableCopy_006a3130::CThingGraphicArgPasser* last,
+-    FableCopy_006a3130::CThingGraphicArgPasser* result, const __false_type&)
++struct __false_type { __false_type() { } };
++template <class _Tp> class allocator {
++public:
++    allocator() { }
++    allocator(const allocator&) { }
++    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
++};
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
++};
++template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _T1, class _T2> inline void _Copy_Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
++template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
++{
++    for (; __first != __last; ++__first)
++        _Destroy(&*__first);
++}
++#pragma auto_inline(off)
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
++                                                                  _ForwardIter __result, const __false_type&)
++{                                                                                               
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIter, class _Size, class _Tp>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
++                                                                    const __false_type&)
++{                                                                                               
++    _ForwardIter __cur = __first;
++    for (; __n > 0; --__n, ++__cur)
++        _Construct(&*__cur, __x);
++    return __cur;
++}
++#pragma auto_inline(on)
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
++};
++template <class _Tp, class _Alloc = allocator<_Tp> >
++class vector : protected _Vector_base<_Tp, _Alloc> {
++public:
++    typedef unsigned int size_type;
++    typedef _Tp* pointer;
++    typedef const _Tp* const_pointer;
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++protected:
++    void _M_clear()
++    {
++        _Destroy(this->_M_start, this->_M_finish);
++        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
++    }
++    void _M_set(pointer __s, pointer __f, pointer __e)
++    {
++        this->_M_start = __s;
++        this->_M_finish = __f;
++        this->_M_end_of_storage._M_data = __e;
++    }
++    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
++                            bool __atend = false);
++};
++template <class _Tp, class _Alloc>
++void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
++                                             size_type __fill_len, bool __atend)
+ {
+-    FableCopy_006a3130::CThingGraphicArgPasser* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_006a3130::CThingGraphicArgPasser(*first);
+-    return cur;
++    const size_type __old_size = size();
++    const size_type __len = __old_size + (max)(__old_size, __fill_len);
++
++    pointer __new_start = this->_M_end_of_storage.allocate(__len);
++    pointer __new_finish = __new_start;
++    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
++     
++    if (__fill_len == 1) {
++        _Copy_Construct(__new_finish, __x);
++        ++__new_finish;
++    } else
++        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
++    if (!__atend)
++         
++        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
++    _M_clear();
++    _M_set(__new_start, __new_finish, __new_start + __len);
++}
++typedef NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser CThingGraphicArgPasser;
+ }
+-}
+\ No newline at end of file
++
++template NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser * __fastcall std::__uninitialized_copy<NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser *, NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser *>(NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser *, NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser *, NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/6b/std_uninitializedcopy_006b7b70.cpp b/rebuild/src/compiled/00/6b/std_uninitializedcopy_006b7b70.cpp
+index afa4215ad5..7d99c2711c 100644
+--- a/rebuild/src/compiled/00/6b/std_uninitializedcopy_006b7b70.cpp
++++ b/rebuild/src/compiled/00/6b/std_uninitializedcopy_006b7b70.cpp
+@@ -1,35 +1,123 @@
+-// std::__uninitialized_copy(const CGameMapCell* first, const CGameMapCell* last, CGameMapCell* result, const __false_type&) -- CGameMapCell elements (7-byte POD): block-copy dword + word + byte per element, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7b70@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B7B70, length 58 bytes, `ret 8`.
+-// Element: CGameMapCell, the 7-byte element of CGameMap::Cells (Ego_r.pdb: AtmosThemes uchar[3] +0, AtmosBlends
+-// uchar[2] +3, SoundTheme schar +5, Music uchar +6; the only 7-byte record in the PDB). The implicit copy of the
+-// byte-aligned POD is an inline 7-byte block copy (dword, word, byte through copies of the element pointers).
+-// Callers: 0x006B7CC0 / 0x006B7E20 (this vector's fill-insert and assignment) and 0x006B7F70 / 0x006B8050.
+-// Byte twin: 0x006B7BB0 (separate COMDAT copy; distinct element namespace keeps one symbol per address).
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_006b7b70 {
+-struct CGameMapCell {                                   // Ego_r.pdb, 7 bytes, POD
+-    unsigned char AtmosThemes[3];                       // +0x00
+-    unsigned char AtmosBlends[2];                       // +0x03
+-    signed char   SoundTheme;                           // +0x05
+-    unsigned char Music;                                // +0x06
++// class CGameMapCell * __fastcall std::__uninitialized_copy<class CGameMapCell const *, class CGameMapCell *>(class CGameMapCell const *, class CGameMapCell const *, class CGameMapCell *, struct std::__
++// Leaf: ??$__uninitialized_copy@PBVCGameMapCell@@PAV1@@std@@YIPAVCGameMapCell@@PBV1@0PAV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B7B70; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x006B7E20 () binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7b70@@PBU23@0PAU23@ABU__false_type@@@Z.
++// Model: the caller 0x006B7E20's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++extern "C" void* __cdecl malloc(unsigned int size);
++extern "C" void __cdecl free(void* block);
++inline void* operator new(unsigned int, void* p) { return p; }
++class CGameMapCell { public:                                        
++    unsigned char AtmosThemes[3];                            
++    unsigned char AtmosBlends[2];                            
++    signed char   SoundTheme;                                
++    unsigned char Music;                                     
++    CGameMapCell() { }
+ };
+-}
+ namespace std {
+-FableCopy_006b7b70::CGameMapCell* __fastcall __uninitialized_copy(const FableCopy_006b7b70::CGameMapCell* first, const FableCopy_006b7b70::CGameMapCell* last,
+-    FableCopy_006b7b70::CGameMapCell* result, const __false_type&)
++struct __false_type { __false_type() { } };
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _Tp> inline void _Destroy(_Tp*, _Tp*) { }
++#pragma auto_inline(off)
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
++                                                                  _ForwardIter __result, const __false_type&)
++{                                                                                   
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _RandomAccessIter, class _OutputIter, class _Distance>
++__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
++                                                   _OutputIter __result, const random_access_iterator_tag&, _Distance*)
++{                                                                                   
++    for (_Distance __n = __last - __first; __n > 0; --__n) {
++        *__result = *__first;
++        ++__first;
++        ++__result;
++    }
++    return __result;
++}
++#pragma auto_inline(on)
++template <class _Tp>
++inline _Tp* __copy_ptrs(const _Tp* __first, const _Tp* __last, _Tp* __result, const __false_type&)
++{
++    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++template <class _Tp> class allocator {
++public:
++    allocator() { }
++    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
++};
++template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
++public:
++    _Value _M_data;
++};
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;                                           
++    _Tp* _M_finish;                                          
++    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;       
++};
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
++public:
++    typedef _Tp* pointer;
++    typedef const _Tp* const_pointer;
++    typedef unsigned int size_type;
++    typedef __false_type _TrivialAss;
++    typedef __false_type _IsPODType;
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
++
++    protected:
++    pointer _M_allocate_and_copy(size_type __n, const_pointer __first, const_pointer __last)
++    {
++        pointer __result = this->_M_end_of_storage.allocate(__n);
++        __uninitialized_copy(__first, __last, __result, _IsPODType());
++        return __result;
++    }
++    public:
++    protected:
++    void _M_clear()
++    {
++        _Destroy(this->_M_start, this->_M_finish);
++        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
++    }
++    public:
++    vector<_Tp, _Alloc>& operator=(const vector<_Tp, _Alloc>& __x);
++};
++template <class _Tp, class _Alloc>
++vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& __x)
+ {
+-    FableCopy_006b7b70::CGameMapCell* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_006b7b70::CGameMapCell(*first);
+-    return cur;
++    if (&__x != this) {
++        const size_type __xlen = __x.size();
++        if (__xlen > capacity()) {
++            pointer __tmp = _M_allocate_and_copy(__xlen, (const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0);
++            _M_clear();
++            this->_M_start = __tmp;
++            this->_M_end_of_storage._M_data = this->_M_start + __xlen;
++        }
++        else if (size() >= __xlen) {
++            pointer __i = __copy_ptrs((const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0,
++                                      (pointer)this->_M_start, _TrivialAss());
++            _Destroy(__i, this->_M_finish);
++        }
++        else {
++            __copy_ptrs((const_pointer)__x._M_start, (const_pointer)__x._M_start + size(), (pointer)this->_M_start,
++                        _TrivialAss());
++            __uninitialized_copy((const_pointer)__x._M_start + size(), (const_pointer)__x._M_finish + 0,
++                                 this->_M_finish, _IsPODType());
++        }
++        this->_M_finish = this->_M_start + __xlen;
++    }
++    return *this;
++}
+ }
+-}
+\ No newline at end of file
++
++template CGameMapCell * __fastcall std::__uninitialized_copy<CGameMapCell const *, CGameMapCell *>(CGameMapCell const *, CGameMapCell const *, CGameMapCell *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/6e/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_006efe10.cpp b/rebuild/src/compiled/00/6e/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_006efe10.cpp
+index 05e18f7bb6..b8d78fb4e7 100644
+--- a/rebuild/src/compiled/00/6e/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_006efe10.cpp
++++ b/rebuild/src/compiled/00/6e/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_006efe10.cpp
+@@ -1,11 +1,106 @@
+-// _Uninit_copy<pair<u64-ish 8B stride, refcounted 2nd dword>>. __fastcall first=ecx,last=edx,
+-// dest+tag on stack (ret 8). base /O2 /Oy (no pragma). family len50 x31 (template 004477c0).
+-struct Elem { void* a; long* b; };
+-struct Tag {};
+-Elem* __fastcall Uninit_copy(Elem* first, Elem* last, Elem* dest, Tag t) {
+-    while (first != last) {
+-        if (dest) { dest->a=first->a; long* p=first->b; dest->b=p; if(p) ++*p; }
+-        ++first; ++dest;
++// class CCountedPointer<class CCombatSequenceBase> * __fastcall std::__uninitialized_copy<class CCountedPointer<class CCombatSequenceBase> *, class CCountedPointer<class CCombatSequenceBase> *>(class CC
++// Leaf: ??$__uninitialized_copy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006EFE10; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x006F42E0 () binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z.
++// Model: the caller 0x006F42E0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++extern "C" void* __cdecl malloc(unsigned int size);
++extern "C" void __cdecl free(void* block);
++inline void* operator new(unsigned int, void* p) { return p; }
++#include "engine/CCountedPointer.h"
++class CCombatSequenceBase;
++namespace std {
++struct __false_type { __false_type() { } };
++template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
++                                                                  const __false_type&)
++{
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIter, class _Size, class _Tp>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
++                                                                    const __false_type&)
++{
++    _ForwardIter __cur = __first;
++    for (; __n > 0; --__n, ++__cur)
++        _Construct(&*__cur, __x);
++    return __cur;
++}
++template <class _ForwardIterator>
++__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
++{
++    for (; __first != __last; ++__first)
++        _Destroy(&*__first);
++}
++template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
++{
++    __destroy_aux(__first, __last, __false_type());
++}
++template <class _Tp> class allocator {
++public:
++    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
++};
++template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
++public:
++    _Value _M_data;
++};
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;                                           
++    _Tp* _M_finish;                                          
++    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;       
++};
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
++public:
++    typedef _Tp* pointer;
++    typedef unsigned int size_type;
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++protected:
++    void _M_clear()
++    {
++        _Destroy(this->_M_start, this->_M_finish);
++        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+     }
+-    return dest;
+-}
+\ No newline at end of file
++    void _M_set(pointer __s, pointer __f, pointer __e)
++    {
++        this->_M_start = __s;
++        this->_M_finish = __f;
++        this->_M_end_of_storage._M_data = __e;
++    }
++    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
++                            bool __atend = false);
++};
++template <class _Tp, class _Alloc>
++void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
++                                             size_type __fill_len, bool __atend)
++{
++    const size_type __old_size = size();
++    const size_type __len = __old_size + (max)(__old_size, __fill_len);
++    pointer __new_start = this->_M_end_of_storage.allocate(__len);
++    pointer __new_finish = __new_start;
++    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
++     
++    if (__fill_len == 1) {
++        _Construct(__new_finish, __x);
++        ++__new_finish;
++    } else
++        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
++    if (!__atend)
++         
++        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
++    _M_clear();
++    _M_set(__new_start, __new_finish, __new_start + __len);
++}
++}
++
++template CCountedPointer<CCombatSequenceBase> * __fastcall std::__uninitialized_copy<CCountedPointer<CCombatSequenceBase> *, CCountedPointer<CCombatSequenceBase> *>(CCountedPointer<CCombatSequenceBase> *, CCountedPointer<CCombatSequenceBase> *, CCountedPointer<CCombatSequenceBase> *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e1f80.cpp b/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e1f80.cpp
+index b6909ffa38..96c31956db 100644
+--- a/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e1f80.cpp
++++ b/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e1f80.cpp
+@@ -1,46 +1,118 @@
+-// std::__uninitialized_copy(const SParamDescEntry* first, const SParamDescEntry* last, SParamDescEntry* result, const __false_type&) -- pair<unsigned long, CParticleUpdateParamDesc<unsigned long, unsigned long> > elements: key, vtable, two words
+-// Leaf: ?__uninitialized_copy@std@@YIPAU?$pair@KU?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@@FableCopy_006e1f80@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E1F80, length 64 bytes, `ret 8`.
+-// Element: 16 bytes = pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >,
+-// the entry of CParticleUpdateParameters<unsigned long, unsigned long>::UpdateParams (a CVectorMap). The vtable
+-// 0x0125FEE4 stored at +4 is CParticleUpdateParamDesc's (landed ctor 0x00B0F310, fill 0x00B0F6B0). Its implicit copy
+-// constructor stores only the derived vtable (the CBase vtable store is dead) and copies the two words at +8/+0xC
+-// through the second pointer pair at +0xC (`lea esi,[eax+0Ch] ; lea edi,[ecx+0Ch]`).
+-// Callers: 0x006E2000 region (vector assign) and the landed 0x006E22F0.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_006e1f80 {
+-struct CBase {                                          // root with a vptr only (ctor 0x0099A2D0 not used here)
+-    virtual void v00();
+-};
+-template <class T1, class T2>
+-struct CParticleUpdateParamDesc : CBase {               // 12 bytes, vtable 0x0125FEE4
+-    virtual void v00();
+-    void* m_pName;                                      // +0x04
+-    void* m_pParam;                                     // +0x08
++// struct std::pair<unsigned long, class NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> * __fastcall std::__uninitialized_copy<struct std::pair<unsigned long, class NParticleEng
++// Leaf: ??$__uninitialized_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E1F80; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x006E22F0 (public: class std::vector<struct std::pair<unsigned long, class NParticleEngine::CParticle) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAU?$pair@KU?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@@FableCopy_006e1f80....
++// Model: the caller 0x006E22F0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++#include <new>
++extern "C" void* __cdecl malloc(unsigned int size);
++#include "engine/CBaseClass.h"                          
++namespace NParticleEngine {
++template <class _Key, class _Value> class CParticleUpdateParamCallback;
++template <class _Key, class _Value> class CParticleUpdateParamDesc : public CBaseClass {    
++public:
++    CParticleUpdateParamCallback<_Key, _Value>* Callback;    
++    unsigned long Index;                                     
+ };
+-template <class T1, class T2>
+-struct pair {                                           // STLport pair: explicit memberwise copy constructor
+-    T1 first;
+-    T2 second;
+-    pair(const pair& other) : first(other.first), second(other.second) { }
++}
++namespace std {
++template <class _T1, class _T2> struct pair {
++    _T1 first;
++    _T2 second;
+ };
+-typedef pair<unsigned long, CParticleUpdateParamDesc<unsigned long, unsigned long> > SParamDescEntry;
+ }
+ namespace std {
+-FableCopy_006e1f80::SParamDescEntry* __fastcall __uninitialized_copy(const FableCopy_006e1f80::SParamDescEntry* first, const FableCopy_006e1f80::SParamDescEntry* last,
+-    FableCopy_006e1f80::SParamDescEntry* result, const __false_type&)
++struct __false_type { __false_type() { } };
++struct input_iterator_tag { input_iterator_tag() { } };
++struct output_iterator_tag { output_iterator_tag() { } };
++struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
++struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
++struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() { } };
++template <class _Tp> class allocator {
++public:
++    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++};
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
++};
++template <class _InputIter, class _OutputIter>
++__declspec(noinline) _OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)    
+ {
+-    FableCopy_006e1f80::SParamDescEntry* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_006e1f80::SParamDescEntry(*first);
+-    return cur;
++    for (int __n = __last - __first; __n > 0; --__n) {
++        *__result = *__first;
++        ++__first;
++        ++__result;
++    }
++    return __result;
++}
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
++                                                                  const __false_type&)    
++{
++    _ForwardIter __cur = __result;
++    for ( ; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIterator>
++void __fastcall _Destroy(_ForwardIterator __first, _ForwardIterator __last);
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
++};
++template <class _Tp, class _Alloc = allocator<_Tp> >
++class vector : protected _Vector_base<_Tp, _Alloc> {
++public:
++    typedef unsigned int size_type;
++    typedef _Tp* pointer;
++    typedef const _Tp* const_pointer;
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
++    protected:
++    template <class _ForwardIterator>
++    pointer _M_allocate_and_copy(size_type __n, _ForwardIterator __first, _ForwardIterator __last)
++    {
++        pointer __result = this->_M_end_of_storage.allocate(__n);
++        __uninitialized_copy(__first, __last, __result, __false_type());
++        return __result;
++    }
++    public:
++    protected:
++    void _M_clear();                                                                            
++    public:
++    vector& operator=(const vector& __x);
++};
++template <class _Tp, class _Alloc>
++vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& __x)
++{
++    if (&__x != this) {
++        const size_type __xlen = __x.size();
++        if (__xlen > capacity()) {
++            pointer __tmp = _M_allocate_and_copy(__xlen, (const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0);
++            _M_clear();
++            this->_M_start = __tmp;
++            this->_M_end_of_storage._M_data = this->_M_start + __xlen;
++        }
++        else if (size() >= __xlen) {
++            pointer __i = __copy_ptrs((const_pointer)__x._M_start + 0, (const_pointer)__x._M_finish + 0, (pointer)this->_M_start, __false_type());
++            _Destroy(__i, this->_M_finish);
++        }
++        else {
++            __copy_ptrs((const_pointer)__x._M_start, (const_pointer)__x._M_start + size(), (pointer)this->_M_start, __false_type());
++            __uninitialized_copy((const_pointer)__x._M_start + size(), (const_pointer)__x._M_finish + 0, this->_M_finish, __false_type());
++        }
++        this->_M_finish = this->_M_start + __xlen;
++    }
++    return *this;
++}
+ }
+-}
+\ No newline at end of file
++
++template std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > * __fastcall std::__uninitialized_copy<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > const *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > *>(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > const *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > const *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e65a0.cpp b/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e65a0.cpp
+index 17c1d2256a..87daacb8da 100644
+--- a/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e65a0.cpp
++++ b/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e65a0.cpp
+@@ -1,40 +1,122 @@
+-// std::__uninitialized_copy(const CConversationLine* first, const CConversationLine* last, CConversationLine* result, const __false_type&) -- CConversationLine elements: two speaker words, the line string, the subtitle flag, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAUCConversationLine@FableCopy_006e65a0@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E65A0, length 66 bytes, `ret 8`.
+-// Element: CConversationLine (Ego_r.pdb, 16 bytes: PersonSpeaking +0, PersonSpokenTo +4, LineToSay (CCharString) +8,
+-// ShowSubtitle (bool) +0xC -- the only 16-byte PDB record of this shape). Implicit copy constructor: the two words
+-// by register, the out-of-line string copy, the flag byte.
+-// Callers: 0x006E6BC0 (vector fill-insert).
+-// Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-// Byte twin: 0x006E68A0 (separate COMDAT copy; distinct element namespace keeps one symbol per address).
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_006e65a0 {
+-struct CCharString {                                    // 4 bytes: the shared string-data pointer
+-    void* m_pData;
+-    CCharString(const CCharString& other);              // 0x0099EC30 (out of line)
++// struct CConversationLine * __fastcall std::__uninitialized_copy<struct CConversationLine *, struct CConversationLine *>(struct CConversationLine *, struct CConversationLine *, struct CConversationLine
++// Leaf: ??$__uninitialized_copy@PAUCConversationLine@@PAU1@@std@@YIPAUCConversationLine@@PAU1@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E65A0; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x006E6BC0 () binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAUCConversationLine@FableCopy_006e65a0@@PBU23@0PAU23@ABU__false_type@@@Z.
++// Model: the caller 0x006E6BC0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++extern "C" void* __cdecl malloc(unsigned int size);
++extern "C" void __cdecl free(void* p);
++inline void* operator new(unsigned int, void* __p) throw() { return __p; }
++class CCharString {
++public:
++    void* m_pStringData;
++    CCharString(const CCharString& other);                                        
++    ~CCharString();                                                               
+ };
+-struct CConversationLine {                              // Ego_r.pdb, 16 bytes
+-    long        PersonSpeaking;                         // +0x00
+-    long        PersonSpokenTo;                         // +0x04
+-    CCharString LineToSay;                              // +0x08
+-    bool        ShowSubtitle;                           // +0x0C
++struct CConversationLine {                                                        
++    long        PersonSpeaking;                                                   
++    long        PersonSpokenTo;                                                   
++    CCharString LineToSay;                                                        
++    bool        ShowSubtitle;                                                     
+ };
+-}
+ namespace std {
+-FableCopy_006e65a0::CConversationLine* __fastcall __uninitialized_copy(const FableCopy_006e65a0::CConversationLine* first, const FableCopy_006e65a0::CConversationLine* last,
+-    FableCopy_006e65a0::CConversationLine* result, const __false_type&)
++struct __false_type { __false_type() { } };
++template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
++#pragma auto_inline(off)
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
++{                                                                                  
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIter, class _Size, class _Tp>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
++{                                                                                  
++    _ForwardIter __cur = __first;
++    for (; __n > 0; --__n, ++__cur)
++        _Construct(&*__cur, __x);
++    return __cur;
++}
++#pragma auto_inline(on)
++template <class _ForwardIterator>
++inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
++{
++    for (; __first != __last; ++__first)
++        _Destroy(&*__first);
++}
++template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+ {
+-    FableCopy_006e65a0::CConversationLine* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_006e65a0::CConversationLine(*first);
+-    return cur;
++    __destroy_aux(__first, __last, __false_type());
++}
++template <class _Tp> class allocator {
++public:
++    allocator() { }
++    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
++};
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
++};
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Tp* _M_start;
++    _Tp* _M_finish;
++    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
++};
++template <class _Tp, class _Alloc = allocator<_Tp> >
++class vector : protected _Vector_base<_Tp, _Alloc> {
++public:
++    typedef unsigned int size_type;
++    typedef _Tp* pointer;
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++    protected:
++    void _M_clear()
++    {
++        _Destroy(this->_M_start, this->_M_finish);
++        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
++    }
++    public:
++    protected:
++    void _M_set(pointer __s, pointer __f, pointer __e)
++    {
++        this->_M_start = __s;
++        this->_M_finish = __f;
++        this->_M_end_of_storage._M_data = __e;
++    }
++    public:
++    protected:
++    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
++                            bool __atend = false);
++    public:
++};
++template <class _Tp, class _Alloc>
++void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
++                                             size_type __fill_len, bool __atend)
++{
++    const size_type __old_size = size();
++    const size_type __len = __old_size + (max)(__old_size, __fill_len);
++    pointer __new_start = this->_M_end_of_storage.allocate(__len);
++    pointer __new_finish = __new_start;
++    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
++    if (__fill_len == 1) {
++        _Construct(__new_finish, __x);
++        ++__new_finish;
++    } else
++        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
++    if (!__atend)
++        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
++    _M_clear();
++    _M_set(__new_start, __new_finish, __new_start + __len);
++}
+ }
+-}
+\ No newline at end of file
++
++template CConversationLine * __fastcall std::__uninitialized_copy<CConversationLine *, CConversationLine *>(CConversationLine *, CConversationLine *, CConversationLine *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/6e/std_uninitializedcopy_006efec0.cpp b/rebuild/src/compiled/00/6e/std_uninitializedcopy_006efec0.cpp
+index 7d66985592..37edc6196e 100644
+--- a/rebuild/src/compiled/00/6e/std_uninitializedcopy_006efec0.cpp
++++ b/rebuild/src/compiled/00/6e/std_uninitializedcopy_006efec0.cpp
+@@ -1,42 +1,83 @@
+-// std::__uninitialized_copy(const SVectorFlag* first, const SVectorFlag* last, SVectorFlag* result, const __false_type&) -- pair<C3DVector, bool> elements (13 bytes): copy the vector memberwise and the flag, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAU?$pair@UC3DVector@FableCopy_006efec0@@_N@FableCopy_006efec0@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006EFEC0, length 56 bytes, `ret 8`.
+-// Element: 13 bytes = pair<C3DVector, bool> (Ego_r.pdb `_Pair_base<C3DVector,bool>` is 13 bytes: C3DVector is a
+-// byte-packed record, so the flag sits at +0xC with no padding; the PDB also has a vector of this pair). The vector's
+-// memberwise copy goes word by word through edx, then the flag byte; the 13-byte stride is `add ecx,0Dh`.
+-// The same-shaped CThingRespawnInfo {DiedPosition, DeadInfoSet} would compile identically; the pair is preferred
+-// for the vector evidence. Caller: 0x006F3260 (vector fill-insert).
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_006efec0 {
++// struct std::pair<class C3DVector, bool> * __fastcall std::__uninitialized_copy<struct std::pair<class C3DVector, bool> *, struct std::pair<class C3DVector, bool> *>(struct std::pair<class C3DVector, b
++// Leaf: ??$__uninitialized_copy@PAU?$pair@VC3DVector@@_N@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@_N@0@PAU10@00ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006EFEC0; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x006F3260 () binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?__uninitialized_copy@std@@YIPAU?$pair@UC3DVector@FableCopy_006efec0@@_N@FableCopy_006efec0@@PBU23@0PAU23@ABU_....
++// Model: the caller 0x006F3260's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++extern "C" void* __cdecl malloc(unsigned int size);
++extern "C" void __cdecl free(void* block);
++inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+ #pragma pack(push, 1)
+-struct C3DVector {                                      // byte-packed record in retail (the PDB places C3DVector members at
+-    float X, Y, Z;                                      // odd offsets, e.g. CPlayerPositionInfo::Pos +1); memberwise user copy
+-    C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) { }
+-};
++#include "engine/C3DVector.h"
+ #pragma pack(pop)
+-template <class T1, class T2>
+-struct pair {                                           // STLport pair: explicit memberwise copy constructor
++namespace std {
++struct __false_type { __false_type() {} };
++template<class T1, class T2> struct pair {
+     T1 first;
+     T2 second;
+-    pair(const pair& other) : first(other.first), second(other.second) { }
++    pair(const pair<T1, T2>& o) : first(o.first), second(o.second) {}    
+ };
+-typedef pair<C3DVector, bool> SVectorFlag;
+-}
+-namespace std {
+-FableCopy_006efec0::SVectorFlag* __fastcall __uninitialized_copy(const FableCopy_006efec0::SVectorFlag* first, const FableCopy_006efec0::SVectorFlag* last,
+-    FableCopy_006efec0::SVectorFlag* result, const __false_type&)
++template<class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
++template<class T1, class T2> inline void _Construct(T1* pointer, const T2& value) { new (pointer) T1(value); }
++#pragma auto_inline(off)
++template<class InputIter, class ForwardIter>
++__declspec(noinline) ForwardIter __fastcall __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+ {
+-    FableCopy_006efec0::SVectorFlag* cur = result;
++    ForwardIter cur = result;
+     for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_006efec0::SVectorFlag(*first);
++        _Construct(&*cur, *first);
+     return cur;
+ }
+-}
+\ No newline at end of file
++template<class ForwardIter, class Size, class T>
++__declspec(noinline) ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
++{
++    ForwardIter cur = first;
++    for (; n > 0; --n, ++cur)
++        _Construct(&*cur, x);
++    return cur;
++}
++#pragma auto_inline(on)
++template<class T> class allocator { public: allocator() {} };
++template<class T, class Alloc = allocator<T> > class vector {
++public:
++    T* _M_start;                                           
++    T* _M_finish;                                          
++    T* _M_end_of_storage;                                  
++    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
++    void _M_clear()
++    {
++        if (_M_start)
++            free(_M_start);
++    }
++    void _M_set(T* s, T* f, T* e)
++    {
++        _M_start = s;
++        _M_finish = f;
++        _M_end_of_storage = e;
++    }
++    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);
++};
++template<class T, class Alloc>
++void vector<T, Alloc>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend)
++{
++    const unsigned int old_size = size();
++    const unsigned int len = old_size + (max)(old_size, fill_len);
++    T* new_start = len ? (T*)malloc(len * sizeof(T)) : 0;
++    T* new_finish = __uninitialized_copy(_M_start, position, new_start, __false_type());
++    if (fill_len == 1) {
++        _Construct(new_finish, x);
++        ++new_finish;
++    }
++    else
++        new_finish = __uninitialized_fill_n(new_finish, fill_len, x, __false_type());
++    if (!atend)
++        new_finish = __uninitialized_copy(position, _M_finish, new_finish, __false_type());
++    _M_clear();
++    _M_set(new_start, new_finish, new_start + len);
++}
++}
++
++template std::pair<C3DVector, bool> * __fastcall std::__uninitialized_copy<std::pair<C3DVector, bool> *, std::pair<C3DVector, bool> *>(std::pair<C3DVector, bool> *, std::pair<C3DVector, bool> *, std::pair<C3DVector, bool> *, std::__false_type const &);
+diff --git a/rebuild/src/compiled/00/b8/CRetailVectorpod8_erase_00b85ae0.cpp b/rebuild/src/compiled/00/b8/CRetailVectorpod8_erase_00b85ae0.cpp
+index e00f8b7984..8853c04b6c 100644
+--- a/rebuild/src/compiled/00/b8/CRetailVectorpod8_erase_00b85ae0.cpp
++++ b/rebuild/src/compiled/00/b8/CRetailVectorpod8_erase_00b85ae0.cpp
+@@ -1,35 +1,16 @@
+-// CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B85AE0, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[f] ; push esi ; mov esi,[ecx+4] ; push edi ; mov edi,[l] ; sub esi,edi ; sar esi,3 ; test esi,esi ; mov edx,eax ; jle E ; sub edi,eax ; push ebx ; L: (copy 8 bytes from [edi+edx] to [edx]) ; add edx,0x8 ; dec esi ; jne L ; pop ebx ; E: pop edi ; mov [ecx+4],edx ; pop esi ; ret 8
+-// Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
+-// SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
+-// destination), then the first iterator is returned. One of 12 bodies of this shape.
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
++// public: class CEngineSubPrimitiveRenderer::CSortElement * __thiscall std::vector<class CEngineSubPrimitiveRenderer::CSortElement, class std::allocator<class CEngineSubPrimitiveRenderer::CSortElement>>
++// Leaf: ?erase@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAEPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV34@0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B85AE0; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
++// Identity (LF23, LF23_TINST_B1R; best evidence, one source): the retail caller 0x00B847D0 (CEngineSubPrimitiveRenderer::RadixSort) binds this address under
++//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
++//   set lists this instance (descriptive_names basis one-source:caller-binding).
++//   Was the stand-in spelling ?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z.
++// Model: the caller 0x00B847D0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
++//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 977c45f19a).
++#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER
++#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_RADIXSORT
++#define FABLE_RETAIL_CARRAY_GETASCARRAY_START
++#include "engine/CEngineSubPrimitiveRenderer.h"
++#include <string.h>
+ 
+-struct CRetailVector_pod8 {
+-    SElement8* first;
+-    SElement8* last;
+-    SElement8* end;
+-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
+-    {
+-        for (long n = l - f; n > 0; --n) {
+-            *result = *f;
+-            ++f;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    SElement8* erase(SElement8* f, SElement8* l);
+-};
+-
+-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
+-{
+-    SElement8* s = Copy(l, last, f);
+-    last = s;
+-    return f;
+-}
+\ No newline at end of file
++template CEngineSubPrimitiveRenderer::CSortElement * std::vector<CEngineSubPrimitiveRenderer::CSortElement, std::allocator<CEngineSubPrimitiveRenderer::CSortElement> >::erase(CEngineSubPrimitiveRenderer::CSortElement *, CEngineSubPrimitiveRenderer::CSortElement *);
