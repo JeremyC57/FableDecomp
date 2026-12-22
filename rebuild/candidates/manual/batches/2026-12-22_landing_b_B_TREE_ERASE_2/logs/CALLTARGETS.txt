@@ -1,0 +1,2 @@
+stand-in 0053caa0 -> 0053ca7b ?insert@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@Q | home self ?std_list_node_insert@@YGPAPAUInsertNode_0053ca7b@@PAPAU1@PAU1@K@Z
+CALLTARGETS B_TREE_ERASE_2: 66 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

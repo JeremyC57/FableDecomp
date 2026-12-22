@@ -1,0 +1,4 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@W4EOracleMinigameInput@@@std@@U12@V?$allocator@U?$_List_node@W4EOracleMinigameInput@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@W4EOracleMinigameInput@@@std@@@std@@QAE@XZ
+?clear@?$_List_base@W4EOracleMinigameInput@@V?$allocator@W4EOracleMinigameInput@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@W4EOracleMinigameInput@@@std@@@std@@QAEXPAU?$_List_node@W4EOracleMinigameInput@@@2@I@Z

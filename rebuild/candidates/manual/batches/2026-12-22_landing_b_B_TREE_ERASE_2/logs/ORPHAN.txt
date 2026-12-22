@@ -1,0 +1,31 @@
+orphan check: 26 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14429 live self addresses added)
+orphan check: 26 symbols lose their last address
+orphan check: 27728 landed candidate objects
+orphan check: preprocessor cache 27711 hits, 17 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27711 hits, 17 compiled ($S/orphan_cache)
+  ??1CArrowTrailMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CWeaponTrailMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CRetailTree_004e4b5e@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CWeaponTrailMap@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFreeListAllocation@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFreeListAllocation_004da306@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFreeListAllocation_004da360@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFreeListAllocation_00cd344a@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAUCTextTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BuildTreeArray_00593795@T@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Buynode@CRetailTree_004e4bee@@QAEPAUnode@1@AAY03$$CBE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAF_cleanup@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMemoryAllocator_RemoveEntry@MapEraseState@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CRetailTree_004e4b5e@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CRetailTree_004e4b5e@@QAEPAUnode@1@PAU21@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CRetailTree_004e4bee@@QAEPAUnode@1@PAU21@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_0059271d@CInner@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_004506ed@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeNode@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper_004dba86@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LTextTreeWalkThrough_BuildTreeArray@@YIXPAULTextTreeWalkThrough@@UNodeArg@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnKill@@YIXPAUAutoTinyOwnedList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_7@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_9@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$CList@PAVCClass@@@@QAE?AV?$CListIterator@PAVCClass@@@@V2@ABQAVCClass@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,54 +1,16 @@
-// CRetailTree_004e4b5e::operator=(const CRetailTree_004e4b5e&) -- Clear @ 0x004DB9EC, Copy @ 0x004E4B5E of the source root under the head, leftmost/rightmost walks, size copied; self-assignment guarded
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E4AEB, oracle length 115 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; mov ebx,[esp+8] ; push esi ; mov esi,ecx ; cmp esi,ebx ; je R ; call Clear ; and dword ptr [esi+4],0 ; mov eax,[ebx] ; mov eax,[eax+4] ; test eax,eax ; jne C ; mov eax,[esi] ; and dword ptr [eax+4],0 ; mov eax,[esi] ; mov [eax+8],eax ; mov eax,[esi] ; mov [eax+0Ch],eax ; jmp R ; C: push edi ; mov edi,[esi] ; push edi ; push eax ; mov ecx,esi ; call Copy ; mov [edi+4],eax ; mov ecx,[esi] ; mov eax,[ecx+4] ; pop edi ; jmp T1 ; L1: mov eax,edx ; T1: mov edx,[eax+8] ; test edx,edx ; jne L1 ; mov [ecx+8],eax ; mov ecx,[esi] ; mov eax,[ecx+4] ; jmp T2 ; L2: mov eax,edx ; T2: mov edx,[eax+0Ch] ; test edx,edx ; jne L2 ; mov [ecx+0Ch],eax ; mov eax,[ebx+4] ; mov [esi+4],eax ; R: mov eax,esi ; pop esi ; pop ebx ; ret 4
-// VC6-era Dinkumware `_Tree::operator=`: unless self-assigned, erase everything (Clear @
-// 0x004DB9EC), zero the count, and either reset the head to an empty tree (null root, head
-// linked to itself; the head pointer is re-read from `this` for each store) or clone the source's
-// root under the head (Copy @ 0x004E4B5E), re-derive the leftmost/rightmost links by walking
-// the new root, and copy the count. Size TU (`and dword ptr [..],0`). The manifest label
-// (`CTCCarryable::operator=`) is propagated. One of 34 bodies of this shape.
+// std::_Rb_tree<EObjectAugmentationType, pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >::operator=(const _Rb_tree&) -- STLport 4.6: clear, then copy the other tree's nodes
+// Leaf: ??4?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@@std@@QAEAAV01@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E4AEB, 115 bytes, compiled for size.
+// Identity (best evidence, one source): CWeaponDef::operator= 0x004E493E calls it on member WeaponTrails +0x84 (Ego_r.pdb).
+//   No PDB name set lists STLport instances. Was the stand-in ??4CRetailTree_004e4b5e@@QAEAAU0@ABU0@@Z.
+// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
+#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CWEAPONDEF_WEAPONTRAILS
+#define FABLE_RETAIL_CWEAPONTRAILGRAPHICSET_CLASS
+#include "engine/CWeaponDef.h"
+// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
 #pragma optimize("s", on)
-struct CRetailTree_004e4b5e {
-    struct node {
-        unsigned char color;               // +0
-        unsigned char _pad[3];
-        node* parent;                      // +4
-        node* left;                        // +8
-        node* right;                       // +0xC
-    };
-    node* head;                            // +0
-    unsigned long size;                    // +4
-    void Clear();                          // 0x004DB9EC: erase(begin(), end())
-    node* Copy(node* src, node* parent);   // 0x004E4B5E
-    CRetailTree_004e4b5e& operator=(const CRetailTree_004e4b5e& other);
-};
-
-CRetailTree_004e4b5e& CRetailTree_004e4b5e::operator=(const CRetailTree_004e4b5e& other)
-{
-    if (this != &other) {
-        Clear();
-        size = 0;
-        if (other.head->parent == 0) {
-            head->parent = 0;
-            head->left = head;
-            head->right = head;
-        }
-        else {
-            node* h = head;                // named: retail keeps the head in edi across the Copy call
-            h->parent = Copy(other.head->parent, h);
-            node* n = head->parent;
-            while (n->left)
-                n = n->left;
-            head->left = n;
-            n = head->parent;
-            while (n->right)
-                n = n->right;
-            head->right = n;
-            size = other.size;
-        }
-    }
-    return *this;
-}
+template std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet>, std::_Select1st<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> > >& std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet>, std::_Select1st<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> > >::operator=(const std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet>, std::_Select1st<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> > >&);

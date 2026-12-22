@@ -1,15 +1,11 @@
-#pragma optimize("s",on)
-// Leaf: OnKill
-struct Node { void* f0; long f4; Node* f8; Node* fc; };
-class CTCCarryable { public: Node* head; long count; };
-extern void __stdcall FreeNode(void* p);
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->count != 0) {
-        FreeNode((void*)self->head->f4);
-        self->head->f8 = (Node*)self->head;
-        self->head->f4 = 0;
-        self->head->fc = (Node*)self->head;
-        self->count = 0;
-    }
-}
+// std::_Rb_tree<EHeroTrainableStatType, pair<EHeroTrainableStatType const, float> >::clear() -- STLport 4.6: erase every node from the root and reset the header
+// Leaf: ?clear@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00450EDF, 41 bytes, compiled for size.
+// Identity (best evidence, one source): landed 0x0046230E and 0x00466889 bind exactly this name.
+//   No PDB name set lists STLport instances. Was the stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
+// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
+#include "stlport/fable_map.h"
+#include "engine/EHeroTrainableStatType.h"
+// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+#pragma optimize("s", on)
+template void std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, float> > >::clear();

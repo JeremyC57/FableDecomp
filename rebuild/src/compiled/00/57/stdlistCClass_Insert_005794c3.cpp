@@ -1,13 +1,12 @@
 // std::list<CClass*>::_Insert(iterator where, const_iterator first, const_iterator last, std::input_iterator_tag) -- inserts a copy of every element of [first, last) before where, one node at a time
-// Leaf: _Insert
+// Leaf: ??$_Insert@V?$CListIterator@PAVCClass@@@@@?$CList@PAVCClass@@@@QAEXV?$CListIterator@PAVCClass@@@@00Uinput_iterator_tag@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005794C3, 48 bytes, `ret 10h`. Callers: 0x0057979B, 0x00706C53. Callee: the list's
-// insert(iterator, const T&) @ 0x0042AB33 (landed as LinkedList_Insert_Before). Same body as 0x0053CAA0.
+// insert(iterator, const T&) @ 0x0042AB33, called under its landed name std::list<long>::insert (the element is one 4-byte word). Same body as 0x0053CAA0.
 // Shape: see 0x0053CAA0 -- `where` built in its slot, the returned iterator in the dead `first` slot. Size TU.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
+#include "stlport/fable_containers.h"
 class CClass;
-namespace std {
-struct input_iterator_tag {};
-}
 template <class T> struct SListNode {             // VC6-era Dinkumware list node
     SListNode* next;                              // +0x00
     SListNode* prev;                              // +0x04
@@ -28,11 +27,10 @@ public:
     unsigned char m_allocator[4];
     SListNode<T>* m_head;
     unsigned long m_size;
-    iterator insert(iterator where, const T& value);   // 0x0042AB33 (out of line)
     template <class It> void _Insert(iterator where, It first, It last, std::input_iterator_tag)
     {
         for ( ; first != last; ++first)
-            insert(where, *first);
+            reinterpret_cast<std::list<long>*>(this)->insert(std::list<long>::iterator(reinterpret_cast<std::_List_node<long>*>(where.m_node)), reinterpret_cast<const long&>(*first));   // 0x0042AB33
     }
 };
 template void CList<CClass*>::_Insert(CListIterator<CClass*>, CListIterator<CClass*>, CListIterator<CClass*>, std::input_iterator_tag);

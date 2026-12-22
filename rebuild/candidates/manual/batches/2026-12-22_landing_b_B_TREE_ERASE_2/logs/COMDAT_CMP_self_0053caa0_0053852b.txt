@@ -1,0 +1,7 @@
+selection	2	2	same
+size	48	48	same
+value	0	0	same
+bytes	34cd471768bba40545501e598464996f72caf1fb	34cd471768bba40545501e598464996f72caf1fb	same
+relocs	1	1	same
+  reloc	+1f	type 20	?insert@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@2@U32@ABU?$pair@JJ@2@@Z
+IDENTICAL

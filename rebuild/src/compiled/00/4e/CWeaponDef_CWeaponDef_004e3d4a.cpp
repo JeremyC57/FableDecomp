@@ -1,5 +1,5 @@
 // CWeaponDef::~CWeaponDef() -- destroy the weapon definition's members in reverse order (four sheathe/unsheathe animation names, the arrow-trail map, the two projectile helper names, the weapon-trail map, the flourish particle set, the animation group name), then the inlined CDefPointeeBase destructor stores its vtable and tail-calls the root destructor
-// Leaf: ??1CWeaponDef
+// Leaf: ??1CWeaponDef@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E3D4A, length 121 bytes.
 // Label correction: catalogued as CHeroExperienceDef::~CHeroExperienceDef, but its only caller is the deleting
 // destructor 0x004E3D2E, slot 0 of CWeaponDef's vtable 0x0124291C (rtti-vtables.tsv), and the member offsets
@@ -14,6 +14,9 @@
 // +0x98, ProjectileWeaponHelperNameBase +0x9c, Shot/Ammo/TargetingRange/TargetingFOV +0xa0..+0xac, ArrowTrails +0xb0,
 // ReloadSpeedRange +0xbc, flags +0xc4, NextWeaponForBoss +0xc8, MeleeTargetingArc +0xcc, NeedsLoading +0xd0,
 // UnsheatheToCombatAnim +0xd4, UnsheatheToNormalAnim +0xd8, SheatheFromCombatAnim +0xdc, SheatheFromNormalAnim +0xe0.
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
+#include "engine/EObjectAugmentationType.h"
 class CCharString { public:
     void* m_pStringData;
     ~CCharString();                                // 0x0099EAE0
@@ -31,14 +34,9 @@ class CObjectAugmentationParticleSet { public:            // 0x2c bytes in retai
     ~CObjectAugmentationParticleSet();             // 0x004E25F1
 };
 class CWeaponTrailGraphicSet { public: long m_a, m_b; };
-struct CWeaponTrailMap {                           // map<EObjectAugmentationType, CWeaponTrailGraphicSet> (retail 12 bytes)
-    unsigned char _body[0x0c];
-    ~CWeaponTrailMap();                            // 0x004DD36C
-};
-struct CArrowTrailMap {                            // map<EObjectAugmentationType, long> (retail 12 bytes)
-    unsigned char _body[0x0c];
-    ~CArrowTrailMap();                             // 0x004DD3AD
-};
+// Ego_r.pdb member types; ~map is implicit and expands to the call of the out-of-line ~_Rb_tree (0x004DD36C, 0x004DD3AD).
+typedef std::map<EObjectAugmentationType, CWeaponTrailGraphicSet> CWeaponTrailMap;
+typedef std::map<EObjectAugmentationType, long> CArrowTrailMap;
 
 struct __declspec(novtable) CWeaponDef : CDefPointeeBase {
     unsigned char                  _pad04[0x24];   // +0x04 (CDefClassBase part)

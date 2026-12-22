@@ -1,54 +1,20 @@
-// CRetailTree_004e4bee::Copy(node*, node*) -- clone a subtree: Buynode @ 0x004E4BEE per node, right subtrees by recursion, the left spine iteratively with `parent` re-used as the running predecessor
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E4B5E, oracle length 144 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push ecx ; push ebx ; push esi ; mov esi,[ebp+8] ; push edi ; lea eax,[esi+10h] ; push eax ; mov [ebp-4],ecx ; call Buynode ; mov ebx,eax ; mov al,[esi] ; and dword ptr [ebx+8],0 ; and dword ptr [ebx+0Ch],0 ; mov [ebx],al ; mov eax,[ebp+0Ch] ; mov [ebx+4],eax ; mov eax,[esi+0Ch] ; test eax,eax ; je A ; mov ecx,[ebp-4] ; push ebx ; push eax ; call Copy ; mov [ebx+0Ch],eax ; A: mov edi,[esi+8] ; mov [ebp+0Ch],ebx ; jmp T ; L: mov ecx,[ebp-4] ; lea eax,[edi+10h] ; push eax ; call Buynode ; mov esi,eax ; mov al,[edi] ; and dword ptr [esi+8],0 ; and dword ptr [esi+0Ch],0 ; mov [esi],al ; mov eax,[ebp+0Ch] ; mov [eax+8],esi ; mov [esi+4],eax ; mov eax,[edi+0Ch] ; test eax,eax ; je B ; mov ecx,[ebp-4] ; push esi ; push eax ; call Copy ; mov [esi+0Ch],eax ; B: mov edi,[edi+8] ; mov [ebp+0Ch],esi ; T: test edi,edi ; jne L ; pop edi ; pop esi ; mov eax,ebx ; pop ebx ; leave ; ret 8
-// VC6-era Dinkumware `_Tree::_Copy(_X, _P)`: the first node is bought from the source value at
-// +0x10 (Buynode @ 0x004E4BEE, an out-of-line member taking the value by reference), its links
-// zeroed, colour copied and parent set; its right subtree is cloned recursively; then the left
-// spine is walked iteratively, each new node hung under the previous one through the `parent`
-// parameter (retail keeps the running predecessor in the parameter's own slot) with its right
-// subtree cloned recursively. `this` is only needed for the calls (spilled to [ebp-4]). The TU
-// keeps frame pointers and optimises for size (`and dword ptr [..],0` stores). The manifest label
-// (`CTCCarryable_CloneTree`) is propagated. One of 34 bodies of this shape.
-#pragma optimize("y", off)
+// std::_Rb_tree<EObjectAugmentationType, pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >::_M_copy(node, parent) -- STLport 4.6: clone a subtree under a new parent
+// Leaf: ?_M_copy@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@2@PAU32@0@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E4B5E, 144 bytes, compiled for size.
+// Identity (best evidence, one source): the operator= 0x004E4AEB of the same tree calls it; it calls the landed _M_create_node 0x004E4BEE of the same tree.
+//   No PDB name set lists STLport instances. Was the stand-in ?Copy@CRetailTree_004e4bee@@QAEPAUnode@1@PAU21@0@Z.
+// Flags: /Oa
+// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
+#define FABLE_RETAIL_STLP_TREE_MCOPY_BODY
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#include "fable_compiler.h"
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CWEAPONDEF_WEAPONTRAILS
+#define FABLE_RETAIL_CWEAPONTRAILGRAPHICSET_CLASS
+#include "engine/CWeaponDef.h"
+// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
 #pragma optimize("s", on)
-struct CRetailTree_004e4bee {
-    struct node {
-        unsigned char color;               // +0
-        unsigned char _pad[3];
-        node* parent;                      // +4
-        node* left;                        // +8
-        node* right;                       // +0xC
-        unsigned char value[4];            // +0x10 (size not recoverable from this body)
-    };
-    node* head;
-    unsigned long size;
-    node* Buynode(const unsigned char (&value)[4]);   // 0x004E4BEE
-    node* Copy(node* src, node* parent);
-};
-
-CRetailTree_004e4bee::node* CRetailTree_004e4bee::Copy(node* src, node* parent)
-{
-    node* first = Buynode(src->value);
-    first->left = 0;
-    first->right = 0;
-    first->color = src->color;
-    first->parent = parent;
-    if (src->right)
-        first->right = Copy(src->right, first);
-    parent = first;
-    for (node* s = src->left; s; s = s->left) {
-        node* n = Buynode(s->value);
-        n->left = 0;
-        n->right = 0;
-        n->color = s->color;
-        parent->left = n;
-        n->parent = parent;
-        if (s->right)
-            n->right = Copy(s->right, n);
-        parent = n;
-    }
-    return first;
-}
+#pragma optimize("a", off)   // the catalog compiles this row with /Oa; the copy of _M_create_node equals 0x004E4BEE only without it
+template std::_Rb_tree_node<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >* std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet>, std::_Select1st<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> > >::_M_copy(std::_Rb_tree_node<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >*, std::_Rb_tree_node<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >*);

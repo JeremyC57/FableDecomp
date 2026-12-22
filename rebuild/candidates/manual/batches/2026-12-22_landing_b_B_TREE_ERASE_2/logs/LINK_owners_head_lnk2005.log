@@ -1,0 +1,6 @@
+004857e0.obj : error LNK2005: "public: void __thiscall CTextTreeWalkThrough::BuildTreeArray(class TreeNode *)" (?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z) already defined in 004506c0.obj
+004db9ec.obj : error LNK2005: "void __fastcall OnKill(struct AutoTinyOwnedList *)" (?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) already defined in 00485aef.obj
+004dba86.obj : error LNK2005: "void __fastcall OnKill(struct AutoTinyOwnedList *)" (?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) already defined in 00485aef.obj
+005d8417.obj : error LNK2005: "public: void __thiscall MapEraseState::CMemoryAllocator_RemoveEntry(unsigned long)" (?CMemoryAllocator_RemoveEntry@MapEraseState@@QAEXK@Z) already defined in 005cc0cb.obj
+007e6dc0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 004cc220.obj
+00cd3699.obj : error LNK2005: "void __fastcall OnKill(struct AutoTinyOwnedList *)" (?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) already defined in 00485aef.obj

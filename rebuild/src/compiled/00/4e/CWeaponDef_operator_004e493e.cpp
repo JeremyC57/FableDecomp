@@ -1,5 +1,5 @@
 // CWeaponDef::operator=(const CWeaponDef& other) -- memberwise def assignment: CDefClassBase part, weapon type/class/property, strings, the flourish particle set and trail set, the two augmentation maps, projectile and targeting fields and the four sheathe animation names; returns *this
-// Leaf: ??4CWeaponDef
+// Leaf: ??4CWeaponDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E493E, length 429 bytes; size-optimised def TU (odd address).
 // Identity: the manifest label "CThingBuildingDef::operator=" is propagated over every def assignment; the body is reached
 // through the `jmp` thunk 0x004E4939 in slot 19 of vtable 0x0124291C = CWeaponDef (rtti-vtables.tsv).
@@ -32,10 +32,7 @@ class CWeaponTrailGraphicSet { public:
     long Attack;
     long Knockdown;
 };
-struct CWeaponTrailMap {                                    // map<EObjectAugmentationType,CWeaponTrailGraphicSet> (12 bytes)
-    void* head; unsigned long size; unsigned long _compare;
-    CWeaponTrailMap& operator=(const CWeaponTrailMap& other);   // 0x004E4AEB
-};
+typedef std::map<EObjectAugmentationType, CWeaponTrailGraphicSet> CWeaponTrailMap;   // 0x004E4AEB is its tree's operator=
 class CFloatRange { public:
     float HighValue;
     float LowValue;

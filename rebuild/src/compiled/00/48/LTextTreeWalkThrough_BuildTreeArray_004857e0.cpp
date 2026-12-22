@@ -1,38 +1,11 @@
-#pragma optimize("s",on)
-
-// Sub-object embedded at TreeNode+0x10.  Its cleanup is an out-of-line
-// __fastcall member (this in ecx) taking no arguments -> emits
-//   lea ecx,[esi+0x10]
-//   call <Sub::Cleanup>
-struct SubObject {
-};
-
-class TreeNode { public:
-    char pad0[8];
-    TreeNode* next;      // +0x8
-    TreeNode* child;     // +0xc
-    SubObject sub;       // +0x10
-};
-
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-struct CTextTreeWalkThrough {
-    void BuildTreeArray(TreeNode* node);
-};
-
-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's destructor stand-in calls to the PDB destructor (T1 tracker;
-//   target self rows' Leaf), as a qualified destructor call on a bodiless declaration (no layout; rulings r2/r3):
-//   0x0099B510 ??1CWideString@@QAE@XZ (was ?Cleanup_0099b510@SubObject@@QAEXXZ)
-class CWideString { public: ~CWideString(); };
-void CTextTreeWalkThrough::BuildTreeArray(TreeNode* node)
-{
-    if (node) {
-        do {
-            this->BuildTreeArray(node->child);
-            TreeNode* next = node->next;
-            reinterpret_cast<CWideString*>(&(node->sub))->CWideString::~CWideString();
-            free(node);
-            node = next;
-        } while (node);
-    }
-}
+// std::_Rb_tree<CWideString, pair<CWideString const, bool> >::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing (recurse right, destroy and free the node, go left)
+// Leaf: ?_M_erase@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004857E0, 53 bytes, compiled for size.
+// Identity (best evidence, one source): the clear() 0x00485AEF calls it; it destroys the key with ~CWideString 0x0099B510.
+//   No PDB name set lists STLport instances. Was the stand-in ?BuildTreeArray@CTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z.
+// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+// The size pragma follows the includes, as in the landed siblings: a template member takes the state at the end of the file.
+#pragma optimize("s", on)
+template void std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool> >, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool> > >::_M_erase(std::_Rb_tree_node<std::pair<CWideString const, bool> >*);

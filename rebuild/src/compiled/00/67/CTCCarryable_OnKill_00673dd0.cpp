@@ -1,9 +1,8 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+// clear_00673dd0(CTCCarryable*) @ 00673dd0  (51 bytes) -- _Rb_tree<EHeroTrainableStatType, pair<.., float> >::clear() expanded: erase every node from the root and reset the header
 // Leaf: ?clear_00673dd0@@YIXPAVCTCCarryable@@@Z
 // Name: clear_00673dd0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
 //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
 //   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
-//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
 // __fastcall, void, modeled as __fastcall(this in ecx).
 //
 // Retail idiom:
@@ -15,27 +14,11 @@
 //       this->m0->fc = this->m0;
 //       this->m4 = 0;
 //   }
-
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_004506ed(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall clear_00673dd0(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_004506ed(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+// The tree type follows from its callee, _M_erase 0x004506ED (Ego_r.pdb member of CCreatureDef; bound so by the landed 0x006768F0). Nothing in retail refers to this copy, so the function keeps its link-only name.
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "stlport/fable_map.h"
+#include "engine/EHeroTrainableStatType.h"
+typedef std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, float> > > TStatTree;
+class CTCCarryable;
+void __fastcall clear_00673dd0(CTCCarryable* self) { ((TStatTree*)self)->clear(); }
+#pragma optimize("s", on)   // the state at the end of the file is the one the unused out-of-line copy of clear() takes: its home 0x00450EDF is size-optimised
