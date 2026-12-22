@@ -2775,3 +2775,4 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/CAppearanceModifierScalingDef.h	naming	claimed	B_VECCLEAR_1: add-only opt-in FABLE_RETAIL_CAPPEARANCEMODIFIERSCALINGDEF_COPY_CTOR_DECL
 2026-12-22	B	00453de0,00453e16,004549b2	naming	claimed	B_DELDTOR_3: unit of CCombatAbilityBlockingData
 2026-12-22	B	rebuild/include/engine/CCombatAbilityBlockingData.h	naming	claimed	B_DELDTOR_3: add-only opt-in FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_COMPGEN_DTOR
+2026-12-22	B	01216230	naming	claimed	B_SALREVERB_1: funclet row of 00c55f00
