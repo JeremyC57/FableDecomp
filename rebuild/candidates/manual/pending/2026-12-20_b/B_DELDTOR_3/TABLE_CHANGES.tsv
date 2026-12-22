@@ -1,0 +1,41 @@
+action	symbol	target	witness	note
+delete	??0CCombatAbilityData_Calls@@QAE@J@Z	0044c3ee	00453de0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00453de0)
+delete	??0CRetailSet_EWeaponClass@@QAE@ABU0@@Z	00738dc0	00739760	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00739760)
+delete	??0CRetailSet_WeaponClass@@QAE@XZ	00453572	00453de0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00453de0)
+delete	??1?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ	00451b07	00453e1a	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00453e1a)
+delete	??1CCombatAbilityBlockingData@@QAE@XZ	00453e1a	004549b2	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (004549b2)
+delete	??1EdgeStrip@Native@@QAE@XZ	00bfc410	00be6090	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00be6090)
+delete	??_7CBankFileAsyncData@@6BCBaseClassNonCopyable@@@	0129b8b4	009d61f0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (009d61f0)
+delete	??_7CBankFileAsyncData@@6BCThreadedFileRequest@@@	0129b8a0	009d61f0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (009d61f0)
+delete	??_7CCombatAbilityBlockingData_Retail@@6B@	01232dec	00739760	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00739760)
+delete	??_7CCombatAbilityData_Retail@@6B@	01232484	00739760	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00739760)
+delete	??_7CThreadedFileRequest@@6B@	0129b860	009d61f0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (009d61f0)
+delete	??_7Movable@Native@@6B@	0129b860	00be6090	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00be6090)
+delete	??_7Patch@Native@@6B@	012a803c	00be6090	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00be6090)
+delete	?CBankFileAsyncData_dtor@@YIXPAVCBankFileAsyncData@@@Z	009d61f0	009d8180	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (009d8180)
+delete	?CLHFileCompletionCallback_dtor@@YIXPAUCLHFileCompletionCallback@@@Z	0099a300	00add5d0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00add5d0)
+delete	?Dtor@CThreadedFileCallback@@QAEXXZ	0099a300	009bdc30	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (009bdc30)
+delete	?InvalidateEdge@CPatchEdges@@QAEXW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00be5ca0	00be63f0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00be63f0)
+delete	?Lock@CCriticalSectionLock_Retail@@QAEXXZ	00a62980	009d61f0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (009d61f0)
+delete	?Override_009d8180@CMulti_009d8180@@UAEXXZ	009d8180	009d80a0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (009d80a0)
+delete	?clear@list_T_00451b07@std@@QAEXXZ	004512da	00451b07	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (00451b07)
+delete	?erase@CAsyncDataSet@@QAEIABQAVCBankFileAsyncData@@@Z	009d7f40	009d61f0	respell_batch B_DELDTOR_3: every binder of this spelling is respelt (009d61f0)
+add	??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z	00453de0	00453de0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00453de0
+add	??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ	00453572	00453de0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00453de0
+add	?GetCombatAbilityDataType@CCombatAbilityBlockingData@@UBE?AW4ECombatAbilityDataType@@XZ	00453e16	00453e16	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00453e16
+add	??_GCCombatAbilityBlockingData@@UAEPAXI@Z	004549b2	004549b2	respell_batch B_DELDTOR_3: the PDB spelling, bound by 004549b2
+add	??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABV01@@Z	00738dc0	00739760	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00739760
+add	?OnFileReadBegin@CThreadedFileCallback@@UAE_NPAPAXW4EThreadedFilePriority@@@Z	009bdc00	009bdc00	respell_batch B_DELDTOR_3: the PDB spelling, bound by 009bdc00
+add	?OnFileReadCompletion@CThreadedFileCallback@@UAEX_N@Z	009bdc10	009bdc10	respell_batch B_DELDTOR_3: the PDB spelling, bound by 009bdc10
+add	??_GCThreadedFileCallback@@UAEPAXI@Z	009bdc30	009bdc30	respell_batch B_DELDTOR_3: the PDB spelling, bound by 009bdc30
+add	??_ECBankFileAsyncData@@W3AEPAXI@Z	009d80a0	009d80a0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 009d80a0
+add	??_ECBankFileAsyncData@@UAEPAXI@Z	009d8180	009d80a0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 009d80a0
+add	??_GCBankFileAsyncData@@UAEPAXI@Z	009d8180	009d8180	respell_batch B_DELDTOR_3: the PDB spelling, bound by 009d8180
+add	??1CBankFileAsyncData@@UAE@XZ	009d61f0	009d8180	respell_batch B_DELDTOR_3: the PDB spelling, bound by 009d8180
+add	??_GCLHFileCompletionCallback@@UAEPAXI@Z	00add5d0	00add5d0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00add5d0
+add	?InvalidateEdge@CLandscapeBackgroundPatch@@QAEXW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00be5ca0	00be5ca0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00be5ca0
+add	??1CPatchTesselationEdgeStrip@@UAE@XZ	00bfc410	00be6090	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00be6090
+add	?InvalidateEdge@CLandscapeBackgroundPatch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00be63f0	00be63f0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00be63f0
+add	?RelocateData@CLandscapeBackgroundPatch@@UAEXJPAX0J@Z	00be65a0	00be65a0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00be65a0
+add	?OnPostParentRelocation@CLandscapeBackgroundPatch@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z	00be8db0	00be8db0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00be8db0
+add	?IsPatch@CLandscapeBackgroundPatch@@EAE_NXZ	00be8dc0	00be8dc0	respell_batch B_DELDTOR_3: the PDB spelling, bound by 00be8dc0

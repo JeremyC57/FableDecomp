@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00451b07	??1?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ	one-source:caller-binding	the callers 0x00453E1A (member set<EWeaponClass> of the Ego_r.pdb type record), 0x0045358B and 0x00465C54 destroy this tree type, and it calls the tree clear() 0x004512DA; no PDB set lists this STLport instance; was the stand-in ??1list_T_00451b07@std@@QAE@XZ

@@ -1,0 +1,174 @@
+// NScript::CQ_HeroSoulsGuildmasterScript::CGuildmaster_HS::Main() -- the Hero Souls guildmaster: after the guildmaster cutscene, target the hero, become unpushable, and while guards remain in the woods speak one of six comments/taunts (one every 18 timer ticks, at most six) whenever the hero comes within 15 units; then heal back to full health and idle
+// Leaf: ?Main@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+// Inline-budget: #pragma inline_depth(1) round the constructor and (0) round the destructor of the filter CIsThingAlive -- retail calls 0x004ABE90 and 0x004AA840 there and expands the copy at the by-value call; plain inline and /d2inlT20 to 145, /d2inlS5 to 25 do not split them so.
+// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
+//   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00D85B40, 1085 bytes (+ jump table and int3 padding), plain `ret`; entity-script vtable slot 1 (Main).
+// Callees: CBaseIntelligentPointer ctor 0x0099A380, scripted-thing handle dtor 0x007E74D0, CScriptThing copy 0x004ABE90 / dtor
+//   0x004AA840 (and the inline copy built in the SetIsPushableByHero argument slot), RegisterFilter 0x00F35B10,
+//   IsActiveThreadTerminating 0x00F35B30, CTimer dtor 0x00CD4470 (inline copies elsewhere), IsDistanceBetweenThingsUnder
+//   0x00CBE2FF (__fastcall), CCharString 0x0099EBF0 / 0x0099EAE0; GameCalls slots 7, 70 GetHero, 87-90 timers (through
+//   pDSTGame 0x0143E8F8), 264 GetHealth, 265 ModifyThingHealth, 364 AddNewConversation, 365 AddPersonToConversation,
+//   366 AddLineToConversation, 451 GiveThingBestEnemyTarget, 745 SetIsThingForcePushable, 844 SetIsPushableByHero.
+// Layout: Ego_r.pdb CGuildmaster_HS (28 bytes): CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14
+//   (CQ_HeroSoulsGuildmasterScript: PlayedGuildMasterCS PDB +0x5d = retail +0x49, GuardInWoodsCount PDB +0x64 = retail +0x50),
+//   PMasterData +0x18. CTimer as the landed CHobbeLeader::Main 0x00D8FA30; the by-value CScriptThing copy as the landed
+//   CHSA_ScreamingVillager::Main 0x00D7F880.
+// Shape: the scripted-thing handle is declared but never used (only its constructor and destructor appear); the comment
+//   switch has its own CCharString temporary per case and a default arm that repeats case 0.
+// Naming wave 35: identity reg 00d84db3 "Guildmaster_HS" in 00d84d60; Alloc 00d85a30; vtable 012d4a98 slot 1; PDB ?Main@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CGuildmaster_HS::Main (wave3/labels_alloc.tsv); PDB ?Main@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+//   Was `?Main@CGuildmaster_HS@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_HeroSoulsGuildmasterScript moved into NScript); same bytes.
+// Model (2026-12-22, kit B_DELDTOR_3): CScriptThing is the shared engine/CScriptThing.h with all 79 slots of the table 0x01238C8C (was a local model with one slot and a tagged copy constructor), and the scripted thing is the shared class with the 30 slots of 0x0127094C (was two). The copy constructor 0x004ABE90 is expanded at the by-value call and called in the filter's constructor. The local NScript::CIsThingAlive has the three slots of 0x012C32F0.
+#include "fable_compiler.h"
+namespace NScript { class CPredicateBase; }
+class CCharString { public:
+    void* PStringData;
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+    ~CCharString();                                    // 0x0099EAE0
+};
+void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+#include "engine/CCountedPointer.h"
+#include "engine/CBaseClass.h"                          // vtable 0x01231710; ~CBaseClass 0x0099A2E0 (was a row-local struct CBase)
+#include "engine/C3DVector.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"                        // vtable 0x01238C8C (was a row-local model with one slot)
+inline CScriptThing::~CScriptThing() { }                // 0x004AA840, expanded in the deleting destructor 0x004AB170
+inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }   // 0x004ABE90, expanded at the by-value call site
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+namespace NScript {
+class __declspec(novtable) CPredicateBase                // class table 0x012C2FF4; no unit of its own stores it here
+{
+public:
+    virtual bool operator()() const = 0;                // slot 0
+    virtual CPredicateBase* Clone() const = 0;          // slot 1
+};
+}
+namespace NScript {
+class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
+    CScriptThing m_thing;                               // +0x04
+    CIsThingAlive(const CScriptThing& thing);
+    virtual bool operator()() const;                    // slot 0  0x00CDF120
+    virtual CPredicateBase* Clone() const;              // slot 1  0x00CDF130
+    virtual ~CIsThingAlive();
+};
+}
+using NScript::CIsThingAlive;
+#pragma inline_depth(1)
+inline CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }   // the copy 0x004ABE90 is called here
+#pragma inline_depth(0)
+inline CIsThingAlive::~CIsThingAlive() { }                                    // the destructor 0x004AA840 is called here
+#pragma inline_depth()
+#include "engine/CScriptGameResourceObjectBase.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"   // vtable 0x0127094C, 30 slots (was a row-local model with two)
+// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+#include "engine/CGameScriptInterface.h"
+extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+#include "engine/CTimer.h"
+inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
+FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
+bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+namespace NScript {
+class CQ_HeroSoulsGuildmasterScript {
+public:
+    unsigned char _pad[0x49];
+    bool PlayedGuildMasterCS;                           // +0x49 (PDB +0x5d)
+    unsigned char _pad2[0x50 - 0x4a];
+    long GuardInWoodsCount;                             // +0x50 (PDB +0x64)
+public:
+    class CGuildmaster_HS;           // the entity class below (naming wave 35)
+};
+}
+using NScript::CQ_HeroSoulsGuildmasterScript;
+class CEntityScriptBase { public:
+    virtual void e00();
+    CGameScriptInterface* Game;                         // +0x04
+    CScriptThing          Me;                           // +0x08
+    bool IsActiveThreadTerminating() const;             // 0x00F35B30
+public:
+    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+};
+namespace NScript {
+class CQ_HeroSoulsGuildmasterScript::CGuildmaster_HS : public CEntityScriptBase {
+public:
+    CQ_HeroSoulsGuildmasterScript* ParentClass;         // +0x14
+    void*                          PMasterData;         // +0x18
+private:
+    virtual void Main();                          // PDB ?Main@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+};
+}
+
+void NScript::CQ_HeroSoulsGuildmasterScript::CGuildmaster_HS::Main()
+{
+    {
+        CIsThingAlive filter(Me);
+        SetPredicate(filter);
+    }
+    Game->NewScriptFrame();
+    if (IsActiveThreadTerminating())
+        return;
+    while (!ParentClass->PlayedGuildMasterCS) {
+        Game->NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return;
+    }
+    if (IsActiveThreadTerminating())
+        return;
+    CScriptGameResourceObjectScriptedThingBase guildmaster;
+    Game->GiveThingBestEnemyTarget(Me, Game->GetHero());
+    Game->SetIsPushableByHero(Me, false);
+    Game->SetIsThingForcePushable(Me, false);
+    CTimer commentTimer;
+    long comments = 0;
+    while (ParentClass->GuardInWoodsCount > 0) {
+        Game->NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return;
+        if (comments < 6 && commentTimer.GetTime() == 0 && IsDistanceBetweenThingsUnder(Me, Game->GetHero(), 15.0f)) {
+            if (IsActiveThreadTerminating())
+                return;
+            long conversation = Game->AddNewConversation(Me, false, false);
+            Game->AddPersonToConversation(conversation, Game->GetHero());
+            switch (comments) {
+            case 0:
+                Game->AddLineToConversation(conversation, "TEXT_QST_B04_GM_COMMENTS_10", false, Me, Game->GetHero());
+                break;
+            case 1:
+                Game->AddLineToConversation(conversation, "TEXT_QST_B04_GM_COMMENTS_20", false, Me, Game->GetHero());
+                break;
+            case 2:
+                Game->AddLineToConversation(conversation, "TEXT_QST_B04_GM_COMMENTS_30", false, Me, Game->GetHero());
+                break;
+            case 3:
+                Game->AddLineToConversation(conversation, "TEXT_QST_B04_SOUL3_GM_BATTLE_TAUNTS_10", false, Me, Game->GetHero());
+                break;
+            case 4:
+                Game->AddLineToConversation(conversation, "TEXT_QST_B04_SOUL3_GM_BATTLE_TAUNTS_20", false, Me, Game->GetHero());
+                break;
+            case 5:
+                Game->AddLineToConversation(conversation, "TEXT_QST_B04_SOUL3_GM_BATTLE_TAUNTS_30", false, Me, Game->GetHero());
+                break;
+            default:
+                Game->AddLineToConversation(conversation, "TEXT_QST_B04_GM_COMMENTS_10", false, Me, Game->GetHero());
+                break;
+            }
+            ++comments;
+            commentTimer = 18;
+        }
+    }
+    if (IsActiveThreadTerminating())
+        {
+            return;
+        }
+    Game->ModifyThingHealth(Me, 1.0f - Game->GetHealth(Me), false);
+    do {
+        Game->NewScriptFrame();
+    } while (!IsActiveThreadTerminating());
+}
