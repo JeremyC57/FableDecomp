@@ -1,0 +1,1 @@
+0085a680	?StatGetCameraPointType@CTCCameraPointScriptedSpline@@SI?AW4ECameraPointType@@XZ	listed: unbooked, unreached

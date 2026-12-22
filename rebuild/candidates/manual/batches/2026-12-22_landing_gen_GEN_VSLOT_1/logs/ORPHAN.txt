@@ -1,0 +1,35 @@
+orphan check: 30 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15013 live self addresses added)
+orphan check: 30 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?DoNothing_00e95660@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00e95ca0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00ee0030@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00d2d800@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00d721e0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00d73270@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00d9e9c0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e1e920@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e5de40@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e5f290@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e5f690@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e5f8d0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e64de0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e7f020@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e83980@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e95650@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e95730@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e95c90@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00e95d70@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00ed7da0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00ee0c00@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MatchPointType_0085a680@@YI_NPAVCTCCameraPointDefinitionBase@@PAXPAPAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00d34ef0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00e54d00@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00f25b30@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00f25e10@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00f26de0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00f26f30@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00f29d90@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared

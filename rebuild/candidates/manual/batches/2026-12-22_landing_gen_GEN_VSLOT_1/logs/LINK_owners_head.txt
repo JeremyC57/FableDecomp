@@ -1,0 +1,19 @@
+rc=145 LNK2005/LNK1169 lines=18
+009253a0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00925420.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+009254a0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00925540.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+009255c0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00925660.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+009256e0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00925760.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00925800.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00925880.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00925900.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00925990.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00925a10.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00970310.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+009703b0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+009703c0.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+00970410.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00925390.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_gen_GEN_VSLOT_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

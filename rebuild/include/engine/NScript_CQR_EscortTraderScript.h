@@ -207,6 +207,28 @@ public:
 };
 }
 FABLE_STATIC_ASSERT_AT(94, sizeof(NScript::CQR_EscortTraderScript)==0x120);
+#ifdef FABLE_RETAIL_ESCORT_BANDIT_TRIGGER
+// Opt-in: the nested entity CM_BanditTrigger (Ego_r.pdb, 32 bytes: ParentClass +0x14, PMasterData +0x18, BanditTriggered +0x1C). Table 0x012E1538: 1 Main
+// 0x00E1E960, 2 Init 0x00E1E930, 3 GetParentScript 0x00E1E920, 4 OnPersist 0x00E205D0. Spellings: Ego_r.pdb / FableWin.pdb. Declarations only.
+#include "engine/CEntityScriptBase.h"
+namespace NScript {
+class CQR_EscortTraderScript::CM_BanditTrigger : public CEntityScriptBase {
+public:
+    typedef CQR_EscortTraderScript TParentClass;
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQR_EscortTraderScript&, CScriptDataBase*, const CScriptThing&); // 0x00E1E880
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQR_EscortTraderScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    bool BanditTriggered;
+    virtual void OnPersist(CPersistContext&);
+    virtual void Init();
+    virtual void Main();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQR_EscortTraderScript::CM_BanditTrigger) == 0x20);
+#endif
 #ifdef FABLE_RETAIL_ESCORT_TRADER_INIT_PASS29
 #include "engine/CEntityScriptBase.h"
 namespace NScript {

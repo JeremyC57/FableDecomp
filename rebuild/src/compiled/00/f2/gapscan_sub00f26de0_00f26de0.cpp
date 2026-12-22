@@ -1,8 +1,14 @@
-// Leaf: ?ReturnConstant_00f26de0@T@@QAEHXZ
-// Name: ReturnConstant_00f26de0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0x38. __fastcall this=ecx.
-struct T { int ReturnConstant_00f26de0(); };
-int T::ReturnConstant_00f26de0() { return 0x38; }
+// CHeroSoulsRoundDef::GetSizeofClass() -- sizeof(CHeroSoulsRoundDef) = 0x38
+// Leaf: ?GetSizeofClass@CHeroSoulsRoundDef@@UAEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00F26DE0, 6 bytes, mov eax,38h ; ret.
+// Identity: slot 20 of the class table 0x012FB430, the GetSizeofClass slot of every CDefClassBase table (landed rows of the sibling def classes). The constant is
+//   the class size in engine/CHeroSoulsRoundDef.h. Ego_r.pdb / FableWin.pdb have this spelling. No code calls the address, only the table holds it.
+// Naming (GEN5, 2026-12-22): the self was the generated link-only name ?ReturnConstant_00f26de0@T@@QAEHXZ.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "engine/CHeroSoulsRoundDef.h"
+unsigned long CHeroSoulsRoundDef::GetSizeofClass()
+{
+    return sizeof(CHeroSoulsRoundDef);
+}

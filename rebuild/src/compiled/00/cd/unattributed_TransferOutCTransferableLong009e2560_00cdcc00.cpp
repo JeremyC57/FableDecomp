@@ -1,36 +1,25 @@
-// Leaf: ?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
-// Name: TransferOut_00cdcc00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (TransferOut) says what the body does. descriptive_names.tsv basis generated:link-only:template=CPersistContext_TransferableComponent::TransferOut; later evidence replaces it.
-//   The body is an instance of CPersistContext_TransferableComponent<T>::TransferOut (masked bytes equal to its named rows); T not determinable.
-//   Neighbour (not a witness, B batch 3 / Q2): 00cdcbe0 agree_pdb CPersistContext_TransferableComponent<enum EGameflowPosition>.
-//   The class token CTransferableLong_009e2560 is a pre-existing stand-in, kept because renaming it would move other symbols.
-// CTransferableLong_009e2560::vfunc_0(CPersistContext*, long) -- copies the target dword into a local and hands it to the __fastcall helper 0x009E2560
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CDCC00, oracle length 30 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ecx ; mov eax,[ecx+0x4] ; mov ecx,[eax] ; lea edx,[esp] ; mov [esp],ecx ; mov ecx,[esp+8] ; push edx ; mov edx,[esp+10h] ; call TransferOut ; pop ecx ; ret 8
-// Persist write hook of a four-byte transferable component: the dword behind the target
-// pointer at +0x4 is copied into a stack local whose address goes to the __fastcall helper
-// @ 0x009E2560 (context in ecx, the dword second parameter in edx, &local on the stack).
-// The manifest label (`CPersistContext_TransferableComponent::vfunc_0`) is propagated; the
-// class is named by the helper. One of 15 bodies of this shape.
-class CPersistContext;
-// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
-//   the value pushed by reference). Was the free stand-in `TransferOut_009e2560`; bytes unchanged.
-#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+// CPersistContext_TransferableComponent<EGameflowPosition>::TransferOut(CPersistContext& context, CCharString& out) -- writes *Object as a long through CPersistTraitsSLONG::TransferOut
+// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@W4EGameflowPosition@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CDCC00, 30 bytes, thiscall `ret 8`.
+// Identity: slot 0 of the component table 0x012C2EC4, whose slot 1 is the landed TransferIn 0x00CDCBE0 of the same class; CPersistContext::Transfer<EGameflowPosition>
+//   0x00CDCA70 stores the table. FableWin.pdb has this spelling. No code calls the address, only the table holds it.
+// Callee: CPersistTraitsSLONG::TransferOut 0x009E2560 (__fastcall: context ecx, out edx, the value by reference).
+// Naming (GEN5, 2026-12-22): the self was the generated link-only name ?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
 #include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableComponent.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
 
-struct CTransferableLong_009e2560 {
-    virtual void v00();
-    long* m_pValue;                        // +0x4
-    virtual void TransferOut_00cdcc00(CPersistContext* context, long name);
-};
-
-void CTransferableLong_009e2560::TransferOut_00cdcc00(CPersistContext* context, long name)
+template <class T>
+void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
 {
-    long value = *m_pValue;
-    CPersistTraitsSLONG::TransferOut(*context, *(CCharString*)name, value);
+    long value = (long)*Object;
+    CPersistTraitsSLONG::TransferOut(context, out, value);
 }
+
+template void CPersistContext_TransferableComponent<EGameflowPosition>::TransferOut(CPersistContext& context, CCharString& out);

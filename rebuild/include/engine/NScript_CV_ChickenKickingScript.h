@@ -56,6 +56,28 @@ enum EPrizes {
  };
 };
 }
+#ifdef FABLE_RETAIL_CV_CHICKENKICKINGSCRIPT_CHICKENSIGN
+// Opt-in: the sign entity (Ego_r.pdb CChickenSign: ParentClass +0x14, PMasterData +0x18, vector<CWideString> TextKeys +0x1C; 12 bytes in retail).
+// Table 0x012E7648: slot 3 GetParentScript 0x00E64DE0. Spellings: Ego_r.pdb / FableWin.pdb. Declarations only.
+class CWideString;
+namespace NScript {
+class CV_ChickenKickingScript::CChickenSign:public CEntityScriptBase {
+public:
+ typedef CV_ChickenKickingScript TParentClass;
+protected:
+ TParentClass& ParentClass;                                              // +0x14
+ CQ_SunnyvaleMasterData* PMasterData;                                    // +0x18
+public:
+ static CCountedPointer<CEntityScriptBase> __fastcall Alloc(TParentClass&,CScriptDataBase*,const CScriptThing&); // 0x00E64D10
+ virtual ~CChickenSign();
+ virtual CScriptBase* GetParentScript()const;                            // 0x00E64DE0
+private:
+ std::vector<CWideString> TextKeys;                                      // +0x1c
+ virtual void Init();
+ virtual void Main();
+};
+}
+#endif
 #ifdef FABLE_RETAIL_CV_CHICKENKICKINGSCRIPT_CHICKENMASTER
 // Retail opt-in (chunk 818): the chicken master entity (Ego_r.pdb CChickenMaster, 32 bytes, entity offsets equal retail;
 // vtable 0x012E747C stored by Alloc 0x00E634B0: slot 0 scalar deleting dtor 0x00E63570, 1 Main 0x00E64FB0, 2 Init 0x00E63560,

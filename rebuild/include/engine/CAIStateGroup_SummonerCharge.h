@@ -77,4 +77,34 @@ FABLE_STATIC_ASSERT_AT(29, offsetof(CAIStateGroup_SummonerCharge, PDef_Object) =
 FABLE_STATIC_ASSERT_AT(30, offsetof(CAIStateGroup_SummonerCharge, NextFrameToCharge) == 0x20);
 #endif // FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_VIRTUAL_MODEL
 
+#ifdef FABLE_RETAIL_SUMMONERCHARGE_ACTIONS
+// Opt-in: the two charge actions that landed rows use of the retail file's anonymous namespace. Member functions: the FableWin.pdb / Ego_r.pdb name sets (?A0x0ef6cb01); data members: Ego_r.pdb
+// (struct_layouts_egor.tsv; retail base 0x114 against 0x12C there). The compiler-made members are not declared.
+// The including row defines, above its first #include: FABLE_RETAIL_BASE_OBJECT, FABLE_RETAIL_DEF_CLASS_BASE, FABLE_RETAIL_CCREATUREACTIONBASE, FABLE_RETAIL_KRAKEN_ROAR.
+class CSoundPair;
+class CAnimationEntry;
+class CThing;
+#include "engine/CCombatActionBase.h"
+namespace {
+class CCreatureAction_SummonerCharge : public CCombatActionBase {   // retail sizeof 0x114
+public:
+    CCreatureAction_SummonerCharge(CThingCreatureBase& creature, CThing& target);
+    virtual void Initialise();
+    virtual bool IsToFaceTargetAtStart() const;
+private:
+    virtual CCreatureActionBase* Clone() const;
+};
+class CCreatureAction_SummonerChargeSuccess : public CCombatActionBase {   // retail sizeof 0x114
+public:
+    CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& creature);
+    CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& creature, CThing& target);
+    virtual void Initialise();
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockable() const;
+    virtual bool IsToFaceTargetAtStart() const;
+private:
+    virtual CCreatureActionBase* Clone() const;
+};
+}
+#endif // FABLE_RETAIL_SUMMONERCHARGE_ACTIONS
 #endif // FABLE_ENGINE_CAISTATEGROUP_SUMMONERCHARGE_H

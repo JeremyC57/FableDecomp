@@ -1,8 +1,14 @@
-// Leaf: ?ReturnConstant_00f25e10@T@@QAEHXZ
-// Name: ReturnConstant_00f25e10 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0x38. __fastcall this=ecx.
-struct T { int ReturnConstant_00f25e10(); };
-int T::ReturnConstant_00f25e10() { return 0x38; }
+// CArenaCreatureDef::GetSizeofClass() -- sizeof(CArenaCreatureDef) = 0x38
+// Leaf: ?GetSizeofClass@CArenaCreatureDef@@UAEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00F25E10, 6 bytes, mov eax,38h ; ret.
+// Identity: slot 20 of the class table 0x012FB358, the GetSizeofClass slot of every CDefClassBase table (landed rows of the sibling def classes). The constant is
+//   the class size in engine/CArenaCreatureDef.h. Ego_r.pdb / FableWin.pdb have this spelling. No code calls the address, only the table holds it.
+// Naming (GEN5, 2026-12-22): the self was the generated link-only name ?ReturnConstant_00f25e10@T@@QAEHXZ.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "engine/CArenaCreatureDef.h"
+unsigned long CArenaCreatureDef::GetSizeofClass()
+{
+    return sizeof(CArenaCreatureDef);
+}

@@ -133,6 +133,15 @@ protected:
 public:
  bool IsCombatSpline()const;                                          // 0x0075C4F0
 #endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_ISCOMBATSPLINE
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
+// Opt-in (row 0x0085A680; needs the ordered _VTABLE block and _POINTTYPES): FableWin.pdb ??$GetPointType@V<leaf>@@@CTCCameraPointDefinitionBase@@QBE_NPAPBV<leaf>@@@Z,
+// the checked cast to a leaf: the slot-28 GetCameraPointType against the leaf's StatGetCameraPointType.
+public:
+ template<class T> bool GetPointType(const T** point)const {
+  if(GetCameraPointType()==T::StatGetCameraPointType()) { *point=static_cast<const T*>(this); return true; }
+  return false;
+ }
+#endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
 };
 class CTCCameraPointShapeActivationBase:public CTCCameraPointDefinitionBase{};
 class CTCCameraPointGeneralCase:public CTCCameraPointShapeActivationBase {

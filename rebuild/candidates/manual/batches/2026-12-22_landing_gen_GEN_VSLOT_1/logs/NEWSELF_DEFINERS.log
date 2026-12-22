@@ -1,0 +1,52 @@
+orphan check: 48 symbols to census (--symbols)
+orphan check: 7226 landed candidate objects
+orphan check: preprocessor cache 7134 hits, 92 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 7226 hits, 0 compiled ($S/orphan_cache)
+  ??$GetPointType@VCTCCameraPointScriptedSpline@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointScriptedSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CBodyGuard@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CBriarRose@CQ_MinionCampScript@NScript@@UBEPAVCScriptBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetParentScript@CChickenSign@CV_ChickenKickingScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UBEPAVCScriptBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetParentScript@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@UBEPAVCScriptBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetParentScript@CHHUndead@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetParentScript@CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetParentScript@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CHenchmanComment@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetParentScript@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetParentScript@CM_QuestControl@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetParentScript@CM_UndeadHere@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetParentScript@CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CTB_Bard@CV_TalentlessBardScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CTH_Trigger_Bowerstone@CV_TravellingHeroesScript@NScript@@UBEPAVCScriptBase@@XZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetSizeofClass@CArenaCreatureDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CArenaRoundDef@@UAEKXZ: 5 landed objects define or reference it, 5 not cleared
+  ?GetSizeofClass@CConversation@@UAEKXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetSizeofClass@CCutsceneDef@@UAEKXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetSizeofClass@CFireHeartPatternDef@@UAEKXZ: 4 landed objects define or reference it, 4 not cleared
+  ?GetSizeofClass@CHeroSoulsRoundDef@@UAEKXZ: 5 landed objects define or reference it, 5 not cleared
+  ?GetSizeofClass@CHeroSoulsWaveDef@@UAEKXZ: 5 landed objects define or reference it, 5 not cleared
+  ?Init@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Init@CM_QuestControl@CV_HauntedHouseScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToFaceTargetAtStart@CCreatureAction_KrakenRiseUp@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackInto@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackLoop@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackOutOf@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackInto@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackLoop@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackOutOf@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenLowChargeLoop@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenLowPoseInto@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenReturnToWater@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenRiseUp@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenRoarInto@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenRoarLoop@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUsingAnimationMovement@CCreatureAction_KrakenRoarOutOf@?A0x@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CTH_Thunder@CV_TravellingHeroesScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@W4EGameflowPosition@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared

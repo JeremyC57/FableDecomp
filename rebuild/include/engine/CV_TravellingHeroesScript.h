@@ -87,6 +87,10 @@ public:
 #endif
     private:
         virtual void Main();
+#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_THUNDER_PREDICATEFAIL
+        // Opt-in (row 0x00EE0030, slot 5 of table 0x012F425C): FableWin.pdb ?OnPredicateFail@CTH_Thunder@CV_TravellingHeroesScript@NScript@@EAEXXZ.
+        virtual void OnPredicateFail();
+#endif
     protected:
         NScript::CV_TravellingHeroesScript & ParentClass;
     protected:

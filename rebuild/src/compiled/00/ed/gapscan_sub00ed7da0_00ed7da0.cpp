@@ -1,15 +1,23 @@
-// Leaf: ?GetIntMember_00ed7da0@T@@QAEHXZ
-// Name: GetIntMember_00ed7da0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Member getter at this+0x14. __fastcall this=ecx. pack(1) keeps the field at
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0x14];
-    int field;
-    int GetIntMember_00ed7da0();
-};
-#pragma pack(pop)
-int T::GetIntMember_00ed7da0() { return this->field; }
+// NScript::CV_TalentlessBardScript::CTB_Bard::GetParentScript() const -- the parent level script (ParentClass, +0x14)
+// Leaf: ?GetParentScript@CTB_Bard@CV_TalentlessBardScript@NScript@@UBEPAVCScriptBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00ED7DA0, 4 bytes, mov eax,[ecx+14h] ; ret.
+// Identity: slot 3 of the class table 0x012F3494. The class: registration 0x00ED78E0 "TB_Bard" in 0x00ED7830 with Alloc 0x00ED7CD0, which stores this table; CV_TalentlessBardScript::CTB_Bard in Ego_r.pdb / FableWin.pdb.
+//   The slot: every NScript entity table is 0 deleting destructor, 1 Main, 2 Init, 3 GetParentScript, 4 OnPersist, 5 OnPredicateFail, 6 OnInterrupted
+//   (CEntityScriptBase; landed rows of the sibling tables). FableWin.pdb has this spelling. No code calls the address, only the table holds it.
+// Naming (GEN5, 2026-12-22): the self was the generated link-only name ?GetIntMember_00ed7da0@T@@QAEHXZ.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#define FABLE_RETAIL_CTB_BARD_DECLS
+#define FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT_CTB_BARD_ALLOC_INCLASS
+#include "engine/NScript_CV_TalentlessBardScript.h"
+CScriptBase* NScript::CV_TalentlessBardScript::CTB_Bard::GetParentScript() const
+{
+    return ParentClass;
+}

@@ -21,6 +21,10 @@
 class CRightHandedSet;
 class CTCCameraPointScriptedSpline : public CTCCameraPointDefinitionBase {
 public:
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
+    // FableWin.pdb ?StatGetCameraPointType@CTCCameraPointScriptedSpline@@SI?AW4ECameraPointType@@XZ; no retail copy (the leaf's slot 28 0x0075FBF0 returns 7).
+    static ECameraPointType FABLE_FASTCALL StatGetCameraPointType() { return CAMERA_POINT_TYPE_SCRIPTED_SPLINE; }
+#endif
     #ifdef FABLE_RETAIL_SCRIPTED_SPLINE_UPDATE_PASS29
 private:
     void UpdateSplines();

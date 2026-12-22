@@ -1,31 +1,17 @@
-// Leaf: ?MatchPointType_0085a680@@YI_NPAVCTCCameraPointDefinitionBase@@PAXPAPAV1@@Z
-// Name: MatchPointType_0085a680 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (MatchPointType) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-// Reconstruction of CTCCameraPointFixedPoint::GetPointType-style query
-// retail 0x0072a430: virtual call to slot 0x70 returns a point-type enum;
-// if it equals 7 (fixed-point), writes this into *out and returns true.
+// bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScriptedSpline>(const CTCCameraPointScriptedSpline** point) const -- checked cast to the scripted spline
+// Leaf: ??$GetPointType@VCTCCameraPointScriptedSpline@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointScriptedSpline@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0085A680, 31 bytes, thiscall `ret 4`.
+// Identity: the compare value 7 is CAMERA_POINT_TYPE_SCRIPTED_SPLINE (FableWin.pdb ECameraPointType), and slot 28 of the CTCCameraPointScriptedSpline table
+//   0x0126A0BC returns 7. FableWin.pdb has two instances: the non-const one is the byte twin 0x0072A430; combat_action_base.obj calls the const one, and
+//   retail expands it at 0x00857A6B and 0x0085B00B in the same module as this copy (NR5). No code calls the address.
+// Naming (GEN5, 2026-12-22): the self was the generated link-only name ?MatchPointType_0085a680@@YI_NPAVCTCCameraPointDefinitionBase@@PAXPAPAV1@@Z.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
+#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES
+#define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
+#include "engine/CTCCameraPointScriptedSpline.h"
 
-class CTCCameraPointDefinitionBase;
-
-struct CTCCameraPointVtbl {
-    // slot 0x70 / 4 = index 28
-    int (__fastcall *pad[28])(CTCCameraPointDefinitionBase*);
-    int (__fastcall *GetPointType)(CTCCameraPointDefinitionBase*);
-};
-
-class CTCCameraPointDefinitionBase { public:
-    CTCCameraPointVtbl* vtbl;
-};
-
-bool __fastcall MatchPointType_0085a680(
-    CTCCameraPointDefinitionBase* self,
-    void* /*edx*/,
-    CTCCameraPointDefinitionBase** out)
-{
-    if (self->vtbl->GetPointType(self) == 7) {
-        *out = self;
-        return true;
-    }
-    return false;
-}
+template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScriptedSpline>(const CTCCameraPointScriptedSpline** point) const;

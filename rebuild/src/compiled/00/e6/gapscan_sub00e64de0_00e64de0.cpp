@@ -1,16 +1,34 @@
-// Leaf: ?GetIntMember_00e64de0@T@@QAEHXZ
-// Name: GetIntMember_00e64de0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   Weak hint (unproven, not a witness; owner 2026-12-21 "Yes to both": it no longer blocks a created name): Ego_r.pdb object order (pos match, size equal: False) puts ?Main@CV_ChickenKickingScript@NScript@@UAEXXZ at this position, register_scripts.obj[00e64d10..00e68b20 gap5].
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Member getter at this+0x14. __fastcall this=ecx. pack(1) keeps the field at
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0x14];
-    int field;
-    int GetIntMember_00e64de0();
-};
-#pragma pack(pop)
-int T::GetIntMember_00e64de0() { return this->field; }
+// NScript::CV_ChickenKickingScript::CChickenSign::GetParentScript() const -- the parent level script (ParentClass, +0x14)
+// Leaf: ?GetParentScript@CChickenSign@CV_ChickenKickingScript@NScript@@UBEPAVCScriptBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00E64DE0, 4 bytes, mov eax,[ecx+14h] ; ret.
+// Identity: slot 3 of the class table 0x012E7648. The class: registration 0x00E62B4D "ChickenSign" in 0x00E62A00 with Alloc 0x00E64D10, which stores this table; CV_ChickenKickingScript::CChickenSign in Ego_r.pdb / FableWin.pdb.
+//   The slot: every NScript entity table is 0 deleting destructor, 1 Main, 2 Init, 3 GetParentScript, 4 OnPersist, 5 OnPredicateFail, 6 OnInterrupted
+//   (CEntityScriptBase; landed rows of the sibling tables). FableWin.pdb has this spelling. No code calls the address, only the table holds it.
+// Naming (GEN5, 2026-12-22): the self was the generated link-only name ?GetIntMember_00e64de0@T@@QAEHXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#include "engine/EHeroAbility.h"
+#include "engine/EScriptingStateGroups.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#include "engine/ECutsceneBehaviour.h"
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_STLPORT_HTTP
+#define FABLE_STLPORT_CONSTRUCTORS
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#include "engine/C3DVector.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CRGBColour.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CWideScreenMagicPauseEntities.h"
+#include "engine/CSpawnedFunc.h"
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_CV_CHICKENKICKINGSCRIPT_CHICKENSIGN
+#include "engine/NScript_CV_ChickenKickingScript.h"
+CScriptBase* NScript::CV_ChickenKickingScript::CChickenSign::GetParentScript() const
+{
+    return &ParentClass;
+}

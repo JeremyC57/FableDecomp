@@ -1,8 +1,14 @@
-// Leaf: ?ReturnConstant_00d34ef0@T@@QAEHXZ
-// Name: ReturnConstant_00d34ef0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0x34. __fastcall this=ecx.
-struct T { int ReturnConstant_00d34ef0(); };
-int T::ReturnConstant_00d34ef0() { return 0x34; }
+// CFireHeartPatternDef::GetSizeofClass() -- sizeof(CFireHeartPatternDef) = 0x34
+// Leaf: ?GetSizeofClass@CFireHeartPatternDef@@UAEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00D34EF0, 6 bytes, mov eax,34h ; ret.
+// Identity: slot 20 of the class table 0x012CCC50, the GetSizeofClass slot of every CDefClassBase table (landed rows of the sibling def classes). The constant is
+//   the class size in engine/CFireHeartPatternDef.h. Ego_r.pdb / FableWin.pdb have this spelling. No code calls the address, only the table holds it.
+// Naming (GEN5, 2026-12-22): the self was the generated link-only name ?ReturnConstant_00d34ef0@T@@QAEHXZ.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "engine/CFireHeartPatternDef.h"
+unsigned long CFireHeartPatternDef::GetSizeofClass()
+{
+    return sizeof(CFireHeartPatternDef);
+}

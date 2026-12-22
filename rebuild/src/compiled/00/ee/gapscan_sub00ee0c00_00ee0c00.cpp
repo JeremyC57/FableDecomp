@@ -1,16 +1,16 @@
-// Leaf: ?GetIntMember_00ee0c00@T@@QAEHXZ
-// Name: GetIntMember_00ee0c00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   Weak hint (unproven, not a witness; owner 2026-12-21 "Yes to both": it no longer blocks a created name): PDB object order: fablewin:pos:??0CTH_Trigger_Bowerstone@CV_TravellingHeroesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Member getter at this+0x14. __fastcall this=ecx. pack(1) keeps the field at
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0x14];
-    int field;
-    int GetIntMember_00ee0c00();
-};
-#pragma pack(pop)
-int T::GetIntMember_00ee0c00() { return this->field; }
+// NScript::CV_TravellingHeroesScript::CTH_Trigger_Bowerstone::GetParentScript() const -- the parent level script (ParentClass, +0x14)
+// Leaf: ?GetParentScript@CTH_Trigger_Bowerstone@CV_TravellingHeroesScript@NScript@@UBEPAVCScriptBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00EE0C00, 4 bytes, mov eax,[ecx+14h] ; ret.
+// Identity: slot 3 of the class table 0x012F439C. The class: registration 0x00EDEFB1 "TH_Trigger_Bowerstone" in 0x00EDED10 with Alloc 0x00EE0B60, which stores this table; CV_TravellingHeroesScript::CTH_Trigger_Bowerstone in Ego_r.pdb / FableWin.pdb.
+//   The slot: every NScript entity table is 0 deleting destructor, 1 Main, 2 Init, 3 GetParentScript, 4 OnPersist, 5 OnPredicateFail, 6 OnInterrupted
+//   (CEntityScriptBase; landed rows of the sibling tables). FableWin.pdb has this spelling. No code calls the address, only the table holds it.
+// Naming (GEN5, 2026-12-22): the self was the generated link-only name ?GetIntMember_00ee0c00@T@@QAEHXZ.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CV_TravellingHeroesScript.h"
+CScriptBase* NScript::CV_TravellingHeroesScript::CTH_Trigger_Bowerstone::GetParentScript() const
+{
+    return &ParentClass;
+}
