@@ -1,0 +1,13 @@
+# leaf ?_M_fill_insert@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEXPAW4MinimapTheme@CMinimapData@@IABW434@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+EQ	EQ	006431e0	a,c	pickany	31	31	y	y	??$fill@PAW4MinimapTheme@CMinimapData@@W412@@std@@YIXPAW4MinimapTheme@CMinimapData@@0ABW412@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Construct@W4MinimapTheme@CMinimapData@@W412@@std@@YIXPAW4MinimapTheme@CMinimapData@@ABW412@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$__copy_backward@PAW4MinimapTheme@CMinimapData@@PAW412@H@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__uninitialized_fill_n@PAW4MinimapTheme@CMinimapData@@IW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@IABW412@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	006433d0	a,c	pickany	38	38	y	y	??$__uninitialized_copy@PAW4MinimapTheme@CMinimapData@@PAW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$__copy_backward_ptrs@PAW4MinimapTheme@CMinimapData@@PAW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@00ABU__false_type@0@@Z
+EQ	EQ	00643430	a,c	pickany	34	34	y	y	??$uninitialized_fill_n@PAW4MinimapTheme@CMinimapData@@IW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@IABW412@@Z

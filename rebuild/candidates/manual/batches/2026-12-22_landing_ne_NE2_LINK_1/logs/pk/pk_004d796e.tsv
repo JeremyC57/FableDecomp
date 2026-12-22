@@ -1,0 +1,4 @@
+# leaf ??_G?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CRegisteredTCInfo@CTCBase@@QAE@XZ
+EQ	EQ	004d6902	a,b,c	pickany	19	19	y	y	??1?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitDeletingDestructor@?A0x76f36b13@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@Z

@@ -1,0 +1,4 @@
+# leaf ?SetNonBlocking@LSocket@@QAE_N_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?CopyTrivial@CNetErrorString@@SAPADPBD0PAD@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??0CNetErrorString@@QAE@PBD@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CNetErrorString@@QAE@XZ

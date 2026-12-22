@@ -5615,7 +5615,7 @@ va	section	kind	evidence
 0x013BAFF8	.data	bound	?WeaponPosRightFootHelperName@NCombatActionHelpers@@3VCCharString@@A (witness 008f78e0)
 0x013BAFFC	.data	bound	?NeedToFlush@LSocket@LHNetworkLib@@0_NA (witness 008f8f50)
 0x013BAFFD	.data	bound	?g_LSocketActivityDetected@@3_NA (witness 008f8540)
-0x013BB000	.data	bound	?g_Sockets@@3UCSocketList@@A (witness 008f9780)
+0x013BB000	.data	bound	?GlobalList@LSocket@LHNetworkLib@@2V?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@A (witness 008f8a80)
 0x013BB008	.data	bound	?StateGroupInfo@CAIBrain@@0QBVCAIStateGroupInfo@@B (witness 0121f86f)
 0x013BB660	.data	bound	?g_lastLungeFrame@@3JA (witness 00905550)
 0x013BB664	.data	bound	?g_list_013bb664@@3UCRetailList_node0xc@@A (witness 01221840)

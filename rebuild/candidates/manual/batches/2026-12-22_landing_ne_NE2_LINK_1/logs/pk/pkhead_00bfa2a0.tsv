@@ -1,0 +1,14 @@
+# leaf ?Load@CLocalDetailPrimitiveRepeatedMesh@@UAE_NAAVCDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMemoryManager@CEngineLandscapeRenderer@@QAEPAVCEngineLandscapeMemoryManager@@XZ
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	??$ReadType@E@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@M@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$AllocArrayOfObjectsNoConstuctors@VC4DVector@@@CEngineLandscapeMemoryManager@@QAEPAVC4DVector@@JPAVCMovableResource@@@Z
+EQ	EQ	00bfb810	a,b,c	pickany	78	78	y	y	??$AllocAlignedArrayOfObjectsNoConstuctors@VC4DVector@@@CEngineLandscapeMemoryManager@@QAEPAVC4DVector@@JJPAVCMovableResource@@@Z
+EQ	EQ	00bfb860	a,b,c	pickany	82	82	y	y	??$AllocAlignedArrayOfObjectsNoConstuctors@M@CEngineLandscapeMemoryManager@@QAEPAMJJPAVCMovableResource@@@Z
+EQ	EQ	00bfb780	a,b,c	pickany	52	52	y	y	??$AllocArrayOfObjectsNoConstuctors@E@CEngineLandscapeMemoryManager@@QAEPAEJPAVCMovableResource@@@Z
+EQ	EQ	00bfb8c0	a,b,c	pickany	81	81	y	y	??$AllocAlignedArrayOfObjectsNoConstuctors@UCSubsectionElement@NEnginePrimitiveManagerRepeatedStaticMeshes@@@CEngineLandscapeMemoryManager@@QAEPAUCSubsectionElement@NEnginePrimitiveManagerRepeatedStaticMeshes@@JJPAVCMovableResource@@@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadFloat@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	?ReadEBOOL@CDataInputStream@@QAE_NXZ

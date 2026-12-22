@@ -38415,7 +38415,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d6902'
-        Module = '_global'
+        Module = 'std::pair<CCharString, CTCBase::CRegisteredTCInfo>'
         Source = '00/4d/std_Destval_004d6902.cpp'
         TestSource = '00/4d/std_Destval_004d6902_test.cpp'
         PassPattern = 'DESTVAL_004d6902_OK'
@@ -43334,7 +43334,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00850510'
-        Module = '_global'
+        Module = 'boost'
         Source = '00/85/CTCMapwho_OnDie_00850510.cpp'
         TestSource = '00/85/CTCMapwho_OnDie_00850510_test.cpp'
         PassPattern = 'OK_00850510'
@@ -50021,7 +50021,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048d870'
-        Module = 'CKeyedDefStringTable'
+        Module = 'CHeroLogBook'
         Source = '00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_0048d870.cpp'
         TestSource = '00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_0048d870_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_0048d870_TEST PASS'
@@ -50763,7 +50763,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070bb60'
-        Module = '_global'
+        Module = 'CAnimateThing'
         Source = '00/70/CLandscapeBackgroundPatch_vectordeletingdestructor_0070bb60.cpp'
         TestSource = '00/70/CLandscapeBackgroundPatch_vectordeletingdestructor_0070bb60_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_0070bb60_TEST PASS'
@@ -51617,7 +51617,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008413d0'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/84/CLandscapeBackgroundPatch_vectordeletingdestructor_008413d0.cpp'
         TestSource = '00/84/CLandscapeBackgroundPatch_vectordeletingdestructor_008413d0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008413d0_TEST PASS'
@@ -51736,7 +51736,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008503f0'
-        Module = '_global'
+        Module = 'NCameraModes::CPhysicsForceModelBase'
         Source = '00/85/CLandscapeBackgroundPatch_vectordeletingdestructor_008503f0.cpp'
         TestSource = '00/85/CLandscapeBackgroundPatch_vectordeletingdestructor_008503f0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_008503f0_TEST PASS'
@@ -54314,7 +54314,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aecb60'
-        Module = '_global'
+        Module = 'NParticleEngine::CPSCManager'
         Source = '00/ae/CLandscapeBackgroundPatch_vectordeletingdestructor_00aecb60.cpp'
         TestSource = '00/ae/CLandscapeBackgroundPatch_vectordeletingdestructor_00aecb60_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00aecb60_TEST PASS'
@@ -65508,7 +65508,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a46d90'
-        Module = 'CMiniMapDisplay'
+        Module = 'C3DSkeletalMorphParameter::CShared'
         Source = '00/a4/CMiniMapDisplay_ClearPrimitiveHandles_00a46d90.cpp'
         TestSource = '00/a4/CMiniMapDisplay_ClearPrimitiveHandles_00a46d90_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -70009,7 +70009,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0043e390'
-        Module = '_global'
+        Module = 'CMinimapData'
         Source = '00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043e390.cpp'
         TestSource = '00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043e390_test.cpp'
         PassPattern = 'PASS_0043e390'
@@ -79721,7 +79721,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006b5d50'
-        Module = '_global'
+        Module = 'CIDrawEnvironmentParams::CThemeChannel'
         Source = '00/6b/CLandscapeBackgroundPatch_vectordeletingdestructor_006b5d50.cpp'
         TestSource = '00/6b/CLandscapeBackgroundPatch_vectordeletingdestructor_006b5d50_test.cpp'
         PassPattern = 'PASS_006b5d50'
@@ -80064,7 +80064,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007a40b0'
-        Module = '_global'
+        Module = 'CTCWillLightning::CLightningBeam'
         Source = '00/7a/CLandscapeBackgroundPatch_vectordeletingdestructor_007a40b0.cpp'
         TestSource = '00/7a/CLandscapeBackgroundPatch_vectordeletingdestructor_007a40b0_test.cpp'
         PassPattern = 'PASS_007a40b0'
@@ -80771,7 +80771,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0090bb50'
-        Module = '_global'
+        Module = 'LHNetworkLib::LSocketServer'
         Source = '00/90/CLandscapeBackgroundPatch_vectordeletingdestructor_0090bb50.cpp'
         TestSource = '00/90/CLandscapeBackgroundPatch_vectordeletingdestructor_0090bb50_test.cpp'
         PassPattern = 'PASS_0090bb50'
@@ -80855,7 +80855,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a6bb0'
-        Module = '_global'
+        Module = 'CProfileManager'
         Source = '00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a6bb0.cpp'
         TestSource = '00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a6bb0_test.cpp'
         PassPattern = 'PASS_009a6bb0'
@@ -81066,7 +81066,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a46fa0'
-        Module = '_global'
+        Module = 'C3DSkeletalMorphParameter::CShared'
         Source = '00/a4/CLandscapeBackgroundPatch_vectordeletingdestructor_00a46fa0.cpp'
         TestSource = '00/a4/CLandscapeBackgroundPatch_vectordeletingdestructor_00a46fa0_test.cpp'
         PassPattern = 'PASS_00a46fa0'
@@ -81458,7 +81458,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b59d10'
-        Module = '_global'
+        Module = 'CLocalDetailCacheMap'
         Source = '00/b5/CLandscapeBackgroundPatch_vectordeletingdestructor_00b59d10.cpp'
         TestSource = '00/b5/CLandscapeBackgroundPatch_vectordeletingdestructor_00b59d10_test.cpp'
         PassPattern = 'PASS_00b59d10'
@@ -81731,7 +81731,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bfbd20'
-        Module = '_global'
+        Module = 'CLocalDetailPrimitiveMeshZSpriteBatch::CObject'
         Source = '00/bf/CLandscapeBackgroundPatch_vectordeletingdestructor_00bfbd20.cpp'
         TestSource = '00/bf/CLandscapeBackgroundPatch_vectordeletingdestructor_00bfbd20_test.cpp'
         PassPattern = 'PASS_00bfbd20'
@@ -87048,7 +87048,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d796e'
-        Module = '_global'
+        Module = 'std::pair<CCharString, CTCBase::CRegisteredTCInfo>'
         Source = '00/4d/CAssoc_scalardeletingdestructor_004d796e.cpp'
         TestSource = '00/4d/CAssoc_scalardeletingdestructor_004d796e_test.cpp'
         PassPattern = 'PASS_004d796e'
@@ -200737,7 +200737,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00642a60'
-        Module = 'CResourceHolder_00642a60'
+        Module = 'CMinimapData'
         Source = '00/64/CResourceHolder00642a60_CResourceHolder00642a60_00642a60.cpp'
         TestSource = '00/64/CResourceHolder00642a60_CResourceHolder00642a60_00642a60_test.cpp'
         PassPattern = '00642a60_TEST PASS'
@@ -226202,7 +226202,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048d7c0'
-        Module = 'CKeyedDefStringTable'
+        Module = 'CHeroLogBook'
         Source = '00/48/CKeyedDefStringTable_CKeyedDefStringTable_0048d7c0.cpp'
         TestSource = '00/48/CKeyedDefStringTable_CKeyedDefStringTable_0048d7c0_test.cpp'
         PassPattern = '0048d7c0_TEST PASS'
@@ -235423,7 +235423,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f9780'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LSocket_LSocket_008f9780.cpp'
         TestSource = '00/8f/LSocket_LSocket_008f9780_test.cpp'
         PassPattern = '008f9780_TEST PASS'
@@ -279897,7 +279897,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00841f60'
-        Module = 'LAddress'
+        Module = 'LHNetworkLib::LAddress'
         Source = '00/84/LAddress_operator_00841f60.cpp'
         TestSource = '00/84/LAddress_operator_00841f60_test.cpp'
         PassPattern = '00841f60_TEST PASS'
@@ -279947,7 +279947,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f8870'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LSocket_SetNonBlocking_008f8870.cpp'
         TestSource = '00/8f/LSocket_SetNonBlocking_008f8870_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -279955,14 +279955,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f8910'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LSocket_Bind_008f8910.cpp'
         TestSource = '00/8f/LSocket_Bind_008f8910_test.cpp'
         PassPattern = '008f8910_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008f8c70'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LSocket_Close_008f8c70.cpp'
         TestSource = '00/8f/LSocket_Close_008f8c70_test.cpp'
         PassPattern = '008f8c70_TEST PASS'
@@ -279977,14 +279977,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f96e0'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LSocket_GetClientInformation_008f96e0.cpp'
         TestSource = '00/8f/LSocket_GetClientInformation_008f96e0_test.cpp'
         PassPattern = '008f96e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0090b080'
-        Module = 'LSocketServer'
+        Module = 'LHNetworkLib::LSocketServer'
         Source = '00/90/LSocketServer_RequestListener_0090b080.cpp'
         TestSource = '00/90/LSocketServer_RequestListener_0090b080_test.cpp'
         PassPattern = '0090b080_TEST PASS'
@@ -314833,7 +314833,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f8cc0'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LSocket_Listen_008f8cc0.cpp'
         TestSource = '00/8f/LSocket_Listen_008f8cc0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -314841,7 +314841,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f9820'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LSocket_Open_008f9820.cpp'
         TestSource = '00/8f/LSocket_Open_008f9820_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'

@@ -1,0 +1,16 @@
+# leaf ??1LSocket@LHNetworkLib@@QAE@XZ  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CMallocBuffer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1LAddress@LHNetworkLib@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CCharVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@std@@QBEAAPAVLSocket@LHNetworkLib@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEXPAU?$_List_node@PAVLSocket@LHNetworkLib@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVLSocket@LHNetworkLib@@@std@@YAXPAPAVLSocket@LHNetworkLib@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@2@U32@@Z

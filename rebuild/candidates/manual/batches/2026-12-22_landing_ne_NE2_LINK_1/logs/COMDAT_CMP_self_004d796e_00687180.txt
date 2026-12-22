@@ -1,0 +1,8 @@
+selection	2	2	same
+size	28	40	DIFF
+value	0	0	same
+bytes	2954d45139fdbd42e7c91fd7e0e076019d06a856	2b85527b7266b3579cf4919911a09726909eaf53	DIFF
+relocs	2	3	DIFF
+  reloc	+4	type 20	??1?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@XZ
+  reloc	+11	type 20	??3@YAXPAX@Z
+DIFFERENT

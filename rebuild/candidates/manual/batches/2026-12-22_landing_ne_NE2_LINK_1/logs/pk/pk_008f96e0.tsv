@@ -1,0 +1,5 @@
+# leaf ?GetClientInformation@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$assign@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PAD0@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??4?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+EQ	EQ	00841f60	b,c	pickany	64	64	n	n	??4LAddress@LHNetworkLib@@QAEAAU01@ABU01@@Z

@@ -1,0 +1,13 @@
+??$_Destroy@PAVC3DSkeletalBoneMorph@@@std@@YAXPAVC3DSkeletalBoneMorph@@0@Z
+??$_Destroy@VC3DSkeletalBoneMorph@@@std@@YAXPAVC3DSkeletalBoneMorph@@@Z
+??$__destroy@PAVC3DSkeletalBoneMorph@@V1@@std@@YAXPAVC3DSkeletalBoneMorph@@00@Z
+??$__destroy_aux@PAVC3DSkeletalBoneMorph@@@std@@YAXPAVC3DSkeletalBoneMorph@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@VC3DSkeletalBoneMorph@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVC3DSkeletalBoneMorph@@V1@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@XZ
+??1?$allocator@VC3DSkeletalBoneMorph@@@std@@QAE@XZ
+??1C3DSkeletalBoneMorph@@QAE@XZ
+??1C3DSkeletalMorphTarget@@QAE@XZ
+??_GC3DSkeletalBoneMorph@@QAEPAXI@Z
+?deallocate@?$allocator@VC3DSkeletalBoneMorph@@@std@@QAEXPAVC3DSkeletalBoneMorph@@I@Z

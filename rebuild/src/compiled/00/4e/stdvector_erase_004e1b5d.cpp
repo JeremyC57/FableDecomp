@@ -1,5 +1,5 @@
 // std::vector::erase(iterator first, iterator last) -- (vector<std::pair<CCharString, CTCBase::CRegisteredTCInfo> >) STLport range erase: assign the tail [last, finish) down onto first through the out-of-line __copy, destroy the vacated tail through the out-of-line __destroy_aux, set finish to the copy's end, return first
-// Leaf: ?erase@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@
+// Leaf: ?erase@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@PAU32@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E1B5D, 55 bytes (size-optimised TU, frame pointer, odd entry), thiscall, `ret 8`, returns first.
 // Identity: std::vector<std::pair<CCharString, CTCBase::CRegisteredTCInfo> >::erase(iterator, iterator) -- proven; evidence: its callers are the component-registration initialiser 0x004EE23F (catalogue "Init_RegisterGameComponents"), which empties the global 0x013BA89C before refilling it through push_back 0x004E40C3 with pair(name, CRegisteredTCInfo) elements -- the registered-TC CVectorMap<CCharString, CTCBase::CRegisteredTCInfo> the landed CTCBase::GetPTCInfo 0x00686F60 searches -- and the clear() 0x004E3477; the 0x10-byte element's operator= 0x004DA56A is CCharString::operator= 0x0099EFB0 then CRegisteredTCInfo's 0x004D78C5 at +4; the PDB name sets hold vector<pair<CCharString, CTCBase::CRegisteredTCInfo> >::erase
 //   Family G072 (seven byte-identical bodies, one COMDAT per T: retail has no ICF). Catalogue label "CArray_CopyAssign" is propagated/behavioural.
@@ -10,7 +10,6 @@
 //   _M_finish = __i; return __first;` -- the family G067 body with __copy left out of line: both callees are same-TU noinline
 //   `__fastcall` bodies that never touch their tag, so VC7.1 homes both tags in the live `first` slot ([ebp+0Bh]) as retail does.
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #include <stddef.h>
 class CThing;

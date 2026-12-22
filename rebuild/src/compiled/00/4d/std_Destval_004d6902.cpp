@@ -1,22 +1,22 @@
-#include "rebuild_abi.h"
-// Leaf: FableDestVal_004d6902
-// std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_> @ 0x004D6902 (retail, 19 bytes)
-// push esi; mov esi,ecx; lea ecx,[esi+0xc]; call 0x0099EAE0; mov ecx,esi; pop esi; jmp 0x0099EAE0
-// Destroys a record of two CCharString members, the one at +0xc first and the one at +0x0 as the tail jump;
-// both calls go to CCharString::~CCharString @ 0x0099EAE0 (release 0x0099E9B0, instance count 0x013BD800).
-class CCharString
-{ public:
-    void* PStringData;
-    ~CCharString();                 // 0x0099EAE0
-};
-struct FableDestVal_004d6902_t
+// std::pair<CCharString, CTCBase::CRegisteredTCInfo>::~pair() -- destroy one entry of the thing-component registry: the info's Name +0x0C, then the key string +0x00
+// Leaf: ??1?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D6902, 19 bytes, thiscall, the key string's destructor as the tail `jmp`; size-optimised TU.
+// Name: Ego_r.pdb 0x004F45B8 (release\tc_register.obj) / FableWin.pdb 0x01BC6F78 have this spelling. Callers: CTCBase::RegisterTCs 0x004EE23F (the temporary pair of every
+//   registration) and the scalar deleting destructor 0x004D796E. Was the stand-in @FableDestVal_004d6902@4 (catalogued std::_Dest_val of a CMusicManager pair).
+// Callees: CCharString::~CCharString 0x0099EAE0 (twice).
+// Body: the implicit destructor of the shared std::pair over engine/CTCBase.h's CRegisteredTCInfo (AllocFunc +0, DriverType +4, Name +8). The helper below only makes
+//   VC7.1 emit the implicit ??1 COMDAT; it is not a retail function.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_REGISTRY
+#define FABLE_RETAIL_CCHARSTRING
+#include "engine/CTCBase.h"
+
+typedef std::pair<CCharString, CTCBase::CRegisteredTCInfo> TRegisteredTCPair;
+
+namespace {
+void EmitRegisteredTCPairDestructor(TRegisteredTCPair* p)   // emits the implicit ??1; not a retail function
 {
-    CCharString First;              // +0x0
-    char _pad[0x8];
-    CCharString Second;             // +0xc
-};
-extern "C" void FABLE_FASTCALL FableDestVal_004d6902(FableDestVal_004d6902_t* self)
-{
-    self->Second.~CCharString();
-    self->First.~CCharString();
+    p->TRegisteredTCPair::~TRegisteredTCPair();
+}
 }

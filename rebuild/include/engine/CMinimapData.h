@@ -18,6 +18,11 @@ public:
         MinimapTheme_Water, MinimapTheme_Foliage, MinimapTheme_Building,
         MinimapTheme_MaxThemes
     };
+#ifdef FABLE_RETAIL_CMINIMAPDATA_DTOR_DECL
+    // NE2 opt-in (rows 0x0043E390 / 0x00642A60): Ego_r.pdb / FableWin.pdb ??1CMinimapData@@QAE@XZ, out of line in retail at 0x00642A60 (called by
+    // the ??_G 0x0043E390 and vector<CMinimapData>::_M_insert_overflow 0x0082CD80). Declaration only, no layout change.
+    ~CMinimapData();                                                    // 0x00642A60
+#endif
     const C2DExtentsI& GetMinimapExtents() const { return MinimapExtents; }
 #ifdef FABLE_RETAIL_MINIMAP_GRID_FIXTURE_PASS31
     // Both donor PUBLICs and the native minimap builder provide these accessors.

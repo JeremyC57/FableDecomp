@@ -1,0 +1,5 @@
+# leaf ??_GCPSCManager@NParticleEngine@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CArray@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CVectorMap@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CPSCManager@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCPSCManagerDeletingDestructor@?A0x23130680@@YAXPAVCPSCManager@NParticleEngine@@@Z

@@ -51,6 +51,11 @@ public:
  // Original FableWin 0288C330. The three references are supplied by the camera owner.
  CPhysicsForceModelBase(CBase&, const CGameCameraManager&, CPhysicsState&);
 #endif
+#ifdef FABLE_RETAIL_CPHYSICSFORCEMODELBASE_DTOR_DECL
+ // NE2 opt-in (rows 0x008503F0 / 0x00850510): the implicit destructor ??1CPhysicsForceModelBase@NCameraModes@@QAE@XZ, out of line in retail at
+ // 0x00850360 (landed with that leaf; not virtual). Declaration only, no layout change.
+ ~CPhysicsForceModelBase();                                             // 0x00850360
+#endif
  virtual void FrameUpdate();
  virtual void Reset();
  virtual C3DVector DoThingEvasion()=0;

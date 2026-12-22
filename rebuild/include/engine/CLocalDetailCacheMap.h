@@ -45,6 +45,11 @@ class CEngineStaticMapFileBlockManager;
 #pragma pack(push, 1)
 class CLocalDetailCacheMap {
 public:
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_DTOR_DECL
+    // NE2 opt-in (row 0x00B59D10): Ego_r.pdb / FableWin.pdb ??1CLocalDetailCacheMap@@QAE@XZ, out of line in retail at 0x00BDED60 (landed with that
+    // leaf). Declaration only; no layout change.
+    ~CLocalDetailCacheMap();                                             // 0x00BDED60
+#endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONMAPVISIBILITYCHANGED
     // NF160 opt-in (row 0x00B41DB0 CEngineMap::SetMapVisibility): Ego_r.pdb 0x00A8FAB0 / FableWin.pdb 0x02E3B3A0
     // ?OnMapVisibilityChanged@CLocalDetailCacheMap@@QAEX_N@Z (out of line at 0x00BDE160). Declaration only; no layout change.

@@ -1,5 +1,5 @@
-// LSocket::Bind(LAddress& address) -- creates the socket for the address's transport protocol and records the protocol; true when a valid handle was created
-// Leaf: Bind
+// LHNetworkLib::LSocket::Bind(LAddress& address) -- creates the socket for the address's transport protocol and records the protocol; true when a valid handle was created
+// Leaf: ?Bind@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008F8910, 38 bytes, `ret 4`. Ego_r.pdb ?Bind@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z.
 // Callee: LSocket::CreateSocket(const LAddress&, LSOCKET_PROTOCOL) @ 0x008F87A0 (private static `__fastcall`: address in ecx,
 // protocol in edx; PDB ?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z).
@@ -24,14 +24,6 @@ struct CRetailString {                             // STLport basic_string<char>
     }
 };
 
-struct LAddress {                                  // Ego_r.pdb names; retail 0x1C bytes (12-byte STLport string)
-    CRetailString  ServerName;                     // +0x00
-    unsigned long  ServerIP;                       // +0x0C
-    unsigned short ServerPort;                     // +0x10
-    long           TransportProtocol;              // +0x14 LSOCKET_PROTOCOL
-    long           TransportFlags;                 // +0x18 LSOCKET_FLAGS
-};
-
 struct sockaddr_in {                               // winsock sockaddr_in, 16 bytes
     short          sin_family;
     unsigned short sin_port;
@@ -45,6 +37,18 @@ struct CCharVector {                               // STLport vector<char>, 12 b
     char* _M_end_of_storage;
 };
 
+namespace LHNetworkLib {
+enum LSOCKET_PROTOCOL { };                          // engine/LHNetworkTypes.h (the values are not needed here)
+enum LSOCKET_FLAGS { };
+
+struct LAddress {                                  // Ego_r.pdb names; retail 0x1C bytes (12-byte STLport string)
+    CRetailString  ServerName;                     // +0x00
+    unsigned long  ServerIP;                       // +0x0C
+    unsigned short ServerPort;                     // +0x10
+    LSOCKET_PROTOCOL TransportProtocol;            // +0x14
+    LSOCKET_FLAGS  TransportFlags;                 // +0x18
+};
+
 class LSocketServer;
 
 class LSocket {                                    // retail 0x9C bytes (Ego_r.pdb 196 with its larger LAddress/vector)
@@ -55,7 +59,7 @@ public:
     sockaddr_in    SocketInformation;              // +0x3C
     sockaddr_in    SocketInterfaceInformation;     // +0x4C
     bool           ListeningSocket;                // +0x5C
-    long           ConnectionMode;                 // +0x60 LSOCKET_PROTOCOL
+    LSOCKET_PROTOCOL ConnectionMode;               // +0x60
     CCharVector    SendOutputQueue;                // +0x64
     CCharVector    InternalPacketBuffer;           // +0x70
     bool           NoListeningBinding;             // +0x7C
@@ -66,11 +70,14 @@ public:
     unsigned long  NrLastDataSent;                 // +0x90
     unsigned long  NrLastDataReceived;             // +0x94
     void*          _DEBUGFP;                       // +0x98
-    static unsigned int __fastcall CreateSocket(const LAddress& address, long protocol);   // 0x008F87A0
     bool Bind(LAddress& address);
+private:
+    static unsigned int __fastcall CreateSocket(const LAddress& address, LSOCKET_PROTOCOL protocol);   // 0x008F87A0
 };
 
-bool LSocket::Bind(LAddress& address)
+} // namespace LHNetworkLib
+
+bool LHNetworkLib::LSocket::Bind(LAddress& address)
 {
     Socket = CreateSocket(address, address.TransportProtocol);
     ConnectionMode = address.TransportProtocol;

@@ -1,5 +1,5 @@
-// LSocket::SetNonBlocking(bool nonBlocking) -- switches the socket's blocking mode (ioctlsocket FIONBIO); on failure builds the "Winsock Error: " report (debug output compiled out) and returns false
-// Leaf: SetNonBlocking
+// LHNetworkLib::LSocket::SetNonBlocking(bool nonBlocking) -- switches the socket's blocking mode (ioctlsocket FIONBIO); on failure builds the "Winsock Error: " report (debug output compiled out) and returns false
+// Leaf: ?SetNonBlocking@LSocket@LHNetworkLib@@AAE_N_N@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008F8870, 160 bytes, `ret 4`, /GS (cookie 0x0139C8A8, __security_check_cookie 0x00BFE9F9).
 // Ego_r.pdb ?SetNonBlocking@LSocket@LHNetworkLib@@AAE_N_N@Z. Called by LSocketServer::RequestListener 0x0090B0CE.
@@ -57,14 +57,6 @@ struct CRetailString {                             // STLport basic_string<char>
     }
 };
 
-struct LAddress {                                  // Ego_r.pdb names; retail 0x1C bytes (12-byte STLport string)
-    CRetailString  ServerName;                     // +0x00
-    unsigned long  ServerIP;                       // +0x0C
-    unsigned short ServerPort;                     // +0x10
-    long           TransportProtocol;              // +0x14 LSOCKET_PROTOCOL
-    long           TransportFlags;                 // +0x18 LSOCKET_FLAGS
-};
-
 struct sockaddr_in {                               // winsock sockaddr_in, 16 bytes
     short          sin_family;
     unsigned short sin_port;
@@ -78,6 +70,18 @@ struct CCharVector {                               // STLport vector<char>, 12 b
     char* _M_end_of_storage;
 };
 
+namespace LHNetworkLib {
+enum LSOCKET_PROTOCOL { };                          // engine/LHNetworkTypes.h (the values are not needed here)
+enum LSOCKET_FLAGS { };
+
+struct LAddress {                                  // Ego_r.pdb names; retail 0x1C bytes (12-byte STLport string)
+    CRetailString  ServerName;                     // +0x00
+    unsigned long  ServerIP;                       // +0x0C
+    unsigned short ServerPort;                     // +0x10
+    LSOCKET_PROTOCOL TransportProtocol;            // +0x14
+    LSOCKET_FLAGS  TransportFlags;                 // +0x18
+};
+
 class LSocketServer;
 
 class LSocket {                                    // retail 0x9C bytes (Ego_r.pdb 196 with its larger LAddress/vector)
@@ -88,7 +92,7 @@ public:
     sockaddr_in    SocketInformation;              // +0x3C
     sockaddr_in    SocketInterfaceInformation;     // +0x4C
     bool           ListeningSocket;                // +0x5C
-    long           ConnectionMode;                 // +0x60 LSOCKET_PROTOCOL
+    LSOCKET_PROTOCOL ConnectionMode;               // +0x60
     CCharVector    SendOutputQueue;                // +0x64
     CCharVector    InternalPacketBuffer;           // +0x70
     bool           NoListeningBinding;             // +0x7C
@@ -99,12 +103,15 @@ public:
     unsigned long  NrLastDataSent;                 // +0x90
     unsigned long  NrLastDataReceived;             // +0x94
     void*          _DEBUGFP;                       // +0x98
+private:
     bool SetNonBlocking(bool nonBlocking);
 };
 
+} // namespace LHNetworkLib
+
 extern "C" __declspec(dllimport) int __stdcall ioctlsocket(unsigned int s, long cmd, unsigned long* argp);   // WSOCK32 #12
 
-bool LSocket::SetNonBlocking(bool nonBlocking)
+bool LHNetworkLib::LSocket::SetNonBlocking(bool nonBlocking)
 {
     if (Socket == (unsigned int)-1)
         return false;

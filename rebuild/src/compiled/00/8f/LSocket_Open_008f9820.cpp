@@ -1,5 +1,5 @@
-// LSocket::Open(LAddress& remote, LAddress& local, LSOCKET_PROTOCOL protocol) -- opens a client connection: resolves the remote address into SocketInformation, creates the stream (TCP / protocol 3) or datagram socket, resolves the local address, binds and connects (on failure builds the dropped "Winsock Error: " report), switches to non-blocking and records both addresses and the local socket information; false on any failure
-// Leaf: ?Open@LSocket@@
+// LHNetworkLib::LSocket::Open(LAddress& remote, LAddress& local, LSOCKET_PROTOCOL protocol) -- opens a client connection: resolves the remote address into SocketInformation, creates the stream (TCP / protocol 3) or datagram socket, resolves the local address, binds and connects (on failure builds the dropped "Winsock Error: " report), switches to non-blocking and records both addresses and the local socket information; false on any failure
+// Leaf: ?Open@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@0W4LSOCKET_PROTOCOL@2@@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008F9820, 376 bytes (padded to 384), `ret 0xc`, /GS (cookie 0x0139C8A8,
 //   __security_check_cookie 0x00BFE9F9). Ego_r.pdb ?Open@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@0W4LSOCKET_PROTOCOL@2@@Z.
@@ -30,15 +30,6 @@ struct CRetailString {                             // STLport basic_string<char>
     char* _M_end_of_storage;
 };
 
-struct LAddress {                                  // Ego_r.pdb names; retail 0x1C bytes (12-byte STLport string)
-    CRetailString  ServerName;                     // +0x00
-    unsigned long  ServerIP;                       // +0x0C
-    unsigned short ServerPort;                     // +0x10
-    long           TransportProtocol;              // +0x14 LSOCKET_PROTOCOL
-    long           TransportFlags;                 // +0x18 LSOCKET_FLAGS
-    LAddress& operator=(const LAddress& other);    // 0x00841F60
-};
-
 struct sockaddr_in {                               // winsock sockaddr_in, 16 bytes
     short          sin_family;
     unsigned short sin_port;
@@ -52,6 +43,19 @@ struct CCharVector {                               // STLport vector<char>, 12 b
     char* _M_end_of_storage;
 };
 
+namespace LHNetworkLib {
+enum LSOCKET_PROTOCOL { };                          // engine/LHNetworkTypes.h (the values are not needed here)
+enum LSOCKET_FLAGS { };
+
+struct LAddress {                                  // Ego_r.pdb names; retail 0x1C bytes (12-byte STLport string)
+    CRetailString  ServerName;                     // +0x00
+    unsigned long  ServerIP;                       // +0x0C
+    unsigned short ServerPort;                     // +0x10
+    LSOCKET_PROTOCOL TransportProtocol;            // +0x14
+    LSOCKET_FLAGS  TransportFlags;                 // +0x18
+    LAddress& operator=(const LAddress& other);    // 0x00841F60
+};
+
 class LSocketServer;
 
 class LSocket {                                    // retail 0x9C bytes (Ego_r.pdb 196 with its larger LAddress/vector)
@@ -62,7 +66,7 @@ public:
     sockaddr_in    SocketInformation;              // +0x3C
     sockaddr_in    SocketInterfaceInformation;     // +0x4C
     bool           ListeningSocket;                // +0x5C
-    long           ConnectionMode;                 // +0x60 LSOCKET_PROTOCOL
+    LSOCKET_PROTOCOL ConnectionMode;               // +0x60
     CCharVector    SendOutputQueue;                // +0x64
     CCharVector    InternalPacketBuffer;           // +0x70
     bool           NoListeningBinding;             // +0x7C
@@ -74,16 +78,19 @@ public:
     unsigned long  NrLastDataReceived;             // +0x94
     void*          _DEBUGFP;                       // +0x98
     static bool __fastcall ResolveHost(LAddress& address, unsigned long& ip);   // 0x008F86F0
-    bool SetNonBlocking(bool nonBlocking);         // 0x008F8870
-    bool Open(LAddress& remote, LAddress& local, long protocol);
+    bool Open(LAddress& remote, LAddress& local, LSOCKET_PROTOCOL protocol);
+private:
+    bool SetNonBlocking(bool nonBlocking);         // 0x008F8870 (private, Ego_r.pdb)
 };
+
+} // namespace LHNetworkLib
 
 extern "C" __declspec(dllimport) unsigned short __stdcall htons(unsigned short value);                       // WSOCK32 #9
 extern "C" __declspec(dllimport) unsigned int __stdcall socket(int af, int type, int protocol);              // WSOCK32 #23
 extern "C" __declspec(dllimport) int __stdcall bind(unsigned int s, const sockaddr_in* name, int length);    // WSOCK32 #2
 extern "C" __declspec(dllimport) int __stdcall connect(unsigned int s, const sockaddr_in* name, int length); // WSOCK32 #4
 
-bool LSocket::Open(LAddress& remote, LAddress& local, long protocol)
+bool LHNetworkLib::LSocket::Open(LAddress& remote, LAddress& local, LSOCKET_PROTOCOL protocol)
 {
     SocketInformation.sin_port = htons(remote.ServerPort);
     SocketInformation.sin_family = 2;              // AF_INET

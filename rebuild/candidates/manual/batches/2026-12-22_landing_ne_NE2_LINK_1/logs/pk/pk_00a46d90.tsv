@@ -1,0 +1,15 @@
+# leaf ??1CShared@C3DSkeletalMorphParameter@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VC3DSkeletalBoneMorph@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC3DSkeletalBoneMorph@@@std@@QAEXPAVC3DSkeletalBoneMorph@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DSkeletalBoneMorph@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVC3DSkeletalBoneMorph@@V1@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GC3DSkeletalBoneMorph@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VC3DSkeletalBoneMorph@@@std@@YAXPAVC3DSkeletalBoneMorph@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVC3DSkeletalBoneMorph@@@std@@YAXPAVC3DSkeletalBoneMorph@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy@PAVC3DSkeletalBoneMorph@@V1@@std@@YAXPAVC3DSkeletalBoneMorph@@00@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@PAVC3DSkeletalBoneMorph@@@std@@YAXPAVC3DSkeletalBoneMorph@@0@Z
+EQ	EQ	006c39a0	b	pickany	49	49	n	n	??1?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$CArray@VC3DSkeletalBoneMorph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??1C3DSkeletalMorphTarget@@QAE@XZ

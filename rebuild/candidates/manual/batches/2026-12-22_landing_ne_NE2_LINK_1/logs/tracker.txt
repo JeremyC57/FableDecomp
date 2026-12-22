@@ -1,0 +1,44 @@
+moves 41 expected 41
+
+MOVE	0043e390	standin	->	agree_pdb	1	??_GCMinimapData@@QAEPAXI@Z
+MOVE	0048d7c0	split_fixable	->	agree_pdb	1	??1CHeroLogBook@@QAE@XZ
+MOVE	0048d870	standin	->	agree_pdb	1	??_GCHeroLogBook@@QAEPAXI@Z
+MOVE	004d796e	standin	->	agree_pdb	1	??_G?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAEPAXI@Z
+MOVE	00642a60	split_fixable	->	agree_pdb	1	??1CMinimapData@@QAE@XZ
+MOVE	006b5b80	split_fixable	->	agree_pdb	1	??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ
+MOVE	006b5d50	standin	->	agree_pdb	1	??_GCThemeChannel@CIDrawEnvironmentParams@@QAEPAXI@Z
+MOVE	0070ba90	split_fixable	->	agree_pdb	1	??1CAnimateThing@@QAE@XZ
+MOVE	0070bb60	standin	->	agree_pdb	1	??_GCAnimateThing@@QAEPAXI@Z
+MOVE	007a0770	split_fixable	->	agree_pdb	1	??1CLightningBeam@CTCWillLightning@@QAE@XZ
+MOVE	007a40b0	standin	->	agree_pdb	1	??_GCLightningBeam@CTCWillLightning@@QAEPAXI@Z
+MOVE	008413d0	standin	->	agree_pdb	1	??_GLSocket@LHNetworkLib@@QAEPAXI@Z
+MOVE	00841f60	split_fixable	->	agree_pdb	1	??4LAddress@LHNetworkLib@@QAEAAU01@ABU01@@Z
+MOVE	00850360	split_fixable	->	agree_pdb	1	??1CPhysicsForceModelBase@NCameraModes@@QAE@XZ
+MOVE	008503f0	standin	->	agree_pdb	1	??_GCPhysicsForceModelBase@NCameraModes@@QAEPAXI@Z
+MOVE	00850510	agree_unverified	->	agree_pdb	1	??$checked_delete@VCPhysicsForceModelBase@NCameraModes@@@boost@@YIXPAVCPhysicsForceModelBase@NCameraModes@@@Z
+MOVE	008f86f0	split_fixable	->	agree_pdb	1	?ResolveHost@LSocket@LHNetworkLib@@SI_NAAULAddress@2@AAK@Z
+MOVE	008f8870	split_fixable	->	agree_pdb	1	?SetNonBlocking@LSocket@LHNetworkLib@@AAE_N_N@Z
+MOVE	008f8910	agree_unverified	->	agree_pdb	1	?Bind@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z
+MOVE	008f8a80	split_fixable	->	agree_pdb	1	??0LSocket@LHNetworkLib@@QAE@XZ
+MOVE	008f8c70	split_fixable	->	agree_pdb	1	?Close@LSocket@LHNetworkLib@@QAE_NXZ
+MOVE	008f8cc0	agree_unverified	->	agree_pdb	1	?Listen@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z
+MOVE	008f96e0	agree_unverified	->	agree_pdb	1	?GetClientInformation@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z
+MOVE	008f9780	split_fixable	->	agree_pdb	1	??1LSocket@LHNetworkLib@@QAE@XZ
+MOVE	008f9820	split_unknown	->	split_fixable	2	?Open@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@0W4LSOCKET_PROTOCOL@2@@Z
+MOVE	008fa120	split_fixable	->	agree_pdb	1	?ClearData@LSocket@LHNetworkLib@@AAEXXZ
+MOVE	0090aa10	split_fixable	->	agree_pdb	1	?CloseSocket@LSocketServer@LHNetworkLib@@QAEXPAVLSocket@2@@Z
+MOVE	0090aa40	split_fixable	->	agree_pdb	1	??1LSocketServer@LHNetworkLib@@QAE@XZ
+MOVE	0090b080	agree_unverified	->	agree_pdb	1	?RequestListener@LSocketServer@LHNetworkLib@@QAE_NAAULAddress@2@@Z
+MOVE	0090bb50	standin	->	agree_pdb	1	??_GLSocketServer@LHNetworkLib@@QAEPAXI@Z
+MOVE	009a6bb0	standin	->	agree_pdb	1	??_GCProfileManager@@QAEPAXI@Z
+MOVE	009f9020	split_fixable	->	agree_pdb	1	??1CProfileManager@@QAE@XZ
+MOVE	00a46d90	split_fixable	->	agree_pdb	1	??1CShared@C3DSkeletalMorphParameter@@QAE@XZ
+MOVE	00a46fa0	standin	->	agree_pdb	1	??_GCShared@C3DSkeletalMorphParameter@@QAEPAXI@Z
+MOVE	00aeca80	split_fixable	->	agree_pdb	1	??1?$vector@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@2@@std@@QAE@XZ
+MOVE	00aecb60	standin	->	agree_pdb	1	??_GCPSCManager@NParticleEngine@@QAEPAXI@Z
+MOVE	00b59d10	standin	->	agree_pdb	1	??_GCLocalDetailCacheMap@@QAEPAXI@Z
+MOVE	00bded60	split_fixable	->	agree_pdb	1	??1CLocalDetailCacheMap@@QAE@XZ
+MOVE	00bfbbf0	split_fixable	->	agree_pdb	1	??1CObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE@XZ
+MOVE	00bfbd20	standin	->	agree_pdb	1	??_GCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAEPAXI@Z
+MOVE	013bb000	split_unknown	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

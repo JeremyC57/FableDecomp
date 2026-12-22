@@ -1,5 +1,5 @@
-// LSocket::Listen(LAddress& address) -- opens the listening socket: a SO_REUSEADDR stream socket, the interface address resolved from `address` (its port only when it resolved), the local address recorded, then bind and listen; each failure builds the dropped "Winsock Error: " report and returns false; on success the socket is marked listening (TCP)
-// Leaf: ?Listen@LSocket@@
+// LHNetworkLib::LSocket::Listen(LAddress& address) -- opens the listening socket: a SO_REUSEADDR stream socket, the interface address resolved from `address` (its port only when it resolved), the local address recorded, then bind and listen; each failure builds the dropped "Winsock Error: " report and returns false; on success the socket is marked listening (TCP)
+// Leaf: ?Listen@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008F8CC0, 468 bytes (padded to 480), `ret 4`, /GS (cookie 0x0139C8A8,
 //   __security_check_cookie 0x00BFE9F9). Ego_r.pdb ?Listen@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z.
@@ -49,13 +49,6 @@ struct CNetErrorString {                           // STLport basic_string<char>
     }
 };
 
-struct LAddress {                                  // Ego_r.pdb names; retail 0x1C bytes (12-byte STLport string)
-    std::string    ServerName;                   // +0x00
-    unsigned long  ServerIP;                       // +0x0C
-    unsigned short ServerPort;                     // +0x10
-    long           TransportProtocol;              // +0x14 LSOCKET_PROTOCOL
-    long           TransportFlags;                 // +0x18 LSOCKET_FLAGS
-};
 struct sockaddr_in {                               // winsock sockaddr_in, 16 bytes
     short          sin_family;
     unsigned short sin_port;
@@ -69,6 +62,18 @@ struct CCharVector {                               // STLport vector<char>, 12 b
     char* _M_end_of_storage;
 };
 
+namespace LHNetworkLib {
+enum LSOCKET_PROTOCOL { };                          // engine/LHNetworkTypes.h (the values are not needed here)
+enum LSOCKET_FLAGS { };
+
+struct LAddress {                                  // Ego_r.pdb names; retail 0x1C bytes (12-byte STLport string)
+    std::string    ServerName;                   // +0x00
+    unsigned long  ServerIP;                       // +0x0C
+    unsigned short ServerPort;                     // +0x10
+    LSOCKET_PROTOCOL TransportProtocol;            // +0x14
+    LSOCKET_FLAGS  TransportFlags;                 // +0x18
+};
+
 class LSocketServer;
 
 class LSocket {                                    // retail 0x9C bytes (Ego_r.pdb 196 with its larger LAddress/vector)
@@ -79,7 +84,7 @@ public:
     sockaddr_in    SocketInformation;              // +0x3C
     sockaddr_in    SocketInterfaceInformation;     // +0x4C
     bool           ListeningSocket;                // +0x5C
-    long           ConnectionMode;                 // +0x60 LSOCKET_PROTOCOL
+    LSOCKET_PROTOCOL ConnectionMode;               // +0x60
     CCharVector    SendOutputQueue;                // +0x64
     CCharVector    InternalPacketBuffer;           // +0x70
     bool           NoListeningBinding;             // +0x7C
@@ -94,13 +99,15 @@ public:
     bool Listen(LAddress& address);
 };
 
+} // namespace LHNetworkLib
+
 extern "C" __declspec(dllimport) unsigned short __stdcall htons(unsigned short value);                       // WSOCK32 #9
 extern "C" __declspec(dllimport) unsigned int __stdcall socket(int af, int type, int protocol);              // WSOCK32 #23
 extern "C" __declspec(dllimport) int __stdcall setsockopt(unsigned int s, int level, int name, const char* value, int length);   // WSOCK32 #21
 extern "C" __declspec(dllimport) int __stdcall bind(unsigned int s, const sockaddr_in* name, int length);    // WSOCK32 #2
 extern "C" __declspec(dllimport) int __stdcall listen(unsigned int s, int backlog);                         // WSOCK32 #13
 
-bool LSocket::Listen(LAddress& address)
+bool LHNetworkLib::LSocket::Listen(LAddress& address)
 {
     bool reuse = true;
     Socket = socket(2, 1, 0);                      // AF_INET, SOCK_STREAM
@@ -130,7 +137,7 @@ bool LSocket::Listen(LAddress& address)
         _itoa(WSAGetLastError(), number, 10);
         return false;
     }
-    ConnectionMode = 1;
+    ConnectionMode = (LSOCKET_PROTOCOL)1;
     ListeningSocket = true;
     return true;
 }

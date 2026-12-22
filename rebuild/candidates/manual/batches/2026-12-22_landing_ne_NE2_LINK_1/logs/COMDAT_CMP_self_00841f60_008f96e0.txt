@@ -1,0 +1,7 @@
+selection	2	2	same
+size	64	64	same
+value	0	0	same
+bytes	3ab0d0c886774a3a1abb97429f3f0bea2d0766c2	3ab0d0c886774a3a1abb97429f3f0bea2d0766c2	same
+relocs	1	1	same
+  reloc	+1b	type 20	??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z
+IDENTICAL

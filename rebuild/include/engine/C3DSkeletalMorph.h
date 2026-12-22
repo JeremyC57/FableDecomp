@@ -21,10 +21,12 @@ private:
     unsigned long BoneNameCRC;
     C3DVector Scaling;
 };
+#ifndef FABLE_RETAIL_C3DSKELETALMORPHPARAMETER_CSHARED   // ~CShared 0x00A46D90 has the element loop in place
 // Retail ends each live CArray through its vector base's destructor at 006C39A0.
 namespace std {
 template<> vector<C3DSkeletalBoneMorph>::~vector();
 }
+#endif
 #endif
 class C3DSkeletalMorphTarget {
 public:
@@ -48,6 +50,21 @@ public:
     unsigned char BoneMorphs[12];                                                     // +0x04 CArray<C3DSkeletalBoneMorph>
 #endif
 };
+#ifdef FABLE_RETAIL_C3DSKELETALMORPHPARAMETER_CSHARED
+// NE2_LINK_1 opt-in (rows 0x00A46D90 / 0x00A46FA0; needs FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30 for the target's members): Ego_r.pdb C3DSkeletalMorphParameter::CShared
+// {PositiveTarget, NegativeTarget, SignedFlag}, retail 0x24 bytes (the `new` in 0x00A454F0). FableWin.pdb ??1CShared@C3DSkeletalMorphParameter@@QAE@XZ is out of line at
+// 0x00A46D90. Only the nested class is modelled here; C3DSkeletalMorphParameter's own members are not.
+class C3DSkeletalMorphParameter {
+public:
+    class CShared {
+    public:
+        ~CShared();                                                                   // 0x00A46D90
+        C3DSkeletalMorphTarget PositiveTarget;                                        // +0x00
+        C3DSkeletalMorphTarget NegativeTarget;                                        // +0x10
+        bool SignedFlag;                                                              // +0x20
+    };
+};
+#endif
 #ifdef FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
 #include "engine/CArray.h"
 #include "engine/CBaseClassNonCopyable.h"

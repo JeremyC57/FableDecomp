@@ -1,5 +1,5 @@
 // 00642aa0 CMinimapData::PopulateMinimapThemeList
-// Flags: default
+// Flags: none
 // Leaf: ?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z
 #define FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31
 #define FABLE_RETAIL_PASS22_WATER_PATCH_LOAD

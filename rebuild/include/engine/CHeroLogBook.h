@@ -8,8 +8,8 @@
 class CHeroLogBook {
 public:
     class CQuestDesc;
-#ifdef FABLE_RETAIL_CHEROLOGBOOK_QUEST_DESCS
-    // Opt-in (rows 0x0047BCA0 / 0x0047BE50 / 0x0047C600): the two element classes of GivenQuests, Ego_r.pdb members, 12-byte STLport vector.
+#if defined(FABLE_RETAIL_CHEROLOGBOOK_QUEST_DESCS) || defined(FABLE_RETAIL_CHEROLOGBOOK_GIVENQUESTS)
+    // Opt-in (rows 0x0047BCA0 / 0x0047BE50 / 0x0047C600; ~CHeroLogBook 0x0048D7C0): the two element classes of GivenQuests, Ego_r.pdb members, 12-byte STLport vector.
     class CQuestObjectiveDesc {                           // 0x0c bytes
     public:
         unsigned long SubObjectiveID;                     // +0x00
@@ -52,7 +52,12 @@ public:
     const std::map<CHeroLogBookEntry::ECategory,std::vector<CHeroLogBookEntry> > GetLogEntries()const{return LogEntries;}
 #endif
 private:
+#ifdef FABLE_RETAIL_CHEROLOGBOOK_GIVENQUESTS
+    // Opt-in (row 0x0048D7C0 ~CHeroLogBook): the member with its type, so that the destructor destroys the quests.
+    std::vector<CQuestDesc> GivenQuests;
+#else
     unsigned char GivenQuests[12]; // Complete vector<CQuestDesc> storage; unused by this member.
+#endif
     long QuestBeingViewed;
     std::map<CHeroLogBookEntry::ECategory,std::vector<CHeroLogBookEntry> > LogEntries;
 };

@@ -1,0 +1,5 @@
+# leaf ??1CKeyedDefStringTable@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CRbTree_0048d7c0@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CRbTree_0048d7c0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CKeyedDefStringVector@@QAE@XZ

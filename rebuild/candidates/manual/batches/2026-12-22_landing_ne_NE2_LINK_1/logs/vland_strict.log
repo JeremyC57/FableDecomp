@@ -1,0 +1,59 @@
+addr       parity           behav  name
+0043e390   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d796e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006431e0   MATCH            PASS   fill
+006435a0   RELOCATION_MATCH PASS   _M_insert_overflow
+006b5d50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0082cac0   RELOCATION_MATCH PASS   CMinimapData
+0090bb50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b59d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bfbd20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  0043e390 RELOCATION_MATCH CMinimapData::??_GCMinimapData@@QAEPAXI@Z
+  004d796e RELOCATION_MATCH std::pair<CCharString, CTCBase::CRegisteredTCInfo>::??_G?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAEPAXI@Z
+  006431e0 MATCH std::??$fill@PAW4MinimapTheme@CMinimapData@@W412@@std@@YIXPAW4MinimapTheme@CMinimapData@@0ABW412@@Z
+  006435a0 RELOCATION_MATCH std::vector<CMinimapData::MinimapTheme>::?_M_insert_overflow@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEXPAW4MinimapTheme@CMinimapData@@ABW434@ABU__false_type@2@I_N@Z
+  006b5d50 RELOCATION_MATCH CIDrawEnvironmentParams::CThemeChannel::??_GCThemeChannel@CIDrawEnvironmentParams@@QAEPAXI@Z
+  0082cac0 RELOCATION_MATCH CMinimapData::??0CMinimapData@@QAE@ABV0@@Z
+  0090bb50 RELOCATION_MATCH LHNetworkLib::LSocketServer::??_GLSocketServer@LHNetworkLib@@QAEPAXI@Z
+  00b59d10 RELOCATION_MATCH CLocalDetailCacheMap::??_GCLocalDetailCacheMap@@QAEPAXI@Z
+  00bfbd20 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::CObject::??_GCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAEPAXI@Z
+addr       parity           behav  name
+0048d7c0   RELOCATION_MATCH PASS   ~CHeroLogBook
+00642a60   RELOCATION_MATCH PASS   ~CMinimapData
+006433d0   MATCH            PASS   __uninitialized_copy
+006436c0   RELOCATION_MATCH PASS   _M_fill_insert
+007a40b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0082cd00   RELOCATION_MATCH PASS   __copy<CMinimapData*,CMinimapData*,int>
+009a6bb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bfa2a0   RELOCATION_MATCH PASS   Load
+
+WINS: 8
+  0048d7c0 RELOCATION_MATCH CHeroLogBook::??1CHeroLogBook@@QAE@XZ
+  00642a60 RELOCATION_MATCH CMinimapData::??1CMinimapData@@QAE@XZ
+  006433d0 MATCH std::??$__uninitialized_copy@PAW4MinimapTheme@CMinimapData@@PAW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@00ABU__false_type@0@@Z
+  006436c0 RELOCATION_MATCH std::vector<CMinimapData::MinimapTheme>::?_M_fill_insert@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEXPAW4MinimapTheme@CMinimapData@@IABW434@@Z
+  007a40b0 RELOCATION_MATCH CTCWillLightning::CLightningBeam::??_GCLightningBeam@CTCWillLightning@@QAEPAXI@Z
+  0082cd00 RELOCATION_MATCH std::??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  009a6bb0 RELOCATION_MATCH CProfileManager::??_GCProfileManager@@QAEPAXI@Z
+  00bfa2a0 RELOCATION_MATCH CLocalDetailPrimitiveRepeatedMesh::?Load@CLocalDetailPrimitiveRepeatedMesh@@UAE_NAAVCDataInputStream@@@Z
+addr       parity           behav  name
+004d6902   RELOCATION_MATCH PASS   CRegisteredTCInfo>
+00642aa0   RELOCATION_MATCH PASS   PopulateMinimapThemeList
+00643430   MATCH            PASS   uninitialized_fill_n
+006b5b80   RELOCATION_MATCH PASS   ~CThemeChannel
+0082a460   RELOCATION_MATCH PASS   CMiniMapDisplay
+00841f60   RELOCATION_MATCH PASS   operator=
+00a46fa0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bfad90   RELOCATION_MATCH PASS   RenderUpdate
+
+WINS: 8
+  004d6902 RELOCATION_MATCH std::pair<CCharString, CTCBase::CRegisteredTCInfo>::??1?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@XZ
+  00642aa0 RELOCATION_MATCH CMinimapData::?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z
+  00643430 MATCH std::??$uninitialized_fill_n@PAW4MinimapTheme@CMinimapData@@IW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@IABW412@@Z
+  006b5b80 RELOCATION_MATCH CIDrawEnvironmentParams::CThemeChannel::??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ
+  0082a460 RELOCATION_MATCH CMiniMapDisplay::??0CMiniMapDisplay@@QAE@XZ
+  00841f60 RELOCATION_MATCH LHNetworkLib::LAddress::??4LAddress@LHNetworkLib@@QAEAAU01@ABU01@@Z
+  00a46fa0 RELOCATION_MATCH C3DSkeletalMorphParameter::CShared::??_GCShared@C3DSkeletalMorphParameter@@QAEPAXI@Z
+  00bfad90 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::?RenderUpdate@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z

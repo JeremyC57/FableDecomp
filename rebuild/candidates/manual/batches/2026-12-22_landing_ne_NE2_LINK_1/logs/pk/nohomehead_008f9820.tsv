@@ -1,0 +1,8 @@
+??0?$allocator@D@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+??1?$_String_base@DV?$allocator@D@std@@@std@@QAE@XZ
+??1?$allocator@D@std@@QAE@XZ
+??1?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+?_Destroy@std@@YAXPAD0@Z
+?_M_deallocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXXZ
+?deallocate@?$allocator@D@std@@QAEXPADI@Z

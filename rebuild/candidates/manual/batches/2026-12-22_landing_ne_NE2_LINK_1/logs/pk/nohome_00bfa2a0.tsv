@@ -1,0 +1,9 @@
+??$AllocArrayOfObjectsNoConstuctors@VC4DVector@@@CEngineLandscapeMemoryManager@@QAEPAVC4DVector@@JPAVCMovableResource@@@Z
+??$ReadType@E@CDataInputStream@@QAEEXZ
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??$ReadType@M@CDataInputStream@@QAEMXZ
+?GetMemoryManager@CEngineLandscapeRenderer@@QAEPAVCEngineLandscapeMemoryManager@@XZ
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadEBOOL@CDataInputStream@@QAE_NXZ
+?ReadFloat@CDataInputStream@@QAEMXZ
+?ReadSLONG@CDataInputStream@@QAEJXZ

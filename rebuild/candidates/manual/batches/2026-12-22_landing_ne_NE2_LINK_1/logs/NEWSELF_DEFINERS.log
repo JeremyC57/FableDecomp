@@ -1,0 +1,32 @@
+orphan check: 28 symbols to census (--symbols)
+orphan check: 36979 landed candidate objects
+orphan check: preprocessor cache 36975 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36979 hits, 0 compiled ($S/orphan_cache)
+  ??$checked_delete@VCPhysicsForceModelBase@NCameraModes@@@boost@@YIXPAVCPhysicsForceModelBase@NCameraModes@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??1?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@XZ: 14 landed objects define or reference it, 14 not cleared
+  ??1CHeroLogBook@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CMinimapData@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CShared@C3DSkeletalMorphParameter@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1LSocket@LHNetworkLib@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??4LAddress@LHNetworkLib@@QAEAAU01@ABU01@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_G?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCAnimateThing@@QAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCHeroLogBook@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCLightningBeam@CTCWillLightning@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCLocalDetailCacheMap@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCMinimapData@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCPSCManager@NParticleEngine@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCPhysicsForceModelBase@NCameraModes@@QAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GCProfileManager@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCShared@C3DSkeletalMorphParameter@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCThemeChannel@CIDrawEnvironmentParams@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GLSocket@LHNetworkLib@@QAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GLSocketServer@LHNetworkLib@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Bind@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Close@LSocket@LHNetworkLib@@QAE_NXZ: 4 landed objects define or reference it, 4 not cleared
+  ?GetClientInformation@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Listen@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Open@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@0W4LSOCKET_PROTOCOL@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RequestListener@LSocketServer@LHNetworkLib@@QAE_NAAULAddress@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetNonBlocking@LSocket@LHNetworkLib@@AAE_N_N@Z: 2 landed objects define or reference it, 2 not cleared

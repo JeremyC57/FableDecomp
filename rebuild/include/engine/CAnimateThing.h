@@ -18,6 +18,11 @@ class CAnimateThing {public:
  // Pass26 native caller0070b418 and both PDBs prove CThing& formal.
  CAnimateThing(CThing& parent_thing);
 #endif
+#ifdef FABLE_RETAIL_CANIMATETHING_DTOR_DECL
+ // NE2 opt-in (row 0x0070BB60): Ego_r.pdb / FableWin.pdb ??1CAnimateThing@@QAE@XZ, out of line in retail at 0x0070BA90 (landed with that leaf).
+ // Declaration only, no layout change.
+ ~CAnimateThing();                                                     // 0x0070BA90
+#endif
 #ifdef FABLE_RETAIL_LOOK_HEAD_ANIM
  CAnimSet* GetFirstCombinationAnimFromType(long);
 #ifdef FABLE_RETAIL_TALK_UPDATE_PASS29

@@ -1,0 +1,12 @@
+??$_Destroy@PAVLSocket@LHNetworkLib@@@std@@YAXPAPAVLSocket@LHNetworkLib@@@Z
+??0?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1CCharVector@@QAE@XZ
+??1CMallocBuffer@@QAE@XZ
+??1LAddress@LHNetworkLib@@QAE@XZ
+??D?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@std@@QBEAAPAVLSocket@LHNetworkLib@@XZ
+??E?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEAAU01@XZ
+?begin@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEXPAU?$_List_node@PAVLSocket@LHNetworkLib@@@2@I@Z
+?end@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@2@XZ
+?erase@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@LHNetworkLib@@U?$_Nonconst_traits@PAVLSocket@LHNetworkLib@@@std@@@2@U32@@Z

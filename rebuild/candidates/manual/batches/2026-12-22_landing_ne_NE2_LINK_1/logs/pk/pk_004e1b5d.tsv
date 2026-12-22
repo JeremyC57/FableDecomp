@@ -1,0 +1,13 @@
+# leaf ?erase@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@PAU32@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	004d78c5	a2,b	pickany	35	35	n	y	??4CRegisteredTCInfo@CTCBase@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CRegisteredTCInfo@CTCBase@@QAE@XZ
+EQ	EQ	004da56a	a2,b	pickany	33	33	n	y	??4?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAEAAU01@ABU01@@Z
+EQ	EQ	004d6902	a2,b,c	pickany	19	19	n	y	??1?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@XZ
+EQ	EQ	004dbde1	a,b	pickany	45	45	y	y	??$__copy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	004d796e	b,c	pickany	28	28	n	n	??_G?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_ptrs@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YAPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@@Z
+EQ	EQ	004dbe8e	a,b	pickany	27	27	y	y	??$__destroy_aux@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0@Z

@@ -1,0 +1,5 @@
+# leaf ??1CResourceHolder_00642a60@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSurface@@UAE@XZ
+EQ	EQ	0041c9c0	c	pickany	36	36	n	y	??_GCSurface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CBuffer_00642a60@@QAE@XZ

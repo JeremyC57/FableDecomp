@@ -58,14 +58,24 @@ protected:
 class CLocalDetailPrimitiveMeshZSpriteBatch : public CLocalDetailPrimitiveBase {
 public:
     virtual void RenderUpdate(const CEngineCamera&,bool,unsigned long,const CLocalDetailObjectCollectionType*,float);
+#ifndef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_COBJECT_DTOR_DECL
 private:
+#endif
     class CObject {
     public:
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_COBJECT_DTOR_DECL
+        // NE2 opt-in (row 0x00BFBD20): FableWin.pdb ??1CObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE@XZ, out of line in retail at 0x00BFBBF0
+        // (landed with that leaf). Declaration only, no layout change; the nested class is left public so that the row can destroy one.
+        ~CObject();                                                     // 0x00BFBBF0
+#endif
         CMatrix3x4 Matrix;
         float Scale;
         C3DBoundingSphere BoundingSphere;
         CEnginePrimitiveHandle PrimitiveHandle;
     };
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_COBJECT_DTOR_DECL
+private:
+#endif
     CObject* Objects;
     NEnginePrimitiveManagerRepeatedZSprites::CObjectEntry* ZSpriteEntries;
     long ObjectCount;

@@ -1,0 +1,8 @@
+NOTE	rebuild/tests/00/85/CTCMapwho_OnDie_00850510_test.cpp: new local class CPhysicsForceModelBase (no shared header)
+NOTE	rebuild/src/compiled/00/8f/LSocket_LSocket_008f9780.cpp: 1 declarations added to the local model of LSocket, which has a shared header
+NOTE	rebuild/src/compiled/00/90/LSocketServer_RequestListener_0090b080.cpp: 1 declarations added to the local model of LSocket, which has a shared header
+NOTE	rebuild/src/compiled/00/90/CLandscapeBackgroundPatch_vectordeletingdestructor_0090bb50.cpp: new local class LSocketServer (no shared header)
+NOTE	rebuild/src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a6bb0.cpp: new local class CProfileManager (no shared header)
+NOTE	rebuild/tests/00/a4/CMiniMapDisplay_ClearPrimitiveHandles_00a46d90_test.cpp: new local class CShared (no shared header)
+NOTE	rebuild/src/compiled/00/ae/CLandscapeBackgroundPatch_vectordeletingdestructor_00aecb60.cpp: new local class CPSCManager (no shared header)
+NOTE	rebuild/src/compiled/00/ae/CLandscapeBackgroundPatch_vectordeletingdestructor_00aecb60.cpp: new local class CRegisteredPSCInfo (no shared header)

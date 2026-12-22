@@ -1,0 +1,52 @@
+addr       parity           behav  name
+0048d870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008413d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008f8870   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f8870   RELOCATION_MATCH PASS   SetNonBlocking
+008f8cc0   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f8cc0   WARN RELOC_NAME: ??0CNetErrorString@@QAE@PBDABV?$allocator@D@std@@@Z -> 00568440 labelled 'std::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string'
+008f8cc0   RELOCATION_MATCH PASS   Listen
+008f9820   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f9820   RELOCATION_MATCH PASS   Open
+00aecb60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  0048d870 RELOCATION_MATCH CHeroLogBook::??_GCHeroLogBook@@QAEPAXI@Z
+  008413d0 RELOCATION_MATCH LHNetworkLib::LSocket::??_GLSocket@LHNetworkLib@@QAEPAXI@Z
+  008f8870 RELOCATION_MATCH LHNetworkLib::LSocket::?SetNonBlocking@LSocket@LHNetworkLib@@AAE_N_N@Z
+  008f8cc0 RELOCATION_MATCH LHNetworkLib::LSocket::?Listen@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z
+  008f9820 RELOCATION_MATCH LHNetworkLib::LSocket::?Open@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@0W4LSOCKET_PROTOCOL@2@@Z
+  00aecb60 RELOCATION_MATCH NParticleEngine::CPSCManager::??_GCPSCManager@NParticleEngine@@QAEPAXI@Z
+addr       parity           behav  name
+004e1b5d   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e1b5d   WARN RELOC_NAME: ??$__destroy_aux@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0ABU__false_type@0@@Z -> 004dbe8e labelled '_global::ForEachElem0x10__Dest_val_std__allocator__004dbe8e'
+004e1b5d   RELOCATION_MATCH PASS   erase
+008503f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008f8910   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f8910   RELOCATION_MATCH PASS   Bind
+008f96e0   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f96e0   RELOCATION_MATCH PASS   GetClientInformation
+0090b080   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+0090b080   RELOCATION_MATCH PASS   RequestListener
+
+WINS: 5
+  004e1b5d RELOCATION_MATCH std::vector::?erase@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@PAU32@0@Z
+  008503f0 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::??_GCPhysicsForceModelBase@NCameraModes@@QAEPAXI@Z
+  008f8910 RELOCATION_MATCH LHNetworkLib::LSocket::?Bind@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z
+  008f96e0 RELOCATION_MATCH LHNetworkLib::LSocket::?GetClientInformation@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z
+  0090b080 RELOCATION_MATCH LHNetworkLib::LSocketServer::?RequestListener@LSocketServer@LHNetworkLib@@QAE_NAAULAddress@2@@Z
+addr       parity           behav  name
+0070bb60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00850510   RELOCATION_MATCH PASS   CPhysicsForceModelBase>
+008f8c70   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f8c70   RELOCATION_MATCH PASS   Close
+008f9780   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f9780   RELOCATION_MATCH PASS   ~LSocket
+00a46d90   RELOCATION_MATCH PASS   ~CShared
+
+WINS: 5
+  0070bb60 RELOCATION_MATCH CAnimateThing::??_GCAnimateThing@@QAEPAXI@Z
+  00850510 RELOCATION_MATCH boost::??$checked_delete@VCPhysicsForceModelBase@NCameraModes@@@boost@@YIXPAVCPhysicsForceModelBase@NCameraModes@@@Z
+  008f8c70 RELOCATION_MATCH LHNetworkLib::LSocket::?Close@LSocket@LHNetworkLib@@QAE_NXZ
+  008f9780 RELOCATION_MATCH LHNetworkLib::LSocket::??1LSocket@LHNetworkLib@@QAE@XZ
+  00a46d90 RELOCATION_MATCH C3DSkeletalMorphParameter::CShared::??1CShared@C3DSkeletalMorphParameter@@QAE@XZ

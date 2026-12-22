@@ -8,8 +8,6 @@
 // whose inline destructor is `if (p) free(p)` (the members of the pair are destroyed in reverse declaration order, hence +0xc before +0).
 // The sibling body @ 0x006B5D80 is the same class shape with the array at +0x1ac. The manifest label
 // "CEngineWaterBackgroundSubPatch::OnPostRelocation" is propagated; the class is named by address.
-// Other callers resolve through the alias table (owner decision 2026-12-21, rows with a third caller spelling; link-fix only): 0x006B5D50 keeps `?Dtor_006b5b80@T@@QAEXXZ`.
-//   The tracker keeps this row open until those callers are respelt to this name.
 // TU: VC7.1 emits ??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ as a pick-any COMDAT in the landed row 0x006B6B30 (stdvector_Mfillinsert_006b6b30.cpp), whose unit
 //   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
 //   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.

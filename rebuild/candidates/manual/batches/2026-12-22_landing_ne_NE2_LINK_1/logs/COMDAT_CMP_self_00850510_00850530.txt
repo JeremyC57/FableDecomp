@@ -1,0 +1,8 @@
+selection	2	2	same
+size	23	23	same
+value	0	0	same
+bytes	42a2d75966c31c0ed4feba3cf7e64ff8fc9af9ec	42a2d75966c31c0ed4feba3cf7e64ff8fc9af9ec	same
+relocs	2	2	same
+  reloc	+8	type 20	??1CPhysicsForceModelBase@NCameraModes@@QAE@XZ
+  reloc	+e	type 20	??3@YAXPAX@Z
+IDENTICAL
