@@ -1161,6 +1161,16 @@ Measured for the 11 (2026-12-19): both PDBs flag ~CCameraManagerDef, ~CSoundDef 
 its own vftable. Scope: destructors only. Other home changes (an in-class body moved to a header, a home made thin) stay rule 3, and
 the ~233 held vftable-slot ??_G rows keep their own hold.
 
+**Extended to copy constructors (owner, 2026-12-22).** Asked whether copy constructors may land in compiler-generated form under the same
+conditions, the owner answered: "if retail did it that way, then we can allow copy constructors to land in compiler generated form". So the
+four conditions above hold for a copy constructor too, per row: (1) the PDB type record lists the constructor `(const T&)` as
+compiler-generated; (2) the retail bytes are a memberwise copy, and a vftable store is allowed only as the compiler's own (a polymorphic
+class's implicit copy constructor stores its vptr, so the store alone does not disqualify it, unlike a destructor); (3) and (4) as above.
+A user-declared copy constructor never qualifies, and copy assignment is not covered. Read the flag with
+`link_first/coordinator/tpi_flags.py '<class regex>' <pdb>`. Measured 2026-12-22, compiler-generated in Ego_r.pdb and FableWin.pdb:
+0x00592D97 CFadeInFadeOutBase (its default constructor and destructor are user-declared), 0x009F69B0 CInputEventPackage, 0x00F28BA0
+CHeroSoulsWaveDef, 0x006EFF60 CDefendingCombatantInfo::CProng.
+
 ## 2026-12-19 night owner decision: rule 3 home changes approved at scale (pilot closed at 19 homes)
 **Status (2026-12-20, CONFIRMED for two shapes):** verification at ee6c74d765 (lane_tools/link_first/coordinator/resume2/r3v_evidence/): 17 rule 3 homes, 51 copies all comdat_cmp IDENTICAL, 0 LNK2005 on home symbols in a link without /FORCE:MULTIPLE, helpers removed by /OPT:REF. CONFIRMED at scale: (a) inline + address-of scaffolding helper in the row (10 homes) and (b) the body in a guarded header opt-in + helper (4 homes). The in-class / registration-unit form with no helper (homes 1 and 19) and the Option S thin form (home 4) are allowed too, but each producer's first three kits of those forms go to main for a look before queueing. The shape list in point 1 below was written before this check and named the forms loosely; this paragraph replaces it. ship.sh stops a home-change kit unless step 6b reads every new-self definer as an identical pick-any copy and the README lists the homes. gthin stays on its five-home mini-pilot. Earlier text: **Status: PENDING coordinator verification** (owner, after this was written: "Just be sure before you apply the rule"). No home-change kit outside the granted pilot slots gates until main sends "RULE 3 CONFIRMED". Before confirming, main must:
 (i) land the 9 granted pilot homes (2, 7, 12-18) as ordinary kits and check each one's shape;
@@ -1769,6 +1779,9 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - Coordinator: reviews the kit, then `ship.sh`, which marks it ONE_GATE. The landing runs the full gate, and land_followon also stops when step 6b finds a definer of a new self that is not identical, unless the coordinator put DIFFCOPY_OK.txt in the kit.
 - `landq4.sh` sets a refused kit aside ($S/landq.aside, reason included) and goes on. Two refusals in a row, a failed commit or an incomplete restore still stop the queue.
 - Account B builds on its own machine and keeps its own full gate.
+- The pre-check does not run the behaviour tests, so the builder runs `link_first/coordinator/kit_tests.py KIT` first (every row's test, compiled and linked as the gate does) and keeps the output
+  as `<kit>/logs/kit_tests.log`; its last line must say `0 not PASS`. (2026-12-22, NE2: a kit passed its pre-check while a test still defined a callee with its old parameters.)
+- Since 2026-12-22 the pre-check also runs step 3b (residual binders); that step had refused PB1_TINST_2 at landing.
 - Extended 2026-12-22 to class tables without RTTI (script and definition classes): NR6 found landed generated names on PDB methods there. slot_name_check now reports these too (SLOT_NORTTI); 28 landed rows
   plus 00cdcc00 and 0085a680 are booked for repair (GEN5, GEN_VSLOT_2). A class name we made up ourselves is not name evidence: a row in such a table may keep a generated name.
 
