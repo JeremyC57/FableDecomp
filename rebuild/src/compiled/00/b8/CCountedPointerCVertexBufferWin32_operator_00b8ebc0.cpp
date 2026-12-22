@@ -1,5 +1,5 @@
 // CCountedPointer<T>::operator=(const CCountedPointer<T>&) @ 0x009A9BF0
-// Leaf: @CCountedPtr_assign@12
+// Leaf: ??4?$CCountedPointer@VCVertexBufferWin32@@@@QAEAAV0@ABV0@@Z
 //
 // Genuine C++ reconstruction (no inline assembly). Releases this object's
 // current reference (decrementing the shared refcount block and, on the
@@ -12,48 +12,7 @@
 //
 // Block layout matches the already-landed sibling _Dest_val<CCountedPointer<T>>
 // at 0x009A9BB0: RefBlock{ int count; void(__fastcall*dtor)(void*); void* ptr; }.
-
-struct RefBlock
-{
-    int count;
-    void (__fastcall *dtor)(void*);
-    void* ptr;
-};
-
-struct CCountedPtr
-{
-    void* obj;
-    RefBlock* blk;
-};
-
-extern "C" CCountedPtr* __fastcall CCountedPtr_assign(CCountedPtr* self, int /*edx*/, CCountedPtr* rhs)
-{
-    void* rhsObj = rhs->obj;
-    RefBlock* rhsBlk = rhs->blk;
-    RefBlock* curBlk = self->blk;
-
-    if (curBlk != rhsBlk)
-    {
-        if (curBlk != 0)
-        {
-            --curBlk->count;
-            curBlk = self->blk;
-            if (curBlk->count == 0)
-            {
-                curBlk->dtor(curBlk->ptr);
-                curBlk = self->blk;
-                ::operator delete(curBlk);
-            }
-        }
-
-        self->obj = rhsObj;
-        self->blk = rhsBlk;
-
-        if (rhsBlk != 0)
-        {
-            ++rhsBlk->count;
-        }
-    }
-
-    return self;
-}
+// TU: VC7.1 emits ??4?$CCountedPointer@VCVertexBufferWin32@@@@QAEAAV0@ABV0@@Z as a pick-any COMDAT in the landed row 0x00B8DCD0 (CEngineOcclusionManager_SelectFlareTestVertexBuffer_00b8dcd0.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/b8/CEngineOcclusionManager_SelectFlareTestVertexBuffer_00b8dcd0.cpp"

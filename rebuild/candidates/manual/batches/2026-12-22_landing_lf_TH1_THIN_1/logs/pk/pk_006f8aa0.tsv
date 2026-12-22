@@ -1,0 +1,6 @@
+# leaf ??0CEvent@NAnimationEvents@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXXZ
+EQ	EQ	004038c0	a2,b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Min@J@@YAABJABJ0@Z
+EQ	EQ	006fade0	b,c	pickany	219	219	n	n	?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXJABVCEvent@NAnimationEvents@@@Z

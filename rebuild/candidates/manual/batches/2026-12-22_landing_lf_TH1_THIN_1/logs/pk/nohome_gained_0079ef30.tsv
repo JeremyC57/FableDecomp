@@ -1,0 +1,12 @@
+??0?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@QAE@ABU01@@Z
+??0?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@QAE@PAU?$_Rb_tree_node@PAVCThing@@@1@@Z
+??0?$pair@U?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@1@AB_N@Z
+??8std@@YA_NABU_Rb_tree_base_iterator@0@0@Z
+??R?$_Identity@PAVCThing@@@std@@QBEABQAVCThing@@ABQAV2@@Z
+??R?$less@PAVCThing@@@std@@QBE_NABQAVCThing@@0@Z
+?_M_leftmost@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@IBEAAPAU?$_Rb_tree_node@PAVCThing@@@2@XZ
+?_M_root@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@IBEAAPAU?$_Rb_tree_node@PAVCThing@@@2@XZ
+?_S_key@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@KAABQAVCThing@@PAU_Rb_tree_node_base@2@@Z
+?_S_left@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@KAAAPAU?$_Rb_tree_node@PAVCThing@@@2@PAU_Rb_tree_node_base@2@@Z
+?_S_right@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@KAAAPAU?$_Rb_tree_node@PAVCThing@@@2@PAU_Rb_tree_node_base@2@@Z
+?begin@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@QAE?AU?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@2@XZ

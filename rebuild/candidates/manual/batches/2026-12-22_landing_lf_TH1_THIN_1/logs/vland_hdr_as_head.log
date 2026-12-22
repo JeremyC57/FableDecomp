@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0065f96d   RELOCATION_MATCH PASS   __find_if
+0080dff0   RELOCATION_MATCH PASS   CopyBackward_PairIntelligentPointerInt_0080dff0
+008132d0   WARN STANDIN_LEAF ??$?0_KVCGroupMemberData@@@?$pair@$$CB_KVCGroupMemberData@@@std@@QAE@ABU?$pair@_KVCGroupMemberData@@@1@@Z (catalog SGroupMemberPair_008132d0::SGroupMemberPair_008132d0; names another function)
+008132d0   RELOCATION_MATCH PASS   SGroupMemberPair_008132d0
+00929e60   RELOCATION_MATCH PASS   ~CCreatureAction_ReloadMissileWeapon
+0093e800   WARN STANDIN_LEAF ??$?0VCVillageTaskTorch@@@?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@AAV0@@Z (catalog CIntelligentPointer<CVillageTaskTorch>::CIntelligentPointer; names another function)
+0093e800   RELOCATION_MATCH PASS   CIntelligentPointer
+
+WINS: 5
+  0065f96d RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@VCIsHornTaskWithThisHorn@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@0@U10@0VCIsHornTaskWithThisHorn@@ABUinput_iterator_tag@0@@Z
+  0080dff0 RELOCATION_MATCH _global::??$__copy_backward@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU12@H@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  008132d0 RELOCATION_MATCH SGroupMemberPair_008132d0::??$?0_KVCGroupMemberData@@@?$pair@$$CB_KVCGroupMemberData@@@std@@QAE@ABU?$pair@_KVCGroupMemberData@@@1@@Z
+  00929e60 RELOCATION_MATCH CCreatureAction_ReloadMissileWeapon::??1CCreatureAction_ReloadMissileWeapon@@UAE@XZ
+  0093e800 RELOCATION_MATCH CIntelligentPointer<CVillageTaskTorch>::??$?0VCVillageTaskTorch@@@?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@AAV0@@Z

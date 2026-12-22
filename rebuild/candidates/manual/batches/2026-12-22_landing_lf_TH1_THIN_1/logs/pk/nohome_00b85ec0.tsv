@@ -1,0 +1,17 @@
+??$_Construct@VCSortElement@CEngineSubPrimitiveRenderer@@V12@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@ABV12@@Z
+??$_Destroy@PAVCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@0@Z
+??$_Destroy@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@@Z
+??$__destroy@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@00@Z
+??$__destroy_aux@PAVCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@@std@@YAPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCSortElement@CEngineSubPrimitiveRenderer@@IV12@@std@@YAPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@IABV12@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CSortElement@CEngineSubPrimitiveRenderer@@QAE@KPAVCEngineSubPrimitiveBase@@@Z
+??0__false_type@std@@QAE@XZ
+?GFFloatToLongNear@@YIJM@Z
+?_M_clear@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@IAEXPAVCSortElement@CEngineSubPrimitiveRenderer@@00@Z
+?allocate@?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@QAEPAVCSortElement@CEngineSubPrimitiveRenderer@@IPBX@Z
+?deallocate@?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@QAEXPAVCSortElement@CEngineSubPrimitiveRenderer@@I@Z
+?push_back@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAEXABVCSortElement@CEngineSubPrimitiveRenderer@@@Z
+?size@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QBEIXZ

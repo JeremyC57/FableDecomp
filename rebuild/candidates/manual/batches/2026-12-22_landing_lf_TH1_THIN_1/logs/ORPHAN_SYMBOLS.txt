@@ -1,0 +1,15 @@
+??$?0PBDPBD@?$pair@$$CBVCCharString@@V1@@std@@QAE@ABU?$pair@PBDPBD@1@@Z	00592495
+??$?MVCCharString@@V0@@@YA_NABU?$pair@VCCharString@@V1@@@0@Z	00a40250
+??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@VCIsHornTaskWithThisHorn@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@@0@U10@0VCIsHornTaskWithThisHorn@@ABUinput_iterator_tag@0@@Z	0065f96d
+??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@ABV0@@Z	0093e800
+??0SCountedRecord_00cb9c20@@QAE@ABU0@@Z	00cb9c20
+??0SGroupMemberPair_008132d0@@QAE@ABUSGroupMemberPairMutable_008132d0@@@Z	008132d0
+??4SCountedRecord_00b8ec90@@QAEAAU0@ABU0@@Z	00b8ec90
+??RCThingFilter_IsValid@@QAEPAJXZ	0043e430
+?CopyBackward_PairIntelligentPointerInt_0080dff0@@YIPAUSPairIntelligentPointerInt@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	0080dff0
+?DestVal_A8_E@@YIXPAUObj@@@Z	00929e60
+?Initialise@CRetailList_node0xc@@QAEXXZ	006f2bb0
+?M@C006f8aa0@@QAEPAU1@XZ	006f8aa0
+?UninitCopy_Record32_00b31a30@@YIPAUSRecord32@@PBU1@0PAU1@ABU__false_type@@@Z	00b31a30
+?_M_insert_overflow@?$vector@VCUnprovenElement_00b85ec0@@V?$allocator@VCUnprovenElement_00b85ec0@@@std@@@std@@IAEXPAVCUnprovenElement_00b85ec0@@ABV3@ABU__false_type@2@I_N@Z	00b85ec0
+?fill@std@@YIXPAU?$pair@W4EBodyLocation@@UCWoundMorphsEntry@@@1@0ABU21@@Z	00758220

@@ -1,22 +1,8 @@
+// Leaf: ??0?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAE@ABU01@@Z
 // SCountedRecord_00cb9c20::SCountedRecord_00cb9c20(const SCountedRecord_00cb9c20& other) -- copy a 0x10-byte record: two words, the object pointer at +8 and the count block at +0xc (its reference count incremented when present)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB9C20, length 48 bytes.
 // The chunk label "CItem::CItem" is propagated (a CItem-like record without the +0x10 word); named by address. Shape: `this` returned in eax, `other` in ecx, `inc dword ptr [ecx]`, `ret 4`.
-struct SCountBlock_00cb9c20 {
-    long  m_references;                            // +0x00
-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
-    void* m_pObject;                               // +0x08
-};
-struct SCountedRecord_00cb9c20 {
-    long                   m_0;                    // +0x00
-    long                   m_4;                    // +0x04
-    void*                  m_pObject;              // +0x08
-    SCountBlock_00cb9c20*  m_pCount;               // +0x0c
-    SCountedRecord_00cb9c20(const SCountedRecord_00cb9c20& other);
-};
-
-SCountedRecord_00cb9c20::SCountedRecord_00cb9c20(const SCountedRecord_00cb9c20& other)
-    : m_0(other.m_0), m_4(other.m_4), m_pObject(other.m_pObject), m_pCount(other.m_pCount)
-{
-    if (m_pCount)
-        ++m_pCount->m_references;
-}
+// TU: VC7.1 emits ??0?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAE@ABU01@@Z as a pick-any COMDAT in the landed row 0x00CBD700 (std_introsortloop_00cbd700.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/cb/std_introsortloop_00cbd700.cpp"

@@ -1,0 +1,10 @@
+??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@H@Z
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+??1CCreatureAction_AimMissileWeapon@@UAE@XZ
+??C?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?IsDead@CThing@@QBE_NXZ

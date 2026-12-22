@@ -1,0 +1,17 @@
+??$?8VCVillageTaskTorch@@@@YI_NABV?$CIntelligentPointer@VCVillageTaskTorch@@@@H@Z
+??$?9VCVillageTaskTorch@@@@YI_NABV?$CIntelligentPointer@VCVillageTaskTorch@@@@H@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CRightHandedSet@@QAE@XZ
+??1?$CIntelligentPointer@VCVillageTaskTorch@@@@UAE@XZ
+??C?$CIntelligentPointer@VCVillageTaskTorch@@@@QBEPAVCVillageTaskTorch@@XZ
+??D?$CIntelligentPointer@VCVillageTaskTorch@@@@QBEAAVCVillageTaskTorch@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCVillageTaskTorch@@@@QBEPAVCVillageTaskTorch@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetPointer@?$CIntelligentPointer@VCVillageTaskTorch@@@@ABEPAVCVillageTaskTorch@@XZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?GetTorch@CVillageTaskTorch@@QBEPAVCThing@@XZ
+?SetPointer@?$CIntelligentPointer@VCVillageTaskTorch@@@@AAEXPBVCVillageTaskTorch@@@Z

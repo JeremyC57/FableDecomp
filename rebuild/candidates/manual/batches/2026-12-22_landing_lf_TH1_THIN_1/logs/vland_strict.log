@@ -1,0 +1,42 @@
+addr       parity           behav  name
+0043e430   WARN STANDIN_LEAF ??_9@$B3AE (catalog CThingFilter_IsValid::operator(); names another function)
+0043e430   MATCH            PASS   operator()
+00534da0   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+00534da0   MATCH            PASS   Decrement
+00592495   WARN STANDIN_LEAF ??$?0PBDPBD@?$pair@VCCharString@@V1@@std@@QAE@ABU?$pair@PBDPBD@1@@Z (catalog std::pair<const CCharString, CCharString>::pair; names another function)
+00592495   RELOCATION_MATCH PASS   pair
+006f2bb0   WARN STANDIN_LEAF ??_F?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXXZ (catalog CRetailList_node0xc::Initialise; names another function)
+006f2bb0   RELOCATION_MATCH PASS   Initialise
+006f8aa0   WARN STANDIN_LEAF ??0CEvent@NAnimationEvents@@QAE@XZ (catalog Func_IdentityReturnArg; names another function)
+006f8aa0   MATCH            PASS   Func_IdentityReturnArg
+00758220   MATCH            PASS   fill
+0079ef30   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+0079ef30   MATCH            PASS   Decrement
+00882e50   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+00882e50   MATCH            PASS   Decrement
+008aed60   WARN STANDIN_LEAF ??F?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QAEAAU01@XZ (catalog CRetailTreeIterator::Decrement; names another function)
+008aed60   MATCH            PASS   Decrement
+00a40250   RELOCATION_MATCH PASS   operator<
+00b31a30   MATCH            PASS   UninitCopy_Record32_00b31a30
+00b85ec0   RELOCATION_MATCH PASS   _M_insert_overflow
+00b8ebc0   RELOCATION_MATCH PASS   operator=
+00b8ec90   WARN STANDIN_LEAF ??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z (catalog SCountedRecord_00b8ec90::operator=; names another function)
+00b8ec90   RELOCATION_MATCH PASS   operator=
+00cb9c20   MATCH            PASS   pair
+
+WINS: 15
+  0043e430 MATCH CThingFilter_IsValid::??_9@$B3AE
+  00534da0 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ
+  00592495 RELOCATION_MATCH std::pair<const CCharString, CCharString>::??$?0PBDPBD@?$pair@VCCharString@@V1@@std@@QAE@ABU?$pair@PBDPBD@1@@Z
+  006f2bb0 RELOCATION_MATCH CRetailList_node0xc::??_F?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXXZ
+  006f8aa0 MATCH Func_IdentityReturnArg::??0CEvent@NAnimationEvents@@QAE@XZ
+  00758220 MATCH std::??$fill@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0ABU10@@Z
+  0079ef30 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@PAVCThing@@U?$_Nonconst_traits@PAVCThing@@@std@@@std@@QAEAAU01@XZ
+  00882e50 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEAAU01@XZ
+  008aed60 MATCH CRetailTreeIterator::??F?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QAEAAU01@XZ
+  00a40250 RELOCATION_MATCH std::??$?MVCCharString@@V0@@std@@YA_NABU?$pair@VCCharString@@V1@@0@0@Z
+  00b31a30 MATCH _global::??$__uninitialized_copy@PAUCDebugScriptElement@CEngineCamera@@PAU12@@std@@YIPAUCDebugScriptElement@CEngineCamera@@PAU12@00ABU__false_type@0@@Z
+  00b85ec0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@IAEXPAVCSortElement@CEngineSubPrimitiveRenderer@@ABV34@ABU__false_type@2@I_N@Z
+  00b8ebc0 RELOCATION_MATCH CCountedPointer<CVertexBufferWin32>::??4?$CCountedPointer@VCVertexBufferWin32@@@@QAEAAV0@ABV0@@Z
+  00b8ec90 RELOCATION_MATCH SCountedRecord_00b8ec90::??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z
+  00cb9c20 MATCH std::pair<unsigned __int64,CCountedPointer<CActiveEntityScriptBase>>::??0?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAE@ABU01@@Z

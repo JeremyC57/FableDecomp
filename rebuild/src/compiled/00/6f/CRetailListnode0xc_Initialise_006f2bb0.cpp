@@ -1,3 +1,4 @@
+// Leaf: ??_F?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXXZ
 // std::list<T> (node 0xc bytes)::Initialise() -- re-creates the sentinel node (no allocator argument, no `this` return)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F2BB0, oracle length 28 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -8,19 +9,7 @@
 // argument (`ret`) and no `this` returned in eax. Nulls the head, allocates one node of 0xc
 // bytes (malloc @ 0x00BFEA0E, landed-trusted) and links it to itself. The element type is not
 // recoverable from the body. One of 7 bodies of this shape.
-extern "C" void* __cdecl malloc(unsigned int size);
-
-struct CRetailList_node0xc {
-    struct node { node* next; node* prev; unsigned char value[0xc - 8]; };
-    node* head;
-    void Initialise();
-};
-
-void CRetailList_node0xc::Initialise()
-{
-    head = 0;
-    node* sentinel = (node*)malloc(sizeof(node));
-    sentinel->next = sentinel;
-    sentinel->prev = sentinel;
-    head = sentinel;
-}
+// TU: VC7.1 emits ??_F?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXXZ as a pick-any COMDAT in the landed row 0x006F3A30 (std_Ssort_006f3a30.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/6f/std_Ssort_006f3a30.cpp"

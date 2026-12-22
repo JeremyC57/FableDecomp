@@ -1,0 +1,6 @@
+# leaf ??_9@$B3AE  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCDrawBase@NPlayerGui@@@std@@QAEPAPAVCDrawBase@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCDrawBase@NPlayerGui@@@std@@QAEPAPAVCDrawBase@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$mem_fun_t@XVCDrawBase@NPlayerGui@@@std@@QAE@P8CDrawBase@NPlayerGui@@AEXXZ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$mem_fun@XVCDrawBase@NPlayerGui@@@std@@YA?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@0@P8CDrawBase@NPlayerGui@@AEXXZ@Z
+EQ	EQ	004382c0	b,c	strong	30	30	n	n	?ForceClearGui@CPlayerGui@@QAEXXZ

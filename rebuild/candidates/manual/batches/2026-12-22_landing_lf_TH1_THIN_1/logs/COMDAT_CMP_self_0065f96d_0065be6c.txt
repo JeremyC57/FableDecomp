@@ -1,0 +1,9 @@
+selection	2	2	same
+size	62	62	same
+value	0	0	same
+bytes	af9561d5551eb96c71aed90676ed9b4408e5c143	af9561d5551eb96c71aed90676ed9b4408e5c143	same
+relocs	3	3	same
+  reloc	+15	type 20	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@ABV0@@Z
+  reloc	+1d	type 20	??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+  reloc	+32	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+IDENTICAL

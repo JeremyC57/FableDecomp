@@ -1,3 +1,4 @@
+// Leaf: ??F?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ
 // CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00534DA0, oracle length 79 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -9,31 +10,7 @@
 // child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
 // left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
 // copy at this address. One of 37 bodies of this shape.
-struct CRetailTreeIterator {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* current;
-    CRetailTreeIterator& Decrement();
-};
-
-CRetailTreeIterator& CRetailTreeIterator::Decrement()
-{
-    node* p = current;
-    if (p->flag == 0 && p->parent->parent == p)
-        p = p->right;
-    else if (p->left) {
-        node* q = p->left;
-        while (q->right)
-            q = q->right;
-        p = q;
-    }
-    else {
-        node* q = p->parent;
-        while (p == q->left) {
-            p = q;
-            q = q->parent;
-        }
-        p = q;
-    }
-    current = p;
-    return *this;
-}
+// TU: VC7.1 emits ??F?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ as a pick-any COMDAT in the landed row 0x00535240 (stdRbtree_insertunique_00535240.cpp), whose unit
+//   compiles the function from an in-class or header-inline body; no row is edited for it. Included below with no code of
+//   its own (the Option S thin home, EXTRA_RULES 2026-12-19 night; the 0x004FB310 precedent). Option S: one retail compiland.
+#include "../src/compiled/00/53/stdRbtree_insertunique_00535240.cpp"

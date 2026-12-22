@@ -1,0 +1,23 @@
+# leaf ??1CCreatureAction_ReloadMissileWeapon@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+EQ_AMBIG	EQ	00654d58	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	007c2930	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0090dea0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	00910bb0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	00911600	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	00926660	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	00930d20	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	00935500	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	00935a40	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	00936860	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NOHOME_EQ	NOHOME_EQ	0048a4f0	nohome	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@H@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_AimMissileWeapon@@UAE@XZ
+EQ	EQ	0069ce20	b	pickany	36	36	n	n	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+NOADDR	NOADDR	-	-	strong	428	-	n	n	?Update@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAEXXZ
