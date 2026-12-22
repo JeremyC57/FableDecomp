@@ -1,0 +1,13 @@
+??$?8$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@PBVCBaseObject@@@Z
+??0?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??8_List_iterator_base@std@@QBE_NABU01@@Z
+??D?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@$$CBVCThing@@@@XZ
+??E?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEAAU01@XZ
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+?begin@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@XZ
+?end@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@XZ

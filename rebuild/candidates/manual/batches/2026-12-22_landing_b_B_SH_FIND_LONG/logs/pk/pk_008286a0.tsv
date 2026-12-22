@@ -1,0 +1,6 @@
+# leaf ?SetRegionsAsConnected@CRegionConnectionGraph@@QAEXJJ_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCRegionConnectionNode@@@@QBEPAVCRegionConnectionNode@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@2@XZ
+EQ	EQ	00827b00	a,b	pickany	82	82	y	y	?LowerBound@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QAEPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QAEPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@ABJ@Z

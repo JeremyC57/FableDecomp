@@ -1,0 +1,4 @@
+# leaf ?SetRegionsAsConnected@CRegionConnectionGraph@@QAEXJJ_N@Z  source_a=yes  
+NEQ	NEQ	00827b00	a	strong	79	82	y	y	?LowerBound@CRegionNodeMap@@QAEPAUSRegionNodeEntry@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCRegionConnectionNode@@@@QBEPAVCRegionConnectionNode@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@CRegionNodeMap@@QAEPAUSRegionNodeEntry@@ABJ@Z

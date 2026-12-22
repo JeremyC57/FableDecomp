@@ -1,0 +1,15 @@
+# leaf ?RemoveMap@CRegion@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAJPAJ@std@@YAPAJPAJ00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@J@std@@YAXPAJ@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$remove_copy@PAJPAJJ@std@@YAPAJPAJ00ABJ@Z
+EQ	EQ	0050e540	a,b,c	pickany	112	112	y	y	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$find@PAJJ@std@@YAPAJPAJ0ABJ@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$remove@PAJJ@std@@YAPAJPAJ0ABJ@Z

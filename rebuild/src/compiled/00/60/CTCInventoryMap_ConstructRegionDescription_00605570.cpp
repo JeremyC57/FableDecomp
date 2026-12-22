@@ -36,6 +36,7 @@
 // Levers: the two `while` loops (static frequency after them drops back to the entry's, see Inline-budget); a same-TU noinline body of
 //   STLport's __find that never touches its tag, so c2 homes the random_access_iterator_tag temporary in the live `region` argument slot
 //   as retail does (0x00605ABE `lea eax,[esp+74h]`; declaration-only it took a frame byte, EXTRA_RULES "STLport tag on a LIVE argument").
+// B_SH_FIND_LONG (2026-12-22): the row-local copy of std::__find is gone; the shared stlport/fable_algorithm.h body is used. Bytes unchanged.
 #define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CWORLDMAP
@@ -59,6 +60,7 @@
 #define FABLE_RETAIL_CTCHEROSTATS_CRIME_REPORT
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
 #define FABLE_RETAIL_CTEXT
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -92,40 +94,6 @@
 #include "engine/CText.h"
 #include "engine/CTCInventoryMap.h"
 
-#pragma auto_inline(off)
-namespace std {
-// STLport 4.6 _algobase.c __find for random-access iterators (retail instance __find<long*, long> 0x0050E540): a same-TU body that
-// never touches the tag, so c2 may home the tag temporary in the live `region` argument slot as retail does (0x00605ABE).
-template<class It,class T> It FABLE_FASTCALL __find(It first,It last,const T& value,const random_access_iterator_tag&)
-{
-    typename iterator_traits<It>::difference_type trip_count = (last - first) >> 2;
-    for ( ; trip_count > 0 ; --trip_count) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-        ++first;
-    case 0:
-    default:
-        return last;
-    }
-}
-}
-#pragma auto_inline(on)
 
 // CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) (Ego_r.pdb ??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@...;
 // out-of-line instance 0x0042B312, which the landed siblings Shops 0x006001E0 / BuyableBuildings 0x00600B60 call): the template body,

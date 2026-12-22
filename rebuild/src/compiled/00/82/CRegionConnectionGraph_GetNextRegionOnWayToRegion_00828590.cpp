@@ -14,6 +14,7 @@
 //   (0x027DB2C0) declare it const (QBE); the caller 0x004FB4D0 CWorldMap::GetNextRegionOnRouteTo (itself const) binds that spelling. The node
 //   map's LowerBound (0x00827B60, another lane's row) keeps its landed non-const spelling, so the const query reaches it through a const_cast.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, PBlock->Info are the header CCountedPointer's (same offsets).
+// B_SH_FIND_LONG (2026-12-22): the map of the connection graph is CVectorMap<long, CCountedPointer<CRegionConnectionNode> > and binds LowerBound (0x00827B00, const 0x00827B60) by its PDB name. Bytes unchanged.
 class CRegionConnectionGraph;
 
 class CRegionConnectionNode { public:
@@ -22,33 +23,17 @@ class CRegionConnectionNode { public:
 
 #include "engine/CCountedPointer.h"
 
-struct SRegionNodeEntry {                               // pair<long, CCountedPointer<CRegionConnectionNode> >
-    long                                    first;      // +0x00
-    CCountedPointer<CRegionConnectionNode>  second;     // +0x04
-};
-
-struct CRegionNodeMap {                                 // CVectorMap<long, CCountedPointer<CRegionConnectionNode> >
-    SRegionNodeEntry* m_first;                          // +0x00
-    SRegionNodeEntry* m_last;                           // +0x04
-    SRegionNodeEntry* m_end;                            // +0x08
-    SRegionNodeEntry* LowerBound(const long& key);      // 0x00827B60
-    SRegionNodeEntry* Find(const long& key)
-    {
-        SRegionNodeEntry* it = LowerBound(key);
-        return (it == m_last || key < it->first) ? m_last : it;
-    }
-};
+#include "engine/CVectorMap.h"
 
 class CRegionConnectionGraph { public:
-    CRegionNodeMap GraphNodes;                          // +0x00
+    CVectorMap<long, CCountedPointer<CRegionConnectionNode> > GraphNodes;   // +0x00
     long GetNextRegionOnWayToRegion(long fromRegion, long toRegion) const;
 };
 
 long CRegionConnectionGraph::GetNextRegionOnWayToRegion(long fromRegion, long toRegion) const
 {
-    CRegionNodeMap& nodes = const_cast<CRegionNodeMap&>(GraphNodes);
-    SRegionNodeEntry* it = nodes.Find(fromRegion);
-    if (it != nodes.m_last)
+    CVectorMap<long, CCountedPointer<CRegionConnectionNode> >::const_iterator it = GraphNodes.Find(fromRegion);
+    if (it != GraphNodes.end())
         return it->second->GetNextNodeOnWayToRegion(toRegion, *this);
     return -1;
 }

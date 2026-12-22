@@ -1,0 +1,10 @@
+??0C3DVector@@QAE@MMM@Z
+??0CIteratorTag@@QAE@XZ
+??A?$CArray@J@@QAEAAJI@Z
+??A?$CArray@UCMapInfo@@@@QAEAAUCMapInfo@@I@Z
+??A?$CArray@UCRegion@@@@QAEAAUCRegion@@I@Z
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?Erase@CLongArray@@QAEPAJPAJ@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?ReleaseData@?$CCountedPointer@UCMap@@@@QAEXXZ
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ

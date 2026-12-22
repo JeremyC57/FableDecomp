@@ -179216,7 +179216,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655cdc'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/65/unattributed_CVector00655cdc_00655cdc.cpp'
         TestSource = '00/65/unattributed_CVector00655cdc_00655cdc_test.cpp'
         PassPattern = '00655cdc_TEST PASS'
@@ -287194,7 +287194,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008ac140'
-        Module = '_global'
+        Module = 'std'
         Source = '00/8a/global_UninitCopyCScriptThing008ac140_008ac140.cpp'
         TestSource = '00/8a/global_UninitCopyCScriptThing008ac140_008ac140_test.cpp'
         PassPattern = '008ac140_TEST PASS'

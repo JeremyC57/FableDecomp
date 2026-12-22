@@ -22,6 +22,8 @@
 //   form is `if (position + 1 != end()) __copy_ptrs(...)` -- the __copy_trivial layer is what puts `mov ecx,edi` before
 //   `lea edx,[eax+4]` and gives the `mov eax,[start] ; cmp ; mov ebp,eax` loop entry. find's body is visible, so the empty tag
 //   temporary shares the live checkBlocked slot. Both tests of checkBlocked come after their call (`blocked && checkBlocked`).
+// B_SH_FIND_LONG (2026-12-22): the row-local copy of std::__find is gone; the shared stlport/fable_algorithm.h body is used. Bytes unchanged.
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -31,6 +33,7 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
 #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
 #define FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
@@ -41,39 +44,6 @@
 extern "C" char* __cdecl strstr(const char* s, const char* find);   // 0x00BFEB3A (CRT)
 
 // std::__find: the same-TU STLport 4.6 body copied from the landed row 0x007FEC30 (CTCUserActionPointBase::IsActionPointIndexBlocked).
-namespace std {
-#pragma auto_inline(off)
-template <class _RandomAccessIter, class _Tp>
-__declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last, const _Tp& __val,
-                                    const random_access_iterator_tag&)
-{
-    int __trip_count = (__last - __first) >> 2;
-    for (; __trip_count > 0; --__trip_count) {
-        if (*__first == __val) return __first;
-        ++__first;
-        if (*__first == __val) return __first;
-        ++__first;
-        if (*__first == __val) return __first;
-        ++__first;
-        if (*__first == __val) return __first;
-        ++__first;
-    }
-    switch (__last - __first) {
-    case 3:
-        if (*__first == __val) return __first;
-        ++__first;
-    case 2:
-        if (*__first == __val) return __first;
-        ++__first;
-    case 1:
-        if (*__first == __val) return __first;
-    case 0:
-    default:
-        return __last;
-    }
-}
-#pragma auto_inline(on)
-}
 
 bool CTCNamedUserActionPoints::GetFreeNamedActionPoint(CThing& thing, C3DVector& position, CRightHandedSet& orientation, CCharString name, long& index, long start, bool checkBlocked)
 {

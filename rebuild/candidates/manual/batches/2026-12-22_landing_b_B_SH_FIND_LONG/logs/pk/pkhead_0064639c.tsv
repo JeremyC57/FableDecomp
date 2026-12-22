@@ -1,0 +1,8 @@
+# leaf ?RemoveThing@CPlayerGuiThingList_0064639c@@QAEXPAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CThingListIterator@@QAE@PAUSThingListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CThingListIterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9CThingListIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@CThingList@@QAE?AUCThingListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@CThingList@@QAE?AUCThingListIterator@@XZ
+NEQ	NEQ	006550e2	a	strong	32	43	y	y	?erase@CThingList@@QAE?AUCThingListIterator@@U2@@Z
+NEQ	NEQ	00655cdc	a	strong	45	40	y	y	?find@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z

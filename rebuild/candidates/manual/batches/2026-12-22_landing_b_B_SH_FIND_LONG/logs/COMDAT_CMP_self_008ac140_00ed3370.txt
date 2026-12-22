@@ -1,0 +1,7 @@
+selection	2	2	same
+size	58	58	same
+value	0	0	same
+bytes	01906d49589c978f2d742017394c1a3711268eee	01906d49589c978f2d742017394c1a3711268eee	same
+relocs	1	1	same
+  reloc	+16	type 6	??_7CScriptThing@@6B@
+IDENTICAL

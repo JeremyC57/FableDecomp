@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	0064639c	split_fixable	->	agree_pdb	1	?RemovePerceivingThing@CDrawPerceivers@NPlayerGui@@QAEXAAVCThing@@@Z
+MOVE	0065575f	split_unknown	->	agree_std	1	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PAVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQAVCThing@@ABUinput_iterator_tag@0@@Z
+MOVE	00655cdc	split_unknown	->	agree_std	1	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PAVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQAVCThing@@@Z
+MOVE	007b3b80	split_unknown	->	split_fixable	2	??$GFSerialiseVectorBinaryOut@VCCrimeWaitingForBribe@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCCrimeWaitingForBribe@@@std@@@Z
+MOVE	007b42d0	split_unknown	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCMemoryDataInputStream@@AAVCCrimeWaitingForBribe@@@Z
+MOVE	007b4bb0	split_fixable	->	agree_pdb	1	?clear@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXXZ
+MOVE	007b5210	split_fixable	->	agree_pdb	1	?resize@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXI@Z
+MOVE	007b5370	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCCrimeWaitingForBribe@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z
+MOVE	007b5470	split_fixable	->	agree_pdb	1	??$TransferVector@VCCrimeWaitingForBribe@@@CPersistContext@@QAEXPBDAAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z
+MOVE	00827b60	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QBEPBU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@ABJ@Z
+MOVE	008ac140	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

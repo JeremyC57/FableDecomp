@@ -1,5 +1,5 @@
 // std::vector<CScriptThing>::reserve(size_type n) -- STLport reserve of the 12-byte script-thing handles: when capacity() < n, allocate n slots, copy the elements over and clear the old block (or just allocate when empty), keep the size
-// Leaf: ?reserve@?$vector@VCScriptThing@@
+// Leaf: ?reserve@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXI@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008ACD30, 201 bytes, thiscall, `ret 4`.
 // Identity: the manifest's "std::vector::_Reserve" is descriptive. The landed __uninitialized_copy 0x008AC140 (CScriptThing,
@@ -14,6 +14,7 @@
 //   _M_end_of_storage.allocate(n); _M_set(tmp, tmp + old_size, tmp + n); } }` with _M_allocate_and_copy inline (its
 //   result spilled to the `push ecx` word across the copy). The copy gets the address of the LIVE `n` argument slot as
 //   its tag: a same-TU noinline __uninitialized_copy stand-in that never touches the tag.
+// B_SH_FIND_LONG (2026-12-22): the ranges are passed as T*, as STLport does, so the callee is __uninitialized_copy<CScriptThing*, CScriptThing*> 0x008AC140, and the copy in this file equals the home. Bytes unchanged.
 extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 inline void* operator new(unsigned int, void* p) { return p; }
@@ -25,6 +26,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
 #include "engine/CScriptThing.h"
 
 namespace std {
@@ -102,7 +104,7 @@ void vector<_Tp, _Alloc>::reserve(size_type __n)
         const size_type __old_size = size();
         pointer __tmp;
         if (this->_M_start) {
-            __tmp = _M_allocate_and_copy(__n, (const_pointer)this->_M_start, (const_pointer)this->_M_finish);
+            __tmp = _M_allocate_and_copy(__n, this->_M_start, this->_M_finish);
             _M_clear();
         } else {
             __tmp = this->_M_end_of_storage.allocate(__n);
@@ -114,3 +116,8 @@ void vector<_Tp, _Alloc>::reserve(size_type __n)
 template void vector<CScriptThing>::reserve(unsigned int);
 
 } // namespace std
+namespace {
+// Fidelity: scaffolding, not retail: with a local object destroyed in this TU, VC7.1 expands ~CScriptThing whole in the pick-any
+// `??_G` copy that the vtable pulls in, as the home 0x004AB170 has it (87 bytes). Internal to this TU; never called.
+void CopyLocal(const CScriptThing& other) { CScriptThing local(other); }
+}

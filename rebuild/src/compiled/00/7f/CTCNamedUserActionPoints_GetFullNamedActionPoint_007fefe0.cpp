@@ -10,98 +10,24 @@
 // Shape: the index is a new local copied from `start` (homed in the dead `thing` slot, its address is find's value); the element is a
 //   named const reference (its address is formed before the name's text); strstr of the two texts (retail CCharString
 //   GetAsCharArray), then the free-list find.
+// B_SH_FIND_LONG (2026-12-22): the row is ported to engine/CTCNamedUserActionPoints.h and the shared std::find. Bytes unchanged.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#define FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS
 #include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CTCNamedUserActionPoints.h"
 extern "C" char* __cdecl strstr(const char* s, const char* find);   // 0x00BFEB3A (CRT)
-class CThing;
-class CBaseObject;
-
-struct CIteratorTag { CIteratorTag() { } };
-
-template <class _RandomAccessIter, class _Tp>
-__declspec(noinline) _RandomAccessIter __fastcall Find(_RandomAccessIter first, _RandomAccessIter last, const _Tp& value, const CIteratorTag&)
-{
-    long count;
-    for (count = (last - first) >> 2; 0 < count; --count) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-    case 0:
-    default:
-        break;
-    }
-    return last;
-}
-
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport vector (12 bytes)
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    _Tp* begin() const { return _M_start; }
-    _Tp* end() const { return _M_finish; }
-    _Tp& operator[](unsigned long n) const { return *(begin() + n); }
-};
-}
-
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {       // CIntelligentPointer<CThing>, vtable 0x01238C6C
-public:
-    CIntelligentPointer(T* item = 0) { SetPItem(item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        T* item = other.GetPItem();
-        SetPItem(item);
-        return *this;
-    }
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-class CTCBase {
-public:
-    virtual void v00();
-};
-struct CTCUserActionPointBase : public CTCBase {
-    CThing*       ParentThing;                               // +0x04 (CTCBase)
-    unsigned char _pad_0x08[4];
-    std::vector<long>   FreeActionPointIndexes;              // +0x0c
-    std::vector<long>   BlockedActionPointIndexes;           // +0x18
-    long          NumberOfActionPoints;                      // +0x24
-    long          FrameOfNextCheck;                          // +0x28
-    CIntelligentPointer<CThing> PThing;                      // +0x2c
-};
-class CTCNamedUserActionPoints : public CTCUserActionPointBase {
-public:
-    std::vector<CCharString> Names;                          // +0x34
-    bool GetFullNamedActionPoint(CThing& thing, CCharString name, long& index, long start);
-};
 
 bool CTCNamedUserActionPoints::GetFullNamedActionPoint(CThing& thing, CCharString name, long& index, long start)
 {
@@ -109,8 +35,8 @@ bool CTCNamedUserActionPoints::GetFullNamedActionPoint(CThing& thing, CCharStrin
     for (long i = start; i < NumberOfActionPoints; ++i) {
         const CCharString& element = Names[i];
         if (strstr(element.GetAsCharArray(), name.GetAsCharArray())) {
-            long* last = FreeActionPointIndexes._M_finish;
-            if (Find(FreeActionPointIndexes._M_start, last, i, CIteratorTag()) == last) {
+            std::vector<long>::iterator last = FreeActionPointIndexes.end();
+            if (std::find(FreeActionPointIndexes.begin(), last, i) == last) {
                 index = i;
                 return true;
             }

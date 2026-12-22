@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00605570   RELOCATION_MATCH PASS   ConstructRegionDescription
+007ff190   RELOCATION_MATCH PASS   GetFreeNamedActionPoint
+008285d0   RELOCATION_MATCH PASS   SetAsConnectedToRegion
+008acd30   WARN RELOC_NAME: ?_M_clear@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXXZ -> 008aca50 labelled 'CRetailVector_poly0xc::~CRetailVector_poly0xc'
+008acd30   RELOCATION_MATCH PASS   reserve
+
+WINS: 4
+  00605570 RELOCATION_MATCH CTCInventoryMap::?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
+  007ff190 RELOCATION_MATCH CTCNamedUserActionPoints::?GetFreeNamedActionPoint@CTCNamedUserActionPoints@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@VCCharString@@AAJJ_N@Z
+  008285d0 RELOCATION_MATCH CRegionConnectionNode::?SetAsConnectedToRegion@CRegionConnectionNode@@QAEXJ_N@Z
+  008acd30 RELOCATION_MATCH std::vector<CScriptThing>::?reserve@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXI@Z
+addr       parity           behav  name
+00655cdc   RELOCATION_MATCH PASS   find
+00828360   WARN RELOC_NAME: ??1?$_List_base@PBVCRegionConnectionNode@@V?$allocator@PBVCRegionConnectionNode@@@std@@@std@@QAE@XZ -> 00827e40 labelled '_global::StdList_Clear_00827e40'
+00828360   RELOCATION_MATCH PASS   GetNextNodeOnWayToRegion
+008286a0   RELOCATION_MATCH PASS   SetRegionsAsConnected
+008ad5f0   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@0@@Z -> 008ac180 labelled '_global::UninitFillN_CScriptThing_008ac180'
+008ad5f0   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 4
+  00655cdc RELOCATION_MATCH std::??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PAVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQAVCThing@@@Z
+  00828360 RELOCATION_MATCH CRegionConnectionNode::?GetNextNodeOnWayToRegion@CRegionConnectionNode@@QBEJJABVCRegionConnectionGraph@@@Z
+  008286a0 RELOCATION_MATCH CRegionConnectionGraph::?SetRegionsAsConnected@CRegionConnectionGraph@@QAEXJJ_N@Z
+  008ad5f0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXPAVCScriptThing@@ABV3@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+007c99f0   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@0ABU__false_type@0@@Z -> 007ca090 labelled '_global::Destroy_007ca090'
+007c99f0   RELOCATION_MATCH PASS   FrameUpdate
+00828590   RELOCATION_MATCH PASS   GetNextRegionOnWayToRegion
+008ac140   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 3
+  007c99f0 RELOCATION_MATCH CTCCreatureGeneratorCreator::?FrameUpdate@CTCCreatureGeneratorCreator@@UAEXXZ
+  00828590 RELOCATION_MATCH CRegionConnectionGraph::?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
+  008ac140 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z

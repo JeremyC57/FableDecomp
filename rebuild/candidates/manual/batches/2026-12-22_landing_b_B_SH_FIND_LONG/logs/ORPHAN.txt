@@ -1,0 +1,24 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14553 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 33243 landed candidate objects
+orphan check: preprocessor cache 32951 hits, 292 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33201 hits, 42 compiled ($S/orphan_cache)
+  ??$Find@PAJJ@@YIPAJPAJ0ABJABUCIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryIn@VCCrimeWaitingForBribe@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCCrimeWaitingForBribe@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferVector@VCCrimeWaitingForBribe@@@CPersistContext@@QAEXPBDAAU?$vector@VCCrimeWaitingForBribe@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PBV1@0PAV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVector_00655cdc@@QAE@USIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CVector_00655cdc@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCCrimeWaitingForBribe@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCCrimeWaitingForBribe@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CRegionNodeMap@@QAEPAUSRegionNodeEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CRegionNodeMap@@QBEPAUSRegionNodeEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveThing@CPlayerGuiThingList_0064639c@@QAEXPAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXPAUCMemoryDataInputStreamReader@@PAVCCrimeWaitingForBribe@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXPAVCMemoryDataInputStream@@PAVCCrimeWaitingForBribe@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CScriptThing_008ac140@@YIPAVCScriptThing@@PBV1@0PAV1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$vector@VCCrimeWaitingForBribe@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CThingList@@QAE?AUCThingListIterator@@U2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCCrimeWaitingForBribe@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

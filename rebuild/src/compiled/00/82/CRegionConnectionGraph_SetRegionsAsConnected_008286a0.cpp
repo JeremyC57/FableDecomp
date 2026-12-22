@@ -12,58 +12,26 @@
 // Shape: two inline map finds -- LowerBound on the key's own argument slot, then `(it == end || key < it->first) ? end
 //   : it` (signed `jge`) -- each followed by `if (it != end) it->second->SetAsConnectedToRegion(other, connected);`.
 //   The region ids and the flag live in ebp/edi/ebx only with a same-TU noinline LowerBound body (below).
+// B_SH_FIND_LONG (2026-12-22): the map of the connection graph is CVectorMap<long, CCountedPointer<CRegionConnectionNode> > and binds LowerBound (0x00827B00, const 0x00827B60) by its PDB name. Bytes unchanged.
 class CRegionConnectionNode { public:
     void SetAsConnectedToRegion(long region, bool connected);   // 0x008285D0
 };
 
 #include "engine/CCountedPointer.h"
 
-struct SRegionNodeEntry {                               // pair<long, CCountedPointer<CRegionConnectionNode> >
-    long                                    first;      // +0x00
-    CCountedPointer<CRegionConnectionNode>  second;     // +0x04
-};
-
-struct CRegionNodeMap {                                 // CVectorMap<long, CCountedPointer<CRegionConnectionNode> >
-    SRegionNodeEntry* m_first;                          // +0x00
-    SRegionNodeEntry* m_last;                           // +0x04
-    SRegionNodeEntry* m_end;                            // +0x08
-    __declspec(noinline) SRegionNodeEntry* LowerBound(const long& key);   // 0x00827B00
-    SRegionNodeEntry* Find(const long& key)
-    {
-        SRegionNodeEntry* it = LowerBound(key);
-        return (it == m_last || key < it->first) ? m_last : it;
-    }
-};
-
-// Same-TU stand-in for the map's LowerBound 0x00827B00 (only the target row is graded): with the body in the TU VC7.1
-// sees that the key is only read, so it keeps both region ids in registers across the calls (retail ebp / edi).
-SRegionNodeEntry* CRegionNodeMap::LowerBound(const long& key)
-{
-    SRegionNodeEntry* first = m_first;
-    int len = m_last - m_first;
-    while (len > 0) {
-        int half = len >> 1;
-        SRegionNodeEntry* middle = first + half;
-        if (middle->first < key) {
-            first = middle + 1;
-            len = len - half - 1;
-        } else
-            len = half;
-    }
-    return first;
-}
+#include "engine/CVectorMap.h"
 
 class CRegionConnectionGraph { public:
-    CRegionNodeMap GraphNodes;                          // +0x00
+    CVectorMap<long, CCountedPointer<CRegionConnectionNode> > GraphNodes;   // +0x00
     void SetRegionsAsConnected(long region1, long region2, bool connected);
 };
 
 void CRegionConnectionGraph::SetRegionsAsConnected(long region1, long region2, bool connected)
 {
-    SRegionNodeEntry* it = GraphNodes.Find(region1);
-    if (it != GraphNodes.m_last)
+    CVectorMap<long, CCountedPointer<CRegionConnectionNode> >::iterator it = GraphNodes.Find(region1);
+    if (it != GraphNodes.end())
         it->second->SetAsConnectedToRegion(region2, connected);
     it = GraphNodes.Find(region2);
-    if (it != GraphNodes.m_last)
+    if (it != GraphNodes.end())
         it->second->SetAsConnectedToRegion(region1, connected);
 }

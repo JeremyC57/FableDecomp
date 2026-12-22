@@ -1,5 +1,6 @@
 // 007c99f0 CTCCreatureGeneratorCreator::FrameUpdate
 // Flags: none
+// B_SH_FIND_LONG (2026-12-22): the strong copy of vector<CDefIndex>::_M_insert_overflow (home 0x004E8C1A) is gone, the function here never calls it; the CCreatureGenerationFamilyDef one (home 0x007CA250) is inline. Bytes unchanged.
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
 #define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
@@ -93,7 +94,7 @@
 #include "engine/CThingMarker.h"
 #include "engine/CThingObject.h"
 namespace std {
-template<> void vector< CDefPointer<const CCreatureGenerationFamilyDef> >::_M_insert_overflow(iterator position,const CDefPointer<const CCreatureGenerationFamilyDef>& value,const __false_type&,size_type fillLength,bool atEnd) {
+template<> inline void vector< CDefPointer<const CCreatureGenerationFamilyDef> >::_M_insert_overflow(iterator position,const CDefPointer<const CCreatureGenerationFamilyDef>& value,const __false_type&,size_type fillLength,bool atEnd) {
  const size_type oldSize=size_type(_M_finish-_M_start);
  const size_type length=oldSize+max(oldSize,fillLength);
  iterator start=_M_end_of_storage.allocate(length);
@@ -105,33 +106,7 @@ template<> void vector< CDefPointer<const CCreatureGenerationFamilyDef> >::_M_in
  _M_end_of_storage.deallocate(_M_start,_M_end_of_storage._M_data-_M_start);
  _M_start=start; _M_finish=finish; _M_end_of_storage._M_data=start+length;
 }
-#ifdef _MSC_VER
-#pragma optimize("y",off)
-#pragma optimize("s",on)
-#endif
-// Inline-budget: the 207-byte /Os frame-pointer owner 004e8c1a expands these two typed range loops.
-// In speed mode the 245-byte counted-family owner 007ca250 calls the copy at 007c9f70.
-template<> FABLE_FORCEINLINE CDefIndex* FABLE_FASTCALL __uninitialized_copy(CDefIndex* first,CDefIndex* last,CDefIndex* result,const __false_type&) {
- CDefIndex* cur=result;for(;first!=last;++first,++cur)_Construct(&*cur,*first);return cur;
-}
-template<> FABLE_FORCEINLINE CDefIndex* __uninitialized_fill_n(CDefIndex* first,unsigned int n,const CDefIndex& value,const __false_type&) {
- CDefIndex* cur=first;for(;n>0;--n,++cur)_Construct(&*cur,value);return cur;
-}
-template<> void vector< CDefIndex >::_M_insert_overflow(iterator position,const CDefIndex& value,const __false_type&,size_type fillLength,bool atEnd) {
- const size_type oldSize=size_type(_M_finish-_M_start);
- const size_type length=oldSize+max(oldSize,fillLength);
- iterator start=length?(iterator)malloc(length*sizeof(CDefIndex)):0;
- iterator finish=__uninitialized_copy(_M_start,position,start,__false_type());
- if(fillLength==1) { _Construct(finish,value); ++finish; }
- else finish=__uninitialized_fill_n(finish,fillLength,value,__false_type());
- if(!atEnd) finish=__uninitialized_copy(position,_M_finish,finish,__false_type());
- 
- if(_M_start)free(_M_start);
- _M_start=start; _M_finish=finish; _M_end_of_storage._M_data=start+length;
-}
-#ifdef _MSC_VER
-#pragma optimize("",on)
-#endif
+template<> void vector< CDefIndex >::_M_insert_overflow(iterator position,const CDefIndex& value,const __false_type&,size_type fillLength,bool atEnd);   // 0x004E8C1A
 }
 void CTCCreatureGeneratorCreator::FrameUpdate()
 {

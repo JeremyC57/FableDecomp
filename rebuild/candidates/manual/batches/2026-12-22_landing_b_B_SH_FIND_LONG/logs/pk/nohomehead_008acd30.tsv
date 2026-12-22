@@ -1,0 +1,7 @@
+??$_Construct@VCScriptThing@@V1@@std@@YAXPAVCScriptThing@@ABV1@@Z
+??$_M_allocate_and_copy@PBVCScriptThing@@@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEPAVCScriptThing@@IPBV2@0@Z
+??0__false_type@std@@QAE@XZ
+?_M_set@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXPAVCScriptThing@@00@Z
+?allocate@?$allocator@VCScriptThing@@@std@@QAEPAVCScriptThing@@I@Z
+?capacity@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ

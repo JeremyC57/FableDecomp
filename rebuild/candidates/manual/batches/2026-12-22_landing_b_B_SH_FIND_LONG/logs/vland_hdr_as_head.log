@@ -1,0 +1,41 @@
+addr       parity           behav  name
+004feec0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004feec0   RELOCATION_MATCH PASS   UnloadRegion
+006bc160   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+006bc160   RELOCATION_MATCH PASS   RemoveMap
+007b5470   RELOCATION_MATCH PASS   TransferVector<CCrimeWaitingForBribe>
+0091c9c0   RELOCATION_MATCH PASS   allocator<CThing const *>>, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsNot>>
+
+WINS: 4
+  004feec0 RELOCATION_MATCH CWorldMap::?UnloadRegion@CWorldMap@@IAEXJ_N@Z
+  006bc160 RELOCATION_MATCH CRegion::?RemoveMap@CRegion@@QAEXJ@Z
+  007b5470 RELOCATION_MATCH CPersistContext::??$TransferVector@VCCrimeWaitingForBribe@@@CPersistContext@@QAEXPBDAAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z
+  0091c9c0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+addr       parity           behav  name
+0064639c   RELOCATION_MATCH PASS   RemovePerceivingThing
+007b42d0   RELOCATION_MATCH PASS   TransferBinaryIn
+007fec30   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+007fec30   RELOCATION_MATCH PASS   IsActionPointIndexBlocked
+
+WINS: 3
+  0064639c RELOCATION_MATCH NPlayerGui::CDrawPerceivers::?RemovePerceivingThing@CDrawPerceivers@NPlayerGui@@QAEXAAVCThing@@@Z
+  007b42d0 RELOCATION_MATCH CPersistTraits<CCrimeWaitingForBribe>::?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCMemoryDataInputStream@@AAVCCrimeWaitingForBribe@@@Z
+  007fec30 RELOCATION_MATCH CTCUserActionPointBase::?IsActionPointIndexBlocked@CTCUserActionPointBase@@IAE_NJ@Z
+addr       parity           behav  name
+0064a2db   WARN RELOC_NAME: ?push_back@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z -> 0065617d labelled 'Lua_CreateCClosure'
+0064a2db   RELOCATION_MATCH PASS   AddPerceivingThing
+007b5370   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<CCrimeWaitingForBribe>
+007fefe0   RELOCATION_MATCH PASS   GetFullNamedActionPoint
+
+WINS: 3
+  0064a2db RELOCATION_MATCH NPlayerGui::CDrawPerceivers::?AddPerceivingThing@CDrawPerceivers@NPlayerGui@@QAEXAAVCThing@@@Z
+  007b5370 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCCrimeWaitingForBribe@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z
+  007fefe0 RELOCATION_MATCH CTCNamedUserActionPoints::?GetFullNamedActionPoint@CTCNamedUserActionPoints@@QAE_NAAVCThing@@VCCharString@@AAJJ@Z

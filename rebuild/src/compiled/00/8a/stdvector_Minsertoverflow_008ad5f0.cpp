@@ -10,8 +10,7 @@
 //   0x008AC180 (`__fastcall`), each element's virtual destructor (slot 0, `push 0`), free 0x00BFEA14.
 // Model: the landed shape twin 0x00B6C120 (vector<CVertexShader>::_M_insert_overflow), STLport 4.6 vector.c with the
 //   helpers as same-TU noinline bodies (the tags reuse the dead atend slot) and _M_clear inline.
-// Naming: 0x008AC140 is bound (landed reserve 0x008ACD30) as __uninitialized_copy<const CScriptThing*, CScriptThing*>, so the
-//   source ranges are passed as const_pointer to keep one name per address (bytes are the same either way).
+// B_SH_FIND_LONG (2026-12-22): the ranges are passed as T*, as STLport does, so the callee is __uninitialized_copy<CScriptThing*, CScriptThing*> 0x008AC140, and the copy in this file equals the home. Bytes unchanged.
 extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
 extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
 
@@ -120,7 +119,7 @@ void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x,
 
     pointer __new_start = this->_M_end_of_storage.allocate(__len);
     pointer __new_finish = __new_start;
-    __new_finish = __uninitialized_copy((const_pointer)this->_M_start, (const_pointer)__position, __new_start,
+    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start,
                                         __false_type());
     // handle insertion
     if (__fill_len == 1) {
@@ -130,7 +129,7 @@ void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x,
         __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
     if (!__atend)
         // copy remainder
-        __new_finish = __uninitialized_copy((const_pointer)__position, (const_pointer)this->_M_finish, __new_finish,
+        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish,
                                             __false_type());
     _M_clear();
     _M_set(__new_start, __new_finish, __new_start + __len);

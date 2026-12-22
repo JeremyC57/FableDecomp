@@ -15,131 +15,13 @@
 //   `if (pos + 1 != end()) __copy_trivial(pos + 1, finish, pos); --finish;` -- the copy's own `last == first` test folds
 //   into the end() compare, leaving one memmove and `add [edi+4],-4`. The source erases only the first slot of the
 //   removed tail (the retail behaviour: duplicates past the first leave stale elements).
-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
-
-namespace std {
-
-struct __true_type { __true_type() { } };
-struct input_iterator_tag { input_iterator_tag() { } };
-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() { } };
-
-template <class _Tp> inline random_access_iterator_tag __iterator_category(const _Tp*)
-{
-    return random_access_iterator_tag();
-}
-
-// The landed 0x0050E540 body (same TU, kept out of line).
-#pragma auto_inline(off)
-template <class _RandomAccessIter, class _Tp>
-_RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last, const _Tp& __val,
-                                    const random_access_iterator_tag&)
-{
-    int __trip_count = (__last - __first) >> 2;
-    for (; __trip_count > 0; --__trip_count) {
-        if (*__first == __val) return __first;
-        ++__first;
-        if (*__first == __val) return __first;
-        ++__first;
-        if (*__first == __val) return __first;
-        ++__first;
-        if (*__first == __val) return __first;
-        ++__first;
-    }
-    switch (__last - __first) {
-    case 3:
-        if (*__first == __val) return __first;
-        ++__first;
-    case 2:
-        if (*__first == __val) return __first;
-        ++__first;
-    case 1:
-        if (*__first == __val) return __first;
-        ++__first;
-    case 0:
-    default:
-        return __last;
-    }
-}
-#pragma auto_inline(on)
-
-template <class _InputIter, class _Tp>
-inline _InputIter find(_InputIter __first, _InputIter __last, const _Tp& __val)
-{
-    return __find(__first, __last, __val, __iterator_category(__first));
-}
-
-template <class _InputIter, class _OutputIter, class _Tp>
-inline _OutputIter remove_copy(_InputIter __first, _InputIter __last, _OutputIter __result, const _Tp& __val)
-{
-    for (; __first != __last; ++__first)
-        if (!(*__first == __val)) {
-            *__result = *__first;
-            ++__result;
-        }
-    return __result;
-}
-
-template <class _ForwardIter, class _Tp>
-inline _ForwardIter remove(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
-{
-    __first = find(__first, __last, __val);
-    if (__first == __last)
-        return __first;
-    else {
-        _ForwardIter __next = __first;
-        return remove_copy(++__next, __last, __first, __val);
-    }
-}
-
-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
-{
-    return (__last == __first) ? __result :
-        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
-        ((const char*)__last - (const char*)__first);
-}
-
-template <class _Tp> inline _Tp* __copy_ptrs(const _Tp* __first, const _Tp* __last, _Tp* __result, const __true_type&)
-{
-    return (_Tp*)__copy_trivial(__first, __last, __result);
-}
-
-template <class _Tp> inline void _Destroy(_Tp*) { }
-
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-};
-
-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _Value _M_data;
-};
-
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Tp* _M_start;                                          // +0x00
-    _Tp* _M_finish;                                         // +0x04
-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    typedef _Tp* iterator;
-    iterator begin() { return this->_M_start; }
-    iterator end() { return this->_M_finish; }
-    iterator erase(iterator __position)
-    {
-        if (__position + 1 != end())
-            __copy_ptrs(__position + 1, this->_M_finish, __position, __true_type());
-        --this->_M_finish;
-        _Destroy(this->_M_finish);
-        return __position;
-    }
-};
-
-} // namespace std
+// B_SH_FIND_LONG (2026-12-22): the row-local STLport model is gone; std::remove and std::vector<long> are the shared ones. Bytes unchanged.
+#define FABLE_RETAIL_STLP_REMOVE
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#define FABLE_RETAIL_STLP_VECTOR
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 
 class CRegion {
 public:

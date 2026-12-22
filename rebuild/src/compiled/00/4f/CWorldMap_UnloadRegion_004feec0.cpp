@@ -22,6 +22,10 @@
 //   [eax+ecx]`, the index scaled in eax ahead of the pushes) and the loop maps in ebp, as retail does (the `CRegion& r`
 //   form coalesced the scale into ebp). Callee spelling: CQuestManager::OnRegionUnloaded 0x004AFC30 (landed).
 // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global). Local CCountedPointer stand-in replaced by engine/CCountedPointer.h; CQuestManager class-keyed (V) as both PDBs.
+// B_SH_FIND_LONG (2026-12-22): LoadedMaps is the shared std::vector<long>, and its search and erase are the shared STLport ones. Bytes unchanged.
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+#define FABLE_RETAIL_STLP_VECTOR
 #include <string.h>
 
 // NF108 (2026-11-19, q5048): class-keyed as both PDBs (CCharString is a class): OnRegionUnloaded 0x004AFC30 binds
@@ -32,55 +36,8 @@ class CThing;
 
 #include "engine/CCountedPointer.h"                         // CCountedPointer<T> / CCPPointerInfo (shared; Clear = ReleaseData)
 
-struct CIteratorTag { CIteratorTag() { } };
-
-#pragma auto_inline(off)
-long* __fastcall Find(long* first, long* last, const long& value, const CIteratorTag& tag)
-{
-    long count;
-    for (count = (last - first) >> 2; 0 < count; --count) {
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-        if (*first == value) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (*first == value) return first;
-        ++first;
-    case 2:
-        if (*first == value) return first;
-        ++first;
-    case 1:
-        if (*first == value) return first;
-    case 0:
-    default:
-        break;
-    }
-    return last;
-}
-#pragma auto_inline(on)
-
-struct CLongArray {                                          // CArray<long> (12 bytes in retail)
-    long* Start;
-    long* Finish;
-    long* EndOfStorage;
-    unsigned int size() const { return Finish - Start; }
-    long& operator[](unsigned int i) { return Start[i]; }
-    long* Erase(long* position)
-    {
-        long* next = position + 1;
-        if (Finish != next)
-            memmove(position, next, (char*)Finish - (char*)next);
-        --Finish;
-        return position;
-    }
-};
-
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 struct C2DBoxI { long TLX, TLY, BRX, BRY; };
 struct CMap;
 struct CMapInfo {                                            // 0x48 bytes
@@ -146,7 +103,7 @@ class CWorldMap { public:
     CArray<CMapInfo>  Maps;                                  // +0x20
     CArray<CRegion>   Regions;                               // +0x2C
     unsigned char     _pad38[0x58];
-    CLongArray        LoadedMaps;                            // +0x90 (PDB +0xAC)
+    std::vector<long> LoadedMaps;                            // +0x90 (PDB +0xAC)
     long              LoadedRegion;                          // +0x9C (PDB +0xBC)
     unsigned char     _padA0[0x34];
     bool              RegionUnloading;                       // +0xD4 (PDB +0xF8)
@@ -167,7 +124,7 @@ void CWorldMap::UnloadRegion(long region, bool b)
         if (IsMapLoaded(map)) {
             Maps[map].Activated = false;
             CEngineManager::Get().SetMapAsUnloaded(map);
-            LoadedMaps.Erase(Find(LoadedMaps.Start, LoadedMaps.Finish, map, CIteratorTag()));
+            LoadedMaps.erase(std::find(LoadedMaps.begin(), LoadedMaps.end(), map));
             Maps[map].PMap.ReleaseData();
         }
     }

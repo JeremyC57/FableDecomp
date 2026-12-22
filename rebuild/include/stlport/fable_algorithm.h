@@ -186,6 +186,29 @@ template<class It,class T> inline It find(It first,It last,const T& value) {
     return __find(first,last,value,random_access_iterator_tag());
 }
 #endif
+#ifdef FABLE_RETAIL_STLP_REMOVE
+// Add-only opt-in (rows 0x006BC160 CRegion::RemoveMap and 0x008285D0 CRegionConnectionNode::SetAsConnectedToRegion): STLport 4.6 _algo.h
+// remove_copy and remove, both expanded in the caller; only find's __find is called. Needs FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH.
+template <class _InputIter,class _OutputIter,class _Tp>
+inline _OutputIter remove_copy(_InputIter __first,_InputIter __last,_OutputIter __result,const _Tp& __val) {
+    for ( ; __first != __last; ++__first)
+        if (!(*__first == __val)) {
+            *__result = *__first;
+            ++__result;
+        }
+    return __result;
+}
+template <class _ForwardIter,class _Tp>
+inline _ForwardIter remove(_ForwardIter __first,_ForwardIter __last,const _Tp& __val) {
+    __first = find(__first,__last,__val);
+    if (__first == __last)
+        return __first;
+    else {
+        _ForwardIter __next = __first;
+        return remove_copy(++__next,__last,__first,__val);
+    }
+}
+#endif
 #ifdef FABLE_RETAIL_STLP_FIND_INPUT_NOINLINE_FORWARDER
 // Opt-in (home 0x00655CDC and its caller 0x0064639C CDrawPerceivers::RemovePerceivingThing): STLport 4.6 _algobase.h find for a list iterator,
 // a `__fastcall` COMDAT visible to the caller and called out of line; it forwards to __find(input_iterator_tag) 0x0065575F,
