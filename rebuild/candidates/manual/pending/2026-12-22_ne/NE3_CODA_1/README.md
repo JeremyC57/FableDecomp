@@ -13,6 +13,10 @@
 **Edit.** CCoda3DSource.h and CCodaContext.h get one guarded declaration block each, CodaPositionApi.h two API declarations. The caller 0x00C4EA30 keeps its
 own name and model and calls the shared class. The caller 0x00C3D160 (claimed by lane LF2) still binds ?HasEntries@CSlot_00c3cb30@@QAE_NXZ for 0x00C3C980: unchanged. SetParams 0x00C41C40 keeps the inline bodies it already uses (FABLE_RETAIL_SOUND_POSITION_WRAPPERS).
 
+**Pick-any homes.** SetParams 0x00C41C40 (landed) emits copies of ten of the eleven setters from the inline bodies of CCoda3DSource.h. A strong setter
+row would have to be linked before it, so these ten rows now see the same inline bodies (FABLE_RETAIL_SOUND_POSITION_WRAPPERS) and emit the setter from a helper
+marked as scaffolding. Bytes as at HEAD; every copy in 0x00C41C40 is identical to its home.
+
 **Tests.** Unchanged: they link nothing of the row.
 
 | address | verdict | name | evidence |
@@ -33,8 +37,9 @@ own name and model and calls the shared class. The caller 0x00C3D160 (claimed by
 | 0x00C415E0 | descriptive | `?SetMacroFx@CCoda3DSource@@QAEXM@Z` | GameCODA 2.10 SDK CODAApi.lib: symbol with byte-identical body, no relocations |
 | 0x00C4EA30 | caller | `?ApplyVoiceBufferProperties@CEAXManager@@QAEJPAUCEAXVoice@@KKPAXK@Z` | caller, see Names |
 
-**For main to read.** RESIDUAL_OK.tsv has one line written by hand: the old self `?IsBetting@@YI_NPAVCTCTavernGame@@@Z` of 0x00C3C980 is still named in a comment
-of 0x00C2D8E0. The compiled object of that row references no symbol at all, so it is not a binder.
+**Copies.** Every draft object was checked for pick-any copies that differ from their retail home, with the corrected check (pk.sh from 2026-12-22 02:40 UTC on, which names the row's own function): 15 rows, none new.
+
+**Definers.** Every landed object that defines one of the new names was compiled and compared with its new home (gate step 6b beforehand): one object (0x00C41C40), ten names, all copies identical.
 
 ## Landing
 - Queue subject: `land: the eleven CCoda3DSource setters, CCodaObjectList::IsCreated and two CODA API wrappers take their GameCODA SDK names, 13 tracker moves (kit NE3_CODA_1)`

@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+006b5aa0	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	?erase@?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAEPAU?$pair@JM@2@PAU32@0@Z
+006c9de0	?Resize@CPersistContext_TransferableVector@@UAEXK@Z	?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z	?erase@COpinionDeedRecordVector@@QAEPAUCOpinionDeedRecord@@PAU2@0@Z	?erase@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEPAU?$pair@JPAVCOpinionDeed@@@2@PAU32@0@Z
+006c9de0	?Resize@CPersistContext_TransferableVector@@UAEXK@Z	?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z	?_M_fill_insert@COpinionDeedRecordVector@@QAEXPAUCOpinionDeedRecord@@KABU2@@Z	?_M_fill_insert@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXPAU?$pair@JPAVCOpinionDeed@@@2@IABU32@@Z
+007b5310	?Resize@CPersistContext_TransferableVector@@UAEXK@Z	?Resize@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEXJ@Z	?erase@CCrimeWaitingForBribeVector@@QAEPAVCCrimeWaitingForBribe@@PAV2@0@Z	?erase@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEPAVCCrimeWaitingForBribe@@PAV3@0@Z
+007b5310	?Resize@CPersistContext_TransferableVector@@UAEXK@Z	?Resize@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEXJ@Z	?_M_fill_insert@CCrimeWaitingForBribeVector@@QAEXPAVCCrimeWaitingForBribe@@KABV2@@Z	?_M_fill_insert@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXPAVCCrimeWaitingForBribe@@IABV3@@Z
+00a39550	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	?erase@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEPAU?$pair@KJ@2@PAU32@0@Z
+00a5e650	?OnDie@CTCInventoryItem@@QAEXXZ	??1CVertexStreamFormat@@UAE@XZ
+00ab3fb0	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	?erase@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEPAU_D3DVERTEXELEMENT9@@PAU3@0@Z
+00ae6430	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	?erase@?$vector@VC3DQuad2@@V?$allocator@VC3DQuad2@@@std@@@std@@QAEPAVC3DQuad2@@PAV3@0@Z
+00af70d0	?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	?ClearParentHandle@CParticle@NParticleEngine@@QAEXJ@Z
+00af7170	?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	?ClearParentHandle@CDecal@NParticleEngine@@QAEXJ@Z
+00f349b0	?Resize@CPersistContext_TransferableVector@@UAEXK@Z	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z	??0CDefRecord64@@QAE@XZ	??0CFeatDef@@QAE@XZ
+00f349b0	?Resize@CPersistContext_TransferableVector@@UAEXK@Z	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z	?resize@CDefRecordVector@@QAEXKABUCDefRecord64@@@Z	?resize@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@QAEXIABVCFeatDef@@@Z
