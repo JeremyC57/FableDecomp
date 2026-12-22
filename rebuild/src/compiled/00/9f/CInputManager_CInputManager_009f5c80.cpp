@@ -1,5 +1,5 @@
 // CInputManager::~CInputManager() -- destroy the package file, the loaded event packages, the joysticks, the keyboard and mouse and both event vectors in reverse order, then the CBaseClass base
-// Leaf: ??1CInputManager
+// Leaf: ??1CInputManager@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F5C80, length 240 bytes. Called by the deleting destructor 0x009F6FC0
 // (slot 0 of CInputManager's vtable 0x0129C79C) and 0x00A6003F; the catalog label
 // "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip" is propagated.
@@ -37,17 +37,14 @@ class CDiskFileWin32 : public CBaseClassNonCopyable { public:             // vta
     virtual void Close();                                   // 0x0099A920
 };
 
-struct SAllocatorTag { SAllocatorTag() { } };
-
 class CInputEventPackage;
-void __fastcall Destroy_009f6e00(CInputEventPackage* first, CInputEventPackage* last, const SAllocatorTag& allocator);   // 0x009F6E00
 
 class CJoystick;
 #include "engine/CCountedPointer.h"
 namespace std {
 struct __false_type { __false_type() { } };
 template <class _ForwardIterator>
-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x009F6750 (std::__destroy_aux<CCountedPointer<CJoystick>*>)
+void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x009F6750 (CCountedPointer<CJoystick>*), 0x009F6E00 (CInputEventPackage*)
 }
 
 template<class T> struct CRangeVector {                     // vector whose elements are destroyed by an out-of-line range helper
@@ -58,7 +55,7 @@ template<class T> struct CRangeVector {                     // vector whose elem
 struct CInputEventPackageVector : CRangeVector<CInputEventPackage> {
     ~CInputEventPackageVector()
     {
-        Destroy_009f6e00(_M_start, _M_finish, SAllocatorTag());
+        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
         if (_M_start)
             free(_M_start);
     }

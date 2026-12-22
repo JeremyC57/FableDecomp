@@ -1,0 +1,15 @@
+# leaf ?_M_insert_overflow@CPointPairVector@@QAEXPAU?$pair@VC3DVector@@V1@@@ABU2@ABU__false_type@@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@CPointPairVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@CPointPairVector@@QAEXPAU?$pair@VC3DVector@@V1@@@00@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0?$pair@VC3DVector@@V1@@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$pair@VC3DVector@@V1@@@@@QAEPAU?$pair@VC3DVector@@V1@@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@VC3DVector@@V1@@@@@QAEXPAU?$pair@VC3DVector@@V1@@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@VC3DVector@@V1@@@@@YAXPAU?$pair@VC3DVector@@V1@@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@@YAABIABI0@Z
+EQ	EQ	0076f780	a	strong	75	75	y	y	?__uninitialized_copy@@YIPAU?$pair@VC3DVector@@V1@@@PAU1@00ABU__false_type@@@Z
+EQ	EQ	0076f7d0	a	strong	68	68	y	y	?__uninitialized_fill_n@@YIPAU?$pair@VC3DVector@@V1@@@PAU1@IABU1@ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?_Destroy@@YAXPAU?$pair@VC3DVector@@V1@@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@CPointPairVector@@QAEXXZ

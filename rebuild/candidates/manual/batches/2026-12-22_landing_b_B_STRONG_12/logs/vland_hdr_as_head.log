@@ -1,0 +1,36 @@
+addr       parity           behav  name
+006d4970   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@J@2@ABU32@ABU__false_type@2@I_N@Z -> 006d4750 labelled 'STL::Vector8_string8::InsertGrow_006d4750'
+006d4970   RELOCATION_MATCH PASS   push_back
+009f69b0   RELOCATION_MATCH PASS   CInputEventPackage
+00a50bf0   RELOCATION_MATCH PASS   GetAllEvents
+
+WINS: 3
+  006d4970 RELOCATION_MATCH std::vector<std::pair<CCharString, long>>::?push_back@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXABU?$pair@VCCharString@@J@2@@Z
+  009f69b0 RELOCATION_MATCH CInputEventPackage::??0CInputEventPackage@@QAE@ABV0@@Z
+  00a50bf0 RELOCATION_MATCH C3DAnimationStats::?GetAllEvents@C3DAnimationStats@@QBEXAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+addr       parity           behav  name
+0076e4d0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveWeaponTrail (engine/CEnginePrimitiveWeaponTrail.h)
+0076e4d0   WARN SHARED_HEADER_AVAILABLE CTCWeaponTrail (engine/CTCWeaponTrail.h)
+0076e4d0   RELOCATION_MATCH PASS   GetLastWeaponTrailPoints
+009f6e00   RELOCATION_MATCH PASS   Destroy_009f6e00
+
+WINS: 2
+  0076e4d0 RELOCATION_MATCH CTCWeaponTrail::?GetLastWeaponTrailPoints@CTCWeaponTrail@@ABE_NAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@3@@Z
+  009f6e00 RELOCATION_MATCH _global::??$__destroy_aux@PAVCInputEventPackage@@@std@@YIXPAVCInputEventPackage@@0ABU__false_type@0@@Z
+addr       parity           behav  name
+009f5c80   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CMouse (engine/CMouse.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CKeyboard (engine/CKeyboard.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CChecksum (engine/CChecksum.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+009f5c80   WARN RELOC_NAME: ??$__destroy_aux@PAVCInputEventPackage@@@std@@YIXPAVCInputEventPackage@@0ABU__false_type@0@@Z -> 009f6e00 labelled '_global::Destroy_009f6e00'
+009f5c80   RELOCATION_MATCH PASS   ~CInputManager
+009f6ed0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCInputEventPackage@@PAV1@@std@@YIPAVCInputEventPackage@@PAV1@00ABU__false_type@0@@Z -> 009f6c00 labelled '_global::UninitCopy_Record48_009f6c00'
+009f6ed0   WARN RELOC_NAME: ??$__destroy_aux@PAVCInputEventPackage@@@std@@YIXPAVCInputEventPackage@@0ABU__false_type@0@@Z -> 009f6e00 labelled '_global::Destroy_009f6e00'
+009f6ed0   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 2
+  009f5c80 RELOCATION_MATCH CInputManager::??1CInputManager@@UAE@XZ
+  009f6ed0 RELOCATION_MATCH std::vector<CInputEventPackage>::?_M_insert_overflow@?$vector@VCInputEventPackage@@V?$allocator@VCInputEventPackage@@@std@@@std@@IAEXPAVCInputEventPackage@@ABV3@ABU__false_type@2@I_N@Z

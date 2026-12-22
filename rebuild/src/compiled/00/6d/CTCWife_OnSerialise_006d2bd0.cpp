@@ -20,6 +20,8 @@
 //   loop-invariant temporary is stored once. A declaration-only Transfer re-stores it every iteration (round 1's dl=8 residue).
 //   The body is the landed Transfer<bool> 0x004045C0 / Transfer<long> 0x00410BE0 / Transfer<float> 0x00410620 template, with the
 //   CPersistTraits<bool> / <float> TransferBinaryOut specialisations (WriteEBOOL 0x00993E30 / WriteFloat 0x00993EE0).
+// The growth function 0x006D4680 of the vector is declared only, as retail calls it: this object then holds no copy of it.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE

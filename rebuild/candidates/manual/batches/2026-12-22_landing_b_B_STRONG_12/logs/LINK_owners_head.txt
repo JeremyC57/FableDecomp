@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+009f6c90.obj : error LNK2005: "struct SElem * __fastcall std::__uninitialized_fill_n(struct SElem *,unsigned long,struct SElem const &,struct __false_type const &)" (?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z) already defined in 0076f7d0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_STRONG_12\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

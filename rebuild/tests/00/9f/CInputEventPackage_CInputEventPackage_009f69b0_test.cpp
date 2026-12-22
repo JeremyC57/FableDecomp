@@ -12,7 +12,8 @@ public:
     vector(const vector& __x);
 };
 }
-class CInputEvent { public: unsigned char _body[0x34]; };
+class CInputEvent { public: ~CInputEvent(); unsigned char _body[0x34]; };
+CInputEvent::~CInputEvent() { }   // referenced by the object's vector destructor
 static const void* g_copiedFrom = 0;
 template <> std::vector<CInputEvent, std::allocator<CInputEvent> >::vector(const vector& __x)
     : _M_start(__x._M_start), _M_finish(__x._M_finish), _M_end_of_storage(__x._M_end_of_storage) { g_copiedFrom = &__x; }

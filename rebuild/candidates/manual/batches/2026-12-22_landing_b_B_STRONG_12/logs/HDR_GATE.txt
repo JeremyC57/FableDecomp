@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/9f/CInputEventPackage_CInputEventPackage_009f69b0_test.cpp: 1 declarations added to the local model of CInputEvent, which has a shared header
+NOTE	rebuild/src/compiled/00/a5/STL_copy_00a55880.cpp: new local class _Const_traits (no shared header)
+NOTE	rebuild/src/compiled/00/a5/STL_copy_00a55880.cpp: new local class allocator (no shared header)

@@ -1,0 +1,6 @@
+??$_M_allocate_and_copy@PAU?$pair@VCCharString@@J@std@@@?$vector@U?$pair@VCCharString@@J@std@@U?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEPAU?$pair@VCCharString@@J@1@IPAU21@0@Z
+??0__false_type@std@@QAE@XZ
+?_M_set@?$vector@U?$pair@VCCharString@@J@std@@U?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@J@2@00@Z
+?allocate@?$allocator@U?$pair@VCCharString@@J@std@@@std@@QAEPAU?$pair@VCCharString@@J@2@I@Z
+?capacity@?$vector@U?$pair@VCCharString@@J@std@@U?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QBEIXZ
+?size@?$vector@U?$pair@VCCharString@@J@std@@U?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QBEIXZ

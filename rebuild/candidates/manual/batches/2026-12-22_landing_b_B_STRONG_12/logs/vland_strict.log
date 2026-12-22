@@ -1,0 +1,33 @@
+addr       parity           behav  name
+006d2bd0   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@J@2@ABU32@ABU__false_type@2@I_N@Z -> 006d4750 labelled 'STL::Vector8_string8::InsertGrow_006d4750'
+006d2bd0   RELOCATION_MATCH PASS   OnSerialise
+006d4750   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@J@std@@IU12@@std@@YIPAU?$pair@VCCharString@@J@0@PAU10@IABU10@ABU__false_type@0@@Z -> 006d37b0 labelled '_global::UninitFillN_SPairCSecond_0099ec30Long_006d37b0'
+006d4750   RELOCATION_MATCH PASS   InsertGrow_006d4750
+007700d0   RELOCATION_MATCH PASS   _M_insert_overflow
+009f6fe0   RELOCATION_MATCH PASS   PushBack_CElement48_009f69b0_009f6fe0
+
+WINS: 4
+  006d2bd0 RELOCATION_MATCH CTCWife::?OnSerialise@CTCWife@@UAEXAAVCPersistContext@@_N@Z
+  006d4750 RELOCATION_MATCH STL::Vector8_string8::?_M_insert_overflow@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@J@2@ABU32@ABU__false_type@2@I_N@Z
+  007700d0 RELOCATION_MATCH std::vector<pair<C3DVector,C3DVector> >::?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@V1@@2@ABU32@ABU__false_type@2@I_N@Z
+  009f6fe0 RELOCATION_MATCH _global::?push_back@?$vector@VCInputEventPackage@@V?$allocator@VCInputEventPackage@@@std@@@std@@QAEXABVCInputEventPackage@@@Z
+addr       parity           behav  name
+006d37b0   RELOCATION_MATCH PASS   UninitFillN_SPairCSecond_0099ec30Long_006d37b0
+0076f780   MATCH            PASS   __uninitialized_copy
+009f6c00   RELOCATION_MATCH PASS   UninitCopy_Record48_009f6c00
+00a55880   RELOCATION_MATCH PASS   __copy
+
+WINS: 4
+  006d37b0 RELOCATION_MATCH _global::??$__uninitialized_fill_n@PAU?$pair@VCCharString@@J@std@@IU12@@std@@YIPAU?$pair@VCCharString@@J@0@PAU10@IABU10@ABU__false_type@0@@Z
+  0076f780 MATCH std::??$__uninitialized_copy@PAU?$pair@VC3DVector@@V1@@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@V1@@0@PAU10@00ABU__false_type@0@@Z
+  009f6c00 RELOCATION_MATCH _global::??$__uninitialized_copy@PAVCInputEventPackage@@PAV1@@std@@YIPAVCInputEventPackage@@PAV1@00ABU__false_type@0@@Z
+  00a55880 RELOCATION_MATCH std::??$__copy@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@std@@V?$back_insert_iterator@V?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@2@H@std@@YI?AV?$back_insert_iterator@V?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@0@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@0@0V10@ABUinput_iterator_tag@0@PAH@Z
+addr       parity           behav  name
+006d4680   RELOCATION_MATCH PASS   reserve
+0076f7d0   MATCH            PASS   __uninitialized_fill_n
+009f6c90   RELOCATION_MATCH PASS   __uninitialized_fill_n
+
+WINS: 3
+  006d4680 RELOCATION_MATCH std::vector<pair<CCharString,long> >::?reserve@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z
+  0076f7d0 MATCH std::??$__uninitialized_fill_n@PAU?$pair@VC3DVector@@V1@@std@@IU12@@std@@YIPAU?$pair@VC3DVector@@V1@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  009f6c90 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCInputEventPackage@@IV1@@std@@YIPAVCInputEventPackage@@PAV1@IABV1@ABU__false_type@0@@Z

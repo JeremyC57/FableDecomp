@@ -1,0 +1,10 @@
+??$DestroyRange@VCInputEvent@@@@YAXPAVCInputEvent@@0@Z
+??0SAllocatorTag@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1?$scoped_ptr@VCKeyboard@@@@QAE@XZ
+??1?$scoped_ptr@VCMouse@@@@QAE@XZ
+??1CInputEventPackageVector@@QAE@XZ
+??1CInputEventVector@@QAE@XZ
+??1CJoystickPointerVector@@QAE@XZ
+??_GCDiskFileWin32@@UAEPAXI@Z
+??_GCInputEvent@@QAEPAXI@Z

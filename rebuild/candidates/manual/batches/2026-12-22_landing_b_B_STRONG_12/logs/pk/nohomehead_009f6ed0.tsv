@@ -1,0 +1,9 @@
+??$max@I@@YAABIABI0@Z
+??0__false_type@@QAE@XZ
+??_GCInputEventPackage@@QAEPAXI@Z
+?_Destroy@@YAXPAVCInputEventPackage@@0@Z
+?_M_clear@CInputEventPackageVector@@QAEXXZ
+?_M_set@CInputEventPackageVector@@QAEXPAVCInputEventPackage@@00@Z
+?allocate@?$allocator@VCInputEventPackage@@@@QAEPAVCInputEventPackage@@I@Z
+?deallocate@?$allocator@VCInputEventPackage@@@@QAEXPAVCInputEventPackage@@I@Z
+?size@CInputEventPackageVector@@QBEIXZ

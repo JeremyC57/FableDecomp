@@ -1,0 +1,3 @@
+009f6c00	?__uninitialized_copy@@YIPAVCInputEventPackage@@PAV1@00ABU__false_type@@@Z
+009f6c90	?__uninitialized_fill_n@@YIPAVCInputEventPackage@@PAV1@IABV1@ABU__false_type@@@Z
+009f6e00	?__destroy_aux@@YIXPAVCInputEventPackage@@0ABU__false_type@@@Z

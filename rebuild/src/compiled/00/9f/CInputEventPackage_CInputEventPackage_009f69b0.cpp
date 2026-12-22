@@ -1,5 +1,6 @@
 // CInputEventPackage::CInputEventPackage(const CInputEventPackage&) -- memberwise copy construction of a recorded input
 //   package: the Events vector (its out-of-line copy constructor), TimeStamp, the 16-byte Checksum, MousePos, JoystickPos
+// Leaf: ??0CInputEventPackage@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F69B0, length 79 bytes, `ret 4`, returns this.
 // Identity: Ego_r.pdb CInputEventPackage = {vector<CInputEvent> Events, long TimeStamp, CChecksum Checksum (16 bytes),
 //   C2DVector MousePos, C2DVector JoystickPos} -- with the retail 12-byte vector exactly the +0 / +0xC / +0x10 / +0x20 /
@@ -10,46 +11,14 @@
 //   instantiates _Construct<CInputEventPackage, const CInputEventPackage&>. So this is the copy constructor, not the
 //   catalog's "CDefWithRecords_009f69b0::operator=" or the manifest's CAugmentationDef::operator=. FINDINGS chunk 414.
 // Callees: vector<CInputEvent>::vector(const vector&) 0x009F66A0.
-// Shape: the 16-byte Checksum is a plain four-dword POD member: its compiler-generated copy is the `lea ecx,[edi+10h] ;
-//   lea edx,[esi+10h]` pair with four dword moves; the two C2DVectors (user memberwise copy constructor) copy as straight
-//   dword moves.
-// Leaf: ??0CInputEventPackage@@QAE@ABV0@@Z
-namespace std {
-template <class _Tp> class allocator { };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
-public:
-    _Tp* _M_start;                              // +0x00
-    _Tp* _M_finish;                             // +0x04
-    _Tp* _M_end_of_storage;                     // +0x08
-    vector(const vector& __x);                  // 0x009F66A0 for vector<CInputEvent>
-};
-}
-
-class CInputEvent { public: unsigned char _body[0x34]; };   // retail 0x34-byte element
-
-class CChecksum { public:                              // 16-byte POD
-    unsigned long Word0, Word1, Word2, Word3;
-};
-
-class C2DVector {
-public:
-    float X;
-    float Y;
-    C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) { }
-};
-
-class CInputEventPackage {
-public:
-    std::vector<CInputEvent> Events;            // +0x00
-    long                     TimeStamp;         // +0x0C
-    CChecksum                Checksum;          // +0x10
-    C2DVector                MousePos;          // +0x20
-    C2DVector                JoystickPos;       // +0x28
-    CInputEventPackage(const CInputEventPackage& other);
-};
-
-CInputEventPackage::CInputEventPackage(const CInputEventPackage& other)
-    : Events(other.Events), TimeStamp(other.TimeStamp), Checksum(other.Checksum), MousePos(other.MousePos),
-      JoystickPos(other.JoystickPos)
-{
-}
+// Form: the implicit copy constructor of the shared class (both PDBs flag it as compiler-generated).
+#define FABLE_RETAIL_CINPUTEVENT_COPY
+#define FABLE_RETAIL_CINPUTEVENTPACKAGE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "engine/CInputEventPackage.h"
+#include "stlport/fable_containers.h"
+// scaffolding, not retail: this instantiation only makes the compiler emit the constructor
+template void std::_Construct<CInputEventPackage, CInputEventPackage>(CInputEventPackage*, const CInputEventPackage&);

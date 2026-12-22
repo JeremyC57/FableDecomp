@@ -1,0 +1,1 @@
+009f6c90.obj : error LNK2005: "struct SElem * __fastcall std::__uninitialized_fill_n(struct SElem *,unsigned long,struct SElem const &,struct __false_type const &)" (?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z) already defined in 0076f7d0.obj

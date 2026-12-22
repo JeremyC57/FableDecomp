@@ -1,0 +1,5 @@
+# leaf ?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord14@FableCopy_0076f780@@@FableCopy_0076f780@@PBU23@0PAU23@ABU__false_type@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@FableCopy_0076f780@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0SRecord14@FableCopy_0076f780@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0?$pair@JUSRecord14@FableCopy_0076f780@@@FableCopy_0076f780@@QAE@ABU01@@Z

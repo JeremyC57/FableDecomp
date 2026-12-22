@@ -1,0 +1,7 @@
+selection	2	2	same
+size	106	106	same
+value	0	0	same
+bytes	22f9b6458f508f202d33e7c9957e29f8a6282d6b	22f9b6458f508f202d33e7c9957e29f8a6282d6b	same
+relocs	1	1	same
+  reloc	+1b	type 20	??0?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

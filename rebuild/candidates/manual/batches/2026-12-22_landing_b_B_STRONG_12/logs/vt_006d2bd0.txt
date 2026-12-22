@@ -1,0 +1,5 @@
+006d2bd0.obj ??_7?$CPersistContext_TransferableComponent@J@@6B@ retail 0122df38 slots 2 OK notes 0
+006d2bd0.obj ??_7?$CPersistContext_TransferableComponent@M@@6B@ retail 0122dfe0 slots 2 OK notes 0
+006d2bd0.obj ??_7?$CPersistContext_TransferableComponent@_N@@6B@ retail 0122d6c4 slots 2 OK notes 0
+006d2bd0.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 OK

@@ -1,0 +1,11 @@
+??$_Destroy@U?$pair@VC3DVector@@V1@@@@@YAXPAU?$pair@VC3DVector@@V1@@@@Z
+??$max@I@@YAABIABI0@Z
+??0?$pair@VC3DVector@@V1@@@QAE@ABU0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0__false_type@@QAE@XZ
+?_Destroy@@YAXPAU?$pair@VC3DVector@@V1@@@0@Z
+?_M_clear@CPointPairVector@@QAEXXZ
+?_M_set@CPointPairVector@@QAEXPAU?$pair@VC3DVector@@V1@@@00@Z
+?allocate@?$allocator@U?$pair@VC3DVector@@V1@@@@@QAEPAU?$pair@VC3DVector@@V1@@@I@Z
+?deallocate@?$allocator@U?$pair@VC3DVector@@V1@@@@@QAEXPAU?$pair@VC3DVector@@V1@@@I@Z
+?size@CPointPairVector@@QBEIXZ

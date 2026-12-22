@@ -1,0 +1,12 @@
+??$_Construct@VCInputEventPackage@@V1@@std@@YAXPAVCInputEventPackage@@ABV1@@Z
+??$_Destroy@PAVCInputEvent@@@std@@YAXPAVCInputEvent@@0@Z
+??$_Destroy@VCInputEvent@@@std@@YAXPAVCInputEvent@@@Z
+??$__destroy@PAVCInputEvent@@V1@@std@@YAXPAVCInputEvent@@00@Z
+??$__destroy_aux@PAVCInputEvent@@@std@@YIXPAVCInputEvent@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCInputEvent@@V1@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+??1?$allocator@VCInputEvent@@@std@@QAE@XZ
+??1?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+??_GCInputEvent@@QAEPAXI@Z
+?deallocate@?$allocator@VCInputEvent@@@std@@QAEXPAVCInputEvent@@I@Z

@@ -18,6 +18,9 @@
 //   _uninitialized.h false_type loops). With all three visible c2 knows the pair temporary's address is never captured, so the
 //   in-place copy of the 24-byte temporary pipelines its loads one store ahead (0x0076E569..0x0076E58F) as in retail; with the
 //   two helpers declared only, fill_n may keep `&x` and every store orders the next load (6 paired lines).
+// The STLport helpers are out of line, as retail calls them; the object's copy of _M_insert_overflow then equals its home 0x007700D0.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #define FABLE_RETAIL_STLP_UNINIT_OUTOFLINE
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
