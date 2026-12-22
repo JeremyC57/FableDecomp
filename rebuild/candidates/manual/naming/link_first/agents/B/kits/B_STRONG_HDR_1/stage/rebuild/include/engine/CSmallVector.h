@@ -1,0 +1,104 @@
+#ifndef FABLE_ENGINE_CSMALLVECTOR_H
+#define FABLE_ENGINE_CSMALLVECTOR_H
+// NEW shared header (AUTH22, 2026-11-22; first user row 0x0066B370 CTCSoundPlayer::PlayAllSoundEvents).
+// CSmallVector<T,N>: a GLOBAL template in both debug PDBs (FableWin.pdb ?begin@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEPAVCEvent@NAnimationEvents@@XZ,
+// ?end@.., ?size@..QBEJXZ, ?empty@.., ?erase@.., ?resize@..QAEXJABVCEvent@NAnimationEvents@@@Z; Ego_d.pdb TPI
+// `CSmallVector<NAnimationEvents::CEvent,32>`, sizeof 8: protected Start +0x00 (T*), Size +0x04 (int)). The landed rows of the
+// animation-events TU model it locally with the same two members (0x006F9820, 0x006FADE0 resize).
+// Only the members the first user needs. Bodies: inline in retail. The destructor's body is INFERRED from its expansion
+// (0x0066BA0B..0x0066BA24: `test eax,eax ; je ; push eax ; call operator delete[] 0x00BFEB1C ; add esp,4`, then Start = 0, Size = 0);
+// begin / end are the pointer pair (0x0066B70B `mov eax,[Start]`, 0x0066B715 `lea ecx,[eax+Size*8]`).
+#include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+#define FABLE_CSMALLVECTOR_SCHAR_SIZE_APPLIED   // read by engine/CThingComponentSet.h (include-order guard)
+#endif
+#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+void* __cdecl operator new[](unsigned int);                             // 0x00BFEB22 (MSVCR71 ??_U@YAPAXI@Z)
+#endif
+void __cdecl operator delete[](void*);                                  // 0x00BFEB1C (MSVCR71 ??_V@YAXPAX@Z)
+template <class T, long N> class CSmallVector {
+public:
+    CSmallVector() : Start(0), Size(0) { }
+#ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+    CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
+#else
+    CSmallVector(const CSmallVector&);
+#endif
+    CSmallVector& operator=(const CSmallVector& other) { if (&other != this) Copy(other); return *this; }
+#ifndef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+protected:
+    void Copy(const CSmallVector& other);
+#endif
+public:
+#endif
+    ~CSmallVector() { delete [] Start; Start = 0; Size = 0; }
+    T* begin() { return Start; }
+    T* end() { return Start + Size; }
+#ifdef FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
+    // Opt-in (agent BEH18 request, 2026-12-06, row 0x004CA930 CThing::CreateFromDef): FableWin.pdb (one PDB set)
+    // ?size@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEJXZ and ??A?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEABVCEntry@CThingComponentSet@@K@Z,
+    // inline in retail (0x004CA965 `movsx eax,byte ptr [esi+3Dh]`, 0x004CA984 `mov ecx,[esi+39h] ; mov edx,[ecx+edi]`). Members only: no layout change.
+#ifdef FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
+    const T* begin() const { return Start; }
+    const T* end() const { return Start + Size; }
+#endif
+    long size() const { return Size; }
+    const T& operator[](unsigned long index) const { return Start[index]; }
+#endif
+#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+    // Opt-in (row 0x006F9F90 NAnimationEvents::CManager::LoadBinary): FableWin.pdb ?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@
+    // QAEXJABVCEvent@NAnimationEvents@@@Z, the body of the landed row 0x006FADE0, visible but kept out of line: retail calls it, and VC7.1
+    // then knows that neither the vector's nor the default event's address is kept. Members only, no layout change.
+#ifdef _MSC_VER
+    __declspec(noinline)
+#endif
+    void resize(long n, const T& fill) {
+        if (n > 0) {
+            T* next = new T[n];
+            for (int i = 0; i < Min(n, GetSize()); ++i)
+                next[i] = Start[i];
+            int extra = n - Size;
+            if (extra <= 0x7fffffff) {
+                if (extra > 0)
+                    for (int j = 0; j < n - Size; ++j)
+                        next[Size + j] = fill;
+                Clear();
+                Start = next;
+                Size = n;
+            }
+        }
+        else
+            Clear();
+    }
+    T& operator[](unsigned long index) { return Start[index]; }
+protected:
+    // FableWin.pdb ?Clear@..IAEXXZ, ?Allocate@..IAEXK@Z (retail 0x006FB110), ?Copy@..IAEXABV1@@Z (0x006FB5C0): the landed bodies.
+    // GetSize and Min: descriptive, the spellings of the landed row 0x006FADE0.
+    long GetSize() const { return Size; }
+    static const long& Min(const long& a, const long& b) { return a < b ? a : b; }
+    void Clear() { delete[] Start; Start = 0; Size = 0; }
+    void Allocate(unsigned long n) { Clear(); Start = new T[n]; Size = n; }
+#ifdef _MSC_VER
+    __declspec(noinline)
+#endif
+    void Copy(const CSmallVector& other) {
+        Allocate(other.Size);
+        for (unsigned long i = 0; i < other.Size; ++i)
+            Start[i] = other.Start[i];
+    }
+public:
+#endif
+protected:
+    T*  Start;                                                           // +0x00
+#ifdef FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+    // Opt-in (agent DEF12, 2026-12-06, row 0x006772D0 CThingBaseDef::CThingBaseDef via engine/CThingComponentSet.h): Ego_r.pdb types Size as
+    // `signed char` in every N=8 instantiation (CSmallVector<CThingComponentSet::CEntry,8>, <CCharString,8>, <CANavQuadTreeNode const *,8>; packed,
+    // sizeof 8) and `int` only in CSmallVector<NAnimationEvents::CEvent,32>. Retail 0x006772D0 inlines the ctor as `mov [esi+39h],eax ;
+    // mov [esi+3Dh],al` (Start dword, Size byte). Same offsets and sizeof 8; for a TU whose instantiations are all N=8.
+    signed char Size;                                                    // +0x04
+#else
+    int Size;                                                            // +0x04
+#endif
+};
+#endif // FABLE_ENGINE_CSMALLVECTOR_H
