@@ -1,0 +1,332 @@
+diff --git a/rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp b/rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp
+index 1a3d62e916..6d6b5ad94a 100644
+--- a/rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp
++++ b/rebuild/src/compiled/00/47/CPersistContext_TransferMap_00475026.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext::TransferMap<CCharString, long>(const char* name, map<CCharString, long>& map, const long& defaultValue) -- transfer a string-keyed long map in the context's mode: text load ("name[key] value;" entries parsed from a copy of the parser, inserted, the consumed text cleaned), text save (one "name[key] value;\r\n" line per entry), binary load/save through the stream helpers, or clear
+-// Leaf: TransferMap
++// Leaf: ??$TransferMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00475026, 838 bytes, `ret 0Ch` (/Os, ebp frame).
+ // Callees: CPersistContext::CheckCRC 0x00404500, CCharString() 0x0099E4B0 / (const char*, long) 0x0099EBF0 / copy 0x0099EC30 /
+ //   dtor 0x0099EAE0 / operator+=(const char*) 0x0099F100, CStringParser copy 0x0046381B / dtor 0x004047A0 / SkipPastWholeString
+@@ -24,6 +24,11 @@
+ // Callee (DEF77, as DEF56 did in the sibling 0x00463334): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind
+ //   ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z, witness 0x00595222); called through stlport/fable_map.h
+ //   (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up, untabled ?_M_increment@@YAPAUSMapNode@@PAU1@@Z. Bytes unchanged.
++// Naming (2026-12-22, kit B_TREE_BOUNDS_2): the self was ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z on a local map model; the parameter is the shared std::map now.
++// Loop step: _M_increment 0x004292C0 is called directly, as the row did before. `++it` would leave an unused size-code copy of the iterator operator++
++//   here (it calls _M_increment), and its home 0x0050DEA0 is speed code with the walk expanded.
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY      // erase(const K&) declared only
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE          // clear() declared only
+ #define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
+ #include "fable_compiler.h"
+ #pragma optimize("y", off)
+@@ -97,31 +102,7 @@ template <class T> struct CPersistTraits {
+ // Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
+ //   the value pushed by reference). Was the free stand-in `TransferOutLong_009e2560`; bytes unchanged.
+ 
+-struct SMapNode {                                      // STLport _Rb_tree_node<pair<const CCharString, long> >
+-    long        _M_color;                              // +0x00
+-    SMapNode*   _M_parent;                             // +0x04
+-    SMapNode*   _M_left;                               // +0x08 (in the header: leftmost)
+-    SMapNode*   _M_right;                              // +0x0c
+-    CCharString first;                                 // +0x10
+-    long        second;                                // +0x14
+-};
+ #include "stlport/fable_map.h"
+-struct CStringLongPair {
+-    CCharString first;
+-    long        second;
+-    CStringLongPair(const CCharString& key, const long& value) : first(key), second(value) { }
+-};
+-struct CStringLongInsertResult {                       // pair<iterator, bool> (non-POD: returned through a hidden pointer)
+-    SMapNode* _M_node;
+-    bool      second;
+-    CStringLongInsertResult() { }
+-};
+-struct CStringLongMap {                                // STLport map<CCharString, long>
+-    SMapNode* _M_header;                               // +0x00
+-    unsigned long erase(const CCharString& key);       // 0x0047536C
+-    CStringLongInsertResult insert(const CStringLongPair& value);   // 0x00431606
+-    void clear();                                      // 0x0043027A
+-};
+ class CMemoryDataInputStream;
+ class CDataOutputStream;
+ // Naming (DEF77, T3 nf291 entries 41 / 42): the binary map writer 0x004314C8 and reader 0x0043151D under their Ego_r.pdb + FableWin.pdb spellings
+@@ -129,8 +110,6 @@ class CDataOutputStream;
+ //   ??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
+ //   (the declarations of engine/CPersistContext.h and of the landed witness 0x00431493; __fastcall: stream ecx, map edx). Were the free stand-ins
+ //   TransferMapOut_004314c8(CDataOutputStream*, CStringLongMap&) / TransferMapIn_0043151d(CMemoryDataInputStream*, CStringLongMap&); bytes unchanged.
+-//   The row keeps its local map model CStringLongMap (its erase / insert / clear callees are still model spellings): the two calls pass it as
+-//   the std::map it models (reference cast, no code).
+ typedef std::map<CCharString, long, std::less<CCharString>, std::allocator<std::pair<const CCharString, long> > > CStringLongStdMap;
+ template <class V, class K, class C> void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& is, std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);          // 0x0043151D for <long, CCharString, less>
+ template <class V, class K, class C> void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& os, const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);   // 0x004314C8
+@@ -156,16 +135,16 @@ class CPersistContext { public:
+     void PersistError(const CStringParser& parser, const CCharString& message) const;   // 0x009BAA90
+     void SetAsFoundItem();                                // 0x009BAB40
+     protected: void CleanOutLine(long start, long end); public:   // 0x009BB0D0
+-    void TransferMap(const char* name, CStringLongMap& map, const long& defaultValue);
++    template <class V, class K> void TransferMap(const char* name, std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V> > >& map, const V& defaultValue);
+ };
+ 
+-void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const long& defaultValue)
++template <> void CPersistContext::TransferMap<long, CCharString>(const char* name, CStringLongStdMap& map, const long& defaultValue)
+ {
+     CheckCRC(name);
+     CPersistTraits<CCharString> keyTraits;
+     switch (Mode) {
+     case 1:
+-        for (SMapNode* it = map._M_header->_M_left; it != map._M_header; it = (SMapNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)it)) {
++        for (CStringLongStdMap::iterator it = map.begin(); it._M_node != map.end()._M_node; it._M_node = std::_Rb_global<bool>::_M_increment(it._M_node)) {
+             *PStringToSaveTo += name;
+             *PStringToSaveTo += "[";
+             keyTraits.TransferOut(*this, *PStringToSaveTo, it->first);
+@@ -176,10 +155,10 @@ void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const l
+         }
+         return;
+     case 2:
+-        GFSerialiseMapBinaryIn(*PLoadStream, reinterpret_cast<CStringLongStdMap&>(map));
++        GFSerialiseMapBinaryIn(*PLoadStream, map);
+         return;
+     case 3:
+-        GFSerialiseMapBinaryOut(*PSaveStream, reinterpret_cast<const CStringLongStdMap&>(map));
++        GFSerialiseMapBinaryOut(*PSaveStream, map);
+         return;
+     case 4:
+         map.clear();
+@@ -198,7 +177,7 @@ void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const l
+                     CPersistTraitsSLONG::TransferIn(*this, parser, value);
+                     SetAsFoundItem();
+                     map.erase(key);
+-                    map.insert(CStringLongPair(key, value));
++                    map.insert(std::pair<const CCharString, long>(key, value));
+                     if (parser.ReadAsSymbol() == ";")
+                         CleanOutLine(start, parser.CursorPos.StringPos);
+                     else
+@@ -211,4 +190,4 @@ void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const l
+         return;
+     }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4c/CBulletTimeManager_RemoveBulletTimeSlowdownMultiplier_004c6140.cpp b/rebuild/src/compiled/00/4c/CBulletTimeManager_RemoveBulletTimeSlowdownMultiplier_004c6140.cpp
+index 58f251586c..b7d988134e 100644
+--- a/rebuild/src/compiled/00/4c/CBulletTimeManager_RemoveBulletTimeSlowdownMultiplier_004c6140.cpp
++++ b/rebuild/src/compiled/00/4c/CBulletTimeManager_RemoveBulletTimeSlowdownMultiplier_004c6140.cpp
+@@ -13,8 +13,7 @@
+ //   over a local CMultiplierRequestMap stand-in).
+ #define FABLE_RETAIL_STLP_MAP_EMPTY
+ #define FABLE_RETAIL_STLP_SET_EMPTY
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x004C6B60 declared only: no copies of it or of the range erase 0x004C6810 here
+ #define FABLE_RETAIL_CBULLETTIMEMANAGER
+ #define FABLE_RETAIL_CBULLETTIMEMANAGER_INTERPOLATE
+ #define FABLE_RETAIL_CBULLETTIMEMANAGER_REMOVESLOWDOWN
+diff --git a/rebuild/src/compiled/00/58/CTCHaste_UnsetActionSpeedMultiplier_0058148d.cpp b/rebuild/src/compiled/00/58/CTCHaste_UnsetActionSpeedMultiplier_0058148d.cpp
+index 0cc7cfb119..ad60109e69 100644
+--- a/rebuild/src/compiled/00/58/CTCHaste_UnsetActionSpeedMultiplier_0058148d.cpp
++++ b/rebuild/src/compiled/00/58/CTCHaste_UnsetActionSpeedMultiplier_0058148d.cpp
+@@ -13,8 +13,7 @@
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCHASTE
+ #define FABLE_RETAIL_CTCHASTE_UNSET
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x0058119B declared only: no copies of it or of the range erase 0x00580658 here
+ #include "fable_compiler.h"
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_CalculateArmorValues_005b4eba.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_CalculateArmorValues_005b4eba.cpp
+index f8e8e56bdd..5f921a139b 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_CalculateArmorValues_005b4eba.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_CalculateArmorValues_005b4eba.cpp
+@@ -25,8 +25,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_SET
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x005BBB34 declared only: no copies of it or of the range erase 0x005BB102 here
+ #define FABLE_RETAIL_STLP_TREE_CONSTFIND
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+ #include "fable_string.h"
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetCurrentTotalArmorValue_005b4a95.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetCurrentTotalArmorValue_005b4a95.cpp
+index 675ec79808..51be16d08e 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetCurrentTotalArmorValue_005b4a95.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetCurrentTotalArmorValue_005b4a95.cpp
+@@ -33,8 +33,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_SET
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x005BBB34 declared only: no copies of it or of the range erase 0x005BB102 here
+ #define FABLE_RETAIL_STLP_TREE_CONSTFIND
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+ #include "fable_string.h"
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_RefreshWeaponDescriptions_005cacb9.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_RefreshWeaponDescriptions_005cacb9.cpp
+index e10029600c..8ae0bf713f 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_RefreshWeaponDescriptions_005cacb9.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_RefreshWeaponDescriptions_005cacb9.cpp
+@@ -34,6 +34,7 @@
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+ #define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_POSTINC   // STLport iterator operator++(int): without it `erase(first++)` falls back to prefix ++ (C4620)
+ #define FABLE_RETAIL_CTCINVENTORYBASE
+ #define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossipFactions_008aa510.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossipFactions_008aa510.cpp
+index 3fce806c1d..96c8fff44e 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossipFactions_008aa510.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossipFactions_008aa510.cpp
+@@ -15,8 +15,7 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_MAPS
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+-#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x008AE420 declared only: no copies of it or of the range erase 0x008AE380 here
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCAIScratchpad.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossipVillages_008aa2b0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossipVillages_008aa2b0.cpp
+index fd0e47aa90..fbfbb11bd0 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossipVillages_008aa2b0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossipVillages_008aa2b0.cpp
+@@ -15,8 +15,7 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_MAPS
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+-#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x008AE420 declared only: no copies of it or of the range erase 0x008AE380 here
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCAIScratchpad.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossip_008aa050.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossip_008aa050.cpp
+index 0e286803d0..9ece073133 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossip_008aa050.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveGossip_008aa050.cpp
+@@ -5,7 +5,7 @@
+ // agentNF57 (q10430): Ego_r.pdb 0x008E90A0 / FableWin.pdb 0x02AC53D0 ?RemoveGossip@CGameScriptInterface@@UAEXVCCharString@@@Z; the body is
+ //   CTCAIScratchpad::RemoveGossip (FableWin ?RemoveGossip@CTCAIScratchpad@@SIXVCCharString@@@Z) inline: the key copy, then the out-of-line
+ //   map<CCharString, vector<CCharString> >::erase(const key&) 0x008AE420 on CTCAIScratchpad::Gossip 0x013BAE44 (the ClearGossip 0x008AA010
+-//   include set, plus the STLport erase-by-key bodies FABLE_RETAIL_STLP_TREE_ERASE_KEY). Was a free __fastcall stand-in over a local
++//   include set, plus the declared-only erase by key FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY). Was a free __fastcall stand-in over a local
+ //   Gossip g_gossipObj / GString model.
+ // Callees: CCharString(const CCharString&) 0x0099EC30 / ~CCharString 0x0099EAE0, map::erase(const key&) 0x008AE420.
+ #include "fable_compiler.h"
+@@ -16,8 +16,7 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_MAPS
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+-#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x008AE420 declared only: no copies of it or of the range erase 0x008AE380 here
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCAIScratchpad.h"
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveRumourCategory_008a9e00.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveRumourCategory_008a9e00.cpp
+index e51cb88621..0a1de91b9d 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveRumourCategory_008a9e00.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_RemoveRumourCategory_008a9e00.cpp
+@@ -6,7 +6,7 @@
+ //   0x008AE420 on CTCAIScratchpad::Gossip 0x013BAE44, as the landed RemoveGossip 0x008AA050 (NF57). Was a free __fastcall stand-in
+ //   (CGameScriptInterface_RemoveRumourCategory) over local Cat / Mgr models and the cast address 0x13BAE44.
+ // Callees: CCharString(const CCharString&) 0x0099EC30 / ~CCharString 0x0099EAE0, map::erase(const key&) 0x008AE420.
+-// Model: NF57's 0x008AA050 include set (shared STLport containers / map with FABLE_RETAIL_STLP_TREE_ERASE_KEY, the retail CTCAIScratchpad
++// Model: NF57's 0x008AA050 include set (shared STLport containers / map with FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY, the retail CTCAIScratchpad
+ //   gossip maps, the retail CGameScriptInterface).
+ #include "fable_compiler.h"
+ #include "rebuild_abi.h"
+@@ -16,8 +16,7 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_MAPS
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+-#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x008AE420 declared only: no copies of it or of the range erase 0x008AE380 here
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCAIScratchpad.h"
+ #define FABLE_RETAIL_NSCRIPT
+diff --git a/rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae380.cpp b/rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae380.cpp
+index a3cd742dac..f1a5e62cb3 100644
+--- a/rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae380.cpp
++++ b/rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae380.cpp
+@@ -1,6 +1,7 @@
+ // std::_Rb_tree<CCharString, pair<const CCharString, vector<CCharString> >, ...>::erase(iterator first, iterator last) -- STLport map range erase: clear() when the range is the whole tree, else erase node by node
+-// Leaf: ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@@std@@@std@@@2@@2@0@Z
++// Leaf: ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AE380, 153 bytes, thiscall, `ret 8` (two iterators by value).
++// Naming (2026-12-22, kit B_TREE_BOUNDS_2): the self spelled vector<CCharString> without its allocator argument; the callers' std::vector has it.
+ // Identity: the manifest's "std::map::_Erase_range" is descriptive. The only caller is 0x008AE420 (this tree's
+ //   erase(const key&): equal_range + erase(first, last)), the CTCAIScratchpad gossip maps' tree
+ //   (map<CCharString, vector<CCharString> >; landed operator[] 0x007AEBE0, _M_erase 0x007AE0E0).
+@@ -51,7 +52,7 @@ public:
+     }
+ };
+ 
+-template <class _Tp> class vector : public _Vector_base<_Tp> {
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp> {
+ public:
+     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+ };
+@@ -175,4 +176,4 @@ void _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::erase(iterator __fir
+ typedef pair<const CCharString, vector<CCharString> > _GossipValue;
+ template void _Rb_tree<CCharString, _GossipValue, _Select1st<_GossipValue>, less<CCharString> >::erase(iterator, iterator);
+ 
+-} // namespace std
+\ No newline at end of file
++} // namespace std
+diff --git a/rebuild/src/compiled/00/9d/CBankFileAsyncData_Abort_009d6350.cpp b/rebuild/src/compiled/00/9d/CBankFileAsyncData_Abort_009d6350.cpp
+index ba7b221860..e90f520833 100644
+--- a/rebuild/src/compiled/00/9d/CBankFileAsyncData_Abort_009d6350.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsyncData_Abort_009d6350.cpp
+@@ -20,8 +20,7 @@
+ #define FABLE_RETAIL_CCRITICALSECTIONLOCK
+ #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
+ #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL_FREERESOURCE
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x009D7F40 declared only: no copies of it or of the range erase 0x009D7760 here
+ #define FABLE_RETAIL_CBANKFILEASYNCDATA_ABORT
+ #include "engine/CBankFileAsyncData.h"
+ #include "engine/CBankFileAsync.h"
+diff --git a/rebuild/tests/00/58/CTCHaste_UnsetActionSpeedMultiplier_0058148d_test.cpp b/rebuild/tests/00/58/CTCHaste_UnsetActionSpeedMultiplier_0058148d_test.cpp
+index ff5c5b7dff..249cd2ad5f 100644
+--- a/rebuild/tests/00/58/CTCHaste_UnsetActionSpeedMultiplier_0058148d_test.cpp
++++ b/rebuild/tests/00/58/CTCHaste_UnsetActionSpeedMultiplier_0058148d_test.cpp
+@@ -1,9 +1,9 @@
+ // Behaviour test for 0x0058148D CTCHaste::UnsetActionSpeedMultiplier (NF64 / NF70 round 7), on the row's own shared headers
+-// (engine/CTCHaste.h: Multipliers is the STLport map<void*,float> at +0x18). The row object carries the visible STLport erase(const key&) /
+-// erase(first, last) / clear COMDATs, so the test links them as they are and only supplies what that object imports: the private
++// (engine/CTCHaste.h: Multipliers is the STLport map<void*,float> at +0x18). The row declares erase(const key&) 0x0058119B only, so
++// the test instantiates the shared header's STLport erase(const key&) / erase(first, last) / clear and supplies the private
+ // UpdateActionSpeedMultiplier (0x00800020; counted here) and the single-position erase(iterator) (never reached by these cases: each
+ // erase either clears the whole tree or erases an empty range). The tree is laid out by hand in STLport 4.6 node form (color, parent,
+-// left, right, then the value) with malloc'd nodes, as the row's clear frees them through deallocate.
++// left, right, then the value) with malloc'd nodes, as the tree's clear frees them through deallocate.
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+@@ -15,6 +15,7 @@
+ #define FABLE_RETAIL_CTCHASTE_UNSET
+ #define FABLE_RETAIL_STLP_TREE_ERASE
+ #define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#define FABLE_RETAIL_STLP_TREE_POSTINC   // erase(first++) needs the iterator operator++(int) (C4620 falls back to prefix ++)
+ #include "fable_compiler.h"
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+@@ -26,6 +27,8 @@ void CTCHaste::UpdateActionSpeedMultiplier() { ++g_updates; }
+ typedef std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>,
+                       std::allocator<std::pair<void* const, float> > > TMultiplierTree;
+ template <> void TMultiplierTree::erase(TMultiplierTree::iterator) { ++g_positionErases; }
++template unsigned int std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>,
++                                    std::allocator<std::pair<void* const, float> > >::erase(void* const&);   // 0x0058119B, imported by the row
+ 
+ struct SNode { long color; SNode* parent; SNode* left; SNode* right; void* key; float value; };   // STLport _Rb_tree_node<pair<void* const,float> >
+ 

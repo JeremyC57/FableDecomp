@@ -3226,3 +3226,9 @@ If GEN_LIST_6 lands a header for SRegionLookupKey first, that one stays and this
 26 rows: `_M_erase`, `clear`, `~_Rb_tree`, `erase(iterator)`, `operator=` and list members leave their stand-in names. Gate `KIT_B_TREE_ERASE_2_GATES_PASS` at 29608fa586, 20 expected moves, none worse. No header edit, no debt.
 It carries the correction to B_OWN_1 (`_Push_heap` of 0x004D04F0 is 0x004CFD80) and settles two lines of CALL_TARGETS.tsv: 0x004D04F0 and 0x005794C3.
 B's own review: 26 of 26 rows recompiled and match, 66 references with 0 BAD and 0 BAD VALUE, 13 gained copies of landed homes all identical; DIFFCOPY_OK.txt lists outside copies that differ at HEAD already and are not called by code.
+
+## 2026-12-22, B: B_TREE_BOUNDS_2 handed over
+
+12 rows. Ten landed rows held a copy of the STLport tree range erase that passed the next node to `erase(iterator)`, because the post-increment was not declared. Nine now only declare `erase(const key&)`; 0x005CACB9 takes the right iterator, and its copy equals the home 0x005CC292. 0x008AE380 and 0x00475026 take their own names.
+Gate `KIT_B_TREE_BOUNDS_2_GATES_PASS` at 70cad4153c, 3 expected moves, none worse, no header edit, no debt. The test of 0x0058148D is replaced: it had linked the row's copies.
+B's own review: 12 of 12 rows recompiled and match, 394 references with 0 BAD and 0 BAD VALUE, no differing copy gained; 0x005B4A95 and 0x005B4EBA lose three each, 0x005CACB9 loses one.

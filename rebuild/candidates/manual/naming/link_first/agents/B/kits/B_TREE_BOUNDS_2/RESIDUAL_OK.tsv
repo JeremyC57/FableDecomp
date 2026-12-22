@@ -1,0 +1,5 @@
+symbol	reason
+?clear@CStringLongMap@@QAEXXZ	respell_batch: the text census greps `CStringLongMap::clear`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0043027A
+?erase@CStringLongMap@@QAEKABVCCharString@@@Z	respell_batch: the text census greps `CStringLongMap::erase`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0047536C
+?insert@CStringLongMap@@QAE?AUCStringLongInsertResult@@ABUCStringLongPair@@@Z	respell_batch: the text census greps `CStringLongMap::insert`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00431606
+?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z	respell_batch: the text census greps `CPersistContext::TransferMap`, which also matches 59 other landed rows and 10 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00475026

@@ -1,0 +1,13 @@
+address	leaf
+00475026	??$TransferMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
+004c6140	?RemoveBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXPAX@Z
+0058148d	?UnsetActionSpeedMultiplier@CTCHaste@@QAEXPAX@Z
+005b4a95	?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ
+005b4eba	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+005cacb9	?RefreshWeaponDescriptions@CTCInventoryWeapons@@QAEXXZ
+008a9e00	?RemoveRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z
+008aa050	?RemoveGossip@CGameScriptInterface@@UAEXVCCharString@@@Z
+008aa2b0	?RemoveGossipVillages@CGameScriptInterface@@UAEXVCCharString@@@Z
+008aa510	?RemoveGossipFactions@CGameScriptInterface@@UAEXVCCharString@@@Z
+008ae380	?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@2@0@Z
+009d6350	?Abort@CBankFileAsyncData@@QAE_NXZ
