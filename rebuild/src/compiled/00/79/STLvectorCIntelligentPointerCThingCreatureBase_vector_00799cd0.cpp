@@ -1,5 +1,5 @@
 // std::vector<CIntelligentPointer<CThingCreatureBase> >::vector(unsigned int n) -- construct a vector of n null intelligent creature pointers
-// Leaf: ??0?$vector@
+// Leaf: ??0?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@QAE@I@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00799CD0, 110 bytes (+ int3 padding to 112), __fastcall `ret 4`, returns this.
 // Identity: the element is the 8-byte CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8, as the landed
@@ -24,16 +24,18 @@ class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
+namespace std {
 struct __false_type { __false_type() { } };
+template <class _ForwardIter, class _Size, class _Tp>
+_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&);   // 0x0074CD10
+}
 
 typedef CIntelligentPointer<CThingCreatureBase> CCreaturePointer;
 
-CCreaturePointer* __fastcall __uninitialized_fill_n(CCreaturePointer* first, unsigned int n, const CCreaturePointer& x,
-                                                    const __false_type&);   // 0x0074CD10
 
 template <class T> inline T* uninitialized_fill_n(T* first, unsigned int n, const T& x)
 {
-    return __uninitialized_fill_n(first, n, x, __false_type());
+    return std::__uninitialized_fill_n(first, n, x, std::__false_type());
 }
 
 template <class T> struct allocator {

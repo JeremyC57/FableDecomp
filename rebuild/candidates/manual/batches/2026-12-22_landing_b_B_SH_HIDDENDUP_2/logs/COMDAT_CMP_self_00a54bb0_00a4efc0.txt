@@ -1,0 +1,12 @@
+selection	2	2	same
+size	253	253	same
+value	0	0	same
+bytes	5315b4b9133b51065789b97d6c7b5a5bc26bd9e6	5315b4b9133b51065789b97d6c7b5a5bc26bd9e6	same
+relocs	6	6	same
+  reloc	+3c	type 20	_malloc
+  reloc	+58	type 20	??$__uninitialized_copy@PBVCQuaternion@@PAV1@@std@@YIPAVCQuaternion@@PBV1@0PAV1@ABU__false_type@0@@Z
+  reloc	+64	type 20	_free
+  reloc	+a1	type 20	??$__copy_ptrs@PBVCQuaternion@@PAV1@@std@@YIPAVCQuaternion@@PBV1@0PAV1@ABU__false_type@0@@Z
+  reloc	+c6	type 20	??$__copy_ptrs@PBVCQuaternion@@PAV1@@std@@YIPAVCQuaternion@@PBV1@0PAV1@ABU__false_type@0@@Z
+  reloc	+e6	type 20	??$__uninitialized_copy@PBVCQuaternion@@PAV1@@std@@YIPAVCQuaternion@@PBV1@0PAV1@ABU__false_type@0@@Z
+IDENTICAL

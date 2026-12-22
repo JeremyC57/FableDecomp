@@ -1,0 +1,73 @@
+addr       parity           behav  name
+004ac940   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004ac940   RELOCATION_MATCH PASS   _M_insert_overflow
+0074d600   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0074d600   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@IABV1@ABU__false_type@0@@Z -> 0074cd10 labelled '_global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+0074d600   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingCreatureBase@@@@ABV3@ABU__false_type@2@I_N@Z (catalog _global::Vector_Resize_WithElements; names another function)
+0074d600   RELOCATION_MATCH PASS   Vector_Resize_WithElements
+007b6ef0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007b6ef0   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingMarker@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingMarker@@@@PAV1@IABV1@ABU__false_type@0@@Z -> 007b6d70 labelled '_global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+007b6ef0   RELOCATION_MATCH PASS   _M_insert_overflow
+00a54bb0   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00a54bb0   RELOCATION_MATCH PASS   operator=
+00a74ea0   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a74ea0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a74ea0   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+00b7cab0   WARN SHARED_HEADER_AVAILABLE CPreTransposedBoneMatrix (engine/CPreTransposedBoneMatrix.h)
+00b7cab0   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 6
+  004ac940 RELOCATION_MATCH std::vector<CIntelligentPointer<CThing> >::?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+  0074d600 RELOCATION_MATCH std::vector<CIntelligentPointer<CThingCreatureBase> >::?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingCreatureBase@@@@ABV3@ABU__false_type@2@I_N@Z
+  007b6ef0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingMarker@@@@ABV3@ABU__false_type@2@I_N@Z
+  00a54bb0 RELOCATION_MATCH std::vector<CQuaternion>::??4?$vector@VCQuaternion@@V?$allocator@VCQuaternion@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00a74ea0 RELOCATION_MATCH CArray<C2DLineF>::?DeallocateUnusedMemory@?$CArray@VC2DLineF@@@@QAEXXZ
+  00b7cab0 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXPAUCPreTransposedBoneMatrix@@IABU3@@Z
+addr       parity           behav  name
+00560720   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00560720   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+00560720   RELOCATION_MATCH PASS   OnSerialise
+007af940   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007af940   RELOCATION_MATCH PASS   __uninitialized_fill_n
+007b99e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007b99e0   RELOCATION_MATCH PASS   _M_insert_overflow
+00a74940   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a74940   RELOCATION_MATCH PASS   reserve
+00a81690   RELOCATION_MATCH PASS   operator=
+00bdb9f0   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstant (engine/CVertexShaderConstant.h)
+00bdb9f0   RELOCATION_MATCH PASS   operator=
+
+WINS: 6
+  00560720 RELOCATION_MATCH CTCHeroOnlineScoreboard::?OnSerialise@CTCHeroOnlineScoreboard@@UAEXAAVCPersistContext@@_N@Z
+  007af940 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingAICreature@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@IABV1@ABU__false_type@0@@Z
+  007b99e0 RELOCATION_MATCH std::vector<CIntelligentPointer<CThingObject> >::?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@ABV3@ABU__false_type@2@I_N@Z
+  00a74940 RELOCATION_MATCH std::vector::?reserve@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXI@Z
+  00a81690 RELOCATION_MATCH std::vector<CNavigationTransitionPoint>::??4?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00bdb9f0 RELOCATION_MATCH std::vector<CVertexShaderConstant>::??4?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEAAV01@ABV01@@Z
+addr       parity           behav  name
+00674300   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00674300   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+00674300   RELOCATION_MATCH PASS   operator=
+007afd10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007afd10   RELOCATION_MATCH PASS   _M_insert_overflow
+0081d200   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0081d200   RELOCATION_MATCH PASS   _M_fill_insert
+00a74ac0   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a74ac0   WARN RELOC_NAME: ??$__copy_backward@PAVC2DLineF@@PAV1@H@std@@YIPAVC2DLineF@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 00a74560 labelled '_Move_backward<std::pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>*,std::pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::_Move_backward<std::pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>*,std::pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo>*>'
+00a74ac0   RELOCATION_MATCH PASS   _M_range_insert<C2DLineF *>
+00ab2e40   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ab2e40   RELOCATION_MATCH PASS   _M_fill_insert
+00bdbb70   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstant (engine/CVertexShaderConstant.h)
+00bdbb70   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00bdbb70   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00bdbb70   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+00bdbb70   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutBasic (engine/CEngineVSConstantLayoutBasic.h)
+00bdbb70   RELOCATION_MATCH PASS   CEngineVSConstantLayoutBasic
+
+WINS: 6
+  00674300 RELOCATION_MATCH std::vector<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph>>::??4?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  007afd10 RELOCATION_MATCH std::vector<CIntelligentPointer<CThingAICreature> >::?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@ABV3@ABU__false_type@2@I_N@Z
+  0081d200 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@VCEntry@CParticleMorphs@@V?$allocator@VCEntry@CParticleMorphs@@@std@@@std@@QAEXPAVCEntry@CParticleMorphs@@IABV34@@Z
+  00a74ac0 RELOCATION_MATCH std::??$_M_range_insert@PAVC2DLineF@@@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXPAVC2DLineF@@00ABUforward_iterator_tag@1@@Z
+  00ab2e40 RELOCATION_MATCH std::vector<N3DAnimationBuilder::CSequenceInfo>::?_M_fill_insert@?$vector@VCSequenceInfo@N3DAnimationBuilder@@V?$allocator@VCSequenceInfo@N3DAnimationBuilder@@@std@@@std@@QAEXPAVCSequenceInfo@N3DAnimationBuilder@@IABV34@@Z
+  00bdbb70 RELOCATION_MATCH CEngineVSConstantLayoutBasic::??0CEngineVSConstantLayoutBasic@@QAE@XZ

@@ -1,0 +1,6 @@
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14601 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 27668 landed candidate objects
+orphan check: preprocessor cache 27633 hits, 35 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27633 hits, 35 compiled ($S/orphan_cache)
+  ?__uninitialized_fill_n@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@IABV1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared

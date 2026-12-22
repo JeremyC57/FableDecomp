@@ -1,0 +1,17 @@
+selection	2	2	same
+size	376	376	same
+value	0	0	same
+bytes	6c881de5321224d74acd80809a5e3d92fe76a484	6c881de5321224d74acd80809a5e3d92fe76a484	same
+relocs	11	11	same
+  reloc	+5b	type 20	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z
+  reloc	+73	type 20	??$__copy_backward@PAVC2DLineF@@PAV1@H@std@@YIPAVC2DLineF@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+81	type 20	??$copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00@Z
+  reloc	+a3	type 20	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z
+  reloc	+c7	type 20	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z
+  reloc	+dd	type 20	??$copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00@Z
+  reloc	+10d	type 20	_malloc
+  reloc	+129	type 20	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z
+  reloc	+13c	type 20	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z
+  reloc	+14c	type 20	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z
+  reloc	+15a	type 20	_free
+IDENTICAL

@@ -1,0 +1,19 @@
+# leaf ??$_M_range_insert@PAVC2DLineF@@@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXPAVC2DLineF@@00ABUforward_iterator_tag@1@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IAEXPAVC2DLineF@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VC2DLineF@@@std@@QAEPAVC2DLineF@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC2DLineF@@@std@@QAEXPAVC2DLineF@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+EQ	EQ	00a74560	a,b,c	pickany	68	68	y	y	??$__copy_backward@PAVC2DLineF@@PAV1@H@std@@YIPAVC2DLineF@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DLineF@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??$__copy@PAVC2DLineF@@PAV1@H@std@@YAPAVC2DLineF@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$copy_backward@PAVC2DLineF@@PAV1@@std@@YAPAVC2DLineF@@PAV1@00@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VC2DLineF@@V1@@std@@YAXPAVC2DLineF@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	??$__copy_ptrs@PAVC2DLineF@@PAV1@@std@@YAPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	00a13490	a,b	pickany	56	56	y	y	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	00a74840	a,b,c	pickany	57	57	y	y	??$copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00@Z

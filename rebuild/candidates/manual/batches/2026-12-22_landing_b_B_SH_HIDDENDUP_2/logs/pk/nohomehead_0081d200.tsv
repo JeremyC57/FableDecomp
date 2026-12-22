@@ -1,0 +1,12 @@
+??$_Construct@VCEntry@CParticleMorphs@@V12@@std@@YAXPAVCEntry@CParticleMorphs@@ABV12@@Z
+??$_Destroy@PAVCEntry@CParticleMorphs@@@std@@YAXPAVCEntry@CParticleMorphs@@0@Z
+??$__copy_backward@PAVCEntry@CParticleMorphs@@PAV12@H@std@@YAPAVCEntry@CParticleMorphs@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__uninitialized_fill_n@PAVCEntry@CParticleMorphs@@IV12@@std@@YAPAVCEntry@CParticleMorphs@@PAV12@IABV12@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?_M_clear@?$vector@VCEntry@CParticleMorphs@@V?$allocator@VCEntry@CParticleMorphs@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCEntry@CParticleMorphs@@V?$allocator@VCEntry@CParticleMorphs@@@std@@@std@@IAEXPAVCEntry@CParticleMorphs@@00@Z
+?allocate@?$allocator@VCEntry@CParticleMorphs@@@std@@QAEPAVCEntry@CParticleMorphs@@I@Z
+?deallocate@?$allocator@VCEntry@CParticleMorphs@@@std@@QAEXPAVCEntry@CParticleMorphs@@I@Z
+?size@?$vector@VCEntry@CParticleMorphs@@V?$allocator@VCEntry@CParticleMorphs@@@std@@@std@@QBEIXZ

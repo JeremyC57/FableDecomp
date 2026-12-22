@@ -1,0 +1,13 @@
+selection	2	2	same
+size	296	296	same
+value	0	0	same
+bytes	7023b9713e38a06c9178dee92e8dae150cdac16b	7023b9713e38a06c9178dee92e8dae150cdac16b	same
+relocs	7	7	same
+  reloc	+7b	type 20	??$__uninitialized_copy@PAVCSequenceInfo@N3DAnimationBuilder@@PAV12@@std@@YIPAVCSequenceInfo@N3DAnimationBuilder@@PAV12@00ABU__false_type@0@@Z
+  reloc	+96	type 20	??$__copy_backward_ptrs@PAVCSequenceInfo@N3DAnimationBuilder@@PAV12@@std@@YIPAVCSequenceInfo@N3DAnimationBuilder@@PAV12@00ABU__false_type@0@@Z
+  reloc	+a5	type 20	??$fill@PAVCSequenceInfo@N3DAnimationBuilder@@V12@@std@@YIXPAVCSequenceInfo@N3DAnimationBuilder@@0ABV12@@Z
+  reloc	+bf	type 20	??$uninitialized_fill_n@PAVCSequenceInfo@N3DAnimationBuilder@@IV12@@std@@YIPAVCSequenceInfo@N3DAnimationBuilder@@PAV12@IABV12@@Z
+  reloc	+df	type 20	??$__uninitialized_copy@PAVCSequenceInfo@N3DAnimationBuilder@@PAV12@@std@@YIPAVCSequenceInfo@N3DAnimationBuilder@@PAV12@00ABU__false_type@0@@Z
+  reloc	+f8	type 20	??$fill@PAVCSequenceInfo@N3DAnimationBuilder@@V12@@std@@YIXPAVCSequenceInfo@N3DAnimationBuilder@@0ABV12@@Z
+  reloc	+11b	type 20	?_M_insert_overflow@?$vector@VCSequenceInfo@N3DAnimationBuilder@@V?$allocator@VCSequenceInfo@N3DAnimationBuilder@@@std@@@std@@IAEXPAVCSequenceInfo@N3DAnimationBuilder@@ABV34@ABU__false_type@2@I_N@Z
+IDENTICAL

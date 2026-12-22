@@ -1,6 +1,6 @@
 // std::__uninitialized_fill_n(CIntelligentPointer<CThingAICreature>* first, unsigned int n, const CIntelligentPointer<CThingAICreature>& x, const __false_type&) -- STLport fill-construct n AI-creature intelligent pointers from x
 // Grade: RELOCATION_MATCH (chunk 626 extra; chunk 622 parked source + chunk 624 fix) -- the copy constructor names its item (CBaseObject* item = other.GetPItem(); SetPItem(item);), which fixes the x/n register tie.
-// Leaf: ??$__uninitialized_fill_n@
+// Leaf: ??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingAICreature@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@IABV1@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007AF940, 62 bytes (+2 int3), `ret 8` (/Gr: first in ecx, n in edx, x and the
 //   __false_type tag reference on the stack).
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, ::GetPItem 0x00A01B50, ::SetPItem 0x00A01B90;
@@ -13,7 +13,6 @@
 // Shape: /Gr TU; the loop head is 16-byte aligned (the `nop`).
 #include "fable_compiler.h"
 inline void* operator new(unsigned int, void* where) { return where; }
-struct __false_type { __false_type() { } };
 class CThingAICreature;
 class CBaseObject;
 class CBaseIntelligentPointer {                         // 8 bytes: vtable + item
@@ -30,6 +29,7 @@ public:
     FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { CBaseObject* item = other.GetPItem(); SetPItem(item); }
 };
 namespace std {
+struct __false_type { __false_type() { } };
 template <class _ForwardIter, class _Size, class _Tp>
 _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
 {

@@ -1,0 +1,25 @@
+# leaf ?DeallocateUnusedMemory@?$CArray@VC2DLineF@@@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAVC2DLineF@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAVC2DLineF@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBEIXZ
+NEQ	NEQ	00a748e0	a,b	pickany	68	81	y	y	?erase@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAVC2DLineF@@PAV3@0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VC2DLineF@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC2DLineF@@@std@@QAEXPAVC2DLineF@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VC2DLineF@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@PAVC2DLineF@@@std@@YAXAAPAVC2DLineF@@0@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VC2DLineF@@@std@@QAEPAVC2DLineF@@I@Z
+NEQ	NEQ	00a74ac0	a,b,c	pickany	69	376	y	y	??$_M_range_insert@PAVC2DLineF@@@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXPAVC2DLineF@@00ABUforward_iterator_tag@1@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	?DeallocateMemory@?$CArray@VC2DLineF@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?swap@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVC2DLineF@@V1@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@PAVC2DLineF@@@Z
+NEQ	NEQ	00a74940	a,b,c	pickany	172	171	y	y	?reserve@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$insert@PAVC2DLineF@@@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXPAVC2DLineF@@00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VC2DLineF@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@VC2DLineF@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VC2DLineF@@@@QAE@XZ

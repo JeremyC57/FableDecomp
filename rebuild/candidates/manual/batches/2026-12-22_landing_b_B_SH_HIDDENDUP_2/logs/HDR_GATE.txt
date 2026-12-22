@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/a7/CArrayC2DLineF_DeallocateUnusedMemory_00a74ea0.cpp: new local class __false_type (no shared header)
+NOTE	rebuild/src/compiled/00/a7/CArrayC2DLineF_DeallocateUnusedMemory_00a74ea0.cpp: new local class random_access_iterator_tag (no shared header)

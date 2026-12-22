@@ -12,10 +12,13 @@
 //   assignment), malloc 0x00BFEA0E / free 0x00BFEA14.
 // Shape: STLport 4.6 vector.c `_M_range_insert(..., const forward_iterator_tag&)` verbatim (no EH); the tags are homed on
 //   live argument slots because the tag-taking copy bodies are same-TU noinline bodies that never read them.
+// Inline-budget: copy() is STLport's dispatch chain (copy, __copy_ptrs, __copy) with the inner two forced inline, as in the
+//   landed 0x00A74840, so this unit's copy of copy() is that retail body.
+#include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 inline void* operator new(unsigned int, void* p) { return p; }
-class C2DVector { public: float X, Y; };
+#include "engine/C2DVector.h"
 class C2DLineF {                                           // Ego_r.pdb, 16 bytes
 public:
     C2DVector Start;                                       // +0x00
@@ -28,6 +31,22 @@ struct random_access_iterator_tag { random_access_iterator_tag() { } };
 template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 
+template <class _RandomAccessIter, class _OutputIter, class _Distance>
+FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+                                 const random_access_iterator_tag&, _Distance*)
+{
+    for (_Distance __n = __last - __first; __n > 0; --__n) {
+        *__result = *__first;
+        ++__first;
+        ++__result;
+    }
+    return __result;
+}
+template <class _InputIter, class _OutputIter>
+FABLE_FORCEINLINE _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+{
+    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
 #pragma auto_inline(off)
 template <class _InputIter, class _ForwardIter>
 __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
@@ -49,12 +68,7 @@ __declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccess
 template <class _InputIter, class _OutputIter>
 __declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
 {
-    for (int __n = __last - __first; __n > 0; --__n) {
-        *__result = *__first;
-        ++__first;
-        ++__result;
-    }
-    return __result;
+    return __copy_ptrs(__first, __last, __result, __false_type());
 }
 #pragma auto_inline(on)
 template <class _BidirectionalIter1, class _BidirectionalIter2>

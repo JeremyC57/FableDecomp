@@ -1,0 +1,17 @@
+# leaf ??4?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@QAEPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??$__copy@PBU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@H@std@@YAPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@YAXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@QAE@ABU01@@Z
+EQ	EQ	00673700	a,b,c	pickany	57	57	y	y	??$__copy_ptrs@PBU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@std@@YAXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$_Construct@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@@std@@YAXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@IAEXXZ
+EQ	EQ	00673ca0	a,b	pickany	65	65	y	y	??$__uninitialized_copy@PBU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$_M_allocate_and_copy@PBU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@IAEPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@1@IPBU21@0@Z

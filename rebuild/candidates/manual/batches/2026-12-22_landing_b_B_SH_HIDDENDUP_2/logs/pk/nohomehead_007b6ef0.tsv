@@ -1,0 +1,11 @@
+??$_Construct@V?$CIntelligentPointer@VCThingMarker@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingMarker@@@@ABV1@@Z
+??$_Copy_Construct@V?$CIntelligentPointer@VCThingMarker@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingMarker@@@@ABV1@@Z
+??$_Destroy@PAV?$CIntelligentPointer@VCThingMarker@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingMarker@@@@0@Z
+??$_Destroy@V?$CIntelligentPointer@VCThingMarker@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingMarker@@@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingMarker@@@@00@Z
+?allocate@?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@QAEPAV?$CIntelligentPointer@VCThingMarker@@@@IPBX@Z
+?deallocate@?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThingMarker@@@@I@Z
+?size@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QBEIXZ

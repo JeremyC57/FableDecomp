@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(CIntelligentPointer<CThingMarker>* pos, const CIntelligentPointer<CThingMarker>& x, const __false_type&, size_type fill_len, bool atend) -- STLport growth of a marker-pointer vector: move into a size + max(size, n) block with x inserted fill_len times at pos
-// Leaf: ?_M_insert_overflow@
+// Leaf: ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingMarker@@@@ABV3@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007B6EF0, length 265 bytes (thiscall, `ret 14h`).
 // Identity: the catalog label "StdVector_AllocateAndCopy" is descriptive. Callers: the landed Lionhead copy_if
 //   0x007B7140 (back_insert_iterator into vector<CIntelligentPointer<CThingMarker> >) and 0x007B7050; the 8-byte element
@@ -13,6 +13,8 @@
 //   `atend` slot), the pointer's copy constructor is `__forceinline` (base ctor, vtable store, SetPItem(GetPItem())),
 //   and `_M_clear()` inlines to the `__pointer->~_Tp()` loop -- a virtual destructor, so each element is destroyed
 //   through vtable slot 0 with a zero delete flag -- plus `if (_M_start) free(_M_start)`.
+// The element class is the one of the landed 0x007B6D70 (the item held in a local), so this unit's copy of
+//   __uninitialized_fill_n has retail's registers (x in edi, n in ebx).
 #include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
 extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
@@ -33,7 +35,7 @@ public:
 
 template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x0125A860 for CThingMarker
 public:
-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
+    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { CBaseObject* item = other.GetPItem(); SetPItem(item); }
 };
 
 namespace std {

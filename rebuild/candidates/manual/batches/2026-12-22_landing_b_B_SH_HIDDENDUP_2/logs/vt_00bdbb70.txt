@@ -1,0 +1,5 @@
+00bdbb70.obj ??_7CEngineVSConstantLayoutBasic@@6B@ retail 012a7d40 slots 2 OK notes 0
+  0 OK 00bdbf20 ??_ECEngineVSConstantLayoutBasic@@UAEPAXI@Z ??_G bytes EQ (30)
+00bdbb70.obj ??_7CShaderConstantRange@@6B@ retail 0129a04c slots 1 OK notes 0
+  0 OK 0098c390 ??_ECShaderConstantRange@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

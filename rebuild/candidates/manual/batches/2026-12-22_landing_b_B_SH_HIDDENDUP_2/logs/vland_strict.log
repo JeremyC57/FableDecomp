@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00799cd0   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@IABV1@ABU__false_type@0@@Z -> 0074cd10 labelled '_global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+00799cd0   RELOCATION_MATCH PASS   vector
+
+WINS: 1
+  00799cd0 RELOCATION_MATCH std::vector<CIntelligentPointer<CThingCreatureBase> >::??0?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@QAE@I@Z

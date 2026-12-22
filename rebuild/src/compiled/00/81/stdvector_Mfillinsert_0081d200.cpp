@@ -1,5 +1,5 @@
 // std::vector::_M_fill_insert(CParticleMorphs::CEntry* position, unsigned int n, const CParticleMorphs::CEntry& x) -- STLport vector insert(pos, n, x): with room, shift the tail up (uninitialized copy of the last n, or a fill of the overhang) and fill the gap from a local copy of x; without room, regrow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@
+// Leaf: ?_M_fill_insert@?$vector@VCEntry@CParticleMorphs@@V?$allocator@VCEntry@CParticleMorphs@@@std@@@std@@QAEXPAVCEntry@CParticleMorphs@@IABV34@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0081D200, 320 bytes, thiscall `ret 0Ch`.
 // Identity: a vector of the 36-byte CParticleMorphs::CEntry (Ego_r.pdb; CParticleMorphs::GetAllMorphsOfType 0x0081B160
 //   resizes one): reached from resize(n, x) 0x0081DB00 (0x0081DB59) and the jump thunk 0x0081D760.
@@ -14,6 +14,9 @@
 //   and `__copy_backward_ptrs(first, last, result, const __false_type&)` (`ret 8`) are the calls, with
 //   __uninitialized_fill_n / __copy_backward inlined into them (the 24-byte pair instantiation 0x0081CBB0 calls the
 //   workers); modelling the workers as the out-of-line calls hoists the tag push above the branch (2 bytes long).
+// Inline-budget: __copy_backward is forced inline, so this unit's copy of __copy_backward_ptrs is the retail body at 0x0081A710
+//   (the loop, not a call of __copy_backward).
+#include "fable_compiler.h"
 enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
 enum EMeshLocationPoint { MESH_LOCATION_POINT_NONE };
 class CDefString {                                   // 4 bytes, an index into the def string table
@@ -77,7 +80,7 @@ __declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter _
     return __uninitialized_fill_n(__first, __n, __x, __false_type());
 }
 template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
-inline _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+FABLE_FORCEINLINE _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
                                           _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
 {
     for (_Distance __n = __last - __first; __n > 0; --__n)
@@ -138,25 +141,8 @@ public:
     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
 #pragma auto_inline(off)
     protected:
-    __declspec(noinline) void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
-                                                 size_type __fill_len, bool __atend = false)             // 0x0081C360
-    {
-        const size_type __old_size = size();
-        const size_type __len = __old_size + (max)(__old_size, __fill_len);
-        pointer __new_start = this->_M_end_of_storage.allocate(__len);
-        pointer __new_finish = __new_start;
-        __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
-        if (__fill_len == 1) {
-            _Construct(__new_finish, __x);
-            ++__new_finish;
-        }
-        else
-            __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
-        if (!__atend)
-            __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
-        _M_clear();
-        _M_set(__new_start, __new_finish, __new_start + __len);
-    }
+    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+                            size_type __fill_len, bool __atend = false);   // 0x0081C360
     public:
 #pragma auto_inline(on)
     void _M_fill_insert(iterator __position, size_type __n, const _Tp& __x);

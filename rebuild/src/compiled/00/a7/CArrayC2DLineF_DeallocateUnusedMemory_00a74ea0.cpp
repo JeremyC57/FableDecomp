@@ -1,5 +1,5 @@
 // CArray<C2DLineF>::DeallocateUnusedMemory() -- shrink a C2DLineF array to fit: when it has spare capacity, copy the lines into an exactly reserved temporary, release the old storage and swap the temporary in (its destructor frees what it got)
-// Leaf: ?DeallocateUnusedMemory@
+// Leaf: ?DeallocateUnusedMemory@?$CArray@VC2DLineF@@@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A74EA0, 173 bytes, thiscall `ret`.
 // Caller: 0x00A7416C (the CPhysicsMesh navigation-line TU). PDB name set: CArray<T> has DeallocateMemory and
 //   DeallocateUnusedMemory (Ego_r.pdb); the catalog's "Vector_ShrinkToFit_C2DLineF" is descriptive.
@@ -12,18 +12,15 @@
 //   inline (erase + detach + free), then STLport vector::swap and the temporary's ~_Vector_base (deallocate = `if (p)
 //   free(p)`) folded into "load the old start, take the temporary's three words, free the old start".
 //   That folding (no stores back into the temporary, the old start loaded FIRST) needs the three callees as same-TU
-//   noinline bodies (reserve = this chunk's body without its out-of-line helpers; the range insert and erase are
-//   minimal stand-ins that never touch the tag): declaration-only, the temporary counts as captured and the hand-over
-//   spelling schedules the start loads the other way (173 v 173), the swap spelling keeps dead stores.
+//   noinline bodies: declaration-only, the temporary counts as captured and the hand-over spelling schedules the start
+//   loads the other way (173 v 173), the swap spelling keeps dead stores. All three are STLport's bodies, equal to the
+//   landed rows 0x00A74940, 0x00A74AC0 and 0x00A748E0.
+#include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 inline void* operator new(unsigned int, void* p) { return p; }
 
-class C2DVector {
-public:
-    float X;
-    float Y;
-};
+#include "engine/C2DVector.h"
 class C2DLineF {                                            // 16 bytes: two end points
 public:
     C2DVector Start;                                        // +0x00
@@ -32,6 +29,57 @@ public:
 
 namespace std {
 struct forward_iterator_tag { forward_iterator_tag() { } };
+struct __false_type { __false_type() { } };
+struct random_access_iterator_tag { random_access_iterator_tag() { } };
+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+
+template <class _RandomAccessIter, class _OutputIter, class _Distance>
+FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+                                 const random_access_iterator_tag&, _Distance*)
+{
+    for (_Distance __n = __last - __first; __n > 0; --__n) {
+        *__result = *__first;
+        ++__first;
+        ++__result;
+    }
+    return __result;
+}
+template <class _InputIter, class _OutputIter>
+FABLE_FORCEINLINE _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+{
+    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
+#pragma auto_inline(off)
+template <class _InputIter, class _ForwardIter>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+{
+    _ForwardIter __cur = __result;
+    for (; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
+}
+template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+                                              _BidirectionalIter __result, const random_access_iterator_tag&,
+                                              _Distance*)
+{
+    for (_Distance __n = __last - __first; __n > 0; --__n)
+        *--__result = *--__last;
+    return __result;
+}
+template <class _InputIter, class _OutputIter>
+__declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
+{
+    return __copy_ptrs(__first, __last, __result, __false_type());
+}
+#pragma auto_inline(on)
+template <class _BidirectionalIter1, class _BidirectionalIter2>
+inline _BidirectionalIter2 copy_backward(_BidirectionalIter1 __first, _BidirectionalIter1 __last, _BidirectionalIter2 __result)
+{
+    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
+
 template <class _Tp> inline void swap(_Tp& __a, _Tp& __b) { _Tp __tmp = __a; __a = __b; __b = __tmp; }
 
 template <class _Tp> class allocator {
@@ -70,6 +118,22 @@ public:
     iterator end() { return this->_M_finish; }
     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
     size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
+    pointer _M_allocate_and_copy(size_type __n, pointer __first, pointer __last)
+    {
+        pointer __result = this->_M_end_of_storage.allocate(__n);
+        __uninitialized_copy(__first, __last, __result, __false_type());
+        return __result;
+    }
+    void _M_clear()
+    {
+        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+    }
+    void _M_set(pointer __s, pointer __f, pointer __e)
+    {
+        this->_M_start = __s;
+        this->_M_finish = __f;
+        this->_M_end_of_storage._M_data = __e;
+    }
     void reserve(size_type __n);                                                                    // 0x00A74940
     template <class _ForwardIterator>
     void _M_range_insert(iterator __pos, _ForwardIterator __first, _ForwardIterator __last, const forward_iterator_tag&);   // 0x00A74AC0 <C2DLineF*>
@@ -88,35 +152,66 @@ public:
 };
 
 #pragma auto_inline(off)
-// 0x00A74940 (this chunk): reserve -- same-TU noinline body.
+// 0x00A74940: reserve, STLport's body as in the landed row -- same-TU noinline.
 template <class _Tp, class _Alloc>
 __declspec(noinline) void vector<_Tp, _Alloc>::reserve(size_type __n)
 {
     if (capacity() < __n) {
         const size_type __old_size = size();
-        pointer __tmp = this->_M_end_of_storage.allocate(__n);
-        for (pointer __s = this->_M_start, __d = __tmp; __s != this->_M_finish; ++__s, ++__d)
-            new (__d) _Tp(*__s);
-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
-        this->_M_start = __tmp;
-        this->_M_finish = __tmp + __old_size;
-        this->_M_end_of_storage._M_data = __tmp + __n;
+        pointer __tmp;
+        if (this->_M_start) {
+            __tmp = _M_allocate_and_copy(__n, this->_M_start, this->_M_finish);
+            _M_clear();
+        }
+        else {
+            __tmp = this->_M_end_of_storage.allocate(__n);
+        }
+        _M_set(__tmp, __tmp + __old_size, __tmp + __n);
     }
 }
-// 0x00A74AC0: the forward range insert -- same-TU noinline stand-in (append into reserved room; never touches the tag).
+// 0x00A74AC0: the forward range insert, STLport's body as in the landed row -- same-TU noinline.
 template <class _Tp, class _Alloc> template <class _ForwardIterator>
-__declspec(noinline) void vector<_Tp, _Alloc>::_M_range_insert(iterator __pos, _ForwardIterator __first, _ForwardIterator __last, const forward_iterator_tag&)
+__declspec(noinline) void vector<_Tp, _Alloc>::_M_range_insert(iterator __position, _ForwardIterator __first, _ForwardIterator __last, const forward_iterator_tag&)
 {
-    for (; __first != __last; ++__first, ++this->_M_finish)
-        new (this->_M_finish) _Tp(*__first);
+    if (__first != __last) {
+        size_type __n = __last - __first;
+        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
+            const size_type __elems_after = this->_M_finish - __position;
+            pointer __old_finish = this->_M_finish;
+            if (__elems_after > __n) {
+                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, __false_type());
+                this->_M_finish += __n;
+                copy_backward(__position, __old_finish - __n, __old_finish);
+                copy(__first, __last, __position);
+            }
+            else {
+                _ForwardIterator __mid = __first;
+                __mid += __elems_after;
+                __uninitialized_copy(__mid, __last, this->_M_finish, __false_type());
+                this->_M_finish += __n - __elems_after;
+                __uninitialized_copy(__position, __old_finish, this->_M_finish, __false_type());
+                this->_M_finish += __elems_after;
+                copy(__first, __mid, __position);
+            }
+        }
+        else {
+            const size_type __old_size = size();
+            const size_type __len = __old_size + (max)(__old_size, __n);
+            pointer __new_start = this->_M_end_of_storage.allocate(__len);
+            pointer __new_finish = __new_start;
+            __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+            __new_finish = __uninitialized_copy(__first, __last, __new_finish, __false_type());
+            __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+            _M_clear();
+            _M_set(__new_start, __new_finish, __new_start + __len);
+        }
+    }
 }
-// 0x00A748E0: erase(first, last) -- same-TU noinline body (POD lines: copy the tail down).
+// 0x00A748E0: erase(first, last), STLport's body as in the landed row -- same-TU noinline.
 template <class _Tp, class _Alloc>
 __declspec(noinline) _Tp* vector<_Tp, _Alloc>::erase(iterator __first, iterator __last)
 {
-    pointer __i = __first;
-    for (pointer __s = __last; __s != this->_M_finish; ++__s, ++__i)
-        *__i = *__s;
+    pointer __i = __copy_ptrs(__last, this->_M_finish, __first, __false_type());
     this->_M_finish = __i;
     return __first;
 }

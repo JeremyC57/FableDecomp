@@ -1,0 +1,12 @@
+??$_Construct@VCQuaternion@@V1@@std@@YAXPAVCQuaternion@@ABV1@@Z
+??$_Destroy@PAVCQuaternion@@@std@@YAXPAVCQuaternion@@0@Z
+??$_Destroy@VCQuaternion@@@std@@YAXPAVCQuaternion@@@Z
+??$_M_allocate_and_copy@PBVCQuaternion@@@?$vector@VCQuaternion@@V?$allocator@VCQuaternion@@@std@@@std@@IAEPAVCQuaternion@@IPBV2@0@Z
+??$__copy@PBVCQuaternion@@PAV1@H@std@@YAPAVCQuaternion@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?_M_clear@?$vector@VCQuaternion@@V?$allocator@VCQuaternion@@@std@@@std@@IAEXXZ
+?allocate@?$allocator@VCQuaternion@@@std@@QAEPAVCQuaternion@@I@Z
+?capacity@?$vector@VCQuaternion@@V?$allocator@VCQuaternion@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@VCQuaternion@@@std@@QAEXPAVCQuaternion@@I@Z
+?size@?$vector@VCQuaternion@@V?$allocator@VCQuaternion@@@std@@@std@@QBEIXZ

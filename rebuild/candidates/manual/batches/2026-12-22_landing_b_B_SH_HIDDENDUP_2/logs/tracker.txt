@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	0074cd10	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@IABV1@ABU__false_type@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

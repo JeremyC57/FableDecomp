@@ -10,6 +10,9 @@
 // Shape (family L030): STLport 4.6 vector.c operator= verbatim (trivial destructors fold _Destroy away); the empty tags
 //   are homed on the x argument slot, which VC7.1 does only when the two tag-taking helpers have same-TU noinline
 //   bodies (their real STLport bodies here; only operator= is graded).
+// Inline-budget: __copy is forced inline, so this unit's copy of __copy_ptrs is the retail body at 0x00BDB670 (the loop, not a call
+//   of __copy); VC7.1 leaves the plain-inline __copy out of line there.
+#include "fable_compiler.h"
 class CVertexShaderConstant {                             // Ego_r.pdb, 16 bytes
 public:
     float X, Y, Z, W;                                     // +0x00
@@ -22,7 +25,7 @@ struct __false_type { __false_type() { } };
 struct random_access_iterator_tag { random_access_iterator_tag() { } };
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 template <class _RandomAccessIter, class _OutputIter, class _Distance>
-inline _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
                           const random_access_iterator_tag&, _Distance*)
 {
     for (_Distance __n = __last - __first; __n > 0; --__n) {

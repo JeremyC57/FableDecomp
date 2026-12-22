@@ -1,0 +1,8 @@
+# leaf ?_M_fill_insert@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXPAUCPreTransposedBoneMatrix@@IABU3@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@UCPreTransposedBoneMatrix@@U1@@std@@YAXPAUCPreTransposedBoneMatrix@@ABU1@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	y	??$__copy_backward@PAUCPreTransposedBoneMatrix@@PAU1@H@std@@YAPAUCPreTransposedBoneMatrix@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	00b7af30	a,b	pickany	47	47	y	y	??$__uninitialized_copy@PAUCPreTransposedBoneMatrix@@PAU1@@std@@YIPAUCPreTransposedBoneMatrix@@PAU1@00ABU__false_type@0@@Z
+NEQ	NEQ	00b7af60	a,b,c	pickany	25	62	y	y	??$__copy_backward_ptrs@PAUCPreTransposedBoneMatrix@@PAU1@@std@@YIPAUCPreTransposedBoneMatrix@@PAU1@00ABU__false_type@0@@Z

@@ -14,6 +14,9 @@
 // Shape: retail homes both `__false_type()` tags on the dead position argument slot ([esp+48h]), which still holds a live
 //   value across the calls, so __uninitialized_copy and __copy_backward_ptrs get same-TU noinline bodies that never touch
 //   the tag (the live-slot rule of 0x00AE82C0 / 0x00AE6E60).
+// Inline-budget: __copy_backward is forced inline, so this unit's copy of __copy_backward_ptrs is the retail body at 0x00AB13D0
+//   (the loop, not a call of __copy_backward).
+#include "fable_compiler.h"
 extern "C" void __cdecl free(void* p);                             // 0x00BFEA14
 
 inline void* operator new(unsigned int, void* p) { return p; }
@@ -66,7 +69,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __f
 template <class _ForwardIter, class _Size, class _Tp>
 _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x);         // 0x00AB1410
 template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
-inline _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+FABLE_FORCEINLINE _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
                                           _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
 {
     for (_Distance __n = __last - __first; __n > 0; --__n)

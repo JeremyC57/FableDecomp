@@ -1,0 +1,11 @@
+??$_Construct@V?$CIntelligentPointer@VCThingObject@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingObject@@@@ABV1@@Z
+??$_Copy_Construct@V?$CIntelligentPointer@VCThingObject@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingObject@@@@ABV1@@Z
+??$_Destroy@PAV?$CIntelligentPointer@VCThingObject@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingObject@@@@0@Z
+??$_Destroy@V?$CIntelligentPointer@VCThingObject@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingObject@@@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@00@Z
+?allocate@?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@QAEPAV?$CIntelligentPointer@VCThingObject@@@@IPBX@Z
+?deallocate@?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThingObject@@@@I@Z
+?size@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QBEIXZ

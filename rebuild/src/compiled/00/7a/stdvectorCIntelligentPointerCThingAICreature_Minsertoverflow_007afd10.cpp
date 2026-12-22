@@ -1,5 +1,5 @@
 // std::vector<CIntelligentPointer<CThingAICreature> >::_M_insert_overflow(CIntelligentPointer<CThingAICreature>* pos, const CIntelligentPointer<CThingAICreature>& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth of an intelligent-pointer vector: move into a size + max(size, n) block with x inserted n times at pos
-// Leaf: ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@
+// Leaf: ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@ABV3@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007AFD10, 265 bytes, thiscall `ret 14h`.
 // Identity (proven): the inline fill_len == 1 copy stores vtable 0x0123E7E0, RTTI .?AV?$CIntelligentPointer@VCThingAICreature@@@@ (the 8-byte
 //   element CIntelligentPointer<CThingAICreature>, virtual destructor in slot 0); callers CTCBoss::SetHelperCreature 0x007AF310, 0x007AFE20.
@@ -8,6 +8,8 @@
 //   `push 0`), free 0x00BFEA14.
 // Shape (family K108, representative 0x004AC940): the landed vector<CIntelligentPointer<CThingMarker> >::_M_insert_overflow
 //   0x007B6EF0 verbatim with this pointee (same-TU noinline copy/fill helpers, __forceinline pointer copy ctor, inline _M_clear).
+// The element class is the one of the landed 0x007AF940 (the item held in a local), so this unit's copy of
+//   __uninitialized_fill_n has retail's registers (x in edi, n in ebx).
 #include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
 extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
@@ -28,7 +30,7 @@ public:
 
 template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x0123E7E0 for CThingAICreature
 public:
-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
+    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { CBaseObject* item = other.GetPItem(); SetPItem(item); }
 };
 
 namespace std {

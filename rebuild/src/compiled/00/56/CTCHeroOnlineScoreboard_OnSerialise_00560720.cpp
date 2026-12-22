@@ -18,6 +18,7 @@
 //   both vectors and walks them in step with two iterators, `LocalScoreboard[key] = value`. The named locals are
 //   declared score/value first: VC7.1 then loads and stores them in retail's order (saving: score, then key;
 //   loading: key, then value, the value stored to its frame word after the subscript's argument push).
+// The visible _M_insert_overflow is STLport's POD body with fill_n, as in the landed 0x00568150 (activity) and 0x004408A0 (float).
 extern "C" void* __cdecl malloc(unsigned int size);                                   // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                                            // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);    // 0x00BFEAE6
@@ -45,6 +46,13 @@ public:
     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
 };
 
+template <class _OutputIter, class _Size, class _Tp>
+inline _OutputIter fill_n(_OutputIter __first, _Size __n, const _Tp& __value)
+{
+    for (; __n > 0; --__n, ++__first)
+        *__first = __value;
+    return __first;
+}
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 
 inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
@@ -90,6 +98,16 @@ public:
             _M_insert_overflow(this->_M_finish, __x, __true_type(), 1UL, true);
     }
     protected:
+    void _M_clear()
+    {
+        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+    }
+    void _M_set(pointer __s, pointer __f, pointer __e)
+    {
+        this->_M_start = __s;
+        this->_M_finish = __f;
+        this->_M_end_of_storage._M_data = __e;
+    }
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len,
                             bool __atend = false);
     public:
@@ -104,14 +122,11 @@ __declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __posi
     const size_type __len = __old_size + (max)(__old_size, __fill_len);
     pointer __new_start = this->_M_end_of_storage.allocate(__len);
     pointer __new_finish = (pointer)__copy_trivial(this->_M_start, __position, __new_start);
-    for (size_type __i = 0; __i < __fill_len; ++__i, ++__new_finish)
-        _Construct(__new_finish, __x);
+    __new_finish = fill_n(__new_finish, __fill_len, __x);
     if (!__atend)
         __new_finish = (pointer)__copy_trivial(__position, this->_M_finish, __new_finish);
-    this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
-    this->_M_start = __new_start;
-    this->_M_finish = __new_finish;
-    this->_M_end_of_storage._M_data = __new_start + __len;
+    _M_clear();
+    _M_set(__new_start, __new_finish, __new_start + __len);
 }
 
 struct _Rb_tree_node_base {

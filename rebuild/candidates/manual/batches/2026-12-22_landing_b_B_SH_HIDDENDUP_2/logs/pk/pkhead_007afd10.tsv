@@ -1,0 +1,18 @@
+# leaf ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAEPAV?$CIntelligentPointer@VCThingAICreature@@@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+EQ_AMBIG	EQ	0050f410	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006d4d10	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Construct@V?$CIntelligentPointer@VCThingAICreature@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+EQ	EQ	007af8f0	a,b	pickany	66	66	y	y	??$__uninitialized_copy@PAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Copy_Construct@V?$CIntelligentPointer@VCThingAICreature@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@ABV1@@Z
+NEQ	NEQ	007af940	a,b,c	pickany	62	62	y	y	??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingAICreature@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAV?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?_M_clear@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXXZ

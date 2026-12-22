@@ -1,5 +1,5 @@
 // std::vector::reserve(unsigned int n) -- STLport reserve for a vector of 16-byte C2DLineF lines: when the capacity is below n, copy the lines into a fresh n-element block and free the old one, or just allocate when the vector is empty; the size is kept
-// Leaf: ?reserve@?$vector@
+// Leaf: ?reserve@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A74940, 171 bytes, thiscall `ret 4`.
 // Caller: the line-vector copy at 0x00A74EA0 (this chunk, call 0x00A74ED4: a zeroed local vector reserved to the size).
 // Callees: malloc 0x00BFEA0E (allocator::allocate), __uninitialized_copy(first, last, result, const __false_type&)
@@ -15,11 +15,7 @@ extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 inline void* operator new(unsigned int, void* p) { return p; }
 
-class C2DVector {
-public:
-    float X;
-    float Y;
-};
+#include "engine/C2DVector.h"
 
 class C2DLineF {                                            // 16 bytes: two end points
 public:

@@ -12024,7 +12024,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetProjectileWeaponLoaded@CTCWeapon@@QAEX_NPAVCThing@@@Z	005dac50	0078b6b0
 ??0CThingFilter_IsPotentialCustomer@@QAE@PAVCTCShopKeeper@@_N@Z	00799d80	007990c0
 ?IsDoorBlockedBy@CThingBuilding@@QAE_NPAVCThing@@@Z	0082d9c0	00799140
-?__uninitialized_fill_n@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@IABV1@ABU__false_type@@@Z	0074cd10	00799cd0
 ?SetSummonCreatureGlobalDefNum@CTCSummonSpell@@QAEXJABVC3DVector@@0@Z	0079b650	0079c290
 ?GetTargets@CTCWillLightning@@QAE_NPAU?$CRetailList@V?$CCountedPointer@UCLightningBeam@@@@@@JPAVCThing@@PAUCThingPtrList@@MMM_N@Z	007a0d90	007a16f0
 ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_NearestToPos@@@Z	007a30b0	007a34a0
@@ -47517,3 +47516,5 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?IsNull@?$CDefPointer@$$CBVCCameraModeDef@@@@QBE_NXZ	0084e900	0084e900
 ?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z	0079dcc0	0079dcc0
 ?OnHitAtPos@CTCRockTrollShield@@QAEXPAVCThing@@ABVC3DVector@@1JAA_N@Z	007af0f0	007af0f0
+?OnSerialise@CTCHeroOnlineScoreboard@@UAEXAAVCPersistContext@@_N@Z	00560720	00560720
+??4?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00674300	00674300

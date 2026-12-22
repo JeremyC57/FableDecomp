@@ -1,0 +1,16 @@
+# leaf ??4?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCNavigationTransitionPoint@@@std@@QAEXPAVCNavigationTransitionPoint@@I@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCNavigationTransitionPoint@@@std@@QAEPAVCNavigationTransitionPoint@@I@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	y	??$__copy@PBVCNavigationTransitionPoint@@PAV1@H@std@@YAPAVCNavigationTransitionPoint@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCNavigationTransitionPoint@@@std@@YAXPAVCNavigationTransitionPoint@@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VCNavigationTransitionPoint@@V1@@std@@YAXPAVCNavigationTransitionPoint@@ABV1@@Z
+NEQ	NEQ	00a7e930	a,b,c	pickany	25	57	y	y	??$__copy_ptrs@PBVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCNavigationTransitionPoint@@@std@@YAXPAVCNavigationTransitionPoint@@0@Z
+NEQ	NEQ	00a7f9b0	a,b	pickany	62	56	y	y	??$__uninitialized_copy@PBVCNavigationTransitionPoint@@PAV1@@std@@YIPAVCNavigationTransitionPoint@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$_M_allocate_and_copy@PBVCNavigationTransitionPoint@@@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@IAEPAVCNavigationTransitionPoint@@IPBV2@0@Z

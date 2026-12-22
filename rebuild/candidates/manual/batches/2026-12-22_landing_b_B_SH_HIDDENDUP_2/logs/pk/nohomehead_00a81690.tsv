@@ -1,0 +1,12 @@
+??$_Construct@VCNavigationTransitionPoint@@V1@@std@@YAXPAVCNavigationTransitionPoint@@ABV1@@Z
+??$_Destroy@PAVCNavigationTransitionPoint@@@std@@YAXPAVCNavigationTransitionPoint@@0@Z
+??$_Destroy@VCNavigationTransitionPoint@@@std@@YAXPAVCNavigationTransitionPoint@@@Z
+??$_M_allocate_and_copy@PBVCNavigationTransitionPoint@@@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@IAEPAVCNavigationTransitionPoint@@IPBV2@0@Z
+??$__copy@PBVCNavigationTransitionPoint@@PAV1@H@std@@YAPAVCNavigationTransitionPoint@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?_M_clear@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@IAEXXZ
+?allocate@?$allocator@VCNavigationTransitionPoint@@@std@@QAEPAVCNavigationTransitionPoint@@I@Z
+?capacity@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@VCNavigationTransitionPoint@@@std@@QAEXPAVCNavigationTransitionPoint@@I@Z
+?size@?$vector@VCNavigationTransitionPoint@@V?$allocator@VCNavigationTransitionPoint@@@std@@@std@@QBEIXZ
