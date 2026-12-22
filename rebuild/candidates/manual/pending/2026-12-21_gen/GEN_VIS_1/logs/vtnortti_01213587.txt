@@ -1,0 +1,9 @@
+??_7CSoundResourceUpdateVisitor@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4170
+01213587.obj ??_7CSoundResourceUpdateVisitor@@6B@ retail 012b4170 slots 2 OK notes 0
+  1 OK 00c2abb0 ??_ECSoundResourceUpdateVisitor@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4178 starts here: its address is stored by the instruction at 00c2a626
+??_7CVtable_012b4150@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4150
+01213587.obj ??_7CVtable_012b4150@@6B@ retail 012b4150 slots 2 OK notes 0
+  1 OK 00c2ab70 ??_ECVtable_012b4150@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b4158 starts here: its address is stored by the instruction at 00c2aae2
+GATE2 OK

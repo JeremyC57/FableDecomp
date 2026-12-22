@@ -1,0 +1,21 @@
+address	field	old	new
+00c10820	name	CVtable_012b2614::`scalar deleting destructor'	CCollectFreeMatchesA::`scalar deleting destructor'
+00c10840	name	CVtable_012b261c::`scalar deleting destructor'	CCollectFreeMatchesB::`scalar deleting destructor'
+00c10860	name	CVtable_012b2624::`scalar deleting destructor'	CCollectAllItems::`scalar deleting destructor'
+00c1ec70	name	CVisitedItem::MatchesKey	CListItem::MatchesKey
+00c1ecf0	name	CVisitedItem::ContainsValue	CListItem::ContainsValue
+00c2a620	name	CNavigatorStateMessage::CNavigatorStateMessage	CGridCursorUpdateVisitor::CGridCursorUpdateVisitor
+00c2a690	name	CVtable_012b4180::CVtable_012b4180	CAllocateEmitterVisitor::CAllocateEmitterVisitor
+00c2a6b0	name	CVtable_012b4188::CVtable_012b4188	CReleaseEmitterVisitor::CReleaseEmitterVisitor
+00c2a700	name	_unattributed::OnActivate_00c2a700	CNavigatorSwitch::SendMessage012b4168
+00c2a750	name	_unattributed::OnActivate_00c2a750	CNavigatorSwitch::SendMessage012b4170
+00c2ab40	name	_global::SetMemberConst_00c2ab40	CSoundResourceResetVisitor::~CSoundResourceResetVisitor
+00c2ab50	name	CVtable_012b4168::`scalar deleting destructor'	CSoundResourceResetVisitor::`scalar deleting destructor'
+00c2aba0	name	_global::SetMemberConst_00c2aba0	CSoundResourceUpdateVisitor::~CSoundResourceUpdateVisitor
+00c2abb0	name	CVtable_012b4170::`scalar deleting destructor'	CSoundResourceUpdateVisitor::`scalar deleting destructor'
+00c2abe0	name	CVtable_012b4178::`scalar deleting destructor'	CGridCursorUpdateVisitor::`scalar deleting destructor'
+00c2ac20	name	_global::SetMemberConst_00c2ac20	CAllocateEmitterVisitor::~CAllocateEmitterVisitor
+00c2ac30	name	CVtable_012b4180::`scalar deleting destructor'	CAllocateEmitterVisitor::`scalar deleting destructor'
+00c2ac50	name	CVtable_012b4160::ScalarDeletingDestructor	CResourceWorldVisitor::`scalar deleting destructor'
+00c2ac70	name	_global::SetMemberConst_00c2ac70	CReleaseEmitterVisitor::~CReleaseEmitterVisitor
+00c2ac80	name	CVtable_012b4188::`scalar deleting destructor'	CReleaseEmitterVisitor::`scalar deleting destructor'

@@ -1,0 +1,9 @@
+??_7CCollectFreeMatchesB@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b261c
+00c10840.obj ??_7CCollectFreeMatchesB@@6B@ retail 012b261c slots 2 OK notes 0
+  1 OK 00c10840 ??_ECCollectFreeMatchesB@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b2624 starts here: its address is stored by the instruction at 00c1044f
+??_7CItemVisitor@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b260c
+00c10840.obj ??_7CItemVisitor@@6B@ retail 012b260c slots 2 OK notes 0
+  1 OK 00c10740 ??_ECItemVisitor@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b2614 starts here: its address is stored by the instruction at 00c1053f
+GATE2 OK

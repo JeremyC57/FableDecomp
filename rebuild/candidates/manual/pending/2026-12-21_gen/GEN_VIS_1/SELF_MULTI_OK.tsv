@@ -1,0 +1,9 @@
+symbol	address	reason
+?SendMessage012b4168@CNavigatorSwitch@@QAEXXZ	00c2a700	the function itself; the other address is its EH funclet row 0x01213575
+?SendMessage012b4168@CNavigatorSwitch@@QAEXXZ	01213575	EH unwind funclet row that only includes the source of 0x00C2A700: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?OnActivate@CActivator_00c2a700@@QAEXXZ; it makes no binding at its own address
+?SendMessage012b4170@CNavigatorSwitch@@QAEXXZ	00c2a750	the function itself; the other address is its EH funclet row 0x01213587
+?SendMessage012b4170@CNavigatorSwitch@@QAEXXZ	01213587	EH unwind funclet row that only includes the source of 0x00C2A750: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?OnActivate@CActivator_00c2a750@@QAEXXZ; it makes no binding at its own address
+?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	00c2a7f0	the function itself; the other address is its EH funclet row 0x012135AB
+?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	012135ab	EH unwind funclet row that only includes the source of 0x00C2A7F0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?ApplyFilter@CUnprovenCollectionOwner_00C2A7F0@@QAEXPAX@Z; it makes no binding at its own address
+?Handle@CAgentA_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	00c2a840	the function itself; the other address is its EH funclet row 0x012135BD
+?Handle@CAgentA_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	012135bd	EH unwind funclet row that only includes the source of 0x00C2A840: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?ApplyFilter@CUnprovenCollectionOwner_00C2A840@@QAEXPAX@Z; it makes no binding at its own address
