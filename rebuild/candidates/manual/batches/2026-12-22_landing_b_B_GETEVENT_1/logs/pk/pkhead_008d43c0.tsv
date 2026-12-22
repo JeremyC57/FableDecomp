@@ -1,0 +1,3 @@
+# leaf ??RCEventFilter_HitEventWithWeapon@?A0xd3a7f676@@QBE_NPAVCEventHitBase@NEntityEvents@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetDefGlobalIndex@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ

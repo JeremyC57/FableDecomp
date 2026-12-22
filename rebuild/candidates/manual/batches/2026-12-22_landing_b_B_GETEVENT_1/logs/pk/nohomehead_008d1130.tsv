@@ -1,0 +1,15 @@
+??$HasHitFor@UCEventFilter_HitEventWithNoWeapon@@@@YA_NPBUCTCEntityEventsNative@@ABVCCharString@@ABUCEventFilter_HitEventWithNoWeapon@@JJ@Z
+??$HasHitFor@UCEventFilter_HitEventWithWeapon@@@@YA_NPBUCTCEntityEventsNative@@ABVCCharString@@ABUCEventFilter_HitEventWithWeapon@@JJ@Z
+??0?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithNoWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@QAE@ABUCIsHitEventHitByThingWithScriptName@@ABUCEventFilter_HitEventWithNoWeapon@@ABUCIsEventCreatedBeforeOrOn@@ABUCIsEventCreatedAfter@@@Z
+??0?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@QAE@ABUCIsHitEventHitByThingWithScriptName@@ABUCEventFilter_HitEventWithWeapon@@ABUCIsEventCreatedBeforeOrOn@@ABUCIsEventCreatedAfter@@@Z
+??0CEventFilter_HitEventWithNoWeapon@@QAE@_N@Z
+??0CEventFilter_HitEventWithWeapon@@QAE@J@Z
+??0CIsEventCreatedAfter@@QAE@J@Z
+??0CIsEventCreatedBeforeOrOn@@QAE@J@Z
+??0CIsHitEventHitByThingWithScriptName@@QAE@ABVCCharString@@@Z
+??1CIsHitEventHitByThingWithScriptName@@QAE@XZ
+??8CCharString@@QBE_NPBD@Z
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?CurrentFrame@@YAJPAUActiveQuest@@@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?LastFrame@@YAJPAUActiveQuest@@@Z

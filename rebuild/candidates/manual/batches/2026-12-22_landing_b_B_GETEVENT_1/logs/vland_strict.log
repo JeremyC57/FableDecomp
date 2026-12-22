@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008d43c0   RELOCATION_MATCH PASS   operator()
+
+WINS: 1
+  008d43c0 RELOCATION_MATCH CEventFilter_HitEventWithWeapon::??RCEventFilter_HitEventWithWeapon@?A0x70a0c557@@QBE_NPAVCEventHitBase@NEntityEvents@@@Z

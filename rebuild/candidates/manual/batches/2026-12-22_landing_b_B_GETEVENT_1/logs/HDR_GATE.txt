@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/8d/CTCEntityEvents_GetEvent_008d48f0.cpp: new local class CEventFilter_HitEventWithWeapon (no shared header)

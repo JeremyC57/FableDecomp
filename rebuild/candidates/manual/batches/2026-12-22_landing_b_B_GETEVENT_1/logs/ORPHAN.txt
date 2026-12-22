@@ -1,0 +1,9 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14821 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 223 landed candidate objects
+orphan check: preprocessor cache 222 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 223 hits, 0 compiled ($S/orphan_cache)
+  ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithNoWeapon@?A0x@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithNoWeapon@?A0x@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithWeapon@?A0x@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithWeapon@?A0x@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithNoWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@@Z: 0 landed objects define or reference it, 0 not cleared

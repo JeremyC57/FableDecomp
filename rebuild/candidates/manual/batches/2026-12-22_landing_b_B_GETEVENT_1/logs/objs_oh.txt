@@ -1,0 +1,1 @@
+$S/land_b_B_GETEVENT_1/own_head/008d1130.obj $S/land_b_B_GETEVENT_1/own_head/008d43c0.obj $S/land_b_B_GETEVENT_1/own_head/008d48f0.obj $S/land_b_B_GETEVENT_1/own_head/008d49b0.obj

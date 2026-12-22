@@ -1,0 +1,2 @@
+ANON	0x008D48F0: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x008D49B0: an anonymous-namespace self, unique to its unit (no other unit can define it)
