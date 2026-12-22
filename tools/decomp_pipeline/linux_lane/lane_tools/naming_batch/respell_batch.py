@@ -236,6 +236,18 @@ def objsyms(path):
     from objeq_rename import coff
     secs, syms = coff(path); return {s['name'] for s in syms.values()}, syms
 
+def kit_sources(texts, changed, read=None):
+    """the changed landed row sources a row's text includes (`#include "../src/compiled/..."`, through any number of them): an EH funclet or
+    Option S row is another row's file, so its HEAD object needs HEAD's text of that file too (first case 0x012167D0 under 0x00C74360)"""
+    read = read or (lambda p: open(p, 'rb').read() if os.path.exists(p) else b'')
+    seen, todo, ch = set(), list(texts), set(changed)
+    while todo:
+        for q in re.findall(rb'^[ \t]*#[ \t]*include[ \t]*"[^"\n]*?(src/compiled/[^"\n]+)"', todo.pop() or b'', re.M):
+            p = 'rebuild/' + q.decode('utf-8', 'replace')
+            if p in seen: continue
+            seen.add(p); todo += [read(p), head_bytes(p) or b'']
+    return sorted(seen & ch)
+
 def header_includers(W, hdrs):
     """tools02d: the landed rows whose source or test reaches a changed header (directly or through up to 3 including headers) and whose
     preprocessed text differs between HEAD's include tree and the worktree's (lane_merge/equiv_check.py, as land_check step 4b reads it)"""
@@ -397,13 +409,14 @@ def build(a):
         if gained: revert('header policy: gains ' + '; '.join(gained)); continue
         # 2. compile HEAD and new at the row's path
         new_txt = open(sp, 'rb').read(); h_txt = head_bytes(sp); ho, no = O + '/%s.head.obj' % o, O + '/%s.new.obj' % o
-        hnew = {h: open(h, 'rb').read() for h in hdrs}
+        hinc_ = [p for p in kit_sources((h_txt, new_txt), changed) if p != sp]   # (B, 2026-12-22) and HEAD's text of the kit's own sources it includes
+        hnew = {h: open(h, 'rb').read() for h in list(hdrs) + hinc_}
         open(sp, 'wb').write(h_txt)
         try:
-            for h in hdrs: open(h, 'wb').write(head_bytes(h))   # tools02d: the HEAD object sees HEAD's headers
+            for h in hnew: open(h, 'wb').write(head_bytes(h))   # tools02d: the HEAD object sees HEAD's headers
             okh = cc(sp, ho, kv)
         finally:
-            for h in hdrs: open(h, 'wb').write(hnew[h])
+            for h in hnew: open(h, 'wb').write(hnew[h])
         open(sp, 'wb').write(new_txt)
         if not okh: revert('HEAD text does not compile'); continue
         if not cc(sp, no, kv): revert('new text does not compile'); continue
@@ -669,7 +682,8 @@ def build(a):
         mf = O + '/%s.map' % o
         open(mf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x, p) for x, p, _ in mp))
         lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no, mf]).stdout   # leaf keys read through the rename map (a respelt self's labels)
-        open(mf, 'a').write(lm)
+        # (B, 2026-12-22) with --tables, as land_check step 7c: a changed header renumbers the `$T` labels (EH tables) with the `$L` ones
+        open(mf, 'a').write(sh(['python3', os.path.join(KT, 'lmap.py'), '--tables', ho, no, mf]).stdout)
         r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
         if r.returncode != 0:
             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
