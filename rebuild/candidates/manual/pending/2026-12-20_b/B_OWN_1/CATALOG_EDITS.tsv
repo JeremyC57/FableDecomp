@@ -1,0 +1,16 @@
+address	field	old	new
+0046fece	Module	CIndexBuffer	CAppearanceModifierGraphics
+004ea2ae	Module	CIndexBuffer	CPersistTraits<NGraphicAppearance::CReplaceableMeshes>
+0066c000	Module	CPackedUIntArray	CSmallVector<NAnimationEvents::CEvent, 32>
+0066c150	Module	CPackedUIntArray	CSmallVector<NAnimationEvents::CEvent, 32>
+00592dfb	Module	std::pair<long,CDefPointer<const CHeroAbilityDef> >	std::pair<long, CDefPointer<const CContextSensitiveItemDef> >
+00593800	Module	_global	std
+0059382b	Module	_global	std
+00594d36	Module	std::vector<CPriorityDefPair>	std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >
+00594e15	Module	_global	std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >
+0059474e	Module	_global	std
+00594c33	Module	_global	std
+005fa03b	Module	_global	std
+005fa07f	Module	_global	std
+004cbed0	Module	_global	std
+004cb640	Module	_global	std
