@@ -1,0 +1,6 @@
+00db8520 ??_7?$CActiveEntityScript@VCQ_NewOakValeIntroScript@NScript@@@@6B@ retail table 012d95b0 (stored by the row at +135)
+00db8520 ??_7?$CActiveEntityScript@VCQ_NewOakValeIntroScript@NScript@@@@6B@ retail table 012d95b0 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_NewOakValeIntroScript@NScript@@@@6B@ retail 012d95b0 slots 7 OK notes 0
+  0 OK 00db8680 ??_E?$CActiveEntityScript@VCQ_NewOakValeIntroScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_NewOakValeIntroScript@NScript@@@@6B@ retail 012d8370 slots 2 OK notes 0
+GATE2 OK

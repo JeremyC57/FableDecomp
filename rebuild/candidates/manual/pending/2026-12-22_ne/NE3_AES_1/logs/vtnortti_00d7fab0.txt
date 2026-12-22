@@ -1,0 +1,6 @@
+00d7fab0 ??_7?$CActiveEntityScript@VCQ_HeroSoulsArenaScript@NScript@@@@6B@ retail table 012d3fe0 (stored by the row at +135)
+00d7fab0 ??_7?$CActiveEntityScript@VCQ_HeroSoulsArenaScript@NScript@@@@6B@ retail table 012d3fe0 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_HeroSoulsArenaScript@NScript@@@@6B@ retail 012d3fe0 slots 7 OK notes 0
+  0 OK 00d7fc10 ??_E?$CActiveEntityScript@VCQ_HeroSoulsArenaScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_HeroSoulsArenaScript@NScript@@@@6B@ retail 012d3c34 slots 2 OK notes 0
+GATE2 OK

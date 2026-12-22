@@ -1,0 +1,103 @@
+action	symbol	target	witness	note
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d7c2e0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d7c2e0@@@Z	00ce10b0	00d7c2e0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d7c2e0)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d7fab0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d7fab0@@@Z	00ce10b0	00d7fab0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d7fab0)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d82210@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d82210@@@Z	00ce10b0	00d82210	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d82210)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d844a0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d844a0@@@Z	00ce10b0	00d844a0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d844a0)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d89580@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d89580@@@Z	00ce10b0	00d89580	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d89580)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d8a960@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d8a960@@@Z	00ce10b0	00d8a960	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d8a960)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d915b0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d915b0@@@Z	00ce10b0	00d915b0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d915b0)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d9d930@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d9d930@@@Z	00ce10b0	00d9d930	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d9d930)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d9ffd0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d9ffd0@@@Z	00ce10b0	00d9ffd0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d9ffd0)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00da8320@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00da8320@@@Z	00ce10b0	00da8320	respell_batch NE3_AES_1: every binder of this spelling is respelt (00da8320)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00db8520@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00db8520@@@Z	00ce10b0	00db8520	respell_batch NE3_AES_1: every binder of this spelling is respelt (00db8520)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00dc0170@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00dc0170@@@Z	00ce10b0	00dc0170	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dc0170)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00dc8700@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00dc8700@@@Z	00ce10b0	00dc8700	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dc8700)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00dcf790@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00dcf790@@@Z	00ce10b0	00dcf790	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dcf790)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00dd9300@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00dd9300@@@Z	00ce10b0	00dd9300	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dd9300)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00ddc7d0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00ddc7d0@@@Z	00ce10b0	00ddc7d0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00ddc7d0)
+delete	??0?$CCountedPointer@UCActiveEntityScriptBase@ExternalRetry_00ce0ef0@@@@QAE@PAUCActiveEntityScriptBase@ExternalRetry_00ce0ef0@@@Z	00ce10b0	00ce0ef0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00ce0ef0)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00d7c2e0@@QAE@PAVCScriptThing@@III@Z	00ce1110	00d7c2e0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d7c2e0)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00d7fab0@@QAE@PAVCScriptThing@@III@Z	00ce1110	00d7fab0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d7fab0)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00d82210@@QAE@PAVCScriptThing@@III@Z	00ce1110	00d82210	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d82210)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00d844a0@@QAE@PAVCScriptThing@@III@Z	00ce1110	00d844a0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d844a0)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00d89580@@QAE@PAVCScriptThing@@III@Z	00ce1110	00d89580	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d89580)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00d8a960@@QAE@PAVCScriptThing@@III@Z	00ce1110	00d8a960	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d8a960)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00d915b0@@QAE@PAVCScriptThing@@III@Z	00ce1110	00d915b0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d915b0)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00d9d930@@QAE@PAVCScriptThing@@III@Z	00ce1110	00d9d930	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d9d930)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00d9ffd0@@QAE@PAVCScriptThing@@III@Z	00ce1110	00d9ffd0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d9ffd0)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00da8320@@QAE@PAVCScriptThing@@III@Z	00ce1110	00da8320	respell_batch NE3_AES_1: every binder of this spelling is respelt (00da8320)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00db8520@@QAE@PAVCScriptThing@@III@Z	00ce1110	00db8520	respell_batch NE3_AES_1: every binder of this spelling is respelt (00db8520)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00dc0170@@QAE@PAVCScriptThing@@III@Z	00ce1110	00dc0170	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dc0170)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00dc8700@@QAE@PAVCScriptThing@@III@Z	00ce1110	00dc8700	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dc8700)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00dcf790@@QAE@PAVCScriptThing@@III@Z	00ce1110	00dcf790	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dcf790)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00dd9300@@QAE@PAVCScriptThing@@III@Z	00ce1110	00dd9300	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dd9300)
+delete	??0CActiveEntityScriptBase@EntityScriptBinding_00ddc7d0@@QAE@PAVCScriptThing@@III@Z	00ce1110	00ddc7d0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00ddc7d0)
+delete	??0CActiveEntityScriptBase@ExternalRetry_00ce0ef0@@QAE@PAXIII@Z	00ce1110	00ce0ef0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00ce0ef0)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00d7c2e0@@6B@	012d3978	00d7c2e0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d7c2e0)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00d7fab0@@6B@	012d3fe0	00d7fab0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d7fab0)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00d82210@@6B@	012d4428	00d82210	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d82210)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00d844a0@@6B@	012d47c0	00d844a0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d844a0)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00d89580@@6B@	012d4f84	00d89580	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d89580)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00d8a960@@6B@	012d5114	00d8a960	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d8a960)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00d915b0@@6B@	012d5b70	00d915b0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d915b0)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00d9d930@@6B@	012d6c44	00d9d930	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d9d930)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00d9ffd0@@6B@	012d6e5c	00d9ffd0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00d9ffd0)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00da8320@@6B@	012d7844	00da8320	respell_batch NE3_AES_1: every binder of this spelling is respelt (00da8320)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00db8520@@6B@	012d95b0	00db8520	respell_batch NE3_AES_1: every binder of this spelling is respelt (00db8520)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00dc0170@@6B@	012d9f9c	00dc0170	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dc0170)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00dc8700@@6B@	012daa38	00dc8700	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dc8700)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00dcf790@@6B@	012db50c	00dcf790	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dcf790)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00dd9300@@6B@	012dc584	00dd9300	respell_batch NE3_AES_1: every binder of this spelling is respelt (00dd9300)
+delete	??_7CActiveEntityScript@EntityScriptBinding_00ddc7d0@@6B@	012dca80	00ddc7d0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00ddc7d0)
+delete	??_7CActiveEntityScript@ExternalRetry_00ce0ef0@@6B@	012c3578	00ce0ef0	respell_batch NE3_AES_1: every binder of this spelling is respelt (00ce0ef0)
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCPersonalScript_GlobalThingsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00ce0ef0	00ce0ef0	respell_batch NE3_AES_1: the PDB spelling, bound by 00ce0ef0
+add	??_7?$CActiveEntityScript@VCPersonalScript_GlobalThingsScript@NScript@@@@6B@	012c3578	00ce0ef0	respell_batch NE3_AES_1: the PDB spelling, bound by 00ce0ef0
+add	??_G?$CActiveEntityScript@VCPersonalScript_GlobalThingsScript@NScript@@@@UAEPAXI@Z	00ce1250	00ce1250	respell_batch NE3_AES_1: the PDB spelling, bound by 00ce1250
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsThunderScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00d7c2e0	00d7c2e0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d7c2e0
+add	??_7?$CActiveEntityScript@VCQ_HeroSoulsThunderScript@NScript@@@@6B@	012d3978	00d7c2e0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d7c2e0
+add	??_G?$CActiveEntityScript@VCQ_HeroSoulsThunderScript@NScript@@@@UAEPAXI@Z	00d7c440	00d7c440	respell_batch NE3_AES_1: the PDB spelling, bound by 00d7c440
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsArenaScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00d7fab0	00d7fab0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d7fab0
+add	??_7?$CActiveEntityScript@VCQ_HeroSoulsArenaScript@NScript@@@@6B@	012d3fe0	00d7fab0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d7fab0
+add	??_G?$CActiveEntityScript@VCQ_HeroSoulsArenaScript@NScript@@@@UAEPAXI@Z	00d7fc10	00d7fc10	respell_batch NE3_AES_1: the PDB spelling, bound by 00d7fc10
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsBriarScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00d82210	00d82210	respell_batch NE3_AES_1: the PDB spelling, bound by 00d82210
+add	??_7?$CActiveEntityScript@VCQ_HeroSoulsBriarScript@NScript@@@@6B@	012d4428	00d82210	respell_batch NE3_AES_1: the PDB spelling, bound by 00d82210
+add	??_G?$CActiveEntityScript@VCQ_HeroSoulsBriarScript@NScript@@@@UAEPAXI@Z	00d82370	00d82370	respell_batch NE3_AES_1: the PDB spelling, bound by 00d82370
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsMotherScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00d844a0	00d844a0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d844a0
+add	??_7?$CActiveEntityScript@VCQ_HeroSoulsMotherScript@NScript@@@@6B@	012d47c0	00d844a0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d844a0
+add	??_G?$CActiveEntityScript@VCQ_HeroSoulsMotherScript@NScript@@@@UAEPAXI@Z	00d84600	00d84600	respell_batch NE3_AES_1: the PDB spelling, bound by 00d84600
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsNostroScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00d89580	00d89580	respell_batch NE3_AES_1: the PDB spelling, bound by 00d89580
+add	??_7?$CActiveEntityScript@VCQ_HeroSoulsNostroScript@NScript@@@@6B@	012d4f84	00d89580	respell_batch NE3_AES_1: the PDB spelling, bound by 00d89580
+add	??_G?$CActiveEntityScript@VCQ_HeroSoulsNostroScript@NScript@@@@UAEPAXI@Z	00d896e0	00d896e0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d896e0
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HerosOldHouseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00d8a960	00d8a960	respell_batch NE3_AES_1: the PDB spelling, bound by 00d8a960
+add	??_7?$CActiveEntityScript@VCQ_HerosOldHouseScript@NScript@@@@6B@	012d5114	00d8a960	respell_batch NE3_AES_1: the PDB spelling, bound by 00d8a960
+add	??_G?$CActiveEntityScript@VCQ_HerosOldHouseScript@NScript@@@@UAEPAXI@Z	00d8aae0	00d8aae0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d8aae0
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HobbeCaveScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00d915b0	00d915b0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d915b0
+add	??_7?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@6B@	012d5b70	00d915b0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d915b0
+add	??_G?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@UAEPAXI@Z	00d91710	00d91710	respell_batch NE3_AES_1: the PDB spelling, bound by 00d91710
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HobbeToothContestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00d9d930	00d9d930	respell_batch NE3_AES_1: the PDB spelling, bound by 00d9d930
+add	??_7?$CActiveEntityScript@VCQ_HobbeToothContestScript@NScript@@@@6B@	012d6c44	00d9d930	respell_batch NE3_AES_1: the PDB spelling, bound by 00d9d930
+add	??_G?$CActiveEntityScript@VCQ_HobbeToothContestScript@NScript@@@@UAEPAXI@Z	00d9dac0	00d9dac0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d9dac0
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_MinionCampScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00d9ffd0	00d9ffd0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d9ffd0
+add	??_7?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@6B@	012d6e5c	00d9ffd0	respell_batch NE3_AES_1: the PDB spelling, bound by 00d9ffd0
+add	??_G?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@UAEPAXI@Z	00da0130	00da0130	respell_batch NE3_AES_1: the PDB spelling, bound by 00da0130
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_MinionClifftopChaseScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00da8320	00da8320	respell_batch NE3_AES_1: the PDB spelling, bound by 00da8320
+add	??_7?$CActiveEntityScript@VCQ_MinionClifftopChaseScript@NScript@@@@6B@	012d7844	00da8320	respell_batch NE3_AES_1: the PDB spelling, bound by 00da8320
+add	??_G?$CActiveEntityScript@VCQ_MinionClifftopChaseScript@NScript@@@@UAEPAXI@Z	00da84b0	00da84b0	respell_batch NE3_AES_1: the PDB spelling, bound by 00da84b0
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_NewOakValeIntroScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00db8520	00db8520	respell_batch NE3_AES_1: the PDB spelling, bound by 00db8520
+add	??_7?$CActiveEntityScript@VCQ_NewOakValeIntroScript@NScript@@@@6B@	012d95b0	00db8520	respell_batch NE3_AES_1: the PDB spelling, bound by 00db8520
+add	??_G?$CActiveEntityScript@VCQ_NewOakValeIntroScript@NScript@@@@UAEPAXI@Z	00db8680	00db8680	respell_batch NE3_AES_1: the PDB spelling, bound by 00db8680
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OakValeBanditRaidScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00dc0170	00dc0170	respell_batch NE3_AES_1: the PDB spelling, bound by 00dc0170
+add	??_7?$CActiveEntityScript@VCQ_OakValeBanditRaidScript@NScript@@@@6B@	012d9f9c	00dc0170	respell_batch NE3_AES_1: the PDB spelling, bound by 00dc0170
+add	??_G?$CActiveEntityScript@VCQ_OakValeBanditRaidScript@NScript@@@@UAEPAXI@Z	00dc02d0	00dc02d0	respell_batch NE3_AES_1: the PDB spelling, bound by 00dc02d0
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00dc8700	00dc8700	respell_batch NE3_AES_1: the PDB spelling, bound by 00dc8700
+add	??_7?$CActiveEntityScript@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@6B@	012daa38	00dc8700	respell_batch NE3_AES_1: the PDB spelling, bound by 00dc8700
+add	??_G?$CActiveEntityScript@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@UAEPAXI@Z	00dc8860	00dc8860	respell_batch NE3_AES_1: the PDB spelling, bound by 00dc8860
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_OrchardFarmRaidScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00dcf790	00dcf790	respell_batch NE3_AES_1: the PDB spelling, bound by 00dcf790
+add	??_7?$CActiveEntityScript@VCQ_OrchardFarmRaidScript@NScript@@@@6B@	012db50c	00dcf790	respell_batch NE3_AES_1: the PDB spelling, bound by 00dcf790
+add	??_G?$CActiveEntityScript@VCQ_OrchardFarmRaidScript@NScript@@@@UAEPAXI@Z	00dcf8f0	00dcf8f0	respell_batch NE3_AES_1: the PDB spelling, bound by 00dcf8f0
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00dd9300	00dd9300	respell_batch NE3_AES_1: the PDB spelling, bound by 00dd9300
+add	??_7?$CActiveEntityScript@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@6B@	012dc584	00dd9300	respell_batch NE3_AES_1: the PDB spelling, bound by 00dd9300
+add	??_G?$CActiveEntityScript@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@UAEPAXI@Z	00dd9460	00dd9460	respell_batch NE3_AES_1: the PDB spelling, bound by 00dd9460
+add	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_PrisonRaceScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	00ddc7d0	00ddc7d0	respell_batch NE3_AES_1: the PDB spelling, bound by 00ddc7d0
+add	??_7?$CActiveEntityScript@VCQ_PrisonRaceScript@NScript@@@@6B@	012dca80	00ddc7d0	respell_batch NE3_AES_1: the PDB spelling, bound by 00ddc7d0
+add	??_G?$CActiveEntityScript@VCQ_PrisonRaceScript@NScript@@@@UAEPAXI@Z	00ddc950	00ddc950	respell_batch NE3_AES_1: the PDB spelling, bound by 00ddc950

@@ -1,0 +1,5 @@
+00dcf8f0 ??_7?$CActiveEntityScript@VCQ_OrchardFarmRaidScript@NScript@@@@6B@ retail table 012db50c (stored by the constructor row 00dcf790 of this kit)
+??_7?$CActiveEntityScript@VCQ_OrchardFarmRaidScript@NScript@@@@6B@ retail 012db50c slots 7 OK notes 0
+  0 OK 00dcf8f0 ??_E?$CActiveEntityScript@VCQ_OrchardFarmRaidScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_OrchardFarmRaidScript@NScript@@@@6B@ retail 012db2bc slots 2 OK notes 0
+GATE2 OK

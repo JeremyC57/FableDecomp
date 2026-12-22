@@ -1,0 +1,6 @@
+00ddc7d0 ??_7?$CActiveEntityScript@VCQ_PrisonRaceScript@NScript@@@@6B@ retail table 012dca80 (stored by the row at +135)
+00ddc7d0 ??_7?$CActiveEntityScript@VCQ_PrisonRaceScript@NScript@@@@6B@ retail table 012dca80 (stored by the row at +234)
+??_7?$CActiveEntityScript@VCQ_PrisonRaceScript@NScript@@@@6B@ retail 012dca80 slots 7 OK notes 0
+  0 OK 00ddc950 ??_E?$CActiveEntityScript@VCQ_PrisonRaceScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (48)
+??_7?$CEntityScriptBinding@VCQ_PrisonRaceScript@NScript@@@@6B@ retail 012dc950 slots 2 OK notes 0
+GATE2 OK
