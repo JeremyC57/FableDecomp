@@ -1,0 +1,4 @@
+home, landed definer outside the kit, comdat_cmp, size of the home, size of the copy, relocations to the copy by section (own .debug$F left out)
+004c29f0 004c5b90 IDENTICAL home 79 copy 79 {'.text#95': 1, '.text#97': 1}
+00b95570 00b97b60 IDENTICAL home 62 copy 62 {'.text#79': 2}
+00b960c0 00b97b60 IDENTICAL home 79 copy 79 {'.text#77': 1, '.text#79': 1}
