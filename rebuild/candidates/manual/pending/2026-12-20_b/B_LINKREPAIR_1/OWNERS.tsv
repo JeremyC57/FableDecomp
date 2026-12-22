@@ -1,0 +1,9 @@
+address	leaf
+00c3ff90	_filter3dGetIndex
+00c6bdc0	?macroFXGetITD@@YAIMM@Z
+00c6be60	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z
+00c6d150	?SetPosition@CSalRenderPanDelay@@UAEXMMMMPBM_N1@Z
+00c708a0	?Update@CVtable_012bedcc@@UAEXMMMMPBM_N1@Z
+00c71270	?Update@CVtable_012bede0@@UAEXMMMMPBM_N1@Z
+00c33770	?InitTimerGlobals@@YAXXZ
+00c400d0	_filter3dGetFilterPair

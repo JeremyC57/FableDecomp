@@ -1,0 +1,3 @@
+symbol	address	reason
+??0CSalOpenAL@@QAE@XZ	00c55cd0	the function itself; the other address is its EH funclet row 0x01216210
+??0CSalOpenAL@@QAE@XZ	01216210	EH unwind funclet row that only includes the source of 0x00C55CD0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??0CParticleTypePair_00c55cd0@@QAE@XZ; it makes no binding at its own address

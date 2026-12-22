@@ -1,0 +1,27 @@
+address	name	evidence
+00c557f0	CSalHw::~CSalHw	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55800	CSalHw::ProcessStart	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55810	CSalHw::ProcessEnd	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55820	CSalHw::`scalar deleting destructor'	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55980	CSalOpenAL::CheckDLL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c559c0	CSalOpenAL::DestroyContext	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55aa0	CSalOpenAL::OpenDevice	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55b00	CSalOpenAL::CreateAndMakeContext	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55b70	CSalOpenAL::ClearALFunctionPointers	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55c80	CSalOpenAL::ClearFunctionPointers	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55cd0	CSalOpenAL::CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c55da0	CSalOpenAL::FindDefaultAudioDevice	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c561f0	CSalOpenAL::IsExtensionPresent	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c56290	CSalOpenAL::CloseDevice	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c562f0	CSalOpenAL::IsCreativeHW	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c56370	CSalOpenAL::~CSalOpenAL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c56420	CSalOpenAL::UnloadDLL	the reverse of the SDK's LoadDLL (GEN_SDK_5)
+00c56490	CSalOpenAL::Release	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c565f0	CSalOpenAL::LoadDLL	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c568f0	CSalOpenAL::InitializeParameters	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c56a40	CSalOpenAL::Create	GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj
+00c71420	CSalSysMixerCtrl::CSalSysMixerCtrl	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj
+00c71430	CSalSysMixerCtrl::Create	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj
+00c715d0	CSalSysMixerCtrl::Release	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj
+00c71640	CSalSysMixerCtrl::SetWaveOutVolume	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj
+00c716c0	CSalSysMixerCtrl::~CSalSysMixerCtrl	GameCODA SDK 2.10 CODAApi.lib SalSysMixerCtrl.obj

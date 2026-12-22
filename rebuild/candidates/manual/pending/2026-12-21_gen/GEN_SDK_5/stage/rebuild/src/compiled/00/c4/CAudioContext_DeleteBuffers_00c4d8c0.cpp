@@ -1,0 +1,11 @@
+// CSalOpenAL::DeleteBuffers(unsigned int count, unsigned int* buffers) -- alDeleteBuffers: resolve the entry point on first use (through alGetProcAddress when the platform routes through it, else from the OpenAL module export table), then forward the arguments
+// Leaf: ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D8C0, 65 bytes, thiscall, ret 8. One retail call site: 0x00C4DC40.
+// Name: one-source, GameCODA SDK 2.10 CODAApi.lib Release SalOpenALBuffer.obj ?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z (an SDK header inline emitted there as a COMDAT):
+//   the same instruction sequence as retail over the row length (65 bytes both, 23 / 23 instructions, 0 structural differences,
+//   1 layout-only difference). Told apart from its same-shape siblings by the string it pushes, "alDeleteBuffers" 0x012B87C8, and the slot it caches into, +0x30. No PDB set names it. Was the stand-in ?DeleteBuffers@CAudioContext@@QAEXJPBK@Z on a row-local platform
+//   model (NFB33 run buf).
+// Callees: ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740 when m_bRouter (+0x104) is set, else kernel32 GetProcAddress
+//   (IAT 0x0143FE44) on the module handle +4; then the resolved entry point (cdecl).
+// Unit (GEN5, 2026-12-22, kit GEN_SDK_5): 0x00C4D9B0 needs the body inline, so its object emits this function too, pick-any; the row is that unit.
+#include "../src/compiled/00/c4/CAudioBuffer_Destroy_00c4d9b0.cpp"
