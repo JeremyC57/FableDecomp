@@ -1,0 +1,10 @@
+row	head text, header without the guard	kit text, header with the guard	result (whole object, without the COFF time stamp)
+005bab9d	3109 bytes	3109 bytes	SAME
+00639250	4609 bytes	4609 bytes	SAME
+00734320	32646 bytes	32646 bytes	SAME
+009d5bf0	17765 bytes	17765 bytes	SAME
+0098eb20	6741 bytes	6741 bytes	SAME
+0098eff0	9403 bytes	9403 bytes	SAME
+00990430	1978 bytes	1978 bytes	SAME
+004c6810 (outside the kit)	7200 bytes	7200 bytes	SAME
+00465c54 (outside the kit)	15975 bytes	15975 bytes	SAME
