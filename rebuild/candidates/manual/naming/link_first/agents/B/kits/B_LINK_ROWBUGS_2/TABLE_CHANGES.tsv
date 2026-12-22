@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ	0092c520	0092c520	respell_batch B_LINK_ROWBUGS_2: the PDB spelling, bound by 0092c520
+add	?Clone@CCreatureAction_GetInBed@@UBEPAVCCreatureActionBase@@XZ	0092e7e0	0092e7e0	respell_batch B_LINK_ROWBUGS_2: the PDB spelling, bound by 0092e7e0
+add	?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z	00c174a0	00c174a0	respell_batch B_LINK_ROWBUGS_2: the PDB spelling, bound by 00c174a0

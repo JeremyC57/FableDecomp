@@ -1,0 +1,4 @@
+compared 61 IDENTICAL 58 other 3 (defined functions without a landed home: 192 )
+   ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z 005cc447 0092c520 size 75 70 DIFF; bytes e29a240c0111b693c88c2ec2068317071b7badc2 8216884f5f7db; relocs 2 1 DIFF; DIFFERENT
+   ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z 005cc447 0092e7e0 size 75 70 DIFF; bytes e29a240c0111b693c88c2ec2068317071b7badc2 8216884f5f7db; relocs 2 1 DIFF; DIFFERENT
+   ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z 005cc447 0092e810 size 75 70 DIFF; bytes e29a240c0111b693c88c2ec2068317071b7badc2 8216884f5f7db; relocs 2 1 DIFF; DIFFERENT

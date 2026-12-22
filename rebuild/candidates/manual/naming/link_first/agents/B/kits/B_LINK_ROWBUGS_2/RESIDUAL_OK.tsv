@@ -1,0 +1,3 @@
+symbol	reason
+?Update@CAIStateGroup_MinionSleep@@UAEXXZ	respell_batch: the text census greps `CAIStateGroup_MinionSleep::Update`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0092DA20
+??0CCreatureAction_GetInBed@@QAE@ABV0@@Z	respell_batch: the text census greps `CCreatureAction_GetInBed::CCreatureAction_GetInBed`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0092E810

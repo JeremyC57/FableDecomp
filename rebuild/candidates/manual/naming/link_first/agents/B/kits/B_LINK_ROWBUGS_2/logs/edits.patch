@@ -1,0 +1,195 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_IsInSleepTime_0092c520.cpp b/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_IsInSleepTime_0092c520.cpp
+index 984a467730..c578f05f25 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_IsInSleepTime_0092c520.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_IsInSleepTime_0092c520.cpp
+@@ -1,103 +1,9 @@
+-// CAIStateGroup_MinionSleep::IsInSleepTime() const -- is the world clock inside the creature's sleep window, the end extended by
+-// SleepEndTimeVariation: GetWorld (0x008FCFC0) game-time manager, CThingAICreature::GetSleepTimes (0x00833390), CGameTimeManager::IsTimeBetween
+-// (0x006BB390)
++// CAIStateGroup_MinionSleep::IsInSleepTime() const -- is the world clock inside the creature's sleep window, the end extended by SleepEndTimeVariation
+ // Leaf: ?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0092C520, length 64 bytes.
+-// NF39 (2026-11-16): moved off its `CAIStateGroup_GoToBed::IsInSleepTimeWithWakeDelay` stand-in (local CAIStateGroupBase / CWorld / CGameTime
+-//   models) onto the shared engine/CAIStateGroup_MinionSleep.h / CAIStateGroup_GoToBed.h (Ego_r.pdb SleepEndTimeVariation +0x24),
+-//   CAIStateGroupBase.h, CWorld.h and CGameTimeManager.h. Identity: Ego_r.pdb donor order InitStateGroup MS/GTB, InitCreaturePosition MS,
+-//   IsInSleepTime GTB/MS, IsStillValid GTB/MS = retail 0x0092C440/0x0092C490/0x0092C4D0/0x0092C4E0/0x0092C520/0x0092C560/0x0092C5A0 (vtable
+-//   slots confirm the virtual ones); FableWin.pdb ?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ. The landed MinionSleep::Update 0x0092DA20
+-//   defines this same body in its TU and expands it in the loop (CGameTimeManager.h: "the inline IsInSleepTime 0x0092C520").
+-// Defines: the landed 0x0092DA20 Update preamble (the body is that TU's definition).
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CCLASS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_CDEFSTRING_NOTEQUAL
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+-#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMFILTER
+-#define FABLE_RETAIL_CTHINGCREATUREBASE_BEDSLEEP
+-#define FABLE_RETAIL_CTHINGAICREATURE
+-#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+-#define FABLE_RETAIL_CTHINGAICREATURE_SLEEPTIMES
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+-#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+-#define FABLE_RETAIL_CAISTATEGROUP_GOTOBED
+-#define FABLE_RETAIL_CAISTATEGROUP_MINIONSLEEP
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+-#define FABLE_RETAIL_CCREATUREACTION_GETINBED
+-#define FABLE_RETAIL_CCREATUREACTION_GETOUTOFBED
+-#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_CRIGHTHANDEDSET
+-#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
+-#define FABLE_RETAIL_CTCPHYSICSBASE
+-#define FABLE_RETAIL_CTCSLEEP
+-#define FABLE_RETAIL_CTCSLEEP_READY
+-#define FABLE_RETAIL_CTCCARRYING
+-#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+-#define FABLE_RETAIL_CTCCREATURENAVIGATION
+-#define FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
+-#define FABLE_RETAIL_CWORLD
+-#define FABLE_RETAIL_CGAMETIMEMANAGER
+-#define FABLE_RETAIL_CGAMETIMEMANAGER_ISTIMEBETWEEN
+-#define FABLE_RETAIL_IS_THING_ALIVE
+-#include "engine/CAIStateGroupBase.h"
+-#include "engine/CThingCreatureBase.h"
+-#include "engine/CThingAICreature.h"
+-#include "engine/CDefString.h"
+-#include "engine/CCreatureActionBase.h"
+-#include "engine/CCreatureAction_GetInBed.h"
+-#include "engine/CCreatureAction_GetOutOfBed.h"
+-#include "engine/CCombatActionBase.h"
+-#include "engine/EUnsheatheWeaponType.h"
+-#include "engine/CCreatureAction_UnsheatheWeapons.h"
+-#include "engine/CCreatureAction_SheatheWeapons.h"
+-#include "engine/CTCSleep.h"
+-#include "engine/CTCPhysicsBase.h"
+-#include "engine/CGameTimeManager.h"
+-#include "engine/CBedDef.h"
+-#include "engine/CTCBed.h"
+-#include "engine/CAIStateGroup_MinionSleep.h"
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CRightHandedSet.h"
+-#include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-#include "engine/CTCBase.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CAIBrain.h"
+-#include "engine/CDefPointer.h"
+-#include "engine/CAnimationEntry.h"
+-#include "engine/CAnimFilterAnyGroup.h"
+-#include "engine/CTCCarrying.h"
+-#include "engine/CTCCreatureModeManager.h"
+-#include "engine/CTCCreatureNavigation.h"
+-#include "engine/CThingBuilding.h"
+-#include "engine/CWorld.h"
+-#include "engine/CMainGameComponent.h"
+-#include "engine/ThingAlive.h"
+-
+-bool CAIStateGroup_MinionSleep::IsInSleepTime() const
+-{
+-    long start, end;
+-    const CGameTimeManager& time = GetWorld().GetGameTimeManager();
+-    GetCreature().GetSleepTimes(start, end);
+-    return time.IsTimeBetween(start, end + SleepEndTimeVariation);
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0092C520, length 64 bytes: GetWorld 0x008FCFC0, CThingAICreature::GetSleepTimes 0x00833390,
++//   CGameTimeManager::IsTimeBetween 0x006BB390.
++// Unit: Ego_r.pdb release\ai_state_group_minion_sleep.obj function 5, FableWin.pdb debug\ai_state_group_minion_sleep.obj function 33: the object of
++//   Update 0x0092DA20, whose file defines this body and expands it in the loop. A second file with its own copy gave a link two strong definitions.
++// Pick-any: ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z (home 0x005CC447) is emitted here but not referenced; the copy is the one the landed 0x008DEC80 emits (PK_DEBT).
++// Emitted by the original production translation unit.
++#include "../src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp"
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp b/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp
+index 428fbc8b01..d64a3cdd0a 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp
+@@ -1,17 +1,5 @@
+ // Leaf: ?Update@CAIStateGroup_MinionSleep@@UAEXXZ
+-#ifdef FABLE_RETAIL_CREATURE_BED_COPY_ENTRY
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+-#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+-#define FABLE_RETAIL_CCREATUREACTION_GETINBED
+-#define FABLE_CREATURE_BED_COPY_OWNER
+-#include "engine/CCreatureAction_GetInBed.h"
+-#include "engine/CCreatureAction_GetInBed_copy.inl"
+-#else
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+ #define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+@@ -238,4 +226,3 @@ void CAIStateGroup_MinionSleep::Update()
+     Terminate();
+ }
+ #include "engine/CCreatureAction_GetInBed_copy.inl"
+-#endif
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionGetInBed_CCreatureActionGetInBed_0092e810.cpp b/rebuild/src/compiled/00/92/CCreatureActionGetInBed_CCreatureActionGetInBed_0092e810.cpp
+index 133f15bcf1..3202b4c4c9 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionGetInBed_CCreatureActionGetInBed_0092e810.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionGetInBed_CCreatureActionGetInBed_0092e810.cpp
+@@ -1,4 +1,4 @@
+ // Leaf: ??0CCreatureAction_GetInBed@@QAE@ABV0@@Z
+-#define FABLE_RETAIL_CREATURE_BED_COPY_ENTRY
++// Pick-any: ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z (home 0x005CC447) is emitted here but not referenced; the copy is the one the landed 0x008DEC80 emits (PK_DEBT).
+ // Emitted by the original production translation unit.
+ #include "../src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp"
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionGetInBed_Clone_0092e7e0.cpp b/rebuild/src/compiled/00/92/CCreatureActionGetInBed_Clone_0092e7e0.cpp
+index cafe765927..55a74f174f 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionGetInBed_Clone_0092e7e0.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionGetInBed_Clone_0092e7e0.cpp
+@@ -1,4 +1,4 @@
+ // Leaf: ?Clone@CCreatureAction_GetInBed@@UBEPAVCCreatureActionBase@@XZ
+-#define FABLE_RETAIL_CREATURE_BED_COPY_ENTRY
++// Pick-any: ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z (home 0x005CC447) is emitted here but not referenced; the copy is the one the landed 0x008DEC80 emits (PK_DEBT).
+ // Emitted by the original production translation unit.
+ #include "../src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp"
+diff --git a/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp b/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp
+index 6f8057070e..d26acb07e0 100644
+--- a/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp
++++ b/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp
+@@ -16,6 +16,8 @@
+ //   (GetChecked) is fetched before the log is pushed / moved to edx, as retail does (with the log second the move to
+ //   edx lands before the move to ecx). See NOTES: 0x00C17400 is landed as `__fastcall(context, log, ...)`, which
+ //   emits the same callee bytes.
++void* __cdecl operator new[](unsigned int size);   // 0x00BFEB22 (the inlined copy of 0x00C16F00 allocates its table as an array)
++void __cdecl operator delete[](void* block);       // 0x00BFEB1C
+ void __fastcall WideToMultiByte(const unsigned short* source, char* dest, int destSize);   // 0x00C16760
+ 
+ class CString { public:                                   // libpk's MFC-style string (one word)
+diff --git a/rebuild/tests/00/92/CCreatureActionGetInBed_CCreatureActionGetInBed_0092e810_test.cpp b/rebuild/tests/00/92/CCreatureActionGetInBed_CCreatureActionGetInBed_0092e810_test.cpp
+index 5f165d9d11..5762f82f7c 100644
+--- a/rebuild/tests/00/92/CCreatureActionGetInBed_CCreatureActionGetInBed_0092e810_test.cpp
++++ b/rebuild/tests/00/92/CCreatureActionGetInBed_CCreatureActionGetInBed_0092e810_test.cpp
+@@ -1,2 +1,4 @@
+ #define FABLE_ACTION_ROW "0092e810"
+ #include "../tests/creature_action_GetInBed_lifetime.h"
++// The row compiles the whole unit 0x0092DA20, whose other functions need the engine; the bodies under test are the ones it includes:
++#include "engine/CCreatureAction_GetInBed_copy.inl"
+diff --git a/rebuild/tests/00/92/CCreatureActionGetInBed_Clone_0092e7e0_test.cpp b/rebuild/tests/00/92/CCreatureActionGetInBed_Clone_0092e7e0_test.cpp
+index 771f5d521a..bc19518743 100644
+--- a/rebuild/tests/00/92/CCreatureActionGetInBed_Clone_0092e7e0_test.cpp
++++ b/rebuild/tests/00/92/CCreatureActionGetInBed_Clone_0092e7e0_test.cpp
+@@ -1,2 +1,4 @@
+ #define FABLE_ACTION_ROW "0092e7e0"
+ #include "../tests/creature_action_GetInBed_lifetime.h"
++// The row compiles the whole unit 0x0092DA20, whose other functions need the engine; the bodies under test are the ones it includes:
++#include "engine/CCreatureAction_GetInBed_copy.inl"

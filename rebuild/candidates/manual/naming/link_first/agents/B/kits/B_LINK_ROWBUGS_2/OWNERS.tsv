@@ -1,0 +1,6 @@
+address	leaf
+0092c520	?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ
+0092da20	?Update@CAIStateGroup_MinionSleep@@UAEXXZ
+0092e7e0	?Clone@CCreatureAction_GetInBed@@UBEPAVCCreatureActionBase@@XZ
+0092e810	??0CCreatureAction_GetInBed@@QAE@ABV0@@Z
+00c174a0	?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z
