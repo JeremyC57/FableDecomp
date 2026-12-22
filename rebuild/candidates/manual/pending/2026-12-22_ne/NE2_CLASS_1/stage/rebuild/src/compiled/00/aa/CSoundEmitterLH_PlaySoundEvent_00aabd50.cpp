@@ -4,7 +4,7 @@
 //   send-fader bits, the position from the manager's head vector or the emitter, the emitter id or init's override id), start it
 //   through the system's event manager with a sample query of (engine bank handle, event name), and on success track it as a new
 //   counted CActiveSound; Playing is set either way; returns the event handle.
-// Leaf: ?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@_N@Z
+// Leaf: ?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AABD50, 515 bytes, thiscall `ret 14h`; vtable 0x0129E6EC (CSoundEmitterLH) slot 4, the
 //   engine/CASoundEmitter.h slot name (Anniversary 360 PDB + Ego_r/FableWin ?PlaySoundEvent@CThingSoundEmitter forwarder 0x0082A550).
 // Callees: LHA::CEventPlayOptions::CEventPlayOptions 0x00C0A790, its send-fader setters 0x00C0A8A0 / 0x00C0A8C0 (landed as
