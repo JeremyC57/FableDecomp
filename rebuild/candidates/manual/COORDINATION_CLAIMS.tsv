@@ -2691,3 +2691,4 @@ date	account	item	kind	status	note
 2026-12-22	B	rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearance.h	naming	claimed	B_SH_TREEIT_1: add-only opt-in FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PUBLIC
 2026-12-22	B	00c77590	naming	claimed	REVERB_DSPMODULE slot 3, released by A 15:50
 2026-12-22	B	00caa410	naming	claimed	B_DSHOW_1: ~CMemAllocator, vendor model of the parent of 00cabc60
+2026-12-22	B	004da6c8	naming	claimed	B_STLHOMES_1: ~CHitLocation
