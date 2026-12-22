@@ -1,5 +1,5 @@
 // NScript::CV_TravellingHeroesScript::CTH_ThunderGirl::Main() -- Thunder's girl in the travelling-heroes village visit: alive filter on Me, keep Me persistent (removed once the gameflow is past 900), take scripted control through the quest's girl handle, stand at TH_ThunderGirlMarker2 looking at Thunder; until Thunder's scene starts, chat to the hero inside a paused movie sequence whenever he talks to Me; after the scene walk to MK_TH_EXIT and vanish once the hero is 10 units away and Me is off screen
-// Leaf: Main
+// Leaf: ?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EDFA00, 1387 bytes (+ int3 padding); entity-script vtable 0x012F4208 slot 1 (Main);
 //   PDB ?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ (factory 0x00EDF910, 0x1c bytes; the catalog labels this row CTH_ThunderBoy::Main -- the +0x58 handle is seh_Girl).
 // Callees: CScriptThing copy 0x004ABE90 / dtor 0x004AA840, ~CBaseClass 0x0099A2E0, ~CIsThingAlive 0x00E241B0 (predicate
@@ -16,6 +16,7 @@
 // Shape: the landed CScytheNearOracle::Main 0x00E2A320 / CDF_ThunderHelmet::Main 0x00E6F1C0 handle and movie models; the
 //   girl handle is reached through ParentClass (virtual calls), its scripted-control reset is an inline helper taking it by
 //   reference. Twin: CTH_ThunderBoy::Main 0x00EDF3A0 (seh_Boy +0x68).
+// Identity: slot 1 of the class table 0x012F4208, which the class's own Alloc 0x00EDF910 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
@@ -258,7 +259,8 @@ public:
     CV_TravellingHeroesScript* ParentClass;            // +0x14
     CQ_SunnyvaleMasterData*    PMasterData;            // +0x18
     CQ_SunnyvaleMasterData* GetMasterData() { return PMasterData; }
-    void Main();
+private:
+    virtual void Main();
 };
 }
 

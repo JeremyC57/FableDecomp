@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCHEROGUILDTELEPORTMARKER_Main_00cdf620.cpp: 1 declarations added to the local model of CEntityScriptBase, which has a shared header
+NOTE	rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCTraderComment_Main_00e05360.cpp: 1 declarations added to the local model of CEntityScriptBase, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Main_00efc500.cpp: 1 declarations added to the local model of CScriptBase, which has a shared header

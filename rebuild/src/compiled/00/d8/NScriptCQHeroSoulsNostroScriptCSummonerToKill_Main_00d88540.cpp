@@ -8,8 +8,9 @@
 //          (landed CQ_HeroSoulsNostroScript rows: PDB offsets -0x14).
 // Shape: the landed CHTE_Prisoner::Main (0x00D69F50) model: a scoped filter object, then a frame loop that bails out when the
 //          script is done.
-// Leaf: Main
+// Leaf: ?Main@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ
 // Plan phase 4 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line, as retail calls them here). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
+// Identity: slot 1 of the class table 0x012D4E8C, which the class's own Alloc 0x00D88420 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -38,13 +39,13 @@ class CEntityScriptBase { public:   // the PDB class the accessor belongs to
 };
 class NScript::CQ_HeroSoulsNostroScript::CSummonerToKill {
 public:
-    void*                             __vftable;   // +0x00
     CGameScriptInterface*             Game;        // +0x04
     CScriptThing                      Me;          // +0x08
     NScript::CQ_HeroSoulsNostroScript*  ParentClass; // +0x14
     void*                             PMasterData; // +0x18
     void RegisterFilter(CIsThingAlive& filter);    // 0x00F35B10
-    void Main();
+private:
+    virtual void Main();
 };
 
 void NScript::CQ_HeroSoulsNostroScript::CSummonerToKill::Main()

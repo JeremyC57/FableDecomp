@@ -1,5 +1,5 @@
 // NScript::CPersonalScript_AardvarkScript::Main() -- the DEMON test script: take the thing scripted "DEMON" under scripted control, start a paused movie sequence, wait a second, and if the demon is still alive have it speak "Smack my bitch up" to the hero and wait until it finishes; then wait two seconds, unpause, end the movie and release the demon
-// Leaf: Main
+// Leaf: ?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EFC500, 721 bytes (+ int3 padding), plain `ret`.
 // Callees: CScriptBase::IsActiveThreadTerminating 0x00CB7940, CCharString(const char*, long) 0x0099EBF0 / dtor 0x0099EAE0,
@@ -16,6 +16,7 @@
 //   destructors only at the return inside the StartScriptingEntity wait loop and calls the out-of-line copies elsewhere, so
 //   both are destructor-less views destroyed by hand; the movie is destroyed inline except at the late terminate exit
 //   (0x006E7B80).
+// Identity: slot 2 of the class table 0x012F6CA8, which the class's own constructor 0x00EFC4C0 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 #include "fable_compiler.h"
 class CCharString { public:
     void* PStringData;
@@ -179,13 +180,14 @@ class CGameScriptInterface { public:                          // vtable 0x01260F
     virtual void PauseAllNonScriptedEntities(bool pause);   // slot 379 (+0x5ec)
 };
 class CScriptBase { public:
-    unsigned char         _base00[0x40];
+    virtual void Slot0();
+    unsigned char         _base04[0x3c];
     CGameScriptInterface* GSI;                         // +0x40
     bool IsActiveThreadTerminating();                  // 0x00CB7940
 };
 namespace NScript {
 class CPersonalScript_AardvarkScript : public CScriptBase { public:
-    void Main();
+    virtual void Main();
 };
 
 void CPersonalScript_AardvarkScript::Main()

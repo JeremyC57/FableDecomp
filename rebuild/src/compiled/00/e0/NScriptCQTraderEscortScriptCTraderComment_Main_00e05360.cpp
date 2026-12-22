@@ -1,6 +1,6 @@
 // NScript::CQ_TraderEscortScript::CTraderComment::Main() -- trader-escort comment marker: with an is-alive filter on Me, each frame look for a live DarkwoodTrader within the script def's comment distance; the first one that makes Me's comment removes the marker
 // Revisit: inline-depth -- byte-exact, but reached with #pragma inline_depth regions retail most likely never wrote; redo pragma-free once the retail mechanism is found (owner 2026-11-02; docs/pipeline/INLINE_DEPTH_REVISIT.md).
-// Leaf: ?Main@CTraderComment@CQ_TraderEscortScript@NScript@@
+// Leaf: ?Main@CTraderComment@CQ_TraderEscortScript@NScript@@EAEXXZ
 // Naming wave 25: ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ 0x00F35B30 (Ego_r.pdb / FableWin.pdb: global class, const)
 //   is declared on the global CEntityScriptBase the entity derives from (the landed SetPredicate rows' empty-base model; the vptr /
 //   Game / Me fields stay on the entity: empty-base layout, bytes unchanged); was CQ_TraderEscortScript::CTraderComment::SetPredicate / IsActiveThreadTerminating (non-const).
@@ -16,6 +16,7 @@
 //   CDarkwoodTrader::OnPredicateFail 0x00E01760); CScriptDef TE_TraderCommentDistance PDB +0xEC0 = retail +0xE10.
 // Shape: generated script code; the trader list is a function-scope vector whose destructor VC7.1 expands at three exits
 //   and calls out of line at the two under `#pragma inline_depth(0)`.
+// Identity: slot 1 of the class table 0x012DF578, which the class's own Alloc 0x00E02C90 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
 class CCPPointerInfo;
@@ -68,7 +69,8 @@ struct GameCalls {                                      // CGameScriptInterface,
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
 namespace NScript { class CPredicateBase; }
-class CEntityScriptBase { public:                        // the PDB class the accessors belong to (Ego_r.pdb CEntityScriptBase, global)
+class CEntityScriptBase { public:
+    virtual void Slot0();                        // the PDB class the accessors belong to (Ego_r.pdb CEntityScriptBase, global)
     bool IsActiveThreadTerminating() const;             // 0x00F35B30
     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
 };
@@ -88,12 +90,12 @@ class CQ_TraderEscortScript { public:
     struct CTraderComment;
 };
 struct CQ_TraderEscortScript::CTraderComment : CEntityScriptBase {
-    void*                  VTable;
     GameCalls*             Game;                        // +0x04
     CScriptThing           Me;                          // +0x08
     CQ_TraderEscortScript* ParentClass;                 // +0x14
     void*                  PMasterData;                 // +0x18
-    void Main();
+private:
+    virtual void Main();
 };
 
 void CQ_TraderEscortScript::CTraderComment::Main()

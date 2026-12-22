@@ -1,0 +1,41 @@
+orphan check: 37 symbols to census (--symbols)
+orphan check: 11922 landed candidate objects
+orphan check: preprocessor cache 11922 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 11922 hits, 0 compiled ($S/orphan_cache)
+  ?Init@CQ_BanditCampBossBattleScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CQ_BanditCampScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CQ_BountyHuntScript@NScript@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Init@CQ_BreakSiegeScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CQ_HeroSoulsBriarScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CQ_HeroSoulsMotherScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CQ_HeroSoulsNostroScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CQ_SummoningTheShipScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CQ_SunnyvaleMasterData@NScript@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Init@CQ_UndeadRisingScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CQ_WizardBattleScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CV_BodyGuardScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CV_BordelloScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CV_LostTraderScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CV_MayorsInvitationScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CHERO_GUILD_TELEPORT_MARKER@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTC_Villager@CQ_TraderConflictEvilScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CTH_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CThunder@CV_HeroDuelScript@NScript@@EAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Main@CTraderComment@CQ_TraderEscortScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?OnInterrupted@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CArtefact@CQ_OrchardFarmRaidScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?OnPredicateFail@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnPredicateFail@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared

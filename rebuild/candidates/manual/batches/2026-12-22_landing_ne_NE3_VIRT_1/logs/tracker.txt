@@ -1,0 +1,41 @@
+moves 38 expected 38
+
+MOVE	00cd3152	split_unknown	->	agree_std	1	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@@Z
+MOVE	00cdba10	agree_unverified	->	agree_pdb	1	?Init@CQ_SunnyvaleMasterData@NScript@@UAEXXZ
+MOVE	00cdf620	agree_unverified	->	agree_pdb	1	?Main@CHERO_GUILD_TELEPORT_MARKER@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
+MOVE	00d006d0	agree_unverified	->	agree_pdb	1	?Init@CQ_BanditCampScript@NScript@@UAEXXZ
+MOVE	00d03610	agree_unverified	->	agree_pdb	1	?Init@CQ_BanditCampBossBattleScript@NScript@@UAEXXZ
+MOVE	00d12d00	agree_unverified	->	agree_pdb	1	?Init@CQ_BountyHuntScript@NScript@@UAEXXZ
+MOVE	00d1cc40	agree_unverified	->	agree_pdb	1	?Init@CQ_BreakSiegeScript@NScript@@UAEXXZ
+MOVE	00d50c60	agree_unverified	->	agree_pdb	1	?Main@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@EAEXXZ
+MOVE	00d7dd80	agree_unverified	->	agree_pdb	1	?Main@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+MOVE	00d80cc0	agree_unverified	->	agree_pdb	1	?Init@CQ_HeroSoulsBriarScript@NScript@@UAEXXZ
+MOVE	00d83470	agree_unverified	->	agree_pdb	1	?Init@CQ_HeroSoulsMotherScript@NScript@@UAEXXZ
+MOVE	00d83dc0	agree_unverified	->	agree_pdb	1	?Main@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ
+MOVE	00d87b20	agree_unverified	->	agree_pdb	1	?Init@CQ_HeroSoulsNostroScript@NScript@@UAEXXZ
+MOVE	00d88540	agree_unverified	->	agree_pdb	1	?Main@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ
+MOVE	00d89160	agree_unverified	->	agree_pdb	1	?OnPredicateFail@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ
+MOVE	00da4c90	agree_unverified	->	agree_pdb	1	?OnInterrupted@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+MOVE	00dcf920	agree_unverified	->	agree_pdb	1	?OnPredicateFail@CArtefact@CQ_OrchardFarmRaidScript@NScript@@EAEXXZ
+MOVE	00df1230	agree_unverified	->	agree_pdb	1	?Init@CQ_SummoningTheShipScript@NScript@@UAEXXZ
+MOVE	00df1760	agree_unverified	->	agree_pdb	1	?Init@CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@EAEXXZ
+MOVE	00df80b0	agree_unverified	->	agree_pdb	1	?Main@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
+MOVE	00df8970	agree_unverified	->	agree_pdb	1	?Main@CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
+MOVE	00df9180	agree_unverified	->	agree_pdb	1	?Main@CTC_Villager@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
+MOVE	00dfb320	agree_unverified	->	agree_pdb	1	?Main@CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@EAEXXZ
+MOVE	00e01760	agree_unverified	->	agree_pdb	1	?OnPredicateFail@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
+MOVE	00e05360	agree_unverified	->	agree_pdb	1	?Main@CTraderComment@CQ_TraderEscortScript@NScript@@EAEXXZ
+MOVE	00e0b020	agree_unverified	->	agree_pdb	1	?Init@CQ_UndeadRisingScript@NScript@@UAEXXZ
+MOVE	00e1a870	agree_unverified	->	agree_pdb	1	?Init@CQ_WizardBattleScript@NScript@@UAEXXZ
+MOVE	00e399d0	agree_unverified	->	agree_pdb	1	?Init@CV_BordelloScript@NScript@@UAEXXZ
+MOVE	00e5d1f0	agree_unverified	->	agree_pdb	1	?Init@CV_BodyGuardScript@NScript@@UAEXXZ
+MOVE	00e7f030	agree_unverified	->	agree_pdb	1	?OnPredicateFail@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ
+MOVE	00e9a5c0	agree_unverified	->	agree_pdb	1	?Main@CThunder@CV_HeroDuelScript@NScript@@EAEXXZ
+MOVE	00ea2d20	agree_unverified	->	agree_pdb	1	?Init@CV_LostTraderScript@NScript@@UAEXXZ
+MOVE	00eb6bd0	agree_unverified	->	agree_pdb	1	?Init@CV_MayorsInvitationScript@NScript@@UAEXXZ
+MOVE	00edf3a0	agree_unverified	->	agree_pdb	1	?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ
+MOVE	00edfa00	agree_unverified	->	agree_pdb	1	?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ
+MOVE	00ee1500	agree_unverified	->	agree_pdb	1	?Main@CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@EAEXXZ
+MOVE	00ee1e40	agree_unverified	->	agree_pdb	1	?Main@CTH_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ
+MOVE	00efc500	agree_unverified	->	agree_pdb	1	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

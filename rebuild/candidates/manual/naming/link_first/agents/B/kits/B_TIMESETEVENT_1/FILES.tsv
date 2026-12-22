@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/ca/CBaseRenderer_SendEndOfStream_00ca6f90.cpp	396effcb46fe2d35de33bb95017c19822d72036c	259	stage/rebuild/src/compiled/00/ca/CBaseRenderer_SendEndOfStream_00ca6f90.cpp	replace	d7676b5f99d699b61c5db1eb1434bb4b24fef9c0
+rebuild/src/compiled/00/cb/global_timeSetEvent_00cb0c10.cpp	caef85f1c00f810ee051ae27a00a083cc6f68a3a	17	stage/rebuild/src/compiled/00/cb/global_timeSetEvent_00cb0c10.cpp	replace	2877fa798a399c160e7bbe510a91301cbe16063f
+rebuild/tests/00/cb/global_CompatibleTimeSetEvent_00cb0c10_test.cpp	e47a3a2975a2147567bc93c1df50b40dc02a40f7	38	stage/rebuild/tests/00/cb/global_CompatibleTimeSetEvent_00cb0c10_test.cpp	add	

@@ -13,6 +13,8 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+// Leaf: ?Init@CQ_HeroSoulsNostroScript@NScript@@UAEXXZ
+// Identity: slot 3 of the class table 0x012D4D2C, which the class's own constructor 0x00D87AE0 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 class CCharString {
 public:
     void* PStringData;
@@ -31,7 +33,7 @@ inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, tim
 namespace NScript {
 class CQ_HeroSoulsNostroScript {
 public:
-    unsigned char         _pad_0x00[0x40];
+    unsigned char         _pad_0x04[0x3c];
     CGameScriptInterface* Game;                       // +0x40
     unsigned char         _pad_0x44[4];
     long                  SummonerCount;              // +0x48
@@ -39,7 +41,7 @@ public:
     bool                  KickedOffQuestStartScreen;  // +0x4d
     long                  UndeadAlive;                // +0x50
     CTimer                NostroVulnerableTimer;      // +0x54
-    void Init();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_HeroSoulsNostroScript;

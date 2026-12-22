@@ -1,0 +1,5 @@
+# leaf ?OnPredicateFail@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetTime@CTimer@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CTimer@@QAEAAV0@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetScriptDef@@YAPBVCScriptDef@@XZ

@@ -1,0 +1,3 @@
+HEAD	00d50c60 (pickany) v 0x0099A2D0 (strong): ??0CBaseClass@@QAE@XZ
+HEAD	00edf3a0 (pickany) v 0x0099A2D0 (strong): ??0CBaseClass@@QAE@XZ
+HEAD	00edfa00 (pickany) v 0x0099A2D0 (strong): ??0CBaseClass@@QAE@XZ

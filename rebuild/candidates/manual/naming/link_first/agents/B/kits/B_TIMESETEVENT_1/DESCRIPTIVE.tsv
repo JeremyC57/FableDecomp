@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00cb0c10	?CompatibleTimeSetEvent@@YGIIIP6GXIIKKK@ZKI@Z	sdk:DirectShow BaseClasses/wxutil.cpp ?CompatibleTimeSetEvent@@YGIIIP6GXIIKKK@ZKI@Z	no PDB / RTTI name found; insufficient naming evidence

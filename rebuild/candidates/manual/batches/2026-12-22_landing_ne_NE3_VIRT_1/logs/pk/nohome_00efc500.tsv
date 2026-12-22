@@ -1,0 +1,12 @@
+??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+??1CScriptGameResourceObjectBaseDtor@@UAE@XZ
+??1CScriptThingInline@@UAE@XZ
+??_GCMovieImpPointer@@QAEPAXI@Z
+??_GCScriptGameResourceObjectBaseDtor@@UAEPAXI@Z
+??_GCScriptThingInline@@UAEPAXI@Z
+?Destroy@CScriptThingLocal@@QAEXXZ
+?DestroyInline@CScriptGameResourceObjectMovieBase@@QAEXXZ
+?DestroyInline@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+?DestroyInline@CScriptThingLocal@@QAEXXZ
+?Release@Words@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+?Thing@CScriptThingLocal@@QBEABVCScriptThing@@XZ

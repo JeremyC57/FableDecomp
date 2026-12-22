@@ -10,6 +10,8 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+// Leaf: ?Init@CQ_BanditCampBossBattleScript@NScript@@UAEXXZ
+// Identity: slot 3 of the class table 0x012C88E0, which the class's own constructor 0x00D035E0 stores; virtual and public in Ego_r.pdb and FableWin.pdb.
 class CCharString {
 public:
     void* PStringData;
@@ -24,7 +26,7 @@ public:
 namespace NScript {
 class CQ_BanditCampBossBattleScript {
 public:
-    unsigned char         _pad_0x00[0x40];             // CQuestScriptBase / CScriptBase
+    unsigned char         _pad_0x04[0x3c];             // CQuestScriptBase / CScriptBase
     CGameScriptInterface* Game;                        // +0x40
     unsigned char         _pad_0x44[4];
     bool AttackedOuterGateGuards;                      // +0x48
@@ -54,7 +56,7 @@ public:
     long AngryBanditNeeded;                            // +0x68
     bool BanditsNeededForCutscene;                     // +0x6c
     bool PubGameChatted;                               // +0x6d
-    void Init();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_BanditCampBossBattleScript;

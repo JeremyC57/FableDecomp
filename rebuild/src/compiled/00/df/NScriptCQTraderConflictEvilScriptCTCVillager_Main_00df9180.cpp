@@ -1,5 +1,5 @@
 // NScript::CQ_TraderConflictEvilScript::CTC_Villager::Main() -- a Barrowfields villager in the trader-conflict (evil) quest: alive filter on Me, quit unless BarrowFields is loaded, wait for the quest start screen, make Me a scared, non-combatant non-ally of the hero, then until the player engages heal Me when hit by anyone but the hero and flag the engagement when the hero hits Me; afterwards panic at the hero (a sex-specific scream line) whenever the scream-out timer has run out and the hero is within 15 units
-// Leaf: Main
+// Leaf: ?Main@CTC_Villager@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00DF9180, 1215 bytes (+ int3 padding); entity-script vtable slot 1 (Main);
@@ -19,6 +19,7 @@
 // Shape: the landed CMuteGuardOutsideWoods::Main 0x00D86150 family: each hit test owns conditional CCharString temporaries
 //   (flag word in ebx, destroyed in reverse) and is materialised as a bool before its branch; the timer is read through the
 //   inline CTimer::GetTime (`add eax,6Ch ; mov eax,[eax]`) and written through CTimer::SetTime.
+// Identity: slot 1 of the class table 0x012DEA2C, which the class's own Alloc 0x00DF90B0 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
@@ -174,7 +175,8 @@ class CQ_TraderConflictEvilScript::CTC_Villager : public CEntityScriptBase {
 public:
     CQ_TraderConflictEvilScript* ParentClass;          // +0x14
     CQ_SunnyvaleMasterData*      PMasterData;          // +0x18
-    void Main();
+private:
+    virtual void Main();
 };
 }
 

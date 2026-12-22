@@ -1,5 +1,5 @@
 // NScript::CQ_HeroSoulsArenaScript::CSummonerToKill::Main() -- the arena summoner entity script: register an alive filter over Me, update once; unless the arena cut-scene has played, take Me under scripted control (priority 4) and wait frame by frame for the first wave to attack; then keep running frames until the script is done
-// Leaf: Main
+// Leaf: ?Main@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00D7DD80, 253 bytes (+3 int3 padding), `ret`. The PDB has three CSummonerToKill
 //   classes (Mother 0x00D83DC0 and Nostro 0x00D88540 are landed); this one's parent flags at retail +0x4C / +0x51 are
@@ -15,6 +15,7 @@
 // Shape: the landed CSummonerToKill / CFishermanWasp prelude (block-scoped filter); the scripted-thing handle is
 //   block-local in the `if` (it shares the filter's frame words) and its out-of-line destructor runs on the normal path
 //   and on the merged early returns of the wait loop.
+// Identity: slot 1 of the class table 0x012D3C6C, which the class's own Alloc 0x00D7DC90 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -55,13 +56,13 @@ class CEntityScriptBase { public:   // the PDB class the accessor belongs to
 };
 class NScript::CQ_HeroSoulsArenaScript::CSummonerToKill {
 public:
-    void*                             __vftable;   // +0x00
     CGameScriptInterface*             Game;        // +0x04
     CScriptThing                      Me;          // +0x08
     NScript::CQ_HeroSoulsArenaScript* ParentClass; // +0x14
     void*                             PMasterData; // +0x18
     void RegisterFilter(CIsThingAlive& filter);    // 0x00F35B10
-    void Main();
+private:
+    virtual void Main();
 };
 
 void NScript::CQ_HeroSoulsArenaScript::CSummonerToKill::Main()

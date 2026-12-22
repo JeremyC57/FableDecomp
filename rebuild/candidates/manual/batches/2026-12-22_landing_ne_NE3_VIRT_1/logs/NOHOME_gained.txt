@@ -1,0 +1,2 @@
+00dcf920	?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ	listed: unbooked, unreached
+00dcf920	?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ	listed: unbooked, unreached

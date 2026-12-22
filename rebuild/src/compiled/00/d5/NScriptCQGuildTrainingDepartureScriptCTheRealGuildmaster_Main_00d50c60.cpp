@@ -1,5 +1,5 @@
 // NScript::CQ_GuildTrainingDepartureScript::CTheRealGuildmaster::Main() -- the Guildmaster at the woods departure: fade in, make him an unkillable, unpushable non-informant at M_DepartureTeacherStand, take scripted control; if the woods-departure quest is not yet running take the hero too, play CS_GUILD_DEPARTURE_GM_DONE in a paused movie sequence, set the guild-training objective and activate the departure quest; then while it stays active moan at the hero whenever he talks to him; finally clear his information flag
-// Leaf: Main
+// Leaf: ?Main@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@EAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00D50C60, 1882 bytes (+ int3 padding); entity-script vtable 0x012CF6C4 slot 1 (Main);
 //   PDB ?Main@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@EAEXXZ (factory 0x00D509D0, 0x20 bytes).
@@ -19,6 +19,7 @@
 // Shape: the CPreMeleeMaze row 0x00D43DB0 model (counted CScriptThing with inline destructor, local handle with the
 //   implicit inline destructor) plus the CTH_ThunderBoy InlineCopy argument, the landed cutscene cast-map calls
 //   (CScytheNearOracle 0x00E2A320) and a CRGBColour built in its argument slot.
+// Identity: slot 1 of the class table 0x012CF6C4, which the class's own Alloc 0x00D509D0 stores; virtual and private in Ego_r.pdb and FableWin.pdb.
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
@@ -278,7 +279,8 @@ public:
     CQ_SunnyvaleMasterData*          PMasterData;      // +0x18
     bool                             ChatJumped;       // +0x1c
     bool                             WoodsEndPlayed;   // +0x1d
-    void Main();
+private:
+    virtual void Main();
 };
 }
 
