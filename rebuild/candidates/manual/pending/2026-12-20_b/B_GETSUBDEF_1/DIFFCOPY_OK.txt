@@ -1,0 +1,6 @@
+Reviewed 2026-12-22 (coordinator). Step 6b: 474 definers of the 16 new selves, 347 identical, 127 pre-existing outside copies that differ.
+- 126 are ??_GCAnimFilterBase copies (home 0x0041CCE4, 29 bytes), one is ??_GCAnimFilterAnyGroup in 0x008350D0 (home 0x00834CD0). logs/ANIMFILTER_EMITTERS.tsv names each row.
+- The landed rows hold these copies at HEAD already; the kit edits none of them. They read EQ until now only because the name stood at the wrong address.
+- The names are right: in Fable.exe slot 2 of 0x0127261C (type information CAnimFilterAnyGroup) is 0x00834CD0, slot 2 of 0x0122FFCC (CAnimFilterBase) is 0x0041CCE4.
+- 0x00863110 and 0x008CC310 come before the home in catalog order, so a link would take their copy, as it would at HEAD. The B_ANIMFILTER kits repair the
+  copies; the link input will leave out copies that are not the home's.

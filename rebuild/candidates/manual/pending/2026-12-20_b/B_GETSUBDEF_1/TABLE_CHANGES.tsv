@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+delete	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NAAV?$CDefPointer@VCAugmentationDef@@@@@Z	0042b248	00766260	respell_batch B_GETSUBDEF_1: every binder of this spelling is respelt (00766260,00766330)
+delete	?GetAnimation@CAnimationSet@@QBEPBVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z	005dc340	00730c00	respell_batch B_GETSUBDEF_1: every binder of this spelling is respelt (00730c00)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	0042b0a2	00779d20	respell_batch B_GETSUBDEF_1: every binder of this spelling is respelt (005cd767,00779d20)
+delete	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z	0042b0a2	007306c0	respell_batch B_GETSUBDEF_1: every binder of this spelling is respelt (007306c0,00730c00,00730dd0)
+delete	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	0042b0a2	005b37f7	respell_batch B_GETSUBDEF_1: every binder of this spelling is respelt (004bfd10,005b37f7,007502d0)
+delete	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAugmentationDef@@@@@Z	0042b248	00766050	respell_batch B_GETSUBDEF_1: every binder of this spelling is respelt (00766050,007660c0,00766140,00766400)
+rewitness	?_M_insert_overflow@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@K_N@Z	007091a0	007e1990	respell_batch B_GETSUBDEF_1: the witness is respelt; 1 binders remain
+add	?OnCreate@CTCGraphicAppearance@NGraphicAppearance@@UAEXXZ	004bfc50	004bfc50	respell_batch B_GETSUBDEF_1: the PDB spelling, bound by 004bfc50
+add	?OnCreate@CTCAnimationComplex@@UAEXXZ	0070b4d0	0070b4d0	respell_batch B_GETSUBDEF_1: the PDB spelling, bound by 0070b4d0
+add	?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z	0077bec0	0077bec0	respell_batch B_GETSUBDEF_1: the PDB spelling, bound by 0077bec0
+add	?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	0077c160	0077c160	respell_batch B_GETSUBDEF_1: the PDB spelling, bound by 0077c160
+add	??_GCAnimFilterAnyGroup@@UAEPAXI@Z	00834cd0	00834cd0	respell_batch B_GETSUBDEF_1: the PDB spelling, bound by 00834cd0
+delete	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCScorpionKingBattleDef@@@@@Z	008c5a50	008da2e0	no row binds this spelling since B_SH_EFFECTSDEF_2 respelt 0x008DA2E0
