@@ -79,7 +79,7 @@ protected:
     PKCContainer_00c17b70* m_pImpl;             // +0x04 the container implementation (usually the owner's embedded morphable)
 };
 
-#if defined(FABLE_RETAIL_AMBIENT_VISITORS_PASS33) || defined(FABLE_RETAIL_EVENT_VISITORS_PASS33)
+#if defined(FABLE_RETAIL_AMBIENT_VISITORS_PASS33) || defined(FABLE_RETAIL_EVENT_VISITORS_PASS33) || defined(FABLE_RETAIL_ITEM_ADAPTERS)
 // 012B1C90 is the common visitor. Each concrete adapter dereferences
 // a container item reference before dispatching to its typed callback.
 struct CVtable_012b1c90 {
@@ -90,33 +90,7 @@ template<class T> struct PKCTRItemVisitor {
     virtual void Visit(T* item) = 0;
 };
 #endif
-#ifdef FABLE_RETAIL_AMBIENT_VISITORS_PASS33
-class CUnprovenListItem_012b7bc8;
-struct CParam_012b7c08 : CVtable_012b1c90 {
-    explicit CParam_012b7c08(void* visitor)
-        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b7bc8>*>(visitor)) { }
-    virtual void Visit(void* item);
-    virtual ~CParam_012b7c08() { }
-    PKCTRItemVisitor<CUnprovenListItem_012b7bc8>* m_value;
-};
-class CUnprovenListItem_012b4190;
-struct CParam_012b4250 : CVtable_012b1c90 {
-    explicit CParam_012b4250(void* visitor)
-        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b4190>*>(visitor)) { }
-    virtual void Visit(void* item);
-    virtual ~CParam_012b4250() { }
-    PKCTRItemVisitor<CUnprovenListItem_012b4190>* m_value;
-};
-#endif
 #ifdef FABLE_RETAIL_EVENT_VISITORS_PASS33
-class CUnprovenListItem_012b39b8;
-struct CParam_012b3abc : CVtable_012b1c90 {
-    explicit CParam_012b3abc(void* visitor)
-        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b39b8>*>(visitor)) { }
-    virtual void Visit(void* item);
-    virtual ~CParam_012b3abc() { }
-    PKCTRItemVisitor<CUnprovenListItem_012b39b8>* m_value;
-};
 class CUnprovenListItem_012b3a38;
 struct CParam_012b3bf0 : CVtable_012b1c90 {
     explicit CParam_012b3bf0(void* visitor)
@@ -125,22 +99,6 @@ struct CParam_012b3bf0 : CVtable_012b1c90 {
     virtual ~CParam_012b3bf0() { }
     PKCTRItemVisitor<CUnprovenListItem_012b3a38>* m_value;
 };
-class CUnprovenListItem_012b3938;
-struct CParam_012b3aac : CVtable_012b1c90 {
-    explicit CParam_012b3aac(void* visitor)
-        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b3938>*>(visitor)) { }
-    virtual void Visit(void* item);
-    virtual ~CParam_012b3aac() { }
-    PKCTRItemVisitor<CUnprovenListItem_012b3938>* m_value;
-};
-class CUnprovenListItem_012b3978;
-struct CParam_012b3ab4 : CVtable_012b1c90 {
-    explicit CParam_012b3ab4(void* visitor)
-        : m_value(static_cast<PKCTRItemVisitor<CUnprovenListItem_012b3978>*>(visitor)) { }
-    virtual void Visit(void* item);
-    virtual ~CParam_012b3ab4() { }
-    PKCTRItemVisitor<CUnprovenListItem_012b3978>* m_value;
-};
 class CUnprovenListItem_012b39f8;
 struct CParam_012b3ba0 : CVtable_012b1c90 {
     explicit CParam_012b3ba0(void* visitor)
@@ -148,6 +106,19 @@ struct CParam_012b3ba0 : CVtable_012b1c90 {
     virtual void Visit(void* item);
     virtual ~CParam_012b3ba0() { }
     PKCTRItemVisitor<CUnprovenListItem_012b39f8>* m_value;
+};
+#endif
+
+#ifdef FABLE_RETAIL_ITEM_ADAPTERS
+// The adapter that PKCTRList<T>::ForEach builds on its stack and hands to the container: the container passes a reference to its entry, the caller's typed visitor gets the item.
+// One instance per item type T, each with its own table, read in retail for 23 types: slot 0 Visit, slot 1 the deleting destructor. T is the one the ForEach that stores the table is landed with.
+// Descriptive: libpk has no PDB or RTTI, and the template name is invented. The destructor is empty; under /EHsc the deleting destructor calls its out-of-line copy (30 bytes), as retail has it.
+template <class T> struct PKCTRItemAdapter : CVtable_012b1c90 {
+    explicit PKCTRItemAdapter(void* visitor)
+        : m_value(static_cast<PKCTRItemVisitor<T>*>(visitor)) { }
+    virtual void Visit(void* item);              // slot 0; defined in the unit of each instance
+    virtual ~PKCTRItemAdapter() { }              // slot 1
+    PKCTRItemVisitor<T>* m_value;                // +0x04
 };
 #endif
 

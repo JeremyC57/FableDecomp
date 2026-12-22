@@ -1,9 +1,12 @@
-// Destructor of a polymorphic class with no members to release: MSVC still
-// Leaf: ??1T@@QAE@XZ
-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
-// address is a data relocation. __fastcall this=ecx.
-struct T {
-    virtual void Method() {}
-    ~T();
-};
-T::~T() {}
+// PKCTRItemAdapter<CSegment>::~PKCTRItemAdapter() -- empty destructor: only the base vtable store is left
+// Leaf: ??1?$PKCTRItemAdapter@UCSegment@@@@UAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2DE40, 7 bytes, thiscall, plain `ret`.
+// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): called by the deleting destructor 0x00C2DE70 in slot 1 of vtable 0x012B4780, the adapter that the landed PKCTRList<CSegment>::ForEach 0x00C2DDF0 builds.
+// Shape: the own vtable store is dead before the inlined base destructor, so only the store of the base vtable 0x012B1C90 is left.
+// Naming (GEN5, 2026-12-22, kit GEN_GDP_A): the self was ??1T@@QAE@XZ.
+#define FABLE_RETAIL_ITEM_ADAPTERS
+#include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
+
+struct CSegment;           // the item type: that of the landed PKCTRList<CSegment>::ForEach 0x00C2DDF0, which stores the table 0x012B4780
+template struct PKCTRItemAdapter<CSegment>;

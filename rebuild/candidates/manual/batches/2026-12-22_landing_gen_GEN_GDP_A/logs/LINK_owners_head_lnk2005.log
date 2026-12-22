@@ -1,0 +1,58 @@
+00c0a400.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c0a430.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c0f530.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c0f560.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c0f730.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c0f760.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c0f930.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c0f960.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c0fb30.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c0fb60.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c24370.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c243a0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c24420.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c24450.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c244d0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c24500.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c2b080.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c2b0b0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c2b120.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c2b150.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c2b1d0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c2b200.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c2c120.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c2c150.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c2de40.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c2fe70.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c30c30.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c36910.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c380c0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c3ae40.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c3b3d0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c45270.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c452a0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c0a140.obj
+00c46b40.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+00c47930.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0a0f0.obj
+01210cc0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CListItem>::ForEach(void *)" (?ForEach@?$PKCTRList@UCListItem@@@@UAEXPAX@Z) already defined in 00c0a0a0.obj
+01210d40.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CScriptHost>::ForEach(void *)" (?ForEach@?$PKCTRList@VCScriptHost@@@@UAEXPAX@Z) already defined in 00c0a3b0.obj
+01211180.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CBufferedSample>::ForEach(void *)" (?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z) already defined in 00c0f4e0.obj
+012111c0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CDriver>::ForEach(void *)" (?ForEach@?$PKCTRList@UCDriver@@@@UAEXPAX@Z) already defined in 00c0f6e0.obj
+01211200.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CQueuedEvent>::ForEach(void *)" (?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z) already defined in 00c0f8e0.obj
+01211240.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CDriverGroup>::ForEach(void *)" (?ForEach@?$PKCTRList@UCDriverGroup@@@@UAEXPAX@Z) already defined in 00c0fae0.obj
+01212f90.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CPooledResource>::ForEach(void *)" (?ForEach@?$PKCTRList@VCPooledResource@@@@UAEXPAX@Z) already defined in 00c24320.obj
+01212fb0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CSoundControl>::ForEach(void *)" (?ForEach@?$PKCTRList@VCSoundControl@@@@UAEXPAX@Z) already defined in 00c243d0.obj
+01212fd0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CSoundEvent>::ForEach(void *)" (?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z) already defined in 00c24480.obj
+01213670.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CSoundResource>::ForEach(void *)" (?ForEach@?$PKCTRList@UCSoundResource@@@@UAEXPAX@Z) already defined in 00c2b030.obj
+01213690.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CResourceEntry>::ForEach(void *)" (?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z) already defined in 00c2b0d0.obj
+012136b0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CGridCursor>::ForEach(void *)" (?ForEach@?$PKCTRList@UCGridCursor@@@@UAEXPAX@Z) already defined in 00c2b180.obj
+01213870.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CSoundEmitter>::ForEach(void *)" (?ForEach@?$PKCTRList@VCSoundEmitter@@@@UAEXPAX@Z) already defined in 00c2c0d0.obj
+01213b40.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CSegment>::ForEach(void *)" (?ForEach@?$PKCTRList@UCSegment@@@@UAEXPAX@Z) already defined in 00c2ddf0.obj
+01213db0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CEventRecord>::ForEach(void *)" (?ForEach@?$PKCTRList@UCEventRecord@@@@UAEXPAX@Z) already defined in 00c2fe20.obj
+01213fd0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CLoadMessage>::ForEach(void *)" (?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z) already defined in 00c30be0.obj
+012144b0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CAmbientEmitter>::ForEach(void *)" (?ForEach@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAX@Z) already defined in 00c368c0.obj
+012146f0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CAmbientSource>::ForEach(void *)" (?ForEach@?$PKCTRList@VCAmbientSource@@@@UAEXPAX@Z) already defined in 00c38070.obj
+01214d10.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct SDriverIndexNode>::ForEach(void *)" (?ForEach@?$PKCTRList@USDriverIndexNode@@@@UAEXPAX@Z) already defined in 00c3adf0.obj
+01214da0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct SSampleIndexNode>::ForEach(void *)" (?ForEach@?$PKCTRList@USSampleIndexNode@@@@UAEXPAX@Z) already defined in 00c3b380.obj
+01215400.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CAmbientEvent>::ForEach(void *)" (?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z) already defined in 00c45220.obj
+012155b0.obj : error LNK2005: "public: void __thiscall CCaller_00c46af0::Call_00c46af0(void *)" (?Call_00c46af0@CCaller_00c46af0@@QAEXPAX@Z) already defined in 00c46af0.obj
+012156f0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<class CAmbientChannel>::ForEach(void *)" (?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z) already defined in 00c478e0.obj

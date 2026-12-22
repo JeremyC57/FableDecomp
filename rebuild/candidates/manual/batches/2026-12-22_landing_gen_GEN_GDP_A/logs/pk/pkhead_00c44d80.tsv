@@ -1,0 +1,7 @@
+# leaf ??0CAmbientVolumeVisitor@@QAE@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b4150@@UAE@XZ
+EQ	EQ	00c2ab70	c	pickany	31	31	n	y	??_GCVtable_012b4150@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$PKCTRItemVisitor@VCUnprovenListItem_012b4190@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b4150@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCAmbientVolumeVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	y	??1CAmbientVolumeVisitor@@UAE@XZ

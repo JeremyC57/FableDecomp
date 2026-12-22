@@ -1,0 +1,37 @@
+addr       parity           behav  name
+00c0a140   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0f760   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c243a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2b0b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2c150   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00c0a140 RELOCATION_MATCH CVtable_012b1c40::??_G?$PKCTRItemAdapter@UCListItem@@@@UAEPAXI@Z
+  00c0f760 RELOCATION_MATCH CVtable_012b2350::??_G?$PKCTRItemAdapter@UCDriver@@@@UAEPAXI@Z
+  00c243a0 RELOCATION_MATCH CVtable_012b3aa4::??_G?$PKCTRItemAdapter@VCPooledResource@@@@UAEPAXI@Z
+  00c2b0b0 RELOCATION_MATCH CVtable_012b4210::??_G?$PKCTRItemAdapter@UCSoundResource@@@@UAEPAXI@Z
+  00c2c150 RELOCATION_MATCH CVtable_012b44c8::??_G?$PKCTRItemAdapter@VCSoundEmitter@@@@UAEPAXI@Z
+addr       parity           behav  name
+00c0a430   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0f960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c24450   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2b150   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c452a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00c0a430 RELOCATION_MATCH _global::??_G?$PKCTRItemAdapter@VCScriptHost@@@@UAEPAXI@Z
+  00c0f960 RELOCATION_MATCH CVtable_012b23a0::??_G?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEPAXI@Z
+  00c24450 RELOCATION_MATCH CVtable_012b3aa4::??_G?$PKCTRItemAdapter@VCSoundControl@@@@UAEPAXI@Z
+  00c2b150 RELOCATION_MATCH CVtable_012b4210::??_G?$PKCTRItemAdapter@UCResourceEntry@@@@UAEPAXI@Z
+  00c452a0 RELOCATION_MATCH CVtable_012b7bc8::??_G?$PKCTRItemAdapter@VCAmbientEvent@@@@UAEPAXI@Z
+addr       parity           behav  name
+00c0f560   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c0fb60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c24500   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2b200   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00c0f560 RELOCATION_MATCH CVtable_012b2308::??_G?$PKCTRItemAdapter@UCBufferedSample@@@@UAEPAXI@Z
+  00c0fb60 RELOCATION_MATCH CVtable_012b23f0::??_G?$PKCTRItemAdapter@UCDriverGroup@@@@UAEPAXI@Z
+  00c24500 RELOCATION_MATCH CVtable_012b3aa4::??_G?$PKCTRItemAdapter@UCSoundEvent@@@@UAEPAXI@Z
+  00c2b200 RELOCATION_MATCH CVtable_012b4210::??_G?$PKCTRItemAdapter@UCGridCursor@@@@UAEPAXI@Z

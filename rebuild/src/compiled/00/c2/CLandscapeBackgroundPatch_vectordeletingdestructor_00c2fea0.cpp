@@ -1,13 +1,12 @@
-// Leaf: ?ScalarDeletingDestructor_00c2fea0@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c2fea0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B4A68 (slot 1); no landed row names that table's class; class not determinable.
-//   The class token T is a stand-in.
-struct T { void Dtor_00c2fe70(); void* ScalarDeletingDestructor_00c2fea0(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c2fea0(unsigned flags) {
-    this->Dtor_00c2fe70();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// PKCTRItemAdapter<CEventRecord>::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C2FE70, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_G?$PKCTRItemAdapter@UCEventRecord@@@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2FEA0, 30 bytes, thiscall `ret 4`.
+// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): slot 1 of vtable 0x012B4A68, the adapter that the landed PKCTRList<CEventRecord>::ForEach 0x00C2FE20 builds; the item type is that of the ForEach.
+// Shape: the explicit instantiation emits the vtable and with it this function; /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+// Naming (GEN5, 2026-12-22, kit GEN_GDP_A): the self was ?ScalarDeletingDestructor_00c2fea0@T@@QAEPAXI@Z.
+#define FABLE_RETAIL_ITEM_ADAPTERS
+#include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
+
+struct CEventRecord;           // the item type: that of the landed PKCTRList<CEventRecord>::ForEach 0x00C2FE20, which stores the table 0x012B4A68
+template struct PKCTRItemAdapter<CEventRecord>;

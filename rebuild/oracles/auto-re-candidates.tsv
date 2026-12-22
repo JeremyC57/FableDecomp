@@ -7779,17 +7779,17 @@ address	name	length	bytes
 00c097f0	PKCCustomDrivers::`scalar deleting destructor'	30	568bf1e888cd0000f644240801740956e8b751ffff83c4048bc65ec20400
 00c09810	CSoundEventManager::`scalar deleting destructor'	30	568bf1e8589c0000f644240801740956e89751ffff83c4048bc65ec20400
 00c09f10	CVtable_012b1c00::`scalar deleting destructor'	30	568bf1e8b8f9fffff644240801740956e8974affff83c4048bc65ec20400
-00c0a140	CVtable_012b1c40::Slot19_ScalarDeletingDestructor	30	568bf1e8a8fffffff644240801740956e86748ffff83c4048bc65ec20400
-00c0a430	_global::ScalarDeletingDtor_00c0a430	30	568bf1e8c8fffffff644240801740956e87745ffff83c4048bc65ec20400
+00c0a140	PKCTRItemAdapter<CListItem>::`scalar deleting destructor'	30	568bf1e8a8fffffff644240801740956e86748ffff83c4048bc65ec20400
+00c0a430	PKCTRItemAdapter<CScriptHost>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e87745ffff83c4048bc65ec20400
 00c0a450	CVtable_012b1c40::`scalar deleting destructor'	30	568bf1e8d8fafffff644240801740956e85745ffff83c4048bc65ec20400
 00c0a6b0	CSoundSystem::`scalar deleting destructor'	30	568bf1e8c8ecfffff644240801740956e8f742ffff83c4048bc65ec20400
 00c0eef0	CDriver::`scalar deleting destructor'	30	568bf1e868f30000f644240801740956e8b7fafeff83c4048bc65ec20400
 00c0f490	CVtable_012b2308::`scalar deleting destructor'	30	568bf1e808fbfffff644240801740956e817f5feff83c4048bc65ec20400
 00c0f4b0	CVtable_012b2240::`scalar deleting destructor'	30	568bf1e848fbfffff644240801740956e8f7f4feff83c4048bc65ec20400
-00c0f560	CVtable_012b2308::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e847f4feff83c4048bc65ec20400
-00c0f760	CVtable_012b2350::Slot19_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e847f2feff83c4048bc65ec20400
-00c0f960	CVtable_012b23a0::Slot19_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e847f0feff83c4048bc65ec20400
-00c0fb60	CVtable_012b23f0::Slot19_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e847eefeff83c4048bc65ec20400
+00c0f560	PKCTRItemAdapter<CBufferedSample>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e847f4feff83c4048bc65ec20400
+00c0f760	PKCTRItemAdapter<CDriver>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e847f2feff83c4048bc65ec20400
+00c0f960	PKCTRItemAdapter<CQueuedEvent>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e847f0feff83c4048bc65ec20400
+00c0fb60	PKCTRItemAdapter<CDriverGroup>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e847eefeff83c4048bc65ec20400
 00c0fb80	CVtable_012b2350::`scalar deleting destructor'	30	568bf1e8f8f9fffff644240801740956e827eefeff83c4048bc65ec20400
 00c0fba0	CVtable_012b23a0::`scalar deleting destructor'	30	568bf1e8d8fbfffff644240801740956e807eefeff83c4048bc65ec20400
 00c0fdd0	CVtable_012b2518::`scalar deleting destructor'	30	568bf1e888f2fffff644240801740956e8d7ebfeff83c4048bc65ec20400
@@ -7839,9 +7839,9 @@ address	name	length	bytes
 00c242b0	CVtable_012b3840::`scalar deleting destructor'	30	568bf1e838ebfffff644240801740956e8f7a6fdff83c4048bc65ec20400
 00c242d0	CVtable_012b3848::`scalar deleting destructor'	30	568bf1e848ebfffff644240801740956e8d7a6fdff83c4048bc65ec20400
 00c242f0	CVtable_012b3858::`scalar deleting destructor'	30	568bf1e858ebfffff644240801740956e8b7a6fdff83c4048bc65ec20400
-00c243a0	CVtable_012b3aa4::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e807a6fdff83c4048bc65ec20400
-00c24450	CVtable_012b3aa4::Slot5_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e857a5fdff83c4048bc65ec20400
-00c24500	CVtable_012b3aa4::Slot7_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8a7a4fdff83c4048bc65ec20400
+00c243a0	PKCTRItemAdapter<CPooledResource>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e807a6fdff83c4048bc65ec20400
+00c24450	PKCTRItemAdapter<CSoundControl>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e857a5fdff83c4048bc65ec20400
+00c24500	PKCTRItemAdapter<CSoundEvent>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e8a7a4fdff83c4048bc65ec20400
 00c249c0	CVtable_012b3b58::Slot19_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8e79ffdff83c4048bc65ec20400
 00c24bc0	CVtable_012b3ba8::Slot19_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8e79dfdff83c4048bc65ec20400
 00c24be0	CVtable_012b3ac8::`scalar deleting destructor'	30	568bf1e838f9fffff644240801740956e8c79dfdff83c4048bc65ec20400
@@ -7859,16 +7859,16 @@ address	name	length	bytes
 00c2abb0	CVtable_012b4170::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8f73dfdff83c4048bc65ec20400
 00c2ac80	CVtable_012b4188::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8273dfdff83c4048bc65ec20400
 00c2b010	CVtable_012b4210::`scalar deleting destructor'	30	568bf1e8a8fcfffff644240801740956e89739fdff83c4048bc65ec20400
-00c2b0b0	CVtable_012b4210::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8f738fdff83c4048bc65ec20400
-00c2b150	CVtable_012b4210::Slot19_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e85738fdff83c4048bc65ec20400
-00c2b200	CVtable_012b4210::Slot21_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8a737fdff83c4048bc65ec20400
+00c2b0b0	PKCTRItemAdapter<CSoundResource>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e8f738fdff83c4048bc65ec20400
+00c2b150	PKCTRItemAdapter<CResourceEntry>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e85738fdff83c4048bc65ec20400
+00c2b200	PKCTRItemAdapter<CGridCursor>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e8a737fdff83c4048bc65ec20400
 00c2b640	CVtable_012b4268::`scalar deleting destructor'	30	568bf1e8d8fbfffff644240801740956e86733fdff83c4048bc65ec20400
 00c2b660	CVtable_012b42b0::`scalar deleting destructor'	30	568bf1e818fdfffff644240801740956e84733fdff83c4048bc65ec20400
 00c2b8d0	CVtable_012b4418::`scalar deleting destructor'	30	568bf1e818f4fffff644240801740956e8d730fdff83c4048bc65ec20400
 00c2bf40	CVtable_012b44b8::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8672afdff83c4048bc65ec20400
 00c2bf70	CVtable_012b44c0::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8372afdff83c4048bc65ec20400
 00c2c0a0	CVtable_012b44c8::`scalar deleting destructor'	30	568bf1e8e8fefffff644240801740956e80729fdff83c4048bc65ec20400
-00c2c150	CVtable_012b44c8::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e85728fdff83c4048bc65ec20400
+00c2c150	PKCTRItemAdapter<CSoundEmitter>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e85728fdff83c4048bc65ec20400
 00c2c460	CVtable_012b45a0::`scalar deleting destructor'	30	568bf1e838fbfffff644240801740956e84725fdff83c4048bc65ec20400
 00c2c570	CVtable_012b45e8::`scalar deleting destructor'	30	568bf1e858fffffff644240801740956e83724fdff83c4048bc65ec20400
 00c2c6e0	CVtable_012b4630::`scalar deleting destructor'	30	568bf1e8e880fefff644240801740956e8c722fdff83c4048bc65ec20400
@@ -7927,7 +7927,7 @@ address	name	length	bytes
 00c449a0	CLandscapeBackgroundPatch::`vector_deleting_destructor'	30	568bf1e82887fffff644240801740956e8bb79ffff83c4048bc65ec20400
 00c45080	CVtable_012b7bb4::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e82799fbff83c4048bc65ec20400
 00c451f0	CVtable_012b7bc8::`scalar deleting destructor'	30	568bf1e8f8fefffff644240801740956e8b797fbff83c4048bc65ec20400
-00c452a0	CVtable_012b7bc8::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e80797fbff83c4048bc65ec20400
+00c452a0	PKCTRItemAdapter<CAmbientEvent>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e80797fbff83c4048bc65ec20400
 00c45640	CVtable_012b7c58::`scalar deleting destructor'	30	568bf1e878fcfffff644240801740956e86793fbff83c4048bc65ec20400
 00c457a0	CVtable_012b7ca0::`scalar deleting destructor'	30	568bf1e808fffffff644240801740956e80792fbff83c4048bc65ec20400
 00c457c0	CVtable_012b7ce8::`scalar deleting destructor'	30	568bf1e888fffffff644240801740956e8e791fbff83c4048bc65ec20400
@@ -11674,7 +11674,7 @@ address	name	length	bytes
 00c2c2d0	CVtable_012b4510::`scalar deleting destructor'	30	568bf1e898fefffff644240801740956e8d726fdff83c4048bc65ec20400
 00c2c420	CVtable_012b4558::`scalar deleting destructor'	30	568bf1e898fcfffff644240801740956e88725fdff83c4048bc65ec20400
 00c2cd50	CVtable_012b4664::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8571cfdff83c4048bc65ec20400
-00c2de70	CVtable_012b4740::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8370bfdff83c4048bc65ec20400
+00c2de70	PKCTRItemAdapter<CSegment>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e8370bfdff83c4048bc65ec20400
 00c2e080	CSegmentList::`scalar deleting destructor'	30	568bf1e8a8fffffff644240801740956e82709fdff83c4048bc65ec20400
 00c2ef90	_global::ScalarDeletingDtor_00c2ef90	30	568bf1e8a8c80000f644240801740956e817fafcff83c4048bc65ec20400
 00c2efc0	_global::ScalarDeletingDtor_00c2efc0	30	568bf1e898c90000f644240801740956e8e7f9fcff83c4048bc65ec20400
@@ -11682,11 +11682,11 @@ address	name	length	bytes
 00c2f420	CVtable_012b498c::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e887f5fcff83c4048bc65ec20400
 00c2f590	PKCTRList<SSampleHeader>::`scalar deleting destructor'	30	568bf1e8e8fdfffff644240801740956e817f4fcff83c4048bc65ec20400
 00c2f6a0	PKCTRList<SDriverRecord>::`scalar deleting destructor'	30	568bf1e8e8fcfffff644240801740956e807f3fcff83c4048bc65ec20400
-00c2fea0	CVtable_012b4a18::Slot21_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e807ebfcff83c4048bc65ec20400
+00c2fea0	PKCTRItemAdapter<CEventRecord>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e807ebfcff83c4048bc65ec20400
 00c2fff0	CVtable_012b4a70::`scalar deleting destructor'	30	568bf1e878f9fffff644240801740956e8b7e9fcff83c4048bc65ec20400
 00c30140	CVtable_012b4ab8::`scalar deleting destructor'	30	568bf1e878fafffff644240801740956e867e8fcff83c4048bc65ec20400
 00c30a50	CVtable_012b4c28::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e857dffcff83c4048bc65ec20400
-00c30c60	CVtable_012b4c30::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e847ddfcff83c4048bc65ec20400
+00c30c60	PKCTRItemAdapter<CLoadMessage>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e847ddfcff83c4048bc65ec20400
 00c32f10	CVtable_012b4e80::`scalar deleting destructor'	30	568bf1e8d8fcfffff644240801740956e897bafcff83c4048bc65ec20400
 00c33170	CVtable_012b4f74::vfunc_0	30	568bf1e8a8fffffff644240801740956e8eb91000083c4048bc65ec20400
 00c34b00	CVtable_012b4fbc::`scalar deleting destructor'	30	568bf1e8b8fefffff644240801740956e8a79efcff83c4048bc65ec20400
@@ -11695,15 +11695,15 @@ address	name	length	bytes
 00c36650	_global::ScalarDeletingDtor_00c36650	30	568bf1e828e90000f644240801740956e85783fcff83c4048bc65ec20400
 00c366a0	CVtable_012b50cc::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e80783fcff83c4048bc65ec20400
 00c366e0	CVtable_012b50d4::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8c782fcff83c4048bc65ec20400
-00c36940	CVtable_012b50f0::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e86780fcff83c4048bc65ec20400
+00c36940	PKCTRItemAdapter<CAmbientEmitter>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e86780fcff83c4048bc65ec20400
 00c373a0	CVtable_012b51d0::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e80776fcff83c4048bc65ec20400
 00c376c0	CVtable_012b51f0::`scalar deleting destructor'	30	568bf1e8a8fdfffff644240801740956e8e772fcff83c4048bc65ec20400
 00c37e80	_global::ScalarDeletingDtor_00c37e80	30	568bf1e868f50000f644240801740956e8276bfcff83c4048bc65ec20400
 00c37ed0	CVtable_012b5284::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8d76afcff83c4048bc65ec20400
-00c380f0	CVtable_012b5298::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8b768fcff83c4048bc65ec20400
+00c380f0	PKCTRItemAdapter<CAmbientSource>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e8b768fcff83c4048bc65ec20400
 00c38300	CVtable_012b5328::`scalar deleting destructor'	30	568bf1e8a8fffffff644240801740956e8a766fcff83c4048bc65ec20400
-00c3ae70	CVtable_012b54e8::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8373bfcff83c4048bc65ec20400
-00c3b400	CVtable_012b55c0::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8a735fcff83c4048bc65ec20400
+00c3ae70	PKCTRItemAdapter<SDriverIndexNode>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e8373bfcff83c4048bc65ec20400
+00c3b400	PKCTRItemAdapter<SSampleIndexNode>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e8a735fcff83c4048bc65ec20400
 00c3b620	CVtable_012b5650::`scalar deleting destructor'	30	568bf1e8a8fffffff644240801740956e88733fcff83c4048bc65ec20400
 00c3c600	CVtable_012b5860::vfunc_0	30	568bf1e8b8fffffff644240801740956e85bfdffff83c4048bc65ec20400
 00c3cb00	CVtable_012b586c::vfunc_0	30	568bf1e898fffffff644240801740956e85bf8ffff83c4048bc65ec20400
@@ -11717,12 +11717,12 @@ address	name	length	bytes
 00c450b0	CVtable_012b7bbc::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8f798fbff83c4048bc65ec20400
 00c45400	CVtable_012b7c10::`scalar deleting destructor'	30	568bf1e808fefffff644240801740956e8a795fbff83c4048bc65ec20400
 00c46500	CVtable_012b7d58::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e8a784fbff83c4048bc65ec20400
-00c46b70	CVtable_012b7d68::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8377efbff83c4048bc65ec20400
+00c46b70	PKCTRItemAdapter<SRegionNode>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e8377efbff83c4048bc65ec20400
 00c474d0	_global::ScalarDeletingDtor_00c474d0	30	568bf1e868ac0100f644240801740956e8d774fbff83c4048bc65ec20400
 00c47520	CVtable_012b7e50::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e88774fbff83c4048bc65ec20400
 00c47570	CVtable_012b7e58::`scalar deleting destructor'	30	568bf1e8e8fffffff644240801740956e83774fbff83c4048bc65ec20400
 00c476f0	PKCTRList<CAmbientTrigger>::`scalar deleting destructor'	30	568bf1e8e8fefffff644240801740956e8b772fbff83c4048bc65ec20400
-00c47960	CVtable_012b7ea8::Slot19_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e84770fbff83c4048bc65ec20400
+00c47960	PKCTRItemAdapter<CAmbientChannel>::`scalar deleting destructor'	30	568bf1e8c8fffffff644240801740956e84770fbff83c4048bc65ec20400
 00c47ab0	CVtable_012b7ef8::`scalar deleting destructor'	30	568bf1e868fdfffff644240801740956e8f76efbff83c4048bc65ec20400
 00c47e70	CVtable_012b7fd0::`scalar deleting destructor'	30	568bf1e888fffffff644240801740956e8376bfbff83c4048bc65ec20400
 00c49ac0	CCodaFrame::`scalar deleting destructor'	30	568bf1e8e8f6fffff644240801740956e8e74efbff83c4048bc65ec20400
@@ -13699,8 +13699,8 @@ address	name	length	bytes
 00c09b10	_global::SetMemberConst_00c09b10	7	c701a81a2b01c3
 00c09b60	_global::SetMemberConst_00c09b60	7	c701b01a2b01c3
 00c09db0	_global::SetMemberConst_00c09db0	7	c701b01a2b01c3
-00c0a0f0	_global::SetMemberConst_00c0a0f0	7	c701901c2b01c3
-00c0a400	_global::SetMemberConst_00c0a400	7	c701901c2b01c3
+00c0a0f0	PKCTRItemAdapter<CListItem>::~PKCTRItemAdapter	7	c701901c2b01c3
+00c0a400	PKCTRItemAdapter<CScriptHost>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c0e580	_global::SetMemberConst_00c0e580	7	c7011c222b01c3
 00c0ef80	PKCTRList<CDriver>::~PKCTRList	7	c701b01a2b01c3
 00c0ef90	_global::SetMemberConst_00c0ef90	7	c701b01a2b01c3
@@ -13711,10 +13711,10 @@ address	name	length	bytes
 00c0f050	_global::SetMemberConst_00c0f050	7	c701b01a2b01c3
 00c0f060	_global::SetMemberConst_00c0f060	7	c701b01a2b01c3
 00c0f4d0	_global::SetMemberConst_00c0f4d0	7	c701b01a2b01c3
-00c0f530	_global::SetMemberConst_00c0f530	7	c701901c2b01c3
-00c0f730	_global::SetMemberConst_00c0f730	7	c701901c2b01c3
-00c0f930	_global::SetMemberConst_00c0f930	7	c701901c2b01c3
-00c0fb30	_global::SetMemberConst_00c0fb30	7	c701901c2b01c3
+00c0f530	PKCTRItemAdapter<CBufferedSample>::~PKCTRItemAdapter	7	c701901c2b01c3
+00c0f730	PKCTRItemAdapter<CDriver>::~PKCTRItemAdapter	7	c701901c2b01c3
+00c0f930	PKCTRItemAdapter<CQueuedEvent>::~PKCTRItemAdapter	7	c701901c2b01c3
+00c0fb30	PKCTRItemAdapter<CDriverGroup>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c10730	CCollectFreeMatchesA::~CCollectFreeMatchesA	7	c7010c262b01c3
 00c10760	CCollectFreeMatchesB::~CCollectFreeMatchesB	7	c7010c262b01c3
 00c10770	CCollectAllItems::~CCollectAllItems	7	c7010c262b01c3
@@ -13760,11 +13760,11 @@ address	name	length	bytes
 00c22ed0	_global::SetMemberConst_00c22ed0	7	c701b01a2b01c3
 00c22ee0	_global::SetMemberConst_00c22ee0	7	c701b01a2b01c3
 00c24310	_global::SetMemberConst_00c24310	7	c701b01a2b01c3
-00c24370	_global::SetMemberConst_00c24370	7	c701901c2b01c3
+00c24370	PKCTRItemAdapter<CPooledResource>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c243c0	_global::SetMemberConst_00c243c0	7	c701b01a2b01c3
-00c24420	_global::SetMemberConst_00c24420	7	c701901c2b01c3
+00c24420	PKCTRItemAdapter<CSoundControl>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c24470	_global::SetMemberConst_00c24470	7	c701b01a2b01c3
-00c244d0	_global::SetMemberConst_00c244d0	7	c701901c2b01c3
+00c244d0	PKCTRItemAdapter<CSoundEvent>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c24990	_global::SetMemberConst_00c24990	7	c701901c2b01c3
 00c24b90	_global::SetMemberConst_00c24b90	7	c701901c2b01c3
 00c25c50	CSampleRef::CSampleRef	16	8bc133c9890889480489480889480cc3
@@ -13782,17 +13782,17 @@ address	name	length	bytes
 00c2acd0	_global::SetMemberConst_00c2acd0	7	c701b01a2b01c3
 00c2ace0	_global::SetMemberConst_00c2ace0	7	c701b01a2b01c3
 00c2acf0	_global::SetMemberConst_00c2acf0	7	c701b01a2b01c3
-00c2b080	_global::SetMemberConst_00c2b080	7	c701901c2b01c3
-00c2b120	_global::SetMemberConst_00c2b120	7	c701901c2b01c3
+00c2b080	PKCTRItemAdapter<CSoundResource>::~PKCTRItemAdapter	7	c701901c2b01c3
+00c2b120	PKCTRItemAdapter<CResourceEntry>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c2b170	_global::SetMemberConst_00c2b170	7	c701b01a2b01c3
-00c2b1d0	_global::SetMemberConst_00c2b1d0	7	c701901c2b01c3
+00c2b1d0	PKCTRItemAdapter<CGridCursor>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c2bee0	_global::SetMemberConst_00c2bee0	7	c701a8442b01c3
 00c2bf30	_global::SetMemberConst_00c2bf30	7	c701a8442b01c3
 00c2bf60	_global::SetMemberConst_00c2bf60	7	c701a8442b01c3
 00c2bf90	_global::SetMemberConst_00c2bf90	7	c701b01a2b01c3
 00c2bfa0	_global::SetMemberConst_00c2bfa0	7	c701b01a2b01c3
 00c2c0c0	_global::SetMemberConst_00c2c0c0	7	c701b01a2b01c3
-00c2c120	_global::SetMemberConst_00c2c120	7	c701901c2b01c3
+00c2c120	PKCTRItemAdapter<CSoundEmitter>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c2c700	CScriptRoot::~CScriptRoot	7	c7013c462b01c3
 00c2cd40	_global::SetMemberConst_00c2cd40	7	c7015c462b01c3
 00c2cd90	PKCTRList<CEvent>::~PKCTRList	7	c701b01a2b01c3
@@ -13800,7 +13800,7 @@ address	name	length	bytes
 00c2da00	CSegmentFile::Read	5	e9dbcf0000
 00c2dcc0	_global::SetMemberConst_00c2dcc0	7	c701b01a2b01c3
 00c2dde0	PKCTRList<CSegment>::~PKCTRList	7	c701b01a2b01c3
-00c2de40	_global::SetMemberConst_00c2de40	7	c701901c2b01c3
+00c2de40	PKCTRItemAdapter<CSegment>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c2eba0	_global::TailJmp_Release_00c2eba0	5	e99bcefdff
 00c2f380	PKCTRList<SSampleHeader>::~PKCTRList	7	c701b01a2b01c3
 00c2f390	PKCTRList<SDriverRecord>::~PKCTRList	7	c701b01a2b01c3
@@ -13813,11 +13813,11 @@ address	name	length	bytes
 00c2fbc0	_global::SetMemberConst_00c2fbc0	7	c701b01a2b01c3
 00c2fc20	_global::SetMemberConst_00c2fc20	7	c701901c2b01c3
 00c2fe10	_global::SetMemberConst_00c2fe10	7	c701b01a2b01c3
-00c2fe70	_global::SetMemberConst_00c2fe70	7	c701901c2b01c3
+00c2fe70	PKCTRItemAdapter<CEventRecord>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c30a40	_global::SetMemberConst_00c30a40	7	c701204c2b01c3
 00c30ab0	PKCTRList<CLoadMessage>::~PKCTRList	7	c701b01a2b01c3
 00c30bd0	_global::SetMemberConst_00c30bd0	7	c701b01a2b01c3
-00c30c30	_global::SetMemberConst_00c30c30	7	c701901c2b01c3
+00c30c30	PKCTRItemAdapter<CLoadMessage>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c31d80	PKCAutoFile::PKCAutoFile	11	8bc18b4c24048908c20400
 00c31e80	_global::SetMemberConst_00c31e80	7	c701004e2b01c3
 00c33040	_global::SetMemberConst_00c33040	7	c701384f2b01c3
@@ -13829,7 +13829,7 @@ address	name	length	bytes
 00c36760	_global::SetMemberConst_00c36760	7	c701c4502b01c3
 00c36790	_global::SetMemberConst_00c36790	7	c701b01a2b01c3
 00c368b0	_global::SetMemberConst_00c368b0	7	c701b01a2b01c3
-00c36910	_global::SetMemberConst_00c36910	7	c701901c2b01c3
+00c36910	PKCTRItemAdapter<CAmbientEmitter>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c37360	_global::SetMemberConst_00c37360	7	c70160412b01c3
 00c37390	_global::SetMemberConst_00c37390	7	c70160412b01c3
 00c373d0	_global::SetMemberConst_00c373d0	7	c70160412b01c3
@@ -13840,17 +13840,17 @@ address	name	length	bytes
 00c37f10	_global::SetMemberConst_00c37f10	7	c7015c462b01c3
 00c37f40	_global::SetMemberConst_00c37f40	7	c701b01a2b01c3
 00c38060	_global::SetMemberConst_00c38060	7	c701b01a2b01c3
-00c380c0	_global::SetMemberConst_00c380c0	7	c701901c2b01c3
+00c380c0	PKCTRItemAdapter<CAmbientSource>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c38330	CDateAndTime::CDateAndTime	18	8b5424088bc18b4c24048908895004c20800
 00c383a0	_global::SetMemberConst_00c383a0	7	c701a0532b01c3
 00c3ab30	SIndexNode_00c3ab50::SIndexNode_00c3ab50	18	8b5424088bc18b4c24048908895004c20800
 00c3acc0	PKCTRList<SDriverIndexNode>::~PKCTRList	7	c701b01a2b01c3
 00c3ade0	_global::SetMemberConst_00c3ade0	7	c701b01a2b01c3
-00c3ae40	_global::SetMemberConst_00c3ae40	7	c701901c2b01c3
+00c3ae40	PKCTRItemAdapter<SDriverIndexNode>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c3b0c0	SSampleIndexNode::SSampleIndexNode	18	8b5424088bc18b4c24048908895004c20800
 00c3b250	PKCTRList<SSampleIndexNode>::~PKCTRList	7	c701b01a2b01c3
 00c3b370	_global::SetMemberConst_00c3b370	7	c701b01a2b01c3
-00c3b3d0	_global::SetMemberConst_00c3b3d0	7	c701901c2b01c3
+00c3b3d0	PKCTRItemAdapter<SSampleIndexNode>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c3bb40	CAudioBankTableReader::CAudioBankTableReader	11	8bc18b4c24048908c20400
 00c3c830	CCodaObjectBase::~CCodaObjectBase	7	c70168582b01c3
 00c3e3c0	_global::SetMemberConst_00c3e3c0	7	c70168582b01c3
@@ -13862,12 +13862,12 @@ address	name	length	bytes
 00c450a0	_global::SetMemberConst_00c450a0	7	c701ac7b2b01c3
 00c450f0	_global::SetMemberConst_00c450f0	7	c701b01a2b01c3
 00c45210	_global::SetMemberConst_00c45210	7	c701b01a2b01c3
-00c45270	_global::SetMemberConst_00c45270	7	c701901c2b01c3
+00c45270	PKCTRItemAdapter<CAmbientEvent>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c452c0	_global::SetMemberConst_00c452c0	7	c701b01a2b01c3
 00c464f0	_global::SetMemberConst_00c464f0	7	c701507d2b01c3
 00c469c0	_global::SetMemberConst_00c469c0	7	c701b01a2b01c3
 00c46ae0	_global::SetMemberConst_00c46ae0	7	c701b01a2b01c3
-00c46b40	_global::SetMemberConst_00c46b40	7	c701901c2b01c3
+00c46b40	PKCTRItemAdapter<SRegionNode>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c47510	_global::SetMemberConst_00c47510	7	c701407e2b01c3
 00c47560	_global::SetMemberConst_00c47560	7	c701487e2b01c3
 00c475b0	_global::SetMemberConst_00c475b0	7	c701487e2b01c3
@@ -13876,7 +13876,7 @@ address	name	length	bytes
 00c47820	_global::SetMemberConst_00c47820	7	c701b01a2b01c3
 00c47880	_global::SetMemberConst_00c47880	7	c701901c2b01c3
 00c478d0	_global::SetMemberConst_00c478d0	7	c701b01a2b01c3
-00c47930	_global::SetMemberConst_00c47930	7	c701901c2b01c3
+00c47930	PKCTRItemAdapter<CAmbientChannel>::~PKCTRItemAdapter	7	c701901c2b01c3
 00c493e0	CFrameStreamer::~CFrameStreamer	7	c701ac802b01c3
 00c53ad0	_global::SetMemberConst_00c53ad0	7	c701c4892b01c3
 00c557f0	_global::SetMemberConst_00c557f0	7	c70168582b01c3
@@ -17461,9 +17461,9 @@ address	name	length	bytes
 00c09bd0	PKCTRList<CListItem>::MorphToTree	12	8bc18b48048b1150ff520cc3
 00c09e40	sub_00c09e40	12	8bc18b48048b1150ff5208c3
 00c09e50	sub_00c09e50	12	8bc18b48048b1150ff520cc3
-00c0a120	sub_00c0a120	17	8b5424048b49048b128b0189542404ff20
+00c0a120	PKCTRItemAdapter<CListItem>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c0a220	sub_00c0a220	18	8b4c24048b54240833c03bca0f94c0c20800
-00c0a410	sub_00c0a410	17	8b5424048b49048b128b0189542404ff20
+00c0a410	PKCTRItemAdapter<CScriptHost>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c0f090	PKCTRList<CBufferedSample>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c0f0a0	PKCTRList<CBufferedSample>::MorphToTree	12	8bc18b48048b1150ff520cc3
 00c0f1a0	PKCTRList<CDriver>::MorphToArray	12	8bc18b48048b1150ff5208c3
@@ -17472,14 +17472,14 @@ address	name	length	bytes
 00c0f2c0	sub_00c0f2c0	12	8bc18b48048b1150ff520cc3
 00c0f3c0	sub_00c0f3c0	12	8bc18b48048b1150ff5208c3
 00c0f3d0	sub_00c0f3d0	12	8bc18b48048b1150ff520cc3
-00c0f540	sub_00c0f540	17	8b5424048b49048b128b0189542404ff20
+00c0f540	PKCTRItemAdapter<CBufferedSample>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c0f660	sub_00c0f660	18	8b4c24048b54240833c03bca0f94c0c20800
-00c0f740	sub_00c0f740	17	8b5424048b49048b128b0189542404ff20
+00c0f740	PKCTRItemAdapter<CDriver>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c0f860	sub_00c0f860	20	8b4424048b008b4c24082b01f7d81bc040c20800
 00c0f8a0	sub_00c0f8a0	20	8b4424048b008b4c24082b01f7d81bc040c20800
-00c0f940	sub_00c0f940	17	8b5424048b49048b128b0189542404ff20
+00c0f940	PKCTRItemAdapter<CQueuedEvent>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c0fa60	sub_00c0fa60	22	8b4424048b40048b4c24082b4104f7d81bc040c20800
-00c0fb40	sub_00c0fb40	17	8b5424048b49048b128b0189542404ff20
+00c0fb40	PKCTRItemAdapter<CDriverGroup>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c0fc90	sub_00c0fc90	22	8b4424048b40288b4c24082b4128f7d81bc040c20800
 00c151a0	sub_00c151a0	12	8bc18b48048b1150ff5208c3
 00c151b0	sub_00c151b0	12	8bc18b48048b1150ff520cc3
@@ -17506,9 +17506,9 @@ address	name	length	bytes
 00c23780	sub_00c23780	12	8bc18b48048b1150ff520cc3
 00c23880	sub_00c23880	12	8bc18b48048b1150ff5208c3
 00c23890	sub_00c23890	12	8bc18b48048b1150ff520cc3
-00c24380	sub_00c24380	17	8b5424048b49048b128b0189542404ff20
-00c24430	sub_00c24430	17	8b5424048b49048b128b0189542404ff20
-00c244e0	sub_00c244e0	17	8b5424048b49048b128b0189542404ff20
+00c24380	PKCTRItemAdapter<CPooledResource>::Visit	17	8b5424048b49048b128b0189542404ff20
+00c24430	PKCTRItemAdapter<CSoundControl>::Visit	17	8b5424048b49048b128b0189542404ff20
+00c244e0	PKCTRItemAdapter<CSoundEvent>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c24600	sub_00c24600	18	8b4c24048b54240833c03bca0f94c0c20800
 00c248c0	sub_00c248c0	18	8b4c24048b54240833c03bca0f94c0c20800
 00c249a0	sub_00c249a0	17	8b5424048b49048b128b0189542404ff20
@@ -17522,64 +17522,64 @@ address	name	length	bytes
 00c2ae40	sub_00c2ae40	12	8bc18b48048b1150ff520cc3
 00c2af40	sub_00c2af40	12	8bc18b48048b1150ff5208c3
 00c2af50	sub_00c2af50	12	8bc18b48048b1150ff520cc3
-00c2b090	sub_00c2b090	17	8b5424048b49048b128b0189542404ff20
-00c2b130	sub_00c2b130	17	8b5424048b49048b128b0189542404ff20
-00c2b1e0	sub_00c2b1e0	17	8b5424048b49048b128b0189542404ff20
+00c2b090	PKCTRItemAdapter<CSoundResource>::Visit	17	8b5424048b49048b128b0189542404ff20
+00c2b130	PKCTRItemAdapter<CResourceEntry>::Visit	17	8b5424048b49048b128b0189542404ff20
+00c2b1e0	PKCTRItemAdapter<CGridCursor>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c2b300	sub_00c2b300	22	8b4424048b40088b4c24082b4108f7d81bc040c20800
 00c2b460	sub_00c2b460	22	8b4424048b40088b4c24082b4108f7d81bc040c20800
 00c2b5c0	sub_00c2b5c0	18	8b4c24048b54240833c03bca0f94c0c20800
 00c2bfd0	sub_00c2bfd0	12	8bc18b48048b1150ff5208c3
 00c2bfe0	sub_00c2bfe0	12	8bc18b48048b1150ff520cc3
-00c2c130	sub_00c2c130	17	8b5424048b49048b128b0189542404ff20
+00c2c130	PKCTRItemAdapter<CSoundEmitter>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c2c3a0	sub_00c2c3a0	18	8b4c24048b54240833c03bca0f94c0c20800
 00c2ce30	sub_00c2ce30	18	8b4c24048b54240833c03bca0f94c0c20800
 00c2dcf0	sub_00c2dcf0	12	8bc18b48048b1150ff5208c3
 00c2dd00	sub_00c2dd00	12	8bc18b48048b1150ff520cc3
-00c2de50	sub_00c2de50	17	8b5424048b49048b128b0189542404ff20
+00c2de50	PKCTRItemAdapter<CSegment>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c2f4c0	PKCTRList<SSampleHeader>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c2f5d0	PKCTRList<SDriverRecord>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c2f6e0	PKCTRList<CEventRecord>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c2f9e0	sub_00c2f9e0	17	8b5424048b49048b128b0189542404ff20
 00c2fc30	sub_00c2fc30	17	8b5424048b49048b128b0189542404ff20
-00c2fe80	sub_00c2fe80	17	8b5424048b49048b128b0189542404ff20
+00c2fe80	PKCTRItemAdapter<CEventRecord>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c2ff70	sub_00c2ff70	20	8b4424048b008b4c24082b01f7d81bc040c20800
 00c2ffb0	sub_00c2ffb0	20	8b4424048b008b4c24082b01f7d81bc040c20800
 00c300c0	sub_00c300c0	20	8b4424048b008b4c24082b01f7d81bc040c20800
 00c30100	sub_00c30100	20	8b4424048b008b4c24082b01f7d81bc040c20800
 00c30ae0	PKCTRList<CLoadMessage>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c30af0	PKCTRList<CLoadMessage>::MorphToTree	12	8bc18b48048b1150ff520cc3
-00c30c40	sub_00c30c40	17	8b5424048b49048b128b0189542404ff20
+00c30c40	PKCTRItemAdapter<CLoadMessage>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c30d30	sub_00c30d30	18	8b4c24048b54240833c03bca0f94c0c20800
 00c35440	CVirtualPlayer::Release	8	c7410800000000c3
 00c367c0	sub_00c367c0	12	8bc18b48048b1150ff5208c3
 00c367d0	sub_00c367d0	12	8bc18b48048b1150ff520cc3
-00c36920	sub_00c36920	17	8b5424048b49048b128b0189542404ff20
+00c36920	PKCTRItemAdapter<CAmbientEmitter>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c36a10	sub_00c36a10	22	8b4424048b40048b4c24082b4104f7d81bc040c20800
 00c37530	sub_00c37530	18	8b4c24048b54240833c03bca0f94c0c20800
 00c37f70	sub_00c37f70	12	8bc18b48048b1150ff5208c3
 00c37f80	sub_00c37f80	12	8bc18b48048b1150ff520cc3
-00c380d0	sub_00c380d0	17	8b5424048b49048b128b0189542404ff20
+00c380d0	PKCTRItemAdapter<CAmbientSource>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c381c0	sub_00c381c0	22	8b4424048b40048b4c24082b4104f7d81bc040c20800
 00c3acf0	PKCTRList<SDriverIndexNode>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c3ad00	PKCTRList<SDriverIndexNode>::MorphToTree	12	8bc18b48048b1150ff520cc3
-00c3ae50	sub_00c3ae50	17	8b5424048b49048b128b0189542404ff20
+00c3ae50	PKCTRItemAdapter<SDriverIndexNode>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c3b280	PKCTRList<SSampleIndexNode>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c3b290	PKCTRList<SSampleIndexNode>::MorphToTree	12	8bc18b48048b1150ff520cc3
-00c3b3e0	sub_00c3b3e0	17	8b5424048b49048b128b0189542404ff20
+00c3b3e0	PKCTRItemAdapter<SSampleIndexNode>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c45120	sub_00c45120	12	8bc18b48048b1150ff5208c3
 00c45130	sub_00c45130	12	8bc18b48048b1150ff520cc3
-00c45280	sub_00c45280	17	8b5424048b49048b128b0189542404ff20
+00c45280	PKCTRItemAdapter<CAmbientEvent>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c45380	sub_00c45380	18	8b4c24048b54240833c03bca0f94c0c20800
 00c454b0	sub_00c454b0	18	8b4c24048b54240833c03bca0f94c0c20800
 00c469f0	sub_00c469f0	12	8bc18b48048b1150ff5208c3
 00c46a00	sub_00c46a00	12	8bc18b48048b1150ff520cc3
-00c46b50	sub_00c46b50	17	8b5424048b49048b128b0189542404ff20
+00c46b50	PKCTRItemAdapter<SRegionNode>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c47620	PKCTRList<CAmbientTrigger>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c47630	PKCTRList<CAmbientTrigger>::MorphToTree	12	8bc18b48048b1150ff520cc3
 00c47730	PKCTRList<CAmbientChannel>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c47740	PKCTRList<CAmbientChannel>::MorphToTree	12	8bc18b48048b1150ff520cc3
 00c47890	sub_00c47890	17	8b5424048b49048b128b0189542404ff20
-00c47940	sub_00c47940	17	8b5424048b49048b128b0189542404ff20
+00c47940	PKCTRItemAdapter<CAmbientChannel>::Visit	17	8b5424048b49048b128b0189542404ff20
 00c47a30	sub_00c47a30	18	8b4c24048b54240833c03bca0f94c0c20800
 00c47b60	sub_00c47b60	18	8b4c24048b54240833c03bca0f94c0c20800
 00c888b0	sub_00c888b0	6	83c8ffc20800
@@ -22477,7 +22477,7 @@ address	name	length	bytes
 00c3adf0	_unattributed::Call_00c3adf0	76	6aff68184d210164a100000000506489250000000083ec088b442418c7042428552b01894424048b49048b118d042450c744241400000000ff52348b4c240864890d0000000083c414c20400
 00c3b380	_unattributed::Call_00c3b380	76	6aff68a84d210164a100000000506489250000000083ec088b442418c7042400562b01894424048b49048b118d042450c744241400000000ff52348b4c240864890d0000000083c414c20400
 00c45220	_unattributed::Call_00c45220	76	6aff680854210164a100000000506489250000000083ec088b442418c70424087c2b01894424048b49048b118d042450c744241400000000ff52348b4c240864890d0000000083c414c20400
-00c46af0	_unattributed::Call_00c46af0	76	6aff68b855210164a100000000506489250000000083ec088b442418c70424a87d2b01894424048b49048b118d042450c744241400000000ff52348b4c240864890d0000000083c414c20400
+00c46af0	PKCTRList<SRegionNode>::ForEach	76	6aff68b855210164a100000000506489250000000083ec088b442418c70424a87d2b01894424048b49048b118d042450c744241400000000ff52348b4c240864890d0000000083c414c20400
 00c47830	_unattributed::Call_00c47830	76	6aff68d856210164a100000000506489250000000083ec088b442418c70424e87e2b01894424048b49048b118d042450c744241400000000ff52348b4c240864890d0000000083c414c20400
 00c478e0	_unattributed::Call_00c478e0	76	6aff68f856210164a100000000506489250000000083ec088b442418c70424f07e2b01894424048b49048b118d042450c744241400000000ff52348b4c240864890d0000000083c414c20400
 00553720	_unattributed::ScalarDeletingDestructor_CBufferOwner_00553720	40	568bf18b0685c0740950e8e5b26a0083c404f644240801740956e87db26a0083c4048bc65ec20400

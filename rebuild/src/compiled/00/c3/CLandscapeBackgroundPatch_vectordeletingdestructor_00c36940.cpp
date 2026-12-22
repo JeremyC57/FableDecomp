@@ -1,15 +1,12 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c36940@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c36940 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B5130 (slot 1); no landed row names that table's class; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c36910(); void* ScalarDeletingDestructor_00c36940(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c36940(unsigned flags) {
-    this->Dtor_00c36910();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// PKCTRItemAdapter<CAmbientEmitter>::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C36910, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_G?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36940, 30 bytes, thiscall `ret 4`.
+// Identity (descriptive; the template name is invented, libpk has no PDB or RTTI): slot 1 of vtable 0x012B5130, the adapter that the landed PKCTRList<CAmbientEmitter>::ForEach 0x00C368C0 builds; the item type is that of the ForEach.
+// Shape: the explicit instantiation emits the vtable and with it this function; /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+// Naming (GEN5, 2026-12-22, kit GEN_GDP_A): the self was ?ScalarDeletingDestructor_00c36940@T@@QAEPAXI@Z.
+#define FABLE_RETAIL_ITEM_ADAPTERS
+#include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
+
+class CAmbientEmitter;           // the item type: that of the landed PKCTRList<CAmbientEmitter>::ForEach 0x00C368C0, which stores the table 0x012B5130
+template struct PKCTRItemAdapter<CAmbientEmitter>;

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	30	30	same
+value	0	0	same
+bytes	6cfd6ed8ca1781a2ec278bd19e31575b7b8d2012	6cfd6ed8ca1781a2ec278bd19e31575b7b8d2012	same
+relocs	2	2	same
+  reloc	+4	type 20	??1?$PKCTRItemAdapter@VCAmbientEmitter@@@@UAE@XZ
+  reloc	+11	type 20	??3@YAXPAX@Z
+IDENTICAL
