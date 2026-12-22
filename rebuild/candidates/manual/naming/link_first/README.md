@@ -102,3 +102,10 @@ snapshot 60702875d4). The row check compares code bytes and the address of the u
 more experience functions add 0.5 where retail adds 1.0; 0x00657240 compares with 10, retail with 25). Read the right one at the retail address, as float or
 double by the instruction; such a repair changes what the function does, so its test must be checked too. The others are
 variables that the row's file defines with a value or a type of its own.
+
+## CALL_TARGETS.tsv
+
+Landed rows whose code uses a name that stands for another address than retail holds at that place (`kit/calltargets.py` over all 54,946 landed rows of snapshot
+60702875d4, 413,430 references; the rows still wrong were compiled again at HEAD on 2026-12-22 16:40). The row check masks the address, so these rows count as
+matching, but a link would call the wrong function or store the wrong class table. Not read: 764 rows whose own name has an `?A0x` hash or a thunk name the
+script does not find in the object. The same run found two more wrong constants (0x00C9DD40, 0x00C9EF70, now in DATA_VALUES.tsv).
