@@ -1,0 +1,502 @@
+diff --git a/rebuild/src/compiled/00/76/CTCWeaponTrail_InitialiseTrails_0076eb00.cpp b/rebuild/src/compiled/00/76/CTCWeaponTrail_InitialiseTrails_0076eb00.cpp
+index 756ba9ae33..3f8604eda1 100644
+--- a/rebuild/src/compiled/00/76/CTCWeaponTrail_InitialiseTrails_0076eb00.cpp
++++ b/rebuild/src/compiled/00/76/CTCWeaponTrail_InitialiseTrails_0076eb00.cpp
+@@ -16,6 +16,10 @@
+ //   END_WEAPON_POINT_NAME_2 "weapon_pos_d"
+ //   (the landed static initialisers 0x0121E640..0x0121E6A0); the prefix literal "weapon_pos_" 0x0126A5A4.
+ // Header overlay (FABLE_HDR_OVERLAY=$A/hdr): engine/NGraphicAppearance_CTCGraphicAppearance.h opt-in FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES.
++// The STLport helpers are out of line for the string pair, as retail calls them; the object's copy of _M_insert_overflow then equals its home 0x007704A0.
++#define FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL
+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES
+@@ -50,7 +54,6 @@
+ #include "engine/CGlobalDef.h"
+ #include "engine/CGameDefinitionManager.h"
+ #include "stlport/fable_algorithm.h"
+-
+ extern const CCharString START_WEAPON_POINT_NAME;   // "weapon_pos_a"
+ extern const CCharString END_WEAPON_POINT_NAME;   // "weapon_pos_b"
+ extern const CCharString START_WEAPON_POINT_NAME_2;   // "weapon_pos_c"
+diff --git a/rebuild/src/compiled/00/76/std_uninitializedcopy_0076f700.cpp b/rebuild/src/compiled/00/76/std_uninitializedcopy_0076f700.cpp
+index bc2c000494..46b73658f0 100644
+--- a/rebuild/src/compiled/00/76/std_uninitializedcopy_0076f700.cpp
++++ b/rebuild/src/compiled/00/76/std_uninitializedcopy_0076f700.cpp
+@@ -1,38 +1,13 @@
+-// std::__uninitialized_copy(const SStringPair* first, const SStringPair* last, SStringPair* result, const __false_type&) -- pair<CCharString, CCharString> elements: two string copies per element, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAU?$pair@UCCharString@FableCopy_0076f700@@U12@@FableCopy_0076f700@@PBU23@0PAU23@ABU__false_type@@@Z
++// std::__uninitialized_copy for std::pair<CCharString, CCharString> -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAU?$pair@VCCharString@@V1@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076F700, length 58 bytes, `ret 8`.
+ // Element: pair<CCharString, CCharString> (8 bytes): STLport's pair copy constructor runs the two out-of-line string
+ // copies (`push esi ; mov ecx,edi` then the +4 pair). Caller: 0x007704A0 (vector insert/reallocation).
+ // Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_0076f700 {
+-struct CCharString {                                    // 4 bytes: the shared string-data pointer
+-    void* m_pData;
+-    CCharString(const CCharString& other);              // 0x0099EC30 (out of line)
+-};
+-template <class T1, class T2>
+-struct pair {                                           // STLport pair: explicit memberwise copy constructor
+-    T1 first;
+-    T2 second;
+-    pair(const pair& other) : first(other.first), second(other.second) { }
+-};
+-typedef pair<CCharString, CCharString> SStringPair;
+-}
+-namespace std {
+-FableCopy_0076f700::SStringPair* __fastcall __uninitialized_copy(const FableCopy_0076f700::SStringPair* first, const FableCopy_0076f700::SStringPair* last,
+-    FableCopy_0076f700::SStringPair* result, const __false_type&)
+-{
+-    FableCopy_0076f700::SStringPair* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_0076f700::SStringPair(*first);
+-    return cur;
+-}
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template std::pair<CCharString, CCharString>* __fastcall std::__uninitialized_copy(std::pair<CCharString, CCharString>*, std::pair<CCharString, CCharString>*, std::pair<CCharString, CCharString>*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/77/CRetailVectorSPairCMember0099eae08_CRetailVectorSPairCMember0099eae08_007701c0.cpp b/rebuild/src/compiled/00/77/CRetailVectorSPairCMember0099eae08_CRetailVectorSPairCMember0099eae08_007701c0.cpp
+index 55f0ed168d..b6f5f6d7d3 100644
+--- a/rebuild/src/compiled/00/77/CRetailVectorSPairCMember0099eae08_CRetailVectorSPairCMember0099eae08_007701c0.cpp
++++ b/rebuild/src/compiled/00/77/CRetailVectorSPairCMember0099eae08_CRetailVectorSPairCMember0099eae08_007701c0.cpp
+@@ -1,39 +1,10 @@
+-// CRetailVector_SPairCMember_0099eae08::~CRetailVector_SPairCMember_0099eae08() -- destroy each 8-byte element's two CCharString members (+0x4 then +0, destructor @ 0x0099EAE0), then free the array
+-// Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007701C0, oracle length 57 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx] ; push edi ; mov edi,[ebx+4] ; cmp esi,edi ; je F ; L: lea ecx,[esi+0x4] ; call CCharString::~CCharString ; mov ecx,esi ; call CCharString::~CCharString ; add esi,0x8 ; cmp esi,edi ; jne L ; F: mov ebx,[ebx] ; test ebx,ebx ; je R ; push ebx ; call free ; add esp,4 ; R: pop edi ; pop esi ; pop ebx ; ret
+-// Destructor of a retail vector {first, last, end} of 8-byte entries whose first two members
+-// are CCharString objects (destructor @ 0x0099EAE0): every element's implicit destructor runs
+-// (members in reverse declaration order), then the element array is freed (free @ 0x00BFEA14).
+-// `last` is cached in a named local because the loop body calls. The manifest label is
+-// propagated; the classes are named by shape. One of 10 bodies.
+-extern "C" void __cdecl free(void* block);
+-
+-class CCharString { public:
+-    void* m_data;
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-
+-struct SPairCMember_0099eae08 {
+-    CCharString m_first;                        // +0
+-    CCharString m_second;                       // +0x4
+-};
+-
+-struct CRetailVector_SPairCMember_0099eae08 {
+-    SPairCMember_0099eae08* first;
+-    SPairCMember_0099eae08* last;
+-    SPairCMember_0099eae08* end;
+-    ~CRetailVector_SPairCMember_0099eae08();
+-};
+-
+-CRetailVector_SPairCMember_0099eae08::~CRetailVector_SPairCMember_0099eae08()
+-{
+-    SPairCMember_0099eae08* l = last;
+-    for (SPairCMember_0099eae08* p = first; p != l; ++p)
+-        p->~SPairCMember_0099eae08();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// std::vector<std::pair<CCharString, CCharString> >::_M_clear() -- STLport 4.6: destroy every pair (both strings, second first), then free the array
++// Leaf: ?_M_clear@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007701C0, 57 bytes, thiscall, plain `ret`.
++// Identity: called by vector<pair<CCharString, CCharString> >::_M_insert_overflow 0x007704A0 before the new storage is stored.
++// Callees: ~CCharString 0x0099EAE0, free 0x00BFEA14.
++// Form: explicit instantiation of the shared stlport/fable_containers.h member on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void std::vector<std::pair<CCharString, CCharString> >::_M_clear();
+diff --git a/rebuild/src/compiled/00/77/stdvectorpairCCharStringCCharString_Minsertoverflow_007704a0.cpp b/rebuild/src/compiled/00/77/stdvectorpairCCharStringCCharString_Minsertoverflow_007704a0.cpp
+index 574dc727a7..46d9636ef2 100644
+--- a/rebuild/src/compiled/00/77/stdvectorpairCCharStringCCharString_Minsertoverflow_007704a0.cpp
++++ b/rebuild/src/compiled/00/77/stdvectorpairCCharStringCCharString_Minsertoverflow_007704a0.cpp
+@@ -1,5 +1,5 @@
+-// std::vector<pair<CCharString,CCharString> >::_M_insert_overflow(pair* pos, const pair& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport reallocating insert of (string, string) pairs: allocate old_size + max(old_size, n), copy the head, construct the n new pairs, copy the tail unless appending, clear the old block
+-// Leaf: _M_insert_overflow
++// std::vector<std::pair<CCharString, CCharString> >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V1@@2@ABU32@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007704A0, 203 bytes, thiscall `ret 14h`.
+ // Callees: malloc @ 0x00BFEA0E (STLport's malloc allocator: `n != 0 ? malloc(n * 8) : 0`),
+ //   __uninitialized_copy<pair*> @ 0x0076F700 (__fastcall first/last, result + tag on the stack),
+@@ -8,93 +8,10 @@
+ // Caller: vector<pair<CCharString,CCharString> >::push_back 0x007706A0 (CTCWeaponTrail::HelperNames).
+ // Label correction: catalogued as `Vector_Insert_CCharString_Pair_MoveAndRealloc`; the body is STLport
+ //   `vector<pair<CCharString,CCharString> >::_M_insert_overflow` (non-POD path).
+-// Shape: STLport 4.x verbatim (the landed 0x004ADB50 model): every `__false_type()` tag temporary is homed on the bool
+-//   `__atend` argument slot (`lea ecx,[esp+28h]`), which VC7.1 does only when the tag-taking callees are visible and
+-//   never touch the tag (same-TU `auto_inline(off)` stand-ins for the COMDATs); `max` by reference with old_size in the
+-//   `push ecx` frame word; _M_clear() is a separate out-of-line member here (declared only).
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-struct __false_type { __false_type() { } };              // user constructor: no zero-initialised tag temporary
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);           // 0x0099EC30
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const pair& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-typedef pair<CCharString, CCharString> CStringPair;
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-ins for the STLport COMDATs 0x0076F700 / 0x0076F740 (they never touch the tag).
+-CStringPair* __fastcall __uninitialized_copy(CStringPair* __first, CStringPair* __last, CStringPair* __result, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first, ++__result)
+-        new (__result) CStringPair(*__first);
+-    return __result;
+-}
+-CStringPair* __fastcall __uninitialized_fill_n(CStringPair* __first, unsigned int __n, const CStringPair& __x, const __false_type&)
+-{
+-    CStringPair* __cur = __first;
+-    for ( ; __n > 0; --__n, ++__cur)
+-        new (__cur) CStringPair(__x);
+-    return __cur;
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Tp>
+-inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _Tp>
+-struct allocator {
+-    allocator() { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-    _Value _M_data;
+-};
+-
+-struct CStringPairVector {
+-    CStringPair* _M_start;                           // +0x00
+-    CStringPair* _M_finish;                          // +0x04
+-    _STLP_alloc_proxy<CStringPair*, CStringPair, allocator<CStringPair> > _M_end_of_storage;   // +0x08
+-
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-    void _M_clear();                                 // 0x007701C0
+-    void _M_set(CStringPair* __s, CStringPair* __f, CStringPair* __e)
+-    {
+-        _M_start = __s;
+-        _M_finish = __f;
+-        _M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(CStringPair* __position, const CStringPair& __x, const __false_type&,
+-                            unsigned int __fill_len, bool __atend);
+-};
+-
+-void CStringPairVector::_M_insert_overflow(CStringPair* __position, const CStringPair& __x, const __false_type&,
+-                                           unsigned int __fill_len, bool __atend)
+-{
+-    const unsigned int __old_size = size();
+-    const unsigned int __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    CStringPair* __new_start = _M_end_of_storage.allocate(__len);
+-    CStringPair* __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(_M_start, __position, __new_start, __false_type());
+-    if (__fill_len == 1) {
+-        new (__new_finish) CStringPair(__x);
+-        ++__new_finish;
+-    }
+-    else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        __new_finish = __uninitialized_copy(__position, _M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void std::vector<std::pair<CCharString, CCharString> >::_M_insert_overflow(std::pair<CCharString, CCharString>*, const std::pair<CCharString, CCharString>&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/9f/CInputManager_LoadAllEventPackages_009f5d70.cpp b/rebuild/src/compiled/00/9f/CInputManager_LoadAllEventPackages_009f5d70.cpp
+index 8a69f95a39..b8688fc9ca 100644
+--- a/rebuild/src/compiled/00/9f/CInputManager_LoadAllEventPackages_009f5d70.cpp
++++ b/rebuild/src/compiled/00/9f/CInputManager_LoadAllEventPackages_009f5d70.cpp
+@@ -19,10 +19,13 @@
+ // lane schedules the `this` home store after the header Read and the state-0 store after `push esi`); EH frame (state
+ // -1 at entry); the try block starts at function entry, so `this` is spilled to [ebp-14h]
+ // right after the prologue for the catch continuation; GetLength is called before GetPosition (right operand
+-// first) and kept in ebx. Read, GetPosition, GetLength and push_back are declared non-throwing, so the try state 0
+-// is first stored just before the package constructor (the only call that can throw), the package needs no state
++// first) and kept in ebx. Read, GetPosition and GetLength are declared non-throwing, so the try state 0
++// is first stored just before the package constructor (the first call that can throw), the package needs no state
+ // of its own, and -1 is restored right after its destructor. The catch body is empty: its continuation
+ // (0x009F5DEF) reloads `this` and falls into the index reset after the loop.
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#include "stlport/fable_containers.h"
++
+ class CVersion { public:                                  // 12 bytes, read straight from the file
+     long Major;
+     long Minor;
+@@ -48,17 +51,10 @@ class CInputEventPackage { public:                        // 48 bytes: one frame
+     CInputEventPackage(CAFile& file);              // 0x009F5690 ??0CInputEventPackage@@QAE@AAVCAFile@@@Z (Ego_r + FableWin; agentNF187 q5031: was CAFile*)
+     ~CInputEventPackage();                         // 0x009F6A70
+ };
+-struct CInputEventPackageVector {                  // vector<CInputEventPackage> (12 bytes)
+-    CInputEventPackage* m_start;
+-    CInputEventPackage* m_finish;
+-    CInputEventPackage* m_end_of_storage;
+-    void push_back(const CInputEventPackage& package) throw();   // 0x009F6FE0 (grow-and-copy, treated as non-throwing)
+-};
+-
+ class CInputManager { public:
+     virtual void v00();
+     unsigned char            _pad04[0x48];         // +0x04 vectors, counters, devices, flags, Checksum
+-    CInputEventPackageVector LoadedEventPackages;  // +0x4c
++    std::vector<CInputEventPackage> LoadedEventPackages;   // +0x4c
+     long                     CurrentFilePackageIndex;   // +0x58 next package to play back
+     protected:
+     void LoadAllEventPackages(const CVersion& version, CAFile& file);
+diff --git a/rebuild/src/compiled/00/f2/N00f27bc0vectorCHeroSoulsWaveDef_Mallocateandcopy_00f27d50.cpp b/rebuild/src/compiled/00/f2/N00f27bc0vectorCHeroSoulsWaveDef_Mallocateandcopy_00f27d50.cpp
+index 15c5c7a059..c51a43bf13 100644
+--- a/rebuild/src/compiled/00/f2/N00f27bc0vectorCHeroSoulsWaveDef_Mallocateandcopy_00f27d50.cpp
++++ b/rebuild/src/compiled/00/f2/N00f27bc0vectorCHeroSoulsWaveDef_Mallocateandcopy_00f27d50.cpp
+@@ -1,41 +1,22 @@
+-// N00f27bc0::vector<CHeroSoulsWaveDef>::_M_allocate_and_copy(unsigned int n, CHeroSoulsWaveDef* first, CHeroSoulsWaveDef* last) -- allocate n elements and copy-construct [first, last) into them
+-// Leaf: ?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEPAUCHeroSoulsWaveDef@2@IPAU32@0@Z
++// std::vector<CHeroSoulsWaveDef>::_M_allocate_and_copy -- STLport 4.6: allocate n elements and copy-construct [first, last) into them; returns the new storage
++// Leaf: ??$_M_allocate_and_copy@PBVCHeroSoulsWaveDef@@@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEPAVCHeroSoulsWaveDef@@IPBV2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00f27d50, 74 bytes, thiscall (`this` unused), `ret 0Ch`.
+-// Identity (proven): bound ?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@... by its caller, the landed N00f27bc0::vector<CHeroSoulsWaveDef>::operator= 0x00F27BC0 (whose model this follows, namespace and all); _Construct 0x00F26F00 is bound ?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z.
++// Identity: called by vector<CHeroSoulsWaveDef>::operator= 0x00F27BC0 and _M_fill_insert 0x00F28990; the element copy 0x00F26F00 is _Construct<CHeroSoulsWaveDef>, which stores the class vtable 0x012FB498.
+ // Callees: malloc 0x00BFEA0E (n * 0x38; 0 when n is 0: the malloc_alloc allocator), _Construct 0x00F26F00 (/Gr __fastcall:
+ //   destination ecx, source edx; out of line).
+-// Shape (family L142 = the landed N00f27bc0::vector<CHeroSoulsWaveDef> model of 0x00F27BC0): the copy loop is __uninitialized_copy
+-//   with the out-of-line _Construct (a same-TU noinline body); the output pointer is strength-reduced to source + delta.
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int);
+-namespace N00f27bc0 {
+-struct CHeroSoulsWaveDef {                         // retail 0x38 bytes (def vtable 0x012FB498 over CDefClassBase)
+-    unsigned char _body[0x38];
+-    CHeroSoulsWaveDef(const CHeroSoulsWaveDef&);
+-};
+-#pragma auto_inline(off)
+-__declspec(noinline) void __fastcall _Construct(CHeroSoulsWaveDef* out, const CHeroSoulsWaveDef* input) { if (out) new (out) CHeroSoulsWaveDef(*input); }   // 0x00F26F00
+-#pragma auto_inline(on)
+-struct __false_type { };
+-template <class _InputIter, class _ForwardIter>
+-inline _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(__cur, __first);
+-    return __cur;
+-}
+-template <class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T* _M_allocate_and_copy(unsigned int, T*, T*);
+-};
+-template <class T> T* vector<T>::_M_allocate_and_copy(unsigned int n, T* first, T* last)
+-{
+-    T* allocation = n ? (T*)malloc(n * sizeof(T)) : 0;
+-    __uninitialized_copy(first, last, allocation, __false_type());
+-    return allocation;
+-}
+-template CHeroSoulsWaveDef* vector<CHeroSoulsWaveDef>::_M_allocate_and_copy(unsigned int, CHeroSoulsWaveDef*, CHeroSoulsWaveDef*);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_COPY
++#define FABLE_RETAIL_CHEROSOULSCREATUREDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSCREATUREDEF_COPY
++#define FABLE_RETAIL_CHEROSOULSCREATUREDEF_TRANSFER_AND_SIZE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#include "engine/CHeroSoulsWaveDef.h"
++template CHeroSoulsWaveDef* std::vector<CHeroSoulsWaveDef>::_M_allocate_and_copy(unsigned int, const CHeroSoulsWaveDef*, const CHeroSoulsWaveDef*);
+diff --git a/rebuild/src/compiled/00/f2/std_vectorassignCClanMember_00f27bc0.cpp b/rebuild/src/compiled/00/f2/std_vectorassignCClanMember_00f27bc0.cpp
+index 9417d73879..d8921afa9d 100644
+--- a/rebuild/src/compiled/00/f2/std_vectorassignCClanMember_00f27bc0.cpp
++++ b/rebuild/src/compiled/00/f2/std_vectorassignCClanMember_00f27bc0.cpp
+@@ -1,55 +1,25 @@
+-// 00f27bc0 N00f27bc0::vector<CHeroSoulsWaveDef>::operator= (STLport; catalog vector_assign_CClanMember is wrong: element layout is PDB CHeroSoulsWaveDef)
++// std::vector<CHeroSoulsWaveDef>::operator= -- STLport 4.6: copy the elements of x, reusing the storage when it is large enough
++// Leaf: ??4?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+ // Flags: /O2 /Oy /W3
+-// Leaf: ??4
+ // Layout: PDB42943-42983 HeroSoulsWaveDef60/debug ->56/retail, padded CDefClassBase37->40, NumWaveCreatures40, vector44; nested CreatureDef52 has two CCharString wrappers40/44 and count48. f27d10 _M_clear writes no vector fields; f27d50 allocation also leaves receiver unchanged.
+-#include "fable_compiler.h"
+-#include <new>
+-#include "engine/CDefClassBase.h"
+-extern "C" void* __cdecl malloc(unsigned int);
+-extern "C" void __cdecl free(void*);
+-namespace N00f27bc0 {
+-struct __false_type{};
+-struct CCharStringData;
+-struct CCharString {CCharStringData* Data;CCharString();CCharString(const CCharString&);~CCharString();CCharString& operator=(const CCharString&);};
+-// Layout: vector receiver has no active header. CHeroSoulsWaveDef base vptr0, payload4..24, aligned prefix40.
+-// Layout: use compiler-generated virtual destruction; actual base payload agrees with CDefClassBase offsets.
+-#pragma pack(push,1)
+-struct DefPayload {unsigned char _base_0x04[24];CDefinitionManager* PDefManager;unsigned GlobalIndex;unsigned char DefaultValsApplied[1];};
+-struct DefClassStorage {virtual ~DefClassStorage();DefPayload Base;unsigned char Padding[3];DefClassStorage();DefClassStorage(const DefClassStorage&);DefClassStorage& operator=(const DefClassStorage&);};
+-#pragma pack(pop)
+-struct CHeroSoulsCreatureDef:DefClassStorage {CCharString CreatureType,Location;int NumCreatures;CHeroSoulsCreatureDef();CHeroSoulsCreatureDef(const CHeroSoulsCreatureDef&);~CHeroSoulsCreatureDef();CHeroSoulsCreatureDef& operator=(const CHeroSoulsCreatureDef&);};
+-struct CreatureVector {CHeroSoulsCreatureDef* _M_start;CHeroSoulsCreatureDef* _M_finish;CHeroSoulsCreatureDef* _M_end_of_storage;CreatureVector();CreatureVector(const CreatureVector&);~CreatureVector();CreatureVector& operator=(const CreatureVector&);};
+-struct CHeroSoulsWaveDef:DefClassStorage {int NumWaveCreatures;CreatureVector Creatures;CHeroSoulsWaveDef();CHeroSoulsWaveDef(const CHeroSoulsWaveDef&);~CHeroSoulsWaveDef();CHeroSoulsWaveDef& operator=(const CHeroSoulsWaveDef&);};
+-#pragma auto_inline(off)
+-CHeroSoulsWaveDef* __fastcall __copy_ptrs(const CHeroSoulsWaveDef*,const CHeroSoulsWaveDef*,CHeroSoulsWaveDef*,const __false_type&);
+-__declspec(noinline) void __fastcall _Construct(CHeroSoulsWaveDef* out,const CHeroSoulsWaveDef* input){if(out)new(out)CHeroSoulsWaveDef(*input);}
+-#pragma auto_inline(on)
+-template<class T>struct vector {
+- T* _M_start;T* _M_finish;T* _M_end_of_storage;
+- T* _M_allocate_and_copy(unsigned int,T*,T*);void _M_clear();vector& operator=(const vector&);
+-};
+-#pragma auto_inline(off)
+-template<class T>__declspec(noinline) T* vector<T>::_M_allocate_and_copy(unsigned int n,T* first,T* last){T* allocation=n?(T*)malloc(n*sizeof(T)):0;T* out=allocation;for(;first!=last;++first,++out)_Construct(out,first);return allocation;}
+-template<class T>__declspec(noinline) void vector<T>::_M_clear(){T* first=_M_start;T* last=_M_finish;for(;first!=last;++first)first->~T();T* allocation=_M_start;if(allocation)free(allocation);}
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE void _Destroy(T* first,T* last){for(;first!=last;++first)first->~T();}
+-template<class T>vector<T>& vector<T>::operator=(const vector& other){
+- if(&other!=this){
+-  const unsigned int n=other._M_finish-other._M_start;
+-  T* first=_M_start;
+-  if(n>(unsigned int)(_M_end_of_storage-first)){
+-   T* p=_M_allocate_and_copy(n,other._M_start,other._M_finish);_M_clear();_M_start=p;_M_end_of_storage=_M_start+n;
+-  }else if((unsigned int)(_M_finish-first)>=n){
+-   T* p=__copy_ptrs(other._M_start,other._M_finish,first,__false_type());
+-   _Destroy(p,_M_finish);
+-  }else{
+-   __copy_ptrs(other._M_start,other._M_start+(_M_finish-first),first,__false_type());
+-   T* last=other._M_finish;T* out=_M_finish;T* p=other._M_start+(out-_M_start);
+-   for(;p!=last;++p,++out)_Construct(out,p);
+-  }
+-  _M_finish=_M_start+n;
+- }
+- return *this;
+-}
+-template vector<CHeroSoulsWaveDef>& vector<CHeroSoulsWaveDef>::operator=(const vector&);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_COPY
++#define FABLE_RETAIL_CHEROSOULSCREATUREDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSCREATUREDEF_COPY
++#define FABLE_RETAIL_CHEROSOULSCREATUREDEF_TRANSFER_AND_SIZE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_DECL
++#define FABLE_RETAIL_STLP_FALSE_TAG_POD
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#include "engine/CHeroSoulsWaveDef.h"
++template std::vector<CHeroSoulsWaveDef>& std::vector<CHeroSoulsWaveDef>::operator=(const std::vector<CHeroSoulsWaveDef>&);
+diff --git a/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsWaveDefstdallocatorCHeroSoulsWaveDef_vector_00f26e60.cpp b/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsWaveDefstdallocatorCHeroSoulsWaveDef_vector_00f26e60.cpp
+index 2c7becbd93..96e95984da 100644
+--- a/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsWaveDefstdallocatorCHeroSoulsWaveDef_vector_00f26e60.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsWaveDefstdallocatorCHeroSoulsWaveDef_vector_00f26e60.cpp
+@@ -1,43 +1,20 @@
+-// CRetailVector_CClanMember_00f26e60::CRetailVector_CClanMember_00f26e60(const CRetailVector_CClanMember_00f26e60&) -- std::vector<CClanMember> copy constructor
++// std::vector<CHeroSoulsWaveDef>::vector(const vector&) -- STLport 4.6: allocate x.size() elements, then copy-construct each one
++// Leaf: ??0?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV01@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F26E60, length 93 bytes.
+-// Callees: the vector base constructor @ 0x00F26EC0 (zero the three pointers, allocate n elements, set
+-// first/last/end), the element placement copy @ 0x00F26F00 (`__fastcall`, destination in ecx, source in
+-// edx: the element's copy constructor).
+-// The manifest label (CCombatWheel::ResetRings) is propagated; this body is a 56-byte-element vector copy
+-// (callers: the clan-member _Cons_val @ 0x00F26DB0, 0x00F35780; size() is the signed /56 reciprocal multiply). Shape: base-constructed with other.size() and a copied allocator (an empty temporary
+-// homed in the dead `other` argument slot), then uninitialized_copy into `first` with other's bounds in
+-// callee-saved registers, and the running destination stored as `last`. Named by what it does.
+-struct CRetailAllocator { CRetailAllocator() { } };   // empty; the user constructor keeps the temporary store-free
+-
+-struct CClanMember {                                    // CTCHeroOnlineScoreboard::CClanMember {vptr 0x012FB498, ...} 56 bytes
+-    unsigned char _body[0x38];
+-};
+-
+-void __fastcall ConstructCopy_CClanMember(CClanMember* dest, const CClanMember& src);   // 0x00F26F00
+-
+-struct CRetailVectorBase_CClanMember {
+-    CClanMember* first;
+-    CClanMember* last;
+-    CClanMember* end_of_storage;
+-    CRetailVectorBase_CClanMember(unsigned long n, const CRetailAllocator& allocator);   // 0x00F26EC0
+-};
+-
+-struct CRetailVector_CClanMember_00f26e60 : CRetailVectorBase_CClanMember {
+-    CRetailVector_CClanMember_00f26e60(const CRetailVector_CClanMember_00f26e60& other);
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CRetailAllocator get_allocator() const { return CRetailAllocator(); }
+-};
+-
+-// SGI uninitialized_copy for a non-trivial element type: placement-copy each element, return the end.
+-static inline CClanMember* UninitializedCopy_CClanMember(const CClanMember* first, const CClanMember* last, CClanMember* result)
+-{
+-    for (; first != last; ++first, ++result)
+-        ConstructCopy_CClanMember(result, *first);
+-    return result;
+-}
+-
+-CRetailVector_CClanMember_00f26e60::CRetailVector_CClanMember_00f26e60(const CRetailVector_CClanMember_00f26e60& other)
+-    : CRetailVectorBase_CClanMember(other.size(), other.get_allocator())
+-{
+-    last = UninitializedCopy_CClanMember(other.first, other.last, first);
+-}
+\ No newline at end of file
++// Identity: called by 0x00F26DB0 and 0x00F35780; the element copy 0x00F26F00 is _Construct<CHeroSoulsWaveDef>, which stores the class vtable 0x012FB498.
++// Callees: the vector base constructor 0x00F26EC0 (zero the three pointers, allocate n elements, set first / last / end),
++//   _Construct 0x00F26F00 (/Gr __fastcall: destination in ecx, source in edx; out of line).
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_COPY
++#define FABLE_RETAIL_CHEROSOULSCREATUREDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSCREATUREDEF_COPY
++#define FABLE_RETAIL_CHEROSOULSCREATUREDEF_TRANSFER_AND_SIZE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_BASE_N_DECL_ONLY
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
++#include "engine/CHeroSoulsWaveDef.h"
++template std::vector<CHeroSoulsWaveDef>::vector(const std::vector<CHeroSoulsWaveDef>&);
