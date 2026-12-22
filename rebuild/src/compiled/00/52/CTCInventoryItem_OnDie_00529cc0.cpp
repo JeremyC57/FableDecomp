@@ -1,29 +1,17 @@
-// CTCInventoryItem::OnDie  @ 0x00529cc0  (__fastcall, void)
-// push esi; esi=this; eax=[this+0x10]; if(eax){ free_helper(eax); } Base::OnDie(this) tail-jmp
+// CACompressor::~CACompressor() -- the compiler-generated destructor: frees OwnWorkspace (+0x10), then ~CBaseClass
+// Leaf: ??1CACompressor@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00529CC0.
+// Identity: Ego_r.pdb layout (vector<unsigned char> OwnWorkspace, retail +0x10; base CBaseClass); FableWin.pdb emits the name in thing_manager.obj,
+//   the object of the retail neighbours. No byte twin, no caller.
+// Callees: free 0x00BFEA14, ~CBaseClass 0x0099A2E0 (tail jump).
+// Form: the class type record in Ego_r.pdb and FableWin.pdb flags the destructor compiler-generated (compgen=1), and the retail body stores no
+//   vftable, so it is the implicit destructor. Was the propagated label CTCInventoryItem::OnDie.
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_CACOMPRESSOR_IMPLICIT_DTOR_PASS33
+#include "engine/CACompressor.h"
 
-// Naming (NF450, 2026-11-25): callee-only respell of the tail call to the PDB destructor (T1 tracker; target self row's Leaf),
-//   0x0099A2E0 ??1CBaseClass@@UAE@XZ (was ?OnDie@CInventoryItemBase@@QAEXXZ), a qualified call through engine/CBaseClass.h (ruling r2;
-//   r449d: the shared header, not a bodiless class).
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-// cdecl free-style helper at 0x00bfea14
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-struct CInventoryItemBase
-{
-};
-
-class CTCInventoryItem : public CInventoryItemBase
-{ public:
-    char pad[0x10];        // 0x00 .. 0x0f
-    void* m_ptr;           // 0x10
-    void OnDie();
-};
-
-void CTCInventoryItem::OnDie()
-{
-    void* p = this->m_ptr;
-    if (p != 0)
-        free(p);
-    reinterpret_cast<CBaseClass*>(this)->CBaseClass::~CBaseClass();   // tail jmp 0x0099A2E0
+// Emission harness (owner 2026-12-19, compiler-generated destructors land in their implicit form); not a retail function.
+namespace {   // Fidelity: scaffolding, not retail: makes this file emit the implicit destructor
+typedef CACompressor Emitted;
+void EmitDestructor(Emitted* object) { object->Emitted::~Emitted(); }
 }

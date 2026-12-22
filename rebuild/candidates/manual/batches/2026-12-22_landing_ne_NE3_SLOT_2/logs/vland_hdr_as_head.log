@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00529cc0   WARN STANDIN_LEAF ??1CACompressor@@UAE@XZ (catalog CTCInventoryItem::OnDie; names another function)
+00529cc0   RELOCATION_MATCH PASS   OnDie
+009d3b70   WARN STANDIN_LEAF ??1?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAE@XZ (catalog CTCInventoryItem::OnDie; names another function)
+009d3b70   RELOCATION_MATCH PASS   OnDie
+00aa7210   WARN STANDIN_LEAF ??1C3DMeshFileXTriangleStripChunk@@UAE@XZ (catalog CTCInventoryItem::OnDie; names another function)
+00aa7210   RELOCATION_MATCH PASS   OnDie
+
+WINS: 3
+  00529cc0 RELOCATION_MATCH CTCInventoryItem::??1CACompressor@@UAE@XZ
+  009d3b70 RELOCATION_MATCH CTCInventoryItem::??1?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAE@XZ
+  00aa7210 RELOCATION_MATCH CTCInventoryItem::??1C3DMeshFileXTriangleStripChunk@@UAE@XZ
+addr       parity           behav  name
+00529f30   WARN STANDIN_LEAF ??1CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAE@XZ (catalog CTCInventoryItem::OnDie; names another function)
+00529f30   RELOCATION_MATCH PASS   OnDie
+00aa5a60   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aa5a60   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa5a60   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00aa5a60   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa5a60   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXTriangleStripChunk (engine/C3DMeshFileXTriangleStripChunk.h)
+00aa5a60   RELOCATION_MATCH PASS   CreateNewInstance
+
+WINS: 2
+  00529f30 RELOCATION_MATCH CTCInventoryItem::??1CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAE@XZ
+  00aa5a60 RELOCATION_MATCH C3DMeshFileXTriangleStripChunk::?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ
+addr       parity           behav  name
+005fa530   RELOCATION_MATCH PASS   CUIMiniMapMarker
+00aa71f0   WARN STANDIN_LEAF ??1C3DMeshFileXVertexDataChunk@@UAE@XZ (catalog CTCInventoryItem::OnDie; names another function)
+00aa71f0   RELOCATION_MATCH PASS   OnDie
+
+WINS: 2
+  005fa530 RELOCATION_MATCH CUIMiniMapMarker::??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+  00aa71f0 RELOCATION_MATCH CTCInventoryItem::??1C3DMeshFileXVertexDataChunk@@UAE@XZ

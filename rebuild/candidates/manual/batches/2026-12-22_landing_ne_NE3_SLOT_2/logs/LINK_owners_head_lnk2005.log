@@ -1,0 +1,13 @@
+00529f30.obj : error LNK2005: "public: void __thiscall CTCInventoryItem::OnDie(void)" (?OnDie@CTCInventoryItem@@QAEXXZ) already defined in 00529cc0.obj
+007223a0.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 0054e550.obj
+007284f0.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 0054e550.obj
+0075fbf0.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 0054e550.obj
+007d7c30.obj : error LNK2005: _Forward already defined in 005fc610.obj
+007da0a0.obj : error LNK2005: "public: void __thiscall T::Hook(void)" (?Hook@T@@QAEXXZ) already defined in 0061a160.obj
+007f02f0.obj : error LNK2005: "public: void __thiscall T::Hook(int)" (?Hook@T@@QAEXH@Z) already defined in 007eff70.obj
+009d3b70.obj : error LNK2005: "public: void __thiscall CTCInventoryItem::OnDie(void)" (?OnDie@CTCInventoryItem@@QAEXXZ) already defined in 00529cc0.obj
+00a0bd20.obj : error LNK2005: "public: bool __thiscall T::Get(int)" (?Get@T@@QAE_NH@Z) already defined in 0077c860.obj
+00a0bde0.obj : error LNK2005: "public: char __thiscall T::Get(void)" (?Get@T@@QAEDXZ) already defined in 0061a0c0.obj
+00a3bcd0.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 0054e550.obj
+00aa71f0.obj : error LNK2005: "public: void __thiscall CTCInventoryItem::OnDie(void)" (?OnDie@CTCInventoryItem@@QAEXXZ) already defined in 00529cc0.obj
+00aa7210.obj : error LNK2005: "public: void __thiscall CTCInventoryItem::OnDie(void)" (?OnDie@CTCInventoryItem@@QAEXXZ) already defined in 00529cc0.obj

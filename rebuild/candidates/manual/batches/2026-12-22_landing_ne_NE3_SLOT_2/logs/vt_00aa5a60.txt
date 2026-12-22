@@ -1,0 +1,11 @@
+00aa5a60.obj ??_7C3DMeshFileXTriangleStripChunk@@6B@ retail 0129e380 slots 11 BAD notes 1
+  0 BAD 00aa72a0 ??_EC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00aa7280 ?UnusedSlot01@CChunkedFileChunk@@UAEXXZ want ?GetChunkDescription@C3DMeshFileXTriangleStripChunk@@UBE?BVCCharString@@XZ
+  2 BAD 00aa75f0 ?UnusedSlot02@CChunkedFileChunk@@UAEXXZ want ?GetChunkInfo@CChunkedFileChunk@@UBE?BVCCharString@@XZ
+  3 BAD 00aa7620 ?UnusedSlot03@CChunkedFileChunk@@UAEXXZ want ?IsSuperChunk@CChunkedFileChunk@@UBEHXZ
+  4 BAD 00aa7610 ?UnusedSlot04@CChunkedFileChunk@@UAEXXZ want ?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+  5 BAD 00aa7640 ?UnusedSlot05@CChunkedFileChunk@@UAEXXZ want ?GetAsSuperChunk@CChunkedFileChunk@@UBEPBVCChunkedFileSuperChunk@@XZ
+  6 BAD 00aa7630 ?UnusedSlot06@CChunkedFileChunk@@UAEXXZ want ?GetAsSuperChunk@CChunkedFileChunk@@UAEPAVCChunkedFileSuperChunk@@XZ
+  7 BAD 00aa6960 ?UnusedSlot07@CChunkedFileChunk@@UAEXXZ want ?ReadFromFile@C3DMeshFileXTriangleStripChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  8 BAD 00aa5930 ?UnusedSlot08@CChunkedFileChunk@@UAEXXZ want ?WriteToFile@C3DMeshFileXTriangleStripChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+GATE2 BAD

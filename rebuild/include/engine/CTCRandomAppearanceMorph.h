@@ -12,6 +12,12 @@ public:
  static CCharString FABLE_FASTCALL StatGetClassTypeName(){return CCharString("CTCRandomAppearanceMorph");}
  void UpdateDecapitationStatus();
 #endif
+#ifdef FABLE_RETAIL_CTCRANDOMAPPEARANCEMORPH_GETMESHTEXTUREMORPHS
+public:
+ // Opt-in (row 0x007284F0): ?GetMeshTextureMorphs@CTCRandomAppearanceMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ, the slot-29
+ // override (vftable 0x0126653C). Both PDBs list it; declaration only, no layout change.
+ virtual CMeshMorphSet* GetMeshTextureMorphs() const;
+#endif
 private:
  void UpdateMorphSet();
  CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet> PMeshMorphSet;

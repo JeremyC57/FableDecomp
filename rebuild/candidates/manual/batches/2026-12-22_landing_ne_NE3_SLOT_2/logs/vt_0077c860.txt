@@ -1,0 +1,2 @@
+0077c860.obj ??_7CThingFilterBase@CWorldMap@@6B@ retail 0126af08 slots 1 OK notes 0
+GATE2 OK

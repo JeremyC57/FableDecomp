@@ -1,0 +1,42 @@
+addr       parity           behav  name
+0054e550   MATCH            PASS   vfunc_142
+0061a160   MATCH            PASS   vfunc_67
+0075fbf0   WARN STANDIN_LEAF ?GetCameraPointType@CTCCameraPointScriptedSpline@@UBE?AW4ECameraPointType@@XZ (catalog CTCCameraPointScriptedSpline; names another function)
+0075fbf0   MATCH            PASS   CTCCameraPointScriptedSpline
+007da0a0   MATCH            PASS   vfunc_61
+00a0bd20   MATCH            PASS   vfunc_9
+00a3bcd0   MATCH            PASS   FUN_00a3bcd0
+
+WINS: 6
+  0054e550 MATCH _gapscan::?GetPAcceptButton@CFrontEndScreen@NUISystem@@UBEPAVCComponent@2@XZ
+  0061a160 MATCH _gapscan::?ProcessButtonWhiteReleased@CTCInventoryQuests@@UAEXXZ
+  0075fbf0 MATCH _gapscan::?GetCameraPointType@CTCCameraPointScriptedSpline@@UBE?AW4ECameraPointType@@XZ
+  007da0a0 MATCH _gapscan::?UpdateHighlightedCard@CTCTavernGameCardBlackjack@@UAEXXZ
+  00a0bd20 MATCH _gapscan::?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z
+  00a3bcd0 MATCH _gapscan::?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ
+addr       parity           behav  name
+005fc610   RELOCATION_MATCH PASS   vfunc_37
+007223a0   MATCH            PASS   vfunc_29
+0077c860   MATCH            PASS   vfunc_0
+007eff70   MATCH            PASS   vfunc_32
+00a0bd30   MATCH            PASS   vfunc_10
+
+WINS: 5
+  005fc610 RELOCATION_MATCH _gapscan::?OnChangeCategory@CTCInventoryMap@@UAEXXZ
+  007223a0 MATCH _gapscan::?GetMeshTextureMorphs@CTCHeroMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ
+  0077c860 MATCH _gapscan::??RCThingFilterBase@CWorldMap@@UBE_NABVCThing@@@Z
+  007eff70 MATCH _gapscan::?OnActionUseInHand@CTCCarriedActionUseFishingRod@@UAEXAAVCThing@@@Z
+  00a0bd30 MATCH _gapscan::?IsAtmos@CASoundBank@@UAEEXZ
+addr       parity           behav  name
+0061a0c0   MATCH            PASS   vfunc_75
+007284f0   MATCH            PASS   vfunc_29
+007d7c30   RELOCATION_MATCH PASS   vfunc_50
+007f02f0   MATCH            PASS   vfunc_32
+00a0bde0   MATCH            PASS   vfunc_10
+
+WINS: 5
+  0061a0c0 MATCH _gapscan::?GetIsEnabled@CTCInventoryQuests@@UBE_NXZ
+  007284f0 MATCH _gapscan::?GetMeshTextureMorphs@CTCRandomAppearanceMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ
+  007d7c30 RELOCATION_MATCH _gapscan::?DrawBetAndMoney@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z
+  007f02f0 MATCH _gapscan::?OnActionUseInHand@CTCCarriedActionUseSpade@@UAEXAAVCThing@@@Z
+  00a0bde0 MATCH _gapscan::?IsAtmos@CSoundBankLH@@UAEEXZ

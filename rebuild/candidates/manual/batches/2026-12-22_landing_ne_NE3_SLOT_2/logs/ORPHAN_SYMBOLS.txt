@@ -1,0 +1,8 @@
+?Get@T@@QAEHXZ	0054e550,007223a0,007284f0,0075fbf0,00a3bcd0
+?Get@T@@QAE_NH@Z	0077c860,00a0bd20
+?Get@T@@QAE_NXZ	00a0bd30
+?OnDie@CTCInventoryItem@@QAEXXZ	00529cc0,00529f30,009d3b70,00aa71f0,00aa7210
+?OnDie@CTCInventoryItemBase@@QAEXXZ	0099eae0
+?OnDieBase@CTCInventoryItemBase@@QAEXXZ	0099eae0
+_ForwardTarget_005ea400	005ea400
+_ForwardTarget_005fc510	005fc510

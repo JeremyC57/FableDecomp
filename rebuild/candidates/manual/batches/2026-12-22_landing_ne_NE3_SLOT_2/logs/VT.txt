@@ -1,0 +1,2 @@
+0077c860 GATE2 OK
+00aa5a60 GATE2 OK (owner: HEAD verdict unchanged)

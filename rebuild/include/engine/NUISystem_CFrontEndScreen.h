@@ -15,6 +15,11 @@ public:
     CFrontEndScreen(long);
     CFrontEndScreen(const CFrontEndScreen&);
     virtual ~CFrontEndScreen();
+#ifdef FABLE_RETAIL_CFRONTENDSCREEN_GETPACCEPTBUTTON
+    // Opt-in (row 0x0054E550; needs FABLE_RETAIL_CFRONTENDSCREEN_MEMBERS): ?GetPAcceptButton@CFrontEndScreen@NUISystem@@UBEPAVCComponent@2@XZ,
+    // slot 142 of vftable 0x012497E4. Both PDBs list it; declaration only, no layout change.
+    virtual CComponent* GetPAcceptButton() const;                                // 142 0x0054E550
+#endif
 #ifdef FABLE_RETAIL_CFRONTENDSCREEN_MEMBERS
     // Retail opt-in (chunk 849, row 0x0041D21B NUISystem::CManager::CreateComponent: `push 0x16c ; call operator new` before the
     // constructor 0x0054E3D0): the Ego_r.pdb data members (struct_layouts_egor.tsv) 0x30 lower in retail (STLport 4.6 container sizes),
@@ -27,6 +32,6 @@ protected:
 };
 }
 #ifdef FABLE_RETAIL_CFRONTENDSCREEN_MEMBERS
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CFrontEndScreen) == 0x16c);
+FABLE_STATIC_ASSERT_AT(30, sizeof(NUISystem::CFrontEndScreen) == 0x16c);
 #endif
 #endif

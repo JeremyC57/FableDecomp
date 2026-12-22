@@ -1,0 +1,9 @@
+# leaf ??1C3DMeshFileXVertexDataChunk@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?_Destroy@std@@YAXPAD0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@D@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@D@std@@QAEXPADI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@D@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	29	-	n	n	?EmitDestructor@?A0xad8741e6@@YAXPAVC3DMeshFileXVertexDataChunk@@@Z

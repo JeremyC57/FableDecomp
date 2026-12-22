@@ -61,6 +61,14 @@ public:
     virtual void ProcessButtonBReleased();                                                         // 59 0x0061B5F0
     void DeactivateSelectedTestQuest();                                                            // 0x0061AC60
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_BUTTONWHITERELEASED
+    // Opt-in (row 0x0061A160): ?ProcessButtonWhiteReleased@CTCInventoryQuests@@UAEXXZ, the slot-67 override (vftable 0x012585B4). Both PDBs; declaration only.
+    virtual void ProcessButtonWhiteReleased();                                                     // 67 0x0061A160
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_GETISENABLED
+    // Opt-in (row 0x0061A0C0): ?GetIsEnabled@CTCInventoryQuests@@UBE_NXZ, the slot-75 override (vftable 0x012585B4). Both PDBs list it; declaration only, no layout change.
+    virtual bool GetIsEnabled() const;                                                             // 75 0x0061A0C0
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_DRAWPREPAREPRIMITIVES
     // CX1 link-first opt-in (2026-12-19, kit INVDRAW_1, row 0x0061B3C0): Ego_r.pdb + FableWin.pdb
     // ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the override of CTCBase slot 11

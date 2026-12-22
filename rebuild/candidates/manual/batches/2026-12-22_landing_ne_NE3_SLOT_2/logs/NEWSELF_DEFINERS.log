@@ -1,0 +1,27 @@
+orphan check: 22 symbols to census (--symbols)
+orphan check: operator ??RCThingFilterBase@CWorldMap@@UBE_NABVCThing@@@Z: 353 class-token rows, 337 define or spell it (preprocessed text)
+orphan check: 37215 landed candidate objects
+orphan check: preprocessor cache 37420 hits, 119 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37205 hits, 10 compiled ($S/orphan_cache)
+  ??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ: 6 landed objects define or reference it, 6 not cleared
+  ??1?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1C3DMeshFileXTriangleStripChunk@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1C3DMeshFileXVertexDataChunk@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CACompressor@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAE@XZ: 11 landed objects define or reference it, 11 not cleared
+  ??RCThingFilterBase@CWorldMap@@UBE_NABVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DrawBetAndMoney@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCameraPointType@CTCCameraPointScriptedSpline@@UBE?AW4ECameraPointType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIsEnabled@CTCInventoryQuests@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshTextureMorphs@CTCHeroMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshTextureMorphs@CTCRandomAppearanceMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPAcceptButton@CFrontEndScreen@NUISystem@@UBEPAVCComponent@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsAtmos@CASoundBank@@UAEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsAtmos@CSoundBankLH@@UAEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnActionUseInHand@CTCCarriedActionUseFishingRod@@UAEXAAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnActionUseInHand@CTCCarriedActionUseSpade@@UAEXAAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnChangeCategory@CTCInventoryMap@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessButtonWhiteReleased@CTCInventoryQuests@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateHighlightedCard@CTCTavernGameCardBlackjack@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

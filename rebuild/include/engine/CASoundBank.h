@@ -2,7 +2,7 @@
 #define FABLE_ENGINE_CASOUNDBANK_H
 #include "engine/CBaseClassNonCopyable.h"
 class CWideString;
-#ifdef FABLE_RETAIL_CASOUNDBANK_SOUNDINDEX
+#if defined(FABLE_RETAIL_CASOUNDBANK_SOUNDINDEX) || defined(FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES)
 class CCharString;
 #endif
 // Audio module has no PDB method names. Native bank vtable0129c9ac has destructor and abstract slots1..4;
@@ -26,6 +26,12 @@ public:
     virtual float GetSampleLength(long sample) = 0;
     virtual void vfunc_7(long) = 0;
     virtual void SetAtmos() = 0; // Descriptive: CSoundBankLH slot 8 sets its atmosphere flag.
+#ifdef FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES
+    // Opt-in (rows 0x00A0BD20, 0x00A0BD30; CSoundBankLH's overrides 0x00A0BA40, 0x00A0BDE0): slots 9 and 10, not pure in the base (both return
+    // false). Descriptive names; the return type follows the landed slot 9. No layout change.
+    virtual unsigned char IsSoundEventValid(const CCharString& name);        // 9 0x00A0BD20
+    virtual unsigned char IsAtmos();                                         // 10 0x00A0BD30
+#endif
 #endif
 #ifdef FABLE_RETAIL_CASOUNDBANK_SOUNDINDEX
     // Opt-in (agentSND, 2026-11-10, rows 0x005F64DD / 0x005F6793): FableWin.pdb ?GetSoundIndexFromSymbol@CASoundBank@@QBEJABVCCharString@@@Z

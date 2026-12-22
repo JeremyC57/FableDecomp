@@ -1,0 +1,28 @@
+moves 25 expected 25
+
+MOVE	00529cc0	standin	->	agree_pdb	1	??1CACompressor@@UAE@XZ
+MOVE	00529f30	standin	->	agree_descriptive	1	??1CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAE@XZ
+MOVE	0054e550	standin	->	agree_pdb	1	?GetPAcceptButton@CFrontEndScreen@NUISystem@@UBEPAVCComponent@2@XZ
+MOVE	005ea400	split_fixable	->	agree_pdb	1	?DrawBetAndMoney@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z
+MOVE	005fa530	standin	->	agree_descriptive	1	??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+MOVE	005fc510	split_fixable	->	agree_pdb	1	?ResetPrimitiveHandles@CTCInventoryMap@@QAEXXZ
+MOVE	005fc610	standin	->	agree_pdb	1	?OnChangeCategory@CTCInventoryMap@@UAEXXZ
+MOVE	00613510	standin	->	agree_unverified	1	??0CUIMiniMapMarker@@QAE@XZ
+MOVE	0061a0c0	standin	->	agree_pdb	1	?GetIsEnabled@CTCInventoryQuests@@UBE_NXZ
+MOVE	0061a160	standin	->	agree_pdb	1	?ProcessButtonWhiteReleased@CTCInventoryQuests@@UAEXXZ
+MOVE	007223a0	standin	->	agree_pdb	1	?GetMeshTextureMorphs@CTCHeroMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ
+MOVE	007284f0	standin	->	agree_pdb	1	?GetMeshTextureMorphs@CTCRandomAppearanceMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ
+MOVE	0075fbf0	standin	->	agree_pdb	1	?GetCameraPointType@CTCCameraPointScriptedSpline@@UBE?AW4ECameraPointType@@XZ
+MOVE	0077c860	standin	->	agree_pdb	1	??RCThingFilterBase@CWorldMap@@UBE_NABVCThing@@@Z
+MOVE	007d7c30	standin	->	agree_pdb	1	?DrawBetAndMoney@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z
+MOVE	007da0a0	standin	->	agree_pdb	1	?UpdateHighlightedCard@CTCTavernGameCardBlackjack@@UAEXXZ
+MOVE	007eff70	standin	->	agree_pdb	1	?OnActionUseInHand@CTCCarriedActionUseFishingRod@@UAEXAAVCThing@@@Z
+MOVE	007f02f0	standin	->	agree_pdb	1	?OnActionUseInHand@CTCCarriedActionUseSpade@@UAEXAAVCThing@@@Z
+MOVE	009d3b70	standin	->	agree_descriptive	1	??1?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAE@XZ
+MOVE	00a0bd20	standin	->	agree_descriptive	1	?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z
+MOVE	00a0bd30	standin	->	agree_descriptive	1	?IsAtmos@CASoundBank@@UAEEXZ
+MOVE	00a0bde0	standin	->	agree_descriptive	1	?IsAtmos@CSoundBankLH@@UAEEXZ
+MOVE	00a3bcd0	standin	->	agree_descriptive	1	?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ
+MOVE	00aa71f0	standin	->	agree_pdb	1	??1C3DMeshFileXVertexDataChunk@@UAE@XZ
+MOVE	00aa7210	standin	->	agree_descriptive	1	??1C3DMeshFileXTriangleStripChunk@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -249,10 +249,18 @@ class CWideString;
 #endif
 #ifdef FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
 #include "engine/CTCAppearanceMorphBase.h"
+#ifdef FABLE_RETAIL_CTCHEROMORPH_GETMESHTEXTUREMORPHS
+#include "engine/CCountedPointer.h"
+#endif
 class CPersistContext;
 class CTCHeroMorph : public CTCAppearanceMorphBase {
 public:
     virtual void OnSerialise(CPersistContext& context, bool in_game);
+#ifdef FABLE_RETAIL_CTCHEROMORPH_GETMESHTEXTUREMORPHS
+    // Opt-in (row 0x007223A0): ?GetMeshTextureMorphs@CTCHeroMorph@@UBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ, the slot-29 override
+    // (vftable 0x01265CF4). Both PDBs list it; the counted pointer it returns is PMeshMorphSet (+0x0C). Same size and layout.
+    virtual CMeshMorphSet* GetMeshTextureMorphs() const;                // 29 0x007223A0
+#endif
 private:
 #ifdef FABLE_RETAIL_HERO_PARTICLE_MORPHS_PASS33
     void AddParticles(EHeroMorphType type, float strength);
@@ -260,7 +268,12 @@ private:
     std::list<CIntelligentPointer<CThing> > ParticleEmitters;
     std::list<CIntelligentPointer<CThing> > IdleParticleEmitters;
 #else
+#ifdef FABLE_RETAIL_CTCHEROMORPH_GETMESHTEXTUREMORPHS
+    CCountedPointer<CMeshMorphSet> PMeshMorphSet;                       // +0x0c
+    unsigned char _unmodelled_14[8];
+#else
     unsigned char _unmodelled_0c[0x10];
+#endif
 #endif
     std::vector<CDefPointer<const CThingBaseDef> > Tattoos;
 #ifdef FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS

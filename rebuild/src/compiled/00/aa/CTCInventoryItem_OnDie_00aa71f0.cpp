@@ -1,24 +1,18 @@
-// CTCInventoryItem::OnDie @ 0x00aa71f0
-// push esi; mov esi,ecx; eax=[esi+0x40]; if(eax){push eax; call free; add esp,4}
-// mov ecx,esi; jmp base::OnDie
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+// C3DMeshFileXVertexDataChunk::~C3DMeshFileXVertexDataChunk() -- the compiler-generated destructor: frees VertexData (+0x40), then ~CChunkedFileChunk
+// Leaf: ??1C3DMeshFileXVertexDataChunk@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AA71F0.
+// Identity: Ego_r.pdb layout (CArray<char> VertexData, retail +0x40); the class's own deleting destructor 0x00AA7250 (vftable 0x0129E33C slot 0) inlines
+//   the same body.
+// Callees: free 0x00BFEA14, ~CChunkedFileChunk 0x00AA75C0 (tail jump).
+// Form: the class type record in Ego_r.pdb and FableWin.pdb flags the destructor compiler-generated (compgen=1), and the retail body stores no
+//   vftable, so it is the implicit destructor. Was the propagated label CTCInventoryItem::OnDie.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_C3DMESHFILEXVERTEXDATACHUNK
+#include "engine/C3DMeshFileXVertexDataChunk.h"
 
-struct CTCInventoryItemBase {
-    char pad[0x40];
-    void* m_ptr;   // +0x40
-};
-
-class CTCInventoryItem : public CTCInventoryItemBase { public:
-    void OnDie();
-};
-
-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's destructor stand-in calls to the PDB destructor (T1 tracker;
-//   target self rows' Leaf), as a qualified destructor call on a bodiless declaration (no layout; rulings r2/r3):
-//   0x00AA75C0 ??1CChunkedFileChunk@@UAE@XZ (was ?BaseOnDie@CTCInventoryItemBase@@QAEXXZ)
-class CChunkedFileChunk { public: virtual ~CChunkedFileChunk(); };
-void CTCInventoryItem::OnDie()
-{
-    if (this->m_ptr)
-        free(this->m_ptr);
-    reinterpret_cast<CChunkedFileChunk*>(this)->CChunkedFileChunk::~CChunkedFileChunk();
+// Emission harness (owner 2026-12-19, compiler-generated destructors land in their implicit form); not a retail function.
+namespace {   // Fidelity: scaffolding, not retail: makes this file emit the implicit destructor
+typedef C3DMeshFileXVertexDataChunk Emitted;
+void EmitDestructor(Emitted* object) { object->Emitted::~Emitted(); }
 }

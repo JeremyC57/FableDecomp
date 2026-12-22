@@ -12,6 +12,11 @@
 enum EBlackjackWinStates;                                                // MS forward enum (Ego_r.pdb member type; values not needed here)
 class CTCTavernGameCardBlackjack : public CTCTavernGameCardBase {
 public:
+#ifdef FABLE_RETAIL_CTCTAVERNGAMECARDBLACKJACK_UPDATEHIGHLIGHTEDCARD
+    // Opt-in (row 0x007DA0A0): ?UpdateHighlightedCard@CTCTavernGameCardBlackjack@@UAEXXZ, the slot-61 override (vftable 0x0126F8F4).
+    // Both PDBs list it; declaration only, no layout change.
+    virtual void UpdateHighlightedCard();                                // 61 0x007DA0A0
+#endif
 #ifdef FABLE_RETAIL_BLACKJACK_DEAL_PASS23
     // Both original PDBs and original0275a3d0 call graph; native007da760/007daef0.
     C3DVector GetPosition(long,long);

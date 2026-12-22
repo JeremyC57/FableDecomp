@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/52/CTCInventoryItem_OnDie_00529f30_test.cpp: new local class CCharString (no shared header)
+NOTE	rebuild/tests/00/52/CTCInventoryItem_OnDie_00529f30_test.cpp: new local class CEntityRuntimePersistence (no shared header)
+NOTE	rebuild/tests/00/52/CTCInventoryItem_OnDie_00529f30_test.cpp: new local class CEntityScriptInfo (no shared header)
+NOTE	rebuild/src/compiled/00/aa/C3DMeshFileXTriangleStripChunk_CreateNewInstance_00aa5a60.cpp: 1 declarations added to the local model of CChunkedFileChunk, which has a shared header

@@ -1,0 +1,7 @@
+??1?$CArray@D@@QAE@XZ
+??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+??1?$allocator@D@std@@QAE@XZ
+??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+?_Destroy@std@@YAXPAD0@Z
+?deallocate@?$allocator@D@std@@QAEXPADI@Z

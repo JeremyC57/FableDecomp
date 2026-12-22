@@ -25,6 +25,7 @@ virtual void UnusedSlot06(){}
 virtual void UnusedSlot07(){}
 virtual void UnusedSlot08(){}
 virtual CChunkedFileChunk* CreateNewInstance()const=0;
+virtual ~CChunkedFileChunk();                          // 0x00AA75C0, out of line in retail
 protected:CChunkedFileChunk(const char*);virtual CChunkedFileChunk* InitNewInstance(CChunkedFileChunk* p)const{return p;}
 };
 class CCPPointerInfo;template<class T>class CCountedPointer{public:T* Data;CCPPointerInfo* Info;};

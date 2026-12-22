@@ -160,7 +160,11 @@ struct IMediaSample : IUnknown {
  virtual long __stdcall SetMediaTime(LONGLONG*,LONGLONG*) = 0;
 };
 struct FILTER_INFO;
+#ifdef FABLE_RETAIL_CBASEVIDEORENDERER_SETUP_TAG
+typedef struct _AMOVIESETUP_FILTER AMOVIESETUP_FILTER;   // axextend.h tag (the leaf spelling of slot 8, row 0x00A3BCD0)
+#else
 struct AMOVIESETUP_FILTER;
+#endif
 class CBasePin;
 class CMediaType;
 struct IPersist : IUnknown {

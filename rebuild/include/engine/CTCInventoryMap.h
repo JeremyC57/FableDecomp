@@ -82,6 +82,12 @@ public:
  void FakeClosingScreenPC();                                          // 0x005FAD30
 #endif
  void AddLogBookSaveInfo(const CWideString&,const CWideString&,const CWideString&,CHeroLogBook::CHeroLogBookEntry::ECategory);
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_ONCHANGECATEGORY
+ // Opt-in (row 0x005FC610): ?OnChangeCategory@CTCInventoryMap@@UAEXXZ, the slot-37 override (vftable 0x01257A9C), and the function it
+ // forwards to, ?ResetPrimitiveHandles@CTCInventoryMap@@QAEXXZ 0x005FC510 (landed). Both PDBs; declarations only, no layout change.
+ virtual void OnChangeCategory();                                     // 37 0x005FC610
+ void ResetPrimitiveHandles();                                        // 0x005FC510
+#endif
  class CUIMiniMapMarker {
  public: long Region;CCharString UIDefName;C2DVector Position;long DefNameLength,GraphicIndex;float Angle;
   CUIMiniMapMarker():Region(0),UIDefName(""),Position(0.0f,0.0f),DefNameLength(0),GraphicIndex(0),Angle(0.0f){}

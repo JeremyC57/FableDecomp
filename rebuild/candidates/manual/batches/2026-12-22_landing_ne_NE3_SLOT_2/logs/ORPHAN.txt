@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14421 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 30306 landed candidate objects
+orphan check: preprocessor cache 30058 hits, 248 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30275 hits, 31 compiled ($S/orphan_cache)
+  ?Get@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Get@T@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@T@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDie@CTCInventoryItem@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDie@CTCInventoryItemBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDieBase@CTCInventoryItemBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_005ea400: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_005fc510: 0 landed objects define or reference it, 0 not cleared

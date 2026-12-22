@@ -25,6 +25,11 @@ public:
     // FableWin.pdb ?StatGetCameraPointType@CTCCameraPointScriptedSpline@@SI?AW4ECameraPointType@@XZ; no retail copy (the leaf's slot 28 0x0075FBF0 returns 7).
     static ECameraPointType FABLE_FASTCALL StatGetCameraPointType() { return CAMERA_POINT_TYPE_SCRIPTED_SPLINE; }
 #endif
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_GETCAMERAPOINTTYPE
+    // Opt-in (row 0x0075FBF0): ?GetCameraPointType@CTCCameraPointScriptedSpline@@UBE?AW4ECameraPointType@@XZ, the slot-28 override (vftable
+    // 0x0126A0BC). Both PDBs list it; declaration only, no layout change.
+    virtual ECameraPointType GetCameraPointType() const;                 // 28 0x0075FBF0
+#endif
     #ifdef FABLE_RETAIL_SCRIPTED_SPLINE_UPDATE_PASS29
 private:
     void UpdateSplines();
