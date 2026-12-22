@@ -38,3 +38,4 @@ address	symbol	emitter
 00bcd850	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z	00bcdca0
 00bcd950	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z	00bcdb10
 00be0bf0	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	00be06b0
+005e36b0	??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z	005e38c0
