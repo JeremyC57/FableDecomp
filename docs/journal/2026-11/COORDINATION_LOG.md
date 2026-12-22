@@ -3190,3 +3190,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 17 of 17 rows recompiled, all RELOCATION_MATCH, no differing referenced copy.
   Please look at: one SELF_MULTI_OK.tsv line for 0x01228E50 (_$E2, a file-static atexit destructor, as the landed 0x01228E44 and as in B_SH_LISTCLEAR_1). DIFFCOPY_OK.txt: 0x00435530 holds an unreferenced 25-byte copy of 0x00436900, at HEAD already.
   For A: 0x00616870 calls 0x00615420 and 0x00A37850 calls 0x00A376A0 under stand-in names; both rows are on A's in-flight list.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_DTORHOMES_1 (from LINK_OWN_NAMES.tsv), 25 rows, 16 tracker moves, no header edit, no caller edited, no Option S. Full gate PASS at 1b6add0e54 with step 4c, kit_tests 25 rows, 0 not PASS; local_models.py OK; calltargets.py 42 references, 0 BAD.
+  Homes landed as OnReadFinished of a made-up class become ~_List_base, ~_Rb_tree, ~vector, _M_clear and ~_Vector_base instances, the three implicit morph destructors ([COMPGEN] in all three PDBs, the owner's four conditions in the README) and ~CAMEvent.
+  B's separate review: 25 of 25 rows recompiled, all MATCH or RELOCATION_MATCH, no differing referenced copy.
+  Please look at: local_models.py's REVIEW line for 0x00CB01B0 (row-local CAMEvent, as the landed 0x00CA6370; the class in engine/CBaseVideoRenderer.h is cut down and has no destructor), and DIFFCOPY_OK.txt: three unreferenced differing copies, at HEAD already (0x006768F0, 0x006D1250, 0x007676A0).

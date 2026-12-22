@@ -4,3 +4,8 @@
 
 - Run from a current checkout, after the gate, on its working folder: `python3 -I calltargets.py KIT_DIR GATE_DIR --exe Fable.exe`. Exit 1 = at least one BAD line.
 - Known bad case, which it reports: 0x00C77650 as a thin row of 0x00C77440 (first draft of B_OWN_2) names `??1CVtable_012bf050` (0x00C74450) where retail calls 0x00C775A0.
+
+2026-12-22, second version (based on the gate's own copy with CALLTARGET_OK.tsv): it also compares every `__real@` constant the function uses with the bytes at the retail address (BAD VALUE, exit 1).
+
+- Tested on eight rows of DATA_VALUES.tsv: 12 of 12 known wrong references reported (0x00657240, 0x006D72D0, 0x0082FED0, 0x009A25D0 three, 0x00C0AAD0, 0x00C90D40, 0x00CFD6C0 two, 0x00DA4E30 two); their other 30 constants are right and not reported.
+- Control: 24 landed rows with 37 constants, no line.
