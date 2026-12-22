@@ -1,0 +1,7 @@
+??0CCombatAbilityData_Retail@@QAE@J@Z	0044c3ee
+??_7CAEnvironmentInteraction@@6B@	0122ed10
+??_GCAEnvironmentInteraction@@UAEPAXI@Z	00419300
+?CReactionMatch_Sphere_dtor@@YIXPAUCReactionMatch_Sphere@@@Z	0067c350
+?CReactionMatch_Sphere_scalar_deleting_destructor@@YIPAXPAUCReactionMatch_Sphere@@HI@Z	0067c330
+?CSystemRegistry_vftable@@3QBQAXB	0125b6d0
+?dtor@CSystemRegistry@@QAEXXZ	0067c350

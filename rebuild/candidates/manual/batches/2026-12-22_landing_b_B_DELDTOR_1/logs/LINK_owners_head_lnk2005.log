@@ -1,0 +1,1 @@
+0067c2f0.obj : error LNK2005: "public: __thiscall CReactionMatch_Sphere::CReactionMatch_Sphere(enum EOpinionReactionType,class COpinionSet const &,float)" (??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z) already defined in 00678760.obj

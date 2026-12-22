@@ -1,0 +1,20 @@
+# leaf ??_GCReactionMatch_Sphere@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CReactionMatch@@QAE@W4EOpinionReactionType@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CReactionMatch@@UAE@XZ
+EQ	EQ	00677520	b	pickany	31	31	n	y	??_GCReactionMatch@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@M@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAMM@std@@YAXPAM00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAM@std@@YAXPAM0@Z
+EQ	EQ	0041971e	b,c	pickany	14	14	n	n	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$CArray@M@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@M@@QAE@XZ
+NEQ	NEQ	00477428	b	pickany	19	56	n	n	??0COpinionSet@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1COpinionSet@@QAE@XZ
+EQ	EQ	0067c2f0	b,c	pickany	46	46	n	n	??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z
+EQ	EQ	0067c350	a,b,c	pickany	27	27	y	y	??1CReactionMatch_Sphere@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	40	-	n	n	?MakeOne@?A0xec5ce7ce@@YAPAXW4EOpinionReactionType@@ABVCOpinionSet@@M@Z

@@ -30,7 +30,6 @@ __ftol2	00bfea70	00405f40
 ??_7CConsoleInputBase@@6B@	0122e5b0	00414f30
 ??_7CAFile@@6B@	0122eccc	00415c10
 ??_7CDiskFileWin32@@6B@	0122d06c	00415c30
-??_7CAEnvironmentInteraction@@6B@	0122ed10	00415d10
 ??_7CNetworkServer@@6B@	0122ed30	00415e50
 ?GetInfo@CVsyncCallbackTimer@@QAE?AUCVsyncCallbackTimerInfo@@XZ	009f7050	004166e2
 ?g_immediatePresent@@3_NA	013b86a4	004166e2
@@ -139,7 +138,7 @@ _EraseTreeNode	0042a34e	0042adb6
 ??_7CBonusItemDef@@6B@	012322e4	0044c37e
 ??_7CHeroTitleDef@@6B@	0123234c	0044c394
 ??_7CHairCardDef@@6B@	0123241c	0044c3d8
-??_7CCombatAbilityData_Retail@@6B@	01232484	0044c3ee
+??_7CCombatAbilityData_Retail@@6B@	01232484	00739760
 ??_7CCombatAbilityData@@6B@	01232484	0044c45e
 ??0CCombatAbilityData@@QAE@J@Z	0044c3ee	0044c47b
 ??_7CCombatAbilityMeleeAttackData@@6B@	01232498	0044c47b
@@ -1452,7 +1451,7 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??4CSubObject_00471e44@@QAEAAU0@ABU0@@Z	00471e44	0067c980
 ??_7CBlurredAttitudesDef@@6B@	0125b8ac	0067c6d0
 ??1CResource@@UAE@XZ	009fc550	0067d610
-??_7CPhysicalPrimitiveBase@@6B@	0125b97c	0067f570
+??_7CPhysicalPrimitiveBase@@6B@	0125b97c	0067f710
 ?g_PrimitivePrototypes@@3UCPrototypeVector@@A	013ba888	0067f810
 ?resize@?$CArray@UCVoiceEntry@@@@QAEXK@Z	00681340	00680950
 ?LinearInsert_00680cb0@@YIXPAUSElement8@@0U1@USCompare@@@Z	00680cb0	00680dc0
@@ -5011,7 +5010,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ??$Transfer@W4EWallMountEffects@@@CPersistContext@@QAEXAAW4EWallMountEffects@@@Z	004dedda	004dedac
 ??1CMap_004e34b2@@QAE@XZ	004e34b2	004e3c6e
 ??$Transfer@VCFireEffectCreationSet@@@CPersistContext@@QAEXAAVCFireEffectCreationSet@@@Z	004e59e1	004e599d
-?CSystemRegistry_vftable@@3QBQAXB	0125b6d0	0067c350
 ?Copy@CSmallVector_CEvent_32@@QAEXABU1@@Z	006fb5c0	006fb960
 ?Copy@CSmallVector_CEvent32@@QAEXABU1@@Z	006fb5c0	006fcf40
 ?PushBack@CAnimEventsPairVector@@QAEXABUSAnimEventsPair@@@Z	006fcd90	006fcf40
@@ -11381,7 +11379,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Reset@?$CCountedPointer@VCWoundMorphs@@@@QAEXPAVCWoundMorphs@@@Z	00675060	006765a0
 ?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z	0044fc00	006773f0
 ?CreateFromType@CReactionFrequencyTraits@@SIPAV1@W4EReactionFrequencyType@@@Z	006ff930	006778a0
-??0COpinionSet@@QAE@ABV0@@Z	00477428	0067c2f0
+??0COpinionSet@@QAE@ABV0@@Z	00477428	0045702e
 ?__unguarded_linear_insert@@YIXPAVCDegradableInfo@@V1@VCIsHealth1GTHealth2@CDegradableDef@@@Z	0067e550	0067ee30
 ??$__copy@PAVCDegradableInfo@@PAV1@H@std@@YIPAVCDegradableInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0067e590	0067f220
 ?sort@@YIXPAU?$pair@JJ@@0V?$CKeyPairCompareLess@JJ@@@Z	006813a0	00680a40
@@ -41074,7 +41072,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z	00bfc410	00bfc860
 ?CPhysicsFacesSegmentLeaf_dtor@@YIXPAUCPhysicsFacesSegmentLeaf@@@Z	00a87140	00a87120
 ?CProjectileWeapon_dtor@@YIXPAUCProjectileWeapon@@@Z	0087b660	0087b640
-?CReactionMatch_Sphere_dtor@@YIXPAUCReactionMatch_Sphere@@@Z	0067c350	0067c330
 ?CRetailBank_dtor@@YIXPAUCRetailBank@@@Z	009ac7c0	009ac7a0
 ?CRotateAround_dtor@@YIXPAUCRotateAround@@@Z	0056e0e0	0069e750
 ??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ	00884b60	00884bc0
@@ -47586,3 +47583,10 @@ __ehhandler$?PostFinish@CSequenceTrack@@QAEXPAX@Z	01214463	00c363e0
 ?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ	00a3bcd0	00a3bcd0
 ??1C3DMeshFileXVertexDataChunk@@UAE@XZ	00aa71f0	00aa71f0
 ??1C3DMeshFileXTriangleStripChunk@@UAE@XZ	00aa7210	00aa7210
+??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z	00415d10	00415d10
+??_7CAEnvironmentInteraction@NParticleEngine@@6B@	0122ed10	00415d10
+??_GCParticleEnvironmentInteraction@@UAEPAXI@Z	00419300	00419300
+??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z	00477428	0067c2f0
+??_GCReactionMatch_Sphere@@UAEPAXI@Z	0067c330	0067c330
+??1CReactionMatch_Sphere@@UAE@XZ	0067c350	0067c330
+??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	0067f570	0067f570

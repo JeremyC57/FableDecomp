@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 19128 landed candidate objects
+orphan check: preprocessor cache 19117 hits, 11 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 19118 hits, 10 compiled ($S/orphan_cache)
+  ??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CReactionMatch_Sphere@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCParticleEnvironmentInteraction@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_GCReactionMatch_Sphere@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

@@ -220,7 +220,7 @@ address	symbol	status	leaf_given
 00419220	??0CGameEventPackage@@QAE@XZ	MATCH	??0CGameEventPackage@
 00419270	??0CDisplayEngineInit@@QAE@XZ	MATCH	??0CDisplayEngineInit@@QAE@XZ
 004192b0	??_GCAFile@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00419300	??_GCAEnvironmentInteraction@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+00419300	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z	RELOCATION_MATCH	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z
 00419323	??0CNetworkClient@@QAE@XZ	RELOCATION_MATCH	??0CNetworkClient@
 00419365	?ScalarDeletingDestructor@CNetworkClient@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004193a0	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z	MATCH	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z
@@ -795,7 +795,7 @@ address	symbol	status	leaf_given
 0044c3d4	?GetSizeofClass@CTattooDef@@UAEKXZ	MATCH	?GetSizeofClass@CTattooDef@@UAEKXZ
 0044c3d8	??0CHairCardDef@@QAE@XZ	RELOCATION_MATCH	??0CHairCardDef@
 0044c3ea	?GetSizeofClass@CHairCardDef@@UAEKXZ	MATCH	?GetSizeofClass@CHairCardDef@@UAEKXZ
-0044c3ee	??0CCombatAbilityData_Retail@@QAE@J@Z	RELOCATION_MATCH	??0CCombatAbilityData@
+0044c3ee	??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z	RELOCATION_MATCH	??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z
 0044c41e	?TransferBinaryOut@CCombatAbilityData@@UBEXAAVCDataOutputStream@@ABV1@@Z	RELOCATION_MATCH	?TransferBinaryOut@CCombatAbilityData@@UBEXAAVCDataOutputStream@@ABV1@@Z
 0044c45b	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ	MATCH	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ
 0044c47b	??0CCombatAbilityMeleeAttackData@@QAE@J@Z	RELOCATION_MATCH	??0CCombatAbilityMeleeAttackData
@@ -7366,8 +7366,8 @@ address	symbol	status	leaf_given
 0067c200	??$GFSerialiseMapBinaryIn@MW4EOpinionReactionType@@U?$less@W4EOpinionReactionType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseMapBinaryIn@MW4EOpinionReactionType@@U?$less@W4EOpinionReactionType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@@Z
 0067c2f0	??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z	RELOCATION_MATCH	??0CReactionMatch_Sphere
 0067c320	?GetMatchType@CReactionMatch_Sphere@@UBE?AW4EReactionMatchType@@XZ	MATCH	?GetMatchType@CReactionMatch_Sphere@@UBE?AW4EReactionMatchType@@XZ
-0067c330	?CReactionMatch_Sphere_scalar_deleting_destructor@@YIPAXPAUCReactionMatch_Sphere@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0067c350	?dtor@CSystemRegistry@@QAEXXZ	RELOCATION_MATCH	??1CSystemRegistry@
+0067c330	??_GCReactionMatch_Sphere@@UAEPAXI@Z	RELOCATION_MATCH	??_GCReactionMatch_Sphere@@UAEPAXI@Z
+0067c350	??1CReactionMatch_Sphere@@UAE@XZ	RELOCATION_MATCH	??1CReactionMatch_Sphere@@UAE@XZ
 0067c3b0	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	MATCH	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ
 0067c490	??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z
 0067c570	??_GCOpinionReactionManagerDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCOpinionReactionManagerDef@@UAEPAXI@Z
@@ -33181,3 +33181,5 @@ address	symbol	status	leaf_given
 00c47510	??1CAmbientChannelUpdateVisitor@@UAE@XZ	RELOCATION_MATCH	??1CAmbientChannelUpdateVisitor@@UAE@XZ
 00c47560	??1CAmbientTriggerPlaceVisitor@@UAE@XZ	RELOCATION_MATCH	??1CAmbientTriggerPlaceVisitor@@UAE@XZ
 00c475b0	??1CAmbientTriggerVolumeVisitor@@UAE@XZ	RELOCATION_MATCH	??1CAmbientTriggerVolumeVisitor@@UAE@XZ
+00415d10	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z
+0067f570	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z

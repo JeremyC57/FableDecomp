@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00415d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044c3ee   RELOCATION_MATCH PASS   CCombatAbilityData
+0067c350   RELOCATION_MATCH PASS   ~CReactionMatch_Sphere
+
+WINS: 3
+  00415d10 RELOCATION_MATCH NParticleEngine::CAEnvironmentInteraction::??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z
+  0044c3ee RELOCATION_MATCH CCombatAbilityData::??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+  0067c350 RELOCATION_MATCH CReactionMatch_Sphere::??1CReactionMatch_Sphere@@UAE@XZ
+addr       parity           behav  name
+004174f1   WARN SHARED_HEADER_AVAILABLE CParticleEmitterDatabase (engine/CParticleEmitterDatabase.h)
+004174f1   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004174f1   RELOCATION_MATCH PASS   InitParticleEngine
+0067c2f0   RELOCATION_MATCH PASS   CReactionMatch_Sphere
+
+WINS: 2
+  004174f1 RELOCATION_MATCH CMainGameComponent::?InitParticleEngine@CMainGameComponent@@IAEXXZ
+  0067c2f0 RELOCATION_MATCH CReactionMatch_Sphere::??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z
+addr       parity           behav  name
+00419300   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067c330   WARN STANDIN_LEAF ??_GCReactionMatch_Sphere@@UAEPAXI@Z (catalog CReactionMatch_Sphere::`scalar_deleting_destructor'; names another function)
+0067c330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00419300 RELOCATION_MATCH CParticleEnvironmentInteraction::??_GCParticleEnvironmentInteraction@@UAEPAXI@Z
+  0067c330 RELOCATION_MATCH CReactionMatch_Sphere::??_GCReactionMatch_Sphere@@UAEPAXI@Z
