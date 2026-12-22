@@ -1805,11 +1805,3 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
   - Retail's only references to the two factories (0x00EE80A0 at 0x00CD998B, 0x00EE9450 at 0x00CD9AE7) are inside RegisterScripts 0x00CD52D0. So the original source file itself takes both addresses in one function, and the helper stands in for it.
 - Scope: this function and its eight companions (as for the arena group of MC2_CF_1). The rule against helpers that take a different function's address stands for every other row; a new case goes to the owner with this same evidence
   (`link_first/coordinator/pdb_module.py <pdb> <symbol regex>` prints the object that contributed each symbol).
-
-## 2026-12-22 coordinator ruling: gate step 4b and a repo-wide header respelling (kit B_CTRAITS_1)
-- Step 4b demands identical preprocessed text for every includer outside the kit. A correction that has to change a shared header for everyone (STLport `char_traits`: class in our header, struct in all 433 PDB
-  names) can never meet that. For such a kit, and only when it carries HDR_TEXT_MAP.tsv and HDR_OBJPROOF.tsv, 4b takes an object proof instead (`coordinator/kit/hdr_objproof.py`, whose head gives the formats):
-  every replaced header is HEAD's text plus exactly the declared replacements; every altered outside row has a line saying that its whole object equals HEAD's after the declared name map, with the source sha1 it was
-  proven on; and the gate compiles 150 of those rows again, chosen at random, with both trees and compares them whole.
-- Tested: the honest change passes on 14 rows; an undeclared edit, a missing row, a stale source and a declared edit that alters code each stop it.
-- This is for a wrong spelling in a shared header with PDB evidence. A header change that alters any function's code still goes through the opt-in rule. Each new use needs a coordinator ruling here.
