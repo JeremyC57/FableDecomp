@@ -1,0 +1,5 @@
+address	class	header
+00bb6ca0	CEngineInternalPrimitiveWeatherMask	engine/_quarantine/CEngineInternalPrimitiveWeatherMask.h
+00bbbb80	CEngineInternalPrimitiveDecal	engine/_quarantine/CEngineInternalPrimitiveDecal.h
+00bce340	CEngineInternalPrimitiveFlareSprite	engine/CEngineInternalPrimitiveFlareSprite.h
+00bc99c0	CEngineInternalPrimitiveLine	engine/CEngineInternalPrimitiveLine.h

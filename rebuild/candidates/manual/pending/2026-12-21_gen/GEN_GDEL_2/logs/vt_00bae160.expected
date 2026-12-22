@@ -1,0 +1,11 @@
+00bae160.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00bae160.obj ??_7CEngineInternalPrimitiveSprite@@6B@ retail 012a5444 slots 5 BAD notes 0
+  0 OK 00bb1850 ??_ECEngineInternalPrimitiveSprite@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00bad670 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 18, 5 emitted (our table is short)
+00bae160.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (105; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00bae160.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

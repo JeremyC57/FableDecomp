@@ -1,0 +1,13 @@
+old_symbol	target
+?UninitFillN_SPairCSecond_0099ec30Long_006d37b0@@YIPAUSPairCSecond_0099ec30Long@@PAU1@KABU1@UCRetailAllocator@@@Z	006d37b0
+?reserve@?$vector@U?$pair@VCCharString@@J@std@@U?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z	006d4680
+?InsertGrow@?$Vector_006d4750@UElement_006d4750@@@@QAEXPAUElement_006d4750@@ABU2@ABUTag_006d4750@@I_N@Z	006d4750
+?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord14@FableCopy_0076f780@@@FableCopy_0076f780@@PBU23@0PAU23@ABU__false_type@@@Z	0076f780
+?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	0076f7d0
+?_M_insert_overflow@CPointPairVector@@QAEXPAU?$pair@VC3DVector@@V1@@@ABU2@ABU__false_type@@I_N@Z	007700d0
+?UninitCopy_Record48_009f6c00@@YIPAUSRecord48@@PBU1@0PAU1@ABU__false_type@@@Z	009f6c00
+?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	009f6c90
+?Destroy_009f6e00@@YIXPAVCInputEventPackage@@0ABUSAllocatorTag@@@Z	009f6e00
+?_M_insert_overflow@CInputEventPackageVector@@QAEXPAVCInputEventPackage@@ABV2@ABU__false_type@@I_N@Z	009f6ed0
+?PushBack_CElement48_009f69b0_009f6fe0@CRetailVector_CElement48_009f69b0@@QAEXABUCElement48_009f69b0@@@Z	009f6fe0
+??$__copy@U?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@H@std@@U?$_Nonconst_traits@V?$pair@$$CBVCCharString@@H@std@@@2@@std@@V?$back_insert_iterator@V?$vector@V?$pair@VCCharString@@H@std@@@std@@@2@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$pair@VCCharString@@H@std@@@std@@@0@U?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@H@std@@U?$_Nonconst_traits@V?$pair@$$CBVCCharString@@H@std@@@2@@0@0V10@ABUinput_iterator_tag@0@PAH@Z	00a55880

@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+add	?CanRelocateData@CMovableResource@@UBE_NJ@Z	009d50f0	009d50f0	respell_batch GEN_GDEL_2: the PDB spelling, bound by 009d50f0
+add	?Verify@CMovableResource@@UBEKXZ	009d5100	009d5100	respell_batch GEN_GDEL_2: the PDB spelling, bound by 009d5100
+add	?GetFadeDistance@CEngineInternalPrimitiveBase@@UBE?AVCEngineFadeDistance@@XZ	00b3a990	00b3a990	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00b3a990
+add	??_GCEngineInternalPrimitiveLight@@UAEPAXI@Z	00b49ad0	00b49ad0	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00b49ad0
+add	??_GCEngineInternalPrimitiveShadowedSpotLight@@UAEPAXI@Z	00b49af0	00b49af0	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00b49af0
+add	?NotifyReleased@CEnginePersistentPrimitiveBase@@MAEXABVCEnginePrimitiveHandle@@@Z	00b8ffc0	00b8ffc0	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00b8ffc0
+add	?WasRendered@CEnginePersistentPrimitiveBase@@MBE_NXZ	00b8ffd0	00b8ffd0	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00b8ffd0
+add	??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z	00b8ffe0	00b8ffe0	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00b8ffe0
+add	??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z	00b90000	00b90000	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00b90000
+add	?GetRenderLayerMask@CEngineInternalPrimitive2DSprite@@UBEKXZ	00baceb0	00baceb0	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00baceb0
+add	??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z	00bb1850	00bb1850	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00bb1850
+add	??_GCEngineInternalPrimitive2DSprite@@UAEPAXI@Z	00bb1870	00bb1870	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00bb1870
+add	??_GCEngineInternalPrimitive2DClockSprite@@UAEPAXI@Z	00bb1890	00bb1890	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00bb1890
+add	??_GCEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z	00bb6ca0	00bb6ca0	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00bb6ca0
+add	??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z	00bbbb80	00bbbb80	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00bbbb80
+add	??_GCEngineInternalPrimitiveParticleMesh@@UAEPAXI@Z	00bc3b20	00bc3b20	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00bc3b20
+add	??_GCEngineInternalPrimitiveLine@@UAEPAXI@Z	00bc99c0	00bc99c0	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00bc99c0
+add	??_GCEngineInternalPrimitiveFlareSprite@@UAEPAXI@Z	00bce340	00bce340	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00bce340
+add	?UpdateTesselation@CLandscapeBackgroundSubNodeBase@@UAEXXZ	00be8d50	00be8d50	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00be8d50
+add	?InvalidateEdge@CLandscapeBackgroundSubNodeBase@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00be8d60	00be8d60	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00be8d60
+add	?OnPostRelocation@CLandscapeBackgroundSubNodeBase@@UAEXXZ	00be8d70	00be8d70	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00be8d70
+add	?OnPostParentRelocation@CLandscapeBackgroundSubNodeBase@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z	00be8d80	00be8d80	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00be8d80
+add	??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z	00be8d90	00be8d90	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00be8d90
+add	??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z	00bf8c60	00bf8c60	respell_batch GEN_GDEL_2: the PDB spelling, bound by 00bf8c60

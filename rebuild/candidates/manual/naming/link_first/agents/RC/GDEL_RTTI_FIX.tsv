@@ -30,7 +30,7 @@ address	landed	right	pdb_sets	status	link	tables
 008ced90	??_GCBase_0062e900_Derived_008ced90@@QAEPAXI@Z	??_GCCreatureAction_BattleChargeImpact@@UAEPAXI@Z	fablewin	rtti_identified		CCreatureAction_BattleChargeImpact@@@01284664[0]
 008cedd0	??_GCBase_0062e900_Derived_008cedd0@@QAEPAXI@Z	??_GCCreatureAction_BattleChargeMiss@@UAEPAXI@Z	fablewin	rtti_identified		CCreatureAction_BattleChargeMiss@@@012847c4[0]
 00977440	??_GSPairCMember_0062e900CountedPointer_00977440@@QAEPAXI@Z	??_GCCreatureAction_JackScream@@UAEPAXI@Z	fablewin	rtti_identified		CCreatureAction_JackScream@@@01297cb4[0]
-0099a470	??_GCBaseClass@@UAEPAXI@Z	??_GCBaseClassNonCopyable@@UAEPAXI@Z		rtti_conflict	link	CBaseClassNonCopyable@@@0129a7c4[0]
+0099a470	??_GCBaseClass@@UAEPAXI@Z	??_GCBaseClassNonCopyable@@MAEPAXI@Z	fablewin	rtti_conflict	link	CBaseClassNonCopyable@@@0129a7c4[0]
 00a20870	??_GCSB@@UAEPAXI@Z	??_GCSBGoal@@UAEPAXI@Z	fablewin	rtti_conflict	link	CSBGoal@@@0129cc34[0]
 00a208a0	??_GCSB@@UAEPAXI@Z	??_GCSBInput@@UAEPAXI@Z	egod	rtti_conflict	link	CSBInput@@@0129cc4c[0]
 00a208d0	??_GCSB@@UAEPAXI@Z	??_GCSBConstraint@@UAEPAXI@Z	egod	rtti_conflict	link	CSBConstraint@@@0129cc64[0]

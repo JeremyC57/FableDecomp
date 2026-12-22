@@ -1,0 +1,26 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b49ad0	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitiveLight@@UAEPAXI@Z	00b49ad0	
+00b49af0	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitiveShadowedSpotLight@@UAEPAXI@Z	00b49af0	
+00b8ffe0	HAND	self	self	respell_existing_model	??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z	00b8ffe0	
+00b90000	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z	00b90000	
+00bb1850	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z	00bb1850	
+00bb1870	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitive2DSprite@@UAEPAXI@Z	00bb1870	
+00bb1890	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitive2DClockSprite@@UAEPAXI@Z	00bb1890	
+00bb6ca0	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z	00bb6ca0	
+00bbbb80	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z	00bbbb80	
+00bc3b20	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitiveParticleMesh@@UAEPAXI@Z	00bc3b20	
+00bc99c0	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitiveLine@@UAEPAXI@Z	00bc99c0	
+00bce340	HAND	self	self	respell_existing_model	??_GCEngineInternalPrimitiveFlareSprite@@UAEPAXI@Z	00bce340	
+00be8d90	HAND	self	self	respell_existing_model	??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z	00be8d90	
+00bf8c60	HAND	self	self	respell_existing_model	??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z	00bf8c60	
+00b8ffc0	HAND	self	self	respell_existing_model	?NotifyReleased@CEnginePersistentPrimitiveBase@@MAEXABVCEnginePrimitiveHandle@@@Z	00b8ffc0	
+00b8ffd0	HAND	self	self	respell_existing_model	?WasRendered@CEnginePersistentPrimitiveBase@@MBE_NXZ	00b8ffd0	
+009d50f0	HAND	self	self	respell_existing_model	?CanRelocateData@CMovableResource@@UBE_NJ@Z	009d50f0	
+009d5100	HAND	self	self	respell_existing_model	?Verify@CMovableResource@@UBEKXZ	009d5100	
+00b3a990	HAND	self	self	respell_existing_model	?GetFadeDistance@CEngineInternalPrimitiveBase@@UBE?AVCEngineFadeDistance@@XZ	00b3a990	
+00baceb0	HAND	self	self	respell_existing_model	?GetRenderLayerMask@CEngineInternalPrimitive2DSprite@@UBEKXZ	00baceb0	
+00bad670	HAND	self	self	respell_existing_model	?Update@CEngineInternalPrimitiveSprite@@UAEXABVCEnginePrimitive@@K@Z	00bad670	
+00be8d50	HAND	self	self	respell_existing_model	?UpdateTesselation@CLandscapeBackgroundSubNodeBase@@UAEXXZ	00be8d50	
+00be8d60	HAND	self	self	respell_existing_model	?InvalidateEdge@CLandscapeBackgroundSubNodeBase@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00be8d60	
+00be8d70	HAND	self	self	respell_existing_model	?OnPostRelocation@CLandscapeBackgroundSubNodeBase@@UAEXXZ	00be8d70	
+00be8d80	HAND	self	self	respell_existing_model	?OnPostParentRelocation@CLandscapeBackgroundSubNodeBase@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z	00be8d80	

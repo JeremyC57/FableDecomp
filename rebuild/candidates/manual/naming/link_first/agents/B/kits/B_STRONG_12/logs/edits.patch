@@ -1,0 +1,1195 @@
+diff --git a/rebuild/src/compiled/00/6d/CTCWife_OnSerialise_006d2bd0.cpp b/rebuild/src/compiled/00/6d/CTCWife_OnSerialise_006d2bd0.cpp
+index 8ff6a7ce30..265b42b3ae 100644
+--- a/rebuild/src/compiled/00/6d/CTCWife_OnSerialise_006d2bd0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCWife_OnSerialise_006d2bd0.cpp
+@@ -20,6 +20,8 @@
+ //   loop-invariant temporary is stored once. A declaration-only Transfer re-stores it every iteration (round 1's dl=8 residue).
+ //   The body is the landed Transfer<bool> 0x004045C0 / Transfer<long> 0x00410BE0 / Transfer<float> 0x00410620 template, with the
+ //   CPersistTraits<bool> / <float> TransferBinaryOut specialisations (WriteEBOOL 0x00993E30 / WriteFloat 0x00993EE0).
++// The growth function 0x006D4680 of the vector is declared only, as retail calls it: this object then holds no copy of it.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/6d/STLVector8string8_InsertGrow006d4750_006d4750.cpp b/rebuild/src/compiled/00/6d/STLVector8string8_InsertGrow006d4750_006d4750.cpp
+index 21b90ddb2f..f68508d489 100644
+--- a/rebuild/src/compiled/00/6d/STLVector8string8_InsertGrow006d4750_006d4750.cpp
++++ b/rebuild/src/compiled/00/6d/STLVector8string8_InsertGrow006d4750_006d4750.cpp
+@@ -1,44 +1,11 @@
+-// 006d4750 STL::Vector8_string8::InsertGrow_006d4750
++// std::vector<std::pair<CCharString, long> >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@J@2@ABU32@ABU__false_type@2@I_N@Z
+ // Flags: /O2 /Oy /Gr
+-// Leaf: InsertGrow
+-// Layout: element stride8 derived from retail pointer division and allocation; concrete identity uncertain except cited caller.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int);
+-extern "C" void __cdecl free(void*);
+-inline void* operator new(unsigned int,void* p){return p;}
+-struct Tag_006d4750 {Tag_006d4750(){}};
+-// Layout: CCharString header absent; retail ctor0099ec30, dtor0099eae0, single pointer.
+-class CCharString { public:void* data;CCharString():data(0){} CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);};
+-struct Element_006d4750{CCharString name;int value;Element_006d4750(){}FABLE_FORCEINLINE Element_006d4750(const Element_006d4750& o):name(o.name),value(o.value){}};
+-// Layout: retail STL vector object uses three contiguous pointer words at+0,+4,+8.
+-template<class T> struct Vector_006d4750 {
+- T* start;T* finish;T* end;
+- unsigned int Size()const{return finish-start;}
+- void Clear();
+- void InsertGrow(T*,const T&,const Tag_006d4750&,unsigned int,bool);
+-};
+-#pragma auto_inline(off)
+-__declspec(noinline) Element_006d4750* __fastcall UninitializedCopy(const Element_006d4750* first,const Element_006d4750* last,Element_006d4750* out,const Tag_006d4750&) {
+- for(;first!=last;++first,++out)if(out)new(out)Element_006d4750(*first);
+- return out;
+-}
+-__declspec(noinline) Element_006d4750* __fastcall UninitializedFill(Element_006d4750* out,unsigned int count,const Element_006d4750& value,const Tag_006d4750&) {
+- for(;count;--count,++out)if(out)new(out)Element_006d4750(value);
+- return out;
+-}
+-__declspec(noinline) void __fastcall DestroyRange(Element_006d4750* first,Element_006d4750* last,const Tag_006d4750&) {
+- for(;first!=last;++first)first->~Element_006d4750();
+-}
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE const T& Max(const T&a,const T&b){return a<b?b:a;}
+-template<class T> void Vector_006d4750<T>::InsertGrow(T* position,const T& value,const Tag_006d4750&,unsigned int count,bool atEnd) {
+- const unsigned int oldSize=Size();const unsigned int length=oldSize+Max(oldSize,count);
+- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
+- T* newFinish=UninitializedCopy(start,position,newStart,Tag_006d4750());
+- if(count==1){new(newFinish)T(value);++newFinish;}
+- else newFinish=UninitializedFill(newFinish,count,value,Tag_006d4750());
+- if(!atEnd)newFinish=UninitializedCopy(position,finish,newFinish,Tag_006d4750());
+- T* oldEnd=finish;for(T* i=start;i!=oldEnd;++i)i->name.~CCharString();if(start)free(start);
+- start=newStart;finish=newFinish;end=newStart+length;
+-}
+-template void Vector_006d4750<Element_006d4750>::InsertGrow(Element_006d4750*,const Element_006d4750&,const Tag_006d4750&,unsigned int,bool);
+\ No newline at end of file
++// Layout: element stride8 derived from retail pointer division and allocation.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void std::vector<std::pair<CCharString, long> >::_M_insert_overflow(std::pair<CCharString, long>*, const std::pair<CCharString, long>&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/6d/global_UninitFillNSPairCSecond0099ec30Long006d37b0_006d37b0.cpp b/rebuild/src/compiled/00/6d/global_UninitFillNSPairCSecond0099ec30Long006d37b0_006d37b0.cpp
+index f2bf2a7a98..fe1e1ab79d 100644
+--- a/rebuild/src/compiled/00/6d/global_UninitFillNSPairCSecond0099ec30Long006d37b0_006d37b0.cpp
++++ b/rebuild/src/compiled/00/6d/global_UninitFillNSPairCSecond0099ec30Long006d37b0_006d37b0.cpp
+@@ -1,31 +1,10 @@
+-// _Uninit_fill_n<SPairCSecond_0099ec30Long*> -- placement-copy `count` copies of a {CSecond_0099ec30, long} pair (8-byte elements, CSecond_0099ec30 copy ctor @ 0x0099EC30)
++// std::__uninitialized_fill_n for std::pair<CCharString, long> -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@J@std@@IU12@@std@@YIPAU?$pair@VCCharString@@J@0@PAU10@IABU10@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D37B0, oracle length 48 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; mov ebx,[value] ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push ebx ; mov ecx,esi ; call CSecond_0099ec30::CSecond_0099ec30 ; mov eax,[ebx+4] ; mov [esi+4],eax ; S: add esi,0x8 ; dec edi ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ; pop esi ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// value reference and the by-value allocator on the stack) for a pair whose second member is a 4-byte scalar
+-// and whose first member CSecond_0099ec30 has the out-of-line copy constructor @ 0x0099EC30: the pair's
+-// implicit copy constructor is inlined into the placement new (hence the null test), the
+-// advanced destination is returned. One of 12 bodies.
+-#include <new>
+-
+-struct CSecond_0099ec30 {
+-    unsigned char _body[0x4];
+-    CSecond_0099ec30(const CSecond_0099ec30& other);           // 0x0099EC30
+-};
+-
+-struct SPairCSecond_0099ec30Long {
+-    CSecond_0099ec30 first;
+-    long second;
+-};
+-
+-struct CRetailAllocator { };
+-
+-SPairCSecond_0099ec30Long* __fastcall UninitFillN_SPairCSecond_0099ec30Long_006d37b0(SPairCSecond_0099ec30Long* first, unsigned long count, const SPairCSecond_0099ec30Long& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) SPairCSecond_0099ec30Long(value);
+-    return first;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template std::pair<CCharString, long>* __fastcall std::__uninitialized_fill_n(std::pair<CCharString, long>*, unsigned int, const std::pair<CCharString, long>&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/6d/stdvectorpairCCharStringlong_reserve_006d4680.cpp b/rebuild/src/compiled/00/6d/stdvectorpairCCharStringlong_reserve_006d4680.cpp
+index 8d56ceda48..3645f69b79 100644
+--- a/rebuild/src/compiled/00/6d/stdvectorpairCCharStringlong_reserve_006d4680.cpp
++++ b/rebuild/src/compiled/00/6d/stdvectorpairCCharStringlong_reserve_006d4680.cpp
+@@ -1,89 +1,19 @@
+-// std::vector<pair<CCharString,long> >::reserve(unsigned int n) -- STLport reserve for a vector of (CCharString, long) pairs: reallocate to n slots when the capacity is smaller, copying the elements over and destroying the old ones
+-// Leaf: ?reserve@
++// std::vector<std::pair<CCharString,long> >::reserve -- STLport 4.6: grow the capacity to n and move the elements
++// Leaf: ?reserve@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D4680, length 151 bytes, thiscall `ret 4`. Single caller:
+ // CThingNPC::TransferLoveState (call at 0x006D3024). The manifest label "CCombatWheel_ReserveRings" is descriptive and
+ // wrong: the element is the 8-byte pair<CCharString, long> (the copy loop 0x006D3770 calls CCharString's copy ctor
+ // 0x0099EC30, _M_clear 0x006D45C0 runs ~CCharString 0x0099EAE0 over [start, finish) before freeing).
+ // Callees: malloc @ 0x00BFEA0E (inline allocator, both arms), __uninitialized_copy(first, last, result, const
+-// __false_type&) @ 0x006D3770 (`__fastcall`, landed as UninitCopy_SPairCSecond_0099ec30Long), _M_clear() @ 0x006D45C0.
+-// Shape: STLport 4.x reserve with the member-template _M_allocate_and_copy inlined (allocate + the out-of-line copy),
+-// the old size computed first (ebp) and the cached finish spilled to the `push ecx` frame word. Two levers: the
+-// `__false_type` tag needs a user constructor (else `mov byte ptr [..],0`), and the copy needs its real body in the TU
+-// (non-template, noinline, under auto_inline(off)) -- only then does VC7.1 home the tag over the live `n` argument slot
+-// (`lea eax,[esp+18h]`) instead of a frame byte.
+-#include <stddef.h>
+-
+-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);             // 0x0099EC30
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-
+-template <class T> struct allocator {
+-    T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
+-};
+-
+-// Same-TU body of the out-of-line copy (the landed 0x006D3770 loop), non-template, noinline: VC7.1 then sees that the
+-// empty tag is never read and homes it over the live `n` argument slot (`lea eax,[esp+18h]`) as retail does.
+-#pragma auto_inline(off)
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter first, _InputIter last, _ForwardIter result, const __false_type&);
+-template <>
+-__declspec(noinline) pair<CCharString, long>* __fastcall __uninitialized_copy<pair<CCharString, long>*, pair<CCharString, long>*>(pair<CCharString, long>* first,
+-    pair<CCharString, long>* last, pair<CCharString, long>* result, const __false_type&)   // 0x006D3770
+-{
+-    pair<CCharString, long>* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) pair<CCharString, long>(*first);
+-    return cur;
+-}
+-#pragma auto_inline(on)
+-
+-template <class T, class A = allocator<T> > class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    struct : A { T* _M_data; } _M_end_of_storage;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(_M_finish - _M_start); }
+-    size_type capacity() const { return size_type(_M_end_of_storage._M_data - _M_start); }
+-    template <class FI> T* _M_allocate_and_copy(size_type n, FI first, FI last)
+-    {
+-        T* result = _M_end_of_storage.allocate(n);
+-        __uninitialized_copy(first, last, result, __false_type());
+-        return result;
+-    }
+-    void _M_clear();                                            // 0x006D45C0
+-    void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage._M_data = e; }
+-    void reserve(size_type n);
+-};
+-
+-template <class T, class A> void vector<T, A>::reserve(size_type n)
+-{
+-    if (capacity() < n) {
+-        const size_type old_size = size();
+-        T* tmp;
+-        if (_M_start) {
+-            tmp = _M_allocate_and_copy(n, _M_start, _M_finish);
+-            _M_clear();
+-        } else {
+-            tmp = _M_end_of_storage.allocate(n);
+-        }
+-        _M_set(tmp, tmp + old_size, tmp + n);
+-    }
+-}
+-
+-template void vector<pair<CCharString, long> >::reserve(unsigned int);
+-}
+\ No newline at end of file
++// __false_type&) @ 0x006D3770 (`__fastcall`, landed), _M_clear() @ 0x006D45C0.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void std::vector<std::pair<CCharString,long> >::reserve(unsigned int);
+diff --git a/rebuild/src/compiled/00/6d/stdvectorstdpairCCharStringlong_pushback_006d4970.cpp b/rebuild/src/compiled/00/6d/stdvectorstdpairCCharStringlong_pushback_006d4970.cpp
+index df24072062..7108737765 100644
+--- a/rebuild/src/compiled/00/6d/stdvectorstdpairCCharStringlong_pushback_006d4970.cpp
++++ b/rebuild/src/compiled/00/6d/stdvectorstdpairCCharStringlong_pushback_006d4970.cpp
+@@ -1,48 +1,11 @@
+-// std::vector<std::pair<CCharString, long>>::push_back(const std::pair<CCharString, long>& x) -- STLport push_back: copy-construct x at finish (placement new's null test, CCharString's out-of-line copy, then the 4-byte second member) when there is room, else grow through _M_insert_overflow(finish, x, __false_type, 1, true)
++// std::vector<std::pair<CCharString, long> >::push_back -- STLport 4.6: append x, growing through _M_insert_overflow when full
+ // Leaf: ?push_back@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXABU?$pair@VCCharString@@J@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006d4970, 72 bytes, thiscall, `ret 4`.
+ // Identity (probable): its growth callee 0x006D4750 (also used by CThingNPC::TransferLoveState 0x006D30E0) copies through the __uninitialized_copy 0x006D3770 bound to pair<CCharString, long>, beside that pair's __copy 0x006D3B50 (family L031); Ego_r.pdb has a vector<pair<CCharString, long> >::push_back; no caller (unreferenced).
+ // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30, vector::_M_insert_overflow 0x006D4750.
+-// Shape (family L043): STLport 4.6 vector::push_back verbatim (family L007's body with an 8-byte record); the empty
+-//   tag of the overflow call is homed on x's argument slot.
+-inline void* operator new(unsigned int, void* p) { return p; }
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {     // STLport 4.6, 12 bytes
+-public:
+-    _Tp* _M_start;                                         // +0x00
+-    _Tp* _M_finish;                                        // +0x04
+-    _Tp* _M_end_of_storage;                                // +0x08
+-    vector(const vector<_Tp, _Alloc>& __x);                // out of line per element type
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
+-                            bool __atend);                 // 0x006D4750
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage) {
+-            _Construct(this->_M_finish, __x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+-    }
+-};
+-}
+-template <class T> class CArray : public std::vector<T> {   // retail CArray<T> = the 12-byte STLport vector
+-public:
+-    void push_back(const T& x) { std::vector<T>::push_back(x); }
+-};
+-class CCharString {
+-public:
+-    CCharString(const CCharString& other);                // 0x0099EC30
+-private:
+-    void* PStringData;                                    // +0x00
+-};
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;                                            // +0x00
+-    _T2 second;                                           // +0x04
+-};
+-}
+-template void std::vector<std::pair<CCharString, long> >::push_back(const std::pair<CCharString, long>&);
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void std::vector<std::pair<CCharString, long> >::push_back(const std::pair<CCharString, long>&);
+diff --git a/rebuild/src/compiled/00/76/CTCWeaponTrail_GetLastWeaponTrailPoints_0076e4d0.cpp b/rebuild/src/compiled/00/76/CTCWeaponTrail_GetLastWeaponTrailPoints_0076e4d0.cpp
+index b13e522cf4..dd100358b5 100644
+--- a/rebuild/src/compiled/00/76/CTCWeaponTrail_GetLastWeaponTrailPoints_0076e4d0.cpp
++++ b/rebuild/src/compiled/00/76/CTCWeaponTrail_GetLastWeaponTrailPoints_0076e4d0.cpp
+@@ -18,6 +18,9 @@
+ //   _uninitialized.h false_type loops). With all three visible c2 knows the pair temporary's address is never captured, so the
+ //   in-place copy of the 24-byte temporary pipelines its loads one store ahead (0x0076E569..0x0076E58F) as in retail; with the
+ //   two helpers declared only, fill_n may keep `&x` and every store orders the next load (6 paired lines).
++// The STLport helpers are out of line, as retail calls them; the object's copy of _M_insert_overflow then equals its home 0x007700D0.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ #define FABLE_RETAIL_STLP_UNINIT_OUTOFLINE
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+diff --git a/rebuild/src/compiled/00/76/std_uninitializedcopy_0076f780.cpp b/rebuild/src/compiled/00/76/std_uninitializedcopy_0076f780.cpp
+index 4c841cab8b..d164854614 100644
+--- a/rebuild/src/compiled/00/76/std_uninitializedcopy_0076f780.cpp
++++ b/rebuild/src/compiled/00/76/std_uninitializedcopy_0076f780.cpp
+@@ -1,6 +1,5 @@
+-// std::__uninitialized_copy(const SKeyedRecord18* first, const SKeyedRecord18* last, SKeyedRecord18* result, const __false_type&) -- 24-byte {key, two words + C3DVector} records: copy the key, then the record memberwise, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord14@FableCopy_0076f780@@@FableCopy_0076f780@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// std::__uninitialized_copy for std::pair<C3DVector, C3DVector> -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAU?$pair@VC3DVector@@V1@@std@@PAU12@@std@@YIPAU?$pair@VC3DVector@@V1@@0@PAU10@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076F780, length 75 bytes, `ret 8`.
+ // Element: 24 bytes = a key dword +0 and a 20-byte record +4 (two dwords, then a C3DVector at +0xC) whose memberwise
+ // user copy constructor holds the C3DVector (itself memberwise): VC7.1 keeps the second src/dst pointer pair at
+@@ -8,40 +7,9 @@
+ // five-word record puts the pair at +0xC instead (graded). The record's class is not established: descriptive names.
+ // Callers: 0x007700D0 (vector insert/reallocation).
+ // Byte twin: 0x0076F8E0 (separate COMDAT copy; distinct element namespace keeps one symbol per address).
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_0076f780 {
+-#pragma pack(push, 1)
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ #include "engine/C3DVector.h"
+-#pragma pack(pop)
+-struct SRecord14 {                                      // 20 bytes
+-    long      m_word0;                                  // +0x00
+-    long      m_word4;                                  // +0x04
+-    C3DVector m_vector;                                 // +0x08
+-    SRecord14(const SRecord14& other) : m_word0(other.m_word0), m_word4(other.m_word4), m_vector(other.m_vector) { }
+-};
+-template <class T1, class T2>
+-struct pair {                                           // STLport pair: explicit memberwise copy constructor
+-    T1 first;
+-    T2 second;
+-    pair(const pair& other) : first(other.first), second(other.second) { }
+-};
+-typedef pair<long, SRecord14> SKeyedRecord18;
+-}
+-namespace std {
+-FableCopy_0076f780::SKeyedRecord18* __fastcall __uninitialized_copy(const FableCopy_0076f780::SKeyedRecord18* first, const FableCopy_0076f780::SKeyedRecord18* last,
+-    FableCopy_0076f780::SKeyedRecord18* result, const __false_type&)
+-{
+-    FableCopy_0076f780::SKeyedRecord18* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_0076f780::SKeyedRecord18(*first);
+-    return cur;
+-}
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++template std::pair<C3DVector, C3DVector>* __fastcall std::__uninitialized_copy(std::pair<C3DVector, C3DVector>*, std::pair<C3DVector, C3DVector>*, std::pair<C3DVector, C3DVector>*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/76/std_uninitializedfilln_0076f7d0.cpp b/rebuild/src/compiled/00/76/std_uninitializedfilln_0076f7d0.cpp
+index aaa1685c92..4abe73da32 100644
+--- a/rebuild/src/compiled/00/76/std_uninitializedfilln_0076f7d0.cpp
++++ b/rebuild/src/compiled/00/76/std_uninitializedfilln_0076f7d0.cpp
+@@ -1,23 +1,13 @@
+-// std::__uninitialized_fill_n(T* first, unsigned long n, const T& x, const __false_type&) -- copy-construct n copies of x into raw storage at first and return first + n; T = a 0x18-byte {3 longs; 3-long record} element
+-// Leaf: __uninitialized_fill_n
++// std::__uninitialized_fill_n for std::pair<C3DVector, C3DVector> -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@VC3DVector@@V1@@std@@IU12@@std@@YIPAU?$pair@VC3DVector@@V1@@0@PAU10@IABU10@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076F7D0, length 68 bytes (`ret 8`).
+ // Identity: the catalog label "GFExplicitNew<N3DPrimitive::CAnimatedBlock>" is propagated across byte-identical bodies; this
+ //   is STLport's `__uninitialized_fill_n(first, n, x, __false_type)` (the fill path of vector::_M_fill_insert / resize /
+ //   _M_insert_overflow), returning first + n (`ret 8`: x and the empty tag on the stack, first/n in ecx/edx).
+-// Shape: the element has a memberwise USER copy constructor and holds a member record that has its own user copy
+-//   constructor: VC7.1 then keeps a second induction register (`lea esi,[eax+N]`) pointing INTO the record and stores
+-//   the record's words relative to it; the placement new keeps the `test eax,eax` null check.
+ // Caller: the vector insert/realloc at 0x007700D0.
+-#include <new>
+-struct __false_type { __false_type() {} };
+-struct SRec { long a, b, c; SRec(const SRec& o) : a(o.a), b(o.b), c(o.c) {} };
+-struct SElem { long m0, m4, m8; SRec rec; SElem(const SElem& o) : m0(o.m0), m4(o.m4), m8(o.m8), rec(o.rec) {} };
+-namespace std {
+-SElem* __fastcall __uninitialized_fill_n(SElem* first, unsigned long n, const SElem& x, const __false_type&)
+-{
+-    SElem* cur = first;
+-    for (; n > 0; --n, ++cur)
+-        new (cur) SElem(x);
+-    return cur;
+-}
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
++template std::pair<C3DVector, C3DVector>* __fastcall std::__uninitialized_fill_n(std::pair<C3DVector, C3DVector>*, unsigned int, const std::pair<C3DVector, C3DVector>&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/77/stdvectorpairC3DVectorC3DVector_Minsertoverflow_007700d0.cpp b/rebuild/src/compiled/00/77/stdvectorpairC3DVectorC3DVector_Minsertoverflow_007700d0.cpp
+index 422add3744..7736be1b2f 100644
+--- a/rebuild/src/compiled/00/77/stdvectorpairC3DVectorC3DVector_Minsertoverflow_007700d0.cpp
++++ b/rebuild/src/compiled/00/77/stdvectorpairC3DVectorC3DVector_Minsertoverflow_007700d0.cpp
+@@ -1,6 +1,5 @@
+-// std::vector<pair<C3DVector,C3DVector> >::_M_insert_overflow(pair* pos, const pair& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport reallocating insert of 24-byte (point, point) pairs: allocate old_size + max(old_size, n), copy the head, construct the n new pairs, copy the tail unless appending, free the old block
+-// Leaf: _M_insert_overflow
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// std::vector<std::pair<C3DVector, C3DVector> >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@V1@@2@ABU32@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007700D0, 238 bytes (+ int3 padding), thiscall `ret 14h`.
+ // Callees: malloc @ 0x00BFEA0E / free @ 0x00BFEA14 (STLport's malloc allocator: `n != 0 ? malloc(n * 24) : 0`,
+ //   `if (p) free(p)`), __uninitialized_copy<pair*> @ 0x0076F780 and __uninitialized_fill_n<pair*> @ 0x0076F7D0 (both
+@@ -9,103 +8,9 @@
+ //   parameter, filled by push_back from the trail list), so the element is std::pair<C3DVector,C3DVector> (24 bytes).
+ // Label correction: catalogued as `Vector_Insert_CAnimatedBlock_MoveAndRealloc`; the body is STLport
+ //   `vector<pair<C3DVector,C3DVector> >::_M_insert_overflow` (non-POD path: C3DVector has a user copy constructor).
+-// Shape: STLport 4.x verbatim (the landed 0x004ADB50 model): the `__false_type()` tag temporaries are homed on the bool
+-//   `__atend` argument slot, which needs same-TU `auto_inline(off)` stand-ins of the tag-taking COMDATs; `max` by
+-//   reference with old_size in the `push ecx` frame word; the n == 1 placement copy is memberwise (six in-order dword
+-//   moves); _M_clear() is inline and reduces to the deallocate (the pair's destructor is trivial).
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-struct __false_type { __false_type() { } };              // user constructor: no zero-initialised tag temporary
+-
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ #include "engine/C3DVector.h"
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const pair& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-typedef pair<C3DVector, C3DVector> CPointPair;
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-ins for the STLport COMDATs 0x0076F780 / 0x0076F7D0 (they never touch the tag).
+-CPointPair* __fastcall __uninitialized_copy(CPointPair* __first, CPointPair* __last, CPointPair* __result, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first, ++__result)
+-        new (__result) CPointPair(*__first);
+-    return __result;
+-}
+-CPointPair* __fastcall __uninitialized_fill_n(CPointPair* __first, unsigned int __n, const CPointPair& __x, const __false_type&)
+-{
+-    CPointPair* __cur = __first;
+-    for ( ; __n > 0; --__n, ++__cur)
+-        new (__cur) CPointPair(__x);
+-    return __cur;
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Tp>
+-inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _Tp>
+-struct allocator {
+-    allocator() { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-inline void _Destroy(CPointPair* __first, CPointPair* __last)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(__first);
+-}
+-
+-struct CPointPairVector {
+-    CPointPair* _M_start;                            // +0x00
+-    CPointPair* _M_finish;                           // +0x04
+-    _STLP_alloc_proxy<CPointPair*, CPointPair, allocator<CPointPair> > _M_end_of_storage;   // +0x08
+-
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-    void _M_clear()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    void _M_set(CPointPair* __s, CPointPair* __f, CPointPair* __e)
+-    {
+-        _M_start = __s;
+-        _M_finish = __f;
+-        _M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(CPointPair* __position, const CPointPair& __x, const __false_type&,
+-                            unsigned int __fill_len, bool __atend);
+-};
+-
+-void CPointPairVector::_M_insert_overflow(CPointPair* __position, const CPointPair& __x, const __false_type&,
+-                                          unsigned int __fill_len, bool __atend)
+-{
+-    const unsigned int __old_size = size();
+-    const unsigned int __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    CPointPair* __new_start = _M_end_of_storage.allocate(__len);
+-    CPointPair* __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(_M_start, __position, __new_start, __false_type());
+-    if (__fill_len == 1) {
+-        new (__new_finish) CPointPair(__x);
+-        ++__new_finish;
+-    }
+-    else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        __new_finish = __uninitialized_copy(__position, _M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++template void std::vector<std::pair<C3DVector, C3DVector> >::_M_insert_overflow(std::pair<C3DVector, C3DVector>*, const std::pair<C3DVector, C3DVector>&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/9f/CInputEventPackage_CInputEventPackage_009f69b0.cpp b/rebuild/src/compiled/00/9f/CInputEventPackage_CInputEventPackage_009f69b0.cpp
+index 6e462ea57f..7f614c1aa6 100644
+--- a/rebuild/src/compiled/00/9f/CInputEventPackage_CInputEventPackage_009f69b0.cpp
++++ b/rebuild/src/compiled/00/9f/CInputEventPackage_CInputEventPackage_009f69b0.cpp
+@@ -1,5 +1,6 @@
+ // CInputEventPackage::CInputEventPackage(const CInputEventPackage&) -- memberwise copy construction of a recorded input
+ //   package: the Events vector (its out-of-line copy constructor), TimeStamp, the 16-byte Checksum, MousePos, JoystickPos
++// Leaf: ??0CInputEventPackage@@QAE@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F69B0, length 79 bytes, `ret 4`, returns this.
+ // Identity: Ego_r.pdb CInputEventPackage = {vector<CInputEvent> Events, long TimeStamp, CChecksum Checksum (16 bytes),
+ //   C2DVector MousePos, C2DVector JoystickPos} -- with the retail 12-byte vector exactly the +0 / +0xC / +0x10 / +0x20 /
+@@ -10,46 +11,14 @@
+ //   instantiates _Construct<CInputEventPackage, const CInputEventPackage&>. So this is the copy constructor, not the
+ //   catalog's "CDefWithRecords_009f69b0::operator=" or the manifest's CAugmentationDef::operator=. FINDINGS chunk 414.
+ // Callees: vector<CInputEvent>::vector(const vector&) 0x009F66A0.
+-// Shape: the 16-byte Checksum is a plain four-dword POD member: its compiler-generated copy is the `lea ecx,[edi+10h] ;
+-//   lea edx,[esi+10h]` pair with four dword moves; the two C2DVectors (user memberwise copy constructor) copy as straight
+-//   dword moves.
+-// Leaf: ??0CInputEventPackage@@QAE@ABV0@@Z
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    _Tp* _M_start;                              // +0x00
+-    _Tp* _M_finish;                             // +0x04
+-    _Tp* _M_end_of_storage;                     // +0x08
+-    vector(const vector& __x);                  // 0x009F66A0 for vector<CInputEvent>
+-};
+-}
+-
+-class CInputEvent { public: unsigned char _body[0x34]; };   // retail 0x34-byte element
+-
+-class CChecksum { public:                              // 16-byte POD
+-    unsigned long Word0, Word1, Word2, Word3;
+-};
+-
+-class C2DVector {
+-public:
+-    float X;
+-    float Y;
+-    C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) { }
+-};
+-
+-class CInputEventPackage {
+-public:
+-    std::vector<CInputEvent> Events;            // +0x00
+-    long                     TimeStamp;         // +0x0C
+-    CChecksum                Checksum;          // +0x10
+-    C2DVector                MousePos;          // +0x20
+-    C2DVector                JoystickPos;       // +0x28
+-    CInputEventPackage(const CInputEventPackage& other);
+-};
+-
+-CInputEventPackage::CInputEventPackage(const CInputEventPackage& other)
+-    : Events(other.Events), TimeStamp(other.TimeStamp), Checksum(other.Checksum), MousePos(other.MousePos),
+-      JoystickPos(other.JoystickPos)
+-{
+-}
++// Form: the implicit copy constructor of the shared class (both PDBs flag it as compiler-generated).
++#define FABLE_RETAIL_CINPUTEVENT_COPY
++#define FABLE_RETAIL_CINPUTEVENTPACKAGE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CInputEventPackage.h"
++#include "stlport/fable_containers.h"
++// scaffolding, not retail: this instantiation only makes the compiler emit the constructor
++template void std::_Construct<CInputEventPackage, CInputEventPackage>(CInputEventPackage*, const CInputEventPackage&);
+diff --git a/rebuild/src/compiled/00/9f/CInputManager_CInputManager_009f5c80.cpp b/rebuild/src/compiled/00/9f/CInputManager_CInputManager_009f5c80.cpp
+index a7e6e283aa..2dc2c18550 100644
+--- a/rebuild/src/compiled/00/9f/CInputManager_CInputManager_009f5c80.cpp
++++ b/rebuild/src/compiled/00/9f/CInputManager_CInputManager_009f5c80.cpp
+@@ -1,5 +1,5 @@
+ // CInputManager::~CInputManager() -- destroy the package file, the loaded event packages, the joysticks, the keyboard and mouse and both event vectors in reverse order, then the CBaseClass base
+-// Leaf: ??1CInputManager
++// Leaf: ??1CInputManager@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F5C80, length 240 bytes. Called by the deleting destructor 0x009F6FC0
+ // (slot 0 of CInputManager's vtable 0x0129C79C) and 0x00A6003F; the catalog label
+ // "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip" is propagated.
+@@ -37,17 +37,14 @@ class CDiskFileWin32 : public CBaseClassNonCopyable { public:             // vta
+     virtual void Close();                                   // 0x0099A920
+ };
+ 
+-struct SAllocatorTag { SAllocatorTag() { } };
+-
+ class CInputEventPackage;
+-void __fastcall Destroy_009f6e00(CInputEventPackage* first, CInputEventPackage* last, const SAllocatorTag& allocator);   // 0x009F6E00
+ 
+ class CJoystick;
+ #include "engine/CCountedPointer.h"
+ namespace std {
+ struct __false_type { __false_type() { } };
+ template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x009F6750 (std::__destroy_aux<CCountedPointer<CJoystick>*>)
++void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x009F6750 (CCountedPointer<CJoystick>*), 0x009F6E00 (CInputEventPackage*)
+ }
+ 
+ template<class T> struct CRangeVector {                     // vector whose elements are destroyed by an out-of-line range helper
+@@ -58,7 +55,7 @@ template<class T> struct CRangeVector {                     // vector whose elem
+ struct CInputEventPackageVector : CRangeVector<CInputEventPackage> {
+     ~CInputEventPackageVector()
+     {
+-        Destroy_009f6e00(_M_start, _M_finish, SAllocatorTag());
++        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
+         if (_M_start)
+             free(_M_start);
+     }
+diff --git a/rebuild/src/compiled/00/9f/STLvectorCInputEventPackage_Minsertoverflow_009f6ed0.cpp b/rebuild/src/compiled/00/9f/STLvectorCInputEventPackage_Minsertoverflow_009f6ed0.cpp
+index 241d4ff603..fb72767df8 100644
+--- a/rebuild/src/compiled/00/9f/STLvectorCInputEventPackage_Minsertoverflow_009f6ed0.cpp
++++ b/rebuild/src/compiled/00/9f/STLvectorCInputEventPackage_Minsertoverflow_009f6ed0.cpp
+@@ -1,5 +1,5 @@
+-// std::vector<CInputEventPackage>::_M_insert_overflow(CInputEventPackage*, const CInputEventPackage&, const __false_type&, unsigned int, bool) -- STLport reallocating insert of 48-byte input-event packages: allocate old_size + max(old_size, n), copy the head, construct the n new packages, copy the tail unless appending, destroy and free the old block
+-// Leaf: _M_insert_overflow
++// std::vector<CInputEventPackage >::_M_insert_overflow -- STLport 4.6: grow to size + max(size, n), copy both halves and construct the new elements between them
++// Leaf: ?_M_insert_overflow@?$vector@VCInputEventPackage@@V?$allocator@VCInputEventPackage@@@std@@@std@@IAEXPAVCInputEventPackage@@ABV3@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F6ED0, 228 bytes (240 with padding), thiscall, `ret 14h`.
+ // Callees: 0x00BFEA0E malloc / 0x00BFEA14 free (STLport's malloc allocator: `n != 0 ? malloc(n * 48) : 0`, `if (p) free(p)`),
+ //   0x009F6C00 __uninitialized_copy<CInputEventPackage*> (__fastcall first/last, result + tag on the stack; landed as
+@@ -10,101 +10,13 @@
+ //   The chunk label "Vector_InsertElementRange" is descriptive.
+ // Layout: Ego_r.pdb CInputEventPackage (0x30 bytes): Events vector<CInputEvent> +0x00 (retail 12-byte vector), TimeStamp +0x0C,
+ //   Checksum +0x10, MousePos +0x20, JoystickPos +0x28.
+-// Shape: STLport 4.x `_M_insert_overflow` (non-POD path) verbatim -- the landed vector<CTestQuest> twin 0x004ADB50 with a
+-//   48-byte element (`/ 48` = 0x2AAAAAAB multiply + `sar edx,3`, `lea [x+x*2] ; shl 4` for `* 48`). Every `__false_type()`
+-//   tag temporary is homed on the bool `__atend` argument slot (`lea ecx,[esp+28h]`), which VC7.1 does only when the
+-//   tag-taking callees are visible and never touch the tag: same-TU `auto_inline(off)` stand-in bodies (the retail callees
+-//   are separate COMDATs at the addresses above). `max` by reference with old_size in the `push ecx` frame word.
+-#include <stdlib.h>                                 // malloc @ 0x00BFEA0E, free @ 0x00BFEA14
+-#include <new>
+-
+-struct __false_type { __false_type() { } };          // user constructor: no zero-initialised tag temporary
+-
+-class CInputEventPackage { public:                          // 0x30 bytes
+-    long m_words[12];
+-    CInputEventPackage(const CInputEventPackage& other);   // 0x009F69B0
+-    ~CInputEventPackage();
+-};
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-ins for the STLport COMDATs 0x009F6C00 / 0x009F6C90 / 0x009F6E00 (they never touch the tag).
+-CInputEventPackage* __fastcall __uninitialized_copy(CInputEventPackage* __first, CInputEventPackage* __last,
+-                                                    CInputEventPackage* __result, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first, ++__result)
+-        new (__result) CInputEventPackage(*__first);
+-    return __result;
+-}
+-CInputEventPackage* __fastcall __uninitialized_fill_n(CInputEventPackage* __first, unsigned int __n,
+-                                                      const CInputEventPackage& __x, const __false_type&)
+-{
+-    CInputEventPackage* __cur = __first;
+-    for ( ; __n > 0; --__n, ++__cur)
+-        new (__cur) CInputEventPackage(__x);
+-    return __cur;
+-}
+-void __fastcall __destroy_aux(CInputEventPackage* __first, CInputEventPackage* __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        __first->~CInputEventPackage();
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Tp>
+-inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _Tp>
+-struct allocator {
+-    allocator() { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-    _Value _M_data;
+-};
+-
+-inline void _Destroy(CInputEventPackage* __first, CInputEventPackage* __last) { __destroy_aux(__first, __last, __false_type()); }
+-
+-struct CInputEventPackageVector {
+-    CInputEventPackage* _M_start;                    // +0x00
+-    CInputEventPackage* _M_finish;                   // +0x04
+-    _STLP_alloc_proxy<CInputEventPackage*, CInputEventPackage, allocator<CInputEventPackage> > _M_end_of_storage;   // +0x08
+-
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-    void _M_clear()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    void _M_set(CInputEventPackage* __s, CInputEventPackage* __f, CInputEventPackage* __e)
+-    {
+-        _M_start = __s;
+-        _M_finish = __f;
+-        _M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(CInputEventPackage* __position, const CInputEventPackage& __x, const __false_type&,
+-                            unsigned int __fill_len, bool __atend);
+-};
+-
+-void CInputEventPackageVector::_M_insert_overflow(CInputEventPackage* __position, const CInputEventPackage& __x,
+-                                                  const __false_type&, unsigned int __fill_len, bool __atend)
+-{
+-    const unsigned int __old_size = size();
+-    const unsigned int __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    CInputEventPackage* __new_start = _M_end_of_storage.allocate(__len);
+-    CInputEventPackage* __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(_M_start, __position, __new_start, __false_type());
+-    if (__fill_len == 1) {
+-        new (__new_finish) CInputEventPackage(__x);
+-        ++__new_finish;
+-    }
+-    else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        __new_finish = __uninitialized_copy(__position, _M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CINPUTEVENT_COPY
++#define FABLE_RETAIL_CINPUTEVENTPACKAGE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CInputEventPackage.h"
++#include "stlport/fable_containers.h"
++template void std::vector<CInputEventPackage >::_M_insert_overflow(CInputEventPackage*, const CInputEventPackage&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/9f/global_Destroy009f6e00_009f6e00.cpp b/rebuild/src/compiled/00/9f/global_Destroy009f6e00_009f6e00.cpp
+index 5db19c0042..ed3fedb508 100644
+--- a/rebuild/src/compiled/00/9f/global_Destroy009f6e00_009f6e00.cpp
++++ b/rebuild/src/compiled/00/9f/global_Destroy009f6e00_009f6e00.cpp
+@@ -1,57 +1,19 @@
+-// _global::Destroy_009f6e00(CInputEventPackage* first, CInputEventPackage* last, const SAllocatorTag&) -- STLport __destroy_aux<CInputEventPackage*>: run each input-event package's destructor on [first, last) (destroy its event vector's elements, free the storage)
+-// Leaf: Destroy_009f6e00
++// std::__destroy_aux for CInputEventPackage -- STLport 4.6: run the destructor of every element of [first, last)
++// Leaf: ??$__destroy_aux@PAVCInputEventPackage@@@std@@YIXPAVCInputEventPackage@@0ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F6E00, length 75 bytes, `ret 4`.
+-// Callers: the landed CInputManager::~CInputManager 0x009F5C80 (declares exactly this `Destroy_009f6e00(first, last,
+-//   const SAllocatorTag&)` for its LoadedEventPackages vector) and 0x009F6F88 (vector insert-range 0x009F6ED0).
++// Callers: the landed CInputManager::~CInputManager 0x009F5C80 (its LoadedEventPackages vector) and 0x009F6F88 (vector insert-range 0x009F6ED0).
+ // Callees: CInputEvent::~CInputEvent @ 0x00A03B30 (an out-of-line empty destructor), free @ 0x00BFEA14.
+ // Identity: the catalog label `_Uninit_copy<_Vector_const_iterator<..unsigned int..>, ...>` is propagated (`ret 4` with no
+ //   destination is the STLport destroy helper, GOTCHAS chunk 358). Ego_r.pdb CInputEventPackage: Events
+ //   vector<CInputEvent> +0x00, TimeStamp +0x0C (retail 12-byte vector), Checksum +0x10, MousePos +0x20, JoystickPos +0x28
+ //   = 0x30 bytes; CInputEvent is 0x34 bytes. Only Events has a non-trivial destructor.
+-// Shape: `__fastcall` (first in ecx -> edi, last in edx -> ebp, the tag reference on the stack). Each package's implicit
+-//   destructor inlines ~vector (`_Destroy(_M_start, _M_finish)`: the element loop calling ~CInputEvent with finish in ebx,
+-//   start in esi) and ~_Vector_base (`deallocate`: a null-tested free of the re-read start).
+-extern "C" void __cdecl free(void* block);      // 0x00BFEA14
+-
+-struct SAllocatorTag { SAllocatorTag() { } };   // STLport __false_type: empty, by const reference (one slot)
+-
+-class CInputEvent { public:                            // 0x34 bytes
+-    unsigned char _body[0x34];
+-    ~CInputEvent();                             // 0x00A03B30
+-};
+-
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-template <class T> inline void _Destroy(T* first, T* last)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(first);
+-}
+-
+-template <class T> struct _Vector_base {        // retail 12-byte STLport vector base
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    ~_Vector_base() { if (_M_start) free(_M_start); }   // _M_end_of_storage.deallocate(_M_start, n)
+-};
+-template <class T> struct vector : _Vector_base<T> {
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-
+-class CChecksum { public: unsigned long Words[4]; };   // 16 bytes
+-#pragma pack(push, 1)
+-class C2DVector { public: float X, Y; };
+-#pragma pack(pop)
+-
+-class CInputEventPackage { public:                     // 0x30 bytes (retail)
+-    vector<CInputEvent> Events;                 // +0x00
+-    long                TimeStamp;              // +0x0C
+-    CChecksum           Checksum;               // +0x10
+-    C2DVector           MousePos;               // +0x20
+-    C2DVector           JoystickPos;            // +0x28
+-};
+-
+-void __fastcall Destroy_009f6e00(CInputEventPackage* first, CInputEventPackage* last, const SAllocatorTag&)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(first);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CINPUTEVENT_COPY
++#define FABLE_RETAIL_CINPUTEVENTPACKAGE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CInputEventPackage.h"
++#include "stlport/fable_containers.h"
++template void __fastcall std::__destroy_aux(CInputEventPackage*, CInputEventPackage*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/9f/global_PushBackCElement48009f69b0009f6fe0_009f6fe0.cpp b/rebuild/src/compiled/00/9f/global_PushBackCElement48009f69b0009f6fe0_009f6fe0.cpp
+index 9e365e36a7..a8e14f9b3f 100644
+--- a/rebuild/src/compiled/00/9f/global_PushBackCElement48009f69b0009f6fe0_009f6fe0.cpp
++++ b/rebuild/src/compiled/00/9f/global_PushBackCElement48009f69b0009f6fe0_009f6fe0.cpp
+@@ -1,39 +1,12 @@
+-// CRetailVector_CElement48_009f69b0::push_back(const CElement48_009f69b0*) -- placement-copy at `last` when there is room (48-byte elements, copy ctor @ 0x009F69B0), else InsertGrow @ 0x009F6ED0
++// std::vector<CInputEventPackage >::push_back -- STLport 4.6: append x, growing through _M_insert_overflow when full
++// Leaf: ?push_back@?$vector@VCInputEventPackage@@V?$allocator@VCInputEventPackage@@@std@@@std@@QAEXABVCInputEventPackage@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F6FE0, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement48_009f69b0::CElement48_009f69b0(const CElement48_009f69b0&) ; S: add dword ptr [esi+4],0x30 ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
+-// Retail vector push_back for 48-byte elements {first, last, end}: with spare capacity the element
+-// is copy-constructed in place at `last` (placement new, hence the null test) through the
+-// out-of-line copy constructor @ 0x009F69B0 and `last` advances; when full, the reallocating
+-// insert @ 0x009F6ED0 is called for one element with `noTail` set. Its third argument is a
+-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
+-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
+-// The element type is named from the copy constructor's label when unique. One of 17 bodies.
+-#include <new>
+-
+-struct CElement48_009f69b0 {
+-    unsigned char _body[0x30];
+-    CElement48_009f69b0(const CElement48_009f69b0& other);           // 0x009F69B0
+-};
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
+-
+-struct CRetailVector_CElement48_009f69b0 {
+-    CElement48_009f69b0* first;
+-    CElement48_009f69b0* last;
+-    CElement48_009f69b0* end;
+-    void InsertGrow(CElement48_009f69b0* where, const CElement48_009f69b0& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x009F6ED0
+-    void PushBack_CElement48_009f69b0_009f6fe0(const CElement48_009f69b0& value);
+-};
+-
+-void CRetailVector_CElement48_009f69b0::PushBack_CElement48_009f69b0_009f6fe0(const CElement48_009f69b0& value)
+-{
+-    if (last != end) {
+-        new (last) CElement48_009f69b0(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CINPUTEVENT_COPY
++#define FABLE_RETAIL_CINPUTEVENTPACKAGE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#include "engine/CInputEventPackage.h"
++#include "stlport/fable_containers.h"
++template void std::vector<CInputEventPackage >::push_back(const CInputEventPackage&);
+diff --git a/rebuild/src/compiled/00/9f/global_UninitCopyRecord48009f6c00_009f6c00.cpp b/rebuild/src/compiled/00/9f/global_UninitCopyRecord48009f6c00_009f6c00.cpp
+index e60d0788d7..c7608d20a1 100644
+--- a/rebuild/src/compiled/00/9f/global_UninitCopyRecord48009f6c00_009f6c00.cpp
++++ b/rebuild/src/compiled/00/9f/global_UninitCopyRecord48009f6c00_009f6c00.cpp
+@@ -1,46 +1,16 @@
+-// _global::UninitCopy_Record48_009f6c00(const SRecord48* first, const SRecord48* last, SRecord48* result, const __false_type&) -- placement copy-construct [first, last) of 0x30-byte records (array member copied out of line), return the advanced result
+-// Leaf: UninitCopy_Record48_009f6c00
++// std::__uninitialized_copy for CInputEventPackage -- STLport 4.6: copy-construct [first, last) into raw storage at result and return the end
++// Leaf: ??$__uninitialized_copy@PAVCInputEventPackage@@PAV1@@std@@YIPAVCInputEventPackage@@PAV1@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F6C00, length 130 bytes (`ret 8`).
+ // Identity: catalog `_Move<CTCCameraPointScriptedSpline::CKeyCamera*>` is propagated (placement copy, 0x30 stride; CKeyCamera
+ //   is 0x38). The element is the 0x30-byte record of the landed `__uninitialized_fill_n` 0x009F6C90 in the same TU.
+ // Callees: the array member's copy constructor 0x009F66A0. Caller: the vector insert-range 0x009F6ED0 (two calls).
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)`, `__fastcall` (first in ecx, last in
+-//   edx, result + the tag reference on the stack, `ret 8`); the placement new keeps the `test eax,eax` null test on the
+-//   destination and the advanced result is returned.
+-//   `T* cur = result` local: with the out-of-line copy constructor in the loop VC7.1 loads result into ebp BEFORE the
+-//   empty test and returns it from the shared epilogue; the `++result` form gives a separate early-out reading the
+-//   argument slot (tried). The 3-long record at +0x24 sets the induction pair at +0x2c (= &record + 8).
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+-
+-struct CArray12 {                               // 12-byte array member with an out-of-line copy constructor
+-    void* m_first;
+-    void* m_last;
+-    void* m_end;
+-    CArray12(const CArray12& other);            // 0x009F66A0
+-};
+-
+-struct SQuad16 { long m_a, m_b, m_c, m_d; };   // 16-byte POD, implicit copy (the `lea ecx ; lea edx` block copy)
+-
+-struct SRecord12 {                              // 3-long record with its own user copy constructor
+-    long m_a, m_b, m_c;
+-    SRecord12(const SRecord12& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c) { }
+-};
+-
+-struct SRecord48 {                              // 0x30 bytes
+-    CArray12  m_array;                          // +0x00
+-    long      m_c;                              // +0x0c
+-    SQuad16   m_quad;                           // +0x10
+-    long      m_20;                             // +0x20
+-    SRecord12 m_record;                         // +0x24
+-    SRecord48(const SRecord48& o) : m_array(o.m_array), m_c(o.m_c), m_quad(o.m_quad), m_20(o.m_20), m_record(o.m_record) { }
+-};
+-
+-SRecord48* __fastcall UninitCopy_Record48_009f6c00(const SRecord48* first, const SRecord48* last, SRecord48* result, const __false_type&)
+-{
+-    SRecord48* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) SRecord48(*first);
+-    return cur;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CINPUTEVENT_COPY
++#define FABLE_RETAIL_CINPUTEVENTPACKAGE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CInputEventPackage.h"
++#include "stlport/fable_containers.h"
++template CInputEventPackage* __fastcall std::__uninitialized_copy(CInputEventPackage*, CInputEventPackage*, CInputEventPackage*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/9f/std_uninitializedfilln_009f6c90.cpp b/rebuild/src/compiled/00/9f/std_uninitializedfilln_009f6c90.cpp
+index 6d99c68623..b5b5d2489a 100644
+--- a/rebuild/src/compiled/00/9f/std_uninitializedfilln_009f6c90.cpp
++++ b/rebuild/src/compiled/00/9f/std_uninitializedfilln_009f6c90.cpp
+@@ -1,27 +1,19 @@
+-// std::__uninitialized_fill_n(T* first, unsigned long n, const T& x, const __false_type&) -- copy-construct n copies of x into raw storage at first and return first + n; T = a 0x30-byte {12-byte array with its own copy ctor; long; 16-byte POD; long; 3-long record} element
+-// Leaf: __uninitialized_fill_n
++// std::__uninitialized_fill_n for CInputEventPackage -- STLport 4.6: copy-construct n copies of x into raw storage at first and return the end
++// Leaf: ??$__uninitialized_fill_n@PAVCInputEventPackage@@IV1@@std@@YIPAVCInputEventPackage@@PAV1@IABV1@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F6C90, length 106 bytes (`ret 8`).
+ // Identity: the catalog label "GFExplicitNew<N3DPrimitive::CAnimatedBlock>" is propagated across byte-identical bodies; this
+ //   is STLport's `__uninitialized_fill_n(first, n, x, __false_type)` (the fill path of vector::_M_fill_insert / resize /
+ //   _M_insert_overflow), returning first + n (`ret 8`: x and the empty tag on the stack, first/n in ecx/edx).
+-// Shape: the element has a memberwise USER copy constructor and holds a member record that has its own user copy
+-//   constructor: VC7.1 then keeps a second induction register (`lea esi,[eax+N]`) pointing INTO the record and stores
+-//   the record's words relative to it; the placement new keeps the `test eax,eax` null check.
+ // Callees: the array member's copy constructor 0x009F66A0. The 16-byte POD has NO constructor (implicit copy: the
+ //   `lea ecx,[edi+10h] ; lea edx,[esi-1Ch]` block copy).
+ // Caller: the vector insert-range at 0x009F6ED0.
+-#include <new>
+-struct __false_type { __false_type() {} };
+-struct CArray12 { void* m_first; void* m_last; void* m_end; CArray12(const CArray12& o); };   // 0x009F66A0
+-struct S16 { long a, b, c, d; };
+-struct SRec { long a, b, c; SRec(const SRec& o) : a(o.a), b(o.b), c(o.c) {} };
+-struct SElem { CArray12 arr; long mc; S16 s; long m20; SRec rec; SElem(const SElem& o) : arr(o.arr), mc(o.mc), s(o.s), m20(o.m20), rec(o.rec) {} };
+-namespace std {
+-SElem* __fastcall __uninitialized_fill_n(SElem* first, unsigned long n, const SElem& x, const __false_type&)
+-{
+-    SElem* cur = first;
+-    for (; n > 0; --n, ++cur)
+-        new (cur) SElem(x);
+-    return cur;
+-}
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CINPUTEVENT_COPY
++#define FABLE_RETAIL_CINPUTEVENTPACKAGE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "engine/CInputEventPackage.h"
++#include "stlport/fable_containers.h"
++template CInputEventPackage* __fastcall std::__uninitialized_fill_n(CInputEventPackage*, unsigned int, const CInputEventPackage&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a5/C3DAnimationStats_GetAllEvents_00a50bf0.cpp b/rebuild/src/compiled/00/a5/C3DAnimationStats_GetAllEvents_00a50bf0.cpp
+index c75072ad2a..8425368a45 100644
+--- a/rebuild/src/compiled/00/a5/C3DAnimationStats_GetAllEvents_00a50bf0.cpp
++++ b/rebuild/src/compiled/00/a5/C3DAnimationStats_GetAllEvents_00a50bf0.cpp
+@@ -1,73 +1,33 @@
+ // 00a50bf0 C3DAnimationStats::GetAllEvents
+ // Flags: /Gr
+ // Leaf: ?GetAllEvents@C3DAnimationStats@@QBEXAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __declspec(x)
+-#endif
+-class CCharStringData;
+-class CCharString{public:CCharStringData*PStringData;CCharString(const CCharString&);~CCharString();};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++// The multimap TimingEvents (+0x20) is walked through STLport 4.6 copy() with a back_inserter; the input-iterator __copy is called out of line at
++// 0x00A55880. Its copy here has that home's code (push_back, the pair conversion and _M_increment expanded); the _M_increment copy equals 0x004292C0.
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#pragma pack(push,1)
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_C3DANIMATIONSTATS_MOVEMENTVECTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATS_TIMINGEVENTS
++#define FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_BACK_INSERTER
++#define FABLE_RETAIL_STLP_COPY_GENERIC_INLINE
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_DISPATCH_PASS22
++#define FABLE_RETAIL_STLP_COPY_INPUT_NOINLINE
++#define FABLE_RETAIL_STLP_FIND_IF_INPUT
++#define FABLE_RETAIL_STLP_TREE_ITERATOR_TRAITS
++#define FABLE_RETAIL_STLP_MULTIMAP_PASS22_ATMOS_ITERATION
++#define FABLE_RETAIL_NAV_WIDTH_PASS30
++#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
+ #include "engine/C3DVector.h"
+-#pragma pack(pop)
+-enum EAnimationType{};
+-namespace std{
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-template<class A,class B>struct pair{A first;B second;pair(const pair&v):first(v.first),second(v.second){}template<class C,class D>pair(const pair<C,D>&v):first(v.first),second(v.second){}};
+-template<class T>struct less{};
+-template<class T>struct _Select1st{};
+-template<class T>struct _Nonconst_traits{typedef T&reference;typedef T*pointer;};
+-template<class T>struct _Const_traits{typedef const T&reference;typedef const T*pointer;};
+-struct input_iterator_tag{};
+-struct output_iterator_tag{};
+-struct forward_iterator_tag:input_iterator_tag{};
+-struct bidirectional_iterator_tag:forward_iterator_tag{};
+-template<class C,class T,class D,class P,class R>struct iterator{};
+-struct _Rb_tree_node_base{bool _M_color;_Rb_tree_node_base*_M_parent,*_M_left,*_M_right;};
+-template<class T>struct _Rb_tree_node:public _Rb_tree_node_base{T _M_value_field;};
+-template<class T>class _Rb_global{public:static _Rb_tree_node_base*__fastcall _M_increment(_Rb_tree_node_base*);};
+-struct _Rb_tree_base_iterator{_Rb_tree_node_base*_M_node;bool operator!=(const _Rb_tree_base_iterator&x)const{return _M_node!=x._M_node;}};
+-template<class T,class Traits>struct _Rb_tree_iterator:public _Rb_tree_base_iterator{
+- typedef _Rb_tree_iterator<T,_Nonconst_traits<T> >iterator;
+- _Rb_tree_iterator(_Rb_tree_node<T>*p){this->_M_node=p;}
+- _Rb_tree_iterator(const iterator&x){this->_M_node=x._M_node;}
+- typename Traits::reference operator*()const{return static_cast<_Rb_tree_node<T>*>(this->_M_node)->_M_value_field;}
+- _Rb_tree_iterator&operator++(){this->_M_node=_Rb_global<bool>::_M_increment(this->_M_node);return *this;}
+-};
+-template<class T,class A>struct _Rb_tree_base{_STLP_alloc_proxy<_Rb_tree_node<T>*,_Rb_tree_node<T>,allocator<_Rb_tree_node<T> > >_M_header;};
+-template<class K,class V,class Key,class Compare,class A>class _Rb_tree:public _Rb_tree_base<V,A>{public:
+- unsigned int _M_node_count;Compare _M_key_compare;
+- typedef _Rb_tree_iterator<V,_Const_traits<V> >const_iterator;
+- FABLE_FORCEINLINE const_iterator begin()const{return const_iterator(static_cast<_Rb_tree_node<V>*>(this->_M_header._M_data->_M_left));}
+- FABLE_FORCEINLINE const_iterator end()const{return const_iterator(this->_M_header._M_data);}
+- FABLE_FORCEINLINE unsigned int size()const{return _M_node_count;}
+-};
+-template<class K,class T,class C=less<K>,class A=allocator<pair<const K,T> > >class multimap{public:
+- typedef pair<const K,T>value_type;typedef _Rb_tree<K,value_type,_Select1st<value_type>,C,A>_Rep_type;
+- _Rep_type _M_t;
+- FABLE_FORCEINLINE typename _Rep_type::const_iterator begin()const{return _M_t.begin();}
+- FABLE_FORCEINLINE typename _Rep_type::const_iterator end()const{return _M_t.end();}
+- FABLE_FORCEINLINE unsigned int size()const{return _M_t.size();}
+-};
+-template<class T,class A>class _Vector_base{public:T*_M_start,*_M_finish;_STLP_alloc_proxy<T*,T,A>_M_end_of_storage;};
+-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{public:typedef T value_type;void reserve(unsigned int);void push_back(const T&);};
+-template<class C>class back_insert_iterator:public iterator<output_iterator_tag,void,void,void,void>{protected:C*container;public:
+- explicit back_insert_iterator(C&x):container(&x){}
+- back_insert_iterator&operator=(const typename C::value_type&v){container->push_back(v);return *this;}
+- back_insert_iterator&operator*(){return *this;}back_insert_iterator&operator++(){return *this;}
+-};
+-template<class C>FABLE_FORCEINLINE back_insert_iterator<C>back_inserter(C&x){return back_insert_iterator<C>(x);}
+-template<class I,class O,class D>__declspec(noinline) O __fastcall __copy(I first,I last,O out,const input_iterator_tag&,D*){for(;first!=last;++first,++out)*out=*first;return out;}
+-template<class I,class O>FABLE_FORCEINLINE O copy(I first,I last,O out){return __copy(first,last,out,bidirectional_iterator_tag(),static_cast<int*>(0));}
++#include "engine/C3DAnimationStats.h"
++
++void C3DAnimationStats::GetAllEvents(std::vector<std::pair<CCharString, float> >& events) const
++{
++    events.reserve(TimingEvents.size());
++    std::copy(TimingEvents.begin(), TimingEvents.end(), std::back_inserter(events));
+ }
+-// Layout: RTTI CBaseObject8; AnimType8, Duration12, booleans16/17,
+-// original packed MovementVector18..29, then TimingEvents32 (retail12bytes).
+-class C3DAnimationStats:public CBaseObject{public:EAnimationType AnimType;float Duration;bool LoopFlag,MovementFlag;C3DVector MovementVector;std::multimap<CCharString,float>TimingEvents;void GetAllEvents(std::vector<std::pair<CCharString,float> >&)const;};
+-void C3DAnimationStats::GetAllEvents(std::vector<std::pair<CCharString,float> >&events)const{events.reserve(TimingEvents.size());std::copy(TimingEvents.begin(),TimingEvents.end(),std::back_inserter(events));}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a5/STL_copy_00a55880.cpp b/rebuild/src/compiled/00/a5/STL_copy_00a55880.cpp
+index e8ef35584f..cc5220ff2f 100644
+--- a/rebuild/src/compiled/00/a5/STL_copy_00a55880.cpp
++++ b/rebuild/src/compiled/00/a5/STL_copy_00a55880.cpp
+@@ -1,16 +1,16 @@
+-// std::__copy(_Rb_tree_iterator first, _Rb_tree_iterator last, back_insert_iterator result, const input_iterator_tag&, int*) -- STLport input-iterator copy of a map<CCharString, int> into a vector<pair<CCharString, int> > through a back inserter: each node's pair is converted to a temporary pair<CCharString, int> and pushed back; returns the inserter
+-// Leaf: ??$__copy@
++// std::__copy(_Rb_tree_iterator first, _Rb_tree_iterator last, back_insert_iterator result, const input_iterator_tag&, int*) -- STLport input-iterator copy of a map<CCharString, float> into a vector<pair<CCharString, float> > through a back inserter: each node's pair is converted to a temporary pair<CCharString, float> and pushed back; returns the inserter
++// Leaf: ??$__copy@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@std@@V?$back_insert_iterator@V?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@2@H@std@@YI?AV?$back_insert_iterator@V?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@0@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@0@0V10@ABUinput_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A55880, 220 bytes, `ret 10h`, `and esp,-8` frame: __fastcall
+ //   returning the 4-byte back_insert_iterator through the hidden pointer in ecx, the tag reference in edx (unused), and
+ //   first, last, the inserter by value and the distance pointer on the stack.
+ // Callers: CGraphicDataBank::ChangeScene @ 0x00A50BF0 (call 0x00A50C16: copy(map.begin(), map.end(), back_inserter(v))),
+ //   0x00A5597A, 0x00A559AA. Callees: CCharString(const CCharString&) @ 0x0099EC30 (the converting pair ctor, then the
+-//   placement-new pair copy in push_back), ~CCharString @ 0x0099EAE0, vector<pair<CCharString, int> >::_M_insert_overflow
++//   placement-new pair copy in push_back), ~CCharString @ 0x0099EAE0, vector<pair<CCharString, float> >::_M_insert_overflow
+ //   @ 0x006FC130 (landed).
+ // Label: the manifest's `BinaryTreeTraversal_InsertPair` is descriptive; STLport 4.6 `__copy(_InputIter, _InputIter,
+ //   _OutputIter, const input_iterator_tag&, _Distance*)`.
+ // Shape: `for (; first != last; ++result, ++first) *result = *first;` -- the back_insert_iterator::operator= takes
+-//   pair<CCharString, int>, so *first (pair<const CCharString, int>) goes through the converting template ctor into a
++//   pair<CCharString, float>, so *first (pair<const CCharString, float>) goes through the converting template ctor into a
+ //   temporary; push_back inline (placement-new null test, `add [ebx+4],8`, else _M_insert_overflow with a __false_type
+ //   byte); _Rb_global::_M_increment inline for ++first.
+ inline void* operator new(unsigned int, void* p) { return p; }
+@@ -28,8 +28,7 @@ struct input_iterator_tag { input_iterator_tag() { } };
+ struct __false_type { __false_type() { } };
+ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+ 
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     typedef _T1 first_type;
+     typedef _T2 second_type;
+     _T1 first;
+@@ -70,8 +69,8 @@ struct _Rb_global {
+     }
+ };
+ 
+-template <class _Tp> struct _Nonconst_traits {
+-    typedef _Tp& reference;
++template <class _Tp> struct _Const_traits {
++    typedef const _Tp& reference;
+ };
+ 
+ template <class _Value, class _Traits> struct _Rb_tree_iterator {
+@@ -84,14 +83,17 @@ template <class _Value, class _Traits> struct _Rb_tree_iterator {
+     bool operator!=(const _Self& __y) const { return _M_node != __y._M_node; }
+ };
+ 
+-template <class _Tp> class vector {
++template <class _Tp> class allocator { };
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+ public:
+     typedef _Tp value_type;
+     _Tp* _M_start;                                          // +0x00
+     _Tp* _M_finish;                                         // +0x04
+     _Tp* _M_end_of_storage;                                 // +0x08
++protected:
+     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
+                             bool __atend);                  // 0x006FC130
++public:
+     void push_back(const _Tp& __x)
+     {
+         if (this->_M_finish != this->_M_end_of_storage) {
+@@ -126,9 +128,9 @@ _OutputIter __fastcall __copy(_InputIter __first, _InputIter __last, _OutputIter
+     return __result;
+ }
+ 
+-typedef pair<const CCharString, int> _MapValue;
+-typedef _Rb_tree_iterator<_MapValue, _Nonconst_traits<_MapValue> > _MapIter;
+-typedef back_insert_iterator<vector<pair<CCharString, int> > > _Inserter;
++typedef pair<const CCharString, float> _MapValue;
++typedef _Rb_tree_iterator<_MapValue, _Const_traits<_MapValue> > _MapIter;
++typedef back_insert_iterator<vector<pair<CCharString, float> > > _Inserter;
+ 
+ template _Inserter __fastcall __copy<_MapIter, _Inserter, int>(_MapIter, _MapIter, _Inserter, const input_iterator_tag&,
+                                                               int*);
+diff --git a/rebuild/tests/00/9f/CInputEventPackage_CInputEventPackage_009f69b0_test.cpp b/rebuild/tests/00/9f/CInputEventPackage_CInputEventPackage_009f69b0_test.cpp
+index 8de4d557ad..88d7c3d960 100644
+--- a/rebuild/tests/00/9f/CInputEventPackage_CInputEventPackage_009f69b0_test.cpp
++++ b/rebuild/tests/00/9f/CInputEventPackage_CInputEventPackage_009f69b0_test.cpp
+@@ -12,7 +12,8 @@ public:
+     vector(const vector& __x);
+ };
+ }
+-class CInputEvent { public: unsigned char _body[0x34]; };
++class CInputEvent { public: ~CInputEvent(); unsigned char _body[0x34]; };
++CInputEvent::~CInputEvent() { }   // referenced by the object's vector destructor
+ static const void* g_copiedFrom = 0;
+ template <> std::vector<CInputEvent, std::allocator<CInputEvent> >::vector(const vector& __x)
+     : _M_start(__x._M_start), _M_finish(__x._M_finish), _M_end_of_storage(__x._M_end_of_storage) { g_copiedFrom = &__x; }

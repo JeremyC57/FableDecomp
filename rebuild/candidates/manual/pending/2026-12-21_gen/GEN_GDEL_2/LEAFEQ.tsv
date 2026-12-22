@@ -1,0 +1,20 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b3acd0	??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z	??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z
+00b49ad0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveLight@@UAEPAXI@Z
+00b49af0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveShadowedSpotLight@@UAEPAXI@Z
+00b8ffe0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z
+00b90000	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z
+00bae160	?AddSprite@CEnginePrimitiveManagerSprites@@QAE?AVCEnginePrimitiveHandle@@PAVCTexture@@ABVC3DVector@@MMMW4EEnginePrimitiveBlendMode@@E_N3MM3@Z	?AddSprite@CEnginePrimitiveManagerSprites@@QAE?AVCEnginePrimitiveHandle@@PAVCTexture@@ABVC3DVector@@MMMW4EEnginePrimitiveBlendMode@@E_N3MM3@Z
+00bb1850	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z
+00bb1870	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitive2DSprite@@UAEPAXI@Z
+00bb1890	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitive2DClockSprite@@UAEPAXI@Z
+00bb6ca0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z
+00bbbb80	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z
+00bc3b20	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveParticleMesh@@UAEPAXI@Z
+00bc99c0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveLine@@UAEPAXI@Z
+00bce340	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveFlareSprite@@UAEPAXI@Z
+00be8d90	??_GCMovableResource@@UAEPAXI@Z	??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z
+00be8e60	??_GCLandscapeBackgroundPatch@@UAEPAXI@Z	??_GCLandscapeBackgroundPatch@@UAEPAXI@Z
+00bf8c60	??_GCMovableResource@@UAEPAXI@Z	??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z
+00bf8ce0	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z
+00bfbd80	??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z	??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z

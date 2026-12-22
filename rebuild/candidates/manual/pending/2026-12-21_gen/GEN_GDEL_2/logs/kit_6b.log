@@ -1,0 +1,102 @@
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 2 of the 25 new selves (orphan cache census)
+strong-definition pre-check: 34 row objects, 90 self hits compiled, 0 clashes, 13 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 25 new selves (0 homes define no copy, 0 anonymous-namespace), 828 candidate objects read (3 landed compiled, 0 not compilable), 29 define the self: 29 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+**Definer comparison (gate step 6b, both directions).** Run on the built objects with `strongdef_check.py` and `comdat_cmp.py`; log `logs/kit_6b.log`.
+- New selves: 25. Landed units that define one of them: 2 copies:
+
+| row | new self | selection here | landed definer | selection there | code identical | used there |
+|---|---|---|---|---|---|---|
+| 0x00B90000 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00BE25F0 | pick-any | yes | yes |
+| 0x00B8FFE0 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00BE25F0 | pick-any | yes | yes |
+
+- Functions of other landed rows that the kit's objects emit: 83:
+
+| row | function | selection here | home | selection of the home | code identical | origin |
+|---|---|---|---|---|---|---|
+| 0x00B3ACD0 | `??_GCBaseClass@@UAEPAXI@Z` | pick-any | 0x004371F0 | pick-any | yes | HEAD had it |
+| 0x00B3ACD0 | `??_GCBaseClass@@UAEPAXI@Z` | pick-any | 0x0099A470 | pick-any | NO | HEAD had it |
+| 0x00B3ACD0 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00B3ACD0 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00B3ACD0 | `??_GCEnginePrimitiveHandle@@UAEPAXI@Z` | pick-any | 0x0041C500 | pick-any | NO | HEAD had it |
+| 0x00B3ACD0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00B3ACD0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00B49AD0 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00B49AD0 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00B49AD0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00B49AD0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00B49AF0 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00B49AF0 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00B49AF0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00B49AF0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00B8FFE0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00B8FFE0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00B90000 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00B90000 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00B90000 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00BACE10 | `??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z` | pick-any | 0x00B98A50 | pick-any | yes | HEAD had it |
+| 0x00BADE40 | `??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z` | pick-any | 0x00B98A50 | pick-any | yes | HEAD had it |
+| 0x00BADE40 | `?GetMagnitude@C3DVector@@QBEMXZ` | pick-any | 0x00C25970 | pick-any | yes | HEAD had it |
+| 0x00BADE40 | `?fabs@@YAMM@Z` | pick-any | 0x00415A10 | pick-any | yes | HEAD had it |
+| 0x00BAE160 | `??0CEnginePrimitiveHandle@@QAE@XZ` | pick-any | 0x0041BE50 | strong | yes | HEAD had it |
+| 0x00BAE160 | `??_GCBaseClass@@UAEPAXI@Z` | pick-any | 0x004371F0 | pick-any | yes | HEAD had it |
+| 0x00BAE160 | `??_GCBaseClass@@UAEPAXI@Z` | pick-any | 0x0099A470 | pick-any | NO | HEAD had it |
+| 0x00BAE160 | `??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z` | pick-any | 0x00BB1850 | pick-any | yes | new |
+| 0x00BAE160 | `??_GCEnginePrimitiveHandle@@UAEPAXI@Z` | pick-any | 0x0041C500 | pick-any | NO | HEAD had it |
+| 0x00BAE160 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | new |
+| 0x00BAE160 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | new |
+| 0x00BAE160 | `?Clear@CEnginePrimitiveHandle@@QAEXXZ` | pick-any | 0x0041BE70 | pick-any | NO | HEAD had it |
+| 0x00BB1740 | `??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z` | pick-any | 0x00B98A50 | pick-any | yes | HEAD had it |
+| 0x00BB1850 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00BB1850 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00BB1850 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00BB1850 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00BB1870 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00BB1870 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00BB1870 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00BB1870 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00BB1890 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00BB1890 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00BB1890 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00BB1890 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00BB6CA0 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00BB6CA0 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00BB6CA0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00BB6CA0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00BBBB80 | `??0CRightHandedSet@@QAE@ABV0@@Z` | pick-any | 0x0049CF80 | pick-any | yes | new |
+| 0x00BBBB80 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00BBBB80 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00BBBB80 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00BBBB80 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00BC04F0 | `??0CRGBFloatColour@@QAE@ABVCRGBColour@@@Z` | pick-any | 0x0043E470 | pick-any | NO | HEAD had it |
+| 0x00BC04F0 | `??_H@YGXPAXIHP6EPAX0@Z@Z` | pick-any | 0x004038C0 | pick-any | yes | HEAD had it |
+| 0x00BC04F0 | `?PrepareForRender@CShaderRenderManager@@QAEXK@Z` | pick-any | 0x009E1280 | pick-any | yes | HEAD had it |
+| 0x00BC3B20 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00BC3B20 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00BC3B20 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00BC3B20 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00BC99C0 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00BC99C0 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00BC99C0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00BC99C0 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00BCE340 | `??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B90000 | pick-any | yes | new |
+| 0x00BCE340 | `??_GCEngineInternalPrimitiveSprite@@UAEPAXI@Z` | pick-any | 0x00BB1850 | pick-any | yes | new |
+| 0x00BCE340 | `??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z` | pick-any | 0x00B8FFE0 | pick-any | yes | new |
+| 0x00BCE340 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x00550820 | pick-any | yes | HEAD had it |
+| 0x00BCE340 | `??_GCIVCountedPointeeBase@@UAEPAXI@Z` | pick-any | 0x005DF5D0 | pick-any | yes | HEAD had it |
+| 0x00BE8D90 | `??_GCMovableResource@@UAEPAXI@Z` | pick-any | 0x00BDF720 | pick-any | yes | HEAD had it |
+| 0x00BE8E60 | `??0CPatchTesselationEdgeStrip@@QAE@XZ` | pick-any | 0x00BFC370 | strong | NO | HEAD had it |
+| 0x00BE8E60 | `??1CPatchTesselationEdgeStrip@@UAE@XZ` | pick-any | 0x00BFC410 | strong | NO | HEAD had it |
+| 0x00BE8E60 | `??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z` | pick-any | 0x00BE8D90 | pick-any | yes | HEAD had it |
+| 0x00BE8E60 | `??_GCMovableResource@@UAEPAXI@Z` | pick-any | 0x00BDF720 | pick-any | yes | HEAD had it |
+| 0x00BE8E60 | `??_H@YGXPAXIHP6EPAX0@Z@Z` | pick-any | 0x004038C0 | pick-any | yes | HEAD had it |
+| 0x00BF8C60 | `??_GCMovableResource@@UAEPAXI@Z` | pick-any | 0x00BDF720 | pick-any | yes | HEAD had it |
+| 0x00BF8CE0 | `??2@YAPAXIPAX@Z` | pick-any | 0x00405C10 | pick-any | yes | HEAD had it |
+| 0x00BF8CE0 | `??_GCEngineLandscapeFreeableResource@@UAEPAXI@Z` | pick-any | 0x00BF8C60 | pick-any | yes | new |
+| 0x00BF8CE0 | `??_GCMovableResource@@UAEPAXI@Z` | pick-any | 0x00BDF720 | pick-any | yes | new |
+| 0x00BFBD80 | `??0CEnginePrimitiveHandle@@QAE@XZ` | pick-any | 0x0041BE50 | strong | NO | HEAD had it |
+| 0x00BFBD80 | `??_GCEnginePrimitiveHandle@@UAEPAXI@Z` | pick-any | 0x0041C500 | pick-any | NO | HEAD had it |
+| 0x00BFBD80 | `??_GCMovableResource@@UAEPAXI@Z` | pick-any | 0x00BDF720 | pick-any | yes | HEAD had it |
+
+
+KIT_6B GEN_GDEL_2 new selves 25 copies 2 back 83 checker exit 0 bad 0
