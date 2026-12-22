@@ -57,4 +57,4 @@ Also done:
 
 The first patch is on FullDecomp (8d2fcbe635). This one changes three lines of `vtgate2.py`. The landed row of a vendor library function has no `// Leaf:` line; its name stands in the `// Vendor-library:` proof line, which `lib_verify.py` proves. vtgate2 reads only the first, so a right name in such a slot was BAD. 53 landed rows have a decorated name there; 30 of them stand in the DirectShow tables.
 
-No slot is exempted: a slot without a known name gets one, and another name stays BAD. The test has two new cases, one a deliberate mistake (39 cases, 0 failed). On 45 objects no table's verdict changes.
+No slot is exempted: a slot without a known name gets one, and another name stays BAD. The test has two new cases, one a deliberate mistake (39 cases, 0 failed). On 45 objects one table's verdict changes: `??_7CDynamicOutputPin@@6B@` in our draft of 0x00CAB750 goes from BAD to OK, since two of its slots are vendor rows with the right names. All other verdicts stay the same.
