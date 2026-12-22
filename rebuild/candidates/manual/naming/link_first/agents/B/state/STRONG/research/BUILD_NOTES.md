@@ -14,3 +14,9 @@
 - SR8 ruling 2, nine GetDef<T> homes: allowed. Explicit instantiation of a shared-header template stays outside rule 3 (EXTRA_RULES line 1187; landed precedents 006a3060, 0079bd80).
 - SR8 nine new headers: classes are in the PDB name sets. CTCSmokeGenerator.h and the three without a size assert need the size / member check against struct_layouts before they ship.
 - Before each kit run hidden_binders.py and grep HIDDEN.tsv for the kit's homes: rows that use a wrong spelling outside their graded function are not in bind.tsv (004ae8a0 was found this way).
+- SR11, 0056be00: acceptable. Its three differing copies (004855a3, 00485aa7, 00485d25) are the ones landed 00621720 already emits (compiled and compared by main). Say so in the README.
+- SR11, libpk names 00c17740 `PKCAutoDelete<CBankData>::GetChecked` and 00c32160 `PKCTRArray::FindValueIndex`: accepted as DESCRIPTIVE; both classes are already landed spellings. Each needs its descriptive_names.tsv line.
+- SR11, GetEvent 008d48f0 / 008d49b0 (unit with 008d1130): on hold. EXTRA_RULES line 1327 makes these rows wait for their own proposal; asked A.
+- SR11, recipes/homes/ (8 pick-any homes): graded by main, all RELOCATION_MATCH with no NEQ copy.
+- SR11 listed pending unlanded kits that hold its callers (00502170: P2_BF_1, CX1_PDBSELF_2; 0056be00: P4A_R11B2, LF6_CPCALL_2; 00c322e0 / 00c32470 / 00c32cd0: CX_D8_PKCTROperations_1; 008d1130: P4A_E3A). Ask A which still count before claiming.
+- Header patches use absolute paths ($S/sr/SRn/x/...): apply with `patch -p6` (SR11) or by header; `git apply --check` fails on the path only.
