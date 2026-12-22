@@ -1,0 +1,7 @@
+004c63b0.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Increment(void)" (?Increment@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c1c70.obj
+00553040.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Increment(void)" (?Increment@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c1c70.obj
+00565680.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Increment(void)" (?Increment@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c1c70.obj
+005e8980.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Increment(void)" (?Increment@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c1c70.obj
+00612a40.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Increment(void)" (?Increment@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c1c70.obj
+00612b80.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Increment(void)" (?Increment@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c1c70.obj
+007e8ea0.obj : error LNK2005: "public: struct CRetailTreeIterator & __thiscall CRetailTreeIterator::Increment(void)" (?Increment@CRetailTreeIterator@@QAEAAU1@XZ) already defined in 004c1c70.obj
