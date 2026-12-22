@@ -1,0 +1,1777 @@
+diff --git a/rebuild/include/engine/CAnimationEntry.h b/rebuild/include/engine/CAnimationEntry.h
+index 3eb0806c67..7ce818c5be 100644
+--- a/rebuild/include/engine/CAnimationEntry.h
++++ b/rebuild/include/engine/CAnimationEntry.h
+@@ -81,6 +81,22 @@ public:
+     CIVCountedPointer<CAnimComponentMap>   Components;    // +0x0c
+ };
+ FABLE_STATIC_ASSERT_AT(58, sizeof(CAnimationEntry) == 0x10);
++#if defined(FABLE_RETAIL_CANIMATIONENTRY_ASSIGN_SIZE_BODY) && defined(FABLE_RETAIL_CANIMATIONENTRY_SEAT_ASSIGN_PASS27)
++// Opt-in (row 0x005E2C20 vector<pair<unsigned long, CAnimationEntry> >::_M_range_insert). Fidelity: scaffolding, not retail; retail's
++// operator= is the implicit one, kept from a size-optimised TU (0x00471A09). The same memberwise body under optimize("s"), so a row's
++// pick-any copy equals its home. Needs FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN, _ASSIGN_FORCEINLINE and _RELEASE_FORCEINLINE; no row-head
++// optimize pragma before this include.
++#pragma optimize("s", on)
++inline CAnimationEntry& CAnimationEntry::operator=(const CAnimationEntry& other)
++{
++    BankIndex = other.BankIndex;
++    AnimName = other.AnimName;
++    GroupName = other.GroupName;
++    Components = other.Components;
++    return *this;
++}
++#pragma optimize("", on)
++#endif
+ #ifdef FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_ULONG_CANIMATIONENTRY_SIZE_BODY
+ // Opt-in (row 0x005E2B30 vector<pair<unsigned long, CAnimationEntry> >::reserve). Fidelity: scaffolding, not retail; the per-type form of
+ // FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_LONG_CCHARSTRING_SIZE_BODY (stlport/fable_containers.h). Retail kept the 37-byte range destroy
+diff --git a/rebuild/src/compiled/00/45/DestroyrangestdallocatorNCreatureHitNotification_CFlash_00454404.cpp b/rebuild/src/compiled/00/45/DestroyrangestdallocatorNCreatureHitNotification_CFlash_00454404.cpp
+index d2eedbef9e..6a7e4d6168 100644
+--- a/rebuild/src/compiled/00/45/DestroyrangestdallocatorNCreatureHitNotification_CFlash_00454404.cpp
++++ b/rebuild/src/compiled/00/45/DestroyrangestdallocatorNCreatureHitNotification_CFlash_00454404.cpp
+@@ -1,19 +1,17 @@
+-#pragma optimize("s",on)
+-// Leaf: ?Destroy_range_flash@@YIXPAUCFlash@@0PAUAllocTag@@@Z
+-// _Destroy_range<std::allocator<NCreatureHitNotification::CFlash>>
++// std::__destroy_aux<std::pair<unsigned long, CAnimationEntry>*>(first, last, const __false_type&) (first labelled _Destroy_range<allocator<NCreatureHitNotification::CFlash> >, a propagated name)
++// Leaf: ??$__destroy_aux@PAU?$pair@KVCAnimationEntry@@@std@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0ABU__false_type@0@@Z
+ // Retail 0x005bbf80: loop over [first,last) stride 0x14, call element
+ // dtor helper(this, 0), ret 4.
+-
+-struct CFlash {
+-    char pad[0x14];
+-    void Dtor(int flag);   // __fastcall, one stack arg (push 0)
+-};
+-
+-struct AllocTag {};
+-
+-void __fastcall Destroy_range_flash(CFlash* first, CFlash* last,
+-                                    AllocTag* al)
+-{
+-    for (; first != last; ++first)
+-        first->Dtor(0);
+-}
+\ No newline at end of file
++// B_SH_ANIMENTRY (2026-12-22): renamed to std::__destroy_aux<pair<unsigned long, CAnimationEntry>*> and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CANIMATIONENTRY_DTOR_DECL
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CAnimationEntry.h"
++typedef std::pair<unsigned long, CAnimationEntry> CEntryPair;
++template void __fastcall std::__destroy_aux<CEntryPair*>(CEntryPair*, CEntryPair*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/47/CTCInGameMenu_PeekGuiDef_0047d5a3.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_PeekGuiDef_0047d5a3.cpp
+index 4f6870cbd4..18fb907d29 100644
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_PeekGuiDef_0047d5a3.cpp
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_PeekGuiDef_0047d5a3.cpp
+@@ -11,70 +11,33 @@
+ // destroyed before the def is read back); the release tail (`dec [esi+4]`) needs VC7.1 to see that the def slot does not
+ // escape GetDef, hence the in-TU stand-in body (landed 0x00835B90 idiom).
+ // Opt: size TU with frame pointers (`push ebp / mov ebp,esp`, `leave`, unaligned entry).
++// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x004858B7 is called under the home row's own name.
++// CTCInGameMenu::PeekGuiDef: the PLAYER_GUI definition by class index 1 (the handle releases its reference on return).
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
+-class CCharStringData;
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
+-    ~CCharString();                                      // 0x0099EAE0
+-};
+-struct CDefVirtual {
+-    virtual void v000();
+-    virtual void DestroyDef();                           // slot 1 (+4): called when the count drops to zero
+-};
+-struct CRefCounted {
+-    long m_refCount;                                     // +4
+-};
+-class CDefPointeeBase : public CDefVirtual, public CRefCounted { public:
+-    void ReleaseDef()
+-    {
+-        if (--m_refCount == 0)
+-            DestroyDef();
+-    }
+-};
+-template<class T> class CDefPointer { public:
+-    T* m_pObject;
+-    CDefPointer() : m_pObject(0) { }
+-    ~CDefPointer()
+-    {
+-        if (m_pObject)
+-            m_pObject->ReleaseDef();
+-    }
+-    T& operator*() const { return *m_pObject; }
+-};
+-class CPlayerGuiDef : public CDefPointeeBase {
+-};
+-class CGameDefinitionManager {
+-public:
+-    static CGameDefinitionManager& __fastcall Get();     // 0x0044C6B0
+-    bool GetDef(const CCharString& type_name, long index, CDefPointer<CPlayerGuiDef>& out);   // 0x004858B7
+-};
+-void* FindDef_PlayerGui();                                // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00835B90 / 0x00848730 idiom).
+-#pragma auto_inline(off)
+-__declspec(noinline) bool CGameDefinitionManager::GetDef(const CCharString& type_name, long index, CDefPointer<CPlayerGuiDef>& out)
+-{
+-    void* def = FindDef_PlayerGui();
+-    if (!def)
+-        return false;
+-    *(void**)&out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CTCInGameMenu {
+-private:
+-    const CPlayerGuiDef& PeekGuiDef() const;
+-    friend struct CTCInGameMenu_Test;                    // behaviour-test hook
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINGAMEMENU
++#define FABLE_RETAIL_CTCINGAMEMENU_PEEKGUIDEF
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#include "fable_string.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInGameMenu.h"
++
+ const CPlayerGuiDef& CTCInGameMenu::PeekGuiDef() const
+ {
+-    CDefPointer<CPlayerGuiDef> def;
+-    {
+-        const CCharString name("PLAYER_GUI");
+-        CGameDefinitionManager::Get().GetDef(name, 1, def);
+-    }
++    CDefPointer<const CPlayerGuiDef> def;
++    CGameDefinitionManager::Get().GetDef("PLAYER_GUI", 1, &def);
+     return *def;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/48/CDefinitionManager_GetDef004858b7_004858b7.cpp b/rebuild/src/compiled/00/48/CDefinitionManager_GetDef004858b7_004858b7.cpp
+index 9629e17ca2..63e3b9666b 100644
+--- a/rebuild/src/compiled/00/48/CDefinitionManager_GetDef004858b7_004858b7.cpp
++++ b/rebuild/src/compiled/00/48/CDefinitionManager_GetDef004858b7_004858b7.cpp
+@@ -1,4 +1,5 @@
+ // CDefinitionManager::GetDef<T>(const CCharString&, long, CDefPointer&) -- GetPDefFromClassIndex @ 0x009ADE10 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false; frame-pointer size TU
++// Leaf: ??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004858B7, oracle length 101 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -15,73 +16,19 @@
+ // pointer is materialised once for both (`add eax,4`), the stored value is forwarded to the
+ // test (re-read in the size TU: `dec [eax] ; cmp [eax],0`) and the def is kept in ecx for the virtual call. Frame pointer and size optimisation from the TU's pragmas. The manifest
+ // label names one instantiation; the def type is opaque. One of 6 bodies of this shape.
+-#include "fable_compiler.h"
++// B_SH_ANIMENTRY (2026-12-22): renamed from the placeholder GetDef_004858b7 to CDefinitionManager::GetDef<CPlayerGuiDef> and compiled from the shared template (engine/CDefinitionManager.h), instantiated here.
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++class CPlayerGuiDef;
+ 
+-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-};
+-
+-struct CDefBase : CDefVirtual, CRefCounted {
+-    void Release()                         // inlined into CDefPointer::operator=
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-    void ReleaseTemporary()                // inlined into ~CDefPointer
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-
+-class CCharString;
+-class CDefClassBase;
+-template <class T> class CDefPointer { public:
+-    CDefBase* m_p;
+-    CDefPointer() { }
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->ReleaseTemporary();
+-    }
+-    FABLE_FORCEINLINE CDefPointer& operator=(const CDefPointer& other)   // forced: the size TU would call it out of line
+-    {
+-        if (m_p != other.m_p) {
+-            if (m_p) {
+-                m_p->Release();
+-                m_p = 0;
+-            }
+-            m_p = other.m_p;
+-            if (m_p)
+-                ++m_p->m_count;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CDefinitionManager { public:
+-    CDefPointer<const CDefClassBase> GetPDefFromClassIndex(const CCharString& name, long index) const;   // 0x009ADE10 ?GetPDefFromClassIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@J@Z (hidden result pointer)
+-    bool GetDef_004858b7(const CCharString& kind, long index, CDefPointer<const CDefClassBase>& out);
+-};
+-
+-bool CDefinitionManager::GetDef_004858b7(const CCharString& kind, long index, CDefPointer<const CDefClassBase>& out)
+-{
+-    if (index <= 0)
+-        return false;
+-    CDefPointer<const CDefClassBase> def = GetPDefFromClassIndex(kind, index);
+-    if (def.m_p) {
+-        out = def;
+-        return true;
+-    }
+-    return false;
+-}
+\ No newline at end of file
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, long, CDefPointer<const CPlayerGuiDef>*) const;
+diff --git a/rebuild/src/compiled/00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70.cpp b/rebuild/src/compiled/00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70.cpp
+index d01a43c4df..e26a7b5941 100644
+--- a/rebuild/src/compiled/00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70.cpp
++++ b/rebuild/src/compiled/00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70.cpp
+@@ -1,5 +1,5 @@
+ // _global::CopyBackward_PairULongAnimationEntry_005e0e70(PairULongAnimationEntry*, PairULongAnimationEntry*, PairULongAnimationEntry*, SRandomAccessIteratorTag, long*) -- SGI __copy_backward over pair<unsigned long, CAnimationEntry>, returns the moved-back result
+-// Leaf: CopyBackward_PairULongAnimationEntry_005e0e70
++// Leaf: ??$__copy_backward@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E0E70, length 144 bytes.
+ // Callees: the shared component map's virtual slot 1 (+0x04, destroy on the last reference); no direct calls.
+ // SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in ecx,
+@@ -11,58 +11,15 @@
+ // CIVCountedPointer::operator=: when the pointers differ, release the old object (`dec [obj+4]`, virtual slot 1 at
+ // zero, store 0), adopt the source's pointer and add a reference. The count lives in the dead `result` argument
+ // slot; the strength-reduced src+0x10/dst+0x10 pointer pair addresses the counted pointer.
+-#include "fable_compiler.h"
+-class CAnimComponentMap { public:                      // intrusively counted: count at +4
+-    virtual void v00();
+-    virtual void Destroy();                      // slot 1 (+0x04)
+-    long m_refCount;                             // +0x04
+-};
+-
+-template <class T>
+-class CIVCountedPointer { public:                       // one word: the counted object
+-    T* Object;
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        T* object = Object;
+-        if (object) {
+-            if (--object->m_refCount == 0)
+-                object->Destroy();
+-            Object = 0;
+-        }
+-    }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            Release();
+-            Object = other.Object;
+-            if (Object)
+-                ++Object->m_refCount;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CDefString { public:                              // Ego_r.pdb: 4 bytes
+-    long TablePos;                               // +0x00
+-};
+-
+-class CAnimationEntry { public:                         // Ego_r.pdb: 16 bytes
+-    long                                 BankIndex;    // +0x00
+-    CDefString                           AnimName;     // +0x04
+-    CDefString                           GroupName;    // +0x08
+-    CIVCountedPointer<CAnimComponentMap> Components;   // +0x0C
+-};
+-
+-struct PairULongAnimationEntry {                 // std::pair<unsigned long, CAnimationEntry>, 20 bytes
+-    unsigned long   first;                       // +0x00
+-    CAnimationEntry second;                      // +0x04
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-PairULongAnimationEntry* __fastcall CopyBackward_PairULongAnimationEntry_005e0e70(PairULongAnimationEntry* first, PairULongAnimationEntry* last, PairULongAnimationEntry* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// B_SH_ANIMENTRY (2026-12-22): renamed to std::__copy_backward over pair<unsigned long, CAnimationEntry>* and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CAnimationEntry.h"
++typedef std::pair<unsigned long, CAnimationEntry> CEntryPair;
++template CEntryPair* __fastcall std::__copy_backward<CEntryPair*, CEntryPair*, int>(CEntryPair*, CEntryPair*, CEntryPair*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/5e/global_UninitCopyPairULongAnimationEntry005e16f0_005e16f0.cpp b/rebuild/src/compiled/00/5e/global_UninitCopyPairULongAnimationEntry005e16f0_005e16f0.cpp
+index 29282f9e84..af30447174 100644
+--- a/rebuild/src/compiled/00/5e/global_UninitCopyPairULongAnimationEntry005e16f0_005e16f0.cpp
++++ b/rebuild/src/compiled/00/5e/global_UninitCopyPairULongAnimationEntry005e16f0_005e16f0.cpp
+@@ -1,5 +1,5 @@
+ // _global::UninitCopy_PairULongAnimationEntry_005e16f0(const std::pair<unsigned long,CAnimationEntry>* first, const std::pair<unsigned long,CAnimationEntry>* last, std::pair<unsigned long,CAnimationEntry>* result, const __false_type&) -- STLport __uninitialized_copy over CAnimationSet's 20-byte {key, CAnimationEntry} map elements: placement-copy, add-ref'ing each entry's component map
+-// Leaf: UninitCopy_PairULongAnimationEntry_005e16f0
++// Leaf: ??$__uninitialized_copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E16F0, length 76 bytes (+ int3 padding), `ret 8`.
+ // Callers: 12 vector/CArray helpers of the CVectorMap<unsigned long, CAnimationEntry> TU (e.g. the allocate-and-copy
+ // @ 0x005E17C0: `malloc(n * 20)`, then this call with `lea` of a dead slot as the tag reference).
+@@ -11,46 +11,14 @@
+ // constructor: the key, BankIndex, the two CDefStrings, then the counted pointer's copy (`p = o.p ; if (p) ++p->count`,
+ // `test ebx,ebx ; mov [edi+4],ebx ; je ; inc [ebx+4]`). The result (eax throughout) is returned.
+ // Label correction: the catalog's `_Copy_impl<NPlayerTargeting::CTargetPoint*,...>` is propagated.
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CIVCountedPointeeBase { public:
+-    virtual void v0();
+-    virtual void Destroy();                     // slot 1 (+0x04)
+-    long m_refCount;                            // +0x04
+-};
+-template<class T> class CIVCountedPointer { public:    // intrusive counted pointer (4 bytes)
+-    T* m_pObject;
+-    FABLE_FORCEINLINE CIVCountedPointer(const CIVCountedPointer& other) : m_pObject(other.m_pObject)
+-    {
+-        if (m_pObject)
+-            ++m_pObject->m_refCount;
+-    }
+-};
+-class CDefString { public: long TablePos; };
+-class CAnimComponentMap : public CIVCountedPointeeBase { public: };
+-
+-class CAnimationEntry { public:                        // PDB layout, 0x10 bytes
+-    long BankIndex;                             // +0x00
+-    CDefString AnimName;                        // +0x04
+-    CDefString GroupName;                       // +0x08
+-    CIVCountedPointer<CAnimComponentMap> Components;    // +0x0c
+-};
+-
+-namespace std {
+-template<class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-}
+-typedef std::pair<unsigned long, CAnimationEntry> CAnimPair;   // 0x14 bytes
+-
+-struct __false_type { __false_type() { } };
+-
+-CAnimPair* __fastcall UninitCopy_PairULongAnimationEntry_005e16f0(const CAnimPair* first, const CAnimPair* last, CAnimPair* result, const __false_type&)
+-{
+-    CAnimPair* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) CAnimPair(*first);
+-    return cur;
+-}
+\ No newline at end of file
++// B_SH_ANIMENTRY (2026-12-22): renamed to std::__uninitialized_copy over pair<unsigned long, CAnimationEntry>* and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CAnimationEntry.h"
++typedef std::pair<unsigned long, CAnimationEntry> CEntryPair;
++template CEntryPair* __fastcall std::__uninitialized_copy<CEntryPair*, CEntryPair*>(CEntryPair*, CEntryPair*, CEntryPair*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/5e/stdvector_Mrangeinsert_005e2c20.cpp b/rebuild/src/compiled/00/5e/stdvector_Mrangeinsert_005e2c20.cpp
+index d73268ace4..57a96a5f96 100644
+--- a/rebuild/src/compiled/00/5e/stdvector_Mrangeinsert_005e2c20.cpp
++++ b/rebuild/src/compiled/00/5e/stdvector_Mrangeinsert_005e2c20.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_range_insert(iterator position, const value_type* first, const value_type* last, const forward_iterator_tag&) -- STLport range insert into the animation bank's vector<pair<unsigned long, CAnimationEntry> >: shift the tail in place when the spare capacity suffices, else reallocate to old + max(old, n) and copy head, range and tail
+-// Leaf: ??$_M_range_insert@
++// Leaf: ??$_M_range_insert@PAU?$pair@KVCAnimationEntry@@@std@@@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@1@00ABUforward_iterator_tag@1@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005E2C20, 480 bytes (0x1E0), thiscall `ret 10h`.
+ // Identity: the 20-byte element (`imul 66666667h ; sar 3`) is pair<unsigned long, CAnimationEntry> (Ego_r.pdb
+ //   CAnimationEntry {long BankIndex; CDefString AnimName; CDefString GroupName; CIVCountedPointer<CAnimComponentMap>
+@@ -15,170 +15,27 @@
+ //   noinline bodies for the four helpers every `__false_type()` / `random_access_iterator_tag()` temporary is homed
+ //   in the first argument slot (although first is still read later), copy() reaching __copy through the inline
+ //   __copy_ptrs with the `(int*)0` distance pushed first, as retail.
+-extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
+-extern "C" void __cdecl free(void* p);                    // 0x00BFEA14
+-inline void* __cdecl operator new(unsigned int, void* where) throw() { return where; }
+-
+-class CDefString { public: long ID; };
+-class CIVCountedPointeeBase { public: virtual ~CIVCountedPointeeBase(); long RefCount; };
+-class CAnimComponentMap : public CIVCountedPointeeBase { };
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Data;
+-    CIVCountedPointer(const CIVCountedPointer& o) : Data(o.Data) { if (Data) ++Data->RefCount; }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& o);
+-    ~CIVCountedPointer();
+-};
+-class CAnimationEntry {
+-public:
+-    long BankIndex;                             // +0x00
+-    CDefString AnimName;                        // +0x04
+-    CDefString GroupName;                       // +0x08
+-    CIVCountedPointer<CAnimComponentMap> Components;   // +0x0c
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() {} };
+-struct forward_iterator_tag { forward_iterator_tag() {} };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-template <class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-
+-template <class T> class allocator {
+-public:
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
+-};
+-template <class V, class T, class A> class _STLP_alloc_proxy : public A {
+-public:
+-    V _M_data;
+-};
+-}
+-
+-typedef std::pair<unsigned long, CAnimationEntry> CAnimationPair;
+-
+-namespace std {
+-__declspec(noinline) CAnimationPair* __fastcall __uninitialized_copy(const CAnimationPair* first,
+-    const CAnimationPair* last, CAnimationPair* result, const __false_type&)   // 0x005E16F0
+-{
+-    CAnimationPair* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-__declspec(noinline) CAnimationPair* __fastcall __copy_backward(CAnimationPair* first, CAnimationPair* last,
+-    CAnimationPair* result, const random_access_iterator_tag&, int*)   // 0x005E0E70
+-{
+-    for (int n = int(last - first); n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+-__declspec(noinline) CAnimationPair* __fastcall __copy(const CAnimationPair* first, const CAnimationPair* last,
+-    CAnimationPair* result, const random_access_iterator_tag&, int*)   // 0x005E18B0
+-{
+-    for (int n = int(last - first); n > 0; --n) {
+-        *result = *first;
+-        ++first;
+-        ++result;
+-    }
+-    return result;
+-}
+-__declspec(noinline) void __fastcall __destroy_aux(CAnimationPair* first, CAnimationPair* last,
+-    const __false_type&)   // 0x00454404 (folded COMDAT)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(&*first);
+-}
+-inline void _Destroy(CAnimationPair* first, CAnimationPair* last) { __destroy_aux(first, last, __false_type()); }
+-inline CAnimationPair* __copy_ptrs(const CAnimationPair* first, const CAnimationPair* last, CAnimationPair* result,
+-                                   const __false_type&)
+-{
+-    return __copy(first, last, result, random_access_iterator_tag(), (int*)0);
+-}
+-inline CAnimationPair* __copy_backward_ptrs(CAnimationPair* first, CAnimationPair* last, CAnimationPair* result,
+-                                            const __false_type&)
+-{
+-    return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
+-}
+-inline CAnimationPair* copy(const CAnimationPair* first, const CAnimationPair* last, CAnimationPair* result)
+-{
+-    return __copy_ptrs(first, last, result, __false_type());
+-}
+-
+-template <class T, class A> class _Vector_base {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T*, T, A> _M_end_of_storage;
+-};
+-
+-template <class T, class A = allocator<T> > class vector : public _Vector_base<T, A> {
+-public:
+-    typedef T* pointer;
+-    typedef T* iterator;
+-    typedef const T* const_pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    public:
+-    protected:
+-    void _M_set(pointer s, pointer f, pointer e)
+-    {
+-        this->_M_start = s;
+-        this->_M_finish = f;
+-        this->_M_end_of_storage._M_data = e;
+-    }
+-    public:
+-    template <class _ForwardIterator>
+-    void _M_range_insert(iterator __position, _ForwardIterator __first, _ForwardIterator __last,
+-                         const forward_iterator_tag&)
+-    {
+-        if (__first != __last) {
+-            size_type __n = size_type(__last - __first);
+-            if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
+-                const size_type __elems_after = this->_M_finish - __position;
+-                pointer __old_finish = this->_M_finish;
+-                if (__elems_after > __n) {
+-                    __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, __false_type());
+-                    this->_M_finish += __n;
+-                    __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
+-                    copy(__first, __last, __position);
+-                }
+-                else {
+-                    _ForwardIterator __mid = __first + __elems_after;
+-                    __uninitialized_copy(__mid, __last, this->_M_finish, __false_type());
+-                    this->_M_finish += __n - __elems_after;
+-                    __uninitialized_copy(__position, __old_finish, this->_M_finish, __false_type());
+-                    this->_M_finish += __elems_after;
+-                    copy(__first, __mid, __position);
+-                }
+-            }
+-            else {
+-                const size_type __old_size = size();
+-                const size_type __len = __old_size + (max)(__old_size, __n);
+-                pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-                pointer __new_finish = __new_start;
+-                __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-                __new_finish = __uninitialized_copy(__first, __last, __new_finish, __false_type());
+-                __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-                _M_clear();
+-                _M_set(__new_start, __new_finish, __new_start + __len);
+-            }
+-        }
+-    }
+-};
+-}
+-
+-template void std::vector<CAnimationPair>::_M_range_insert<const CAnimationPair*>(CAnimationPair*,
+-    const CAnimationPair*, const CAnimationPair*, const std::forward_iterator_tag&);
+\ No newline at end of file
++// B_SH_ANIMENTRY (2026-12-22): renamed to vector<pair<unsigned long, CAnimationEntry> >::_M_range_insert<pair<unsigned long, CAnimationEntry>*> and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone. The STLport helpers are called under the home rows' own names.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
++#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CANIMATIONENTRY_SEAT_ASSIGN_PASS27
++#define FABLE_RETAIL_CANIMATIONENTRY_ASSIGN_SIZE_BODY
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
++#include "rebuild_abi.h"   // at global scope: the DECL opt-in includes it inside namespace std
++#include "stlport/fable_containers.h"
++#include "engine/CAnimationEntry.h"
++
++template void std::vector<std::pair<unsigned long, CAnimationEntry> >::_M_range_insert(std::pair<unsigned long, CAnimationEntry>*,
++    std::pair<unsigned long, CAnimationEntry>*, std::pair<unsigned long, CAnimationEntry>*, const std::forward_iterator_tag&);
+diff --git a/rebuild/src/compiled/00/5e/vectorpairunsignedlongCAnimationEntry_reserve_005e2b30.cpp b/rebuild/src/compiled/00/5e/vectorpairunsignedlongCAnimationEntry_reserve_005e2b30.cpp
+index 83dc586d8f..511df148fc 100644
+--- a/rebuild/src/compiled/00/5e/vectorpairunsignedlongCAnimationEntry_reserve_005e2b30.cpp
++++ b/rebuild/src/compiled/00/5e/vectorpairunsignedlongCAnimationEntry_reserve_005e2b30.cpp
+@@ -1,6 +1,6 @@
+ // vector<pair<unsigned long, CAnimationEntry> >::reserve(unsigned int n) -- STLport vector reserve for the CRC-keyed animation entries: when the capacity is short, copy into a fresh malloc block, destroy and free the old one
++// Leaf: ?reserve@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z
+ // Grade: RELOCATION_MATCH (near-miss retry agent901) -- same-TU auto_inline(off) noinline bodies for __uninitialized_copy and __destroy_aux (tags unnamed) home both __false_type temporaries on n's live argument slot
+-// Leaf: ?reserve@?$vector@U?$pair@KVCAnimationEntry@@@@@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E2B30, 226 bytes (+ padding to 240), `ret 4` (__fastcall).
+ // Callees: 0x00BFEA0E malloc, 0x005E16F0 __uninitialized_copy(first, last, result, __false_type) (landed), 0x00454404
+ //   __destroy_aux(first, last, __false_type) (ICF-shared body; manifest `_Destroy_range<allocator<CFlash>>`), 0x00BFEA14 free.
+@@ -11,134 +11,21 @@
+ //   `__false_type` tag temporaries are homed in n's argument slot (`lea edx,[esp+18h]`) although n is read again for
+ //   _M_set, and tmp is spilled to the `push ecx` frame word across the copy/destroy calls.
+ // Label: catalogued as `std_Vector_Reserve`.
+-#include "fable_compiler.h"
+-#include <stdlib.h>
+-#include <new>
+-class CAnimComponentMap { public:                                 // intrusively counted (CIVCountedPointeeBase): vptr, count at +4
+-    virtual void v00();
+-    virtual void Delete();                                 // slot 1 (+0x04): destroy on the last reference
+-    long IVRefCount;                                       // +0x04
+-};
+-
+-template <class T> class CIVCountedPointer { public:              // one word: the intrusively counted object
+-    T* Object;
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        T* object = Object;
+-        if (object) {
+-            if (--object->IVRefCount == 0)
+-                object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    ~CIVCountedPointer() { Release(); }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            Release();
+-            Object = other.Object;
+-            if (Object)
+-                ++Object->IVRefCount;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CDefString { public:                                        // one word: the def string table position
+-    long TablePos;                                         // +0x00
+-};
+-
+-class CAnimationEntry { public:                                   // Ego_r.pdb, 0x10 bytes
+-    long                                 BankIndex;        // +0x00
+-    CDefString                           AnimName;         // +0x04
+-    CDefString                           GroupName;        // +0x08
+-    CIVCountedPointer<CAnimComponentMap> Components;       // +0x0c
+-};
+-
+-template <class T1, class T2> struct pair {                // STLport pair: explicit memberwise copy constructor
+-    T1 first;
+-    T2 second;
+-    pair(const pair& other) : first(other.first), second(other.second) { }
+-};
+-typedef pair<unsigned long, CAnimationEntry> SAnimationEntryPair;   // 0x14 bytes: CRC key + entry
+-
+-template <class K, class V> class CKeyPairCompareLess { public:   // empty, passed by value
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
+-};
+-typedef CKeyPairCompareLess<unsigned long, CAnimationEntry> TAnimationEntryLess;
+-
+-struct __false_type { __false_type() { } };                // user constructor: no zero store into the tag byte
+-
+-// Same-TU stand-ins for the out-of-line /Gr callees (GOTCHAS empty-tag rule): real bodies, never inlined, the tag
+-// parameter unnamed -- VC7.1 then homes both __false_type temporaries on n's argument slot as retail.
+-#pragma auto_inline(off)
+-__declspec(noinline) SAnimationEntryPair* __fastcall __uninitialized_copy(SAnimationEntryPair* first, SAnimationEntryPair* last, SAnimationEntryPair* result, const __false_type&)   // 0x005E16F0
+-{
+-    for (; first != last; ++first, ++result)
+-        new (result) SAnimationEntryPair(*first);
+-    return result;
+-}
+-__declspec(noinline) void __fastcall __destroy_aux(SAnimationEntryPair* first, SAnimationEntryPair* last, const __false_type&)   // 0x00454404
+-{
+-    for (; first != last; ++first)
+-        first->~SAnimationEntryPair();
+-}
+-#pragma auto_inline(on)
+-
+-template <class T> struct allocator {                      // STLport allocator over malloc / free
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
+-};
+-
+-template <class T> inline void _Destroy(T* first, T* last)
+-{
+-    __destroy_aux(first, last, __false_type());
+-}
+-
+-template <class T> struct vector {                         // STLport vector: {start, finish, end of storage}
+-    T* _M_start;                                           // +0x00
+-    T* _M_finish;                                          // +0x04
+-    T* _M_end_of_storage;                                  // +0x08
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-    unsigned int capacity() const { return unsigned int(_M_end_of_storage - _M_start); }
+-    T* _M_allocate_and_copy(unsigned int n, T* first, T* last)
+-    {
+-        T* result = allocator<T>().allocate(n);
+-        __uninitialized_copy(first, last, result, __false_type());
+-        return result;
+-    }
+-    void _M_clear()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        allocator<T>().deallocate(_M_start, _M_end_of_storage - _M_start);
+-    }
+-    void _M_set(T* s, T* f, T* e)
+-    {
+-        _M_start = s;
+-        _M_finish = f;
+-        _M_end_of_storage = e;
+-    }
+-    void reserve(unsigned int n);
+-};
+-
+-template <class T> void vector<T>::reserve(unsigned int n)
+-{
+-    if (capacity() < n) {
+-        const unsigned int old_size = size();
+-        T* tmp;
+-        if (_M_start) {
+-            tmp = _M_allocate_and_copy(n, _M_start, _M_finish);
+-            _M_clear();
+-        }
+-        else
+-            tmp = allocator<T>().allocate(n);
+-        _M_set(tmp, tmp + old_size, tmp + n);
+-    }
+-}
+-
+-template struct vector<SAnimationEntryPair>;
+\ No newline at end of file
++// B_SH_ANIMENTRY (2026-12-22): renamed to vector<pair<unsigned long, CAnimationEntry> >::reserve and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone. 0x00454404 is called under its own name.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_ULONG_CANIMATIONENTRY_SIZE_BODY
++#define FABLE_RETAIL_CANIMATIONENTRY_DTOR_DECL
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CAnimationEntry.h"
++
++template void std::vector<std::pair<unsigned long, CAnimationEntry> >::reserve(unsigned int);
+diff --git a/rebuild/src/compiled/00/74/CDefinitionManager_GetDef00749ac0_00749ac0.cpp b/rebuild/src/compiled/00/74/CDefinitionManager_GetDef00749ac0_00749ac0.cpp
+index 4a34b97a7a..aecfb135f5 100644
+--- a/rebuild/src/compiled/00/74/CDefinitionManager_GetDef00749ac0_00749ac0.cpp
++++ b/rebuild/src/compiled/00/74/CDefinitionManager_GetDef00749ac0_00749ac0.cpp
+@@ -1,4 +1,5 @@
+ // CDefinitionManager::GetDef<T>(long, CDefPointer&) -- GetPDefFromGlobalIndex @ 0x009AD9E0 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false
++// Leaf: ??$GetDef@VCThingNoiseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingNoiseDef@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00749AC0, oracle length 108 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -15,68 +16,17 @@
+ // pointer is materialised once for both (`add eax,4`), the stored value is forwarded to the
+ // test and the def is kept in ecx for the virtual call. The manifest
+ // label names one instantiation; the def type is opaque. One of 46 bodies of this shape.
+-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
++// B_SH_ANIMENTRY (2026-12-22): renamed from the placeholder GetDef_00749ac0 to CDefinitionManager::GetDef<CThingNoiseDef> and compiled from the shared template (engine/CDefinitionManager.h), instantiated here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
+ 
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-};
++class CThingNoiseDef;
+ 
+-struct CDefBase : CDefVirtual, CRefCounted {
+-    void Release()                         // inlined into CDefPointer::operator=
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-    void ReleaseTemporary()                // inlined into ~CDefPointer
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-
+-class CDefClassBase;
+-template <class T> class CDefPointer { public:
+-    CDefBase* m_p;
+-    CDefPointer() { }
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->ReleaseTemporary();
+-    }
+-    CDefPointer& operator=(const CDefPointer& other)   // inlined by the speed TU
+-    {
+-        if (m_p != other.m_p) {
+-            if (m_p) {
+-                m_p->Release();
+-                m_p = 0;
+-            }
+-            m_p = other.m_p;
+-            if (m_p)
+-                ++m_p->m_count;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CDefinitionManager { public:
+-    CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (hidden result pointer)
+-    bool GetDef_00749ac0(long index, CDefPointer<const CDefClassBase>& out);
+-};
+-
+-bool CDefinitionManager::GetDef_00749ac0(long index, CDefPointer<const CDefClassBase>& out)
+-{
+-    if (index <= 0)
+-        return false;
+-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+-    if (def.m_p) {
+-        out = def;
+-        return true;
+-    }
+-    return false;
+-}
+\ No newline at end of file
++template bool CDefinitionManager::GetDef<CThingNoiseDef>(long, CDefPointer<const CThingNoiseDef>*) const;
+diff --git a/rebuild/src/compiled/00/74/CTCNoise_OnCreate_007498e0.cpp b/rebuild/src/compiled/00/74/CTCNoise_OnCreate_007498e0.cpp
+index 4fe5592e26..8188a42e8e 100644
+--- a/rebuild/src/compiled/00/74/CTCNoise_OnCreate_007498e0.cpp
++++ b/rebuild/src/compiled/00/74/CTCNoise_OnCreate_007498e0.cpp
+@@ -14,82 +14,42 @@
+ // Shape: a zeroed local CDefPointer filled by GetDef, its object taken into a pointer local and released by hand at the end
+ // (`test ebp ; dec [ebp+4] ; jne`, no clear); the implicit
+ // CTCNoiseDef operator= (base operator= then the three member copies); `switch` with case 0 / case 1.
+-class CThing { public:
+-    unsigned char _pad00[0x8c];
+-    unsigned short DefIndex;                    // +0x8c
+-};
+-class CDefClassBase { public:
+-    virtual void Destroy();
+-    virtual void Release();                     // slot 1
+-    long RefCount;                              // +0x04
+-    unsigned char _pad08[0x28 - 0x08];
+-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
+-};
+-class CTCNoiseDef : public CDefClassBase { public:            // 0x34
+-    long  Type;                                 // +0x28 ENoiseType
+-    float LifeTime;                             // +0x2c (seconds)
+-    float DistanceCanBeHeardFrom;               // +0x30
+-};
+-class CThingNoiseDef : public CDefClassBase { public:
+-    unsigned char _pad28[0x70 - 0x28];
+-    CTCNoiseDef Noise;                          // +0x70 (PDB +0x74)
+-};
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer() : Object(0) { }
+-    T* operator->() const { return Object; }
+-};
+-class CDefinitionManager { public:
+-    bool GetDef(long globalIndex, CDefPointer<CThingNoiseDef>* out) const;   // 0x00749AC0
+-};
+-void* FindDef_CDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-__declspec(noinline) bool CDefinitionManager::GetDef(long globalIndex, CDefPointer<CThingNoiseDef>* out) const
+-{
+-    void* def = FindDef_CDefinitionManager_GetDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-struct CIntelligentPointerConstThing {
+-    virtual void v00();
+-    const CThing* m_pItem;
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
+-class CTCBase { public:                         // the component base (members this row reads)
+-    virtual void v00();
+-    CThing* ParentThing;                        // +0x04
+-    bool ToBeRemoved;                           // +0x08
+-    bool IsInGlobalUpdateTCs;                   // +0x09
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
+-    const CMainGameComponent& PeekComponent() const;   // 0x00686D60 Ego_r.pdb ?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ
+-};
+-class CTCNoise : public CTCBase { public:
+-    CTCNoiseDef Definition;                     // +0x0c
+-    long  LifeTimer;                            // +0x40
+-    float DistanceCanBeHeardFrom;               // +0x44
+-    CIntelligentPointerConstThing Creator;      // +0x48
+-public:
+-    virtual void OnCreate();
+-};
++// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00749AC0 is called under the home row's own name.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_HEARING
++#define FABLE_RETAIL_CTHINGNOISEDEF_VIRTUAL_MODEL
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE_COMPONENT
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCNOISEDEF_IMPLICIT_ASSIGN
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCNoiseDef.h"
++#include "engine/CThingNoiseDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CTCNoise.h"
+ 
+ void CTCNoise::OnCreate()
+ {
+-    CDefPointer<CThingNoiseDef> def;
+-    GetDefinitionManager().GetDef(ParentThing->DefIndex, &def);
+-    CThingNoiseDef* noiseDef = def.Object;
+-    Definition = noiseDef->Noise;
++    CDefPointer<const CThingNoiseDef> def;
++    GetDefinitionManager().GetDef(ParentThing->GetDefGlobalIndex(), &def);
++    Definition = def->Noise;
+     DistanceCanBeHeardFrom = Definition.DistanceCanBeHeardFrom;
+     switch (Definition.Type) {
+     case 0:
+@@ -99,6 +59,4 @@ void CTCNoise::OnCreate()
+         LifeTimer = 5;
+         break;
+     }
+-    if (noiseDef && --noiseDef->RefCount == 0)
+-        noiseDef->Release();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7c/CDefinitionManager_GetDef007cd760_007cd760.cpp b/rebuild/src/compiled/00/7c/CDefinitionManager_GetDef007cd760_007cd760.cpp
+index 99f49ef103..f16d15a59f 100644
+--- a/rebuild/src/compiled/00/7c/CDefinitionManager_GetDef007cd760_007cd760.cpp
++++ b/rebuild/src/compiled/00/7c/CDefinitionManager_GetDef007cd760_007cd760.cpp
+@@ -1,4 +1,5 @@
+ // CDefinitionManager::GetDef<T>(long, CDefPointer&) -- GetPDefFromGlobalIndex @ 0x009AD9E0 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false
++// Leaf: ??$GetDef@VCSpecialAbilitiesMultiStrikeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CD760, oracle length 108 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -15,68 +16,17 @@
+ // pointer is materialised once for both (`add eax,4`), the stored value is forwarded to the
+ // test and the def is kept in ecx for the virtual call. The manifest
+ // label names one instantiation; the def type is opaque. One of 46 bodies of this shape.
+-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
++// B_SH_ANIMENTRY (2026-12-22): renamed from the placeholder GetDef_007cd760 to CDefinitionManager::GetDef<CSpecialAbilitiesMultiStrikeDef> and compiled from the shared template (engine/CDefinitionManager.h), instantiated here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
+ 
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-};
++class CSpecialAbilitiesMultiStrikeDef;
+ 
+-struct CDefBase : CDefVirtual, CRefCounted {
+-    void Release()                         // inlined into CDefPointer::operator=
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-    void ReleaseTemporary()                // inlined into ~CDefPointer
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-
+-class CDefClassBase;
+-template <class T> class CDefPointer { public:
+-    CDefBase* m_p;
+-    CDefPointer() { }
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->ReleaseTemporary();
+-    }
+-    CDefPointer& operator=(const CDefPointer& other)   // inlined by the speed TU
+-    {
+-        if (m_p != other.m_p) {
+-            if (m_p) {
+-                m_p->Release();
+-                m_p = 0;
+-            }
+-            m_p = other.m_p;
+-            if (m_p)
+-                ++m_p->m_count;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CDefinitionManager { public:
+-    CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (hidden result pointer)
+-    bool GetDef_007cd760(long index, CDefPointer<const CDefClassBase>& out);
+-};
+-
+-bool CDefinitionManager::GetDef_007cd760(long index, CDefPointer<const CDefClassBase>& out)
+-{
+-    if (index <= 0)
+-        return false;
+-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+-    if (def.m_p) {
+-        out = def;
+-        return true;
+-    }
+-    return false;
+-}
+\ No newline at end of file
++template bool CDefinitionManager::GetDef<CSpecialAbilitiesMultiStrikeDef>(long, CDefPointer<const CSpecialAbilitiesMultiStrikeDef>*) const;
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_CCreatureActionCastStrengthMultiStrikeProper_008e6bb0.cpp b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_CCreatureActionCastStrengthMultiStrikeProper_008e6bb0.cpp
+index a82676bd9a..b7b669e673 100644
+--- a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_CCreatureActionCastStrengthMultiStrikeProper_008e6bb0.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_CCreatureActionCastStrengthMultiStrikeProper_008e6bb0.cpp
+@@ -1,5 +1,5 @@
+ // CCreatureAction_CastStrengthMultiStrikeProper::CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase*, CThing*, long) -- targeted form: base CCombatActionBase(owner, target, 150, zeroed sound), SpellLevel, then the animation named by SPECIAL_ABILITIES_MULTI_STRIKE_DEF's Animations[SpellLevel - 1]
+-// Leaf: ??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z
++// Leaf: ??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@AAVCThingCreatureBase@@0J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E6BB0, length 215 bytes (+ int3 padding), `ret 0Ch`. Vtable 0x012877A4.
+ // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&) 0x00857F30, CCharString ctor
+ // 0x0099EBF0 / dtor 0x0099EAE0 ("SPECIAL_ABILITIES_MULTI_STRIKE_DEF" @ 0x01235A9C), CGameDefinitionManager::Get() 0x0044C6B0 (twice),
+@@ -8,98 +8,52 @@
+ // Shape: as CCreatureAction_CastStrengthMultiStrikeProper::Initialise 0x008E6690 (named def-name block, function-scope CDefPointer);
+ // the GetString result is a temporary argument of SetCombatAnimation; Animations[SpellLevel - 1] reads `[def+level*4+4Ch]`.
+ // Layout: SpellLevel at retail +0x114 (PDB +0x12c); Animations (CDefString[4]) at def +0x50 (Ego_r.pdb).
+-class CTCBase;
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-
+-class CDefString { public: long Index; };
+-
+-class CDefStringTable { public:
+-    CCharString GetString(long index) const;     // 0x009D49B0 Ego_r/FableWin ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (agentNF16)
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)        // 0x013CA828
+-
+-class CSpecialAbilitiesMultiStrikeDef { public:
+-    virtual void v00();
+-    virtual void Release();                     // slot 1 (+4): destroys the def when the last reference goes
+-    long          RefCount;                     // +0x04
+-    unsigned char _pad08[0x40 - 0x08];
+-    CDefString    Sounds[4];                    // +0x40
+-    CDefString    Animations[4];                // +0x50
+-};
+-
+-struct CDefPointerMultiStrike {                 // CDefPointer<const CSpecialAbilitiesMultiStrikeDef>
+-    CSpecialAbilitiesMultiStrikeDef* Object;
+-    CDefPointerMultiStrike() : Object(0) { }
+-    ~CDefPointerMultiStrike()
+-    {
+-        if (Object && --Object->RefCount == 0)
+-            Object->Release();
+-    }
+-    CSpecialAbilitiesMultiStrikeDef* operator->() const { return Object; }
+-};
+-
+-class CDefinitionManager { public:
+-    long GetGlobalIndexFromClassIndex(CCharString const&a0, long a1) const;   // 0x009AD390 (Ego_r.pdb ?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z)
+-};
+-class CGameDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();                      // 0x0044C6B0
+-    bool GetDef(long index, CDefPointerMultiStrike* out);                 // 0x007CD760
+-};
+-void* FindDef_CGameDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-__declspec(noinline) bool CGameDefinitionManager::GetDef(long index, CDefPointerMultiStrike* out)
++// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x007CD760 is called under the home row's own name. The constructor takes references, as in both PDBs.
++#define FABLE_RETAIL_JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
++#define FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKEPROPER_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKEPROPER_CTORS
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CSpecialAbilitiesMultiStrikeDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CSoundPair.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureAction_CastStrengthMultiStrikeProper.h"
++
++CCreatureAction_CastStrengthMultiStrikeProper::CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase& creature, CThingCreatureBase& target, long spell_level)
++    : CCombatActionBase(creature, target, 150, CSoundPair())
++    , SpellLevel(spell_level)
+ {
+-    void* def = FindDef_CGameDefinitionManager_GetDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-class CThingCreatureBase;
+-class CThing;
+-class CSoundPair { public:                             // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-class CCombatActionBase { public:                      // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, long actionCode, const CSoundPair& sound);                     // 0x00858030
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);     // 0x00857F30
+-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+-};
+-
+-class CCreatureAction_CastStrengthMultiStrikeProper : public CCombatActionBase { public:   // vtable 0x012877A4
+-    long SpellLevel;                            // +0x114 (PDB +0x12c)
+-    virtual void v00();
+-    CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase* owner, CThing* target, long spellLevel);
+-    CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase* owner, long spellLevel);
+-};
+-
+-CCreatureAction_CastStrengthMultiStrikeProper::CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase* owner, CThing* target, long spellLevel)
+-    : CCombatActionBase(owner, target, 150, CSoundPair())
+-    , SpellLevel(spellLevel)
+-{
+-    CDefPointerMultiStrike def;
+-    long index;
+-    {
+-        CCharString name("SPECIAL_ABILITIES_MULTI_STRIKE_DEF");
+-        index = ((CDefinitionManager*)&(CGameDefinitionManager::Get()))->GetGlobalIndexFromClassIndex(name, 1);
+-    }
++    CDefPointer<const CSpecialAbilitiesMultiStrikeDef> def;
++    long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("SPECIAL_ABILITIES_MULTI_STRIKE_DEF", 1);
+     CGameDefinitionManager::Get().GetDef(index, &def);
+-    {
+-        CCharString animation = GDefStringTable.GetString((def->Animations[SpellLevel - 1]).Index);
+-        SetCombatAnimation(animation);
+-    }
+-}
+\ No newline at end of file
++    SetCombatAnimation(def->Animations[SpellLevel].GetString());
++}
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_CCreatureActionCastStrengthMultiStrikeProper_008e6c90.cpp b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_CCreatureActionCastStrengthMultiStrikeProper_008e6c90.cpp
+index d07139759f..73adc412e9 100644
+--- a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_CCreatureActionCastStrengthMultiStrikeProper_008e6c90.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_CCreatureActionCastStrengthMultiStrikeProper_008e6c90.cpp
+@@ -1,5 +1,5 @@
+ // CCreatureAction_CastStrengthMultiStrikeProper::CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase*, long) -- untargeted form: base CCombatActionBase(owner, 150, zeroed sound), SpellLevel, then the animation named by SPECIAL_ABILITIES_MULTI_STRIKE_DEF's Animations[SpellLevel - 1]
+-// Leaf: ??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@PAVCThingCreatureBase@@J@Z
++// Leaf: ??0CCreatureAction_CastStrengthMultiStrikeProper@@QAE@AAVCThingCreatureBase@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E6C90, length 210 bytes, `ret 8`. Vtable 0x012877A4.
+ // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030, CCharString ctor
+ // 0x0099EBF0 / dtor 0x0099EAE0 ("SPECIAL_ABILITIES_MULTI_STRIKE_DEF" @ 0x01235A9C), CGameDefinitionManager::Get() 0x0044C6B0 (twice),
+@@ -8,99 +8,52 @@
+ // Shape: as CCreatureAction_CastStrengthMultiStrikeProper::Initialise 0x008E6690 (named def-name block, function-scope CDefPointer);
+ // the GetString result is a temporary argument of SetCombatAnimation; Animations[SpellLevel - 1] reads `[def+level*4+4Ch]`.
+ // Layout: SpellLevel at retail +0x114 (PDB +0x12c); Animations (CDefString[4]) at def +0x50 (Ego_r.pdb).
+-class CTCBase;
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-
+-class CDefString { public: long Index; };
+-
+-class CDefStringTable { public:
+-    CCharString GetString(long index) const;     // 0x009D49B0 Ego_r/FableWin ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (agentNF16)
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)        // 0x013CA828
+-
+-class CSpecialAbilitiesMultiStrikeDef { public:
+-    virtual void v00();
+-    virtual void Release();                     // slot 1 (+4): destroys the def when the last reference goes
+-    long          RefCount;                     // +0x04
+-    unsigned char _pad08[0x40 - 0x08];
+-    CDefString    Sounds[4];                    // +0x40
+-    CDefString    Animations[4];                // +0x50
+-};
+-
+-struct CDefPointerMultiStrike {                 // CDefPointer<const CSpecialAbilitiesMultiStrikeDef>
+-    CSpecialAbilitiesMultiStrikeDef* Object;
+-    CDefPointerMultiStrike() : Object(0) { }
+-    ~CDefPointerMultiStrike()
+-    {
+-        if (Object && --Object->RefCount == 0)
+-            Object->Release();
+-    }
+-    CSpecialAbilitiesMultiStrikeDef* operator->() const { return Object; }
+-};
+-
+-class CDefinitionManager { public:
+-    long GetGlobalIndexFromClassIndex(CCharString const&a0, long a1) const;   // 0x009AD390 (Ego_r.pdb ?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z)
+-};
+-class CGameDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();                      // 0x0044C6B0
+-    bool GetDef(long index, CDefPointerMultiStrike* out);                 // 0x007CD760
+-};
+-void* FindDef_CGameDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-__declspec(noinline) bool CGameDefinitionManager::GetDef(long index, CDefPointerMultiStrike* out)
++// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x007CD760 is called under the home row's own name. The constructor takes references, as in both PDBs.
++#define FABLE_RETAIL_JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
++#define FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKEPROPER_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKEPROPER_CTORS
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CSpecialAbilitiesMultiStrikeDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CSoundPair.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureAction_CastStrengthMultiStrikeProper.h"
++
++CCreatureAction_CastStrengthMultiStrikeProper::CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase& creature, long spell_level)
++    : CCombatActionBase(creature, 150, CSoundPair())
++    , SpellLevel(spell_level)
+ {
+-    void* def = FindDef_CGameDefinitionManager_GetDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-class CThingCreatureBase;
+-class CThing;
+-class CSoundPair { public:                             // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-class CCombatActionBase { public:                      // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);                     // 0x00858030
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);     // 0x00857F30
+-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+-};
+-
+-class CCreatureAction_CastStrengthMultiStrikeProper : public CCombatActionBase { public:   // vtable 0x012877A4
+-    long SpellLevel;                            // +0x114 (PDB +0x12c)
+-    virtual void v00();
+-    CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase* owner, CThing* target, long spellLevel);
+-    CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase* owner, long spellLevel);
+-};
+-
+-CCreatureAction_CastStrengthMultiStrikeProper::CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase* owner, long spellLevel)
+-    : CCombatActionBase(*owner, 150, CSoundPair())
+-    , SpellLevel(spellLevel)
+-{
+-    CDefPointerMultiStrike def;
+-    long index;
+-    {
+-        CCharString name("SPECIAL_ABILITIES_MULTI_STRIKE_DEF");
+-        index = ((CDefinitionManager*)&(CGameDefinitionManager::Get()))->GetGlobalIndexFromClassIndex(name, 1);
+-    }
++    CDefPointer<const CSpecialAbilitiesMultiStrikeDef> def;
++    long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("SPECIAL_ABILITIES_MULTI_STRIKE_DEF", 1);
+     CGameDefinitionManager::Get().GetDef(index, &def);
+-    {
+-        CCharString animation = GDefStringTable.GetString((def->Animations[SpellLevel - 1]).Index);
+-        SetCombatAnimation(animation);
+-    }
+-}
+\ No newline at end of file
++    SetCombatAnimation(def->Animations[SpellLevel].GetString());
++}
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_Initialise_008e6690.cpp b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_Initialise_008e6690.cpp
+index 1ba95aab66..c5672e1290 100644
+--- a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_Initialise_008e6690.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_Initialise_008e6690.cpp
+@@ -11,102 +11,50 @@
+ // Shape: the def-name string is a named local in its own block (as the landed CTCHeroStats::OnInitialActivate 0x0057D1A4); the
+ // def pointer is a function-scope local released at the end (refcount at +4); Sounds[SpellLevel - 1] reads `[def+level*4+3Ch]`.
+ // Layout: SpellLevel at retail +0x114 (PDB +0x12c); CSpecialAbilitiesMultiStrikeDef Sounds (CDefString[4]) at +0x40 (Ego_r.pdb).
+-class CTCBase;
+-
++// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x007CD760 is called under the home row's own name.
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCSOUNDPLAYER
++#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER
++#define FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKEPROPER_VIRTUAL_MODEL
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#include "fable_string.h"
+ #include "engine/CThing.h"
+-
+-class CDefString { public: long Index; };
+-
+-class CDefStringTable { public:
+-    CCharString GetString(long index) const;     // 0x009D49B0 Ego_r/FableWin ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (agentNF16)
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)        // 0x013CA828
+-
+-class CSpecialAbilitiesMultiStrikeDef { public:
+-    virtual void v00();
+-    virtual void Release();                     // slot 1 (+4): destroys the def when the last reference goes
+-    long          RefCount;                     // +0x04
+-    unsigned char _pad08[0x40 - 0x08];
+-    CDefString    Sounds[4];                    // +0x40
+-    CDefString    Animations[4];                // +0x50
+-};
+-
+-struct CDefPointerMultiStrike {                 // CDefPointer<const CSpecialAbilitiesMultiStrikeDef>
+-    CSpecialAbilitiesMultiStrikeDef* Object;
+-    CDefPointerMultiStrike() : Object(0) { }
+-    ~CDefPointerMultiStrike()
+-    {
+-        if (Object && --Object->RefCount == 0)
+-            Object->Release();
+-    }
+-    CSpecialAbilitiesMultiStrikeDef* operator->() const { return Object; }
+-};
+-
+-class CDefinitionManager { public:
+-    long GetGlobalIndexFromClassIndex(CCharString const&a0, long a1) const;   // 0x009AD390 (Ego_r.pdb ?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z)
+-};
+-class CGameDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();                      // 0x0044C6B0
+-    bool GetDef(long index, CDefPointerMultiStrike* out);                 // 0x007CD760
+-};
+-void* FindDef_CGameDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-__declspec(noinline) bool CGameDefinitionManager::GetDef(long index, CDefPointerMultiStrike* out)
+-{
+-    void* def = FindDef_CGameDefinitionManager_GetDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-class CTCSoundPlayer { public:
+-    unsigned long PlayAttachedCriteria(CCharString const&a0, bool a1, bool a2, bool a3, long a4);   // 0x0066BD00 (Ego_r.pdb ?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z)
+-};
+-#pragma auto_inline(on)
+-
+-struct CTCSound {                               // the interface-0x10 component
+-};
+-
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-class CCombatActionBase {
+-public:
+-    virtual void Initialise();                  // 0x00857520
+-    unsigned char           _pad04[4];
+-    CIntelligentPointer<CThing> PCreature;          // +0x08
+-    unsigned char           _pad10[0x114 - 0x10];
+-};
+-
+-class CCreatureAction_CastStrengthMultiStrikeProper : public CCombatActionBase {
+-public:
+-    long SpellLevel;                            // +0x114 (PDB +0x12c)
+-    virtual void Initialise();
+-};
++#include "engine/CThingBaseDef.h"
++#include "engine/CSpecialAbilitiesMultiStrikeDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCSoundPlayer.h"
++#include "engine/CCreatureAction_CastStrengthMultiStrikeProper.h"
+ 
+ void CCreatureAction_CastStrengthMultiStrikeProper::Initialise()
+ {
+-    CDefPointerMultiStrike def;
+-    long index;
+-    {
+-        CCharString name("SPECIAL_ABILITIES_MULTI_STRIKE_DEF");
+-        index = ((CDefinitionManager*)&(CGameDefinitionManager::Get()))->GetGlobalIndexFromClassIndex(name, 1);
+-    }
++    CDefPointer<const CSpecialAbilitiesMultiStrikeDef> def;
++    long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("SPECIAL_ABILITIES_MULTI_STRIKE_DEF", 1);
+     CGameDefinitionManager::Get().GetDef(index, &def);
+-    CTCSound* sound;
+-    if (PCreature.Get()->GetTC(TCI_SOUND_PLAYER, &sound)) {
+-        CCharString soundName = GDefStringTable.GetString((def->Sounds[SpellLevel - 1]).Index);
+-        ((CTCSoundPlayer*)sound)->PlayAttachedCriteria(soundName, 1, 0, 0, -1);
+-    }
++    CTCSoundPlayer* sound_player;
++    if (PCreature->GetTC(&sound_player))
++        sound_player->PlayAttachedCriteria(def->Sounds[SpellLevel].GetString(), true, false, false, -1);
+     CCombatActionBase::Initialise();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncSampleData_scalardeletingdestructor_00a440f0.cpp b/rebuild/src/compiled/00/a4/CLipSyncSampleData_scalardeletingdestructor_00a440f0.cpp
+index a3b5c4f00c..bba83eba9b 100644
+--- a/rebuild/src/compiled/00/a4/CLipSyncSampleData_scalardeletingdestructor_00a440f0.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncSampleData_scalardeletingdestructor_00a440f0.cpp
+@@ -14,35 +14,15 @@
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+ void operator delete(void* block);                      // 0x00BFE9BC
+ 
+-#include "engine/CArray.h"
+-
+-class CLipSyncPhoneme {                               // 12 bytes, led by a CCharString
+-public:
+-    unsigned char Data[0xC];
+-    ~CLipSyncPhoneme();
+-};
+-class CLipSyncFrameData {                             // 12 bytes in retail (Ego_r.pdb: one CArray<CLipSyncPhoneme> Phonemes)
+-public:
+-    CArray<CLipSyncPhoneme> Phonemes;
+-};
+-class CLipSyncSampleData {                            // 0x10 bytes in retail
+-public:
+-    CArray<CLipSyncFrameData> FrameData;               // +0x0
+-    float FramesPerSecond;                              // +0xC
+-};
+-
+-// Same-TU stand-in for the out-of-line __destroy_aux 0x00A43F80: a plain function above the caller under auto_inline(off)
+-// that never touches the tag, so VC7.1 homes the empty tag temporary on the live flags slot as retail does (a declared-only
+-// callee opens a `push ecx` frame word; a template stand-in is inlined despite the pragma -- GOTCHAS 2026-10-20).
+-namespace std {
+-#pragma auto_inline(off)
+-void __fastcall __destroy_aux(CLipSyncFrameData* __first, CLipSyncFrameData* __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(__first);
+-}
+-#pragma auto_inline(on)
+-}
++// The out-of-line __destroy_aux 0x00A43F80 is the shared STLport template (fable_containers.h, FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL):
++// its body stays visible, so VC7.1 homes the empty tag temporary on the live flags slot as retail does.
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#include "fable_string.h"
++#include "engine/CLipSyncSampleData.h"
+ 
+ // The CCountedPointer<CLipSyncSampleData> deleter (retail 0x00A44130): the delete that emits the COMDAT.
+-void __fastcall DeleteLipSyncSampleData_00a440f0(CLipSyncSampleData* p) { delete p; }
+\ No newline at end of file
++void __fastcall DeleteLipSyncSampleData_00a440f0(CLipSyncSampleData* p) { delete p; }
+diff --git a/rebuild/src/compiled/00/a4/global_DestroyStringRecordVector00a43f80_00a43f80.cpp b/rebuild/src/compiled/00/a4/global_DestroyStringRecordVector00a43f80_00a43f80.cpp
+index 1e394c1ee3..c1e3b541fb 100644
+--- a/rebuild/src/compiled/00/a4/global_DestroyStringRecordVector00a43f80_00a43f80.cpp
++++ b/rebuild/src/compiled/00/a4/global_DestroyStringRecordVector00a43f80_00a43f80.cpp
+@@ -1,5 +1,5 @@
+-// _global::Destroy_StringRecordVector_00a43f80(SStringRecordVector_00a43f80* first, SStringRecordVector_00a43f80* last, const __false_type&) -- STLport __destroy_aux<vector<T>*> (T = 12-byte record led by a CCharString): run each vector's destructor on [first, last) (destroy its elements, free the storage)
+-// Leaf: Destroy_StringRecordVector_00a43f80
++// std::__destroy_aux<CLipSyncFrameData*>(CLipSyncFrameData* first, CLipSyncFrameData* last, const __false_type&) -- STLport __destroy_aux<vector<T>*> (T = 12-byte record led by a CCharString): run each vector's destructor on [first, last) (destroy its elements, free the storage)
++// Leaf: ??$__destroy_aux@PAVCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A43F80, length 75 bytes (+5 int3 pad), `ret 4`.
+ // Callers: twelve sites -- the vector<vector<T> > destructors / erase / resize paths at 0x00A43FF0.., 0x00A44130,
+ //   0x00A495F0, 0x00A4AE00, 0x00A4AF00, 0x00A4B160 (`lea eax,[esp+N] ; push eax` = the empty tag by reference).
+@@ -11,41 +11,13 @@
+ // Shape: `__fastcall` (first in ecx -> edi, last in edx -> ebp, the tag reference on the stack). Each vector's destructor
+ //   is inlined: `_Destroy(_M_start, _M_finish)` (finish in ebx, start in esi; the record's implicit destructor is the
+ //   CCharString call on `this`), then ~_Vector_base's deallocate as a null-tested free of the re-read start.
+-extern "C" void __cdecl free(void* block);      // 0x00BFEA14
+-
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+-
+-class CCharString { public:
+-    void* m_pStringData;                        // +0x00
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-
+-struct SStringRecord12_00a43f80 {               // 12 bytes
+-    CCharString m_name;                         // +0x00
+-    long        m_4;                            // +0x04
+-    long        m_8;                            // +0x08
+-};
+-
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-template <class T> inline void _Destroy(T* first, T* last)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(first);
+-}
+-
+-template <class T> struct _Vector_base {        // retail 12-byte STLport vector base
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    ~_Vector_base() { if (_M_start) free(_M_start); }   // _M_end_of_storage.deallocate(_M_start, n)
+-};
+-
+-struct SStringRecordVector_00a43f80 : _Vector_base<SStringRecord12_00a43f80> {   // std::vector<SStringRecord12>
+-    ~SStringRecordVector_00a43f80() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-
+-void __fastcall Destroy_StringRecordVector_00a43f80(SStringRecordVector_00a43f80* first, SStringRecordVector_00a43f80* last, const __false_type&)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(first);
+-}
+\ No newline at end of file
++// B_SH_ANIMENTRY (2026-12-22): renamed to std::__destroy_aux<CLipSyncFrameData*> and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_DESTROY_AUX_CLIPSYNCFRAMEDATA_NOINLINE
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#include "fable_string.h"
++#include "engine/CLipSyncSampleData.h"
++template void __fastcall std::__destroy_aux<CLipSyncFrameData*>(CLipSyncFrameData*, CLipSyncFrameData*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/ad/CVertexGroupBlock_RemoveLast_00ad9470.cpp b/rebuild/src/compiled/00/ad/CVertexGroupBlock_RemoveLast_00ad9470.cpp
+index 29d9cf8009..bfe0380fde 100644
+--- a/rebuild/src/compiled/00/ad/CVertexGroupBlock_RemoveLast_00ad9470.cpp
++++ b/rebuild/src/compiled/00/ad/CVertexGroupBlock_RemoveLast_00ad9470.cpp
+@@ -1,4 +1,5 @@
+ // CVertexGroupBlock::RemoveLast(unsigned long count) -- pop the last `count` entries of the pointer vector, erasing each one's key range from the owning tree before the pop
++// Leaf: ?RemoveLast@CVertexGroupBlock@@QAEXK@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD9470, length 84 bytes.
+ // Callees: the tree's equal_range(const key&) @ 0x005D8676 (hidden-pointer pair<iterator, iterator> result,
+ // lower bound @ 0x005D8446 and upper bound @ 0x005D84F2 inside; manifest "CompareDataOffset::operator()" is
+@@ -10,60 +11,29 @@
+ // value; a const-reference key would be copied into the frame first), the pair words re-read from the frame for the two
+ // by-value iterators (second then first), then `--m_pLast` as load/add -4/store, `dec ebx ; jne`.
+ // Layout: the vector's `last` at +4 (4-byte elements), the tree (VC6-era _Tree: head pointer) at +0xc.
+-struct SNode;
++// B_SH_ANIMENTRY (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x005D8676 is called under the home row's own name.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CVERTEXGROUPBLOCK_MEMBERS
++#define FABLE_RETAIL_CVERTEXGROUPBLOCK_REMOVELAST
++#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
++#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
++#define FABLE_RETAIL_STLP_TREE_POSTINC
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_EQUAL_RANGE_CALLED
++#define FABLE_RETAIL_STLP_MAP_RANGE
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
++#include "fable_compiler.h"
++#include "engine/CVertexGroupBlock.h"
+ 
+-struct CNodeIterator {                         // 4-byte tree iterator with a user copy constructor
+-    SNode* m_pNode;
+-    CNodeIterator() { }
+-    CNodeIterator(const CNodeIterator& other) : m_pNode(other.m_pNode) { }
+-};
+-
+-struct SIteratorPair {                         // pair<iterator, iterator>: non-POD, returned by hidden pointer
+-    CNodeIterator first;
+-    CNodeIterator second;
+-    SIteratorPair() { }
+-};
+-
+-struct CVertexGroupTree {                      // the key -> group multimap at +0xc
+-    SNode* m_pHead;
+-    SIteratorPair equal_range(void* const& key);                             // 0x005D8676 (key BY VALUE: `push eax` of the pointer)
+-    void erase(CNodeIterator first, CNodeIterator last);              // 0x005D8561
+-};
+-
+-struct CPtrIterator {
+-    void** p;
+-    CPtrIterator(void** q) : p(q) { }
+-    CPtrIterator& operator--() { --p; return *this; }
+-    CPtrIterator operator-(long n) const { CPtrIterator t(p); t.p -= n; return t; }
+-    CPtrIterator operator+(long n) const { CPtrIterator t(p); t.p += n; return t; }
+-    void*& operator*() const { return *p; }
+-};
+-class CVertexGroupBlock { public:
+-    void*            m_pFirst;                 // +0x00
+-    void**           m_pLast;                  // +0x04 (one past the last 4-byte entry)
+-    void*            m_pEnd;                   // +0x08
+-    CVertexGroupTree m_groups;                 // +0x0c
+-    CPtrIterator end() { return CPtrIterator(m_pLast); }
+-    void*& back() { return *(end() - 1); }
+-    void RemoveLast(unsigned long count);
+-};
+-
+-// R&D I-3 sweep: a same-TU out-of-line equal_range (the key is only read) lets the key reference's load be scheduled as in retail.
+-#pragma auto_inline(off)
+-SIteratorPair CVertexGroupTree::equal_range(void* const&)
+-{
+-    SIteratorPair range;
+-    range.first.m_pNode = m_pHead;
+-    range.second.m_pNode = m_pHead;
+-    return range;
+-}
+-#pragma auto_inline(on)
+ void CVertexGroupBlock::RemoveLast(unsigned long count)
+ {
+     while (count > 0) {
+-        SIteratorPair range = m_groups.equal_range(back());
+-        m_groups.erase(range.first, range.second);
+-        --m_pLast;
++        std::pair<std::map<unsigned long, long>::iterator, std::map<unsigned long, long>::iterator> range = GroupToIndexMap.equal_range(Groups.back());
++        GroupToIndexMap.erase(range.first, range.second);
++        Groups.pop_back();
+         --count;
+     }
+-}
+\ No newline at end of file
++}
++#pragma optimize("s", on)

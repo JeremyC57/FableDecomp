@@ -1,0 +1,3 @@
+address	source	move	note
+00451c83	tracker	split_unknown->split_fixable	measured by the build tracker check (the caller 00454404 now binds the PDB spelling; the landed self is still a stand-in); listed in EXPECTED_MOVES
+005e2b30	tracker	split_unknown->split_fixable	measured by the build tracker check (the self is now the PDB spelling; 005e3920 still binds its stand-in spelling); listed in EXPECTED_MOVES
