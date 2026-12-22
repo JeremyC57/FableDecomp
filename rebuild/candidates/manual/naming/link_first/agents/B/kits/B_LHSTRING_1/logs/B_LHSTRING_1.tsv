@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0041a5b0	B6	binder	binder	hand_port	?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	00561980,005621b0	
+0055ecb0	B6	binder	binder	hand_port	?ReplaceDoubleApostrophes@?A0x95e0b40a@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	005615c0	
+0055f710	B6	binder	binder	hand_port	?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVCCharString@@_N@Z	00561450,005615c0,00561980,005621b0	
+0055fb80	B6	binder	binder	hand_port	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	00561450,005615c0,00561980,00561dc0,005621b0	
+00560bb0	B6	binder	binder	hand_port	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	00561450,005615c0,00561980,005621b0	
+00566ea0	B6	self	self	hand_port	??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z	00561450,005615c0,00561980,005621b0,00566ea0	
+005672d0	B6	binder	binder	hand_port	??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPBD0ABUforward_iterator_tag@1@@Z	0055ecb0,00561450,005615c0,00561980,005621b0	
+00567790	B6	self	self	hand_port	?insert@?$list@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAE?AU?$_List_iterator@VCClanInfo@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@2@U32@ABVCClanInfo@CTCHeroOnlineScoreboard@@@Z	005615c0,00567790	
+00569940	B6	binder	binder	hand_port	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ	00561450,005615c0,00561980,005621b0	
+0099a300	B6	binder	binder	hand_port	??1CAFile@@UAE@XZ	00561980,005621b0	

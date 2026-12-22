@@ -1,0 +1,9 @@
+address	field	old	new	evidence
+00561450	CompilerFlags	-	/O2 /Oy /W3 /Gr	the flags of 0x00560D00, whose file the row includes; both PDBs place the function in that object
+005615c0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the flags of 0x00560D00, whose file the row includes; both PDBs place the function in that object
+00561980	CompilerFlags	-	/O2 /Oy /W3 /Gr	the flags of 0x00560D00, whose file the row includes; both PDBs place the function in that object
+005621b0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the flags of 0x00560D00, whose file the row includes; both PDBs place the function in that object
+0055ecb0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the flags of 0x00560D00, whose file the row includes; both PDBs place the function in that object
+0055f710	CompilerFlags	-	/O2 /Oy /W3 /Gr	the flags of 0x00560D00, whose file the row includes; both PDBs place the function in that object
+00569c30	CompilerFlags	-	/O2 /Oy /W3 /Gr	the flags of 0x00560D00, whose file the row includes; both PDBs place the function in that object
+00562e70	CompilerFlags	-	/O2 /Oy /W3 /Gr	the flags of 0x00560D00, whose file the row includes; both PDBs place the function in that object

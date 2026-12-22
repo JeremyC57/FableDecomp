@@ -3097,3 +3097,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 13 of 13 rows recompiled. The differing copies left in 0x004CE1B0, 0x004D1EB0 and 0x006F4D00 are at HEAD too; 0x006F4D00 loses eight of nine.
   Please look at: 0x006EFF60 (CProng's copy constructor) turns from strong to pick-any; its 30-byte ??_G copy is IDENTICAL to HEAD's. 0x004CE1B0 still calls 0x004D18E0 as CArray<..>::push_back, as at HEAD, so 0x004D18E0 and 0x004D1360's neighbours keep split_fixable (README, "Still open").
   Order: B_PRONG_1 (0x006F3F00 and four more, with the opt-in A named) lands after this kit.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_LHSTRING_1, 14 rows and the test file of 0x00560BB0, 3 tracker moves, no header edit. Full gate PASS at 5d26247007, kit_tests 15 rows, 0 not PASS.
+  B's separate review: 14 of 14 rows recompiled, all MATCH or RELOCATION_MATCH.
+  Please look at: catalog flag change (/Gr, as 0x00560D00) for eight rows; 0x004110D0 and 0x00569C30 turn from strong to pick-any (one differing copy at HEAD in 0x008410D0, not referred to, after the home in link order: DIFFCOPY_OK.txt); the 43 link stand-ins in the test of 0x00560BB0; the corrected model in the test of 0x00561450.
