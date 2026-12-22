@@ -1,0 +1,27 @@
+??_7?$CEntityScriptBinding@VCV_TrophyDealerScript@NScript@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f52a4
+00ee9450.obj ??_7?$CEntityScriptBinding@VCV_TrophyDealerScript@NScript@@@@6B@ retail 012f52a4 slots 2 OK notes 0
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2eec
+00ee9450.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 BAD notes 0
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd270 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7?$CSpawnedFunc@VCV_TrophyDealerScript@NScript@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f5234
+00ee9450.obj ??_7?$CSpawnedFunc@VCV_TrophyDealerScript@NScript@@@@6B@ retail 012f5234 slots 7 OK notes 0
+  0 OK 00ee76a0 ??_E?$CSpawnedFunc@VCV_TrophyDealerScript@NScript@@@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f54b4
+00ee9450.obj ??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ retail 012f54b4 slots 5 BAD notes 0
+  0 OK 00ee9480 ??_ECGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00ee91c0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CLevelScriptNoMasterBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2f50
+00ee9450.obj ??_7CLevelScriptNoMasterBase@@6B@ retail 012c2f50 slots 5 BAD notes 0
+  0 OK 00cdd310 ??_ECLevelScriptNoMasterBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd590 is a code address (function entry, or after CC / C3 / C2 xx 00)
+00ee9450.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00ee9450.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00ee9450.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+??_7CV_TrophyDealerScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f51f4
+00ee9450.obj ??_7CV_TrophyDealerScript@NScript@@6B@ retail 012f51f4 slots 5 OK notes 0
+  0 OK 00ee80e0 ??_ECV_TrophyDealerScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 BAD

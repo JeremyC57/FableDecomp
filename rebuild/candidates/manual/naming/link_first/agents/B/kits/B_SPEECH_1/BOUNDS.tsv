@@ -1,0 +1,2 @@
+start	length	name	evidence
+00ee91e0	613	NScript::CGlobal_DebugCycleThroughSpeechScript::Main	B_SPEECH_1: Ego_r.pdb + FableWin.pdb; vftable 0x012F54B4 slot 2; extent = the ret before the padding at the next start 0x00EE9450

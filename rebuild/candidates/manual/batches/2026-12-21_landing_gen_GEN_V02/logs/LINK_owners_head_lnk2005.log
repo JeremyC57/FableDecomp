@@ -1,0 +1,60 @@
+00c0a410.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c0f2f0.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c09e80.obj
+00c0f3e0.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c09e80.obj
+00c0f540.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c0f740.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c0f940.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c0fb40.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c15400.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c154b0.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c18a70.obj : error LNK2005: "public: void __thiscall T::Hook(int)" (?Hook@T@@QAEXH@Z) already defined in 00c18a60.obj
+00c23590.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c09e80.obj
+00c237b0.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c09e80.obj
+00c238a0.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c09e80.obj
+00c24380.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c24430.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c244e0.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c249a0.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c24ba0.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c266d0.obj : error LNK2005: "public: int __thiscall T::Get(int)" (?Get@T@@QAEHH@Z) already defined in 00c1e210.obj
+00c2af80.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c09e80.obj
+00c2b090.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c2b130.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c2b1e0.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c2c130.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c2dd30.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c09e80.obj
+00c2de50.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c2f9e0.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c2fc30.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c2fe80.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c307d0.obj : error LNK2005: "public: void __thiscall T::Hook(int)" (?Hook@T@@QAEXH@Z) already defined in 00c18a60.obj
+00c30c40.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c32150.obj : error LNK2005: "public: void __thiscall T::Hook(int)" (?Hook@T@@QAEXH@Z) already defined in 00c18a60.obj
+00c34b20.obj : error LNK2005: "public: int __thiscall T::Get(int)" (?Get@T@@QAEHH@Z) already defined in 00c1e210.obj
+00c35150.obj : error LNK2005: "public: int __thiscall T::Get(int)" (?Get@T@@QAEHH@Z) already defined in 00c1e210.obj
+00c36920.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c37a80.obj : error LNK2005: "public: void __thiscall T::Hook(int,int)" (?Hook@T@@QAEXHH@Z) already defined in 00c37a20.obj
+00c37ab0.obj : error LNK2005: "public: bool __thiscall T::Get(int)" (?Get@T@@QAE_NH@Z) already defined in 00c26610.obj
+00c37ac0.obj : error LNK2005: "public: int __thiscall T::Get(int)" (?Get@T@@QAEHH@Z) already defined in 00c1e210.obj
+00c380d0.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c39ef0.obj : error LNK2005: "public: bool __thiscall T::IsSet(void)" (?IsSet@T@@QAE_NXZ) already defined in 00c35130.obj
+00c3a0f0.obj : error LNK2005: "public: bool __thiscall T::IsSet(void)" (?IsSet@T@@QAE_NXZ) already defined in 00c35130.obj
+00c3a2f0.obj : error LNK2005: "public: bool __thiscall T::IsSet(void)" (?IsSet@T@@QAE_NXZ) already defined in 00c35130.obj
+00c3a500.obj : error LNK2005: "public: bool __thiscall T::IsSet(void)" (?IsSet@T@@QAE_NXZ) already defined in 00c35130.obj
+00c3a6e0.obj : error LNK2005: "public: bool __thiscall T::IsSet(void)" (?IsSet@T@@QAE_NXZ) already defined in 00c35130.obj
+00c3ae50.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c3b3e0.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c45140.obj : error LNK2005: "bool __fastcall IsNewDestinationGoingToResetNavigation(class CTCCreatureNavigation *,int,class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z) already defined in 00c09e80.obj
+00c45280.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c46b50.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c47890.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c47940.obj : error LNK2005: "public: void __thiscall T::Do(int *)" (?Do@T@@QAEXPAH@Z) already defined in 00c0a120.obj
+00c48df0.obj : error LNK2005: "public: int __thiscall T::AtLeast(void)" (?AtLeast@T@@QAEHXZ) already defined in 00c1afc0.obj
+00c49b20.obj : error LNK2005: "public: int __thiscall T::AtLeast(void)" (?AtLeast@T@@QAEHXZ) already defined in 00c1afc0.obj
+00c4bc10.obj : error LNK2005: "public: int __thiscall T::AtLeast(void)" (?AtLeast@T@@QAEHXZ) already defined in 00c1afc0.obj
+00c540e0.obj : error LNK2005: "public: void __thiscall T::Hook(int)" (?Hook@T@@QAEXH@Z) already defined in 00c18a60.obj
+00c540f0.obj : error LNK2005: "public: void __thiscall T::Hook(int)" (?Hook@T@@QAEXH@Z) already defined in 00c18a60.obj
+00c54100.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00c3d990.obj
+00c6ac10.obj : error LNK2005: "public: bool __thiscall T::Get(void)" (?Get@T@@QAE_NXZ) already defined in 00c3d990.obj
+00c888b0.obj : error LNK2005: "public: int __thiscall T::Get(int,int)" (?Get@T@@QAEHHH@Z) already defined in 00c35140.obj
+00c888c0.obj : error LNK2005: "public: int __thiscall T::Get(int,int)" (?Get@T@@QAEHHH@Z) already defined in 00c35140.obj

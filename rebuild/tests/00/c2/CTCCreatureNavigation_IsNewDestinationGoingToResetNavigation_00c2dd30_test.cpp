@@ -33,7 +33,7 @@ struct InnerImpl : Inner {
     }
 };
 
-bool __fastcall IsNewDestinationGoingToResetNavigation(CTCCreatureNavigation* self, int, C3DVector* dest)
+bool __fastcall Remove_00c2dd30(CTCCreatureNavigation* self, int, C3DVector* dest)
 {
     return self->ParentThing->v6(self, dest);
 }
@@ -48,14 +48,14 @@ int main()
     C3DVector d = {1,2,3};
 
     g_ret = true;
-    bool r = IsNewDestinationGoingToResetNavigation(&nav, 0, &d);
+    bool r = Remove_00c2dd30(&nav, 0, &d);
     if (r != true) { printf("FAIL ret\n"); return 1; }
     if (g_seen_ecx != &inner) { printf("FAIL ecx\n"); return 1; }
     if (g_seen_this != &nav) { printf("FAIL this\n"); return 1; }
     if (g_seen_dest != &d) { printf("FAIL dest\n"); return 1; }
 
     g_ret = false;
-    r = IsNewDestinationGoingToResetNavigation(&nav, 0, &d);
+    r = Remove_00c2dd30(&nav, 0, &d);
     if (r != false) { printf("FAIL ret2\n"); return 1; }
 
     printf("OK_00c2dd30\n");
