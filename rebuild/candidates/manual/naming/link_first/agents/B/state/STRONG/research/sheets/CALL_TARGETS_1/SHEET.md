@@ -1,10 +1,10 @@
 # CALL_TARGETS_1: calls that use a name standing for another address (lane B)
 
 Source: link_first/CALL_TARGETS.tsv (29 lines). Lane B has 21 lines on 19 rows; 004d04f0 is left out (table line only, B7).
-11 rows are drafted here with 4 helper rows; 7 rows stand in older sheets.
+11 rows are drafted here with 6 helper rows; 7 rows stand in older sheets.
 rows.tsv = names per row; tables.tsv = table lines; edits.patch + header.patch = the exact change; src/ test/ = whole files; alt/ = fallback forms.
 READ = read in Fable.exe, a source or a PDB name list. INFERRED = concluded. Nothing here was compiled or run.
-All 20 places were read again in the exe: every one goes to the retail address the list names. The list is right on every line.
+All 20 places of the list were read again in the exe: every one goes to the retail address the list names. The list is right on every line.
 
 ## Rows drafted here
 | row | evidence (READ) | edit | risk |
@@ -18,6 +18,8 @@ All 20 places were read again in the exe: every one goes to the retail address t
 | 0080eb40 0080ebe0 | call 00436ac0, self is vector<CThing*, allocator>::_M_insert_overflow (protected) | shared STLport vector and back_insert_iterator instead of the local ones; both selves gain the allocator parameter | LOW-MEDIUM: the tag slot depends on the visible overflow body. alt/ = local vector with allocator and protected, no codegen change |
 | 00918150 | three callers are the deleting destructors of GazeOutside, GazeAtHome, GazeAtWork; 00918ee0 (Gaze) has the same calls; jmp goes to ~CBaseClass | the row becomes the implicit CAIStateGroup_Gaze::~CAIStateGroup_Gaze (FableWin.pdb, one PDB) | MEDIUM: see below. alt/ = callee names only |
 | 009438f0 | 0074fae0 is vector<CThingObject*>::push_back (its callee 0074f900 is landed for CThingObject*) | exactly the landed twin 00938db0: class CThingObject, two type words, comments | none; the test is self-contained and stays |
+| 0074fae0 (home of 009438f0) | called from 00938db0 and 009438f0, both vector<CThingObject*>; 50 bytes, equal to the landed 00436c80 (vector<CThing*>::push_back) apart from the call | explicit instantiation on the shared STLport header, the form of 00436c80; self becomes the push_back name that is bound already (witness 00938db0) | low: the same text gives the same code in 00436c80 |
+| 0074f900 (optional) | overflow insert of the same vector: the self is right already. Equal to the landed 00436ac0 apart from the calls | text only: the form of 00436ac0 instead of the local std model, and the full Leaf | low. B_SELFLINES_1 wrote its self line; the draft gives exactly that name, so the line stays |
 | 00a5e830 | 00a5e4d0 copies CVertexStreamFormat::DataElements (+8 of CStreamInfo) | real CVertexShaderInput.h with FABLE_RETAIL_STLP_VECTOR_ASSIGN | low; alt/ = local classes over std::vector |
 | 00a5e4d0 00a5dde0 00a5dee0 | landed callees 00a5df30 and 00a5dee0 are already named for CDataElement | SElement8 -> CVertexStreamFormat::CDataElement; 00a5dde0 becomes std::__uninitialized_copy (its test links it: new test); 00a5dee0 gets one word, protected | none for bytes. 00a5dee0 is optional: only so that home and caller agree on access |
 
@@ -52,10 +54,13 @@ All 20 places were read again in the exe: every one goes to the retail address t
 | 00725b70 (lane A) | PLACEMENT_1 | NO, only listed as another definer; the call at 00725c14 stays wrong. A's row |
 
 ## Other findings
-- For A: home 0074fae0 still has the self ?PushBack_dword_0074fae0@CRetailVector_dword@@QAEXABJ@Z. Its right name is the push_back of vector<CThingObject*> (rows.tsv, row 009438f0).
-- 0056cb40, 0058301a and 0074fae0 stand in A_INFLIGHT_2026-12-21.tsv (LF23, TH1). Ask before building.
+- One element type (READ, all references in the exe): 0074fae0 is called from 00938e44 and 00943984, 0074f900 from 0074e802 (0074e6e0), 0074fb0a (0074fae0), 0077ec95 (0077ec20) and 00910b05 (00910a90). Every one of these rows has vector<CThingObject*>; 009438f0 has it with the draft here, and only it had vector<CThing*>.
+- The old spelling ?InsertGrow_0074f900@CRetailVector_dword@@... is bound by 0074fae0 alone and goes (tables.tsv). No row binds ?PushBack_dword_0074fae0@....
+- Build 0074fae0 and 009438f0 together: 009438f0 then binds a name that has a home.
+- A freed 0056cb40, 0058301a and 0074fae0 to B. They still stand in A_INFLIGHT_2026-12-21.tsv, and COORDINATION_CLAIMS.tsv at the commit below has no line for them.
+- 00918150 and 00a5dee0 have no line in self_symbols.tsv today (corrected in tables.tsv).
 - No source or header includes a file edited here.
 - All other tests of these rows are self-contained: no edit.
 
-STATUS: ready to build; 00918150, 0074b770, 005359a0, 0080eb40, 0080ebe0 first (the risky ones). Claims needed: rows.tsv, last column
-CHECKED AT 919b436b3aeabd7fd028a09784a27b6313c26ac2
+STATUS: ready to build; 00918150, 0074b770, 005359a0, 0080eb40, 0080ebe0 first (the risky ones). Claims: in, see the note on the three freed rows
+CHECKED AT a8fda4735463a64d68cfc38d5d52a67e4d42c59a
