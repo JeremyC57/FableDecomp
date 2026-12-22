@@ -2565,3 +2565,4 @@ date	account	item	kind	status	note
 2026-12-22	B	005c2086	naming	claimed	SR3:CATEGORY: constructor of NInventory::CCategory, hold lifted by the owner's class-rename decision (builder B4, wave 2)
 2026-12-22	B	00747450	naming	claimed	strong-copy kit B_STRONG_3, STEALTH unit: the only binder of home 0x00748690 (builder B5)
 2026-12-22	B	008af5f0	naming	claimed	strong-copy kit B_STRONG_3, STEALTH unit: caller of 0x00747450 under a made-up name (builder B5)
+2026-12-22	B	0070a570,009c8660,009cb790,009f5c80,009f6fe0,006d4970,006fc520,006fcc80,00a55500,00a55880,0086b900,0086d7d0,005f82fb,004d18e0,00594782,00581132,00562ff0,00569550,0086e5c0	naming	claimed	strong-copy kits B_STRONG_10 / B_STRONG_11: binders of the groups' homes and callers (builder B4)
