@@ -1,0 +1,7 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	008fadb0\t?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ\tRELOCATION_MATCH\t?DoGroundEvasion@CPhysicsForceModelBase@	008fadb0\t?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ\tRELOCATION_MATCH\t?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+rebuild/oracles/reloc_bindings.tsv	?UpdateScan@CPhysicsForceModelBase@NCameraModes@@QAEXAAVCPhysicsCollisionPointsObject@2@ABVCWorldMap@@ABVC3DVector@@JM@Z\t008fc430\t008fadb0	-
+rebuild/oracles/reloc_bindings.tsv	?g_ForceModelPotentialSampleOffsets@@3PAVC3DVector@@A\t013893ac\t008fbb90	-
+rebuild/oracles/reloc_bindings.tsv	?g_XAxis@@3VC3DVector@@B\t013893b8\t008fc430	-
+rebuild/oracles/reloc_bindings.tsv	?g_YAxis@@3VC3DVector@@B\t013893c4\t008fc430	-
+rebuild/oracles/reloc_bindings.tsv	?g_ZAxis@@3VC3DVector@@B\t013893d0\t008fc430	-

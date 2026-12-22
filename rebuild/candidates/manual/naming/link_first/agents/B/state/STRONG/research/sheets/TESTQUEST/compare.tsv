@@ -50,3 +50,6 @@ home	landed definer	spelling	what the source or object shows
 006237c0	0061ad60	??$__copy@PBVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x006237c0; already emitted at HEAD
 004abd90	0061ad60	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x004abd90; already emitted at HEAD
 00624a30	0061ad60	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z	copy in the recipe object (pickany, reached): bytes and targets equal retail 0x00624a30; already emitted at HEAD
+004aa0d0	004adb50	??$__uninitialized_fill_n@PAVCTestQuest@@IV1@@std@@YIPAVCTestQuest@@PAV1@IABV1@ABU__false_type@0@@Z	edited here; strong stand-in at HEAD (bound by the trial link); recipe emits the header body: compare
+004abd90	004adb50	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z	edited here; header body in the recipe: compare
+004aa060	004adb50	??$__uninitialized_copy@PAVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PAV1@00ABU__false_type@0@@Z	edited here; header body in the recipe: compare

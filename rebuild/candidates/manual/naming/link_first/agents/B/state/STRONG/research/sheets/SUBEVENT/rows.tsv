@@ -1,0 +1,9 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+00c2ecd0	home EDIT	rebuild/src/compiled/00/c2/global_IsSubAnimationName_00c2ecd0.cpp	?IsSubAnimationName@@YIHABVCString@@@Z	?IsSubEventName@@YI_NABVCString@@@Z	-	/opt/fable_lane/sr/sheets/SUBEVENT/src/00c2ecd0.cpp	-	CL:2026-12-22/B/claimed
+00c2e8d0	caller EDIT	rebuild/src/compiled/00/c2/CBankProcessor_AddEvent_00c2e8d0.cpp	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	same	-	/opt/fable_lane/sr/sheets/SUBEVENT/src/00c2e8d0.cpp	-	CL:2026-12-22/B/claimed
+00c2e960	caller EDIT	rebuild/src/compiled/00/c2/CBankProcessor_AddSubEvent_00c2e960.cpp	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	same	-	/opt/fable_lane/sr/SR12/recipes/00c2e960.cpp	-	CL:2026-12-22/B/claimed
+00c2ea30	binder	rebuild/src/compiled/00/c2/CBankProcessor_AddEvents_00c2ea30.cpp	?AddEvents@CBankProcessor@@QAEXXZ	same	-	-	-	binds 00c2e8d0 under the right name: nothing
+00c2ea70	binder	rebuild/src/compiled/00/c2/CBankProcessor_AddSubEvents_00c2ea70.cpp	?AddSubEvents@CBankProcessor@@QAEXXZ	same	-	-	-	binds 00c2e960 under the right name: nothing
+01213c2c	follow	rebuild/src/compiled/01/21/global_Unwind01213c2c_01213c2c.cpp	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	same	-	-	-	Unwind funclet of 00c2e8d0: its self is the parent name, change with it
+01213c3e	follow	rebuild/src/compiled/01/21/global_Unwind01213c3e_01213c3e.cpp	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	same	-	-	-	Unwind funclet of 00c2e960: its self is the parent name, change with it
+01213c46	follow	rebuild/src/compiled/01/21/global_Unwind01213c46_01213c46.cpp	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	same	-	-	-	Unwind funclet of 00c2e960: its self is the parent name, change with it

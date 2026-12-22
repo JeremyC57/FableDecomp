@@ -1,0 +1,12 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	00c196a0 | ?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z | RELOCATION_MATCH | ?Find@CObjectMap_00c196a0@	00c196a0 | ?Find@CObjectMap@@QAEPAUCNamedEntry@@PBUSObjectKey@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00c196a0 CObjectMap_00c196a0 / Find	module / function = the new name read by llvm-undname	label
+rebuild/oracles/self_symbols.tsv	01212100 | ?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z | RELOCATION_MATCH | Unwind@01212100	01212100 | ?Find@CObjectMap@@QAEPAUCNamedEntry@@PBUSObjectKey@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/oracles/reloc_bindings.tsv	?GetScope@CObjectMap_00c196a0@@QAEPAUCScope_00c196a0@@PAE@Z | 00c19680 | 00c196a0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z | 00c196a0 | 00c11ac0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Find@CClothingSuitPartMap_00c19cb0@@QAEPAUCNode_00c19cb0@@PAX@Z | 00c19680 | 00c19cb0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Find@CClothingSuitPartMap_00c19d20@@QAEPAUCNode_00c19d20@@PAX@Z | 00c19680 | 00c19d20	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	?Find@CClothingSuitMap_00c19d90@@QAEPAUCNode_00c19d90@@PAX@Z | 00c19680 | 00c19d90	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAUSScopeRecord@@@Z | 00c19680 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/reloc_bindings.tsv	-	?Find@CObjectMap@@QAEPAUCNamedEntry@@PBUSObjectKey@@@Z | 00c196a0 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/oracles/descriptive_names.tsv	-	00c196a0 | ?Find@CObjectMap@@QAEPAUCNamedEntry@@PBUSObjectKey@@@Z | descriptive | looks a named entry up in the scope GetScope returns, by name, id or name hash	descriptive name

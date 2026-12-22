@@ -15,4 +15,4 @@
 ## Read or inferred
 - Read: the three rows, the header.
 
-STATUS: WAITS (00c18a80 and 00c18ad0 are in flight at A: give A this sheet, or build it when they have landed)
+STATUS: REPLACED (A builds it in GEN_CTR_1 with the names of this sheet; A on 2026-12-22 10:37)

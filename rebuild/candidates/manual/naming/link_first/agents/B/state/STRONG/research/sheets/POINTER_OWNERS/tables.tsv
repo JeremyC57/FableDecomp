@@ -1,0 +1,8 @@
+file	line to remove	line to add	note
+rebuild/oracles/self_symbols.tsv	007f7810 | ?AddRecordItem@CPointerListOwner_007f7810@@QAEXPBUSItemRecord@@@Z | RELOCATION_MATCH | AddRecordItem	007f7810 | ?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	007f7810 CPointerListOwner_007f7810 / AddRecordItem	module / function = the new name read by llvm-undname	label
+rebuild/oracles/self_symbols.tsv	00778b30 | ?Add@CPointerListOwner_00778b30@@QAEXPBUCListItem@@@Z | RELOCATION_MATCH | Add	00778b30 | ?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z | RELOCATION_MATCH | leaf as built	the builder writes it
+rebuild/build_candidates.ps1 + rebuild/manifest/functions.tsv	00778b30 CPointerListOwner_00778b30 / Add	module / function = the new name read by llvm-undname	label
+rebuild/oracles/reloc_bindings.tsv	?RegisterTrigger@CTCActivationReceptorBase@@QAEXPAVCTCActivationTrigger@@@Z | 007f7810 | 0077b1c0	-	last binder respelt in this kit
+rebuild/oracles/reloc_bindings.tsv	-	?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z | 007f7810 | (an edited binder)	only if the builder finds the new name neither as a self symbol nor bound
+rebuild/include/engine/CTCActivationReceptorBase.h	-	after the FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_REMOVETRIGGER block:  #ifdef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ADDTRIGGER / public: / void AddTrigger(class CTCActivationTrigger& trigger);   // 0x007F7810 / #endif	new opt-in, off by default, declaration only, no layout change

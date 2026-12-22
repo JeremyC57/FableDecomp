@@ -1,0 +1,4 @@
+address	role	source file	present self	new self	symbols to replace (old -> new)	recipe	header opt-ins	note
+00c5c130	home EDIT	rebuild/src/compiled/00/c5/global_MillibelsToAmplitude00c5c130_00c5c130.cpp	?MillibelsToAmplitude_00c5c130@@YAMJ@Z	?sal_levelToGain@@YAMH@Z	-	/opt/fable_lane/sr/sheets/SALSW2D_PARAMS/src/00c5c130.cpp	-	CL:2026-12-22/B/claimed
+00c5c980	home EDIT	rebuild/src/compiled/00/c5/global_SpeakerToChannelIndex_00c5c980.cpp	?SpeakerToChannelIndex@@YAJK@Z	?SpeakerIdToChannel@CSalSw2DVoice@@CA?AW4ChanId@@W4CSPEAKERID@@@Z	-	/opt/fable_lane/sr/sheets/SALSW2D_PARAMS/src/00c5c980.cpp	-	CL:2026-12-22/B/claimed
+00c5ca60	binder/definer	rebuild/src/compiled/00/c5/CSalSw2DVoice_CalcParams_00c5ca60.cpp	?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z	same	-	-	-	binds 00c5c980 under the right name: nothing; defines a copy of 00c5c980; binds 00c5c130 under the right name: nothing; defines a copy of 00c5c130

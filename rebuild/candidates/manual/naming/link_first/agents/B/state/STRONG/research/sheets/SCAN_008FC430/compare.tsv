@@ -1,0 +1,4 @@
+home	landed_definer	spelling	what_is_known
+008fc430	008fac30	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z	DIFFERENT today, 857 v 876 bytes (default header body)
+008fc430	008fadb0	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z	876 bytes, other bytes: the axes are UnitSet+0Ch/18h/24h, so the addends differ; read from the source, not from a byte list
+008fbb90	008fac30 008fadb0	?PotentialFieldBufferPoints@CPhysicsForceModelBase@NCameraModes@@IBE?AVC3DVector@@ABV3@ABV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@MM@Z	same bytes; selection (strong home) and one relocation name differ (p9_b7/k35x/WHY.txt)

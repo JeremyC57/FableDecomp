@@ -1,0 +1,3 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	-	00733750\t?GetCombatAbilityData@CTCCombat@@ABE_NAAU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Const_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@W4ECombatAbilityInterfaceType@@@Z\tRELOCATION_MATCH\t?GetCombatAbilityData@CTCCombat@@ABE_N
+rebuild/oracles/reloc_bindings.tsv	?GetCombatAbilityData@CTCCombat@@AAE_NAAUCCombatAbilityIterator@@W4ECombatAbilityInterfaceType@@@Z\t00733620\t00733750	-

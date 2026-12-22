@@ -1,0 +1,8 @@
+home	landed_definer	spelling	what_is_known
+005955ab	00596cce	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	DIFFERENT, 525 v 558 bytes (SR13/DEFINERS.tsv)
+005955ab	00597006	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	DIFFERENT, 525 v 558 bytes (SR13/DEFINERS.tsv)
+005955ab	00599e3f	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	DIFFERENT, 525 v 558 bytes (SR13/DEFINERS.tsv)
+005955ab	00599d5c	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	recipe copy IDENTICAL (SR13/DEFINERS.tsv)
+0040f2c0	00599d5c	??1?$_Vector_base@VCWideString@@...	home was strong, is pick-any at HEAD; 00e7fd50 identical; compare the recipe copy
+00412330	00599d5c	?_M_insert_overflow@?$vector@VCWideString@@...	SR6 README: the recipe copy differs from the home: check first
+00412130 00412450 004128a0	00599d5c	~vector, erase, push_back of vector<CWideString>	compare (step 6b: a strong home stops the gate)

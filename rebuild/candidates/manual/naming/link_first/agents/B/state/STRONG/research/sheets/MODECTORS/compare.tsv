@@ -1,0 +1,5 @@
+home	landed_definer	spelling	what_is_known
+00742da0	00743600	??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@@Z	STRONG twice today; gone with the thin row
+008ac3f0	008ac4d0	??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z	STRONG twice today with different code; gone with the thin row
+the CAnimFilterBase family	00742da0 008ac3f0	??_GCAnimFilterBase, ??_GCAnimFilterOfGroup	the drafts already carry FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+vector<CIntelligentPointer> destructors	00743600	??1?$vector@V?$CIntelligentPointer@...	00742da0 emits them for the first time in shared spelling; 00743600 emits them today

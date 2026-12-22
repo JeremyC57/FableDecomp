@@ -1,0 +1,6 @@
+file	line_to_remove	line_to_add
+rebuild/oracles/self_symbols.tsv	005bf03c\t?GetItemThings@CItem_Methods@@QAEXPAUCItemPairVector_005bf03c@@@Z\tRELOCATION_MATCH\tGetItemThings	005bf03c\t?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z\tRELOCATION_MATCH\tGetItemThings
+rebuild/oracles/self_symbols.tsv	005bf2c6\t?GetAllItemsInCategory@CCategory_Methods@@QAEXPAX@Z\tRELOCATION_MATCH\tGetAllItemsInCategory	005bf2c6\t?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z\tRELOCATION_MATCH\tGetAllItemsInCategory
+rebuild/oracles/reloc_bindings.tsv	?GetAllItems@CTCInventoryBase@NInventory@@QAEXAAUCItemVector@@@Z\t005bf482\t005bf77d	-
+rebuild/oracles/reloc_bindings.tsv	?GetItemThings@CItemCalls@@QAEXPAX@Z\t005bf03c\t005bf2c6	-
+rebuild/oracles/reloc_bindings.tsv	?PushBack@CItemPairVector_005bf03c@@QAEXABUSItemPair_005bf03c@@@Z\t005947b6\t005bf03c	-
