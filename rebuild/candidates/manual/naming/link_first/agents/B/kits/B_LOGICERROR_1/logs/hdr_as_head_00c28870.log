@@ -1,0 +1,7 @@
+0x00C28870: the verifier's shared-header check (shared_header_redefinitions) on HEAD's text (7bc4b27ffb) and on the kit's text,
+once on the source and once on the compiler's preprocessor output (cl /E with the row's flags, only the row file's own lines).
+HEAD source text      : [('PKCHandleBasedMemoryPool', 'libpk/PKCHandleBasedMemoryPool.h')]
+HEAD cl /E, own lines : [('PKCHandleBasedMemoryPool', 'libpk/PKCHandleBasedMemoryPool.h')]   (exit 0, 455 lines)
+kit  source text      : [('PKCHandleBasedMemoryPool', 'libpk/PKCHandleBasedMemoryPool.h')]
+kit  cl /E, own lines : [('PKCHandleBasedMemoryPool', 'libpk/PKCHandleBasedMemoryPool.h')]   (exit 0, 209 lines)
+SAME

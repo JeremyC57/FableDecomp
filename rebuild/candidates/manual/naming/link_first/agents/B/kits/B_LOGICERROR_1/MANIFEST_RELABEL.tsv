@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c108e0	std::logic_error	logic_error	CCardPositionsDef	CCardPositionsDef
+00c10940	std::logic_error	~logic_error	~CCardPositionsDef	CCardPositionsDef
+00c13a00	std::logic_error	logic_error	CCardPositionsDef_00c13a00	_unattributed
+00c109f0	std::length_error	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2644
+00c10a10	std::length_error	~length_error	~CVtable_012b2644	CVtable_012b2644
+00c13d20	std::length_error	length_error	CVtable_012b2644	CVtable_012b2644

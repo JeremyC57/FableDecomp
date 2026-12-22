@@ -1,0 +1,28 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c108e0	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	??_7CCardPositionsDef@@6B@	??_7logic_error@std@@6B@
+00c108e0	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	__ehhandler$??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	__ehhandler$??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+00c10940	??1CCardPositionsDef_00c10940@@UAE@XZ	??1logic_error@std@@UAE@XZ	??_7CCardPositionsDef_00c10940@@6B@	??_7logic_error@std@@6B@
+00c10940	??1CCardPositionsDef_00c10940@@UAE@XZ	??1logic_error@std@@UAE@XZ	__ehhandler$??1CCardPositionsDef_00c10940@@UAE@XZ	__ehhandler$??1logic_error@std@@UAE@XZ
+00c13a00	??0CCardPositionsDef_00c13a00@@QAE@ABU0@@Z	??0logic_error@std@@QAE@ABV01@@Z	??_7CCardPositionsDef_00c13a00@@6B@	??_7logic_error@std@@6B@
+00c13a00	??0CCardPositionsDef_00c13a00@@QAE@ABU0@@Z	??0logic_error@std@@QAE@ABV01@@Z	__ehhandler$??0CCardPositionsDef_00c13a00@@QAE@ABU0@@Z	__ehhandler$??0logic_error@std@@QAE@ABV01@@Z
+00c109b0	??_GCCardPositionsDef@@UAEPAXI@Z	??_Glogic_error@std@@UAEPAXI@Z	??1CCardPositionsDef@@UAE@XZ	??1logic_error@std@@UAE@XZ
+00c109f0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_Glength_error@std@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c10a10@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1length_error@std@@UAE@XZ
+00c10a10	?Dtor@CChunkedFileChunk@@QAEXXZ	??1length_error@std@@UAE@XZ	?FableVtbl_CChunkedFileChunk_c10a10@@3PAPAXA	??_7length_error@std@@6B@
+00c10a10	?Dtor@CChunkedFileChunk@@QAEXXZ	??1length_error@std@@UAE@XZ	@FableBaseDtor_c10a10@4	??1logic_error@std@@UAE@XZ
+00c13d20	??0CVtable_012b2644@@QAE@PAVCPlayerGui@@@Z	??0length_error@std@@QAE@ABV01@@Z	??_7CVtable_012b2644@@6B@	??_7length_error@std@@6B@
+00c13d20	??0CVtable_012b2644@@QAE@PAVCPlayerGui@@@Z	??0length_error@std@@QAE@ABV01@@Z	??0CDrawQuickAccessIconsPC@@QAE@PAVCPlayerGui@@@Z	??0logic_error@std@@QAE@ABV01@@Z
+00c109a0	?what@logic_error@std@@UBEPBDXZ	?what@logic_error@std@@UBEPBDXZ
+00c13840	?_Xlen@?$vector@PAUPKCRequest_00c14560@@V?$allocator@PAUPKCRequest_00c14560@@@std@@@std@@QBEXXZ	?_Xlen@?$vector@PAUPKCRequest_00c14560@@V?$allocator@PAUPKCRequest_00c14560@@@std@@@std@@QBEXXZ
+00c138f0	?_Xlen@?$vector@PAUPKCRequest_00c14630@@V?$allocator@PAUPKCRequest_00c14630@@@std@@@std@@QBEXXZ	?_Xlen@?$vector@PAUPKCRequest_00c14630@@V?$allocator@PAUPKCRequest_00c14630@@@std@@@std@@QBEXXZ
+00c28870	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+01211400	$L343	$L5406	__ehhandler$??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	__ehhandler$??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+01211400	$L343	$L5406	$T348	$T5411
+01211420	$L335	$L5392	__ehhandler$??1CCardPositionsDef_00c10940@@UAE@XZ	__ehhandler$??1logic_error@std@@UAE@XZ
+01211420	$L335	$L5392	$T340	$T5397
+012118c0	$L341	$L5411	__ehhandler$??0CCardPositionsDef_00c13a00@@QAE@ABU0@@Z	__ehhandler$??0logic_error@std@@QAE@ABV01@@Z
+012118c0	$L341	$L5411	$T346	$T5416
+01211880	$L520	$L5582	$T533	$T5595
+01211889	$L524	$L5586	$T533	$T5595
+012118a0	$L520	$L5582	$T533	$T5595
+012118a9	$L524	$L5586	$T533	$T5595
+012134d1	$L1987	$L8167	$T2138	$T8334

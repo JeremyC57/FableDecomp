@@ -1,0 +1,8 @@
+address	name	evidence
+00c108e0	std::logic_error::logic_error	vtable 0x012B263C, CatchableType 0x0136A9DC (.?AVlogic_error@std@@, copy function 0x00C13A00); the object built on the genuine VS 2003 <stdexcept> matches retail
+00c10940	std::logic_error::~logic_error	vtable 0x012B263C, CatchableType 0x0136A9DC (.?AVlogic_error@std@@, copy function 0x00C13A00); the object built on the genuine VS 2003 <stdexcept> matches retail
+00c13a00	std::logic_error::logic_error	vtable 0x012B263C, CatchableType 0x0136A9DC (.?AVlogic_error@std@@, copy function 0x00C13A00); the object built on the genuine VS 2003 <stdexcept> matches retail
+00c109b0	std::logic_error::`scalar deleting destructor'	vtable 0x012B263C, CatchableType 0x0136A9DC (.?AVlogic_error@std@@, copy function 0x00C13A00); the object built on the genuine VS 2003 <stdexcept> matches retail
+00c109f0	std::length_error::`scalar deleting destructor'	vtable 0x012B2644, CatchableType 0x0136A9F8 (.?AVlength_error@std@@, copy function 0x00C13D20); the object built on the genuine VS 2003 <stdexcept> matches retail
+00c10a10	std::length_error::~length_error	vtable 0x012B2644, CatchableType 0x0136A9F8 (.?AVlength_error@std@@, copy function 0x00C13D20); the object built on the genuine VS 2003 <stdexcept> matches retail
+00c13d20	std::length_error::length_error	vtable 0x012B2644, CatchableType 0x0136A9F8 (.?AVlength_error@std@@, copy function 0x00C13D20); the object built on the genuine VS 2003 <stdexcept> matches retail
