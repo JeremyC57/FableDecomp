@@ -1,0 +1,16 @@
+# leaf ??0CGameTimeManager@@QAE@AAVCMainGameComponent@@AAVCWorld@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CConsoleInputBase@@QAE@ABVCCharString@@@Z
+NEQ	NEQ	00413480	c	pickany	30	39	n	y	??_GCConsoleInputBase@@UAEPAXI@Z
+EQ	EQ	00414f30	b	pickany	49	49	n	n	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z
+NOHOME_NEQ	NOHOME_NEQ	00414fc0	nohome	pickany	30	61	n	y	??_GCConsoleCommandBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	005157f0	b	pickany	54	54	n	n	??0CLongSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	??0?$CConsoleCommand@VCGameTimeManager@@@@QAE@ABVCCharString@@AAVCGameTimeManager@@P6IX1ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@ZABW4EGenericVarType@@@Z
+EQ	EQ	006bbee0	b,c	pickany	30	30	n	y	??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCConsole@@@@QBEAAVCConsole@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCConsole@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCConsole@@@@QAEXXZ
+EQ	EQ	004132f0	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCConsole@@@@SIXPAX@Z
+EQ	EQ	00413520	a,a2,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+EQ	EQ	00414c90	b,c	pickany	69	69	n	n	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?GetConsole@@YAPAVCConsole@@XZ

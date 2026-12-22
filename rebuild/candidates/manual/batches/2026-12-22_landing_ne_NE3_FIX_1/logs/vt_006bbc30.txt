@@ -1,0 +1,7 @@
+006bbc30.obj ??_7?$CConsoleCommand@VCGameTimeManager@@@@6B@ retail 0125d668 slots 6 OK notes 0
+  0 OK 006bbee0 ??_E?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006bbc30.obj ??_7CConsoleCommandBase@@6B@ retail 0122e638 slots 6 OK notes 0
+  0 OK 00414fc0 ??_ECConsoleCommandBase@@UAEPAXI@Z ??_G bytes EQ (61)
+006bbc30.obj ??_7CConsoleInputBase@@6B@ retail 0122e5b0 slots 5 OK notes 0
+  0 OK 00413480 ??_ECConsoleInputBase@@UAEPAXI@Z ??_G bytes EQ (39)
+GATE2 OK

@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00414f90.obj : error LNK2005: "public: virtual __thiscall CConsoleCommandBase::~CConsoleCommandBase(void)" (??1CConsoleCommandBase@@UAE@XZ) already defined in 00413c50.obj
+00414fc0.obj : error LNK2005: "public: virtual __thiscall CConsoleCommandBase::~CConsoleCommandBase(void)" (??1CConsoleCommandBase@@UAE@XZ) already defined in 00413c50.obj
+009efff0.obj : error LNK2005: "public: void * __thiscall CConsoleCommand::ScalarDeletingDestructor(unsigned int)" (?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z) already defined in 006bbee0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_ne_NE3_FIX_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

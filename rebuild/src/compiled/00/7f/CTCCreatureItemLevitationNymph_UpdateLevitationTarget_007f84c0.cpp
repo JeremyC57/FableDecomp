@@ -1,5 +1,5 @@
-// CTCCreatureItemLevitationNymph::UpdateLevitationTarget() -- while the hover target is alive, re-aim the hover direction from the target towards the nymph (XY plane, normalised)
-// Leaf: UpdateLevitationTarget
+// CTCCreatureItemLevitationNymph::LeafUpdate() -- while the hover target is alive, re-aim the hover direction from the target towards the nymph (XY plane, normalised)
+// Leaf: ?LeafUpdate@CTCCreatureItemLevitationNymph@@MAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F84C0, length 116 bytes (+ int3 padding). Vtable 0x012415F4 slot 31 (catalog
 // "vfunc_31"; CTCCreatureItemLevitationBase::FrameUpdate 0x007F8300 calls this slot first every frame).
@@ -9,7 +9,8 @@
 // C2DVector member is filled by an inline Set(x, y) (a C2DVector temporary adds a frame copy).
 // Layout: Ego_r.pdb CTCCreatureItemLevitationNymph (retail 8 bytes lower: the base list is one pointer, PDB 12):
 // NymphHoverXYDirectionFromTarget +0x18 (C2DVector), NymphHoverHeightOffset +0x20, NymphHoverXYMagnitude +0x24,
-// PTarget +0x28 (CIntelligentPointer<const CThing>, vtable 0x01237F1C). Local polymorphic model.
+// PTarget +0x28 (CIntelligentPointer<const CThing>, vtable 0x01237F1C). The base is the shared header.
+#define FABLE_RETAIL_CTCBASE
 #include "engine/C3DVector.h"
 class C2DVector { public:
     float X, Y;
@@ -30,19 +31,18 @@ inline bool IS_THING_ALIVE(const CIntelligentPointer<const CThing>& p)
     }
     return false;
 }
-struct CTCCreatureItemLevitationNymph {
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04 (CTCBase)
-    unsigned char _pad08[0x18 - 0x08];          // CTCBase tail, LevitatingItems, NumItems, LastAddFrame
+#include "engine/CTCCreatureItemLevitationBase.h"
+class CTCCreatureItemLevitationNymph : public CTCCreatureItemLevitationBase {   // Ego_r.pdb: base, then these members
+protected:
+    virtual void LeafUpdate();                  // slot 31 (0x012415F4)
+private:
     C2DVector NymphHoverXYDirectionFromTarget;  // +0x18
     float NymphHoverHeightOffset;               // +0x20
     float NymphHoverXYMagnitude;                // +0x24
-    CIntelligentPointer<const CThing> PTarget;      // +0x28
-    void SetTarget(CThing* target, float xyMagnitude, float heightOffset);
-    void UpdateLevitationTarget();              // vtable 0x012415F4 slot 31
+    CIntelligentPointer<const CThing> PTarget;  // +0x28
 };
 
-void CTCCreatureItemLevitationNymph::UpdateLevitationTarget()
+void CTCCreatureItemLevitationNymph::LeafUpdate()
 {
     if (IS_THING_ALIVE(PTarget)) {
         const C3DVector& position = ParentThing->GetPos();

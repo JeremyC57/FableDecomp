@@ -1,0 +1,8 @@
+??0?$CConsoleCommand@VCGameTimeManager@@@@QAE@ABVCCharString@@AAVCGameTimeManager@@P6IX1ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@ZABW4EGenericVarType@@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CConsoleInputBase@@QAE@ABVCCharString@@@Z
+??D?$CCountedPointer@VCConsole@@@@QBEAAVCConsole@@XZ
+??_GCConsoleCommandBase@@UAEPAXI@Z
+?GetConsole@@YAPAVCConsole@@XZ
+?IsNull@?$CCountedPointer@VCConsole@@@@QBE_NXZ
+?ReleaseData@?$CCountedPointer@VCConsole@@@@QAEXXZ

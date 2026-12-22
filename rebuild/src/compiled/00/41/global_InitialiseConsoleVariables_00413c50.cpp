@@ -49,6 +49,7 @@ namespace std
 class CGenericVar;
 class CFontBank;
 #include "engine/CCountedPointer.h"
+extern "C" void __cdecl free(void* p);                                              // 0x00BFEA14
 enum EGenericVarType { };
 enum EInputKey { };
 
@@ -62,11 +63,19 @@ public:
     CGenericVarRef(float& var) : Type((EGenericVarType)3), PVar(&var) { }
 };
 
+class CConsole;
+
 class CConsoleInputBase
 {
 public:
     CConsoleInputBase(const CCharString& name) : Name(name) { }
-    virtual ~CConsoleInputBase();
+    virtual ~CConsoleInputBase() { }
+protected:
+    virtual bool ProcessCommandLine(const CCharString& line, CConsole& console) = 0;
+    virtual CCharString GetFormattedName() const = 0;
+    virtual CCharString GetTypeAsString() const = 0;
+    virtual CCharString GetHelp() = 0;
+public:
     CCharString Name;                                                               // +0x04
 };
 
@@ -74,13 +83,23 @@ class CConsoleCommandParameters
 {
 public:
     CConsoleCommandParameters(EGenericVarType type);                                // 0x009EBB30
-    unsigned char ParamTypes[0xc];                                                  // vector<EGenericVarType>
+    ~CConsoleCommandParameters() { if (_M_start) free(_M_start); }
+    EGenericVarType* _M_start;                                                      // ParamTypes, a vector<EGenericVarType>
+    EGenericVarType* _M_finish;
+    EGenericVarType* _M_end_of_storage;
 };
 
 class CConsoleCommandBase : public CConsoleInputBase
 {
 public:
     CConsoleCommandBase(const CCharString& name, EGenericVarType type) : CConsoleInputBase(name), Parameters(type) { }
+    virtual ~CConsoleCommandBase() { }                                              // 0x00414F90
+protected:
+    virtual bool ProcessCommandLine(const CCharString& line, CConsole& console);   // slot 1 0x009EBDD0
+    virtual CCharString GetFormattedName() const;                                  // slot 2 0x009EA3A0
+    virtual CCharString GetTypeAsString() const;                                   // slot 3 0x00414F70
+    virtual CCharString GetHelp();                                                 // slot 4 0x009EA7D0
+public:
     virtual void CallCommandFunction(const std::vector<CGenericVar>& args) const = 0;
     CConsoleCommandParameters Parameters;                                           // +0x08
 };
@@ -91,7 +110,7 @@ public:
     typedef void (__fastcall* TCommandFunc)(const std::vector<CGenericVar>& args);
     CConsoleClasslessCommand(const CCharString& name, TCommandFunc func, const EGenericVarType& type)
         : CConsoleCommandBase(name, type), CommandFunc(func) { }
-    virtual void CallCommandFunction(const std::vector<CGenericVar>& args) const;
+    virtual void CallCommandFunction(const std::vector<CGenericVar>& args) const;   // slot 5 0x00415040
     TCommandFunc CommandFunc;                                                       // +0x14
 };
 
@@ -101,7 +120,12 @@ public:
     CConsoleVariable(const CCharString& name, bool& var) : CConsoleInputBase(name), Var(var) { }
     CConsoleVariable(const CCharString& name, long& var) : CConsoleInputBase(name), Var(var) { }
     CConsoleVariable(const CCharString& name, float& var) : CConsoleInputBase(name), Var(var) { }
-    virtual CCharString GetTypeAsString() const;
+private:
+    virtual bool ProcessCommandLine(const CCharString& line, CConsole& console);   // slot 1 0x009EC430
+    virtual CCharString GetFormattedName() const;                                  // slot 2 0x009EA490
+    virtual CCharString GetTypeAsString() const;                                   // slot 3 0x00413700
+    virtual CCharString GetHelp();                                                 // slot 4 0x009EA3C0
+public:
     CGenericVarRef Var;                                                             // +0x08
 };
 

@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00415050   WARN STANDIN_LEAF ??_GCConsoleClasslessCommand@@UAEPAXI@Z (catalog CConsoleClasslessCommand::`scalar_deleting_destructor'; names another function)
+00415050   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009efff0   WARN STANDIN_LEAF ??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z (catalog CConsoleCommand<CConsole>::`scalar_deleting_destructor'; names another function)
+009efff0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00415050 RELOCATION_MATCH CConsoleClasslessCommand::??_GCConsoleClasslessCommand@@UAEPAXI@Z
+  009efff0 RELOCATION_MATCH CConsoleCommand<CConsole>::??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z
+addr       parity           behav  name
+006bbee0   WARN STANDIN_LEAF ??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z (catalog CConsoleCommand<CGameTimeManager>::`scalar_deleting_destructor'; names another function)
+006bbee0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  006bbee0 RELOCATION_MATCH CConsoleCommand<CGameTimeManager>::??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z
+addr       parity           behav  name
+00946d40   WARN STANDIN_LEAF ??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@ABUinput_iterator_tag@0@@Z (catalog _Find_if<std::_List_unchecked_iterator<std::_List_val<CCountedPointer<CVillageTaskTorch>,std::_Find_if<std::_List_unchecked_iterator<std::_List_val<CCountedPointer<CVillageTaskTorch>,std::allocator<CCountedPointer<CVillageTaskTorch>_>_>_>,CIsThingInvolvedWithTask>; names another function)
+00946d40   RELOCATION_MATCH PASS   allocator<CCountedPointer<CVillageTaskTorch>_>_>_>,CIsThingInvolvedWithTask>
+
+WINS: 1
+  00946d40 RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@ABUinput_iterator_tag@0@@Z

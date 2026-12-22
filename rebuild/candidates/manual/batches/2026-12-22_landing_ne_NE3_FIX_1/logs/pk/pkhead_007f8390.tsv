@@ -1,0 +1,4 @@
+# leaf ?DropItems@CTCCreatureItemLevitationBase@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@CThingList@@QBEPAUSThingListNode@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CThingList@@QBEPAUSThingListNode@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ

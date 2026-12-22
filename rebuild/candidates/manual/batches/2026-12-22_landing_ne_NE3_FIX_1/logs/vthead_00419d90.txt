@@ -1,0 +1,12 @@
+00419d90.obj ??_7CConsoleClasslessCommand@@6B@ retail 0122e65c slots 1 BAD notes 0
+  0 OK 00415050 ??_ECConsoleClasslessCommand@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 009ebdd0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 1 emitted (our table is short)
+00419d90.obj ??_7CConsoleCommandBase@@6B@ retail 0122e638 slots 1 BAD notes 1
+  0 BAD 00414fc0 ??_ECConsoleCommandBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 009ebdd0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+00419d90.obj ??_7CConsoleInputBase@@6B@ retail 0122e5b0 slots 1 BAD notes 1
+  0 BAD 00413480 ??_ECConsoleInputBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD

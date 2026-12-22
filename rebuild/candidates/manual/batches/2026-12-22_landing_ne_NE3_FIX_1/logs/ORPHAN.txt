@@ -1,0 +1,11 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14706 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 756 landed candidate objects
+orphan check: preprocessor cache 756 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 756 hits, 0 compiled ($S/orphan_cache)
+  ?Dtor@CConsoleClasslessCommand@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CConsoleCommand@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CConsoleClasslessCommand@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferMap@CPersistContext@@QAEXPBDAAUCAtmosGroupMap@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateLevitationTarget@CTCCreatureItemLevitationNymph@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

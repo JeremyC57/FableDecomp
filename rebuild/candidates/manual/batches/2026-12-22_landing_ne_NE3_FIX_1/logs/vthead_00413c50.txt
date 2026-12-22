@@ -1,0 +1,19 @@
+00413c50.obj ??_7CConsoleClasslessCommand@@6B@ retail 0122e65c slots 2 BAD notes 0
+  0 OK 00415050 ??_ECConsoleClasslessCommand@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 009ebdd0 ?CallCommandFunction@CConsoleClasslessCommand@@UBEXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z want ?ProcessCommandLine@CConsoleCommandBase@@MAE_NABVCCharString@@AAVCConsole@@@Z
+  RETAIL_LONGER next dword 009ea3a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 2 emitted (our table is short)
+00413c50.obj ??_7CConsoleCommandBase@@6B@ retail 0122e638 slots 2 BAD notes 1
+  0 BAD 00414fc0 ??_ECConsoleCommandBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 009ebdd0 __purecall want ?ProcessCommandLine@CConsoleCommandBase@@MAE_NABVCCharString@@AAVCConsole@@@Z
+  RETAIL_LONGER next dword 009ea3a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 2 emitted (our table is short)
+00413c50.obj ??_7CConsoleInputBase@@6B@ retail 0122e5b0 slots 1 BAD notes 1
+  0 BAD 00413480 ??_ECConsoleInputBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00413c50.obj ??_7CConsoleVariable@@6B@ retail 0122e5c8 slots 2 BAD notes 1
+  0 BAD 00413780 ??_ECConsoleVariable@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 009ec430 ?GetTypeAsString@CConsoleVariable@@UBE?AVCCharString@@XZ want ?ProcessCommandLine@CConsoleVariable@@EAE_NABVCCharString@@AAVCConsole@@@Z
+  RETAIL_LONGER next dword 009ea490 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 2 emitted (our table is short)
+GATE2 BAD

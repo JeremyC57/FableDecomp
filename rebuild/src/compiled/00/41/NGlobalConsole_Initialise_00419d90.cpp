@@ -56,17 +56,31 @@ public:
     long* _M_finish;
     long* _M_end_of_storage;
 };
+class CConsole;
 class CConsoleInputBase {                                // vtable 0x0122E5B0
 public:
     CConsoleInputBase(const CCharString& name) : Name(name) {}
-    virtual ~CConsoleInputBase();
+    virtual ~CConsoleInputBase() { }
+protected:
+    virtual bool ProcessCommandLine(const CCharString& line, CConsole& console) = 0;
+    virtual CCharString GetFormattedName() const = 0;
+    virtual CCharString GetTypeAsString() const = 0;
+    virtual CCharString GetHelp() = 0;
+public:
     CCharString Name;                                    // +0x04
 };
 class CConsoleCommandBase : public CConsoleInputBase {   // vtable 0x0122E638
 public:
     CConsoleCommandBase(const CCharString& name, const CConsoleCommandParameters& params)
         : CConsoleInputBase(name), ParamTypes(params) {}
-    virtual ~CConsoleCommandBase();
+    virtual ~CConsoleCommandBase() { }                   // 0x00414F90
+protected:
+    virtual bool ProcessCommandLine(const CCharString& line, CConsole& console);   // slot 1 0x009EBDD0
+    virtual CCharString GetFormattedName() const;                                  // slot 2 0x009EA3A0
+    virtual CCharString GetTypeAsString() const;                                   // slot 3 0x00414F70
+    virtual CCharString GetHelp();                                                 // slot 4 0x009EA7D0
+public:
+    virtual void CallCommandFunction(const std::vector<CGenericVar>& args) const = 0;
     CConsoleCommandParameters ParamTypes;                // +0x08
 };
 typedef void (__fastcall *TConsoleFunction)(const std::vector<CGenericVar>& args);
@@ -74,7 +88,7 @@ class CConsoleClasslessCommand : public CConsoleCommandBase {   // vtable 0x0122
 public:
     CConsoleClasslessCommand(const CCharString& name, TConsoleFunction function, const CConsoleCommandParameters& params)
         : CConsoleCommandBase(name, params), Function(function) {}
-    virtual ~CConsoleClasslessCommand();
+    virtual void CallCommandFunction(const std::vector<CGenericVar>& args) const;   // slot 5 0x00415040
     TConsoleFunction Function;                           // +0x14
 };
 #include "engine/CCountedPointer.h"

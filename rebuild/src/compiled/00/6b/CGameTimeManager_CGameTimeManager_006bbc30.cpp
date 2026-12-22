@@ -10,42 +10,14 @@
 //   the commands are `new CConsoleCommand<CGameTimeManager>(...)` with the name a conditional temporary (flag bits 1, 2)
 //   and the inline console getter evaluated after the new-expression; Time, then PrevTime = Time (st0) and
 //   VillageTime = Time (integer copy).
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-void* __cdecl operator new(unsigned int size);        // 0x00BFEA1A
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    CCharString(const CCharString& other);            // 0x0099EC30
-    ~CCharString();                                   // 0x0099EAE0
-};
-class CConsoleInputBase { public:                            // vtable 0x0122E5B0
-    virtual ~CConsoleInputBase();
-    CCharString Name;                                 // +0x04
-    CConsoleInputBase(const CCharString& name) : Name(name) { }
-};
-enum EGenericVarType { GVT_FLOAT = 3 };
-class CConsoleCommandParameters { public:                    // 12-byte vector of parameter types
-    long* first; long* last; long* end_of_storage;
-    CConsoleCommandParameters(EGenericVarType type);  // 0x009EBB30 ??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z (Ego_r / FableWin)
-};
-struct CConsoleCommandBase : CConsoleInputBase {      // vtable 0x0122E638
-    CConsoleCommandParameters ParamTypes;             // +0x08
-    virtual ~CConsoleCommandBase();
-    CConsoleCommandBase(const CCharString& name, const EGenericVarType& type) : CConsoleInputBase(name), ParamTypes(type) { }
-};
-class CGenericVar;
-namespace std { template<class T> class allocator; template<class T, class A> class vector; }
-// FableWin.pdb ?ConsoleSetTimeOfDay@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z:
-// the console argument list is the STLport vector<CGenericVar>, as engine/CGameTimeManager.h (FULL branch) declares it.
-typedef std::vector<CGenericVar, std::allocator<CGenericVar> > CGenericVarVector;
-template<class T> struct CConsoleCommand : CConsoleCommandBase {   // vtable 0x0125D668 for CGameTimeManager
-    typedef void (__fastcall* Function)(T& object, const CGenericVarVector& args);
-    T*       Object;                                  // +0x14
-    Function Callback;                                // +0x18
-    CConsoleCommand(const CCharString& name, T& object, Function callback, const EGenericVarType& type)
-        : CConsoleCommandBase(name, type), Object(&object), Callback(callback) { }
-    virtual ~CConsoleCommand();
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CGENERICVAR_PASS27
+#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
+#define FABLE_RETAIL_CCONSOLEINPUTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CCONSOLECOMMANDBASE_INLINE_DTOR
+#define FABLE_RETAIL_CCONSOLECOMMAND
+#define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
+#include "engine/CConsoleCommandBase.h"
 // Console singleton (NF569, R499-2 / NF561-3): the stand-ins CCountedPointer_CConsole::Reset / g_pConsole respelled onto their
 // PDB names ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z (0x00413520) and the private static
 // ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A (0x013CAA40), through the shared engine/CCountedPointer.h
@@ -114,8 +86,8 @@ public:
     long                NextStopTimeIndex;            // +0x38
     CGameTimeManager(CMainGameComponent& gameComponent, CWorld& world);
 private:
-    static void __fastcall ConsoleSetTimeOfDay(CGameTimeManager& manager, const CGenericVarVector& args);   // 0x006BB860
-    static void __fastcall ConsoleSetDaySpeed(CGameTimeManager& manager, const CGenericVarVector& args);    // 0x006BB940
+    static void __fastcall ConsoleSetTimeOfDay(CGameTimeManager& manager, const std::vector<CGenericVar>& args);   // 0x006BB860
+    static void __fastcall ConsoleSetDaySpeed(CGameTimeManager& manager, const std::vector<CGenericVar>& args);    // 0x006BB940
 };
 
 CGameTimeManager::CGameTimeManager(CMainGameComponent& gameComponent, CWorld& world)
@@ -134,6 +106,6 @@ CGameTimeManager::CGameTimeManager(CMainGameComponent& gameComponent, CWorld& wo
     PrevTime = Time;
     VillageTime = Time;
     TimeStep = 1.0f / def->DaySpeed;
-    GetConsole()->AddInput(new CConsoleCommand<CGameTimeManager>("SetTimeOfDay", *this, &ConsoleSetTimeOfDay, GVT_FLOAT));
-    GetConsole()->AddInput(new CConsoleCommand<CGameTimeManager>("SetDaySpeed", *this, &ConsoleSetDaySpeed, GVT_FLOAT));
+    GetConsole()->AddInput(new CConsoleCommand<CGameTimeManager>("SetTimeOfDay", *this, &ConsoleSetTimeOfDay, GENERIC_VAR_FLOAT));
+    GetConsole()->AddInput(new CConsoleCommand<CGameTimeManager>("SetDaySpeed", *this, &ConsoleSetDaySpeed, GENERIC_VAR_FLOAT));
 }

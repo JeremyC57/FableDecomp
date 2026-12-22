@@ -1,0 +1,26 @@
+# leaf ??_GCConsoleCommandBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CConsoleInputBase@@UAE@XZ
+EQ	EQ	00413480	c	pickany	39	39	n	y	??_GCConsoleInputBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CConsoleInputBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@W4EGenericVarType@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@W4EGenericVarType@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAW4EGenericVarType@@W41@V?$allocator@W4EGenericVarType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@W4EGenericVarType@@@std@@QAEXPAW4EGenericVarType@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@W4EGenericVarType@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4EGenericVarType@@@std@@YAXPAW4EGenericVarType@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAW4EGenericVarType@@W41@V?$allocator@W4EGenericVarType@@@std@@@std@@QAE@ABV?$allocator@W4EGenericVarType@@@1@PAW4EGenericVarType@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAW4EGenericVarType@@@std@@YAXPAW4EGenericVarType@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@QAE@ABV?$allocator@W4EGenericVarType@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAW4EGenericVarType@@W41@@std@@YAXPAW4EGenericVarType@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@QAE@ABV?$allocator@W4EGenericVarType@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAW4EGenericVarType@@@std@@YAXPAW4EGenericVarType@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CConsoleCommandParameters@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CConsoleCommandParameters@@QAE@XZ
+EQ	EQ	00414f90	a2,b	pickany	40	40	n	n	??1CConsoleCommandBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CConsoleCommandBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0?$CConsoleCommand@VCConsole@@@@QAE@XZ
+EQ	EQ	009efff0	b,c	pickany	30	30	n	n	??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	66	-	n	n	?ReferenceConsoleCommandVtable@?A0x3118bc3a@@YAPAVCConsoleCommandBase@@XZ

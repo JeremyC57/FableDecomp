@@ -2,20 +2,22 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0046329E, length 150 bytes (virtual, `?Transfer@CSoundThemeDef@@UAEXAAVCPersistContext@@@Z`).
 // Callees (CPersistContext::Transfer<T> one-argument helpers, namepass TR2/DEF1; the catalog's "CEngineLightingManager::UpdateShadowScene"
 // labels were propagated): long 0x00431102, CRGBColour 0x004595A3, float 0x00431061, bool 0x0043314A, and the map transfer 0x00463334
-// (catalog TransferMap<EGameAction,CCharString>: same body shape) with "AtmosGroupMap" @ 0x012353A8.
+// (TransferMultiMap<long, CCharString>, Ego_r.pdb) with "AtmosGroupMap" @ 0x012353A8.
 // Layout: Ego_r.pdb CSoundThemeDef (0x6c) less 4 in retail: EditColour +0x3c, AtmosIndex +0x40, MusicSet +0x44, Gain +0x48,
 // Range +0x4c, Granularity +0x50, AtmosGroupMap +0x54 (12-byte STLport tree), flags +0x60..+0x63.
 // TU: `optimize("y", off)` + `("s", on)`; the zero default `long` lives in the dead `context` slot (`and [ebp+8],0`).
 // Shape: the flags are transferred inside, outside, quietly-inside, quietly-outside (+0x60, +0x62, +0x61, +0x63).
 // Leaf: ?Transfer@CSoundThemeDef@@UAEXAAVCPersistContext@@@Z
-#pragma optimize("y", off)
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#pragma optimize("y", off)                       // after the includes (GOTCHAS F519-3)
 #pragma optimize("s", on)
 class CRGBColour { public: unsigned char B, G, R, A; };
-struct CAtmosGroupMap { void* _M_header[3]; };       // STLport multimap<CCharString, long>, 12 bytes
 
 class CPersistContext { public:
     template <class T> void Transfer(T& value);      // one-argument helpers (namepass TR2): long 0x00431102, CRGBColour 0x004595A3, float 0x00431061, bool 0x0043314A
-    void TransferMap(const char* name, CAtmosGroupMap& map, const long& defaultValue);   // 0x00463334
+    template <class V, class K> void TransferMultiMap(const char* name, std::multimap<K, V, std::less<K>, std::allocator<std::pair<const K, V> > >& map, const V& defaultValue);   // 0x00463334
 };
 
 class CSoundThemeDef { public:
@@ -27,7 +29,7 @@ class CSoundThemeDef { public:
     float          Gain;                             // +0x48
     float          Range;                            // +0x4c
     float          Granularity;                      // +0x50
-    CAtmosGroupMap AtmosGroupMap;                    // +0x54
+    std::multimap<CCharString, long> AtmosGroupMap;  // +0x54
     bool           PlayOnlyWhenInside;               // +0x60
     bool           PlayQuietlyWhenInside;            // +0x61
     bool           PlayOnlyWhenOutside;              // +0x62
@@ -42,7 +44,7 @@ void CSoundThemeDef::Transfer(CPersistContext& context)
     context.Transfer(Gain);
     context.Transfer(Range);
     context.Transfer(Granularity);
-    context.TransferMap("AtmosGroupMap", AtmosGroupMap, 0);
+    context.TransferMultiMap<long, CCharString>("AtmosGroupMap", AtmosGroupMap, 0);
     context.Transfer(PlayOnlyWhenInside);
     context.Transfer(PlayOnlyWhenOutside);
     context.Transfer(PlayQuietlyWhenInside);

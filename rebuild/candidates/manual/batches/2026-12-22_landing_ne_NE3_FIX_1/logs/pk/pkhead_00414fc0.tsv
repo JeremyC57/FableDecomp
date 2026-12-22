@@ -1,0 +1,6 @@
+# leaf ??_GCConsoleCommandBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CConsoleInputBase@@UAE@XZ
+EQ	EQ	00413480	c	pickany	39	39	n	y	??_GCConsoleInputBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CMallocVector@W4EGenericVarType@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CConsoleCommandParameters@@QAE@XZ
+EQ	EQ	00414f90	b	strong	40	40	n	n	??1CConsoleCommandBase@@UAE@XZ

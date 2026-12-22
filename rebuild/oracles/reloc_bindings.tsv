@@ -371,7 +371,6 @@ _FreeThing@4	00451b82	00453630
 ??4CHeroCombatDef@@QAEAAV0@ABV0@@Z	00461f7c	00461f77
 @BaseCopy@12	00431ed0	004e4648
 ??4CBoolVector@@QAEAAU0@ABU0@@Z	00462e78	00462e2d
-?TransferMap@CPersistContext@@QAEXPBDAAUCAtmosGroupMap@@ABJ@Z	00463334	0046329e
 ??0CCharString@@QAE@ABV0@@Z	0099ec30	0046381b
 ??0CStringParserCommentList@@QAE@ABU0@@Z	00463871	0046381b
 ?InsertRange@CRetailList_004638a1@@QAEXUSIterator_004638a1@@PAX1ABUSTag_004638a1@@@Z	004638c8	004638a1
@@ -42135,8 +42134,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CCombatAbilityBlockUnarmedAttackDef@@QAEXXZ	00453e51	00454a00
 ?Dtor@CComponent@@QAEXXZ	00532d90	00535c10
 ?Dtor@CCompositeSurfaceCache@@QAEXXZ	00b2b910	00b2ee00
-?Dtor@CConsoleClasslessCommand@@QAEXXZ	00414f90	00415050
-?Dtor@CConsoleCommand@@QAEXXZ	00414f90	006bbee0
 ?Dtor@CContainmentVolume@@QAEXXZ	00a752f0	00a758e0
 ?Dtor@CContextSensitiveItemDef@@QAEXXZ	009fc550	0044f98d
 ?Dtor@CControllerDisconnect@@QAEXXZ	0052ccf0	0042992b
@@ -47527,3 +47524,11 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??$find@K@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@1@ABK@Z	009f0d90	009f0240
 ?erase@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@@Z	009f0e30	009f03b0
 ?erase@?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@2@@Z	009f0e80	009f03b0
+??1CConsoleCommandBase@@UAE@XZ	00414f90	00415050
+??_GCConsoleClasslessCommand@@UAEPAXI@Z	00415050	00415050
+??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z	00463334	0046329e
+??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z	006bbee0	006bbee0
+?DropItems@CTCCreatureItemLevitationBase@@UAEXXZ	007f8390	007f8390
+?LeafUpdate@CTCCreatureItemLevitationNymph@@MAEXXZ	007f84c0	007f84c0
+??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@ABUinput_iterator_tag@0@@Z	00946d40	00946d40
+??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z	009efff0	009efff0

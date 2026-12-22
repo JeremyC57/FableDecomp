@@ -1,6 +1,7 @@
 // Flags: 
-// CPersistContext::TransferMap<CCharString, long>(const char* name, map<CCharString, long>& map, const long& defaultValue) -- transfer a string-keyed long map in the context's mode: text load ("name[key] value;" entries parsed from a copy of the parser, inserted, the consumed text cleaned), text save (one "name[key] value;\r\n" line per entry), binary load/save through the stream helpers, or clear
-// Leaf: ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z
+// CPersistContext::TransferMultiMap<long, CCharString>(const char* name, multimap<CCharString, long>& map, const long& defaultValue) -- transfer a string-keyed long map in the context's mode: text load ("name[key] value;" entries parsed from a copy of the parser, inserted, the consumed text cleaned), text save (one "name[key] value;\r\n" line per entry), binary load/save through the stream helpers, or clear
+// Leaf: ??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
+// Name: Ego_r.pdb and FableWin.pdb; the only caller 0x0046329E passes CSoundThemeDef::AtmosGroupMap, a multimap<CCharString, long> (entries go in with insert_equal).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00463334, 838 bytes, `ret 0Ch` (/Os, ebp frame).
 // Callees: CPersistContext::CheckCRC 0x00404500, CCharString() 0x0099E4B0 / (const char*, long) 0x0099EBF0 / copy 0x0099EC30 /
 //   dtor 0x0099EAE0 / operator+=(const char*) 0x0099F100, CStringParser copy 0x0046381B / dtor 0x004047A0 / SkipPastWholeString
@@ -151,11 +152,12 @@ class CPersistContext { public:
     void PersistError(const CStringParser& parser, const CCharString& message) const;   // 0x009BAA90
     void SetAsFoundItem();                                // 0x009BAB40
     protected: void CleanOutLine(long start, long end); public:   // 0x009BB0D0
-    void TransferMap(const char* name, CStringLongMap& map, const long& defaultValue);
+    template <class V, class K> void TransferMultiMap(const char* name, std::multimap<K, V, std::less<K>, std::allocator<std::pair<const K, V> > >& map, const V& defaultValue);
 };
 
-void CPersistContext::TransferMap(const char* name, CStringLongMap& map, const long& defaultValue)
+template <> void CPersistContext::TransferMultiMap<long, CCharString>(const char* name, std::multimap<CCharString, long, std::less<CCharString>, std::allocator<std::pair<const CCharString, long> > >& multiMap, const long& defaultValue)
 {
+    CStringLongMap& map = reinterpret_cast<CStringLongMap&>(multiMap);   // the row's own view of the tree
     CheckCRC(name);
     CPersistTraits<CCharString> keyTraits;
     switch (Mode) {

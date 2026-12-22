@@ -1,0 +1,6 @@
+?Dtor@CConsoleClasslessCommand@@QAEXXZ	00414f90
+?Dtor@CConsoleCommand@@QAEXXZ	00414f90
+?ScalarDeletingDestructor@CConsoleClasslessCommand@@QAEPAXI@Z	00415050
+?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	006bbee0,009efff0
+?TransferMap@CPersistContext@@QAEXPBDAAUCAtmosGroupMap@@ABJ@Z	00463334
+?UpdateLevitationTarget@CTCCreatureItemLevitationNymph@@QAEXXZ	007f84c0

@@ -181,7 +181,7 @@ public:
         : CConsoleCommandBase(name, type), Object(&object), Function(function) { }
     CConsoleCommand(const CCharString& name, T& object, TFunction function, const CConsoleCommandParameters& params)
         : CConsoleCommandBase(name, params), Object(&object), Function(function) { }
-    virtual ~CConsoleCommand();
+    // no declared destructor: retail's ??_G 0x009EFFF0 calls ~CConsoleCommandBase 0x00414F90 directly (the implicit destructor, inlined)
     T*        Object;                                    // +0x14
     TFunction Function;                                  // +0x18
 };

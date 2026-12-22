@@ -1,0 +1,61 @@
+addr       parity           behav  name
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsoleCommandBase (engine/CConsoleCommandBase.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsoleVariable (engine/CConsoleVariable.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CEngineMemoryInit (engine/CEngineMemoryInit.h)
+00413c50   RELOCATION_MATCH PASS   InitialiseConsoleVariables
+00419d90   WARN SHARED_HEADER_AVAILABLE CConsoleCommandBase (engine/CConsoleCommandBase.h)
+00419d90   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00419d90   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00419d90   RELOCATION_MATCH PASS   Initialise
+006bbc30   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+006bbc30   WARN SHARED_HEADER_AVAILABLE CEnvironmentDef (engine/CEnvironmentDef.h)
+006bbc30   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+006bbc30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006bbc30   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+006bbc30   RELOCATION_MATCH PASS   CGameTimeManager
+009ed190   WARN SHARED_HEADER_AVAILABLE CConsoleCommandBase (engine/CConsoleCommandBase.h)
+009ed190   WARN SHARED_HEADER_AVAILABLE CConsoleVariable (engine/CConsoleVariable.h)
+009ed190   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009ed190   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009ed190   RELOCATION_MATCH PASS   Initialise
+
+WINS: 4
+  00413c50 RELOCATION_MATCH _global::?InitialiseConsoleVariables@@YIXXZ
+  00419d90 RELOCATION_MATCH NGlobalConsole::?Initialise@NGlobalConsole@@YIXXZ
+  006bbc30 RELOCATION_MATCH CGameTimeManager::??0CGameTimeManager@@QAE@AAVCMainGameComponent@@AAVCWorld@@@Z
+  009ed190 RELOCATION_MATCH CConsole::?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z
+addr       parity           behav  name
+00414f90   RELOCATION_MATCH PASS   ~CConsoleCommandBase
+0046329e   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0046329e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0046329e   WARN SHARED_HEADER_AVAILABLE CSoundThemeDef (engine/CSoundThemeDef.h)
+0046329e   WARN RELOC_NAME: ??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z -> 00463334 labelled 'CPersistContext::TransferMap'
+0046329e   RELOCATION_MATCH PASS   Transfer
+007f8390   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007f8390   RELOCATION_MATCH PASS   DropItems
+
+WINS: 3
+  00414f90 RELOCATION_MATCH _global::??1CConsoleCommandBase@@UAE@XZ
+  0046329e RELOCATION_MATCH CSoundThemeDef::?Transfer@CSoundThemeDef@@UAEXAAVCPersistContext@@@Z
+  007f8390 RELOCATION_MATCH CTCCreatureItemLevitationBase::?DropItems@CTCCreatureItemLevitationBase@@UAEXXZ
+addr       parity           behav  name
+00414fc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00463334   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00463334   WARN RELOC_NAME: ?clear@CStringLongMap@@QAEXXZ -> 0043027a labelled 'CTCCarryable::OnKill'
+00463334   WARN RELOC_NAME: ?TransferMapOut_0046367a@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z -> 0046367a labelled 'GFSerialiseMultiMapBinaryOut<long, CCharString, std::less<CCharString>>'
+00463334   WARN RELOC_NAME: ?TransferMapIn_00463732@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z -> 00463732 labelled '_global::GFSerialiseMultiMapBinaryIn'
+00463334   WARN STANDIN_LEAF ??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z (catalog CPersistContext::TransferMap; names another function)
+00463334   RELOCATION_MATCH PASS   TransferMap
+007f84c0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+007f84c0   WARN STANDIN_LEAF ?LeafUpdate@CTCCreatureItemLevitationNymph@@MAEXXZ (catalog CTCCreatureItemLevitationNymph::UpdateLevitationTarget; names another function)
+007f84c0   RELOCATION_MATCH PASS   UpdateLevitationTarget
+
+WINS: 3
+  00414fc0 RELOCATION_MATCH CConsoleCommandBase::??_GCConsoleCommandBase@@UAEPAXI@Z
+  00463334 RELOCATION_MATCH CPersistContext::??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
+  007f84c0 RELOCATION_MATCH CTCCreatureItemLevitationNymph::?LeafUpdate@CTCCreatureItemLevitationNymph@@MAEXXZ

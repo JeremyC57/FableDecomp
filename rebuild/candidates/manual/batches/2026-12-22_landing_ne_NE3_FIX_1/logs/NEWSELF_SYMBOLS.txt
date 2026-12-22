@@ -1,0 +1,8 @@
+??$TransferMultiMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
+??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@ABUinput_iterator_tag@0@@Z
+??1CConsoleCommandBase@@UAE@XZ
+??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z
+??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z
+??_GCConsoleClasslessCommand@@UAEPAXI@Z
+?DropItems@CTCCreatureItemLevitationBase@@UAEXXZ
+?LeafUpdate@CTCCreatureItemLevitationNymph@@MAEXXZ
