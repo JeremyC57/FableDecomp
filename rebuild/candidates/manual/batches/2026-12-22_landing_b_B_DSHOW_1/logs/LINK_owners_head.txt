@@ -1,0 +1,12 @@
+rc=145 LNK2005/LNK1169 lines=11
+00c8f060.obj : error LNK2005: @ilog2@4 already defined in 00c8db60.obj
+00c8f5f0.obj : error LNK2005: @vorbis_analysis_init@8 already defined in 00c8f200.obj
+00c8f5f0.obj : error LNK2005: @vorbis_synthesis_init@8 already defined in 00c8f200.obj
+00c8ff00.obj : error LNK2005: @vorbis_analysis_init@8 already defined in 00c8f200.obj
+00c8ff00.obj : error LNK2005: @vorbis_synthesis_init@8 already defined in 00c8f200.obj
+00ca17a0.obj : error LNK2005: @ilog2@4 already defined in 00c8db60.obj
+00ca17c0.obj : error LNK2005: @ilog2@4 already defined in 00c8db60.obj
+00ca8890.obj : error LNK2005: "public: int __thiscall T::Get(int)" (?Get@T@@QAEHH@Z) already defined in 00ca8880.obj
+00ca88a0.obj : error LNK2005: "public: int __thiscall T::Get(int)" (?Get@T@@QAEHH@Z) already defined in 00ca8880.obj
+00cacd60.obj : error LNK2005: "public: void __thiscall CTexture::Uninitialise(void)" (?Uninitialise@CTexture@@QAEXXZ) already defined in 00caa6e0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_DSHOW_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

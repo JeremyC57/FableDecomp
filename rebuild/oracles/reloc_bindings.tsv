@@ -4820,7 +4820,6 @@ __imp__InterlockedIncrement@4	0143fd34	00cacb80
 ??0CTask_00caf680@@QAE@PAUCEngineLandscapePatch_00caf680@@JPAJPAXN22222222@Z	00caf230	00caf680
 ?DoOpen@CEngineProfileLog@@QAEXXZ	00caf750	00caf890
 __imp__WaitForSingleObject@8	0143feac	00caf8f0
-??1CAudioObjectBase00caefb0@@UAE@XZ	00caefb0	00cafd90
 ?GetAt@CNodeList_00caff70@@QAEPAXPAX@Z	00cb13a0	00caff70
 ?GetNext@CNodeList_00caff70@@QAEPAXAAPAX@Z	00cb1380	00caff70
 ?Refresh@CEditControlCentre_00caff70@@QAEXXZ	00caf750	00caff70
@@ -42226,7 +42225,7 @@ _ForwardTarget_00c271e0	00c271e0	00c27540
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
 _ForwardTarget_00c3f030	00c3f030	00c3f680
 _ForwardTarget_00c715d0	00c715d0	00c716c0
-_ForwardTarget_00cb1890	00cb1890	00caeea0
+_ForwardTarget_00cb1890	00cb1890	00cb0ca0
 _ForwardTarget_00f25f10	00f25f10	00f25f00
 _Helper	004292c0	004293f2
 _INV_TWO_PI	01237f08	00875a30
@@ -47602,3 +47601,12 @@ __ehhandler$?PostFinish@CSequenceTrack@@QAEXPAX@Z	01214463	00c363e0
 ?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	00a632d0	00a632d0
 ?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	00a632f0	00a632f0
 ??_GCFontBankStateBlock@@UAEPAXI@Z	00a63320	00a63320
+?EndOfStream@CBaseOutputPin@@UAGJXZ	00ca8880	00ca8880
+?BeginFlush@CBaseOutputPin@@UAGJXZ	00ca8890	00ca8890
+?EndFlush@CBaseOutputPin@@UAGJXZ	00ca88a0	00ca88a0
+?Free@CMemAllocator@@MAEXXZ	00caa3b0	00caa3b0
+??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ	00caa6e0	00caa6e0
+??1CBaseDispatch@@QAE@XZ	00cacd60	00cacd60
+??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	00caeea0	00caeea0
+??1CMediaPosition@@UAE@XZ	00caefb0	00caefb0
+__ehhandler$??1CMediaPosition@@UAE@XZ	012171c7	00caefb0

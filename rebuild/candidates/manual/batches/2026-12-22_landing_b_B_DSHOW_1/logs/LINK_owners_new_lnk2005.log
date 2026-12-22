@@ -1,0 +1,4 @@
+00c8f5f0.obj : error LNK2005: @vorbis_analysis_init@8 already defined in 00c8f200.obj
+00c8f5f0.obj : error LNK2005: @vorbis_synthesis_init@8 already defined in 00c8f200.obj
+00c8ff00.obj : error LNK2005: @vorbis_analysis_init@8 already defined in 00c8f200.obj
+00c8ff00.obj : error LNK2005: @vorbis_synthesis_init@8 already defined in 00c8f200.obj

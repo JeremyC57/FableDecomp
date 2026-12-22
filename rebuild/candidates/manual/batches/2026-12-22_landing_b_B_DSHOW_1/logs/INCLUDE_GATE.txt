@@ -1,0 +1,5 @@
+includer	00c8db60	rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8db60.cpp	../src/compiled/00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp	rebuild/src/compiled/00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp	carried
+includer	00c8f060	rebuild/src/compiled/00/c8/libvorbis_ilog2_00c8f060.cpp	../src/compiled/00/c8/libvorbis_vdssharedinit_00c8f200.cpp	rebuild/src/compiled/00/c8/libvorbis_vdssharedinit_00c8f200.cpp	carried
+includer	00ca17a0	rebuild/src/compiled/00/ca/libvorbis_ilog2_00ca17a0.cpp	../src/compiled/00/ca/global_floor1pack_00ca17c0.cpp	rebuild/src/compiled/00/ca/global_floor1pack_00ca17c0.cpp	carried
+includer	012171a0	rebuild/src/compiled/01/21/global_Unwind012171a0_012171a0.cpp	../src/compiled/00/ca/CBase00caefb0_CBase00caefb0_00caefb0.cpp	rebuild/src/compiled/00/ca/CBase00caefb0_CBase00caefb0_00caefb0.cpp	carried
+include_gate: 16 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 32 file(s)

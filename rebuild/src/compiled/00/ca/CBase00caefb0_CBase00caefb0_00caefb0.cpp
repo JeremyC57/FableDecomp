@@ -1,11 +1,12 @@
-// CAudioObjectBase00caefb0::~CAudioObjectBase00caefb0() -- EH-framed destructor of a strmbase-style COM object: release the +0x10 COM pointer (its smart-pointer member's destructor), then the CUnknown base at +4 (its CBaseObject destructor at +8)
+// CMediaPosition::~CMediaPosition() -- EH-framed destructor of a strmbase-style COM object: release the +0x10 COM pointer (its smart-pointer member's destructor), then the CUnknown base at +4 (its CBaseObject destructor at +8)
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/ctlutil.cpp) ??1CMediaPosition@@UAE@XZ -- 118 bytes verified against Fable.exe 0x00CAEFB0
 // Retry 10b: the COM pointer at +10h is a smart-pointer MEMBER whose inline destructor releases it (the destructor body is empty):
 // the release then dereferences the member's `this`, not the destructor's, so VC7.1 keeps the `test esi,esi` null check of
 // the base conversions; a release written in the destructor body dereferences `this` and the check is dropped.
-// Leaf: ??1CAudioObjectBase00caefb0@@UAE@XZ
+// Leaf: ??1CMediaPosition@@UAE@XZ
 // Vendor naming V2 (plan phase 1, one address, one name; V1 decision D2): 0x00CACAF0 ??1CMyBaseObject@@QAE@XZ (was ??1CBaseObject@N_00cacaf0@@QAE@XZ): Fable's strmbase renames combase.h CBaseObject to CMyBaseObject (RTTI of vtable 0x0129D08C), which keeps it apart from the engine's CBaseObject 0x0099A380 / 0x0099A430 without a namespace
 // Vendor naming wave V1 (one address, one name): 0x00CAEFB0 ??1CAudioObjectBase00caefb0@@UAE@XZ (was ??1CBase_00caefb0@@UAE@XZ)
+// Naming (B4, 2026-12-22): the vendor name of the Vendor-proof line, was ??1CAudioObjectBase00caefb0@@UAE@XZ. The derived vendor destructors call it by this name.
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAEFB0, length 118 bytes.
 // Label correction: the catalog's "CVolume::ReleaseVolume" is propagated. Callers: the derived destructors 0x00CAF070
@@ -39,11 +40,11 @@ struct CComPointer_Retail {                       // inline smart pointer: relea
     IUnknownRetail* p;
     ~CComPointer_Retail() { if (p) p->Release(); }
 };
-class __declspec(novtable) CAudioObjectBase00caefb0 : public IUnknownRetail, public CUnknown {
+class __declspec(novtable) CMediaPosition : public IUnknownRetail, public CUnknown {
 public:
     CComPointer_Retail m_pObject;                  // +0x10
-    ~CAudioObjectBase00caefb0();
+    ~CMediaPosition();
 };
-CAudioObjectBase00caefb0::~CAudioObjectBase00caefb0()
+CMediaPosition::~CMediaPosition()
 {
 }

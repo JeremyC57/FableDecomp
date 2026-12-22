@@ -46,7 +46,9 @@ extern "C" void __fastcall oggpack_write(oggpack_buffer*,unsigned long,int);
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-extern "C" int __fastcall ilog2(unsigned int v){
+extern "C" {
+/* floor1.c static, 0x00CA17A0: retail has one ilog2 per file */
+static int __fastcall ilog2(unsigned int v){
   int ret=0;
   if(v)--v;
   while(v){
@@ -54,6 +56,7 @@ extern "C" int __fastcall ilog2(unsigned int v){
     v>>=1;
   }
   return(ret);
+}
 }
 #ifdef _MSC_VER
 #pragma auto_inline(on)

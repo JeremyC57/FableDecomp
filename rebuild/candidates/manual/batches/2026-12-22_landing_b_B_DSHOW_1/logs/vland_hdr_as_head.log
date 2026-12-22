@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00caa6e0   MATCH            PASS   ~QzCComPtr<IPinConnection>
+
+WINS: 1
+  00caa6e0 MATCH QzCComPtr<IPinConnection>::??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ
+addr       parity           behav  name
+00cacd60   MATCH            PASS   ~CBaseDispatch
+
+WINS: 1
+  00cacd60 MATCH CBaseDispatch::??1CBaseDispatch@@QAE@XZ

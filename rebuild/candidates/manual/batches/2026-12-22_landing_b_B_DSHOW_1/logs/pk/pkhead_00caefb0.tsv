@@ -1,0 +1,5 @@
+# leaf ??1CAudioObjectBase00caefb0@@UAE@XZ  source_a=yes  
+EQ	EQ	00ca7780	b	pickany	19	19	n	n	??1CUnknown@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1CComPointer_Retail@@QAE@XZ
+NOADDR	NOADDR	-	-	static	39	-	n	n	$L401
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CAudioObjectBase00caefb0@@UAE@XZ

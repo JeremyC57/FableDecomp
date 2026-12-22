@@ -1,0 +1,2 @@
+SAME	0x00CAA6E0 new self (pickany) v 0x00CAB990 (pickany): ??1?$QzCComPtr@UIPinConnection@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00CAEEA0 new self (pickany) v 0x00CAF500 (pickany): ??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ [comdat_cmp IDENTICAL]
