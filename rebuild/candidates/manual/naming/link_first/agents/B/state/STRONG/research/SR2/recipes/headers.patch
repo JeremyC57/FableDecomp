@@ -1,0 +1,85 @@
+--- a/rebuild/include/engine/CFadeInFadeOutBase.h	2026-12-21 23:51:26.119614581 +0000
++++ b/rebuild/include/engine/CFadeInFadeOutBase.h	2026-12-22 00:18:07.383599714 +0000
+@@ -11,16 +11,26 @@
+ #include "engine/CRGBColour.h"
+ #endif
+ 
++#ifdef FABLE_RETAIL_CFADEINFADEOUTBASE_NATURAL_PADDING
++// Per-TU opt-in (row 0x00594880 vector<CFadeInFadeOutBase>::_M_insert_overflow): the PDB record has no padding members, so the
++// implicit copy constructor 0x00592D97 copies the named members only. Same offsets, same size.
++#pragma pack(push, 4)
++#else
+ #pragma pack(push, 1)
++#endif
+ class CFadeInFadeOutBase {
+ public:
+     bool          Active;                                    // +0x00
++#ifndef FABLE_RETAIL_CFADEINFADEOUTBASE_NATURAL_PADDING
+     unsigned char _pad_0x01[0x3];                            // +0x01
++#endif
+     float         FadeInTime;                                // +0x04
+     float         FadeOutTime;                               // +0x08
+     bool          Closing;                                   // +0x0c
+     bool          Opening;                                   // +0x0d
++#ifndef FABLE_RETAIL_CFADEINFADEOUTBASE_NATURAL_PADDING
+     unsigned char _pad_0x0e[0x2];                            // +0x0e
++#endif
+     float         OpenTimer;                                 // +0x10
+     float         CloseTimer;                                // +0x14
+ #ifdef FABLE_RETAIL_CFADEINFADEOUTBASE_OPEN
+--- a/rebuild/include/engine/CHeroSoulsWaveDef.h	2026-12-21 23:51:26.123614582 +0000
++++ b/rebuild/include/engine/CHeroSoulsWaveDef.h	2026-12-22 00:20:12.156242045 +0000
+@@ -12,10 +12,14 @@
+ // scalar deleting destructor (vtable 0x012FB498 slot 0, the vtable the ctor 0x00F28BA0 stores) runs the member vector's destructor and
+ // then stores the CDefPointeeBase vptr 0x01230BA0 before ~CResource: it stores no vtable of its own, which only the
+ // compiler-generated destructor does (a user-declared one stores it first; family K050).
++// Opt-in FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_COPY (row 0x00F27BC0): no user-declared copy constructor. Retail expands it inside
++// std::_Construct 0x00F26F00: CDefClassBase copy 0x0046644C, vptr 0x012FB498, NumWaveCreatures, Creatures copy 0x00F26FB0.
+ class CHeroSoulsWaveDef : public CSubDefClassBase {
+ public:
+     CHeroSoulsWaveDef();
++#ifndef FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_COPY
+     CHeroSoulsWaveDef(const CHeroSoulsWaveDef&);
++#endif
+ #ifndef FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
+     virtual ~CHeroSoulsWaveDef();
+ #endif
+--- a/rebuild/include/stlport/fable_containers.h	2026-12-21 23:51:26.221987887 +0000
++++ b/rebuild/include/stlport/fable_containers.h	2026-12-22 00:23:53.335838078 +0000
+@@ -313,6 +313,12 @@
+     return last==first?result:(char*)memmove(result,first,(const char*)last-(const char*)first)+((const char*)last-(const char*)first);
+ }
+ #endif
++#ifdef FABLE_RETAIL_STLP_COPY_PTRS_FALSE_DECL
++// Per-TU opt-in (row 0x00F27BC0 vector<CHeroSoulsWaveDef>::operator=): the same /Gr COMDAT (0x00F27DA0, landed) only declared. Retail
++// stores the value-initialised tag byte before both calls (0x00F27C5F / 0x00F27C94), which VC7.1 drops when it sees that the body
++// never reads the tag.
++template<class Input,class Output> Output __fastcall __copy_ptrs(Input first,Input last,Output result,const __false_type&);
++#else
+ #if defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || defined(FABLE_RETAIL_STLP_PASS22_FLARE_ABI)
+ template<class Input,class Output> inline Output FABLE_FASTCALL __copy_ptrs(Input first,Input last,Output result,const __false_type&) {
+ #elif defined(FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE) && defined(_MSC_VER)
+@@ -333,6 +339,7 @@
+ #if defined(FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE) && !(defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || defined(FABLE_RETAIL_STLP_PASS22_FLARE_ABI)) && defined(_MSC_VER)
+ #pragma auto_inline(on)
+ #endif
++#endif // FABLE_RETAIL_STLP_COPY_PTRS_FALSE_DECL
+ #if defined(FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27) && defined(_MSC_VER)
+ template<class Input,class Output> __forceinline Output __copy_ptrs(Input first,Input last,Output result,const __true_type&) {
+ #else
+@@ -445,7 +452,15 @@
+ // NF87 opt-in (row 0x007AE0C0, the out-of-line _Construct of pair<const CCharString, vector<CCharString> >): the /Gr TU's _construct.h
+ // _Construct as a __fastcall COMDAT (p in ecx, the value in edx; the placement-new null test, then the pair's two copy constructors).
+ // The default branch's text with __fastcall on _Construct only.
++#if defined(FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_NOINLINE) && defined(_MSC_VER)
++// Nested opt-in (rows 0x00F27BC0 operator= and 0x00F27D50 _M_allocate_and_copy of vector<CHeroSoulsWaveDef>): the same body kept out
++// of line; retail expands the __uninitialized_copy loop there and calls _Construct 0x00F26F00 from it (0x00F27CE4 / 0x00F27D85).
++#pragma auto_inline(off)
++template<class T,class U> __declspec(noinline) void __fastcall _Construct(T* p,const U& v) { new(p) T(v); }
++#pragma auto_inline(on)
++#else
+ template<class T,class U> inline void __fastcall _Construct(T* p,const U& v) { new(p) T(v); }
++#endif
+ template<class T> inline void _Destroy(T* p) { p->~T(); }
+ inline void _Destroy(char*,char*) { }
+ #elif defined(FABLE_RETAIL_STLP_CONSTRUCT_BYVAL)
