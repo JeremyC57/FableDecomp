@@ -1,0 +1,12 @@
+address	field	old	new	evidence
+004dd641	Module	CRetailList_CValue_00a01c10	std	an STLport template instance (README)
+004dfa66	Module	_global	std	an STLport template instance (README)
+004dfb47	Module	_global	std	an STLport template instance (README)
+0058060d	Module	CTCCarryable	std	an STLport template instance (README)
+00580a64	Module	_global	std	an STLport template instance (README)
+0066a1c0	Module	_global	std	an STLport template instance (README)
+0067ca70	Module	_global	std	an STLport template instance (README)
+0086c620	Module	CCompressorZlib	std	an STLport template instance (README)
+0086c830	Module	_global	std	an STLport template instance (README)
+0086dd80	Module	_global	std	an STLport template instance (README)
+0086de90	Module	CVectorMap<T_16_0086de90>	CVectorMap	the class is CVectorMap (README)
