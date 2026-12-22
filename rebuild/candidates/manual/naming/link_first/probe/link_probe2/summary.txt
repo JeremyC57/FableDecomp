@@ -1,39 +1,37 @@
-rows 58923: row 55624, thin 2791, library 496, fat 12
-objects in link set 55626 (fat-row parents dropped 10); rows with no object (compile failure) 0
-census cache sha-matched rows 58541; stale/missing 382 (self from the Leaf line; their reference pairs unknown)
-link message codes: LNK2001 89205
-unique unresolved symbols 16957; unique duplicate-definition symbols reported by link 0
+rows 58956: row 55581, thin 2859, library 498, fat 18
+objects in link set 55586 (fat-row parents dropped 13); rows with no object (compile failure) 0
+census cache sha-matched rows 58956; stale/missing 0 (self from the Leaf line; their reference pairs unknown)
+link message codes: LNK2001 88556
+unique unresolved symbols 16008; unique duplicate-definition symbols reported by link 0
 binding check uses simulated first-definition order (no link.map)
 
 ## unresolved (unique symbols) by class
-a_split	8529	(referencing lines 13667)
-a_split_multi_target	27	(referencing lines 98)
-b_missing_code	5	(referencing lines 6)
-b_missing_data_data	1348	(referencing lines 7766)
-b_missing_data_rdata	270	(referencing lines 1417)
-c_crt_lib	160	(referencing lines 51903)
+a_split	7771	(referencing lines 12777)
+a_split_multi_target	26	(referencing lines 93)
+b_missing_data_data	1337	(referencing lines 7840)
+b_missing_data_rdata	268	(referencing lines 1422)
+c_crt_lib	162	(referencing lines 52419)
 c_import	310	(referencing lines 1533)
-d_anon_namespace_cross_tu	461	(referencing lines 461)
-d_c_symbol_no_table	4	(referencing lines 14)
-d_data_symbol	72	(referencing lines 88)
-d_function_no_table_from_deleting_dtor	776	(referencing lines 1321)
-d_function_no_table_from_other_tu_function	494	(referencing lines 803)
-d_function_no_table_from_self	7	(referencing lines 10)
+d_anon_namespace_cross_tu	474	(referencing lines 474)
+d_c_symbol_no_table	4	(referencing lines 13)
+d_data_symbol	63	(referencing lines 76)
+d_function_no_table_from_deleting_dtor	759	(referencing lines 1296)
+d_function_no_table_from_other_tu_function	446	(referencing lines 732)
 d_function_no_table_from_static_init	50	(referencing lines 55)
-d_function_no_table_from_vftable_rtti	1125	(referencing lines 2493)
-d_other_target	2	(referencing lines 844)
-d_vslot_placeholder	3317	(referencing lines 6726)
+d_function_no_table_from_vftable_rtti	1045	(referencing lines 2310)
+d_other_target	2	(referencing lines 845)
+d_vslot_placeholder	3291	(referencing lines 6671)
 
 ## duplicate definitions (symbol defined in >1 link object; COFF scan)
-pickany_differ	diff_addr	30
-pickany_differ	no_self_row	4766
-pickany_differ	same_addr	1938
-pickany_identical	diff_addr	45
-pickany_identical	no_self_row	29811
-pickany_identical	same_addr	6001
-strong	diff_addr	384
-strong	no_self_row	174
-strong	same_addr	2940
+pickany_differ	diff_addr	23
+pickany_differ	no_self_row	4746
+pickany_differ	same_addr	1958
+pickany_identical	diff_addr	32
+pickany_identical	no_self_row	30326
+pickany_identical	same_addr	6995
+strong	diff_addr	198
+strong	no_self_row	162
+strong	same_addr	2907
 link-reported duplicate symbols (LNK2005/LNK4006): 0; of them strong in COFF: 0
 
 ## binding check of census references (row, symbol, retail target) whose symbol resolved in the link
@@ -42,15 +40,15 @@ link-reported duplicate symbols (LNK2005/LNK4006): 0; of them strong in COFF: 0
   alias:copy_differs	0
   alias:ok_defining_object	0
   alias:ok_identical_copy	0
-WRONG_bound_to_non_row_copy_pickany	3077
-WRONG_bound_to_non_row_copy_strong	921
-WRONG_symbol_is_self_of_another_row	50
-WRONG_symbol_shared_by_several_rows	137
-copy_of_target_but_differs	12284
-ok_defining_object_is_target	81197
-ok_identical_pickany_copy	25104
-target_not_a_row	15909
-unresolved_or_unmapped	46376
-unique (symbol, target) pairs: copy_differs 483, wrong_nonrow_copy_pickany 1898, wrong_nonrow_copy_strong 533, wrong_other_row_self 33, wrong_shared_spelling 52
+WRONG_bound_to_non_row_copy_pickany	2318
+WRONG_bound_to_non_row_copy_strong	763
+WRONG_symbol_is_self_of_another_row	39
+WRONG_symbol_shared_by_several_rows	87
+copy_of_target_but_differs	12395
+ok_defining_object_is_target	83147
+ok_identical_pickany_copy	26050
+target_not_a_row	16060
+unresolved_or_unmapped	45556
+unique (symbol, target) pairs: copy_differs 483, wrong_nonrow_copy_pickany 1364, wrong_nonrow_copy_strong 433, wrong_other_row_self 25, wrong_shared_spelling 42
 
-## alias table: 8659 lines written to coffonly/alias.rsp; not aliasable: multi_target 22, self_not_defined 58, self_static 9, no_self_symbol 1, anon_ambiguous 105, anon_no_candidate 163
+## alias table: 7921 lines written to coffonly/alias.rsp; not aliasable: multi_target 23, self_not_defined 48, self_static 9, no_self_symbol 1, anon_ambiguous 106, anon_no_candidate 163
