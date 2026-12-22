@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z	addr:006e1ad0	LF23_TINST_B1R	slot 0 of the vftable 0x0125FEE4 (RTTI .?AV?$CParticleUpdateParamDesc@KK@NParticleEngine@@) that the leaf of 0x006E1F80 stores; the 30-byte scalar body grades EQ at 0x006E1AD0 (landed, stand-in self CParticleUpdateParamDesc::ScalarDeletingDestructor)
