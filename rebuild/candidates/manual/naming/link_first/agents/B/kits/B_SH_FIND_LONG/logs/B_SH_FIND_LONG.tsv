@@ -1,0 +1,19 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0064639c	B6	self	self	hand_port	?RemovePerceivingThing@CDrawPerceivers@NPlayerGui@@QAEXAAVCThing@@@Z	0064639c	
+00655cdc	B6	self	self	hand_port	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PAVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQAVCThing@@@Z	00655cdc	
+007b42d0	B6	self	self	hand_port	?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCMemoryDataInputStream@@AAVCCrimeWaitingForBribe@@@Z	007b42d0	
+007b5370	B6	self	self	hand_port	??$GFSerialiseVectorBinaryIn@VCCrimeWaitingForBribe@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z	007b5370	
+007b5470	B6	self	self	hand_port	??$TransferVector@VCCrimeWaitingForBribe@@@CPersistContext@@QAEXPBDAAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z	007b5470	
+008ac140	B6	self	self	hand_port	??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z	008ac140	
+0050e540	B6	binder	binder	hand_port	??$__find@PAJJ@std@@YIPAJPAJ0ABJABUrandom_access_iterator_tag@0@@Z	004feec0,007fefe0,008285d0	
+006550e2	B6	binder	binder	hand_port	?erase@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@U32@@Z	0064639c	
+0065575f	B6	binder	binder	hand_port	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PAVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQAVCThing@@ABUinput_iterator_tag@0@@Z	00655cdc	
+00655cdc	B6	binder	binder	hand_port	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PAVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQAVCThing@@@Z	0064639c	
+007b3b80	B6	binder	binder	hand_port	??$GFSerialiseVectorBinaryOut@VCCrimeWaitingForBribe@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z	007b5470	
+007b42d0	B6	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCMemoryDataInputStream@@AAVCCrimeWaitingForBribe@@@Z	007b5370	
+007b4bb0	B6	binder	binder	hand_port	?clear@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXXZ	007b5470	
+007b5210	B6	binder	binder	hand_port	?resize@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXI@Z	007b5370	
+007b5370	B6	binder	binder	hand_port	??$GFSerialiseVectorBinaryIn@VCCrimeWaitingForBribe@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z	007b5470	
+00827b60	B6	binder	binder	hand_port	?LowerBound@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QBEPBU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@ABJ@Z	00828360,00828590	
+008ac140	B6	binder	binder	hand_port	??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z	008acd30,008ad5f0	
+00827b00	B6	binder	binder	hand_port	?LowerBound@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QAEPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@ABJ@Z	008286a0	

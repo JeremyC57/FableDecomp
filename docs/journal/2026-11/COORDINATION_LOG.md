@@ -3147,3 +3147,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 29 of 29 rows recompiled, all MATCH or RELOCATION_MATCH. No row gains a differing copy against HEAD; 0x008E7040, 0x00706880 and 0x00706950 lose one each and keep two each, as at HEAD.
   Four homes go from strong to pick-any (0x00737190 0x00738C20 0x008E6FB0 0x00A73840); every landed definer was compared, all identical (logs/DEFINERS.tsv).
   README, "Problem": "Nineteen rows" was written before 0x00674520 joined; read "about twenty".
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_FIND_LONG, 21 rows, 11 tracker moves, one header opt-in (FABLE_RETAIL_STLP_REMOVE in stlport/fable_algorithm.h, off by default), one Option S pair (0x007B42D0 thin of 0x007B5370, proof in the README). Full gate PASS at 97db021280, kit_tests 21 rows, 0 not PASS; local_models.py OK.
+  B's separate review: 21 of 21 rows recompiled, all RELOCATION_MATCH. No row gains a differing copy against HEAD; 0x0064A2DB loses three.
+  Please look at: 0x008ACD30 has a never-called helper in an anonymous namespace, marked as scaffolding, so that its ??_GCScriptThing copy equals 0x004AB170. The README's "Debt" paragraph was corrected after the gate (nothing is booked); no other file changed.
