@@ -74,3 +74,6 @@
 - Parents first covers strong copies of OTHER landed rows in the owner. A strong definition of the thin row's own function does not need a declaration kit (0070d580 / 0070d100; same form as TH1's landed kits).
 - ORPHAN CHECK QUEUE (2026-12-22): run every command that starts orphan_check.py outside the gate (strongdef_check, orphan_check --symbols, a respell_batch build) as `flock $S/orphan.lock <command>`. Do not take gate.lock while holding it. The gate itself does not use it.
 - ??_G names (2026-12-22): the class of a scalar deleting destructor is decided by the vftable slot that points to it (RTTI of that table), not by the vftable it stores: an empty derived destructor stores the base's. 00834cd0 is ??_GCAnimFilterAnyGroup (0127261c slot 2, Ego_r 0053c3d0), not CAnimFilterBase's, which is 0041cce4. Corrected in B_STRONG_30.
+- B_GETDEF_1 (B6, after B_STRONG_2 has landed): GetDef<CThingCreatureDef>(long), home 00513160 with 00836260 0089f4a0 006cc6b0 00894500 in one kit; 006cc6b0 and 00894500 call differing copies of their own. Taken out of B_STRONG_20.
+- Noted, not assigned to B: GetDef<CUIMiscThingsDef>, home 0042b312, strong copies in 005c770c 005ee3b3 005fb630 005fb7e0 (0041d8e7 belongs to the group; tell A when B's list is done).
+- B_CATEGORY_1 (B4, after B_STRONG_11, needs no header kit): 005c2086 005c2929 005c2954 005c2c65 005c2d32 005c024a.
