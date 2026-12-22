@@ -1,0 +1,1009 @@
+diff --git a/rebuild/src/compiled/00/43/CEngineManager_CEngineManager_00437040.cpp b/rebuild/src/compiled/00/43/CEngineManager_CEngineManager_00437040.cpp
+index 01b8615ce1..d68c553b01 100644
+--- a/rebuild/src/compiled/00/43/CEngineManager_CEngineManager_00437040.cpp
++++ b/rebuild/src/compiled/00/43/CEngineManager_CEngineManager_00437040.cpp
+@@ -10,16 +10,14 @@
+ // Shape: CEngineManager's destructor is implicit (no derived vptr store); CTBaseSingleton's is user-declared and empty.
+ // The qualified call in DestroyEngineManager makes VC7.1 emit the implicit destructor out of line.
+ #include <stdlib.h>
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
+ class CIEngine;
+ template <class T> class CTBaseSingleton {
+ public:
+     virtual ~CTBaseSingleton() {}
+ };
+-template <class T> class list {                          // STLport list<T>: one pointer to the sentinel node
+-public:
+-    ~list();                                             // 0x00436900
+-    void* _M_node;
+-};
+ template <class T> class CMallocVector {                 // STLport vector<T> over the malloc allocator
+ public:
+     T* _M_start;
+@@ -30,7 +28,7 @@ public:
+ class C2DBoxI { public: long Left, Top, Right, Bottom; };
+ class CEngineManager : public CTBaseSingleton<CEngineManager> {
+ public:
+-    list<CIEngine*>        Engines;                      // +0x04
++    std::list<CIEngine*>   Engines;                      // +0x04, ~_List_base 0x00436900
+     CMallocVector<C2DBoxI> ChangedAreas;                 // +0x08
+ };
+ void DestroyEngineManager(CEngineManager* p)             // emission helper, not a retail function
+diff --git a/rebuild/src/compiled/00/43/global_SortTreeRecursively_00436900.cpp b/rebuild/src/compiled/00/43/global_SortTreeRecursively_00436900.cpp
+index 3146b4fae0..f2d21f241b 100644
+--- a/rebuild/src/compiled/00/43/global_SortTreeRecursively_00436900.cpp
++++ b/rebuild/src/compiled/00/43/global_SortTreeRecursively_00436900.cpp
+@@ -1,45 +1,9 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<CIEngine*, std::allocator<CIEngine*> >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00436900, 62 bytes, thiscall. The 5-byte jump to it at 0x00436A00 is ~list.
++// Element type: CEngineManager::Engines (Ego_r.pdb: list<CIEngine*>); called by ~CEngineManager 0x00437040.
++// Model: explicit instantiation of the shared header (as the landed 0x006F09D0).
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CIEngine;
++template std::_List_base<CIEngine*, std::allocator<CIEngine*> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_0044b970.cpp b/rebuild/src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_0044b970.cpp
+index a67764b480..3e36c2e971 100644
+--- a/rebuild/src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_0044b970.cpp
++++ b/rebuild/src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_0044b970.cpp
+@@ -1,45 +1,9 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<EPlayerMode, std::allocator<EPlayerMode> >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@W4EPlayerMode@@V?$allocator@W4EPlayerMode@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0044B970, 62 bytes, thiscall. The 5-byte jump to it at 0x0044BA10 is ~list.
++// Element type: CPlayer::PlayerModes (Ego_r.pdb: list<EPlayerMode>); called by ~CPlayer 0x00488020.
++// Model: explicit instantiation of the shared header (as the landed 0x006F09D0).
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++enum EPlayerMode;
++template std::_List_base<EPlayerMode, std::allocator<EPlayerMode> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/48/CGuiControlTreePane_SortTreeRecursively_0048ca60.cpp b/rebuild/src/compiled/00/48/CGuiControlTreePane_SortTreeRecursively_0048ca60.cpp
+index a67764b480..2f3c2d148d 100644
+--- a/rebuild/src/compiled/00/48/CGuiControlTreePane_SortTreeRecursively_0048ca60.cpp
++++ b/rebuild/src/compiled/00/48/CGuiControlTreePane_SortTreeRecursively_0048ca60.cpp
+@@ -1,45 +1,6 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<C3DVector, std::allocator<C3DVector> >::~_List_base() -- STLport list base destructor: clear() expanded, then the sentinel freed.
++// Leaf: ??1?$_List_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0048CA60, 62 bytes, thiscall, /O2.
++#include "engine/C3DVector.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<C3DVector, std::allocator<C3DVector> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/48/CPlayer_CPlayer_00488020.cpp b/rebuild/src/compiled/00/48/CPlayer_CPlayer_00488020.cpp
+index cfccd74b7a..4bf8ddb7c5 100644
+--- a/rebuild/src/compiled/00/48/CPlayer_CPlayer_00488020.cpp
++++ b/rebuild/src/compiled/00/48/CPlayer_CPlayer_00488020.cpp
+@@ -19,6 +19,9 @@ class CInitBaseClass { public:
+     virtual ~CInitBaseClass();                  // 0x0099A410
+     bool m_flag04;                              // +0x04
+ };
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
+ class CRightHandedSet { public: C3DVector Up, Forward; };
+ class CCamera { public:                                // 0x38 bytes
+@@ -118,11 +121,6 @@ template<class T> struct scoped_ptr {
+     ~scoped_ptr() { delete ptr; }
+ };
+ enum EPlayerMode { PLAYER_MODE_NONE };
+-struct SListNode;
+-struct CPlayerModeList {                        // STLport list<EPlayerMode> (4 bytes: the node proxy)
+-    SListNode* _M_node;
+-    ~CPlayerModeList();                         // 0x0044B970
+-};
+ class CPlayerDef { public:
+     virtual void v00();
+     virtual void Delete() const;                // slot 1 (+0x04)
+@@ -238,7 +236,7 @@ class CPlayer : public CInitBaseClass { public:               // vtable 0x01231C
+     bool ZTargeting;                            // +0x20a
+     bool ProjectileTargetLocked;                // +0x20b
+     bool RightTriggerTargetLocked;              // +0x20c
+-    CPlayerModeList PlayerModes;                // +0x210
++    std::list<EPlayerMode> PlayerModes;         // +0x210, ~_List_base 0x0044B970
+     bool SuppressFullModeRemoval;               // +0x214
+     bool DisallowModeChanges;
+     bool InitialPlayerModeSet;
+diff --git a/rebuild/src/compiled/00/55/CGuiControlTreePane_SortTreeRecursively_0055c300.cpp b/rebuild/src/compiled/00/55/CGuiControlTreePane_SortTreeRecursively_0055c300.cpp
+index a67764b480..2bcdb3affc 100644
+--- a/rebuild/src/compiled/00/55/CGuiControlTreePane_SortTreeRecursively_0055c300.cpp
++++ b/rebuild/src/compiled/00/55/CGuiControlTreePane_SortTreeRecursively_0055c300.cpp
+@@ -1,45 +1,9 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<NUISystem::CHoverable*, std::allocator<NUISystem::CHoverable*> >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0055C300, 62 bytes, thiscall. The 5-byte jump to it at 0x0055C3B0 is ~list.
++// Element type: the static NUISystem::CHoverable::GAlreadyHovered 0x013B8AD4 and its copy in UpdateHovering 0x0055BF10.
++// Model: explicit instantiation of the shared header (as the landed 0x006F09D0).
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++namespace NUISystem { class CHoverable; }
++template std::_List_base<NUISystem::CHoverable*, std::allocator<NUISystem::CHoverable*> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/55/NUISystemCHoverable_UpdateHovering_0055bf10.cpp b/rebuild/src/compiled/00/55/NUISystemCHoverable_UpdateHovering_0055bf10.cpp
+index c0fc5f2961..169c66ecc6 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCHoverable_UpdateHovering_0055bf10.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCHoverable_UpdateHovering_0055bf10.cpp
+@@ -1,9 +1,10 @@
+ // Leaf: ?UpdateHovering@CHoverable@NUISystem@@MAEXXZ
+ // NUISystem::CHoverable::UpdateHovering() -- per-frame hover tracking: read the mouse box from the front end, and when this component becomes hovered (and no other component claims the mouse) unhover every lower-priority hovered component, mark this one hovered and append it to the global hover list; unhover it when the mouse leaves
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0055BF10, 594 bytes.
+-#include <new>
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
++#include "stlport/fable_containers.h"
+ 
+-extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
+ 
+ namespace NUISystem {
+ struct C2DVector { float X, Y; };
+@@ -26,46 +27,8 @@ class CManager { public:
+     static CManager* __fastcall GetInstance();       // 0x0041E5F2
+     CMouse* GetMouse() const { return PMouse; }
+ };
+-template <class T> struct SListNode {
+-    SListNode* _M_next;
+-    SListNode* _M_prev;
+-    T          _M_data;
+-};
+-template <class T> struct CRetailList {              // STLport list: one word, the sentinel node
+-    struct iterator {
+-        SListNode<T>* _M_node;
+-        iterator(SListNode<T>* n) : _M_node(n) {}
+-        iterator(const iterator& o) : _M_node(o._M_node) {}
+-        T& operator*() const { return _M_node->_M_data; }
+-        iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
+-    };
+-    SListNode<T>* _M_node;
+-    CRetailList(const CRetailList& other);           // 0x0055C4C0
+-    ~CRetailList();                                  // 0x0055C300
+-    iterator begin() { return iterator(_M_node->_M_next); }
+-    iterator end() { return iterator(_M_node); }
+-    SListNode<T>* _M_create_node(const T& x)
+-    {
+-        SListNode<T>* node = (SListNode<T>*)malloc(sizeof(SListNode<T>));
+-        new (&node->_M_data) T(x);
+-        return node;
+-    }
+-    void insert(iterator position, const T& x)
+-    {
+-        SListNode<T>* node = _M_create_node(x);
+-        SListNode<T>* n = position._M_node;
+-        SListNode<T>* previous = n->_M_prev;
+-        node->_M_next = n;
+-        node->_M_prev = previous;
+-        previous->_M_next = node;
+-        n->_M_prev = node;
+-    }
+-    void push_back(const T& x) { insert(end(), x); }
+-};
+ class CComponent;
+ class CHoverable;
+-extern CRetailList<CHoverable*> g_HoverList;         // 0x013B8AD4
+ bool __fastcall GIsAnyAlreadyHovered(C2DBoxI* mouse, CComponent* component);   // 0x0055BB40
+ class CObserver { public:
+     virtual void o00(); virtual void o01();
+@@ -113,6 +76,7 @@ class CHoverable : public CComponentBase, public CObserver { public:
+     bool          Hovered;                           // +0x160
+     protected:
+     virtual void UpdateHovering();
++    static std::list<CHoverable*> GAlreadyHovered;   // 0x013B8AD4
+     public:
+ };
+ 
+@@ -133,8 +97,8 @@ void CHoverable::UpdateHovering()
+     }
+     if (!Hovered) {
+         if (IsHovered(mouse) && !GIsAnyAlreadyHovered(&mouse, (CComponent*)this)) {
+-            CRetailList<CHoverable*> hovered(g_HoverList);
+-            for (CRetailList<CHoverable*>::iterator it = hovered.begin(); it != hovered.end(); ++it) {
++            std::list<CHoverable*> hovered(GAlreadyHovered);
++            for (std::list<CHoverable*>::iterator it = hovered.begin(); it != hovered.end(); ++it) {
+                 CHoverable* other = *it;
+                 if (CanBeHovered() && other->CanBeHovered() && other->IsHovered(mouse)
+                     && GetHoverPriority() < other->GetHoverPriority()) {
+@@ -146,7 +110,7 @@ void CHoverable::UpdateHovering()
+             OnHovered();
+             Hovered = true;
+             HoverStateChanged();
+-            g_HoverList.push_back(this);
++            GAlreadyHovered.push_back(this);
+             return;
+         }
+     }
+diff --git a/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_00615420.cpp b/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_00615420.cpp
+index a67764b480..69af40b0c1 100644
+--- a/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_00615420.cpp
++++ b/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_00615420.cpp
+@@ -1,45 +1,9 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<const CThingBuilding*, std::allocator<const CThingBuilding*> >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00615420, 62 bytes, thiscall. The 5-byte jump to it at 0x00616870 is ~list.
++// Element type: retail 0x00877690 fills this list through CTools::GetThingsOfType<CThingBuilding> 0x00878390 and destroys it here.
++// Model: explicit instantiation of the shared header (as the landed 0x006F09D0).
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CThingBuilding;
++template std::_List_base<const CThingBuilding*, std::allocator<const CThingBuilding*> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/72/CGuiControlTreePane_SortTreeRecursively_00729900.cpp b/rebuild/src/compiled/00/72/CGuiControlTreePane_SortTreeRecursively_00729900.cpp
+index a67764b480..46c053b7fd 100644
+--- a/rebuild/src/compiled/00/72/CGuiControlTreePane_SortTreeRecursively_00729900.cpp
++++ b/rebuild/src/compiled/00/72/CGuiControlTreePane_SortTreeRecursively_00729900.cpp
+@@ -1,45 +1,11 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<CTCCreatureExpression::CExpressionState, std::allocator<CTCCreatureExpression::CExpressionState> >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00729900, 62 bytes, thiscall. The 5-byte jump to it at 0x007299B0 is ~list.
++// Element type: CTCCreatureExpression::ExpressionStates (Ego_r.pdb); called by the deleting destructor 0x00729A00.
++// Model: explicit instantiation of the shared header (as the landed 0x006F09D0).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CREATURE_EXPRESSION_PASS33
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureExpression.h"
++template std::_List_base<CTCCreatureExpression::CExpressionState, std::allocator<CTCCreatureExpression::CExpressionState> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp b/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp
+index bd5d9a3828..b639373748 100644
+--- a/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp
++++ b/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp
+@@ -11,7 +11,9 @@
+ // the frame slot is popped after it).
+ // Leaf: ??1CClassFactory
+ 
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
+ 
+ struct SScalarTag {
+     SScalarTag() { }
+@@ -33,10 +35,6 @@ struct SClassTypeInfoVector {
+ };
+ 
+ class CClass;
+-struct SClassList {                                // std::list<CClass*>: retail keeps only the head
+-    void* head;
+-    ~SClassList();                                 // 0x00A376A0
+-};
+ 
+ struct CBaseClassNonCopyable {
+ protected:
+@@ -48,7 +46,7 @@ class CClassFactory : public CBaseClassNonCopyable { public:
+     SClassTypeInfoVector ClassTypeInfo;            // +0x04
+     unsigned long MaxClassTypeID;                  // +0x10
+     unsigned long NoAllocatedClasses;              // +0x14
+-    SClassList ClassList;                          // +0x18
++    std::list<CClass*> ClassList;                  // +0x18, ~_List_base 0x00A376A0
+     virtual void v00();
+     ~CClassFactory();
+ };
+diff --git a/rebuild/src/compiled/00/a3/CGuiControlTreePane_SortTreeRecursively_00a376a0.cpp b/rebuild/src/compiled/00/a3/CGuiControlTreePane_SortTreeRecursively_00a376a0.cpp
+index a67764b480..395faed9ed 100644
+--- a/rebuild/src/compiled/00/a3/CGuiControlTreePane_SortTreeRecursively_00a376a0.cpp
++++ b/rebuild/src/compiled/00/a3/CGuiControlTreePane_SortTreeRecursively_00a376a0.cpp
+@@ -1,45 +1,9 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<CClass*, std::allocator<CClass*> >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A376A0, 62 bytes, thiscall. The 5-byte jump to it at 0x00A37780 is ~list.
++// Element type: CClassFactory::ClassList and CClassTypeInfo::TypeList (Ego_r.pdb: list<CClass*>); called by ~CClassFactory 0x00A37360.
++// Model: explicit instantiation of the shared header (as the landed 0x006F09D0).
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CClass;
++template std::_List_base<CClass*, std::allocator<CClass*> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a377a0.cpp b/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a377a0.cpp
+index 4dce10c898..b05c43fb89 100644
+--- a/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a377a0.cpp
++++ b/rebuild/src/compiled/00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a377a0.cpp
+@@ -1,26 +1,24 @@
+-// Leaf: DestroyMembers
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A377A0, 19 bytes. Catalog name: std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>.
+-// Body: destroy the member at +0x10 (CCharString::~CCharString @ 0x0099EAE0), then tail-call
+-// the +0x0 member CList_00a376a0::~CList_00a376a0 @ 0x00A376A0. __thiscall, this = ecx.
+-struct CList_00a376a0 {                     // unattributed STLport list (one word: the sentinel node; nodes and sentinel freed with free)
+-    void* _M_node;
+-    ~CList_00a376a0();                      // 0x00A376A0 (catalog label propagated from another body)
+-};
+-class CCharString { public:                        // one word: CCharStringData*
++// Leaf: ?DestroyMembers@CObject_00a377a0@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A377A0, 19 bytes, thiscall. No reference to it is known in retail; the name is descriptive.
++// Body: destroy the string at +0x10 (CCharString::~CCharString 0x0099EAE0), then tail-call ~_List_base<CClass*> 0x00A376A0 on the list at +0x0.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CClass;
++class CCharString { public:
+     void* PStringData;
+-    ~CCharString();                         // 0x0099EAE0 (release @ 0x0099E9B0, instance count 0x013BD800)
++    ~CCharString();                         // 0x0099EAE0
+ };
+ #pragma pack(push, 1)
+ struct CObject_00a377a0 {
+-    CList_00a376a0 First;                       // +0x0
++    std::_List_base<CClass*, std::allocator<CClass*> > First;   // +0x0
+     unsigned char _pad[0xc];
+     CCharString Second;                         // +0x10
+     void DestroyMembers();
+ };
+ #pragma pack(pop)
+-
+ void CObject_00a377a0::DestroyMembers()
+ {
+     Second.~CCharString();
+-    First.~CList_00a376a0();
++    First.~_List_base();
+ }
+diff --git a/rebuild/src/compiled/00/a3/global_Destval_00a379c0.cpp b/rebuild/src/compiled/00/a3/global_Destval_00a379c0.cpp
+index 005b6814d2..8e5b38c463 100644
+--- a/rebuild/src/compiled/00/a3/global_Destval_00a379c0.cpp
++++ b/rebuild/src/compiled/00/a3/global_Destval_00a379c0.cpp
+@@ -1,4 +1,9 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
+ // Leaf: @FableDestVal_00a379c0@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00a379c0
+@@ -6,14 +11,13 @@
+ // tail-jumps to the base/next destructor with this in ecx. Shape:
+ //   push esi; mov esi,ecx; lea ecx,[esi+0x10]; call member_dtor;
+ //   mov ecx,esi; pop esi; jmp base_dtor.
+-struct FableDestMember_00a379c0;
++class CClass;
++typedef std::_List_base<CClass*, std::allocator<CClass*> > CClassListBase;   // ~_List_base 0x00A376A0
+ struct FableDestHost_00a379c0;
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00a379c0(FableDestMember_00a379c0* m);
+-extern "C" void FABLE_FASTCALL FableBaseDtor_00a379c0(FableDestHost_00a379c0* self);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00a379c0(FableDestHost_00a379c0* self)
+ {
+-    FableMemberDtor_00a379c0((FableDestMember_00a379c0*)((char*)self + 0x10));
+-    FableBaseDtor_00a379c0(self);
++    ((CCharString*)((char*)self + 0x10))->~CCharString();
++    ((CClassListBase*)self)->~CClassListBase();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/af/CGuiControlTreePane_SortTreeRecursively_00af6710.cpp b/rebuild/src/compiled/00/af/CGuiControlTreePane_SortTreeRecursively_00af6710.cpp
+index a67764b480..5ff37a5c32 100644
+--- a/rebuild/src/compiled/00/af/CGuiControlTreePane_SortTreeRecursively_00af6710.cpp
++++ b/rebuild/src/compiled/00/af/CGuiControlTreePane_SortTreeRecursively_00af6710.cpp
+@@ -1,45 +1,9 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<NParticleEngine::CParticle*, std::allocator<NParticleEngine::CParticle*> >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF6710, 62 bytes, thiscall. The 5-byte jump to it at 0x00AF6C30 is ~list.
++// Element type: NParticleEngine::CParticleSystem::Particles; called by ~CParticleSystem 0x00AF5900.
++// Model: explicit instantiation of the shared header (as the landed 0x006F09D0).
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++namespace NParticleEngine { class CParticle; }
++template std::_List_base<NParticleEngine::CParticle*, std::allocator<NParticleEngine::CParticle*> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/af/CGuiControlTreePane_SortTreeRecursively_00af6770.cpp b/rebuild/src/compiled/00/af/CGuiControlTreePane_SortTreeRecursively_00af6770.cpp
+index a67764b480..076d620a99 100644
+--- a/rebuild/src/compiled/00/af/CGuiControlTreePane_SortTreeRecursively_00af6770.cpp
++++ b/rebuild/src/compiled/00/af/CGuiControlTreePane_SortTreeRecursively_00af6770.cpp
+@@ -1,45 +1,9 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<NParticleEngine::CDecal*, std::allocator<NParticleEngine::CDecal*> >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF6770, 62 bytes, thiscall. The 5-byte jump to it at 0x00AF6C80 is ~list.
++// Element type: NParticleEngine::CParticleSystem::Decals; called by ~CParticleSystem 0x00AF5900.
++// Model: explicit instantiation of the shared header (as the landed 0x006F09D0).
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++namespace NParticleEngine { class CDecal; }
++template std::_List_base<NParticleEngine::CDecal*, std::allocator<NParticleEngine::CDecal*> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp
+index 5fc418df00..66f413bb2a 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp
+@@ -12,7 +12,9 @@
+ // finally the base destructor 0x0099A2E0 (a call: the frame slot is popped after it).
+ // Leaf: ??1CParticleSystem
+ 
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
+ 
+ namespace NParticleEngine {
+ 
+@@ -36,15 +38,8 @@ struct SComponentMap {                             // CVectorMap<EPSCType, CComp
+     }
+ };
+ 
+-struct SParticleList {                             // std::list<CParticle*> (retail: head only)
+-    void* head;
+-    ~SParticleList();                              // 0x00AF6710
+-};
+-
+-struct SDecalList {                                // std::list<CDecal*> (retail: head only)
+-    void* head;
+-    ~SDecalList();                                 // 0x00AF6770
+-};
++class CParticle;
++class CDecal;
+ 
+ struct SUpdateParameters {                         // CParticleUpdateParameters<unsigned long, unsigned long>
+     unsigned char _body[0x24];
+@@ -70,8 +65,8 @@ class CParticleSystem : public CBase { public:                   // vtable 0x012
+     CParticleEmitter* PParentEmitter;              // +0x04
+     CIEngine* PEngine;                             // +0x08
+     SComponentMap Components;                      // +0x0C
+-    SParticleList Particles;                       // +0x1C
+-    SDecalList Decals;                             // +0x20
++    std::list<CParticle*> Particles;               // +0x1C, ~_List_base 0x00AF6710
++    std::list<CDecal*> Decals;                     // +0x20, ~_List_base 0x00AF6770
+     SUpdateParameters UpdateParameters;            // +0x24
+     long NoActiveParticles;                        // +0x48
+     long NoActiveDecals;                           // +0x4C
+diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228e50_01228e50.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228e50_01228e50.cpp
+index 87e8b3c1cf..e51ea4988d 100644
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228e50_01228e50.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228e50_01228e50.cpp
+@@ -1,10 +1,10 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_01228e50@@YIXXZ
+-{
+-    void Invoke_0055c300();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013b8ad4;
+-void __fastcall GlobalMethodTailThunk_01228e50()
+-{
+-    g_AutoTinyThunkObject_013b8ad4.Invoke_0055c300();
+-}
+\ No newline at end of file
++// NUISystem::CHoverable::`dynamic atexit destructor for 'GAlreadyHovered'' (0x013B8AD4) -- at exit destroy the list of hovered components
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01228E50, 10 bytes: `mov ecx,0x013B8AD4 ; jmp 0x0055C300`.
++// Name: Ego_r.pdb 0x0101BC70 and FableWin.pdb 0x0400F360. The compiler emits this function from the definition of the static, as in the landed 0x01228E44.
++// Callee: std::_List_base<NUISystem::CHoverable*>::~_List_base 0x0055C300, declared only here (~list is expanded).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/NUISystem_CScrollBar.h"   // class NUISystem::CHoverable stands in engine/NUISystem_CClickable.h; landed 0x0055A660 includes it this way
++std::list<NUISystem::CHoverable*> NUISystem::CHoverable::GAlreadyHovered;   // 0x013B8AD4
+diff --git a/rebuild/tests/00/43/global_SortTreeRecursively_00436900_test.cpp b/rebuild/tests/00/43/global_SortTreeRecursively_00436900_test.cpp
+index 376f50da29..90369df08e 100644
+--- a/rebuild/tests/00/43/global_SortTreeRecursively_00436900_test.cpp
++++ b/rebuild/tests/00/43/global_SortTreeRecursively_00436900_test.cpp
+@@ -1,51 +1,33 @@
++// Behaviour test for 0x00436900 std::_List_base<CIEngine*>::~_List_base(): frees both nodes and the sentinel, once each.
+ #include <stdio.h>
+-#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
+ 
+-class TreeNode
+-{ public:
+-    TreeNode* next;
+-    TreeNode* prev;
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;
+-};
+-
+-static int g_deletes = 0;
+-
+-// spy on the MSVCR71 free thunk (0x00BFEA14) the source calls: counts only while armed around the
+-// call under test and never releases (the nodes are static); CRT start-up/exit frees are ignored
+ static int g_armed = 0;
++static int g_frees = 0;
++static void* g_freed[8];
++// Stands for the C runtime's free (0x00BFEA14): counts while armed around the call under test and releases nothing (the nodes are static).
+ extern "C" void __cdecl free(void* p)
+ {
+-    if (g_armed) ++g_deletes;
++    if (g_armed) { if (g_frees < 8) g_freed[g_frees] = p; ++g_frees; }
+ }
+ 
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr);
++class CIEngine;
++typedef std::_List_base<CIEngine*, std::allocator<CIEngine*> > CEngineListBase;
++typedef std::_List_node<CIEngine*> CNode;
+ 
+ int main(void)
+ {
+-    // Build a circular list: head <-> a <-> b <-> head
+-    static TreeNode nodes[3];
+-    TreeNode* head = &nodes[0];
+-    TreeNode* a = &nodes[1];
+-    TreeNode* b = &nodes[2];
+-
+-    head->next = a;  head->prev = b;
+-    a->next = b;     a->prev = head;
+-    b->next = head;  b->prev = a;
+-
+-    TreeList list;
+-    list.head = head;
+-
+-    g_armed = 1; SortTreeRecursively_00436900(&list); g_armed = 0;
+-
+-    // Expect a, b, and head all freed => 3 deletes.
+-    if (g_deletes == 3)
++    static CNode head, a, b;
++    head._M_next = &a; a._M_next = &b; b._M_next = &head;
++    head._M_prev = &b; b._M_prev = &a; a._M_prev = &head;
++    CNode* storage = &head;                     // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CEngineListBase*)&storage)->~CEngineListBase();
++    g_armed = 0;
++    if (g_frees == 3 && g_freed[0] == &a && g_freed[1] == &b && g_freed[2] == &head && sizeof(CEngineListBase) == 4)
+         printf("OK_00436900_3\n");
+     else
+-        printf("FAIL_%d\n", g_deletes);
+-
++        printf("FAIL_%d\n", g_frees);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/22/global_GlobalMethodTailThunk01228e50_01228e50_test.cpp b/rebuild/tests/01/22/global_GlobalMethodTailThunk01228e50_01228e50_test.cpp
+index 51aee5113a..3ac4fa1062 100644
+--- a/rebuild/tests/01/22/global_GlobalMethodTailThunk01228e50_01228e50_test.cpp
++++ b/rebuild/tests/01/22/global_GlobalMethodTailThunk01228e50_01228e50_test.cpp
+@@ -1,22 +1,28 @@
+-#include <cstdio>
+-static int g_AutoTinyThunkCalls = 0;
+-struct AutoTinyThunkTarget
++// Behaviour test for 0x01228E50 NUISystem::CHoverable::`dynamic atexit destructor for 'GAlreadyHovered'': the row's defines, include
++// and definition verbatim. ~_List_base is declared only there (the landed 0x0055C300); this test supplies it with the constructor and checks that
++// the compiler-registered atexit destructor runs it once, on the static, after main returns.
++#include <stdio.h>
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/NUISystem_CScrollBar.h"
++std::list<NUISystem::CHoverable*> NUISystem::CHoverable::GAlreadyHovered;   // 0x013B8AD4
++
++static int g_ok = 0;
++static int g_dtors = 0;
++static void* g_list = 0;
++template <> std::_List_base<NUISystem::CHoverable*, std::allocator<NUISystem::CHoverable*> >::_List_base(const std::allocator<NUISystem::CHoverable*>&)
++    : _M_node(std::allocator<std::_List_node<NUISystem::CHoverable*> >(), 0) { g_list = this; }
++template <> std::_List_base<NUISystem::CHoverable*, std::allocator<NUISystem::CHoverable*> >::~_List_base()
+ {
+-    void Invoke_0055c300();
+-};
+-AutoTinyThunkTarget g_AutoTinyThunkObject_013b8ad4;
+-void AutoTinyThunkTarget::Invoke_0055c300()
+-{
+-    ++g_AutoTinyThunkCalls;
+-}
+-void __fastcall GlobalMethodTailThunk_01228e50()
+-{
+-    g_AutoTinyThunkObject_013b8ad4.Invoke_0055c300();
++    ++g_dtors;
++    if (g_ok && this == g_list && g_dtors == 1) printf("AUTO_TINY_01228e50_TEST PASS\n");
++    else printf("AUTO_TINY_01228e50_TEST FAIL\n");
+ }
++
+ int main()
+ {
+-    GlobalMethodTailThunk_01228e50();
+-    if (g_AutoTinyThunkCalls == 1) { std::printf("AUTO_TINY_01228e50_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_01228e50_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    if (g_list == 0 || g_dtors != 0) { printf("AUTO_TINY_01228e50_TEST FAIL\n"); return 1; }
++    g_ok = 1;
++    return 0;   // the atexit destructor prints PASS
++}

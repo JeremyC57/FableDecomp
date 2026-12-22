@@ -1,0 +1,23 @@
+action	symbol	target	witness	note
+delete	??0?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@ABU01@@Z	0055c4c0	0055bf10	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (0055bf10)
+delete	??1?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@XZ	0055c300	0055bf10	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (0055bf10)
+delete	??1?$list@PAVCIEngine@@@@QAE@XZ	00436900	00437040	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (00437040)
+delete	??1CList_00a376a0@@QAE@XZ	00a376a0	00a377a0	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (00a377a0)
+delete	??1CPlayerModeList@@QAE@XZ	0044b970	00488020	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (00488020)
+delete	??1SClassList@@QAE@XZ	00a376a0	00a37360	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (00a37360)
+delete	??1SDecalList@NParticleEngine@@QAE@XZ	00af6770	00af5900	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (00af5900)
+delete	??1SParticleList@NParticleEngine@@QAE@XZ	00af6710	00af5900	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (00af5900)
+delete	?Invoke_0055c300@AutoTinyThunkTarget@@QAEXXZ	0055c300	01228e50	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (01228e50)
+delete	?g_AutoTinyThunkObject_013b8ad4@@3UAutoTinyThunkTarget@@A	013b8ad4	01228e50	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (01228e50)
+delete	?g_HoverList@NUISystem@@3U?$CRetailList@PAVCHoverable@NUISystem@@@1@A	013b8ad4	0055bf10	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (0055bf10)
+delete	@FableBaseDtor_00a379c0@4	00a376a0	00a379c0	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (00a379c0)
+delete	@FableMemberDtor_00a379c0@4	0099eae0	00a379c0	respell_batch B_SH_LISTBASE_1: every binder of this spelling is respelt (00a379c0)
+add	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ	00436900	00436900	respell_batch B_SH_LISTBASE_1: the PDB spelling, bound by 00436900
+add	??1?$_List_base@W4EPlayerMode@@V?$allocator@W4EPlayerMode@@@std@@@std@@QAE@XZ	0044b970	0044b970	respell_batch B_SH_LISTBASE_1: the PDB spelling, bound by 0044b970
+add	??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ	0055c300	0055bf10	respell_batch B_SH_LISTBASE_1: the PDB spelling, bound by 0055bf10
+add	??0?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@ABV01@@Z	0055c4c0	0055bf10	respell_batch B_SH_LISTBASE_1: the PDB spelling, bound by 0055bf10
+add	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A	013b8ad4	0055bf10	respell_batch B_SH_LISTBASE_1: the PDB spelling, bound by 0055bf10
+add	??1?$_List_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ	00615420	00615420	respell_batch B_SH_LISTBASE_1: the PDB spelling, bound by 00615420
+add	??1?$_List_base@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ	00729900	00729900	respell_batch B_SH_LISTBASE_1: the PDB spelling, bound by 00729900
+add	??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ	00af6710	00af5900	respell_batch B_SH_LISTBASE_1: the PDB spelling, bound by 00af5900
+add	??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ	00af6770	00af5900	respell_batch B_SH_LISTBASE_1: the PDB spelling, bound by 00af5900

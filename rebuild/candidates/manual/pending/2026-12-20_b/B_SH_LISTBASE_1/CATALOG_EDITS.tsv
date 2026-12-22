@@ -1,0 +1,11 @@
+address	field	old	new	evidence
+00436900	Module	_global	std	the STLport list base destructor (README)
+0044b970	Module	_global	std	the STLport list base destructor (README)
+0048ca60	Module	_global	std	the STLport list base destructor (README)
+0055c300	Module	_global	std	the STLport list base destructor (README)
+00615420	Module	_global	std	the STLport list base destructor (README)
+00729900	Module	_global	std	the STLport list base destructor (README)
+00a376a0	Module	_global	std	the STLport list base destructor (README)
+00af6710	Module	_global	std	the STLport list base destructor (README)
+00af6770	Module	_global	std	the STLport list base destructor (README)
+01228e50	Module	_global	NUISystem::CHoverable	the atexit destructor of a static of the class (README)

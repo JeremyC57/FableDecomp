@@ -1,0 +1,2 @@
+symbol	address	reason
+_$E2	01228e50	compiler name of a file-static atexit destructor, one per translation unit (as 0x01228E44)

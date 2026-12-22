@@ -1,0 +1,23 @@
+address	head_leaf	new_leaf	map_old	map_new
+00436900	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ
+00437040	??1CEngineManager@@UAE@XZ	??1CEngineManager@@UAE@XZ	??1?$list@PAVCIEngine@@@@QAE@XZ	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ
+0044b970	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@W4EPlayerMode@@V?$allocator@W4EPlayerMode@@@std@@@std@@QAE@XZ
+00488020	??1CPlayer@@UAE@XZ	??1CPlayer@@UAE@XZ	??1CPlayerModeList@@QAE@XZ	??1?$_List_base@W4EPlayerMode@@V?$allocator@W4EPlayerMode@@@std@@@std@@QAE@XZ
+0048ca60	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+0055bf10	?UpdateHovering@CHoverable@NUISystem@@MAEXXZ	?UpdateHovering@CHoverable@NUISystem@@MAEXXZ	??1?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@XZ	??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ
+0055bf10	?UpdateHovering@CHoverable@NUISystem@@MAEXXZ	?UpdateHovering@CHoverable@NUISystem@@MAEXXZ	??0?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@ABU01@@Z	??0?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+0055bf10	?UpdateHovering@CHoverable@NUISystem@@MAEXXZ	?UpdateHovering@CHoverable@NUISystem@@MAEXXZ	?g_HoverList@NUISystem@@3U?$CRetailList@PAVCHoverable@NUISystem@@@1@A	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A
+0055c300	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ
+00615420	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ
+00729900	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ
+00a37360	??1CClassFactory@@UAE@XZ	??1CClassFactory@@UAE@XZ	??1SClassList@@QAE@XZ	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+00a376a0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+00a377a0	?DestroyMembers@CObject_00a377a0@@QAEXXZ	?DestroyMembers@CObject_00a377a0@@QAEXXZ	??1CList_00a376a0@@QAE@XZ	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+00a379c0	@FableDestVal_00a379c0@4	@FableDestVal_00a379c0@4	@FableMemberDtor_00a379c0@4	??1CCharString@@QAE@XZ
+00a379c0	@FableDestVal_00a379c0@4	@FableDestVal_00a379c0@4	@FableBaseDtor_00a379c0@4	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+00af5900	??1CParticleSystem@NParticleEngine@@QAE@XZ	??1CParticleSystem@NParticleEngine@@QAE@XZ	??1SParticleList@NParticleEngine@@QAE@XZ	??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ
+00af5900	??1CParticleSystem@NParticleEngine@@QAE@XZ	??1CParticleSystem@NParticleEngine@@QAE@XZ	??1SDecalList@NParticleEngine@@QAE@XZ	??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ
+00af6710	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@XZ
+00af6770	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@XZ
+01228e50	?GlobalMethodTailThunk_01228e50@@YIXXZ	_$E2	?Invoke_0055c300@AutoTinyThunkTarget@@QAEXXZ	??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ
+01228e50	?GlobalMethodTailThunk_01228e50@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b8ad4@@3UAutoTinyThunkTarget@@A	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A
