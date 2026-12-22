@@ -1,0 +1,2 @@
+006cd7b0 pk debt (EXTRA_RULES 2026-11-24): ??_GCNavigatorExternalInterface@@UAEPAXI@Z @ 004df532 object-identical to landed 006cd890's copy
+006ce710 pk debt (EXTRA_RULES 2026-11-24): ??_GCNavigatorExternalInterface@@UAEPAXI@Z @ 004df532 object-identical to landed 006cd890's copy

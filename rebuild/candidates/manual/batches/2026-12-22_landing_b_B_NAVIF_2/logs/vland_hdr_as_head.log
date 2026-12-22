@@ -1,0 +1,16 @@
+addr       parity           behav  name
+006cd890   RELOCATION_MATCH PASS   CGroundNavigatorExternalInterface
+
+WINS: 1
+  006cd890 RELOCATION_MATCH CGroundNavigatorExternalInterface::??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+006ce710   WARN STANDIN_LEAF ??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z (catalog CGroundNavigatorExternalInterface::`scalar_deleting_destructor'; names another function)
+006ce710   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  006ce710 RELOCATION_MATCH CGroundNavigatorExternalInterface::??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z
+addr       parity           behav  name
+006cd7b0   RELOCATION_MATCH PASS   GetPNavigatorObstacles
+
+WINS: 1
+  006cd7b0 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ

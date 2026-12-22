@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006cd7b0   RELOCATION_MATCH PASS   GetPNavigatorObstacles
+
+WINS: 1
+  006cd7b0 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ

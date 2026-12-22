@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 6940 landed candidate objects
+orphan check: preprocessor cache 6934 hits, 6 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 6940 hits, 0 compiled ($S/orphan_cache)
+  ??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ: 1 landed objects define or reference it, 1 not cleared

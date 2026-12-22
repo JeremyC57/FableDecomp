@@ -1680,7 +1680,7 @@ _JR_Helper@8	00687d50	006a40b0
 ?Helper_006cb2d0@CPair_Retail@@QAEPAXPAX0@Z	006cb2d0	006ca8b0
 ??_7CTCCreatureNavigation@@6B@	0125ec24	006cc170
 ??_7CGroundNavigatorExternalInterface@@6B@	0125ec9c	006ce670
-?g_registeredObstacles@@3UCObstaclesList@@A	013d2834	006cd890
+?g_registeredObstacles@@3UCObstaclesList@@A	013d2834	006cdd50
 ??$GetSubDef@VCHeroMarriageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMarriageDef@@@@@Z	006d3d00	006cefe0
 ?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	006cf810	006cf890
 ?IsOfferingSex@CTCWife@@QBE_NXZ	006ceea0	006d0590
@@ -11794,7 +11794,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c8780	006c88d0
 ?TransferIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c9900	006c9b30
 ??$?RVCThingGameObject@@@CThingCompare_Nearest@@QBEPAVCThingGameObject@@PAV1@0@Z	006cce00	006cd3b0
-?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureNavigationDef@@@@@Z	006cd2f0	006cd890
 ??$_M_allocate_and_copy@PAPBVCThingCreatureBase@@@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEPAPBVCThingCreatureBase@@IPAPBV2@0@Z	006ce2b0	006ce230
 ?_M_clear@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXXZ	006ce2a0	006ce230
 ?_M_insert_overflow@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@IAEXPAPBVCThingCreatureBase@@ABQBV3@ABU__true_type@2@I_N@Z	006ce570	006ce530
@@ -41478,7 +41477,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1CGameScriptThing@@UAE@XZ	008d4740	008d4720
 ?CGraphicBankManager_dtor@@YIXPAVCGraphicBankManager@@@Z	009f86c0	009f8af0
 ?CGraphicDataBank_dtor@@YIXPAVCGraphicDataBank@@@Z	009febc0	00a01800
-?CGroundNavigatorExternalInterface_dtor@@YIXPAVCGroundNavigatorExternalInterface@@@Z	006cdd50	006ce710
 ?CGroupEntry_dtor@@YIXPAUCGroupEntry@@@Z	009cae60	009cae40
 ?CGuiVarTransferBool_Apply_00aea880@@YIXPAXH_N@Z	00aea880	00aea8e0
 ?CGuiVarTransferBool_Sink_004eb9a6@@YIXPAXHE@Z	004eb9a6	004ebace
@@ -47525,3 +47523,4 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ??$__find_if@PAV?$CIntelligentPointer@VCThing@@@@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0VCIsThingDead@@ABUrandom_access_iterator_tag@0@@Z	006c4270	006c3e80
 ?Match@CReactionMatch_Sphere@@UAEMABVCOpinionSet@@@Z	00700400	00700400
 ?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z	009cd330	009cd330
+??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z	006ce710	006ce710

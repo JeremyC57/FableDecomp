@@ -1,0 +1,2 @@
+SAME	0x006CE710 new self (pickany) v 0x006CDD50 (pickany): ??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x006CE710 new self (pickany) v 0x006CE670 (pickany): ??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z [comdat_cmp IDENTICAL]

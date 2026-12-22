@@ -30,6 +30,11 @@ public:
     // Add-only opt-in (row 0x006CE650 Clone): Ego_r.pdb ??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z, out of line in retail (0x006CE670). Declaration only.
     CGroundNavigatorExternalInterface(const CGroundNavigatorExternalInterface& other);
 #endif
+#ifdef FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_DTOR
+    // Add-only opt-in (rows 0x006CD890, 0x006CE710): Ego_r.pdb ??1CGroundNavigatorExternalInterface@@UAE@XZ, out of line in retail (0x006CDD50); it takes
+    // the base's slot 23 (deleting destructor 0x006CE710). Declaration only.
+    virtual ~CGroundNavigatorExternalInterface();
+#endif
     virtual bool IsMovementBlockedAt(const C3DVector&, const C3DVector&, bool&, bool&) const; // slot 0 0x006CDDF0 ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
     virtual float GetTerrainDesirabilityAt(const C3DVector&) const;       // slot 1 0x006CD9B0 ?GetTerrainDesirabilityAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
     virtual float GetTerrainHeightAt(const C3DVector&) const;             // slot 2 0x006CD9C0 ?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z

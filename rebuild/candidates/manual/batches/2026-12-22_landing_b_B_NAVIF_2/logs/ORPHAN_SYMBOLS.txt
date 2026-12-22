@@ -1,0 +1,3 @@
+?CGroundNavigatorExternalInterface_dtor@@YIXPAVCGroundNavigatorExternalInterface@@@Z	006cdd50
+?CGroundNavigatorExternalInterface_scalar_deleting_destructor@@YIPAXPAVCGroundNavigatorExternalInterface@@HI@Z	006ce710
+?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureNavigationDef@@@@@Z	006cd2f0

@@ -5852,7 +5852,7 @@ va	section	kind	evidence
 0x013D2825	.data	bound	?g_VideoSysInitDisabled_013d2825@@3_NA (witness 00a3b9d0)
 0x013D2826	.data	bound	?g_VideoSysInitFlag_013d2826@@3_NA (witness 00a3b9d0)
 0x013D2828	.data	bound	?ProcessStack@CSuspendableProcessMicrothread@@0V?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@A (witness 00a44880)
-0x013D2834	.data	bound	?g_registeredObstacles@@3UCObstaclesList@@A (witness 006cd890)
+0x013D2834	.data	bound	?g_registeredObstacles@@3UCObstaclesList@@A (witness 006cdd50)
 0x013D2838	.data	bound	?PActiveProcess@CASuspendableProcess@@1PAV1@A (witness 00a44880)
 0x013D283C	.data	bound	?g_NumMicrothreads@@3JA (witness 00a44620)
 0x013D2880	.data	bound	?GEnableSIMD@@3_NA (witness 00bf7bc0)

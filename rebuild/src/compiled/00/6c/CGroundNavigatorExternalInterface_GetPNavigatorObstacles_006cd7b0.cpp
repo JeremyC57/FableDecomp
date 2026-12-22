@@ -1,32 +1,7 @@
-// CGroundNavigatorExternalInterface::GetPNavigatorObstacles() -- the obstacle record (+0x40) of the navigation component (kind 7) of the thing at +4, when the thing holds one; else null
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006CD7B0, length 64 bytes.
-// PLAN7 Q1 (2026-12-18): the body now reads the creature's navigation component through CThing::PeekTC / GetTC (FABLE_RETAIL_CTHING_GETTC_EXPANDED)
-// and the CTCCreatureNavigation accessors (engine/CTCCreatureNavigation.h, opt-in FABLE_RETAIL_CTCCREATURENAVIGATION_ACCESSORS) in place of the
-// row-local creature / component-map / navigation models; the self takes its RTTI-slot PDB spelling (engine/CGroundNavigatorExternalInterface.h,
-// FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_VIRTUAL_MODEL). Kit Q1_GNE_1 proves it against HEAD.
+// CGroundNavigatorExternalInterface::GetPNavigatorObstacles() -- the agent vector (+0x40) of the creature's navigation component, when it has one; else null
 // Leaf: ?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CCLASS
-#define FABLE_RETAIL_CTCCREATURENAVIGATION
-#define FABLE_RETAIL_CTCCREATURENAVIGATION_FRAMEUPDATE
-#define FABLE_RETAIL_CTCCREATURENAVIGATION_ACCESSORS
-#define FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_VIRTUAL_MODEL
-#include "engine/C3DVector.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CTCCreatureNavigation.h"
-#include "engine/CGroundNavigatorExternalInterface.h"
-std::vector<const CSteeringAgent*>* CGroundNavigatorExternalInterface::GetPNavigatorObstacles()
-{
-    CTCCreatureNavigation* navigation;
-    if (Creature->GetTC(TCI_NAVIGATION, &navigation))
-        return &navigation->GetAgents();
-    return 0;
-}
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006CD7B0, 64 bytes.
+// Vtable: CGroundNavigatorExternalInterface 0x0125EC9C (RTTI), slot 13.
+// B_NAVIF_2 (2026-12-22): the constructor 0x006CD890 expands this inline member and emits its pick-any copy (the vtable refers to it), so the row is that file.
+// Pick-any: the file also emits a 31-byte copy of ??_GCNavigatorExternalInterface@@UAEPAXI@Z (0x004DF532, 29 bytes in a size-optimised file); identical to the copy in 0x006CD890 at HEAD, unreached.
+#include "../src/compiled/00/6c/CGroundNavigatorExternalInterface_CGroundNavigatorExternalInterface_006cd890.cpp"

@@ -8336,7 +8336,7 @@ address	symbol	status	leaf_given
 006ce530	?push_back@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXABQBVCThingCreatureBase@@@Z	RELOCATION_MATCH	?push_back@
 006ce650	?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ	RELOCATION_MATCH	?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ
 006ce670	??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CGroundNavigatorExternalInterface
-006ce710	?CGroundNavigatorExternalInterface_scalar_deleting_destructor@@YIPAXPAVCGroundNavigatorExternalInterface@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+006ce710	??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z
 006ce730	??RFrameUpdateThing@?A0x34427934@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RFrameUpdateThing@
 006ce800	??$ForEachInRoughArea@VCThing@@VCThingFilter_IsNot@@UFrameUpdateThing@?A0x33c0f622@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@ABUFrameUpdateThing@?A0x33c0f622@@@Z	RELOCATION_MATCH	??$ForEachInRoughArea@
 006cebf0	?SendPauseEvent@CTCWife@@QAEX_N@Z	RELOCATION_MATCH	SendPauseEvent

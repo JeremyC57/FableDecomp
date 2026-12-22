@@ -1,0 +1,2 @@
+??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z
+?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
