@@ -16,7 +16,9 @@
 class CASuspendableProcess : public CBaseClassNonCopyable {
 public:
     CASuspendableProcess(bool, long, float);
+#ifndef FABLE_RETAIL_CASUSPENDABLEPROCESS_IMPLICIT_DTOR   // opt-in (row 0x00A44610): compiler-generated in the type records of all three PDBs
     virtual ~CASuspendableProcess();                                     // slot 0  0x00A44A20 (scalar deleting)
+#endif
     virtual void RunSuspendableProcess() = 0;                            // slot 1
     virtual bool SuspendSuspendableProcess() = 0;                        // slot 2
     virtual void Restart() = 0;                                          // slot 3

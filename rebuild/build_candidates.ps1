@@ -46307,7 +46307,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009c3510'
-        Module = 'CActiveFile'
+        Module = 'CFileInstaller::CActiveFile'
         Source = '00/9c/CActiveFile_OnReadFinished_009c3510.cpp'
         TestSource = '00/9c/CActiveFile_OnReadFinished_009c3510_test.cpp'
         PassPattern = 'ONREADFINISHED_OK'
@@ -75953,7 +75953,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bcf4c'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bcf4c.cpp'
         TestSource = '00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bcf4c_test.cpp'
         PassPattern = 'PASS_005bcf4c'
@@ -76541,7 +76541,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a155c0'
-        Module = 'list<std::pair<long'
+        Module = 'CNavigatorQueueManager'
         Source = '00/a1/liststdpairlong_removeifCIsNavigator_00a155c0.cpp'
         TestSource = '00/a1/liststdpairlong_removeifCIsNavigator_00a155c0_test.cpp'
         PassPattern = 'PASS_00a155c0'
@@ -76681,7 +76681,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2da10'
-        Module = 'CGameScriptThing'
+        Module = 'CSegmentFile'
         Source = '00/c2/CGameScriptThing_GetPThingUniqueID_00c2da10.cpp'
         TestSource = '00/c2/CGameScriptThing_GetPThingUniqueID_00c2da10_test.cpp'
         PassPattern = 'PASS_00c2da10'
@@ -76710,14 +76710,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3a9d0'
-        Module = '_Dest_val<std::allocator<NScript::CQ_BountyHuntScript::TeleportData>,NScript::CQ_BountyHuntScript'
+        Module = 'CBufferedRangeReader'
         Source = '00/c3/DestvalstdallocatorNScriptCQBountyHuntScriptTeleportDataNScriptCQBountyHuntScrip_TeleportData_00c3a9d0.cpp'
         TestSource = '00/c3/DestvalstdallocatorNScriptCQBountyHuntScriptTeleportDataNScriptCQBountyHuntScrip_TeleportData_00c3a9d0_test.cpp'
         PassPattern = 'PASS_00c3a9d0'
     }
     [pscustomobject]@{
         Address = '00c3aa30'
-        Module = 'CLiOnHeAdSegmentReader'
+        Module = 'CBufferedRangeReader'
         Source = '00/c3/CLiOnHeAdSegmentReader_GetCount_00c3aa30.cpp'
         TestSource = '00/c3/CLiOnHeAdSegmentReader_GetCount_00c3aa30_test.cpp'
         PassPattern = 'PASS_00c3aa30'
@@ -97874,7 +97874,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00558b00'
-        Module = '_gapscan'
+        Module = 'std'
         Source = '00/55/gapscan_sub00558b00_00558b00.cpp'
         TestSource = '00/55/gapscan_sub00558b00_00558b00_test.cpp'
         PassPattern = 'PASS_00558b00'
@@ -122271,7 +122271,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36490'
-        Module = '_global'
+        Module = 'CSequenceTrack'
         Source = '00/c3/global_SteeringAgentListConstructor_00c36490.cpp'
         TestSource = '00/c3/global_SteeringAgentListConstructor_00c36490_test.cpp'
         PassPattern = 'PASS_00c36490'
@@ -215469,7 +215469,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bca05'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bca05.cpp'
         TestSource = '00/5b/CTCInventoryBase_SetQuestPersistentFlagForItems_005bca05_test.cpp'
         PassPattern = '005bca05_TEST PASS'
@@ -338225,7 +338225,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c363e0'
-        Module = 'CUnprovenPKAgent_00c363e0'
+        Module = 'CSequenceTrack'
         Source = '00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp'
         TestSource = '00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -349632,7 +349632,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3aa40'
-        Module = 'CSegmentFile'
+        Module = 'CBufferedRangeReader'
         Source = '00/c3/CSegmentFile_GetPosition_00c3aa40.cpp'
         TestSource = '00/c3/CSegmentFile_GetPosition_00c3aa40_test.cpp'
         PassPattern = '00c3aa40_TEST PASS'

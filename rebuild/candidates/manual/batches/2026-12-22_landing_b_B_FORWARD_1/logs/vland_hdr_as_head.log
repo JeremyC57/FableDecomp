@@ -1,0 +1,32 @@
+addr       parity           behav  name
+005bca05   RELOCATION_MATCH PASS   SetQuestPersistentFlagForItems
+00a1cb40   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+00a1cb40   WARN SHARED_HEADER_AVAILABLE CNavigatorBase (engine/CNavigatorBase.h)
+00a1cb40   WARN SHARED_HEADER_AVAILABLE CNavigatorQueueManager (engine/CNavigatorQueueManager.h)
+00a1cb40   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+00a1cb40   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a1cb40   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a1cb40   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a1cb40   WARN SHARED_HEADER_AVAILABLE CPriorityQueue (engine/CPriorityQueue.h)
+00a1cb40   WARN SHARED_HEADER_AVAILABLE CNavWayPoint (engine/CNavWayPoint.h)
+00a1cb40   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+00a1cb40   RELOCATION_MATCH PASS   ~CNavigatorAStar
+
+WINS: 2
+  005bca05 RELOCATION_MATCH NInventory::CTCInventoryBase::?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z
+  00a1cb40 RELOCATION_MATCH CNavigatorAStar::??1CNavigatorAStar@@UAE@XZ
+addr       parity           behav  name
+009c3510   RELOCATION_MATCH PASS   OnReadFinished
+00c3aa40   MATCH            PASS   GetPosition
+
+WINS: 2
+  009c3510 RELOCATION_MATCH CFileInstaller::CActiveFile::?OnReadFinished@CActiveFile@CFileInstaller@@QAEXXZ
+  00c3aa40 MATCH CBufferedRangeReader::?GetPosition@CBufferedRangeReader@@QBEKXZ
+addr       parity           behav  name
+00a1a150   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+00a1a150   RELOCATION_MATCH PASS   Interrupt
+00a224d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00a1a150 RELOCATION_MATCH CNavigatorAStar::?Interrupt@CNavigatorAStar@@UAEXXZ
+  00a224d0 RELOCATION_MATCH CNavigatorAStar::??_GCNavigatorAStar@@UAEPAXI@Z

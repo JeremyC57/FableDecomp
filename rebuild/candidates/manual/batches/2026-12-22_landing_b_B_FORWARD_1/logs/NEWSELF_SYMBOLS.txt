@@ -1,0 +1,16 @@
+??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+??1CAIStateGroupInfo@@QAE@XZ
+??1CASuspendableProcess@@UAE@XZ
+??1CBufferedRangeReader@@QAE@XZ
+??8@YI_NABUSRegionLookupKey@@0@Z
+?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
+?Finish@CSequenceTrack@@QAEXK@Z
+?GetCount@CBufferedRangeReader@@QBEKXZ
+?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@ABVC3DVector@@@Z
+?GetPosition@CBufferedRangeReader@@QBEKXZ
+?GetPosition@CSegmentFile@@QAEKXZ
+?PostFinish@CSequenceTrack@@QAEXPAX@Z
+?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+?Save@CThingCreatureBase@@UAEXAAVCCharString@@@Z
+?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z
+?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z

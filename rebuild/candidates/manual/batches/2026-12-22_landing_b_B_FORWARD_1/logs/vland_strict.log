@@ -1,0 +1,56 @@
+addr       parity           behav  name
+00558b00   WARN RELOC_NAME: ??1?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ -> 00558aa0 labelled '_global::StdList_Clear_00558aa0'
+00558b00   RELOCATION_MATCH PASS   ~list
+00661a60   RELOCATION_MATCH PASS   Save
+00a155c0   RELOCATION_MATCH PASS   RemoveNavigatorFromQueue
+00a1cc30   RELOCATION_MATCH PASS   ConstructFinalRoute
+00a1e370   RELOCATION_MATCH PASS   InitialiseFromPreCalculatedRoute
+00a44610   RELOCATION_MATCH PASS   ~CASuspendableProcess
+00c36490   RELOCATION_MATCH PASS   Finish
+00c466b0   RELOCATION_MATCH PASS   operator==
+
+WINS: 8
+  00558b00 RELOCATION_MATCH std::??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+  00661a60 RELOCATION_MATCH CThingCreatureBase::?Save@CThingCreatureBase@@UAEXAAVCCharString@@@Z
+  00a155c0 RELOCATION_MATCH CNavigatorQueueManager::?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+  00a1cc30 RELOCATION_MATCH CNavigatorAStar::?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z
+  00a1e370 RELOCATION_MATCH CNavigatorAStar::?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
+  00a44610 RELOCATION_MATCH CASuspendableProcess::??1CASuspendableProcess@@UAE@XZ
+  00c36490 RELOCATION_MATCH CSequenceTrack::?Finish@CSequenceTrack@@QAEXK@Z
+  00c466b0 RELOCATION_MATCH _global::??8@YI_NABUSRegionLookupKey@@0@Z
+addr       parity           behav  name
+0058a724   RELOCATION_MATCH PASS   ConstructStyleCardsScreen
+00815870   RELOCATION_MATCH PASS   GetPCombatFirstHitLocationPosInside
+00a1a0a0   RELOCATION_MATCH PASS   GetCostFromNodeToNode
+00a1ceb0   RELOCATION_MATCH PASS   Initialise
+00a21640   RELOCATION_MATCH PASS   _M_erase
+00c2da10   RELOCATION_MATCH PASS   GetPosition
+00c3a9d0   RELOCATION_MATCH PASS   ~CBufferedRangeReader
+0121445b   RELOCATION_MATCH PASS   Unwind@0121445b
+
+WINS: 8
+  0058a724 RELOCATION_MATCH CTCInventory::?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
+  00815870 RELOCATION_MATCH CTCHitLocations::?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@ABVC3DVector@@@Z
+  00a1a0a0 RELOCATION_MATCH CNavigatorAStar::?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z
+  00a1ceb0 RELOCATION_MATCH CNavigatorAStar::?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z
+  00a21640 RELOCATION_MATCH _Rb_tree<long, pair<const long, CAStarState>>::?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z
+  00c2da10 RELOCATION_MATCH CSegmentFile::?GetPosition@CSegmentFile@@QAEKXZ
+  00c3a9d0 RELOCATION_MATCH CBufferedRangeReader::??1CBufferedRangeReader@@QAE@XZ
+  0121445b RELOCATION_MATCH _global::Unwind@0121445b
+addr       parity           behav  name
+005bcf4c   RELOCATION_MATCH PASS   SetQuestPersistFlagForAllItems
+008fe93b   RELOCATION_MATCH PASS   ~CAIStateGroupInfo
+00a1a7e0   RELOCATION_MATCH PASS   GetIntersectionPointsBetweenNodes
+00a1d290   RELOCATION_MATCH PASS   CalculateRoute
+00a224d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c363e0   RELOCATION_MATCH PASS   PostFinish
+00c3aa30   RELOCATION_MATCH PASS   GetCount
+
+WINS: 7
+  005bcf4c RELOCATION_MATCH NInventory::CTCInventoryBase::?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z
+  008fe93b RELOCATION_MATCH CAIStateGroupInfo::??1CAIStateGroupInfo@@QAE@XZ
+  00a1a7e0 RELOCATION_MATCH CNavigatorAStar::?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z
+  00a1d290 RELOCATION_MATCH CNavigatorAStar::?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z
+  00a224d0 RELOCATION_MATCH CNavigatorAStar::??_GCNavigatorAStar@@UAEPAXI@Z
+  00c363e0 RELOCATION_MATCH CSequenceTrack::?PostFinish@CSequenceTrack@@QAEXPAX@Z
+  00c3aa30 RELOCATION_MATCH CBufferedRangeReader::?GetCount@CBufferedRangeReader@@QBEKXZ

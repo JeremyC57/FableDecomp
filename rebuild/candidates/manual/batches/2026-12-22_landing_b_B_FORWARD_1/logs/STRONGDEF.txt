@@ -1,0 +1,5 @@
+SAME	0x00558B00 new self (pickany) v 0x00558660 (pickany): ??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00558B00 new self (pickany) v 0x00558B10 (pickany): ??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00558B00 new self (pickany) v 0x00558B20 (pickany): ??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x008FE93B new self (pickany) v 0x0121F86F (pickany): ??1CAIStateGroupInfo@@QAE@XZ [comdat_cmp IDENTICAL]
+HEAD	00c363e0 (strong) v 0x00C362D0 (strong): ??0CVtable_012b50e4@@QAE@PAX@Z

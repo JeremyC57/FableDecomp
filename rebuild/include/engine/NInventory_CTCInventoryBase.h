@@ -557,6 +557,14 @@ public:
  // (public const), out of line at 0x005BD328 (Categories[index].GetNumberOfSlots()). Declaration only.
  long GetNumberOfSlotsForCategory(long index) const;                                          // 0x005BD328
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYBASE_SETQUESTPERSISTENT
+ // Opt-in (rows 0x005BCF4C / 0x005BCA05): Ego_r.pdb + FableWin.pdb ?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z (public) and
+ // ?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z (protected). Declarations only.
+ void SetQuestPersistFlagForAllItems(bool flag);                                              // 0x005BCF4C
+protected:
+ void SetQuestPersistentFlagForItems(bool flag);                                              // 0x005BCA05
+public:
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_ADDINVENTORYITEM
  // NF92 opt-in (round 7, q11216 row 0x005BF4A3): Ego_r.pdb 0x00622247 + FableWin.pdb 0x0236BE37 ?AddInventoryItem@CTCInventoryBase@NInventory@@AAE_NABVCItem@2@@Z
  // (private; the ORIGINAL_COMPLETE_METHODS_PASS22 member record declares `bool AddInventoryItem(const NInventory::CItem&)` too),

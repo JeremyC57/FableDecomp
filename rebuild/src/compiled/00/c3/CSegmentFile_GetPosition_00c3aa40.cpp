@@ -1,19 +1,14 @@
-// CSegmentFile::GetPosition() const -- absolute file offset of the segment cursor: range cursor (+0x78) plus range start (+0x70)
-// Leaf: ?GetPosition@CSegmentFile@@QBEKXZ
+// CBufferedRangeReader::GetPosition() const -- absolute file offset of the range cursor: the cursor (+0x78) plus the range start (+0x70)
+// Leaf: ?GetPosition@CBufferedRangeReader@@QBEKXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AA40, 7 bytes, thiscall, plain `ret`.
-// Identity: the segment file of the landed SetRange 0x00C3AA50 (range first +0x70, count +0x74, cursor +0x78) and Read
-//   0x00C3A9E0; reached through the libpk C-API forwarder 0x00C2DA10 (`jmp`), called from 0x00C170CC and 0x00C310F2. The
-//   catalog label "CGameScriptThing::GetPThingUniqueID" is propagated. Descriptive (libpk, no PDB/RTTI).
-// Shape: `m_cursor + m_first` (the cursor loaded first).
-struct CSegmentFile {
-    unsigned char _pad[0x70];
-    unsigned long RangeFirst;                   // +0x70
-    unsigned long RangeCount;                   // +0x74
-    unsigned long RangeCursor;                  // +0x78
-    unsigned long GetPosition() const;
-};
+// Identity: the members are CBufferedRangeReader's (libpk/CSegmentFile.h; landed SetRange 0x00C3AA50). CSegmentFile::GetPosition 0x00C2DA10 forwards here:
+//   the reader is its first member. Was ?GetPosition@CSegmentFile@@QBEKXZ over a local model. Descriptive (libpk, no PDB).
+// Shape: the cursor is loaded first.
+#define FABLE_RETAIL_CSEGMENTFILE_PASS23
+#define FABLE_RETAIL_CBUFFEREDRANGEREADER_GETPOSITION
+#include "libpk/CSegmentFile.h"
 
-unsigned long CSegmentFile::GetPosition() const
+unsigned long CBufferedRangeReader::GetPosition() const
 {
-    return RangeCursor + RangeFirst;
+    return ReadOffset + RangeStart;
 }

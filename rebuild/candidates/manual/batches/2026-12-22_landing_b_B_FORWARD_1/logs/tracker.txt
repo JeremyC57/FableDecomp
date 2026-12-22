@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	00558b00	standin	->	agree_pdb	1	??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+MOVE	005850fd	split_fixable	->	agree_pdb	1	?GetStyleCardsListUIComponent@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
+MOVE	0058a724	split_fixable	->	agree_pdb	1	?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
+MOVE	005bc7a6	split_unknown	->	split_fixable	2	?SetQuestPersistentFlagForItems@CCategory_Retail@@QAEX_N@Z
+MOVE	005bca05	split_unknown	->	agree_pdb	1	?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z
+MOVE	005bcf4c	split_fixable	->	agree_pdb	1	?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z
+MOVE	00661a60	split_fixable	->	agree_pdb	1	?Save@CThingCreatureBase@@UAEXAAVCCharString@@@Z
+MOVE	008153c0	split_fixable	->	agree_pdb	1	?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABVC3DVector@@@Z
+MOVE	00815870	split_fixable	->	agree_pdb	1	?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@ABVC3DVector@@@Z
+MOVE	008fe93b	split_fixable	->	agree_pdb	1	??1CAIStateGroupInfo@@QAE@XZ
+MOVE	00a155c0	split_fixable	->	agree_pdb	1	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z
+MOVE	00a16eb0	split_fixable	->	agree_pdb	1	??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEXVCIsNavigator@@@Z
+MOVE	00a44610	split_fixable	->	agree_pdb	1	??1CASuspendableProcess@@UAE@XZ
+MOVE	00c2da10	split_unknown	->	agree_descriptive	1	?GetPosition@CSegmentFile@@QAEKXZ
+MOVE	00c363e0	split_unknown	->	agree_descriptive	1	?PostFinish@CSequenceTrack@@QAEXPAX@Z
+MOVE	00c36490	split_unknown	->	agree_descriptive	1	?Finish@CSequenceTrack@@QAEXK@Z
+MOVE	00c3a9d0	split_unknown	->	agree_descriptive	1	??1CBufferedRangeReader@@QAE@XZ
+MOVE	00c3aa30	split_unknown	->	agree_descriptive	1	?GetCount@CBufferedRangeReader@@QBEKXZ
+MOVE	00c3aa40	split_unknown	->	agree_descriptive	1	?GetPosition@CBufferedRangeReader@@QBEKXZ
+MOVE	00c46dc0	split_unknown	->	agree_descriptive	1	??8@YI_NABVC2DVector@@0@Z
+MOVE	00c4aa30	split_unknown	->	agree_descriptive	1	?GetSize@PKCBufferedReader@@QAEKXZ
+MOVE	00c4b270	split_unknown	->	agree_unverified	1	??1PKCBufferedReader@@QAE@XZ
+MOVE	0121445b	standin	->	agree_std	1	?Post@CUnprovenPKAgent_00c363e0@@QAEXPAX@Z
+MOVE	01214463	-	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,21 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14431 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 781 landed candidate objects
+orphan check: preprocessor cache 82 hits, 699 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 781 hits, 0 compiled ($S/orphan_cache)
+  ?Notify@SubObject@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetQuestPersistentFlagForItems@CCategory@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetQuestPersistentFlagForItems@CTCInventoryBase_Retail@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00558aa0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_005850fd: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_005bca05: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_006a4ba0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_008153c0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0099a300: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0099eae0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00a16eb0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c363e0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c3aa40: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c46dc0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c4aa30: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c4b270: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,20 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 35466 landed candidate objects
+orphan check: preprocessor cache 34155 hits, 1311 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35377 hits, 89 compiled ($S/orphan_cache)
+  ??1?$list@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CAIStateGroupInfo@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CASuspendableProcess@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CBufferedRangeReader@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??8@YI_NABUSRegionLookupKey@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Finish@CSequenceTrack@@QAEXK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetCount@CBufferedRangeReader@@QBEKXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPCombatFirstHitLocationPosInside@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@ABVC3DVector@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetPosition@CBufferedRangeReader@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPosition@CSegmentFile@@QAEKXZ: 6 landed objects define or reference it, 6 not cleared
+  ?PostFinish@CSequenceTrack@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Save@CThingCreatureBase@@UAEXAAVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetQuestPersistentFlagForItems@CTCInventoryBase@NInventory@@IAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
