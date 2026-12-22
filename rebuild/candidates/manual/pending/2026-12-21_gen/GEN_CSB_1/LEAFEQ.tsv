@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a1c700	??0CSteeringAgent@@QAE@PBVCNavigatorExternalInterface@@_N@Z	??0CSteeringAgent@@QAE@PBVCNavigatorExternalInterface@@_N@Z
+00a20870	??_GCSB@@UAEPAXI@Z	??_GCSBGoal@@UAEPAXI@Z
+00a208a0	??_GCSB@@UAEPAXI@Z	??_GCSBInput@@UAEPAXI@Z
+00a208d0	??_GCSB@@UAEPAXI@Z	??_GCSBConstraint@@UAEPAXI@Z
+00a20920	??_GCSB@@UAEPAXI@Z	??_GCSBCAgents@@UAEPAXI@Z
+00a211e0	??_GCSB@@UAEPAXI@Z	??_GCSBIAgents@@UAEPAXI@Z
+00a21f50	??0CSBCCorridor@@QAE@XZ	??0CSBCCorridor@@QAE@XZ
+00a87580	?Process@CSBGoalImpl@@QAE_NABVCSteeringAgent@@@Z	?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z
+00a88920	??_GCSB@@UAEPAXI@Z	??_GCSBAgents@@UAEPAXI@Z

@@ -1,0 +1,16 @@
+old_symbol	target
+?CSB_CreateLineList@@YGXH@Z	00a19ce0
+?CSB_Reset@@YIXXZ	00a19cf0
+?CSBGoal_GetType@@YIHXZ	00a20860
+??_GCSB@@UAEPAXI@Z	00a20870
+??_GCSB@@UAEPAXI@Z	00a208a0
+??_GCSB@@UAEPAXI@Z	00a208d0
+?CSBCAgents_GetType@@YIHXZ	00a20910
+??_GCSB@@UAEPAXI@Z	00a20920
+?CSBIAgents_Display@@YGXH@Z	00a211c0
+?CSBIAgents_GetType@@YIHXZ	00a211d0
+??_GCSB@@UAEPAXI@Z	00a211e0
+?CSBCCorridor_GetType@@YIHXZ	00a21f90
+?Process@CSBGoalImpl@@QAE_NABVCSteeringAgent@@@Z	00a87580
+?CSBAgents_GetType@@YIHXZ	00a88910
+??_GCSB@@UAEPAXI@Z	00a88920

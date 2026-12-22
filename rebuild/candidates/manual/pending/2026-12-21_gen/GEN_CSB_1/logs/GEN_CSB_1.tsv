@@ -1,0 +1,16 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a20870	HAND	self	self	respell_existing_model	??_GCSBGoal@@UAEPAXI@Z	00a20870	
+00a208a0	HAND	self	self	respell_existing_model	??_GCSBInput@@UAEPAXI@Z	00a208a0	
+00a208d0	HAND	self	self	respell_existing_model	??_GCSBConstraint@@UAEPAXI@Z	00a208d0	
+00a20920	HAND	self	self	respell_existing_model	??_GCSBCAgents@@UAEPAXI@Z	00a20920	
+00a211e0	HAND	self	self	respell_existing_model	??_GCSBIAgents@@UAEPAXI@Z	00a211e0	
+00a88920	HAND	self	self	respell_existing_model	??_GCSBAgents@@UAEPAXI@Z	00a88920	
+00a19ce0	HAND	self	self	respell_existing_model	?CreateLineList@CSB@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00a19ce0	
+00a19cf0	HAND	self	self	respell_existing_model	?Reset@CSB@@UAEXXZ	00a19cf0	
+00a20860	HAND	self	self	respell_existing_model	?GetType@CSBGoal@@UAE?AW4ESB_TYPE@CSB@@XZ	00a20860	
+00a20910	HAND	self	self	respell_existing_model	?GetType@CSBCAgents@@UAE?AW4ESB_TYPE@CSB@@XZ	00a20910	
+00a211d0	HAND	self	self	respell_existing_model	?GetType@CSBIAgents@@UAE?AW4ESB_TYPE@CSB@@XZ	00a211d0	
+00a88910	HAND	self	self	respell_existing_model	?GetType@CSBAgents@@UAE?AW4ESB_TYPE@CSB@@XZ	00a88910	
+00a211c0	HAND	self	self	respell_existing_model	?Display@CSBIAgents@@UAEXPBVCSteeringAgent@@@Z	00a211c0	
+00a87580	HAND	self	self	respell_existing_model	?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z	00a87580	
+00a21f90	HAND	self	self	respell_existing_model	?GetType@CSBCCorridor@@UAE?AW4ESB_TYPE@CSB@@XZ	00a21f90	

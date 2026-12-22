@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+add	?CreateLineList@CSB@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00a19ce0	00a19ce0	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a19ce0
+add	?Reset@CSB@@UAEXXZ	00a19cf0	00a19cf0	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a19cf0
+add	?GetType@CSBGoal@@UAE?AW4ESB_TYPE@CSB@@XZ	00a20860	00a20860	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a20860
+add	??_GCSBGoal@@UAEPAXI@Z	00a20870	00a20870	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a20870
+add	??_GCSBInput@@UAEPAXI@Z	00a208a0	00a208a0	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a208a0
+add	??_GCSBConstraint@@UAEPAXI@Z	00a208d0	00a208d0	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a208d0
+add	?GetType@CSBCAgents@@UAE?AW4ESB_TYPE@CSB@@XZ	00a20910	00a20910	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a20910
+add	??_GCSBCAgents@@UAEPAXI@Z	00a20920	00a20920	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a20920
+add	?Display@CSBIAgents@@UAEXPBVCSteeringAgent@@@Z	00a211c0	00a211c0	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a211c0
+add	?GetType@CSBIAgents@@UAE?AW4ESB_TYPE@CSB@@XZ	00a211d0	00a211d0	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a211d0
+add	??_GCSBIAgents@@UAEPAXI@Z	00a211e0	00a211e0	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a211e0
+add	?GetType@CSBCCorridor@@UAE?AW4ESB_TYPE@CSB@@XZ	00a21f90	00a21f90	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a21f90
+add	?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z	00a87580	00a87580	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a87580
+add	?GetType@CSBAgents@@UAE?AW4ESB_TYPE@CSB@@XZ	00a88910	00a88910	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a88910
+add	??_GCSBAgents@@UAEPAXI@Z	00a88920	00a88920	respell_batch GEN_CSB_1: the PDB spelling, bound by 00a88920
+add	??_GCSB@@UAEPAXI@Z	00a19d00	00a20870	the landed leaf of 0x00A19D00, slot 0 of 0x0129CC1C; it had a table line only as ??_ECSB@@, and the kit retires the name at six rows

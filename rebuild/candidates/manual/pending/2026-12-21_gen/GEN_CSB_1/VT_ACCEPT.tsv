@@ -1,0 +1,4 @@
+address	verdict
+00a208a0	GATE2 BAD (retail vftable not found only for the file-local scaffolding class CConcrete_00a208a0, which has no table in retail; logs/vt_00a208a0.expected)
+00a208d0	GATE2 BAD (retail vftable not found only for the file-local scaffolding class CConcrete_00a208d0, which has no table in retail; logs/vt_00a208d0.expected)
+00a21f50	GATE2 BAD (NOTE lines for the unit's own copy of ??_GCSBCCorridor (a base class copy); logs/vt_00a21f50.expected)
