@@ -3076,3 +3076,9 @@ Class renames: kits that replace an invented class by its real one across its ro
   Why it matters for the link: six rows defined CPersistTraits<unsigned long>::TransferBinaryIn strongly beside its home, four of them with other bytes.
   Left: the long reader (home 0x0040FE60) has the same problem in about 25 landed rows; B plans one kit for it.
   Order: none.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_HIDDENDUP_2, 19 rows, 1 tracker move, 11 new self lines, no header edit, no Option S. Full gate PASS at 7bc4b27ffb, kit_tests 19 rows, 0 not PASS.
+  B's separate review: 19 of 19 rows recompiled. The three differing copies left (0x004292C0 in 0x00560720, 0x0065D863 in 0x007B6EF0, 0x0065D7BA in 0x007B99E0) are at HEAD too.
+  This is the second part of B_SELFLINES_1: the homes whose self line could not be added there, because other landed rows emit a differing copy of the same name.
+  Please look at: 0x00A74EA0, which held short stand-ins of all three functions it calls (69 bytes for _M_range_insert, retail has 376); no list had named it.
+  Order: none.
