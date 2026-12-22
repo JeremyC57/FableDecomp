@@ -1,0 +1,21 @@
+address	field	old	new
+00450dab	name	_global::StdList_Dtor_00450dab	std::_List_base<COpinionTransientOffset>::~_List_base
+00451763	name	_global::StdList_Dtor_00451763	std::_Rb_tree<EHeroTrainableStatType,long>::~_Rb_tree
+004517a4	name	CHeroAbilityStatWeight::~CHeroAbilityStatWeight	std::_Rb_tree<EHeroTrainableStatType,float>::~_Rb_tree
+0045322c	name	_global::StdList_Dtor_0045322c	std::vector<NSpeechGainManager::CDialogueLayerDef>::~vector
+00453483	name	_global::StdList_Dtor_00453483	std::vector<COpinionDeedReactionDef>::~vector
+004543af	name	_global::StdList_Dtor_004543af	std::_Rb_tree<long,CCharString>::~_Rb_tree
+0045d175	name	_global::FreeMember0_0045d175	std::vector<std::pair<unsigned long,CSoundPair>>::_M_clear
+00460c33	name	_global::FreeMember0_00460c33	std::vector<CSoundBankEntry>::_M_clear
+00461f3b	name	_global::StdList_Dtor_00461f3b	std::vector<std::pair<unsigned long,CAnimationEntry>>::~vector
+00472038	name	_global::FreeMember0_00472038	std::_Vector_base<EOpinionAttitudeType>::~_Vector_base
+00473023	name	CEnvironmentThemeDefVector::clear	std::vector<CEnvironmentThemeDef>::_M_clear
+004e34ec	name	CVectorMap<long,CIntelligentPointer<CThing>,CKeyPairCompareLess<long,CIntelligentPointer<CThing>>>::~CVectorMap	std::vector<std::pair<long,CIntelligentPointer<CThing>>>::~vector
+004e726b	name	_global::FreeMember0_004e726b	std::vector<std::pair<EHeroMorphType,CParticleMorphs::CEntry>>::_M_clear
+0065f1c8	name	_global::StdList_Dtor_0065f1c8	std::_List_base<CIntelligentPointer<CThingBuilding>>::~_List_base
+0065f22c	name	_global::StdList_Dtor_0065f22c	std::_List_base<CIntelligentPointer<CThingTrackNode>>::~_List_base
+006605fa	name	_global::StdList_Dtor_006605fa	std::_List_base<CCountedPointer<CVillageTaskTorch>>::~_List_base
+00660628	name	_global::StdList_Dtor_00660628	std::_List_base<CCountedPointer<CVillageTaskPatrol>>::~_List_base
+0066063f	name	_global::StdList_Dtor_0066063f	std::_List_base<CCountedPointer<CVillageTaskPickCrops>>::~_List_base
+00660656	name	_global::StdList_Dtor_00660656	std::_List_base<CCountedPointer<CVillageTaskSecuritySweep>>::~_List_base
+00cb01b0	name	CFileInstaller::CActiveFile::OnReadFinished	CAMEvent::~CAMEvent
