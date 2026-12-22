@@ -169,6 +169,13 @@ def target_of(kind_reloc, at, off, retail, built):
 
 ANON_TOKEN = re.compile(r'\?A0x[0-9a-f]{8}@')
 
+def nohome_shape(nohome, s):
+    """the booked shape of s. (B, CShaderStats, 2026-12-22) an anonymous-namespace name is found with its ?A0x hash masked, because the hash
+    follows the build path; the copy must still grade EQ at the booked address. Two bookings of one masked name with different shapes: none."""
+    if s in nohome or '?A0x' not in s: return nohome.get(s)
+    m = {v for k, v in nohome.items() if '?A0x' in k and ANON_TOKEN.sub('?A0x@', k) == ANON_TOKEN.sub('?A0x@', s)}
+    return m.pop() if len(m) == 1 else None
+
 def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=None, overrides=None, merge_anon=False, fold_eg=False, nohome=None,
           reach_vtables=False, reach_stop=None):
     """Return dict(leaf=symbol|None, leaf_note=str, lines=[dict(...)])."""
@@ -300,8 +307,8 @@ def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=N
         ts = {t: srcs for t, srcs in addr.get(s, {}).items() if t != row}
         if not ts:
             own = row in addr.get(s, {})
-            if not own and nohome and s in nohome:   # (N1_TOOLS3) a booked no-home copy: graded against its booked shape
-                shp = nohome[s]
+            shp = nohome_shape(nohome, s) if not own and nohome else None
+            if shp is not None:   # (N1_TOOLS3) a booked no-home copy: graded against its booked shape
                 if shp.startswith('addr:'):
                     t = int(shp[5:], 16); st, body = compare(s, t)
                     if st == 'EQ':   # the masked fields: each relocation bound at exactly one address must reach it
@@ -309,6 +316,7 @@ def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=N
                         for o, n, ty in relocs(sec):
                             if not (a0 <= o < a1): continue   # TU-local names are in no table, so they are never checked
                             want = btab.get(n, set()) | ctab.get(n, set())
+                            if s not in nohome and '?A0x' in n and not want: want = {x for m in (btab, ctab) for k_, v_ in m.items() if '?A0x' in k_ and ANON_TOKEN.sub('?A0x@', k_) == ANON_TOKEN.sub('?A0x@', n) for x in v_}
                             if len(want) == 1 and target_of(ty, t, o - a0, r, body) not in want: st = 'NEQ'
                     v = 'NOHOME_' + st
                     lines.append(dict(status=v, address=f'{t:08x}', sources='nohome', kind=k, size=a1 - a0, leafref=lr, reach=rc, symbol=s,
