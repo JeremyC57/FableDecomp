@@ -1,5 +1,8 @@
 # 2026-12-21: is every needed function matched? (session on `FullDecomp-B`, owner request)
 
+**Update 2026-12-22:** the owner approved the helper for 0x00EE91E0 and its eight companion rows, and the kit (B_SPEECH_1) is in the landing queue. Both PDBs place the two script classes and
+`CScriptInfoManager::RegisterScripts`, which takes both factory addresses, in one object (`register_scripts.obj`); see EXTRA_RULES, last section.
+
 Owner: "Add the 42 stubs, then Let's make sure that all code that is needed has been matched." Base: `FullDecomp` 976fe95012.
 "Needed" means reachable from the entry point, a pointer in data or the EH tables (`tools/function_partition.py`, "referenced").
 
