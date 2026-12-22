@@ -13,3 +13,5 @@
     0046aade / 0046abc4 are PLACED, one kit. Names from the DirectShow headers were given from memory: check them before landing.
   - **The PDBs describe libpk's public interface**: Ego_r and FableWin hold type records for the `LHA::` classes (CSystem, CBank, CAtmosSystem, CMusicSystem, CAtmos, CChannel, CET, CEngine, CMixer, CDriver ...) with
     virtual slots and signatures. An interface class name and its method names are PDB evidence; the names of our implementing classes stay descriptive.
+  - NR5: accepted as proposed (89 proven, 5 placed, 20 descriptive, 4 generated). `FAMILY_ActiveEntityScript.tsv`: 34 deleting destructors with one rule (slot 4 of the same table is the PDB-named SuspendableProcess).
+    0094b330 is PLACED (GEN5 builds it). 004405f0's fix is in words: derive the spelling. Seven `CActiveFile_OnReadFinished` bodies carry a propagated false name (0099ff20 00c0ef40 00c167c0 00c169a0 00c1e600 00c34d00 00c3b650).
