@@ -1,0 +1,16 @@
+??$?0VCGroupEntry@NGameText@@@?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@ABV?$CIVCountedPointer@VCGroupEntry@NGameText@@@@@Z
+??0?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ
+??1?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ
+??A?$CArray@PAVCDataBankEntry@NGameText@@@@QBEABQAVCDataBankEntry@NGameText@@I@Z
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+??C?$CIVCountedPointer@VCGroupEntry@NGameText@@@@QBEPAVCGroupEntry@NGameText@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GetCurrentFrame@CResourceList@@QBEKXZ
+?GetGroupInfo@CDataBank@NGameText@@QBEPBVCDataBankGroupEntry@2@K@Z
+?InternalGetObject@?$CIVCountedPointer@VCGroupEntry@NGameText@@@@QBEPAVCIVCountedPointeeBase@@XZ
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+?IsNull@?$CIVCountedPointer@VCGroupEntry@NGameText@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?TouchResource@CResource@@QAEXXZ
+?begin@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QBEPBQAVCDataBankEntry@NGameText@@XZ

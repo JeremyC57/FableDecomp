@@ -1,0 +1,5 @@
+??1CEnginePrimitiveHandle@@UAE@XZ
+??1CIVCountedPointer@@QAE@XZ
+??4CIVCountedPointer@@QAEAAV0@H@Z
+?GetRefCount@CIVCountedPointer@@QBEJXZ
+?Release@CEnginePersistentPrimitiveBase@@QAEXXZ

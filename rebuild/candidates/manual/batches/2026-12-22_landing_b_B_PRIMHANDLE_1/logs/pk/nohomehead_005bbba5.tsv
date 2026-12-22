@@ -1,0 +1,9 @@
+??$_Construct@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U12@@std@@YAXPAU?$pair@$$CBJVCEnginePrimitiveHandle@@@0@ABU10@@Z
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??1CEnginePrimitiveHandle@@UAE@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@IPBX@Z

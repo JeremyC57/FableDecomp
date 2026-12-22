@@ -21,12 +21,13 @@ class C3DBoundingSphere { public:                                   // 0x10
 };
 class CMatrix3x4 { public: float E[12]; };                          // 0x30, no constructor
 
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CEnginePrimitiveHandle : public CBaseClass {           // vtable 0x0122F598, 8 bytes
-public:
-    unsigned long Handle;                                    // +0x04
-    CEnginePrimitiveHandle() : Handle(0) { }
-};
+// The shared handle in place of a local model whose copy of ~CEnginePrimitiveHandle 0x0041C4A0 released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#include "engine/CEnginePrimitiveHandle.h"
 
 struct CLocalDetailPrimitiveMeshZSpriteBatch {
     class CObject { public:                                         // 0x4c

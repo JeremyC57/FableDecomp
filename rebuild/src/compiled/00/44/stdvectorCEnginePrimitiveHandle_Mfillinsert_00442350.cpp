@@ -1,5 +1,5 @@
 // std::vector<CEnginePrimitiveHandle>::_M_fill_insert(CEnginePrimitiveHandle* position, unsigned int n, const CEnginePrimitiveHandle& x) -- STLport insert of n copies of a primitive handle: slide the tail inside the spare capacity, or grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@
+// Leaf: ?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00442350, 351 bytes, thiscall `ret 0Ch`; /O2.
 // Identity: stride 8 with vptr 0x0122F598 and the landed out-of-line helpers of this element (0x004400C0, 0x00440390,
 //   0x00440100, 0x00440180); the growth path 0x004413C0 is this chunk's _M_insert_overflow. Callers: insert(position, n,
@@ -21,53 +21,16 @@ extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                // 0x00BFEA14
 inline void* operator new(unsigned int, void* where) { return where; }
 
-class CEnginePrimitiveHandle;
-
-class CEnginePersistentPrimitiveBase {
-public:
-    virtual void v000();
-    virtual void Destroy();                                              // slot 1 (+0x04)
-    virtual void v002();
-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle);   // slot 3 (+0x0C)
-    long RefCount;                                                       // +0x04
-    void DecRef() { --RefCount; }
-    long GetRefCount() const { return RefCount; }
-    void Release()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-
-class CIVCountedPointer {                                 // CIVCountedPointer<CEnginePersistentPrimitiveBase>
-public:
-    CEnginePersistentPrimitiveBase* Object;               // +0x00
-    CIVCountedPointer(const CIVCountedPointer& x) : Object(x.Object) { if (Object) ++Object->RefCount; }
-    CIVCountedPointer& operator=(const CIVCountedPointer& x);
-    CEnginePersistentPrimitiveBase* operator->() const { return Object; }
-    bool IsUnique() const { return Object != 0 && Object->RefCount == 1; }
-    ~CIVCountedPointer()
-    {
-        if (Object)
-            Object->Release();
-        Object = 0;
-    }
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-class CEnginePrimitiveHandle : public CBaseClass {        // vtable 0x0122F598, 8 bytes
-public:
-    CIVCountedPointer Data;                               // +0x04
-    CEnginePrimitiveHandle(const CEnginePrimitiveHandle& x) : CBaseClass(x), Data(x.Data) { }
-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle()
-    {
-        if (Data.IsUnique())
-            Data->OnLastHandleReleased(this);
-    }
-    virtual void v001();
-};
+// The shared handle in place of a local model with an extra virtual: that model left a two-slot copy of the vftable 0x0122F598 (retail has one slot) here.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#include "engine/CEnginePrimitiveHandle.h"
 
 namespace std {
 

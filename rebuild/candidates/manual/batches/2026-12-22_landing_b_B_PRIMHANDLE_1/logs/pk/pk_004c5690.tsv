@@ -1,0 +1,12 @@
+# leaf ?clear@?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?IsUnique@CIVCountedPointer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CIVCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??4CIVCountedPointer@@QAEAAV0@H@Z
+NOADDR	NOADDR	-	-	pickany	93	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	c	pickany	114	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@U?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXPAXI@Z
+EQ	EQ	004c4160	a2,b	pickany	94	94	n	n	??1CPrimitive@NGraphicAppearance@@QAE@XZ
+EQ	EQ	004c4870	b,c	pickany	30	30	n	n	??_GCPrimitive@NGraphicAppearance@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCPrimitive@NGraphicAppearance@@@std@@YAXPAVCPrimitive@NGraphicAppearance@@@Z

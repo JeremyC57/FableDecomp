@@ -42,7 +42,11 @@ public:
     // called from the pair<long const, CEnginePrimitiveHandle> copy constructor COMDAT 0x005BB37D. Declaration only.
     CEnginePrimitiveHandle(const CEnginePrimitiveHandle& other);
 #endif
-#if defined(FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR)
+#if defined(FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY)
+    // Opt-in (rows 0x005BBBA5 and 0x005BBCBE): the destructor, declared only. These units call it at most from
+    // a deleting destructor; the default body below would leave a copy (47 or 60 bytes) that differs from the home 0x0041C4A0 (93 bytes).
+    virtual ~CEnginePrimitiveHandle();                                   // 0x0041C4A0
+#elif defined(FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR)
     // Original FableWin01909120: Clear then implicit member and base destructors.
     virtual ~CEnginePrimitiveHandle() { Clear(); }
 #elif defined(FABLE_RETAIL_CENGINEPRIMITIVEHANDLE) && defined(FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR)

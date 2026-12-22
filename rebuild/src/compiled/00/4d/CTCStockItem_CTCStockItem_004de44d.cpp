@@ -1,5 +1,5 @@
 // CTCStockItem::~CTCStockItem() -- destroy the PrimHandle CEnginePrimitiveHandle member (tell the primitive it loses its last handle, drop the counted pointer, CBaseClass base), then tail-call the CTCBase destructor
-// Leaf: ??1CTCStockItem
+// Leaf: ??1CTCStockItem@@UAE@XZ
 // Retail: Fable.exe 0x004DE44D, 101 bytes (size TU: odd start, `and dword ptr [m],0`; base destructor as `jmp`).
 // Identity: the manifest label "CTCShotDefinitionProjectile::~CTCShotDefinitionProjectile" is a byte-twin propagation;
 // this body is called only by 0x004DE431 = slot 0 (deleting dtor) of vtable 0x01240C1C = CTCStockItem, whose ctor
@@ -10,56 +10,24 @@
 // (CEnginePrimitiveHandle, vtable 0x0122F598, counted Data +4) +0x14. Handle model = landed 0x00BDFD80 (graphics layer) with the size TU's
 // __forceinline GetRefCount() ternary (`Object ? RefCount : 0` == 1).
 #include "fable_compiler.h"
+// The shared handle in place of a local model with an extra virtual: that model left a two-slot copy of the vftable 0x0122F598 (retail has one slot) here.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+#define FABLE_RETAIL_PROJECTILE_COUNTED_RELEASE_PASS30
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
+#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
+#define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
+#include "engine/CEnginePrimitiveHandle.h"
 #pragma optimize("s", on)
-class CEnginePrimitiveHandle;
-class CEnginePersistentPrimitiveBase {
-public:
-    virtual void v000();
-    virtual void Destroy();                                          // slot 1 (+0x04)
-    virtual void v002();
-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
-    long RefCount;                                                   // +0x04
-    FABLE_FORCEINLINE void Release()
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-};
-class CIVCountedPointer {
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    CEnginePersistentPrimitiveBase* operator->() const { return Object; }
-    FABLE_FORCEINLINE long GetRefCount() const { return Object ? Object->RefCount : 0; }
-    FABLE_FORCEINLINE bool IsUnique() const { return GetRefCount() == 1; }
-    FABLE_FORCEINLINE ~CIVCountedPointer()
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-    }
-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int)
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-        Object = 0;
-        return *this;
-    }
-};
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598
-public:
-    CIVCountedPointer Data;                        // +0x04
-    virtual void v001();
-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle()
-    {
-        if (Data.IsUnique())
-            Data->OnLastHandleReleased(this);
-        Data = 0;
-    }
-};
 class CThing;
 class CTCBase { public:
     virtual ~CTCBase();                            // 0x00686830

@@ -1,0 +1,37 @@
+SAME	0x004DD728 new self (pickany) v 0x005B6A2D (pickany): ??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x004DD728 new self (pickany) v 0x005B7049 (pickany): ??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x004DD728 new self (pickany) v 0x005BBFD6 (pickany): ??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x005BBBA5 new self (pickany) v 0x005BBCBE (pickany): ?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePri [comdat_cmp IDENTICAL]
+HEAD	00442350 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	004c5690 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	004c5690 (pickany) v 0x004C4160 (strong): ??1CPrimitive@NGraphicAppearance@@QAE@XZ
+HEAD	004dc9d2 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	004dd728 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	004de44d (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0057cdb5 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0057cdb5 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0057cdb5 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00651b04 (pickany) v 0x0043F9B0 (strong): ??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z
+HEAD	00651b04 (strong) v 0x00645099 (strong): ?DrawButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJ_NW4EEngine2D
+HEAD	00651b04 (strong) v 0x00643D0C (strong): ?GFAnchorToBottomRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+HEAD	00651b04 (pickany) v 0x00548610 (strong): ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
+HEAD	00652fa4 (pickany) v 0x00493AC2 (strong): ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInt
+HEAD	00652fa4 (pickany) v 0x00643BE2 (strong): ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+HEAD	00652fa4 (pickany) v 0x00548610 (strong): ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
+HEAD	00652fa4 (pickany) v 0x00405F40 (strong): ?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ
+HEAD	00652fa4 (pickany) v 0x004347D0 (strong): ?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ
+HEAD	00652fa4 (pickany) v 0x00C46ED0 (strong): ?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ
+HEAD	009c8890 (strong) v 0x009C8220 (strong): ?BeginLoadingGroup@CDataBank@NGameText@@QBEXK@Z
+HEAD	00b1ffc0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00b32e90 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00b32e90 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00b32e90 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00bbdcb0 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bbdcb0 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bbdcb0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00bfbbc0 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bfbbc0 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bfbbc0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00bfbc80 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bfbc80 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00bfbc80 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ

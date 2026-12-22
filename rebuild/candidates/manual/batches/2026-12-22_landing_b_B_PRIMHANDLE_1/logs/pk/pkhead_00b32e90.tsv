@@ -1,0 +1,11 @@
+# leaf ?AddPrimitive@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitive@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?DecRef@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CEnginePersistentPrimitiveBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?IsUnique@CIVCountedPointer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CIVCountedPointer@@QAE@XZ
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NEQ	NEQ	0041c500	c	pickany	83	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z

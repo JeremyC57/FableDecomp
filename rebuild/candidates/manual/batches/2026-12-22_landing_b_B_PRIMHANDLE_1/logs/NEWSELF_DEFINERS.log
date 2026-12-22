@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 37321 landed candidate objects
+orphan check: preprocessor cache 37175 hits, 146 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37314 hits, 7 compiled ($S/orphan_cache)
+  ??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??1CPSCDecalRenderer@NParticleEngine@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddPrimitive@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitive@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Draw@CDrawAbilityButtons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DrawAt@CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DrawAt@CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawAt@CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPGroupEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@K_N@Z: 14 landed objects define or reference it, 14 not cleared
+  ?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@0@Z: 2 landed objects define or reference it, 2 not cleared
+  ?clear@?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXXZ: 6 landed objects define or reference it, 6 not cleared
+  ?resize@CEnginePrimitiveHandleList@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared

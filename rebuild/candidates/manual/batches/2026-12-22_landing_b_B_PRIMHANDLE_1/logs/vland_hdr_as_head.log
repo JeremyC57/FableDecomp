@@ -1,0 +1,52 @@
+addr       parity           behav  name
+00442350   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCEnginePrimitiveHandle@@PAV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z -> 004400c0 labelled 'std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,CScriptThing*,std::allocator<CScriptThing>_>'
+00442350   RELOCATION_MATCH PASS   _M_fill_insert
+004dd728   RELOCATION_MATCH PASS   ~pair
+00651b04   WARN SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+00651b04   WARN RELOC_NAME: ?GetWeaponType@CTCWeapon@@QBE?AW4EWeaponType@@XZ -> 005da7d0 labelled 'NInventory::CCategory::GetCategoryIdentifier'
+00651b04   WARN RELOC_NAME: ?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z -> 0072c430 labelled 'CTCSpecialAbilities::CTCSpecialAbilities::GetAbilityAvailability'
+00651b04   RELOCATION_MATCH PASS   Draw
+00bbdcb0   RELOCATION_MATCH PASS   resize
+
+WINS: 4
+  00442350 RELOCATION_MATCH std::vector<CEnginePrimitiveHandle>::?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z
+  004dd728 RELOCATION_MATCH std::pair<long const ,CEnginePrimitiveHandle>::??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ
+  00651b04 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtons::?Draw@CDrawAbilityButtons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00bbdcb0 RELOCATION_MATCH CEnginePrimitiveHandleList::?resize@CEnginePrimitiveHandleList@@QAEXK@Z
+addr       parity           behav  name
+004c5690   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+004c5690   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+004c5690   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+004c5690   RELOCATION_MATCH PASS   clear
+004de44d   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004de44d   RELOCATION_MATCH PASS   ~CTCStockItem
+00b1ffc0   RELOCATION_MATCH PASS   ~CPSCDecalRenderer
+00bfbbc0   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bfbbc0   RELOCATION_MATCH PASS   CObject
+
+WINS: 4
+  004c5690 RELOCATION_MATCH std::_List_base<NGraphicAppearance::CPrimitive,std::allocator<NGraphicAppearance::CPrimitive> >::?clear@?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXXZ
+  004de44d RELOCATION_MATCH CTCStockItem::??1CTCStockItem@@UAE@XZ
+  00b1ffc0 RELOCATION_MATCH NParticleEngine::CPSCDecalRenderer::??1CPSCDecalRenderer@NParticleEngine@@UAE@XZ
+  00bfbbc0 RELOCATION_MATCH CLocalDetailLayer::CObject::??0CObject@CLocalDetailLayer@@QAE@XZ
+addr       parity           behav  name
+004dc9d2   RELOCATION_MATCH PASS   ~CTCShotDefinitionProjectile
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057cdb5   WARN RELOC_NAME: ??0?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAE@XZ -> 00581114 labelled 'CDisplayManager::CopyBackBufferToTexture'
+0057cdb5   WARN RELOC_NAME: ??0?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z -> 0057fda2 labelled 'CTCHeroStats_Constructor'
+0057cdb5   RELOCATION_MATCH PASS   CTCHeroStats
+00b32e90   RELOCATION_MATCH PASS   AddPrimitive
+00bfbc80   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bfbc80   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00bfbc80   WARN SHARED_HEADER_AVAILABLE CLocalDetailPrimitiveMeshZSpriteBatch (engine/CLocalDetailPrimitiveMeshZSpriteBatch.h)
+00bfbc80   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bfbc80   RELOCATION_MATCH PASS   AllocArrayOfObjects
+
+WINS: 4
+  004dc9d2 RELOCATION_MATCH NThingShot::CTCShotDefinitionProjectile::??1CTCShotDefinitionProjectile@NThingShot@@UAE@XZ
+  0057cdb5 RELOCATION_MATCH CTCHeroStats::??0CTCHeroStats@@QAE@AAVCThing@@@Z
+  00b32e90 RELOCATION_MATCH CEnginePrimitiveRenderer::?AddPrimitive@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitive@@@Z
+  00bfbc80 RELOCATION_MATCH CEngineLandscapeMemoryManager::??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z

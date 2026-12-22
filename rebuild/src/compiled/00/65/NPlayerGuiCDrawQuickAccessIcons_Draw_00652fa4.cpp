@@ -5,7 +5,7 @@
 // Flags: /O1 /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00652FA4, 4,653 bytes (ret 4 at 0x006541CE). Frame pointer (`lea ebp,[esp-74h]`), /GS cookie, size TU.
 // TU (Option S, wfm4 STAM): retail compiles DrawIcon 0x00645292, DrawEffectAtPos 0x0064546F and GFAnchorToBottomLeft 0x00643CDA in this translation unit, ahead of Draw: Draw's frame and x87 order need all three bodies visible (declared only: DIFFER 4659v4653 without DrawIcon, 21 bytes off without DrawEffectAtPos, 317 bytes off without GFAnchorToBottomLeft; wfm4 STAM NOTES). So this source defines all four, and rows 0x00645292 / 0x0064546F / 0x00643CDA are thin rows that include it (the nf251 / Option S pattern). The class is engine/NPlayerGui_CDrawQuickAccessIcons.h (FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_DRAW_DECLS declares the two private helpers).
-// Mode: a size TU given on the command line (/O1; the same object as /O2 + a row-head optimize("s"), every symbol raw-equal), so the per-type speed bodies below can reset with optimize("", on) (nf189). Retail keeps the /O2 owners' bodies of the six pick-any copies Draw references; each is an explicit specialization compiled under optimize("ty", on): CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound const 0x004365B0 (FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27) and non-const 0x0040F020 / 0x006804C0 (_LOWERBOUND_SPEED_OWNER), bitset<274>::test 0x00410DE0 (FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY), vector<CEnginePrimitiveHandle>::erase 0x00440D70 and resize 0x00443F90 (FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES, with FABLE_RETAIL_STLP_COPY_NOINLINE: erase calls __copy 0x00440260).
+// Mode: a size TU given on the command line (/O1; the same object as /O2 + a row-head optimize("s"), every symbol raw-equal), so the per-type speed bodies below can reset with optimize("", on) (nf189). Retail keeps the /O2 owners' bodies of the four pick-any copies Draw references; each is an explicit specialization compiled under optimize("ty", on): CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound const 0x004365B0 (FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27) and non-const 0x0040F020 / 0x006804C0 (_LOWERBOUND_SPEED_OWNER), bitset<274>::test 0x00410DE0 (FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY), vector<CEnginePrimitiveHandle>::erase 0x00440D70 and resize 0x00443F90 are declared only (FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE, _RESIZE_ONE_DECL).
 // Identity: RTTI vtable 0x0125A704 slot 2; Ego_r.pdb ?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z.
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ARROW_ASSERTED_BODY
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -119,7 +119,8 @@
 #define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
 #define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
-#define FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // resize(size_type) 0x00443F90 declared only: no copy of it, of the handle's constructor or of ~CEnginePrimitiveHandle 0x0041C4A0 here
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // erase(iterator, iterator) 0x00440D70 declared only
 #define FABLE_RETAIL_STLP_COPY_NOINLINE
 #define FABLE_RETAIL_NPLAYERGUI_CHARGE_GRAPHIC_PASS26
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_DRAW_DECLS

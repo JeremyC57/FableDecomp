@@ -1,0 +1,6 @@
+0041c500	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+0043f9b0	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z
+00440100	??$fill@PAVCEnginePrimitiveHandle@@V1@@std@@YIXPAVCEnginePrimitiveHandle@@0ABV1@@Z
+00440180	??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z
+00440390	??$__copy_backward@PAVCEnginePrimitiveHandle@@PAV1@H@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+004413c0	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z

@@ -1,0 +1,13 @@
+0057cdb5.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0057cdb5.obj ??_7CTCHeroStats@@6B@ retail 0124f70c slots 28 BAD notes 1
+  0 BAD 005814c9 ??_ECTCHeroStats@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 0057e2f1 ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z want ?OnSerialise@CTCHeroStats@@MAEXAAVCPersistContext@@_N@Z
+  6 BAD 0057d1a4 ?OnInitialActivate@CTCBase@@UAEXXZ want ?OnInitialActivate@CTCHeroStats@@UAEXXZ;OnInitialActivate
+  8 BAD 005814c3 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCHeroStats@@UBE_NXZ
+  9 BAD 0057d5a0 ?FrameUpdate@CTCBase@@UAEXXZ want ?FrameUpdate@CTCHeroStats@@UAEXXZ;FrameUpdate
+  12 BAD 0057c9c4 ?Copy@CTCBase@@UAEXABV1@@Z want ?Copy@CTCHeroStats@@UAEXABVCTCBase@@@Z
+  21 BAD 005814a8 __purecall want ?GetInterfaceType@CTCHeroStats@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 005814ac __purecall want ?GetClassTypeName@CTCHeroStats@@UBE?AVCCharString@@XZ
+  23 BAD 005814c6 ?IsComponentSerialisable@CTCBase@@UBE_NXZ want ?IsComponentSerialisable@CTCHeroStats@@UBE_NXZ
+GATE2 BAD

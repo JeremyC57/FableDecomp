@@ -18,6 +18,8 @@
 #include "stlport/fable_map.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_COPY_DECL
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY   // ~CEnginePrimitiveHandle 0x0041C4A0 declared only: no copy of it here
 #include "engine/CEnginePrimitiveHandle.h"
 namespace std {
 template _Rb_tree<long, pair<long const, CEnginePrimitiveHandle>, _Select1st<pair<long const, CEnginePrimitiveHandle> >, less<long >, allocator<pair<long const, CEnginePrimitiveHandle> > >::iterator _Rb_tree<long, pair<long const, CEnginePrimitiveHandle>, _Select1st<pair<long const, CEnginePrimitiveHandle> >, less<long >, allocator<pair<long const, CEnginePrimitiveHandle> > >::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*, const pair<long const, CEnginePrimitiveHandle>&, _Rb_tree_node_base*);

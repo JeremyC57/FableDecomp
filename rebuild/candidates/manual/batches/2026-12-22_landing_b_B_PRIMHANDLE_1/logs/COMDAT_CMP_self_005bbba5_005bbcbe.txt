@@ -1,0 +1,8 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	98cd1173c91939fdbb6b9f271cfc0389cd1bc477	98cd1173c91939fdbb6b9f271cfc0389cd1bc477	same
+relocs	2	2	same
+  reloc	+4	type 20	_malloc
+  reloc	+17	type 20	??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z
+IDENTICAL

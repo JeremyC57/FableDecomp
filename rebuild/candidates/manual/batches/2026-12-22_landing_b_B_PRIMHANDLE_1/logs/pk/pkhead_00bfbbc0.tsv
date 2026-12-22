@@ -1,0 +1,7 @@
+# leaf ??0CObject@CLocalDetailLayer@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointer@@QAE@XZ
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NEQ	NEQ	0041c500	c	pickany	30	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z

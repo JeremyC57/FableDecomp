@@ -1,0 +1,7 @@
+# leaf ??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@CIVCountedPointer@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CIVCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CIVCountedPointer@@QAEAAV0@H@Z
+NOADDR	NOADDR	-	-	pickany	89	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NEQ	NEQ	0041c500	c	pickany	108	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z

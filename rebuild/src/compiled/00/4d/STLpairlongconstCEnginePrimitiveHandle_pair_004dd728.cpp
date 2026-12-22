@@ -16,58 +16,25 @@
 // straight into ecx; `Data = 0` (release plus a second unconditional zero store) and the member destructor (whose null
 // test reuses the flags of the `and`) are `__forceinline`.
 #include "fable_compiler.h"
+// The shared handle in place of a local model with an extra virtual: that model left a two-slot copy of the vftable 0x0122F598 (retail has one slot) here.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+#define FABLE_RETAIL_PROJECTILE_COUNTED_RELEASE_PASS30
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
+#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
+#define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
+#include "engine/CEnginePrimitiveHandle.h"
 #pragma optimize("s", on)
-class CEnginePrimitiveHandle;
-
-class CEnginePersistentPrimitiveBase {
-public:
-    virtual void v000();
-    virtual void Destroy();                                          // slot 1 (+0x04)
-    virtual void v002();
-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
-    long RefCount;                                                   // +0x04
-    void Release()
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-};
-
-class CIVCountedPointer {
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    long GetRefCount() const { return Object ? Object->RefCount : 0; }
-    FABLE_FORCEINLINE ~CIVCountedPointer()
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-    }
-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int)
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-        Object = 0;
-        return *this;
-    }
-};
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598
-public:
-    CIVCountedPointer Data;                        // +0x04
-    virtual void v001();
-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle()
-    {
-        if (Data.GetRefCount() == 1)
-            Data.Object->OnLastHandleReleased(this);
-        Data = 0;
-    }
-};
 
 namespace std {
 template <class _T1, class _T2> struct pair {

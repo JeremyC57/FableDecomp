@@ -60,11 +60,17 @@ struct CDrunkennessDefPointer {
     const CSpecialAbilitiesDrunkennessDef* Object;
     CDrunkennessDefPointer() : Object(0) {}
 };
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CEnginePrimitiveHandle : public CBaseClass { public:   // vtable 0x0122F598
-    long Handle;                                     // +0x04
-    FABLE_FORCEINLINE CEnginePrimitiveHandle() : Handle(0) {}
-};
+#pragma optimize("", on)
+// The shared handle in place of a local model whose copy of ~CEnginePrimitiveHandle 0x0041C4A0 released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the constructor in place, as retail has it here
+#include "engine/CEnginePrimitiveHandle.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 class CHeroMarriageInfo;
 
 struct CRenownLevelVector { long* _M_start; long* _M_finish; long* _M_end_of_storage;

@@ -40786,7 +40786,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b1ff70	GetDecalLifeSecs	NParticleEngine::CPSCDecalRenderer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00b1ff80	DatabaseClone	NParticleEngine::CPSCDecalRenderer	__thiscall	bool	1	CThingTrackNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b1\CThingTrackNode_DrawIsDrawable_00b1ff80.cpp
 00b1ffa0	`scalar_deleting_destructor'	NParticleEngine::CPSCDecalRenderer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b1\CLandscapeBackgroundPatch_vectordeletingdestructor_00b1ffa0.cpp
-00b1ffc0	~CPSCDecalRenderer	CPSCDecalRenderer	__thiscall	void	1	CPSCDecalRenderer *	1	yes	accepted									
+00b1ffc0	~CPSCDecalRenderer	NParticleEngine::CPSCDecalRenderer	__thiscall	void	1	CPSCDecalRenderer *	1	yes	accepted									
 00b201d0	GetInverseSystemTransformWithTranslate	NParticleEngine::CParticleSystem	__thiscall	void	2	CParticleSystem *,CMatrix3x4 *	1	yes	accepted									
 00b202c0	GetComponentCost	NParticleEngine::CPSCSplineBase	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\E2_E2_00b202c0.cpp
 00b202d0	TransformPosToMaintainShape	NParticleEngine::CPSCSplineBase::CSplinePosParamData	unknown	undefined	0		0	yes	accepted									

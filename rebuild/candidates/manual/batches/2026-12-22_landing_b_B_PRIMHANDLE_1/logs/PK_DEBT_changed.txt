@@ -1,0 +1,13 @@
+00442350 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+004dc9d2 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+004dd728 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+004de44d no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+0057cdb5 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+005bbcbe no-home debt copy changed: ??$_Construct@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U12@@std@@YAXPAU?$pair@$$CBJVCEnginePrimitiveHandle@@@0@ABU10@@Z
+009c8890 no-home debt copy changed: ??1?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ
+009c8890 no-home debt copy changed: ?Release@?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAEXXZ
+00b32e90 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00bbdcb0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00bfbbc0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00bfbc80 no-home debt copy changed: ??0CObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE@XZ
+00bfbc80 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ

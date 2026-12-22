@@ -1,0 +1,15 @@
+stand-in 00442350 -> 00440180 ??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEng | home self ?UninitializedFillN_CEnginePrimitiveHandle_00440180@@YIPAVCEnginePrimi
+stand-in 0057cdb5 -> 004428f0 ?resize@CLongVector@@QAEXKABJ@Z | home self ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+stand-in 0057cdb5 -> 004428f0 ?resize@CLongVector@@QAEXKABJ@Z | home self ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+stand-in 0057cdb5 -> 004428f0 ?resize@CLongVector@@QAEXKABJ@Z | home self ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+stand-in 0057cdb5 -> 004428f0 ?resize@CLongVector@@QAEXKABJ@Z | home self ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+stand-in 00651b04 -> 00439ab0 ?GetButtonAlpha@CPlayerGui@@QBEMJ_N00@Z | home self ?GetButtonAlpha@CPlayerGui@@QAEMJ_N00@Z
+stand-in 00651b04 -> 009f4c60 ?IsJoystickEventInQueue@CInputManager@@QAE_NW4EInputEventType@@JPAVCIn | home self ?IsJoystickEventInQueue@CInputManager@@QAE_NJJPAVCInputEvent@@J@Z
+stand-in 00651b04 -> 00439ab0 ?GetButtonAlpha@CPlayerGui@@QBEMJ_N00@Z | home self ?GetButtonAlpha@CPlayerGui@@QAEMJ_N00@Z
+stand-in 00651b04 -> 009f4c60 ?IsJoystickEventInQueue@CInputManager@@QAE_NW4EInputEventType@@JPAVCIn | home self ?IsJoystickEventInQueue@CInputManager@@QAE_NJJPAVCInputEvent@@J@Z
+stand-in 00652fa4 -> 00439ab0 ?GetButtonAlpha@CPlayerGui@@QBEMJ_N00@Z | home self ?GetButtonAlpha@CPlayerGui@@QAEMJ_N00@Z
+stand-in 00652fa4 -> 00581cfd ?GetContextSensitiveItemGraphicIndex@CTCInventory@@QBEJJ@Z | home self ?GetContextSensitiveItemGraphicIndex@CTCInventory@@QAEJJ@Z
+stand-in 00652fa4 -> 00439ab0 ?GetButtonAlpha@CPlayerGui@@QBEMJ_N00@Z | home self ?GetButtonAlpha@CPlayerGui@@QAEMJ_N00@Z
+stand-in 00bbdcb0 -> 00bbdc60 ?resize@CEnginePrimitiveHandleList@@QAEXKABVCEnginePrimitiveHandle@@@Z | home self ?resize@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitive
+stand-in 00bfbc80 -> 00bd9af0 ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAX@Z | home self ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJJ@Z
+CALLTARGETS B_PRIMHANDLE_1: 495 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

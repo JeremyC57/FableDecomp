@@ -1,5 +1,5 @@
 // CLocalDetailLayer::CObject::CObject() -- default constructor of a local-detail object instance: zeroed bounding sphere and an empty engine primitive handle
-// Leaf: ??0CObject
+// Leaf: ??0CObject@CLocalDetailLayer@@QAE@XZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BFBBC0, length 44 bytes (no direct callers: an array-construction
 // callback / emitted inline).
@@ -14,16 +14,13 @@
 // pointer is scheduled before it).
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 
-class CEnginePersistentPrimitiveBase;
-struct CIVCountedPointer {                                  // CIVCountedPointer<CEnginePersistentPrimitiveBase>
-    CEnginePersistentPrimitiveBase* m_pObject;
-    CIVCountedPointer() : m_pObject(0) { }
-};
-
-class CEnginePrimitiveHandle : public CBaseClass { public:                // vtable 0x0122F598, 8 bytes
-    CIVCountedPointer Data;                                 // +0x04
-    CEnginePrimitiveHandle() { }
-};
+// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#include "engine/CEnginePrimitiveHandle.h"
 
 #include "engine/C3DVector.h"
 

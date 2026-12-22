@@ -242385,7 +242385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b1ffc0'
-        Module = 'CPSCDecalRenderer'
+        Module = 'NParticleEngine::CPSCDecalRenderer'
         Source = '00/b1/CPSCDecalRenderer_CPSCDecalRenderer_00b1ffc0.cpp'
         TestSource = '00/b1/CPSCDecalRenderer_CPSCDecalRenderer_00b1ffc0_test.cpp'
         PassPattern = '00b1ffc0_TEST PASS'

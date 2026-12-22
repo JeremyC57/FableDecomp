@@ -1,0 +1,16 @@
+??0C2DExtentsF@@QAE@MM@Z
+??0C2DVector@@QAE@MM@Z
+??0C2DVector@@QAE@XZ
+??0CRGBColour@@QAE@EEE@Z
+??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z
+??D?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEAAVCDrawQuestInfo@NPlayerGui@@XZ
+??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetFontHeight@CFontBank@@QBEJXZ
+?GetQuestInfo@CPlayerGui@@QAEAAVCDrawQuestInfo@NPlayerGui@@XZ
+?Initialise@CRGBColour@@QAEXEEEE@Z
+?PeekMainFont@CMainGameComponent@@QBEABVCFontBank@@XZ
+?ScaleAlpha@CPlayerGui@@QBEEE@Z
+?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ

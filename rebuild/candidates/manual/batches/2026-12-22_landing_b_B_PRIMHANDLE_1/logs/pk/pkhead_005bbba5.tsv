@@ -1,0 +1,13 @@
+# leaf ?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NEQ	NEQ	0041c500	c	pickany	28	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+EQ	EQ	005bb37d	a,b	pickany	29	29	y	y	??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U12@@std@@YAXPAU?$pair@$$CBJVCEnginePrimitiveHandle@@@0@ABU10@@Z

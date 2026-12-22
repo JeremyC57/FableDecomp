@@ -1,0 +1,8 @@
+??$_Destroy@VCPrimitive@NGraphicAppearance@@@std@@YAXPAVCPrimitive@NGraphicAppearance@@@Z
+??1CEnginePrimitiveHandle@@UAE@XZ
+??1CIVCountedPointer@@QAE@XZ
+??4CIVCountedPointer@@QAEAAV0@H@Z
+??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?IsUnique@CIVCountedPointer@@QBE_NXZ
+?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXPAXI@Z

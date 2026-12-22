@@ -1,0 +1,4 @@
+includer	0064546f	rebuild/src/compiled/00/64/NPlayerGuiCDrawQuickAccessIcons_DrawEffectAtPos_0064546f.cpp	../src/compiled/00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp	rebuild/src/compiled/00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp	carried
+includer	00645292	rebuild/src/compiled/00/64/NPlayerGuiCDrawQuickAccessIcons_DrawIcon_00645292.cpp	../src/compiled/00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp	rebuild/src/compiled/00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp	carried
+includer	00643cda	rebuild/src/compiled/00/64/NPlayerGui_GFAnchorToBottomLeft_00643cda.cpp	../src/compiled/00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp	rebuild/src/compiled/00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp	carried
+include_gate: 19 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 39 file(s)

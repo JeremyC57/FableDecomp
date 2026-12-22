@@ -1,0 +1,7 @@
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0041be50	??0CEnginePrimitiveHandle@@QAE@XZ
+0041be70	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+0041c500	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+0043f9b0	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z
+00440260	??$__copy@PAVCEnginePrimitiveHandle@@PAV1@H@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00548610	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ

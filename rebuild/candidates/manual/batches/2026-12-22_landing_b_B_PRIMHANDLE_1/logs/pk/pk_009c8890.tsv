@@ -1,0 +1,18 @@
+# leaf ?GetPGroupEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@K_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?TouchResource@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCGroupEntry@NGameText@@@@QBEPAVCGroupEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCGroupEntry@NGameText@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QBEPBQAVCDataBankEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CIVCountedPointer@VCGroupEntry@NGameText@@@@QBEPAVCIVCountedPointeeBase@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCDataBankEntry@NGameText@@@@QBEABQAVCDataBankEntry@NGameText@@I@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$?0VCGroupEntry@NGameText@@@?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@ABV?$CIVCountedPointer@VCGroupEntry@NGameText@@@@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?GetGroupInfo@CDataBank@NGameText@@QBEPBVCDataBankGroupEntry@2@K@Z
+EQ	EQ	009c8220	a,b	strong	44	44	y	y	?BeginLoadingGroup@CDataBank@NGameText@@QBEXK@Z

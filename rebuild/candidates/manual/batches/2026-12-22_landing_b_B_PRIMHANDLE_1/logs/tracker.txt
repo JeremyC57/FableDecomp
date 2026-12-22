@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00b1ffc0	split_unknown	->	split_fixable	2	??1CPSCDecalRenderer@NParticleEngine@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
