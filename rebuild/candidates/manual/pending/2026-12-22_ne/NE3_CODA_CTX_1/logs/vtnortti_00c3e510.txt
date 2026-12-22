@@ -1,0 +1,5 @@
+00c3e510 ??_7CCodaObjectBase@@6B@ retail table 012b5868 (stored by the row at +2)
+??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 BAD notes 0
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c3cb00 is a manifest function start
+GATE2 BAD

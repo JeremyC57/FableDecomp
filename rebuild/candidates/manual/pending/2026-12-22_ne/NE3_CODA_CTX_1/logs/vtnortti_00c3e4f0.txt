@@ -1,0 +1,12 @@
+00c3e4f0 ??_7CSalOutputConfigDs@@6B@ retail table 012b5bb0 (stored by the row 00c3fd20)
+00c3e4f0 ??_7CSalOutputConfig@@6B@ retail table 012b5ba0 (the table whose slot 0 is 0x00C3E3E0 and whose other slots are pure virtual calls)
+??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 BAD notes 0
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c3cb00 is a manifest function start
+??_7CSalOutputConfig@@6B@ retail 012b5ba0 slots 4 BAD notes 0
+  0 OK 00c3e3e0 ??_ECSalOutputConfig@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00c3e4f0 is a manifest function start
+??_7CSalOutputConfigDs@@6B@ retail 012b5bb0 slots 4 BAD notes 0
+  0 OK 00c3e4f0 ??_ECSalOutputConfigDs@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00c3f360 is a manifest function start
+GATE2 BAD

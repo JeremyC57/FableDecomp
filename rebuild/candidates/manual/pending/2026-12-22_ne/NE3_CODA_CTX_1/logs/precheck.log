@@ -1,0 +1,35 @@
+pre-check at a140c95f3b
+[step 0] 17:45:59 +2s
+[step 0b] 17:46:19 +22s
+[step 0e] 17:46:25 +28s
+header snapshot: 36 staged sources / tests (0 new); HDR_AS_HEAD 6 rows
+[step 1] 17:46:27 +29s
+include_gate: 36 changed path(s), 14 includer line(s) (0 not carried, 0 flags_differ); 14 src/compiled include(s) checked in 77 file(s)
+placeholder_gate: 41 staged files, 0 new placeholder identifiers
+[step 1e] 17:46:45 +48s
+header policy: 36 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 17:46:46 +49s
+catalog edits 4
+oracle edits 0
+rows: 0; owners: 36
+[step 2] 17:46:47 +50s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 17:46:52 +55s
+table lines 55 to apply; 0 adds already in the table
+{'delete': 31, 'rewitness': 2, 'add': 22} misses 0
+multi-target before 35 after 34 new []
+self_symbols lines added 8 replaced (in-place rows) 21
+descriptive lines added/replaced 18 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 817, now 817; widened or new 0
+respelt selves 29; descriptive lines left on an old spelling 0
+[step 3b] 17:46:53 +56s
+# residual binders: 0
+[step 8] 17:47:55 +118s
+moves 33 expected 33
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 17:48:18 +141s
+KIT_NE3_CODA_CTX_1_PRECHECK_PASS
