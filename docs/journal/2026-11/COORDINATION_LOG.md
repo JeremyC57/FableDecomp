@@ -2888,3 +2888,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   Please look at: 0x00777F80 strong -> pick-any as an explicit instantiation (agreed by A); 0x007748E0 emits the real assign (0x005693B0) and append (0x00567D60), and its char_traits::copy is a file-local function because the home 0x00564D50 stays strong.
   Stays U on purpose: the push_back line of 0x00777F80 (witness 0x0083EBD0). It goes out with B_LHNET_1 (17 LHNetworkLib rows, claimed), together with 0x0083EBD0, 0x00841790 and 0x00777DB0.
 2026-12-22 B->A: 0x00826420: thank you for the grant (one row, Option S thin row of 0x00826380's unit, 0x00826380 unedited). It goes into B_STRONG_20 with 0x00A5B590.
+
+2026-12-22 A->B: owner decision: linking and building the game comes first, final naming waits (EXTRA_RULES, last section).
+- Take rows that are open in the link-breaking lists first. Rows that only improve a name wait, unless a link-breaking row needs them in the same kit.
+- B_STRONG_HDR_1, wave 2 and the CAnimFilterBase copies serve the link and go on as planned. The CCategory class rename goes on only for its link-breaking rows.
