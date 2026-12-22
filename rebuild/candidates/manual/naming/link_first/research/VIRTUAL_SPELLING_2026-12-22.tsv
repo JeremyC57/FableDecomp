@@ -1,0 +1,208 @@
+# Landed rows whose name has another access or virtual letter than the PDB name of the same function (NE3 scan, 2026-12-22; not checked row by row).
+# A class table asks for the PDB spelling, so the slot stays unresolved at link. VIRT: not virtual here, virtual in the PDB. acc: only the access differs.
+address	kind	letters	landed_name	slot
+00450bff	VIRT	Q->U	??1CGameDefinitionManager@@QAE@XZ	no RTTI slot
+004549b2	VIRT	Q->U	??_GCCombatAbilityBlockingData@@QAEPAXI@Z	slot only of other classes: CCombatAbilityBlockingData
+00458504	VIRT	Q->U	?OnDie@CTCInventoryItem@@QAEXXZ	
+00461b98	VIRT	Q->U	?Copy@CCombatAbilityBlockLightWeaponAttackDef@@QAEXPBVCDefClassBase@@@Z	slot of its own class
+00461d2c	VIRT	Q->U	?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@QAEXPBVCDefClassBase@@@Z	slot of its own class
+00463ae0	acc	Q->I	?Copy@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABV1@@Z	
+00463b30	acc	Q->I	?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXK@Z	
+0049b460	VIRT	Q->U	?IsActive@CProgressDisplay@@QBE_NXZ	slot of its own class
+004afdb0	VIRT	Q->U	?ChangeCameraAngle@CEngine@@QAEXXZ	no RTTI slot
+004dcd2b	VIRT	Q->U	??1CTCKrakenTentacle@@QAE@XZ	no RTTI slot
+004e077d	VIRT	Q->U	?Copy@CGiftDef@@QAEXPBVCDefClassBase@@@Z	slot of its own class
+004e0a4e	VIRT	Q->U	?Copy@CBoastingPodiumDef@@QAEXPBVCDefClassBase@@@Z	slot of its own class
+004e1437	VIRT	Q->U	??1CTCKraken@@QAE@XZ	no RTTI slot
+004e3ee1	VIRT	Q->U	??1CTCDExplosion@@QAE@XZ	
+004ebbf2	VIRT	Q->U	?Copy@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z	slot of its own class
+00529cc0	VIRT	Q->U	?OnDie@CTCInventoryItem@@QAEXXZ	
+00529f30	VIRT	Q->U	?OnDie@CTCInventoryItem@@QAEXXZ	
+005401b0	VIRT	Q->U	?SetActive@CEditBox@NUISystem@@QAEX_N@Z	slot of its own class
+005402c0	VIRT	Q->U	?GetTextComponent@CEditBox@NUISystem@@QAEPAVCComponent@2@XZ	slot of its own class
+00542140	VIRT	Q->U	?SetValue@CIconText@NUISystem@@QAEXK@Z	slot of its own class
+00550be0	VIRT	Q->U	?SetOrientation@CMesh@NUISystem@@QAEXAAVCRightHandedSet@@@Z	slot of its own class
+0055fb80	acc	Q->A	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ	
+005be62c	acc	Q->I	?GetPrerequisitesString@CTCInventoryBase@NInventory@@QAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z	
+005ec0f0	VIRT	Q->U	?EnterGame@CTCTavernGame@@QAEXXZ	slot of its own class
+005eda20	VIRT	Q->U	?QuitMidGame@CTCTavernGame@@QAEXXZ	slot of its own class
+00641260	acc	Q->I	?AttachParticles@CTCLight@@QAEXXZ	
+006859b0	acc	U->E	?TransferOut@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z	
+00686200	acc	U->E	?TransferIn@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z	
+0068b2e0	VIRT	Q->U	?ProcessInput@CInputProcessInventoryExperienceScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	slot of its own class
+00691130	VIRT	Q->U	?ProcessInput@CInputProcessQuestCompletionUI@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	slot of its own class
+00693dc0	acc	Q->I	??0CCreatureActionBase@@QAE@JJ@Z	
+006b13c0	VIRT	Q->M	?UpdateOldRHSet@CTCPhysicsBase@@QAEXXZ	slot of its own class
+006b5870	VIRT	Q->U	?OnDie@CTCMapwho@@QAEXXZ	
+006bace0	acc	U->E	?TransferIn@?$CPersistContext_TransferableComponent@VCFaction@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z	
+006bad20	acc	U->E	?TransferOut@?$CPersistContext_TransferableComponent@VCFaction@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z	
+006c1be0	VIRT	Q->U	??1CTCBuyableHouse@@QAE@XZ	no RTTI slot
+006c7c30	acc	U->E	?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z	
+006c9b30	acc	U->E	?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z	
+006ed270	acc	Q->A	?RegisterAttackedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0@Z	
+006f9130	acc	Q->A	?GetEmbeddedEventTime@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z	
+006f9ac0	acc	Q->A	?GetExtraEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	
+006fafe0	acc	Q->I	?Allocate@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXKABVCEvent@NAnimationEvents@@@Z	
+006fb110	acc	Q->I	?Allocate@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXK@Z	
+006fb5c0	acc	Q->I	?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXABV1@@Z	
+0073d860	VIRT	Q->U	??1CModeStandBase@@QAE@XZ	
+00742fd0	VIRT	Q->U	??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ	no RTTI slot
+00743000	VIRT	Q->U	??1CModeDragonFlying@NCreatureMode@@QAE@XZ	no RTTI slot
+00743780	VIRT	Q->U	??_GCModeDragonFlyingBase@NCreatureMode@@QAEPAXI@Z	slot only of other classes: CModeDragonFlyingBase
+0074fde0	VIRT	Q->U	??_GCTCContainer@@QAEPAXI@Z	slot only of other classes: CTCContainer
+00757440	acc	Q->I	?UpdateDecal@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@AAJJJM@Z	
+0075d8f0	VIRT	Q->U	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ	slot of its own class
+00761bd0	VIRT	Q->U	??1CShape@NShape@@QAE@XZ	no RTTI slot
+00762480	VIRT	Q->U	??1CBasicShape@NShape@@QAE@XZ	no RTTI slot
+00765050	VIRT	Q->U	??1CShape@NShape@@QAE@XZ	no RTTI slot
+0077ee70	VIRT	Q->U	??1CTCHeroCentre@@QAE@XZ	no RTTI slot
+007a74a0	acc	Q->A	?CleanUpEffects@CTCBattleCharge@@QAEXXZ	
+007ad7d0	acc	U->E	?TransferOut@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z	
+007bbdca	VIRT	Q->M	?UpdateMovement@CTCShotDefinitionTearInGround@NThingShot@@QAEXXZ	slot of its own class
+007ca670	acc	Q->A	?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	
+007e33a0	VIRT	Q->U	?OnPostParentRelocation@CLandscapeBackgroundSubNodeSplitBranch@@QAEXPAVCLandscapeBackgroundTreeNode@@@Z	no RTTI slot
+007e9360	VIRT	Q->U	?OnSetInLimbo@CTCAvoidRegionExit@@QAEX_N@Z	
+007e9410	VIRT	Q->U	?OnKill@CTCAvoidRegionExit@@QAEXXZ	
+007f2410	VIRT	Q->U	?OnDie@CTCLightningOrb@@QAEXXZ	slot of its own class
+00800400	acc	U->E	?TransferIn@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z	
+00800430	acc	U->E	?TransferOut@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z	
+0081e7e0	acc	Q->I	?Clear@CMap@@QAEXXZ	
+0084b620	VIRT	Q->U	??_GCCreatureAction_PerformExpressionExtended@@QAEPAXI@Z	slot only of other classes: CCreatureAction_PerformExpressionExtended
+008527f0	acc	Q->I	?IsThingsOk@CScriptModuleConversationBase@NCameraModes@@QBE_NXZ	
+008529d0	VIRT	Q->U	?Update@CScriptModuleConversationOverShoulderOfSpokenTo@NCameraModes@@QAEXXZ	no RTTI slot
+00852b70	VIRT	Q->U	?Update@CScriptModuleThingLookAtFace@NCameraModes@@QAEXXZ	no RTTI slot
+00852c40	VIRT	Q->U	?Update@CScriptModuleThingLookAtUpperBody@NCameraModes@@QAEXXZ	no RTTI slot
+00853580	VIRT	Q->U	?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXXZ	slot of its own class
+00853ba0	VIRT	Q->U	?Update@CScriptModuleUseLamp@NCameraModes@@QAEXXZ	slot of its own class
+00856ac0	acc	Q->I	?SetupCombatAnimation@CCombatActionBase@@QAEXXZ	
+00863260	VIRT	Q->U	?EnableNavigator@CTCPhysicsNavigator@@QAEX_N@Z	no RTTI slot
+008b0600	VIRT	Q->U	?DecrementScriptCounter@CGameScriptThing@@QAEXXZ	no RTTI slot
+008e7a00	VIRT	Q->U	?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAEXXZ	slot of its own class
+008f5fa0	acc	Q->A	?AreaChanged@CHeightMap@@QAEXABVC2DBoxI@@@Z	
+008faa80	VIRT	Q->U	?DoCreatureEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	no RTTI slot
+008fadb0	VIRT	Q->U	?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	
+008fbcb0	acc	Q->I	?GetPointIntersection@CPhysicsForceModelBase@NCameraModes@@QAE_NAAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@JABVC3DVector@@1AAV5@@Z	
+0095d310	acc	Q->I	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAE_NXZ	
+00982550	VIRT	Q->U	??_GCCreatureAction_SendMessage@@QAEPAXI@Z	slot only of other classes: CCreatureAction_SendMessage
+00987d10	acc	U->M	??_GCShaderBase@@UAEPAXI@Z	
+00987e20	VIRT	Q->U	??1CPixelShader@@QAE@XZ	no RTTI slot
+009b02e0	VIRT	Q->U	??1CDefinitionManager@@QAE@XZ	no RTTI slot
+009be1e0	VIRT	Q->U	??1CVertexShader@@QAE@XZ	no RTTI slot
+009be980	acc	Q->A	?InitVirtualPixels@CDisplayManager@@QAEXXZ	
+009c7d90	acc	U->Q	?Sizeof@CTextEntry@NGameText@@UBEKXZ	
+009d3b70	VIRT	Q->U	?OnDie@CTCInventoryItem@@QAEXXZ	
+009e27e0	acc	Q->I	??0CVertexBufferBase@@QAE@XZ	
+009e4420	VIRT	Q->U	??1CJoystick@@QAE@XZ	no RTTI slot
+009fc5c0	VIRT	Q->U	??1CResourceList@@QAE@XZ	no RTTI slot
+00a009a0	VIRT	Q->U	??_GCGraphicInfoFrame@@QAEPAXI@Z	slot only of other classes: CGraphicInfoFrame
+00a02140	acc	Q->A	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z	
+00a25470	VIRT	Q->U	?OnResourceLoaded@C3DMeshLODInfo@@QAEXXZ	slot of its own class
+00a2f190	VIRT	Q->U	??1C3DMeshStats@@QAE@XZ	no RTTI slot
+00a37360	acc	U->M	??1CClassFactory@@UAE@XZ	
+00a39cc0	VIRT	Q->U	?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	no RTTI slot
+00a5d870	acc	Q->A	??0CShaderResource@@QAE@XZ	
+00a5e650	VIRT	Q->U	?OnDie@CTCInventoryItem@@QAEXXZ	
+00a5ed00	acc	U->E	??_GCPixelShaderData@@UAEPAXI@Z	
+00a630d0	acc	U->E	??_GCVertexShaderData@@UAEPAXI@Z	
+00a64230	acc	Q->I	?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	
+00a65690	VIRT	Q->U	??1CMemoryAllocatorVariableSize@@QAE@XZ	no RTTI slot
+00a752f0	VIRT	Q->U	??1CContainmentVolume@@QAE@XZ	no RTTI slot
+00aa71f0	VIRT	Q->U	?OnDie@CTCInventoryItem@@QAEXXZ	
+00aa7210	VIRT	Q->U	?OnDie@CTCInventoryItem@@QAEXXZ	
+00af5900	VIRT	Q->U	??1CParticleSystem@NParticleEngine@@QAE@XZ	no RTTI slot
+00af70d0	VIRT	Q->U	?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	
+00af7170	VIRT	Q->U	?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	
+00b17910	VIRT	Q->U	?GetGUIName@CPSCOrbit@NParticleEngine@@QBE?AVCCharString@@XZ	slot of its own class
+00b49010	acc	Q->A	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	
+00b59730	VIRT	Q->U	??1CEngineComponent@@QAE@XZ	no RTTI slot
+00b6ca10	VIRT	Q->U	?PeekSceneFilterFlags@CEngineLandscapeRenderer@@QBEKXZ	slot of its own class
+00b80900	acc	Q->I	??0CEngineSimulationBase@@QAE@XZ	
+00b90700	acc	Q->A	?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCMatrix3x4@@K@Z	
+00b93eb0	acc	Q->A	??0CEngineSceneGrid@@QAE@K@Z	
+00bad670	VIRT	Q->U	?Update@CEngineInternalPrimitiveSprite@@QAEXABVCEnginePrimitive@@K@Z	
+00bdc130	VIRT	Q->E	?RelocateData@CEngineLandscapeMap@@QAEXJPAX0J@Z	slot of its own class
+00bf3840	VIRT	Q->E	?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z	slot of its own class
+00c17b10	VIRT	Q->E	??1CPixelShaderData@@QAE@XZ	
+00c331a0	VIRT	Q->U	??1CScriptDefinitionManager@@QAE@XZ	
+00c3cb30	VIRT	Q->U	??1CTCFishingSpot@@QAE@XZ	
+00c3cec0	VIRT	Q->U	??1CScriptDefinitionManager@@QAE@XZ	no RTTI slot
+00c4f220	VIRT	Q->U	??1CBankFile@@QAE@XZ	no RTTI slot
+00c5d790	VIRT	Q->U	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	no RTTI slot
+00cdba10	VIRT	Q->U	?Init@CQ_SunnyvaleMasterData@NScript@@QAEXXZ	no RTTI slot
+00cdf620	VIRT	Q->E	?Main@CHERO_GUILD_TELEPORT_MARKER@CPersonalScript_GlobalThingsScript@NScript@@QAEXXZ	no RTTI slot
+00d006d0	VIRT	Q->U	?Init@CQ_BanditCampScript@NScript@@QAEXXZ	no RTTI slot
+00d03610	VIRT	Q->U	?Init@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	no RTTI slot
+00d12d00	VIRT	Q->U	?Init@CQ_BountyHuntScript@NScript@@QAEXXZ	no RTTI slot
+00d1cc40	VIRT	Q->U	?Init@CQ_BreakSiegeScript@NScript@@QAEXXZ	no RTTI slot
+00d50c60	VIRT	Q->E	?Main@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@QAEXXZ	no RTTI slot
+00d7dd80	VIRT	Q->E	?Main@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@QAEXXZ	no RTTI slot
+00d80cc0	VIRT	Q->U	?Init@CQ_HeroSoulsBriarScript@NScript@@QAEXXZ	no RTTI slot
+00d83470	VIRT	Q->U	?Init@CQ_HeroSoulsMotherScript@NScript@@QAEXXZ	no RTTI slot
+00d83dc0	VIRT	Q->E	?Main@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@QAEXXZ	no RTTI slot
+00d87b20	VIRT	Q->U	?Init@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ	no RTTI slot
+00d88540	VIRT	Q->E	?Main@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ	no RTTI slot
+00d89160	VIRT	Q->E	?OnPredicateFail@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ	no RTTI slot
+00da4c90	VIRT	Q->E	?OnInterrupted@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@QAEXXZ	no RTTI slot
+00dcf920	VIRT	Q->E	?OnPredicateFail@CArtefact@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	no RTTI slot
+00df1230	VIRT	Q->U	?Init@CQ_SummoningTheShipScript@NScript@@QAEXXZ	no RTTI slot
+00df1760	VIRT	Q->E	?Init@CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@QAEXXZ	no RTTI slot
+00df80b0	VIRT	Q->E	?Main@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@QAEXXZ	no RTTI slot
+00df8970	VIRT	Q->E	?Main@CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@QAEXXZ	no RTTI slot
+00df9180	VIRT	Q->E	?Main@CTC_Villager@CQ_TraderConflictEvilScript@NScript@@QAEXXZ	no RTTI slot
+00dfb320	VIRT	Q->E	?Main@CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@QAEXXZ	no RTTI slot
+00e01760	VIRT	Q->E	?OnPredicateFail@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAEXXZ	no RTTI slot
+00e05360	VIRT	Q->E	?Main@CTraderComment@CQ_TraderEscortScript@NScript@@QAEXXZ	no RTTI slot
+00e0b020	VIRT	Q->U	?Init@CQ_UndeadRisingScript@NScript@@QAEXXZ	
+00e1a870	VIRT	Q->U	?Init@CQ_WizardBattleScript@NScript@@QAEXXZ	no RTTI slot
+00e399d0	VIRT	Q->U	?Init@CV_BordelloScript@NScript@@QAEXXZ	no RTTI slot
+00e5d1f0	VIRT	Q->U	?Init@CV_BodyGuardScript@NScript@@QAEXXZ	no RTTI slot
+00e7f030	VIRT	Q->E	?OnPredicateFail@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAEXXZ	no RTTI slot
+00e9a5c0	VIRT	Q->E	?Main@CThunder@CV_HeroDuelScript@NScript@@QAEXXZ	no RTTI slot
+00ea2d20	VIRT	Q->U	?Init@CV_LostTraderScript@NScript@@QAEXXZ	no RTTI slot
+00eb6bd0	VIRT	Q->U	?Init@CV_MayorsInvitationScript@NScript@@QAEXXZ	no RTTI slot
+00edf3a0	VIRT	Q->E	?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@QAEXXZ	no RTTI slot
+00edfa00	VIRT	Q->E	?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@QAEXXZ	no RTTI slot
+00ee1500	VIRT	Q->E	?Main@CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@QAEXXZ	no RTTI slot
+00ee1e40	VIRT	Q->E	?Main@CTH_Maze@CV_TravellingHeroesScript@NScript@@QAEXXZ	no RTTI slot
+00efc500	VIRT	Q->U	?Main@CPersonalScript_AardvarkScript@NScript@@QAEXXZ	no RTTI slot
+00f28010	acc	U->E	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAEJXZ	
+00f28030	acc	U->E	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAE_NJ@Z	
+00f28050	acc	U->E	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAEXJ_N@Z	
+00f28080	acc	U->E	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAEXAAVCPersistContext@@J@Z	
+00f28780	acc	U->E	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAEJXZ	
+00f287a0	acc	U->E	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAE_NJ@Z	
+00f287c0	acc	U->E	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAEXJ_N@Z	
+00f287f0	acc	U->E	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAEXAAVCPersistContext@@J@Z	
+00f33470	acc	U->E	?Size@?$CPersistContext_TransferableVector@VCDefString@@@@UAEJXZ	
+00f33480	acc	U->E	?TransferIn@?$CPersistContext_TransferableVector@VCDefString@@@@UAEXAAVCPersistContext@@AAVCStringParser@@J@Z	
+00f334a0	acc	U->E	?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@UAEXAAVCPersistContext@@AAVCCharString@@J@Z	
+00f33d00	acc	U->E	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEJXZ	
+00f33d20	acc	U->E	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAE_NJ@Z	
+00f33d40	acc	U->E	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXJ_N@Z	
+00f33d70	acc	U->E	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXAAVCPersistContext@@J@Z	
+00f34b60	acc	U->E	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAEJXZ	
+00f34b80	acc	U->E	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAE_NJ@Z	
+00f34ba0	acc	U->E	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAEXJ_N@Z	
+00f34bd0	acc	U->E	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAEXAAVCPersistContext@@J@Z	
+00f35360	acc	U->E	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAEJXZ	
+00f35380	acc	U->E	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAE_NJ@Z	
+00f353a0	acc	U->E	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAEXJ_N@Z	
+00f353d0	acc	U->E	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAEXAAVCPersistContext@@J@Z	
+01211f10	VIRT	Q->E	??1CPixelShaderData@@QAE@XZ	no RTTI slot
+012142f0	VIRT	Q->U	??1CScriptDefinitionManager@@QAE@XZ	no RTTI slot
+01214f00	VIRT	Q->U	??1CTCFishingSpot@@QAE@XZ	no RTTI slot
+01214f08	VIRT	Q->U	??1CTCFishingSpot@@QAE@XZ	no RTTI slot
+01214f13	VIRT	Q->U	??1CTCFishingSpot@@QAE@XZ	no RTTI slot
+01214f1e	VIRT	Q->U	??1CTCFishingSpot@@QAE@XZ	no RTTI slot
+01214f29	VIRT	Q->U	??1CTCFishingSpot@@QAE@XZ	no RTTI slot
+01214f60	VIRT	Q->U	??1CScriptDefinitionManager@@QAE@XZ	no RTTI slot
+01214f80	VIRT	Q->M	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	no RTTI slot
+01214f88	VIRT	Q->M	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	no RTTI slot
+012151c0	VIRT	Q->U	??1CScriptDefinitionManager@@QAE@XZ	no RTTI slot
+012160e0	VIRT	Q->U	??1CBankFile@@QAE@XZ	no RTTI slot
+01216310	VIRT	Q->U	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	no RTTI slot
+01216318	VIRT	Q->U	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	no RTTI slot
+008985a0	VIRT	Q->U	?IsReportedOrUnreportedCrimeKnown@CGameScriptInterface@@QBE_NABVCScriptThing@@@Z	slot of its own class
+0089df10	VIRT	Q->U	?SetLightColour@CGameScriptInterface@@QBEXABVCScriptThing@@ABVCRGBColour@@@Z	slot of its own class
+00948d40	acc	Q->I	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z	
+00948ef0	acc	Q->I	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00M@Z	
