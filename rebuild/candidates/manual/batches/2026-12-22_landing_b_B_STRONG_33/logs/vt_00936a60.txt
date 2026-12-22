@@ -1,0 +1,3 @@
+00936a60.obj ??_7?$CIntelligentPointer@VCThingDeadCreature@@@@6B@ retail 0128b080 slots 1 OK notes 0
+  0 OK 008fea41 ??_E?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -1,0 +1,29 @@
+orphan check: 24 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14722 live self addresses added)
+orphan check: 24 symbols lose their last address
+orphan check: 26814 landed candidate objects
+orphan check: preprocessor cache 26782 hits, 32 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 26785 hits, 29 compiled ($S/orphan_cache)
+  ??$GetAllLeafThings@VCThingMarker@@U?$CResultList@PAVCThingMarker@@@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAU?$CResultList@PAVCThingMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThingCreatureBase@@U?$CResultVector@PAVCThingCreatureBase@@@@V?$CFilter_Bind3@VCThingFilter_IsHuman@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind3@VCThingFilter_IsHuman@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@AAU?$CResultVector@PAVCThingCreatureBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestLeafThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingDeadCreature@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingDeadCreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerDead@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@UCMessageEventFilter_IsForThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@UCThingFilter_IsNotThing@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@QAEPAVCThingObject@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindThings@CThingSearchTools@@QBEXABUCThingFilter_And3@@AAUCThingPtrVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllThings@CThingSearchTools@@QAEXABVCThingFilter_HasTC@@AAU?$list@PAVCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasTrackName@@AAUCThingPtrVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent_008af0a0@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestLeafThing@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@UCThingFilter_IsBurning@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestLeafThing@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@UCThingFilter_OnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestLeafThing@CThingSearchTools@@QBE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingDeadCreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestThing@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestThing_00935040@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StandAndAct@CAIStateGroup_TellStory@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StandAndAct@CAIStateGroup_TellStory@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CResultVector@PAVCThingCreatureBase@@@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared

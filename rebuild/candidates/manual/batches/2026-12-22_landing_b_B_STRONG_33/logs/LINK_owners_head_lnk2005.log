@@ -1,0 +1,1 @@
+00942ee0.obj : error LNK2005: "public: bool __thiscall CThingSearchTools::GetPBestThing(class CThingFilter_HasDefGlobalIndex const &,class CThingCompare_Nearest const &,class CThing * *)const " (?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z) already defined in 00942d40.obj

@@ -1,0 +1,11 @@
+selection	2	2	same
+size	166	166	same
+value	0	0	same
+bytes	f75c5c888911fb03876b04b79017d894748cf03d	f75c5c888911fb03876b04b79017d894748cf03d	same
+relocs	5	5	same
+  reloc	+6	type 20	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ
+  reloc	+58	type 20	??RCThingFilter_ObjectHasProperty@@QBE_NABVCThingObject@@@Z
+  reloc	+65	type 20	??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z
+  reloc	+72	type 20	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z
+  reloc	+81	type 20	??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z
+IDENTICAL

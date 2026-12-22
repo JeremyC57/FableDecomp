@@ -1,0 +1,13 @@
+??0?$list@PAVCThing@@@@QAE@XZ
+??0CThingFilter_HasTC@@QAE@J@Z
+??0iterator@?$list@PAVCThing@@@@QAE@PAU_Node@1@@Z
+??9iterator@?$list@PAVCThing@@@@QBE_NABU01@@Z
+??Diterator@?$list@PAVCThing@@@@QBEAAPAVCThing@@XZ
+??Eiterator@?$list@PAVCThing@@@@QAEAAU01@XZ
+?GetAllThings@CTCInventoryMap@@QBEXABVCThingFilter_HasTC@@AAU?$list@PAVCThing@@@@@Z
+?GetDefGlobalIndex@CThing@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?begin@?$list@PAVCThing@@@@QAE?AUiterator@1@XZ
+?clear@?$list@PAVCThing@@@@QAEXXZ
+?end@?$list@PAVCThing@@@@QAE?AUiterator@1@XZ
+?push_back@?$list@PAVCThing@@@@QAEXABQAVCThing@@@Z

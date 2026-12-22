@@ -1,4 +1,5 @@
 // CAIStateGroup_Guildmaster::FindAndStoreBodyguards() -- find the guild bodyguards within 55 units of the guildmaster and register each live one as a helper of his boss component
+// Leaf: ?FindAndStoreBodyguards@CAIStateGroup_Guildmaster@@IAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00977B10, 298 bytes (`ret`). Ego_r.pdb: ?FindAndStoreBodyguards@CAIStateGroup_Guildmaster@@IAEXXZ.
 // Callees: CCharString(const char*, long) 0x0099EBF0 ("CREATURE_GUILDMASTER_BODYGUARD" 0x01285C70) / ~CCharString
 // 0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0 (`__fastcall`; the string argument of the following call is pushed
@@ -8,167 +9,85 @@
 // (Ego_r.pdb names this instantiation; its body tests the creature type bits and calls the filter 0x006A70B0),
 // CVectorMap::LowerBound 0x0040F020 (inlined GetInterface 0xad), CTCBoss::SetHelperCreature(CThingAICreature&)
 // 0x007AF310, free 0x00BFEA14 (the vector buffer).
-// Shape: the landed AI state-group model; a zeroed vector<CThingAICreature*> local, then an inner block holding the
-// def-index filter, the C2DCoordI centre (X then Y truncation) and the search over a C2DBoxI temporary of +-55. The
-// filter escapes into the search (its address reaches the filter call), so only the block lets the boss's out-pointer
-// and the GetInterface key temporary reuse its word (which is the string temporary's word too). The search is a
-// template instantiation in retail's TU, so VC7.1 sees that the vector's address does not escape: the stand-in below
-// hands the extern only the bounds and writes them back, which keeps the loop's start/count in ebx/edi across the
-// SetHelperCreature calls while the boss is re-read from its frame word.
-// Leaf: ?FindAndStoreBodyguards@CAIStateGroup_Guildmaster@@IAEXXZ
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// NF131 (2026-11-20, q4994 / q5140): the PeekThingSearchTools declaration moves in place from the derived local class onto the row's existing local
-//   CAIStateGroupBase model as a protected const member, so the call binds the PDB ?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ
-//   0x008FD000 (Ego_r.pdb 0x00847E50 + FableWin.pdb 0x0288D940; the spelling 48 landed callers bind); was ?PeekThingSearchTools@CAIStateGroup_Guildmaster@@QBEABVCThingSearchTools@@XZ.
-#include "engine/C3DVector.h"
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
-class CTCBase;
-class CThing;
-class CWorld;
-class CThingAICreature;
-
-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
+// Model: the shared engine headers with their opt-ins; no local model.
+#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
+#define FABLE_RETAIL_CTCBOSS_SETHELPER
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER
+#include "fable_string.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CThing* GetPItem() const;                   // 0x00A01B50
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    void SetPItem(CThing* item);                // 0x00A01B90
-};
-
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
-            return true;
-    }
-    return false;
-}
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-class CThingSearchTools;
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();               // slot 0
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void Cleanup();                     // slot 9  (+0x24)
-    virtual void OnReplace();                   // slot 10 (+0x28)
-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
-    virtual void Update();                      // slot 12 (+0x30)
-    virtual void v13();
-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
-    virtual void v15(); virtual void v16(); virtual void v17();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    CWorld* GetPWorld();                        // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
-protected:
-    const CThingSearchTools& PeekThingSearchTools() const;   // 0x008FD000 Ego_r.pdb 0x00847E50 + FableWin.pdb 0x0288D940 (protected const)
-};
-
-extern "C" void __cdecl free(void* p);          // 0x00BFEA14
-
-class CDefinitionManager
-{
-public:
-    long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
-};
-
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
-};
-
-class C2DBoxI { public:
-    long MinX, MinY, MaxX, MaxY;
-    C2DBoxI(long minX, long minY, long maxX, long maxY) : MinX(minX), MinY(minY), MaxX(maxX), MaxY(maxY) {}
-};
-
-class CThingFilter_HasDefGlobalIndex { public:
-    long DefGlobalIndex;
-    CThingFilter_HasDefGlobalIndex(long index) : DefGlobalIndex(index) {}
-};
-
-class CThingAICreature : public CThing { public:
-};
-
-struct CCreatureVector {                        // STLport vector<CThingAICreature*> {start, finish, end_of_storage}
-    CThingAICreature** _M_start;
-    CThingAICreature** _M_finish;
-    CThingAICreature** _M_end_of_storage;
-    CCreatureVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    ~CCreatureVector() { if (_M_start) free(_M_start); }
-    unsigned long size() const { return _M_finish - _M_start; }
-    CThingAICreature* operator[](unsigned long i) const { return _M_start[i]; }
-};
-
-class CThingSearchTools { public:
-    // GetAllThingsInRoughArea<CThingAICreature, vector<CThingAICreature*>, CThingFilter_HasDefGlobalIndex> @ 0x008E3EB0
-    void GetAllThingsInRoughArea(const C2DBoxI& area, const CThingFilter_HasDefGlobalIndex& filter, CCreatureVector& out) const;
-};
-// Stand-in for the 0x008E3EB0 instantiation: same TU, the vector's bounds pass by value and come back through locals.
-void GatherRoughArea_008e3eb0(const CThingSearchTools* tools, long minX, long minY, long maxX, long maxY, const CThingFilter_HasDefGlobalIndex& filter,
-                              CThingAICreature*** start, CThingAICreature*** finish, CThingAICreature*** endOfStorage);
-#pragma auto_inline(off)
-__declspec(noinline) void CThingSearchTools::GetAllThingsInRoughArea(const C2DBoxI& area, const CThingFilter_HasDefGlobalIndex& filter, CCreatureVector& out) const
-{
-    CThingAICreature** start = out._M_start;
-    CThingAICreature** finish = out._M_finish;
-    CThingAICreature** endOfStorage = out._M_end_of_storage;
-    GatherRoughArea_008e3eb0(this, area.MinX, area.MinY, area.MaxX, area.MaxY, filter, &start, &finish, &endOfStorage);
-    out._M_start = start;
-    out._M_finish = finish;
-    out._M_end_of_storage = endOfStorage;
-}
-#pragma auto_inline(on)
-
-class CTCBoss { public:                                // the interface-0xad component
-    void SetHelperCreature(CThingAICreature& creature);   // 0x007AF310
-};
-
-struct CAIStateGroup_Guildmaster : CAIStateGroupBase {
-    protected: void FindAndStoreBodyguards(); public:
-};
+#include "engine/CTCBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CWorld.h"
+#include "engine/ThingAlive.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+class CTCMapwho;   // the default CTCMapwho.h path needs it before NThingMap::CMapwhoNode
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_HasDefGlobalIndex.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CTCBoss.h"
+#include "engine/CAIStateGroup_Guildmaster.h"
 
 void CAIStateGroup_Guildmaster::FindAndStoreBodyguards()
 {
-    CCreatureVector bodyguards;
-    long bodyguardDef = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_GUILDMASTER_BODYGUARD");
-    {
-        CThingFilter_HasDefGlobalIndex filter(bodyguardDef);
-        const C3DVector& pos = PBrain->PCreature->GetPos();
-        C2DCoordI centre((long)pos.X, (long)pos.Y);
-        PeekThingSearchTools().GetAllThingsInRoughArea(C2DBoxI(centre.X - 55, centre.Y - 55, centre.X + 55, centre.Y + 55), filter, bodyguards);
-    }
-    CTCBoss* boss;
-    PBrain->PCreature->GetTC(TCI_BOSS, &boss);
-    for (unsigned long i = 0; i < bodyguards.size(); ++i) {
-        CThingAICreature* guard = bodyguards[i];
-        if (guard && !guard->IsDead())
-            boss->SetHelperCreature(*guard);
+    std::vector<CThingAICreature*> guards;
+    long guard_def_index = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_GUILDMASTER_BODYGUARD");
+    PeekThingSearchTools().GetAllThingsInRoughArea<CThingAICreature>(C2DBoxI(GetCreature().GetPos().ToC2DCoordI(), 55),
+        CThingFilter_HasDefGlobalIndex(guard_def_index), guards);
+    CTCBoss* ptc_boss;
+    GetCreature().GetTC(&ptc_boss);
+    for (unsigned long i = 0; i < guards.size(); ++i) {
+        if (IS_THING_ALIVE(guards[i]))
+            ptc_boss->SetHelperCreature(*guards[i]);
     }
 }

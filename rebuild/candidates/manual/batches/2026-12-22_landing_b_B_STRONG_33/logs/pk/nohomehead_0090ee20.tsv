@@ -1,0 +1,10 @@
+??$?VVCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+??$?VVCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@UCMessageEventFilter_IsForThing@@@@YA?AV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@UCMessageEventFilter_IsForThing@@@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@ABUCMessageEventFilter_IsForThing@@@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+??0?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@UCMessageEventFilter_IsForThing@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@ABUCMessageEventFilter_IsForThing@@@Z
+??0CMessageEventFilter_IsForThing@@QAE@PAVCThing@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@J@Z
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetPMessageManager@CWorld@@QBEPAVCMessageEventManager@@XZ
+?IsDead@CThing@@QBE_NXZ
+?MotherOf@@YAPAVCThing@@PAUCThingAICreatureM@@@Z

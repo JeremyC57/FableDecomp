@@ -254979,6 +254979,7 @@ $catalog = @(
         Module = 'CTCInventoryMap'
         Source = '00/5f/CTCInventoryMap_TeleportHeroToGuild_005fbd90.cpp'
         TestSource = '00/5f/CTCInventoryMap_TeleportHeroToGuild_005fbd90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT65'
         PassPattern = '005fbd90_TEST PASS'
     }
     [pscustomobject]@{
@@ -273480,6 +273481,7 @@ $catalog = @(
         Module = 'CAIStateGroup_MinionKidGroupTag'
         Source = '00/93/CAIStateGroupMinionKidGroupTag_IsRunnable_00934920.cpp'
         TestSource = '00/93/CAIStateGroupMinionKidGroupTag_IsRunnable_00934920_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT107'
         PassPattern = '00934920_TEST PASS'
     }
     [pscustomobject]@{

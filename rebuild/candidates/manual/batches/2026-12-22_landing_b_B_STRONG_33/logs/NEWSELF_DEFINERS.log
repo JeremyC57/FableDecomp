@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 26772 landed candidate objects
+orphan check: preprocessor cache 26772 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 26772 hits, 0 compiled ($S/orphan_cache)
+  ??$GetAllLeafThings@VCThingMarker@@V?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsHuman@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_IsHuman@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestLeafThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingDeadCreature@@@CThingSearchTools@@QBE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingDeadCreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@ABEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?StandAndAct@CAIStateGroup_TellStory@@IAEXM@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,12 @@
+??$GetTC@VCTCEntityEvents@@@CThing@@QBEPAVCTCEntityEvents@@J@Z
+??0CEventFilter_None@NEntityEvents@@QAE@XZ
+??0CHitDefPointer@@QAE@PAUCHitDef@@@Z
+??1CHitDefPointer@@QAE@XZ
+??CCHitDefPointer@@QBEPAUCHitDef@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCurrentFrame@CThingWorld@@SAJXZ
+?GetLengthSquared@C2DVector@@QBEMXZ
+?GetPCreature@CAIBrain@@QBEPAVCThing@@XZ
+?HasTC@CThing@@QBEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

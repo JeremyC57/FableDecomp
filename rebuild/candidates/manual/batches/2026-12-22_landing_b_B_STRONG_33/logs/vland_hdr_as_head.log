@@ -1,0 +1,62 @@
+addr       parity           behav  name
+005fbd90   WARN RELOC_NAME: ??1?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ -> 006153c0 labelled '_global::StdList_Clear_006153c0'
+005fbd90   RELOCATION_MATCH PASS   TeleportHeroToGuild
+0090ee20   RELOCATION_MATCH PASS   FindCallHomeEvent
+00935ad0   RELOCATION_MATCH PASS   IsRunnable
+00936950   WARN RELOC_NAME: ??$?RVCThingDeadCreature@@@CThingCompare_Nearest@@QBEPAVCThingDeadCreature@@PAV1@0@Z -> 00914130 labelled 'CThingCompare_Nearest::operator()<CThingDeadCreature>'
+00936950   RELOCATION_MATCH PASS   GetPBestLeafThing<CThingFilter_None, CThingCompare_Nearest, CThingDeadCreature>
+00942d40   RELOCATION_MATCH PASS   IsRunnable
+00965e80   WARN RELOC_NAME: ??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z -> 00916b10 labelled 'CThingCompare_Nearest::operator()<CThingObject>'
+00965e80   RELOCATION_MATCH PASS   GetPBestThing<CFilter_Bind3<CThingFilter_ObjectHasProperty, CThingFilter_HasFreeActionPoint, CThingFilter_HasTC>, CThingCompare_Nearest, CThingObject>
+00977b10   RELOCATION_MATCH PASS   FindAndStoreBodyguards
+
+WINS: 7
+  005fbd90 RELOCATION_MATCH CTCInventoryMap::?TeleportHeroToGuild@CTCInventoryMap@@QBEXXZ
+  0090ee20 RELOCATION_MATCH CAIStateGroup_MinionKidCalledToMother::?FindCallHomeEvent@CAIStateGroup_MinionKidCalledToMother@@AAEPBVCMessageEvent@@XZ
+  00935ad0 RELOCATION_MATCH CAIStateGroup_MinionPutOutFires::?IsRunnable@CAIStateGroup_MinionPutOutFires@@UAE_NXZ
+  00936950 RELOCATION_MATCH CThingSearchTools::??$GetPBestLeafThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingDeadCreature@@@CThingSearchTools@@QBE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingDeadCreature@@@Z
+  00942d40 RELOCATION_MATCH CAIStateGroup_TellStory::?IsRunnable@CAIStateGroup_TellStory@@MAE_NXZ
+  00965e80 RELOCATION_MATCH CThingSearchTools::??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z
+  00977b10 RELOCATION_MATCH CAIStateGroup_Guildmaster::?FindAndStoreBodyguards@CAIStateGroup_Guildmaster@@IAEXXZ
+addr       parity           behav  name
+00617860   RELOCATION_MATCH PASS   GetAllLeafThings
+00911c20   RELOCATION_MATCH PASS   IsRunnable
+00936070   WARN RELOC_NAME: ??$?RVCThingBuilding@@@CThingCompare_Nearest@@QBEPAVCThingBuilding@@PAV1@0@Z -> 0092be70 labelled 'CThingCompare_Nearest::operator()<CThingBuilding>'
+00936070   RELOCATION_MATCH PASS   GetPBestLeafThing
+00936a60   RELOCATION_MATCH PASS   IsRunnable
+00942ee0   RELOCATION_MATCH PASS   Update
+00965f30   RELOCATION_MATCH PASS   FindPCrate
+00977c40   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 00978250 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThing,std::vector<CThing*>,CThingFilter_HasScriptName>'
+00977c40   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 7
+  00617860 RELOCATION_MATCH CThingSearchTools::??$GetAllLeafThings@VCThingMarker@@V?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z
+  00911c20 RELOCATION_MATCH CAIStateGroup_ChickenPanic::?IsRunnable@CAIStateGroup_ChickenPanic@@UAE_NXZ
+  00936070 RELOCATION_MATCH CThingSearchTools::??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z
+  00936a60 RELOCATION_MATCH CAIStateGroup_MinionReactToCorpse::?IsRunnable@CAIStateGroup_MinionReactToCorpse@@UAE_NXZ
+  00942ee0 RELOCATION_MATCH CAIStateGroup_TellStory::?Update@CAIStateGroup_TellStory@@MAEXXZ
+  00965f30 RELOCATION_MATCH CAIStateGroup_CarryCrateAndFollow::?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@ABEPAVCThing@@XZ
+  00977c40 RELOCATION_MATCH CAIStateGroup_Guildmaster::?OnActivate@CAIStateGroup_Guildmaster@@UAEXXZ
+addr       parity           behav  name
+0090c1a0   RELOCATION_MATCH PASS   IsRunnable
+00934920   RELOCATION_MATCH PASS   IsRunnable
+00936210   RELOCATION_MATCH PASS   IsRunnable
+00942920   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00942920   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00942920   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+00942920   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00942920   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00942920   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TellStory (engine/CAIStateGroup_TellStory.h)
+00942920   RELOCATION_MATCH PASS   StandAndAct
+00943830   RELOCATION_MATCH PASS   GetAllThings
+00965fb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00965fb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CarryCrateAndFollow (engine/CAIStateGroup_CarryCrateAndFollow.h)
+00965fb0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 6
+  0090c1a0 RELOCATION_MATCH CAIStateGroup_MinionGuardFollowPlayer::?IsRunnable@CAIStateGroup_MinionGuardFollowPlayer@@UAE_NXZ
+  00934920 RELOCATION_MATCH CAIStateGroup_MinionKidGroupTag::?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ
+  00936210 RELOCATION_MATCH CAIStateGroup_MinionWatchFires::?IsRunnable@CAIStateGroup_MinionWatchFires@@UAE_NXZ
+  00942920 RELOCATION_MATCH CAIStateGroup_TellStory::?StandAndAct@CAIStateGroup_TellStory@@IAEXM@Z
+  00943830 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsHuman@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_IsHuman@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+  00965fb0 RELOCATION_MATCH CAIStateGroup_CarryCrateAndFollow::?IsRunnable@CAIStateGroup_CarryCrateAndFollow@@UAE_NXZ

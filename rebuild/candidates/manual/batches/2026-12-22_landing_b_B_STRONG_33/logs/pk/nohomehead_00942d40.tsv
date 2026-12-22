@@ -1,0 +1,16 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+??0CThingFilter_HasDefGlobalIndex@@QAE@J@Z
+??1?$CDefPointer@VCMaterialDef@@@@QAE@XZ
+??C?$CDefPointer@VCMaterialDef@@@@QBEPAVCMaterialDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?FindEntry@CThing@@QAEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+?FindEntryC@CThing@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+?GetCreature@CAIStateGroup_TellStory@@QBEPAUCThingVillagerBase@@XZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?HasTC@CThing@@QBEKJ@Z
+?ReleaseTemporary@CMaterialDef@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

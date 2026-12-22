@@ -1,0 +1,6 @@
+SAME	0x00617860 new self (pickany) v 0x005FBD90 (pickany): ??$GetAllLeafThings@VCThingMarker@@V?$list@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingF [comdat_cmp IDENTICAL]
+SAME	0x00936070 new self (pickany) v 0x00935AD0 (pickany): ??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Neares [comdat_cmp IDENTICAL]
+SAME	0x00936070 new self (pickany) v 0x00936210 (pickany): ??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Neares [comdat_cmp IDENTICAL]
+SAME	0x00936950 new self (pickany) v 0x00936A60 (pickany): ??$GetPBestLeafThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingDeadCreature@@@CThingSearchTools@@QBE_ [comdat_cmp IDENTICAL]
+SAME	0x00943830 new self (pickany) v 0x00942EE0 (pickany): ??$GetAllThings@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std [comdat_cmp IDENTICAL]
+SAME	0x00965E80 new self (pickany) v 0x00965F30 (pickany): ??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFi [comdat_cmp IDENTICAL]

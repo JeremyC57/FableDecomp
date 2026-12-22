@@ -1,0 +1,16 @@
+# leaf ?TeleportHeroToGuild@CTCInventoryMap@@QBEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetDefGlobalIndex@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_HasTC@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??0?$list@PAVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$list@PAVCThing@@@@QAEXABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$list@PAVCThing@@@@QBEAAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$list@PAVCThing@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$list@PAVCThing@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$list@PAVCThing@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$list@PAVCThing@@@@QAE@PAU_Node@1@@Z
+NEQ	NEQ	00617860	a	strong	94	129	y	y	?GetAllThings@CThingSearchTools@@QAEXABVCThingFilter_HasTC@@AAU?$list@PAVCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetAllThings@CTCInventoryMap@@QBEXABVCThingFilter_HasTC@@AAU?$list@PAVCThing@@@@@Z
+NEQ	NEQ	006153c0	a,b	pickany	58	62	y	y	??1?$list@PAVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVCThing@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCThing@@@@QAE?AUiterator@1@XZ

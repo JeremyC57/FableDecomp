@@ -13,7 +13,6 @@
 // Shape: the CIntelligentPointer operator= names the GetPItem() CALL result (`item = other.GetPItem(); SetPItem(item);`), which
 //   keeps the member's address (this of SetPItem) after the temporary's GetPItem call as retail; the inline form hoists it.
 #include "engine/CThing.h"
-class CThingObject;
 
 class CBaseObject;
 class CBaseObjectPointer;
@@ -41,8 +40,9 @@ struct CAIStateGroup_CarryCrateAndFollow : CAIStateGroupBase {
     bool GotActionPoint;                            // +0x2c
     long ActionPointIndex;                          // +0x30
     long PickUpActionID;                            // +0x34
-    CThingObject* FindPCrate();                     // 0x00965F30
     virtual bool IsRunnable();
+private:
+    CThing* FindPCrate() const;                     // 0x00965F30 (private const in Ego_r.pdb and FableWin.pdb)
 };
 
 bool CAIStateGroup_CarryCrateAndFollow::IsRunnable()
@@ -50,7 +50,7 @@ bool CAIStateGroup_CarryCrateAndFollow::IsRunnable()
     ActionPointIndex = -1;
     GotActionPoint = false;
     PickUpActionID = -1;
-    PCrate = CIntelligentPointer<CThing>((CThing*)FindPCrate());
+    PCrate = CIntelligentPointer<CThing>(FindPCrate());
     if (PCrate.Get() != 0) {
         if (!PCrate.Get()->IsDead())
             return true;

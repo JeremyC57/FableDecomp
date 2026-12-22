@@ -1,0 +1,11 @@
+??$?RVCThingCreatureBase@@@?$CFilter_Bind3@VCThingFilter_IsHuman@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@QBE_NABVCThingCreatureBase@@@Z
+??$IsThingOfType@VCThingCreatureBase@@@@YA_NPBVCThing@@@Z
+??$ThingCast@VCThingCreatureBase@@@@YAPAVCThingCreatureBase@@PAVCThing@@@Z
+??0__true_type@@QAE@XZ
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ
+?push_back@?$CResultVector@PAVCThingCreatureBase@@@@QAEXABQAVCThingCreatureBase@@@Z
