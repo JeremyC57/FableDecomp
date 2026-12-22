@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00668a50	?SetAsFinished@CAnimSet@@QAEXJ@Z	?SetAsFinished@CAnimSet@@QAEXJ@Z
+0070d100	?ProcessLoading@CGraphicBankManager@@QAEXAAUCRetailVector_ptr@@@Z	?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z	?InsertGrow@CRetailVector_ptr@@QAEXPAPAUSBankEntry@@ABQAU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@IAEXPAPAVCAnimSet@@ABQAV3@ABU__true_type@2@I_N@Z
+0070d580	?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z	?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z	?Init@CAnimSet@@AAEXAAVCAnimateThing@@ABVCAnimInit@@M@Z	?Init@CAnimSet@@AAEXAAVCAnimateThing@@ABVCAnimInit@@M@Z

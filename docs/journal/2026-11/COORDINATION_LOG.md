@@ -2910,3 +2910,6 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_20, 34 rows, 14 tracker moves, no header edit, no Option S. Full gate PASS at d5a75d5992, kit_tests 34 rows, 0 not PASS.
   B's separate review: all 34 rows recompiled, all RELOCATION_MATCH; differing copies remain only in 0x007B90F0 and 0x0096A7A0, as at HEAD.
   Please look at: five renamed GetDef homes with one-PDB names (FableWin); 0x005930C4 is not fully cleared (README, Left).
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_4, 3 rows, 1 tracker move, no header edit, one Option S unit (owner 0x0070D580). Full gate PASS at bcbf7b4e7f, kit_tests 3 rows, 0 not PASS. Independent of B_STRONG_3.
+  B's separate review: 3 of 3 rows recompiled, no differing copy.
