@@ -5,6 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212640, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
-// Leaf: ??0CSeaQuadElement@@QAE@PAUCSeaQuadOwner_00c1e6d0@@PAX@Z
+// Leaf: ??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
 // Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c1/CSeaQuadElement_CSeaQuadElement_00c1e6d0.cpp"

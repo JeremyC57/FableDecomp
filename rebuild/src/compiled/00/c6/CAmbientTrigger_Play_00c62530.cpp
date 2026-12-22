@@ -8,7 +8,7 @@
 //   GetHandleTable 0x00C62440 are the ones UpdateVolume / PlaceAt use. Method name descriptive. The catalog label
 //   CItem_UpdateWeaponGeometry is propagated and wrong.
 // Callees: CAmbientTrigger::RemoveHandle 0x00C62500 / GetHandleTable 0x00C62440; CAmbientSource::GetVolume 0x00C46F40;
-//   CUnprovenPackedParameterRange::GetMinimum 0x00C1BA60 / GetMaximum 0x00C1BA70 (the sound's distance range at +8);
+//   CSoundPlayParameters::GetMinDist 0x00C1BA60 / GetMaxDist 0x00C1BA70 (the sound's play parameters at +8);
 //   C3DVector::GetMagnitude 0x00C25970, operator+ 0x00C257E0 (__fastcall, hidden result in ecx); the 0x50-byte play
 //   parameter block of the landed CSoundLoop_00c37840::Update 0x00C37840 (member ctors CSoundPlayParameterOverride
 //   0x00C203A0 and SEventRecord 0x00C20390, inline scalar initialisers) and its setters 0x00C20480 / 0x00C204A0 /
@@ -38,20 +38,14 @@ __declspec(noinline) float SetLungedThisFrame()         // 0x00C62350 (same TU)
     return (float)rand() * g_scale_0129c81c;
 }
 
-class CUnprovenPackedParameterRange {
-public:
-    unsigned char UnprovenPrefix[16];
-    unsigned short MinimumWord, MaximumWord;
-    float GetMinimum() const;                           // 0x00C1BA60
-    float GetMaximum() const;                           // 0x00C1BA70
-};
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameterOverride.h"   // CSoundPlayParameterOverride (0x1c bytes, constructor 0x00C203A0; best-guess name)
 struct CAmbientSoundDef_00c62530 {
     unsigned char _pad[8];
-    CUnprovenPackedParameterRange Range;                // +0x08
+    CSoundPlayParameters Params;                        // +0x08
 };
-
-#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
-#include "libpk/CSoundPlayParameterOverride.h"   // CSoundPlayParameterOverride (0x1c bytes, constructor 0x00C203A0; best-guess name)
 struct SEventRecord {
     C3DVector     m_position;
     unsigned char m_flag;
@@ -82,18 +76,7 @@ struct CSoundEventManager {
 struct CAmbientDef {
     CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);   // 0x00C383D0 (descriptive, pass 33 kit g65)
 };
-struct CAmbientOwner_00c62530 {
-    unsigned char _pad[0xc];
-    long      m_id;                                     // +0x0c
-    unsigned char _pad10[4];
-    C3DVector m_position;                               // +0x14
-};
-class CAmbientSource {
-public:
-    CAmbientOwner_00c62530*  m_pOwner;                  // +0x00
-    CAmbientDef*             Definition;                // +0x04
-    float GetVolume();                                  // 0x00C46F40
-};
+#include "libpk/CAmbientSource.h"
 class CHandleTable;
 class CAmbientTrigger {
 public:
@@ -121,16 +104,16 @@ void CAmbientTrigger::Play(CAmbientSource* source)
     if (source->GetVolume() <= 0.0f)
         return;
     CPKVoiceParams params;
-    m_offset = GetRandomPointInSphere(m_pSound->Range.GetMinimum());
+    m_offset = GetRandomPointInSphere(m_pSound->Params.GetMinDist());
     float distance = m_offset.GetMagnitude();
-    params.m_links.m_position = m_offset + source->m_pOwner->m_position;
+    params.m_links.m_position = m_offset + *reinterpret_cast<const C3DVector*>(source->m_pOwner->m_position);
     params.m_links.m_flag = 0;
     params.m_volume = source->GetVolume();
-    params.m_loopCount = source->m_pOwner->m_id;
+    params.m_loopCount = source->m_pOwner->m_emitterId;
     params.m_priority = 1;
-    params.SetMinDistance(m_pSound->Range.GetMinimum() - distance);
-    params.SetMaxDistance(m_pSound->Range.GetMaximum() - distance);
+    params.SetMinDistance(m_pSound->Params.GetMinDist() - distance);
+    params.SetMaxDistance(m_pSound->Params.GetMaxDist() - distance);
     params.SetScale(1.0f);
-    source->Definition->ApplyTo(params, true, true);
+    static_cast<CAmbientDef*>(source->m_pDefinition)->ApplyTo(params, true, true);
     m_handle = ((CSoundEventManager*)GetHandleTable(source))->Play((long)m_pSound, 0, &params);
 }

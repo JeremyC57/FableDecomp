@@ -1,0 +1,4 @@
+# leaf ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0SVoiceLevels@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L494
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z

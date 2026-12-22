@@ -5,4 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121266B, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Leaf: ??1CDriverGroup@@QAE@XZ
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c1/unattributed_CEngineScreenEffectOutlineGlow00c1e850dtor_00c1e850.cpp"

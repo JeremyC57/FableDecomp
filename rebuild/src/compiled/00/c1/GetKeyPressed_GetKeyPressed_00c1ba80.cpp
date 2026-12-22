@@ -1,2 +1,11 @@
-struct C00c1ba80 { char pad[0xa]; unsigned short f; int M(); };
-int C00c1ba80::M(){ return this->f; }
+// Leaf: ?GetPriority@CSoundPlayParameters@@QBEIXZ
+// Flags: /O2 /Oy
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameters.h"
+
+unsigned int CSoundPlayParameters::GetPriority() const
+{
+    return PriorityCode;
+}

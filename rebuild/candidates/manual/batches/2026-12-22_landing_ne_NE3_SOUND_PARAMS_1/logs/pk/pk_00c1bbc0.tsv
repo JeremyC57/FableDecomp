@@ -1,0 +1,7 @@
+# leaf ?SetPriority@CSoundPlayParameters@@QAEXI@Z  source_a=yes  
+EQ	EQ	00c1bbd0	a2,b,c	strong	12	12	n	n	?SetLoopCount@CSoundPlayParameters@@QAEXH@Z
+EQ	EQ	00c1bbe0	a2,b,c	strong	12	12	n	n	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z
+EQ	EQ	00c1bbf0	a2,b,c	strong	10	10	n	n	?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z
+EQ	EQ	00c1bc00	a2,b,c	strong	12	12	n	n	?SetGroup@CSoundPlayParameters@@QAEXI@Z
+EQ	EQ	00c1bc10	a2,b,c	strong	27	27	n	n	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z
+EQ	EQ	00c1bc90	b,c	strong	121	121	n	n	?Initialise@CSoundPlayParameters@@QAEXXZ

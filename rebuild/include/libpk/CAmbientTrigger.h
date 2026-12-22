@@ -13,6 +13,11 @@ public:
     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62440
     void PlaceAt(CAmbientSource* source);                   // 0x00C62460
     void UpdateVolume(CAmbientSource* source);              // 0x00C624C0
+#ifdef FABLE_RETAIL_AMBIENT_TRIGGER_SCHEDULE
+    // NE3 opt-in (kit NE3_SOUND_PARAMS_1). `this` is not used by GetContext, the twin of CPKVoiceHandle::GetContext 0x00C61CE0.
+    struct CGridListenerLink* GetContext(CAmbientSource* source);   // 0x00C623F0
+    void Schedule(CAmbientSource* source);                  // 0x00C62400
+#endif
 };
 class CAmbientChannel {                                     // 8 bytes
 public:

@@ -13,19 +13,12 @@
 //   manager / CSoundManager). No PDB covers libpk: descriptive names.
 // Shape: a member factory passing the owner and the argument; two epilogues. EH state 0 covers the constructor (the
 //   funclet frees the block).
-class CScriptHost;
+#include "libpk/CDriverGroup.h"
+#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#define FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+#include "libpk/CScriptHost.h"
 
-struct CDriverGroup {                           // 0x20 bytes
-    unsigned char _body[0x20];
-    CDriverGroup(CScriptHost* owner, unsigned long group);   // 0x00C1E6D0
-};
-
-class CScriptHost {
-public:
-    CDriverGroup* CreateGroup(unsigned long group);
-};
-
-CDriverGroup* CScriptHost::CreateGroup(unsigned long group)
+CDriverGroup* CScriptHost::CreateGroup(unsigned long number)
 {
-    return new CDriverGroup(this, group);
+    return new CDriverGroup(this, number);
 }

@@ -1,14 +1,11 @@
-#include "rebuild_abi.h"
-// CGraphicFrameData::GetFloatTLX @ 0x00c1bb00
-// push ecx; movzx eax,word[ecx+0xe]; mov [esp],eax; fild [esp]; fmul ds:k; pop ecx; ret
-// Convert unsigned 16-bit coord at +0xe to float via a scale constant.
-extern const float kTexScale_c1bb00;
-class CGraphicFrameData { public:
-    char pad00[0xe];
-    unsigned short m_coord; // +0xe
-    float GetFloatTLX();
-};
-float CGraphicFrameData::GetFloatTLX()
+// Leaf: ?GetProbability@CSoundPlayParameters@@QBEMXZ
+// Flags: /O2 /Oy
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameters.h"
+
+float CSoundPlayParameters::GetProbability() const
 {
-    return (float)m_coord * kTexScale_c1bb00;
+    return ProbabilityCode * (1.0f / 65535.0f);
 }

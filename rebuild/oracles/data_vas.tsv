@@ -2911,7 +2911,7 @@ va	section	kind	evidence
 0x012B30E4	.rdata	bound	??_7PKCDefaultFileManager@@6B@ (witness 00c1a230)
 0x012B30EC	.rdata	bound	??_7CMapNodeAllocator@@6B@ (witness 00c1ac40)
 0x012B3224	.rdata	bound	??_7CVtable_012b3224@@6B@ (witness 00c1b950)
-0x012B3230	.rdata	bound	?kTexScale_c1bb00@@3MB (witness 00c1bb00)
+0x012B3230	.rdata	bound	__real@37800080 (witness 00c1bb00)
 0x012B3290	.rdata	bound	??_7CAudioResources@@6B@ (witness 00c1c700)
 0x012B32A0	.rdata	bound	??_7CDisplayElement_00c1d880@@6B@ (witness 00c1d880)
 0x012B32CC	.rdata	bound	??_7CDispatch_00c1df70@@6B@ (witness 00c1df70)

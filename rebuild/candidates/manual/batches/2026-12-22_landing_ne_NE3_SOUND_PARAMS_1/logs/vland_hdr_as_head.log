@@ -1,0 +1,81 @@
+addr       parity           behav  name
+00c0e8e0   WARN RELOC_NAME: ??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z -> 00c1e6d0 labelled 'CSeaQuadElement::CSeaQuadElement'
+00c0e8e0   RELOCATION_MATCH PASS   CreateGroup
+00c119d0   WARN RELOC_NAME: ?GetGroup@CSoundPlayParameters@@QBEIXZ -> 00c1bac0 labelled 'CSoundPlayParameters::GetCategory'
+00c119d0   RELOCATION_MATCH PASS   FindEvent
+00c1ba00   WARN STANDIN_LEAF ?GetPitchVar@CSoundPlayParameters@@QBEMXZ (catalog CSoundPlayParameters::GetPan; names another function)
+00c1ba00   RELOCATION_MATCH PASS   GetPan
+00c1e7d0   WARN RELOC_NAME: ?GetLoopCount@CSoundPlayParameters@@QBEHXZ -> 00c1ba90 labelled 'CSoundPlayParameters::GetDelay'
+00c1e7d0   WARN STANDIN_LEAF ?RemoveDriver@CDriverGroup@@QAEXPAUCDriver@@@Z (catalog CBlendOwner::RemoveBlend; names another function)
+00c1e7d0   RELOCATION_MATCH PASS   RemoveBlend
+00c62530   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00c62530   WARN SHARED_HEADER_AVAILABLE CPKVoiceParams (libpk/CPKVoiceParams.h)
+00c62530   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c62530   WARN SHARED_HEADER_AVAILABLE CAmbientTrigger (libpk/CAmbientTrigger.h)
+00c62530   WARN RELOC_NAME: ?GetVolume@CAmbientSource@@QAEMXZ -> 00c46f40 labelled 'TurnToPointer'
+00c62530   WARN RELOC_NAME: ??0SEventRecord@@QAE@XZ -> 00c20390 labelled 'CSoundPosition::CSoundPosition'
+00c62530   WARN RELOC_NAME: ?GetMinDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba60 labelled 'CSoundPlayParameters::GetLoopStart'
+00c62530   WARN RELOC_NAME: ?GetMaxDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba70 labelled 'CSoundPlayParameters::GetLoopEnd'
+00c62530   WARN RELOC_NAME: ?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z -> 00c62440 labelled 'CRegion::SetMiniMapRegionExitTextOffsetY'
+00c62530   RELOCATION_MATCH PASS   Play
+012115f0   RELOCATION_MATCH PASS   Unwind@012115f0
+01211781   RELOCATION_MATCH PASS   Unwind@01211781
+
+WINS: 7
+  00c0e8e0 RELOCATION_MATCH CScriptHost::?CreateGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z
+  00c119d0 RELOCATION_MATCH CSoundEventManager::?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z
+  00c1ba00 RELOCATION_MATCH CGenericVertex::?GetPitchVar@CSoundPlayParameters@@QBEMXZ
+  00c1e7d0 RELOCATION_MATCH CBlendOwner::?RemoveDriver@CDriverGroup@@QAEXPAUCDriver@@@Z
+  00c62530 RELOCATION_MATCH CAmbientTrigger::?Play@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+  012115f0 RELOCATION_MATCH _global::?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z
+  01211781 RELOCATION_MATCH _global::?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z
+addr       parity           behav  name
+00c0eb20   WARN RELOC_NAME: ??1CDriverGroup@@QAE@XZ -> 00c1e850 labelled 'CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures'
+00c0eb20   WARN STANDIN_LEAF ?DeleteGroup@CScriptHost@@QAEXPAUCDriverGroup@@@Z (catalog CTCMapwho::OnDie; names another function)
+00c0eb20   RELOCATION_MATCH PASS   OnDie
+00c12940   WARN RELOC_NAME: ?GetProbability@CSoundPlayParameters@@QBEMXZ -> 00c1bb00 labelled 'CSoundPlayParameters::GetFrequencyScale'
+00c12940   WARN RELOC_NAME: ?GetInterruptable@CSoundPlayParameters@@QBE_NXZ -> 00c1bad0 labelled 'CSoundPlayParameters::GetLooped'
+00c12940   WARN RELOC_NAME: ?GetGroup@CSoundPlayParameters@@QBEIXZ -> 00c1bac0 labelled 'CSoundPlayParameters::GetCategory'
+00c12940   WARN RELOC_NAME: ?GetGain@CSoundPlayParameters@@QBEMXZ -> 00c1b9c0 labelled 'CSoundPlayParameters::GetVolume'
+00c12940   WARN RELOC_NAME: ?GetPitchVar@CSoundPlayParameters@@QBEMXZ -> 00c1ba00 labelled 'CSoundPlayParameters::GetPan'
+00c12940   WARN RELOC_NAME: ?GetMaxDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba70 labelled 'CSoundPlayParameters::GetLoopEnd'
+00c12940   WARN RELOC_NAME: ?GetMinDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba60 labelled 'CSoundPlayParameters::GetLoopStart'
+00c12940   WARN RELOC_NAME: ?GetLoopCount@CSoundPlayParameters@@QBEHXZ -> 00c1ba90 labelled 'CSoundPlayParameters::GetDelay'
+00c12940   RELOCATION_MATCH PASS   StartEvent
+00c1bad0   WARN STANDIN_LEAF ?GetInterruptable@CSoundPlayParameters@@QBE_NXZ (catalog CSoundPlayParameters::GetLooped; names another function)
+00c1bad0   MATCH            PASS   GetLooped
+00c2e5a0   WARN RELOC_NAME: ?AddDriver@CDriverGroup@@QAEXPAUCDriver@@@Z -> 00c1e780 labelled 'CBlendOwner::AddBlend'
+00c2e5a0   RELOCATION_MATCH PASS   AddDriverToGroup
+00c0ef10   WARN RELOC_NAME: ??1CDriverGroup@@QAE@XZ -> 00c1e850 labelled 'CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures'
+00c0ef10   RELOCATION_MATCH PASS   ScalarDeletingDtor_00c0ef10
+012115f8   RELOCATION_MATCH PASS   Unwind@012115f8
+
+WINS: 6
+  00c0eb20 RELOCATION_MATCH CTCMapwho::?DeleteGroup@CScriptHost@@QAEXPAUCDriverGroup@@@Z
+  00c12940 RELOCATION_MATCH CSoundEventManager::?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z
+  00c1bad0 MATCH CTCPhysicsStandard::?GetInterruptable@CSoundPlayParameters@@QBE_NXZ
+  00c2e5a0 RELOCATION_MATCH CBankProcessor::?AddDriverToGroup@CBankProcessor@@QAEXKK@Z
+  00c0ef10 RELOCATION_MATCH _global::??_GCDriverGroup@@QAEPAXI@Z
+  012115f8 RELOCATION_MATCH _global::?FindEvent@CSoundEventManager@@UAEHIPAVCDriver@LHA@@@Z
+addr       parity           behav  name
+00c0eb40   WARN RELOC_NAME: ?DeleteGroup@CScriptHost@@QAEXPAUCDriverGroup@@@Z -> 00c0eb20 labelled 'CTCMapwho::OnDie'
+00c0eb40   WARN STANDIN_LEAF ?DeleteAllGroups@CScriptHost@@QAEXXZ (catalog CScriptHost::DeleteAllWatchers; names another function)
+00c0eb40   RELOCATION_MATCH PASS   DeleteAllWatchers
+00c12cd0   RELOCATION_MATCH PASS   StartEvent
+00c1e780   WARN RELOC_NAME: ?GetLoopCount@CSoundPlayParameters@@QBEHXZ -> 00c1ba90 labelled 'CSoundPlayParameters::GetDelay'
+00c1e780   WARN RELOC_NAME: ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEXK@Z -> 00c1e640 labelled 'CUnprovenPointerArray<CUnprovenPointerElement_00C1E640>::Expand'
+00c1e780   WARN STANDIN_LEAF ?AddDriver@CDriverGroup@@QAEXPAUCDriver@@@Z (catalog CBlendOwner::AddBlend; names another function)
+00c1e780   RELOCATION_MATCH PASS   AddBlend
+00c62440   WARN RELOC_NAME: ?GetContext@CAmbientTrigger@@QAEPAUCGridListenerLink@@PAVCAmbientSource@@@Z -> 00c623f0 labelled '_global::FableRet_c623f0'
+00c62440   WARN STANDIN_LEAF ?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z (catalog CRegion::SetMiniMapRegionExitTextOffsetY; names another function)
+00c62440   RELOCATION_MATCH PASS   SetMiniMapRegionExitTextOffsetY
+01211046   RELOCATION_MATCH PASS   Unwind@01211046
+0121176f   RELOCATION_MATCH PASS   Unwind@0121176f
+
+WINS: 6
+  00c0eb40 RELOCATION_MATCH CScriptHost::?DeleteAllGroups@CScriptHost@@QAEXXZ
+  00c12cd0 RELOCATION_MATCH CSoundEventManager::?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z
+  00c1e780 RELOCATION_MATCH CBlendOwner::?AddDriver@CDriverGroup@@QAEXPAUCDriver@@@Z
+  00c62440 RELOCATION_MATCH CRegion::?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z
+  01211046 RELOCATION_MATCH _global::?CreateGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z
+  0121176f RELOCATION_MATCH _global::?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z

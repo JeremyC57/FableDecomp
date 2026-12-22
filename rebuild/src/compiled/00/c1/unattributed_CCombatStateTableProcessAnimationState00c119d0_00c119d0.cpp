@@ -11,6 +11,9 @@
 // Retail bytes:  ... mov edi,ecx ; push offset g_section ; lea ecx,[esp+0Ch] ; call CProfileLock::CProfileLock ; mov esi,[esp+34h] ; test esi,esi ; mov dword ptr [esp+28h],0 ; je none ; lea ecx,[esp+10h] ; call CKey::CKey ; mov eax,[esp+30h] ; push eax ; lea ecx,[esi+8] ; mov byte ptr [esp+2Ch],1 ; call CTable::Lookup ; mov ecx,[esi+4] ; push eax ; push esi ; push ecx ; lea ecx,[esp+20h] ; call CKey::Set ; mov edx,[edi+1F4h] ; lea ecx,[edi+1F4h] ; lea eax,[esp+10h] ; push eax ; call [edx+44h] ; lea ecx,[esp+10h] ; mov esi,eax ; call CKey::Clear ; test esi,esi ; lea ecx,[esp+10h] ; mov byte ptr [esp+28h],0 ; je miss ; mov esi,[esi+0Ch] ; call CKey::~CKey ; lea ecx,[esp+8] ; mov dword ptr [esp+28h],-1 ; call ~CProfileLock ; pop edi ; mov eax,esi ; ... ret 8 ; miss: call CKey::~CKey ; none: lea ecx,[esp+8] ; mov dword ptr [esp+28h],-1 ; call ~CProfileLock ; ... or eax,-1 ; ... ret 8
 // The manifest label is propagated; the classes are named by address.
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
 #include "libpk/CSoundEventManager.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
@@ -18,10 +21,10 @@ extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical
 
 // NF53: the key is the shared libpk CSampleRef (libpk/CSampleRef.h: ctor 0x00C25C50 zeroes the four words, Bind 0x00C25C70 stores
 //   sample/+4/+8/+0xc, Release 0x00C25CB0, dtor 0x00C25CA0); Bind takes four arguments with `this` = the key itself: the tag is
-//   pushed first, then CSoundPlayParameters::GetCategory 0x00C1BAC0 (no stack argument, plain `ret`; the 0x00C12940 spelling)
+//   pushed first, then CSoundPlayParameters::GetGroup 0x00C1BAC0 (no stack argument, plain `ret`; the 0x00C12940 spelling)
 //   runs and its result, the entry and the entry's sample follow. Was the CKey/CKeyFields/CTable stand-ins (same bytes).
 #include "libpk/CSampleRef.h"
-struct CSoundPlayParameters { long GetCategory() const; };   // 0x00C1BAC0 (descriptive libpk, as the landed 0x00C12940)
+#include "libpk/CSoundPlayParameters.h"                       // GetGroup 0x00C1BAC0
 
 struct CEntry_00c119d0 {
     long m_0;
@@ -67,7 +70,7 @@ int CSoundEventManager::FindEvent(unsigned int tag, LHA::CDriver* driver)
     PKCProtectionInstance lock(&g_lock_0143bb14);
     if (entry) {
         CSampleRef key;
-        key.Bind(entry->m_pSample, (long)entry, entry->m_params.GetCategory(), (long)tag);
+        key.Bind(entry->m_pSample, (long)entry, entry->m_params.GetGroup(), (long)tag);
         CStateHit_00c119d0* hit = self->m_states.Find(&key);
         key.Release();
         if (hit)

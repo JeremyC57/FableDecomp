@@ -1,0 +1,5 @@
+# leaf ??1CDriverGroup@@QAE@XZ  source_a=yes  
+EQ	EQ	00c1e600	b,c	pickany	26	26	n	n	??1?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1155
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1156
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CDriverGroup@@QAE@XZ

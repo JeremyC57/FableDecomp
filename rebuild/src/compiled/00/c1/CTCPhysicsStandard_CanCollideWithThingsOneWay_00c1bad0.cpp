@@ -1,19 +1,11 @@
-// CTCPhysicsStandard::CanCollideWithThingsOneWay() -- the flag byte at +0x2 masked with 0x1, as a dword
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1BAD0, oracle length 9 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  xor eax, eax ; mov al, byte ptr [ecx + 2] ; and eax, 1 ; ret 
-// Tiny-body shape `GetFlagMask` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CTCPhysicsStandard {
-    unsigned char _pad[0x2];
-    unsigned char m_flags;                 // +0x2
-    long CanCollideWithThingsOneWay();
-};
+// Leaf: ?GetInterruptable@CSoundPlayParameters@@QBE_NXZ
+// Flags: /O2 /Oy
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#include "libpk/CSoundPlayParameters.h"
 
-long CTCPhysicsStandard::CanCollideWithThingsOneWay()
+bool CSoundPlayParameters::GetInterruptable() const
 {
-    return m_flags & 0x1;
+    return (PlaybackFlags & 1) != 0;
 }

@@ -1,15 +1,7 @@
-//
-// Body ported onto the shared headers from the Codex pass 33 unit respell/00c1bc00 (naming pass, 2026-12-14). The comments above are the landed
-// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+// CSoundPlayParameters::SetGroup(unsigned int value) -- stores the 16-bit group at +0xC of the packed parameter record
 // Leaf: ?SetGroup@CSoundPlayParameters@@QAEXI@Z
-// Flags: /O2 /Oy /W3
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1BC00.
 // Descriptive: packed field selected by LHA::CResourceOptions at 00C16310.
-#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
-#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
-#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
-#include "libpk/CSoundPlayParameters.h"
-
-void CSoundPlayParameters::SetGroup(unsigned int value)
-{
-    GroupCode = (unsigned short)value;
-}
+// TU (strong-copy rows, 2026-12-22): Option S, one compiland with 0x00C1BC90, whose file holds the body; this row adds no code. Likely one source file, not proven (libpk has no
+//   PDB): one address run, and Initialise only matches when the compiler has seen this body.
+#include "../src/compiled/00/c1/CChickenSign_Init_00c1bc90.cpp"

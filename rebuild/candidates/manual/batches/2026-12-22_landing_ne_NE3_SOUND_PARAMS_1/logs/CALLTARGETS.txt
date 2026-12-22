@@ -1,0 +1,8 @@
+stand-in 00c199a0 -> 00c196a0 ?Find@CAnimationTable_00c199a0@@QAEPAUIAnimationSet_00c199a0@@PAX@Z | home self ?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c19
+stand-in 00c1e780 -> 00c1e640 ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEXK@Z | home self ?Expand@?$CUnprovenPointerArray@VCUnprovenPointerElement_00C1E640@@@@Q
+stand-in 00c2c7e0 -> 00c38570 ??0CEvent_00c2c7e0@@QAE@PAUCCombatEventSource_00c2c7e0@@PAUCResolvedKe | home self ??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+stand-in 00c62530 -> 00c62500 ?RemoveHandle@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z | home self ?RemoveHandle@CHandleOwner_00c62500@@QAEXPAUSContext_00c62500@@@Z
+stand-in 00c62530 -> 00c46f40 ?GetVolume@CAmbientSource@@QAEMXZ | home self ?ScaledQuery@CScaledQuery_Retail@@QAEMXZ
+stand-in 00c62530 -> 00c20390 ??0SEventRecord@@QAE@XZ | home self ??0CSoundPosition@@QAE@XZ
+stand-in 00c62530 -> 00c46f40 ?GetVolume@CAmbientSource@@QAEMXZ | home self ?ScaledQuery@CScaledQuery_Retail@@QAEMXZ
+CALLTARGETS NE3_SOUND_PARAMS_1: 183 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 12 funclet rows left out

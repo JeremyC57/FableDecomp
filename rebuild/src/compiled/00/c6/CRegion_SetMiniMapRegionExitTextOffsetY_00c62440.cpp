@@ -1,14 +1,13 @@
-// Vendor naming V2 (plan phase 1, one address, one name): 0x00C623F0 _FableRet_c623f0@4 (was _FableResolve_00c62440@4)
-#include "rebuild_abi.h"
-// CRegion::SetMiniMapRegionExitTextOffsetY @ 0x00c62440
-// mov eax,[esp+4]; push eax; call helper; mov ecx,[eax+4]; mov eax,[ecx+0x38]; ret 4
-// Resolve a handle via a __cdecl helper, then read a nested field.
-struct CInner { char pad00[0x38]; long m_val; };
-struct COuter { char pad00[4]; CInner *m_inner; };
-extern "C" COuter * FABLE_STDCALL FableRet_c623f0(long handle);
-class CRegion { public: long SetMiniMapRegionExitTextOffsetY(long handle); };
-long CRegion::SetMiniMapRegionExitTextOffsetY(long handle)
+// CAmbientTrigger::GetHandleTable(CAmbientSource* source) -- the sound event manager of the source's bank (context +4 -> +0x38); `this` is not used
+// Leaf: ?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z
+// Naming (NE3, 2026-12-22): was CRegion::SetMiniMapRegionExitTextOffsetY, a propagated manifest label. The landed callers 0x00C624C0, 0x00C62460 and 0x00C62530 spell
+//   it so (libpk/CAmbientTrigger.h). The twin of CPKVoiceHandle::GetEventManager 0x00C61CF0. Descriptive (libpk: no PDB, no RTTI).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C62440, thiscall `ret 4`: mov eax,[esp+4] ; push eax ; call 0x00C623F0 ; mov ecx,[eax+4] ; mov eax,[ecx+38h].
+#define FABLE_RETAIL_AMBIENT_TRIGGER_SCHEDULE
+#include "libpk/CAmbientTrigger.h"
+#include "libpk/CGridCursor.h"
+
+CHandleTable* CAmbientTrigger::GetHandleTable(CAmbientSource* source)
 {
-    COuter *o = FableRet_c623f0(handle);
-    return o->m_inner->m_val;
+    return reinterpret_cast<CHandleTable*>(GetContext(source)->Holder->Listener);
 }

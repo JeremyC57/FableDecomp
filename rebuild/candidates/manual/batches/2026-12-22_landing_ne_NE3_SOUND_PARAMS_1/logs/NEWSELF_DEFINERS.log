@@ -1,0 +1,31 @@
+orphan check: 27 symbols to census (--symbols)
+orphan check: 363 landed candidate objects
+orphan check: preprocessor cache 359 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 363 hits, 0 compiled ($S/orphan_cache)
+  ??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CDriverGroup@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCDriverGroup@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddDriver@CDriverGroup@@QAEXPAUCDriver@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteAllGroups@CScriptHost@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteGroup@CScriptHost@@QAEXPAUCDriverGroup@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetContext@CAmbientTrigger@@QAEPAUCGridListenerLink@@PAVCAmbientSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetGain@CSoundPlayParameters@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetGroup@CSoundPlayParameters@@QBEIXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetInterruptable@CSoundPlayParameters@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetLoopCount@CSoundPlayParameters@@QBEHXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetMaxDist@CSoundPlayParameters@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetMinDist@CSoundPlayParameters@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPitch@CSoundPlayParameters@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPitchVar@CSoundPlayParameters@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPriority@CSoundPlayParameters@@QBEIXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetProbability@CSoundPlayParameters@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Initialise@CSoundPlayParameters@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?RemoveAllDrivers@CDriverGroup@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveDriver@CDriverGroup@@QAEXPAUCDriver@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reschedule@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Schedule@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetMaxDist@CSoundPlayParameters@@QAEXM@Z: 5 landed objects define or reference it, 5 not cleared
+  ?SetMinDist@CSoundPlayParameters@@QAEXM@Z: 5 landed objects define or reference it, 5 not cleared
+  ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCSample@@PBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
