@@ -1,0 +1,6 @@
+00415d10	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z
+00419300	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z	RELOCATION_MATCH	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z
+0044c3ee	??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z	RELOCATION_MATCH	??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+0067c330	??_GCReactionMatch_Sphere@@UAEPAXI@Z	RELOCATION_MATCH	??_GCReactionMatch_Sphere@@UAEPAXI@Z
+0067c350	??1CReactionMatch_Sphere@@UAE@XZ	RELOCATION_MATCH	??1CReactionMatch_Sphere@@UAE@XZ
+0067f570	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z

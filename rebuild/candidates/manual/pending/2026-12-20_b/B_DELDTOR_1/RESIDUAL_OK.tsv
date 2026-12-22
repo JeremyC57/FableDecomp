@@ -1,0 +1,4 @@
+symbol	reason
+??0COpinionSet@@QAE@ABV0@@Z	respell_batch: the text census greps `COpinionSet::COpinionSet`, which also matches 3 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00477428
+?dtor@CSystemRegistry@@QAEXXZ	respell_batch: the text census greps `CSystemRegistry::dtor`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0067C350
+??_GCPhysicalPrimitiveBase@@UAEPAXI@Z	respell_batch: the text census greps `?::?`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0067F570

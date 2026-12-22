@@ -1,0 +1,435 @@
+diff --git a/rebuild/include/engine/CAEnvironmentInteraction.h b/rebuild/include/engine/CAEnvironmentInteraction.h
+index 1b4de77a97..5635c83c77 100644
+--- a/rebuild/include/engine/CAEnvironmentInteraction.h
++++ b/rebuild/include/engine/CAEnvironmentInteraction.h
+@@ -7,7 +7,13 @@
+ namespace NParticleEngine {
+ class CAEnvironmentInteraction {
+ public:
++#ifdef FABLE_RETAIL_CAENVIRONMENTINTERACTION_INLINE_DTOR
++ // Opt-in (rows 0x00415D10, 0x00419300, 0x004174F1): the empty destructor is inline in retail: the deleting destructors 0x00415D10 and
++ // 0x00419300 (CParticleEnvironmentInteraction) store the vftable 0x0122ED10 themselves.
++ virtual ~CAEnvironmentInteraction(){}
++#else
+  virtual ~CAEnvironmentInteraction();
++#endif
+  virtual bool IsParticleCollidingAt(const C3DVector&,const C3DVector&,const bool,C3DVector&,C3DVector&,bool&)const=0;
+  virtual bool IsWindActive()const;
+  virtual C3DVector GetWindVelocity()const=0;
+diff --git a/rebuild/include/engine/CReactionMatch_Sphere.h b/rebuild/include/engine/CReactionMatch_Sphere.h
+index 5557ba4591..7e4a89c343 100644
+--- a/rebuild/include/engine/CReactionMatch_Sphere.h
++++ b/rebuild/include/engine/CReactionMatch_Sphere.h
+@@ -20,6 +20,9 @@
+ #include "engine/CTCCreatureOpinionOfHero.h"
+ class CReactionMatch_Sphere : public CReactionMatch {
+ public:
++#ifdef FABLE_RETAIL_CREACTIONMATCH_SPHERE_CTOR_NOINLINE
++    __declspec(noinline)   // opt-in (rows 0x0067C2F0, 0x0067C330, 0x0067C350): keeps the header constructor as a copy of its own in a unit that only builds one
++#endif
+     CReactionMatch_Sphere(EOpinionReactionType type, const COpinionSet& centre, float radius)
+         : CReactionMatch(type), Centre(centre), SqRadius(radius * radius) {}
+     virtual float Match(const COpinionSet& opinions);                  // 0x00700400
+@@ -29,7 +32,7 @@ public:
+     COpinionSet Centre;                                                // +0x08
+     float       SqRadius;                                              // +0x14
+ };
+-FABLE_STATIC_ASSERT(sizeof(CReactionMatch_Sphere) == 0x18);
++FABLE_STATIC_ASSERT_AT(32, sizeof(CReactionMatch_Sphere) == 0x18);
+ #else
+ #pragma pack(push, 1)
+ struct CReactionMatch_Sphere {
+diff --git a/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00415d10.cpp b/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00415d10.cpp
+index d36aa01fcb..5ef3bc4d70 100644
+--- a/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00415d10.cpp
++++ b/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00415d10.cpp
+@@ -1,26 +1,18 @@
+-// CAEnvironmentInteraction::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCAEnvironmentInteraction@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00415D10, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CAEnvironmentInteraction::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CAEnvironmentInteraction() {}`: it
+-// restores the class's vtable (0x0122ED10, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CAEnvironmentInteraction {
+-    virtual ~CAEnvironmentInteraction() { }
+-};
++// NParticleEngine::CAEnvironmentInteraction::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor
++// Leaf: ??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00415D10, 31 bytes, thiscall `ret 4`, returns this.
++// Identity: slot 0 of vftable 0x0122ED10, RTTI .?AVCAEnvironmentInteraction@NParticleEngine@@, the only RTTI class table that points here; the spelling is in FableWin.pdb (Ego_r.pdb has the ??_E alias).
++//   RTTI bases: none.
++// Shape: the class's own empty inline destructor leaves its vftable store; then the flag test and operator delete 0x00BFE9BC.
++// Naming (2026-12-22, kit B_DELDTOR_1): the self was ??_GCAEnvironmentInteraction@@UAEPAXI@Z: the class without its namespace, a name two rows shared.
++// Model: the shared header class with its inline-destructor opt-in. The class is abstract, so the helper destroys one by a qualified call; never called.
++#define FABLE_RETAIL_CAENVIRONMENTINTERACTION_INLINE_DTOR
++#include "engine/CAEnvironmentInteraction.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail (the form of the landed 0x0067F560).
++void DestroyCAEnvironmentInteraction(NParticleEngine::CAEnvironmentInteraction* p)
+ {
+-    return new CAEnvironmentInteraction;
++    p->NParticleEngine::CAEnvironmentInteraction::~CAEnvironmentInteraction();
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00419300.cpp b/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00419300.cpp
+index a2cae41b96..8006c9cc41 100644
+--- a/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00419300.cpp
++++ b/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00419300.cpp
+@@ -1,26 +1,18 @@
+-// CAEnvironmentInteraction::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCAEnvironmentInteraction@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00419300, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CAEnvironmentInteraction::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CAEnvironmentInteraction() {}`: it
+-// restores the class's vtable (0x0122ED10, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CAEnvironmentInteraction {
+-    virtual ~CAEnvironmentInteraction() { }
+-};
++// CParticleEnvironmentInteraction::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of a class whose own destructor is implicit
++// Leaf: ??_GCParticleEnvironmentInteraction@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00419300, 31 bytes, thiscall `ret 4`, returns this.
++// Identity: slot 0 of vftable 0x0122ED8C, RTTI .?AVCParticleEnvironmentInteraction@@, the only RTTI class table that points here; the spelling is in Ego_d.pdb (FableWin.pdb has the ??_E alias).
++//   RTTI bases: .?AVCAEnvironmentInteraction@NParticleEngine@@.
++// Shape: only CAEnvironmentInteraction has a destructor body (inline, empty), so the one vftable store left is the root's, 0x0122ED10; then the flag test and operator delete 0x00BFE9BC.
++// Naming (2026-12-22, kit B_DELDTOR_1): the self was ??_GCAEnvironmentInteraction@@UAEPAXI@Z, a name of the root class whose vftable the body stores.
++// Model: the shared header classes. The file-local helper makes VC7.1 emit the class's vftable and this row's leaf; never called.
++#define FABLE_RETAIL_CAENVIRONMENTINTERACTION_INLINE_DTOR
++#include "engine/CParticleEnvironmentInteraction.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail.
++void* MakeOne(const CWorld& world)
+ {
+-    return new CAEnvironmentInteraction;
++    return new CParticleEnvironmentInteraction(world);
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/41/CMainGameComponent_InitParticleEngine_004174f1.cpp b/rebuild/src/compiled/00/41/CMainGameComponent_InitParticleEngine_004174f1.cpp
+index 0a4edf8fda..3bc5c41544 100644
+--- a/rebuild/src/compiled/00/41/CMainGameComponent_InitParticleEngine_004174f1.cpp
++++ b/rebuild/src/compiled/00/41/CMainGameComponent_InitParticleEngine_004174f1.cpp
+@@ -17,26 +17,13 @@
+ // Layout: CMainGameComponent world pointer at +0x24 (retail).
+ // Shape: the bank name is a NAMED CCharString local (`lea eax,[ebp-4] ; push eax` after the constructor; a bare temporary pushes the
+ //   constructor's eax), destroyed before the counted pointer.
++// The class header stands above the size setting: the deleting destructor this unit emits is then retail's 31-byte speed form (0x00419300).
++#define FABLE_RETAIL_CAENVIRONMENTINTERACTION_INLINE_DTOR
++#include "engine/CParticleEnvironmentInteraction.h"   // RTTI .?AVCParticleEnvironmentInteraction@@, vftable 0x0122ED8C, 0x24 bytes; both classes declare their retail slots
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString(const char* text, long length);    // 0x0099EBF0
+-    ~CCharString();                                // 0x0099EAE0
+-};
+ class CWorld;
+-namespace NParticleEngine {
+-class CAEnvironmentInteraction { public:
+-    virtual void v00();
+-};
+-}
+-struct CParticleEnvironmentInteraction : NParticleEngine::CAEnvironmentInteraction {   // RTTI .?AVCParticleEnvironmentInteraction@@ (vtable 0x0122ED8C; Ego_r.pdb, 0x24 bytes)
+-    CWorld*       PWorld;                          // +0x04
+-    unsigned char _pad08[0x1c];                    // +0x08 WindVelocity, WindActive, CameraPos (not touched here)
+-    CParticleEnvironmentInteraction(const CWorld& world) : PWorld(const_cast<CWorld*>(&world)) { }   // Ego_r.pdb ??0CParticleEnvironmentInteraction@@QAE@ABVCWorld@@@Z (inline here)
+-    virtual void v00();
+-};
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0041956C (retail calls it); no copy here
+ #include "engine/CCountedPointer.h"
+ namespace NParticleEngine {
+diff --git a/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp b/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp
+index 7006c61d1c..844f602ac6 100644
+--- a/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityData_CCombatAbilityData_0044c3ee.cpp
+@@ -1,35 +1,25 @@
+-// Leaf: ??0CCombatAbilityData_Retail@@QAE@J@Z
++// Leaf: ??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+ // CCombatAbilityData::CCombatAbilityData(ECombatAbilityInterfaceType) -- frameless: vtable, 100% chance, -1s duration, 0s repeat wait, empty anim def-string, the interface type
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C3EE, length 41 bytes.
+ // Callees: none. Vtable 0x01232484 = CCombatAbilityData (rtti-vtables.tsv).
+-// Layout = engine/CCombatAbilityData.h (PercentageChance +4, SecondsDuration +8,
+-// SecondsToWaitBeforeRepeat +0xc, Anim (CDefString, TablePos -1) +0x10, InterfaceType +0x14); the
+-// header is a flat POD, so the `_Retail` model carries the constructor. The zero float goes through
+-// `fldz ; fstp` while -1.0f is an immediate store, and the def string's -1 is `or dword ptr,-1`:
+-// both are the size optimiser's choices (`#pragma optimize("s", on)`).
+-// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+-//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+-class CDefString { public:
+-    long TablePos;
+-    CDefString() : TablePos(-1) { }
+-};
++// Names (2026-12-22, kit B_DELDTOR_1): Ego_r.pdb + FableWin.pdb; was CCombatAbilityData_Retail(long), whose made-up virtual stood in slot 0 of the table.
++// Model: the shared engine/CCombatAbilityData.h. The zero float goes through `fldz ; fstp` while -1.0f is an immediate store, and the def string's -1 is `or dword ptr,-1`:
++//   both are the size optimiser's choices (`#pragma optimize("s", on)`).
++// CDefString is included above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
++//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant. The data class itself is included
++//   under it: its deleting destructor in this unit is then retail's 29-byte form (0x0044C45E).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#include "engine/CDefString.h"
+ #pragma optimize("s", on)
++#include "engine/CCombatAbilityData.h"
+ 
+-struct CCombatAbilityData_Retail {
+-    virtual void v00();
+-    long       PercentageChance;                            // +0x04
+-    float      SecondsDuration;                             // +0x08
+-    float      SecondsToWaitBeforeRepeat;                   // +0x0c
+-    CDefString Anim;                                        // +0x10
+-    long       InterfaceType;                               // +0x14 ECombatAbilityInterfaceType
+-    CCombatAbilityData_Retail(long interfaceType);
+-};
+-
+-CCombatAbilityData_Retail::CCombatAbilityData_Retail(long interfaceType)
++CCombatAbilityData::CCombatAbilityData(ECombatAbilityInterfaceType interfaceType)
+     : PercentageChance(100)
+     , SecondsDuration(-1.0f)
+     , SecondsToWaitBeforeRepeat(0.0f)
+     , Anim()
+     , InterfaceType(interfaceType)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/67/CPersistTraitsstdlistCReactionMatch_TransferIn_00678760.cpp b/rebuild/src/compiled/00/67/CPersistTraitsstdlistCReactionMatch_TransferIn_00678760.cpp
+index 2d984453ab..c3c2a1864e 100644
+--- a/rebuild/src/compiled/00/67/CPersistTraitsstdlistCReactionMatch_TransferIn_00678760.cpp
++++ b/rebuild/src/compiled/00/67/CPersistTraitsstdlistCReactionMatch_TransferIn_00678760.cpp
+@@ -30,6 +30,7 @@
+ #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+ #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
+ #define FABLE_RETAIL_COPINIONSET_CTOR_INDEX
++#define FABLE_RETAIL_CREACTIONMATCH_RETAIL_VIRTUALS // the empty ~CReactionMatch is inline in retail: the copies of 0x0067C350 and 0x00677520 here equal those rows
+ #define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CLASS
+ #define FABLE_RETAIL_CREACTIONMATCH_ASYMMETRICPYRAMID_CLASS
+ #define FABLE_RETAIL_CREACTIONMATCH_MRPYRAMID_CLASS
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f570.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f570.cpp
+index d57759e7e0..09638cb0c6 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f570.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f570.cpp
+@@ -1,26 +1,18 @@
+-// CPhysicalPrimitiveBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F570, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CPhysicalPrimitiveBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CPhysicalPrimitiveBase() {}`: it
+-// restores the class's vtable (0x0125B97C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CPhysicalPrimitiveBase {
+-    virtual ~CPhysicalPrimitiveBase() { }
+-};
++// NHitLocations::CPhysicalPrimitiveBase::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor
++// Leaf: ??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0067F570, 31 bytes, thiscall `ret 4`, returns this.
++// Identity: slot 0 of vftable 0x0125B97C, RTTI .?AVCPhysicalPrimitiveBase@NHitLocations@@, the only RTTI class table that points here; the spelling is in FableWin.pdb (Ego_d.pdb has the ??_E alias).
++//   RTTI bases: none.
++// Shape: the class's own empty inline destructor leaves its vftable store; then the flag test and operator delete 0x00BFE9BC.
++// Naming (2026-12-22, kit B_DELDTOR_1): the self was ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z: the class without its namespace, a name four rows shared.
++// Model: the shared header class with its inline-destructor opt-in, the unit of the landed 0x0067F560. The helper is never called.
++#define FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
++#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++// Emission harness (not a retail function): the qualified call makes VC7.1 emit the destructor, the vftable and this row's leaf. The class is abstract.
++void DestroyCPhysicalPrimitiveBase(NHitLocations::CPhysicalPrimitiveBase* p)
+ {
+-    return new CPhysicalPrimitiveBase;
++    p->NHitLocations::CPhysicalPrimitiveBase::~CPhysicalPrimitiveBase();
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CReactionMatchSphere_CReactionMatchSphere_0067c2f0.cpp b/rebuild/src/compiled/00/67/CReactionMatchSphere_CReactionMatchSphere_0067c2f0.cpp
+index e1d9ae52dd..c18c77db99 100644
+--- a/rebuild/src/compiled/00/67/CReactionMatchSphere_CReactionMatchSphere_0067c2f0.cpp
++++ b/rebuild/src/compiled/00/67/CReactionMatchSphere_CReactionMatchSphere_0067c2f0.cpp
+@@ -1,35 +1,24 @@
+ // CReactionMatch_Sphere::CReactionMatch_Sphere(EOpinionReactionType type, const COpinionSet& centre, float radius) -- store the reaction type, copy the centre opinion set and keep the squared radius
++// Leaf: ??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067C2F0, length 46 bytes (`ret 0Ch`).
+-// Vtable: CReactionMatch_Sphere 0x0125B7C4. Callees: the COpinionSet copy constructor @ 0x00477428 (its manifest
+-// label "lua_stackspace" is a propagated name; the call copies the CArray<float> OpinionValues).
+-// Layout: PDB names with the retail offsets (CReactionMatch::ReactionType +0x04, COpinionSet Centre +0x08, SqRadius
+-// +0x14): retail CArray<T> is three pointers, so SqRadius sits 4 bytes below the PDB's +0x18 and
+-// engine/CReactionMatch_Sphere.h cannot be used.
+-// Shape: the inline CReactionMatch base constructor's store and the derived vtable store precede the member
+-// copy-constructor call (a member object with an out-of-line constructor); `radius * radius` is computed after it
+-// straight from the argument slot (`fld [esp+10h] ; fmul [esp+10h]`).
+-// Leaf: ??0CReactionMatch_Sphere
+-enum EOpinionReactionType { OPINION_REACTION_TYPE_NONE = 0 };
++// Vtable: CReactionMatch_Sphere 0x0125B7C4 (the inline CReactionMatch base store 0x0125B6D0 precedes it). Callees: the copy constructor of vector<float> @ 0x00477428 (Centre.OpinionValues).
++// Names: Ego_r.pdb + FableWin.pdb. The constructor is header inline (engine/CReactionMatch_Sphere.h): retail's copy stands behind the functions of the unit that calls it (0x00678B0A).
++// Model (2026-12-22, kit B_DELDTOR_1): the shared classes with their retail slots; was a local CReactionMatch with GetMatchType in slot 0, which put a wrong entry into the table 0x0125B6D0.
++// Shape: `radius * radius` is computed after the member's copy constructor call, straight from the argument slot.
++// Pick-any: the file also emits a 19-byte copy of ??0COpinionSet@@QAE@ABV0@@Z, the implicit copy constructor; reloc_bindings.tsv had the name at 0x00477428 (95 bytes, the vector copy it calls) for this row. Identical to the copy in 0x00678760 at HEAD, unreached.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY     // the copy of Centre.OpinionValues is 0x00477428, out of line; the implicit COpinionSet copy expands to it, as in 0x00678760
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_CREACTIONMATCH_RETAIL_VIRTUALS
++#define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CLASS
++#define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CTOR_NOINLINE
++#include "engine/CReactionMatch_Sphere.h"
+ 
+-class COpinionSet { public:                                    // CArray<float> OpinionValues (retail: begin/end/capacity)
+-    float* m_begin; float* m_end; float* m_capacity;
+-    COpinionSet(const COpinionSet& other);              // 0x00477428
+-};
+-
+-class CReactionMatch { public:
+-    EOpinionReactionType ReactionType;                  // +0x04
+-    CReactionMatch(EOpinionReactionType type) : ReactionType(type) {}
+-    virtual long GetMatchType() const;
+-};
+-
+-struct CReactionMatch_Sphere : CReactionMatch {
+-    COpinionSet Centre;                                 // +0x08
+-    float       SqRadius;                               // +0x14
+-    CReactionMatch_Sphere(EOpinionReactionType type, const COpinionSet& centre, float radius);
+-    virtual long GetMatchType() const;
+-};
+-
+-CReactionMatch_Sphere::CReactionMatch_Sphere(EOpinionReactionType type, const COpinionSet& centre, float radius)
+-    : CReactionMatch(type), Centre(centre), SqRadius(radius * radius)
++namespace {
++// Fidelity: scaffolding, not retail: building one makes VC7.1 emit the header constructor, the vftable and the deleting destructor. Never called.
++void* MakeOne(EOpinionReactionType type, const COpinionSet& centre, float radius)
+ {
+-}
+\ No newline at end of file
++    return new CReactionMatch_Sphere(type, centre, radius);
++}
++}
+diff --git a/rebuild/src/compiled/00/67/CReactionMatchSphere_scalardeletingdestructor_0067c330.cpp b/rebuild/src/compiled/00/67/CReactionMatchSphere_scalardeletingdestructor_0067c330.cpp
+index 3e7e5656a6..f079533c18 100644
+--- a/rebuild/src/compiled/00/67/CReactionMatchSphere_scalardeletingdestructor_0067c330.cpp
++++ b/rebuild/src/compiled/00/67/CReactionMatchSphere_scalardeletingdestructor_0067c330.cpp
+@@ -1,14 +1,22 @@
+-struct CReactionMatch_Sphere {
+-    void* vftable;
+-};
++// CReactionMatch_Sphere::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x0067C350, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_GCReactionMatch_Sphere@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0067C330, thiscall `ret 4`.
++// Identity: slot 0 of vftable 0x0125B7C4, RTTI .?AVCReactionMatch_Sphere@@; Ego_r.pdb ??_GCReactionMatch_Sphere@@UAEPAXI@Z (FableWin.pdb has the ??_E alias).
++// Naming (2026-12-22, kit B_DELDTOR_1): was the behavioural __fastcall CReactionMatch_Sphere_scalar_deleting_destructor.
++// Pick-any: the file also emits a 19-byte copy of ??0COpinionSet@@QAE@ABV0@@Z, the implicit copy constructor; reloc_bindings.tsv had the name at 0x00477428 (95 bytes, the vector copy it calls) for 0x0067C2F0. Identical to the copy in 0x00678760 at HEAD, unreached.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY     // the copy of Centre.OpinionValues is 0x00477428, out of line; the implicit COpinionSet copy expands to it, as in 0x00678760
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_CREACTIONMATCH_RETAIL_VIRTUALS
++#define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CLASS
++#define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CTOR_NOINLINE
++#include "engine/CReactionMatch_Sphere.h"
+ 
+-void __fastcall CReactionMatch_Sphere_dtor(CReactionMatch_Sphere* sphere);
+-void operator delete(void*);
+-
+-void* __fastcall CReactionMatch_Sphere_scalar_deleting_destructor(CReactionMatch_Sphere* sphere, int edx_unused, unsigned int flags)
++namespace {
++// Fidelity: scaffolding, not retail: building one makes VC7.1 emit the header constructor, the vftable and the deleting destructor. Never called.
++void* MakeOne(EOpinionReactionType type, const COpinionSet& centre, float radius)
+ {
+-    CReactionMatch_Sphere_dtor(sphere);
+-    if (flags & 1)
+-        operator delete(sphere);
+-    return sphere;
+-}
+\ No newline at end of file
++    return new CReactionMatch_Sphere(type, centre, radius);
++}
++}
+diff --git a/rebuild/src/compiled/00/67/CSystemRegistry_CSystemRegistry_0067c350.cpp b/rebuild/src/compiled/00/67/CSystemRegistry_CSystemRegistry_0067c350.cpp
+index d6ae20f436..4291ebde75 100644
+--- a/rebuild/src/compiled/00/67/CSystemRegistry_CSystemRegistry_0067c350.cpp
++++ b/rebuild/src/compiled/00/67/CSystemRegistry_CSystemRegistry_0067c350.cpp
+@@ -1,28 +1,22 @@
+-// CSystemRegistry destructor @ 0067c350
+-// Leaf: ??1CSystemRegistry@
+-// push esi; mov esi,ecx; mov eax,[esi+8]; test eax; je; push eax; call free; add esp,4
+-// mov [esi], 0x125b6d0 (vtable); pop esi; ret
+-//
+-// Non-virtual model so only ONE function is emitted (a virtual dtor makes MSVC also
+-// emit a larger vector-deleting-destructor thunk that the harness would mis-select).
+-// The trailing vtable store is modeled as an explicit assignment of the class vtable
+-// address into [this+0] (a reloc slot, masked by the harness).
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
++// CReactionMatch_Sphere::~CReactionMatch_Sphere() -- free the values of Centre (+8), then the base's inline empty destructor stores the vftable of CReactionMatch
++// Leaf: ??1CReactionMatch_Sphere@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0067C350. Callee: free 0x00BFEA14.
++// Identity: called only by 0x0067C330, slot 0 of the vftable 0x0125B7C4 (RTTI .?AVCReactionMatch_Sphere@@); FableWin.pdb ??1CReactionMatch_Sphere@@UAE@XZ.
++// Naming (2026-12-22, kit B_DELDTOR_1): was a stand-in CSystemRegistry::dtor.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_CREACTIONMATCH_RETAIL_VIRTUALS
++#define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CLASS
++#define FABLE_RETAIL_CREACTIONMATCH_SPHERE_CTOR_NOINLINE
++#include "engine/CReactionMatch_Sphere.h"
+ 
+-extern void* const CSystemRegistry_vftable[];
+-
+-struct CSystemRegistry
+-{
+-    void* vtbl;      // +0x00 vtable ptr
+-    int   pad4;      // +0x04
+-    void* buffer;    // +0x08 owned allocation
+-
+-    void dtor();
+-};
+-
+-void CSystemRegistry::dtor()   // ~CSystemRegistry
++namespace {
++// Fidelity: scaffolding, not retail: an explicit call makes VC7.1 emit the implicit destructor. Never called.
++#pragma inline_depth(0)
++void DestroyOne(CReactionMatch_Sphere& match)
+ {
+-    if (buffer)
+-        free(buffer);
+-    vtbl = (void*)CSystemRegistry_vftable;
+-}
+\ No newline at end of file
++    match.CReactionMatch_Sphere::~CReactionMatch_Sphere();
++}
++#pragma inline_depth()
++}

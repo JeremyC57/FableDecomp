@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+rewitness	??0COpinionSet@@QAE@ABV0@@Z	00477428	0045702e	respell_batch: 0x0045702E still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??_7CAEnvironmentInteraction@@6B@	0122ed10	00415d10	respell_batch B_DELDTOR_1: every binder of this spelling is respelt (00415d10,00419300)
+rewitness	??_7CCombatAbilityData_Retail@@6B@	01232484	00739760	respell_batch B_DELDTOR_1: the witness is respelt; 1 binders remain
+rewitness	??_7CPhysicalPrimitiveBase@@6B@	0125b97c	0067f710	respell_batch B_DELDTOR_1: the witness is respelt; 3 binders remain
+delete	?CReactionMatch_Sphere_dtor@@YIXPAUCReactionMatch_Sphere@@@Z	0067c350	0067c330	respell_batch B_DELDTOR_1: every binder of this spelling is respelt (0067c330)
+delete	?CSystemRegistry_vftable@@3QBQAXB	0125b6d0	0067c350	respell_batch B_DELDTOR_1: every binder of this spelling is respelt (0067c350)
+add	??_GCAEnvironmentInteraction@NParticleEngine@@UAEPAXI@Z	00415d10	00415d10	respell_batch B_DELDTOR_1: the PDB spelling, bound by 00415d10
+add	??_7CAEnvironmentInteraction@NParticleEngine@@6B@	0122ed10	00415d10	respell_batch B_DELDTOR_1: the PDB spelling, bound by 00415d10
+add	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z	00419300	00419300	respell_batch B_DELDTOR_1: the PDB spelling, bound by 00419300
+add	??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z	00477428	0067c2f0	respell_batch B_DELDTOR_1: the PDB spelling, bound by 0067c2f0
+add	??_GCReactionMatch_Sphere@@UAEPAXI@Z	0067c330	0067c330	respell_batch B_DELDTOR_1: the PDB spelling, bound by 0067c330
+add	??1CReactionMatch_Sphere@@UAE@XZ	0067c350	0067c330	respell_batch B_DELDTOR_1: the PDB spelling, bound by 0067c330
+add	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	0067f570	0067f570	respell_batch B_DELDTOR_1: the PDB spelling, bound by 0067f570
