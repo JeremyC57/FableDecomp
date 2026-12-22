@@ -1,0 +1,5 @@
+address	field	old	new
+0071ff00	name	_global::__adjust_heap	std::__adjust_heap
+00721960	name	_global::__partial_sort	std::__partial_sort
+00720cb0	name	_global::__linear_insert	std::__linear_insert
+00721a50	name	CVectorMap::Add	CVectorMap<long, CTCHeroMorph::CTextureLayer>::Insert

@@ -3120,3 +3120,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 5 of 5 rows recompiled, all RELOCATION_MATCH. The differing copies left in 0x005B406D, 0x008884D0 and 0x008886E0 are at HEAD too; the last two lose seven and four of theirs.
   Please look at: 0x0049B8D0 rests on the changed comdat_cmp.py (its copy in 0x00F2D6E0 is IDENTICAL now); one PK_DEBT line (0x00485FE8, unreferenced, emitter 0x00B33390). 0x005A94BD stays as at HEAD.
   The repair for 0x008C5A50 (old witness 0x008DA2E0) is in B_GETSUBDEF_1, which is building.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_MORPHS, 21 rows, 22 tracker moves, no header edit, four Option S rows on 0x0071DE80. Full gate PASS at 49b94083e8, kit_tests 21 rows, 0 not PASS.
+  B's separate review on current FullDecomp (b7a3c6f181): 21 of 21 rows recompiled, all MATCH or RELOCATION_MATCH, no differing copy of a home in any of them.
+  Please look at: 0x005BA48A and 0x006CABA0 turn from strong to pick-any (one differing copy at HEAD in 0x00BEEDA0, not referred to, after the home: DIFFCOPY_OK.txt); two table lines that repeat another one apart from the ?A0x digits are left out (README, "Table lines").
