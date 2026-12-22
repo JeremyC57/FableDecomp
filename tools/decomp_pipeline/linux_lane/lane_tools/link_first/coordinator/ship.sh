@@ -1,0 +1,46 @@
+#!/bin/bash
+# ship.sh KIT PENDING_DIR TAG "queue commit subject" [force]: kitcheck + new-local-model check, then commit_kit_wt + queue (QK_PLAN=LF).
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; K=$1; D=$2; T=$3; SUBJ=$4; MODE=$5; KD=$S/codex_review/kits/$K
+case "$D" in rebuild/candidates/manual/pending/*) ;; *) echo "REFUSED: PENDING_DIR must start with rebuild/candidates/manual/pending/ (got $D)"; exit 1;; esac
+out=$(bash $S/kitcheck.sh $K 2>&1); echo "$out" | grep -v '^[<>]' | grep -vE '^[0-9a-f]+[acd][0-9,]+$' | head -12 | cut -c1-180
+bad=0
+if echo "$out" | grep -q "gates_pass: 1"; then ONE=; elif grep -q "KIT_${K^^}_PRECHECK_PASS" $KD/logs/precheck.log 2>/dev/null; then ONE=1; echo "ONE_GATE kit: pre-check passed; the full gate runs at landing"; tail -1 $KD/logs/kit_tests.log 2>/dev/null | grep -q "^KIT_TESTS .* 0 not PASS" || { echo "STOP: no clean logs/kit_tests.log (run kit_tests.py)"; bad=1; }   # owner 2026-12-21
+else echo "STOP: neither GATES_PASS nor PRECHECK_PASS"; bad=1; fi
+echo "$out" | grep -qE "STALE|^BAD |^SCRATCH |^ASM\? " && { echo "STOP: stale/bad/scratch/asm"; bad=1; }
+# new local class models (struct/class definitions with a body) not present in HEAD
+cd /home/user/FableDecomp; git fetch -q origin FullDecomp
+bad=${bad:-0}
+for f in $(cd $KD/stage && find rebuild/src -name '*.cpp' 2>/dev/null); do
+  new=$(grep -oE '^\s*(struct|class) [A-Za-z_][A-Za-z0-9_]*\s*(:[^{;]*)?\{' $KD/stage/$f | sed -E 's/^\s*(struct|class) ([A-Za-z0-9_]+).*/\2/' | sort -u)
+  old=$(git show FETCH_HEAD:$f 2>/dev/null | grep -oE '^\s*(struct|class) [A-Za-z_][A-Za-z0-9_]*\s*(:[^{;]*)?\{' | sed -E 's/^\s*(struct|class) ([A-Za-z0-9_]+).*/\2/' | sort -u)
+  add=$(comm -23 <(echo "$new") <(echo "$old") | grep -v '^$'); [ -n "$add" ] && { echo "NEW LOCAL MODEL in $f: $(echo $add)"; NEWMODELS="$NEWMODELS $add"; for c in $add; do h=$(ls rebuild/include/engine/$c.h rebuild/include/engine/*_$c.h 2>/dev/null | head -1); [ -n "$h" ] && { if [ -n "$SHIP_HDRMODEL_OK" ] && grep -qP "^[0-9a-fA-Fx]+\t$c\t" $KD/LOCAL_MODEL_CLEANUP.tsv 2>/dev/null; then echo "  ^ owner cleanup exception (LOCAL_MODEL_CLEANUP.tsv lists $c)"; else echo "  ^ STOP: shared header $h exists for $c"; bad=1; fi; }; done; }
+done
+# rule 3 home-change kits: every new-self definer must be an identical pick-any copy, and the README lists the homes
+if grep -iE "rule 3 pilot|pick-any home|address-of scaffolding|Option S thin|home change" $KD/README.md | grep -viqE "not rule 3|not a home change|no home change|not a rule 3|home changes?[.:]?\*{0,2} *none"; then
+  ns=$(grep -h "new-self check" $KD/logs/land_check.log | tail -1)
+  echo "RULE3 KIT: ${ns:0:200}"
+  [ -n "$ONE" ] || echo "$ns" | grep -qE "([0-9]+) define the self: \1 identical pick-any copies, 0 T3" || echo "$ns" | grep -qE " 0 define the self" || { echo "STOP: rule 3 kit whose step 6b new-self definers are not all identical pick-any copies"; bad=1; }
+  grep -qiE "home( change)?s?.{0,80}(0x)?[0-9A-Fa-f]{8}|(each|the|[a-z]+) (rows?|selfs?|selves) becomes? the pick-any homes?" $KD/README.md || { echo "STOP: rule 3 kit README does not list its home(s)"; bad=1; }
+  grep -qiE "gthin|deleting destructor home" $KD/README.md && echo "NOTE: gthin shape: only the 5-home mini-pilot is allowed until main rules"
+fi
+# every kit: a new self with a differing (non-identical) definer must be explained to main before it lands
+ns2=$(grep -h "new-self check" $KD/logs/land_check.log | tail -1)
+if echo "$ns2" | grep -qE "([0-9]+) define the self: ([0-9]+) identical"; then
+  set -- $(echo "$ns2" | sed -E 's/.* ([0-9]+) define the self: ([0-9]+) identical.*/\1 \2/')
+  [ "$1" != "$2" ] && { echo "STOP: 6b reads $1 definers of the new self but only $2 identical; read OUTSIDE_COPIES / COMDAT_CMP before queueing (override SHIP_DIFFCOPY_OK=1 after review)"; [ -z "$SHIP_DIFFCOPY_OK" ] && bad=1; }
+fi
+dup=$(echo "$NEWMODELS" | tr ' ' '\n' | grep -v '^$' | sort | uniq -d)
+if [ -n "$dup" ]; then
+  # owner 2026-12-21 (EXTRA_RULES, after the FZ2 review): template-instance generator rows may carry their binder's row-local models, marked for cleanup; two instances of one family then share a model
+  if [ -n "$SHIP_TINST_OK" ] && [ -s $KD/LOCAL_MODEL_CLEANUP.tsv ] && grep -q "FZ2 template-instance" $KD/README.md; then echo "NOTE: template-instance kit, models carried in two or more files: $(echo $dup)" | cut -c1-300
+  else echo "STOP: the same class is modelled locally in two or more files: $(echo $dup) (one shared model, or a guarded opt-in)"; bad=1; fi
+fi
+[ -n "$(echo $NEWMODELS)" ] && [ -z "$SHIP_LOCALMODEL_OK" ] && { echo "STOP: new row-local class models ($(echo $NEWMODELS)); check each against rebuild/include (a view of a class that has a header, e.g. XNative over CX, is not allowed) then override SHIP_LOCALMODEL_OK=1"; bad=1; }
+# a generated link-only name is refused where the retail class table and a PDB give the real one (slot_name_check.py; no force)
+if grep -q 'generated:link-only' $KD/DESCRIPTIVE.tsv 2>/dev/null; then
+  FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe" python3 $S/lfc/slot_name_check.py $KD | cut -c1-240; [ ${PIPESTATUS[0]} = 0 ] || { echo "STOP: slot_name_check"; exit 1; }
+fi
+[ $bad = 1 ] && [ "$MODE" != force ] && exit 1
+[ "$MODE" = dry ] && exit 0
+[ -n "$ONE" ] && echo "pre-checked by the builder; full gate at landing" > $KD/ONE_GATE
+export QK_PLAN=LF; bash $S/commit_kit_wt.sh $K $D $T "$SUBJ" 2>&1 | tail -2
