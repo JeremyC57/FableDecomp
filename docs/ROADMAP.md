@@ -21,12 +21,13 @@ cover 10,457 of them; 5,551 remain. "Build-only" = a generated link input; no ro
 | 6 | Virtual-table slots with a placeholder name | 1,287 after the alias table | read the slot's address from the retail table (`vft_alias.py` does the classes it can match) | yes | nobody |
 | 7 | Functions named only by compiler-made code (deleting destructors 759, tables 658, other helpers 446, static start-up 50) | 1,913 | read the call targets from the retail bytes of that code | yes | nobody |
 | 8 | File-private names used from another file | 125 after the alias table; 121 have no definition, mostly data | with 5 | yes | nobody |
-| 9 | System libraries | 310 imports, 162 C runtime names | import libraries for the 16 DLLs in retail's import table (make them from that table), VC7.1 `msvcrt.lib` / `msvcprt.lib` (on disk). `__imp__GetLocalTime@4`, `__imp__CrtOnExit` and `basic_string::c_str` are not in retail's import table: check the rows that use them | yes | nobody |
+| 9 | System libraries | **done 2026-12-22**: 463 of 482 names resolve (306 of 310 imports, 148 of 162 C runtime names, 9 of 10 others); 14 of the 19 refused are vendor code or wrong rows | `lane_tools/link_first/gen/` (import libraries from retail's table, checked both ways; a test link gives exactly retail's 422 imports). Wrong rows it found: `link_first/LINK_ROWBUGS.tsv` | yes | A |
 | 10 | Start-up and the rest of the file | - | entry point 0x00401067 and the C runtime start-up, order of the static constructors, resources (`.rsrc`: icon, version, two named types), what the 138 KB `_PDATA` section holds | partly | nobody |
 
 - No referenced function lacks code any more (5 on 12-19).
 - Naming moves rows 1 to 3 only. Rows 4 to 10 hardly changed between 12-19 and 12-22, because no kit works on them.
-- [ ] Generators for 5, 6, 7 and 9, each checked against retail addresses. Needs the owner's go-ahead.
+- [ ] Generators for 5, 6, 7 and 9, each checked against retail addresses (owner go-ahead 2026-12-22). 9 is done; 6 and 7 next, then 5 and 8.
+- [ ] Fix the wrong rows of `rebuild/candidates/manual/naming/link_first/LINK_ROWBUGS.tsv` (the linker does not report most of them).
 - [ ] First complete link: rows 1 and 5 to 9 from generated inputs, duplicates by keeping the home copy.
 - [ ] Row 10, then the first start of the linked game.
 - [ ] Rows 2, 3 and 4 to zero, so that the link needs no generated names.

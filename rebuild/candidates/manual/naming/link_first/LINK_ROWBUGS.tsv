@@ -1,0 +1,15 @@
+row	name in the object	retail	note
+0055d180	GetLocalTime	KERNEL32 GetSystemTime (slot 0x0143FE18)	the row calls the wrong Windows function: retail takes UTC time
+00401296	CrtOnExit	MSVCR71 _onexit (__imp___onexit)	made-up import name; the row is msvcrt.lib(atonexit.obj). _DAT_0143e9a0 / _DAT_0143e990 are ___onexitbegin / ___onexitend
+004012ce	___rtc_iaa	msvcrt.lib(initsect.obj): the reference is ___rtc_iaa+4	the row starts the table 4 bytes too high
+00401312	___rtc_taa	msvcrt.lib(initsect.obj): the reference is ___rtc_taa+4	the row starts the table 4 bytes too high
+00c0ce50	strstr	MSVCR71 _mbsstr (slot 0x0143FFDC), 3 uses	multibyte build of CString::Replace
+00ab3810	??0exception@@QAE@ABQBD@Z, ?what@exception@@UBEPBDXZ	not imported by retail	extra copies of the exception class from the C++ runtime headers
+00ca6f90	timeSetEvent	calls 0x00CB0C10 (CompatibleTimeSetEvent), not the WINMM thunk 0x00F3FE0A	0x00CB0C10 is landed under the name of the import thunk
+00c16f00	operator new, operator delete (2)	operator new[] 0x00BFEB22, operator delete[] 0x00BFEB1C	object 00c174a0
+01215a30	operator delete	operator delete[] 0x00BFEB1C	EH clean-up code in object 00c48f80
+012160a0	operator delete	0x00C33100	EH clean-up code in object 00c4d340: the class has its own operator delete
+00c3c840	operator delete	0x00C3C370	copy in object 00c56370: the class has its own operator delete
+00c59250	operator delete	0x00C3C370	copy in object 00c591f0: the class has its own operator delete
+0092e3e0	-	bytes differ from retail at +3 in the copy of object 0092e7e0	a wrong extra copy
+00c13840 00c138f0 00c28870	basic_string::c_str import	not imported by retail	extra copies of logic_error::what that differ from 0x00C109A0; the sources at HEAD no longer mention it, only to confirm
