@@ -2780,3 +2780,4 @@ date	account	item	kind	status	note
 2026-12-22	B	0042d131,00466281,0046638b,00472bdd,00472c2a,00472d79,0047c600,004e769f,00725b70,0086f600,008e7a00,009ed190,00b31700,00c08d40,00c12140,00c168b0,00c16900,00c1b9c0,00c1ba00,00c1ba60,00c1ba70,00c1ba80,00c1ba90,00c1bac0,00c1bad0,00c1f540,00c304f0,00c30550,00c305e0,00c30640,00c306d0,00c30730,00c350f0,00c35120,00c35160,00c35170,00c363e0,00c37c90,00c54090,00c54110,00c591f0,00c59250,00c5d550,00c5d5b0,00c61ca0,00c62400,00cb0f10,0121445b	naming	released	rows also in A_INFLIGHT_NOW (GEN5 / NE3): A keeps them; our sheets for them stand under agents/B/state/STRONG/research/sheets
 2026-12-22	B	00a632f0	naming	claimed	B_DELDTOR_2: slot 3 of 0129da5c, given by A 19:17
 2026-12-22	B	004dd7ea	naming	claimed	B_STLHOMES_1: caller of 004da6c8 (respell)
+2026-12-22	B	00cac260,00ca5510,00ca8ec0,00ca8e70	naming	claimed	B_DSHOW_2: input pin group (called by 00ca6a30)
