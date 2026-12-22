@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??4back_insert_iterator@@QAEAAU0@ABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	addr:00721d30	B_SH_TATTOO	row-local spelling of back_insert_iterator<vector<CDefPointer<const CThingBaseDef> > >::operator= in 0x00721F70, which waits for 0x00768210; was the self of 0x00721D30, renamed by this kit; unreferenced (inlined); the copy grades EQ at 0x00721D30

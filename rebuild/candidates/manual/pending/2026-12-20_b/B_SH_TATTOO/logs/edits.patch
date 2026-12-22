@@ -1,0 +1,2883 @@
+diff --git a/rebuild/include/engine/CTCInventoryItem.h b/rebuild/include/engine/CTCInventoryItem.h
+index 6fe775481c..fcc580da25 100644
+--- a/rebuild/include/engine/CTCInventoryItem.h
++++ b/rebuild/include/engine/CTCInventoryItem.h
+@@ -291,6 +291,12 @@ public:
+     // lookup); out of line at 0x005D9430. Needs FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS. Declaration only; no layout change.
+     CDefPointer<const CHairCardDef> GetHairCardDef() const;                                // 0x005D9430
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYITEM_INSTANCE_TATTOOCARDDEF
++    // Nested opt-in (row 0x005D93B0): Ego_r.pdb / FableWin.pdb ?GetTattooCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCTattooDef@@@@XZ,
++    // the instance twin of the static lookup above, as GetHairCardDef() const. Needs FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS. Declaration only;
++    // no layout change.
++    CDefPointer<const CTattooDef> GetTattooCardDef() const;                                // 0x005D93B0
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYITEM_PDEF
+     // Nested opt-in (agentFAM06, row 0x004DC600 ~CTCInventoryItem): Ego_r.pdb's member type, CDefPointer<const CInventoryItemDef>
+     // PDef (+0x0C), whose release the compiler-generated ??1CTCInventoryItem@@UAE@XZ expands before `jmp ~CTCBase`. Needs
+diff --git a/rebuild/include/engine/CTattooDef.h b/rebuild/include/engine/CTattooDef.h
+index daea63b96d..945a2bc2a2 100644
+--- a/rebuild/include/engine/CTattooDef.h
++++ b/rebuild/include/engine/CTattooDef.h
+@@ -46,6 +46,11 @@ public:
+     float         Goodstrength;                                          // +0x5c
+     bool IsConflicting(const CTattooDef& other) const;                   // 0x0059B679
+ #endif
++#ifdef FABLE_RETAIL_CTATTOODEF_COPYCUSTOMTATTOO
++    // Nested opt-in (row 0x0071C360 CTCHeroMorph::InitialiseCustomTattoos): ?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ (the landed row
++    // 0x0071B840). Declaration only; no layout change.
++    bool CopyCustomTattooToUserDir() const;                              // 0x0071B840
++#endif
+ #ifdef FABLE_RETAIL_CTATTOODEF_TYPEBALANCED
+     // Nested opt-in (chunk 2036, row 0x005841F9 CTCInventory::GetItemDescription): Ego_r.pdb
+     // ?GetTypeBalancedAttractiveness / Scariness / Goodstrength@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@..@Z,
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ApplyTattooCard_005ad305.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ApplyTattooCard_005ad305.cpp
+index ec7af37235..f8f0835671 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ApplyTattooCard_005ad305.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ApplyTattooCard_005ad305.cpp
+@@ -18,7 +18,18 @@
+ //   each tattoo def handle in a callee-saved (ebx) for its Permanent test and release (`mov ebx,[ebp-4]` once, `dec [ebx+4]`) and the zero
+ //   constant out of ebx -- the "three-way allocation cycle" the local-model draft was parked on. The second loop is the same
+ //   `count < tattoos_backup.size()` index loop; VC7.1 makes it the count-down pointer walk retail has.
++// B_SH_TATTOO (2026-12-22): the copies this file shows of the Tattoos vector helpers take the bodies of their size-mode homes (engine/CTCHeroMorph_SerialiseOwners.h).
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -98,6 +109,12 @@
+ #include "engine/CTCAppearanceMorphBase.h"
+ #include "engine/CDisplayEngine.h"
+ #include "stlport/fable_map.h"
++// The copies this file shows of the Tattoos vector helpers take the bodies of their size-mode homes.
++#pragma optimize("", on)
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#include "engine/CTCHeroMorph_SerialiseOwners.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ 
+ void CTCInventoryTrade::ApplyTattooCard(long tattoo_card_def_index)
+ {
+@@ -138,4 +155,4 @@ void CTCInventoryTrade::ApplyTattooCard(long tattoo_card_def_index)
+             ptc_morph->UploadTextureMorphsToEngine(CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine(), &Textures, false, 0.0f);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCTattooDef_005b1efc.cpp b/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCTattooDef_005b1efc.cpp
+index e0d3fc6252..68afe4aa7c 100644
+--- a/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCTattooDef_005b1efc.cpp
++++ b/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCTattooDef_005b1efc.cpp
+@@ -19,35 +19,28 @@
+ //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+ //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+-#pragma optimize("s", on)
+-
+-#include "fable_string.h"
++// B_SH_TATTOO (2026-12-22): the row-local models are replaced by the shared headers; the body is the size-mode GetSubDef<CTattooDef> of engine/CDefinitionManager.h, kept by taking its address (strong becomes pick-any, bytes unchanged).
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CSubDefClassBase.h"
+-#include "engine/CDefPointer.h"
+-
+-class CTattooDef : public CSubDefClassBase {                    // RTTI .?AVCTattooDef@@ : CSubDefClassBase
+-public:
+-    static CCharString __fastcall StatGetTypeName() { return CCharString("CTattooDef", -1); }   // ?StatGetTypeName@CTattooDef@@SI?AVCCharString@@XZ (inline)
+-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CTattooDef@@UAEXAAVCPersistContext@@@Z
+-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CTattooDef@@UAEXPBVCDefClassBase@@@Z
+-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CTattooDef@@UAEKXZ
+-};
+-
+-class CDefinitionManager {
+-    friend class CDefClassBase;
+-protected:
+-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#include "fable_string.h"
++#include "engine/CTattooDef.h"
++#include "engine/CDefinitionManager.h"
+ 
+-template <>
+-bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
++// Taking the member's address keeps this pick-any copy; the shared header holds the body.
++namespace {
++bool (CDefClassBase::* ReferenceGetSubDefCTattooDef())(CDefPointer<const CTattooDef>*) const
+ {
+-    const CSubDefInfo* info = GetPSubDefInfo(CTattooDef::StatGetTypeName());
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
++    return &CDefClassBase::GetSubDef<CTattooDef>;
++}
+ }
+diff --git a/rebuild/src/compiled/00/5b/global_UninitFillNIVCountedPointer005b149f_005b149f.cpp b/rebuild/src/compiled/00/5b/global_UninitFillNIVCountedPointer005b149f_005b149f.cpp
+index 89eeaf424a..511334a088 100644
+--- a/rebuild/src/compiled/00/5b/global_UninitFillNIVCountedPointer005b149f_005b149f.cpp
++++ b/rebuild/src/compiled/00/5b/global_UninitFillNIVCountedPointer005b149f_005b149f.cpp
+@@ -1,5 +1,5 @@
+ // _global::UninitFillN_IVCountedPointer_005b149f(SIVCountedPointer_005b149f* first, unsigned int n, const SIVCountedPointer_005b149f& x, const __false_type&) -- STLport __uninitialized_fill_n<CIVCountedPointer<T>*> in a size-optimised TU: copy-construct n intrusive counted pointers (add-ref each), return first + n
+-// Leaf: UninitFillN_IVCountedPointer_005b149f
++// Leaf: ??$__uninitialized_fill_n@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B149F, length 36 bytes, `ret 8`.
+ // Callers: one site, 0x005B32EA in the vector reallocate-and-copy helper 0x005B3275 (catalog "Tattoo_ReallocateAndCopy";
+ //   `push &tag ; push &x ; mov ecx,first ; call`). Both functions start at unaligned addresses: a size-optimised TU.
+@@ -10,25 +10,14 @@
+ //   n in edx -> ecx counted down, &x and the tag reference on the stack). Under `#pragma optimize("s", on)` no callee-saved
+ //   register is opened, so &x is re-read from its argument slot every iteration (`mov edx,[esp+4] ; mov edx,[edx]`) and
+ //   the loop head is not aligned; the pointer's user copy constructor adds the reference; placement-new null test.
++// B_SH_TATTOO (2026-12-22): renamed to std::__uninitialized_fill_n over CDefPointer<const CThingBaseDef> and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+ #pragma optimize("s", on)
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+-
+-struct SRefCounted_005b149f {                   // intrusively counted pointee
+-    void* __vftable;                            // +0x00
+-    long  RefCount;                             // +0x04
+-};
+-
+-struct SIVCountedPointer_005b149f {             // CIVCountedPointer<T>, 4 bytes
+-    SRefCounted_005b149f* P;
+-    SIVCountedPointer_005b149f(const SIVCountedPointer_005b149f& x) : P(x.P) { if (P) ++P->RefCount; }
+-};
+-
+-SIVCountedPointer_005b149f* __fastcall UninitFillN_IVCountedPointer_005b149f(SIVCountedPointer_005b149f* first, unsigned int n, const SIVCountedPointer_005b149f& x, const __false_type&)
+-{
+-    SIVCountedPointer_005b149f* cur = first;
+-    for (; n > 0; --n, ++cur)
+-        new (cur) SIVCountedPointer_005b149f(x);
+-    return cur;
+-}
+\ No newline at end of file
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CThingBaseDef;
++template CDefPointer<const CThingBaseDef>* __fastcall std::__uninitialized_fill_n(CDefPointer<const CThingBaseDef>*, unsigned int, const CDefPointer<const CThingBaseDef>&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/5b/std_uninitializedcopy_005b1479.cpp b/rebuild/src/compiled/00/5b/std_uninitializedcopy_005b1479.cpp
+index a1a9a9062b..1dceb88454 100644
+--- a/rebuild/src/compiled/00/5b/std_uninitializedcopy_005b1479.cpp
++++ b/rebuild/src/compiled/00/5b/std_uninitializedcopy_005b1479.cpp
+@@ -1,39 +1,18 @@
+ // std::__uninitialized_copy(CDefPointer<const CThingBaseDef>* first, CDefPointer<const CThingBaseDef>* last, CDefPointer<const CThingBaseDef>* result, const __false_type&) -- copy-construct add-ref'd def pointers into raw storage, return the end
+-// Leaf: ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABU__false_type@0@@Z
++// Leaf: ??$__uninitialized_copy@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B1479, 38 bytes, `__fastcall` (first ecx, last edx, result and the tag on the stack), `ret 8`.
+ // Identity (proven): bound ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@@std@@... from the landed vector<CDefPointer<const CThingBaseDef> >::_M_fill_insert 0x0076B950; its other caller is the landed vector<CDefPointer<const CThingBaseDef> >::_M_insert_overflow 0x005B3275 (mutable prefix / suffix ranges).
+ // Shape (family M151, representative 0x005B1479): STLport `for (; first != last; ++first, ++cur) _Construct(&*cur, *first);`
+ //   -- the placement-new null test, then CDefPointer's copy (store, null test, `inc [obj+4]`); the element model is the landed
+ //   uninitialized_fill_n<CDefPointer<const CThingBaseDef>*> 0x007688B0's. Size TU (no loop alignment).
+-#include "fable_compiler.h"
++// B_SH_TATTOO (2026-12-22): compiled from the shared STLport header as an explicit instantiation (name and bytes unchanged); the row-local models the notes above mention are gone.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+ #pragma optimize("s", on)
+-inline void* operator new(unsigned int, void* p) { return p; }
+-class CDefPointeeBase {                                     // counted def object: vptr, reference count at +4
+-public:
+-    virtual void v00();
+-    virtual void Destroy();                                 // slot 1
+-    long m_refCount;                                        // +0x04
+-};
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
+ class CThingBaseDef;
+-template <class T> class CDefPointer {
+-public:
+-    CDefPointeeBase* Object;                                // +0x00 (Ego_r.pdb)
+-    CDefPointer(const CDefPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->m_refCount;
+-    }
+-};
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-}
+-template CDefPointer<const CThingBaseDef>* __fastcall std::__uninitialized_copy(CDefPointer<const CThingBaseDef>*, CDefPointer<const CThingBaseDef>*, CDefPointer<const CThingBaseDef>*, const std::__false_type&);
+\ No newline at end of file
++template CDefPointer<const CThingBaseDef>* __fastcall std::__uninitialized_copy(CDefPointer<const CThingBaseDef>*, CDefPointer<const CThingBaseDef>*, CDefPointer<const CThingBaseDef>*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_Mclear_005b31ec.cpp b/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_Mclear_005b31ec.cpp
+index b9fb6d1333..4693f93a08 100644
+--- a/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_Mclear_005b31ec.cpp
++++ b/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_Mclear_005b31ec.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<CDefPointer<const CThingBaseDef> >::_M_clear() -- STLport: destroy [start, finish), then release the block
+-// Leaf: ?_M_clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@
++// Leaf: ?_M_clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B31EC, 35 bytes, thiscall `ret`: `__destroy_aux(start, finish, __false_type())`
+ //   (0x005B26E9, `__fastcall` -- ecx = first, edx = last, the empty tag by reference in the high byte of the `push ecx`
+ //   slot, `lea eax,[esp+7]`), then `if (start) free(start)` (0x00BFEA14).
+@@ -12,57 +12,14 @@
+ //   _M_end_of_storage._M_data - _M_start); }` with _Destroy -> __destroy_aux(.., __false_type) and the null-tested
+ //   deallocate inline (`__forceinline` _Destroy: the size TU otherwise keeps it out of line). The tag has a user-declared
+ //   constructor (no zero-fill of the temporary).
+-#include "fable_compiler.h"
++// B_SH_TATTOO (2026-12-22): the row-local vector model is gone; the row is the explicit instantiation of the shared STLport _M_clear (protected, with the allocator), as 0x005B3275 binds it. Bytes unchanged.
+ #pragma optimize("s", on)
+-
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
+ class CThingBaseDef;
+-class CDefPointeeBase;
+-
+-template <class T> class CDefPointer {
+-public:
+-    CDefPointeeBase* Object;                       // +0x00 (Ego_r.pdb)
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x005B26E9
+-
+-template <class _ForwardIterator>
+-FABLE_FORCEINLINE void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-template <class _Tp> class allocator {
+-public:
+-    void deallocate(_Tp* __p, unsigned int) { if (__p) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> class vector {
+-public:
+-    typedef _Tp* pointer;
+-    pointer _M_start;                                                   // +0x00
+-    pointer _M_finish;                                                  // +0x04
+-    _STLP_alloc_proxy<pointer, _Tp, allocator<_Tp> > _M_end_of_storage; // +0x08
+-    void _M_clear();
+-};
+-
+-template <class _Tp>
+-void vector<_Tp>::_M_clear()
+-{
+-    _Destroy(_M_start, _M_finish);
+-    _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-}
+ 
+-template void vector<CDefPointer<const CThingBaseDef> >::_M_clear();
+-}
++template void std::vector<CDefPointer<const CThingBaseDef> >::_M_clear();
+diff --git a/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_Minsertoverflow_005b3275.cpp b/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_Minsertoverflow_005b3275.cpp
+index d4a05a0e5e..ec3ea8e1e9 100644
+--- a/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_Minsertoverflow_005b3275.cpp
++++ b/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_Minsertoverflow_005b3275.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<CDefPointer<const CThingBaseDef> >::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, unsigned int fill_len, bool atend) -- grow the thing-def pointer vector and insert fill_len add-ref'd copies of x
+-// Leaf: ?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@
++// Leaf: ?_M_insert_overflow@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B3275, 176 bytes, `ret 14h`.
+ // Element: CDefPointer<const CThingBaseDef> (4 bytes, Ego_r.pdb `CDefPointeeBase* Object`; the copy ctor adds a reference
+ // at pointee + 4 inline, the destructor is out of line).
+@@ -20,114 +20,16 @@
+ // empty tag lives in the high byte of the `atend` slot (`lea eax,[ebp+1Bh]`, same-TU helper bodies below).
+ // Shape: frame-pointer size TU: `optimize("s", on)`; the copy ctor is `__forceinline` (the size TU
+ // otherwise calls it out of line from `_Copy_Construct`, and the register choice flips: 172 v 176).
+-#include "fable_compiler.h"
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// B_SH_TATTOO (2026-12-22): renamed to vector<CDefPointer<const CThingBaseDef> >::_M_insert_overflow and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-#include <new>
+-
+-extern "C" void* __cdecl malloc(size_t size);       // 0x00BFEA0E
+-
+-class CDefPointeeBase { public:                             // counted def object: vptr, reference count at +4
+-    virtual void v00();
+-    virtual void Destroy();                          // slot 1
+-    long m_refCount;                                 // +0x04
+-};
+-
+-class CThingBaseDef;                                // a class in Ego_r.pdb; the repo's engine headers spell defs `struct`
+-
+-template <class T> class CDefPointer {
+-public:
+-    CDefPointeeBase* Object;                         // +0x00 (Ego_r.pdb)
+-    FABLE_FORCEINLINE CDefPointer(const CDefPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->m_refCount;
+-    }
+-    ~CDefPointer();                                  // out of line (0x005B1B5E is its scalar deleting destructor)
+-};
+-
+-typedef CDefPointer<const CThingBaseDef> CThingDefPointer;
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-// Same-TU stand-ins for the out-of-line helpers (their STLport bodies, tags unnamed and untouched): with them
+-// visible VC7.1 homes every empty tag over the dead `atend` byte, as retail.
+-#pragma auto_inline(off)
+-CThingDefPointer* __fastcall __uninitialized_copy(const CThingDefPointer* __first, const CThingDefPointer* __last,
+-                                                   CThingDefPointer* __result, const __false_type&)  // 0x005B1479
+-{
+-    CThingDefPointer* __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        new (__cur) CThingDefPointer(*__first);
+-    return __cur;
+-}
+-CThingDefPointer* __fastcall __uninitialized_fill_n(CThingDefPointer* __first, size_t __n, const CThingDefPointer& __x,
+-                                                     const __false_type&)                             // 0x005B149F
+-{
+-    for (; __n > 0; --__n, ++__first)
+-        new (__first) CThingDefPointer(__x);
+-    return __first;
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Tp> FABLE_FORCEINLINE const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _T1, class _T2> FABLE_FORCEINLINE void _Copy_Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp> struct allocator {
+-    FABLE_FORCEINLINE _Tp* allocate(size_t __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> class vector {
+-public:
+-    typedef _Tp* pointer;
+-    _Tp*                                                _M_start;             // +0x00
+-    _Tp*                                                _M_finish;            // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, allocator<_Tp> >       _M_end_of_storage;    // +0x08
+-    size_t size() const { return size_t(_M_finish - _M_start); }
+-    void _M_clear();                                                          // 0x005B31EC
+-    FABLE_FORCEINLINE void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        _M_start = __s;
+-        _M_finish = __f;
+-        _M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_t __fill_len,
+-                            bool __atend = false);
+-};
+-
+-template <class _Tp>
+-void vector<_Tp>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_t __fill_len,
+-                                     bool __atend)
+-{
+-    const size_t __old_size = size();
+-    const size_t __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    pointer __new_start = _M_end_of_storage.allocate(__len);
+-    pointer __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(_M_start, __position, __new_start, __false_type());
+-    if (__fill_len == 1) {
+-        _Copy_Construct(__new_finish, __x);
+-        ++__new_finish;
+-    }
+-    else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        __new_finish = __uninitialized_copy(__position, _M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-
+-template void vector<CThingDefPointer>::_M_insert_overflow(CThingDefPointer*, const CThingDefPointer&, const __false_type&,
+-                                                            size_t, bool);
+-
+-}
+\ No newline at end of file
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CThingBaseDef;
++template void std::vector<CDefPointer<const CThingBaseDef> >::_M_insert_overflow(CDefPointer<const CThingBaseDef>*, const CDefPointer<const CThingBaseDef>&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_pushback_005b3325.cpp b/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_pushback_005b3325.cpp
+index d6353531dc..f91891dfdf 100644
+--- a/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_pushback_005b3325.cpp
++++ b/rebuild/src/compiled/00/5b/stdvectorCDefPointerconstCThingBaseDef_pushback_005b3325.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<CDefPointer<const CThingBaseDef> >::push_back(const CDefPointer<const CThingBaseDef>& x) -- STLport push_back of a counted def pointer: copy-construct it in place at _M_finish (add-ref the def) when there is room, else grow through _M_insert_overflow
+-// Leaf: ?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@
++// Leaf: ?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+ // Retail: Fable.exe @ 0x005B3325, 56 bytes, `ret 4` (thiscall). Callers: CTCInventoryTrade::ApplyTattooCard 0x005AD39D and
+ // CTCHeroMorph::AddTattoo(long) 0x0071DA3A / 0x0071DB84 (landed 0x0071DA70 names this push_back on its Tattoos vector).
+ // Identity (correction of the earlier CDefPointer<const CTattooDef> attribution): CTCHeroMorph::Tattoos is
+@@ -16,50 +16,17 @@
+ // edx,edx`), the inline CDefPointer copy constructor stores the object before its own null test and add-refs the def's count
+ // at +4 (`inc dword ptr [eax+4]`); the empty __false_type temporary is homed in the dead high byte of x's slot ([ebp+0Bh]).
+ // STLport's inline _Construct must be `__forceinline` in this size TU (plain `inline` is called out of line: 55 v 56).
+-#include "fable_compiler.h"
++// B_SH_TATTOO (2026-12-22): compiled from the shared STLport header as an explicit instantiation (name and bytes unchanged); the row-local models the notes above mention are gone.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+ #pragma optimize("s", on)
+-#include <stddef.h>
+-class CThingBaseDef;                                 // the element's pointee (only named here; a class in Ego_r.pdb)
+-inline void* operator new(size_t, void* p) { return p; }
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy() const;                         // slot 1
+-    mutable long m_refCount;                              // +0x04
+-};
+-template <class T> class CDefPointer { public:                 // CDefPointer<const T>: the pointee seen through its counted base
+-    CDefPointeeBase* Object;                            //   (the engine headers' `CDefPointeeBase* PDef_Object` convention)
+-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->m_refCount; }
+-};
+-namespace std {
+-struct __false_type { __false_type() {} };
+-template <class T> class allocator {
+-public:
+-    allocator() {}
+-};
+-template <class Value, class Tp, class MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public MaybeReboundAlloc {
+-public:
+-    Value _M_data;
+-};
+-template <class T1, class T2> FABLE_FORCEINLINE void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-template <class T, class Alloc = allocator<T> >
+-class vector {
+-public:
+-    typedef T* iterator;
+-    typedef size_t size_type;
+-    T* _M_start;                                          // +0x00
+-    T* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<T*, T, Alloc> _M_end_of_storage;    // +0x08
+-    void _M_insert_overflow(iterator pos, const T& x, const __false_type&, size_type fill_len, bool atend);   // 0x005B3275
+-    void push_back(const T& x)
+-    {
+-        if (_M_finish != _M_end_of_storage._M_data) {
+-            _Construct(_M_finish, x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
+-    }
+-};
+-}
+-template void std::vector<CDefPointer<const CThingBaseDef> >::push_back(const CDefPointer<const CThingBaseDef>&);
+\ No newline at end of file
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CThingBaseDef;
++template void std::vector<CDefPointer<const CThingBaseDef> >::push_back(const CDefPointer<const CThingBaseDef>&);
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTattooCardDef_005d93b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTattooCardDef_005d93b0.cpp
+index 31a08ce53f..a5de33a4df 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTattooCardDef_005d93b0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTattooCardDef_005d93b0.cpp
+@@ -12,61 +12,40 @@
+ // Shape: a CDefPointer copy of the thing's def (the copy constructor's null test is shared with `if (def)`),
+ // a null out-pointer local filled by GetSubDef, `return out` (the result copy's addref and the local's
+ // release fold into `inc edx ; mov eax,edx ; dec eax`), else `return CDefPointer()`; the def copy is released last.
+-struct CDefBase {
+-    virtual void v00();
+-    virtual void Destroy();                // slot 1
+-    long m_count;                          // +4
+-    void Release()
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-};
+-
+-class CTattooDef;
+-template <class T> class CDefPointer { public:        // CDefPointer<const CTattooDef>; the def is reached through CDefBase
+-    CDefBase* m_p;
+-    CDefPointer() : m_p(0) { }
+-    CDefPointer(CDefBase* p) : m_p(p) { if (m_p) ++m_p->m_count; }
+-    CDefPointer(const CDefPointer& other) : m_p(other.m_p) { if (m_p) ++m_p->m_count; }
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->Release();
+-    }
+-    operator bool() const { return m_p != 0; }
+-};
+-
+-class CDefClassBase : public CDefBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1EFC GetSubDef<CTattooDef> (Ego_r.pdb member template)
+-};
+-
+-class CThing { public:
+-    unsigned char  _pad00[0x70];
+-    CDefClassBase* m_pDef;                 // +0x70 (retail; CDefPointer<CThingDef>)
+-};
+-
+-class CTCInventoryItem { public:
+-    void*   __vftable;                     // +0x00
+-    CThing* m_pThing;                      // +0x04
+-    CDefPointer<const CTattooDef> GetTattooCardDef() const;
+-};
+-
+-#pragma auto_inline(off)
+-template <> bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const   // same-TU stand-in for 0x005B1EFC: fills only the out-pointer
+-{
+-    out->m_p = const_cast<CDefClassBase*>(this);
+-    return true;
+-}
+-#pragma auto_inline(on)
++// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005B1EFC is called with its real body.
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS
++#define FABLE_RETAIL_CTCINVENTORYITEM_INSTANCE_TATTOOCARDDEF
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CTCInventoryItem.h"
+ 
+ CDefPointer<const CTattooDef> CTCInventoryItem::GetTattooCardDef() const
+ {
+-    CDefPointer<const CTattooDef> def(m_pThing->m_pDef);
+-    if (def) {
+-        CDefPointer<const CTattooDef> out;
+-        if (((CDefClassBase*)def.m_p)->GetSubDef(&out))
+-            return out;
++    CDefPointer<const CThingBaseDef> def(ParentThing->GetPBaseDef());
++    if (!def.IsNull()) {
++        CDefPointer<const CTattooDef> card_def;
++        if (def->GetSubDef(&card_def))
++            return card_def;
+     }
+     return CDefPointer<const CTattooDef>();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071d7c0.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071d7c0.cpp
+index 1d92fcfdf1..448cf18440 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071d7c0.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071d7c0.cpp
+@@ -14,135 +14,59 @@
+ // pointer is declared before the element copy, so the copy is released first.
+ // Layout: retail CTCHeroMorph (two 4-byte lists): Tattoos +0x1c, FrameTattoosChanged +0x34, Changed +0x3d (PDB +0x2c/+0x4c/+0x55);
+ // CTattooDef RemovesAllTattoos +0x3c, CoversBodyAreaFlags +0x40, SpecificCoversBodyAreaFlags +0x48 (Ego_r.pdb); CThing PDef +0x70.
++// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; the vector members and 0x005B1EFC are called by their own names.
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_COPY
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_CTCHEROMORPH
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
++#define FABLE_RETAIL_SCRIPT_HERO_TATTOO_PASS33
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+ #include "fable_compiler.h"
+-#include <new>
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "stlport/fable_map.h"
++#include "engine/CThing.h"
++#include "engine/CWorld.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CTCHeroMorph_SerialiseOwners.h"
+ 
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-struct __true_type { __true_type() { } };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy() const;                       // slot 1
+-    mutable long m_refCount;                                    // +0x04
+-};
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer() : Object(0) { }
+-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->m_refCount; }
+-    ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Destroy(); }
+-    T* operator->() const { return Object; }
+-};
+-class CTattooDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x3c - 0x08];
+-    bool  RemovesAllTattoos;                            // +0x3c
+-    bool  Permanent;                                    // +0x3d
+-    unsigned char _pad3e[2];
+-    long  CoversBodyAreaFlags;                          // +0x40
+-    float VisibilityMultiplier;                         // +0x44
+-    long  SpecificCoversBodyAreaFlags;                  // +0x48
+-};
+-class CDefClassBase : public CDefPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1EFC GetSubDef<CTattooDef> (Ego_r.pdb member template)
+-};
+-class CThingBaseDef : public CDefClassBase { public:
+-};
+-typedef CDefPointer<const CThingBaseDef> CThingDefPointer;
+-
+-void* FindSubDef(const CDefClassBase* def);
+-void ReleaseDef(void* def);
+-#pragma auto_inline(off)
+-// Same-TU stand-in for GetSubDef (retail's body is out of line): it reads the old out pointer and stores the new one like
+-// CDefPointer::operator=, so VC7.1 knows the out pointer's address does not escape the call.
+-template <> bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
+-{
+-    void* def = FindSubDef(this);
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef(old);
+-        *(void**)out = def;
+-    }
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-CThingDefPointer* __fastcall __copy(CThingDefPointer* first, CThingDefPointer* last, CThingDefPointer* result,
+-                                    const random_access_iterator_tag& tag, long* distance);   // 0x0071FA60
+-void __fastcall _Destroy(CThingDefPointer* first, CThingDefPointer* last, const __true_type& tag);   // 0x005B26E9
+-
+-struct CThingDefVector {                                // STLport vector<CDefPointer<const CThingBaseDef> > (12 bytes)
+-    CThingDefPointer* _M_start;
+-    CThingDefPointer* _M_finish;
+-    CThingDefPointer* _M_end_of_storage;
+-    CThingDefPointer* begin() const { return _M_start; }
+-    CThingDefPointer* end() const { return _M_finish; }
+-    CThingDefPointer* erase(CThingDefPointer* pos);     // 0x00720810
+-    CThingDefPointer* erase(CThingDefPointer* first, CThingDefPointer* last)
+-    {
+-        CThingDefPointer* i = __copy(last, _M_finish, first, random_access_iterator_tag(), (long*)0);
+-        _Destroy(i, _M_finish, __true_type());
+-        _M_finish = i;
+-        return first;
+-    }
+-    FABLE_FORCEINLINE void clear() { erase(begin(), end()); }
+-    void _M_insert_overflow(CThingDefPointer* pos, const CThingDefPointer& x, const __true_type& tag,
+-                            unsigned long fillLength, bool atEnd);   // 0x005B3275
+-    FABLE_FORCEINLINE void push_back(const CThingDefPointer& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            if (_M_finish)
+-                new (_M_finish) CThingDefPointer(x);
+-            ++_M_finish;
+-        } else
+-            _M_insert_overflow(_M_finish, x, __true_type(), 1UL, true);
+-    }
+-};
+-
+-void* GrowVectorStorage(void* vector, unsigned long count);
+-#pragma auto_inline(off)
+-// Same-TU body of the growth template (instantiated in retail's TU): reads the value only through its const reference and
+-// never touches the empty tag.
+-void CThingDefVector::_M_insert_overflow(CThingDefPointer* pos, const CThingDefPointer& x, const __true_type& tag,
+-                                         unsigned long fillLength, bool atEnd)
+-{
+-    CThingDefPointer* p = (CThingDefPointer*)GrowVectorStorage(this, fillLength);
+-    if (p)
+-        *(void**)p = *(void* const*)&x;
+-}
+-#pragma auto_inline(on)
+-
+-class CThing {
+-public:
+-    unsigned char _pad00[0x70];
+-    CThingDefPointer PDef;                              // +0x70
+-};
+-class CWorld { public:
+-    static long __fastcall GetFrame();             // 0x0049D870
+-};
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                                // +0x04
+-    bool    ToBeRemoved;                                // +0x08
+-    bool    IsInGlobalUpdateTCs;                        // +0x09
+-protected:
+-    const CWorld& PeekWorld() const;   // 0x00686A80
+-};
+-class CTCHeroMorph : public CTCBase {
+-public:
+-    void* PMeshMorphSet[2];                             // +0x0c CCountedPointer<CMeshMorphSet>
+-    void* ParticleEmitters;                             // +0x14 (retail 4-byte list)
+-    void* IdleParticleEmitters;                         // +0x18
+-    CThingDefVector Tattoos;                            // +0x1c
+-    unsigned char CustomToBankIndex[0xc];               // +0x28 map<CCharString, pair<long,CDateAndTime> >
+-    long  FrameTattoosChanged;                          // +0x34
+-    long  FrameHeroBecameIdle;                          // +0x38
+-    bool  IdleParticlesAdded;                           // +0x3c
+-    bool  Changed;                                      // +0x3d
+-    void AddTattoo(const CThing& tattooThing);
+-};
++inline const CThingBaseDef& CThing::PeekBaseDef() const { return *PBaseDef; }
+ 
+ static inline bool TattoosOverlap(const CTattooDef* a, const CTattooDef* b)
+ {
+@@ -155,24 +79,24 @@ static inline bool TattoosOverlap(const CTattooDef* a, const CTattooDef* b)
+     return true;
+ }
+ 
+-void CTCHeroMorph::AddTattoo(const CThing& tattooThing)
++void CTCHeroMorph::AddTattoo(const CThing& tattoo_thing)
+ {
+     CDefPointer<const CTattooDef> tattoo;
+-    if (tattooThing.PDef->GetSubDef(&tattoo)) {
++    if (tattoo_thing.PeekBaseDef().GetSubDef(&tattoo)) {
+         if (tattoo->RemovesAllTattoos) {
+             Tattoos.clear();
+         } else {
+-            for (CThingDefPointer* it = Tattoos.begin(); it != Tattoos.end(); ) {
++            for (std::vector<CDefPointer<const CThingBaseDef> >::iterator it = Tattoos.begin(); it != Tattoos.end();) {
+                 CDefPointer<const CTattooDef> other;
+-                CThingDefPointer def = *it;
+-                if (def->GetSubDef(&other) && TattoosOverlap(other.Object, tattoo.Object))
++                CDefPointer<const CThingBaseDef> def = *it;
++                if (def->GetSubDef(&other) && TattoosOverlap(&*other, &*tattoo))
+                     it = Tattoos.erase(it);
+                 else
+                     ++it;
+             }
+-            Tattoos.push_back(CThingDefPointer(tattooThing.PDef));
++            Tattoos.push_back(tattoo_thing.GetPBaseDef());
+         }
+         Changed = true;
+         FrameTattoosChanged = PeekWorld().GetFrame();
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071d940.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071d940.cpp
+index 7bb901141d..d08c31e3ae 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071d940.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071d940.cpp
+@@ -15,105 +15,72 @@
+ // RemovesAllTattoos +0x3C, CoversBodyAreaFlags +0x40, SpecificCoversBodyAreaFlags +0x48.
+ // Shape: two tattoos clash when their CoversBodyAreaFlags overlap, unless the overlap is exactly 8 and both carry
+ // disjoint, non-zero specific flags; each worn def is copied into a counted local (add-ref) before its own GetSubDef.
+-#include "fable_string.h"
++// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; the vector members and 0x005B1EFC are called by their own names.
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_COPY
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CSubDefClassBase.h"
+-#include "engine/CDefPointer.h"                             // CDefPointer(ENullDef) landed in the header 2026-10-31
+-
+-class CTattooDef : public CSubDefClassBase {                // RTTI .?AVCTattooDef@@ : CSubDefClassBase
+-public:
+-    static CCharString __fastcall StatGetTypeName() { return CCharString("CTattooDef", -1); }   // inline
+-    virtual void Transfer(CPersistContext&);
+-    virtual void Copy(const CDefClassBase*);
+-    virtual unsigned long GetSizeofClass();
+-    unsigned char _pad25[0x3c - 0x25];
+-    bool RemovesAllTattoos;                                 // +0x3c
+-    bool Permanent;                                         // +0x3d
+-    long CoversBodyAreaFlags;                               // +0x40
+-    float VisibilityMultiplier;                             // +0x44
+-    long SpecificCoversBodyAreaFlags;                       // +0x48
+-};
+-class CThingBaseDef : public CDefClassBase { };
+-
+-class CDefinitionManager {
+-    friend class CDefClassBase;
+-protected:
+-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
+-};
+-
+-// The retail GetSubDef<CTattooDef> body (landed 0x005B1EFC), noinline: only AddTattoo is graded.
+-template <>
+-__declspec(noinline) bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
+-{
+-    const CSubDefInfo* info = GetPSubDefInfo(CTattooDef::StatGetTypeName());
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
+-}
+-
+-namespace std {
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-struct __false_type { __false_type() { } };
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                              const random_access_iterator_tag&, _Distance*);       // 0x0071FA60
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x005B26E9
+-}
+-typedef CDefPointer<const CThingBaseDef> CThingDefPointer;
+-struct CThingDefVector {                                    // STLport vector<CDefPointer<const CThingBaseDef> > (12 bytes)
+-    CThingDefPointer* _M_start;
+-    CThingDefPointer* _M_finish;
+-    CThingDefPointer* _M_end_of_storage;
+-    CThingDefPointer* begin() { return _M_start; }
+-    CThingDefPointer* end() { return _M_finish; }
+-    CThingDefPointer* erase(CThingDefPointer* pos);                 // 0x00720810
+-    void push_back(const CThingDefPointer& value);                  // 0x005B3325
+-    CThingDefPointer* erase(CThingDefPointer* first, CThingDefPointer* last)
+-    {
+-        CThingDefPointer* i = std::__copy(last, _M_finish, first, std::random_access_iterator_tag(), (int*)0);
+-        std::__destroy_aux(i, _M_finish, std::__false_type());
+-        _M_finish = i;
+-        return first;
+-    }
+-    void clear() { erase(begin(), end()); }
+-};
+-class CWorld {
+-public:
+-    static long __fastcall GetFrame();                      // 0x0049D870 ?GetFrame@CWorld@@SIJXZ (returns the global @ 0x013B89BC)
+-};
+-class CTCBase {
+-public:
+-    virtual void v00();
+-protected:
+-    const CWorld& PeekWorld() const;                        // 0x00686A80 (Ego_r.pdb CTCBase, protected)
+-};
+-class CTCHeroMorph : public CTCBase {
+-public:
+-    unsigned char _pad04[0x1c - 0x04];
+-    CThingDefVector Tattoos;                                // +0x1c
+-    unsigned char _pad28[0x34 - 0x28];
+-    long FrameTattoosChanged;                               // +0x34
+-    long FrameHeroBecameIdle;                               // +0x38
+-    bool IdleParticlesAdded;                                // +0x3c
+-    bool Changed;                                           // +0x3d
+-    void AddTattoo(CThingDefPointer& def);
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_CTCHEROMORPH
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
++#define FABLE_RETAIL_CTCHEROMORPH_ADDTATTOO
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "stlport/fable_map.h"
++#include "engine/CThing.h"
++#include "engine/CWorld.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CTCHeroMorph_SerialiseOwners.h"
+ 
+-void CTCHeroMorph::AddTattoo(CThingDefPointer& def)
++void CTCHeroMorph::AddTattoo(CDefPointer<const CThingBaseDef>& def)
+ {
+     CDefPointer<const CTattooDef> tattoo(NULL_DEF);
+     if (def->GetSubDef(&tattoo)) {
+         if (tattoo->RemovesAllTattoos) {
+             Tattoos.clear();
+         } else {
+-            CThingDefVector& tattoos = Tattoos;
+-            for (CThingDefPointer* it = tattoos.begin(); it != tattoos.end(); ) {
++            std::vector<CDefPointer<const CThingBaseDef> >& tattoos = Tattoos;
++            for (std::vector<CDefPointer<const CThingBaseDef> >::iterator it = tattoos.begin(); it != tattoos.end(); ) {
+                 CDefPointer<const CTattooDef> worn(NULL_DEF);
+-                CThingDefPointer wornDef = *it;
++                CDefPointer<const CThingBaseDef> wornDef = *it;
+                 long overlap;
+                 if (wornDef->GetSubDef(&worn) &&
+                     (overlap = worn->CoversBodyAreaFlags & tattoo->CoversBodyAreaFlags) != 0 &&
+@@ -129,4 +96,4 @@ void CTCHeroMorph::AddTattoo(CThingDefPointer& def)
+         Changed = true;
+         FrameTattoosChanged = PeekWorld().GetFrame();
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071da70.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071da70.cpp
+index c028ad3c02..39f81b052e 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071da70.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_AddTattoo_0071da70.cpp
+@@ -11,106 +11,62 @@
+ // tattoo sub-def out pointer lives in the dead index slot; `this` is spilled to the frame for the loop (esi carries the copy).
+ // Layout: as 0x0071D7C0 (Tattoos +0x1c, FrameTattoosChanged +0x34, Changed +0x3d; CTattooDef RemovesAllTattoos +0x3c,
+ // CoversBodyAreaFlags +0x40, SpecificCoversBodyAreaFlags +0x48).
++// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; the vector members and 0x005B1EFC are called by their own names.
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_COPY
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_CTCHEROMORPH
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
++#define FABLE_RETAIL_CTCHEROMORPH_ADDTATTOO
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "stlport/fable_map.h"
++#include "engine/CThing.h"
++#include "engine/CWorld.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CTCHeroMorph_SerialiseOwners.h"
+ 
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy() const;                       // slot 1
+-    mutable long m_refCount;                                    // +0x04
+-};
+-template <class T> class CDefPointer { public:
+-    CDefPointeeBase* Object;                            // the pointee as its non-const base (engine/CDefPointer.h)
+-    CDefPointer() : Object(0) { }
+-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->m_refCount; }
+-    ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Destroy(); }
+-    T* operator->() const { return static_cast<T*>(Object); }
+-};
+-class CDefClassBase : public CDefPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1EFC GetSubDef<CTattooDef> (pushes "CTattooDef")
+-};
+-class CTattooDef : public CDefClassBase { public:
+-    unsigned char _pad08[0x3c - 0x08];
+-    bool  RemovesAllTattoos;                            // +0x3c
+-    bool  Permanent;                                    // +0x3d
+-    unsigned char _pad3e[2];
+-    long  CoversBodyAreaFlags;                          // +0x40
+-    float VisibilityMultiplier;                         // +0x44
+-    long  SpecificCoversBodyAreaFlags;                  // +0x48
+-};
+-class CThingBaseDef : public CDefClassBase { public:
+-};
+-typedef CDefPointer<const CThingBaseDef> CThingDefPointer;
+-
+-void* FindSubDef(const CDefClassBase* def);
+-void ReleaseDef(void* def);
+-#pragma auto_inline(off)
+-// Same-TU stand-in for GetSubDef (retail's body is out of line): it reads the old out pointer and stores the new one like
+-// CDefPointer::operator=, so VC7.1 knows the out pointer's address does not escape the call.
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
+-{
+-    void* def = FindSubDef(this);
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef(old);
+-        *(void**)out = def;
+-    }
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-struct CThingDefVector {                                // STLport vector<CDefPointer<const CThingBaseDef> > (12 bytes)
+-    CThingDefPointer* _M_start;
+-    CThingDefPointer* _M_finish;
+-    CThingDefPointer* _M_end_of_storage;
+-    CThingDefPointer* begin() const { return _M_start; }
+-    CThingDefPointer* end() const { return _M_finish; }
+-    CThingDefPointer* erase(CThingDefPointer* pos);     // 0x00720810
+-    void clear();                                       // 0x00721600
+-    void push_back(const CThingDefPointer& x);          // 0x005B3325
+-};
+-
+-
+-void* GrowVectorStorage(void* vector, unsigned long count);
+-void DestroyRange(void* first, void* last);
+-#pragma auto_inline(off)
+-// Same-TU stand-ins for the vector members retail calls out of line (STLport COMDATs instantiated in this TU): push_back only
+-// reads its value through the const reference, so VC7.1 keeps the def pointer in a register across the call.
+-void CThingDefVector::push_back(const CThingDefPointer& x)
+-{
+-    CThingDefPointer* p = _M_finish != _M_end_of_storage ? _M_finish : (CThingDefPointer*)GrowVectorStorage(this, 1);
+-    *(void**)p = *(void* const*)&x;
+-    _M_finish = p + 1;
+-}
+-void CThingDefVector::clear()
+-{
+-    DestroyRange(_M_start, _M_finish);
+-    _M_finish = _M_start;
+-}
+-CThingDefPointer* CThingDefVector::erase(CThingDefPointer* pos)
+-{
+-    DestroyRange(pos, pos + 1);
+-    --_M_finish;
+-    return pos;
+-}
+-#pragma auto_inline(on)
+-
+-class CThing {
+-public:
+-    unsigned char _pad00[0x70];
+-    CThingDefPointer PDef;                              // +0x70
+-};
+-class CWorld { public:
+-    static long __fastcall GetFrame();             // 0x0049D870
+-};
+-class CDefinitionManager { public:
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef>
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
++// GetDef<CThingBaseDef> (0x0042AF3C) keeps its stand-in body, as before: eight other landed rows also define it strongly.
+ void* FindDef(const CDefinitionManager* manager, long index);
++void ReleaseDef(void* def);
+ #pragma auto_inline(off)
+-// Same-TU stand-in for GetDef (operator=-shaped like the GetSubDef one): VC7.1 then keeps the def in a register.
+ template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
+ {
+     void* def = FindDef(this, index);
+@@ -125,29 +81,6 @@ template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(
+     return true;
+ }
+ #pragma auto_inline(on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                                // +0x04
+-    bool    ToBeRemoved;                                // +0x08
+-    bool    IsInGlobalUpdateTCs;                        // +0x09
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
+-    const CWorld& PeekWorld() const;   // 0x00686A80 (Ego_r.pdb CTCBase, protected)
+-};
+-class CTCHeroMorph : public CTCBase {
+-public:
+-    void* PMeshMorphSet[2];                             // +0x0c CCountedPointer<CMeshMorphSet>
+-    void* ParticleEmitters;                             // +0x14 (retail 4-byte list)
+-    void* IdleParticleEmitters;                         // +0x18
+-    CThingDefVector Tattoos;                            // +0x1c
+-    unsigned char CustomToBankIndex[0xc];               // +0x28 map<CCharString, pair<long,CDateAndTime> >
+-    long  FrameTattoosChanged;                          // +0x34
+-    long  FrameHeroBecameIdle;                          // +0x38
+-    bool  IdleParticlesAdded;                           // +0x3c
+-    bool  Changed;                                      // +0x3d
+-    void AddTattoo(long tattooDefIndex);
+-};
+ 
+ static inline bool TattoosOverlap(const CTattooDef* a, const CTattooDef* b)
+ {
+@@ -160,27 +93,27 @@ static inline bool TattoosOverlap(const CTattooDef* a, const CTattooDef* b)
+     return true;
+ }
+ 
+-void CTCHeroMorph::AddTattoo(long tattooDefIndex)
++void CTCHeroMorph::AddTattoo(long tattoo_def_index)
+ {
+-    CThingDefPointer def;
+-    if (GetDefinitionManager().GetDef(tattooDefIndex, &def)) {
++    CDefPointer<const CThingBaseDef> tattoo_thing;
++    if (GetDefinitionManager().GetDef(tattoo_def_index, &tattoo_thing)) {
+         CDefPointer<const CTattooDef> tattoo;
+-        if (def->GetSubDef(&tattoo)) {
++        if (tattoo_thing->GetSubDef(&tattoo)) {
+             if (tattoo->RemovesAllTattoos) {
+                 Tattoos.clear();
+             } else {
+-                for (CThingDefPointer* it = Tattoos.begin(); it != Tattoos.end(); ) {
++                for (std::vector<CDefPointer<const CThingBaseDef> >::iterator it = Tattoos.begin(); it != Tattoos.end();) {
+                     CDefPointer<const CTattooDef> other;
+-                    CThingDefPointer element = *it;
+-                    if (element->GetSubDef(&other) && TattoosOverlap(other.operator->(), tattoo.operator->()))
++                    CDefPointer<const CThingBaseDef> def = *it;
++                    if (def->GetSubDef(&other) && TattoosOverlap(&*other, &*tattoo))
+                         it = Tattoos.erase(it);
+                     else
+                         ++it;
+                 }
+-                Tattoos.push_back(def);
++                Tattoos.push_back(tattoo_thing);
+             }
+             Changed = true;
+             FrameTattoosChanged = PeekWorld().GetFrame();
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_GetTattooThings_0071de20.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_GetTattooThings_0071de20.cpp
+index 7b2259a05a..8bff582e54 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_GetTattooThings_0071de20.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_GetTattooThings_0071de20.cpp
+@@ -1,5 +1,5 @@
+ // CTCHeroMorph::GetTattooThings(vector<CDefPointer<const CThingBaseDef>>& things) const -- refill the caller's vector with the hero's tattoo thing defs
+-// Leaf: ?GetTattooThings@
++// Leaf: ?GetTattooThings@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071DE20, length 96 bytes. __fastcall, `ret 4`. Ego_r.pdb:
+ //         `?GetTattooThings@CTCHeroMorph@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@...@std@@@Z`.
+ // Callees: std::__copy<CDefPointer*> @ 0x0071FA60 (the erase), std::__destroy_aux<CDefPointer*> @ 0x005B26E9,
+@@ -14,122 +14,67 @@
+ //   out-of-line __destroy_aux) and copy -> __copy_aux -> the out-of-line random-access __copy; every empty tag and the
+ //   returned back_insert_iterator share the dead `things` argument slot. The __copy instances are a same-TU stand-in body
+ //   under auto_inline(off): with a declaration only VC7.1 gives the returned iterator its own frame word (`push ecx`).
+-struct __false_type { __false_type() {} };
+-
+-class CThingBaseDef;
+-template <class T> class CDefPointer {                  // retail 4 bytes: the counted def pointer
+-public:
+-    T* Object;
+-    CDefPointer(const CDefPointer<T>& other);
+-    ~CDefPointer();
+-    CDefPointer<T>& operator=(const CDefPointer<T>& other);
+-};
+-
+-namespace std {
+-struct output_iterator_tag {};
+-struct input_iterator_tag {};
+-struct forward_iterator_tag : public input_iterator_tag {};
+-struct bidirectional_iterator_tag : public forward_iterator_tag {};
+-struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+-
+-template <class _Category, class _Tp, class _Distance, class _Pointer, class _Reference>
+-struct iterator {};
+-
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x005B26E9
+-template <class _ForwardIterator>
+-inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-// Same-TU stand-in body for the two __copy instances (0x0071FA60 / 0x00721F70, later in this TU): VC7.1 uses what it
+-// learns from it.
+-#pragma auto_inline(off)
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                                                   const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-#pragma auto_inline(on)
+-template <class _InputIter, class _OutputIter>
+-inline _OutputIter __copy_aux(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template <class _InputIter, class _OutputIter>
+-inline _OutputIter copy(_InputIter __first, _InputIter __last, _OutputIter __result)
+-{
+-    return __copy_aux(__first, __last, __result, __false_type());
+-}
+-template <class _Tp>
+-inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-
+-template <class _Tp> class vector {                     // STLport vector (12 bytes)
+-public:
+-    typedef _Tp value_type;
+-    typedef _Tp* iterator;
+-    typedef const _Tp* const_iterator;
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    iterator begin() { return _M_start; }
+-    iterator end() { return _M_finish; }
+-    const_iterator begin() const { return _M_start; }
+-    const_iterator end() const { return _M_finish; }
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    void reserve(unsigned int __n);                     // 0x00721240
+-    void push_back(const _Tp& __x);
+-    iterator erase(iterator __first, iterator __last)
+-    {
+-        _Tp* __i = __copy_ptrs(__last, _M_finish, __first, __false_type());
+-        _Destroy(__i, _M_finish);
+-        _M_finish = __i;
+-        return __first;
+-    }
+-    void clear() { erase(begin(), end()); }
+-};
+-
+-template <class _Container>
+-class back_insert_iterator : public iterator<output_iterator_tag, void, void, void, void> {
+-protected:
+-    _Container* container;
+-public:
+-    explicit back_insert_iterator(_Container& __x) : container(&__x) {}
+-    back_insert_iterator<_Container>& operator=(const typename _Container::value_type& __val)
+-    {
+-        container->push_back(__val);
+-        return *this;
+-    }
+-    back_insert_iterator<_Container>& operator*() { return *this; }
+-    back_insert_iterator<_Container>& operator++() { return *this; }
+-};
+-template <class _Container>
+-inline back_insert_iterator<_Container> back_inserter(_Container& __x) { return back_insert_iterator<_Container>(__x); }
+-}
+-
+-class CThing;
+-class CTCHeroMorph {
+-public:
+-    virtual ~CTCHeroMorph();
+-    CThing* ParentThing;                                // +0x04 (CTCBase)
+-    unsigned char _pad08[0x1C - 0x08];                  // CTCBase tail, PMeshMorphSet, the two particle-emitter lists
+-    std::vector<CDefPointer<const CThingBaseDef> > Tattoos;   // +0x1C (Ego_r.pdb +0x2C)
+-    void GetTattooThings(std::vector<CDefPointer<const CThingBaseDef> >& things) const;
+-};
++// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; the vector parameter has its allocator, as in both PDBs.
++#define FABLE_RETAIL_CTCHEROMORPH_TATTOOTHINGS
++#define FABLE_RETAIL_STLP_BACK_INSERTER
++#define FABLE_RETAIL_STLP_COPY_GENERIC_INLINE
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_DISPATCH_PASS22
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_COPY
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_CTCHEROMORPH
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
++#define FABLE_RETAIL_CTCHEROMORPH_ADDTATTOO
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "stlport/fable_map.h"
++#include "engine/CThing.h"
++#include "engine/CWorld.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CTCHeroMorph_SerialiseOwners.h"
+ 
+ void CTCHeroMorph::GetTattooThings(std::vector<CDefPointer<const CThingBaseDef> >& things) const
+ {
+     things.clear();
+     things.reserve(Tattoos.size());
+     std::copy(Tattoos.begin(), Tattoos.end(), std::back_inserter(things));
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_HasAPermanentTattooCoveringArea_0071c2d0.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_HasAPermanentTattooCoveringArea_0071c2d0.cpp
+index 4d801ee11e..12d8d2288b 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_HasAPermanentTattooCoveringArea_0071c2d0.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_HasAPermanentTattooCoveringArea_0071c2d0.cpp
+@@ -9,83 +9,46 @@
+ // the permanent flag and its reference count both loaded before the branch; the found arm reads the area before both releases.
+ // Layout: retail Tattoos +0x1c (12-byte vector of CDefPointer<const CThingBaseDef>); the tattoo sub-def: permanent flag +0x3d,
+ // covered area +0x40 (descriptive names).
+-#include "fable_compiler.h"
+-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+-class CDefPointeeBase { public:
+-    virtual void Destroy();
+-    virtual void Delete();                      // slot 1
+-    long m_refCount;                            // +0x04
+-};
+-template <class T> class CDefPointer { public:
+-    CDefPointeeBase* Object;
+-    CDefPointer() : Object(0) {}
+-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->m_refCount; }
+-    ~CDefPointer() { if (Object && DecRefToZero(Object->m_refCount)) Object->Delete(); }
+-    T* operator->() const { return (T*)Object; }
+-};
+-class CTattooDef;
+-template <> class CDefPointer<const CTattooDef> { public:   // GetSubDef's out slot (Ego_r.pdb CDefPointer<const CTattooDef>), released at scope end without a null test
+-    CDefPointeeBase* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer() { if (DecRefToZero(Object->m_refCount)) Object->Delete(); }
+-    const CTattooDef* operator->() const { return (const CTattooDef*)Object; }
+-};
+-template <class T> struct CRetailVector {       // STLport vector (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    const T* begin() const { return _M_start; }
+-    const T* end() const { return _M_finish; }
+-};
+-class CTattooDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x3d - 0x08];
+-    bool  Permanent;                            // +0x3d
+-    unsigned char _pad3e[2];
+-    long  CoveredArea;                          // +0x40
+-};
+-class CDefClassBase : public CDefPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1EFC GetSubDef<CTattooDef> (Ego_r.pdb member template)
+-};
+-class CThingBaseDef : public CDefClassBase { public:
+-};
+-void* FindDef_CThingBaseDef_GetSubDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
+-{
+-    void* def = FindDef_CThingBaseDef_GetSubDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CThing;
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                        // +0x04
+-    bool    ToBeRemoved;                        // +0x08
+-    bool    IsInGlobalUpdateTCs;                // +0x09
+-};
+-class CTCHeroMorph : public CTCBase {
+-public:
+-    void* PMeshMorphSet[2];                     // +0x0c CCountedPointer<CMeshMorphSet>
+-    void* ParticleEmitters;                     // +0x14
+-    void* IdleParticleEmitters;                 // +0x18
+-    CRetailVector<CDefPointer<const CThingBaseDef> > Tattoos;   // +0x1c
+-    long HasAPermanentTattooCoveringArea() const;
+-};
++// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005B1EFC is called with its real body.
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_CTCHEROMORPH
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "stlport/fable_map.h"
++#include "engine/CTCHeroMorph.h"
+ 
+ long CTCHeroMorph::HasAPermanentTattooCoveringArea() const
+ {
+-    for (const CDefPointer<const CThingBaseDef>* it = Tattoos.begin(); it != Tattoos.end(); ++it) {
++    for (std::vector<CDefPointer<const CThingBaseDef> >::const_iterator it = Tattoos.begin(); it != Tattoos.end(); ++it) {
+         CDefPointer<const CThingBaseDef> def = *it;
+-        CDefPointer<const CTattooDef> out;
+-        def->GetSubDef(&out);
+-        if (out->Permanent)
+-            return out->CoveredArea;
++        CDefPointer<const CTattooDef> tattoo;
++        def->GetSubDef(&tattoo);
++        if (tattoo->Permanent)
++            return tattoo->CoversBodyAreaFlags;
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_InitialiseCustomTattoos_0071c360.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_InitialiseCustomTattoos_0071c360.cpp
+index 53f0a24f0d..b0997f667b 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_InitialiseCustomTattoos_0071c360.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_InitialiseCustomTattoos_0071c360.cpp
+@@ -1,5 +1,5 @@
+ // CTCHeroMorph::InitialiseCustomTattoos() -- copy the five custom tattoo cards' tattoo files (face, chest, back, arms, legs) into the profile's save directory, then copy the custom tattoo tutorial text there when it is missing and the disk has room
+-// Leaf: ?InitialiseCustomTattoos@CTCHeroMorph
++// Leaf: ?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071C360, 1068 bytes, `ret`.
+ // Callees: CTCBase::GetDefinitionManager 0x006869D0, CDefinitionManager::GetPDefFromInstantiationName 0x009ADA40 (hidden result),
+ //   CDefClassBase::GetSubDef<CTattooDef> 0x005B1EFC (manifest label is a propagated instantiation name), CTattooDef::
+@@ -7,21 +7,42 @@
+ //   PathExists 0x00999230, IsRoomForFile 0x00999AB0, CDiskFileWin32 0x0099AD80 (landed CopyCustomTattooToUserDir model),
+ //   CopyFileW 0x00998E70.
+ // Data: L"Custom Tattoo Tutorial.txt" 0x01265BC0.
+-#include <stddef.h>
+-class CWideStringData;
+-class CWideString { public:
+-    CWideStringData* PStringData;
+-    ~CWideString();                                         // 0x0099B510
+-};
+-CWideString __fastcall operator+(const CWideString& a, const wchar_t* b);            // 0x0099BF30
+-namespace NResourceDirectoryNames {
+-CWideString __fastcall GetTattooUserDir();                  // 0x0041A650 (My Documents + L"My Games\\Fable\\" + L"Tattoos\\")
+-CWideString __fastcall GetTattooDataDir();                  // 0x0041A6A0 (L"Data\\Tattoos\\")
+-}
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();                                               // 0x0099A300
+-};
++// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005B1EFC is called with its real body. The CAFile and CDiskFileWin32 models stay.
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_CTCHEROMORPH
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#define FABLE_RETAIL_CTATTOODEF_COPYCUSTOMTATTOO
++#define FABLE_RETAIL_HERO_ACTIVATE_PASS33
++#define FABLE_RETAIL_NRESOURCEDIRECTORYNAMES_TATTOODIRS
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#include "fable_string.h"
++#include "fable_resource_directories.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "stlport/fable_map.h"
++#include "engine/CTCHeroMorph.h"
++
+ class CAFile : public CBaseClassNonCopyable {
+ public:
+     static bool __fastcall PathExists(const CWideString&);                 // 0x00999230
+@@ -42,126 +63,35 @@ class CDiskFileWin32 : public CAFile { public:                             // vt
+     ~CDiskFileWin32() { Close(); }
+ };
+ 
+-class CCharStringData;
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const char* s, long len = -1);              // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                                 // slot 1
+-};
+-struct CRefCounted {
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-struct CDefBase : CDefVirtual, CRefCounted {
+-    void AddRef() { ++m_count; }
+-    void Release()
+-    {
+-        if (--m_count == 0)
+-            Destroy();
+-    }
+-    void ReleaseTemporary()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-template<class T> class CDefPointer;
+-class CDefClassBase;
+-template<> class CDefPointer<const CDefClassBase> { public:   // the manager's by-value lookup result (released and cleared)
+-    CDefBase* m_p;
+-    ~CDefPointer()
+-    {
+-        if (m_p) {
+-            m_p->ReleaseTemporary();
+-            m_p = 0;
+-        }
+-    }
+-};
+-class CTattooDef;
+-template<class T> class CDefPointer { public:
+-    CDefBase* m_p;
+-    CDefPointer() : m_p(0) { }
+-    CDefPointer(const CDefPointer<const CDefClassBase>& o) : m_p(o.m_p) { if (m_p) m_p->AddRef(); }
+-    ~CDefPointer() { if (m_p) m_p->Release(); }
+-    T* operator->() const { return static_cast<T*>(m_p); }
+-    operator bool() const { return m_p != 0; }
+-};
+-class CDefClassBase : public CDefBase { public:
+-    template<class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1EFC GetSubDef<CTattooDef> (pushes "CTattooDef")
+-};
+-class CTattooDef : public CDefClassBase { public:
+-    bool CopyCustomTattooToUserDir() const;                 // 0x0071B840
+-};
+-void* FindSubDef(const CDefClassBase* def);
+-void ReleaseDef(void* def);
+-#pragma auto_inline(off)
+-// Same-TU stand-in for GetSubDef (retail's body is out of line; landed AddTattoo 0x0071DA70 model): it reads the old out pointer and
+-// stores the new one like CDefPointer::operator=, so VC7.1 knows the out pointer's address does not escape the call.
+-template<> __declspec(noinline) bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
+-{
+-    void* def = FindSubDef(this);
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef(old);
+-        *(void**)out = def;
+-    }
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CDefinitionManager { public:
+-    CDefPointer<const CDefClassBase> GetPDefFromInstantiationName(const CCharString& name) const;   // 0x009ADA40 (Ego_r QBE)
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
+-class CThing;
+-class CTCBase { public:                                     // the component base (members this row reads)
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                                    // +0x04
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
+-};
+-class CTCHeroMorph : public CTCBase {
+-protected:
+-    void InitialiseCustomTattoos() const;                   // Ego_r.pdb ?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ
+-};
+ 
+ void CTCHeroMorph::InitialiseCustomTattoos() const
+ {
+-    CDefPointer<CDefClassBase> face = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_FACE_CUSTOM_01");
+-    if (face) {
++    CDefPointer<const CThingBaseDef> face = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_FACE_CUSTOM_01");
++    if (!face.IsNull()) {
+         CDefPointer<const CTattooDef> tattoo;
+         face->GetSubDef(&tattoo);
+         tattoo->CopyCustomTattooToUserDir();
+     }
+-    CDefPointer<CDefClassBase> chest = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_CHEST_CUSTOM_01");
+-    if (chest) {
++    CDefPointer<const CThingBaseDef> chest = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_CHEST_CUSTOM_01");
++    if (!chest.IsNull()) {
+         CDefPointer<const CTattooDef> tattoo;
+         chest->GetSubDef(&tattoo);
+         tattoo->CopyCustomTattooToUserDir();
+     }
+-    CDefPointer<CDefClassBase> back = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_BACK_CUSTOM_01");
+-    if (back) {
++    CDefPointer<const CThingBaseDef> back = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_BACK_CUSTOM_01");
++    if (!back.IsNull()) {
+         CDefPointer<const CTattooDef> tattoo;
+         back->GetSubDef(&tattoo);
+         tattoo->CopyCustomTattooToUserDir();
+     }
+-    CDefPointer<CDefClassBase> arms = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_ARMS_CUSTOM_01");
+-    if (arms) {
++    CDefPointer<const CThingBaseDef> arms = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_ARMS_CUSTOM_01");
++    if (!arms.IsNull()) {
+         CDefPointer<const CTattooDef> tattoo;
+         arms->GetSubDef(&tattoo);
+         tattoo->CopyCustomTattooToUserDir();
+     }
+-    CDefPointer<CDefClassBase> legs = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_LEGS_CUSTOM_01");
+-    if (legs) {
++    CDefPointer<const CThingBaseDef> legs = GetDefinitionManager().GetPDefFromInstantiationName("OBJECT_TATTOO_CARD_LEGS_CUSTOM_01");
++    if (!legs.IsNull()) {
+         CDefPointer<const CTattooDef> tattoo;
+         legs->GetSubDef(&tattoo);
+         tattoo->CopyCustomTattooToUserDir();
+@@ -177,4 +107,4 @@ void CTCHeroMorph::InitialiseCustomTattoos() const
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTattoos_0071d3b0.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTattoos_0071d3b0.cpp
+index 388483cdec..d213632909 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTattoos_0071d3b0.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTattoos_0071d3b0.cpp
+@@ -15,6 +15,7 @@
+ //   _M_insert_overflow 0x00721060 (landed AddCompositeTexture 0x0071DBD0 model).
+ // Layout: CTCHeroMorph Tattoos +0x1c, CustomToBankIndex +0x28 (landed AddTattoo 0x0071DA70); CTattooDef (engine/CTattooDef.h)
+ //   TextureLayer +0x2c, ReplacingTextureIndex +0x30, BankIndex +0x34, Blend +0x38, CustomFileName +0x4c, CustomFileNameBase +0x50.
++// B_SH_TATTOO (2026-12-22): the body of GetSubDef<CTattooDef> below is inline and size-mode, so this copy is pick-any and equals the home 0x005B1EFC.
+ #include "fable_compiler.h"
+ enum _D3DFORMAT { D3DFMT_UNKNOWN = 0, D3DFMT_A8R8G8B8 = 21, D3DFMT_D24S8 = 75, D3DFMT_DXT1 = 0x31545844, D3DFMT_DXT3 = 0x33545844, D3DFMT_DXT5 = 0x35545844, D3DFMT_FORCE_DWORD = 0x7fffffff };   // naming wave 25: the D3D format enum (Initialise takes it)
+ #include <stddef.h>
+@@ -113,8 +114,9 @@ protected:
+     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10
+ };
+ // The retail GetSubDef<CTattooDef> body (landed 0x005B1EFC), noinline: only UpdateTattoos is graded.
++#pragma optimize("s", on)
+ template <>
+-__declspec(noinline) bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
++__declspec(noinline) inline bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const CTattooDef>* out) const
+ {
+     const CSubDefInfo* info = GetPSubDefInfo(CTattooDef::StatGetTypeName());
+     if (info) {
+@@ -124,6 +126,7 @@ __declspec(noinline) bool CDefClassBase::GetSubDef<CTattooDef>(CDefPointer<const
+     }
+     return false;
+ }
++#pragma optimize("", on)
+ typedef CDefPointer<const CThingBaseDef> CThingDefPointer;
+ class CRGBColour { public:                                         // D3DCOLOR byte order
+     unsigned char B, G, R, A;
+@@ -269,4 +272,4 @@ void CTCHeroMorph::UpdateTattoos(CTextureLayerMap& layers)
+         ;
+     }
+ }
+-// x
+\ No newline at end of file
++// x
+diff --git a/rebuild/src/compiled/00/72/CRetailVectorDefPointer_erase_00720810.cpp b/rebuild/src/compiled/00/72/CRetailVectorDefPointer_erase_00720810.cpp
+index 77c3c511d7..55b5aeb690 100644
+--- a/rebuild/src/compiled/00/72/CRetailVectorDefPointer_erase_00720810.cpp
++++ b/rebuild/src/compiled/00/72/CRetailVectorDefPointer_erase_00720810.cpp
+@@ -1,4 +1,5 @@
+ // CRetailVector_DefPointer::erase(iterator) -- SGI vector erase of one 4-byte CDefPointer element: copy the tail down, pop the last element, release its def
++// Leaf: ?erase@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV3@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00720810, length 71 bytes.
+ // Callees: SGI `__copy(first, last, result, const random_access_iterator_tag&, long*)` @ 0x0071FA60 (/Gr `__fastcall`: first in
+ // ecx, last in edx, result on the stack, the empty tag temporary homed in the dead argument slot of `pos`, a null distance
+@@ -6,40 +7,15 @@
+ // Shape: `if (pos + 1 != finish) copy(...)`, `--finish`, then the element destructor (null test, `dec [ecx+4] ; jne`, the
+ // virtual destroy, the clear) on the new finish; `pos` is returned. The manifest label "CDefClassBase::UnloadResource" is
+ // propagated; the vector is named by its element shape (0x005E1E60 is the 8-byte-element twin).
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                        // slot 1
+-    unsigned long RefCount;                        // +4
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-
+-struct CDefPointer {                               // CDefPointer<T>
+-    CDefPointeeBase* Object;                       // +0
+-    ~CDefPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-};
+-
+-CDefPointer* __fastcall copy_sgi(CDefPointer* first, CDefPointer* last, CDefPointer* result, const random_access_iterator_tag& tag, long* distance);   // 0x0071FA60
+-
+-struct CRetailVector_DefPointer {                  // SGI vector: start / finish / end_of_storage
+-    CDefPointer* start;
+-    CDefPointer* finish;
+-    CDefPointer* end_of_storage;
+-    CDefPointer* erase(CDefPointer* pos);
+-};
+-
+-CDefPointer* CRetailVector_DefPointer::erase(CDefPointer* pos)
+-{
+-    if (pos + 1 != finish)
+-        copy_sgi(pos + 1, finish, pos, random_access_iterator_tag(), (long*)0);
+-    --finish;
+-    finish->~CDefPointer();
+-    return pos;
+-}
+\ No newline at end of file
++// B_SH_TATTOO (2026-12-22): renamed to vector<CDefPointer<const CThingBaseDef> >::erase and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_COPY
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CThingBaseDef;
++template CDefPointer<const CThingBaseDef>* std::vector<CDefPointer<const CThingBaseDef> >::erase(CDefPointer<const CThingBaseDef>*);
+diff --git a/rebuild/src/compiled/00/72/STLvector_Minsertoverflow_00721060.cpp b/rebuild/src/compiled/00/72/STLvector_Minsertoverflow_00721060.cpp
+index 57496c737b..73613b0541 100644
+--- a/rebuild/src/compiled/00/72/STLvector_Minsertoverflow_00721060.cpp
++++ b/rebuild/src/compiled/00/72/STLvector_Minsertoverflow_00721060.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_insert_overflow(pair* position, const pair& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport non-POD growth of the hero-morph texture-layer map's vector<pair<long, CTCHeroMorph::CTextureLayer> >: allocate old + max(old, n), copy the head, place the n copies, copy the tail, free the old block
+-// Leaf: ?_M_insert_overflow@
++// Leaf: ?_M_insert_overflow@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@IAEXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@ABU32@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00721060, length 226 bytes (+ int3 padding), thiscall, `ret 14h`.
+ // Callers: 0x0071D76B / 0x0071DD05 (CTCHeroMorph::AddCompositeTexture 0x0071DBD0, landed), 0x00721782, and the landed
+ //   CVectorMap::Add 0x00721A50 (0x00721ABD) -- push_back's growth arm of CVectorMap<long, CTCHeroMorph::CTextureLayer>.
+@@ -12,128 +12,42 @@
+ // Shape: STLport 4.6 verbatim (as the landed 0x00BEF830): the size by the 0x2AAAAAAB multiply, max by const reference into
+ //   the `push ecx` local, both __false_type temporaries homed in the atend slot (needs same-TU stand-in bodies of the
+ //   two helpers, below), _M_clear and _M_set inline.
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CRGBColour {                                          // D3DCOLOR byte order
+-public:
+-    unsigned char B, G, R, A;
+-};
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+-class CCompositeBlendDesc {                                 // Ego_r.pdb, 16 bytes
+-public:
+-    unsigned long       TextureIndex;                       // +0x00
+-    ECompositeBlendType BlendType;                          // +0x04
+-    CRGBColour          DiffuseColour;                      // +0x08
+-    CRGBColour          SpecularColour;                     // +0x0c
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);  // 0x005BA48A
+-};
+-class CTCHeroMorph {
+-public:
+-    class CTextureLayer {                                   // Ego_r.pdb, 20 bytes
+-    public:
+-        long                TextureID;                      // +0x00
+-        CCompositeBlendDesc Blend;                          // +0x04
+-    };
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) { }
+-    pair(const pair<T1, T2>& o) : first(o.first), second(o.second) { }
+-};
+-
+-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-
+-// Same-TU stand-in bodies of the two out-of-line helpers (the STLport text of 0x00720270 / 0x00720310): VC7.1 learns
+-// that the empty tag is never read and homes both __false_type temporaries in the atend slot, as retail; with
+-// declarations only it gives them a byte of their own (`sub esp,8`, 230 v 226 bytes).
+-#pragma auto_inline(off)
+-template <class InputIter, class ForwardIter>
+-__declspec(noinline) ForwardIter __fastcall __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+-{
+-    ForwardIter cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-template <class ForwardIter, class Size, class T>
+-__declspec(noinline) ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
+-{
+-    ForwardIter cur = first;
+-    for (; n > 0; --n, ++cur)
+-        _Construct(&*cur, x);
+-    return cur;
+-}
+-#pragma auto_inline(on)
+-
+-template <class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+-template <class T> inline void _Destroy(T*, T*) { }
+-
+-template <class T> class allocator {
+-public:
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
+-};
+-template <class Value, class T, class Alloc> class _STLP_alloc_proxy : public Alloc {
+-public:
+-    Value _M_data;
+-};
+-template <class T, class Alloc> class _Vector_base {
+-public:
+-    T* _M_start;                                            // +0x00
+-    T* _M_finish;                                           // +0x04
+-    _STLP_alloc_proxy<T*, T, Alloc> _M_end_of_storage;      // +0x08
+-};
+-template <class T, class Alloc = allocator<T> > class vector : public _Vector_base<T, Alloc> {
+-public:
+-    unsigned int size() const { return unsigned int(this->_M_finish - this->_M_start); }
+-    protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    public:
+-    protected:
+-    void _M_set(T* s, T* f, T* e)
+-    {
+-        this->_M_start = s;
+-        this->_M_finish = f;
+-        this->_M_end_of_storage._M_data = e;
+-    }
+-    public:
+-    protected:
+-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);
+-    public:
+-};
+-
+-template <class T, class Alloc>
+-void vector<T, Alloc>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend)
+-{
+-    const unsigned int old_size = size();
+-    const unsigned int len = old_size + (max)(old_size, fill_len);
+-    T* new_start = this->_M_end_of_storage.allocate(len);
+-    T* new_finish = new_start;
+-    new_finish = __uninitialized_copy(this->_M_start, position, new_start, __false_type());
+-    if (fill_len == 1) {
+-        _Construct(new_finish, x);
+-        ++new_finish;
+-    }
+-    else
+-        new_finish = __uninitialized_fill_n(new_finish, fill_len, x, __false_type());
+-    if (!atend)
+-        new_finish = __uninitialized_copy(position, this->_M_finish, new_finish, __false_type());
+-    _M_clear();
+-    _M_set(new_start, new_finish, new_start + len);
+-}
+-}
++// B_SH_TATTOO (2026-12-22): compiled from the shared STLport header as an explicit instantiation (name and bytes unchanged); the row-local models the notes above mention are gone.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTHING_HASBASEDEF
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CDefinitionManager.h"
+ 
+ typedef std::pair<long, CTCHeroMorph::CTextureLayer> TTextureLayerEntry;
+ template void std::vector<TTextureLayerEntry>::_M_insert_overflow(TTextureLayerEntry*, const TTextureLayerEntry&,
+-    const std::__false_type&, unsigned int, bool);
+\ No newline at end of file
++    const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/72/backinsertiteratorvectorCDefPointerconstCThingBaseDef_operator_00721d30.cpp b/rebuild/src/compiled/00/72/backinsertiteratorvectorCDefPointerconstCThingBaseDef_operator_00721d30.cpp
+index 06d1f5f37e..e262ce12f2 100644
+--- a/rebuild/src/compiled/00/72/backinsertiteratorvectorCDefPointerconstCThingBaseDef_operator_00721d30.cpp
++++ b/rebuild/src/compiled/00/72/backinsertiteratorvectorCDefPointerconstCThingBaseDef_operator_00721d30.cpp
+@@ -1,5 +1,5 @@
+ // back_insert_iterator<vector<CDefPointer<const CThingBaseDef> > >::operator=(const CDefPointer<const CThingBaseDef>& value) -- STLport back inserter of the hero-morph tattoo defs: push_back the def pointer (in place with an add-ref, or through the out-of-line growth path) and return the iterator
+-// Leaf: ??4back_insert_iterator
++// Leaf: ??4?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00721D30, 68 bytes, `ret 4`.
+ // Label correction: the catalog "Vector_Push_RefCounted" is descriptive; the body is STLport
+ //   `back_insert_iterator::operator=(const value_type& v) { container->push_back(v); return *this; }` over the
+@@ -10,53 +10,59 @@
+ //   _M_insert_overflow(_M_finish, x, __false_type(), 1, true);` -- the construct is the CDefPointer copy
+ //   constructor behind the placement-new null test, the increment a memory `add [ecx+4],4`, and the empty tag
+ //   temporary sits on the (live) value argument slot (`lea edx,[esp+10h]`).
+-inline void* operator new(unsigned int, void* p) { return p; }
+-struct __false_type { __false_type() {} };
++// B_SH_TATTOO (2026-12-22): renamed to back_insert_iterator<vector<CDefPointer<const CThingBaseDef> > >::operator= and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
++#define FABLE_RETAIL_STLP_BACK_INSERTER
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_COPY
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_CTCHEROMORPH
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
++#define FABLE_RETAIL_CTCHEROMORPH_ADDTATTOO
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "stlport/fable_map.h"
++#include "engine/CThing.h"
++#include "engine/CWorld.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CTCHeroMorph_SerialiseOwners.h"
+ 
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Release();                             // slot 1 (+0x04)
+-    long RefCount;                                      // +0x04
+-};
+-class CThingBaseDef;
+-template <class T> class CDefPointer { public:                 // 4 bytes
+-    CDefPointeeBase* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->RefCount;
+-    }
+-};
+-typedef CDefPointer<const CThingBaseDef> TDefPtr;
+-
+-template <class T1, class T2>
+-inline void _Construct(T1* p, const T2& value)
+-{
+-    new (p) T1(value);
+-}
+-
+-struct CDefPointerVector {                              // STLport vector<CDefPointer<const CThingBaseDef> > (12 bytes)
+-    TDefPtr* _M_start;                                  // +0x00
+-    TDefPtr* _M_finish;                                 // +0x04
+-    TDefPtr* _M_end_of_storage;                         // +0x08
+-    void _M_insert_overflow(TDefPtr* pos, const TDefPtr& x, const __false_type&, unsigned int fill_len, bool atend);   // 0x005B3275
+-    void push_back(const TDefPtr& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            _Construct(_M_finish, x);
+-            ++_M_finish;
+-        } else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
+-    }
+-};
+-
+-struct back_insert_iterator {                           // back_insert_iterator<vector<CDefPointer<const CThingBaseDef> > >
+-    CDefPointerVector* container;                       // +0x00
+-    back_insert_iterator& operator=(const TDefPtr& value);
+-};
+-
+-back_insert_iterator& back_insert_iterator::operator=(const TDefPtr& value)
+-{
+-    container->push_back(value);
+-    return *this;
+-}
+\ No newline at end of file
++template std::back_insert_iterator<std::vector<CDefPointer<const CThingBaseDef> > >& std::back_insert_iterator<std::vector<CDefPointer<const CThingBaseDef> > >::operator=(const CDefPointer<const CThingBaseDef>&);
+diff --git a/rebuild/src/compiled/00/72/std_uninitializedcopy_00720270.cpp b/rebuild/src/compiled/00/72/std_uninitializedcopy_00720270.cpp
+index 5eb838a06e..3ac5a1dcb3 100644
+--- a/rebuild/src/compiled/00/72/std_uninitializedcopy_00720270.cpp
++++ b/rebuild/src/compiled/00/72/std_uninitializedcopy_00720270.cpp
+@@ -1,5 +1,5 @@
+ // std::__uninitialized_copy(const SColouredRecord18* first, const SColouredRecord18* last, SColouredRecord18* result, const __false_type&) -- 24-byte {four words, two CRGBColours} records: words by register, colours through CRGBColour::Set, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAUSColouredRecord18@FableCopy_00720270@@PBU23@0PAU23@ABU__false_type@@@Z
++// Leaf: ??$__uninitialized_copy@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00720270, length 151 bytes, `ret 8`.
+ // Element: 24 bytes = four dwords (+0..+0xC) then two CRGBColours (+0x10, +0x14); the colours copy through the inline
+ // CRGBColour::Set(r, g, b, a) (all four bytes loaded before the stores, one spilled to the `push ecx` word), the
+@@ -12,30 +12,50 @@
+ // Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+ // unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+ // is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_00720270 {
+-struct CRGBColour {                                     // D3DCOLOR byte order (Ego_r.pdb CRGBColour union: B, G, R, A)
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+-struct SColouredRecord18 {                              // 24 bytes
+-    unsigned long m_key;                                // +0x00
+-    long          m_word4;                              // +0x04
+-    long          m_word8;                              // +0x08
+-    long          m_wordC;                              // +0x0C
+-    CRGBColour    m_colour0;                            // +0x10
+-    CRGBColour    m_colour1;                            // +0x14
+-};
+-}
+-namespace std {
+-FableCopy_00720270::SColouredRecord18* __fastcall __uninitialized_copy(const FableCopy_00720270::SColouredRecord18* first, const FableCopy_00720270::SColouredRecord18* last,
+-    FableCopy_00720270::SColouredRecord18* result, const __false_type&)
++// B_SH_TATTOO (2026-12-22): renamed to std::__uninitialized_copy<pair<long, CTCHeroMorph::CTextureLayer>*>; the body is the one of engine/CTCHeroMorph.h (FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES), kept by taking its address.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTHING_HASBASEDEF
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CDefinitionManager.h"
++
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> TTextureLayerEntry;
++// Taking the address keeps this pick-any copy; the shared header holds the body.
++namespace {
++TTextureLayerEntry* (__fastcall* ReferenceUninitializedCopy())(TTextureLayerEntry*, TTextureLayerEntry*, TTextureLayerEntry*, const std::__false_type&)
+ {
+-    FableCopy_00720270::SColouredRecord18* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_00720270::SColouredRecord18(*first);
+-    return cur;
++    return &std::__uninitialized_copy<TTextureLayerEntry*, TTextureLayerEntry*>;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/72/std_uninitializedfilln_00720310.cpp b/rebuild/src/compiled/00/72/std_uninitializedfilln_00720310.cpp
+index da62389bc4..02a5cb92c7 100644
+--- a/rebuild/src/compiled/00/72/std_uninitializedfilln_00720310.cpp
++++ b/rebuild/src/compiled/00/72/std_uninitializedfilln_00720310.cpp
+@@ -1,5 +1,5 @@
+ // std::__uninitialized_fill_n(T* first, unsigned long n, const T& x, const __false_type&) -- copy-construct n copies of x into raw storage at first and return first + n; T = a 0x18-byte {4 longs; two BGRA colours} element
+-// Leaf: __uninitialized_fill_n
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@IU12@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00720310, length 144 bytes (`ret 8`).
+ // Identity: the catalog label "GFExplicitNew<N3DPrimitive::CAnimatedBlock>" is propagated across byte-identical bodies; this
+ //   is STLport's `__uninitialized_fill_n(first, n, x, __false_type)` (the fill path of vector::_M_fill_insert / resize /
+@@ -10,21 +10,50 @@
+ // Shape: each colour is copied through an inline Set(r, g, b, a) member (R, G, B, A stores in that order), which gives retail
+ //   the byte shuffle through bl/cl and the two [esp] byte spills; the IV points at the first colour +1 (`lea esi,[eax+11h]`).
+ // Caller: the vector insert-range path at 0x00721060.
+-#include <new>
+-struct __false_type { __false_type() {} };
+-struct SColour {
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    SColour(const SColour& o) { Set(o.R, o.G, o.B, o.A); }
+-};
+-struct SRec { long a, b, c; SRec(const SRec& o) : a(o.a), b(o.b), c(o.c) {} };
+-struct SElem { long m0, m4, m8, mc; SColour c0, c1; SElem(const SElem& o) : m0(o.m0), m4(o.m4), m8(o.m8), mc(o.mc), c0(o.c0), c1(o.c1) {} };
+-namespace std {
+-SElem* __fastcall __uninitialized_fill_n(SElem* first, unsigned long n, const SElem& x, const __false_type&)
++// B_SH_TATTOO (2026-12-22): renamed to std::__uninitialized_fill_n<pair<long, CTCHeroMorph::CTextureLayer>*>; the body is the one of engine/CTCHeroMorph.h (FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES), kept by taking its address.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTHING_HASBASEDEF
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CDefinitionManager.h"
++
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> TTextureLayerEntry;
++// Taking the address keeps this pick-any copy; the shared header holds the body.
++namespace {
++TTextureLayerEntry* (__fastcall* ReferenceUninitializedFillN())(TTextureLayerEntry*, unsigned, const TTextureLayerEntry&, const std::__false_type&)
+ {
+-    SElem* cur = first;
+-    for (; n > 0; --n, ++cur)
+-        new (cur) SElem(x);
+-    return cur;
++    return &std::__uninitialized_fill_n<TTextureLayerEntry*, unsigned, TTextureLayerEntry>;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/72/vectorCDefPointerconstCThingBaseDef_clear_00721600.cpp b/rebuild/src/compiled/00/72/vectorCDefPointerconstCThingBaseDef_clear_00721600.cpp
+index 376809fbfb..9b5b7e09ca 100644
+--- a/rebuild/src/compiled/00/72/vectorCDefPointerconstCThingBaseDef_clear_00721600.cpp
++++ b/rebuild/src/compiled/00/72/vectorCDefPointerconstCThingBaseDef_clear_00721600.cpp
+@@ -1,5 +1,5 @@
+ // vector<CDefPointer<const CThingBaseDef> >::clear() -- STLport clear of the hero-morph tattoo vector: erase(begin(), end()) -- copy the (empty) tail down, release every def pointer, reset the finish pointer
+-// Leaf: ?clear@CDefPointerVector
++// Leaf: ?clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00721600, 49 bytes (64 with padding), plain `ret`.
+ // Label correction: the catalog "Vector_Erase_MoveNext" is descriptive; the body is STLport `clear() { erase(begin(),
+ //   end()); }` with `erase(first, last) { pointer i = __copy_ptrs(last, _M_finish, first, _TrivialAss());
+@@ -9,49 +9,58 @@
+ //   last, const __false_type&) @ 0x005B26E9 (both __fastcall).
+ // Shape: one `push ecx` frame word whose high byte homes both empty tag temporaries (`lea edx,[esp+0Fh]`,
+ //   `lea eax,[esp+0Bh]`); the copied-to pointer is kept in edi for the final _M_finish store.
+-struct __false_type { __false_type() {} };
+-struct random_access_iterator_tag { random_access_iterator_tag() {} };
++// B_SH_TATTOO (2026-12-22): renamed to vector<CDefPointer<const CThingBaseDef> >::clear and compiled from the shared STLport header as an explicit instantiation; the row-local models the notes above mention are gone.
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_COPY
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_CTCHEROMORPH
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
++#define FABLE_RETAIL_CTCHEROMORPH_ADDTATTOO
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "stlport/fable_map.h"
++#include "engine/CThing.h"
++#include "engine/CWorld.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CTCHeroMorph_SerialiseOwners.h"
+ 
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Release();                             // slot 1 (+0x04)
+-    long RefCount;                                      // +0x04
+-};
+-class CThingBaseDef;
+-template <class T> class CDefPointer { public:                 // 4 bytes
+-    CDefPointeeBase* Object;
+-};
+-typedef CDefPointer<const CThingBaseDef> TDefPtr;
+-
+-TDefPtr* __fastcall __copy(const TDefPtr* first, const TDefPtr* last, TDefPtr* result, const random_access_iterator_tag&, int*);   // 0x0071FA60
+-void __fastcall __destroy_aux(TDefPtr* first, TDefPtr* last, const __false_type&);   // 0x005B26E9
+-
+-inline TDefPtr* __copy_ptrs(const TDefPtr* first, const TDefPtr* last, TDefPtr* result, const __false_type&)
+-{
+-    return __copy(first, last, result, random_access_iterator_tag(), (int*)0);
+-}
+-inline void _Destroy(TDefPtr* first, TDefPtr* last)
+-{
+-    __destroy_aux(first, last, __false_type());
+-}
+-
+-struct CDefPointerVector {                              // STLport vector<CDefPointer<const CThingBaseDef> > (12 bytes)
+-    TDefPtr* _M_start;                                  // +0x00
+-    TDefPtr* _M_finish;                                 // +0x04
+-    TDefPtr* _M_end_of_storage;                         // +0x08
+-    TDefPtr* begin() { return _M_start; }
+-    TDefPtr* end() { return _M_finish; }
+-    TDefPtr* erase(TDefPtr* first, TDefPtr* last)
+-    {
+-        TDefPtr* i = __copy_ptrs(last, _M_finish, first, __false_type());
+-        _Destroy(i, _M_finish);
+-        _M_finish = i;
+-        return first;
+-    }
+-    void clear();
+-};
+-
+-void CDefPointerVector::clear()
+-{
+-    erase(begin(), end());
+-}
+\ No newline at end of file
++template void std::vector<CDefPointer<const CThingBaseDef> >::clear();
+diff --git a/rebuild/src/compiled/00/73/CTCCombat_UpdateUsableMeleeCombatAbilities_00736590.cpp b/rebuild/src/compiled/00/73/CTCCombat_UpdateUsableMeleeCombatAbilities_00736590.cpp
+index 508a90fa83..0c61855722 100644
+--- a/rebuild/src/compiled/00/73/CTCCombat_UpdateUsableMeleeCombatAbilities_00736590.cpp
++++ b/rebuild/src/compiled/00/73/CTCCombat_UpdateUsableMeleeCombatAbilities_00736590.cpp
+@@ -1,5 +1,5 @@
+-// Leaf: ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ
+ // CTCCombat::UpdateUsableMeleeCombatAbilities() -- rebuild the usable-ability list: clear it, then keep every ability def that is valid for the parent thing
++// Leaf: ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00736590, 176 bytes (plain `ret`).
+ // Callees: `__fastcall _Move(first, last, dest, tag, bool)` @ 0x00737CF0 and `__fastcall _Destroy(first, last, tag)` @ 0x00738C20
+ // for CDefPointer<const CMeleeCombatAbilityDef> (the inline VC6-era `erase(begin(), end())`; the latter labelled with another
+@@ -12,114 +12,49 @@
+ // frame word below it; the source end is re-read every pass; the parent thing is read into a named local before the
+ // IsAbilityValid call (eax push like retail; the direct member argument goes through ecx). The same-TU
+ // _M_insert_overflow body (auto_inline off) keeps the def in esi.
+-class CThing;
+-class CMeleeCombatAbilityDef { public:
+-    virtual void v00();
+-    virtual void Delete();                              // slot 1 (+0x04)
+-    long m_refCount;                                    // +0x04
+-    bool IsAbilityValid(CThing* thing) const;           // 0x008E7040
+-};
+-struct CDefPointer {                                    // CDefPointer<const CMeleeCombatAbilityDef>
+-    CMeleeCombatAbilityDef* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_refCount; }
+-    ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Delete(); }
+-    CMeleeCombatAbilityDef* operator->() const { return Object; }
+-};
+-struct SMoveTag { SMoveTag() { } };                     // _Nonscalar_ptr_iterator_tag
+-struct SAllocatorTag { SAllocatorTag() { } };
+-struct __false_type { __false_type() { } };
+-inline void* operator new(unsigned int, void* where) { return where; }
+-CDefPointer* __fastcall Move(CDefPointer* first, CDefPointer* last, CDefPointer* dest, const SMoveTag& tag, bool overlap);   // 0x00737CF0
+-void __fastcall DestroyRange(CDefPointer* first, CDefPointer* last, const SAllocatorTag& tag);                            // 0x00738C20
+-struct CDefPointerVector {                              // STLport vector<CDefPointer<const CMeleeCombatAbilityDef>>, 12 bytes
+-    CDefPointer* _M_start;
+-    CDefPointer* _M_finish;
+-    CDefPointer* _M_end_of_storage;
+-    void _M_insert_overflow(CDefPointer* position, const CDefPointer& x, const __false_type&, unsigned long fill_len, bool atend);   // 0x00739BC0
+-    void erase(CDefPointer* first, CDefPointer* last)
+-    {
+-        CDefPointer* kept = Move(last, _M_finish, first, SMoveTag(), false);
+-        DestroyRange(kept, _M_finish, SAllocatorTag());
+-        _M_finish = kept;
+-    }
+-    void clear() { erase(_M_start, _M_finish); }
+-    void push_back(const CDefPointer& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) CDefPointer(x);
+-            ++_M_finish;
+-        } else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
+-    }
+-};
+-#pragma auto_inline(off)
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-CDefPointer* __fastcall Move(CDefPointer* first, CDefPointer* last, CDefPointer* dest, const SMoveTag& tag, bool overlap)
+-{
+-    for (long n = last - first; n > 0; --n, ++first, ++dest) {
+-        if (dest->Object != first->Object) {
+-            if (dest->Object) {
+-                if (--dest->Object->m_refCount == 0)
+-                    dest->Object->Delete();
+-                dest->Object = 0;
+-            }
+-            dest->Object = first->Object;
+-            if (dest->Object)
+-                ++dest->Object->m_refCount;
+-        }
+-    }
+-    return dest;
+-}
+-void __fastcall DestroyRange(CDefPointer* first, CDefPointer* last, const SAllocatorTag& tag)
+-{
+-    for (; first != last; ++first) {
+-        if (first->Object) {
+-            if (--first->Object->m_refCount == 0)
+-                first->Object->Delete();
+-            first->Object = 0;
+-        }
+-    }
+-}
+-void CDefPointerVector::_M_insert_overflow(CDefPointer* position, const CDefPointer& x, const __false_type&, unsigned long fill_len, bool atend)
+-{
+-    unsigned long oldSize = _M_finish - _M_start;
+-    unsigned long len = oldSize + (oldSize < fill_len ? fill_len : oldSize);
+-    CDefPointer* newStart = len ? (CDefPointer*)malloc(len * sizeof(CDefPointer)) : 0;
+-    CDefPointer* newFinish = newStart;
+-    for (CDefPointer* p = _M_start; p != position; ++p, ++newFinish)
+-        new (newFinish) CDefPointer(*p);
+-    for (unsigned long i = 0; i < fill_len; ++i, ++newFinish)
+-        new (newFinish) CDefPointer(x);
+-    if (!atend)
+-        for (CDefPointer* p = position; p != _M_finish; ++p, ++newFinish)
+-            new (newFinish) CDefPointer(*p);
+-    DestroyRange(_M_start, _M_finish, SAllocatorTag());
+-    if (_M_start)
+-        free(_M_start);
+-    _M_start = newStart;
+-    _M_finish = newFinish;
+-    _M_end_of_storage = newStart + len;
+-}
+-#pragma auto_inline(on)
+-class CTCCombat { public:
+-    virtual void v00();
+-    CThing* ParentThing;                                // +0x04 (CTCBase)
+-    unsigned char _pad08[0x2c - 0x08];
+-    CDefPointerVector AbilityList;                      // +0x2c (PDB +0x2c)
+-    CDefPointerVector UsableAbilityList;                // +0x38 (PDB +0x3c)
+-    private:
+-    void UpdateUsableMeleeCombatAbilities();
+-    public:
+-};
++// B_SH_TATTOO (2026-12-22): the two lists are the shared std::vector<CDefPointer<const CMeleeCombatAbilityDef> > of engine/CTCCombat.h; the row-local vector and its helper bodies are gone (the layout and same-TU notes above describe them). IsAbilityValid takes const CThing&, as in both PDBs. Leaf unchanged.
++#define FABLE_RETAIL_CMELEECOMBATABILITYDEF_ISABILITYVALID
++#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // NF346: GetDef<T> copies = retail (the re-reading SetDynamicCast, owner 0x0066C340; as 0x0066B370)
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOMBATABILITY
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CTCCOMBAT
++#define FABLE_RETAIL_CTCCOMBAT_FLOURISH
++#define FABLE_RETAIL_CTCCOMBAT_ABILITYLIST
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CMeleeCombatAbilityDef.h"
++#include "engine/CTCCombat.h"
+ 
+ void CTCCombat::UpdateUsableMeleeCombatAbilities()
+ {
+     UsableAbilityList.clear();
+-    for (CDefPointer* it = AbilityList._M_start; it != AbilityList._M_finish; ++it) {
+-        const CDefPointer ability(*it);
++    for (std::vector<CDefPointer<const CMeleeCombatAbilityDef> >::iterator it = AbilityList.begin(); it != AbilityList.end(); ++it) {
++        const CDefPointer<const CMeleeCombatAbilityDef> ability(*it);
+         CThing* parent = ParentThing;
+-        if (ability->IsAbilityValid(parent))
++        if (ability->IsAbilityValid(*parent))
+             UsableAbilityList.push_back(ability);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/76/CTCObjectAugmentations_AddNewSlot_00766d70.cpp b/rebuild/src/compiled/00/76/CTCObjectAugmentations_AddNewSlot_00766d70.cpp
+index b747cfb883..8e814fc444 100644
+--- a/rebuild/src/compiled/00/76/CTCObjectAugmentations_AddNewSlot_00766d70.cpp
++++ b/rebuild/src/compiled/00/76/CTCObjectAugmentations_AddNewSlot_00766d70.cpp
+@@ -12,78 +12,66 @@
+ // Layout: PDB CTCObjectAugmentations: PDef +0x0C (CDefPointer<const CObjectAugmentationsDef>, one word),
+ //   LoadedFromSaveGame +0x10, Augmentations +0x14 (STLport vector, 12 bytes in retail).
+ //   CObjectAugmentationsDef: NumberOfSlots +0x28, MaximumNumberOfSlots +0x2C.
+-namespace std {
+-struct __false_type { __false_type() { } };
+-}
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy() const;
+-    mutable unsigned long m_count;                // +0x04
+-};
+-
+-class CThingBaseDef : public CDefPointeeBase {
+-};
+-
+-class CObjectAugmentationsDef : public CDefPointeeBase {
+-public:
+-    unsigned char _pad08[0x28 - 0x08];
+-    long NumberOfSlots;                           // +0x28
+-    long MaximumNumberOfSlots;                    // +0x2C
+-};
+-
+-template <class T> class CDefPointer {
+-public:
+-    T* Object;                                    // +0x00
+-    CDefPointer() : Object(0) { }
+-    CDefPointer(const CDefPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->m_count;
+-    }
+-    T* operator->() const { return Object; }
+-};
+-
+-template <class T> inline void* operator new(unsigned int, T* place) { return place; }
+-
+-namespace std {
+-template <class _Tp> class vector {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&,
+-                            unsigned int __fill_len, bool __atend = false);   // 0x005B3275
+-    void push_back(const _Tp& __x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) _Tp(__x);
+-            ++_M_finish;
+-        } else
+-            _M_insert_overflow(_M_finish, __x, __false_type(), 1UL, true);
+-    }
+-};
+-}
+-
+-class CTCBase { public:
+-    virtual void v00();
+-    void* ParentThing;                            // +0x04
+-    unsigned char _base08[4];
+-};
+-
+-class CTCObjectAugmentations : public CTCBase {
+-public:
+-    CDefPointer<const CObjectAugmentationsDef> PDef;                 // +0x0C
+-    bool LoadedFromSaveGame;                                         // +0x10
+-    std::vector<CDefPointer<const CThingBaseDef> > Augmentations;  // +0x14
+-    long GetNumberOfSlots() const { return (long)Augmentations.size(); }
+-    long GetMaximumNumberOfSlots() const { return PDef->MaximumNumberOfSlots; }
+-    void AddNewSlot();
+-};
++// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005B3275 is called by its own name.
++#define FABLE_RETAIL_CTCOBJECTAUGMENTATIONS_MEMBERS
++#define FABLE_RETAIL_CTCOBJECTAUGMENTATIONS_SLOTS
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_COPY
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTATTOODEF_TYPENAME
++#define FABLE_RETAIL_CTATTOODEF_MEMBERS
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_CTCHEROMORPH
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#define FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
++#define FABLE_RETAIL_CTCHEROMORPH_ADDTATTOO
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTattooDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "stlport/fable_map.h"
++#include "engine/CThing.h"
++#include "engine/CWorld.h"
++#include "engine/CTCHeroMorph.h"
++#include "engine/CTCHeroMorph_SerialiseOwners.h"
++#include "engine/CObjectAugmentationsDef.h"
++#include "engine/CTCObjectAugmentations.h"
+ 
+ void CTCObjectAugmentations::AddNewSlot()
+ {
+-    if (GetNumberOfSlots() < GetMaximumNumberOfSlots())
++    if ((long)Augmentations.size() < PDef->MaximumNumberOfSlots)   // GetNumberOfSlots() < GetMaximumNumberOfSlots(), expanded in retail
+         Augmentations.push_back(CDefPointer<const CThingBaseDef>());
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Mclear_005b31ec_test.cpp b/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Mclear_005b31ec_test.cpp
+index 3de90a7d2b..1cc05df990 100644
+--- a/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Mclear_005b31ec_test.cpp
++++ b/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Mclear_005b31ec_test.cpp
+@@ -22,24 +22,26 @@ void __fastcall __destroy_aux(CThingDefPointer* __first, CThingDefPointer* __las
+ template <class _Tp> class allocator { };
+ template <class _Value, class _Tp, class _MaybeReboundAlloc>
+ class _STLP_alloc_proxy : public _MaybeReboundAlloc { public: _Value _M_data; };
+-template <class _Tp> class vector {
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+ public:
+     _Tp* _M_start; _Tp* _M_finish;
+     _STLP_alloc_proxy<_Tp*, _Tp, allocator<_Tp> > _M_end_of_storage;
+-    void _M_clear();
++protected:
++    void _M_clear();                                       // protected, as in STLport 4.6
+ };
+ }
++struct CTestVector : std::vector<CThingDefPointer> { void Clear() { _M_clear(); } };
+ static CThingDefPointer g_recs[4];
+ int main()
+ {
+-    std::vector<CThingDefPointer> v;
++    CTestVector v;
+     v._M_start = g_recs; v._M_finish = g_recs + 3; v._M_end_of_storage._M_data = g_recs + 4;
+     g_nfreed = 0;
+-    v._M_clear();
++    v.Clear();
+     bool ok = g_aux == 1 && g_first == g_recs && g_last == g_recs + 3 && g_nfreed == 1 && g_freed[0] == g_recs;
+-    std::vector<CThingDefPointer> e; e._M_start = e._M_finish = e._M_end_of_storage._M_data = 0;
++    CTestVector e; e._M_start = e._M_finish = e._M_end_of_storage._M_data = 0;
+     g_nfreed = 0;
+-    e._M_clear();
++    e.Clear();
+     ok = ok && g_aux == 2 && g_nfreed == 0;
+     if (!ok) { puts("005b31ec_TEST FAIL"); return 1; }
+     puts("005b31ec_TEST PASS");
+diff --git a/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Minsertoverflow_005b3275_test.cpp b/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Minsertoverflow_005b3275_test.cpp
+index 545a03f611..7ea10fb10a 100644
+--- a/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Minsertoverflow_005b3275_test.cpp
++++ b/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_Minsertoverflow_005b3275_test.cpp
+@@ -21,13 +21,14 @@ typedef CDefPointer<const CThingBaseDef> P;
+ template <> CDefPointer<const CThingBaseDef>::~CDefPointer() { if (Object) --Object->m_refCount; }
+ namespace std {
+ struct __false_type { __false_type() { } };
+-template <class _Tp> struct allocator { };
++template <class _Tp> class allocator { };
+ template <class _Value, class _Tp, class _MaybeReboundAlloc>
+ struct _STLP_alloc_proxy : public _MaybeReboundAlloc { _Value _M_data; };
+-template <class _Tp> class vector {
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+ public:
+     _Tp* _M_start; _Tp* _M_finish;
+     _STLP_alloc_proxy<_Tp*, _Tp, allocator<_Tp> > _M_end_of_storage;
++protected:                                                 // as in STLport 4.6
+     void _M_clear();
+     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, size_t __fill_len, bool __atend = false);
+ };
+@@ -39,18 +40,21 @@ template <> void vector<P>::_M_clear()
+     free(_M_start);
+ }
+ }
++struct CTestVector : std::vector<P> {
++    void Overflow(P* position, const P& x, const std::__false_type& tag, size_t fill_len, bool atend) { _M_insert_overflow(position, x, tag, fill_len, atend); }
++};
+ int main()
+ {
+     CDefPointeeBase a, b, c; a.m_refCount = b.m_refCount = 0; c.m_refCount = 1;
+-    std::vector<P> v;
++    CTestVector v;
+     v._M_start = (P*)malloc(2 * sizeof(P)); v._M_finish = v._M_start + 2; v._M_end_of_storage._M_data = v._M_start + 2;
+     v._M_start[0].Object = &a; v._M_start[1].Object = &b; a.m_refCount = b.m_refCount = 1;
+     P x; x.Object = &c;
+     std::__false_type tag;
+-    v._M_insert_overflow(v._M_finish, x, tag, 1, true);                    // push_back growth
++    v.Overflow(v._M_finish, x, tag, 1, true);                    // push_back growth
+     bool ok = std::g_clears == 1 && v._M_finish - v._M_start == 3 && v._M_end_of_storage._M_data - v._M_start == 4
+         && v._M_start[0].Object == &a && v._M_start[2].Object == &c && a.m_refCount == 1 && c.m_refCount == 2;
+-    v._M_insert_overflow(v._M_start + 1, x, tag, 3, false);                // middle insert of 3
++    v.Overflow(v._M_start + 1, x, tag, 3, false);                // middle insert of 3
+     ok = ok && std::g_clears == 2 && v._M_finish - v._M_start == 6 && v._M_end_of_storage._M_data - v._M_start == 6
+         && v._M_start[0].Object == &a && v._M_start[1].Object == &c && v._M_start[3].Object == &c
+         && v._M_start[4].Object == &b && v._M_start[5].Object == &c && a.m_refCount == 1 && b.m_refCount == 1 && c.m_refCount == 5;
+diff --git a/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_pushback_005b3325_test.cpp b/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_pushback_005b3325_test.cpp
+index 6cbd1fa3cc..9390feb6b9 100644
+--- a/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_pushback_005b3325_test.cpp
++++ b/rebuild/tests/00/5b/stdvectorCDefPointerconstCThingBaseDef_pushback_005b3325_test.cpp
+@@ -25,8 +25,9 @@ public:
+     typedef size_t size_type;
+     T* _M_start; T* _M_finish;
+     _STLP_alloc_proxy<T*, T, Alloc> _M_end_of_storage;
+-    void _M_insert_overflow(iterator pos, const T& x, const __false_type&, size_type fill_len, bool atend);
+     void push_back(const T& x);
++protected:                                                 // as in STLport 4.6
++    void _M_insert_overflow(iterator pos, const T& x, const __false_type&, size_type fill_len, bool atend);
+ };
+ static int g_over; static const void* g_pos; static const void* g_x; static size_t g_fill; static bool g_atend;
+ template <> void vector<P>::_M_insert_overflow(iterator pos, const P& x, const __false_type&, size_type fill_len, bool atend)
