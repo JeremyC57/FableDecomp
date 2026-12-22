@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006ce710	B6	self	self	hand_port	??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z	006ce710	
+006cdd50	B6	binder	binder	hand_port	??1CGroundNavigatorExternalInterface@@UAE@XZ	006ce710	
+006cd2f0	B6	binder	binder	hand_port	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z	006cd890	

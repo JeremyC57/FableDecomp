@@ -3107,3 +3107,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   Header edits (2): engine/CBankFile.h and engine/CFrontEndManager.h get one declaration-only opt-in each, off by default; the 128 landed includers compile to the same sections, relocations and symbols.
   Please look at: two PK_DEBT lines (0x00770D60 with emitter 0x00770990, 0x00433227 with emitter 0x00433273; both copies unreferenced); 0x006C3E80 keeps the three differing copies it has at HEAD (0x0062ED40, which it calls, and 0x004406D0 and 0x00A01B50, unreached); the README names only the first.
   0x0049B8D0 follows in B_SMALLREST_1 on the changed comdat_cmp.py.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_NAVIF_2, 3 rows, 3 tracker moves, two Option S rows on 0x006CD890, one declaration-only header opt-in (CGroundNavigatorExternalInterface.h), off by default. Full gate PASS at 682b86fd49, kit_tests 3 rows, 0 not PASS.
+  B's separate review: 3 of 3 rows recompiled, all RELOCATION_MATCH; the only differing copy in each is the unreached 31-byte ??_G of 0x004DF532 that HEAD has too.
+  VT_ACCEPT for the three rows as allowed by A (09:41, 09:47 and 11:39); each line carries its full reason. 0x006CE710 and 0x006CD7B0 turn from strong to pick-any.

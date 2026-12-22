@@ -1,0 +1,2 @@
+symbol	reason
+?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureNavigationDef@@@@@Z	respell_batch: the text census greps `CDefClassBase::GetSubDef`, which also matches 785 other landed rows and 366 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006CD2F0

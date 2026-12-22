@@ -1,0 +1,5 @@
+old	new	address	note
+?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureNavigationDef@@@@@Z	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z	006cd890	the call / reference to 0x006CD2F0 (respell_batch)
+?g_registeredObstacles@@3UCObstaclesList@@A	?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A	006cd890	the call / reference to 0x013D2834 (respell_batch)
+?CGroundNavigatorExternalInterface_scalar_deleting_destructor@@YIPAXPAVCGroundNavigatorExternalInterface@@HI@Z	??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z	006ce710	the self (respell_batch)
+?CGroundNavigatorExternalInterface_dtor@@YIXPAVCGroundNavigatorExternalInterface@@@Z	??1CGroundNavigatorExternalInterface@@UAE@XZ	006ce710	the call / reference to 0x006CDD50 (respell_batch)

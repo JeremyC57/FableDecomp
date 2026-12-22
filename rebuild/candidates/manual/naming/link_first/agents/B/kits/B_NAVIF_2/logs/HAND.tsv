@@ -1,0 +1,2 @@
+owner	old	new	target
+006cd890	?g_registeredObstacles@@3UCObstaclesList@@A	?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A	013d2834
