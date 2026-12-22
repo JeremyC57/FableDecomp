@@ -1,0 +1,1192 @@
+diff --git a/rebuild/src/compiled/00/42/NUISystemCManager_CreateTickSlider_00427216.cpp b/rebuild/src/compiled/00/42/NUISystemCManager_CreateTickSlider_00427216.cpp
+index 0f3743c911..d873e35a28 100644
+--- a/rebuild/src/compiled/00/42/NUISystemCManager_CreateTickSlider_00427216.cpp
++++ b/rebuild/src/compiled/00/42/NUISystemCManager_CreateTickSlider_00427216.cpp
+@@ -15,7 +15,7 @@
+ //   SetValue(const CCharString&, bool, bool) (+0x244).
+ // Float pool: 0.125f 0x0123095C, 144.0f 0x01230898, 32.0f 0x01230894, 140.0f 0x01230890, 4.0f 0x0123088C, 136.0f 0x01230888,
+ //   12.0f 0x01230884, 3.0f (immediate 0x40400000), 14.0f (immediate 0x41600000), 20.0f 0x0122F160, 31.0f 0x012307B0, 139.0f 0x01230790,
+-//   0.25f 0x0123078C, 1/7 (0.142857f) 0x01230788, 255.0f 0x01230014 (the byte scale of every CRGBFloatColour -> CRGBColour
++//   0.25f 0x0123078C, 1/7 (0.142857149f) 0x01230788, 255.0f 0x01230014 (the byte scale of every CRGBFloatColour -> CRGBColour
+ //   conversion), 0.0f 0x0122DEDC, -1.0f 0x0122DEE0, L"" 0x0122D70C.
+ // Layout: [ebp-4] this, [ebp-8] startTick then the tick loop counter, [ebp-0xC] levelText, [ebp-0x1C] (float)maxValue, [ebp-0x28]
+ //   sliderStates, [ebp-0x30] back3 then middleX, [ebp-0x48] rightPart, [ebp-0x50] the per-tick counted pointer, [ebp-0x3C] the
+@@ -169,7 +169,7 @@ CComponent* CManager::CreateTickSlider(const CWideString& name, const C2DCoordI&
+         fillStates[0].Zoom.X = (float)value * tickSpacing * 0.25f;
+     } else {
+         // the morality bar: the alignment runs -7..7 levels either side of the middle marker; the icons fade with it
+-        float morality = possibleValue * 0.142857f;
++        float morality = possibleValue * 0.142857149f;
+         CCountedPointer<CComponent> veryBad(CreateComponent("UI_MORALITY_VERY_BAD_SPRITE", false));
+         CCountedPointer<CComponent> veryGood(CreateComponent("UI_MORALITY_VERY_GOOD_SPRITE", false));
+         CCountedPointer<CComponent> neutral(CreateComponent("UI_MORALITY_NEUTRAL_SPRITE", false));
+diff --git a/rebuild/src/compiled/00/56/CSliderAnimator_Update_0056eb48.cpp b/rebuild/src/compiled/00/56/CSliderAnimator_Update_0056eb48.cpp
+index 131cefc4ac..c313734007 100644
+--- a/rebuild/src/compiled/00/56/CSliderAnimator_Update_0056eb48.cpp
++++ b/rebuild/src/compiled/00/56/CSliderAnimator_Update_0056eb48.cpp
+@@ -1,4 +1,4 @@
+-// CSliderAnimator::Update() -- advance the slider animation: the step is |(EndValue - StartValue) / Overall| (a step of exactly -1 stops the animation), the fraction `a` grows by 1 / (15 * step) while playing and clamps to 1 (finishing it), otherwise it sits at 1 when finished or 0; the interpolated value is written as "<value><parenthesised suffix>" to the UI_LEVEL_SLIDER_NUMBER text and the UI_LEVEL_SLIDER_FILL_SPRITE is zoomed to value / MaxValue * 32 wide
++// CSliderAnimator::Update() -- advance the slider animation: the step is |(EndValue - StartValue) / Overall| (a step of zero stops the animation), the fraction `a` grows by 1 / (15 * step) while playing and clamps to 1 (finishing it), otherwise it sits at 1 when finished or 0; the interpolated value is written as "<value><parenthesised suffix>" to the UI_LEVEL_SLIDER_NUMBER text and the UI_LEVEL_SLIDER_FILL_SPRITE is zoomed to value / MaxValue * 32 wide
+ // Leaf: ?Update@CSliderAnimator@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056EB48, length 305 bytes (`ret`, frame pointer + `leave`). FableWin.pdb
+ // CSliderAnimator (class) is 28 bytes {CComponent* pSlider, float StartValue, EndValue, MaxValue, a, Overall, bool Play, Finished};
+@@ -13,7 +13,7 @@
+ // Shape (what matched): the step is `float speed = fabs(quotient)` through <math.h>'s C++ `float fabs(float)` overload (fabsf ->
+ //   (float)fabs((double))): the fstp of the step then lands after `push ecx ; mov ecx,esp ; push -1` of the first by-value
+ //   CCharString argument, as retail. A hand-declared `(float)fabs(double)` intrinsic stores it before the argument setup. The
+-//   declared CCharString copy constructor makes VC build the by-value argument in place; the -1 test is written on the unnamed
++//   declared CCharString copy constructor makes VC build the by-value argument in place; the zero test is written on the unnamed
+ //   quotient so it stays on the x87 stack (fld st(1)); `if (!Play)` first gives retail's block layout.
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
+@@ -91,7 +91,7 @@ public:
+ 
+ void CSliderAnimator::Update()
+ {
+-    if ((EndValue - StartValue) / Overall == -1.0f) {
++    if ((EndValue - StartValue) / Overall == 0.0f) {
+         Play = false;
+         Finished = false;
+         return;
+diff --git a/rebuild/src/compiled/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240.cpp b/rebuild/src/compiled/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240.cpp
+index 17f1ec7cab..b61b517752 100644
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240.cpp
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240.cpp
+@@ -1,10 +1,11 @@
+ // NPlayerGui::CDrawNPCName::IsShowingScreenshotMessage() -- true while a screenshot message was posted (counter > 0) within the message duration of the current frame
++// Leaf: ?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ
+ // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+ //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00657240, length 58 bytes (+ int3 padding).
+ // Callees: CMainGameComponent::GetCurrentWorldFrame @ 0x004167C8 on CMainGameComponent::Get() 0x013B86A0 (a thunk to `return g_frame` @ 0x0049D870; the manifest
+-// label "GFGetPreMainMemoryUsed" is propagated). The duration is the float constant at 0x0123003C (a float pool literal; its value is not
+-// recoverable from the masked relocation and is written as 10 frames here).
++// label "GFGetPreMainMemoryUsed" is propagated). The duration is the float constant at 0x0123003C: 25.0f
++// (25 frames; `fcomp dword ptr [0x0123003C]` at 0x00657263).
+ // Shape: the frame difference is spilled to a 4-byte local for `fild`, `fabs`, then `fcomp [pool] ; fnstsw ; test ah,5 ; jp` is the ordered
+ // `<`; the results are `mov al,1` / `xor al,al` with a shared `pop esi ; pop ecx` epilogue.
+ #include <math.h>
+@@ -31,7 +32,7 @@ bool CDrawNPCName::IsShowingScreenshotMessage()
+ {
+     if (ScreenShotMessageCounter > 0) {
+         long framesSince = CMainGameComponent::Get()->GetCurrentWorldFrame() - ScreenShotMessageCounter;
+-        if (fabsf((float)framesSince) < 10.0f)
++        if (fabsf((float)framesSince) < 25.0f)
+             return true;
+     }
+     return false;
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_IsThingInFrontCone_00661d70.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_IsThingInFrontCone_00661d70.cpp
+index afd07adcc5..ba0beef19c 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_IsThingInFrontCone_00661d70.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_IsThingInFrontCone_00661d70.cpp
+@@ -6,7 +6,7 @@
+ //   reference to it was found in Fable.exe (an unreferenced member of the CThingCreatureBase TU 0x0066xxxx).
+ // Callees: the physics TC's virtual GetFacing (slot 70, +0x118, C3DVector by hidden pointer, on PhysicsTC +0x60), the out-of-line
+ //   CThing::PeekPos() const 0x006A4D00 (twice: this, then the other thing); inline FastInvSqrt over the mantissa table
+-//   0x013CE558 (3.0f 0x0122DED4, 0.5f 0x0122F59C); the constant 20-degree angle 0x0125AAE0 (0.349065850398866, double) goes
++//   0x013CE558 (3.0f 0x0122DED4, 0.5f 0x0122F59C); the constant 20-degree angle 0x0125AAE0 (GFCos(20.0f / 360.0f): 0.34906586271325146, double) goes
+ //   through the cos intrinsic (`fcos` at run time).
+ // Label: catalog "CVertexBufferWin32_DistanceSqr" -- no PDB name matches this one-argument shape, so the name is descriptive.
+ // Layout: retail CThing PhysicsTC +0x60 (the landed CThing models); C3DVector X/Y/Z.
+@@ -15,8 +15,8 @@
+ //   the float cast makes VC park the cosine in the dead stack slot (`fstp st(3)`, two `fxch`, `fcompp`); the explicit
+ //   `if (...) return true; return false;` gives the `mov al,1` / `xor al,al` exits.
+ #include "fable_compiler.h"
+-extern "C" double __cdecl cos(double);
+-#pragma intrinsic(cos)
++#include "rebuild_abi.h"
++#include "engine/GFCos.h"
+ extern unsigned long GFastOneOverSqrtTable[128];   // 0x013CE558
+ FABLE_FORCEINLINE float FastInvSqrt(float lengthSquared)
+ {
+@@ -65,7 +65,7 @@ bool CThingCreatureBase::IsThingInFrontCone(const CThing* thing) const
+     const C3DVector& position = PeekPos();
+     C3DVector direction = thing->PeekPos() - position;
+     direction.Normalise();
+-    if (Dot(forward, direction) > (float)cos(0.34906585039886590))
++    if (Dot(forward, direction) > (float)GFCos(20.0f / 360.0f))
+         return true;
+     return false;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_AddExperience_006d77c0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_AddExperience_006d77c0.cpp
+index ab2f035a30..5cd2f9d414 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_AddExperience_006d77c0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_AddExperience_006d77c0.cpp
+@@ -13,7 +13,7 @@
+ // interface lookups: CTCHero 0x29, CTCHeroStats 4, CTCHeroOnlineScoreboard 0x10D), CTCHero::GiveTutorialForCategory
+ // 0x006C9FA0, malloc 0x00BFEA0E (STLport list node), CTCHeroStats::AddHeroStatExperience 0x0057A8DA,
+ // CTCHeroOnlineScoreboard::UpdateScoreForActivity 0x0055F3B0.
+-// Shape: the pickup multiplier is the landed inline GetExperiencePickUpMultiplier (`+ 0.5` then ftol, clamped to >= 1);
++// Shape: the pickup multiplier is the landed inline GetExperiencePickUpMultiplier (`+ 1.0` then ftol, clamped to >= 1);
+ // the spendable clamp is an upper-only GFLimit taking the def maximum by reference (`add eax,60h ; mov eax,[eax]`); the
+ // tutorial lookup is the checked out-parameter GetInterface, the stats and scoreboard lookups the unchecked one (the absent
+ // arm reads the never-written out pointer from the dead `amount` slot the key was homed in); the entry pick is one ternary
+@@ -154,7 +154,7 @@ public:
+ 
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetActiveComboMultiplierData_006d72d0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetActiveComboMultiplierData_006d72d0.cpp
+index 58c7a6b2b1..4220ca680a 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetActiveComboMultiplierData_006d72d0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetActiveComboMultiplierData_006d72d0.cpp
+@@ -1,4 +1,4 @@
+-// CTCHeroExperience::GetActiveComboMultiplierData() const -- the def's combo-multiplier entry for the hero's current experience multiplier: the first ComboMultiplierMap entry whose key bracket [previous key, key) holds the rounded multiplier, else the last entry
++// CTCHeroExperience::GetActiveComboMultiplierData() const -- the def's combo-multiplier entry for the hero's current experience multiplier: the first ComboMultiplierMap entry whose key bracket [previous key, key) holds the multiplier (whole units of the param plus one), else the last entry
+ // Leaf: ?GetActiveComboMultiplierData@CTCHeroExperience@@ABEABVCComboMultiplierData@@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006D72D0, 243 bytes, thiscall `ret`, returns a const reference (eax = &entry.second).
+ // Identity (proven): Ego_r.pdb ?GetActiveComboMultiplierData@CTCHeroExperience@@ABEABVCComboMultiplierData@@XZ (donor 0x00588900,
+@@ -144,7 +144,7 @@ class CTCHeroExperience : public CTCHeroExperienceLayout {
+ 
+ const CComboMultiplierData& CTCHeroExperience::GetActiveComboMultiplierData() const
+ {
+-    long multiplier = (long)(ExperienceMultiplierParam / ((const CHeroExperienceDef*)PDef_Object)->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++    long multiplier = (long)(ExperienceMultiplierParam / ((const CHeroExperienceDef*)PDef_Object)->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+     if (multiplier < 1)
+         multiplier = 1;
+     const std::map<long, CComboMultiplierData>& combos = ((const CHeroExperienceDef*)PDef_Object)->ComboMultiplierMap;
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceFallbackMultiplier_006d7de0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceFallbackMultiplier_006d7de0.cpp
+index 3f34d1e2ab..786e0cf38d 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceFallbackMultiplier_006d7de0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetExperienceFallbackMultiplier_006d7de0.cpp
+@@ -1,11 +1,11 @@
+-// CTCHeroExperience::GetExperienceFallbackMultiplier() const -- the fallback multiplier for the hero's current experience pick-up multiplier (max(1, round(param / per-unit)))
++// CTCHeroExperience::GetExperienceFallbackMultiplier() const -- the fallback multiplier for the hero's current experience pick-up multiplier (max(1, (long)(param / per-unit + 1)))
+ // Leaf: GetExperienceFallbackMultiplier
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D7DE0, length 43 bytes (+ int3 padding). Manifest label
+ // "GetExperiencePickUpMultiplier" is the INLINED callee's name; Ego_r.pdb ?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ.
+ // Callees: __ftol2 @ 0x00BFEA70, CTCHeroExperience::GetExperienceFallbackMultiplierForMultiplier(long) const @ 0x006D73D0
+-// (manifest "CEngine_GetExperienceMultiplier" is propagated); the double 0.5 @ 0x01237F00.
++// (manifest "CEngine_GetExperienceMultiplier" is propagated); the double 1.0 @ 0x01237F00.
+ // Shape: the inline GetExperiencePickUpMultiplier(): `(long)(ExperienceMultiplierParam / PDef->ExperienceMultiplierParamPerUnit
+-// ComboMultiplier + 0.5)` (`fld +30h ; fdiv [def+64h] ; fadd qword 0.5 ; call __ftol2`), clamped up to 1 (`cmp eax,1 ; jge ;
++// ComboMultiplier + 1.0)` (`fld +30h ; fdiv [def+64h] ; fadd qword 1.0 ; call __ftol2`), clamped up to 1 (`cmp eax,1 ; jge ;
+ // mov eax,1`), pushed straight into the out-of-line lookup.
+ // Model: CTCHeroExperience in its retail layout (VC7.1 release containers, 12-byte vectors): CTCBase +0..+9, FishingLevel +0xc,
+ // TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18, TrainableStatLevels +0x24,
+@@ -224,7 +224,7 @@ public:
+     long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetNextExperienceFallbackMultiplier_006d7430.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetNextExperienceFallbackMultiplier_006d7430.cpp
+index 2e5aaa7b00..885f3c55f9 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetNextExperienceFallbackMultiplier_006d7430.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetNextExperienceFallbackMultiplier_006d7430.cpp
+@@ -4,7 +4,7 @@
+ // Ego_r.pdb `?GetNextExperienceFallbackMultiplier@CTCHeroExperience@@ABEJXZ`; caller 0x006D86D6 (GetOnHitSoundIntensity,
+ // this chunk). The manifest label "Combat_GetNextFlourishLevelAsFloat" is descriptive and wrong (it returns a long).
+ // Callees: __ftol2 @ 0x00BFEA70, std::__find_if<const long*, binder2nd<greater<long> > > @ 0x006DADD0 (this chunk;
+-// `__fastcall` first/last in ecx/edx, the binder and the tag reference pushed). Constant: 0.5 (double) @ 0x01237F00.
++// `__fastcall` first/last in ecx/edx, the binder and the tag reference pushed). Constant: 1.0 (double) @ 0x01237F00.
+ // Layout: CTCHeroExperience retail (ExperienceMultiplierParam +0x30, PDef +0x54); CHeroExperienceDef retail:
+ // FallbackMultipliers vector<long> +0x40 (12-byte STLport vector), ExperienceMultiplierParamPerUnitComboMultiplier +0x64.
+ // Shape: `find_if(begin, end, bind2nd(greater<long>(), GetExperiencePickUpMultiplier()))` (STLport `find_if` inline
+@@ -132,7 +132,7 @@ public:
+ 
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetOnHitSoundIntensity_006d86d0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetOnHitSoundIntensity_006d86d0.cpp
+index 0858e901e5..111d1bbb5d 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetOnHitSoundIntensity_006d86d0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetOnHitSoundIntensity_006d86d0.cpp
+@@ -5,12 +5,12 @@
+ // chunk). The manifest label "Flourish_UpdateMultiplier" is descriptive and wrong.
+ // Callees: GetNextExperienceFallbackMultiplier() const @ 0x006D7430 and GetExperienceFallbackMultiplierForMultiplier(long)
+ // const @ 0x006D73D0 (both this chunk), __ftol2 @ 0x00BFEA70 (x3), the map const_iterator operator--() @ 0x006DA140
+-// (landed; STLport `_M_decrement` body, `return *this`). Constant: 0.5 (double) @ 0x01237F00.
++// (landed; STLport `_M_decrement` body, `return *this`). Constant: 1.0 (double) @ 0x01237F00.
+ // Layout: CTCHeroExperience retail (ExperienceMultiplierParam +0x30, PDef +0x54, as in the landed 0x006D7F20);
+ // CHeroExperienceDef retail (CDefClassBase 0x28 bytes, 12-byte STLport vectors / maps): FallbackMultipliers +0x40,
+ // SoundIntensityThresholds map<long, CDefString> +0x4C, ExperienceMultiplierParamPerUnitComboMultiplier +0x64.
+ // Shape: GetExperiencePickUpMultiplier / GetExperienceFallbackMultiplier are the inline accessors of the landed
+-// 0x006D7F20 (`(long)(param / perUnit + 0.5)` clamped to 1); the top threshold is `rbegin()->first` (STLport
++// 0x006D7F20 (`(long)(param / perUnit + 1.0)` clamped to 1); the top threshold is `rbegin()->first` (STLport
+ // reverse_iterator: copy end() into a frame word, `--tmp`, dereference); the result is
+ // `(long)(top - top * (float)(next - 1 - multiplier) / (next - 1 - fallback))`.
+ // Pragma: the iterator's operator-- body (the landed 0x006DA140) sits above under `#pragma auto_inline(off)`, so it stays
+@@ -117,7 +117,7 @@ public:
+ 
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsHit_006d80e0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsHit_006d80e0.cpp
+index 087bdd676c..0684d3c838 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsHit_006d80e0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsHit_006d80e0.cpp
+@@ -8,11 +8,11 @@
+ // Callees: OnComboMultiplierDecrease() @ 0x006D7E70 (landed), __ftol2 @ 0x00BFEA70 (x3), the file-local
+ // PlayCombatMultiplierSound(CThing&, const map<long, CDefString>&, long) @ 0x006D7640 (this chunk, `__fastcall`),
+ // GetActiveComboMultiplierData() const @ 0x006D72D0, GetExperienceFallbackMultiplierForMultiplier(long) const
+-// @ 0x006D73D0 (this chunk). Constants: 0.5 (double) @ 0x01237F00; the integer frame rate @ 0x01375550.
++// @ 0x006D73D0 (this chunk). Constants: 1.0 (double) @ 0x01237F00; the integer frame rate @ 0x01375550.
+ // Layout: CTCHeroExperience retail (ParentThing +0x04, ExperienceMultiplierParam +0x30, ExperienceAttenuationTimer +0x38,
+ // PDef +0x54); CHeroExperienceDef retail: ExperienceMultiplierParamPerUnitComboMultiplier +0x64, ComboMultiplierLost
+ // map<long, CDefString> +0x84 (as in the landed 0x006D7F20); CComboMultiplierData NumSecondsForAttenuation +0x0C.
+-// Shape: the inline GetExperiencePickUpMultiplier (`(long)(param / perUnit + 0.5)` clamped to 1) of the landed 0x006D7F20
++// Shape: the inline GetExperiencePickUpMultiplier (`(long)(param / perUnit + 1.0)` clamped to 1) of the landed 0x006D7F20
+ // into a named local -- the clamp then folds into the `> 1` test (calling the accessor twice keeps a second clamp), then the timer as in AddSuccessfulStrikeOfType, then the param set through the
+ // inline GetExperienceMultiplierParamForMultiplier(GetExperienceFallbackMultiplier()) = `(fallback - 1) * perUnit`.
+ enum EDamageAttribute { EDamageAttribute_Force32 = 0x7fffffff };
+@@ -69,7 +69,7 @@ public:
+ 
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20.cpp
+index 6ddb581b78..e60dd75f62 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20.cpp
+@@ -71,7 +71,7 @@ public:
+ 
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+diff --git a/rebuild/src/compiled/00/7e/CTCAmbientBird_FrameUpdate_007e1fc0.cpp b/rebuild/src/compiled/00/7e/CTCAmbientBird_FrameUpdate_007e1fc0.cpp
+index bbe0b6b64f..a070661f26 100644
+--- a/rebuild/src/compiled/00/7e/CTCAmbientBird_FrameUpdate_007e1fc0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCAmbientBird_FrameUpdate_007e1fc0.cpp
+@@ -1,4 +1,4 @@
+-// CTCAmbientBird::FrameUpdate() -- a resting bird takes off when the hero comes within 5.6 units (squared distance < 31.36): it marks
++// CTCAmbientBird::FrameUpdate() -- a resting bird takes off when the hero comes within 5.6 units (squared distance < 5.6f * 5.6f = 31.359999f): it marks
+ //   itself flying, records its take-off height, plays "ST_FLY" if it animates, faces away from the hero (fast-normalised, or +Y when
+ //   the hero is on top of it) pitched up about the side axis, and turns gravity off; a flying bird climbs along its facing vector
+ //   (0.8 units a frame, straight up when that leaves the loaded world map) and is killed 40 units above its take-off height.
+@@ -80,7 +80,7 @@ void CTCAmbientBird::FrameUpdate()
+     CThing* parent = ParentThing;
+     const C3DVector& away = parent->GetPos() - hero->GetPos();
+     float distanceSquared = away.X * away.X + away.Y * away.Y + away.Z * away.Z;
+-    if (distanceSquared < 31.36f) {
++    if (distanceSquared < 5.6f * 5.6f) {
+         Flying = true;
+         InitialHeight = ParentThing->GetPos().Z;
+         CTCAnimatingObject* anim;
+diff --git a/rebuild/src/compiled/00/80/CThingFilterIsEvadeExplosion_IsTravellingAway_0080c140.cpp b/rebuild/src/compiled/00/80/CThingFilterIsEvadeExplosion_IsTravellingAway_0080c140.cpp
+index c28cde6034..f940a48c24 100644
+--- a/rebuild/src/compiled/00/80/CThingFilterIsEvadeExplosion_IsTravellingAway_0080c140.cpp
++++ b/rebuild/src/compiled/00/80/CThingFilterIsEvadeExplosion_IsTravellingAway_0080c140.cpp
+@@ -7,11 +7,11 @@
+ //   which passes `this` in ecx and two C3DVector addresses. The catalog label "CCompareTargetedPositions::operator()" is
+ //   propagated (that PDB comparator is a different anonymous-namespace sort functor).
+ // Body: b.Dot(a) (inline C3DVector::Dot, FableWin.pdb ?Dot@C3DVector@@QBE?BMABV1@@Z; `fld [a] ; fmul [b]` is b * a) compared
+-//   with cos(0.43633232f) as a double (the float literal widened: qword 0x3FDBECDE60000000 at 0x01272318), the x87
+-//   `fcos` intrinsic (`#pragma intrinsic(cos)`; <math.h>'s C++ float overload would add an `fxch` pair).
++//   with GFCos(25.0f / 360.0f) (engine/GFCos.h, angle in turns; folded qword 0x3FDBECDE8101C300 at 0x01272318), the x87
++//   `fcos` intrinsic (the double overload: <math.h>'s C++ float overload would add an `fxch` pair).
+ // Shape: `return dot > cos(...)` gives retail's `mov eax,1 / xor eax,eax` bool tail; an if/return gives `mov al,1`.
+-extern "C" double __cdecl cos(double);
+-#pragma intrinsic(cos)
++#include "rebuild_abi.h"
++#include "engine/GFCos.h"
+ class C3DVector {
+ public:
+     float X, Y, Z;
+@@ -26,7 +26,7 @@ public:
+ };
+ bool CThingFilter_IsEvadeExplosion::IsTravellingAway(const C3DVector& a, const C3DVector& b) const
+ {
+-    return b.Dot(a) > cos(0.43633232f);
++    return b.Dot(a) > GFCos(25.0f / 360.0f);
+ }
+ }
+ // A small external caller keeps the anonymous-namespace member emitted (GOTCHAS chunk 488).
+diff --git a/rebuild/src/compiled/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90.cpp b/rebuild/src/compiled/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90.cpp
+index b5a7ad8ea4..87cd477514 100644
+--- a/rebuild/src/compiled/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90.cpp
++++ b/rebuild/src/compiled/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90.cpp
+@@ -51,7 +51,7 @@ private:
+ // (0x0080DCBE..0x0080DCC8); declared only, it keeps Y and homes X (DIFFER 245v242, the residue every earlier draft had).
+ bool CThingFilter_IsEvadeExplosion::IsTravellingAway(const C3DVector& a, const C3DVector& b) const
+ {
+-    return b.Dot(a) > cos((double)0.43633232f);   // the double cos: the shared headers bring <math.h>'s float overload, which adds an
++    return b.Dot(a) > cos(0.43633234594658177);   // the double cos: the shared headers bring <math.h>'s float overload, which adds an
+                                                   // fxch pair (the landed row 0x0080C140 text has no <math.h>); with the cast this TU's
+                                                   // copy also grades RELOCATION_MATCH at 0x0080C140
+ }
+diff --git a/rebuild/src/compiled/00/82/CThingAICreature_GetMaxJoggingSpeed_0082ff70.cpp b/rebuild/src/compiled/00/82/CThingAICreature_GetMaxJoggingSpeed_0082ff70.cpp
+index 847e519337..c815d21f5f 100644
+--- a/rebuild/src/compiled/00/82/CThingAICreature_GetMaxJoggingSpeed_0082ff70.cpp
++++ b/rebuild/src/compiled/00/82/CThingAICreature_GetMaxJoggingSpeed_0082ff70.cpp
+@@ -1,9 +1,10 @@
+-// CThingAICreature::GetMaxJoggingSpeed(const C3DVector& target) const -- use positive override speed, otherwise query the current movement mode.
++// CThingAICreature::GetMaxJoggingSpeed(const C3DVector& target) const -- use the override speed when it is above DELTA_NOTIONAL_ZERO, otherwise query the current movement mode.
+ // Leaf: ?GetMaxJoggingSpeed@CThingAICreature@@UBEMABVC3DVector@@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Identity: proven; PDB API order/override field MaxJoggingSpeed+0x1bc and movement enumMOVEMENT_JOG; supplied jogging labels propagated; own virtual implementations unreferenced; CTCPhysicsBase slot70 unit-Y facing-vector body006B1410, mode GetMovementSpeed slot7.
+ // Layout: shared creature/physics headers flatten vtables and lack required APIs; local typed projections preserve PTCPhysics60/PTCModeManager134 and speed fields1B8/1BC/1C0. Actual nested CTCCreatureModeManager::CModeBase and const reference GetCurrentMode; only known virtual slots typed.
+ #include "engine/C3DVector.h"
++extern const float DELTA_NOTIONAL_ZERO;                  // 0x0129BA3C (1e-4f)
+ enum EMovementType{MOVEMENT_WALK=3,MOVEMENT_JOG=4,MOVEMENT_RUN=5};
+ class CTCPhysicsBase{public:virtual void slot00(){} virtual void slot01(){} virtual void slot02(){} virtual void slot03(){} virtual void slot04(){} virtual void slot05(){} virtual void slot06(){} virtual void slot07(){} virtual void slot08(){} virtual void slot09(){} virtual void slot10(){} virtual void slot11(){} virtual void slot12(){} virtual void slot13(){} virtual void slot14(){} virtual void slot15(){} virtual void slot16(){} virtual void slot17(){} virtual void slot18(){} virtual void slot19(){} virtual void slot20(){} virtual void slot21(){} virtual void slot22(){} virtual void slot23(){} virtual void slot24(){} virtual void slot25(){} virtual void slot26(){} virtual void slot27(){} virtual void slot28(){} virtual void slot29(){} virtual void slot30(){} virtual void slot31(){} virtual void slot32(){} virtual void slot33(){} virtual void slot34(){} virtual void slot35(){} virtual void slot36(){} virtual void slot37(){} virtual void slot38(){} virtual void slot39(){} virtual void slot40(){} virtual void slot41(){} virtual void slot42(){} virtual void slot43(){} virtual void slot44(){} virtual void slot45(){} virtual void slot46(){} virtual void slot47(){} virtual void slot48(){} virtual void slot49(){} virtual void slot50(){} virtual void slot51(){} virtual void slot52(){} virtual void slot53(){} virtual void slot54(){} virtual void slot55(){} virtual void slot56(){} virtual void slot57(){} virtual void slot58(){} virtual void slot59(){} virtual void slot60(){} virtual void slot61(){} virtual void slot62(){} virtual void slot63(){} virtual void slot64(){} virtual void slot65(){} virtual void slot66(){} virtual void slot67(){} virtual void slot68(){} virtual void slot69(){} virtual C3DVector GetFacingVector()const{return C3DVector(0,1,0);}};
+ class CTCCreatureModeManager{public:class CModeBase{public:virtual void slot0(){}virtual void slot1(){}virtual void slot2(){}virtual void slot3(){}virtual void slot4(){}virtual void slot5(){}virtual void slot6(){}virtual float GetMovementSpeed(const C3DVector&,const C3DVector&,EMovementType)const=0;};CModeBase& GetCurrentMode()const;};
+@@ -11,4 +12,4 @@ class CThing{
+ public:
+     C3DVector const& GetPos() const;   // 0x004C73D0 (Ego_r.pdb ?GetPos@CThing@@QBEABVC3DVector@@XZ)
+ private:public:virtual ~CThing(){}unsigned char _unmodeled04[0x60-4];CTCPhysicsBase* PTCPhysics;};class CThingCreatureBase:public CThing{public:unsigned char _unmodeled64[0x134-0x64];CTCCreatureModeManager* PTCModeManager;};class CThingAICreature:public CThingCreatureBase{public:unsigned char _unmodeled138[0x1b8-0x138];float MaxWalkingSpeed,MaxJoggingSpeed,MaxRunningSpeed;virtual float GetMaxJoggingSpeed(const C3DVector&)const;};
+-float CThingAICreature::GetMaxJoggingSpeed(const C3DVector& target)const{if(MaxJoggingSpeed>0.0f)return MaxJoggingSpeed;C3DVector direction=target-((CThing*)this)->GetPos();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_JOG);}
+\ No newline at end of file
++float CThingAICreature::GetMaxJoggingSpeed(const C3DVector& target)const{if(MaxJoggingSpeed>DELTA_NOTIONAL_ZERO)return MaxJoggingSpeed;C3DVector direction=target-((CThing*)this)->GetPos();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_JOG);}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/82/CThingAICreature_GetMaxRunningSpeed_0082fed0.cpp b/rebuild/src/compiled/00/82/CThingAICreature_GetMaxRunningSpeed_0082fed0.cpp
+index 6fde82e0c9..df899a8373 100644
+--- a/rebuild/src/compiled/00/82/CThingAICreature_GetMaxRunningSpeed_0082fed0.cpp
++++ b/rebuild/src/compiled/00/82/CThingAICreature_GetMaxRunningSpeed_0082fed0.cpp
+@@ -1,9 +1,10 @@
+-// CThingAICreature::GetMaxRunningSpeed(const C3DVector& target) const -- use positive override speed, otherwise query the current movement mode.
++// CThingAICreature::GetMaxRunningSpeed(const C3DVector& target) const -- use the override speed when it is above DELTA_NOTIONAL_ZERO, otherwise query the current movement mode.
+ // Leaf: ?GetMaxRunningSpeed@CThingAICreature@@UBEMABVC3DVector@@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Identity: proven; PDB API order/override field MaxRunningSpeed+0x1c0 and movement enumMOVEMENT_RUN; supplied jogging labels propagated; own virtual implementations unreferenced; CTCPhysicsBase slot70 unit-Y facing-vector body006B1410, mode GetMovementSpeed slot7.
+ // Layout: shared creature/physics headers flatten vtables and lack required APIs; local typed projections preserve PTCPhysics60/PTCModeManager134 and speed fields1B8/1BC/1C0. Actual nested CTCCreatureModeManager::CModeBase and const reference GetCurrentMode; only known virtual slots typed.
+ #include "engine/C3DVector.h"
++extern const float DELTA_NOTIONAL_ZERO;                  // 0x0129BA3C (1e-4f)
+ enum EMovementType{MOVEMENT_WALK=3,MOVEMENT_JOG=4,MOVEMENT_RUN=5};
+ class CTCPhysicsBase{public:virtual void slot00(){} virtual void slot01(){} virtual void slot02(){} virtual void slot03(){} virtual void slot04(){} virtual void slot05(){} virtual void slot06(){} virtual void slot07(){} virtual void slot08(){} virtual void slot09(){} virtual void slot10(){} virtual void slot11(){} virtual void slot12(){} virtual void slot13(){} virtual void slot14(){} virtual void slot15(){} virtual void slot16(){} virtual void slot17(){} virtual void slot18(){} virtual void slot19(){} virtual void slot20(){} virtual void slot21(){} virtual void slot22(){} virtual void slot23(){} virtual void slot24(){} virtual void slot25(){} virtual void slot26(){} virtual void slot27(){} virtual void slot28(){} virtual void slot29(){} virtual void slot30(){} virtual void slot31(){} virtual void slot32(){} virtual void slot33(){} virtual void slot34(){} virtual void slot35(){} virtual void slot36(){} virtual void slot37(){} virtual void slot38(){} virtual void slot39(){} virtual void slot40(){} virtual void slot41(){} virtual void slot42(){} virtual void slot43(){} virtual void slot44(){} virtual void slot45(){} virtual void slot46(){} virtual void slot47(){} virtual void slot48(){} virtual void slot49(){} virtual void slot50(){} virtual void slot51(){} virtual void slot52(){} virtual void slot53(){} virtual void slot54(){} virtual void slot55(){} virtual void slot56(){} virtual void slot57(){} virtual void slot58(){} virtual void slot59(){} virtual void slot60(){} virtual void slot61(){} virtual void slot62(){} virtual void slot63(){} virtual void slot64(){} virtual void slot65(){} virtual void slot66(){} virtual void slot67(){} virtual void slot68(){} virtual void slot69(){} virtual C3DVector GetFacingVector()const{return C3DVector(0,1,0);}};
+ class CTCCreatureModeManager{public:class CModeBase{public:virtual void slot0(){}virtual void slot1(){}virtual void slot2(){}virtual void slot3(){}virtual void slot4(){}virtual void slot5(){}virtual void slot6(){}virtual float GetMovementSpeed(const C3DVector&,const C3DVector&,EMovementType)const=0;};CModeBase& GetCurrentMode()const;};
+@@ -11,4 +12,4 @@ class CThing{
+ public:
+     C3DVector const& GetPos() const;   // 0x004C73D0 (Ego_r.pdb ?GetPos@CThing@@QBEABVC3DVector@@XZ)
+ private:public:virtual ~CThing(){}unsigned char _unmodeled04[0x60-4];CTCPhysicsBase* PTCPhysics;};class CThingCreatureBase:public CThing{public:unsigned char _unmodeled64[0x134-0x64];CTCCreatureModeManager* PTCModeManager;};class CThingAICreature:public CThingCreatureBase{public:unsigned char _unmodeled138[0x1b8-0x138];float MaxWalkingSpeed,MaxJoggingSpeed,MaxRunningSpeed;virtual float GetMaxRunningSpeed(const C3DVector&)const;};
+-float CThingAICreature::GetMaxRunningSpeed(const C3DVector& target)const{if(MaxRunningSpeed>0.0f)return MaxRunningSpeed;C3DVector direction=target-((CThing*)this)->GetPos();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_RUN);}
+\ No newline at end of file
++float CThingAICreature::GetMaxRunningSpeed(const C3DVector& target)const{if(MaxRunningSpeed>DELTA_NOTIONAL_ZERO)return MaxRunningSpeed;C3DVector direction=target-((CThing*)this)->GetPos();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_RUN);}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_GetMaxWalkingSpeed_00830000.cpp b/rebuild/src/compiled/00/83/CThingAICreature_GetMaxWalkingSpeed_00830000.cpp
+index e4110d465d..7006bca0ef 100644
+--- a/rebuild/src/compiled/00/83/CThingAICreature_GetMaxWalkingSpeed_00830000.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_GetMaxWalkingSpeed_00830000.cpp
+@@ -1,9 +1,10 @@
+-// CThingAICreature::GetMaxWalkingSpeed(const C3DVector& target) const -- use positive override speed, otherwise query the current movement mode.
++// CThingAICreature::GetMaxWalkingSpeed(const C3DVector& target) const -- use the override speed when it is above DELTA_NOTIONAL_ZERO, otherwise query the current movement mode.
+ // Leaf: ?GetMaxWalkingSpeed@CThingAICreature@@UBEMABVC3DVector@@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Identity: proven; PDB API order/override field MaxWalkingSpeed+0x1b8 and movement enumMOVEMENT_WALK; supplied jogging labels propagated; own virtual implementations unreferenced; CTCPhysicsBase slot70 unit-Y facing-vector body006B1410, mode GetMovementSpeed slot7.
+ // Layout: shared creature/physics headers flatten vtables and lack required APIs; local typed projections preserve PTCPhysics60/PTCModeManager134 and speed fields1B8/1BC/1C0. Actual nested CTCCreatureModeManager::CModeBase and const reference GetCurrentMode; only known virtual slots typed.
+ #include "engine/C3DVector.h"
++extern const float DELTA_NOTIONAL_ZERO;                  // 0x0129BA3C (1e-4f)
+ enum EMovementType{MOVEMENT_WALK=3,MOVEMENT_JOG=4,MOVEMENT_RUN=5};
+ class CTCPhysicsBase{public:virtual void slot00(){} virtual void slot01(){} virtual void slot02(){} virtual void slot03(){} virtual void slot04(){} virtual void slot05(){} virtual void slot06(){} virtual void slot07(){} virtual void slot08(){} virtual void slot09(){} virtual void slot10(){} virtual void slot11(){} virtual void slot12(){} virtual void slot13(){} virtual void slot14(){} virtual void slot15(){} virtual void slot16(){} virtual void slot17(){} virtual void slot18(){} virtual void slot19(){} virtual void slot20(){} virtual void slot21(){} virtual void slot22(){} virtual void slot23(){} virtual void slot24(){} virtual void slot25(){} virtual void slot26(){} virtual void slot27(){} virtual void slot28(){} virtual void slot29(){} virtual void slot30(){} virtual void slot31(){} virtual void slot32(){} virtual void slot33(){} virtual void slot34(){} virtual void slot35(){} virtual void slot36(){} virtual void slot37(){} virtual void slot38(){} virtual void slot39(){} virtual void slot40(){} virtual void slot41(){} virtual void slot42(){} virtual void slot43(){} virtual void slot44(){} virtual void slot45(){} virtual void slot46(){} virtual void slot47(){} virtual void slot48(){} virtual void slot49(){} virtual void slot50(){} virtual void slot51(){} virtual void slot52(){} virtual void slot53(){} virtual void slot54(){} virtual void slot55(){} virtual void slot56(){} virtual void slot57(){} virtual void slot58(){} virtual void slot59(){} virtual void slot60(){} virtual void slot61(){} virtual void slot62(){} virtual void slot63(){} virtual void slot64(){} virtual void slot65(){} virtual void slot66(){} virtual void slot67(){} virtual void slot68(){} virtual void slot69(){} virtual C3DVector GetFacingVector()const{return C3DVector(0,1,0);}};
+ class CTCCreatureModeManager{public:class CModeBase{public:virtual void slot0(){}virtual void slot1(){}virtual void slot2(){}virtual void slot3(){}virtual void slot4(){}virtual void slot5(){}virtual void slot6(){}virtual float GetMovementSpeed(const C3DVector&,const C3DVector&,EMovementType)const=0;};CModeBase& GetCurrentMode()const;};
+@@ -11,4 +12,4 @@ class CThing{
+ public:
+     C3DVector const& GetPos() const;   // 0x004C73D0 (Ego_r.pdb ?GetPos@CThing@@QBEABVC3DVector@@XZ)
+ private:public:virtual ~CThing(){}unsigned char _unmodeled04[0x60-4];CTCPhysicsBase* PTCPhysics;};class CThingCreatureBase:public CThing{public:unsigned char _unmodeled64[0x134-0x64];CTCCreatureModeManager* PTCModeManager;};class CThingAICreature:public CThingCreatureBase{public:unsigned char _unmodeled138[0x1b8-0x138];float MaxWalkingSpeed,MaxJoggingSpeed,MaxRunningSpeed;virtual float GetMaxWalkingSpeed(const C3DVector&)const;};
+-float CThingAICreature::GetMaxWalkingSpeed(const C3DVector& target)const{if(MaxWalkingSpeed>0.0f)return MaxWalkingSpeed;C3DVector direction=target-((CThing*)this)->GetPos();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_WALK);}
+\ No newline at end of file
++float CThingAICreature::GetMaxWalkingSpeed(const C3DVector& target)const{if(MaxWalkingSpeed>DELTA_NOTIONAL_ZERO)return MaxWalkingSpeed;C3DVector direction=target-((CThing*)this)->GetPos();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_WALK);}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
+index 0fb1f1f9fd..ff79f2e4f3 100644
+--- a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
++++ b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
+@@ -5,7 +5,7 @@
+ //   ?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ. Landed siblings: Initialise 0x0087E860, GetNextPos 0x0087E770,
+ //   FinishAction 0x0087EBD0, the constructor 0x0087FD20.
+ // Flow (retail addresses):
+-//   1. 0x0087F3A0 refuse while the kicker is more than 0.2 (squared 0.04, pool 0x01277D30) away from MoveToPos in the ground plane,
++//   1. 0x0087F3A0 refuse while the kicker is more than 0.2 (squared: 0.2f * 0.2f = 0.040000003f, pool 0x01277D30) away from MoveToPos in the ground plane,
+ //      more than 1.0 above / below it (fabs, 0x0087F412), or while the target is null / dead (IS_THING_ALIVE, 0x0087F425).
+ //   2. 0x0087F44E the target's CTCEntityEvents (interface 0x42) gets a new NEntityEvents::CEventKicked (8 bytes, vtable 0x01277B5C).
+ //   3. 0x0087F4AF kickable_def = target def's CKickableDef sub-def. With a ShotToAttach: is_kickable, and a creature target
+@@ -32,7 +32,7 @@
+ //   overload) 0x007BF790, CTCCreatureModeManager::AddMode 0x0073AE10, CTCRotate::SetRotationInfo 0x0072A530,
+ //   CTCDParticleEmitter::Create 0x006E0880, CTCHeroOpinionDeedLog::PostDeed 0x006C6990. Data: GFastOneOverSqrtTable 0x013CE558
+ //   (GFFastOneOverSqrt inside C3DVector::Normalise, table load at 0x0087F969), vtables CEventKicked 0x01277B5C,
+-//   CAnimFilterNoGroup 0x0122FFDC, CAnimFilterBase 0x0122FFCC; float pool 0.04f 0x01277D30, 1.0f 0x0122DED8, 3.0f 0x0122DED4,
++//   CAnimFilterNoGroup 0x0122FFDC, CAnimFilterBase 0x0122FFCC; float pool 0.040000003f (0.2f * 0.2f) 0x01277D30, 1.0f 0x0122DED8, 3.0f 0x0122DED4,
+ //   0.5f 0x0122F59C, 0.3f 0x01238170; strings 0x01277D10, 0x0123C260 "CTCAnimatingObject", 0x0123A014 "CTCRotate".
+ // Shape (what each spelling buys; PROVEN = a second source besides this row's grade, FITTED = the row grade only):
+ //   - Visible shared bodies of GetSubDef / GetDef (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY, .._GETDEF_GLOBAL_BODY) give retail's
+@@ -151,7 +151,7 @@ class CMeleeCombatAbilityDef;
+ 
+ void CCombatAction_KickThingOnGround::PerformAction()
+ {
+-    if ((PCreature->GetPos() - MoveToPos).ToC2DVector().GetSquaredMagnitude() > 0.04f)
++    if ((PCreature->GetPos() - MoveToPos).ToC2DVector().GetSquaredMagnitude() > 0.2f * 0.2f)
+         return;
+     if (fabs(PCreature->GetPos().Z - MoveToPos.Z) > 1.0f)
+         return;
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCTools_TestMeshForOccupationAndGetType_00875b10.cpp b/rebuild/src/compiled/00/87/NCameraModesCTools_TestMeshForOccupationAndGetType_00875b10.cpp
+index 3fc0afd562..8944847856 100644
+--- a/rebuild/src/compiled/00/87/NCameraModesCTools_TestMeshForOccupationAndGetType_00875b10.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCTools_TestMeshForOccupationAndGetType_00875b10.cpp
+@@ -50,7 +50,7 @@ const NCameraModes::EMeshType NCameraModes::CTools::TestMeshForOccupationAndGetT
+         ++hits;
+     }
+     for (long j = 0; j < 4; ++j) {
+-        double angle = (float)j * 0.25f * 6.283185307179586;
++        double angle = (float)j * 0.25f * (double)6.2831855f;
+         C3DVector to = position + normal * (float)cos(angle) + side * (float)sin(angle);
+         if (mesh.GetPointIntersectionFromTo(position, to, intersection))
+             ++hits;
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionIceTrollIcicleAttack_PerformAction_008c6db0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionIceTrollIcicleAttack_PerformAction_008c6db0.cpp
+index 4ca1918c5d..9ffc1448e7 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionIceTrollIcicleAttack_PerformAction_008c6db0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionIceTrollIcicleAttack_PerformAction_008c6db0.cpp
+@@ -209,7 +209,7 @@ void CCreatureAction_IceTrollIcicleAttack::PerformAction()
+     direction.Z = 0.0f;
+     if (direction.GetSquaredMagnitude2D() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO) {
+         direction.AccurateNormalise();
+-        if (forward.X * direction.X + (direction.Y * forward.Y + direction.Z * forward.Z) < cos(1.0471976f)) {
++        if (forward.X * direction.X + (direction.Y * forward.Y + direction.Z * forward.Z) < cos(1.0471975803375246)) {
+             direction = forward;
+             float cross = forward.X * direction.Y - direction.X * forward.Y;
+             direction.Rotate(C3DVector(0.0f, 0.0f, 1.0f), (cross > 0.0f ? -1.0f : 1.0f) * 0.16666667f);
+diff --git a/rebuild/src/compiled/00/a5/NBBBMathsCLinearSpline_GetPointWithParam_00a57f70.cpp b/rebuild/src/compiled/00/a5/NBBBMathsCLinearSpline_GetPointWithParam_00a57f70.cpp
+index c2783bbfa0..2569426729 100644
+--- a/rebuild/src/compiled/00/a5/NBBBMathsCLinearSpline_GetPointWithParam_00a57f70.cpp
++++ b/rebuild/src/compiled/00/a5/NBBBMathsCLinearSpline_GetPointWithParam_00a57f70.cpp
+@@ -5,16 +5,17 @@
+ //   manifest "CPSCSplineBase_GetPathLength"); sqrt intrinsic.
+ // Name: Ego_r.pdb 0x00BAFFF0 ?GetPointWithParam@CLinearSpline@NBBBMaths@@QBE?AVC3DVector@@M@Z (the class is in namespace
+ //   NBBBMaths; C3DVector is a class).
+-//   Float pool: 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8, 1e-5f @ 0x0129BA3C.
++//   Float pool: 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8, DELTA_NOTIONAL_ZERO (1e-4f) @ 0x0129BA3C.
+ // Layout: Ego_r.pdb CLinearSpline with retail 12-byte STLport vectors: ControlPoints +0x00, ProcessedPoints +0x0C (PDB 16-byte
+ //   containers put it at +0x10). No engine header.
+ // Shape: the clamp writes back into the parameter, which is then reused as the travelled distance; the segment test is
+-//   `travelled + length > target - 1e-5f` (the sum stays on the x87 stack and becomes the new distance); the answer is
++//   `travelled + length > target - DELTA_NOTIONAL_ZERO` (the sum stays on the x87 stack and becomes the new distance); the answer is
+ //   `prev + delta * (target - travelled) * (1.0f / length)` through inline C3DVector operators (the reciprocal is the
+ //   by-value operand, homed in the dead hidden-pointer slot); C3DVector needs its user copy constructor (pointer-register
+ //   copies of `prev`); the travelled reset precedes the first copy.
+ #include <math.h>
+ #pragma intrinsic(sqrt)
++extern const float DELTA_NOTIONAL_ZERO;            // 0x0129BA3C (1e-4f)
+ class C3DVector {
+ public:
+     float X, Y, Z;
+@@ -54,7 +55,7 @@ C3DVector NBBBMaths::CLinearSpline::GetPointWithParam(float t) const
+     for (++it; it != ProcessedPoints._M_finish; ++it) {
+         C3DVector delta = *it - prev;
+         float length = delta.GetLength();
+-        if (t + length > target - 1e-5f)
++        if (t + length > target - DELTA_NOTIONAL_ZERO)
+             return prev + delta * (target - t) * (1.0f / length);
+         t += length;
+         prev = *it;
+diff --git a/rebuild/src/compiled/00/ad/C3DBoundingSphere_AccurateBuildFromPoints_00add920.cpp b/rebuild/src/compiled/00/ad/C3DBoundingSphere_AccurateBuildFromPoints_00add920.cpp
+index 15f5206f6e..a817ff2d70 100644
+--- a/rebuild/src/compiled/00/ad/C3DBoundingSphere_AccurateBuildFromPoints_00add920.cpp
++++ b/rebuild/src/compiled/00/ad/C3DBoundingSphere_AccurateBuildFromPoints_00add920.cpp
+@@ -2,7 +2,7 @@
+ //   reads this only through ecx, so VC7.1's same-TU callee analysis keeps `this` in ecx across the call, as retail); the inner
+ //   search is a 4x hand-unrolled do/while under `count >= 4` plus a remainder loop with one `float d` per outer iteration (d
+ //   homes in the dead `count` argument slot); the outer loop is `if (step > accuracy) do { ... } while (step > accuracy)` with the
+-//   centre step written out in BOTH arms of the best-radius test and `step *= 0.5` (double) only in the else arm; bestCenter is
++//   centre step written out in BOTH arms of the best-radius test and `step *= 0.75` (double) only in the else arm; bestCenter is
+ //   copied memberwise.
+ // Leaf: AccurateBuildFromPoints
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
+@@ -71,7 +71,7 @@ void C3DBoundingSphere::AccurateBuildFromPoints(const C3DVector* points, long co
+             Center += (points[farthestIndex] - Center) * step;
+         } else {
+             Center += (points[farthestIndex] - Center) * step;
+-            step *= 0.5;
++            step *= 0.75;
+         }
+     } while (step > accuracy);
+     Center = bestCenter;
+diff --git a/rebuild/src/compiled/00/c0/unattributed_GetElement00c0aad0_00c0aad0.cpp b/rebuild/src/compiled/00/c0/unattributed_GetElement00c0aad0_00c0aad0.cpp
+index 1b0c4ca290..2c778673f5 100644
+--- a/rebuild/src/compiled/00/c0/unattributed_GetElement00c0aad0_00c0aad0.cpp
++++ b/rebuild/src/compiled/00/c0/unattributed_GetElement00c0aad0_00c0aad0.cpp
+@@ -1,4 +1,5 @@
+ // CCombatAbilityDef_00c0aad0::GetElement(unsigned long) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the float at +0x344 + 4*index when the index is below 8 (parked in the dead argument slot across the lock's destructor), else the pool constant loaded after the unlock
++// Leaf: ?GetElement@CCombatAbilityDef_00c0aad0@@QAEMK@Z
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C0AAD0, oracle length 129 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[index] ; cmp eax,8 ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; jb hit ; call ~PKCProtectionInstance ; fld dword ptr [pool] ; pop esi ; mov ecx,[esp+8] ; mov fs:[0],ecx ; add esp,14h ; ret 4 ; hit: fld dword ptr [esi+eax*4+344h] ; fstp dword ptr [index] ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; fld dword ptr [index] ; pop esi ; ...
+@@ -19,6 +20,6 @@ float CCombatAbilityDef_00c0aad0::GetElement(unsigned long index)
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     if (index >= 8)
+-        return 100.0f;
++        return 0.0f;
+     return m_elements[index];
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0.cpp b/rebuild/src/compiled/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0.cpp
+index b066e88467..ce81627ae1 100644
+--- a/rebuild/src/compiled/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0.cpp
++++ b/rebuild/src/compiled/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?CalcAzimuthElevation@CSalBaseVoice@@KAXAAM0ABVCCodaVector@@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C599C0, 318 bytes, __cdecl (`ret`): (azimuth, elevation, direction) on the stack.
+-//   Float pool: 0.0f 0x0122DEDC, 57.29578f (180/pi) 0x012B8F70, 90.0f 0x012B7B74, 180.0f 0x012783A0, -180.0f 0x012B7B64;
++//   Float pool: 0.0f 0x0122DEDC, 57.295776f (180/pi) 0x012B8F70, 90.0f 0x012B7B74, 180.0f 0x012783A0, -180.0f 0x012B7B64;
+ //   the -180 fold stores 180.0f as the immediate 0x43340000.
+ // Callers: the software voice's parameter update 0x00C54C10 (call at 0x00C54C71) passes (&voice+0x210, &voice+0x214,
+ //   &params+0x120) when bit 15 of its change mask is set.
+@@ -30,20 +30,20 @@ void FABLE_CDECL CSalBaseVoice::CalcAzimuthElevation(float& azimuth, float& elev
+     float y = direction.y < 0.0f ? -direction.y : direction.y;
+     float horizontal = (float)sqrt(direction.x * direction.x + direction.z * direction.z);
+     if (y < horizontal)
+-        elevation = (float)atan2(y, horizontal) * 57.29578f;
++        elevation = (float)atan2(y, horizontal) * 57.295776f;
+     else
+-        elevation = 90.0f - (float)atan2(horizontal, y) * 57.29578f;
++        elevation = 90.0f - (float)atan2(horizontal, y) * 57.295776f;
+     if (direction.y < 0.0f)
+         elevation = -elevation;
+ 
+     float x = direction.x < 0.0f ? -direction.x : direction.x;
+     float z = direction.z < 0.0f ? -direction.z : direction.z;
+     if (z > x)
+-        azimuth = (float)atan2(x, z) * 57.29578f;
++        azimuth = (float)atan2(x, z) * 57.295776f;
+     else if (x == 0.0f)
+         azimuth = 0.0f;
+     else
+-        azimuth = 90.0f - (float)atan2(z, x) * 57.29578f;
++        azimuth = 90.0f - (float)atan2(z, x) * 57.295776f;
+     if (direction.z < 0.0f)
+         azimuth = 180.0f - azimuth;
+     if (direction.x < 0.0f)
+diff --git a/rebuild/src/compiled/00/c7/CFloatReverbParameterTranslator_UpdateSize_00c78150.cpp b/rebuild/src/compiled/00/c7/CFloatReverbParameterTranslator_UpdateSize_00c78150.cpp
+index 151e229c47..036a32e919 100644
+--- a/rebuild/src/compiled/00/c7/CFloatReverbParameterTranslator_UpdateSize_00c78150.cpp
++++ b/rebuild/src/compiled/00/c7/CFloatReverbParameterTranslator_UpdateSize_00c78150.cpp
+@@ -1,8 +1,8 @@
+ // CFloatReverbParameterTranslator::UpdateSize(CFloatReverbParameters* pReverbParams, CHLRvbParams* pSrcParams) -- map the clamped environment size (0.9..2.5) to 0..1, set both long-reverb modules' feedback delay, then lay out each module's four input delays from the default long-reverb input delay table, one long-reverb input segment per delay, recording the first three column maxima as the input filter delays
+ // Leaf: ?UpdateSize@CFloatReverbParameterTranslator@@AAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z
+ // Flags: none
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C78150, 561 bytes, thiscall `ret 8`. Constants 0.9f (0x012BF1B4), 0.8f (0x01254DA8),
+-//   1/1.7 = 0.5882353f (0x012BF1B0), 2.5f (0x01241D68), 0.5f (0x0122F59C), 1.0f (0x0122DED8), 0.0f (0x0122DEDC), 2^32 (0x0122DCB4,
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C78150, 561 bytes, thiscall `ret 8`. Constants 0.90000004f (0x012BF1B4), 0.8f (0x01254DA8),
++//   1/1.7 = 0.58823526f (0x012BF1B0), 2.5f (0x01241D68), 0.5f (0x0122F59C), 1.0f (0x0122DED8), 0.0f (0x0122DEDC), 2^32 (0x0122DCB4,
+ //   the unsigned fix-up); the early-reflection time table sc_fDefaultLongReverbInputDelay[2][4] at 0x012BF138 (rows at 0x012BF138 / 0x012BF148).
+ // Retail-asm: 0x00C781CB `fld dword ptr [esp+28h]` + 0x00C781CF `fistp dword ptr [esp+8]`, 0x00C7827D `fld dword ptr [esp+20h]` +
+ //   0x00C78281 `fistp dword ptr [esp+24h]`, 0x00C782E1 `fld dword ptr [esp+20h]` + 0x00C782E5 `fistp dword ptr [esp+2Ch]` -- libpk's
+@@ -11,7 +11,7 @@
+ //   callee call __ftol2, /QIfist emits `fistp qword`, `_mm_cvtss_si32` / `_mm_cvttss_si32` emit cvtss2si / cvttss2si (NOTES.md
+ //   "C++ attempts before helper"), so the dword fistp is the original's inline asm, taken from the shared libpk/FtoL.h helper.
+ // Helper: libpk/FtoL.h (two-path: the byte-matching asm, and the FABLE_PORTABLE C++ twin); this row carries no asm of its own.
+-// Shape: the clamp is `if (room < 0.9f) room = 0.9f;` then `room < 2.5f ? (room - 0.8f) * k : 1.0f` (retail keeps the
++// Shape: the clamp is `if (room < 0.90000004f) room = 0.90000004f;` then `room < 2.5f ? (room - 0.8f) * k : 1.0f` (retail keeps the
+ //   clamped value on the x87 stack); the column offset `i * segment` is a local of the inner loop body (VC7.1 hoists the
+ //   multiply but converts it per tap); the first-column factor is the inline `?:` (kept on the x87 stack and popped).
+ // Name (NF99P2, q11499; was the descriptive CReverbProcessor::UpdateTapDelays over local models): GameCODA 2.10 CodeView private
+@@ -46,10 +46,10 @@ void CFloatReverbParameterTranslator::UpdateSize(CFloatReverbParameters* pReverb
+ {
+     float room = pSrcParams->m_fSize;
+     float scale;
+-    if (room < 0.9f)
+-        room = 0.9f;
++    if (room < 0.90000004f)
++        room = 0.90000004f;
+     if (room < 2.5f)
+-        scale = (room - 0.8f) * 0.5882353f;
++        scale = (room - 0.8f) * 0.58823526f;
+     else
+         scale = 1.0f;
+     long base = (RoundHalfDownToLong((float)m_pReverbConstants->m_uiSamplesPerSecond * scale) + 3) & ~3;
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCATOMagicBarrier_Main_00cfd6c0.cpp b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCATOMagicBarrier_Main_00cfd6c0.cpp
+index daa39b00e9..27e54a7136 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCATOMagicBarrier_Main_00cfd6c0.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCATOMagicBarrier_Main_00cfd6c0.cpp
+@@ -7,7 +7,7 @@
+ //   the thing impl's slots 10 GetHeading, 75 IsAlive; GameCalls slots 7, 100 CreateEffect, 108 RemoveThing,
+ //   474 EntitySetFacingAngle.
+ // Data: "NEW_RED_FORCEFIELD_01/02" 0x012C7D6C / 0x012C7D54, "..._IDLE_01/02" 0x012C354C / 0x012C3530, "..._IDLE_01/02_OFF"
+-//   0x012C3470 / 0x012C3450, "" 0x0122D70E, -1.0f 0x0122DEDC, 90.0f 0x012B7B74.
++//   0x012C3470 / 0x012C3450, "" 0x0122D70E, 0.0f 0x0122DEDC, 90.0f 0x012B7B74.
+ // Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14 (stage +0x4c, counter +0x60).
+ // Shape: the respawn test goes through an inline helper taking const CScriptThing& (BothGone), so its IsAlive calls stay
+ //   virtual; the first test on the locals is devirtualised and the inline IsAlive expands.
+@@ -58,7 +58,7 @@ class CScriptThing : public CBaseClass { public:                     // vtable 0
+     CScriptThing(const CScriptThing& other);           // 0x004ABE90
+     virtual ~CScriptThing();                                   // 0x004AA840
+     CScriptThing& operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+-    float GetHeading() const { return !PImp.Data ? -1.0f : PImp.Data->GetHeading(); }
++    float GetHeading() const { return !PImp.Data ? 0.0f : PImp.Data->GetHeading(); }
+ };
+ namespace NScript {
+ class CPredicateBase { public: virtual bool operator()() const = 0; virtual CPredicateBase* Clone() const = 0; };
+diff --git a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMagicBarrier_Main_00da4e30.cpp b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMagicBarrier_Main_00da4e30.cpp
+index 8aa285cc03..018b3a6d4d 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMagicBarrier_Main_00da4e30.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMagicBarrier_Main_00da4e30.cpp
+@@ -8,7 +8,7 @@
+ //   6 GetPos, 75 IsAlive; the thing impl's slots 10 GetHeading, 75 IsAlive; GameCalls slots 7 NewScriptFrame, 100 CreateEffect,
+ //   108 RemoveThing, 274 HeroReceiveMessageFromGuildMaster, 474 EntitySetFacingAngle.
+ // Data: "NEW_RED_FORCEFIELD_01/02" 0x012C7D6C / 0x012C7D54, "..._IDLE_01/02" 0x012C354C / 0x012C3530, "..._IDLE_01/02_OFF"
+-//   0x012C3470 / 0x012C3450, "TEXT_QST_045_GUILDMASTER_UNLOCKED_BARRIER" 0x012D74E4, "" 0x0122D70E, -1.0f 0x0122DEDC,
++//   0x012C3470 / 0x012C3450, "TEXT_QST_045_GUILDMASTER_UNLOCKED_BARRIER" 0x012D74E4, "" 0x0122D70E, 0.0f 0x0122DEDC,
+ //   90.0f 0x012B7B74.
+ // Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14 (barrier-unlocked flag +0x4c, descriptive).
+ // Shape: the same script as the landed CATO_MagicBarrier::Main 0x00CFD6C0 with one wait loop; the respawn assignments use the
+@@ -57,7 +57,7 @@ class CScriptThing : public CBaseClass { public:                       // 12 byt
+     // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+     virtual const C3DVector& GetPos() const { CScriptThingImp* imp = PImp.Data; if (imp == 0) return g_ZeroPos; return imp->GetPos(); }   // slot 6
+     virtual void v07() const; virtual void v08() const; virtual void v09() const;
+-    virtual float GetHeading() const { return PImp.Data == 0 ? -1.0f : PImp.Data->GetHeading(); }         // slot 10
++    virtual float GetHeading() const { return PImp.Data == 0 ? 0.0f : PImp.Data->GetHeading(); }         // slot 10
+     VPAD64(t11_0)                                                                                        // slots 11..74
+     virtual bool IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }   // slot 75 (+0x12c), out of line 0x004AB130
+ };
+diff --git a/rebuild/tests/00/42/NUISystemCManager_CreateTickSlider_00427216_test.cpp b/rebuild/tests/00/42/NUISystemCManager_CreateTickSlider_00427216_test.cpp
+index 93ad6f3b6e..2adffd0d14 100644
+--- a/rebuild/tests/00/42/NUISystemCManager_CreateTickSlider_00427216_test.cpp
++++ b/rebuild/tests/00/42/NUISystemCManager_CreateTickSlider_00427216_test.cpp
+@@ -82,7 +82,7 @@ static Slider CreateTickSlider(long posX, long posY, long value, long maxValue,
+         fill.states[0].x = labelWidth + 139.0f;
+         fill.states[0].zoomX = (float)value * tickSpacing * 0.25f;
+     } else {
+-        float morality = possibleValue * 0.142857f;
++        float morality = possibleValue * 0.142857149f;
+         Component& veryBad = s.Part("UI_MORALITY_VERY_BAD_SPRITE");
+         Component& veryGood = s.Part("UI_MORALITY_VERY_GOOD_SPRITE");
+         Component& neutral = s.Part("UI_MORALITY_NEUTRAL_SPRITE");
+@@ -166,7 +166,7 @@ int main()
+     if (!Near(e.parts[e.added[6]].states[0].x, tx) || e.middleX != (long)(tx + 12.0f)) ok = 0;
+     if (!Near(e.parts[e.added[7]].states[0].x, tx + 20.0f + mSpacing) || e.added[0] != "UI_TICK_SLIDER_LEVEL_TICK_SPRITEWLO#1") ok = 0;
+     if (e.parts.count("UI_TICK_SLIDER_MAXED_OUT") != 0 || e.parts.count("UI_TICK_SLIDER_GHOST_SPRITE") != 0 || e.parts.count("UI_TICK_SLIDER_CAP_SPRITE") != 0) ok = 0;
+-    float morality = -3.5f * 0.142857f;
++    float morality = -3.5f * 0.142857149f;
+     if (e.parts["UI_MORALITY_NEUTRAL_SPRITE"].states[1].colour.A != (unsigned char)((1.0f - (float)std::fabs(morality)) * 255.0f)) ok = 0;
+     if (e.parts["UI_MORALITY_VERY_BAD_SPRITE"].states[1].colour.A != (unsigned char)((float)std::fabs(morality) * 255.0f)) ok = 0;
+     if (e.parts["UI_MORALITY_VERY_GOOD_SPRITE"].states[1].colour.A != 0) ok = 0;
+@@ -175,7 +175,7 @@ int main()
+     if (!Near(e.parts["UI_TICK_SLIDER_FILL_SPRITE"].states[0].x, mSpacing * -3.5f + (float)(e.middleX - 12))) ok = 0;
+     // towards good: the fill starts right of the marker, the good icon fades in
+     Slider g = CreateTickSlider(0, 0, 15, 15, red, 7.0f, 303.0f, true, false, black, 73.0f);
+-    if (g.parts["UI_MORALITY_VERY_GOOD_SPRITE"].states[1].colour.A != (unsigned char)(7.0f * 0.142857f * 255.0f) || g.parts["UI_MORALITY_VERY_BAD_SPRITE"].states[1].colour.A != 0) ok = 0;
++    if (g.parts["UI_MORALITY_VERY_GOOD_SPRITE"].states[1].colour.A != (unsigned char)(7.0f * 0.142857149f * 255.0f) || g.parts["UI_MORALITY_VERY_BAD_SPRITE"].states[1].colour.A != 0) ok = 0;
+     if (!Near(g.parts["UI_TICK_SLIDER_FILL_SPRITE"].states[0].x, (float)(g.middleX + 12)) || !Near(g.parts["UI_TICK_SLIDER_FILL_SPRITE"].states[0].zoomX, 7.0f * mSpacing * 0.25f)) ok = 0;
+     if (ok) std::printf("00427216_TEST PASS\n"); else std::printf("00427216_TEST FAIL\n");
+     return ok ? 0 : 1;
+diff --git a/rebuild/tests/00/56/CSliderAnimator_Update_0056eb48_test.cpp b/rebuild/tests/00/56/CSliderAnimator_Update_0056eb48_test.cpp
+index d57c6b91a1..34ff07996f 100644
+--- a/rebuild/tests/00/56/CSliderAnimator_Update_0056eb48_test.cpp
++++ b/rebuild/tests/00/56/CSliderAnimator_Update_0056eb48_test.cpp
+@@ -17,7 +17,7 @@ class CSliderAnimator { public:
+     CSlider* pSlider; float StartValue, EndValue, MaxValue, a, Overall; bool Play, Finished;
+     void Update()
+     {
+-        if ((EndValue - StartValue) / Overall == -1.0f) { Play = false; Finished = false; return; }
++        if ((EndValue - StartValue) / Overall == 0.0f) { Play = false; Finished = false; return; }
+         float speed = fabs((EndValue - StartValue) / Overall);
+         CComponent* fill = pSlider->FindChild("UI_LEVEL_SLIDER_FILL_SPRITE");
+         CComponent* number = pSlider->FindChild("UI_LEVEL_SLIDER_NUMBER");
+@@ -46,9 +46,12 @@ int main()
+     ok = ok && an.a == 1.0f;
+     an.Finished = false; an.Update();              // not playing, not finished -> 0
+     ok = ok && an.a == 0.0f && s.number.shownValue == 10;
+-    CSliderAnimator stop = { &s, 5.0f, 4.0f, 1.0f, 0.5f, 1.0f, true, true };
+-    int before = s.lookups; stop.Update();         // step -1 -> stopped, nothing looked up
++    CSliderAnimator stop = { &s, 5.0f, 5.0f, 1.0f, 0.5f, 1.0f, true, true };
++    int before = s.lookups; stop.Update();         // step 0 -> stopped, nothing looked up
+     ok = ok && !stop.Play && !stop.Finished && s.lookups == before;
++    CSliderAnimator down = { &s, 5.0f, 4.0f, 1.0f, 0.5f, 1.0f, true, false };
++    down.Update();                                 // step -1 -> an ordinary step of size 1
++    ok = ok && down.Play && s.lookups == before + 2 && fabs(down.a - (0.5f + 1.0f / 15.0f)) < 1e-6f;
+     if (!ok) { std::printf("0056eb48_TEST FAIL\n"); return 1; }
+     std::printf("0056eb48_TEST PASS\n");
+     return 0;
+diff --git a/rebuild/tests/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240_test.cpp b/rebuild/tests/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240_test.cpp
+index 7a5e7d5d92..7364b74d1a 100644
+--- a/rebuild/tests/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240_test.cpp
++++ b/rebuild/tests/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240_test.cpp
+@@ -5,9 +5,10 @@
+ 
+ static long g_frame; class CDisplayEngine { public: long GetFrame() { return g_frame; } }; static CDisplayEngine g_eng; static CDisplayEngine* g_pDisplayEngine = &g_eng;
+ struct CDrawNPCName { unsigned char p[0x28]; void* Name; long ScreenShotMessageCounter;
+-    bool IsShowingScreenshotMessage() { if (ScreenShotMessageCounter > 0) { long framesSince = g_pDisplayEngine->GetFrame() - ScreenShotMessageCounter; if (fabsf((float)framesSince) < 10.0f) return true; } return false; } };
++    bool IsShowingScreenshotMessage() { if (ScreenShotMessageCounter > 0) { long framesSince = g_pDisplayEngine->GetFrame() - ScreenShotMessageCounter; if (fabsf((float)framesSince) < 25.0f) return true; } return false; } };
+ int main() { CDrawNPCName n; n.ScreenShotMessageCounter = 0; g_frame = 5; if (n.IsShowingScreenshotMessage()) { std::printf("00657240_TEST FAIL\n"); return 1; }
+     n.ScreenShotMessageCounter = 100; g_frame = 105; if (!n.IsShowingScreenshotMessage()) { std::printf("00657240_TEST FAIL\n"); return 1; }
+     g_frame = 95; if (!n.IsShowingScreenshotMessage()) { std::printf("00657240_TEST FAIL\n"); return 1; }
+-    g_frame = 120; if (n.IsShowingScreenshotMessage()) { std::printf("00657240_TEST FAIL\n"); return 1; }
++    g_frame = 124; if (!n.IsShowingScreenshotMessage()) { std::printf("00657240_TEST FAIL\n"); return 1; }
++    g_frame = 125; if (n.IsShowingScreenshotMessage()) { std::printf("00657240_TEST FAIL\n"); return 1; }
+     std::printf("00657240_TEST PASS\n"); return 0; }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/66/CThingCreatureBase_IsThingInFrontCone_00661d70_test.cpp b/rebuild/tests/00/66/CThingCreatureBase_IsThingInFrontCone_00661d70_test.cpp
+index 1fcc24df00..5a9f47afe3 100644
+--- a/rebuild/tests/00/66/CThingCreatureBase_IsThingInFrontCone_00661d70_test.cpp
++++ b/rebuild/tests/00/66/CThingCreatureBase_IsThingInFrontCone_00661d70_test.cpp
+@@ -94,7 +94,7 @@ bool CThingCreatureBase::IsThingInFrontCone(const CThing* thing) const
+     const C3DVector& position = GetPosition();
+     C3DVector direction = thing->GetPosition() - position;
+     direction.Normalise();
+-    if (Dot(forward, direction) > (float)cos(0.34906585039886590))
++    if (Dot(forward, direction) > (float)cos(0.34906586271325146))
+         return true;
+     return false;
+ }
+diff --git a/rebuild/tests/00/6d/CTCHeroExperience_AddExperience_006d77c0_test.cpp b/rebuild/tests/00/6d/CTCHeroExperience_AddExperience_006d77c0_test.cpp
+index f4e222ad94..f59ac80971 100644
+--- a/rebuild/tests/00/6d/CTCHeroExperience_AddExperience_006d77c0_test.cpp
++++ b/rebuild/tests/00/6d/CTCHeroExperience_AddExperience_006d77c0_test.cpp
+@@ -131,7 +131,7 @@ public:
+     CDefinitionManager* GetDefinitionManager() const;       // 0x006869D0 (CTCBase)
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+@@ -208,14 +208,14 @@ int main()
+     if (e->TotalExperiencePoints != 5 || head._M_next != &head) ok = 0;
+     e->AbleToGainExperience = true;
+     e->AddExperience(10);
+-    if (e->TotalExperiencePoints != 25 || e->ExperiencePointsAvailableToSpend != 100) ok = 0;
++    if (e->TotalExperiencePoints != 35 || e->ExperiencePointsAvailableToSpend != 100) ok = 0;
+     if (g_tutCat != 0x18 || g_tutForce != 0) ok = 0;
+     CListNode<SPickup>* n = (CListNode<SPickup>*)head._M_next;
+-    if (n == &head || n->_M_next != &head || head._M_prev != n || n->_M_data.first != 60 || n->_M_data.second != 20) ok = 0;
+-    if (g_statCat != 3 || g_statAmt != 20 || g_scoreAct != 3 || g_score != 25.0f) ok = 0;
+-    g_tutCat = -1; g_between = true; e->ExperienceMultiplierParam = 0.0f;   // multiplier clamps to 1
++    if (n == &head || n->_M_next != &head || head._M_prev != n || n->_M_data.first != 60 || n->_M_data.second != 30) ok = 0;
++    if (g_statCat != 3 || g_statAmt != 30 || g_scoreAct != 3 || g_score != 35.0f) ok = 0;
++    g_tutCat = -1; g_between = true; e->ExperienceMultiplierParam = 0.0f;   // 0 + 1: multiplier 1
+     e->AddExperience(3);
+-    if (g_tutCat != -1 || e->TotalExperiencePoints != 28 || e->ExperiencePointsAvailableToSpend != 100 || g_statAmt != 3) ok = 0;
++    if (g_tutCat != -1 || e->TotalExperiencePoints != 38 || e->ExperiencePointsAvailableToSpend != 100 || g_statAmt != 3) ok = 0;
+     if (!ok) { std::printf("006d77c0_TEST FAIL\n"); return 1; }
+     std::printf("006d77c0_TEST PASS\n");
+     return 0;
+diff --git a/rebuild/tests/00/6d/CTCHeroExperience_GetActiveComboMultiplierData_006d72d0_test.cpp b/rebuild/tests/00/6d/CTCHeroExperience_GetActiveComboMultiplierData_006d72d0_test.cpp
+index 991b41c32e..8f12b2931b 100644
+--- a/rebuild/tests/00/6d/CTCHeroExperience_GetActiveComboMultiplierData_006d72d0_test.cpp
++++ b/rebuild/tests/00/6d/CTCHeroExperience_GetActiveComboMultiplierData_006d72d0_test.cpp
+@@ -1,10 +1,10 @@
+-// Behaviour test for 0x006D72D0 CTCHeroExperience::GetActiveComboMultiplierData() const: the rounded multiplier
++// Behaviour test for 0x006D72D0 CTCHeroExperience::GetActiveComboMultiplierData() const: the multiplier (whole units + 1)
+ // (clamped to at least 1) selects the first entry whose [previous key, key) bracket holds it, else the last entry.
+ #include <cstdio>
+ struct Entry { long Key; int Data; };
+ const int* GetActive(float param, float per_unit, const Entry* entries, int count)
+ {
+-    long multiplier = (long)(param / per_unit + 0.5);
++    long multiplier = (long)(param / per_unit + 1.0);
+     if (multiplier < 1) multiplier = 1;
+     long previous = entries[0].Key;
+     for (int i = 1; i < count; ++i) {
+@@ -17,12 +17,13 @@ const int* GetActive(float param, float per_unit, const Entry* entries, int coun
+ int main()
+ {
+     Entry e[4] = { { 1, 10 }, { 3, 20 }, { 6, 30 }, { 10, 40 } };
+-    bool ok = *GetActive(0.0f, 1.0f, e, 4) == 20;        // clamped to 1 -> [1,3)
+-    ok = ok && *GetActive(2.4f, 1.0f, e, 4) == 20;       // 2 -> [1,3)
++    bool ok = *GetActive(0.0f, 1.0f, e, 4) == 20;        // 0 + 1 = 1 -> [1,3)
++    ok = ok && *GetActive(-5.0f, 1.0f, e, 4) == 20;      // -4, clamped to 1 -> [1,3)
++    ok = ok && *GetActive(1.4f, 1.0f, e, 4) == 20;       // 2 -> [1,3)
+     ok = ok && *GetActive(2.6f, 1.0f, e, 4) == 30;       // 3 -> [3,6)
+-    ok = ok && *GetActive(9.0f, 1.0f, e, 4) == 40;       // 9 -> [6,10)
++    ok = ok && *GetActive(8.4f, 1.0f, e, 4) == 40;       // 9 -> [6,10)
+     ok = ok && *GetActive(50.0f, 1.0f, e, 4) == 40;      // past the end -> last
+-    ok = ok && *GetActive(8.0f, 2.0f, e, 4) == 30;       // 4 -> [3,6)
++    ok = ok && *GetActive(8.0f, 2.0f, e, 4) == 30;       // 5 -> [3,6)
+     if (!ok) { std::printf("006d72d0_TEST FAIL\n"); return 1; }
+     std::printf("006d72d0_TEST PASS\n");
+     return 0;
+diff --git a/rebuild/tests/00/6d/CTCHeroExperience_GetExperienceFallbackMultiplier_006d7de0_test.cpp b/rebuild/tests/00/6d/CTCHeroExperience_GetExperienceFallbackMultiplier_006d7de0_test.cpp
+index d72f64a425..335a1b9d18 100644
+--- a/rebuild/tests/00/6d/CTCHeroExperience_GetExperienceFallbackMultiplier_006d7de0_test.cpp
++++ b/rebuild/tests/00/6d/CTCHeroExperience_GetExperienceFallbackMultiplier_006d7de0_test.cpp
+@@ -1,14 +1,14 @@
+ #include <cstdio>
+ 
+ // Model of CTCHeroExperience::GetExperienceFallbackMultiplier @ 0x006D7DE0:
+-// lookup(max(1, (long)(param / perUnit + 0.5))).
++// lookup(max(1, (long)(param / perUnit + 1.0))).
+ class CHeroExperienceDef { public: float ExperienceMultiplierParamPerUnitComboMultiplier; };
+ class CTCHeroExperience { public:
+     float ExperienceMultiplierParam; CHeroExperienceDef* PDef; long lastLookup;
+     long GetExperienceFallbackMultiplierForMultiplier(long multiplier) { lastLookup = multiplier; return multiplier * 10; }
+     long GetExperiencePickUpMultiplier() const
+     {
+-        long multiplier = (long)(ExperienceMultiplierParam / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(ExperienceMultiplierParam / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1) multiplier = 1;
+         return multiplier;
+     }
+@@ -19,9 +19,11 @@ int main()
+ {
+     CHeroExperienceDef def; def.ExperienceMultiplierParamPerUnitComboMultiplier = 2.0f;
+     CTCHeroExperience e; e.PDef = &def; e.lastLookup = 0;
+-    e.ExperienceMultiplierParam = 7.0f;              // 3.5 + 0.5 -> 4
++    e.ExperienceMultiplierParam = 7.0f;              // 3.5 + 1 -> 4
+     if (e.GetExperienceFallbackMultiplier() != 40 || e.lastLookup != 4) { std::printf("006d7de0_TEST FAIL\n"); return 1; }
+-    e.ExperienceMultiplierParam = 0.5f;              // 0.25 + 0.5 -> 0 -> clamped to 1
++    e.ExperienceMultiplierParam = 6.0f;              // 3 + 1 = 4
++    if (e.GetExperienceFallbackMultiplier() != 40 || e.lastLookup != 4) { std::printf("006d7de0_TEST FAIL\n"); return 1; }
++    e.ExperienceMultiplierParam = 0.5f;              // 0.25 + 1 -> 1
+     if (e.GetExperienceFallbackMultiplier() != 10 || e.lastLookup != 1) { std::printf("006d7de0_TEST FAIL\n"); return 1; }
+     std::printf("006d7de0_TEST PASS\n");
+     return 0;
+diff --git a/rebuild/tests/00/6d/CTCHeroExperience_GetNextExperienceFallbackMultiplier_006d7430_test.cpp b/rebuild/tests/00/6d/CTCHeroExperience_GetNextExperienceFallbackMultiplier_006d7430_test.cpp
+index 6ac6ea617b..af4e2460ae 100644
+--- a/rebuild/tests/00/6d/CTCHeroExperience_GetNextExperienceFallbackMultiplier_006d7430_test.cpp
++++ b/rebuild/tests/00/6d/CTCHeroExperience_GetNextExperienceFallbackMultiplier_006d7430_test.cpp
+@@ -6,7 +6,7 @@ struct Experience {
+     float param; float perUnit; long fallbacks[4]; int count;
+     long GetExperiencePickUpMultiplier() const
+     {
+-        long m = (long)(param / perUnit + 0.5);
++        long m = (long)(param / perUnit + 1.0);
+         if (m < 1) m = 1;
+         return m;
+     }
+@@ -24,13 +24,15 @@ struct Experience {
+ int main()
+ {
+     Experience e; e.perUnit = 2.0f; e.fallbacks[0] = 1; e.fallbacks[1] = 3; e.fallbacks[2] = 6; e.fallbacks[3] = 10; e.count = 4;
+-    e.param = 0.0f;                                   // multiplier clamped to 1 -> 3
++    e.param = 0.0f;                                   // 0 + 1 = 1 -> 3
+     if (e.GetNextExperienceFallbackMultiplier() != 3) { std::printf("006d7430_TEST FAIL\n"); return 1; }
+-    e.param = 7.0f;                                   // 3.5 + 0.5 -> 4 -> 6
++    e.param = 7.0f;                                   // 3.5 + 1 -> 4 -> 6
+     if (e.GetNextExperienceFallbackMultiplier() != 6) { std::printf("006d7430_TEST FAIL\n"); return 1; }
+-    e.param = 11.8f;                                  // 6.4 -> 6 -> 10
++    e.param = 4.0f;                                   // 2 + 1 = 3 -> 6
++    if (e.GetNextExperienceFallbackMultiplier() != 6) { std::printf("006d7430_TEST FAIL\n"); return 1; }
++    e.param = 11.8f;                                  // 5.9 + 1 -> 6 -> 10
+     if (e.GetNextExperienceFallbackMultiplier() != 10) { std::printf("006d7430_TEST FAIL\n"); return 1; }
+-    e.param = 40.0f;                                  // 20: none above -> last (10)
++    e.param = 40.0f;                                  // 21: none above -> last (10)
+     if (e.GetNextExperienceFallbackMultiplier() != 10) { std::printf("006d7430_TEST FAIL\n"); return 1; }
+     std::printf("006d7430_TEST PASS\n");
+     return 0;
+diff --git a/rebuild/tests/00/6d/CTCHeroExperience_GetOnHitSoundIntensity_006d86d0_test.cpp b/rebuild/tests/00/6d/CTCHeroExperience_GetOnHitSoundIntensity_006d86d0_test.cpp
+index 334a5ad3a8..d314110216 100644
+--- a/rebuild/tests/00/6d/CTCHeroExperience_GetOnHitSoundIntensity_006d86d0_test.cpp
++++ b/rebuild/tests/00/6d/CTCHeroExperience_GetOnHitSoundIntensity_006d86d0_test.cpp
+@@ -8,7 +8,7 @@ struct Experience {
+     float param; Def* def; long next; long fallbackOf[16];
+     long GetExperiencePickupMultiplierForParam(float p) const
+     {
+-        long m = (long)(p / def->perUnit + 0.5);
++        long m = (long)(p / def->perUnit + 1.0);
+         if (m < 1) m = 1;
+         return m;
+     }
+@@ -31,9 +31,9 @@ int main()
+     Def d; d.perUnit = 1.0f; d.thresholds[0] = 10; d.thresholds[1] = 50; d.thresholds[2] = 100; d.count = 3;
+     Experience e; e.def = &d; e.next = 5;
+     for (int i = 0; i < 16; ++i) e.fallbackOf[i] = 1;
+-    e.param = 2.2f;                                   // multiplier 2: 100 - 100 * 2 / 3 = 33.3
++    e.param = 1.2f;                                   // multiplier 2: 100 - 100 * 2 / 3 = 33.3
+     if (e.GetOnHitSoundIntensity() != 33) { std::printf("006d86d0_TEST FAIL\n"); return 1; }
+-    e.param = 0.0f;                                   // clamped to 1 == fallback: silent
++    e.param = 0.0f;                                   // 0 + 1 = 1 == fallback: silent
+     if (e.GetOnHitSoundIntensity() != 0) { std::printf("006d86d0_TEST FAIL\n"); return 1; }
+     e.param = 3.6f;                                   // multiplier 4 == next - 1: full intensity
+     if (e.GetOnHitSoundIntensity() != 100) { std::printf("006d86d0_TEST FAIL\n"); return 1; }
+diff --git a/rebuild/tests/00/6d/CTCHeroExperience_SetAsHit_006d80e0_test.cpp b/rebuild/tests/00/6d/CTCHeroExperience_SetAsHit_006d80e0_test.cpp
+index bfd6f45513..48a8115b8a 100644
+--- a/rebuild/tests/00/6d/CTCHeroExperience_SetAsHit_006d80e0_test.cpp
++++ b/rebuild/tests/00/6d/CTCHeroExperience_SetAsHit_006d80e0_test.cpp
+@@ -7,7 +7,7 @@ struct Experience {
+     int decreases; int lostSounds; long lostMultiplier; long fallbackOf[16];
+     long GetExperiencePickUpMultiplier() const
+     {
+-        long m = (long)(param / perUnit + 0.5);
++        long m = (long)(param / perUnit + 1.0);
+         if (m < 1) m = 1;
+         return m;
+     }
+@@ -34,6 +34,9 @@ int main()
+     e.param = 0.5f;                                   // multiplier 1: no sound, fallback 1 -> param 0
+     e.SetAsHit();
+     if (e.decreases != 2 || e.lostSounds != 1 || e.param != 0.0f) { std::printf("006d80e0_TEST FAIL\n"); return 1; }
++    e.param = 8.0f;                                   // 4 + 1 = multiplier 5 -> fallback 3 -> param 4
++    e.SetAsHit();
++    if (e.decreases != 3 || e.lostSounds != 2 || e.lostMultiplier != 5 || e.param != 4.0f) { std::printf("006d80e0_TEST FAIL\n"); return 1; }
+     std::printf("006d80e0_TEST PASS\n");
+     return 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20_test.cpp b/rebuild/tests/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20_test.cpp
+index 35ac4e11b3..7549a4dc05 100644
+--- a/rebuild/tests/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20_test.cpp
++++ b/rebuild/tests/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20_test.cpp
+@@ -78,7 +78,7 @@ public:
+ 
+     long GetExperiencePickupMultiplierForParam(float param) const
+     {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
++        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+         if (multiplier < 1)
+             multiplier = 1;
+         return multiplier;
+@@ -145,17 +145,17 @@ int main()
+     CTCHeroExperience* e = (CTCHeroExperience*)calloc(1, sizeof(CTCHeroExperience));
+     e->ParentThing = &thing; e->PDef = &def;
+     int ok = 1;
+-    // rise 2 -> 6: fallback 2 > 0 -> lock sound with 2
+-    stats.MaximumMultiplier = 4; e->LastExperienceMultiplierParam = 2.0f; e->ExperienceMultiplierParam = 6.0f;
++    // multiplier (param + 1) rises 2 -> 6: fallback 2 > 0 -> lock sound with 2
++    stats.MaximumMultiplier = 4; e->LastExperienceMultiplierParam = 1.0f; e->ExperienceMultiplierParam = 5.0f;
+     e->UpdateComboMultiplier(false);
+     if (g_flourish != 1 || stats.MaximumMultiplier != 6 || g_act != 2 || g_score != 6.0f) ok = 0;
+     if (g_sound != &def.ComboMultiplierLock || g_soundMult != 2 || g_soundThing != &thing) ok = 0;
+-    // rise 4 -> 5: same fallback (1) -> increase sound with 5; max stays 6
+-    g_flourish = -1; e->LastExperienceMultiplierParam = 4.0f; e->ExperienceMultiplierParam = 5.0f;
++    // multiplier rises 4 -> 5: same fallback (1) -> increase sound with 5; max stays 6
++    g_flourish = -1; e->LastExperienceMultiplierParam = 3.0f; e->ExperienceMultiplierParam = 4.0f;
+     e->UpdateComboMultiplier(false);
+     if (g_flourish != 1 || stats.MaximumMultiplier != 6 || g_sound != &def.ComboMultiplierIncrease || g_soundMult != 5) ok = 0;
+-    // no rise (0.2 clamps to 1, last 1): running-hits sound, no flourish
+-    g_flourish = -1; e->LastExperienceMultiplierParam = 1.0f; e->ExperienceMultiplierParam = 0.2f;
++    // no rise (0.2 + 1 -> 1, last 1): running-hits sound, no flourish
++    g_flourish = -1; e->LastExperienceMultiplierParam = 0.0f; e->ExperienceMultiplierParam = 0.2f;
+     e->UpdateComboMultiplier(true);
+     if (g_flourish != -1 || g_score != 1.0f || g_sound != &def.ComboMultiplierRunningHitsIncrease || g_soundMult != 77) ok = 0;
+     if (!ok) { std::printf("006d7f20_TEST FAIL\n"); return 1; }
+diff --git a/rebuild/tests/00/7e/CTCAmbientBird_FrameUpdate_007e1fc0_test.cpp b/rebuild/tests/00/7e/CTCAmbientBird_FrameUpdate_007e1fc0_test.cpp
+index 324a89d8d7..b975f6deba 100644
+--- a/rebuild/tests/00/7e/CTCAmbientBird_FrameUpdate_007e1fc0_test.cpp
++++ b/rebuild/tests/00/7e/CTCAmbientBird_FrameUpdate_007e1fc0_test.cpp
+@@ -36,7 +36,7 @@ static void FrameUpdate(Bird& b, const V* hero, bool heroDead)
+     if (!hero || heroDead) return;
+     V away = { b.pos.X - hero->X, b.pos.Y - hero->Y, b.pos.Z - hero->Z };
+     float d = away.X * away.X + away.Y * away.Y + away.Z * away.Z;
+-    if (d < 31.36f) {
++    if (d < 5.6f * 5.6f) {
+         b.flying = true; b.initialHeight = b.pos.Z; b.animPlayed = true;
+         V f = away;
+         if (d > DELTA * DELTA) { float r = FastOneOverSqrt(d); f.X *= r; f.Y *= r; f.Z *= r; }
+diff --git a/rebuild/tests/00/80/CThingFilterIsEvadeExplosion_IsTravellingAway_0080c140_test.cpp b/rebuild/tests/00/80/CThingFilterIsEvadeExplosion_IsTravellingAway_0080c140_test.cpp
+index b91f1fd416..bbf12232e2 100644
+--- a/rebuild/tests/00/80/CThingFilterIsEvadeExplosion_IsTravellingAway_0080c140_test.cpp
++++ b/rebuild/tests/00/80/CThingFilterIsEvadeExplosion_IsTravellingAway_0080c140_test.cpp
+@@ -3,9 +3,9 @@ static int fails = 0;
+ #define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL line %d\n", __LINE__); } } while (0)
+ #include <math.h>
+ // Behaviour test for 0x0080C140 CThingFilter_IsEvadeExplosion::IsTravellingAway: true when the dot product of the two unit
+-// directions exceeds cos(0.43633232 rad) (25 degrees).
++// directions exceeds cos(0.43633234594658177 rad) (25 degrees).
+ class C3DVector { public: float X, Y, Z; float Dot(const C3DVector& o) const { return X * o.X + Y * o.Y + Z * o.Z; } };
+-static bool IsTravellingAway(const C3DVector& a, const C3DVector& b) { return b.Dot(a) > cos(0.43633232f); }
++static bool IsTravellingAway(const C3DVector& a, const C3DVector& b) { return b.Dot(a) > cos(0.43633234594658177); }
+ int main()
+ {
+     C3DVector x = { 1, 0, 0 };
+diff --git a/rebuild/tests/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90_test.cpp b/rebuild/tests/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90_test.cpp
+index f4782dd4e2..68b87b7364 100644
+--- a/rebuild/tests/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90_test.cpp
++++ b/rebuild/tests/00/80/anonymousnamespaceCThingFilterIsEvadeExplosion_operator_0080dc90_test.cpp
+@@ -38,7 +38,7 @@ private:
+ };
+ bool CThingFilter_IsEvadeExplosion::IsTravellingAway(const C3DVector& a, const C3DVector& b) const
+ {
+-    return b.Dot(a) > cos((double)0.43633232f);
++    return b.Dot(a) > cos(0.43633234594658177);
+ }
+ bool CThingFilter_IsEvadeExplosion::operator()(const CThing& thing) const
+ {
+@@ -67,7 +67,7 @@ static bool expect(const CThing& t,const C3DVector& lo,bool& wants_lineout,bool&
+  double mx=(double)t.PhysicsTC->Position.X-t.PhysicsTC->OldPosition.X,my=(double)t.PhysicsTC->Position.Y-t.PhysicsTC->OldPosition.Y;
+  double m=sqrt(mx*mx+my*my);if(!(m>1e-4))return false;wants_lineout=true;
+  double lx=lo.X,ly=lo.Y;double l2=lx*lx+ly*ly;if(!(l2>1e-8))return false;wants_norm=true;
+- double l=sqrt(l2);return (mx/m)*(lx/l)+(my/m)*(ly/l)>cos(0.43633232);}
++ double l=sqrt(l2);return (mx/m)*(lx/l)+(my/m)*(ly/l)>cos(0.43633234594658177);}
+ int main(){
+  C3DVector start(1.0f,2.0f,3.0f),end(-4.0f,5.0f,6.0f);CThingFilter_IsEvadeExplosion f(start,end);
+  CTCPhysicsBase phys;CThing thing;thing.PhysicsTC=&phys;
+diff --git a/rebuild/tests/00/82/CThingAICreature_GetMaxJoggingSpeed_0082ff70_test.cpp b/rebuild/tests/00/82/CThingAICreature_GetMaxJoggingSpeed_0082ff70_test.cpp
+index 3be871a146..730dd9509d 100644
+--- a/rebuild/tests/00/82/CThingAICreature_GetMaxJoggingSpeed_0082ff70_test.cpp
++++ b/rebuild/tests/00/82/CThingAICreature_GetMaxJoggingSpeed_0082ff70_test.cpp
+@@ -1,7 +1,8 @@
+ #include <stdio.h>
++static const float DELTA_NOTIONAL_ZERO=1e-4f;
+ class C3DVector{public:float X,Y,Z;C3DVector(){}C3DVector(float x,float y,float z):X(x),Y(y),Z(z){}C3DVector operator-(const C3DVector& v)const{return C3DVector(X-v.X,Y-v.Y,Z-v.Z);}};enum EMovementType{MOVEMENT_WALK=3,MOVEMENT_JOG=4,MOVEMENT_RUN=5};
+ class CTCPhysicsBase{public:virtual void slot00(){} virtual void slot01(){} virtual void slot02(){} virtual void slot03(){} virtual void slot04(){} virtual void slot05(){} virtual void slot06(){} virtual void slot07(){} virtual void slot08(){} virtual void slot09(){} virtual void slot10(){} virtual void slot11(){} virtual void slot12(){} virtual void slot13(){} virtual void slot14(){} virtual void slot15(){} virtual void slot16(){} virtual void slot17(){} virtual void slot18(){} virtual void slot19(){} virtual void slot20(){} virtual void slot21(){} virtual void slot22(){} virtual void slot23(){} virtual void slot24(){} virtual void slot25(){} virtual void slot26(){} virtual void slot27(){} virtual void slot28(){} virtual void slot29(){} virtual void slot30(){} virtual void slot31(){} virtual void slot32(){} virtual void slot33(){} virtual void slot34(){} virtual void slot35(){} virtual void slot36(){} virtual void slot37(){} virtual void slot38(){} virtual void slot39(){} virtual void slot40(){} virtual void slot41(){} virtual void slot42(){} virtual void slot43(){} virtual void slot44(){} virtual void slot45(){} virtual void slot46(){} virtual void slot47(){} virtual void slot48(){} virtual void slot49(){} virtual void slot50(){} virtual void slot51(){} virtual void slot52(){} virtual void slot53(){} virtual void slot54(){} virtual void slot55(){} virtual void slot56(){} virtual void slot57(){} virtual void slot58(){} virtual void slot59(){} virtual void slot60(){} virtual void slot61(){} virtual void slot62(){} virtual void slot63(){} virtual void slot64(){} virtual void slot65(){} virtual void slot66(){} virtual void slot67(){} virtual void slot68(){} virtual void slot69(){} virtual C3DVector GetFacingVector()const{return C3DVector(0,1,0);}};
+ class CTCCreatureModeManager{public:class CModeBase{public:virtual void slot0(){}virtual void slot1(){}virtual void slot2(){}virtual void slot3(){}virtual void slot4(){}virtual void slot5(){}virtual void slot6(){}virtual float GetMovementSpeed(const C3DVector&,const C3DVector&,EMovementType)const=0;};CModeBase& GetCurrentMode()const;};
+ class CThing{public:virtual ~CThing(){}unsigned char _unmodeled04[0x60-4];CTCPhysicsBase* PTCPhysics;const C3DVector& GetPosition()const;};class CThingCreatureBase:public CThing{public:unsigned char _unmodeled64[0x134-0x64];CTCCreatureModeManager* PTCModeManager;};class CThingAICreature:public CThingCreatureBase{public:unsigned char _unmodeled138[0x1b8-0x138];float MaxWalkingSpeed,MaxJoggingSpeed,MaxRunningSpeed;virtual float GetMaxJoggingSpeed(const C3DVector&)const;};
+-float CThingAICreature::GetMaxJoggingSpeed(const C3DVector& target)const{if(MaxJoggingSpeed>0.0f)return MaxJoggingSpeed;C3DVector direction=target-GetPosition();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_JOG);}
+-static int calls,bad;static C3DVector position(1,2,3);const C3DVector& CThing::GetPosition()const{++calls;return position;}class TestMode:public CTCCreatureModeManager::CModeBase{public:float GetMovementSpeed(const C3DVector& d,const C3DVector& f,EMovementType type)const{++calls;if(d.X!=3 || d.Y!=4 || d.Z!=5 || f.X!=0 || f.Y!=1 || f.Z!=0 || type!=MOVEMENT_JOG)bad=1;return 7.25f;}};static TestMode mode;CTCCreatureModeManager::CModeBase& CTCCreatureModeManager::GetCurrentMode()const{++calls;return mode;}int main(){CThingAICreature creature;CTCPhysicsBase physics;CTCCreatureModeManager manager;creature.PTCPhysics=&physics;creature.PTCModeManager=&manager;C3DVector target(4,6,8);creature.MaxJoggingSpeed=12.5f;if(creature.GetMaxJoggingSpeed(target)!=12.5f || calls)goto fail;creature.MaxJoggingSpeed=0;if(creature.GetMaxJoggingSpeed(target)!=7.25f || calls!=3 || bad)goto fail;creature.MaxJoggingSpeed=-2;if(creature.GetMaxJoggingSpeed(target)!=7.25f || calls!=6 || bad)goto fail;puts("0082ff70_TEST PASS");return 0;fail:puts("0082ff70_TEST FAIL");return 1;}
+\ No newline at end of file
++float CThingAICreature::GetMaxJoggingSpeed(const C3DVector& target)const{if(MaxJoggingSpeed>DELTA_NOTIONAL_ZERO)return MaxJoggingSpeed;C3DVector direction=target-GetPosition();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_JOG);}
++static int calls,bad;static C3DVector position(1,2,3);const C3DVector& CThing::GetPosition()const{++calls;return position;}class TestMode:public CTCCreatureModeManager::CModeBase{public:float GetMovementSpeed(const C3DVector& d,const C3DVector& f,EMovementType type)const{++calls;if(d.X!=3 || d.Y!=4 || d.Z!=5 || f.X!=0 || f.Y!=1 || f.Z!=0 || type!=MOVEMENT_JOG)bad=1;return 7.25f;}};static TestMode mode;CTCCreatureModeManager::CModeBase& CTCCreatureModeManager::GetCurrentMode()const{++calls;return mode;}int main(){CThingAICreature creature;CTCPhysicsBase physics;CTCCreatureModeManager manager;creature.PTCPhysics=&physics;creature.PTCModeManager=&manager;C3DVector target(4,6,8);creature.MaxJoggingSpeed=12.5f;if(creature.GetMaxJoggingSpeed(target)!=12.5f || calls)goto fail;creature.MaxJoggingSpeed=0;if(creature.GetMaxJoggingSpeed(target)!=7.25f || calls!=3 || bad)goto fail;creature.MaxJoggingSpeed=-2;if(creature.GetMaxJoggingSpeed(target)!=7.25f || calls!=6 || bad)goto fail;creature.MaxJoggingSpeed=0.00005f;if(creature.GetMaxJoggingSpeed(target)!=7.25f || calls!=9 || bad)goto fail;puts("0082ff70_TEST PASS");return 0;fail:puts("0082ff70_TEST FAIL");return 1;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/82/CThingAICreature_GetMaxRunningSpeed_0082fed0_test.cpp b/rebuild/tests/00/82/CThingAICreature_GetMaxRunningSpeed_0082fed0_test.cpp
+index 1e17bbd677..461a406c90 100644
+--- a/rebuild/tests/00/82/CThingAICreature_GetMaxRunningSpeed_0082fed0_test.cpp
++++ b/rebuild/tests/00/82/CThingAICreature_GetMaxRunningSpeed_0082fed0_test.cpp
+@@ -1,7 +1,8 @@
+ #include <stdio.h>
++static const float DELTA_NOTIONAL_ZERO=1e-4f;
+ class C3DVector{public:float X,Y,Z;C3DVector(){}C3DVector(float x,float y,float z):X(x),Y(y),Z(z){}C3DVector operator-(const C3DVector& v)const{return C3DVector(X-v.X,Y-v.Y,Z-v.Z);}};enum EMovementType{MOVEMENT_WALK=3,MOVEMENT_JOG=4,MOVEMENT_RUN=5};
+ class CTCPhysicsBase{public:virtual void slot00(){} virtual void slot01(){} virtual void slot02(){} virtual void slot03(){} virtual void slot04(){} virtual void slot05(){} virtual void slot06(){} virtual void slot07(){} virtual void slot08(){} virtual void slot09(){} virtual void slot10(){} virtual void slot11(){} virtual void slot12(){} virtual void slot13(){} virtual void slot14(){} virtual void slot15(){} virtual void slot16(){} virtual void slot17(){} virtual void slot18(){} virtual void slot19(){} virtual void slot20(){} virtual void slot21(){} virtual void slot22(){} virtual void slot23(){} virtual void slot24(){} virtual void slot25(){} virtual void slot26(){} virtual void slot27(){} virtual void slot28(){} virtual void slot29(){} virtual void slot30(){} virtual void slot31(){} virtual void slot32(){} virtual void slot33(){} virtual void slot34(){} virtual void slot35(){} virtual void slot36(){} virtual void slot37(){} virtual void slot38(){} virtual void slot39(){} virtual void slot40(){} virtual void slot41(){} virtual void slot42(){} virtual void slot43(){} virtual void slot44(){} virtual void slot45(){} virtual void slot46(){} virtual void slot47(){} virtual void slot48(){} virtual void slot49(){} virtual void slot50(){} virtual void slot51(){} virtual void slot52(){} virtual void slot53(){} virtual void slot54(){} virtual void slot55(){} virtual void slot56(){} virtual void slot57(){} virtual void slot58(){} virtual void slot59(){} virtual void slot60(){} virtual void slot61(){} virtual void slot62(){} virtual void slot63(){} virtual void slot64(){} virtual void slot65(){} virtual void slot66(){} virtual void slot67(){} virtual void slot68(){} virtual void slot69(){} virtual C3DVector GetFacingVector()const{return C3DVector(0,1,0);}};
+ class CTCCreatureModeManager{public:class CModeBase{public:virtual void slot0(){}virtual void slot1(){}virtual void slot2(){}virtual void slot3(){}virtual void slot4(){}virtual void slot5(){}virtual void slot6(){}virtual float GetMovementSpeed(const C3DVector&,const C3DVector&,EMovementType)const=0;};CModeBase& GetCurrentMode()const;};
+ class CThing{public:virtual ~CThing(){}unsigned char _unmodeled04[0x60-4];CTCPhysicsBase* PTCPhysics;const C3DVector& GetPosition()const;};class CThingCreatureBase:public CThing{public:unsigned char _unmodeled64[0x134-0x64];CTCCreatureModeManager* PTCModeManager;};class CThingAICreature:public CThingCreatureBase{public:unsigned char _unmodeled138[0x1b8-0x138];float MaxWalkingSpeed,MaxJoggingSpeed,MaxRunningSpeed;virtual float GetMaxRunningSpeed(const C3DVector&)const;};
+-float CThingAICreature::GetMaxRunningSpeed(const C3DVector& target)const{if(MaxRunningSpeed>0.0f)return MaxRunningSpeed;C3DVector direction=target-GetPosition();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_RUN);}
+-static int calls,bad;static C3DVector position(1,2,3);const C3DVector& CThing::GetPosition()const{++calls;return position;}class TestMode:public CTCCreatureModeManager::CModeBase{public:float GetMovementSpeed(const C3DVector& d,const C3DVector& f,EMovementType type)const{++calls;if(d.X!=3 || d.Y!=4 || d.Z!=5 || f.X!=0 || f.Y!=1 || f.Z!=0 || type!=MOVEMENT_RUN)bad=1;return 7.25f;}};static TestMode mode;CTCCreatureModeManager::CModeBase& CTCCreatureModeManager::GetCurrentMode()const{++calls;return mode;}int main(){CThingAICreature creature;CTCPhysicsBase physics;CTCCreatureModeManager manager;creature.PTCPhysics=&physics;creature.PTCModeManager=&manager;C3DVector target(4,6,8);creature.MaxRunningSpeed=12.5f;if(creature.GetMaxRunningSpeed(target)!=12.5f || calls)goto fail;creature.MaxRunningSpeed=0;if(creature.GetMaxRunningSpeed(target)!=7.25f || calls!=3 || bad)goto fail;creature.MaxRunningSpeed=-2;if(creature.GetMaxRunningSpeed(target)!=7.25f || calls!=6 || bad)goto fail;puts("0082fed0_TEST PASS");return 0;fail:puts("0082fed0_TEST FAIL");return 1;}
+\ No newline at end of file
++float CThingAICreature::GetMaxRunningSpeed(const C3DVector& target)const{if(MaxRunningSpeed>DELTA_NOTIONAL_ZERO)return MaxRunningSpeed;C3DVector direction=target-GetPosition();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_RUN);}
++static int calls,bad;static C3DVector position(1,2,3);const C3DVector& CThing::GetPosition()const{++calls;return position;}class TestMode:public CTCCreatureModeManager::CModeBase{public:float GetMovementSpeed(const C3DVector& d,const C3DVector& f,EMovementType type)const{++calls;if(d.X!=3 || d.Y!=4 || d.Z!=5 || f.X!=0 || f.Y!=1 || f.Z!=0 || type!=MOVEMENT_RUN)bad=1;return 7.25f;}};static TestMode mode;CTCCreatureModeManager::CModeBase& CTCCreatureModeManager::GetCurrentMode()const{++calls;return mode;}int main(){CThingAICreature creature;CTCPhysicsBase physics;CTCCreatureModeManager manager;creature.PTCPhysics=&physics;creature.PTCModeManager=&manager;C3DVector target(4,6,8);creature.MaxRunningSpeed=12.5f;if(creature.GetMaxRunningSpeed(target)!=12.5f || calls)goto fail;creature.MaxRunningSpeed=0;if(creature.GetMaxRunningSpeed(target)!=7.25f || calls!=3 || bad)goto fail;creature.MaxRunningSpeed=-2;if(creature.GetMaxRunningSpeed(target)!=7.25f || calls!=6 || bad)goto fail;creature.MaxRunningSpeed=0.00005f;if(creature.GetMaxRunningSpeed(target)!=7.25f || calls!=9 || bad)goto fail;puts("0082fed0_TEST PASS");return 0;fail:puts("0082fed0_TEST FAIL");return 1;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/83/CThingAICreature_GetMaxWalkingSpeed_00830000_test.cpp b/rebuild/tests/00/83/CThingAICreature_GetMaxWalkingSpeed_00830000_test.cpp
+index 01b374bc62..81d58d4df3 100644
+--- a/rebuild/tests/00/83/CThingAICreature_GetMaxWalkingSpeed_00830000_test.cpp
++++ b/rebuild/tests/00/83/CThingAICreature_GetMaxWalkingSpeed_00830000_test.cpp
+@@ -1,7 +1,8 @@
+ #include <stdio.h>
++static const float DELTA_NOTIONAL_ZERO=1e-4f;
+ class C3DVector{public:float X,Y,Z;C3DVector(){}C3DVector(float x,float y,float z):X(x),Y(y),Z(z){}C3DVector operator-(const C3DVector& v)const{return C3DVector(X-v.X,Y-v.Y,Z-v.Z);}};enum EMovementType{MOVEMENT_WALK=3,MOVEMENT_JOG=4,MOVEMENT_RUN=5};
+ class CTCPhysicsBase{public:virtual void slot00(){} virtual void slot01(){} virtual void slot02(){} virtual void slot03(){} virtual void slot04(){} virtual void slot05(){} virtual void slot06(){} virtual void slot07(){} virtual void slot08(){} virtual void slot09(){} virtual void slot10(){} virtual void slot11(){} virtual void slot12(){} virtual void slot13(){} virtual void slot14(){} virtual void slot15(){} virtual void slot16(){} virtual void slot17(){} virtual void slot18(){} virtual void slot19(){} virtual void slot20(){} virtual void slot21(){} virtual void slot22(){} virtual void slot23(){} virtual void slot24(){} virtual void slot25(){} virtual void slot26(){} virtual void slot27(){} virtual void slot28(){} virtual void slot29(){} virtual void slot30(){} virtual void slot31(){} virtual void slot32(){} virtual void slot33(){} virtual void slot34(){} virtual void slot35(){} virtual void slot36(){} virtual void slot37(){} virtual void slot38(){} virtual void slot39(){} virtual void slot40(){} virtual void slot41(){} virtual void slot42(){} virtual void slot43(){} virtual void slot44(){} virtual void slot45(){} virtual void slot46(){} virtual void slot47(){} virtual void slot48(){} virtual void slot49(){} virtual void slot50(){} virtual void slot51(){} virtual void slot52(){} virtual void slot53(){} virtual void slot54(){} virtual void slot55(){} virtual void slot56(){} virtual void slot57(){} virtual void slot58(){} virtual void slot59(){} virtual void slot60(){} virtual void slot61(){} virtual void slot62(){} virtual void slot63(){} virtual void slot64(){} virtual void slot65(){} virtual void slot66(){} virtual void slot67(){} virtual void slot68(){} virtual void slot69(){} virtual C3DVector GetFacingVector()const{return C3DVector(0,1,0);}};
+ class CTCCreatureModeManager{public:class CModeBase{public:virtual void slot0(){}virtual void slot1(){}virtual void slot2(){}virtual void slot3(){}virtual void slot4(){}virtual void slot5(){}virtual void slot6(){}virtual float GetMovementSpeed(const C3DVector&,const C3DVector&,EMovementType)const=0;};CModeBase& GetCurrentMode()const;};
+ class CThing{public:virtual ~CThing(){}unsigned char _unmodeled04[0x60-4];CTCPhysicsBase* PTCPhysics;const C3DVector& GetPosition()const;};class CThingCreatureBase:public CThing{public:unsigned char _unmodeled64[0x134-0x64];CTCCreatureModeManager* PTCModeManager;};class CThingAICreature:public CThingCreatureBase{public:unsigned char _unmodeled138[0x1b8-0x138];float MaxWalkingSpeed,MaxJoggingSpeed,MaxRunningSpeed;virtual float GetMaxWalkingSpeed(const C3DVector&)const;};
+-float CThingAICreature::GetMaxWalkingSpeed(const C3DVector& target)const{if(MaxWalkingSpeed>0.0f)return MaxWalkingSpeed;C3DVector direction=target-GetPosition();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_WALK);}
+-static int calls,bad;static C3DVector position(1,2,3);const C3DVector& CThing::GetPosition()const{++calls;return position;}class TestMode:public CTCCreatureModeManager::CModeBase{public:float GetMovementSpeed(const C3DVector& d,const C3DVector& f,EMovementType type)const{++calls;if(d.X!=3 || d.Y!=4 || d.Z!=5 || f.X!=0 || f.Y!=1 || f.Z!=0 || type!=MOVEMENT_WALK)bad=1;return 7.25f;}};static TestMode mode;CTCCreatureModeManager::CModeBase& CTCCreatureModeManager::GetCurrentMode()const{++calls;return mode;}int main(){CThingAICreature creature;CTCPhysicsBase physics;CTCCreatureModeManager manager;creature.PTCPhysics=&physics;creature.PTCModeManager=&manager;C3DVector target(4,6,8);creature.MaxWalkingSpeed=12.5f;if(creature.GetMaxWalkingSpeed(target)!=12.5f || calls)goto fail;creature.MaxWalkingSpeed=0;if(creature.GetMaxWalkingSpeed(target)!=7.25f || calls!=3 || bad)goto fail;creature.MaxWalkingSpeed=-2;if(creature.GetMaxWalkingSpeed(target)!=7.25f || calls!=6 || bad)goto fail;puts("00830000_TEST PASS");return 0;fail:puts("00830000_TEST FAIL");return 1;}
+\ No newline at end of file
++float CThingAICreature::GetMaxWalkingSpeed(const C3DVector& target)const{if(MaxWalkingSpeed>DELTA_NOTIONAL_ZERO)return MaxWalkingSpeed;C3DVector direction=target-GetPosition();CTCPhysicsBase* physics=PTCPhysics;CTCCreatureModeManager::CModeBase& mode=PTCModeManager->GetCurrentMode();return mode.GetMovementSpeed(direction,physics->GetFacingVector(),MOVEMENT_WALK);}
++static int calls,bad;static C3DVector position(1,2,3);const C3DVector& CThing::GetPosition()const{++calls;return position;}class TestMode:public CTCCreatureModeManager::CModeBase{public:float GetMovementSpeed(const C3DVector& d,const C3DVector& f,EMovementType type)const{++calls;if(d.X!=3 || d.Y!=4 || d.Z!=5 || f.X!=0 || f.Y!=1 || f.Z!=0 || type!=MOVEMENT_WALK)bad=1;return 7.25f;}};static TestMode mode;CTCCreatureModeManager::CModeBase& CTCCreatureModeManager::GetCurrentMode()const{++calls;return mode;}int main(){CThingAICreature creature;CTCPhysicsBase physics;CTCCreatureModeManager manager;creature.PTCPhysics=&physics;creature.PTCModeManager=&manager;C3DVector target(4,6,8);creature.MaxWalkingSpeed=12.5f;if(creature.GetMaxWalkingSpeed(target)!=12.5f || calls)goto fail;creature.MaxWalkingSpeed=0;if(creature.GetMaxWalkingSpeed(target)!=7.25f || calls!=3 || bad)goto fail;creature.MaxWalkingSpeed=-2;if(creature.GetMaxWalkingSpeed(target)!=7.25f || calls!=6 || bad)goto fail;creature.MaxWalkingSpeed=0.00005f;if(creature.GetMaxWalkingSpeed(target)!=7.25f || calls!=9 || bad)goto fail;puts("00830000_TEST PASS");return 0;fail:puts("00830000_TEST FAIL");return 1;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0_test.cpp b/rebuild/tests/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0_test.cpp
+index 91a551a360..ef65aa3b6c 100644
+--- a/rebuild/tests/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0_test.cpp
++++ b/rebuild/tests/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0_test.cpp
+@@ -81,7 +81,7 @@ struct Action {
+     {
+         Vec flat = PCreature->pos - MoveToPos;
+         float d2 = mutation == 1 ? flat.X * flat.X + flat.Y * flat.Y + flat.Z * flat.Z : flat.X * flat.X + flat.Y * flat.Y;
+-        if (d2 > 0.04f)
++        if (d2 > 0.2f * 0.2f)
+             return;
+         if (mutation != 2 && fabs(PCreature->pos.Z - MoveToPos.Z) > 1.0f)
+             return;
+diff --git a/rebuild/tests/00/87/NCameraModesCTools_TestMeshForOccupationAndGetType_00875b10_test.cpp b/rebuild/tests/00/87/NCameraModesCTools_TestMeshForOccupationAndGetType_00875b10_test.cpp
+index b6e68e0745..320e72cb59 100644
+--- a/rebuild/tests/00/87/NCameraModesCTools_TestMeshForOccupationAndGetType_00875b10_test.cpp
++++ b/rebuild/tests/00/87/NCameraModesCTools_TestMeshForOccupationAndGetType_00875b10_test.cpp
+@@ -25,7 +25,7 @@ static int Test(Mesh& mesh, const V& position, const V& up, float& height)
+         height = isect.Pos.Z; ++hits;
+     }
+     for (long j = 0; j < 4; ++j) {
+-        double angle = (float)j * 0.25f * 6.283185307179586;
++        double angle = (float)j * 0.25f * (double)6.2831855f;
+         V to = position + normal * (float)std::cos(angle) + side * (float)std::sin(angle);
+         if (mesh.Probe(position, to, isect)) ++hits;
+     }
+diff --git a/rebuild/tests/00/8c/CCreatureActionIceTrollIcicleAttack_PerformAction_008c6db0_test.cpp b/rebuild/tests/00/8c/CCreatureActionIceTrollIcicleAttack_PerformAction_008c6db0_test.cpp
+index 44a588e43b..9e924e3604 100644
+--- a/rebuild/tests/00/8c/CCreatureActionIceTrollIcicleAttack_PerformAction_008c6db0_test.cpp
++++ b/rebuild/tests/00/8c/CCreatureActionIceTrollIcicleAttack_PerformAction_008c6db0_test.cpp
+@@ -21,7 +21,7 @@ static Out Aim(long handedness, V pos, V forward, bool targetAlive, V targetPos,
+     if (direction.X * direction.X + direction.Y * direction.Y > eps * eps) {
+         float l = std::sqrt(direction.X * direction.X + direction.Y * direction.Y);
+         direction.X /= l; direction.Y /= l;
+-        if (forward.X * direction.X + forward.Y * direction.Y + forward.Z * direction.Z < std::cos(1.0471976f)) {
++        if (forward.X * direction.X + forward.Y * direction.Y + forward.Z * direction.Z < std::cos(1.0471975803375246)) {
+             direction = forward;
+             float cross = forward.X * direction.Y - direction.X * forward.Y;
+             Rotate(direction, (cross > 0.0f ? -1.0f : 1.0f) * 0.16666667f);
+diff --git a/rebuild/tests/00/a5/NBBBMathsCLinearSpline_GetPointWithParam_00a57f70_test.cpp b/rebuild/tests/00/a5/NBBBMathsCLinearSpline_GetPointWithParam_00a57f70_test.cpp
+index 88df70f3b5..aa4fe13798 100644
+--- a/rebuild/tests/00/a5/NBBBMathsCLinearSpline_GetPointWithParam_00a57f70_test.cpp
++++ b/rebuild/tests/00/a5/NBBBMathsCLinearSpline_GetPointWithParam_00a57f70_test.cpp
+@@ -28,6 +28,7 @@ public:
+ };
+ }
+ 
++extern const float DELTA_NOTIONAL_ZERO = 1e-4f;     // the source object only declares it
+ static int g_lengthCalls = 0;
+ float NBBBMaths::CLinearSpline::GetLength() const
+ {
+diff --git a/rebuild/tests/00/ad/C3DBoundingSphere_AccurateBuildFromPoints_00add920_test.cpp b/rebuild/tests/00/ad/C3DBoundingSphere_AccurateBuildFromPoints_00add920_test.cpp
+index a7f38a7ca8..bfaa8a114f 100644
+--- a/rebuild/tests/00/ad/C3DBoundingSphere_AccurateBuildFromPoints_00add920_test.cpp
++++ b/rebuild/tests/00/ad/C3DBoundingSphere_AccurateBuildFromPoints_00add920_test.cpp
+@@ -81,7 +81,7 @@ void C3DBoundingSphere::AccurateBuildFromPoints(const C3DVector* points, long co
+             Center += (points[farthestIndex] - Center) * step;
+         } else {
+             Center += (points[farthestIndex] - Center) * step;
+-            step *= 0.5;
++            step *= 0.75;
+         }
+     } while (step > accuracy);
+     Center = bestCenter;
+diff --git a/rebuild/tests/00/c0/unattributed_GetElement00c0aad0_00c0aad0_test.cpp b/rebuild/tests/00/c0/unattributed_GetElement00c0aad0_00c0aad0_test.cpp
+index 9ae7326391..32d41972aa 100644
+--- a/rebuild/tests/00/c0/unattributed_GetElement00c0aad0_00c0aad0_test.cpp
++++ b/rebuild/tests/00/c0/unattributed_GetElement00c0aad0_00c0aad0_test.cpp
+@@ -1,7 +1,7 @@
+ #include <cstdio>
+ static int g_l = 0; struct G {}; static G g_g; struct L { void* t; long s; L(void* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } };
+-struct X { unsigned char p[0x344]; float e[8]; float Get(unsigned long i) { L l(&g_g); if (i >= 8) return 100.0f; return e[i]; } };
+-static bool Check() { X* x = new X; for (int i = 0; i < 8; ++i) x->e[i] = (float)i; bool ok = x->Get(3) == 3.0f && x->Get(7) == 7.0f && x->Get(8) == 100.0f && x->Get(0xffffffff) == 100.0f && g_l == 0; delete x; return ok; }
++struct X { unsigned char p[0x344]; float e[8]; float Get(unsigned long i) { L l(&g_g); if (i >= 8) return 0.0f; return e[i]; } };
++static bool Check() { X* x = new X; for (int i = 0; i < 8; ++i) x->e[i] = (float)i; bool ok = x->Get(3) == 3.0f && x->Get(7) == 7.0f && x->Get(8) == 0.0f && x->Get(0xffffffff) == 0.0f && g_l == 0; delete x; return ok; }
+ 
+ int main()
+ {
+diff --git a/rebuild/tests/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0_test.cpp b/rebuild/tests/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0_test.cpp
+index ad62e802af..d4122ec751 100644
+--- a/rebuild/tests/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0_test.cpp
++++ b/rebuild/tests/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0_test.cpp
+@@ -13,19 +13,19 @@ static void ComputeAzimuthElevation(float* azimuth, float* elevation, const C3DV
+     float y = direction->Y < 0.0f ? -direction->Y : direction->Y;
+     float horizontal = (float)sqrt(direction->X * direction->X + direction->Z * direction->Z);
+     if (y < horizontal)
+-        *elevation = (float)atan2(y, horizontal) * 57.29578f;
++        *elevation = (float)atan2(y, horizontal) * 57.295776f;
+     else
+-        *elevation = 90.0f - (float)atan2(horizontal, y) * 57.29578f;
++        *elevation = 90.0f - (float)atan2(horizontal, y) * 57.295776f;
+     if (direction->Y < 0.0f)
+         *elevation = -*elevation;
+     float x = direction->X < 0.0f ? -direction->X : direction->X;
+     float z = direction->Z < 0.0f ? -direction->Z : direction->Z;
+     if (z > x)
+-        *azimuth = (float)atan2(x, z) * 57.29578f;
++        *azimuth = (float)atan2(x, z) * 57.295776f;
+     else if (x == 0.0f)
+         *azimuth = 0.0f;
+     else
+-        *azimuth = 90.0f - (float)atan2(z, x) * 57.29578f;
++        *azimuth = 90.0f - (float)atan2(z, x) * 57.295776f;
+     if (direction->Z < 0.0f)
+         *azimuth = 180.0f - *azimuth;
+     if (direction->X < 0.0f)
+diff --git a/rebuild/tests/00/c7/CFloatReverbParameterTranslator_UpdateSize_00c78150_test.cpp b/rebuild/tests/00/c7/CFloatReverbParameterTranslator_UpdateSize_00c78150_test.cpp
+index 7013f594a3..f5de166d6b 100644
+--- a/rebuild/tests/00/c7/CFloatReverbParameterTranslator_UpdateSize_00c78150_test.cpp
++++ b/rebuild/tests/00/c7/CFloatReverbParameterTranslator_UpdateSize_00c78150_test.cpp
+@@ -38,10 +38,10 @@ static Result Update(float room, unsigned long rate, unsigned long lineBase, uns
+     Result out;
+     memset(&out, 0, sizeof(out));
+     float scale;
+-    if (room < 0.9f)
+-        room = 0.9f;
++    if (room < 0.90000004f)
++        room = 0.90000004f;
+     if (room < 2.5f)
+-        scale = (room - 0.8f) * 0.5882353f;
++        scale = (room - 0.8f) * 0.58823526f;
+     else
+         scale = 1.0f;
+     out.base = (RoundHalfDownToLong((float)rate * scale) + 3) & ~3;
