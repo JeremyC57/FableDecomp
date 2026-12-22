@@ -1,0 +1,12 @@
+old_symbol	target
+_SetMiniMapRegionExitTextOffsetX@8	0042bef2
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	004509d9
+?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAUCTextTreeNode@@@Z	00451b4b
+?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	00453607
+?vfunc_71@CThingPlayerCreature@@QAEPAXJ@Z	00666850
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	00cd22c0
+?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z	00cd29f0
+?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAEXXZ	00cd2ddc
+??1?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@XZ	00cd3211
+?Destroy_range@@YIXPAUAnimPair@@0PAUAnimAlloc@@@Z	00cd3625
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	00cd3c8b

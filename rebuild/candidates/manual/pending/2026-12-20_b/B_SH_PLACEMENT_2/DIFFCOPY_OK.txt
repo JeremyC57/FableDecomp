@@ -1,0 +1,4 @@
+The differing copies that step 6b counts:
+- 0x0042BEF2 map<CCharString, long>::find() const, which turns from strong (under a made-up name) to pick-any: eleven landed rows hold a copy that differs from the home (0x00463334 0x00490BE0 0x004FE510 0x00603000 0x0064A639 0x006E3780 0x006E77F0 0x007329E0 0x0082BA00 0x0082BE60 0x0098B390). Each has it at HEAD already, the kit does not change these rows,
+  and no code or data refers to it in any of them (the only references are the copies' own .debug$F records). The two other definers outside the kit, 0x0041E6D3 and 0x0064A9C8, are identical.
+The home comes first in catalog order (position 13358; the first of the eleven is at 28319), so the link keeps the home's body, which is retail's.
