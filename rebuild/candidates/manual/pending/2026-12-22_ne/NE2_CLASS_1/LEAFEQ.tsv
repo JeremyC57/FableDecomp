@@ -1,4 +1,5 @@
 address	head_leaf	new_leaf	map_old	map_new
+00a3f860	?FindFirstSetBit@@YIHKK@Z	?FindFirstSetBit@@YIHKK@Z
 00aabd50	?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z	?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z	??0CSampleQueryLH@@QAE@PAXPBX@Z	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z
 00aabd50	?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z	?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z	??1CSampleQueryLH@@QAE@XZ	??1CET@LHA@@UAE@XZ
 00c08720	??0CVtable_012b1a54@@QAE@PAX0@Z	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z	??_7CVtable_012b1a54@@6B@	??_7CET@LHA@@6B@

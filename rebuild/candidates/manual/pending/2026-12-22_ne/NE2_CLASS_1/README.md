@@ -1,6 +1,6 @@
 # NE2_CLASS_1: LHA::CET replaces three stand-in classes
 
-10 rows edited, 5 tracker moves. Class-rename trial 1 of 3 (owner decision 2026-12-22, EXTRA_RULES.md last section). Research: NR6, 2026-12-21.
+11 rows edited, 5 tracker moves. Class-rename trial 1 of 3 (owner decision 2026-12-22, EXTRA_RULES.md last section). Research: NR6, 2026-12-21.
 
 **Problem.** One class of the sound engine had four models: `CVtable_012b1a54` (its two constructors), `T` (its destructor), `CLandscapeBackgroundPatch`
 (its deleting destructor) and `CSampleQueryLH` (six CSoundBankLH / CSoundEmitterLH rows and libpk/CSoundSystem.h). No caller linked to the code it calls.
@@ -11,8 +11,8 @@ Bank +0x10, constructors (CBank*, const char*) and (CBank*, ETypes, unsigned int
 
 **Edit.** All rows use engine/LHA_CET.h. The four owner rows are rewritten; the deleting destructor 0x00C08790 comes from the unit of ~CET (Option S, the
 landed form of 0x00C4CF80), with automatic inlining off for ~CET, because retail calls it. In the six caller rows only the class, the type of the bank
-pointer and the enum constant E_TYPE_NUM_ID (value 0) change. libpk/CSoundSystem.h changes the parameter type of PlayEvent; 97 landed rows
-reach that header. Only 0x00AABF60 sees the declaration: it was rebuilt and proven. The other 96 were not rebuilt; their preprocessed source and test are
+pointer and the enum constant E_TYPE_NUM_ID (value 0) change. libpk/CSoundSystem.h changes the parameter type of PlayEvent; 98 landed rows
+reach that header. Only 0x00AABF60 sees the declaration: it was rebuilt and proven. The other 97 were not rebuilt; their preprocessed source and test are
 identical with the old and the new header, so the compiler gets the same input. Tests keep their own model under the new name; no check changed.
 
 | address | was | name |
@@ -23,8 +23,12 @@ identical with the old and the new header, so the compiler gets the same input. 
 | 0x00C08790 | `CLandscapeBackgroundPatch` deleting destructor | `??_GCET@LHA@@UAEPAXI@Z` |
 | 0x012B1A54 | `CVtable_012b1a54` vftable | `??_7CET@LHA@@6B@` |
 
+**The home of FindFirstSetBit 0x00A3F860.** The two emitter rows 0x00AABD50 and 0x00AABF60 define this helper inline and emit a pick-any copy of it; the home row
+defined it strongly, so the linker would report it twice (LNK2005). The kit makes the home's definition inline too, with an address-taking helper that
+makes VC7.1 emit it. Its name, its code and its test do not change; only the selection of its section does.
+
 Callers bound to the new names: 0x00A0B790 0x00A0B850 0x00A0B900 0x00A0BA40 0x00AABD50 0x00AABF60.
 
 ## Landing
-- Queue subject: `land: the sound engine's event key LHA::CET replaces three stand-in classes, 10 rows, 5 tracker moves (NE kit NE2_CLASS_1)`
+- Queue subject: `land: the sound engine's event key LHA::CET replaces three stand-in classes, 11 rows, 5 tracker moves (NE kit NE2_CLASS_1)`
 - Body: `Both PDB type records give the class, its members and its constructors; the callers in CSoundBankLH and CSoundEmitterLH now bind them.`

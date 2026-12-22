@@ -1866,3 +1866,9 @@ that gain their real virtual functions. A row that fails SAMEOBJ is never moved 
   every symbol that differs. The build stops on a difference that is not declared and on a declared one that does not occur. Each `added` or
   `changed` copy with a retail address must grade EQ there; one without an address is compared with every landed definer's copy.
 Both kinds are listed per row in the kit's README. The full gate runs unchanged.
+
+## 2026-12-22 coordinator: the vftable check belongs to the hand-over
+`LAND_PRE=1` does not run step 6 (vtgate2). A kit that gives a row's class its real virtual functions, or moves a row to a shared class header, runs
+`coordinator/vtgate2.py` on every row and owner object that defines a `??_7` symbol before it is handed over, and compares an owner's verdict with its HEAD
+object's. A slot the kit makes wrong is fixed in the kit. A slot that is wrong only because the landed row there still has a stand-in name goes
+into VT_ACCEPT.tsv with that address and the kit that renames it. Case: NE2_CLASS_2, 0x004DE623 (1 slot at HEAD, 31 in the kit, 3 of them BAD).

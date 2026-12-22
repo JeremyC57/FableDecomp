@@ -1,0 +1,1245 @@
+address	lane	group	bucket	method	reason
+00401400	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00401490	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004046b0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00406880	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_member)
+0040d870	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+0040e130	B	2	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+0040e350	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0040f020	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+00410de0	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+00411570	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+004115a0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00411b90	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00412a50	A	2	PID	hand:tinst_wrong_direction	tmpl form, tier C, caller spelling real_local: the HEAD self is a PDB-set spelling held nowhere else (or the map names another): the callers are wrong, not the 
+00414f30	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00419352	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: other,special)
+00419764	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_member,special)
+0041c7e0	A	1	-	hand:gen_excluded	shape:other
+0041c830	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0041cc70	A	1	-	hand:verify_name	agree_unverified: a name exists, needs its proof
+00428d80	A	1	-	hand:verify_name	agree_unverified: a name exists, needs its proof
+004298f3	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+0042990f	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+0042992b	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00429b02	B	2	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+00429cfb	A	1	PID	hand:tinst_differing_definer	tmpl form, tier B, caller spelling real_local: a landed non-binder row emits a differing, referenced pick-any copy of the caller spelling (gate step 6b); thin h
+0042a168	A	1	PID	hand:tinst_wrong_direction	tmpl form, tier A, caller spelling hdr: the HEAD self is a PDB-set spelling held nowhere else (or the map names another): the callers are wrong, not the self (B
+0042a1e3	A	1	U	kit:GEN_SO_2	queued kit (not a new method)
+0042ab01	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0042ac25	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0042ad34	B	3	U	hand:U_other	no name evidence on either side (other,scope+sig); cheaper edit + created name by hand
+0042b144	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0042b636	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0042b677	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0042d191	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:inherits_strong
+0042d5b1	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0042d9e0	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special,special_same_kind)
+0042dae0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0042fe07	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00434d60	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: other)
+004364c0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: scope)
+00436900	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+004378b0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: other)
+00437a30	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+0043e1c0	B	2	PDF	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+0043f450	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+0043ffa0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004400c0	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+00440180	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004404b0	A	1	-	hand:step1_K/	GEN4 AGENT_ROWS route: step1 K/
+00440ba0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00440bd0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00440c40	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special,special_same_kind)
+00441140	B	1	U	hand:U_scope	no name evidence on either side (scope,scope+sig); cheaper edit + created name by hand
+00443540	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00448380	A	2	PID	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+004485e0	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1)
+004498c0	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: letters,member_vs_c)
+0044ac20	A	1	-	hand:verify_name	agree_unverified: a name exists, needs its proof
+0044b970	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0044ba90	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0044c160	A	1	-	hand:step1_K/	GEN4 AGENT_ROWS route: step1 K/
+0044f6a0	A	1	-	hand:step1_K/	GEN4 AGENT_ROWS route: step1 K/
+004506ed	B	2	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member,name+sig); cheaper edit + created name by hand
+004507a1	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004508a9	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c); cheaper edit + created name by hand
+004509d9	B	1	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+00450a14	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00450a58	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+00450dab	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c,special); cheaper edit + created name by hand
+004517a4	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00451981	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c,name+sig); cheaper edit + created name by hand
+00451b07	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00451b4b	B	1	U	hand:U_member_vs_free	no name evidence on either side (member_vs_free,other); cheaper edit + created name by hand
+0045228f	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0045322c	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c); cheaper edit + created name by hand
+0045326d	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00453483	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c); cheaper edit + created name by hand
+00453554	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00453607	A	1	PID	hand:tinst_fail	tinst3 tmpl: DIFFER; thin home: hand:X_is_other_self
+004543af	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c); cheaper edit + created name by hand
+0045460a	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+00455d44	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+00455e59	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_c,name+sig,special)
+004560a9	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+004567db	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+0045704a	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+004570b7	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+00457132	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+0045720a	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+004572a7	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+004576db	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+0045775a	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+004579c2	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00457ae4	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00457e03	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00457ed6	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c); cheaper edit + created name by hand
+004583fa	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00458476	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+0045855a	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004588e2	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c); cheaper edit + created name by hand
+0045a133	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+00461f3b	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: name+sig,special)
+0046230e	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+0046324a	B	2	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+0046aade	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+0046ece7	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0046fece	A	1	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+0046fedb	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+0046ffd0	B	1	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+0047040e	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00471954	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00471a4f	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00471c9a	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00472033	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00472038	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c); cheaper edit + created name by hand
+00475026	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004753b1	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00475e92	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00476123	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00477964	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00477dea	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00478be4	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00479449	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0047955b	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+0047bb90	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0047c140	A	2	PID	hand:tinst_fail	tinst3 tmpl: DIFFER; thin home: thin_fail:DIFFER
+0047c500	B	2	U	hand:U_signature	no name evidence on either side (signature); cheaper edit + created name by hand
+0047c800	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0047c8c0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0047cb50	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00485125	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+004853bd	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+004855a3	B	2	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+0048bc40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0048ca60	B	1	SID	gen_sid_thin_alias	thin home with the inline edit passes the compile-level dry run; a third caller spelling stays (alias table): owner Q1; no gate pilot (estimate)
+0048d6e0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0048d770	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0048da30	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: other)
+00493617	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004936ba	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004936ec	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00493ff8	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004a96f0	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+004a9cf0	B	2	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+004a9da0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004a9e50	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004aa610	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004ab4f0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004aba00	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004ac4e0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004acf90	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004ad1d0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004ad960	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004ae6c0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004ae710	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004ae760	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004b02f0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: letters)
+004b73a0	B	2	U	blocked:two_proven_names	self and caller spellings are both PDB names (one address, two retail functions)
+004b7630	A	1	-	kit:GEN_G01	paused kit (not a new method)
+004b7980	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004b7ca0	B	2	U	hand:U_scope+sig	no name evidence on either side (scope+sig,signature); cheaper edit + created name by hand
+004b85d0	A	2	PID	hand:tinst_wrong_direction	tmpl form, tier C, caller spelling madeup: the HEAD self is a PDB-set spelling held nowhere else (or the map names another): the callers are wrong, not the self
+004b9370	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004ba4e0	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: scope+sig)
+004bbf00	B	3	U	hand:U_nsfree_vs_free	no name evidence on either side (nsfree_vs_free,scope); cheaper edit + created name by hand
+004c1c70	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004c29f0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004c2ad0	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+004c3550	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+004c3f10	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004c4310	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004c5040	A	2	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+004c63b0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004c74f0	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: member_vs_free)
+004c7ab0	B	1	U	blocked:two_proven_names	self and caller spellings are both PDB names (one address, two retail functions)
+004cc220	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004cd9d0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004cf810	B	1	U	hand:U_letters	no name evidence on either side (letters,other,scope+sig); cheaper edit + created name by hand
+004d0740	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004d0e20	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+004d1250	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004d18e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004da1cb	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004da1f8	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004da2d9	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004da306	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004da333	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004da38d	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004da3ba	B	1	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+004da3e7	A	1	U	kit:GEN_SO_2	queued kit (not a new method)
+004da40e	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004da495	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004da4c2	B	1	U	hand:U_member_vs_free	no name evidence on either side (member_vs_free); cheaper edit + created name by hand
+004da5bd	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: hand:old_self_binders
+004da5e2	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binde
+004da5fe	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binde
+004da61a	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: hand:old_self_binders
+004da636	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: hand:old_self_binders
+004da6f7	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004db9ec	B	1	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member,name+sig); cheaper edit + created name by hand
+004dbe73	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004dbe8e	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004df84e	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+004df86c	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+004df956	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004dfa66	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+004dfb47	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+004dfc27	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004e0a05	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+004e0a1f	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: c_vs_free,special)
+004e1c5c	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004e34ec	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004e366b	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+004e6dd2	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004e70c1	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+004e740f	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+004e787c	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004e78e4	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004e794c	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004e9627	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004e9d34	A	1	nodiff	hand:no_binder_probe	no binder probe for this row (bucket nodiff, AUTO1 probe U)
+004e9e0b	A	1	nodiff	hand:no_binder_probe	no binder probe for this row (bucket nodiff, AUTO1 probe U)
+004ea2ae	A	1	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+004eb831	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+004ed07d	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004eda6c	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004f9d32	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004fab40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+004fad50	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+0050e0b0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0050e540	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0050f850	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00513420	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00513830	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+00513b60	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00514160	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special,special_same_kind)
+00514620	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00514c10	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00515250	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005152c0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005156d0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: scope+sig)
+005157f0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005159e0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00516180	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00516830	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00517130	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+00517590	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+00518850	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00518b60	A	1	-	hand:step1_K/	GEN4 AGENT_ROWS route: step1 K/
+00519230	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005196a0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0051b1e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0051be20	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0051bf90	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0051cd80	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:NOT_EMITTED
+00526e40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00526fe0	A	2	PID	gen_tinst_madeup	tmpl form, tier A, caller spelling madeup: passes every screen, but the spelling rests on a made-up scope (address-named namespace or invented class): owner Q2 
+00527bb0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00527c10	A	2	PID	hand:tinst_wrong_direction	tmpl form, tier A, caller spelling madeup: the HEAD self is a PDB-set spelling held nowhere else (or the map names another): the callers are wrong, not the self
+00528760	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00528930	A	2	PID	gen_tinst_madeup	helper form, tier A_local, caller spelling madeup: passes every screen, but the spelling rests on a made-up scope (address-named namespace or invented class): o
+00528e90	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+005295b0	A	2	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+00529ee0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00529fb0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0052af40	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0052b5e0	A	2	PID	hand:tinst_callee_outside_pool	tmpl form, tier D, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: ha
+0052b8b0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0052bb40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0052bd10	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00533b50	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: signature)
+005356a0	A	1	PID	hand:tinst_differing_definer	tmpl form, tier C, caller spelling hdr: a landed non-binder row emits a differing, referenced pick-any copy of the caller spelling (gate step 6b); thin home: ha
+0053c7ef	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0053ca7b	A	2	PID	hand:tinst_third_multitarget	tmpl form, tier C_multi, caller spelling hdr: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+0053cc6a	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00543ac0	A	1	-	hand:vftable_slot	GEN4 AGENT_ROWS route: vftable_slot
+00543ad0	A	1	-	hand:vftable_slot	GEN4 AGENT_ROWS route: vftable_slot
+005479a0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00553040	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00553c00	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00553f20	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00558b00	A	1	-	hand:gen_excluded	HELD_CONFLICT
+0055a330	A	1	-	hand:vftable_slot	GEN4 AGENT_ROWS route: vftable_slot
+0055a360	A	1	-	hand:vftable_slot	GEN4 AGENT_ROWS route: vftable_slot
+0055c300	B	1	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member,special); cheaper edit + created name by hand
+0055ce90	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00560bb0	B	2	SDF	hand:strong_copy	declaration edit fails: DECL_REST_DIFF (deleting the copy changes other functions of the binder) [claimed by a paused lane: PB1:PB1_MAPRESP_1; release needed]
+00565680	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005659d0	A	2	PID	gen_tinst_madeup	tmpl form, tier A, caller spelling madeup: passes every screen, but the spelling rests on a made-up scope (address-named namespace or invented class): owner Q2 
+00565a30	B	2	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+00565d50	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005662b0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00566cd0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00567240	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00567560	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00567d00	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00567ea0	A	2	PID	hand:tinst_fail	tinst3 tmpl: SRC_FAIL; thin home: thin_fail:inherits_strong
+005689c0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00568d40	A	2	PID	hand:tinst_fail	tinst3 tmpl: DIFFER; thin home: thin_fail:DIFFER
+00568e70	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00569260	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+005693b0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00569e30	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0056a320	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0056a370	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0056a5c0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0056c840	A	2	PID	hand:thin_pilot_stop	thin home passes the screens, but the P3 pilot stopped it: step 4 (LINK_FAIL: the landed test prototypes the old self)
+0056cf20	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+0056d490	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+0056dd20	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0056de00	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00579dce	B	1	U	hand:U_member_vs_free	no name evidence on either side (member_vs_free); cheaper edit + created name by hand
+00579ef5	B	1	U	hand:U_member_vs_free	no name evidence on either side (member_vs_free); cheaper edit + created name by hand
+0057f092	A	1	U	hand:caller_fixes_T	caller spelling is a std / template instance: rehost the body under it
+0057f525	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+0057f5e1	B	1	U	hand:map_cand	GEN4 AGENT_ROWS route: map_cand (agents)
+0057f992	A	1	-	hand:step1_K/	GEN4 AGENT_ROWS route: step1 K/
+0058060d	B	1	U	hand:U_member_vs_c	no name evidence on either side (member_vs_c); cheaper edit + created name by hand
+005812df	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005819a7	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+0058a724	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: c_vs_member)
+00591f62	B	1	U	hand:U_member_vs_free	no name evidence on either side (member_vs_free,special); cheaper edit + created name by hand
+00592260	A	1	U	hand:caller_fixes_T	caller spelling is a std / template instance: rehost the body under it
+0059266b	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0059299d	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00592ad3	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00592ba7	B	1	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00592ccd	A	1	U	kit:GEN_SO_2	queued kit (not a new method)
+00592dfb	A	2	PID	hand:tinst_fail	tinst3 tmpl: MATCH; thin home: hand:old_self_binders
+00593795	B	1	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00593b99	B	1	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00594697	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+005947b6	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: other,scope+sig)
+00594be8	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00594c10	A	1	U	hand:caller_fixes_T	caller spelling is a std / template instance: rehost the body under it
+0059ab7c	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+0059ad64	B	1	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+0059aee5	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: signature)
+0059b039	A	2	PID	hand:tinst_fail	tinst3 tmpl: RELOCATION_MATCH; thin home: hand:old_self_binders
+005b157d	A	1	PID	hand:tinst_fail	tinst3 tmpl: SRC_FAIL; thin home: thin_fail:DIFFER
+005b1a43	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005b1a8d	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005b30bb	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005b406d	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+005ba222	A	1	-	hand:verify_name	agree_unverified: a name exists, needs its proof
+005ba23a	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+005ba2a3	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+005ba7cc	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+005ba7f9	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+005bb346	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005bb5ae	A	1	PID	hand:tinst_pilot_stop	tmpl form, tier A, caller spelling hdr: passes the screens, but a generator pilot stopped it: step 4 (LINK_FAIL: the landed test prototypes the old self)
+005bbc4e	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005bbc93	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005bc080	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005bc277	A	2	PID	hand:tinst_fail	tinst3 tmpl: SRC_FAIL; thin home: hand:callee
+005bcf4c	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: c_vs_member)
+005bcf51	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_member)
+005c04bf	B	2	PDF	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+005c08d3	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+005c0c99	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005c2a13	B	1	U	hand:U_signature	no name evidence on either side (signature); cheaper edit + created name by hand
+005cbdbd	A	1	PID	hand:tinst_X_is_other_self	tmpl form, tier X2, caller spelling pdb: the caller spelling is already another address's self (gate step 3c); thin home: hand:X_is_other_self [pilot: AUTO1_TIN
+005d8c6a	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+005da7f0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_member)
+005dfa50	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005e0e20	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: hand:old_self_binders
+005e2980	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+005e30c0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+005e31f0	B	2	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+005e8980	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005ede7f	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_member)
+005eedcf	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: scope)
+005f8197	B	1	U	hand:U_member_vs_c	no name evidence on either side (member_vs_c); cheaper edit + created name by hand
+005f847f	B	2	U	hand:U_special	no name evidence on either side (special,special_same_kind); cheaper edit + created name by hand
+005f8a57	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005f8ab9	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005f8b1b	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005f8b7d	B	1	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+005f8c1f	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005f9f14	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+005f9f5a	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+005fa3a5	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00612980	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00612a40	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00612b80	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00613510	A	1	-	hand:name_evidence	evidence:class_token_is_pdb_or_header_class:CUIMiniMapMarker
+00613dd0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00613e30	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006148a0	B	2	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+00614970	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00614a10	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006153c0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00615420	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c); cheaper edit + created name by hand
+00615520	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006156e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00615750	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00617b20	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00619d00	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00619e70	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0062e2b0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00630350	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00630b20	A	1	PID	hand:tinst_fail	tinst3 tmpl: RELOCATION_MATCH; thin home: thin_fail:inherits_strong
+00630d00	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00630f90	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00640040	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+006404b0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_member)
+00640670	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00643f79	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: other)
+006463f0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_member)
+00654d58	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+006550e2	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+0065617d	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: other)
+00656d0b	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00656fab	B	1	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+0065e412	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0065f1c8	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0065f22c	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0065f7b4	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0065f8b2	A	2	PID	hand:tinst_fail	tinst3 tmpl: RELOCATION_MATCH; thin home: thin_fail:inherits_strong
+006600ec	A	2	PID	hand:tinst_fail	tinst3 tmpl: RELOCATION_MATCH; thin home: thin_fail:inherits_strong
+006605fa	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00660628	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0066063f	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00660656	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00661600	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: other,scope,scope+sig)
+00661a60	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: c_vs_member)
+00661ff0	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: other,scope,scope+sig)
+00666d10	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: letters,scope+sig)
+0066a1c0	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+0066ecbe	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00672210	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00673760	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00673c60	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00673ca0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00673cf0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00673f90	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+00674fa0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006755a0	A	2	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+00675850	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006758b0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00676ad0	A	1	-	hand:step1_K/	GEN4 AGENT_ROWS route: step1 K/
+00680e60	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00685e00	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00693140	B	3	U	hand:U_nsfree_vs_free	no name evidence on either side (nsfree_vs_free,scope); cheaper edit + created name by hand
+00695d90	A	1	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:parent_has_includer
+00696d60	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00696eb0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00697b60	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+00698b20	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: name+sig)
+0069c380	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+0069caf0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0069d300	A	2	PID	hand:tinst_fail	tinst3 tmpl: DIFFER; thin home: thin_fail:DIFFER
+006a3950	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006a81f0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+006af290	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling pdb: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binder
+006b56f0	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binde
+006b6180	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+006b6560	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006b6710	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+006b6840	A	2	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+006bcc10	B	2	SID	gen_sid_thin_alias	thin home with the inline edit passes the compile-level dry run; a third caller spelling stays (alias table): owner Q1; no gate pilot (estimate)
+006be700	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006be770	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006c2b10	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006c3510	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+006c6010	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: other)
+006d7640	B	3	U	hand:U_nsfree_vs_free	no name evidence on either side (nsfree_vs_free); cheaper edit + created name by hand
+006da140	A	1	PID	hand:tinst_fail	tinst3 tmpl: SRC_FAIL; thin home: thin_fail:inherits_strong_data
+006e1b10	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: name)
+006e2200	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+006e2570	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+006e2640	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006e2710	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binde
+006e6650	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+006e7b80	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+006eff60	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special,special_same_kind)
+006f0810	A	2	-	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+006f19a0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+006f20a0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special,special_same_kind)
+006f2350	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+006f40a0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006f44e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006f4cc0	A	1	-	hand:step1_T/ii	GEN4 AGENT_ROWS route: step1 T/ii
+006f4df0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+006f5040	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+006f5260	A	1	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:parent_has_includer
+006fb830	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006fb8a0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006fbae0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006fbc50	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+006fbe60	B	1	U	hand:U_letters	no name evidence on either side (letters); cheaper edit + created name by hand
+006fc6a0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00704580	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00708e40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00709030	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00709350	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0070a7f0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+0070aa50	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0070adb0	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+0070afe0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0070b240	A	2	PID	hand:tinst_differing_definer	tmpl form, tier C, caller spelling real_local: a landed non-binder row emits a differing, referenced pick-any copy of the caller spelling (gate step 6b); thin h
+00710980	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00710f70	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007119c0	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling hdr: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binders
+00719c30	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+0071f5e0	B	3	U	hand:U_signature	no name evidence on either side (signature,special); cheaper edit + created name by hand
+00720270	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00720310	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00720f40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00721f70	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00722130	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007222f0	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+00722c90	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00727500	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00727580	A	3	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special_same_kind)
+00729900	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+00733180	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+007331e0	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: member_vs_free)
+00737cf0	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00739910	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00739ab0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0073e6a0	B	1	U	hand:U_scope	no name evidence on either side (scope,scope+sig); cheaper edit + created name by hand
+007449b0	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: scope)
+00746260	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00748690	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00748a40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00748aa0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00748af0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00749050	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00749390	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00749420	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007496b0	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00749dc0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_member)
+00751190	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00755d00	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1)
+00755f40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007586e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00758720	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007587a0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007587e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00758b00	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00759190	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0075b800	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0075b8d0	A	2	-	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+0075bb00	B	2	U	hand:U_letters	no name evidence on either side (letters); cheaper edit + created name by hand
+0075f860	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00761bd0	A	1	-	hand:gen_excluded	shape:other
+007640f0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00765050	A	1	-	hand:gen_excluded	shape:other
+00765210	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00769c00	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0076aae0	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+0076bd70	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0076bdd0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0076d4f0	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+0076d6f0	A	1	-	blocked:other_lane	claimed by B or another lane state: state:LF19;evidence:map_CAND
+0076d7b0	A	1	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+0076d850	A	1	-	blocked:other_lane	claimed by B or another lane state: state:LF19
+007719c0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00777db0	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling pdb: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binders
+00778210	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: scope+sig)
+00780000	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+007813d0	A	2	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: hand:old_self_binders
+00787c62	B	3	U	hand:U_nsfree_vs_free	no name evidence on either side (nsfree_vs_free,scope); cheaper edit + created name by hand
+00789238	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0078e4a0	A	3	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+0078e650	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007923c0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00792880	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00792b70	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00793a80	A	3	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00793bb0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00797c20	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00797e70	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+007a3b60	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+007a91a0	A	1	PID	hand:tinst_X_is_other_self	tmpl form, tier X2, caller spelling hdr: the caller spelling is already another address's self (gate step 3c); thin home: hand:X_is_other_self [pilot: AUTO1_TIN
+007ac970	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007adb50	A	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007add50	A	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+007aed40	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: name+sig,other)
+007b4be0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007b5400	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007b7e70	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+007c2930	A	1	PID	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+007ca250	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007ca500	A	1	-	kit:GEN_G01	paused kit (not a new method)
+007ce1f0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007d9ef0	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+007dc500	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007dc580	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007df380	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+007e6dc0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+007e8ea0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+007e9250	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+007e99a0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+007e99f0	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+007e9d00	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+007ea2d0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: free_vs_member)
+007f8760	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:NOT_EMITTED
+007f9f00	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+007ffab0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+008001f0	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+008028d0	B	3	U	hand:U_nsfree_vs_free	no name evidence on either side (nsfree_vs_free,scope); cheaper edit + created name by hand
+00806ae0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00806c00	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00806e10	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00806ea0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00807320	B	3	U	hand:U_nsfree_vs_free	no name evidence on either side (nsfree_vs_free); cheaper edit + created name by hand
+00807520	B	3	U	hand:U_name+sig	no name evidence on either side (name+sig,special); cheaper edit + created name by hand
+00807980	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00808120	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+008082c0	B	3	U	hand:U_special	no name evidence on either side (special,special_same_kind); cheaper edit + created name by hand
+00809210	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00809f30	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0080af70	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0080c190	B	3	U	hand:U_nsfree_vs_member	no name evidence on either side (nsfree_vs_member,scope); cheaper edit + created name by hand
+0080e2f0	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0080e530	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0080e5d0	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0080ebe0	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00815270	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: other)
+00815870	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: c_vs_member)
+00815f00	B	3	U	hand:U_nsfree_vs_free	no name evidence on either side (nsfree_vs_free); cheaper edit + created name by hand
+008175d0	B	3	U	hand:U_special	no name evidence on either side (special,special_same_kind); cheaper edit + created name by hand
+00817af0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00817fb0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00818240	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00818b00	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00819320	A	2	PID	hand:tinst_wrong_direction	tmpl form, tier A_local, caller spelling real_local: the HEAD self is a PDB-set spelling held nowhere else (or the map names another): the callers are wrong, no
+00819940	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0081a4f0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0081bda0	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+0081c7d0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0081ca90	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0081d920	B	3	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+0081e030	B	3	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+00825090	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: hand:old_self_binders
+00825270	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1)
+00825440	B	2	U	hand:U_other	no name evidence on either side (other,signature); cheaper edit + created name by hand
+00825830	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00825880	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+008258d0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00825f20	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00825f70	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00827b60	B	2	SID	gen_sid_thin_alias	thin home with the inline edit passes the compile-level dry run; a third caller spelling stays (alias table): owner Q1; no gate pilot (estimate)
+00827f80	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: hand:old_self_binders
+00828160	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1) [pilot: AUTO1_TINST_P1 GATES_PASS 16 rows 1029 s (g
+0082c060	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: c_vs_member)
+0082c450	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0082c920	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling hdr: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binders
+0082cb70	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0082f310	A	1	-	hand:step1_T/ii	GEN4 AGENT_ROWS route: step1 T/ii
+0082f930	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00835010	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0083af60	A	2	PID	hand:thin_pilot_stop	thin home passes the screens, but the P3 pilot stopped it: step 6 (vtgate2 BAD: the binder unit has a vftable with a BAD slot; 1 by the gate, 1 by vtgate2.py on
+0083b120	A	2	PID	hand:thin_pilot_stop	thin home passes the screens, but the P3 pilot stopped it: step 6 (vtgate2 BAD: the binder unit has a vftable with a BAD slot; 1 by the gate, 1 by vtgate2.py on
+00841f60	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+0084ba50	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0084f130	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0084f5e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0085b720	B	3	U	hand:U_special	no name evidence on either side (special,special_same_kind); cheaper edit + created name by hand
+0085d680	A	2	PID	hand:tinst_wrong_direction	tmpl form, tier A, caller spelling madeup: the HEAD self is a PDB-set spelling held nowhere else (or the map names another): the callers are wrong, not the self
+0085d7a0	A	1	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binde
+0085d870	A	2	PID	gen_tinst_madeup	tmpl form, tier A, caller spelling madeup: passes every screen, but the spelling rests on a made-up scope (address-named namespace or invented class): owner Q2 
+0085db50	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binde
+0085de40	B	2	U	hand:U_special	no name evidence on either side (special,special_same_kind); cheaper edit + created name by hand
+0085e3e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0085e410	A	2	PID	hand:tinst_callee_outside_pool	tmpl form, tier A, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: ha
+0085e440	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0085e470	A	2	PID	hand:tinst_differing_definer	tmpl form, tier A_local, caller spelling real_local: a landed non-binder row emits a differing, referenced pick-any copy of the caller spelling (gate step 6b); 
+0085e4c0	A	2	PID	hand:tinst_callee_outside_pool	tmpl form, tier A, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: ha
+0085e570	B	2	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+0085eaa0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00867f60	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling hdr: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binders
+00869e70	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00869f00	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0086a4a0	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0086a6e0	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0086c620	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+0086c890	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0086cb30	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0086cc50	B	2	U	hand:U_signature	no name evidence on either side (signature); cheaper edit + created name by hand
+0086d570	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+0086d5a0	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+0086d5e0	A	2	PID	hand:tinst_callee_outside_pool	tmpl form, tier A, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: ha
+0086d9d0	A	2	PID	hand:tinst_wrong_direction	tmpl form, tier A, caller spelling madeup: the HEAD self is a PDB-set spelling held nowhere else (or the map names another): the callers are wrong, not the self
+0086e5c0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0086fc00	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+008702d0	A	2	PID	gen_tinst_standin	helper form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1)
+00874cc0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+008839e0	B	1	U	hand:U_scope+sig	no name evidence on either side (scope+sig,special); cheaper edit + created name by hand
+00885ca0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00885d90	A	2	PID	gen_tinst_madeup	tmpl form, tier A, caller spelling madeup: passes every screen, but the spelling rests on a made-up scope (address-named namespace or invented class): owner Q2 
+00885dd0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00885e60	A	2	PID	gen_tinst_madeup	tmpl form, tier A, caller spelling madeup: passes every screen, but the spelling rests on a made-up scope (address-named namespace or invented class): owner Q2 
+00888ee0	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00889010	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00889230	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00889300	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+008893d0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+008895f0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+008ac140	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+008ac970	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_bin
+008adf90	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: scope+sig)
+008ae380	B	2	U	hand:U_signature	no name evidence on either side (signature); cheaper edit + created name by hand
+008b2140	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+008b2580	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+008b27d0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+008b2860	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+008b28f0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+008b2c60	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+008b2cf0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+008b2d80	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+008c9a40	B	3	U	hand:U_nsfree_vs_free	no name evidence on either side (nsfree_vs_free,scope); cheaper edit + created name by hand
+008d4a90	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+008d4b50	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+008d4c10	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+008d4e30	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+008e3240	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+008e60d0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+008f4990	B	3	U	hand:U_nsfree_vs_free	no name evidence on either side (nsfree_vs_free); cheaper edit + created name by hand
+008f87a0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: letters,scope+sig)
+008f8bb0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: letters,member_vs_free)
+008f9f50	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+008fe094	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: c_vs_free,special)
+008fe93b	A	1	PID	hand:tinst_fail	tinst3 helper: RELOCATION_MATCH; thin home: thin_fail:inherits_strong_data
+0090b750	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00916d50	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0091ad70	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00930d20	A	1	PID	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+00970420	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0098ba10	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0098d910	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0098dbe0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0098dd10	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0098dd90	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+0098eff0	A	3	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: other)
+00991e10	B	1	U	hand:U_c_vs_member	no name evidence on either side (c_vs_member); cheaper edit + created name by hand
+00993c10	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: scope+sig)
+0099a020	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0099a0f0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+0099a2e0	A	1	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+0099a2f0	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+0099a300	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+0099a380	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+0099b3c0	B	2	U	hand:U_letters	no name evidence on either side (letters); cheaper edit + created name by hand
+0099b510	A	3	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+0099eae0	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+0099ebf0	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+0099ec30	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+009aabe0	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+009aace0	B	1	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+009aad20	A	1	-	hand:step1_T/ii	GEN4 AGENT_ROWS route: step1 T/ii
+009ab640	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+009ab700	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009ab7c0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009ac200	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009ac3c0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009b18e0	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+009b1a30	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+009b4430	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009b4b80	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009b4d20	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+009b4f30	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009b6010	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009b6f80	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009b8070	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009b84c0	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+009bf5e0	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: letters)
+009c3330	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: signature)
+009ca4c0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009cbb90	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: scope)
+009d2ba0	B	1	U	hand:U_c_vs_member	no name evidence on either side (c_vs_member); cheaper edit + created name by hand
+009d3e80	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling hdr: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binders
+009d4010	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling hdr: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binders
+009d4330	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009d4710	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009d49b0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009d5060	A	2	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+009d7b80	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009d7e50	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009d84e0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009d8570	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+009e11a0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009e1750	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009e6530	A	2	-	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+009e6a70	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009eef90	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+009ef2e0	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+009ef900	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+009efa10	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+009efdb0	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+009f0b50	A	1	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+009f6a70	A	2	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+009fc5c0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00a00460	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a01b10	A	1	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+00a01b50	A	2	-	hand:many_binders	more than 20 binders (not probed by FZ2 or AUTO1)
+00a02170	B	2	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+00a0b980	A	1	-	hand:name_evidence	evidence:rtti_class_header:CSoundBankLH
+00a0bb40	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00a0e3d0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a0e460	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a0eb40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a11210	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a155c0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: c_vs_member,special)
+00a206f0	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:NOT_EMITTED
+00a20e10	B	1	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00a20fe0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00a23f30	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: scope+sig)
+00a290e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a2a550	B	1	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+00a2b970	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a2ccf0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a2cfe0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00a32170	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a33780	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+00a33d90	A	2	PID	hand:tinst_fail	tinst3 tmpl: DIFFER; thin home: hand:old_self_binders
+00a37360	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00a376a0	B	1	U	hand:U_free_vs_c	no name evidence on either side (free_vs_c,name+sig,special); cheaper edit + created name by hand
+00a37800	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+00a37af0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a39460	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a39610	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a3d060	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a44610	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00a47ef0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00a49c10	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:NOT_EMITTED
+00a49c60	A	2	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+00a4a2a0	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:NOT_EMITTED
+00a53650	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00a555c0	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00a55880	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a5e7f0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a5ee40	A	1	-	hand:verify_name	rtti_identified: a name exists, needs its proof
+00a5ee70	A	1	-	blocked:evidence_conflict	rtti_conflict (the evidence itself conflicts)
+00a5f8e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a61460	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00a61770	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00a61d20	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00a61fb0	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: name+sig)
+00a62740	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a629a0	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00a632f0	A	1	-	hand:verify_name	rtti_identified: a name exists, needs its proof
+00a63320	A	1	-	blocked:evidence_conflict	rtti_conflict (the evidence itself conflicts)
+00a639e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a6b000	A	2	PID	hand:tinst_wrong_direction	tmpl form, tier A, caller spelling hdr: the HEAD self is a PDB-set spelling held nowhere else (or the map names another): the callers are wrong, not the self (B
+00a6b700	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+00a6f0f0	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:NOT_EMITTED
+00a6fb40	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a70ee0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a72cc0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a72dd0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a73ae0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00a7bf70	A	1	-	hand:step1_K/	GEN4 AGENT_ROWS route: step1 K/
+00a7d050	B	2	SID	gen_sid_thin_alias	thin home with the inline edit passes the compile-level dry run; a third caller spelling stays (alias table): owner Q1; no gate pilot (estimate)
+00a7e730	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00a82000	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a82380	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a82480	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a82ac0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00a87090	B	1	U	blocked:two_proven_names	self and caller spellings are both PDB names (one address, two retail functions)
+00a97a50	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00aa7590	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00aa8490	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00ab3b10	B	2	SID	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00abea40	B	1	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+00ac7ff0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: scope+sig)
+00ad0100	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00ad04a0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad14e0	A	2	PID	hand:tinst_fail	tinst3 tmpl: RELOCATION_MATCH; thin home: hand:old_self_binders
+00ad1800	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00ad1990	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad19c0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad1a00	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad22c0	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+00ad2e80	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+00ad3a10	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special,special_same_kind)
+00ad4100	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad4480	A	2	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00ad4d10	B	2	U	hand:U_letters	no name evidence on either side (letters); cheaper edit + created name by hand
+00ad4e20	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad5030	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad54f0	A	2	PID	hand:tinst_fail	tinst3 tmpl: DIFFER; thin home: thin_fail:DIFFER
+00ad5630	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad5e90	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+00ad62e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad6360	A	2	PID	hand:tinst_callee_outside_pool	tmpl form, tier A, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: ha
+00ad6420	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad6560	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+00ad6740	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad6ae0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ad6b50	A	2	PID	hand:tinst_callee_outside_pool	tmpl form, tier A, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: ha
+00ad7e80	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00ada7e0	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+00adb670	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00adc120	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00ae4ea0	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1) [pilot: AUTO1_TINST_P1 GATES_PASS 16 rows 1029 s (g
+00ae4ee0	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1)
+00ae5d80	A	2	U	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+00ae7150	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00ae83d0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00aeb2d0	A	2	PID	hand:tinst_callee_outside_pool	helper form, tier A, caller spelling pdb: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: han
+00af0710	B	2	PDF	blocked:evidence_conflict	split_pdb_multi (the evidence itself conflicts)
+00af0d00	B	2	SID	gen_sid_thin_alias	thin home with the inline edit passes the compile-level dry run; a third caller spelling stays (alias table): owner Q1; no gate pilot (estimate)
+00af0d80	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling real_local: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_b
+00af0fa0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00af1b30	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00af3f30	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: other)
+00af3f70	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: other)
+00af6690	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00af6710	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00af6770	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00af6e10	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00af7210	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: member_vs_free,special)
+00b1b4d0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00b21a00	B	2	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+00b28f60	A	1	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:NOT_EMITTED
+00b29470	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b2e340	A	2	PID	hand:tinst_old_self_binders	tmpl form, tier O, caller spelling hdr: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binders
+00b2e5e0	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00b2ec80	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b2efb0	A	2	PID	hand:tinst_fail	tinst3 tmpl: SRC_FAIL; thin home: thin_fail:inherits_strong
+00b31fe0	B	1	U	hand:PB1_port	PB1 hand-port list (MP_HAND)
+00b38d10	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00b3abc0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b3ea70	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b49ed0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b59f60	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b5a1d0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00b82cc0	A	1	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:NOT_EMITTED
+00b833f0	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: hand:old_self_binders
+00b866a0	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00b8e930	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b8eed0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b95570	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b95f60	A	1	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1)
+00b95fa0	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1) [pilot: AUTO1_TINST_P1 GATES_PASS 16 rows 1029 s (g
+00b960c0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00b96150	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1) [pilot: AUTO1_TINST_P1 GATES_PASS 16 rows 1029 s (g
+00b964c0	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+00b96a10	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+00b96e40	A	2	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00b97940	A	1	-	blocked:other_lane	claimed by B or another lane state: B_claims
+00b97d90	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00b98040	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00b98590	A	1	-	hand:step1_T/ii	GEN4 AGENT_ROWS route: step1 T/ii
+00b98800	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00b98890	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00b99d90	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00bbbdb0	A	2	PID	hand:tinst_fail	tinst3 helper: SRC_FAIL; thin home: hand:wrong_direction
+00bc34d0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00bd8cc0	A	1	-	hand:step1_T/ii	GEN4 AGENT_ROWS route: step1 T/ii
+00bd9010	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00bd90c0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00bd9200	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00bdfc00	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00be0310	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00bedb60	A	2	PID	hand:tinst_fail	tinst3 tmpl: NOT_EMITTED; thin home: thin_fail:NOT_EMITTED
+00bee420	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00bee7b0	A	2	PID	hand:tinst_differing_definer	tmpl form, tier B, caller spelling real_local: a landed non-binder row emits a differing, referenced pick-any copy of the caller spelling (gate step 6b); thin h
+00bef5c0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00bf5db0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00bf6130	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: scope+sig)
+00bf6160	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: scope+sig)
+00bfc410	A	2	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00c098c0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling real_local: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c098d0	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c09ad0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c09b10	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c09b60	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c09db0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c0a160	A	2	PID	hand:tinst_has_includer	helper form, tier D, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c0ef90	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c0f040	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c0f050	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c0f4d0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c0f980	A	2	PID	hand:tinst_has_includer	helper form, tier D, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c135e0	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00c147d0	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_bin
+00c15090	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00c15100	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c15150	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c153f0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c15440	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c154a0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c154f0	A	2	PID	hand:tinst_has_includer	helper form, tier C, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c15950	A	2	PID	hand:tinst_has_includer	helper form, tier C, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c16280	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00c16620	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c16670	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c16680	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c16890	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c168a0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c16950	B	2	U	hand:U_special	no name evidence on either side (special,special_same_kind); cheaper edit + created name by hand
+00c17640	B	2	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+00c18a80	B	2	SID	kit:GEN_V02	queued kit (not a new method)
+00c18ad0	B	2	SID	kit:GEN_V02	queued kit (not a new method)
+00c19f00	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: hand:vftable_madeup
+00c19f10	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: hand:vftable_madeup
+00c1b9e0	B	1	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00c1bb00	B	1	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00c1bb80	B	2	SID	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00c1bba0	B	2	SID	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00c1bec0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c1c820	A	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c1ee00	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c1f540	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c1f550	A	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c1f5a0	A	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c1f5f0	A	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c1fea0	A	2	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: hand:vftable_madeup
+00c21e90	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c21ea0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c21f30	B	1	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+00c22040	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: other)
+00c222b0	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: other)
+00c227b0	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c227d0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c227e0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c227f0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c22df0	A	1	PID	hand:tinst_callee_outside_pool	helper form, tier C, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: 
+00c22e20	A	1	PID	hand:tinst_callee_outside_pool	helper form, tier C, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: 
+00c22e50	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: thin_fail:inherits_strong
+00c22e80	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c22e90	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c22ea0	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c22eb0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c22ec0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c22ed0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c22ee0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c22ef0	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_bin
+00c23120	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_bin
+00c23280	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_bin
+00c24310	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c243c0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c24470	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c24520	A	2	PID	hand:tinst_has_includer	helper form, tier C, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c24680	A	2	PID	hand:tinst_has_includer	helper form, tier C, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c247e0	A	2	PID	hand:tinst_has_includer	helper form, tier C, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c24990	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c249e0	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_bin
+00c24b90	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c25280	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_bin
+00c25320	A	2	PID	hand:tinst_has_includer	helper form, tier C, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c253c0	A	2	PID	hand:tinst_has_includer	helper form, tier C, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c258d0	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: member_vs_c)
+00c26580	B	2	SID	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00c26670	A	1	-	blocked:other_lane	claimed by B or another lane state: state:LF19
+00c27540	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c29580	B	2	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+00c29b30	A	2	PID	hand:tinst_fail	tinst3 tmpl: RELOCATION_MATCH; thin home: thin_fail:inherits_strong
+00c2a2e0	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00c2aa70	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00c2aa90	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00c2ab40	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2ac20	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: thin_fail:inherits_strong
+00c2aca0	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c2acb0	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c2acd0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2ace0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2b170	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2b940	A	2	PID	hand:tinst_has_includer	helper form, tier D, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c2bee0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2c0c0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2cd40	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2cd90	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling madeup: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_bin
+00c2d0c0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c2d0f0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c2d900	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c2d9a0	B	1	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+00c2da10	B	1	U	hand:U_c_vs_member	no name evidence on either side (c_vs_member); cheaper edit + created name by hand
+00c2dca0	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00c2de40	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2f410	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: thin_fail:inherits_strong
+00c2f970	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2f9d0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2fbc0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2fc20	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2fe10	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c2fe70	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c302b0	A	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c30300	A	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c30350	A	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c30a40	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c30bd0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c30c30	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c30e20	A	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c32220	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00c34aa0	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00c35170	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00c36490	B	1	U	hand:U_c_vs_member	no name evidence on either side (c_vs_member); cheaper edit + created name by hand
+00c36690	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: thin_fail:inherits_strong
+00c366d0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c36910	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c37390	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: thin
+00c37470	A	2	PID	hand:tinst_has_includer	helper form, tier D, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c37980	A	1	-	blocked:other_lane	claimed by B or another lane state: state:LF19
+00c37ec0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c380c0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c382b0	A	2	PID	hand:tinst_has_includer	helper form, tier D, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c38330	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c38830	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c38840	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c38870	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c38880	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c38890	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c3a9d0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c3aa30	B	1	U	hand:U_c_vs_member	no name evidence on either side (c_vs_member); cheaper edit + created name by hand
+00c3ade0	A	1	PID	hand:tinst_callee_outside_pool	helper form, tier D, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: 
+00c3ae40	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c3b040	A	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c3b370	A	1	PID	hand:tinst_callee_outside_pool	helper form, tier D, caller spelling madeup: the new leaf gives a callee outside the pool a second spelling (gate step 8): respell the callee first; thin home: 
+00c3b3d0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c3b5d0	A	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c3cec0	A	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c3d090	A	2	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+00c3d0d0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c3d0e0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c3e3c0	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c3e510	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c3ea80	B	1	U	hand:U_free_vs_member	no name evidence on either side (free_vs_member); cheaper edit + created name by hand
+00c42a60	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c42ac0	A	1	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1)
+00c45070	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c450a0	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: thin_fail:inherits_strong
+00c45210	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c456b0	A	2	PID	hand:tinst_has_includer	helper form, tier D, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c45750	A	2	PID	hand:tinst_has_includer	helper form, tier D, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c464f0	A	1	PID	hand:tinst_pilot_stop	helper form, tier C, caller spelling madeup: passes the screens, but a generator pilot stopped it: step 5 (unbooked no-home ??_G copy reached by the leaf)
+00c466b0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c469c0	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c46ae0	A	1	PID	hand:tinst_third_multitarget	helper form, tier C_multi, caller spelling madeup: a third caller spelling is bound at several addresses (group 3); thin home: hand:third_multitarget
+00c46b40	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c46d30	A	2	PID	hand:tinst_has_includer	tmpl form, tier C, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); carr
+00c474b0	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00c47510	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: thin_fail:inherits_strong
+00c47560	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: thin_fail:inherits_strong
+00c475b0	A	1	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: thin_fail:inherits_strong
+00c47820	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c47880	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c478d0	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c47930	A	1	PID	hand:tinst_vftable	helper form, tier D, caller spelling madeup: the generated object defines a vftable under a made-up class (gate step 6, vtgate2: P1 5 of 5 BAD); thin home: hand
+00c47e00	A	2	PID	hand:tinst_has_includer	helper form, tier D, caller spelling madeup: a landed thin row includes this row's source: replacing it breaks the includer (P4 gate step 4, regrade 7 of 8); ca
+00c4bf80	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1)
+00c4c010	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c4c020	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c4ceb0	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00c52a80	A	1	-	hand:real_name_possible	real_name_possible
+00c554e0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c55510	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c55540	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c55570	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c555a0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c555d0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c5e130	A	2	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00c61ca0	A	1	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00c62400	A	1	U	hand:U_other	no name evidence on either side (other); cheaper edit + created name by hand
+00c62780	A	1	U	kit:GEN_SO_2	queued kit (not a new method)
+00c628c0	A	1	U	kit:GEN_SO_2	queued kit (not a new method)
+00c6ac20	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c6ac50	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c6adb0	A	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c716c0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00c73ea0	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c763c0	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00c763d0	B	1	U	hand:U_c_vs_free	no name evidence on either side (c_vs_free,special); cheaper edit + created name by hand
+00c88890	A	1	U	owner:class_rename	special-member stand-in self (??0/??1 of a stand-in class): needs the class-rename path (off)
+00c8db60	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00c8e790	B	3	U	hand:U_c_vs_member	no name evidence on either side (c_vs_member); cheaper edit + created name by hand
+00c8f060	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00c9ec20	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00c9fe70	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00ca1790	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00ca17a0	A	1	-	blocked:main_hold	GEN main hold family (gen1 MAIN_HOLD)
+00ca48c0	A	2	PID	hand:tinst_old_self_binders	helper form, tier O, caller spelling hdr: a binder still spells the old self (exact-spelling-binder rule: retype it in the kit); thin home: hand:old_self_binder
+00ca53c0	A	2	PID	hand:tinst_fail	tinst3 helper: MATCH; thin home: thin_fail:inherits_strong
+00ca53f0	A	2	PID	hand:tinst_fail	tinst3 helper: MATCH; thin home: thin_fail:inherits_strong
+00ca5510	A	2	PID	hand:tinst_fail	tinst3 helper: MATCH; thin home: thin_fail:inherits_strong
+00ca71e0	A	1	-	kit:GEN_G01	paused kit (not a new method)
+00ca8880	A	1	-	hand:dshow_vtable	GEN4 AGENT_ROWS route: dshow_vtable (agents)
+00ca8890	A	1	-	hand:dshow_vtable	GEN4 AGENT_ROWS route: dshow_vtable (agents)
+00ca88a0	A	1	-	hand:dshow_vtable	GEN4 AGENT_ROWS route: dshow_vtable (agents)
+00ca8ec0	A	1	-	hand:dshow_vtable	GEN4 AGENT_ROWS route: dshow_vtable (agents)
+00caa3b0	A	1	-	hand:dshow_vtable	GEN4 AGENT_ROWS route: dshow_vtable (agents)
+00caaac0	A	1	U	hand:callers_to_pdb	self is the PDB name; callers spell another (shape: special)
+00cacb80	B	1	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+00cacc80	B	1	U	hand:U_special_same_kind	no name evidence on either side (special_same_kind); cheaper edit + created name by hand
+00caeea0	A	1	-	hand:dshow_vtable	GEN4 AGENT_ROWS route: dshow_vtable (agents)
+00cb01b0	B	1	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00cb1890	B	3	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00cb6000	A	1	-	hand:step1_T/ii	GEN4 AGENT_ROWS route: step1 T/ii
+00cb93e0	A	2	PID	gen_tinst_standin	tmpl form, tier D, caller spelling madeup: the caller spelling carries a stand-in token (link-fix, owner Q1) [pilot: AUTO1_TINST_P1 GATES_PASS 16 rows 1029 s (g
+00cba700	A	2	PID	hand:tinst_fail	tinst3 helper: DIFFER; thin home: hand:old_self_binders
+00cbb1b0	B	2	SDF	hand:decl_then_respell	declaration edit passes (rest_equal); the self respell is still a shape edit
+00cbb3b0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cbbb70	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cbc470	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cd25e8	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cd2613	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cd26d7	A	1	-	hand:gen_excluded	HELD_CONFLICT
+00cd2725	B	2	U	hand:U_special	no name evidence on either side (special); cheaper edit + created name by hand
+00cd283c	A	1	U	kit:GEN_SO_P1	queued kit (not a new method)
+00cd2884	B	3	U	hand:U_scope+sig	no name evidence on either side (scope+sig); cheaper edit + created name by hand
+00cd2afd	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cd2b1c	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cd2e65	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cd2e90	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cd3625	B	1	U	hand:U_name+sig	no name evidence on either side (name+sig); cheaper edit + created name by hand
+00cd3699	A	1	PID	hand:tinst_pk_debt	tmpl form, tier C, caller spelling hdr: the generated object emits a pick-any copy that differs from retail and that HEAD lacks under that name (respell_batch /
+00cd3a79	A	2	PID	hand:tinst_fail	tinst3 tmpl: RELOCATION_MATCH; thin home: thin_fail:inherits_strong
+00cd3c8b	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00cd3ef0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: c_vs_free,c_vs_member)
+00cdb3c0	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00cdbfb0	A	1	PID	hand:tinst_X_is_other_self	tmpl form, tier X2, caller spelling hdr: the caller spelling is already another address's self (gate step 3c); thin home: hand:X_is_other_self
+00cdc000	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00d34ec0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00d68f00	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00d80c30	A	2	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special_same_kind)
+00f25ce0	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00f36c90	A	1	U	hand:self_to_pdb	caller spells the PDB name; the self must take it (shape: special)
+00f37ad0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00f37d30	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+00f380e0	B	2	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+012288d0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+01228f14	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+01229480	A	1	PID	hand:tinst_fail	tinst3 helper: NOLINE; thin home: hand:X_is_other_self
+012294f0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+01229510	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+01229530	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+01229990	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+01229ab0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+01229e20	A	1	PID	hand:tinst_fail	tinst3 helper: NOLINE; thin home: hand:X_is_other_self
+01229e40	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+01229e60	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+01229ef0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0122a460	A	1	PID	hand:tinst_fail	tinst3 helper: NOLINE; thin home: hand:X_is_other_self
+0122a660	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0122aa80	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0122aab0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0122aaf0	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0122ad00	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0122ad20	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
+0122ad40	B	1	PDF	hand:R4b_differing_pickany	a binder emits a differing pick-any copy (R4b declaration or a port)
