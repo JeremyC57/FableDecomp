@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	00669580	008d9e30	respell_batch B_SH_EFFECTSDEF_2: every binder of this spelling is respelt (007fb6a0,007fb870,007fbb00,007fbe50,008c4b80,008ca310,008d9870,008d9e30,008da0f0,008db620,008ec260)
+delete	?GetAllThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasDefGlobalIndex@@AAUCCreatureVector@@@Z	008e3eb0	008ddd70	respell_batch B_SH_EFFECTSDEF_2: every binder of this spelling is respelt (008ddd70)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	0065f604	008c1f70	respell_batch B_SH_EFFECTSDEF_2: every binder of this spelling is respelt (008c1f70)
+rewitness	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCScorpionKingBattleDef@@@@@Z	008c5a50	008da2e0	respell_batch B_SH_EFFECTSDEF_2: the witness is respelt; 1 binders remain
+delete	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	00669580	008ddd70	respell_batch B_SH_EFFECTSDEF_2: every binder of this spelling is respelt (00845350,008455c0,008b74d0,008c1f70,008c8180,008c8380,008c8550,008cb940,008dacb0,008ddd70,008e7a00)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSummonerDef@@@@@Z	008cbff0	008cb940	respell_batch B_SH_EFFECTSDEF_2: every binder of this spelling is respelt (008cb940)
+delete	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	00669580	007f0b10	respell_batch B_SH_EFFECTSDEF_2: every binder of this spelling is respelt (007f0b10,0080f5e0,0080f870)
+delete	?GetWorld@CCombatActionBase@@QBEPAVCWorld@@XZ	00692950	008cb940	respell_batch B_SH_EFFECTSDEF_2: every binder of this spelling is respelt (008cb940)
+add	?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z	0079dcc0	0079dcc0	respell_batch B_SH_EFFECTSDEF_2: the PDB spelling, bound by 0079dcc0
+add	?OnHitAtPos@CTCRockTrollShield@@QAEXPAVCThing@@ABVC3DVector@@1JAA_N@Z	007af0f0	007af0f0	respell_batch B_SH_EFFECTSDEF_2: the PDB spelling, bound by 007af0f0

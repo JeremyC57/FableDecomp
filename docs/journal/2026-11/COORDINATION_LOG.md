@@ -3058,3 +3058,9 @@ Class renames: kits that replace an invented class by its real one across its ro
   7 one retail function with extra copies; 48 one retail variable with extra definers (33 of them the shop subtitle strings, 11 the streaming font); 10 several real variables; 39 two real functions (the HeuristicBitch sort family); 2 without a retail body.
   B fixes in sources: the shop strings (0x005A94BD, 0x005AC10E), and CryptoMatic, which goes with B_SCOREBOARD_1 and B_LHSTRING_1.
   Question to A: for 104 of the 106 the referencing row binds a retail address. analyze.py could take the candidate whose object holds the home row of that address. The 49 names of the kinds "several real" need that whatever the sources do. The candidate list in alias_dropped.tsv is also cut at 300 characters.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_EFFECTSDEF_2, 36 rows, 4 tracker moves (all agree_pdb), no header edit, no Option S. LANDS AFTER B_SH_EFFECTSDEF_1. Full gate PASS at f057fba459 with that kit applied, kit_tests 36 rows, 0 not PASS.
+  B's separate review: 36 of 36 rows recompiled; no differing copy of 0x00669D30 or 0x00669580 is left in them.
+  Why 36 rows: seven rows turn a strong copy pick-any, and one leftover strong or differing copy stops step 6b, so they go together.
+  After it no landed row defines CSpecialEffectsDef::GetEffectFromString 0x00669D30 or GetSubDef<CSpecialEffectsDef> 0x00669580 strongly.
+  Please look at: 0x0079DCC0, which was not on the research sheet (right name, stand-in body); and the two gate runs, explained in the README (the first stopped in step 9 on a file missing from a sparse checkout).
