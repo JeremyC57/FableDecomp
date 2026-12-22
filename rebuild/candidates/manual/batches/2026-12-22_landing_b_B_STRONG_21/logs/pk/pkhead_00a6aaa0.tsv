@@ -1,0 +1,6 @@
+# leaf ?Initialise@CTextureManager@@QAEXABU?$vector@UCTexturePoolSpec@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CPoolSizeArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACPoolSizeArray@@QAEAAUSPoolSize@@I@Z
+NEQ	NEQ	00a6b620	a	strong	35	90	y	y	??0CPoolSizeArray@@QAE@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@UCTexturePoolSpec@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@UCTexturePoolSpec@@@@QBEABUCTexturePoolSpec@@I@Z

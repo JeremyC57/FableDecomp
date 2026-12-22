@@ -1,0 +1,17 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@QBEPBVCThingMultiArrowShotDef@@XZ
+??D?$CDefPointer@$$CBVCThingShotDef@@@@QBEABVCThingShotDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Get@?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@QBEPBVCThingMultiArrowShotDef@@XZ
+?Get@?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ
+?GetShotDef@CTCShotDefinitionBase@NThingShot@@IBEABVCThingShotDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@QAEXXZ
+?StatGetTypeName@CThingMultiArrowShotDef@@SI?AVCCharString@@XZ

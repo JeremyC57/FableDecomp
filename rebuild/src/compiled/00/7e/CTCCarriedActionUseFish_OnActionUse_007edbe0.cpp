@@ -13,123 +13,56 @@
 // Shape: the wall-mount arm returns on its own; the 0xB0-byte action temporary (CCreatureActionBase 0xA8 + an intelligent
 // pointer) is passed by reference straight from the ctor and destroyed inline (novtable leaf); the bonus def is read from its out
 // pointer right after GetSubDef (ebx) and released by hand at the end.
-#include "fable_compiler.h"
-struct CTCBaseInterface;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-class CTCBase;
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1 (+0x04)
-    long RefCount;                              // +0x04
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-class CBonusItemDef : public CDefPointeeBase { public:
-};
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CBonusItemDef>* out) const;   // 0x007E1D30
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CBonusItemDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-class CThing {
-public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20 UsingComponents
-    CInterfaceMap m_interfaces;                 // +0x44 Components
-    unsigned char _pad54[0x1c];
-    const CDefClassBase* PDef;                  // +0x70
-    unsigned char _pad74[0x91 - 0x74];
-    unsigned char Flags91;                      // +0x91 bit 0 Dead
-    bool IsDead() const { return (Flags91 & 1) != 0; }
-    void Kill(bool immediately);                // 0x004C9B80
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CCreatureActionBase;
-class CThingCreatureBase : public CThing {
-public:
-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
-};
-inline CThingCreatureBase* CastToCreature(CThing* thing) { return (CThingCreatureBase*)thing; }
-class CTCHeroStats {
-public:
-    void ApplyBonusItemEffects(const CBonusItemDef& def);   // 0x0057C4F1
-};
-class CBaseObject;
-class CBaseObjectPointer;
+// B_STRONG_21 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x007E1D30 is called under the home row's own name.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CBONUSITEMDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CBONUSITEMDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_APPLYBONUSITEMEFFECTS
+#define FABLE_RETAIL_CDEFPOINTER_CBONUSITEMDEF_SETDYNAMICCAST_SIZE_BODY
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CCreatureActionBase {                     // retail 0xA8 bytes
-public:
-    virtual ~CCreatureActionBase();             // 0x00693EF0
-    unsigned char _pad04[0xa8 - 4];
-};
-class __declspec(novtable) CCreatureAction_UseWallMount : public CCreatureActionBase {
-public:
-    CBaseIntelligentPointer PWallMount;         // +0xa8
-    CCreatureAction_UseWallMount(CThingCreatureBase& creature, CThing& fish);   // 0x00843610
-};
-class CTCActionUseBase {
-public:
-    virtual ~CTCActionUseBase();
-    CThing* ParentThing;                        // +0x04
-    CThing& GetParentThing() const { return *ParentThing; }
-    bool    ToBeRemoved;                        // +0x08
-    bool    IsInGlobalUpdateTCs;                // +0x09
-    virtual void OnActionUse(CThing& user);     // 0x007EAB90
-};
-class CTCCarriedActionUseFish : public CTCActionUseBase {
-protected:
-    bool IsWallMountTargeted(const CThing& user) const;   // 0x007EDB80 (Ego_r + FableWin: protected)
-public:
-    virtual void OnActionUse(CThing& user);
-};
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCREATUREACTION_USEWALLMOUNT_CLASS
+#define FABLE_RETAIL_CCREATUREACTION_USEWALLMOUNT_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CBonusItemDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CCreatureAction_UseWallMount.h"
+#include "engine/CTCCarriedActionUseFish.h"
 
 void CTCCarriedActionUseFish::OnActionUse(CThing& user)
 {
-    CTCActionUseBase::OnActionUse(user);
+    CTCCarriedActionUseBase::OnActionUse(user);
     if (IsWallMountTargeted(user)) {
-        CThingCreatureBase* creature = CastToCreature(&user);
+        CThingCreatureBase* creature = static_cast<CThingCreatureBase*>(&user);
         if (creature && !creature->IsDead())
             creature->SetCurrentAction(CCreatureAction_UseWallMount(*creature, GetParentThing()));
-        return;
-    }
-    CDefPointer<CBonusItemDef> out;
-    const CDefClassBase* thingDef = ParentThing->PDef;
-    bool found = thingDef->GetSubDef(&out);
-    CBonusItemDef* def = out.Object;
-    CTCHeroStats* stats;
-    if (found && user.GetInterface(&stats, 4))
-        stats->ApplyBonusItemEffects(*def);
-    ParentThing->Kill(true);
-    if (def) {
-        if (--def->RefCount == 0)
-            def->Destroy();
+    } else {
+        CDefPointer<const CBonusItemDef> def;
+        CTCHeroStats* stats;
+        if (ParentThing->PeekBaseDef().GetSubDef(&def) && user.GetTC(&stats))
+            stats->ApplyBonusItemEffects(*def);
+        ParentThing->Kill(true);
     }
 }

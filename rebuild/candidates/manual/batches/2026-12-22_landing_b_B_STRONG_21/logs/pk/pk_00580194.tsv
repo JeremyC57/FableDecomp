@@ -1,0 +1,9 @@
+# leaf ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CHeroMarriageInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?TransferIn@CPersistTraitsSLONG@@SIJAAVCPersistContext@@AAVCStringParser@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NEQ	NEQ	004115a0	b	pickany	22	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z
+EQ	EQ	00403ff0	a,b,c	pickany	521	521	y	y	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z

@@ -1,0 +1,6 @@
+# leaf ?GetNumberOfKeysToUnlock@CTCChest@@QBEJAAVCCharString@@@Z  source_a=yes  
+NEQ	NEQ	0074f7d0	a	strong	29	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCChestDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCChestDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@VCChestDef@@@@QAE@PAVCChestDef@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefHolder@VCChestDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefHolder@VCChestDef@@@@QBEPAVCChestDef@@XZ

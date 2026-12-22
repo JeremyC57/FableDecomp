@@ -1,6 +1,6 @@
 // CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value) -- text load of the hero's marriage record "(wifeUID,homeUID,state,gay)" into a defaulted record
-// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z (Ego_r.pdb + FableWin.pdb; was pointer parameters). Reference parameters: the same ABI and bytes.
 // Leaf: ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z
+// Name (kit LF10_PERSISTVEC_3, link-first): self respelt to ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCHeroMarriageInfo@@@Z (Ego_r.pdb + FableWin.pdb; was pointer parameters). Reference parameters: the same ABI and bytes.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00580194, 440 bytes, `ret 0Ch` (traits `this` unused).
 // Ego_r.pdb: CHeroMarriageInfo (0x18) = { unsigned __int64 WifeUID +0, unsigned __int64 MaritalHomeUID +8, EMarriageState
 //   State +0x10, bool GayMarriage +0x14 }; the binary twin is 0x0057F9E9.
@@ -24,65 +24,32 @@
 //   TransferInLong helper replaced by the shared engine/CPersistTraits.h CPersistTraitsSLONG (partial mode FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY):
 //   its inline long-returning TransferIn(context, parser) over the static __fastcall Ego_r.pdb / FableWin.pdb
 //   ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z (0x009E2590, the landed self spelling).
+// B_STRONG_21 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00403FF0 is called under the home row's own name.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_TRANSFERIN_BODY
 #define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CSTRINGPARSER_READASUHUGE
+#define FABLE_RETAIL_CHEROMARRIAGEINFO_CTOR
+#include <string.h>
 #include "fable_string.h"
+#include "engine/EMarriageState.h"
+#include "engine/CHeroMarriageInfo.h"
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-#include <string.h>
-#pragma intrinsic(strcmp)
-CCharString __fastcall operator+(const char* left, const CCharString& right);   // 0x0099F690
-extern "C" int __cdecl _stricmp(const char* a, const char* b);                 // 0x00BFEBA8
-FABLE_FORCEINLINE bool EqualsNoCase(const CCharString& a, const CCharString& b) { return _stricmp(a.GetAsCharArray(), b.GetAsCharArray()) == 0; }
-class CStringParser {
-public:
-    unsigned __int64 ReadAsUHUGE();   // 0x009BA5B0 (Ego_r.pdb ?ReadAsUHUGE@CStringParser@@QAE_KXZ)
-private: public:
-    CCharString ReadAsString();                        // 0x009BA6F0
-    CCharString ReadAsSymbol();                        // 0x009BA790
-};
-class CPersistContext { public:
-    void PersistError(const CStringParser& parser, const CCharString& message) const; // 0x009BAA90
-};
-#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
-#include "engine/CPersistTraits.h"
 
-enum EMarriageState { MARRIAGE_STATE_NONE = 0 };
-class CHeroMarriageInfo {                              // 0x18 bytes
-public:
-    unsigned __int64 WifeUID;                          // +0x00
-    unsigned __int64 MaritalHomeUID;                   // +0x08
-    EMarriageState   State;                            // +0x10
-    bool             GayMarriage;                      // +0x14
-    CHeroMarriageInfo() : WifeUID(0), MaritalHomeUID(0), State(MARRIAGE_STATE_NONE), GayMarriage(false) {}
-};
-
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<bool> {
-    void TransferIn(CPersistContext* context, CStringParser* parser, bool* value);   // 0x00403FF0
-};
-// CPersistTraits<bool>::TransferIn 0x00403FF0 with its real body in the TU (GOTCHAS 24l recipe: auto_inline(off) +
-// noinline): with the body visible VC7.1 homes the empty traits `this` on the dead-for-writes parser slot as retail does
-// (an extern declaration puts it on the value slot). Graded on its own as 0x00403FF0; not landed from here.
-#pragma auto_inline(off)
-__declspec(noinline) void CPersistTraits<bool>::TransferIn(CPersistContext* context, CStringParser* parser, bool* value)
-{
-    CCharString token = parser->ReadAsString();
-    if (EqualsNoCase(token, "TRUE") || EqualsNoCase(token, "BTRUE"))
-        *value = true;
-    else if (EqualsNoCase(token, "FALSE") || EqualsNoCase(token, "BFALSE"))
-        *value = false;
-    else
-        context->PersistError(*parser, "Unknown boolean value entry " + token);
-}
-#pragma auto_inline(on)
-template <> struct CPersistTraits<CHeroMarriageInfo> {
-    void TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value);
-};
-
-void CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value)
+template<> void CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CStringParser& parser, CHeroMarriageInfo& value)
 {
     value = CHeroMarriageInfo();
     if (parser.ReadAsSymbol() == "(") {
@@ -94,7 +61,7 @@ void CPersistTraits<CHeroMarriageInfo>::TransferIn(CPersistContext& context, CSt
                 if (parser.ReadAsSymbol() == ",") {
                     {
                         CPersistTraits<bool> boolTraits;
-                        boolTraits.TransferIn(&context, &parser, &value.GayMarriage);
+                        boolTraits.TransferIn(context, parser, value.GayMarriage);
                     }
                     parser.ReadAsSymbol();
                 }

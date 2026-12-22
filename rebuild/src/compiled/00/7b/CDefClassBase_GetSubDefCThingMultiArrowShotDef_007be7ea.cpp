@@ -17,6 +17,7 @@
 //   GetPSubDefInfo; the manager's CDefPointer<CDefClassBase> temporary converts (template ctor, addref) into a local
 //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
 //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
+// B_STRONG_21 (2026-12-22): the specialization is `inline`, as the shared template's instances are, so this home and its callers' copies are pick-any; the bytes do not change.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -39,7 +40,7 @@ protected:
     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
 };
 
-template <>
+template <> inline
 bool CDefClassBase::GetSubDef<CThingMultiArrowShotDef>(CDefPointer<const CThingMultiArrowShotDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CThingMultiArrowShotDef::StatGetTypeName());
@@ -49,4 +50,10 @@ bool CDefClassBase::GetSubDef<CThingMultiArrowShotDef>(CDefPointer<const CThingM
         return true;
     }
     return false;
+}
+
+// The retail copy is a pick-any COMDAT: an inline specialization, kept by an address-of in this file only.
+namespace {
+typedef bool (CDefClassBase::*GetSubDefCThingMultiArrowShotDefPtr)(CDefPointer<const CThingMultiArrowShotDef>*) const;
+GetSubDefCThingMultiArrowShotDefPtr AddressOfGetSubDefCThingMultiArrowShotDef() { return &CDefClassBase::GetSubDef<CThingMultiArrowShotDef>; }
 }

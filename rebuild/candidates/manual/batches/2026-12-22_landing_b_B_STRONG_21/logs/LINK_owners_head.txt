@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00750540.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CChestDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCChestDef@@@@@Z) already defined in 00750050.obj
+007be7ea.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CThingMultiArrowShotDef>(class CDefPointer<class CThingMultiArrowShotDef const> *)const " (??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z) already defined in 007bdd77.obj
+007ed870.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef(class CDefPointer<class CBonusItemDef> *)" (?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z) already defined in 007e1eb0.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_STRONG_21\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

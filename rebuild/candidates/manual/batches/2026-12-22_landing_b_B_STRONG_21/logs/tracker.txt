@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	00403ff0	split_fixable	->	agree_pdb	1	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z
+MOVE	00528760	split_fixable	->	agree_pdb	1	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+MOVE	0057adb8	split_fixable	->	agree_pdb	1	?ResetTrainingStatus@CTCHeroStats@@QAEXXZ
+MOVE	00580034	split_fixable	->	agree_pdb	1	??$GetSubDef@VCHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroDef@@@@@Z
+MOVE	005936c2	split_fixable	->	agree_pdb	1	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z
+MOVE	0074f7d0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCChestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCChestDef@@@@@Z
+MOVE	007b5680	split_fixable	->	agree_pdb	1	??$GetSubDef@VCActivateQuestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCActivateQuestDef@@@@@Z
+MOVE	007bd2a7	agree_unverified	->	agree_pdb	1	?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ
+MOVE	007be7ea	split_fixable	->	agree_pdb	1	??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z
+MOVE	007e1d30	split_fixable	->	agree_pdb	1	??$GetSubDef@VCBonusItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z
+MOVE	007e1eb0	agree_unverified	->	agree_pdb	1	?OnActionUse@CTCCarriedActionUseRead@@UAEXAAVCThing@@@Z
+MOVE	007ed780	split_fixable	->	agree_pdb	1	??0CCreatureAction_ShowItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z
+MOVE	007f1ee0	split_fixable	->	agree_pdb	1	??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z
+MOVE	00a6aaa0	split_fixable	->	agree_pdb	1	?Initialise@CTextureManager@@QAEXABV?$CArray@VCTextureManagerPoolInfo@@@@@Z
+MOVE	00a6b620	split_unknown	->	agree_pdb	1	??0?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAE@I@Z
+MOVE	00a6c080	split_unknown	->	agree_std	1	??$sort@PAU?$pair@KK@std@@@std@@YIXPAU?$pair@KK@0@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

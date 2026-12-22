@@ -13,289 +13,49 @@
 //   (+0xB0); CThing::PBaseDef +0x70 (read through the inline CThing::PeekBaseDef() const); CIVCountedPointeeBase::IVRefCount +0x04.
 // Shape: a same-TU noinline body of GetSubDef<CBonusItemDef> lets VC7.1 reuse the def pointer's frame word for the lookup key.
 // ---- Shared model (retail layouts; names from Ego_r.pdb / FableWin.pdb) ----
-#include "fable_compiler.h"
-class CBaseObject;
-class CBaseObjectPointer;
-class CTCBase;
-class CTCPhysicsBase;
-#pragma pack(push, 1)   // C3DVector has alignment 1: Ego_r puts CCreatureAction_ProjectileCrouch::FacePos at +301, size 316
-#include "engine/C3DVector.h"
-#pragma pack(pop)
-enum ETCInterfaceType { ETCInterfaceType_Force32 = 0x7fffffff };
-
-#include "engine/CVectorMap.h"
-
-// Same-TU bodies of the two retail LowerBound instances (STLport lower_bound over the sorted pairs), kept out of line:
-// VC7.1 then knows the key's address does not escape and shares its frame word with the component out-pointer.
-#pragma auto_inline(off)
-#pragma auto_inline(on)
-
-// Definition objects: CIVCountedPointeeBase (vptr, IVRefCount +0x04; slot 1 Delete) -> CResource (0x1C) -> CDefClassBase
-// (PDefManager +0x1C). Virtual slots from FableWin.pdb in declaration order (the landed CCreatureAction_Drink::Initialise
-// 0x00847AC0 calls slot 14 GetPSubDefInfo const).
-class CCharString;
-class CDefinitionManager;
-class CDefString {
-public:
-    CDefString() : TablePos(0) { }
-    CCharString GetString() const;                               // inline over g_DefStringTable (where used)
-    long TablePos;                                               // +0x00
-};
-class CIVCountedPointeeBase {
-public:
-    virtual ~CIVCountedPointeeBase();                            // 0
-    virtual void Delete() const;                                 // 1
-    void AddRef() const { ++IVRefCount; }
-    long Release() const
-    {
-        long count = --IVRefCount;
-        if (count == 0)
-            Delete();
-        return count;
-    }
-    mutable long IVRefCount;                                     // +0x04
-};
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) Object->AddRef(); }
-    ~CDefPointer() { if (Object) Object->Release(); }
-    void Release()
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-    }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            Release();
-            Object = other.Object;
-            if (Object)
-                Object->AddRef();
-        }
-        return *this;
-    }
-    T* operator->() const { return Object; }
-    T& operator*() const { return *Object; }
-};
-class CResource : public CIVCountedPointeeBase {
-public:
-    virtual bool UnloadResource();                               // 2
-    virtual unsigned long GetUnloadableMemory() const;           // 3
-    virtual bool IsResourceLoaded() const;                       // 4
-    virtual void OnResourceLoaded();                             // 5
-    virtual bool CanAbortResourceLoad(long reason) const;        // 6
-    virtual void OnResourceLoadAborted();                        // 7
-    virtual unsigned long GetDebugMemoryInUse() const;           // 8
-    virtual void ResetDebugMemoryInUse();                        // 9
-    unsigned char _pad08[0x1C - 0x08];
-};
-class CDefClassBase : public CResource {
-public:
-    class CSubDefInfo {
-    public:
-        long GlobalIndex;
-    };
-    virtual CDefString GetInstantiationName() const;             // 10
-    virtual void SetInstantiationName(CDefString name);          // 11
-    virtual void AddSubDef(const CCharString& name, long globalIndex, long flags);   // 12
-    virtual void RemoveSubDef(const CCharString& name);          // 13
-    // const / non-const overloads take their slots in reverse declaration order: const is slot 14 (+0x38).
-    virtual CSubDefInfo* GetPSubDefInfo(const CCharString& name);                   // 15
-    virtual const CSubDefInfo* GetPSubDefInfo(const CCharString& name) const;       // 14
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;
-    CDefinitionManager* PDefManager;                             // +0x1C
-};
-class CThingBaseDef : public CDefClassBase { };
-class CThing {                                                   // partial view, retail offsets
-public:
-    typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > TCMap;
-    // CThing vtable: slot 0 is the virtual destructor; slots 1-76 are placeholders (not called here, names not modelled);
-    // CThingCreatureBase::IsPlayerCharacter is slot 77.
-    virtual ~CThing();
-    virtual void ThingVSlot01(); virtual void ThingVSlot02(); virtual void ThingVSlot03(); virtual void ThingVSlot04(); virtual void ThingVSlot05(); virtual void ThingVSlot06();
-    virtual void ThingVSlot07(); virtual void ThingVSlot08(); virtual void ThingVSlot09(); virtual void ThingVSlot10(); virtual void ThingVSlot11(); virtual void ThingVSlot12();
-    virtual void ThingVSlot13(); virtual void ThingVSlot14(); virtual void ThingVSlot15(); virtual void ThingVSlot16(); virtual void ThingVSlot17(); virtual void ThingVSlot18();
-    virtual void ThingVSlot19(); virtual void ThingVSlot20(); virtual void ThingVSlot21(); virtual void ThingVSlot22(); virtual void ThingVSlot23(); virtual void ThingVSlot24();
-    virtual void ThingVSlot25(); virtual void ThingVSlot26(); virtual void ThingVSlot27(); virtual void ThingVSlot28(); virtual void ThingVSlot29(); virtual void ThingVSlot30();
-    virtual void ThingVSlot31(); virtual void ThingVSlot32(); virtual void ThingVSlot33(); virtual void ThingVSlot34(); virtual void ThingVSlot35(); virtual void ThingVSlot36();
-    virtual void ThingVSlot37(); virtual void ThingVSlot38(); virtual void ThingVSlot39(); virtual void ThingVSlot40(); virtual void ThingVSlot41(); virtual void ThingVSlot42();
-    virtual void ThingVSlot43(); virtual void ThingVSlot44(); virtual void ThingVSlot45(); virtual void ThingVSlot46(); virtual void ThingVSlot47(); virtual void ThingVSlot48();
-    virtual void ThingVSlot49(); virtual void ThingVSlot50(); virtual void ThingVSlot51(); virtual void ThingVSlot52(); virtual void ThingVSlot53(); virtual void ThingVSlot54();
-    virtual void ThingVSlot55(); virtual void ThingVSlot56(); virtual void ThingVSlot57(); virtual void ThingVSlot58(); virtual void ThingVSlot59(); virtual void ThingVSlot60();
-    virtual void ThingVSlot61(); virtual void ThingVSlot62(); virtual void ThingVSlot63(); virtual void ThingVSlot64(); virtual void ThingVSlot65(); virtual void ThingVSlot66();
-    virtual void ThingVSlot67(); virtual void ThingVSlot68(); virtual void ThingVSlot69(); virtual void ThingVSlot70(); virtual void ThingVSlot71(); virtual void ThingVSlot72();
-    virtual void ThingVSlot73(); virtual void ThingVSlot74(); virtual void ThingVSlot75(); virtual void ThingVSlot76();
-    unsigned char      _pad04[0x20 - 0x04];
-    unsigned long      UsingComponents[9];                       // +0x20 std::bitset<274>
-    TCMap              Components;                               // +0x44
-    unsigned char      UpdateComponentsList[4];                  // +0x54 std::list<CTCBase*>
-    unsigned char      SerialisationSectionName[4];              // +0x58 CCharString
-    void*              PTCDriver;                                // +0x5C CTCDriverBase*
-    CTCPhysicsBase*    PhysicsTC;                                // +0x60
-    void*              PTCGraphicAppearance;                     // +0x64
-    long               WorldFrameCreatedAt;                      // +0x68
-    unsigned long      ThingTypeFlags;                           // +0x6C
-    CDefPointer<const CThingBaseDef> PBaseDef;                   // +0x70
-    unsigned char      _pad74[0x90 - 0x74];
-    signed char        PlayerNumber;                             // +0x90
-    unsigned char      Dead : 1;                                 // +0x91 bit 0
-    bool IsDead() const { return Dead; }
-    const CThingBaseDef& PeekBaseDef() const { return *PBaseDef; }
-    unsigned long GetPlayerNumber() const { return PlayerNumber; }
-    const C3DVector& GetPos() const;                             // 0x004C73D0
-    long GetJoystickDeviceNumber() const;                        // 0x004C7CA0
-    CTCPhysicsBase* GetPhysicsTC() { return PhysicsTC; }         // inline (Ego_r ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ)
-    const CTCPhysicsBase* GetPhysicsTC() const { return PhysicsTC; }
-    bool HasTC(ETCInterfaceType type) const
-    {
-        if (UsingComponents[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    template <class T> FABLE_FORCEINLINE bool GetTC(T** out)
-    {
-        if (!HasTC(T::StatGetInterfaceType()))
-            return false;
-        ETCInterfaceType key = T::StatGetInterfaceType();
-        TCMap* map = &Components;
-        TCMap::value_type* it = map->LowerBound(key);
-        if (it == map->end() || T::StatGetInterfaceType() < it->first)
-            it = map->end();
-        *out = (T*)it->second;
-        return true;
-    }
-    template <class T> FABLE_FORCEINLINE bool PeekTC(const T** out) const
-    {
-        if (!HasTC(T::StatGetInterfaceType()))
-            return false;
-        ETCInterfaceType key = T::StatGetInterfaceType();
-        const TCMap* map = &Components;
-        const TCMap::value_type* it = map->LowerBound(key);
-        if (it == map->end() || T::StatGetInterfaceType() < it->first)
-            it = map->end();
-        *out = (const T*)it->second;
-        return true;
-    }
-};
-class CThingPhysical : public CThing { };
-class CThingGameObject : public CThingPhysical { };
-class CCreatureActionBase;
-class CGameDefinitionManager;
-class CWorldMap;
-class CThingCreatureBase : public CThingGameObject {
-public:
-    bool SetCurrentAction(const CCreatureActionBase& action);    // 0x006644F0
-    virtual bool IsPlayerCharacter() const = 0;                  // slot 77 (+0x134): CThingPlayerCreature 0x0052ABE0 true, CThingAICreature 0x00835940 false
-};
-
-class CBaseIntelligentPointer {                                  // vptr + PData (8 bytes)
-public:
-    CBaseIntelligentPointer();                                   // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
-    CBaseObject* GetPItem() const;                               // 0x00A01B50
-    void SetPItem(CBaseObject* item);                            // 0x00A01B90
-    CBaseObjectPointer* PData;                                   // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    CIntelligentPointer() { }
-    explicit CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    virtual ~CIntelligentPointer();
-    T* Get() const { return (T*)GetPItem(); }
-    T* operator->() const { return (T*)GetPItem(); }
-    T& operator*() const { return *(T*)GetPItem(); }
-};
-
-class CCreatureActionBase {                                      // retail sizeof 0xA8 (Ego_r 0xB4: three STL containers)
-public:
-    virtual ~CCreatureActionBase();
-    unsigned char                           _pad04[4];
-    CIntelligentPointer<CThingCreatureBase> PCreature;           // +0x08
-    long             TotalTime;                                  // +0x10
-    long             ActionTime;                                 // +0x14
-    long             AnimDelayTime;                              // +0x18
-    long             FramesRunning;                              // +0x1C
-    long             InterruptionGroupID;                        // +0x20
-    long             InterruptionPriority;                       // +0x24
-    long             ActionID;                                   // +0x28
-    CIntelligentPointer<CThing> PItemRemoved;                    // +0x2C
-    unsigned char    _pad34[0x60 - 0x34];
-    bool             AddedActionAnim;                            // +0x60
-    bool             Finished;                                   // +0x61
-    bool             PerformedAction;                            // +0x62
-    bool             Initialised;                                // +0x63
-    unsigned char    _pad64[0xA8 - 0x64];
-    bool HasPerformedAction() const;                             // 0x006925A0
-    long GetTotalTimeWorldFrames() const;                        // 0x006925B0
-    long GetFramesRunning() const;                               // 0x006925C0
-    long GetFramesRemaining() const;                             // 0x006925D0
-protected:
-    const CGameDefinitionManager& PeekDefinitionManager() const; // 0x00692910
-    CWorldMap& GetWorldMap();                                    // 0x00692C10 (folded with the const overload)
-public:
-};
-// ---- end shared model ----
-class CCharStringData;
-class CCharString {
-public:
-    CCharString(const char* text, long length = -1);             // 0x0099EBF0
-    ~CCharString();                                              // 0x0099EAE0
-    CCharStringData* PStringData;
-};
-class CBonusItemDef : public CDefClassBase { };
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long globalIndex);   // 0x009ADA10
-};
-// Same-TU body of the retail GetSubDef<CBonusItemDef> instance (0x007E1D30: the sub-def info by class name, then the def from
-// the definition manager), kept out of line: VC7.1 then knows `out` does not escape and reuses its frame word for the
-// CTCHeroStats lookup key, as retail does. At landing the retail COMDAT stands for it.
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CBonusItemDef>(CDefPointer<const CBonusItemDef>* out) const
-{
-    const CSubDefInfo* info;
-    {
-        CCharString name("CBonusItemDef");
-        info = GetPSubDefInfo(name);
-    }
-    if (info) {
-        CDefPointer<CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->GlobalIndex);
-        const CBonusItemDef* bonus = (const CBonusItemDef*)def.Object;
-        if (out->Object != bonus) {
-            if (out->Object)
-                out->Object->Release();
-            out->Object = bonus;
-            if (bonus)
-                bonus->AddRef();
-        }
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
-class CTCHeroStats {
-public:
-    static ETCInterfaceType __fastcall StatGetInterfaceType() { return (ETCInterfaceType)0x04; }
-    void ApplyBonusItemEffects(const CBonusItemDef& bonus);      // 0x0057C4F1
-};
-class CCreatureAction_Drink : public CCreatureActionBase {
-public:
-    virtual void PerformAction();
-    CIntelligentPointer<CThing> PThingToDrink;                   // +0xA8
-    CIntelligentPointer<CThing> PThingPreviouslyCarrying;        // +0xB0
-};
+// B_STRONG_21 (2026-12-22): the row's own copy of 0x007E1D30 is replaced by the shared header's body, so the object emits the pick-any copy its home row emits.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CBONUSITEMDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CBONUSITEMDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_APPLYBONUSITEMEFFECTS
+#define FABLE_RETAIL_CDEFPOINTER_CBONUSITEMDEF_SETDYNAMICCAST_SIZE_BODY
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CBonusItemDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CCreatureAction_Drink.h"
 
 void CCreatureAction_Drink::PerformAction()
 {
-    if (PThingToDrink.Get() && !PThingToDrink->IsDead()) {
-        CDefPointer<const CBonusItemDef> bonus;
+    if (PThingToDrink.GetPItem() && !PThingToDrink->IsDead()) {
+        CDefPointer<const CBonusItemDef> def;
         CTCHeroStats* stats;
-        if (PThingToDrink->PeekBaseDef().GetSubDef(&bonus) && PCreature->GetTC(&stats))
-            stats->ApplyBonusItemEffects(*bonus);
+        if (PThingToDrink->PeekBaseDef().GetSubDef(&def) && PCreature->GetTC(&stats))
+            stats->ApplyBonusItemEffects(*def);
     }
 }

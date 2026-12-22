@@ -1,0 +1,6 @@
+# leaf ?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointee@@QBEXXZ
+NEQ	NEQ	007be7ea	a	strong	27	162	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@$$CBUCMultiArrowDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@$$CBUCMultiArrowDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$CDefPointer@$$CBUCMultiArrowDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBUCMultiArrowDef@@@@QBEPBUCMultiArrowDef@@XZ
