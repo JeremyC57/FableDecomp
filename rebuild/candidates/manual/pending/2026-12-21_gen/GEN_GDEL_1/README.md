@@ -16,6 +16,8 @@ Hand kit: each new source is compiled at the row path, and its leaf equals the l
 
 **The old names in the new objects.** Each row stores the vftable of its root class, so VC7.1 also emits that table and the root's OWN deleting destructor under its own name (`??_GCReactionMatch@@` 0x00677520, `??_GCCombatAbilityData@@` 0x0044C45E, `??_GCIVCountedPointeeBase@@` 0x004664E0). These are other functions than the rows; all 14 copies of other deleting destructors in the 10 objects equal retail at their own address. HAND.tsv names the rename pair for each row; leafeq and pk_all judge every row as usual.
 
+**Third table line (coordinator, after the first landing run).** 0x004664E0, `??_GCIVCountedPointeeBase@@UAEPAXI@Z`, had a table line only under the `??_E` spelling; three rows (0x00550820, 0x005DF5D0, 0x0070C900) reach its copy, so it gets the same kind of line.
+
 **Two table lines.** 0x0044C45E and 0x00677520 are the two root classes' own deleting destructors. They have the right leaf but no line in self_symbols.tsv or reloc_bindings.tsv, so once the eight derived rows give the name up, nothing says where it lives (gate step 5 stopped 15 rows on `??_GCCombatAbilityData@@` and `??_GCReactionMatch@@` as copies without a home). The kit adds a reloc_bindings.tsv line for each (TABLE_CHANGES.tsv, last two lines); the rows themselves do not change.
 
 **Compiler-generated copy constructor (owner decision 2026-12-22, EXTRA_RULES).** 0x0044FC80 and 0x0044C4A0 use a new guarded opt-in, FABLE_RETAIL_CCOMBATABILITYMELEEATTACKDATA_IMPLICIT_COPY, that leaves the copy constructor of CCombatAbilityMeleeAttackData undeclared. The four conditions:
