@@ -2,11 +2,13 @@
 """leafeq_site.py <kit> <gate log folder> : the kit file LEAFEQ_SITE.tsv (address, section, offset, head_name, new_name), read only under leafeq.py --eh.
 A rename map has one new name per old name. HEAD's object of an EH funclet row can use one name for two retail functions, one called by the parent and one
 by the funclet (first 0x01216C00: the parent calls 0x00CB1890, the funclet jumps to 0x00CA7A10, HEAD names both ??1CMember_00ca7a20). Then one line here
-names one relocation of the row's own funclet: section is its number in the `section N` lines of leafeq --eh, offset is hex. The line is accepted (sites) only when
+names one relocation in the funclets of the row's parent: section is its number in the `section N` lines of leafeq --eh, offset is hex. The line is accepted (sites) only when
   1. the relocation at exactly that place is REL32 in both objects, with head_name in HEAD's and new_name in the new one, in the .text$x section of the
-     row's funclet and inside that funclet: from its label to the next symbol of the section, so never in another funclet of the parent;
+     row's funclet and inside a funclet: from a `$L` label to the next symbol of the section, never in the handler. The parent's other funclets stand in
+     the same section, so each of its funclet rows compares them all and needs the line too (GEN, 2026-12-22, first 0x012113B4 under 0x00C104F0: two
+     lists in one function, HEAD names both base destructors ??1CTypedListBase, retail has 0x00C098C0 and 0x00C09B60). The rule is the same there:
   2. the byte before the field is E8 or E9, the same in both objects and in Fable.exe, and the field holds no addend;
-  3. the target decoded from Fable.exe at the row's address plus the distance of the field from the funclet's label is the one address new_name has in
+  3. the target decoded from Fable.exe at the row's address plus the distance of the field from the row's own label is the one address new_name has in
      reloc_bindings.tsv after the kit;
   4. head_name has one address in HEAD's reloc_bindings.tsv, another one than that target, or none;
   5. the row's map gives another new name for head_name.
@@ -45,12 +47,13 @@ def retail(exe, va, n):
         _, v, rs, rp = struct.unpack_from('<IIII', d, pe + 24 + op + 40 * i + 8)
         if v <= r and r + n <= v + rs: return d[rp + r - v:rp + r - v + n]
 def field(s, sec, offset, off):
-    """(name, opcode, why not) of the REL32 field at section number sec, offset, for the funclet at off; s: a leafeq_eh.Side"""
+    """(name, opcode, why not) of the REL32 field at section number sec, offset, in the row's funclet (at off) or another one of the same parent; s: a leafeq_eh.Side"""
     if not 0 < sec <= len(s.tied) or s.secs[s.ks[sec] - 1]['name'] != '.text$x': return '', 0, 'section %d is no .text$x tied to the parent' % sec
     k = s.ks[sec]; c = s.secs[k - 1]; at = {y['value'] for y in s.syms.values() if y['sec'] == k and not (y['cls'] == 3 and y['name'].startswith('.'))}
     if off not in at: return '', 0, 'the row\'s funclet does not stand in section %d' % sec
-    end = min([v for v in at if v > off] + [c['size']]); r = [(t, N(s.syms[j]['name'])) for o, j, t in c['rel'] if o == offset]
-    if not (off < offset and offset + 4 <= end): return '', 0, '+0x%x is outside the row\'s own funclet (+0x%x to +0x%x)' % (offset, off, end)
+    lab = {y['value'] for y in s.syms.values() if y['sec'] == k and y['name'].startswith('$L')}; other = {y['value'] for y in s.syms.values() if y['sec'] == k and y['cls'] in (2, 3) and y['name'][:1] not in '.$'}
+    start = max([v for v in at if v < offset] or [0]); end = min([v for v in at if v > start] + [c['size']]); r = [(t, N(s.syms[j]['name'])) for o, j, t in c['rel'] if o == offset]
+    if start not in lab or start in other or offset + 4 > end: return '', 0, '+0x%x is in no funclet of the parent (+0x%x to +0x%x)' % (offset, start, end)
     if len(r) != 1 or r[0][0] != 20: return '', 0, 'no REL32 relocation at +0x%x' % offset
     if c['raw'][offset:offset + 4] != bytes(4): return '', 0, 'the field at +0x%x holds an addend' % offset
     return r[0][1], c['raw'][offset - 1], ''

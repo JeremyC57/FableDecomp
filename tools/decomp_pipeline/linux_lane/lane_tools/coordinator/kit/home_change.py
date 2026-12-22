@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """home_change.py <kit> <measure.tsv> <STRONGDEF.txt> : the kit file HOME_CHANGE.tsv (address, from, to, rule), one line per row whose own COMDAT selection
 changes on purpose from NODUPLICATES (a strong home) to ANY (pick-any), with the rule that allows it.
-The file only states a change; for now it may hold the five reverb rows and nothing else (EXTRA_RULES 2026-12-22: the owner lets these five land in the
-compiler-generated form, and such a function is pick-any).
+The file only states a change; for now it may hold these rows and nothing else: the five reverb rows (EXTRA_RULES 2026-12-22: the owner lets these five
+land in the compiler-generated form, and such a function is pick-any), and 0x00C09B70 ~CItemList of kit GEN_CTR_1 (EXTRA_RULES "Inline-dtor header opt-in +
+DEFDTOR harness home: confirmed": a user-written destructor, inline in the shared header, all copies equal).
 land_check runs this before step 7d. measure.tsv: address, HEAD object, new object, head leaf, new leaf, for the rows of the file. It stops when a
 line is malformed, names a row that is not in the kit's rows.txt, does not fit the selections measured in the two objects, or when the
 strong-definition check has a CLASH line for the row. leafeq_eh.py reads the same lines for the parent of an EH funclet row (accept)."""
 import os, re, sys
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 FILE = 'HOME_CHANGE.tsv'
-MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530')   # EXTRA_RULES 2026-12-22, five reverb rows
+MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RULES 2026-12-22, five reverb rows
+       '00c09b70')   # ~CItemList, inline-dtor header opt-in with a harness home (kit GEN_CTR_1)
 NAMES = {0: 'NONE', 1: 'NODUPLICATES', 2: 'ANY', 3: 'SAME_SIZE', 4: 'EXACT_MATCH', 5: 'ASSOCIATIVE', 6: 'LARGEST'}
 def name(sel): return NAMES.get(sel, str(sel))
 def read(d):
@@ -24,7 +26,7 @@ def read(d):
         if len(q) != 4 or not re.fullmatch(r'[0-9a-f]{8}', q[0]) or not q[3]: bad.append('%s: not a line of four filled columns: %s' % (FILE, l[:120])); continue
         if q[0] in out: bad.append('%s: two lines for %s' % (FILE, q[0]))
         if q[1:3] != ['NODUPLICATES', 'ANY']: bad.append('%s: %s: only NODUPLICATES to ANY can be stated, not %s to %s' % (FILE, q[0], q[1], q[2]))
-        if q[0] not in MAY: bad.append('%s: %s is none of the five rows the file may hold' % (FILE, q[0]))
+        if q[0] not in MAY: bad.append('%s: %s is none of the rows the file may hold' % (FILE, q[0]))
         if q[0] not in rows: bad.append('%s: %s is no row of the kit (rows.txt)' % (FILE, q[0]))
         out[q[0]] = tuple(q[1:])
     return out, bad

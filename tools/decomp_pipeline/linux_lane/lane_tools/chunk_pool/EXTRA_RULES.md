@@ -1901,6 +1901,8 @@ An EH funclet row has no code of its own; its bytes stand in the `.text$x` tied 
 `leafeq.py --eh` (`coordinator/kit/leafeq_eh.py`): the parent's section, its COMDAT selection, and every section tied to it. One rule for builder and gate, `funclet_row.py`: the
 parent has its own LEAFEQ.tsv line as a row of the kit, or it stands in the kit's OPTION_S.tsv (thin row or unit) and the kit moves a function into that unit. Any other funclet row
 stays in step 7c; in LEAFEQ.tsv it is a stop. The parent's map lines count for the funclet too; a renamed name that neither gives is a FAIL that names it.
-- `HOME_CHANGE.tsv` (address, from, to, rule) only states a change NODUPLICATES to ANY and is measured; it may hold the five reverb rows of the owner's decision above and nothing else.
-- `LEAFEQ_SITE.tsv` (address, section, offset, head_name, new_name): one relocation of the row's own funclet whose old name stood for two retail functions; the target is decoded from Fable.exe.
+- `HOME_CHANGE.tsv` (address, from, to, rule) only states a change NODUPLICATES to ANY and is measured; it may hold the five reverb rows of the owner's decision above and
+  0x00C09B70 ~CItemList (GEN_CTR_1, 2026-12-22, coordinator: a rule 3 home in the confirmed form "Inline-dtor header opt-in + DEFDTOR harness home"), nothing else. The next such parent takes a line in `home_change.py` after review.
+- `LEAFEQ_SITE.tsv` (address, section, offset, head_name, new_name): one relocation in a funclet of the row's parent whose old name stood for two retail functions; the target is decoded from Fable.exe.
+  (Coordinator, 2026-12-22: also in another funclet of the same parent, because all of them share one `.text$x` and each funclet row compares it whole. The proof is the same at that place: opcode, place and target read in the exe. Never in the handler.)
 Details: `rebuild/candidates/manual/naming/link_first/agents/B/tools/funclet_eh/README.md`; tests: `naming_batch/test_leafeq_eh.py`.

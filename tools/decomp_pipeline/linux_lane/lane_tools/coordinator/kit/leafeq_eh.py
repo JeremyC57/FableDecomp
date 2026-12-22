@@ -4,8 +4,7 @@ a unit with other functions, so that the whole-object comparison does not apply 
 The leaf is the parent function. The funclet's bytes stand in a .text$x section tied to it, which the plain leafeq does not read. Compared, HEAD
 against new, under the map (whole names, applied at once, ?A0x hashes normalised as in objeq_rename):
   - the leaf's section and its COMDAT selection. Strong against pick-any is a FAIL in both directions, with one exception: HOME_CHANGE.tsv of the
-    kit states exactly the measured change, NODUPLICATES to ANY, for a parent in rows.txt (home_change.py; for now the five reverb rows and nothing
-    else). It prints `LEAFEQ_EH HOME_CHANGE ...` before PASS;
+    kit states exactly the measured change, NODUPLICATES to ANY, for a parent in rows.txt (home_change.py names the rows that may). It prints `LEAFEQ_EH HOME_CHANGE ...` before PASS;
   - every section tied to it, read from the section definition records (selection 5 and the number given there), never from names or places;
     .debug$* is left out, as in objeq_rename. There has to be a .text$x among them, and the same number of tied sections in both objects;
   - of each section: name, size, characteristics (so the alignment too, no accepts), raw bytes, relocations (offset, type, target);
@@ -15,7 +14,7 @@ against new, under the map (whole names, applied at once, ?A0x hashes normalised
 The map is RENAME.tsv (the row's own LEAFEQ.tsv lines) together with the parent's lines in the kit's LEAFEQ.tsv: --parent names the kit directory and the
 parent's address. Two different new names for one old name are a FAIL, and so is a renamed name that neither gives; it is named in the output.
 `__ehhandler$<leaf>` follows the leaf's rename. Every map line used is printed, and the number of other functions in both objects: this proof says
-nothing about those. --site (after --parent): one relocation of the row's own funclet may differ from the map where the kit's LEAFEQ_SITE.tsv says so
+nothing about those. --site (after --parent): one relocation in the parent's funclets may differ from the map where the kit's LEAFEQ_SITE.tsv says so
 (leafeq_site.py); ROW is the funclet row, the two tables are reloc_bindings.tsv at HEAD and after the kit. No option of the plain leafeq goes with --eh. PASS / FAIL on the last line, no bytes printed."""
 import os, struct, sys
 import home_change as HC

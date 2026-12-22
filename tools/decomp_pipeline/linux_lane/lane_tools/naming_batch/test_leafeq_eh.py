@@ -5,7 +5,7 @@
   K  funclet_row.py: which funclet rows take --eh (a parent with its own LEAFEQ.tsv line, both columns of OPTION_S.tsv, the row's own line there, a whole
      unit, a wrong parent, a wrong leaf)
   H  HOME_CHANGE.tsv (kit/home_change.py): the stated selection change of a parent, in leafeq.py --eh and in land_check's own check
-  S  LEAFEQ_SITE.tsv (kit/leafeq_site.py): one relocation of the row's own funclet whose old name stands for two retail functions
+  S  LEAFEQ_SITE.tsv (kit/leafeq_site.py): one relocation in the funclets of the row's parent whose old name stands for two retail functions
   P  respell_batch.funclet_plan and the text of step 3; land_check.sh step 7d hands every row to funclet_row.py
 No compiler. Run: python3 test_leafeq_eh.py [-v]"""
 import atexit, contextlib, copy, io, os, shutil, struct, subprocess, sys, tempfile, unittest
@@ -139,13 +139,15 @@ class HomeChange(unittest.TestCase):
     GOOD = (R1, 'NODUPLICATES', 'ANY', RULE)
     def test_accepted(self):
         r = self.eh(self.kit(self.GOOD)); self.assertEqual(r[0], 0, r[1]); self.assertIn('LEAFEQ_EH HOME_CHANGE %s NODUPLICATES -> ANY (%s)\n' % (R1, RULE), r[1]); self.assertIn('LEAFEQ PASS', r[1])
+    def test_the_harness_home(self):
+        r = '00c09b70'; self.assertEqual(self.eh(self.kit((r,) + self.GOOD[1:], rows=(r,)), row=r)[0], 0)
     def test_a_parent_without_a_line(self): self.refused(self.eh(self.kit()), 'no line for ' + R1); self.refused(self.eh(tempfile.mkdtemp(dir=TMP)), 'no line for ' + R1)
     def test_a_line_for_another_row(self): self.refused(self.eh(self.kit((R2,) + self.GOOD[1:])), 'no line for ' + R1)
     def test_a_line_in_the_wrong_direction(self):
         d = self.kit((R1, 'ANY', 'NODUPLICATES', RULE)); self.refused(self.eh(d), 'only NODUPLICATES to ANY'); self.refused(self.eh(d, new=1, head=2), 'only NODUPLICATES to ANY'); self.refused(self.eh(self.kit(self.GOOD), new=1, head=2), 'states NODUPLICATES -> ANY')
     def test_another_selection(self): self.refused(self.eh(self.kit(self.GOOD), new=6), 'NODUPLICATES v LARGEST')
     def test_a_parent_that_is_no_kit_row(self): self.refused(self.eh(self.kit(self.GOOD, rows=(R2,))), 'no row of the kit')
-    def test_a_row_the_file_may_not_hold(self): self.refused(self.eh(self.kit(('00b38780',) + self.GOOD[1:], rows=('00b38780',)), row='00b38780'), 'none of the five rows')
+    def test_a_row_the_file_may_not_hold(self): self.refused(self.eh(self.kit(('00b38780',) + self.GOOD[1:], rows=('00b38780',)), row='00b38780'), 'none of the rows the file may hold')
     def test_everything_else_has_to_be_equal(self):
         def f(n): n[0][4]['raw'] = b'\x8b\x4d\xec' + n[0][4]['raw'][3:]
         r = self.eh(self.kit(self.GOOD), edit=f); self.assertEqual(r[0], 1); self.assertIn('section 1 (.text$x): bytes differ', r[1])
@@ -170,7 +172,7 @@ ROW, TWO, A1, A2 = '01216c00', '??1Two@@QAE@XZ', '00cb1890', '00ca7a10'   # HEAD
 def exe(target=A2, op=0xe9, va=0x01216c03):
     """a PE file of one section around the row: the byte op at va, then the REL32 field to target"""
     d = bytearray(0x400); d[0x3c:0x40] = struct.pack('<I', 0x80); struct.pack_into('<4sHHIIIHH', d, 0x80, b'PE\0\0', 0x14c, 1, 0, 0, 0, 0xe0, 0); struct.pack_into('<I', d, 0x80 + 52, 0x400000)
-    struct.pack_into('<8sIIII', d, 0x80 + 24 + 0xe0, b'.text', 0x200, 0xe16c00, 0x200, 0x200); o = 0x200 + va - 0x01216c00; d[o:o + 5] = bytes([op]) + struct.pack('<i', int(target, 16) - va - 5)
+    struct.pack_into('<8sIIII', d, 0x80 + 24 + 0xe0, b'.text', 0x200, 0xe16b00, 0x200, 0x200); o = 0x200 + va - 0x01216b00; d[o:o + 5] = bytes([op]) + struct.pack('<i', int(target, 16) - va - 5)
     p = os.path.join(TMP, 'x.exe'); open(p, 'wb').write(d); return p
 class Site(unittest.TestCase):
     LINE = (ROW, '1', 'c', TWO, NEW[2]); H = ((TWO, A1),); W = ((NEW[1], A1), (NEW[2], A2)); LOG = 'LEAFEQ_SITE %s section 1 +0xc: %s -> %s, retail 0x%s; elsewhere %s, at HEAD 0x%s' % (ROW, TWO, NEW[2], A2, NEW[1], A1)
@@ -191,9 +193,13 @@ class Site(unittest.TestCase):
         self.assertEqual(self.go(edit=f, eh=f, x=exe(op=0xe8))[0], 0)
     def test_needed(self):   # without the file, or without --site, the two objects differ
         for r in (self.go(tempfile.mkdtemp(dir=TMP)), self.go(site=False)): self.assertEqual(r[0], 1); self.assertIn('section 1 (.text$x): relocations differ', r[1]); self.assertNotIn('LEAFEQ_SITE', r[1])
-    def test_another_funclet_of_the_parent(self):   # the row's funclet is +0x0 to +0x8, the line names +0xc; and the other way round
-        self.refused(self.go(off='0x0'), "outside the row's own funclet (+0x0 to +0x8)"); self.refused(self.go(self.kit(self.LINE[:2] + ('4',) + self.LINE[3:])), "outside the row's own funclet (+0x8 to +0x10)")
-    def test_the_handler_is_not_the_funclet(self): self.refused(self.go(self.kit(self.LINE[:2] + ('16',) + self.LINE[3:])), "outside the row's own funclet")
+    def test_another_funclet_of_the_parent(self):   # the row's funclet is +0x0 to +0x8, the line names +0xc in the parent's other funclet: read in the exe at the same distance
+        r = self.go(off='0x0', x=exe(va=0x01216c0b)); self.assertEqual(r[0], 0, r[1]); self.assertIn(self.LOG, r[1])
+        self.refused(self.go(off='0x0'), 'the byte before the field is not one E8 or E9'); self.refused(self.go(off='0x0', x=exe(A1, va=0x01216c0b)), 'Fable.exe goes to 0x%s there' % A1)
+    def test_the_first_funclet_of_the_block(self):   # the row is the second one, the line names +0x4 of the first
+        def swap(o, a, b): r = o[0][-4]['rel']; r[0], r[1] = (4, a, 20), (12, b, 20)
+        r = self.go(self.kit(self.LINE[:2] + ('4',) + self.LINE[3:]), edit=lambda n: swap(n, NEW[2], NEW[1]), x=exe(va=0x01216bfb), eh=None); self.assertEqual(r[0], 0, r[1]); self.assertIn('section 1 +0x4: ', r[1])
+    def test_the_handler_is_no_funclet(self): self.refused(self.go(self.kit(self.LINE[:2] + ('16',) + self.LINE[3:])), 'in no funclet of the parent'); self.refused(self.go(self.kit(self.LINE[:2] + ('11',) + self.LINE[3:])), 'in no funclet of the parent')
     def test_another_place(self):
         self.refused(self.go(self.kit(self.LINE[:2] + ('a',) + self.LINE[3:])), 'no REL32 relocation at +0xa')
         for k in '0', '2', '3', '9': self.refused(self.go(self.kit(self.LINE[:1] + (k,) + self.LINE[2:])), 'section %s is no .text$x tied to the parent' % k)
