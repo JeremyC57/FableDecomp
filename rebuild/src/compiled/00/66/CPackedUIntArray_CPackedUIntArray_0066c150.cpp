@@ -1,21 +1,13 @@
-// CPackedUIntArray::~CPackedUIntArray() -- releases the packed word buffer with delete[] and clears the buffer pointer and the element count
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C150, length 29 bytes.
-// Callees: operator delete[] @ 0x00BFEB1C.
-// Shape: `push [esi] ; call delete[] ; add esp,4` is `delete[] m_pData` on a scalar element type (no
-// count cookie, no destructor iterator), then two immediate zero stores in declaration order. Only
-// the first two words are touched, so this body is a two-word {buffer, count} array; the full
-// CPackedUIntArray destructor at 0x00A629D0 also clears +8/+0xc. The label is propagated over the
-// byte-identical twin at 0x0066C000 (no direct callers of either).
-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it)
-struct CPackedUIntArray {
-    unsigned long* m_pData;                 // +0x00 packed words (new[])
-    unsigned long  m_count;                 // +0x04
-    ~CPackedUIntArray();
-};
-
-CPackedUIntArray::~CPackedUIntArray()
-{
-    delete[] m_pData;
-    m_pData = 0;
-    m_count = 0;
-}
+// CSmallVector<NAnimationEvents::CEvent, 32>::Clear() -- release the event block with delete[] and clear the pointer and the size
+// Leaf: ?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0066C150, 29 bytes, thiscall. Callee: operator delete[] 0x00BFEB1C.
+// Name: FableWin.pdb ?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ (0x01E80B50), in the CTCSoundPlayer run of that build as here.
+//   Two equal bodies, 0x0066C000 and 0x0066C150; FableWin has the destructor (0x01E80A10) before begin / end and Clear after them, and
+//   retail has 0x0066C000 before and 0x0066C150 after the subobject accessors, so this one is Clear (placement by order).
+//   No caller: retail keeps the out-of-line copy of the member this TU expands.
+// Respell (link-first, LINK_OWN_NAMES): was ??1CPackedUIntArray@@QAE@XZ on a row-local two-word class; that name is 0x00A62AC0's.
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+#include "engine/CSmallVector.h"
+#include "engine/NAnimationEvents_CEvent.h"
+template void CSmallVector<NAnimationEvents::CEvent, 32>::Clear();

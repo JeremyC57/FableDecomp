@@ -1,0 +1,13 @@
+# leaf ??1CAppearanceModifierGraphics@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@QAEXPAUCEntry@CAppearanceModifierGraphics@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@UCEntry@CAppearanceModifierGraphics@@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAUCEntry@CAppearanceModifierGraphics@@U12@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAUCEntry@CAppearanceModifierGraphics@@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAUCEntry@CAppearanceModifierGraphics@@U12@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAUCEntry@CAppearanceModifierGraphics@@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@UCEntry@CAppearanceModifierGraphics@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	18	-	n	n	?DestroyCAppearanceModifierGraphics@@YAXPAVCAppearanceModifierGraphics@@@Z

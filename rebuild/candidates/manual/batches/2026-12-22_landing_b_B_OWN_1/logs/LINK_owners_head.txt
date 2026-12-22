@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+004ea2ae.obj : error LNK2005: "public: __thiscall CIndexBuffer::CIndexBuffer(void)" (??0CIndexBuffer@@QAE@XZ) already defined in 0046fece.obj
+005fa03b.obj : error LNK2005: "void __fastcall make_heap_004711f5(struct CThingHeapElem *,struct CThingHeapElem *,void *)" (?make_heap_004711f5@@YIXPAUCThingHeapElem@@0PAX@Z) already defined in 00594c33.obj
+005fa07f.obj : error LNK2005: "void __fastcall make_heap_004711f5(struct CThingHeapElem *,struct CThingHeapElem *,void *)" (?make_heap_004711f5@@YIXPAUCThingHeapElem@@0PAX@Z) already defined in 00594c33.obj
+0066c150.obj : error LNK2005: "public: __thiscall CPackedUIntArray::~CPackedUIntArray(void)" (??1CPackedUIntArray@@QAE@XZ) already defined in 0066c000.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_OWN_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

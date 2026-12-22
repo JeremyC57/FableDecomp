@@ -1,0 +1,3 @@
+009f0710.obj ??_7?$CTBaseSingleton@VCCodeSectionManager@@@@6B@ retail 0129c75c slots 1 OK notes 0
+  0 OK 009f0710 ??_E?$CTBaseSingleton@VCCodeSectionManager@@@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

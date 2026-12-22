@@ -1,39 +1,10 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-
-// 0x004711f5  make_heap<CThing**,CThingCompare_BestForTargeting2>
-// __fastcall(first(ecx), last(edx), comp(stack)) -> void, ret 4
-//
-// Retail is the MSVC _Make_heap threshold-split: if the (byte) range rounded
-// down to a multiple of the 8-byte element size exceeds 0x80 (16 elements),
-// recurse on the first 16-element prefix then adjust-down the remainder;
-// otherwise build the whole heap in one shot.
-
-struct CThingHeapElem { char _[8]; };  // 8-byte element (and ~7 / +0x80 stride)
-
-// fn1: make_heap over [first,last)      __fastcall(first, last, comp)
-extern void FABLE_FASTCALL heap_build_44_005f9d16(CThingHeapElem* first,
-                                         CThingHeapElem* last,
-                                         void* comp);
-// fn2: adjust-down builder              __fastcall(first, last, int, comp)
-// (ecx=first, edx=last, then push 0, push comp)
-extern void FABLE_FASTCALL heap_adjust_45_005f85f1(CThingHeapElem* first,
-                                          CThingHeapElem* last,
-                                          int hole,
-                                          void* comp);
-
-void FABLE_FASTCALL make_heap_004711f5(CThingHeapElem* first,
-                                       CThingHeapElem* last,
-                                       void* comp)
-{
-    if ((fable_i32)(((fable_u32)((char*)last - (char*)first)) & 0xfffffff8u) > 0x80)
-    {
-        CThingHeapElem* mid = (CThingHeapElem*)((char*)first + 0x80);
-        heap_build_44_005f9d16(first, mid, comp);
-        heap_adjust_45_005f85f1(mid, last, 0, comp);
-    }
-    else
-    {
-        heap_build_44_005f9d16(first, last, comp);
-    }
-}
+// std::__final_insertion_sort(first, last, comp) over pair<long, long>*
+// Leaf: ??$__final_insertion_sort@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005FA07F, 68 bytes, size TU (unaligned entry).
+// Identity: its only caller is the landed std::sort 0x005FA41F of this element. Callees: __insertion_sort 0x005F9D16 (twice), __unguarded_insertion_sort_aux 0x005F85F1.
+// Form: explicit instantiation of the shared stlport/fable_containers.h template, as the landed 0x004E415D / 0x004DFD60.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+template void __fastcall std::__final_insertion_sort(std::pair<long,long>*, std::pair<long,long>*, CKeyPairCompareLess<long,long>);

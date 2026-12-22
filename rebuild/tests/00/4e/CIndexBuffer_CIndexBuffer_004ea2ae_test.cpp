@@ -1,47 +1,24 @@
+// Calls the row 0x004EA2AE on storage filled with a pattern: the three words of the empty DefaultVal become 0.
 #include <stdio.h>
-
-class CIndexBuffer { public:
-    unsigned int m_field0;
-    unsigned int m_field4;
-    unsigned int m_field8;
-};
-
-// Standalone transcription of the ctor under test (this=ecx via __fastcall,
-// returns this in eax). Same body the source_cpp ctor lowers to.
-__declspec(naked) void __fastcall CIndexBuffer_ctor()
-{
-    __asm {
-        mov eax, ecx
-        xor ecx, ecx
-        mov [eax], ecx
-        mov [eax+4], ecx
-        mov [eax+8], ecx
-        ret
-    }
-}
-
+#include <new>
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CREPLACEABLEMESHDEF_PASS22
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#include "fable_string.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CReplaceableMeshDef.h"
+template <> CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::CPersistTraits();   // the row
+union Storage { unsigned long words[3]; };
 int main()
 {
-    CIndexBuffer obj;
-    obj.m_field0 = 0xDEADBEEF;
-    obj.m_field4 = 0xCAFEBABE;
-    obj.m_field8 = 0x12345678;
-
-    void* self = &obj;
-    void* result = 0;
-
-    __asm {
-        mov ecx, self
-        call CIndexBuffer_ctor
-        mov result, eax
-    }
-
-    if (obj.m_field0 != 0) { printf("FAIL field0=%08x\n", obj.m_field0); return 1; }
-    if (obj.m_field4 != 0) { printf("FAIL field4=%08x\n", obj.m_field4); return 1; }
-    if (obj.m_field8 != 0) { printf("FAIL field8=%08x\n", obj.m_field8); return 1; }
-    if (result != self)    { printf("FAIL ret mismatch\n"); return 1; }
-
-    printf("OK_0x004ea2ae field0=%u field4=%u field8=%u ret==this\n",
-           obj.m_field0, obj.m_field4, obj.m_field8);
-    return 0;
+    Storage s = { { 0xDEADBEEF, 0xCAFEBABE, 0x12345678 } };
+    void* p = new (&s) CPersistTraits<NGraphicAppearance::CReplaceableMeshes>;
+    bool ok = p == (void*)&s && s.words[0] == 0 && s.words[1] == 0 && s.words[2] == 0;
+    // the storage is left as it is: the array is empty
+    printf(ok ? "OK_0x004ea2ae\n" : "FAIL\n");
+    return ok ? 0 : 1;
 }

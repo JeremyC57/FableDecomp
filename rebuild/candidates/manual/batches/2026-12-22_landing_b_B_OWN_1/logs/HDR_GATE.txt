@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b_test.cpp: new local class CKeyPairCompareLess (no shared header)
+NOTE	rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b_test.cpp: new local class pair (no shared header)
+NOTE	rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f_test.cpp: new local class CKeyPairCompareLess (no shared header)
+NOTE	rebuild/tests/00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f_test.cpp: new local class pair (no shared header)
+NOTE	rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c000_test.cpp: new local class Probe (no shared header)
+NOTE	rebuild/tests/00/66/CPackedUIntArray_CPackedUIntArray_0066c150_test.cpp: new local class Probe (no shared header)

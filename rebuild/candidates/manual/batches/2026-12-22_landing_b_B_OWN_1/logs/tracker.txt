@@ -1,0 +1,33 @@
+moves 30 expected 30
+
+MOVE	004360f0	agree_std	->	agree_pdb	1	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
+MOVE	0046fece	split_pdb_multi	->	agree_pdb	1	??0CAppearanceModifierGraphics@@QAE@XZ
+MOVE	0046fedb	split_fixable	->	agree_pdb	1	??1CAppearanceModifierGraphics@@QAE@XZ
+MOVE	004a7d00	agree_std	->	agree_pdb	1	??_G?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAEPAXI@Z
+MOVE	004cbed0	split_unknown	->	agree_descriptive	1	??$__adjust_heap@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@HU12@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@HHU10@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z
+MOVE	004ea2ae	split_pdb_multi	->	agree_pdb	1	??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ
+MOVE	00592dfb	split_fixable	->	agree_descriptive	1	??0?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@ABU01@@Z
+MOVE	00593800	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@00ABU__false_type@0@@Z
+MOVE	0059382b	split_unknown	->	agree_descriptive	1	??$__uninitialized_fill_n@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@IU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+MOVE	00593e10	split_unknown	->	agree_std	1	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z
+MOVE	0059474e	split_unknown	->	agree_descriptive	1	??$__pop_heap_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z
+MOVE	00594946	split_unknown	->	agree_std	1	??$__linear_insert@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0U10@VCContextSensitivePriorityCompare@@@Z
+MOVE	00594b59	split_unknown	->	agree_descriptive	1	??$__insertion_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z
+MOVE	00594c33	split_unknown	->	agree_descriptive	1	??$__final_insertion_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z
+MOVE	00594d36	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00594e15	split_unknown	->	agree_descriptive	1	?push_back@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAEXABU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@@Z
+MOVE	005f7cd0	split_unknown	->	agree_std	1	??$__unguarded_linear_insert@PAU?$pair@JW4EHeroAbility@@@std@@U12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@U10@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+MOVE	005f7d15	split_unknown	->	agree_std	1	??$__unguarded_linear_insert@PAU?$pair@JJ@std@@U12@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@U10@V?$CKeyPairCompareLess@JJ@@@Z
+MOVE	005f85ab	split_unknown	->	agree_descriptive	1	??$__unguarded_insertion_sort_aux@PAU?$pair@JW4EHeroAbility@@@std@@U12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@00V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+MOVE	005f85f1	split_unknown	->	agree_descriptive	1	??$__unguarded_insertion_sort_aux@PAU?$pair@JJ@std@@U12@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@00V?$CKeyPairCompareLess@JJ@@@Z
+MOVE	005f9cde	split_unknown	->	agree_std	1	??$__insertion_sort@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+MOVE	005f9d16	split_unknown	->	agree_std	1	??$__insertion_sort@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z
+MOVE	005fa03b	split_unknown	->	agree_descriptive	1	??$__final_insertion_sort@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+MOVE	005fa07f	split_unknown	->	agree_descriptive	1	??$__final_insertion_sort@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z
+MOVE	009edb70	agree_std	->	agree_pdb	1	??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z
+MOVE	009f0710	agree_std	->	agree_pdb	1	??_G?$CTBaseSingleton@VCCodeSectionManager@@@@UAEPAXI@Z
+MOVE	0123156c	split_fixable	->	agree_pdb	1	
+MOVE	01238c50	split_fixable	->	agree_pdb	1	
+MOVE	0129c44c	split_fixable	->	agree_pdb	1	
+MOVE	0129c75c	rtti_conflict	->	split_fixable	2	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -6,6 +6,12 @@
 #include "engine/EHeroMorphType.h"
 class CAppearanceModifierGraphics {
 public:
+#ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_LIFETIME
+    // Opt-in (rows 0x0046FECE / 0x0046FEDB): FableWin.pdb ??0CAppearanceModifierGraphics@@QAE@XZ / ??1CAppearanceModifierGraphics@@QAE@XZ,
+    // out of line in retail (called by CPersistContext::Transfer<CAppearanceModifierGraphics> 0x0046FE40). Declarations only, no layout change.
+    CAppearanceModifierGraphics();                                       // 0x0046FECE
+    ~CAppearanceModifierGraphics();                                      // 0x0046FEDB
+#endif
 #ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_ASSIGN
     CAppearanceModifierGraphics& operator=(const CAppearanceModifierGraphics&);
 #endif

@@ -1,40 +1,15 @@
-// _global::__pop_heap_aux(SAbilityEntry*, SAbilityEntry*, SAbilityEntry*, SAbilityEntryLess) -- SGI pop_heap front end: move the back element out and sift
-// Leaf: __pop_heap_aux
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059474E, length 38 bytes (a /Os module: unaligned entry, no
-// padding; the SGI algorithm TUs are compiled with /Gr, so every free template function is __fastcall).
-// Callees: pair<long, CDefPointer<const CHeroAbilityDef> >'s copy constructor @ 0x00592DFB (copies the long,
-// copies the def pointer and add-refs it; manifest "_Pair_base<long,CDefPointer<CHeroAbilityDef const>>"),
-// __pop_heap @ 0x005946B2 (`*result = *first`, then __adjust_heap; the manifest's
-// "swap<CTCBase::CRegisteredTCInfo>" is a propagated name).
-// Identity: the manifest label "CTCActionUseBuyHouse::OnCreate" is propagated and wrong: this is the SGI
-//   __pop_heap_aux(first, last, T*, comp) { __pop_heap(first, last - 1, last - 1, T(*(last - 1)), comp,
-//                                                      __DISTANCE_TYPE(first)); }
-// instantiated for an 8-byte {long, CDefPointer<const CHeroAbilityDef>} element with an empty comparator.
-//
-// Shape: `ret 8` = first in ecx, last in edx, the unused T* and the by-value comparator on the stack.
-// Arguments right to left: the null distance pointer, the comparator's slot (`push dword ptr [esp+14h]`),
-// the element COPY built in the argument area by its user copy constructor (`push ecx ; push ecx ;
-// mov ecx,esp`), then result = last - 1 (esi, also passed in edx) and first in ecx. No element
-// destructor runs here: a by-value class argument is destroyed by the callee.
+// std::__pop_heap_aux(first, last, T*, comp) over pair<long, CDefPointer<const CContextSensitiveItemDef> >*
+// Leaf: ??$__pop_heap_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0059474E, 38 bytes, size TU (unaligned entry).
+// Element: pair<long, CDefPointer<const CContextSensitiveItemDef> >: the vector is the local of CTCInventory::UpdateContextSensitiveItems 0x00591B7F, filled from GetSubDef<CContextSensitiveItemDef>; Ego_r.pdb has the sort instances of this element. The byte twins at 0x005F8xxx belong to CTCInventoryAbilities (CHeroAbilityDef).
+// Form: explicit instantiation of the shared stlport/fable_containers.h template.
+// Callees: the pair copy constructor 0x00592DFB (by-value argument), __pop_heap 0x005946B2.
+#define FABLE_RETAIL_STLP_POP_HEAP_AUX_PASS22
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #pragma optimize("s", on)
-
-class CHeroAbilityDef;
-
-struct SAbilityEntry {                          // pair<long, CDefPointer<const CHeroAbilityDef> >
-    long                   first;
-    const CHeroAbilityDef* second;
-    SAbilityEntry(const SAbilityEntry& other);  // 0x00592DFB
-    ~SAbilityEntry();
-};
-
-struct SAbilityEntryLess {                      // the empty comparator, passed by value
-    SAbilityEntryLess() { }
-};
-
-void __fastcall __pop_heap(SAbilityEntry* first, SAbilityEntry* last, SAbilityEntry* result,
-                           SAbilityEntry value, SAbilityEntryLess comp, long* distance);   // 0x005946B2
-
-void __fastcall __pop_heap_aux(SAbilityEntry* first, SAbilityEntry* last, SAbilityEntry*, SAbilityEntryLess comp)
-{
-    __pop_heap(first, last - 1, last - 1, SAbilityEntry(*(last - 1)), comp, (long*)0);
-}
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+#include "engine/CContextSensitivePriorityCompare.h"
+class CContextSensitiveItemDef;
+typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
+template void __fastcall std::__pop_heap_aux(CPriorityDefPair*, CPriorityDefPair*, CPriorityDefPair*, CContextSensitivePriorityCompare);

@@ -1,0 +1,6 @@
+# leaf ??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CTBaseSingleton@VCConsole@@@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingleton@VCConsole@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0ProbeCConsoleSingleton@?A0xd44f3e33@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?ReferenceCConsoleSingletonVtable@?A0xd44f3e33@@YAXPAX@Z

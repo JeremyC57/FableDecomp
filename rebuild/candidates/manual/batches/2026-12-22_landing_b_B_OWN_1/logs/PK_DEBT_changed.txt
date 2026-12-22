@@ -1,0 +1,2 @@
+00594d36 no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00594d36 no-home debt copy changed: ?allocate@?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@QAEPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@2@IPBX@Z

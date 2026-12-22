@@ -30773,7 +30773,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0046fece'
-        Module = 'CIndexBuffer'
+        Module = 'CAppearanceModifierGraphics'
         Source = '00/46/CIndexBuffer_CIndexBuffer_0046fece.cpp'
         TestSource = '00/46/CIndexBuffer_CIndexBuffer_0046fece_test.cpp'
         PassPattern = 'OK_0x0046fece'
@@ -31067,7 +31067,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ea2ae'
-        Module = 'CIndexBuffer'
+        Module = 'CPersistTraits<NGraphicAppearance::CReplaceableMeshes>'
         Source = '00/4e/CIndexBuffer_CIndexBuffer_004ea2ae.cpp'
         TestSource = '00/4e/CIndexBuffer_CIndexBuffer_004ea2ae_test.cpp'
         PassPattern = 'OK_0x004ea2ae'
@@ -64801,21 +64801,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00594c33'
-        Module = '_global'
+        Module = 'std'
         Source = '00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33.cpp'
         TestSource = '00/59/global_makeheapCThingCThingCompareBestForTargeting2_00594c33_test.cpp'
         PassPattern = 'PASS_004711f5_OK'
     }
     [pscustomobject]@{
         Address = '005fa03b'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b.cpp'
         TestSource = '00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa03b_test.cpp'
         PassPattern = 'PASS_004711f5_OK'
     }
     [pscustomobject]@{
         Address = '005fa07f'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f.cpp'
         TestSource = '00/5f/global_makeheapCThingCThingCompareBestForTargeting2_005fa07f_test.cpp'
         PassPattern = 'PASS_004711f5_OK'
@@ -156424,7 +156424,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00593800'
-        Module = '_global'
+        Module = 'std'
         Source = '00/59/global_UninitCopyCElement800592dfb00593800_00593800.cpp'
         TestSource = '00/59/global_UninitCopyCElement800592dfb00593800_00593800_test.cpp'
         PassPattern = '00593800_TEST PASS'
@@ -165390,7 +165390,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0059382b'
-        Module = '_global'
+        Module = 'std'
         Source = '00/59/global_UninitFillNCElement800592dfb0059382b_0059382b.cpp'
         TestSource = '00/59/global_UninitFillNCElement800592dfb0059382b_0059382b_test.cpp'
         PassPattern = '0059382b_TEST PASS'
@@ -168566,7 +168566,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00594e15'
-        Module = '_global'
+        Module = 'std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >'
         Source = '00/59/global_PushBackCElement800592dfb00594e15_00594e15.cpp'
         TestSource = '00/59/global_PushBackCElement800592dfb00594e15_00594e15_test.cpp'
         PassPattern = '00594e15_TEST PASS'
@@ -207144,14 +207144,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0066c000'
-        Module = 'CPackedUIntArray'
+        Module = 'CSmallVector<NAnimationEvents::CEvent, 32>'
         Source = '00/66/CPackedUIntArray_CPackedUIntArray_0066c000.cpp'
         TestSource = '00/66/CPackedUIntArray_CPackedUIntArray_0066c000_test.cpp'
         PassPattern = '0066c000_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0066c150'
-        Module = 'CPackedUIntArray'
+        Module = 'CSmallVector<NAnimationEvents::CEvent, 32>'
         Source = '00/66/CPackedUIntArray_CPackedUIntArray_0066c150.cpp'
         TestSource = '00/66/CPackedUIntArray_CPackedUIntArray_0066c150_test.cpp'
         PassPattern = '0066c150_TEST PASS'
@@ -211400,7 +211400,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0059474e'
-        Module = '_global'
+        Module = 'std'
         Source = '00/59/global_popheapaux_0059474e.cpp'
         TestSource = '00/59/global_popheapaux_0059474e_test.cpp'
         PassPattern = '0059474e_TEST PASS'
@@ -282854,7 +282854,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cbed0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4c/global_Adjustheap_004cbed0.cpp'
         TestSource = '00/4c/global_Adjustheap_004cbed0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -285425,7 +285425,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cb640'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4c/global_Pushheap_004cb640.cpp'
         TestSource = '00/4c/global_Pushheap_004cb640_test.cpp'
         PassPattern = '004cb640_TEST PASS'
@@ -286065,7 +286065,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00592dfb'
-        Module = 'std::pair<long,CDefPointer<const CHeroAbilityDef> >'
+        Module = 'std::pair<long, CDefPointer<const CContextSensitiveItemDef> >'
         Source = '00/59/stdpairlongCDefPointerconstCHeroAbilityDef_pair_00592dfb.cpp'
         TestSource = '00/59/stdpairlongCDefPointerconstCHeroAbilityDef_pair_00592dfb_test.cpp'
         PassPattern = '00592dfb_TEST PASS'
@@ -290806,7 +290806,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00594d36'
-        Module = 'std::vector<CPriorityDefPair>'
+        Module = 'std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >'
         Source = '00/59/stdvectorCPriorityDefPair_Minsertoverflow_00594d36.cpp'
         TestSource = '00/59/stdvectorCPriorityDefPair_Minsertoverflow_00594d36_test.cpp'
         PassPattern = '00594d36_TEST PASS'
