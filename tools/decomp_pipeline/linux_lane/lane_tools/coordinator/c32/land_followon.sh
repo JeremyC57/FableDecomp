@@ -4,6 +4,8 @@
 #   Labels (LABELS.tsv) go to ghidra_out/labels_naming_followon_<DAY>.tsv; BOUNDARY_RESPELL.tsv, if present, respells boundary-starts.tsv names.
 set -u -o pipefail
 : "${S:?set S}" "${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL}"; G=$1; SUBJ=$2; BODY=$3; C=$(cd "$(dirname "$0")" && pwd); cd "$(git -C "$C" rev-parse --show-toplevel)"
+# rows with `Compiler = 'rtm-vs2003'` (libpk) need the genuine VS 2003 view; a runner without the variable refused B_LOGICERROR_1 with 0/21 (2026-12-22)
+[ -z "${FABLE_VC71_VS2003:-}" ] && [ -d "$S/wine/vc71rtm_vs2003" ] && export FABLE_VC71_VS2003=$S/wine/vc71rtm_vs2003
 DAY=${DAY:-$(date -u +%F)}; KD=${KIT_DIR:-rebuild/candidates/manual/pending/2026-12-14_naming_followon}; T=${TAG:-nfo}   # KIT_DIR / TAG: another hand-back root (e.g. pending/2026-12-14_pass33_rows, tag p33)
 N=$KD/$G; B=rebuild/candidates/manual/batches/${DAY}_landing_${T}_$G; L=$S/land_${T}_$G
 TOUCH="rebuild/src rebuild/tests rebuild/include rebuild/oracles rebuild/manifest rebuild/build_candidates.ps1 rebuild/candidates/manual/naming/status ghidra_out"
