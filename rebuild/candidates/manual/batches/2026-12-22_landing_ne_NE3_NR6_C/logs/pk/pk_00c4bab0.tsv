@@ -1,0 +1,4 @@
+# leaf ??1PKCMailbox@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L328
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCMailbox@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?Destroy@?A0x612ba23b@@YAXPAVPKCMailbox@@@Z

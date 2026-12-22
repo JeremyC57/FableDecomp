@@ -1,4 +1,5 @@
 // PKCBufferedReader::~PKCBufferedReader() -- EH-framed destructor of libpk's buffered stream reader: its vtable (0x012B8458), every outstanding buffer handed back (ReturnAllBuffers 0x00C4B010; EH state 1), the buffer memory (+4) and the buffer-state array (+0x1c) freed, then the members: the read signal (+0x48: its semaphore 0x00C29FB0, state 2, then its critical section 0x00C1C820, state 0) and the request queue (+0x34, 0x00C4BB00)
+// Name: the member at +0x48 is PKCMailbox (libpk/PKCMailbox.h); the clean-up code calls its destructor 0x00C4BAB0.
 // Leaf: ??1PKCBufferedReader@@QAE@XZ
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
@@ -6,7 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4B270, 137 bytes, thiscall, plain `ret`.
 // Identity (sweep1, 2026-10-25; FINDINGS chunk 445 "0xC4B270 CTeleportDataOwner dtor = ~CStreamReader"):
 //   - the constructor 0x00C4B300 stores the same vtable 0x012B8458 and builds the same members (the request queue
-//     PKCReadRequestQueue(count) 0x00C4BE80 at +0x34, the read signal 0x00C4BC20(&queue, count) at +0x48, zeroes +4,
+//     PKCStaticQueue<SReadRequest>(count) 0x00C4BE80 at +0x34, the read signal 0x00C4BC20(&queue, count) at +0x48, zeroes +4,
 //     +0x1c and +0x68); its "buffer count" error message names the source file `.\PKCBufferedReader.cpp` (0x012B8200), as
 //     the landed seek 0x00C4AA40 does; agent445 called the class CStreamReader, the file string gives libpk's name;
 //   - the callers are COggVorbisStream's destructor 0x00C885C0 (the reader member at +4, renamed this pass) and the
@@ -14,30 +15,17 @@
 //   - +0x48 is a critical section (InitializeCriticalSection 0x00C1C810 / DeleteCriticalSection 0x00C1C820) with the
 //     queue pointer at +0x18 and a PKCSemaphore at +0x1c (CreateSemaphoreA 0x00C29FC0 with `.\PKCSemaphore.cpp`, CloseHandle
 //     0x00C29FB0).
-//   The landed unattributed CTeleportDataOwner (`_Dest_val<...TeleportData>`) is a propagated label. PKCReadSignal and
+//   The landed unattributed CTeleportDataOwner (`_Dest_val<...TeleportData>`) is a propagated label. PKCMailbox and
 //   PKCCriticalSection are descriptive (no PDB/RTTI for libpk).
 // Shape: the destructor is not virtual (slot 0 of 0x012B8458 is 0x00C4AB90, an EH-framed member taking a byte flag, not a
 //   deleting destructor); the read signal's implicit destructor is inlined.
-#include "libpk/PKCProtectionInstance.h"
+#define FABLE_RETAIL_PKCMAILBOX_BUFFEREDREADER_PASS23
+#define FABLE_RETAIL_CSEGMENTFILE_PASS23
+#include "libpk/PKCMailbox.h"                        // the read signal, 0x20 bytes, implicit destructor
 
-#include "libpk/PKCSemaphore.h"
+#include "libpk/PKCStaticQueue.h"                      // the read request queue, 0x14 bytes, vtable 0x012B8364
 
-struct SReadRequest;
-
-class PKCReadRequestQueue {                             // vtable 0x012B8364, 0x14 bytes
-public:
-    PKCReadRequestQueue(long capacity);                 // 0x00C4BE80
-    ~PKCReadRequestQueue();                             // 0x00C4BB00
-    virtual void Pop(SReadRequest* request);            // slot 0 (0x00C4BEB0)
-    unsigned char _body04[0x10];
-};
-
-class PKCReadSignal : public PKCCriticalSection {       // 0x20 bytes (destructor compiler-generated)
-public:
-    PKCReadSignal(PKCReadRequestQueue* queue, long capacity);   // 0x00C4BC20
-    PKCReadRequestQueue* m_pQueue;                      // +0x18
-    PKCSemaphore         m_semaphore;                   // +0x1c (initial 0, maximum = capacity)
-};
+struct SReadRequest { unsigned long m_id; };            // one word: the request id (the landed 0x00C4BB00)
 
 struct SStreamSegment;
 
@@ -60,8 +48,8 @@ public:
     unsigned long       m_28;                           // +0x28
     unsigned long       m_blockCount;                   // +0x2c
     unsigned long       m_position;                     // +0x30
-    PKCReadRequestQueue m_requests;                     // +0x34
-    PKCReadSignal       m_signal;                       // +0x48
+    PKCStaticQueue<SReadRequest> m_requests;            // +0x34; constructor 0x00C4BE80, destructor 0x00C4BB00
+    PKCMailbox       m_signal;                       // +0x48
     unsigned long       m_outstanding;                  // +0x68 buffers handed out
     unsigned long       m_6c;                           // +0x6c
 };

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	35	35	same
+value	0	0	same
+bytes	9d3f4b0775f3a7d5f388a98da01b6c157f7c0420	9d3f4b0775f3a7d5f388a98da01b6c157f7c0420	same
+relocs	2	2	same
+  reloc	+d	type 20	??1CBankData@@QAE@XZ
+  reloc	+13	type 20	??3@YAXPAX@Z
+IDENTICAL

@@ -1,0 +1,8 @@
+# leaf ??0CPredicateChain_00c27070@@QAE@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CChainNode_00c27070@@QAE@PAXPAVPKCSemaphore@@PAUCPredicateChain_00c27070@@PAV?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L443
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L444
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L445
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L446
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CPredicateChain_00c27070@@QAE@PAX@Z

@@ -1,0 +1,95 @@
+addr       parity           behav  name
+00c0ef40   WARN STANDIN_LEAF ??1?$CPtrArray@PAUCSample@@@@QAE@XZ (catalog CFileInstaller::CActiveFile::OnReadFinished; names another function)
+00c0ef40   RELOCATION_MATCH PASS   OnReadFinished
+00c1e0f0   WARN STANDIN_LEAF ??_GCMemorySample@@UAEPAXI@Z (catalog CVtable_012b33a4::`scalar deleting destructor'; names another function)
+00c1e0f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c34d00   WARN STANDIN_LEAF ??1?$CPtrArray@PAVCPlaybackEntry@@@@QAE@XZ (catalog CFileInstaller::CActiveFile::OnReadFinished; names another function)
+00c34d00   RELOCATION_MATCH PASS   OnReadFinished
+00c395b0   WARN STANDIN_LEAF ?GetCount@CInstanceFormatMailbox@@QAEJXZ (catalog CMailboxPort_00c395b0::HasMessage; names another function)
+00c395b0   RELOCATION_MATCH PASS   HasMessage
+00c4b270   WARN SHARED_HEADER_AVAILABLE PKCBufferedReader (libpk/PKCBufferedReader.h)
+00c4b270   RELOCATION_MATCH PASS   ~PKCBufferedReader
+01211ee8   RELOCATION_MATCH PASS   Unwind@01211ee8
+0121477f   RELOCATION_MATCH PASS   Unwind@0121477f
+012148f0   RELOCATION_MATCH PASS   Unwind@012148f0
+01215db0   RELOCATION_MATCH PASS   Unwind@01215db0
+01215dd8   RELOCATION_MATCH PASS   Unwind@01215dd8
+01215df6   RELOCATION_MATCH PASS   Unwind@01215df6
+
+WINS: 11
+  00c0ef40 RELOCATION_MATCH CActiveFile::??1?$CPtrArray@PAUCSample@@@@QAE@XZ
+  00c1e0f0 RELOCATION_MATCH CVtable_012b33a4::??_GCMemorySample@@UAEPAXI@Z
+  00c34d00 RELOCATION_MATCH CActiveFile::??1?$CPtrArray@PAVCPlaybackEntry@@@@QAE@XZ
+  00c395b0 RELOCATION_MATCH CV_StatueMasterScript::?GetCount@CInstanceFormatMailbox@@QAEJXZ
+  00c4b270 RELOCATION_MATCH PKCBufferedReader::??1PKCBufferedReader@@QAE@XZ
+  01211ee8 RELOCATION_MATCH _global::Unwind@01211ee8
+  0121477f RELOCATION_MATCH _global::??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+  012148f0 RELOCATION_MATCH _global::?GetCount@CInstanceFormatMailbox@@QAEJXZ
+  01215db0 RELOCATION_MATCH _global::Unwind@01215db0
+  01215dd8 RELOCATION_MATCH _global::Unwind@01215dd8
+  01215df6 RELOCATION_MATCH _global::Unwind@01215df6
+addr       parity           behav  name
+00c169a0   WARN STANDIN_LEAF ??1?$PKCAutoDeleteArray@G@@QAE@XZ (catalog CFileInstaller::CActiveFile::OnReadFinished; names another function)
+00c169a0   RELOCATION_MATCH PASS   OnReadFinished
+00c1e600   WARN STANDIN_LEAF ??1?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ (catalog CFileInstaller::CActiveFile::OnReadFinished; names another function)
+00c1e600   RELOCATION_MATCH PASS   OnReadFinished
+00c38570   RELOCATION_MATCH PASS   CConstraintRepeat_00c38470
+00c39770   WARN STANDIN_LEAF ?GetCount@CInstanceFrameMailbox@@QAEJXZ (catalog CMailboxPort_00c39770::HasMessage; names another function)
+00c39770   RELOCATION_MATCH PASS   HasMessage
+00c4b300   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c4b300   WARN SHARED_HEADER_AVAILABLE PKCStaticQueue (libpk/PKCStaticQueue.h)
+00c4b300   WARN SHARED_HEADER_AVAILABLE PKCMailbox (libpk/PKCMailbox.h)
+00c4b300   WARN SHARED_HEADER_AVAILABLE PKCBufferedReader (libpk/PKCBufferedReader.h)
+00c4b300   RELOCATION_MATCH PASS   PKCBufferedReader
+01211ef3   RELOCATION_MATCH PASS   Unwind@01211ef3
+01214787   RELOCATION_MATCH PASS   Unwind@01214787
+01214950   RELOCATION_MATCH PASS   Unwind@01214950
+01215dbb   RELOCATION_MATCH PASS   Unwind@01215dbb
+01215de3   RELOCATION_MATCH PASS   Unwind@01215de3
+01215dfe   RELOCATION_MATCH PASS   Unwind@01215dfe
+
+WINS: 11
+  00c169a0 RELOCATION_MATCH CActiveFile::??1?$PKCAutoDeleteArray@G@@QAE@XZ
+  00c1e600 RELOCATION_MATCH CActiveFile::??1?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ
+  00c38570 RELOCATION_MATCH CConstraintRepeat_00c38470::??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+  00c39770 RELOCATION_MATCH CV_StatueMasterScript::?GetCount@CInstanceFrameMailbox@@QAEJXZ
+  00c4b300 RELOCATION_MATCH PKCBufferedReader::??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+  01211ef3 RELOCATION_MATCH _global::Unwind@01211ef3
+  01214787 RELOCATION_MATCH _global::??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+  01214950 RELOCATION_MATCH _global::?GetCount@CInstanceFrameMailbox@@QAEJXZ
+  01215dbb RELOCATION_MATCH _global::Unwind@01215dbb
+  01215de3 RELOCATION_MATCH _global::??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+  01215dfe RELOCATION_MATCH _global::Unwind@01215dfe
+addr       parity           behav  name
+00c17940   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c17940   WARN SHARED_HEADER_AVAILABLE PKSerialiseCParser (engine/PKSerialiseCParser.h)
+00c17940   WARN SHARED_HEADER_AVAILABLE PKCAutoDelete (libpk/PKCAutoDelete.h)
+00c17940   WARN RELOC_NAME: ??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z -> 00c31970 labelled 'CUnprovenRecord_00c31970::CUnprovenRecord_00c31970'
+00c17940   RELOCATION_MATCH PASS   PKSerialiseLoad<CBankData>
+00c2a2e0   WARN RELOC_NAME: ??1PKCThread@@UAE@XZ -> 00c2a2d0 labelled 'CVtable_012b4148::~CVtable_012b4148'
+00c2a2e0   WARN STANDIN_LEAF ??_GPKCThread@@UAEPAXI@Z (catalog CVtable_012b4148::`scalar deleting destructor'; names another function)
+00c2a2e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c393f0   WARN STANDIN_LEAF ?GetCount@CInstanceFinalMailbox@@QAEJXZ (catalog CMailboxPort_00c393f0::HasMessage; names another function)
+00c393f0   RELOCATION_MATCH PASS   HasMessage
+00c39930   WARN STANDIN_LEAF ?GetCount@CInstanceStartMailbox@@QAEJXZ (catalog CMailboxPort_00c39930::HasMessage; names another function)
+00c39930   RELOCATION_MATCH PASS   HasMessage
+01211ee0   RELOCATION_MATCH PASS   Unwind@01211ee0
+01211efb   RELOCATION_MATCH PASS   Unwind@01211efb
+01214890   RELOCATION_MATCH PASS   Unwind@01214890
+012149b0   RELOCATION_MATCH PASS   Unwind@012149b0
+01215dc6   RELOCATION_MATCH PASS   Unwind@01215dc6
+01215dee   RELOCATION_MATCH PASS   Unwind@01215dee
+01215e06   RELOCATION_MATCH PASS   Unwind@01215e06
+
+WINS: 11
+  00c17940 RELOCATION_MATCH _global::??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z
+  00c2a2e0 RELOCATION_MATCH CVtable_012b4148::??_GPKCThread@@UAEPAXI@Z
+  00c393f0 RELOCATION_MATCH CV_StatueMasterScript::?GetCount@CInstanceFinalMailbox@@QAEJXZ
+  00c39930 RELOCATION_MATCH CV_StatueMasterScript::?GetCount@CInstanceStartMailbox@@QAEJXZ
+  01211ee0 RELOCATION_MATCH _global::Unwind@01211ee0
+  01211efb RELOCATION_MATCH _global::Unwind@01211efb
+  01214890 RELOCATION_MATCH _global::?GetCount@CInstanceFinalMailbox@@QAEJXZ
+  012149b0 RELOCATION_MATCH _global::?GetCount@CInstanceStartMailbox@@QAEJXZ
+  01215dc6 RELOCATION_MATCH _global::Unwind@01215dc6
+  01215dee RELOCATION_MATCH _global::Unwind@01215dee
+  01215e06 RELOCATION_MATCH _global::Unwind@01215e06

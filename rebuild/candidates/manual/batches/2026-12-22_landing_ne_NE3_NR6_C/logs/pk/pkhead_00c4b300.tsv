@@ -1,0 +1,12 @@
+# leaf ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??1?$PKCMailbox@USReadRequest@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L567
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1?$PKCMailbox@USReadRequest@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L587
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L588
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L589
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L590
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L591
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L592
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z

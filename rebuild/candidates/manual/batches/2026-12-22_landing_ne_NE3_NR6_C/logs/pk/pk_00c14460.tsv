@@ -1,0 +1,3 @@
+# leaf ??1?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@PAUPKCStreamRequest@@@std@@QAEXPAPAUPKCStreamRequest@@I@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_Tidy@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEXXZ

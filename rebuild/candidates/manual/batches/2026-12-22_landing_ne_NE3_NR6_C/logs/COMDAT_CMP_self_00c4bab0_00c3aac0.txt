@@ -1,0 +1,12 @@
+selection	2	2	same
+size	76	19	DIFF
+value	0	0	same
+bytes	ade6e8e642acf3af4d4cb4c11fd55e08556a35ea	e5742713235451d47af007d09de087f414a6dcb6	DIFF
+relocs	6	2	DIFF
+  reloc	+3	type 6	__ehhandler$??1PKCMailbox@@QAE@XZ
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+29	type 20	??1PKCSemaphore@@QAE@XZ
+  reloc	+38	type 20	??1PKCCriticalSection@@QAE@XZ
+  reloc	+44	type 6	__except_list
+DIFFERENT

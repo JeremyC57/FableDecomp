@@ -1,9 +1,11 @@
-// Leaf: ?ReturnZero_00c2a260@T@@QAEHXZ
-// Name: ReturnZero_00c2a260 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnZero) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0. __fastcall this=ecx.
-struct T { int ReturnZero_00c2a260(); };
-int T::ReturnZero_00c2a260() { return 0; }
+// PKCThread::ProcessNextRequest() -- the base thread has no work: returns 0
+// Leaf: ?ProcessNextRequest@PKCThread@@UAEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2A260, 3 bytes.
+// Name: descriptive (libpk has no PDB or RTTI): slot 1 of the PKCThread class table 0x012B4148; the tables of the two derived threads, 0x012B4010 and
+//   0x012B4024, hold the landed PKCWorkerThread::ProcessNextRequest 0x00C26B20 and PKCStreamWorkerThread::ProcessNextRequest 0x00C26F80 there.
+#include "libpk/PKCThread.h"
+
+long PKCThread::ProcessNextRequest()
+{
+    return 0;
+}

@@ -1,9 +1,9 @@
-// Destructor of a polymorphic class with no members to release: MSVC still
-// Leaf: ??1T@@QAE@XZ
-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
-// address is a data relocation. __fastcall this=ecx.
-struct T {
-    virtual void Method() {}
-    ~T();
-};
-T::~T() {}
+// LHA::CBank::~CBank() -- interface base destructor
+// Leaf: ??1CBank@LHA@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0E580.
+// Name: Ego_r.pdb and FableWin.pdb type records of LHA::CBank: 6 pure virtuals, then the destructor at slot 6; vftable store only.
+#include "engine/LHA_CBank.h"
+
+LHA::CBank::~CBank()
+{
+}

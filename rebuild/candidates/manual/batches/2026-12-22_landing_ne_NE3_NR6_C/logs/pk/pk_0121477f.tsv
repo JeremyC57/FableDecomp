@@ -1,0 +1,10 @@
+# leaf ??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??0CRampedParam@@QAE@XZ
+NOREAD	ADDR_CONFLICT(EQ)	00c383a0	b,c	pickany	7	7	n	n	??1CChannel@LHA@@UAE@XZ
+NOREAD	NOREAD	9cc383a0	a	pickany	7	-	n	n	??1CChannel@LHA@@UAE@XZ
+EQ	EQ	00c383b0	b,c	pickany	31	31	n	n	??_GCChannel@LHA@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CChannel@LHA@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L963
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L964
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCConstraintRepeat_00c38470@@UAEPAXI@Z

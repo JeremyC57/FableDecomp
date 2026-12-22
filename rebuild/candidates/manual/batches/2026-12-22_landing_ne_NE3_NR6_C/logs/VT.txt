@@ -1,0 +1,33 @@
+00c09770 GATE2 BAD
+00c09780 GATE2 BAD
+00c0e580 GATE2 BAD
+00c0e590 GATE2 BAD
+00c14770 GATE2 BAD
+00c14780 GATE2 BAD
+00c14f90 GATE2 OK (owner: HEAD verdict unchanged)
+00c15a40 GATE2 BAD
+00c15a50 GATE2 BAD
+00c19f60 GATE2 BAD
+00c19f70 GATE2 BAD
+00c1e050 GATE2 OK (owner: HEAD verdict unchanged)
+00c1e080 GATE2 OK (owner: HEAD verdict unchanged)
+00c1e0f0 GATE2 BAD
+00c1eaa0 GATE2 OK (owner: HEAD verdict unchanged)
+00c1eb10 GATE2 OK (owner: HEAD verdict unchanged)
+00c26c10 GATE2 OK (owner: HEAD verdict unchanged)
+00c27070 GATE2 OK (owner: HEAD verdict unchanged)
+00c2a2d0 GATE2 BAD
+00c2a2e0 GATE2 BAD
+00c383a0 GATE2 BAD
+00c383b0 GATE2 BAD
+00c38570 GATE2 BAD
+00c4b270 GATE2 OK (owner: HEAD verdict unchanged)
+00c4b300 GATE2 OK (owner: HEAD verdict unchanged)
+00c73e60 GATE2 BAD
+00c73e70 GATE2 BAD
+01211a6c GATE2 OK (owner: HEAD verdict unchanged)
+012132c8 GATE2 OK (owner: HEAD verdict unchanged)
+01213368 GATE2 OK (owner: HEAD verdict unchanged)
+0121477f GATE2 BAD
+01214787 GATE2 BAD
+01215de3 GATE2 OK (owner: HEAD verdict unchanged)

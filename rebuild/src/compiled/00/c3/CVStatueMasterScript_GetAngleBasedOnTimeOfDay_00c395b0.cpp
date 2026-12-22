@@ -1,30 +1,12 @@
-// CV_StatueMasterScript::GetAngleBasedOnTimeOfDay() -- EH-framed: guard object (ctor @ 0x00C0FFC0, dtor @ 0x00C0FFE0) around a virtual slot-2 call on the object at +0x18
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C395B0, oracle length 90 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  (EH prologue) ; sub esp,8 ; push esi ; mov esi,ecx ; push esi ; lea ecx,[esp+8] ; call CGuard::CGuard ; mov ecx,[esi+0x18] ; mov eax,[ecx] ; mov dword ptr [esp+14h],0 ; call [eax+0x8] ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+14h],-1 ; call CGuard::~CGuard ; mov ecx,[esp+0Ch] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
-// Built with C++ exceptions enabled (/EHsc). An 8-byte guard is constructed from `this`
-// @ 0x00C0FFC0, the result of virtual slot 2 of the object at +0x18 is kept in esi
-// while the guard is destroyed out of line @ 0x00C0FFE0 (state -1), then returned. Classes other
-// than the labelled one are placeholders. One of 5 bodies of this shape.
-#include "libpk/PKCProtectionInstance.h"
+// CInstanceFormatMailbox::GetCount() -- the number of waiting messages, read under the mailbox lock
+// Leaf: ?GetCount@CInstanceFormatMailbox@@QAEJXZ
+// Flags: /O2 /Oy /W3 /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C395B0.
+// Name: descriptive: CInstance::Update 0x00C38D60 calls it on the format mailbox at +0x40 before it receives; the queue behind it returns its count from slot 2.
+#include "libpk/CInstanceMailboxes.h"
 
-struct CQueried {
-    virtual void v00();
-    virtual void slot01();
-    virtual long Query();                  // slot 2
-};
-
-struct CV_StatueMasterScript {
-    unsigned char _pad[0x18];
-    CQueried* m_pObject;                   // +0x18
-    long GetAngleBasedOnTimeOfDay();
-};
-
-long CV_StatueMasterScript::GetAngleBasedOnTimeOfDay()
+long CInstanceFormatMailbox::GetCount()
 {
-    PKCProtectionInstance guard((PKCCriticalSection*)this);
-    return m_pObject->Query();
+    PKCProtectionInstance guard(&m_criticalSection);
+    return m_pQueue->GetCount();
 }

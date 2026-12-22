@@ -1,0 +1,212 @@
+addr       parity           behav  name
+00c09770   RELOCATION_MATCH PASS   SetMemberConst_00c09770
+00c0e590   WARN STANDIN_LEAF ??_GCBank@LHA@@UAEPAXI@Z (catalog CVtable_012b221c::ScalarDeletingDestructor; names another function)
+00c0e590   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c14770   RELOCATION_MATCH PASS   SetMemberConst_00c14770
+00c14f90   WARN RELOC_NAME: ?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z -> 00c14a50 labelled 'PKCDeferredBank::DeleteData'
+00c14f90   WARN RELOC_NAME: ??1CDiceController@@QAE@XZ -> 00c2be10 labelled 'CLineCountedMemoryDataOutputStream::Clear'
+00c14f90   WARN RELOC_NAME: ??1CDiceGameState@@QAE@XZ -> 00c2a9b0 labelled 'CVtable_012b1ab0::CVtable_012b1ab0'
+00c14f90   RELOCATION_MATCH PASS   ~PKCDeferredBank
+00c168b0   WARN STANDIN_LEAF ??0CIntelligentPointer_00c168b0@@QAE@PAVCThing@@@Z (catalog _unattributed::CIntelligentPointer_00c168b0; address-only name)
+00c168b0   RELOCATION_MATCH PASS   CIntelligentPointer_00c168b0
+00c19f60   RELOCATION_MATCH PASS   SetMemberConst_00c19f60
+00c1e050   RELOCATION_MATCH PASS   CMemorySample
+00c1e0c0   MATCH            PASS   IsStreamed
+00c1e6d0   RELOCATION_MATCH PASS   CSeaQuadElement
+00c1eaa0   RELOCATION_MATCH PASS   CSample
+00c1ebf0   MATCH            PASS   Remove
+00c26f00   WARN RELOC_NAME: ??1PKCThread@@UAE@XZ -> 00c2a2d0 labelled 'CVtable_012b4148::~CVtable_012b4148'
+00c26f00   RELOCATION_MATCH PASS   TailJmp__CChunkedFileChunk_00c26f00
+00c2a260   MATCH            PASS   sub_00c2a260
+00c383a0   RELOCATION_MATCH PASS   SetMemberConst_00c383a0
+00c38410   WARN STANDIN_LEAF ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ (catalog _unattributed::Register_00c38410; address-only name)
+00c38410   RELOCATION_MATCH PASS   Register_00c38410
+00c4bc20   RELOCATION_MATCH PASS   PKCMailbox
+01211a6c   RELOCATION_MATCH PASS   Unwind@01211a6c
+01212640   RELOCATION_MATCH PASS   Unwind@01212640
+01213368   RELOCATION_MATCH PASS   Unwind@01213368
+01214787   RELOCATION_MATCH PASS   Unwind@01214787
+012148f0   RELOCATION_MATCH PASS   Unwind@012148f0
+01215cb0   RELOCATION_MATCH PASS   Unwind@01215cb0
+00c1e0f0   WARN STANDIN_LEAF ??_GCMemorySample@@UAEPAXI@Z (catalog CVtable_012b33a4::`scalar deleting destructor'; names another function)
+00c1e0f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01211a7f   RELOCATION_MATCH PASS   Unwind@01211a7f
+01211aa3   RELOCATION_MATCH PASS   Unwind@01211aa3
+01212660   RELOCATION_MATCH PASS   Unwind@01212660
+012132d3   RELOCATION_MATCH PASS   Unwind@012132d3
+01213373   RELOCATION_MATCH PASS   Unwind@01213373
+
+WINS: 28
+  00c09770 RELOCATION_MATCH _global::??1CSystem@LHA@@UAE@XZ
+  00c0e590 RELOCATION_MATCH CVtable_012b221c::??_GCBank@LHA@@UAEPAXI@Z
+  00c14770 RELOCATION_MATCH _global::??1CAtmosSystem@LHA@@UAE@XZ
+  00c14f90 RELOCATION_MATCH PKCDeferredBank::??1PKCDeferredBank@@UAE@XZ
+  00c168b0 RELOCATION_MATCH _unattributed::??0CIntelligentPointer_00c168b0@@QAE@PAVCThing@@@Z
+  00c19f60 RELOCATION_MATCH _global::??1PKCFileManager@@UAE@XZ
+  00c1e050 RELOCATION_MATCH CMemorySample::??0CMemorySample@@QAE@PAVCScriptHost@@PAXIABUCAudioFormat@@@Z
+  00c1e0c0 MATCH CMemorySample::?IsStreamed@CMemorySample@@UAEJXZ
+  00c1e6d0 RELOCATION_MATCH CSeaQuadElement::??0CSeaQuadElement@@QAE@PAUCSeaQuadOwner_00c1e6d0@@PAX@Z
+  00c1eaa0 RELOCATION_MATCH CSample::??0CSample@@QAE@PAVCScriptHost@@ABUCAudioFormat@@@Z
+  00c1ebf0 MATCH CPtrArray<struct_CSample_*>::?Remove@?$CPtrArray@PAUCSample@@@@QAEXPAUCSample@@@Z
+  00c26f00 RELOCATION_MATCH _global::??1PKCStreamWorkerThread@@UAE@XZ
+  00c2a260 MATCH _gapscan::?ProcessNextRequest@PKCThread@@UAEJXZ
+  00c383a0 RELOCATION_MATCH _global::??1CChannel@LHA@@UAE@XZ
+  00c38410 RELOCATION_MATCH _unattributed::?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
+  00c4bc20 RELOCATION_MATCH _unattributed::??0PKCMailbox@@QAE@PAXJ@Z
+  01211a6c RELOCATION_MATCH _global::??1PKCDeferredBank@@UAE@XZ
+  01212640 RELOCATION_MATCH _global::??0CSeaQuadElement@@QAE@PAUCSeaQuadOwner_00c1e6d0@@PAX@Z
+  01213368 RELOCATION_MATCH _global::??0CPredicateChain_00c27070@@QAE@PAX@Z
+  01214787 RELOCATION_MATCH _global::??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+  012148f0 RELOCATION_MATCH _global::?GetCount@CInstanceFormatMailbox@@QAEJXZ
+  01215cb0 RELOCATION_MATCH _global::??1PKCMailbox@@QAE@XZ
+  00c1e0f0 RELOCATION_MATCH CVtable_012b33a4::??_GCMemorySample@@UAEPAXI@Z
+  01211a7f RELOCATION_MATCH _global::Unwind@01211a7f
+  01211aa3 RELOCATION_MATCH _global::Unwind@01211aa3
+  01212660 RELOCATION_MATCH _global::Unwind@01212660
+  012132d3 RELOCATION_MATCH _global::Unwind@012132d3
+  01213373 RELOCATION_MATCH _global::Unwind@01213373
+addr       parity           behav  name
+00c09780   WARN STANDIN_LEAF ??_GCSystem@LHA@@UAEPAXI@Z (catalog CVtable_012b1a64::ScalarDeletingDestructor; names another function)
+00c09780   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c14460   WARN STANDIN_LEAF ??1?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE@XZ (catalog _unattributed::~CBuffer_00c14460; names another function)
+00c14460   RELOCATION_MATCH PASS   ~CBuffer_00c14460
+00c14780   WARN STANDIN_LEAF ??_GCAtmosSystem@LHA@@UAEPAXI@Z (catalog CVtable_012b27e0::ScalarDeletingDestructor; names another function)
+00c14780   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c15a40   RELOCATION_MATCH PASS   SetMemberConst_00c15a40
+00c16900   WARN RELOC_NAME: ?fn_00c16800@@YIHPAURG@@@Z -> 00c16800 labelled 'CWorldMap::GetNextRegionOnRouteTo'
+00c16900   WARN STANDIN_LEAF ??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z (catalog _unattributed::CIntelligentPointer_00c16900; address-only name)
+00c16900   RELOCATION_MATCH PASS   CIntelligentPointer_00c16900
+00c19f70   WARN STANDIN_LEAF ??_GPKCFileManager@@UAEPAXI@Z (catalog CVtable_012b2fb8::ScalarDeletingDestructor; names another function)
+00c19f70   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c1e080   RELOCATION_MATCH PASS   ~CMemorySample
+00c1e0d0   MATCH            PASS   IsCompressed
+00c1e850   WARN RELOC_NAME: ?Release@CEngineScreenEffectOutlineGlow_00c1e850@@QAEXXZ -> 00c1e800 labelled 'CBlendOwner::RemoveAllBlends'
+00c1e850   WARN STANDIN_LEAF ??1CEngineScreenEffectOutlineGlow_00c1e850@@QAE@XZ (catalog CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures; address-only name)
+00c1e850   RELOCATION_MATCH PASS   FinishWithDynamicTextures
+00c1eb10   RELOCATION_MATCH PASS   ~CSample
+00c26aa0   WARN RELOC_NAME: ??1PKCThread@@UAE@XZ -> 00c2a2d0 labelled 'CVtable_012b4148::~CVtable_012b4148'
+00c26aa0   RELOCATION_MATCH PASS   TailJmp__CChunkedFileChunk_00c26aa0
+00c27070   WARN RELOC_NAME: ??0CNodeBase_00c27070@@QAE@J@Z -> 00c2a230 labelled 'CVtable_012b4148::CVtable_012b4148'
+00c27070   WARN RELOC_NAME: ?Register@CChainNode_00c27070@@QAEXXZ -> 00c2a270 labelled 'CAsyncThreadLauncher::StartThread'
+00c27070   RELOCATION_MATCH PASS   CPredicateChain_00c27070
+00c2a2d0   WARN STANDIN_LEAF ??1PKCThread@@UAE@XZ (catalog CVtable_012b4148::~CVtable_012b4148; names another function)
+00c2a2d0   RELOCATION_MATCH PASS   ~CVtable_012b4148
+00c383b0   WARN STANDIN_LEAF ??_GCChannel@LHA@@UAEPAXI@Z (catalog CVtable_012b53a0::ScalarDeletingDestructor; names another function)
+00c383b0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c38600   WARN STANDIN_LEAF ?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z (catalog CGuiControlTree::SelectNextEntryByName; address-only name)
+00c38600   RELOCATION_MATCH PASS   SelectNextEntryByName
+00c73e60   RELOCATION_MATCH PASS   SetMemberConst_00c73e60
+01211d40   RELOCATION_MATCH PASS   Unwind@01211d40
+0121264b   RELOCATION_MATCH PASS   Unwind@0121264b
+01214750   RELOCATION_MATCH PASS   Unwind@01214750
+0121479c   RELOCATION_MATCH PASS   Unwind@0121479c
+01214950   RELOCATION_MATCH PASS   Unwind@01214950
+01215de3   RELOCATION_MATCH PASS   Unwind@01215de3
+00c2a2e0   WARN RELOC_NAME: ??1PKCThread@@UAE@XZ -> 00c2a2d0 labelled 'CVtable_012b4148::~CVtable_012b4148'
+00c2a2e0   WARN STANDIN_LEAF ??_GPKCThread@@UAEPAXI@Z (catalog CVtable_012b4148::`scalar deleting destructor'; names another function)
+00c2a2e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01211a8a   RELOCATION_MATCH PASS   Unwind@01211a8a
+01211ab1   RELOCATION_MATCH PASS   Unwind@01211ab1
+0121266b   RELOCATION_MATCH PASS   Unwind@0121266b
+012132de   RELOCATION_MATCH PASS   Unwind@012132de
+0121337e   RELOCATION_MATCH PASS   Unwind@0121337e
+
+WINS: 28
+  00c09780 RELOCATION_MATCH CVtable_012b1a64::??_GCSystem@LHA@@UAEPAXI@Z
+  00c14460 RELOCATION_MATCH _unattributed::??1?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE@XZ
+  00c14780 RELOCATION_MATCH CVtable_012b27e0::??_GCAtmosSystem@LHA@@UAEPAXI@Z
+  00c15a40 RELOCATION_MATCH _global::??1CMusicSystem@LHA@@UAE@XZ
+  00c16900 RELOCATION_MATCH _unattributed::??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z
+  00c19f70 RELOCATION_MATCH CVtable_012b2fb8::??_GPKCFileManager@@UAEPAXI@Z
+  00c1e080 RELOCATION_MATCH CMemorySample::??1CMemorySample@@UAE@XZ
+  00c1e0d0 MATCH CMemorySample::?IsCompressed@CMemorySample@@UAEJXZ
+  00c1e850 RELOCATION_MATCH _unattributed::??1CEngineScreenEffectOutlineGlow_00c1e850@@QAE@XZ
+  00c1eb10 RELOCATION_MATCH CSample::??1CSample@@UAE@XZ
+  00c26aa0 RELOCATION_MATCH _global::??1PKCWorkerThread@@UAE@XZ
+  00c27070 RELOCATION_MATCH CVtable_012b4024::??0CPredicateChain_00c27070@@QAE@PAX@Z
+  00c2a2d0 RELOCATION_MATCH CVtable_012b4148::??1PKCThread@@UAE@XZ
+  00c383b0 RELOCATION_MATCH CVtable_012b53a0::??_GCChannel@LHA@@UAEPAXI@Z
+  00c38600 RELOCATION_MATCH CGuiControlTree::?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z
+  00c73e60 RELOCATION_MATCH _global::??1IAudioStream@@UAE@XZ
+  01211d40 RELOCATION_MATCH _global::??0CIntelligentPointer_00c168b0@@QAE@PAVCThing@@@Z
+  0121264b RELOCATION_MATCH _global::??0CSeaQuadElement@@QAE@PAUCSeaQuadOwner_00c1e6d0@@PAX@Z
+  01214750 RELOCATION_MATCH _global::?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
+  0121479c RELOCATION_MATCH _global::?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z
+  01214950 RELOCATION_MATCH _global::?GetCount@CInstanceFrameMailbox@@QAEJXZ
+  01215de3 RELOCATION_MATCH _global::??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+  00c2a2e0 RELOCATION_MATCH CVtable_012b4148::??_GPKCThread@@UAEPAXI@Z
+  01211a8a RELOCATION_MATCH _global::Unwind@01211a8a
+  01211ab1 RELOCATION_MATCH _global::Unwind@01211ab1
+  0121266b RELOCATION_MATCH _global::Unwind@0121266b
+  012132de RELOCATION_MATCH _global::Unwind@012132de
+  0121337e RELOCATION_MATCH _global::Unwind@0121337e
+addr       parity           behav  name
+00c0e580   RELOCATION_MATCH PASS   SetMemberConst_00c0e580
+00c14490   WARN STANDIN_LEAF ??1?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE@XZ (catalog CBuffer_00c14490::~CBuffer_00c14490; names another function)
+00c14490   RELOCATION_MATCH PASS   ~CBuffer_00c14490
+00c14a50   WARN STANDIN_LEAF ?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z (catalog PKCDeferredBank::DeleteData; names another function)
+00c14a50   RELOCATION_MATCH PASS   DeleteData
+00c15a50   WARN STANDIN_LEAF ??_GCMusicSystem@LHA@@UAEPAXI@Z (catalog CVtable_012b2a40::ScalarDeletingDestructor; names another function)
+00c15a50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c17910   WARN STANDIN_LEAF ??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ (catalog CWaypointDataOwner_00c17910::ReleaseWaypointData; names another function)
+00c17910   RELOCATION_MATCH PASS   ReleaseWaypointData
+00c1d9a0   MATCH            PASS   GetHeaderSize
+00c1e090   MATCH            PASS   CopyData
+00c1e0e0   MATCH            PASS   GetStreamPosition
+00c1ea50   MATCH            PASS   ReadIntoBuffer
+00c1eb30   RELOCATION_MATCH PASS   Grow
+00c26c10   WARN RELOC_NAME: ??0CNodeBase_00c26c10@@QAE@J@Z -> 00c2a230 labelled 'CVtable_012b4148::CVtable_012b4148'
+00c26c10   WARN RELOC_NAME: ?Register@CChainNode_00c26c10@@QAEXXZ -> 00c2a270 labelled 'CAsyncThreadLauncher::StartThread'
+00c26c10   RELOCATION_MATCH PASS   CPredicateChain_00c26c10
+00c29af0   WARN STANDIN_LEAF ??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ (catalog CBuffer_00c29af0::~CBuffer_00c29af0; names another function)
+00c29af0   RELOCATION_MATCH PASS   ~CBuffer_00c29af0
+00c2c750   WARN RELOC_NAME: ?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z -> 00c14a50 labelled 'PKCDeferredBank::DeleteData'
+00c2c750   WARN STANDIN_LEAF ?Register@CParticleProgram_00c2c750@@QAEXXZ (catalog _unattributed::Register_00c2c750; address-only name)
+00c2c750   RELOCATION_MATCH PASS   Register_00c2c750
+00c38400   MATCH            PASS   sub_00c38400
+00c4bab0   WARN STANDIN_LEAF ??1PKCMailbox@@QAE@XZ (catalog _unattributed::~CPair_00c4bab0; names another function)
+00c4bab0   RELOCATION_MATCH PASS   ~CPair_00c4bab0
+00c73e70   WARN STANDIN_LEAF ??_GIAudioStream@@UAEPAXI@Z (catalog CVtable_012beffc::ScalarDeletingDestructor; names another function)
+00c73e70   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+01211d52   RELOCATION_MATCH PASS   Unwind@01211d52
+012132c8   RELOCATION_MATCH PASS   Unwind@012132c8
+0121477f   RELOCATION_MATCH PASS   Unwind@0121477f
+01214890   RELOCATION_MATCH PASS   Unwind@01214890
+012149b0   RELOCATION_MATCH PASS   Unwind@012149b0
+01215e70   RELOCATION_MATCH PASS   Unwind@01215e70
+01211a74   RELOCATION_MATCH PASS   Unwind@01211a74
+01211a95   RELOCATION_MATCH PASS   Unwind@01211a95
+01211ab9   RELOCATION_MATCH PASS   Unwind@01211ab9
+012132c0   RELOCATION_MATCH PASS   Unwind@012132c0
+01213360   RELOCATION_MATCH PASS   Unwind@01213360
+01213940   RELOCATION_MATCH PASS   Unwind@01213940
+
+WINS: 28
+  00c0e580 RELOCATION_MATCH _global::??1CBank@LHA@@UAE@XZ
+  00c14490 RELOCATION_MATCH CBuffer_00c14490::??1?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE@XZ
+  00c14a50 RELOCATION_MATCH PKCDeferredBank::?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z
+  00c15a50 RELOCATION_MATCH CVtable_012b2a40::??_GCMusicSystem@LHA@@UAEPAXI@Z
+  00c17910 RELOCATION_MATCH CWaypointDataOwner_00c17910::??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ
+  00c1d9a0 MATCH CSample::?GetHeaderSize@CSample@@UAEJXZ
+  00c1e090 MATCH CMemorySample::?CopyData@CMemorySample@@UAEJPAX@Z
+  00c1e0e0 MATCH CSample::?GetStreamPosition@CSample@@UAEJXZ
+  00c1ea50 MATCH CSample::?ReadIntoBuffer@CSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+  00c1eb30 RELOCATION_MATCH CPtrArray<struct_CSample_*>::?Grow@?$CPtrArray@PAUCSample@@@@QAEXK@Z
+  00c26c10 RELOCATION_MATCH CVtable_012b4010::??0CPredicateChain_00c26c10@@QAE@PAX@Z
+  00c29af0 RELOCATION_MATCH CBuffer_00c29af0::??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+  00c2c750 RELOCATION_MATCH _unattributed::?Register@CParticleProgram_00c2c750@@QAEXXZ
+  00c38400 MATCH _gapscan::?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ
+  00c4bab0 RELOCATION_MATCH _unattributed::??1PKCMailbox@@QAE@XZ
+  00c73e70 RELOCATION_MATCH CVtable_012beffc::??_GIAudioStream@@UAEPAXI@Z
+  01211d52 RELOCATION_MATCH _global::??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z
+  012132c8 RELOCATION_MATCH _global::??0CPredicateChain_00c26c10@@QAE@PAX@Z
+  0121477f RELOCATION_MATCH _global::??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+  01214890 RELOCATION_MATCH _global::?GetCount@CInstanceFinalMailbox@@QAEJXZ
+  012149b0 RELOCATION_MATCH _global::?GetCount@CInstanceStartMailbox@@QAEJXZ
+  01215e70 RELOCATION_MATCH _global::??0PKCMailbox@@QAE@PAXJ@Z
+  01211a74 RELOCATION_MATCH _global::Unwind@01211a74
+  01211a95 RELOCATION_MATCH _global::Unwind@01211a95
+  01211ab9 RELOCATION_MATCH _global::Unwind@01211ab9
+  012132c0 RELOCATION_MATCH _global::Unwind@012132c0
+  01213360 RELOCATION_MATCH _global::Unwind@01213360
+  01213940 RELOCATION_MATCH _global::Unwind@01213940

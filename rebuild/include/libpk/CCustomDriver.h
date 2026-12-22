@@ -9,22 +9,7 @@ class CScriptHost;
 #ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
 struct CStreamBuffer;
 struct CSoundEventManager;
-template<class T> struct CPtrArray {
-    T* m_data;
-    unsigned long m_capacity,m_count;
-    void Grow(unsigned long);
-    void Add(T entry) {
-        if (m_capacity - m_count == 0) Grow(1);
-        m_data[m_count++] = entry;
-    }
-    long Find(T entry) {
-        long found=-1;
-        for (long i=m_count-1; i>=0 && found<0; --i)
-            if (m_data[i]==entry) found=i;
-        return found;
-    }
-    void Remove(T);
-};
+#include "libpk/CPtrArray.h"
 #endif
 struct CSample {
 #ifdef FABLE_RETAIL_STREAM_SAMPLE_BLOCKS_PASS33

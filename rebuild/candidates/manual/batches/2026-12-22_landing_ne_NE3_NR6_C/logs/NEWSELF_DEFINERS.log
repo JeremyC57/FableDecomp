@@ -1,0 +1,42 @@
+orphan check: 38 symbols to census (--symbols)
+orphan check: 35752 landed candidate objects
+orphan check: preprocessor cache 35583 hits, 169 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35729 hits, 23 compiled ($S/orphan_cache)
+  ??0PKCMailbox@@QAE@PAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CPtrArray@PAUCSample@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CPtrArray@PAVCPlaybackEntry@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCAutoDeleteArray@G@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAtmosSystem@LHA@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBank@LHA@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CChannel@LHA@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMusicSystem@LHA@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSystem@LHA@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1IAudioStream@@UAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1PKCFileManager@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1PKCMailbox@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1PKCStreamWorkerThread@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCThread@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCWorkerThread@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAtmosSystem@LHA@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCBank@LHA@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCChannel@LHA@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMemorySample@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMusicSystem@LHA@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSystem@LHA@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GIAudioStream@@UAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GPKCFileManager@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GPKCThread@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@CInstanceFinalMailbox@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@CInstanceFormatMailbox@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@CInstanceFrameMailbox@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@CInstanceStartMailbox@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessNextRequest@PKCThread@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z: 0 landed objects define or reference it, 0 not cleared

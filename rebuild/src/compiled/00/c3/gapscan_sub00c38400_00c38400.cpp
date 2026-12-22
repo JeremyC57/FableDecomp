@@ -1,16 +1,10 @@
-// Leaf: ?GetMemberAddress_00c38400@T@@QAEPAUSub@@XZ
-// Name: GetMemberAddress_00c38400 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Address-of-member accessor (`lea`) at this+0x40. __fastcall this=ecx.
-#pragma pack(push,1)
-struct Sub { int dummy; };
-struct T {
-    char pad[0x40];
-    Sub field;
-    Sub* GetMemberAddress_00c38400();
-};
-#pragma pack(pop)
-Sub* T::GetMemberAddress_00c38400() { return &this->field; }
+// CConstraintRepeat_00c38470::GetMixerConfiguration() -- the address of the flag override at +0x40
+// Leaf: ?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38400.
+// Name: descriptive: slot 2 of the class table 0x012B53B0; the slot is GetMixerConfiguration in the LHA::CChannel type records of Ego_r.pdb and FableWin.pdb. The class carries the address of its destructor.
+#include "libpk/CConstraintRepeat_00c38470.h"
+
+void* CConstraintRepeat_00c38470::GetMixerConfiguration()
+{
+    return &m_slot;
+}
