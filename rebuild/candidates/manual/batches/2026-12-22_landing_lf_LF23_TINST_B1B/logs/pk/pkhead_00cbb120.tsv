@@ -1,0 +1,3 @@
+# leaf ?Copy_PairUInt64CountedPointer_00cbb120@@YIPAUPairUInt64CountedPointer@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z  source_a=yes  
+EQ	EQ	00704580	b	pickany	72	72	n	n	??4CCountedPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	84	-	n	n	??4PairUInt64CountedPointer@@QAEAAU0@ABU0@@Z

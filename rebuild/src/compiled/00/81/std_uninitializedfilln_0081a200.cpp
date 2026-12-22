@@ -1,40 +1,120 @@
-// std::__uninitialized_fill_n(pair<EHeroMorphType, CTextureMorphEntry>* first, unsigned int n, const pair<..>& x, const __false_type&) -- copy-construct n copies of a hero-morph texture entry into raw storage at first and return first + n
-// Leaf: __uninitialized_fill_n
-// Retail: Fable.exe @ 0x0081A200, 70 bytes, `ret 8`: __fastcall (first ecx -> eax, n edx; x and the empty tag by
-// reference on the stack), returning the end pointer in eax. Call sites 0x0081A4DA, 0x0081C939, 0x0081CC91 (the
-// vector<pair<EHeroMorphType, CTextureMorphEntry> > insert/fill paths; the fill twin is 0x00819230).
-// Types (Ego_r.pdb): CTextureMorphEntry (20 bytes) = MorphType +0, TextureLayer +4, ReplacingTextureIndex +8,
-//   BankIndex +0xC, Blend +0x10; the pair is 24 bytes.
-// Shape: STLport's pair declares a copy constructor ("VC++ needs this": `pair(const pair& o) : first(o.first),
-// second(o.second)`), so the placement copy is memberwise: the key word directly, then the trivially copyable
-// CTextureMorphEntry as a 20-byte block through `lea esi,[ecx+4]` / `lea edi,[eax+4]`. The trivially copied twin
-// 0x007183E0 lacks that constructor. Null check of the placement new kept; n counts down in edx.
-#include <new>
+// struct std::pair<enum EHeroMorphType, class CTextureMorphEntry> * __fastcall std::__uninitialized_fill_n<struct std::pair<enum EHeroMorphType, class CTextureMorphEntry> *, unsigned int, struct std::pa
+// Leaf: ??$__uninitialized_fill_n@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@IU12@@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081A200; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_TINST_B1B; best evidence, one source): the retail caller 0x0081C890 () binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ??$__uninitialized_fill_n@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@IU12@@std@@YIPAU?$pair@W4EHer....
+// Model: the caller 0x0081C890's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
+inline void* operator new(unsigned int, void* where) { return where; }
+extern "C" void* __cdecl malloc(unsigned int size);
+extern "C" void __cdecl free(void* p);
 enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
 enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
-class CTextureMorphEntry { public:                     // 20 bytes
-    EHeroMorphType      MorphType;              // +0x00
-    long                TextureLayer;           // +0x04
-    long                ReplacingTextureIndex;  // +0x08
-    long                BankIndex;              // +0x0C
-    ECompositeBlendType Blend;                  // +0x10
+class CTextureMorphEntry {                            
+public:
+    EHeroMorphType      MorphType;                    
+    long                TextureLayer;                 
+    long                ReplacingTextureIndex;        
+    long                BankIndex;                    
+    ECompositeBlendType Blend;                        
 };
-struct __false_type { __false_type() {} };
 namespace std {
-template <class T1, class T2>
-struct pair {
-    T1 first;
-    T2 second;
-    pair(const pair<T1, T2>& o) : first(o.first), second(o.second) {}
-};
-template <class ForwardIter, class Size, class T>
-ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
+struct __false_type { __false_type() { } };
+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+template <class _ForwardIterator>
+inline void _Destroy(_ForwardIterator, _ForwardIterator) { }
+#pragma auto_inline(off)
+template <class _InputIter, class _ForwardIter>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+                                                                  _ForwardIter __result, const __false_type&)
 {
-    ForwardIter cur = first;
-    for (; n > 0; --n, ++cur)
-        new (cur) T(x);
-    return cur;
+    _ForwardIter __cur = __result;
+    for (; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
 }
-typedef pair<EHeroMorphType, CTextureMorphEntry> CMorphEntryPair;
-template CMorphEntryPair* __fastcall __uninitialized_fill_n(CMorphEntryPair*, unsigned int, const CMorphEntryPair&, const __false_type&);
+template <class _ForwardIter, class _Size, class _Tp>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+                                                                    const __false_type&)
+{
+    _ForwardIter __cur = __first;
+    for (; __n > 0; --__n, ++__cur)
+        _Construct(&*__cur, __x);
+    return __cur;
 }
+#pragma auto_inline(on)
+template <class _T1, class _T2> struct pair {
+    _T1 first;
+    _T2 second;
+    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+    pair(const pair& __o) : first(__o.first), second(__o.second) { }
+};
+template <class _Tp> class allocator {
+public:
+    allocator() { }
+    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+};
+template <class _Value, class _Tp, class _MaybeReboundAlloc>
+class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+public:
+    _Value _M_data;
+};
+template <class _Tp, class _Alloc> class _Vector_base {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+};
+template <class _Tp, class _Alloc = allocator<_Tp> >
+class vector : protected _Vector_base<_Tp, _Alloc> {
+public:
+    typedef _Tp* pointer;
+    typedef unsigned int size_type;
+    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+    protected:
+    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+                            bool __atend = false);
+    public:
+protected:
+    void _M_clear()
+    {
+        _Destroy(this->_M_start, this->_M_finish);
+        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+    }
+    void _M_set(pointer __s, pointer __f, pointer __e)
+    {
+        this->_M_start = __s;
+        this->_M_finish = __f;
+        this->_M_end_of_storage._M_data = __e;
+    }
+};
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+                                             size_type __fill_len, bool __atend)
+{
+    const size_type __old_size = size();
+    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+
+    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+    pointer __new_finish = __new_start;
+    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+    if (__fill_len == 1) {
+        _Construct(__new_finish, __x);
+        ++__new_finish;
+    }
+    else
+        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+    if (!__atend)
+        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+    _M_clear();
+    _M_set(__new_start, __new_finish, __new_start + __len);
+}
+typedef pair<EHeroMorphType, CTextureMorphEntry> TMorphEntry;
+}
+
+template std::pair<EHeroMorphType, CTextureMorphEntry> * __fastcall std::__uninitialized_fill_n<std::pair<EHeroMorphType, CTextureMorphEntry> *, unsigned int, std::pair<EHeroMorphType, CTextureMorphEntry> >(std::pair<EHeroMorphType, CTextureMorphEntry> *, unsigned int, std::pair<EHeroMorphType, CTextureMorphEntry> const &, std::__false_type const &);

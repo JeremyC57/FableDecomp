@@ -1,41 +1,100 @@
-// std::find<long*> -- Dinkumware `_Find`: four-way unrolled scan with a switch on the remainder (4-byte elements)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007F7970, oracle length 112 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; mov ecx,edx ; push ebx ; sub ecx,eax ; push esi ; sar ecx,4 ; test ecx,ecx ; push edi ; mov edi,[esp+10h] ; jle T ; mov esi,[edi] ; L: cmp [eax],esi ; je F ; (three more compare/advance steps) ; add eax,4 ; dec ecx ; test ecx,ecx ; jg L ; T: mov ecx,edx ; sub ecx,eax ; sar ecx,2 ; dec ecx ; je C1 ; dec ecx ; je C2 ; dec ecx ; jne D ; (case 3, 2, 1 compares) ; D: mov eax,edx ; F: pop edi ; pop esi ; pop ebx ; ret 8
-// The retail Dinkumware `find` for 4-byte scalar elements (__fastcall: first in ecx, last in
-// edx, the value by reference on the stack; `ret 8` also pops an unused tag): a loop over groups
-// of four comparisons (the value cached in a register) followed by a `switch` on the 0..3
-// remaining elements. Written out by hand because the DDK headers are a different revision.
-// One of 23 bodies of this shape.
-struct CIteratorTag { };
-
-long* __fastcall Find_007f7970(long* first, long* last, const long& value, CIteratorTag tag)
+// class CThing ** __fastcall __find<class CThing **, class CThing *>(class CThing **, class CThing **, class CThing *const &, struct random_access_iterator_tag const &)
+// Leaf: ??$__find@PAPAVCThing@@PAV1@@@YIPAPAVCThing@@PAPAV0@0ABQAV0@ABUrandom_access_iterator_tag@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007F7970; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Identity (LF23, LF23_TINST_B1B; best evidence, one source): the retail caller 0x007F7750 (CTCActivationReceptorBase::RemoveTrigger) binds this address under
+//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+//   set lists this instance (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?Find_007f7970@@YIPAJPAJ0ABJUCIteratorTag@@@Z.
+// Model: the caller 0x007F7750's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
+// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
+extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);
+class CThing;
+struct random_access_iterator_tag {
+    random_access_iterator_tag() { }
+};
+#pragma auto_inline(off)
+template <class _RandomAccessIter, class _Tp>
+__declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter first, _RandomAccessIter last, const _Tp& val,
+                                                         const random_access_iterator_tag&)    
 {
-    long count;
-    for (count = (last - first) >> 2; 0 < count; --count) {
-        if (*first == value) return first;
+    long trip_count = (last - first) >> 2;
+    for (; trip_count > 0; --trip_count) {
+        if (*first == val) return first;
         ++first;
-        if (*first == value) return first;
+        if (*first == val) return first;
         ++first;
-        if (*first == value) return first;
+        if (*first == val) return first;
         ++first;
-        if (*first == value) return first;
+        if (*first == val) return first;
         ++first;
     }
     switch (last - first) {
     case 3:
-        if (*first == value) return first;
+        if (*first == val) return first;
         ++first;
     case 2:
-        if (*first == value) return first;
+        if (*first == val) return first;
         ++first;
     case 1:
-        if (*first == value) return first;
+        if (*first == val) return first;
     case 0:
     default:
-        break;
+        return last;
     }
-    return last;
 }
+#pragma auto_inline(on)
+inline CThing** find(CThing** first, CThing** last, CThing* const& val)
+{
+    return __find(first, last, val, random_access_iterator_tag());
+}
+inline CThing** remove_copy(CThing** first, CThing** last, CThing** result, CThing* const& val)
+{
+    for (; first != last; ++first)
+        if (!(*first == val)) {
+            *result = *first;
+            ++result;
+        }
+    return result;
+}
+inline CThing** remove(CThing** first, CThing** last, CThing* const& val)
+{
+    first = find(first, last, val);
+    CThing** i = first;
+    return first == last ? first : remove_copy(++i, last, first, val);
+}
+inline CThing** __copy_trivial(CThing** first, CThing** last, CThing** result)
+{
+    return (last == first) ? result
+        : (CThing**)((char*)memmove(result, first, (const char*)last - (const char*)first) + ((const char*)last - (const char*)first));
+}
+struct CThingVector {                                            
+    CThing** _M_start;
+    CThing** _M_finish;
+    CThing** _M_end_of_storage;
+    CThing** begin() { return _M_start; }
+    CThing** end() { return _M_finish; }
+    CThing** erase(CThing** first, CThing** last)
+    {
+        CThing** i = __copy_trivial(last, _M_finish, first);
+        _M_finish = i;
+        return first;
+    }
+};
+class CTCActivationTrigger {
+public:
+    virtual void v00();
+    CThing* ParentThing;                                         
+    CThing* GetParentThing() const { return ParentThing; }       
+};
+class CTCActivationReceptorBase {
+public:
+    virtual void v00();
+    CThing*       ParentThing;                                   
+    unsigned char _pad08[4];                                     
+    bool          Activated;                                     
+    CThingVector  Triggers;                                      
+    void RemoveTrigger(CTCActivationTrigger& trigger);
+};
+
+template CThing ** __fastcall __find<CThing **, CThing *>(CThing **, CThing **, CThing *const &, random_access_iterator_tag const &);

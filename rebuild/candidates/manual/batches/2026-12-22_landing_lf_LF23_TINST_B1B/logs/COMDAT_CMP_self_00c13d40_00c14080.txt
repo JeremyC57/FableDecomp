@@ -1,0 +1,7 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	a225f58682413a883fe037fcedb59b919078cd1b	a225f58682413a883fe037fcedb59b919078cd1b	same
+relocs	1	1	same
+  reloc	+17	type 6	__imp__memmove
+IDENTICAL

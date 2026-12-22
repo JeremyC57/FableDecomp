@@ -1,0 +1,13 @@
+# leaf ?_M_insert_overflow@?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@IAEXPAVCTextureMorphEntry@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@IAEXPAVCTextureMorphEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCTextureMorphEntry@@@std@@QAEPAVCTextureMorphEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCTextureMorphEntry@@@std@@QAEXPAVCTextureMorphEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Construct@VCTextureMorphEntry@@V1@@std@@YAXPAVCTextureMorphEntry@@ABV1@@Z
+EQ	EQ	008195e0	a,b	pickany	64	64	y	y	??$__uninitialized_fill_n@PAVCTextureMorphEntry@@IV1@@std@@YIPAVCTextureMorphEntry@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCTextureMorphEntry@@@std@@YAXPAVCTextureMorphEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@IAEXXZ
+EQ	EQ	0081a650	a,b,c	pickany	68	68	y	y	??$__uninitialized_copy@PAVCTextureMorphEntry@@PAV1@@std@@YIPAVCTextureMorphEntry@@PAV1@00ABU__false_type@0@@Z

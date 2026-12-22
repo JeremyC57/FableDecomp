@@ -1,0 +1,141 @@
+addr       parity           behav  name
+007108a0   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+007108a0   WARN SHARED_HEADER_AVAILABLE CAnimSetItPriorityLessThan (engine/CAnimSetItPriorityLessThan.h)
+007108a0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+007108a0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CAnimSetItPriorityLessThan (engine/CAnimSetItPriorityLessThan.h)
+007108a0   MATCH            PASS   CopyBackward_SSortedItemPtr_007108a0
+007183e0   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+007183e0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+007183e0   MATCH            PASS   __uninitialized_fill_n
+0071ed80   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0071ed80   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0071ed80   MATCH            PASS   CopyBackward_SElement12_0071ed80
+0071f180   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0071f180   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0071f180   MATCH            PASS   UninitCopy_0071f180
+00776b60   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00776b60   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00776b60   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00776b60   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00776b60   MATCH            PASS   UninitCopy_KeyCameraRecord36_00776b60
+00776bc0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00776bc0   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00776bc0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00776bc0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00776bc0   MATCH            PASS   __uninitialized_fill_n
+007789d0   WARN SHARED_HEADER_AVAILABLE CTCFamilyMember (engine/CTCFamilyMember.h)
+007789d0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCFamilyMember (engine/CTCFamilyMember.h)
+007789d0   MATCH            PASS   Find_007789d0
+0077e2e0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00786de0   WARN SHARED_HEADER_AVAILABLE CTCSkeletalMorph (engine/CTCSkeletalMorph.h)
+00786de0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCSkeletalMorph (engine/CTCSkeletalMorph.h)
+00786de0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+007dc890   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCardBase (engine/CTCTavernGameCardBase.h)
+007dc890   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCardBlackjack (engine/CTCTavernGameCardBlackjack.h)
+007dc890   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCTavernGameCardBase (engine/CTCTavernGameCardBase.h)
+007dc890   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCTavernGameCardBlackjack (engine/CTCTavernGameCardBlackjack.h)
+007dc890   WARN STANDIN_LEAF ??1?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAE@XZ (catalog std::vector<std::vector<CCard *, std::allocator<CCard *>>, std::allocator<std::vector<CCard *, std::allocator<CCard *>>>>::~vector; names another function)
+007dc890   RELOCATION_MATCH PASS   ~vector
+007f37e0   WARN SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
+007f37e0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCLightningNode (engine/CTCLightningNode.h)
+007f37e0   WARN STANDIN_LEAF ??$__uninitialized_copy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@PAV1@00ABU__false_type@0@@Z (catalog std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>; names another function)
+007f37e0   MATCH            PASS   pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+007f7970   WARN SHARED_HEADER_AVAILABLE CTCActivationTrigger (engine/CTCActivationTrigger.h)
+007f7970   WARN SHARED_HEADER_AVAILABLE CTCActivationReceptorBase (engine/CTCActivationReceptorBase.h)
+007f7970   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCActivationTrigger (engine/CTCActivationTrigger.h)
+007f7970   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CTCActivationReceptorBase (engine/CTCActivationReceptorBase.h)
+007f7970   MATCH            PASS   Find_007f7970
+00818180   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00818180   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00818180   MATCH            PASS   __uninitialized_copy
+008181e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008181e0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008181e0   MATCH            PASS   UninitFillN_TwoPointerRecord_008181e0
+00819280   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00819280   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00819280   MATCH            PASS   CEntry>>
+008192b0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008192b0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008192b0   MATCH            PASS   CEntry>>
+00819390   MATCH            PASS   Copy_SElement24_00819390
+00819c30   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00819c30   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00819c30   WARN STANDIN_LEAF ??$__push_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@HU12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@HHU10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z (catalog std::_Push_heap; names another function)
+00819c30   MATCH            PASS   _Push_heap
+0081a1b0   MATCH            PASS   UninitCopy_CMorphEntryPair_0081a1b0
+0081a200   MATCH            PASS   __uninitialized_fill_n
+0081c270   RELOCATION_MATCH PASS   _M_insert_overflow
+0086a3f0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0086a3f0   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a3f0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0086a3f0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a3f0   MATCH            PASS   CSkeletalMorph>>
+0086a4f0   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a4f0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a4f0   MATCH            PASS   CTextureMorph>>
+0086a530   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a530   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a530   MATCH            PASS   Copy_SElement12_0086a530
+0086a5c0   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a5c0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a5c0   MATCH            PASS   CopyBackward_SElement12_0086a5c0
+0086a770   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a770   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086a770   WARN STANDIN_LEAF ??$__push_heap@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@HU12@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@HHU10@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@Z (catalog std::_Push_heap; names another function)
+0086a770   MATCH            PASS   _Push_heap
+0086abf0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0086abf0   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086abf0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0086abf0   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086abf0   MATCH            PASS   UninitCopy_PairLongRecord12_0086abf0
+0086ef60   WARN SHARED_HEADER_AVAILABLE CExpressionSet (engine/CExpressionSet.h)
+0086ef60   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CExpressionSet (engine/CExpressionSet.h)
+0086ef60   MATCH            PASS   CEntry>>
+0088ac20   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00c13d40   RELOCATION_MATCH PASS   copy_backward
+00c13d70   RELOCATION_MATCH PASS   copy_backward
+00c13ec0   RELOCATION_MATCH PASS   _Ucopy
+00c13ef0   RELOCATION_MATCH PASS   _Ucopy
+00c13fc0   MATCH            PASS   _Ufill
+00c13ff0   MATCH            PASS   _Ufill
+00cdb640   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00cdb640   CLEANUP_EXCEPTION SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00cdb640   RELOCATION_MATCH PASS   __destroy_aux
+
+WINS: 36
+  007108a0 MATCH _global::??$copy_backward@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@PAU12@@std@@YIPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@PAU10@00@Z
+  007183e0 MATCH std::??$__uninitialized_fill_n@PAVCCameraTag@CSubtitledMessage@@IV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@IABV12@ABU__false_type@@@Z
+  0071ed80 MATCH _global::??$__copy_backward@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@PAU12@H@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0071f180 MATCH _global::??$__uninitialized_copy@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@PAU12@@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@00ABU__false_type@0@@Z
+  00776b60 MATCH _global::??$__uninitialized_copy@PAUGoodsPlace@CTCShop@@PAU12@@std@@YIPAUGoodsPlace@CTCShop@@PAU12@00ABU__false_type@0@@Z
+  00776bc0 MATCH std::??$__uninitialized_fill_n@PAUGoodsPlace@CTCShop@@IU12@@std@@YIPAUGoodsPlace@CTCShop@@PAU12@IABU12@ABU__false_type@0@@Z
+  007789d0 MATCH _global::??$__find@PBQBVCThing@@PBV1@@std@@YIPBQBVCThing@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z
+  0077e2e0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VC3DVector@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VC3DVector@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  00786de0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCSkeletalMorph@CTCSkeletalMorph@@IV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@IABV12@ABU__false_type@0@@Z
+  007dc890 RELOCATION_MATCH CRetailVector_SBufferEntry12::??1?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAE@XZ
+  007f37e0 MATCH _Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::??$__uninitialized_copy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@PAV1@00ABU__false_type@0@@Z
+  007f7970 MATCH _global::??$__find@PAPAVCThing@@PAV1@@@YIPAPAVCThing@@PAPAV0@0ABQAV0@ABUrandom_access_iterator_tag@@@Z
+  00818180 MATCH std::??$__uninitialized_copy@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@PAU12@@std@@YIPAU?$pair@VCHitLocation@NHitLocations@@J@0@PAU10@00ABU__false_type@0@@Z
+  008181e0 MATCH _global::??$__uninitialized_fill_n@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@IU12@@std@@YIPAU?$pair@VCHitLocation@NHitLocations@@J@0@PAU10@IABU10@ABU__false_type@0@@Z
+  00819280 MATCH std::??$fill@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0ABU10@@Z
+  008192b0 MATCH std::??$fill@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0ABU10@@Z
+  00819390 MATCH _global::??$__copy@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@PAU12@H@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00819c30 MATCH std::??$__push_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@HU12@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@HHU10@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z
+  0081a1b0 MATCH _global::??$__uninitialized_copy@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@PAU12@@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@00ABU__false_type@0@@Z
+  0081a200 MATCH std::??$__uninitialized_fill_n@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@IU12@@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  0081c270 RELOCATION_MATCH vector::?_M_insert_overflow@?$vector@VCTextureMorphEntry@@V?$allocator@VCTextureMorphEntry@@@std@@@std@@IAEXPAVCTextureMorphEntry@@ABV3@ABU__false_type@2@I_N@Z
+  0086a3f0 MATCH std::??$fill@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0ABU10@@Z
+  0086a4f0 MATCH std::??$fill@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@U12@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0ABU10@@Z
+  0086a530 MATCH _global::??$__copy@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@PAU12@H@std@@YIPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0086a5c0 MATCH _global::??$__copy_backward@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@PAU12@H@std@@YIPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0086a770 MATCH std::??$__push_heap@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@HU12@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@HHU10@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@Z
+  0086abf0 MATCH _global::??$__uninitialized_copy@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PAU10@00ABU__false_type@0@@Z
+  0086ef60 MATCH std::??$fill@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0ABU10@@Z
+  0088ac20 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVC3DSkeletalBoneMorph@@IV1@@std@@YIPAVC3DSkeletalBoneMorph@@PAV1@IABV1@ABU__false_type@0@@Z
+  00c13d40 RELOCATION_MATCH std::??$copy_backward@PAPAUPKCStreamRequest@@PAPAU1@@std@@YIPAPAUPKCStreamRequest@@PAPAU1@00@Z
+  00c13d70 RELOCATION_MATCH std::??$copy_backward@PAPAUPKCRequest@@PAPAU1@@std@@YIPAPAUPKCRequest@@PAPAU1@00@Z
+  00c13ec0 RELOCATION_MATCH CVector4_00c13ec0::?_Ucopy@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@00@Z
+  00c13ef0 RELOCATION_MATCH CVector4_00c13ef0::?_Ucopy@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@00@Z
+  00c13fc0 MATCH std::vector<CUnprovenFillWord_00C13FC0>::?_Ufill@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@IABQAU3@@Z
+  00c13ff0 MATCH std::vector<CUnprovenFillWord_00C13FF0>::?_Ufill@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@IABQAU3@@Z
+  00cdb640 RELOCATION_MATCH std::??$__destroy_aux@PAUTeleportData@CQ_BountyHuntScript@NScript@@@std@@YIXPAUTeleportData@CQ_BountyHuntScript@NScript@@0ABU__false_type@0@@Z

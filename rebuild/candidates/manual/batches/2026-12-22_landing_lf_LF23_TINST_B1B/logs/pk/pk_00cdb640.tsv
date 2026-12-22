@@ -1,0 +1,4 @@
+# leaf ??$__destroy_aux@PAUTeleportData@CQ_BountyHuntScript@NScript@@@std@@YIXPAUTeleportData@CQ_BountyHuntScript@NScript@@0ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00cd4550	b	pickany	35	35	n	n	??1TeleportData@CQ_BountyHuntScript@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??_GTeleportData@CQ_BountyHuntScript@NScript@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$_Destroy@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@YAXPAUTeleportData@CQ_BountyHuntScript@NScript@@@Z

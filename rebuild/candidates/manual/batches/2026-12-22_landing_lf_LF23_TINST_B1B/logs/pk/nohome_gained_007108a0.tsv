@@ -1,0 +1,5 @@
+??$__copy_backward@PBU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@PAU12@H@std@@YAPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward_aux@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@std@@YAPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@PBU10@0PAU10@ABU__true_type@@@Z
+??$__copy_backward_ptrs@PBU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@PAU12@@std@@YAPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@PBU10@0PAU10@ABU__false_type@@@Z
+??0__false_type@@QAE@XZ
+??0__true_type@@QAE@XZ

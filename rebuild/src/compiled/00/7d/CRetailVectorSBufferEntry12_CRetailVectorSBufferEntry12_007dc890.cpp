@@ -1,34 +1,78 @@
-// CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12() -- destroy each 12-byte element (free its buffer when set), then free the element array
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007DC890, oracle length 57 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov ebx,ecx ; mov esi,[ebx] ; push edi ; mov edi,[ebx+4] ; cmp esi,edi ; je F ; L: mov eax,[esi] ; test eax,eax ; je N ; push eax ; call free ; add esp,4 ; N: add esi,0xc ; cmp esi,edi ; jne L ; F: mov ebx,[ebx] ; test ebx,ebx ; je R ; push ebx ; call free ; add esp,4 ; R: pop edi ; pop esi ; pop ebx ; ret
-// Destructor of a retail vector {first, last, end} of 12-byte entries whose first member is a
-// malloc'd buffer: every element's inline destructor frees its buffer (free @ 0x00BFEA14,
-// null-checked), then the element array itself is freed. `last` is cached in a named local
-// because the loop body calls. The manifest label (`Vector_DeleteAllElements_Impl`) is
-// propagated; the classes are named by shape. One of 13 bodies.
+// public: __thiscall std::vector<class std::vector<class CCard *, class std::allocator<class CCard *>>, class std::allocator<class std::vector<class CCard *, class std::allocator<class CCard *>>>>::~vec
+// Leaf: ??1?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007DC890; RELOCATION_MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+// Name (PDB, pdb): the retail caller 0x007DCA90 (CTCTavernGameCardBlackjack::~CTCTavernGameCardBlackjack) binds this address under this spelling (census) and the
+//   tracker's PDB name set spells it so.
+//   Was the stand-in spelling ??1CRetailVector_SBufferEntry12@@QAE@XZ.
+// Model: the caller 0x007DCA90's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 1fd7b7119d).
+// Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
 extern "C" void __cdecl free(void* block);
-
-struct SBufferEntry12 {
-    void* m_pBuffer;                       // +0
-    unsigned char _rest[0x8];
-    ~SBufferEntry12() { if (m_pBuffer) free(m_pBuffer); }
+class CCard;
+class CThing;
+namespace std {
+template <class _Tp> class allocator {
+public:
+    allocator() { }
+    allocator(const allocator&) { }
+    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
 };
-
-struct CRetailVector_SBufferEntry12 {
-    SBufferEntry12* first;
-    SBufferEntry12* last;
-    SBufferEntry12* end;
-    ~CRetailVector_SBufferEntry12();
+template <class _Value, class _Tp, class _MaybeReboundAlloc>
+class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+public:
+    _Value _M_data;
 };
-
-CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12()
+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
 {
-    SBufferEntry12* l = last;
-    for (SBufferEntry12* p = first; p != l; ++p)
-        p->~SBufferEntry12();
-    if (first)
-        free(first);
+    for (; __first != __last; ++__first)
+        _Destroy(&*__first);
 }
+template <class _Tp, class _Alloc> class _Vector_base {
+public:
+    typedef _Alloc allocator_type;
+    ~_Vector_base() {
+        if (_M_start != 0)
+            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+    }
+protected:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _STLP_alloc_proxy<_Tp*, _Tp, allocator_type> _M_end_of_storage;
+};
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+public:
+    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+};
+}
+class CTCTavernGameCardBase {                             
+public:
+    virtual ~CTCTavernGameCardBase();                     
+    unsigned char _base[0x314];
+};
+enum EBlackjackWinStates { BLACKJACK_WIN_STATE_NONE = 0 };
+class CTCTavernGameCardBlackjack : public CTCTavernGameCardBase {    
+public:
+    std::vector<CCard*> DealersCards;                     
+    std::vector<std::vector<CCard*> > PlayersCards;       
+    std::vector<long> Bets;                               
+    std::vector<CCard*>* CurrentPlayerCards;              
+    std::vector<CCard*>* CurrentDealingCards;
+    CCard* NewlyDealtCard;
+    float MostMoneyWon;
+    float MoneyWonThisSitting;
+    long Answer;
+    long CurrentPlayerCardsIndex;
+    long CurrentDealingCardsIndex;
+    long CurrentPackCardIndex;
+    float CurrentBet;
+    EBlackjackWinStates WinState;
+    bool HasPlayerSplit;
+    bool HasPlayerFinishedRound;
+    bool HasDealerStartedTakingCards;
+    long AmountWonThisRound;
+    long NumHandsWonThisRound;
+    bool Doubled;
+};
+
+template  std::vector<std::vector<CCard *, std::allocator<CCard *> >, std::allocator<std::vector<CCard *, std::allocator<CCard *> > > >::~vector<std::vector<CCard *, std::allocator<CCard *> >, std::allocator<std::vector<CCard *, std::allocator<CCard *> > > >();
