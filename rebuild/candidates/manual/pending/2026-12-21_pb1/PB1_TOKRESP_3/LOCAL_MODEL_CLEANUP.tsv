@@ -1,0 +1,4 @@
+address	class	header
+006d5ac0	CThingAICreature	engine/CThingAICreature.h
+0070d510	CAnimateThing	engine/CAnimateThing.h
+008fcf30	CAIStateGroupBase	engine/CAIStateGroupBase.h

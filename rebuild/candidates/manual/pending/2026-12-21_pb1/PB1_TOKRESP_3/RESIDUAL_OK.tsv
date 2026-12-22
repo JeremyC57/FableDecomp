@@ -1,0 +1,4 @@
+symbol	reason
+?Run@T@@QAEXXZ	respell_batch: the text census greps `T::Run`, which also matches 56 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006D5AC0
+?Destroy@Pair@@QAEXXZ	respell_batch: the text census greps `Pair::Destroy`, which also matches 30 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0070D510
+?Run@T@@QAEXXZ	respell_batch: the text census greps `T::Run`, which also matches 56 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008FCF30
