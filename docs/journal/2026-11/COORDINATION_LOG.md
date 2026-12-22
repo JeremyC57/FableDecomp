@@ -2951,3 +2951,7 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_33, 20 rows, 17 tracker moves, no Option S. Full gate PASS at 639fa7b5f8, kit_tests 20 rows, 0 not PASS; step 6b counts 6 definers, 6 identical.
   B's separate review: 20 of 20 rows recompiled, no differing copy.
   Please look at: 0x006153C0 goes from split_unknown to split_fixable and stays open; B still has to decide between ~list and ~_List_base for it. 0x008E3EB0 does not move yet, because 0x008DDD70 was taken out and still binds its stand-in name.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_STRONG_21, 17 rows, 16 tracker moves, no header edit, no Option S. Full gate PASS at c53b176674, kit_tests 17 rows, 0 not PASS; step 6b counts 17 definers, 17 identical.
+  B's separate review: 17 of 17 rows recompiled. Differing pick-any copies: five in 0x007BDD77 and one in 0x00580194, all six there at HEAD too (README, "Differing copies").
+  Please look at: 0x007BE7EA and 0x00A6B620 turn from strong to pick-any; four rows get real self names (0x007E1EB0, 0x0057ADB8, 0x007BD2A7, 0x00A6AAA0, each in both PDBs).
