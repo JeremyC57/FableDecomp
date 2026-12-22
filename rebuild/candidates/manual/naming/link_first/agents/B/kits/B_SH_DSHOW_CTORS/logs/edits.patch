@@ -1,0 +1,919 @@
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_FindTeleportsForActiveRegion_005fd1d0.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_FindTeleportsForActiveRegion_005fd1d0.cpp
+index 2c14d61813..c22e2ce37e 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_FindTeleportsForActiveRegion_005fd1d0.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_FindTeleportsForActiveRegion_005fd1d0.cpp
+@@ -12,218 +12,76 @@
+ // Layout: local view -- CTCInventoryMap teleport positions vector<C2DCoordI> +0x1E8 (12 bytes), ActiveRegionIndex +0x238
+ //   (landed sibling FindQuestsForActiveRegion 0x005FD0F0); CWorld +0x20 thing search tools (engine/CWorld.h); CRegion's
+ //   linked-map vector<long> +0x00; teleporter component (0xDD) enabled flag +0x10.
++// B_SH_DSHOW_CTORS (2026-12-22): the thing-search and vector calls go through the shared headers and have their own names.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CREGION
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_CTCINVENTORYMAP_FINDTELEPORTS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CCLASSFACTORY_TYPEACCESSORS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTHINGMARKER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY
++#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CTHINGMANAGER
++#define FABLE_RETAIL_CTHINGMANAGER_FILLRENDERLISTS
++#define FABLE_RETAIL_CTCINVENTORYMAP_FINDTELEPORTSFORACTIVEREGION
++#define FABLE_RETAIL_CWORLDMAP_CONVERTCOORDSTOLOCALBLOCK
++#include "engine/CTCInventoryMap.h"
++#include "engine/CThing.h"
++#include "engine/CWorld.h"
++#include "engine/CWorldMap.h"
++#include "engine/CRegion.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/CThingFilter_HasTC.h"
++#include "engine/CThingFilter_InMap.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CTCTeleporter.h"
+ #include "fable_compiler.h"
+-#include <new>
+-struct __false_type { __false_type() { } };
+-#include "engine/C3DVector.h"
+-struct CCoordVector {                              // std::vector<C2DCoordI> (12 bytes)
+-    C2DCoordI* _M_start;
+-    C2DCoordI* _M_finish;
+-    C2DCoordI* _M_end_of_storage;
+-    C2DCoordI* begin() { return _M_start; }
+-    C2DCoordI* end() { return _M_finish; }
+-    static C2DCoordI* copy(C2DCoordI* first, C2DCoordI* last, C2DCoordI* result)
+-    {
+-        for (long n = last - first; n > 0; --n) {
+-            *result = *first;
+-            ++first;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    C2DCoordI* erase(C2DCoordI* first, C2DCoordI* last)
+-    {
+-        C2DCoordI* i = copy(last, _M_finish, first);
+-        _M_finish = i;
+-        return first;
+-    }
+-    void clear() { erase(begin(), end()); }
+-    void _M_insert_overflow(C2DCoordI* position, const C2DCoordI& x, const __false_type& tag, unsigned long n, bool atEnd);   // 0x00618550
+-    void push_back(const C2DCoordI& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) C2DCoordI(x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
+-    }
+-};
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-template <class T>
+-struct _List_node {
+-    _List_node* _M_next;
+-    _List_node* _M_prev;
+-    T           _M_data;
+-};
+-template <class T>
+-struct _STLP_alloc_proxy {
+-    _List_node<T>* _M_data;
+-    _STLP_alloc_proxy(_List_node<T>* p) : _M_data(p) {}
+-};
+-template <class T>
+-struct list {
+-    typedef _List_node<T> _Node;
+-    _STLP_alloc_proxy<T> _M_node;
+-    list() : _M_node(0)
+-    {
+-        _Node* node = (_Node*)malloc(sizeof(_Node));
+-        node->_M_next = node;
+-        node->_M_prev = node;
+-        _M_node._M_data = node;
+-    }
+-    ~list()
+-    {
+-        clear();
+-        free(_M_node._M_data);
+-    }
+-    void clear()
+-    {
+-        _Node* cur = _M_node._M_data->_M_next;
+-        while (cur != _M_node._M_data) {
+-            _Node* tmp = cur;
+-            cur = cur->_M_next;
+-            free(tmp);
+-        }
+-        _M_node._M_data->_M_next = _M_node._M_data;
+-        _M_node._M_data->_M_prev = _M_node._M_data;
+-    }
+-    void push_back(const T& x)
+-    {
+-        _Node* tmp = (_Node*)malloc(sizeof(_Node));
+-        tmp->_M_data = x;
+-        _Node* n = _M_node._M_data;
+-        _Node* p = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = p;
+-        p->_M_next = tmp;
+-        n->_M_prev = tmp;
+-    }
+-};
++#include "engine/CThingManager.h"
++#include "engine/CThingMarker.h"
++
+ 
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CThing {
+-public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];                   // +0x20 bitset of interface types
+-    CInterfaceMap m_interfaces;                       // +0x44
+-    const C3DVector& GetPos() const;             // 0x004C73D0
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+-    FABLE_FORCEINLINE CTCBase* GetTC(long kind) const
+-    {
+-        long key = kind;
+-        const CInterfaceMap* map = &m_interfaces;
+-        const CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)key);
+-        const CInterfaceMap::value_type* end = map->end();
+-        return (it == end || kind < it->first ? end : it)->second;
+-    }
+-    template<class T> FABLE_FORCEINLINE T* PeekTC(long kind) const
+-    {
+-        T* out;
+-        if (HasTC(kind))
+-            out = (T*)GetTC(kind);
+-        return out;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long kind) const
+-    {
+-        if (HasTC(kind)) {
+-            long key = kind;
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)key);
+-            *out = (T*)((it == map->end() || kind < it->first) ? map->end() : it)->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CTCTeleporter { public:
+-    unsigned char _pad00[0x10];
+-    bool Enabled;                                     // +0x10
+-};
+-class CRegion { public:
+-    long* LinkedMapsStart;                            // +0x00 vector<long>
+-    long* LinkedMapsFinish;
+-    long* LinkedMapsEnd;
+-    unsigned long size() const { return LinkedMapsFinish - LinkedMapsStart; }
+-};
+-class CWorldMap { public:
+-    C2DCoordI ConvertWorldMapCoordsToLocalCoords(long map, const C2DCoordI& pos) const;   // 0x004FC3C0
+-public:
+-    const CRegion& GetRegion(long) const;   // 0x004FC180
+-};
+-class CThingFilter_HasTC { public:
+-    long m_type;
+-    CThingFilter_HasTC(long type) : m_type(type) { }
+-};
+-class CThingFilter_InMap { public:
+-    const CWorldMap* m_worldMap;
+-    long m_map;
+-    CThingFilter_InMap(const CWorldMap& worldMap, long map) : m_worldMap(&worldMap), m_map(map) { }
+-};
+-struct CFilter_Bind2 {                                // CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>
+-    const CThingFilter_HasTC* m_first;
+-    const CThingFilter_InMap* m_second;
+-    CFilter_Bind2(const CThingFilter_HasTC& first, const CThingFilter_InMap& second) : m_first(&first), m_second(&second) { }
+-};
+-inline CFilter_Bind2 operator&&(const CThingFilter_HasTC& a, const CThingFilter_InMap& b) { return CFilter_Bind2(a, b); }
+-CThing* PeekSearchCandidate();
+-class CThingSearchTools { public:
+-    void GetAllThings(const CFilter_Bind2& filter, list<CThing*>& out);   // 0x00617780
+-};
+-#pragma auto_inline(off)
+-// Same-TU stand-in for GetAllThings<CThing, list, CFilter_Bind2<HasTC, InMap>> 0x00617780: it appends through the out
+-// list without writing or keeping its node word (retail keeps the list's node in esi and reuses the list's slot).
+-void CThingSearchTools::GetAllThings(const CFilter_Bind2& filter, list<CThing*>& out)
+-{
+-    CThing* thing = PeekSearchCandidate();
+-    if (thing && filter.m_first->m_type)
+-        out.push_back(thing);
+-}
+-#pragma auto_inline(on)
+-class CWorld { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual CWorldMap* GetWorldMap();                 // slot 12
+-    virtual const CWorldMap* PeekWorldMap() const;    // slot 13 (+0x34) (FableWin.pdb: const)
+-    unsigned char _pad04[0x20 - 0x04];
+-    CThingSearchTools* PThingSearchTools;             // +0x20
+-    void GetAllThings(const CFilter_Bind2& filter, list<CThing*>& out) const { PThingSearchTools->GetAllThings(filter, out); }
+-};
+-class CTCBase { protected:
+-    const CWorld& PeekWorld() const;   // 0x00686A80 (Ego_r.pdb CTCBase, protected)
+-};
+-class CTCInventoryMap : public CTCBase { public:
+-    unsigned char _pad00[0x1e8];
+-    CCoordVector  ActiveRegionTeleportPositions;      // +0x1e8
+-    unsigned char _pad1f4[0x238 - 0x1f4];
+-    long          ActiveRegionIndex;                  // +0x238
+-    private:
+-    void FindTeleportsForActiveRegion();
+-    public:
+-};
+ void CTCInventoryMap::FindTeleportsForActiveRegion()
+ {
+     ActiveRegionTeleportPositions.clear();
+     if (ActiveRegionIndex > 0) {
+-        const CWorldMap* worldMap = PeekWorld().PeekWorldMap();
+-        const CRegion& region = PeekWorld().PeekWorldMap()->GetRegion(ActiveRegionIndex);
+-        for (unsigned long i = 0; i < region.size(); ++i) {
+-            list<CThing*> things;
+-            PeekWorld().GetAllThings(CThingFilter_HasTC(0xdd) && CThingFilter_InMap(*worldMap, region.LinkedMapsStart[i]), things);
+-            for (_List_node<CThing*>* node = things._M_node._M_data->_M_next; node != things._M_node._M_data; node = node->_M_next) {
+-                CThing* thing = node->_M_data;
+-                CTCTeleporter* teleporter = thing->PeekTC<CTCTeleporter>(0xdd);
+-                if (teleporter->Enabled) {
+-                    const C3DVector& pos = thing->GetPos();
++        const CWorldMap& world_map = PeekWorld().PeekWorldMap();
++        const CRegion& region = PeekWorld().PeekWorldMap().GetRegion(ActiveRegionIndex);
++        for (unsigned long i = 0; i < region.GetMaps().size(); ++i) {
++            std::list<const CThingMarker*> markers;
++            PeekWorld().PeekThingSearchTools().GetAllLeafThings<CThingMarker>(
++                GFFilter_Bind2(CThingFilter_HasTC(TCI_TELEPORTER), CThingFilter_InMap(world_map, region.GetMaps()[i])), markers);
++            for (std::list<const CThingMarker*>::iterator it = markers.begin(); it != markers.end(); ++it) {
++                const CTCTeleporter* teleporter;
++                (*it)->PeekTC(&teleporter);
++                if (teleporter->IsActive()) {
++                    const C3DVector& pos = (*it)->GetPos();
+                     C2DCoordI coord((long)pos.X, (long)pos.Y);
+-                    C2DCoordI local = worldMap->ConvertWorldMapCoordsToLocalCoords(region.LinkedMapsStart[i], coord);
++                    C2DCoordI local = world_map.ConvertWorldMapCoordsToLocalCoords(region.GetMaps()[i], coord);
+                     ActiveRegionTeleportPositions.push_back(local);
+                 }
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
++template void CThingSearchTools::GetAllLeafThings<CThingMarker, std::list<const CThingMarker*>, CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap> >(const CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>& filter,std::list<const CThingMarker*>& result) const;
++
++inline __declspec(noinline) const std::list<CClass*>& CThingSearchTools::PeekTypeList(long type) const
++{
++    return ThingManager.GetTypeList(static_cast<unsigned char>(type));
++}
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetFollowingEntityList_008a80f0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetFollowingEntityList_008a80f0.cpp
+index 97f979971a..7fda71cc99 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetFollowingEntityList_008a80f0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetFollowingEntityList_008a80f0.cpp
+@@ -18,26 +18,21 @@ extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ #include "engine/CCountedPointer.h"
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++// B_SH_DSHOW_CTORS (2026-12-22): the parameters are const CScriptThing& and vector<CScriptThing>&, as in both PDBs; std::__find is called by its own name.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_EQUAL
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
+ #include "engine/CScriptThing.h"
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::CScriptThing() {}
+ inline CScriptThing::~CScriptThing() {}
+ inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+-struct __false_type { __false_type() {} };
+-struct CScriptThingVector {                             // STLport vector<CScriptThing> (12-byte elements)
+-    CScriptThing* _M_start;
+-    CScriptThing* _M_finish;
+-    CScriptThing* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    void reserve(unsigned long n);                      // 0x008ACD30
+-    void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
+-                            unsigned long fill_len, bool atend);   // 0x008AD5F0
+-    CScriptThing* begin() { return _M_start; }
+-    CScriptThing* end() { return _M_finish; }
+-    void push_back(const CScriptThing& x);              // 0x008ADF90 (out of line here)
+-};
+ class CThing;
+ struct CThingVector {                                   // STLport vector<CThing*> (malloc allocator)
+     CThing** _M_start;
+@@ -48,29 +43,6 @@ struct CThingVector {                                   // STLport vector<CThing
+     bool empty() const { return _M_start == _M_finish; }
+     unsigned long size() const { return _M_finish - _M_start; }
+ };
+-struct input_iterator_tag {};                          // the STLport tag hierarchy (non-aggregate: no zero store)
+-struct forward_iterator_tag : public input_iterator_tag {};
+-struct bidirectional_iterator_tag : public forward_iterator_tag {};
+-struct random_access_iterator_tag : public bidirectional_iterator_tag {};
+-CScriptThing* __fastcall __find(CScriptThing* first, CScriptThing* last, const CScriptThing& val,
+-                                const random_access_iterator_tag&);   // 0x008AB5D0
+-bool __fastcall SameScriptThing_s7(const void* a, const void* b);   // stand-in: CScriptThing equality on the imp data
+-#pragma auto_inline(off)
+-// Same-TU body of the STLport random-access __find instantiation 0x008AB5D0: walks the range comparing each element
+-// with the value read through its const reference; the empty tag is never touched.
+-__declspec(noinline) CScriptThing* __fastcall __find(CScriptThing* first, CScriptThing* last, const CScriptThing& val,
+-                                                     const random_access_iterator_tag&)
+-{
+-    for (; first != last; ++first)
+-        if (SameScriptThing_s7(first->PImp.Data, val.PImp.Data))
+-            return first;
+-    return last;
+-}
+-#pragma auto_inline(on)
+-inline CScriptThing* find(CScriptThing* first, CScriptThing* last, const CScriptThing& val)
+-{
+-    return __find(first, last, val, random_access_iterator_tag());
+-}
+ struct CTCBase_Retail;
+ class CTCBase;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+@@ -94,30 +66,25 @@ class CThing { public:
+     CScriptThing GetScriptThing() const;                      // 0x004C7E50
+ };
+ struct CTCFollowed_Retail { void GetFollowers(CThingVector& out); };   // 0x006D5850
+-struct CScriptThingRef {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010();
+-    virtual CThing* GetThing() const;        // slot 11 (+0x2c)
+-};
+ class CGameScriptInterface { public:
+-    virtual bool GetFollowingEntityList(const CScriptThingRef& leader, CScriptThingVector& followers) const;
++    virtual bool GetFollowingEntityList(const CScriptThing& leader, std::vector<CScriptThing>& followers) const;
+ };
+ 
+-bool CGameScriptInterface::GetFollowingEntityList(const CScriptThingRef& leader, CScriptThingVector& followers) const
++bool CGameScriptInterface::GetFollowingEntityList(const CScriptThing& leader, std::vector<CScriptThing>& followers) const
+ {
+     bool added = false;
+-    CThing* thing = leader.GetThing();
++    CThing* thing = leader.GetPThing();
+     if (thing && !thing->m_dead && thing->HasInterface(0xbc)) {
+         CTCFollowed_Retail* followed = (CTCFollowed_Retail*)thing->GetInterface(0xbc);
+         CThingVector found;
+         followed->GetFollowers(found);
+         for (CThing** it = found._M_start; it != found._M_finish; ++it) {
+             CThing* follower = *it;
+-            if (find(followers.begin(), followers.end(), follower->GetScriptThing()) == followers.end()) {
++            if (std::find(followers.begin(), followers.end(), follower->GetScriptThing()) == followers.end()) {
+                 followers.push_back(follower->GetScriptThing());
+                 added = true;
+             }
+         }
+     }
+     return added;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cabae0.cpp b/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cabae0.cpp
+index 556f28eb02..99da5a5c30 100644
+--- a/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cabae0.cpp
++++ b/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cabae0.cpp
+@@ -1,6 +1,6 @@
+-// CBaseAllocator::CBaseAllocator(TCHAR* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent, BOOL fEnableReleaseCallback) -- DirectShow BaseClasses (amfilter.cpp) allocator constructor, UNICODE (TCHAR = WCHAR) overload: CUnknown base, the CCritSec lock initialised, empty free list, every counter and flag 0, the release-callback flag stored; with bEvent a semaphore (0, 0x7FFFFFFF) is created and a failure reports E_OUTOFMEMORY
++// CBaseAllocator::CBaseAllocator(CHAR* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent, BOOL fEnableReleaseCallback) -- DirectShow BaseClasses (amfilter.cpp) allocator constructor, UNICODE (TCHAR = WCHAR) overload: CUnknown base, the CCritSec lock initialised, empty free list, every counter and flag 0, the release-callback flag stored; with bEvent a semaphore (0, 0x7FFFFFFF) is created and a failure reports E_OUTOFMEMORY
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z -- 130 bytes verified against Fable.exe 0x00CABAE0
+-// Leaf: ??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z
++// Leaf: ??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CABAE0, 130 bytes, thiscall `ret 0x14`, returns this; no vtable store (AM_NOVTABLE).
+ // Identity (proven): the body is amfilter.cpp's CBaseAllocator constructor member for member (the CSampleList pair at
+ //   +0x28, m_hSem +0x30 ... m_pNotify +0x58, m_fEnableReleaseCallback +0x5C, CreateSemaphore(NULL, 0, 0x7FFFFFFF, NULL),
+@@ -8,10 +8,11 @@
+ //   overload) in reloc_bindings, so this is the TCHAR overload; its twin 0x00CAC570 calls the CHAR CUnknown 0x00CACC80.
+ //   Source order (TCHAR overload first, then the #ifdef UNICODE CHAR overload) matches the address order.
+ // Label: the manifest's "sub_00cabae0" is a gap-scan placeholder.
+-// Callees: CUnknown::CUnknown(const WCHAR*, IUnknown*) 0x00CACB80; InitializeCriticalSection (IAT 0x0143FEE4);
++// Callees: CUnknown::CUnknown(const char*, IUnknown*) 0x00CACB80; InitializeCriticalSection (IAT 0x0143FEE4);
+ //   CreateSemaphoreW (IAT 0x0143FE54).
+ // Layout: CUnknown {novtable INonDelegatingUnknown vptr, m_pUnknown +4, m_cRef +8}, IMemAllocatorCallbackTemp vptr +0x0C,
+ //   CCritSec +0x10 (CRITICAL_SECTION, 0x18 bytes), then the allocator members from +0x28 (no shared engine header).
++// B_SH_DSHOW_CTORS (2026-12-22): the object-name parameter is CHAR*: this is the overload that calls CUnknown(LPCSTR, IUnknown*) 0x00CACB80. Bytes unchanged.
+ typedef long HRESULT;
+ typedef int BOOL;
+ struct GUID;
+@@ -45,7 +46,7 @@ class __declspec(novtable) CUnknown : public INonDelegatingUnknown, public CBase
+ protected:
+     long m_cRef;                                     // +0x08
+ public:
+-    CUnknown(const unsigned short* pName, IUnknown* pUnk);   // 0x00CACB80
++    CUnknown(const char* pName, IUnknown* pUnk);             // 0x00CACB80
+ };
+ struct __declspec(novtable) IMemAllocatorCallbackTemp {
+     virtual long __stdcall QueryInterface(const GUID& riid, void** ppv) = 0;
+@@ -82,10 +83,10 @@ protected:
+     IMemAllocatorNotifyCallbackTemp* m_pNotify;       // +0x58
+     BOOL m_fEnableReleaseCallback;                    // +0x5C
+ public:
+-    CBaseAllocator(unsigned short* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent = 1, BOOL fEnableReleaseCallback = 0);
++    CBaseAllocator(char* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent = 1, BOOL fEnableReleaseCallback = 0);
+ };
+ 
+-CBaseAllocator::CBaseAllocator(unsigned short* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent, BOOL fEnableReleaseCallback)
++CBaseAllocator::CBaseAllocator(char* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent, BOOL fEnableReleaseCallback)
+     : CUnknown(pName, pUnk),
+       m_lAllocated(0),
+       m_bChanged(0),
+@@ -107,4 +108,4 @@ CBaseAllocator::CBaseAllocator(unsigned short* pName, IUnknown* pUnk, HRESULT* p
+             return;
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp b/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp
+index d3dcb979e0..300374d87c 100644
+--- a/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp
++++ b/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp
+@@ -1,6 +1,6 @@
+-// CBaseAllocator::CBaseAllocator(CHAR* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent, BOOL fEnableReleaseCallback) -- DirectShow BaseClasses (amfilter.cpp) allocator constructor, #ifdef UNICODE CHAR overload: CUnknown base, the CCritSec lock initialised, empty free list, every counter and flag 0, the release-callback flag stored; with bEvent a semaphore (0, 0x7FFFFFFF) is created and a failure reports E_OUTOFMEMORY
++// CBaseAllocator::CBaseAllocator(TCHAR* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent, BOOL fEnableReleaseCallback) -- DirectShow BaseClasses (amfilter.cpp) allocator constructor, #ifdef UNICODE CHAR overload: CUnknown base, the CCritSec lock initialised, empty free list, every counter and flag 0, the release-callback flag stored; with bEvent a semaphore (0, 0x7FFFFFFF) is created and a failure reports E_OUTOFMEMORY
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z -- 130 bytes verified against Fable.exe 0x00CAC570
+-// Leaf: ??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z
++// Leaf: ??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAC570, 130 bytes, thiscall `ret 0x14`, returns this; no vtable store (AM_NOVTABLE).
+ // Identity (proven): the body is amfilter.cpp's CBaseAllocator constructor member for member (the CSampleList pair at
+ //   +0x28, m_hSem +0x30 ... m_pNotify +0x58, m_fEnableReleaseCallback +0x5C, CreateSemaphore(NULL, 0, 0x7FFFFFFF, NULL),
+@@ -8,10 +8,11 @@
+ //   overload) in reloc_bindings, so this is the CHAR overload; its twin 0x00CABAE0 calls the WCHAR CUnknown 0x00CACB80.
+ //   Source order (TCHAR overload first, then the #ifdef UNICODE CHAR overload) matches the address order.
+ // Label: the manifest's "sub_00cac570" is a gap-scan placeholder.
+-// Callees: CUnknown::CUnknown(const char*, IUnknown*) 0x00CACC80; InitializeCriticalSection (IAT 0x0143FEE4);
++// Callees: CUnknown::CUnknown(const WCHAR*, IUnknown*) 0x00CACC80; InitializeCriticalSection (IAT 0x0143FEE4);
+ //   CreateSemaphoreW (IAT 0x0143FE54).
+ // Layout: CUnknown {novtable INonDelegatingUnknown vptr, m_pUnknown +4, m_cRef +8}, IMemAllocatorCallbackTemp vptr +0x0C,
+ //   CCritSec +0x10 (CRITICAL_SECTION, 0x18 bytes), then the allocator members from +0x28 (no shared engine header).
++// B_SH_DSHOW_CTORS (2026-12-22): the object-name parameter is WCHAR*: this is the overload that calls CUnknown(LPCWSTR, IUnknown*) 0x00CACC80. Bytes unchanged.
+ typedef long HRESULT;
+ typedef int BOOL;
+ struct GUID;
+@@ -45,7 +46,7 @@ class __declspec(novtable) CUnknown : public INonDelegatingUnknown, public CBase
+ protected:
+     long m_cRef;                                     // +0x08
+ public:
+-    CUnknown(const char* pName, IUnknown* pUnk);   // 0x00CACC80
++    CUnknown(const unsigned short* pName, IUnknown* pUnk);   // 0x00CACC80
+ };
+ struct __declspec(novtable) IMemAllocatorCallbackTemp {
+     virtual long __stdcall QueryInterface(const GUID& riid, void** ppv) = 0;
+@@ -82,10 +83,10 @@ protected:
+     IMemAllocatorNotifyCallbackTemp* m_pNotify;       // +0x58
+     BOOL m_fEnableReleaseCallback;                    // +0x5C
+ public:
+-    CBaseAllocator(char* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent = 1, BOOL fEnableReleaseCallback = 0);
++    CBaseAllocator(unsigned short* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent = 1, BOOL fEnableReleaseCallback = 0);
+ };
+ 
+-CBaseAllocator::CBaseAllocator(char* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent, BOOL fEnableReleaseCallback)
++CBaseAllocator::CBaseAllocator(unsigned short* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent, BOOL fEnableReleaseCallback)
+     : CUnknown(pName, pUnk),
+       m_lAllocated(0),
+       m_bChanged(0),
+@@ -107,4 +108,4 @@ CBaseAllocator::CBaseAllocator(char* pName, IUnknown* pUnk, HRESULT* phr, BOOL b
+             return;
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ca/CBaseFilter_CBaseFilter_00cac830.cpp b/rebuild/src/compiled/00/ca/CBaseFilter_CBaseFilter_00cac830.cpp
+index b10b68be64..36006efc6c 100644
+--- a/rebuild/src/compiled/00/ca/CBaseFilter_CBaseFilter_00cac830.cpp
++++ b/rebuild/src/compiled/00/ca/CBaseFilter_CBaseFilter_00cac830.cpp
+@@ -1,8 +1,8 @@
+-// CBaseFilter::CBaseFilter(const char* pName, IUnknown* pUnk, CCritSec* pLock, const GUID& clsid) -- DirectShow base-class filter constructor: CUnknown base, stopped state, no clock/graph/sink/name, the lock and CLSID stored, pin version 1
++// CBaseFilter::CBaseFilter(const TCHAR* pName, IUnknown* pUnk, CCritSec* pLock, const GUID& clsid) -- DirectShow base-class filter constructor: CUnknown base, stopped state, no clock/graph/sink/name, the lock and CLSID stored, pin version 1
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CBaseFilter@@QAE@PBGPAUIUnknown@@PAVCCritSec@@ABU_GUID@@@Z -- 94 bytes verified against Fable.exe 0x00CAC830
+-// Leaf: ??0CBaseFilter
++// Leaf: ??0CBaseFilter@@QAE@PBGPAUIUnknown@@PAVCCritSec@@ABU_GUID@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAC830, length 94 bytes.
+-// Callees: CUnknown::CUnknown(const char*, IUnknown*) @ 0x00CACC80 (InterlockedIncrement of the object count, m_pUnknown = pUnk ? pUnk : this, m_cRef = 0).
++// Callees: CUnknown::CUnknown(const WCHAR*, IUnknown*) @ 0x00CACC80 (InterlockedIncrement of the object count, m_pUnknown = pUnk ? pUnk : this, m_cRef = 0).
+ // The catalog label "CThingMap::CThingMap" is propagated; the body is the DirectShow base-classes
+ // CBaseFilter constructor (amfilter.cpp), called from the filter constructor at 0x00CA61D0, which
+ // then stores its own vtables. Layout = the SDK class: CUnknown {vptr, m_pUnknown, m_cRef}
+@@ -13,26 +13,27 @@
+ // vtable store; the members are initialised in declaration order from the SDK initialiser list
+ // (zero register eax), CRefTime's inline constructor zeroes the 64-bit time, the CLSID is a
+ // struct copy through `lea edx,[esi+28h]` and edi.
++// B_SH_DSHOW_CTORS (2026-12-22): the object-name parameter is WCHAR*: this is the overload that calls CUnknown(LPCWSTR, IUnknown*) 0x00CACC80. Bytes unchanged.
+ #define AM_NOVTABLE __declspec(novtable)
+ typedef unsigned short WCHAR;                       // wchar_t is not a builtin under the era defaults
+-struct GUID {
++typedef struct _GUID {
+     unsigned long  Data1;
+     unsigned short Data2;
+     unsigned short Data3;
+     unsigned char  Data4[8];
+-};
++} GUID;
+ struct IUnknown;
+ struct IReferenceClock;
+ struct IFilterGraph;
+ struct IMediaEventSink;
+-struct CCritSec;
++class CCritSec;
+ enum FILTER_STATE { State_Stopped = 0, State_Paused = 1, State_Running = 2 };
+ struct AM_NOVTABLE INonDelegatingUnknown {
+     virtual long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv) = 0;
+ };
+ class AM_NOVTABLE CUnknown : public INonDelegatingUnknown {
+ public:
+-    CUnknown(const char* pName, IUnknown* pUnk);                    // 0x00CACC80
++    CUnknown(const WCHAR* pName, IUnknown* pUnk);                   // 0x00CACC80
+     IUnknown* m_pUnknown;                                            // +0x04
+     long      m_cRef;                                                // +0x08
+ };
+@@ -59,10 +60,10 @@ protected:
+     IMediaEventSink* m_pSink;                                        // +0x44
+     long             m_PinVersion;                                   // +0x48
+ public:
+-    CBaseFilter(const char* pName, IUnknown* pUnk, CCritSec* pLock, const GUID& clsid);
++    CBaseFilter(const WCHAR* pName, IUnknown* pUnk, CCritSec* pLock, const GUID& clsid);
+ };
+ 
+-CBaseFilter::CBaseFilter(const char* pName, IUnknown* pUnk, CCritSec* pLock, const GUID& clsid)
++CBaseFilter::CBaseFilter(const WCHAR* pName, IUnknown* pUnk, CCritSec* pLock, const GUID& clsid)
+     : CUnknown(pName, pUnk),
+       m_pLock(pLock),
+       m_clsid(clsid),
+@@ -73,4 +74,4 @@ CBaseFilter::CBaseFilter(const char* pName, IUnknown* pUnk, CCritSec* pLock, con
+       m_pName(0),
+       m_PinVersion(1)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ca/CBasePin_CBasePin_00cac070.cpp b/rebuild/src/compiled/00/ca/CBasePin_CBasePin_00cac070.cpp
+index 304d086a6d..0882787c5a 100644
+--- a/rebuild/src/compiled/00/ca/CBasePin_CBasePin_00cac070.cpp
++++ b/rebuild/src/compiled/00/ca/CBasePin_CBasePin_00cac070.cpp
+@@ -1,17 +1,18 @@
+-// CBasePin::CBasePin(const char* pObjectName, CBaseFilter* pFilter, CCritSec* pLock, HRESULT* phr, const wchar_t* pName, PIN_DIRECTION dir) -- DirectShow base-classes pin constructor (ANSI object name): CUnknown base, no name/connection, the direction, lock and filter stored, run-time-error/reconnect/try-types flags clear, no quality sink, type version 1, an empty media type, tStart 0, tStop MAX_TIME, rate 1.0; the pin name is copied into a new wide-string buffer when given
++// CBasePin::CBasePin(TCHAR* pObjectName, CBaseFilter* pFilter, CCritSec* pLock, HRESULT* phr, const wchar_t* pName, PIN_DIRECTION dir) -- DirectShow base-classes pin constructor (UNICODE build: wide object name): CUnknown base, no name/connection, the direction, lock and filter stored, run-time-error/reconnect/try-types flags clear, no quality sink, type version 1, an empty media type, tStart 0, tStop MAX_TIME, rate 1.0; the pin name is copied into a new wide-string buffer when given
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z -- 250 bytes verified against Fable.exe 0x00CAC070
+-// Leaf: ??0CBasePin
++// Leaf: ??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAC070, length 248 bytes (`ret 18h`, EH frame: state 0 after the CUnknown base,
+ // state 1 after the media type).
+ // Label correction: the manifest calls this "CEnginePrimitiveTypeInfo::InitializeEntry" (propagated); the body is amfilter.cpp
+-// CBasePin::CBasePin with a `const char*` object name -- its only callers construct CBaseInputPin / CBaseOutputPin (0x00CAC260
++// CBasePin::CBasePin with a TCHAR* object name -- its only callers construct CBaseInputPin / CBaseOutputPin (0x00CAC260
+ // landed as "CEntryRecord" stores m_pAllocator/m_bReadOnly/m_bFlushing/m_SampleProps of CBaseInputPin).
+-// Callees: CUnknown::CUnknown(const char*, IUnknown*) @ 0x00CACC80, CMediaType::CMediaType() @ 0x00CB1D00 (labelled "CEntry"),
++// Callees: CUnknown::CUnknown(const WCHAR*, IUnknown*) @ 0x00CACC80, CMediaType::CMediaType() @ 0x00CB1D00 (labelled "CEntry"),
+ // lstrlenW (import @ 0x0143FE48), operator new @ 0x00BFEA1A; the copy is the intrinsic memcpy (`rep movsd ; rep movsb`).
+-// Model: the landed wide-object-name twin 0x00CAB370 (same SDK class layout: m_pName +0x14, m_Connected +0x18, m_dir +0x1c,
++// Model: the landed CHAR twin 0x00CAB370 (same SDK class layout: m_pName +0x14, m_Connected +0x18, m_dir +0x1c,
+ // m_pLock +0x20, flags +0x24..+0x26, m_pFilter +0x28, m_pQSink +0x2c, m_TypeVersion +0x30, m_mt +0x34, m_tStart +0x80,
+-// m_tStop +0x88, m_dRate +0x90) with the ANSI CUnknown/CBaseObject constructors.
++// m_tStop +0x88, m_dRate +0x90) with the wide CUnknown/CBaseObject constructors.
++// B_SH_DSHOW_CTORS (2026-12-22): the object-name parameter is WCHAR*: this is the overload that calls CUnknown(LPCWSTR, IUnknown*) 0x00CACC80. Bytes unchanged.
+ #include <stddef.h>
+ #ifndef _MSC_VER
+ #define __declspec(x)
+@@ -26,10 +27,10 @@ typedef LONG HRESULT;typedef ULONG DWORD;typedef int BOOL;typedef void* HANDLE;
+ struct GUID {ULONG Data1;unsigned short Data2,Data3;unsigned char Data4[8];};
+ struct __declspec(novtable) IUnknown {virtual HRESULT __stdcall QueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall AddRef()=0;virtual ULONG __stdcall Release()=0;};
+ struct __declspec(novtable) INonDelegatingUnknown {virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall NonDelegatingAddRef()=0;virtual ULONG __stdcall NonDelegatingRelease()=0;};
+-class CBaseObject { public:CBaseObject(const char*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
+-struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;LONG m_cRef;CUnknown(const char*,IUnknown*); /*CACC80*/ virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
+-struct CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
+-enum PIN_DIRECTION {PINDIR_INPUT,PINDIR_OUTPUT};
++class CBaseObject { public:CBaseObject(const wchar_t*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
++struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;LONG m_cRef;CUnknown(const wchar_t*,IUnknown*); /*CACC80*/ virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
++class CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
++typedef enum _PinDirection {PINDIR_INPUT,PINDIR_OUTPUT} PIN_DIRECTION;
+ struct AM_MEDIA_TYPE {GUID majortype,subtype;BOOL bFixedSizeSamples,bTemporalCompression;ULONG lSampleSize;GUID formattype;IUnknown* pUnk;ULONG cbFormat;unsigned char* pbFormat;};
+ struct CMediaType:AM_MEDIA_TYPE {CMediaType();~CMediaType();};
+ struct PIN_INFO;struct ALLOCATOR_PROPERTIES;
+@@ -48,13 +49,13 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITIC
+ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
+ extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventW(void*,BOOL,BOOL,const wchar_t*);
+ HRESULT AmGetLastErrorToHResult(); //CB0BC0 actual __cdecl
+-struct CCritSec {CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
++class CCritSec { public:CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
+ #define UNKNOWN_METHODS HRESULT __stdcall QueryInterface(const GUID&,void**);ULONG __stdcall AddRef();ULONG __stdcall Release();
+ struct CRefTime {REFERENCE_TIME m_time;CRefTime():m_time(0){} CRefTime(REFERENCE_TIME t):m_time(t){}};
+ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
+  wchar_t* m_pName;IPin* m_Connected;PIN_DIRECTION m_dir;CCritSec* m_pLock;bool m_bRunTimeError,m_bCanReconnectWhenActive,m_bTryMyTypesFirst;
+  CBaseFilter* m_pFilter;IQualityControl* m_pQSink;LONG m_TypeVersion;CMediaType m_mt;CRefTime m_tStart,m_tStop;double m_dRate;
+- CBasePin(const char*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAC070
++ CBasePin(wchar_t*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAC070
+  virtual ~CBasePin();UNKNOWN_METHODS
+  HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingRelease();ULONG __stdcall NonDelegatingAddRef();
+  HRESULT __stdcall Connect(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall ReceiveConnection(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall Disconnect();HRESULT __stdcall ConnectedTo(IPin**);HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE*);
+@@ -68,6 +69,6 @@ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
+ #include <string.h>
+ #include <new>
+ extern "C" __declspec(dllimport) int __stdcall lstrlenW(const wchar_t*);
+-CBasePin::CBasePin(const char* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin,PIN_DIRECTION dir)
++CBasePin::CBasePin(wchar_t* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin,PIN_DIRECTION dir)
+  :CUnknown(name,0),m_pName(0),m_Connected(0),m_dir(dir),m_pLock(lock),m_bRunTimeError(false),m_bCanReconnectWhenActive(false),m_bTryMyTypesFirst(false),m_pFilter(filter),m_pQSink(0),m_TypeVersion(1),m_tStart(),m_tStop(SDK_MAX_TIME),m_dRate(1.0)
+-{if(pin){int length=lstrlenW(pin)+1;int bytes=length*sizeof(wchar_t);m_pName=new wchar_t[length];if(m_pName)memcpy(m_pName,pin,bytes);}}
+\ No newline at end of file
++{if(pin){int length=lstrlenW(pin)+1;int bytes=length*sizeof(wchar_t);m_pName=new wchar_t[length];if(m_pName)memcpy(m_pName,pin,bytes);}}
+diff --git a/rebuild/src/compiled/00/ca/CBasePin_CEntryConstructor_00cab370.cpp b/rebuild/src/compiled/00/ca/CBasePin_CEntryConstructor_00cab370.cpp
+index 22514c26df..1c1ffb2c2c 100644
+--- a/rebuild/src/compiled/00/ca/CBasePin_CEntryConstructor_00cab370.cpp
++++ b/rebuild/src/compiled/00/ca/CBasePin_CEntryConstructor_00cab370.cpp
+@@ -1,7 +1,9 @@
+-// DirectShow CBasePin wide-object-name constructor, native CAB370.
++// CBasePin::CBasePin(CHAR* pObjectName, ...) -- amfilter.cpp, the CHAR overload (it calls CUnknown(LPCSTR, LPUNKNOWN) 0x00CACB80).
++// Leaf: ??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z -- 250 bytes verified against Fable.exe 0x00CAB370
+ // SDK abstract novtable interfaces preserved; no production vtable emitted.
+ // Genuine SDK CBaseObject is distinct from Fable engine CBaseObject.
++// B_SH_DSHOW_CTORS (2026-12-22): the object-name parameter is CHAR*: this is the overload that calls CUnknown(LPCSTR, IUnknown*) 0x00CACB80. Bytes unchanged.
+ #include <stddef.h>
+ #ifndef _MSC_VER
+ #define __declspec(x)
+@@ -16,10 +18,10 @@ typedef LONG HRESULT;typedef ULONG DWORD;typedef int BOOL;typedef void* HANDLE;
+ struct GUID {ULONG Data1;unsigned short Data2,Data3;unsigned char Data4[8];};
+ struct __declspec(novtable) IUnknown {virtual HRESULT __stdcall QueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall AddRef()=0;virtual ULONG __stdcall Release()=0;};
+ struct __declspec(novtable) INonDelegatingUnknown {virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall NonDelegatingAddRef()=0;virtual ULONG __stdcall NonDelegatingRelease()=0;};
+-class CBaseObject { public:CBaseObject(const wchar_t*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
+-struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;volatile LONG m_cRef;CUnknown(const wchar_t*,IUnknown*);virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
+-struct CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
+-enum PIN_DIRECTION {PINDIR_INPUT,PINDIR_OUTPUT};
++class CBaseObject { public:CBaseObject(const char*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
++struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;volatile LONG m_cRef;CUnknown(const char*,IUnknown*);virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
++class CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
++typedef enum _PinDirection {PINDIR_INPUT,PINDIR_OUTPUT} PIN_DIRECTION;
+ struct AM_MEDIA_TYPE {GUID majortype,subtype;BOOL bFixedSizeSamples,bTemporalCompression;ULONG lSampleSize;GUID formattype;IUnknown* pUnk;ULONG cbFormat;unsigned char* pbFormat;};
+ struct CMediaType:AM_MEDIA_TYPE {CMediaType();~CMediaType();};
+ struct PIN_INFO;struct ALLOCATOR_PROPERTIES;
+@@ -38,13 +40,13 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITIC
+ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
+ extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventW(void*,BOOL,BOOL,const wchar_t*);
+ HRESULT AmGetLastErrorToHResult(); //CB0BC0 actual __cdecl
+-struct CCritSec {CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
++class CCritSec { public:CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
+ #define UNKNOWN_METHODS HRESULT __stdcall QueryInterface(const GUID&,void**);ULONG __stdcall AddRef();ULONG __stdcall Release();
+ struct CRefTime {REFERENCE_TIME m_time;CRefTime():m_time(0){} CRefTime(REFERENCE_TIME t):m_time(t){}};
+ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
+  wchar_t* m_pName;IPin* m_Connected;PIN_DIRECTION m_dir;CCritSec* m_pLock;bool m_bRunTimeError,m_bCanReconnectWhenActive,m_bTryMyTypesFirst;
+  CBaseFilter* m_pFilter;IQualityControl* m_pQSink;LONG m_TypeVersion;CMediaType m_mt;CRefTime m_tStart,m_tStop;double m_dRate;
+- CBasePin(const wchar_t*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAB370
++ CBasePin(char*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAB370
+  virtual ~CBasePin();UNKNOWN_METHODS
+  HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingRelease();ULONG __stdcall NonDelegatingAddRef();
+  HRESULT __stdcall Connect(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall ReceiveConnection(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall Disconnect();HRESULT __stdcall ConnectedTo(IPin**);HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE*);
+@@ -58,6 +60,6 @@ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
+ #include <string.h>
+ #include <new>
+ extern "C" __declspec(dllimport) int __stdcall lstrlenW(const wchar_t*);
+-CBasePin::CBasePin(const wchar_t* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin,PIN_DIRECTION dir)
++CBasePin::CBasePin(char* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin,PIN_DIRECTION dir)
+  :CUnknown(name,0),m_pName(0),m_Connected(0),m_dir(dir),m_pLock(lock),m_bRunTimeError(false),m_bCanReconnectWhenActive(false),m_bTryMyTypesFirst(false),m_pFilter(filter),m_pQSink(0),m_TypeVersion(1),m_tStart(),m_tStop(SDK_MAX_TIME),m_dRate(1.0)
+-{if(pin){int length=lstrlenW(pin)+1;int bytes=length*sizeof(wchar_t);m_pName=new wchar_t[length];if(m_pName)memcpy(m_pName,pin,bytes);}}
+\ No newline at end of file
++{if(pin){int length=lstrlenW(pin)+1;int bytes=length*sizeof(wchar_t);m_pName=new wchar_t[length];if(m_pName)memcpy(m_pName,pin,bytes);}}
+diff --git a/rebuild/src/compiled/00/ca/CDeferredCommand_CDeferredCommand_00caf230.cpp b/rebuild/src/compiled/00/ca/CDeferredCommand_CDeferredCommand_00caf230.cpp
+index f2a89860e3..8506b77121 100644
+--- a/rebuild/src/compiled/00/ca/CDeferredCommand_CDeferredCommand_00caf230.cpp
++++ b/rebuild/src/compiled/00/ca/CDeferredCommand_CDeferredCommand_00caf230.cpp
+@@ -7,6 +7,7 @@
+ //   with LIBID_QuartzTypeLib; calls CDispParams ctor 0xCAE9B0 and CUnknown ctor 0xCACC80; COARefTime via __ftol2;
+ //   pQ->Insert through CCmdQueue vtable slot 2. Catalog label COM_InitializeDispatchContainer is wrong.
+ // /EHsc: retail carries the EH frame for the m_DispParams/m_Dispatch members (without it: DIFFER 461v501).
++// B_SH_DSHOW_CTORS (2026-12-22): the CUnknown constructor it calls is the wide overload, CUnknown(LPCWSTR, IUnknown*) 0x00CACC80. Bytes unchanged.
+ typedef long HRESULT;
+ typedef unsigned long ULONG;
+ typedef unsigned long DWORD;
+@@ -48,8 +49,8 @@ class __declspec(novtable) CUnknown : public INonDelegatingUnknown, public CBase
+ protected:
+     LONG m_cRef;                                  // +0x08
+ public:
+-    CUnknown(const WCHAR* pName, IUnknown* pUnk);
+-    CUnknown(const char* pName, IUnknown* pUnk);   // 0x00CACC80
++    CUnknown(const WCHAR* pName, IUnknown* pUnk);  // 0x00CACC80
++    CUnknown(const char* pName, IUnknown* pUnk);   // 0x00CACB80
+     virtual ~CUnknown() {}                        // slot 3
+     IUnknown* GetOwner() const { return m_pUnknown; }
+     HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);
+@@ -420,7 +421,7 @@ CDeferredCommand::CDeferredCommand(
+     short*      puArgErr,
+     BOOL        bStream
+     ) :
+-        CUnknown((const char*)0, pUnk),             // NAME("DeferredCommand") is NULL in a release build
++        CUnknown((const WCHAR*)0, pUnk),            // NAME("DeferredCommand") is NULL in a release build
+         m_pQueue(pQ),
+         m_pUnk(pUnkExecutor),
+         m_iid(iid),
+@@ -472,4 +473,4 @@ CDeferredCommand::CDeferredCommand(
+     if (FAILED(hr)) {
+         *phr = hr;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ca/CDynamicOutputPin_CDynamicOutputPin_00cab770.cpp b/rebuild/src/compiled/00/ca/CDynamicOutputPin_CDynamicOutputPin_00cab770.cpp
+index 5b7f09541d..54670bee06 100644
+--- a/rebuild/src/compiled/00/ca/CDynamicOutputPin_CDynamicOutputPin_00cab770.cpp
++++ b/rebuild/src/compiled/00/ca/CDynamicOutputPin_CDynamicOutputPin_00cab770.cpp
+@@ -1,17 +1,18 @@
+-// CDynamicOutputPin::CDynamicOutputPin(const wchar_t* pObjectName, CBaseFilter* pFilter, CCritSec* pLock, HRESULT* phr, const wchar_t* pName) -- DirectShow amfilter.cpp dynamic output pin constructor (UNICODE object-name overload): CBaseOutputPin base (CBasePin PINDIR_OUTPUT, no allocator, no input pin), the block-state members cleared, the block-state lock built, then the inlined Initialize() creates the manual-reset, initially signalled unblock event (failure -> *phr = AmGetLastErrorToHResult()) and sets m_bCanReconnectWhenActive
+-// Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z -- 241 bytes verified against Fable.exe 0x00CAB770
+-// Leaf: ??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z
++// CDynamicOutputPin::CDynamicOutputPin(CHAR* pObjectName, CBaseFilter* pFilter, CCritSec* pLock, HRESULT* phr, const wchar_t* pName) -- DirectShow amfilter.cpp dynamic output pin constructor (CHAR object-name overload): CBaseOutputPin base (CBasePin PINDIR_OUTPUT, no allocator, no input pin), the block-state members cleared, the block-state lock built, then the inlined Initialize() creates the manual-reset, initially signalled unblock event (failure -> *phr = AmGetLastErrorToHResult()) and sets m_bCanReconnectWhenActive
++// Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z -- 241 bytes verified against Fable.exe 0x00CAB770
++// Leaf: ??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CAB770, 241 bytes, `ret 14h`, EH frame (state 0 after the CBasePin base, 1 after
+ // m_BlockStateLock). Identity: it stores the CDynamicOutputPin vtables 0x012BF7A8 / 0x012BF760 / 0x012BF748 / 0x012BF738
+-// (+0 / +0xC / +0x10 / +0xA0), exactly as the landed ANSI twin 0x00CAC300; the scalar deleting destructor of 0x012BF7A8 is
+-// 0x00CAB750. The only difference from 0x00CAC300 is the base call: the UNICODE CBasePin constructor 0x00CAB370
+-// (landed CBasePin_CEntryConstructor_00cab370.cpp, `const wchar_t*` object name) instead of the ANSI 0x00CAC070.
++// (+0 / +0xC / +0x10 / +0xA0), exactly as the landed TCHAR twin 0x00CAC300; the scalar deleting destructor of 0x012BF7A8 is
++// 0x00CAB750. The only difference from 0x00CAC300 is the base call: the CHAR CBasePin constructor 0x00CAB370
++// (landed CBasePin_CEntryConstructor_00cab370.cpp, CHAR* object name) instead of the TCHAR 0x00CAC070.
+ // Label correction: catalogued as "CParticleMorphs_Initialize" (propagated); no particle code is involved.
+-// Callees: CBasePin::CBasePin(const wchar_t*, ...) @ 0x00CAB370, InitializeCriticalSection (import 0x0143FEE4),
++// Callees: CBasePin::CBasePin(CHAR*, ...) @ 0x00CAB370, InitializeCriticalSection (import 0x0143FEE4),
+ // CreateEventW (import 0x0143FDC8), AmGetLastErrorToHResult @ 0x00CB0BC0.
+ // Model: verbatim from the landed 0x00CAC300 source (SDK layout: CBasePin 0x98, CBaseOutputPin 0xA0, m_BlockStateLock +0xA4,
+-// m_hUnblockOutputPinEvent +0xBC, sizeof 0xE0), with the object-name parameter widened.
++// m_hUnblockOutputPinEvent +0xBC, sizeof 0xE0), with the object-name parameter narrowed.
++// B_SH_DSHOW_CTORS (2026-12-22): the object-name parameter is CHAR*: this overload calls the CHAR overload of CBasePin 0x00CAB370. Bytes unchanged.
+ #include <stddef.h>
+ typedef long HRESULT;typedef unsigned long ULONG;typedef unsigned long DWORD;typedef int BOOL;typedef void* HANDLE;typedef __int64 REFERENCE_TIME;
+ struct GUID {unsigned long Data1;unsigned short Data2,Data3;unsigned char Data4[8];};
+@@ -19,8 +20,8 @@ struct __declspec(novtable) IUnknown {virtual HRESULT __stdcall QueryInterface(c
+ struct __declspec(novtable) INonDelegatingUnknown {virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall NonDelegatingAddRef()=0;virtual ULONG __stdcall NonDelegatingRelease()=0;};
+ class CBaseObject { public:CBaseObject(const char*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
+ struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;long m_cRef;CUnknown(const char*,IUnknown*);virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
+-struct CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
+-enum PIN_DIRECTION {PINDIR_INPUT,PINDIR_OUTPUT};
++class CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
++typedef enum _PinDirection {PINDIR_INPUT,PINDIR_OUTPUT} PIN_DIRECTION;
+ struct AM_MEDIA_TYPE {GUID majortype,subtype;BOOL bFixedSizeSamples,bTemporalCompression;ULONG lSampleSize;GUID formattype;IUnknown* pUnk;ULONG cbFormat;unsigned char* pbFormat;};
+ struct CMediaType:AM_MEDIA_TYPE {CMediaType();~CMediaType();};
+ struct PIN_INFO;struct ALLOCATOR_PROPERTIES;
+@@ -39,12 +40,12 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITIC
+ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
+ extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventW(void*,BOOL,BOOL,const wchar_t*);
+ HRESULT AmGetLastErrorToHResult(); //CB0BC0 actual __cdecl
+-struct CCritSec {CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
++class CCritSec { public:CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
+ #define UNKNOWN_METHODS HRESULT __stdcall QueryInterface(const GUID&,void**);ULONG __stdcall AddRef();ULONG __stdcall Release();
+ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
+  wchar_t* m_pName;IPin* m_Connected;PIN_DIRECTION m_dir;CCritSec* m_pLock;bool m_bRunTimeError,m_bCanReconnectWhenActive,m_bTryMyTypesFirst;
+  CBaseFilter* m_pFilter;IQualityControl* m_pQSink;long m_TypeVersion;CMediaType m_mt;REFERENCE_TIME m_tStart,m_tStop;double m_dRate;
+- CBasePin(const wchar_t*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAB370
++ CBasePin(char*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAB370
+  virtual ~CBasePin();UNKNOWN_METHODS
+  HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingRelease();ULONG __stdcall NonDelegatingAddRef();
+  HRESULT __stdcall Connect(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall ReceiveConnection(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall Disconnect();HRESULT __stdcall ConnectedTo(IPin**);HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE*);
+@@ -56,13 +57,13 @@ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
+ };
+ struct __declspec(novtable) CBaseOutputPin:CBasePin {
+  IMemAllocator* m_pAllocator;IMemInputPin* m_pInputPin;
+- CBaseOutputPin(const wchar_t* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin):CBasePin(name,filter,lock,hr,pin,PINDIR_OUTPUT),m_pAllocator(0),m_pInputPin(0){}
++ CBaseOutputPin(char* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin):CBasePin(name,filter,lock,hr,pin,PINDIR_OUTPUT),m_pAllocator(0),m_pInputPin(0){}
+  HRESULT CompleteConnect(IPin*);virtual HRESULT DecideAllocator(IMemInputPin*,IMemAllocator**);virtual HRESULT DecideBufferSize(IMemAllocator*,ALLOCATOR_PROPERTIES*)=0;
+  virtual HRESULT GetDeliveryBuffer(IMediaSample**,REFERENCE_TIME*,REFERENCE_TIME*,DWORD);virtual HRESULT Deliver(IMediaSample*);virtual HRESULT InitAllocator(IMemAllocator**);
+  HRESULT CheckConnect(IPin*);HRESULT BreakConnect();HRESULT Active();HRESULT Inactive();HRESULT __stdcall EndOfStream();virtual HRESULT DeliverEndOfStream();HRESULT __stdcall BeginFlush();HRESULT __stdcall EndFlush();virtual HRESULT DeliverBeginFlush();virtual HRESULT DeliverEndFlush();virtual HRESULT DeliverNewSegment(REFERENCE_TIME,REFERENCE_TIME,double);
+ };
+ struct CDynamicOutputPin:CBaseOutputPin,IPinFlowControl {
+- CDynamicOutputPin(const wchar_t*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*);~CDynamicOutputPin();UNKNOWN_METHODS
++ CDynamicOutputPin(char*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*);~CDynamicOutputPin();UNKNOWN_METHODS
+  HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);HRESULT __stdcall Disconnect();HRESULT __stdcall Block(DWORD,HANDLE);
+  HRESULT DeliverBeginFlush();HRESULT DeliverEndFlush();HRESULT Inactive();HRESULT Active();HRESULT CompleteConnect(IPin*);
+  virtual HRESULT StartUsingOutputPin();virtual void StopUsingOutputPin();virtual bool StreamingThreadUsingOutputPin();
+@@ -73,6 +74,6 @@ struct CDynamicOutputPin:CBaseOutputPin,IPinFlowControl {
+ #ifdef _MSC_VER
+ typedef char Base98[sizeof(CBasePin)==0x98?1:-1];typedef char OutputA0[sizeof(CBaseOutputPin)==0xa0?1:-1];typedef char LockA4[offsetof(CDynamicOutputPin,m_BlockStateLock)==0xa4?1:-1];typedef char EventBC[offsetof(CDynamicOutputPin,m_hUnblockOutputPinEvent)==0xbc?1:-1];typedef char DynamicE0[sizeof(CDynamicOutputPin)==0xe0?1:-1];
+ #endif
+-CDynamicOutputPin::CDynamicOutputPin(const wchar_t* name,CBaseFilter* filter,CCritSec* lock,HRESULT* phr,const wchar_t* pin)
++CDynamicOutputPin::CDynamicOutputPin(char* name,CBaseFilter* filter,CCritSec* lock,HRESULT* phr,const wchar_t* pin)
+  :CBaseOutputPin(name,filter,lock,phr,pin),m_hStopEvent(0),m_pGraphConfig(0),m_bPinUsesReadOnlyAllocator(0),m_BlockState(NOT_BLOCKED),m_hUnblockOutputPinEvent(0),m_hNotifyCallerPinBlockedEvent(0),m_dwBlockCallerThreadID(0),m_dwNumOutstandingOutputPinUsers(0)
+-{HRESULT hr=Initialize();if(hr<0){*phr=hr;return;}}
+\ No newline at end of file
++{HRESULT hr=Initialize();if(hr<0){*phr=hr;return;}}
+diff --git a/rebuild/src/compiled/00/ca/CDynamicOutputPin_Initialize_00cac300.cpp b/rebuild/src/compiled/00/ca/CDynamicOutputPin_Initialize_00cac300.cpp
+index 2ef9ad9240..cdee12947e 100644
+--- a/rebuild/src/compiled/00/ca/CDynamicOutputPin_Initialize_00cac300.cpp
++++ b/rebuild/src/compiled/00/ca/CDynamicOutputPin_Initialize_00cac300.cpp
+@@ -1,10 +1,11 @@
+ // CDynamicOutputPin constructor, not CEngineScreenEffectRenderer::Initialize.
+-// Leaf: ??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z
+-// Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z -- 241 bytes verified against Fable.exe 0x00CAC300
++// Leaf: ??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
++// Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z -- 241 bytes verified against Fable.exe 0x00CAC300
+ // Native DirectShow ABI projection from Microsoft's amfilter.h/combase.h/wxutil.h.
+ // Public reference copies and URL listing retained in scratch/probe/directshow_*.
+ // Full SDK headers are absent from the repository; genuine interfaces below preserve
+ // all 26 primary, 18 IPin, 5 IQualityControl and 4 IPinFlowControl slots.
++// B_SH_DSHOW_CTORS (2026-12-22): the object-name parameter is WCHAR*: this overload calls the WCHAR overload of CBasePin 0x00CAC070. Bytes unchanged.
+ #include <stddef.h>
+ typedef long HRESULT;typedef unsigned long ULONG;typedef unsigned long DWORD;typedef int BOOL;typedef void* HANDLE;typedef __int64 REFERENCE_TIME;
+ struct GUID {unsigned long Data1;unsigned short Data2,Data3;unsigned char Data4[8];};
+@@ -12,8 +13,8 @@ struct __declspec(novtable) IUnknown {virtual HRESULT __stdcall QueryInterface(c
+ struct __declspec(novtable) INonDelegatingUnknown {virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall NonDelegatingAddRef()=0;virtual ULONG __stdcall NonDelegatingRelease()=0;};
+ class CBaseObject { public:CBaseObject(const char*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
+ struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;volatile long m_cRef;CUnknown(const char*,IUnknown*);virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
+-struct CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
+-enum PIN_DIRECTION {PINDIR_INPUT,PINDIR_OUTPUT};
++class CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
++typedef enum _PinDirection {PINDIR_INPUT,PINDIR_OUTPUT} PIN_DIRECTION;
+ struct AM_MEDIA_TYPE {GUID majortype,subtype;BOOL bFixedSizeSamples,bTemporalCompression;ULONG lSampleSize;GUID formattype;IUnknown* pUnk;ULONG cbFormat;unsigned char* pbFormat;};
+ struct CMediaType:AM_MEDIA_TYPE {CMediaType();~CMediaType();};
+ struct PIN_INFO;struct ALLOCATOR_PROPERTIES;
+@@ -32,12 +33,12 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITIC
+ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
+ extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventW(void*,BOOL,BOOL,const wchar_t*);
+ HRESULT AmGetLastErrorToHResult(); //CB0BC0 actual __cdecl
+-struct CCritSec {CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
++class CCritSec { public:CRITICAL_SECTION m_CritSec;CCritSec(){InitializeCriticalSection(&m_CritSec);}~CCritSec(){DeleteCriticalSection(&m_CritSec);}};
+ #define UNKNOWN_METHODS HRESULT __stdcall QueryInterface(const GUID&,void**);ULONG __stdcall AddRef();ULONG __stdcall Release();
+ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
+  wchar_t* m_pName;IPin* m_Connected;PIN_DIRECTION m_dir;CCritSec* m_pLock;bool m_bRunTimeError,m_bCanReconnectWhenActive,m_bTryMyTypesFirst;
+  CBaseFilter* m_pFilter;IQualityControl* m_pQSink;long m_TypeVersion;CMediaType m_mt;REFERENCE_TIME m_tStart,m_tStop;double m_dRate;
+- CBasePin(const char*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAC070
++ CBasePin(wchar_t*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*,PIN_DIRECTION); //CAC070
+  virtual ~CBasePin();UNKNOWN_METHODS
+  HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingRelease();ULONG __stdcall NonDelegatingAddRef();
+  HRESULT __stdcall Connect(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall ReceiveConnection(IPin*,const AM_MEDIA_TYPE*);HRESULT __stdcall Disconnect();HRESULT __stdcall ConnectedTo(IPin**);HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE*);
+@@ -49,13 +50,13 @@ struct __declspec(novtable) CBasePin:CUnknown,IPin,IQualityControl {
+ };
+ struct __declspec(novtable) CBaseOutputPin:CBasePin {
+  IMemAllocator* m_pAllocator;IMemInputPin* m_pInputPin;
+- CBaseOutputPin(const char* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin):CBasePin(name,filter,lock,hr,pin,PINDIR_OUTPUT),m_pAllocator(0),m_pInputPin(0){}
++ CBaseOutputPin(wchar_t* name,CBaseFilter* filter,CCritSec* lock,HRESULT* hr,const wchar_t* pin):CBasePin(name,filter,lock,hr,pin,PINDIR_OUTPUT),m_pAllocator(0),m_pInputPin(0){}
+  HRESULT CompleteConnect(IPin*);virtual HRESULT DecideAllocator(IMemInputPin*,IMemAllocator**);virtual HRESULT DecideBufferSize(IMemAllocator*,ALLOCATOR_PROPERTIES*)=0;
+  virtual HRESULT GetDeliveryBuffer(IMediaSample**,REFERENCE_TIME*,REFERENCE_TIME*,DWORD);virtual HRESULT Deliver(IMediaSample*);virtual HRESULT InitAllocator(IMemAllocator**);
+  HRESULT CheckConnect(IPin*);HRESULT BreakConnect();HRESULT Active();HRESULT Inactive();HRESULT __stdcall EndOfStream();virtual HRESULT DeliverEndOfStream();HRESULT __stdcall BeginFlush();HRESULT __stdcall EndFlush();virtual HRESULT DeliverBeginFlush();virtual HRESULT DeliverEndFlush();virtual HRESULT DeliverNewSegment(REFERENCE_TIME,REFERENCE_TIME,double);
+ };
+ struct CDynamicOutputPin:CBaseOutputPin,IPinFlowControl {
+- CDynamicOutputPin(const char*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*);~CDynamicOutputPin();UNKNOWN_METHODS
++ CDynamicOutputPin(wchar_t*,CBaseFilter*,CCritSec*,HRESULT*,const wchar_t*);~CDynamicOutputPin();UNKNOWN_METHODS
+  HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);HRESULT __stdcall Disconnect();HRESULT __stdcall Block(DWORD,HANDLE);
+  HRESULT DeliverBeginFlush();HRESULT DeliverEndFlush();HRESULT Inactive();HRESULT Active();HRESULT CompleteConnect(IPin*);
+  virtual HRESULT StartUsingOutputPin();virtual void StopUsingOutputPin();virtual bool StreamingThreadUsingOutputPin();
+@@ -66,6 +67,6 @@ struct CDynamicOutputPin:CBaseOutputPin,IPinFlowControl {
+ #ifdef _MSC_VER
+ typedef char Base98[sizeof(CBasePin)==0x98?1:-1];typedef char OutputA0[sizeof(CBaseOutputPin)==0xa0?1:-1];typedef char LockA4[offsetof(CDynamicOutputPin,m_BlockStateLock)==0xa4?1:-1];typedef char EventBC[offsetof(CDynamicOutputPin,m_hUnblockOutputPinEvent)==0xbc?1:-1];typedef char DynamicE0[sizeof(CDynamicOutputPin)==0xe0?1:-1];
+ #endif
+-CDynamicOutputPin::CDynamicOutputPin(const char* name,CBaseFilter* filter,CCritSec* lock,HRESULT* phr,const wchar_t* pin)
++CDynamicOutputPin::CDynamicOutputPin(wchar_t* name,CBaseFilter* filter,CCritSec* lock,HRESULT* phr,const wchar_t* pin)
+  :CBaseOutputPin(name,filter,lock,phr,pin),m_hStopEvent(0),m_pGraphConfig(0),m_bPinUsesReadOnlyAllocator(0),m_BlockState(NOT_BLOCKED),m_hUnblockOutputPinEvent(0),m_hNotifyCallerPinBlockedEvent(0),m_dwBlockCallerThreadID(0),m_dwNumOutstandingOutputPinUsers(0)
+-{HRESULT hr=Initialize();if(hr<0){*phr=hr;return;}}
+\ No newline at end of file
++{HRESULT hr=Initialize();if(hr<0){*phr=hr;return;}}
+diff --git a/rebuild/src/compiled/00/ca/CMemAllocator_CreateInstance_00cac9d0.cpp b/rebuild/src/compiled/00/ca/CMemAllocator_CreateInstance_00cac9d0.cpp
+index 90e99982c1..ae724179c1 100644
+--- a/rebuild/src/compiled/00/ca/CMemAllocator_CreateInstance_00cac9d0.cpp
++++ b/rebuild/src/compiled/00/ca/CMemAllocator_CreateInstance_00cac9d0.cpp
+@@ -3,9 +3,10 @@
+ // Name fix (agentNF24, land1011de): the stand-ins CMemAllocatorNative / CBaseAllocatorNative / CUnknownAllocator respelled with the strmbase
+ //   class names (vendor amfilter.cpp / combase.h): the static CMemAllocator::CreateInstance (was a free CreateInstance returning
+ //   CMemAllocatorNative*), vtables 0x012BF83C / 0x012BF810 ??_7CMemAllocator@@6BCUnknown@@@ / ??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@
+-//   (agentFAM08, as the renamed ~CMemAllocator 0x00CAA410 binds them) and ??0CUnknown@@QAE@PBDPAUIUnknown@@@Z 0x00CACC80 (as 0x00CAC830 binds it).
++//   (agentFAM08, as the renamed ~CMemAllocator 0x00CAA410 binds them) and ??0CUnknown@@QAE@PBGPAUIUnknown@@@Z 0x00CACC80 (as 0x00CAC830 binds it).
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z -- 212 bytes verified against Fable.exe 0x00CAC9D0
+ // Flags: /EHsc
++// B_SH_DSHOW_CTORS (2026-12-22): the CUnknown constructor it calls is the wide overload, CUnknown(LPCWSTR, IUnknown*) 0x00CACC80. Bytes unchanged.
+ #include "fable_compiler.h"
+ #ifdef _MSC_VER
+ #else
+@@ -27,7 +28,7 @@ struct __declspec(novtable) INonDelegatingUnknown {
+ };
+ class __declspec(novtable) CUnknown:public INonDelegatingUnknown { public:
+  IUnknown* m_pUnknown;volatile long m_cRef;
+- CUnknown(const char*,IUnknown*); //00cacc80 (??0CUnknown@@QAE@PBDPAUIUnknown@@@Z, as the landed 0x00CAC830 binds it)
++ CUnknown(const unsigned short*,IUnknown*); //00cacc80 (??0CUnknown@@QAE@PBGPAUIUnknown@@@Z, NAME("CMemAllocator") is a NULL LPCTSTR)
+  virtual ~CUnknown();
+ };
+ struct __declspec(novtable) IMemAllocatorCallbackTemp {
+@@ -67,4 +68,4 @@ struct CMemAllocator:CBaseAllocator {
+  virtual long __stdcall SetNotify(void*);virtual long __stdcall GetFreeCount(long*);
+  virtual ~CMemAllocator();
+ };
+-CUnknown* __stdcall CMemAllocator::CreateInstance(IUnknown* outer,long* result){return new CMemAllocator(outer,result);}
+\ No newline at end of file
++CUnknown* __stdcall CMemAllocator::CreateInstance(IUnknown* outer,long* result){return new CMemAllocator(outer,result);}

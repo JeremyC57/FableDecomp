@@ -1,0 +1,9 @@
+address	source	move	note
+00cab370	tracker	agree_unverified->agree_std	measured by the build tracker check (the vendor spelling of the DirectX SDK library is the only one left); listed in EXPECTED_MOVES
+00cabae0	tracker	agree_unverified->agree_std	measured by the build tracker check (the vendor spelling of the DirectX SDK library is the only one left); listed in EXPECTED_MOVES
+00cac570	tracker	agree_unverified->agree_std	measured by the build tracker check (the vendor spelling of the DirectX SDK library is the only one left); listed in EXPECTED_MOVES
+00cac830	tracker	split_unknown->agree_std	measured by the build tracker check (the vendor spelling of the DirectX SDK library is the only one left); listed in EXPECTED_MOVES
+00cacb80	tracker	split_unknown->agree_std	measured by the build tracker check (the vendor spelling of the DirectX SDK library is the only one left); listed in EXPECTED_MOVES
+00cacc80	tracker	split_unknown->agree_std	measured by the build tracker check (the vendor spelling of the DirectX SDK library is the only one left); listed in EXPECTED_MOVES
+01216f40	tracker	agree_unverified->agree_std	measured by the build tracker check (the vendor spelling of the DirectX SDK library is the only one left); listed in EXPECTED_MOVES
+01216f48	tracker	agree_unverified->agree_std	measured by the build tracker check (the vendor spelling of the DirectX SDK library is the only one left); listed in EXPECTED_MOVES

@@ -1,0 +1,5 @@
+owner	old	new	target
+00cab370	__ehhandler$??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z	__ehhandler$??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	-
+00cab770	__ehhandler$??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z	__ehhandler$??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	-
+00cac070	__ehhandler$??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z	__ehhandler$??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	-
+00cac300	__ehhandler$??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z	__ehhandler$??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	-

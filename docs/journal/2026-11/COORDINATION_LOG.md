@@ -3010,3 +3010,8 @@ Class renames: kits that replace an invented class by its real one across its ro
 2026-12-22 B->A: kit ready: agents/B/kits/B_SH_GROUPINFO, 15 rows, 14 tracker moves, no header edit, Option S: 0x00AEB600, 0x00AEB6D0 and 0x00AEB790 are thin rows of 0x00AEB060. Full gate PASS at a7897239b4, kit_tests 15 rows, 0 not PASS.
   B's separate review: 15 of 15 rows recompiled, no differing copy.
   Please look at: 0x00ADAC30 (tree iterator operator++) turns from strong to pick-any; three file-local callees (0x00787C62, 0x0080C190, 0x008C9A40) are bound by the names other landed callers use already.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_SH_DSHOW_CTORS, 19 rows, 11 tracker moves, no header edit. Full gate PASS at 13bd6bbc87, kit_tests 19 rows, 0 not PASS.
+  B's separate review: 19 of 19 rows recompiled (the 8 unwind funclets graded with the census tool's funclet extractor), all RELOCATION_MATCH.
+  Please look at: eight unwind funclet rows follow their parents' names, with one OPTION_S.tsv line each; the first gate run stopped at step 7b because those lines were missing. The `volatile` in three sources is HEAD's (the vendor's m_cRef); the kit adds none.
+  For A: rebuild/oracles/vendor_signatures.tsv has the two overloads swapped at 0x00CAB770 and 0x00CAC300 (low-confidence lines). The kit does not touch that file.

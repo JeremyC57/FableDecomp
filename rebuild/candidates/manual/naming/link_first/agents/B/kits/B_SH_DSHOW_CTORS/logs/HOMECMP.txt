@@ -1,0 +1,15 @@
+Pick-any copies in the edited rows whose name is the self of a landed row outside the kit, each compared with the home's object (comdat_cmp.py; the first emitter listed is the one compared).
+Columns: home, selection in the home, result, symbol, emitters. NO SOURCE: 0x01216D28 and 0x01217218 are other rows' EH funclets, whose table self is the name of their parent.
+00405c10 P IDENTICAL ??2@YAPAXIPAX@Z 005fd1d0
+0040f220 P IDENTICAL ??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z 005fd1d0
+00410de0 P IDENTICAL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z 005fd1d0
+004365b0 P IDENTICAL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@ 005fd1d0
+0049c780 P IDENTICAL ?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z 005fd1d0
+004aa840 P IDENTICAL ??1CScriptThing@@UAE@XZ 008a80f0
+004ab170 U IDENTICAL ??_GCScriptThing@@UAEPAXI@Z 008a80f0
+00515c20 P IDENTICAL ?erase@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEPAVC2DCoordI@@PAV3@0@Z 005fd1d0
+00617780 P IDENTICAL ??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std 005fd1d0
+00618550 P IDENTICAL ?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@IAEXPAVC2DCoordI@@ABV3 005fd1d0
+00ca85e0 P IDENTICAL ??1CBaseOutputPin@@UAE@XZ 00cab770,00cac300
+01216d28 NO SOURCE ??1CBaseAllocator@@UAE@XZ
+01217218 NO SOURCE ??1CDeferredCommand@@UAE@XZ
