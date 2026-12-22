@@ -2621,3 +2621,4 @@ date	account	item	kind	status	note
 2026-12-22	B	0075c420,009cd330,00433227,00595a06,006c3e80,00700400,0075c280,00770d60,009d1320,00a0b320,00a62f30,00a75da0,00a75fc0,00a76010,00a77d60,00deb000	naming	claimed	sheet RETYPE_1 (functions whose callers bind the PDB name while the object defines a stand-in)
 2026-12-22	B	0049b8d0	naming	claimed	sheet RETYPE_1; freed by A on 2026-12-22 08:14 UTC
 2026-12-22	B	01223cc0	naming	claimed	follow-up of SHADERSTATS: NoneStr is const in Ego_r.pdb
+2026-12-22	B	009fa340	naming	claimed	CTexture::LoadFromBitmapFile, home row of B_SH_MORPHS
