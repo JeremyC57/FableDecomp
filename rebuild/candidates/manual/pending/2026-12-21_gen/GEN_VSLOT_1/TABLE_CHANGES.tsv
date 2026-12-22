@@ -1,0 +1,79 @@
+action	symbol	target	witness	note
+delete	?DoNothing_00e95660@T@@QAEXXZ	00e95660	00e95660	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e95660)
+delete	?DoNothing_00e95ca0@T@@QAEXXZ	00e95ca0	00e95ca0	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e95ca0)
+delete	?DoNothing_00ee0030@T@@QAEXXZ	00ee0030	00ee0030	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00ee0030)
+delete	?GetIntMember_00d2d800@T@@QAEHXZ	00d2d800	00d2d800	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00d2d800)
+delete	?GetIntMember_00d721e0@T@@QAEHXZ	00d721e0	00d721e0	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00d721e0)
+delete	?GetIntMember_00d73270@T@@QAEHXZ	00d73270	00d73270	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00d73270)
+delete	?GetIntMember_00d9e9c0@T@@QAEHXZ	00d9e9c0	00d9e9c0	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00d9e9c0)
+delete	?GetIntMember_00e1e920@T@@QAEHXZ	00e1e920	00e1e920	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e1e920)
+delete	?GetIntMember_00e5de40@T@@QAEHXZ	00e5de40	00e5de40	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e5de40)
+delete	?GetIntMember_00e5f290@T@@QAEHXZ	00e5f290	00e5f290	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e5f290)
+delete	?GetIntMember_00e5f690@T@@QAEHXZ	00e5f690	00e5f690	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e5f690)
+delete	?GetIntMember_00e5f8d0@T@@QAEHXZ	00e5f8d0	00e5f8d0	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e5f8d0)
+delete	?GetIntMember_00e64de0@T@@QAEHXZ	00e64de0	00e64de0	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e64de0)
+delete	?GetIntMember_00e7f020@T@@QAEHXZ	00e7f020	00e7f020	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e7f020)
+delete	?GetIntMember_00e83980@T@@QAEHXZ	00e83980	00e83980	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e83980)
+delete	?GetIntMember_00e95650@T@@QAEHXZ	00e95650	00e95650	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e95650)
+delete	?GetIntMember_00e95730@T@@QAEHXZ	00e95730	00e95730	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e95730)
+delete	?GetIntMember_00e95c90@T@@QAEHXZ	00e95c90	00e95c90	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e95c90)
+delete	?GetIntMember_00e95d70@T@@QAEHXZ	00e95d70	00e95d70	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e95d70)
+delete	?GetIntMember_00ed7da0@T@@QAEHXZ	00ed7da0	00ed7da0	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00ed7da0)
+delete	?GetIntMember_00ee0c00@T@@QAEHXZ	00ee0c00	00ee0c00	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00ee0c00)
+delete	?MatchPointType_0085a680@@YI_NPAVCTCCameraPointDefinitionBase@@PAXPAPAV1@@Z	0085a680	0085a680	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (0085a680)
+delete	?ReturnConstant_00d34ef0@T@@QAEHXZ	00d34ef0	00d34ef0	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00d34ef0)
+delete	?ReturnConstant_00e54d00@T@@QAEHXZ	00e54d00	00e54d00	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00e54d00)
+delete	?ReturnConstant_00f25b30@T@@QAEHXZ	00f25b30	00f25b30	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00f25b30)
+delete	?ReturnConstant_00f25e10@T@@QAEHXZ	00f25e10	00f25e10	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00f25e10)
+delete	?ReturnConstant_00f26de0@T@@QAEHXZ	00f26de0	00f26de0	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00f26de0)
+delete	?ReturnConstant_00f26f30@T@@QAEHXZ	00f26f30	00f26f30	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00f26f30)
+delete	?ReturnConstant_00f29d90@T@@QAEHXZ	00f29d90	00f29d90	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00f29d90)
+delete	?TransferOut_00cdcc00@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	00cdcc00	00cdcc00	respell_batch GEN_VSLOT_1: every binder of this spelling is respelt (00cdcc00)
+add	??$GetPointType@VCTCCameraPointScriptedSpline@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointScriptedSpline@@@Z	0085a680	0085a680	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 0085a680
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenRiseUp@?A0x29922355@@UBE_NXZ	00925390	00925390	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925390
+add	?IsToFaceTargetAtStart@CCreatureAction_KrakenRiseUp@?A0x29922355@@UBE_NXZ	009253a0	009253a0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 009253a0
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UBE_NXZ	00925420	00925420	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925420
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UBE_NXZ	009254a0	009254a0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 009254a0
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UBE_NXZ	00925540	00925540	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925540
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UBE_NXZ	009255c0	009255c0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 009255c0
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UBE_NXZ	00925660	00925660	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925660
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UBE_NXZ	009256e0	009256e0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 009256e0
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UBE_NXZ	00925760	00925760	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925760
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UBE_NXZ	00925800	00925800	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925800
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UBE_NXZ	00925880	00925880	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925880
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenRoarInto@?A0x29922355@@UBE_NXZ	00925900	00925900	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925900
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UBE_NXZ	00925990	00925990	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925990
+add	?IsUsingAnimationMovement@CCreatureAction_KrakenRoarOutOf@?A0x29922355@@UBE_NXZ	00925a10	00925a10	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00925a10
+add	?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0xe09fd86b@@UBE_NXZ	00970310	00970310	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00970310
+add	?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ	009703b0	009703b0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 009703b0
+add	?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ	009703c0	009703c0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 009703c0
+add	?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ	00970410	00970410	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00970410
+add	?TransferOut@?$CPersistContext_TransferableComponent@W4EGameflowPosition@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	00cdcc00	00cdcc00	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00cdcc00
+add	?GetParentScript@CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UBEPAVCScriptBase@@XZ	00d2d800	00d2d800	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00d2d800
+add	?GetSizeofClass@CFireHeartPatternDef@@UAEKXZ	00d34ef0	00d34ef0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00d34ef0
+add	?GetParentScript@CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ	00d721e0	00d721e0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00d721e0
+add	?GetParentScript@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ	00d73270	00d73270	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00d73270
+add	?GetParentScript@CBriarRose@CQ_MinionCampScript@NScript@@UBEPAVCScriptBase@@XZ	00d9e9c0	00d9e9c0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00d9e9c0
+add	?GetParentScript@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ	00e1e920	00e1e920	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e1e920
+add	?GetSizeofClass@CConversation@@UAEKXZ	00e54d00	00e54d00	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e54d00
+add	?GetParentScript@CBodyGuard@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ	00e5de40	00e5de40	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e5de40
+add	?GetParentScript@CHenchmanComment@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ	00e5f290	00e5f290	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e5f290
+add	?GetParentScript@CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ	00e5f690	00e5f690	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e5f690
+add	?GetParentScript@CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ	00e5f8d0	00e5f8d0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e5f8d0
+add	?GetParentScript@CChickenSign@CV_ChickenKickingScript@NScript@@UBEPAVCScriptBase@@XZ	00e64de0	00e64de0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e64de0
+add	?GetParentScript@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UBEPAVCScriptBase@@XZ	00e7f020	00e7f020	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e7f020
+add	?GetParentScript@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@UBEPAVCScriptBase@@XZ	00e83980	00e83980	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e83980
+add	?GetParentScript@CM_QuestControl@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ	00e95650	00e95650	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e95650
+add	?Init@CM_QuestControl@CV_HauntedHouseScript@NScript@@EAEXXZ	00e95660	00e95660	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e95660
+add	?GetParentScript@CM_UndeadHere@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ	00e95730	00e95730	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e95730
+add	?GetParentScript@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ	00e95c90	00e95c90	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e95c90
+add	?Init@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	00e95ca0	00e95ca0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e95ca0
+add	?GetParentScript@CHHUndead@CV_HauntedHouseScript@NScript@@UBEPAVCScriptBase@@XZ	00e95d70	00e95d70	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00e95d70
+add	?GetParentScript@CTB_Bard@CV_TalentlessBardScript@NScript@@UBEPAVCScriptBase@@XZ	00ed7da0	00ed7da0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00ed7da0
+add	?OnPredicateFail@CTH_Thunder@CV_TravellingHeroesScript@NScript@@EAEXXZ	00ee0030	00ee0030	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00ee0030
+add	?GetParentScript@CTH_Trigger_Bowerstone@CV_TravellingHeroesScript@NScript@@UBEPAVCScriptBase@@XZ	00ee0c00	00ee0c00	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00ee0c00
+add	?GetSizeofClass@CArenaRoundDef@@UAEKXZ	00f25b30	00f25b30	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00f25b30
+add	?GetSizeofClass@CArenaCreatureDef@@UAEKXZ	00f25e10	00f25e10	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00f25e10
+add	?GetSizeofClass@CHeroSoulsRoundDef@@UAEKXZ	00f26de0	00f26de0	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00f26de0
+add	?GetSizeofClass@CHeroSoulsWaveDef@@UAEKXZ	00f26f30	00f26f30	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00f26f30
+add	?GetSizeofClass@CCutsceneDef@@UAEKXZ	00f29d90	00f29d90	respell_batch GEN_VSLOT_1: the PDB spelling, bound by 00f29d90
