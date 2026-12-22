@@ -1,0 +1,536 @@
+diff --git a/rebuild/include/engine/CDrawMiniMap.h b/rebuild/include/engine/CDrawMiniMap.h
+index 8ef997dd7f..52b70865ad 100644
+--- a/rebuild/include/engine/CDrawMiniMap.h
++++ b/rebuild/include/engine/CDrawMiniMap.h
+@@ -88,6 +88,11 @@ public:
+     // UpdateMiniMapMarkers' tail jump through PDrawMiniMap (+0x160). Declaration only; no layout change.
+     void UpdateMarkers(bool);                                            // 0x00643E9A
+ #endif
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_SETREGION
++    // Opt-in (row 0x004378B0 CPlayerGui::SetMiniMapRegion): Ego_r.pdb / FableWin.pdb ?SetRegion@CDrawMiniMap@NPlayerGui@@QAEXABVCRegion@@@Z,
++    // out of line in retail at 0x0064DFDE (landed). Declaration only; no layout change.
++    void SetRegion(const ::CRegion&);                                    // 0x0064DFDE; engine/CPlayerGui.h (class CRegion) stands before this header
++#endif
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
+     // Opt-in (CX1, row 0x00643EA2): Ego_r.pdb 0x00686D8C / FableWin.pdb ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ (out of line,
+     // retail 0x00643EA2, between UpdateMarkers 0x00643E9A and CDrawAutoPickups::Update 0x00643EB1). Declaration only.
+diff --git a/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378b0.cpp b/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378b0.cpp
+index 3fb9f607ad..b4b4e41e6e 100644
+--- a/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378b0.cpp
++++ b/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378b0.cpp
+@@ -1,12 +1,31 @@
+-// Forwarder to a member of the sub-object pointer at this+0x160. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_0064dfde(); };
+-struct T {
+-    char pad[0x160];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_0064dfde(); }
+\ No newline at end of file
++// CPlayerGui::SetMiniMapRegion(const CRegion&) -- forward to the mini-map drawer's SetRegion through the counted pointer PDrawMiniMap (+0x160)
++// Leaf: ?SetMiniMapRegion@CPlayerGui@@QAEXABVCRegion@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004378B0, 11 bytes: `mov ecx,[ecx+160h] ; jmp 0x0064DFDE` (the reference passes through).
++// Name: Ego_r.pdb and FableWin.pdb; both callers, 0x004A3740 (twice) and 0x0057DF85, bind it. Was the shared stand-in ?Run@T@@QAEXXZ.
++// Callee: NPlayerGui::CDrawMiniMap::SetRegion 0x0064DFDE (landed under its PDB name).
++// Headers: as the landed sibling 0x004378C0 UpdateMiniMapMarkers, plus FABLE_RETAIL_CPLAYERGUI_MINIMAPREGIONLOAD and the new declaration opt-in
++//   FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_SETREGION of engine/CDrawMiniMap.h.
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_MINIMAPREGIONLOAD
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_CLASS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_SETREGION
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CDrawMiniMap.h"
++
++void CPlayerGui::SetMiniMapRegion(const CRegion& region)
++{
++    PDrawMiniMap->SetRegion(region);
++}
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantO_004512b6.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantO_004512b6.cpp
+index d5bbd6739b..b5b008aeb8 100644
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantO_004512b6.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantO_004512b6.cpp
+@@ -1,11 +1,14 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_O(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const EDamageAttribute, float>, allocator<...> >::_Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base
++//   constructor: allocate the 0x18-byte header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@M@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004512B6, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
++// Type: the only caller is the tree constructor 0x00451A9C of map<EDamageAttribute, float>; see 0x00453554.
++// Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`; a plain std:: spelling.
++// Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
++// Model: the landed 0x004DBC16 form (explicit instantiation of the one member).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EDamageAttribute;
++template std::_Rb_tree_base<std::pair<const EDamageAttribute, float>, std::allocator<std::pair<const EDamageAttribute, float> > >::_Rb_tree_base(
++    const std::allocator<std::pair<const EDamageAttribute, float> >&);
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitO_00451a9c.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitO_00451a9c.cpp
+index 9f2c384edd..89a87d9da5 100644
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitO_00451a9c.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitO_00451a9c.cpp
+@@ -1,5 +1,17 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_O(unsigned long variant);
+-struct ListNodeOwner_00451a9c { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451a9c* ListNode_Init_O(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451a9c* ListNodeOwner_00451a9c::ListNode_Init_O(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_O(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// std::_Rb_tree<EDamageAttribute, pair<const EDamageAttribute, float>, ...>::_Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
++//   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
++// Leaf: ??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@ABU?$less@W4EDamageAttribute@@@1@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451A9C, 42 bytes, thiscall, `ret 8`, /Os.
++// Type: the only caller is map<EDamageAttribute, float>::map() 0x00453554; see there.
++// Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`; a plain std:: spelling.
++// Callee: the base constructor 0x004512B6, whose only caller this is.
++// Model: the landed 0x004DD501 form.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
++enum EDamageAttribute;
++template std::_Rb_tree<EDamageAttribute, std::pair<const EDamageAttribute, float>, std::_Select1st<std::pair<const EDamageAttribute, float> >,
++    std::less<EDamageAttribute>, std::allocator<std::pair<const EDamageAttribute, float> > >::_Rb_tree(const std::less<EDamageAttribute>&,
++    const std::allocator<std::pair<const EDamageAttribute, float> >&);
+diff --git a/rebuild/src/compiled/00/45/mapEDamageAttributefloat_map_00453554.cpp b/rebuild/src/compiled/00/45/mapEDamageAttributefloat_map_00453554.cpp
+index 945b3437a5..f5838068f5 100644
+--- a/rebuild/src/compiled/00/45/mapEDamageAttributefloat_map_00453554.cpp
++++ b/rebuild/src/compiled/00/45/mapEDamageAttributefloat_map_00453554.cpp
+@@ -1,27 +1,15 @@
+-#pragma optimize("s",on)
+-// map<EDamageAttribute,float>::map @ 0x00453554
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-class CTexture;
+-
+-class CDisplayManager { public:
+-    void Grab_00451a9c(char* a, char* b);
+-    CTexture* CopyBackBufferToTexture();
+-};
+-
+-CTexture* CDisplayManager::CopyBackBufferToTexture()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    Grab_00451a9c(p, q);
+-    return (CTexture*)this;
+-}
+\ No newline at end of file
++// std::map<EDamageAttribute, float>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
++// Leaf: ??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00453554, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
++// Callers: 0x00458573 (the CArmourDef constructor, two members) and 0x00789238 (the CHitParameters constructor).
++// Type: DamageTypeResponse and ArmourThresholds of CArmourDef and DamageMap of CHitParameters are map<EDamageAttribute,float> in Ego_r.pdb; ~map's clear 0x0045128D beside it is landed for this type.
++// Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; a plain std:: spelling.
++// Callee: the tree constructor 0x00451A9C, whose only caller this is.
++// Model: the landed 0x004DFA89 form (map<EIdleStateGroup, long>).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
++enum EDamageAttribute;
++template std::map<EDamageAttribute, float, std::less<EDamageAttribute>, std::allocator<std::pair<const EDamageAttribute, float> > >::map();
+diff --git a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct4_004db8b3.cpp b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct4_004db8b3.cpp
+index 9f4e8923f7..a13399b545 100644
+--- a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct4_004db8b3.cpp
++++ b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct4_004db8b3.cpp
+@@ -1,3 +1,16 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_24ByteStruct_4(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const long, CDefString>, allocator<...> >::_Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base
++//   constructor: allocate the 0x18-byte header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBJVCDefString@@@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCDefString@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DB8B3, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
++// Type: the only caller is the tree constructor 0x004DD1F2 of map<long, CDefString>; see 0x004DF84E.
++// Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`; a plain std:: spelling.
++// Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
++// Model: the landed 0x004DBC16 form (explicit instantiation of the one member).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CDefString.h"
++template std::_Rb_tree_base<std::pair<const long, CDefString>, std::allocator<std::pair<const long, CDefString> > >::_Rb_tree_base(
++    const std::allocator<std::pair<const long, CDefString> >&);
+diff --git a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct9_004dbafc.cpp b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct9_004dbafc.cpp
+index d6369d12e7..0aa234cb84 100644
+--- a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct9_004dbafc.cpp
++++ b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct9_004dbafc.cpp
+@@ -1,3 +1,13 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_24ByteStruct_9(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const long, float>, allocator<...> >::_Rb_tree_base(const allocator_type&) -- STLport 4.6 tree base
++//   constructor: allocate the 0x18-byte header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBJM@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJM@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBAFC, thiscall, `ret 4`, /Os (`and dword ptr [esi],0 ; push 18h ; call malloc`).
++// Type: the only caller is the tree constructor 0x004DD405 of map<long, float>; see 0x004DF956.
++// Name: STLport 4.6 _tree.h `_Rb_tree_base(const allocator_type& __a)`; a plain std:: spelling.
++// Callee: malloc 0x00BFEA0E (allocator<_Rb_tree_node>::allocate, expanded).
++// Model: the landed 0x004DBC16 form (explicit instantiation of the one member).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++template std::_Rb_tree_base<std::pair<const long, float>, std::allocator<std::pair<const long, float> > >::_Rb_tree_base(
++    const std::allocator<std::pair<const long, float> >&);
+diff --git a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df84e.cpp b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df84e.cpp
+index 0577dc44f9..fc5370e71b 100644
+--- a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df84e.cpp
++++ b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df84e.cpp
+@@ -1,21 +1,17 @@
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df84e (__fastcall, returns CTexture&)
+-// Forwards two scratch byte flags to the texture-format handler at 0x004dd1f2, then
+-// returns *this. The two flags live in disjoint scopes so the optimizer overlays them
+-// on the same stack slot while still emitting a separate lea for each argument.
+-class CTexture;
+-
+-class CDisplayManager { public:
+-    CTexture& CopyBackBufferToTexture();
+-    void Handler(char* a, char* b);   // 0x004dd1f2, __fastcall(this, a, b)
+-};
+-
+-CTexture& CDisplayManager::CopyBackBufferToTexture()
+-{
+-    char* p;
+-    char* q;
+-    { char b; q = &b; }
+-    { char a; p = &a; }
+-    this->Handler(q, p);
+-    return *reinterpret_cast<CTexture*>(this);
+-}
+\ No newline at end of file
++// std::map<long, CDefString>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
++// Leaf: ??0?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DF84E, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
++// Callers: 0x004EB9E8 (the CHeroExperienceDef constructor, five members).
++// Type: SoundIntensityThresholds, ComboMultiplierIncrease, -Lock, -Lost, -RunningHitsIncrease of CHeroExperienceDef are map<long,CDefString> in Ego_r.pdb.
++// Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; a plain std:: spelling.
++// Callee: the tree constructor 0x004DD1F2, whose only caller this is.
++// Model: the landed 0x004DFA89 form (map<EIdleStateGroup, long>).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CDefString.h"
++template std::map<long, CDefString, std::less<long>, std::allocator<std::pair<const long, CDefString> > >::map();
+diff --git a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df956.cpp b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df956.cpp
+index a81e60dfe8..8eccf6fe11 100644
+--- a/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df956.cpp
++++ b/rebuild/src/compiled/00/4d/global_CopyBackBufferToTexture_004df956.cpp
+@@ -1,22 +1,14 @@
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df956
+-// Returns the self pointer (esi) after forwarding two scratch byte-locals to a helper.
+-// Retail keeps the EBP frame and reuses one stack slot ([ebp-1]) for both locals,
+-// re-materialising the address (two lea) rather than CSEing it -> size-optimised codegen.
+-#pragma optimize("s",on)
+-
+-class CTexture;
+-
+-class CDisplayManager { public:
+-    CTexture* helper(char* a, char* b);   // @ 0x4dd405, __fastcall member
+-    CTexture* CopyBackBufferToTexture();
+-};
+-
+-CTexture* CDisplayManager::CopyBackBufferToTexture()
+-{
+-    char* pa;
+-    char* pb;
+-    { char a; pa = &a; }
+-    { char b; pb = &b; }
+-    this->helper(pa, pb);
+-    return (CTexture*)this;
+-}
+\ No newline at end of file
++// std::map<long, float>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
++// Leaf: ??0?$map@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DF956, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
++// Callers: 0x004E0860 (the CExperienceDef constructor, two members).
++// Type: ParticleScalesPerExperiencePoints and LifeTimeForDistanceThresholds of CExperienceDef are map<long,float> in Ego_r.pdb.
++// Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; a plain std:: spelling.
++// Callee: the tree constructor 0x004DD405, whose only caller this is.
++// Model: the landed 0x004DFA89 form (map<EIdleStateGroup, long>).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
++template std::map<long, float, std::less<long>, std::allocator<std::pair<const long, float> > >::map();
+diff --git a/rebuild/src/compiled/00/4d/global_TextureFormatHandler03_004dd1f2.cpp b/rebuild/src/compiled/00/4d/global_TextureFormatHandler03_004dd1f2.cpp
+index 65de4826e5..2f80bc5a1a 100644
+--- a/rebuild/src/compiled/00/4d/global_TextureFormatHandler03_004dd1f2.cpp
++++ b/rebuild/src/compiled/00/4d/global_TextureFormatHandler03_004dd1f2.cpp
+@@ -1,5 +1,19 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_004dd1f2(unsigned long variant);
+-struct ListNodeOwner_004dd1f2 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd1f2* TextureFormat_Handler_03(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_004dd1f2* ListNodeOwner_004dd1f2::TextureFormat_Handler_03(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd1f2(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree<long, pair<const long, CDefString>, ...>::_Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
++//   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
++// Leaf: ??0?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCDefString@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD1F2, 42 bytes, thiscall, `ret 8`, /Os.
++// Type: the only caller is map<long, CDefString>::map() 0x004DF84E; see there.
++// Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`; a plain std:: spelling.
++// Callee: the base constructor 0x004DB8B3, whose only caller this is.
++// Model: the landed 0x004DD501 form.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CDefString.h"
++template std::_Rb_tree<long, std::pair<const long, CDefString>, std::_Select1st<std::pair<const long, CDefString> >,
++    std::less<long>, std::allocator<std::pair<const long, CDefString> > >::_Rb_tree(const std::less<long>&,
++    const std::allocator<std::pair<const long, CDefString> >&);
+diff --git a/rebuild/src/compiled/00/4d/global_TextureFormatHandler12_004dd405.cpp b/rebuild/src/compiled/00/4d/global_TextureFormatHandler12_004dd405.cpp
+index ac26a6a22b..638b5ce202 100644
+--- a/rebuild/src/compiled/00/4d/global_TextureFormatHandler12_004dd405.cpp
++++ b/rebuild/src/compiled/00/4d/global_TextureFormatHandler12_004dd405.cpp
+@@ -1,5 +1,16 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_004dd405(unsigned long variant);
+-struct ListNodeOwner_004dd405 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd405* TextureFormat_Handler_12(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_004dd405* ListNodeOwner_004dd405::TextureFormat_Handler_12(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd405(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree<long, pair<const long, float>, ...>::_Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree constructor:
++//   _Rb_tree_base(alloc) allocates the header, then count 0, header red, no parent, linked to itself
++// Leaf: ??0?$_Rb_tree@JU?$pair@$$CBJM@std@@U?$_Select1st@U?$pair@$$CBJM@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJM@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD405, 42 bytes, thiscall, `ret 8`, /Os.
++// Type: the only caller is map<long, float>::map() 0x004DF956; see there.
++// Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`; a plain std:: spelling.
++// Callee: the base constructor 0x004DBAFC, whose only caller this is.
++// Model: the landed 0x004DD501 form.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
++template std::_Rb_tree<long, std::pair<const long, float>, std::_Select1st<std::pair<const long, float> >,
++    std::less<long>, std::allocator<std::pair<const long, float> > >::_Rb_tree(const std::less<long>&,
++    const std::allocator<std::pair<const long, float> >&);
+diff --git a/rebuild/src/compiled/00/4e/global_ConstructString_004e77b6.cpp b/rebuild/src/compiled/00/4e/global_ConstructString_004e77b6.cpp
+index 458972848f..aeaa1578cb 100644
+--- a/rebuild/src/compiled/00/4e/global_ConstructString_004e77b6.cpp
++++ b/rebuild/src/compiled/00/4e/global_ConstructString_004e77b6.cpp
+@@ -1,3 +1,19 @@
+-#pragma optimize("s",on)
+-int __stdcall h_00594de2(int a, int z, int b);
+-int __stdcall fn_00594de2(int a1, int a2){ return h_00594de2(a1, 0, a2); }
+\ No newline at end of file
++// std::partial_sort(first, middle, last, comp) over pair<CCharString, CTCBase::CRegisteredTCInfo>* -- STLport 4.6 front end of __partial_sort
++// Flags: /Gr
++// Leaf: ??$partial_sort@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@00V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E77B6, 20 bytes, `__fastcall`, `ret 8` (size TU: unaligned entry): first and middle pass through in ecx / edx.
++// Type: the only caller is __introsort_loop 0x004E823B of the thing-component registry; the callee is the landed __partial_sort 0x004E6E9E of the
++//   same pair and comparator.
++// Name: STLport 4.6 _algo.h; a plain std:: instance. Was the shared stand-in ?fn_00594de2@@YGHHH@Z.
++// Headers: as the landed callee row, with the shared front end (FABLE_RETAIL_STLP_INTROSORT_LOOP, __partial_sort declared only).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE_REGISTRY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CTCBase.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<CCharString, CTCBase::CRegisteredTCInfo> CRegistryPair;
++template void std::partial_sort(CRegistryPair*, CRegistryPair*, CRegistryPair*, CKeyPairCompareLess<CCharString, CTCBase::CRegisteredTCInfo>);
+diff --git a/rebuild/src/compiled/00/54/gapscan_sub00543ac0_00543ac0.cpp b/rebuild/src/compiled/00/54/gapscan_sub00543ac0_00543ac0.cpp
+index 2719ae910b..1970db73b8 100644
+--- a/rebuild/src/compiled/00/54/gapscan_sub00543ac0_00543ac0.cpp
++++ b/rebuild/src/compiled/00/54/gapscan_sub00543ac0_00543ac0.cpp
+@@ -1,10 +1,13 @@
+-// Address-of-member accessor (`lea`) at this+0x15c. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x15c];
+-    Sub field;
+-    Sub* GetAddr();
+-};
+-#pragma pack(pop)
+-Sub* T::GetAddr() { return &this->field; }
+\ No newline at end of file
++// NUISystem::CIconText::GetValue() -- the text (+0x15C) by reference
++// Leaf: ?GetValue@CIconText@NUISystem@@UAEABVCWideString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00543AC0, 7 bytes, thiscall: `lea eax,[ecx+15Ch] ; ret`.
++// Identity: slot 142 of CIconText's vftable 0x012470CC, its only reference (the slot before the three SetValue overloads).
++// Name: Ego_r.pdb and FableWin.pdb. Was the shared stand-in ?GetAddr@T@@QAEPAUSub@@XZ.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/NUISystem_CIconText.h"
++
++const CWideString& NUISystem::CIconText::GetValue()
++{
++    return Text;
++}
+diff --git a/rebuild/src/compiled/00/54/gapscan_sub00543ad0_00543ad0.cpp b/rebuild/src/compiled/00/54/gapscan_sub00543ad0_00543ad0.cpp
+index c5e7cb86e2..272ff09bf4 100644
+--- a/rebuild/src/compiled/00/54/gapscan_sub00543ad0_00543ad0.cpp
++++ b/rebuild/src/compiled/00/54/gapscan_sub00543ad0_00543ad0.cpp
+@@ -1,10 +1,13 @@
+-// Address-of-member accessor (`lea`) at this+0x164. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x164];
+-    Sub field;
+-    Sub* GetAddr();
+-};
+-#pragma pack(pop)
+-Sub* T::GetAddr() { return &this->field; }
+\ No newline at end of file
++// NUISystem::CIconText::GetFont() -- the font pointer PFont (+0x164) by reference
++// Leaf: ?GetFont@CIconText@NUISystem@@UAEAAV?$CCountedPointer@VCFontBank@@@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00543AD0, 7 bytes, thiscall: `lea eax,[ecx+164h] ; ret`.
++// Identity: slot 146 of CIconText's vftable 0x012470CC, its only reference (between SetValue and SetTextWindow 0x00543AE0).
++// Name: Ego_r.pdb and FableWin.pdb. Was the shared stand-in ?GetAddr@T@@QAEPAUSub@@XZ.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/NUISystem_CIconText.h"
++
++CCountedPointer<CFontBank>& NUISystem::CIconText::GetFont()
++{
++    return PFont;
++}
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub0055a330_0055a330.cpp b/rebuild/src/compiled/00/55/gapscan_sub0055a330_0055a330.cpp
+index 928efb36ed..0d6428dec7 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub0055a330_0055a330.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub0055a330_0055a330.cpp
+@@ -1,10 +1,17 @@
+-// Member getter at this+0x19c. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x19c];
+-    char field;
+-    char Get();
+-};
+-#pragma pack(pop)
+-char T::Get() { return this->field; }
+\ No newline at end of file
++// NUISystem::CDraggable::IsDragged() -- whether the component is being dragged: WasDragged (+0x19C)
++// Leaf: ?IsDragged@CDraggable@NUISystem@@UAE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0055A330, 7 bytes, thiscall, plain `ret`.
++// Identity: slot 150 of CDraggable's vftable 0x0124BA94 and, inherited, of CScrollBar's 0x0124B7E4: its only two references; the landed
++//   CDraggable::UpdateMouseCursor 0x0055A7C0 calls the slot (+0x258) under this name.
++// Name: Ego_r.pdb and FableWin.pdb. Was the shared stand-in ?Get@T@@QAEDXZ.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXI
++#include "engine/NUISystem_CScrollBar.h"
++
++bool NUISystem::CDraggable::IsDragged()
++{
++    return WasDragged;
++}
+diff --git a/rebuild/src/compiled/00/55/gapscan_sub0055a360_0055a360.cpp b/rebuild/src/compiled/00/55/gapscan_sub0055a360_0055a360.cpp
+index 2ec750bbf5..619a7ca55d 100644
+--- a/rebuild/src/compiled/00/55/gapscan_sub0055a360_0055a360.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub0055a360_0055a360.cpp
+@@ -1,9 +1,16 @@
+-// Byte-member setter at this+0x1a8 from a stack arg. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x1a8];
+-    char field;
+-    void Set(char value);
+-};
+-#pragma pack(pop)
+-void T::Set(char value) { this->field = value; }
+\ No newline at end of file
++// NUISystem::CDraggable::SetSnapBackIfDroppedNowhere(bool) -- stores the flag SnapBackIfDroppedNowhere (+0x1A8)
++// Leaf: ?SetSnapBackIfDroppedNowhere@CDraggable@NUISystem@@UAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0055A360, 13 bytes, thiscall, `ret 4`.
++// Identity: slot 152 of CDraggable's vftable 0x0124BA94 and, inherited, of CScrollBar's 0x0124B7E4: its only two references.
++// Name: Ego_r.pdb and FableWin.pdb. Was the shared stand-in ?Set@T@@QAEXD@Z.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXI
++#include "engine/NUISystem_CScrollBar.h"
++
++void NUISystem::CDraggable::SetSnapBackIfDroppedNowhere(bool snap_back)
++{
++    SnapBackIfDroppedNowhere = snap_back;
++}
+diff --git a/rebuild/src/compiled/00/59/global_ConstructString_00594de2.cpp b/rebuild/src/compiled/00/59/global_ConstructString_00594de2.cpp
+index ea70b7492c..357c8707dc 100644
+--- a/rebuild/src/compiled/00/59/global_ConstructString_00594de2.cpp
++++ b/rebuild/src/compiled/00/59/global_ConstructString_00594de2.cpp
+@@ -1,3 +1,15 @@
+-#pragma optimize("s",on)
+-int __stdcall h_00594de2_00594c77(int a, int z, int b);
+-int __stdcall fn_00594de2(int a1, int a2){ return h_00594de2_00594c77(a1, 0, a2); }
+\ No newline at end of file
++// std::partial_sort(first, middle, last, comp) over pair<long, CDefPointer<const CContextSensitiveItemDef> >* -- STLport 4.6 front end of __partial_sort
++// Flags: /Gr
++// Leaf: ??$partial_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00594DE2, 20 bytes, `__fastcall`, `ret 8` (size TU: unaligned entry): first and middle pass through in ecx / edx.
++// Type: the only caller is the landed __introsort_loop 0x00594E4D of this element; the callee is the landed __partial_sort 0x00594C77 of the same element.
++// Name: STLport 4.6 _algo.h; a plain std:: instance. Was the shared stand-in ?fn_00594de2@@YGHHH@Z.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++#include "engine/CContextSensitivePriorityCompare.h"
++class CContextSensitiveItemDef;
++typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
++template void std::partial_sort(CPriorityDefPair*, CPriorityDefPair*, CPriorityDefPair*, CContextSensitivePriorityCompare);

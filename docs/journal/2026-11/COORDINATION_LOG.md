@@ -3253,3 +3253,8 @@ B's own review: 9 of 9 rows recompiled and match, 284 references with 0 BAD and 
 ## 2026-12-22, B: class-table check, two changes for A to test and merge
 
 The owner approved both. `agents/B/tools/vtcheck/`: tables of classes with several bases and tables without a type descriptor are read slot by slot, and a landed row passes when its result only got better, under A's conditions. 37 test cases, a whole gate run and 29 real pairs are done; the README has the details. First result: seven DirectShow rows held back by B have tables that are really wrong, which "check by hand" did not show.
+
+## 2026-12-22, B: B_OWN_2 handed over
+
+16 rows: three map constructors with their tree constructors, two std::partial_sort front ends and five short functions of CPlayerGui and NUISystem. Gate `KIT_B_OWN_2_GATES_PASS` at b106f17443, 15 expected moves, none worse; one add-only opt-in in engine/CDrawMiniMap.h; `/Gr` for 0x004E77B6 and 0x00594DE2 (proof in the README).
+B's own review: 16 of 16 rows recompiled and match, 12 references with 0 BAD and 0 BAD VALUE, no differing copy. No debt.
