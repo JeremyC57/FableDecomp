@@ -1,39 +1,15 @@
-// CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006EFFE0, oracle length 79 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; push edi ; mov edi,[eax] ; cmp byte ptr [edi],0 ; jne L ; mov ecx,[edi+4] ; cmp [ecx+4],edi ; jne L ; mov edi,[edi+0Ch] ; mov [eax],edi ; pop edi ; ret ; L: push esi ; mov esi,[edi+8] ; test esi,esi ; je P ; (descend right from the left child) ; mov [eax],esi ; pop esi ; pop edi ; ret ; P: (climb while node is its parent's left) ; pop esi ; mov [eax],edx ; pop edi ; ret
-// Dinkumware-shaped `_Dec` on the retail node {flag, parent, left, right, value}: the head node
-// (flag 0 and parent->parent == node) steps to its right child (the maximum); a node with a left
-// child goes to the rightmost node of that subtree; otherwise it climbs while it is its parent's
-// left child. Returns `*this`. Every instantiation emits a byte-identical copy; this file is the
-// copy at this address. One of 37 bodies of this shape.
-struct CRetailTreeIterator {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* current;
-    CRetailTreeIterator& Decrement();
-};
+// std::_Rb_tree_iterator<pair<CThingCreatureBase* const, CAttackingCombatantInfo*>, _Nonconst_traits<..> >::operator--() -- STLport 4.6 (stlport/fable_map.h), explicit instantiation
+// Leaf: ??F?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@2@@std@@QAEAAU01@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006EFFE0, 79 bytes; MATCH at HEAD of this kit.
+// Identity (LF22, LF22_RBDEBT_1; best evidence, one source): the retail caller(s) 0x006F2A40 (this kit's insert_unique of the same tree) bind this
+//   address under exactly this spelling (census); no PDB name set lists STL instances, so the instance types are the callers'
+//   (descriptive_names basis one-source:caller-binding).
+//   Was the stand-in spelling ?Decrement@CRetailTreeIterator@@QAEAAU1@XZ.
+//   The body is the shared header's STLport member; the explicit instantiation emits it as its own COMDAT.
+// Pick-any: ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x00514B50's copy (EXTRA_RULES 2026-11-24 pick-any debt)
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+class CThingCreatureBase;
+class CAttackingCombatantInfo;
 
-CRetailTreeIterator& CRetailTreeIterator::Decrement()
-{
-    node* p = current;
-    if (p->flag == 0 && p->parent->parent == p)
-        p = p->right;
-    else if (p->left) {
-        node* q = p->left;
-        while (q->right)
-            q = q->right;
-        p = q;
-    }
-    else {
-        node* q = p->parent;
-        while (p == q->left) {
-            p = q;
-            q = q->parent;
-        }
-        p = q;
-    }
-    current = p;
-    return *this;
-}
+template std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> > >& std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> > >::operator--(void);

@@ -1,0 +1,12 @@
+??$_Destroy@PAUParticleAndEndPoints@@@std@@YAXPAUParticleAndEndPoints@@0@Z
+??$_Destroy@UParticleAndEndPoints@@@std@@YAXPAUParticleAndEndPoints@@@Z
+??$__destroy@PAUParticleAndEndPoints@@U1@@std@@YAXPAUParticleAndEndPoints@@00@Z
+??$__destroy_aux@PAUParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAUParticleAndEndPoints@@U1@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??1?$allocator@UParticleAndEndPoints@@@std@@QAE@XZ
+??1BasicParticleAndEndPoints@@QAE@XZ
+??1ParticleAndEndPoints@@QAE@XZ
+??_GParticleAndEndPoints@@QAEPAXI@Z
+?deallocate@?$allocator@UParticleAndEndPoints@@@std@@QAEXPAUParticleAndEndPoints@@I@Z
