@@ -1,0 +1,2 @@
+address	field	old	new
+00594c10	name	_global::StdList_Dtor_00594c10	std::vector<std::pair<long,CDefPointer<CContextSensitiveItemDef const>>>::_M_clear

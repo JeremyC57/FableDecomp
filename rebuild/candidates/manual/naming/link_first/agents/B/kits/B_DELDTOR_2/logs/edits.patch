@@ -1,0 +1,560 @@
+diff --git a/rebuild/include/engine/CFontBankStateBlock.h b/rebuild/include/engine/CFontBankStateBlock.h
+index a20c3f7e40..05c1691f97 100644
+--- a/rebuild/include/engine/CFontBankStateBlock.h
++++ b/rebuild/include/engine/CFontBankStateBlock.h
+@@ -16,15 +16,30 @@
+ #include "engine/CBankStateBlock.h"
+ class CFontBankStateBlock : public CBankStateBlock {
+ public:
++#ifndef FABLE_RETAIL_CFONTBANKSTATEBLOCK_IMPLICIT_DTOR
+     virtual ~CFontBankStateBlock();
++#else
++    // Row 0x00A63320: no destructor declared, so VC7.1 makes the implicit one (FableWin.pdb and Ego_r.pdb type records: compiler-generated); its ??_G then
++    //   stores only the CBankStateBlock vtable, as retail's does. Needs FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR.
++#endif
+     virtual void GetDefault(CBankStateBlock& block);                     // slot 1  0x00A632D0
+     virtual unsigned long CreateCRC();                                   // slot 2  0x00A63890
+ protected:
+     virtual void Set(const CBankStateBlock* block);                      // slot 3  0x00A632F0
+ public:
++#ifdef FABLE_RETAIL_CFONTBANKSTATEBLOCK_STATE
++    // Opt-in (rows 0x00A632D0 GetDefault, 0x00A632F0 Set): the nested block with its members, Ego_r.pdb type record (size 0xc). Same layout.
++    struct CStateBlock {
++        long FontHeight;                                                 // +0x00
++        long FontWeight;                                                 // +0x04
++        bool Italics;                                                    // +0x08
++    };
++    CStateBlock   State;                                                 // +0x04
++#else
+     unsigned char State[0xc];                                        // +0x04 CStateBlock
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CFontBankStateBlock) == 0x10);
++FABLE_STATIC_ASSERT_AT(27, sizeof(CFontBankStateBlock) == 0x10);
+ #else
+ 
+ #pragma pack(push, 1)
+diff --git a/rebuild/include/engine/CStreamingFontBankStateBlock.h b/rebuild/include/engine/CStreamingFontBankStateBlock.h
+index 6c1925d1c5..c528c099cd 100644
+--- a/rebuild/include/engine/CStreamingFontBankStateBlock.h
++++ b/rebuild/include/engine/CStreamingFontBankStateBlock.h
+@@ -16,15 +16,31 @@
+ #include "engine/CBankStateBlock.h"
+ class CStreamingFontBankStateBlock : public CBankStateBlock {
+ public:
++#ifndef FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_IMPLICIT_DTOR
+     virtual ~CStreamingFontBankStateBlock();
++#else
++    // Row 0x00A5EE70: no destructor declared, so VC7.1 makes the implicit one (FableWin.pdb and Ego_r.pdb type records: compiler-generated); its ??_G then
++    //   stores only the CBankStateBlock vtable, as retail's does. Needs FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR.
++#endif
+     virtual void GetDefault(CBankStateBlock& block);                     // slot 1  0x00A5EE20
+     virtual unsigned long CreateCRC();                                   // slot 2  0x00A5F6A0
+ protected:
+     virtual void Set(const CBankStateBlock* block);                      // slot 3  0x00A5EE40
+ public:
++#ifdef FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_STATE
++    // Opt-in (row 0x00A5EE40 Set): the nested block with its members, Ego_r.pdb type record (size 0x10). Same layout.
++    struct CStateBlock {
++        long FontHeight;                                                 // +0x00
++        long FontWeight;                                                 // +0x04
++        long MinSpacing;                                                 // +0x08
++        bool Italics;                                                    // +0x0c
++    };
++    CStateBlock   State;                                                 // +0x04
++#else
+     unsigned char State[0x10];                                        // +0x04 CStateBlock
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CStreamingFontBankStateBlock) == 0x14);
++FABLE_STATIC_ASSERT_AT(27, sizeof(CStreamingFontBankStateBlock) == 0x14);
+ #else
+ 
+ #pragma pack(push, 1)
+diff --git a/rebuild/src/compiled/00/59/CActiveFile_OnReadFinished_00594c10.cpp b/rebuild/src/compiled/00/59/CActiveFile_OnReadFinished_00594c10.cpp
+index 9388c6de8e..85262506d6 100644
+--- a/rebuild/src/compiled/00/59/CActiveFile_OnReadFinished_00594c10.cpp
++++ b/rebuild/src/compiled/00/59/CActiveFile_OnReadFinished_00594c10.cpp
+@@ -1,16 +1,14 @@
++// std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >::_M_clear() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00594C10, 35 bytes, thiscall; size TU
++// Identity: its only caller is _M_insert_overflow 0x00594D36 of this vector. Twin: ~vector 0x00594BE8. Form of the landed 0x005FA018.
++// Callees: __destroy_aux<pair<long, CDefPointer<const CContextSensitiveItemDef> >*> 0x00594697, free 0x00BFEA14.
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CContextSensitiveItemDef;
+ #pragma optimize("s", on)
+-// Leaf: OnReadFinished
+-struct AutoTinyActiveFile
+-{
+-    void* resource;
+-    void* reader;
+-};
+-extern void __fastcall AutoTinyFinishRead_00594697(void* resource, void* reader, char* status);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
+-{
+-    char status;
+-    AutoTinyFinishRead_00594697(self->resource, self->reader, &status);
+-    if (self->resource != 0)
+-        free(self->resource);
+-}
+\ No newline at end of file
++template void std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >::_M_clear();
+diff --git a/rebuild/src/compiled/00/59/stdvectorstdpairlongCDefPointerCContextSensitiveItemDefconststdallocatorstdpairl_vector_00594be8.cpp b/rebuild/src/compiled/00/59/stdvectorstdpairlongCDefPointerCContextSensitiveItemDefconststdallocatorstdpairl_vector_00594be8.cpp
+index a0b7f76145..7b63e22e24 100644
+--- a/rebuild/src/compiled/00/59/stdvectorstdpairlongCDefPointerCContextSensitiveItemDefconststdallocatorstdpairl_vector_00594be8.cpp
++++ b/rebuild/src/compiled/00/59/stdvectorstdpairlongCDefPointerCContextSensitiveItemDefconststdallocatorstdpairl_vector_00594be8.cpp
+@@ -1,19 +1,14 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-struct CActiveFile {
+-    void* p;   // +0x0
+-    void* q;   // +0x4
+-};
+-
+-// first callee: __fastcall(ecx, edx, stack &byte)
+-extern void __fastcall Consume_00594697(void* a, void* b, char* out);
+-// second callee: __cdecl free-style, caller pops 1 arg
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    char status;
+-    Consume_00594697(self->p, self->q, &status);
+-    if (self->p)
+-        free(self->p);
+-}
+\ No newline at end of file
++// std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >::~vector() -- STLport 4.6 _vector.h: destroy the elements, then free the block
++// Leaf: ??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00594BE8, 35 bytes, thiscall; size TU
++// Identity: its only caller is 0x00591B7F, which binds this spelling; FableWin.pdb has it. Twin: _M_clear 0x00594C10.
++// Callees: __destroy_aux<pair<long, CDefPointer<const CContextSensitiveItemDef> >*> 0x00594697, free 0x00BFEA14.
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefPointer.h"
++class CContextSensitiveItemDef;
++#pragma optimize("s", on)
++template std::vector<std::pair<long, CDefPointer<const CContextSensitiveItemDef> > >::~vector();
+diff --git a/rebuild/src/compiled/00/a5/CBankStateBlock_ScalarDeletingDestructor_00a5ee70.cpp b/rebuild/src/compiled/00/a5/CBankStateBlock_ScalarDeletingDestructor_00a5ee70.cpp
+index 53e69397d1..4a9477923f 100644
+--- a/rebuild/src/compiled/00/a5/CBankStateBlock_ScalarDeletingDestructor_00a5ee70.cpp
++++ b/rebuild/src/compiled/00/a5/CBankStateBlock_ScalarDeletingDestructor_00a5ee70.cpp
+@@ -1,26 +1,20 @@
+-// CBankStateBlock::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCBankStateBlock@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5EE70, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CBankStateBlock::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CBankStateBlock() {}`: it
+-// restores the class's vtable (0x0129C82C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-class CBankStateBlock { public:
+-    virtual ~CBankStateBlock() { }
+-};
++// CStreamingFontBankStateBlock::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of a class whose own destructor is implicit
++// Leaf: ??_GCStreamingFontBankStateBlock@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5EE70, 31 bytes, thiscall `ret 4`, returns this.
++// Identity: slot 0 of vftable 0x0129D594, RTTI .?AVCStreamingFontBankStateBlock@@, the only RTTI class table that points here; the spelling is in FableWin.pdb (Ego_d.pdb has the ??_E alias).
++//   RTTI bases: .?AVCBankStateBlock@@.
++// Shape: only CBankStateBlock has a destructor body (inline, empty), so the one vftable store left is the root's, 0x0129C82C; then the flag test and operator delete 0x00BFE9BC.
++// Naming (2026-12-22, kit B_DELDTOR_2): the self was ??_GCBankStateBlock@@UAEPAXI@Z, the base class's own deleting destructor (0x009FCCA0).
++// Model: the shared header classes, the unit of the landed 0x00A61F70 (CShaderBankStateBlock). The helper is never called.
++#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
++#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK
++#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_IMPLICIT_DTOR
++#include "engine/CStreamingFontBankStateBlock.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
++// Fidelity: scaffolding, not retail.
+ void* MakeOne()
+ {
+-    return new CBankStateBlock;
++    return new CStreamingFontBankStateBlock;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_GetDefault_00a5ee20.cpp b/rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_GetDefault_00a5ee20.cpp
+index 98fb443f03..8c48fc6f18 100644
+--- a/rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_GetDefault_00a5ee20.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_GetDefault_00a5ee20.cpp
+@@ -1,20 +1,17 @@
+-#include "engine/CStreamingFontBankStateBlock.h"  // retyped onto the PDB layout; byte parity re-verified
+-class CBankStateBlock { public:
+-    int f0;
+-    int f4;
+-    int f8;
+-    int fC;
+-    char f10;
+-};
++// CStreamingFontBankStateBlock::GetDefault(CBankStateBlock& block) -- fill the given block with the default font state
++// Leaf: ?GetDefault@CStreamingFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5EE20, thiscall `ret 4`; slot 1 of the class table 0x0129D594. No callees.
++// Name: Ego_r.pdb + FableWin.pdb. The members are the Ego_r.pdb type record of the nested CStateBlock.
++// Naming (2026-12-22, kit B_DELDTOR_2): was a method of the stand-in class CStreamingFontBankStateBlock_Methods.
++#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK
++#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_STATE
++#include "engine/CStreamingFontBankStateBlock.h"
+ 
+-struct CStreamingFontBankStateBlock_Methods : CStreamingFontBankStateBlock {
+-    void GetDefault(CBankStateBlock &out);
+-};
+-
+-void CStreamingFontBankStateBlock_Methods::GetDefault(CBankStateBlock &out)
++void CStreamingFontBankStateBlock::GetDefault(CBankStateBlock& block)
+ {
+-    out.f4 = 0;
+-    out.f8 = 0x190;
+-    out.fC = 0;
+-    out.f10 = 0;
+-}
+\ No newline at end of file
++    CStreamingFontBankStateBlock& other = static_cast<CStreamingFontBankStateBlock&>(block);
++    other.State.FontHeight = 0;
++    other.State.FontWeight = 400;
++    other.State.MinSpacing = 0;
++    other.State.Italics = false;
++}
+diff --git a/rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_Set_00a5ee40.cpp b/rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_Set_00a5ee40.cpp
+index 0b3d903189..58e57cf762 100644
+--- a/rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_Set_00a5ee40.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_Set_00a5ee40.cpp
+@@ -1,3 +1,17 @@
+-struct P { char a[4]; int f4,f8,fc; unsigned char f10; };
+-struct C { char a[4]; int f4,f8,fc; unsigned char f10; void Set(P& block); };
+-void C::Set(P& block){ this->f4=block.f4; this->f8=block.f8; this->fc=block.fc; this->f10=block.f10; }
+\ No newline at end of file
++// CStreamingFontBankStateBlock::Set(const CBankStateBlock* block) -- copy the other block's state, member by member
++// Leaf: ?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5EE40, thiscall `ret 4`; slot 3 of vftable 0x0129D594 (RTTI .?AVCStreamingFontBankStateBlock@@). No callees.
++// Name: Ego_r.pdb + FableWin.pdb, protected virtual. The members are the Ego_r.pdb type record of the nested CStateBlock.
++// Naming (2026-12-22, kit B_DELDTOR_2): was ?Set@C@@QAEXAAUP@@@Z on two one-letter stand-ins, a name two rows shared.
++#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK
++#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_STATE
++#include "engine/CStreamingFontBankStateBlock.h"
++
++void CStreamingFontBankStateBlock::Set(const CBankStateBlock* block)
++{
++    const CStreamingFontBankStateBlock* other = static_cast<const CStreamingFontBankStateBlock*>(block);
++    State.FontHeight = other->State.FontHeight;
++    State.FontWeight = other->State.FontWeight;
++    State.MinSpacing = other->State.MinSpacing;
++    State.Italics = other->State.Italics;
++}
+diff --git a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_CStreamingFontDataBank_00a5f290.cpp b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_CStreamingFontDataBank_00a5f290.cpp
+index 4d8b5528f5..ddf2b5346b 100644
+--- a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_CStreamingFontDataBank_00a5f290.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_CStreamingFontDataBank_00a5f290.cpp
+@@ -21,18 +21,10 @@ public:
+     unsigned char _body[0x160];                      // +0x04 .. +0x163 (retail size 0x164)
+ }; } using N_009d5f80::CBankFile;
+ 
+-struct CStateBlock {
+-    long FontHeight;
+-    long FontWeight;
+-    long MinSpacing;
+-    bool Italics;
+-};
+-
+-class CStreamingFontBankStateBlock {
+-public:
+-    virtual void Apply();                            // vtable 0x0129D594
+-    CStateBlock State;                               // +0x4
+-};
++#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
++#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK
++#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_IMPLICIT_DTOR
++#include "engine/CStreamingFontBankStateBlock.h"     // vtable 0x0129D594 with its four retail slots (was a local class with a made-up Apply in slot 0)
+ 
+ template<class T> struct CArrayAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own constructor
+     T* p;
+diff --git a/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a63320.cpp b/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a63320.cpp
+index 0770d28250..20828890aa 100644
+--- a/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a63320.cpp
++++ b/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a63320.cpp
+@@ -1,26 +1,20 @@
+-// CBankStateBlock::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCBankStateBlock@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A63320, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CBankStateBlock::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CBankStateBlock() {}`: it
+-// restores the class's vtable (0x0129C82C, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-class CBankStateBlock { public:
+-    virtual ~CBankStateBlock() { }
+-};
++// CFontBankStateBlock::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of a class whose own destructor is implicit
++// Leaf: ??_GCFontBankStateBlock@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A63320, 31 bytes, thiscall `ret 4`, returns this.
++// Identity: slot 0 of vftable 0x0129DA5C, RTTI .?AVCFontBankStateBlock@@, the only RTTI class table that points here; the spelling is in Ego_d.pdb (FableWin.pdb has the ??_E alias).
++//   RTTI bases: .?AVCBankStateBlock@@.
++// Shape: only CBankStateBlock has a destructor body (inline, empty), so the one vftable store left is the root's, 0x0129C82C; then the flag test and operator delete 0x00BFE9BC.
++// Naming (2026-12-22, kit B_DELDTOR_2): the self was ??_GCBankStateBlock@@UAEPAXI@Z, the base class's own deleting destructor (0x009FCCA0).
++// Model: the shared header classes, the unit of the landed 0x00A61F70 (CShaderBankStateBlock). The helper is never called.
++#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
++#define FABLE_RETAIL_CFONTBANKSTATEBLOCK
++#define FABLE_RETAIL_CFONTBANKSTATEBLOCK_IMPLICIT_DTOR
++#include "engine/CFontBankStateBlock.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
++// Fidelity: scaffolding, not retail.
+ void* MakeOne()
+ {
+-    return new CBankStateBlock;
++    return new CFontBankStateBlock;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a6/CFontBankStateBlock_GetDefault_00a632d0.cpp b/rebuild/src/compiled/00/a6/CFontBankStateBlock_GetDefault_00a632d0.cpp
+index a44d2a3342..e08312c120 100644
+--- a/rebuild/src/compiled/00/a6/CFontBankStateBlock_GetDefault_00a632d0.cpp
++++ b/rebuild/src/compiled/00/a6/CFontBankStateBlock_GetDefault_00a632d0.cpp
+@@ -1,14 +1,16 @@
+-// Leaf: ?CFontBankStateBlock_GetDefault@@YGXPAUCFontBankStateBlock@@@Z
+-struct CFontBankStateBlock {
+-    int   f0;
+-    int   f4;
+-    int   f8;
+-    char  fc;
+-};
++// CFontBankStateBlock::GetDefault(CBankStateBlock& block) -- fill the given block with the default font state
++// Leaf: ?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A632D0, thiscall `ret 4`; slot 1 of the class table 0x0129DA5C. No callees.
++// Name: Ego_r.pdb + FableWin.pdb. The members are the Ego_r.pdb type record of the nested CStateBlock.
++// Naming (2026-12-22, kit B_DELDTOR_2): was a free __stdcall function on a local model.
++#define FABLE_RETAIL_CFONTBANKSTATEBLOCK
++#define FABLE_RETAIL_CFONTBANKSTATEBLOCK_STATE
++#include "engine/CFontBankStateBlock.h"
+ 
+-void __stdcall CFontBankStateBlock_GetDefault(CFontBankStateBlock* block)
++void CFontBankStateBlock::GetDefault(CBankStateBlock& block)
+ {
+-    block->f4 = 0;
+-    block->f8 = 0x190;
+-    block->fc = 0;
+-}
+\ No newline at end of file
++    CFontBankStateBlock& other = static_cast<CFontBankStateBlock&>(block);
++    other.State.FontHeight = 0;
++    other.State.FontWeight = 400;
++    other.State.Italics = false;
++}
+diff --git a/rebuild/src/compiled/00/a6/CFontBankStateBlock_Set_00a632f0.cpp b/rebuild/src/compiled/00/a6/CFontBankStateBlock_Set_00a632f0.cpp
+index 00b1c178b5..8056b41bb2 100644
+--- a/rebuild/src/compiled/00/a6/CFontBankStateBlock_Set_00a632f0.cpp
++++ b/rebuild/src/compiled/00/a6/CFontBankStateBlock_Set_00a632f0.cpp
+@@ -1,3 +1,16 @@
+-struct P { char a[4]; int f4,f8; unsigned char fc; };
+-struct C { char a[4]; int f4,f8; unsigned char fc; void Set(P& block); };
+-void C::Set(P& block){ this->f4=block.f4; this->f8=block.f8; this->fc=block.fc; }
+\ No newline at end of file
++// CFontBankStateBlock::Set(const CBankStateBlock* block) -- copy the other block's state, member by member
++// Leaf: ?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A632F0, thiscall `ret 4`; slot 3 of the class table 0x0129DA5C. No callees.
++// Name: Ego_r.pdb + FableWin.pdb. The members are the Ego_r.pdb type record of the nested CStateBlock.
++// Naming (2026-12-22, kit B_DELDTOR_2): was ?Set@C@@QAEXAAUP@@@Z on two one-letter stand-ins.
++#define FABLE_RETAIL_CFONTBANKSTATEBLOCK
++#define FABLE_RETAIL_CFONTBANKSTATEBLOCK_STATE
++#include "engine/CFontBankStateBlock.h"
++
++void CFontBankStateBlock::Set(const CBankStateBlock* block)
++{
++    const CFontBankStateBlock* other = static_cast<const CFontBankStateBlock*>(block);
++    State.FontHeight = other->State.FontHeight;
++    State.FontWeight = other->State.FontWeight;
++    State.Italics = other->State.Italics;
++}
+diff --git a/rebuild/src/compiled/00/a6/CFontDataBank_CFontDataBank_00a63630.cpp b/rebuild/src/compiled/00/a6/CFontDataBank_CFontDataBank_00a63630.cpp
+index c246172035..cb82ed378d 100644
+--- a/rebuild/src/compiled/00/a6/CFontDataBank_CFontDataBank_00a63630.cpp
++++ b/rebuild/src/compiled/00/a6/CFontDataBank_CFontDataBank_00a63630.cpp
+@@ -22,13 +22,10 @@ public:
+     ~CCharString();
+     const CCharString& operator=(const char* text);           // 0x0099EFE0
+ };
+-class CStateBlock { public: unsigned char _data[0xc]; };
+-class CFontBankStateBlock {                             // vtable 0x0129DA5C
+-public:
+-    virtual ~CFontBankStateBlock() { }
+-    CStateBlock State;                                  // +0x04
+-    CFontBankStateBlock() { }
+-};
++#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
++#define FABLE_RETAIL_CFONTBANKSTATEBLOCK
++#define FABLE_RETAIL_CFONTBANKSTATEBLOCK_IMPLICIT_DTOR
++#include "engine/CFontBankStateBlock.h"                 // vtable 0x0129DA5C with its four retail slots
+ class CFontDataBankEntry;
+ #include "engine/CArray.h"
+ 
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfd80.cpp b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfd80.cpp
+index bbe73b0f10..f1d6056b8f 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfd80.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfd80.cpp
+@@ -10,6 +10,7 @@
+ // `Data = 0` releasing then storing zero twice, the member destructor releasing again); the mesh class is
+ // `__declspec(novtable)` with an empty destructor, so only the base's inline destructor stores a vtable (after
+ // the members are destroyed).
++// Model (2026-12-22, kit B_DELDTOR_2): CEnginePrimitiveHandle has one virtual, the destructor, as the table 0x0122F598 (the made-up v001 is gone), and CMovableResource is the shared class.
+ #include "fable_compiler.h"
+ class CEnginePrimitiveHandle;
+ 
+@@ -55,7 +56,6 @@ public:
+ class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598
+ public:
+     CIVCountedPointer Data;                        // +0x04
+-    virtual void v001();
+     FABLE_FORCEINLINE ~CEnginePrimitiveHandle()
+     {
+         if (Data.IsUnique())
+@@ -64,10 +64,8 @@ public:
+     }
+ };
+ 
+-class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual void v000();
+-    ~CMovableResource() { }
+-};
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"                      // vtable 0x0129B860; inline empty virtual destructor in slot 0, RelocateData pure
+ struct __declspec(novtable) CLocalDetailPrimitiveMesh : CMovableResource {
+     unsigned char          _pad04[0x68];
+     CEnginePrimitiveHandle m_handle;               // +0x6c
+diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Init_00dac650.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Init_00dac650.cpp
+index 05360768c3..adbaf65ea6 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Init_00dac650.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Init_00dac650.cpp
+@@ -6,30 +6,20 @@
+ // Callees (CGameScriptInterface virtuals, retail slot / address; ghidra_out/cgsi_vtable_slots.tsv is 4 rows high here):
+ //   EntitySetAsDamageable 516 0x0088EAD0, EntitySetAsKillable 517 0x0088EB30, EntitySetAsToAddToComboMultiplierWhenHit
+ //   526 0x0088EBC0, SetWanderCentrePoint 763 0x008A23B0, SetWanderMinDistance 766 0x008A2690, SetWanderMaxDistance 769
+-//   0x008A2950, SetScriptingStateGroup 784 0x008A36D0 (CScriptThing BY VALUE: inline CBase vtable 0x01231710 then
++//   0x008A2950, SetScriptingStateGroup 784 0x008A36D0 (CScriptThing BY VALUE: inline CBaseClass vtable 0x01231710 then
+ //   CScriptThing vtable 0x01238C8C stored into the argument area, PImp copied with add-ref), EntitySheatheWeapons 506
+ //   0x00890BA0; CScriptThing slot 7 GetHomePos() (+0x1c, C3DVector built straight into the argument area).
+ // Layout: entity-script base as the landed CNOVI_Theresa::Init 0x00DAC4F0: vptr +0, CGameScriptInterface* +4, Me +8.
+ // Naming wave 35: identity reg 00dabbd3 "NOVI_Guard" in 00dabac0; Alloc 00dac580; vtable 012d83c0 slot 2; PDB ?Init@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CNOVI_Guard::Init (wave3/labels_alloc.tsv); PDB ?Init@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Init@CNOVI_Guard@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
++// Model (2026-12-22, kit B_DELDTOR_2): CScriptThing is the shared engine/CScriptThing.h with all 79 slots of the table 0x01238C8C (was a local model with a short table). Its empty destructor is inline, so the copies of 0x004AA840 and 0x004AB170 here equal those rows.
+ #include "engine/C3DVector.h"
+ #include "engine/CCountedPointer.h"
+-struct CBase {                                   // vtable 0x01231710
+-    CBase() {}
+-    virtual ~CBase();
+-    virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
+-    virtual C3DVector GetHomePos() const;        // CScriptThing slot 7 (+0x1c) 0x004AA9A0
+-};
+-struct CScriptThingImp;
+-class CScriptThing : public CBase { public:                    // vtable 0x01238C8C, 12 bytes
+-    CCountedPointer<CScriptThingImp> PImp;       // +0x04
+-    CScriptThing(const CScriptThing& other) : CBase(), PImp(other.PImp) {}
+-    virtual ~CScriptThing();
+-    virtual C3DVector GetHomePos() const;
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++#include "engine/CBaseClass.h"                          // vtable 0x01231710; ~CBaseClass 0x0099A2E0 (was a row-local struct CBase)
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#include "engine/CScriptThing.h"                        // vtable 0x01238C8C (was a row-local model with a short table); the implicit copy expands here
++inline CScriptThing::~CScriptThing() { }               // 0x004AA840, inline in retail (the deleting destructor 0x004AB170 expands it)
+ #include "engine/CGameScriptInterface.h"
+ namespace NScript { class CQ_NewOakValeIntroScript; } using NScript::CQ_NewOakValeIntroScript;
+ struct CQ_SunnyvaleMasterData;
+diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVITheresa_Init_00dac4f0.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVITheresa_Init_00dac4f0.cpp
+index 9f31ed920a..28a69e2a59 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVITheresa_Init_00dac4f0.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVITheresa_Init_00dac4f0.cpp
+@@ -7,27 +7,21 @@
+ //        at 0x00DABB36), and the two byte stores match CNOVI_Theresa (PDB, 0x20): spoken_already +0x1C, DoneIntro +0x1D.
+ // Callees (CGameScriptInterface virtuals, retail slot / address): EntitySetAsDamageable 516 0x0088EAD0, EntitySetAsKillable 517
+ //        0x0088EB30, EntitySetAsToAddToComboMultiplierWhenHit 526 0x0088EBC0, SetThingHasInformation 360 0x0088E440,
+-//        SetIsPushableByHero 844 0x008A6DD0 (CScriptThing BY VALUE: inline CBase vtable 0x01231710 then CScriptThing
++//        SetIsPushableByHero 844 0x008A6DD0 (CScriptThing BY VALUE: inline CBaseClass vtable 0x01231710 then CScriptThing
+ //        vtable 0x01238C8C stored into the argument area, PImp copied with add-ref), EntitySetAsUseMovementInActions 529
+ //        0x0088EC20.
+ // Layout: entity-script base: vptr +0x00, CGameScriptInterface* +0x04, CScriptThing Me +0x08 (12 bytes); ParentClass +0x14,
+ //         PMasterData +0x18.
+ // Naming wave 35: identity reg 00dabb6f "NOVI_Theresa" in 00dabac0; Alloc 00dac420; vtable 012d83a4 slot 2; PDB ?Init@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CNOVI_Theresa::Init (wave3/labels_alloc.tsv); PDB ?Init@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Init@CNOVI_Theresa@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
++// Model (2026-12-22, kit B_DELDTOR_2): CScriptThing is the shared engine/CScriptThing.h with all 79 slots of the table 0x01238C8C (was a local model with a short table). Its empty destructor is inline, so the copies of 0x004AA840 and 0x004AB170 here equal those rows.
++#include "engine/C3DVector.h"
+ #include "engine/CCountedPointer.h"
+-struct CBase {                                   // vtable 0x01231710
+-    CBase() {}
+-    virtual ~CBase();
+-};
+-struct CScriptThingImp;
+-class CScriptThing : public CBase { public:                    // vtable 0x01238C8C, 12 bytes
+-    CCountedPointer<CScriptThingImp> PImp;       // +0x04
+-    CScriptThing(const CScriptThing& other) : CBase(), PImp(other.PImp) {}
+-    virtual ~CScriptThing();
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++#include "engine/CBaseClass.h"                          // vtable 0x01231710; ~CBaseClass 0x0099A2E0 (was a row-local struct CBase)
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#include "engine/CScriptThing.h"                        // vtable 0x01238C8C (was a row-local model with a short table); the implicit copy expands here
++inline CScriptThing::~CScriptThing() { }               // 0x004AA840, inline in retail (the deleting destructor 0x004AB170 expands it)
+ #include "engine/CGameScriptInterface.h"
+ namespace NScript { class CQ_NewOakValeIntroScript; } using NScript::CQ_NewOakValeIntroScript;
+ struct CQ_SunnyvaleMasterData;
+diff --git a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIAffairWife_Init_00db2a70.cpp b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIAffairWife_Init_00db2a70.cpp
+index 66838bca12..1dca1b7130 100644
+--- a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIAffairWife_Init_00db2a70.cpp
++++ b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIAffairWife_Init_00db2a70.cpp
+@@ -14,20 +14,14 @@
+ //         PMasterData +0x18.
+ // Naming wave 35: identity reg 00dabe9d "NOVI_AffairWife" in 00dabac0; Alloc 00db29a0; vtable 012d8c98 slot 2; PDB ?Init@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CNOVI_AffairWife::Init (wave3/labels_alloc.tsv); PDB ?Init@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Init@CNOVI_AffairWife@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
++// Model (2026-12-22, kit B_DELDTOR_2): CScriptThing is the shared engine/CScriptThing.h with all 79 slots of the table 0x01238C8C (was a local model with a short table). Its empty destructor is inline, so the copies of 0x004AA840 and 0x004AB170 here equal those rows.
++#include "engine/C3DVector.h"
+ #include "engine/CCountedPointer.h"
+-struct CBase {                                   // vtable 0x01231710
+-    CBase() {}
+-    virtual ~CBase();
+-};
+-struct CScriptThingImp;
+-class CScriptThing : public CBase { public:                    // vtable 0x01238C8C, 12 bytes
+-    CCountedPointer<CScriptThingImp> PImp;       // +0x04
+-    CScriptThing(const CScriptThing& other) : CBase(), PImp(other.PImp) {}
+-    virtual ~CScriptThing();
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++#include "engine/CBaseClass.h"                          // vtable 0x01231710; ~CBaseClass 0x0099A2E0 (was a row-local struct CBase)
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
++#include "engine/CScriptThing.h"                        // vtable 0x01238C8C (was a row-local model with a short table); the implicit copy expands here
++inline CScriptThing::~CScriptThing() { }               // 0x004AA840, inline in retail (the deleting destructor 0x004AB170 expands it)
+ #include "engine/CGameScriptInterface.h"
+ namespace NScript { class CQ_NewOakValeIntroScript; } using NScript::CQ_NewOakValeIntroScript;
+ struct CQ_SunnyvaleMasterData;

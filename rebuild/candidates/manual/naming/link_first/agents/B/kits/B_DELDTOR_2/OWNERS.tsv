@@ -1,0 +1,15 @@
+address	leaf
+00594be8	??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ
+00594c10	?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXXZ
+00a5ee20	?GetDefault@CStreamingFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+00a5ee40	?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+00a5ee70	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z
+00a5f290	??0CStreamingFontDataBank@@QAE@XZ
+00a632d0	?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+00a632f0	?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+00a63320	??_GCFontBankStateBlock@@UAEPAXI@Z
+00a63630	??0CFontDataBank@@QAE@XZ
+00bdfd80	??1CLocalDetailPrimitiveMesh@@UAE@XZ
+00dac4f0	?Init@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00dac650	?Init@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00db2a70	?Init@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@EAEXXZ

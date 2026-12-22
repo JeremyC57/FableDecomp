@@ -1,0 +1,5 @@
+home	definer	in_kit	result	symbol
+00a5ee70	00a5f290	kit	IDENTICAL	??_GCStreamingFontBankStateBlock@@UAEPAXI@Z
+00a63320	00a63630	kit	IDENTICAL	??_GCFontBankStateBlock@@UAEPAXI@Z
+00594be8	00591b7f	landed	IDENTICAL	??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@QAE@XZ
+00594c10	00591b7f	landed	IDENTICAL	?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@2@@std@@IAEXXZ
