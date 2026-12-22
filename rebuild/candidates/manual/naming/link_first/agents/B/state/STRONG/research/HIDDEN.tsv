@@ -17,8 +17,6 @@ address	lane	row	kind	spelling	spelling_targets
 0042b248	SR8	007677e0	defines	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	only
 0042b248	SR8	00839100	defines	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	only
 00436ac0	SR4	0048d5c0	defines	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	only
-00450ab2	SR7	0045619e	references	??$__destroy_aux@PAVCAppearanceModifierScalingDef@@@std@@YIXPAVCAppearanceModifierScalingDef@@0ABU__false_type@0@@Z	only
-00478751	SR7	00478706	references	??$_Destroy@PAVCAbilityTrackLevelDef@@@std@@YIXPAVCAbilityTrackLevelDef@@0@Z	only
 004ab490	SR10	004b26b0	defines	??1CThingList@@QAE@XZ	only
 004ab490	SR10	0063e950	defines	??1CThingList@@QAE@XZ	only
 004ab490	SR10	00944e80	defines	??1CThingList@@QAE@XZ	only

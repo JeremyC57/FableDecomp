@@ -1,0 +1,298 @@
+diff -ru wt_coord/rebuild/include/engine/C2DBoxI.h sr/SR5/x/rebuild/include/engine/C2DBoxI.h
+--- wt_coord/rebuild/include/engine/C2DBoxI.h	2026-12-21 23:51:26.065192423 +0000
++++ sr/SR5/x/rebuild/include/engine/C2DBoxI.h	2026-12-22 00:55:28.170777277 +0000
+@@ -69,6 +69,10 @@
+ long GetBRX()const{return BRX;}
+ long GetBRY()const{return BRY;}
+ #endif
++#ifdef FABLE_RETAIL_C2DBOXI_VALIDATEORIENTATION
++// Opt-in (row 0x0063E950): the landed 0x00A3A150 spelling, out of line. Declaration only.
++void ValidateOrientationAndFlip();                            // 0x00A3A150
++#endif
+ #if defined(FABLE_RETAIL_C2DBOXI_CTORS) || defined(FABLE_RETAIL_C2DBOXI_ORIGINAL_FOUR_COORD_CTOR)
+ // Retail opt-in (chunk 792, row 0x00AB8E10 CStaticFontBank::CStaticFontBank): Ego_r.pdb ??0C2DBoxI@@QAE@JJJJ@Z and
+ // ??0C2DBoxI@@QAE@ABVC2DCoordI@@ABVC2DExtentsI@@@Z, inline (no out-of-line copy bound in Fable.exe).
+diff -ru wt_coord/rebuild/include/engine/C3DMeshFileMapChunk.h sr/SR5/x/rebuild/include/engine/C3DMeshFileMapChunk.h
+--- wt_coord/rebuild/include/engine/C3DMeshFileMapChunk.h	2026-12-21 23:51:26.067614578 +0000
++++ sr/SR5/x/rebuild/include/engine/C3DMeshFileMapChunk.h	2026-12-22 00:49:57.376580176 +0000
+@@ -20,6 +20,10 @@
+ class C3DMeshFileMapChunk : public CChunkedFileSuperChunk {
+ public:
+     C3DMeshFileMapChunk();
++#ifdef FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE
++    // Opt-in (rows 0x00AC0E50 / 0x00AC0EE0): FableWin.pdb ?GetStaticChunkType@C3DMeshFileMapChunk@@SIPBDXZ, inline; literal 0x0129EDD4.
++    static const char* FABLE_FASTCALL GetStaticChunkType() { return "MMAP"; }
++#endif
+ #ifdef FABLE_RETAIL_C3DMESHFILEMAPCHUNK_TYPE_CTOR
+     // NF192 opt-in (2026-11-20, q4362, row 0x00AC0C00): Ego_r.pdb 0x00C3C940 / FableWin.pdb 0x0347D2D0 ??0C3DMeshFileMapChunk@@QAE@W4EMaterialMapType@@@Z,
+     // inline in retail CreateMap 0x00AC0C00: the "MMAP" super-chunk base (0x00AA8360), vptr 0x0129EE34, MapType +0x2C, then the two
+diff -ru wt_coord/rebuild/include/engine/C3DMeshFileMaterialChunk.h sr/SR5/x/rebuild/include/engine/C3DMeshFileMaterialChunk.h
+--- wt_coord/rebuild/include/engine/C3DMeshFileMaterialChunk.h	2026-12-21 23:51:26.067614578 +0000
++++ sr/SR5/x/rebuild/include/engine/C3DMeshFileMaterialChunk.h	2026-12-22 00:49:57.380586319 +0000
+@@ -43,6 +43,10 @@
+     // ?CreateMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z.
+     CCountedPointer<C3DMeshFileMapChunk> CreateMap(EMaterialMapType);   // 0x00AC0C00
+ #endif
++#ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_GETMAP
++    // Opt-in (row 0x00AC1160): the const lookup by map type, out of line in retail. Needs FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS. Declaration only.
++    CCountedPointer<const C3DMeshFileMapChunk> GetMap(enum EMaterialMapType) const;   // 0x00AC1160
++#endif
+ #ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS
+     // Opt-in (row 0x00AC53F0): Ego_r.pdb / FableWin.pdb public members; the getters are inline, the finders out of line.
+     long GetMaterialIndex() const { return MaterialIndex; }            // ?GetMaterialIndex@C3DMeshFileMaterialChunk@@QBEJXZ
+@@ -50,9 +54,28 @@
+     bool GetTwoSided() const { return TwoSided; }                      // ?GetTwoSided@C3DMeshFileMaterialChunk@@QBE_NXZ
+     bool HasExtendedProperties() const;                                // 0x00ABFCD0
+     CCountedPointer<const C3DMeshFileMaterialExtChunk> GetExtendedProperties() const;   // 0x00AC0B70
++#ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_FINDMAP_BODY
++    // Nested opt-in (row 0x00AC1160 GetMap; home rows 0x00AC0E50 / 0x00AC0EE0): the two finders' bodies visible to the caller, kept out of
++    // line. Needs C3DMeshFileMapChunk.h (FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE) first and FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST.
++    #pragma auto_inline(off)
++    __declspec(noinline) CCountedPointer<const C3DMeshFileMapChunk> FindFirstMap() const
++    {
++        CCountedPointer<const C3DMeshFileMapChunk> chunk;
++        chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType()));
++        return chunk;
++    }
++    __declspec(noinline) CCountedPointer<const C3DMeshFileMapChunk> FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous) const
++    {
++        CCountedPointer<const C3DMeshFileMapChunk> chunk;
++        chunk.SetStaticCast(FindNextSubChunkOfType(previous));
++        return chunk;
++    }
++    #pragma auto_inline(on)
++#else
+     CCountedPointer<const C3DMeshFileMapChunk> FindFirstMap() const;   // 0x00AC0E50
+     CCountedPointer<const C3DMeshFileMapChunk> FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>&) const;   // 0x00AC0EE0
+ #endif
++#endif
+ private:
+     long MaterialIndex;
+     bool TwoSided;
+diff -ru wt_coord/rebuild/include/engine/CMiniMapDisplay.h sr/SR5/x/rebuild/include/engine/CMiniMapDisplay.h
+--- wt_coord/rebuild/include/engine/CMiniMapDisplay.h	2026-12-21 23:51:26.131614582 +0000
++++ sr/SR5/x/rebuild/include/engine/CMiniMapDisplay.h	2026-12-22 00:24:52.490762590 +0000
+@@ -69,7 +69,12 @@
+     class CIsMarkerBoundToThing {
+     public:
+         CIsMarkerBoundToThing(const CThing& thing) : PThing((CThing*)&thing) { }
++#ifdef FABLE_RETAIL_CMINIMAPDISPLAY_BOUNDTOTHING_BODY
++        // Retail opt-in (rows 0x0082C720 / 0x0082A340): the predicate body as retail expands it in __find_if (0x0082C736..0x0082C749).
++        bool operator()(const CMarkerInfo& marker) const { return marker.PThing.Get() == PThing && !marker.AutoMarker; }
++#else
+         bool operator()(const CMarkerInfo& marker) const;
++#endif
+     private:
+         CThing* PThing;                                      // +0x00
+     };
+@@ -105,6 +110,10 @@
+     bool IsThingAsPosBeingDrawn(const C3DVector& pos) const;                                       // 0x00829D20
+     C2DVector GetDrawPosition(const C3DVector& pos, const C2DBoxF& box) const;                      // 0x0082A020
+ #endif
++#ifdef FABLE_RETAIL_CMINIMAPDISPLAY_SETMARKERGRAPHIC
++    // Retail opt-in (row 0x0082A340): Ego_r.pdb / FableWin.pdb ?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z. Declaration only.
++    void SetMarkerGraphic(const CThing& thing, long graphic_index);   // 0x0082A340
++#endif
+     void RemoveAllMarkers();                                 // 0x0082A300
+     void RemoveMarker(const CThing& thing);                  // 0x0082A380
+ #ifdef FABLE_RETAIL_CMINIMAPDISPLAY_INITIALISE
+diff -ru wt_coord/rebuild/include/engine/CParticleSystem.h sr/SR5/x/rebuild/include/engine/CParticleSystem.h
+--- wt_coord/rebuild/include/engine/CParticleSystem.h	2026-12-21 23:51:26.135614582 +0000
++++ sr/SR5/x/rebuild/include/engine/CParticleSystem.h	2026-12-22 00:49:10.025576651 +0000
+@@ -165,7 +165,31 @@
+  // PDB accessors, donor02F3F4C0 and native AF5330/AF5380/AF22C0.
+  const CParticleEmitter& GetParentEmitter()const{return *PParentEmitter;}
+  typedef std::list<CParticle*>::iterator ParticleIterator;
++#ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEARPARTICLE_BODY
++ // Opt-in (row 0x00AF56E0; home row 0x00AF5090): the ClearParticle body visible to the caller, kept out of line. Retail reloads neither the
++ // iterator nor its node after the call (0x00AF5709 mov ecx,[edi+8]), so the callee's body was known there. Needs CIEngine.h and CParticle.h.
++ #pragma auto_inline(off)
++ __declspec(noinline) void ClearParticle(ParticleIterator& it) {
++  CParticle* particle = *it;
++  CEnginePrimitiveHandle handle;
++  for (long group = 0; particle->GetParentHandle(group, handle); ++group) {
++   if (PEngine && !handle.IsNull()) {
++    long id;
++    for (long index = 0; particle->GetPrimID(group, index, id); ++index)
++     PEngine->ClearChildPrimitive(handle, id);
++    particle->ClearParentHandle(group);
++   }
++  }
++  particle->ClearAll();
++ }
++ #pragma auto_inline(on)
++#else
+  void ClearParticle(ParticleIterator&);
++#endif
++#ifdef FABLE_RETAIL_CPARTICLESYSTEM_DELETEALLPARTICLES
++ // Opt-in (row 0x00AF56E0): Ego_r.pdb / FableWin.pdb ?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ. Declaration only.
++ void DeleteAllParticles();                                           // 0x00AF56E0
++#endif
+ #ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEAR_ALL_PASS33
+  // Ego_r 00AB83C0 and FableWin. Mutable engine handle reference.
+  void ClearAllParticles(CEnginePrimitiveHandle&);
+diff -ru wt_coord/rebuild/include/engine/CTCAvoidRegionExit.h sr/SR5/x/rebuild/include/engine/CTCAvoidRegionExit.h
+--- wt_coord/rebuild/include/engine/CTCAvoidRegionExit.h	2026-12-21 23:51:26.159614584 +0000
++++ sr/SR5/x/rebuild/include/engine/CTCAvoidRegionExit.h	2026-12-22 00:18:08.227890802 +0000
+@@ -7,6 +7,13 @@
+ class CTCAvoidRegionExit : public CTCBase {
+ public:
+     virtual void FrameUpdate();
++#ifdef FABLE_RETAIL_CTCAVOIDREGIONEXIT_LIFECYCLE
++    // Opt-in (rows 0x007E9360 / 0x007E93C0 / 0x007E9410): the three overrides of vtable 0x0123EFAC slots 16 / 2 / 14; Ego_r.pdb and
++    // FableWin.pdb ?OnSetInLimbo@..@@UAEX_N@Z, ?OnRemove@..@@UAEXXZ, ?OnKill@..@@UAEXXZ. No layout change (the vptr is CTCBase's).
++    virtual void OnRemove();                    // 0x007E93C0
++    virtual void OnKill();                      // 0x007E9410
++    virtual void OnSetInLimbo(bool in_limbo);   // 0x007E9360
++#endif
+     void UpdateMarkers();
+     void UpdateBestDist();
+ private:
+diff -ru wt_coord/rebuild/include/engine/CTCBuyableHouse.h sr/SR5/x/rebuild/include/engine/CTCBuyableHouse.h
+--- wt_coord/rebuild/include/engine/CTCBuyableHouse.h	2026-12-21 23:51:26.159614584 +0000
++++ sr/SR5/x/rebuild/include/engine/CTCBuyableHouse.h	2026-12-22 00:52:56.270749220 +0000
+@@ -112,6 +112,13 @@
+ #else
+     unsigned char _pad_0x13[0x4c - 0x13];                    // +0x13 DaySomeoneWillMoveIn .. IsResidential (opaque)
+ #endif
++#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_COLLECTABLERENT
++    // Opt-in (row 0x004A0370): Ego_r.pdb / FableWin.pdb ?GetCurrentCollectableRentValue@CTCBuyableHouse@@QBEJXZ and
++    // ?GetMaxCollectableRentValue@CTCBuyableHouse@@QBEJXZ, out of line. Declarations only.
++public:
++    long GetCurrentCollectableRentValue() const;                         // 0x006C0160
++    long GetMaxCollectableRentValue() const;                             // 0x006C0270
++#endif
+ #ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_RECEIVEDCONFIRMATION
+     // Retail opt-in (workflow wf8, row 0x0072EB40 ?ReceivedConfirmation@CTCActionUseBuyHouse@@AAEXAAVCTCBuyableHouse@@@Z): the public
+     // Ego_r.pdb / FableWin.pdb member functions that row calls out of line (?GetPrice@CTCBuyableHouse@@QBEJXZ 0x006C0120,
+diff -ru wt_coord/rebuild/include/engine/CTCHeroOpinionDeedLog.h sr/SR5/x/rebuild/include/engine/CTCHeroOpinionDeedLog.h
+--- wt_coord/rebuild/include/engine/CTCHeroOpinionDeedLog.h	2026-12-21 23:51:26.163614584 +0000
++++ sr/SR5/x/rebuild/include/engine/CTCHeroOpinionDeedLog.h	2026-12-22 00:11:45.107147453 +0000
+@@ -48,6 +48,13 @@
+ private:
+     bool InformRelevantThingsOfDeed(long handle, CThingAICreature* creature, EOpinionPostDeedType postType,
+                                     const CFaction* faction, bool b1);                                          // 0x006C6040
++#ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DECRIMINALISE
++    // Opt-in (row 0x006C59A0): Ego_r.pdb 0x006FCE50 / FableWin.pdb 0x01F28F60 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z (public).
++    // Declaration only: no layout change.
++public:
++    void Decriminalise(long handle);                                     // 0x006C59A0
++private:
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_CRIMES
+     // e10 opt-in (row 0x0065CB6B CTCVillage::ReportCrime): Ego_r.pdb ?SetVillageForCrimes@CTCHeroOpinionDeedLog@@QAEXAAVCThing@@@Z (0x006C55E0),
+     // ?SetCrimeDeedReportedToVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z (0x006C5A50), ?FindCriminalDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@PBVCThing@@@Z
+diff -ru wt_coord/rebuild/include/engine/CTCInventoryClothing.h sr/SR5/x/rebuild/include/engine/CTCInventoryClothing.h
+--- wt_coord/rebuild/include/engine/CTCInventoryClothing.h	2026-12-21 23:51:26.167614584 +0000
++++ sr/SR5/x/rebuild/include/engine/CTCInventoryClothing.h	2026-12-22 00:47:28.700568352 +0000
+@@ -126,6 +126,10 @@
+     // (public, Ego_r donor 0x005609A0). Declaration only.
+     void RefreshDescriptions();                                                             // 0x005B690B
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_SETASWEARING
++    // Per-TU opt-in (row 0x005B413D): Ego_r.pdb / FableWin.pdb ?SetAsWearing@CTCInventoryClothing@@QAEXABVCCharString@@@Z. Declaration only.
++    void SetAsWearing(const CCharString& def_name);                                         // 0x005B413D
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_SELECT
+     // Per-TU opt-in (chunk 1003, row 0x005B48A2): the CTCInventoryBase slot-33 override, vtable 0x0124356C slot 33 = 0x005B48A2, Ego_r.pdb /
+     // FableWin.pdb ?OnItemSelected@CTCInventoryClothing@@UAEXJAA_N@Z (Ego_r donor 0x0056017E), and its callee
+diff -ru wt_coord/rebuild/include/engine/CTCRegionDisplay.h sr/SR5/x/rebuild/include/engine/CTCRegionDisplay.h
+--- wt_coord/rebuild/include/engine/CTCRegionDisplay.h	2026-12-21 23:51:26.171614585 +0000
++++ sr/SR5/x/rebuild/include/engine/CTCRegionDisplay.h	2026-12-22 00:52:56.269709871 +0000
+@@ -29,6 +29,11 @@
+     bool TimeOut, InfoDisplay, UpdateWhilePaused;
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCREGIONDISPLAY_SETCURRENTAREANAMEEXTRA
++    // Opt-in (row 0x004A0370; needs FABLE_RETAIL_REGION_DRAW_PASS29 for the members): FableWin.pdb
++    // ?SetCurrentAreaNameExtra@CTCRegionDisplay@@QAEXABVCWideString@@@Z, inline in retail (0x004A04CE lea ecx,[esi+10h] ; call 0x0099B7D0).
++    void SetCurrentAreaNameExtra(const CWideString& extra) { CurrentAreaNameExtra = extra; }
++#endif
+     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_REGION_DISPLAY; }
+ #ifdef FABLE_RETAIL_TARGETING_PLAYER_TEST_PASS27
+     CTCRegionDisplay(CThing& thing);
+diff -ru wt_coord/rebuild/include/engine/CTavernGameCoinBaseDef.h sr/SR5/x/rebuild/include/engine/CTavernGameCoinBaseDef.h
+--- wt_coord/rebuild/include/engine/CTavernGameCoinBaseDef.h	2026-12-21 23:51:26.175614585 +0000
++++ sr/SR5/x/rebuild/include/engine/CTavernGameCoinBaseDef.h	2026-12-22 00:28:51.155695289 +0000
+@@ -16,6 +16,11 @@
+     virtual void Transfer(CPersistContext&);
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
++#ifdef FABLE_RETAIL_CTAVERNGAMECOINBASEDEF_STATGETTYPENAME
++    // Opt-in (rows 0x008EFA00 / 0x008F00F0): FableWin.pdb ?StatGetTypeName@CTavernGameCoinBaseDef@@SI?AVCCharString@@XZ, inline in retail
++    // (GetSubDef<CTavernGameCoinBaseDef> 0x008F00F0 builds the literal in place). No layout change. Needs FABLE_RETAIL_CCHARSTRING.
++    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CTavernGameCoinBaseDef", -1); }
++#endif
+     float CoinIDensity;
+     float CoinRadius;
+     float CoinEdgeRestitution;
+diff -ru wt_coord/rebuild/include/stlport/fable_algorithm.h sr/SR5/x/rebuild/include/stlport/fable_algorithm.h
+--- wt_coord/rebuild/include/stlport/fable_algorithm.h	2026-12-21 23:51:26.221987887 +0000
++++ sr/SR5/x/rebuild/include/stlport/fable_algorithm.h	2026-12-22 00:54:25.037028411 +0000
+@@ -173,7 +173,12 @@
+  case 0:default:return last;
+  }
+ }
++#ifdef FABLE_RETAIL_STLP_FIND_FORWARDER_FORCEINLINE
++// Nested opt-in (row 0x008E7040): that caller expands the forwarder past the inline budget and calls __find 0x008E6FB0 directly.
++template<class It,class T> FABLE_FORCEINLINE It find(It first,It last,const T& value) {
++#else
+ template<class It,class T> inline It find(It first,It last,const T& value) {
++#endif
+ #else
+ template<class It,class T> It FABLE_FASTCALL __find(It first,It last,const T& value,const random_access_iterator_tag&);
+ template<class It,class T> inline It find(It first,It last,const T& value) {
+@@ -355,7 +360,13 @@
+ Input FABLE_FASTCALL find_if(Input first,Input last,Predicate pred);
+ #else
+ template<class Input,class Predicate>
+-inline Input FABLE_FASTCALL __find_if(Input first,Input last,Predicate pred,const input_iterator_tag&) {
++#if defined(FABLE_RETAIL_STLP_FIND_IF_INPUT_NOINLINE) && defined(_MSC_VER)
++// Retail opt-in (row 0x0082A340): retail calls this instantiation out of line (0x0082C720) from a TU that sees its body.
++__declspec(noinline)
++#else
++inline
++#endif
++Input FABLE_FASTCALL __find_if(Input first,Input last,Predicate pred,const input_iterator_tag&) {
+     while(first!=last && !pred(*first)) ++first;
+     return first;
+ }
+diff -ru wt_coord/rebuild/include/stlport/fable_map.h sr/SR5/x/rebuild/include/stlport/fable_map.h
+--- wt_coord/rebuild/include/stlport/fable_map.h	2026-12-21 23:51:26.221987887 +0000
++++ sr/SR5/x/rebuild/include/stlport/fable_map.h	2026-12-22 00:54:25.035641004 +0000
+@@ -685,9 +685,17 @@
+     const_iterator lower_bound(const K& key) const { return const_iterator(static_cast<_Link_type>(_M_lower_bound(key))); }
+     iterator upper_bound(const K& key) { return iterator(static_cast<_Link_type>(_M_upper_bound(key))); }
+     const_iterator upper_bound(const K& key) const { return const_iterator(static_cast<_Link_type>(_M_upper_bound(key))); }
++#if defined(FABLE_RETAIL_STLP_TREE_BOUNDS_EQUAL_RANGE_CALLED) && defined(_MSC_VER)
++    // Nested opt-in (row 0x00AD9470 CVertexGroupBlock::RemoveLast): the caller expands erase(const K&) and calls equal_range (0x005D8676)
++    // and erase(first, last) (0x005D8561); same bodies.
++    __declspec(noinline)
++#endif
+     pair<iterator,iterator> equal_range(const K& key) { return pair<iterator,iterator>(lower_bound(key),upper_bound(key)); }
+     pair<const_iterator,const_iterator> equal_range(const K& key) const { return pair<const_iterator,const_iterator>(lower_bound(key),upper_bound(key)); }
+     void erase(iterator first,iterator last);
++#if defined(FABLE_RETAIL_STLP_TREE_BOUNDS_EQUAL_RANGE_CALLED) && defined(_MSC_VER)
++    FABLE_FORCEINLINE
++#endif
+     size_t erase(const K& key) {
+         pair<iterator,iterator> p=equal_range(key);
+         size_t n=distance(p.first,p.second);
+@@ -1203,11 +1211,16 @@
+     void erase(iterator position){_M_t.erase(position);}
+ #endif
+ #ifdef FABLE_RETAIL_STLP_TREE_ERASE_KEY
+-#if defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY_CALLS) && defined(_MSC_VER)
++#if (defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY_CALLS) || defined(FABLE_RETAIL_STLP_TREE_BOUNDS_EQUAL_RANGE_CALLED)) && defined(_MSC_VER)
+     FABLE_FORCEINLINE
+ #endif
+     size_t erase(const K& key){return _M_t.erase(key);}
+ #endif
++#ifdef FABLE_RETAIL_STLP_MAP_RANGE
++    // Opt-in (row 0x00AD9470; needs FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE): STLport 4.6 _map.h equal_range and range erase, forwarding to the tree.
++    pair<iterator,iterator> equal_range(const K& key){return _M_t.equal_range(key);}
++    void erase(iterator first,iterator last){_M_t.erase(first,last);}
++#endif
+ #if defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY) && !defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY) && !defined(FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE)
+     // NF210 opt-in (row 0x006ED510): STLport 4.6 _map.h `size_type erase(const key_type& __x) { return _M_t.erase(__x); }` over the
+     // declared-only tree erase above (inline wrapper, as in _map.h).

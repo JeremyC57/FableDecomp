@@ -10,3 +10,5 @@
 - HIDDEN.tsv / hidden_binders.py: landed rows that use a wrong spelling of a STRONG_LIST home outside their graded function (not in the binder index). Read from the object symbol cache; interim while research runs.
 - SR11: 28 rows named (26 proven, 2 descriptive), 37 of 39 caller lines tried and matching; open: 0056be00 (accepted by main, landed precedent) and 00502170.
 - RIGHT_COPIES.tsv / right_copies.py: landed objects that define a copy of a STRONG_LIST home under its right name (mostly ordinary pick-any copies; compare per kit).
+- SR10: 28 rows proven, 82 of 94 caller lines tried and matching (the lane also covers 67 callers outside the list). 006e93c0 is solved by SR11's recipe.
+- SR5: 34 rows proven, 37 of 44 caller lines tried and matching; in the other seven the function matches but an extra copy differs.

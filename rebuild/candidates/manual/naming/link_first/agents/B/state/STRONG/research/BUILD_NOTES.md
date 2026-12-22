@@ -23,3 +23,14 @@
 - RIGHT_COPIES.tsv (right_copies.py, 1 s): landed objects that define a copy of a home under its RIGHT name; bind.tsv and HIDDEN.tsv do not show them. Most are ordinary pick-any copies. Before a kit changes a home's body, strength or name,
   list its rows there and show with comdat_cmp that they equal the new home; a strong copy in another row is a duplicate definition and joins the kit. SR11 found two unequal ones: 0095b820 (of 008e3eb0, recipe ready), 0096c2e0 (of 0056d050, untried).
 - SR11 final: 006e94d0 is NOT closed (it holds a strong GetRing); kit RING needs claims 006e93c0, 006e89b0, 006f2c00, 006f2de0. Its headers.patch applies with -p1.
+- OPTION S UNITS, ALL LANES: owner rule "Parents first" (EXTRA_RULES ~1100): a home becomes a thin row only after a declaration kit has cleared the parent's own strong duplicate copies, and that kit has LANDED. For each unit first grade the owner row alone and list its strong
+  duplicates; none = say so in the README and go on. The first three Option S kits get a look by A before queueing.
+- SR10 ruling 1, unit owners: LHSTRING 00563480, PARTICLESYSTEM 00af5430, SHAPEMANAGER 007624e0, CAMERATOOLS 00877840: fine as proposed, under Parents first. LHSTRING is not compiled as a unit yet: compile it before planning a kit.
+- SR10 ruling 2, ~CDecal 00af7c10 pick-any header body: allowed as rule 3 form (b), if every copy is comdat_cmp IDENTICAL.
+- SR10 ruling 3, opt-ins named after another row: reuse them as they are, no alias (one opt-in, one meaning).
+- SR10 ruling 4, 0042bef2: keep ?find@?$map@VCCharString@@J... (its binding line and binder 0041e6d3 already use it; one address, one name). D1 stands for tree finds. 0042bef2 is outside the list: claim it.
+- SR10: 006e93c0 is solved by SR11/recipes/006e93c0.cpp (kit RING). 0092c5a0, 0090ca60, 005bf77d stay open. push_back rows that still use row-local models of a class with a header must move to the header first. 00af5770 / 00af58d0: same case as SR5 ruling 1.
+- SR5 ruling 1, 0063e950 and 00af56e0: acceptable. Main compiled landed 0063fd40 and 00af5090: they already emit exactly those copies. Say so in the README.
+- SR5 ruling 2, 009f03b0: try one declaration-only CCharString operator< opt-in first. If that does not match, the two unreferenced copies (0042aab3, 009e6530) are acceptable: landed 00490be0 emits both. Its landed object does not, so the README must list them as new.
+- SR5 ruling 3, strong homes 00ac0e50, 00ac0ee0, 00af5090 to pick-any: allowed (rule 3), copies must be comdat_cmp IDENTICAL.
+- 00af5090 / 00af5430 / 00af7c10 (SR5 PARTICLE, SR10 PARTICLESYSTEM) are the same source file family: one builder takes both.
