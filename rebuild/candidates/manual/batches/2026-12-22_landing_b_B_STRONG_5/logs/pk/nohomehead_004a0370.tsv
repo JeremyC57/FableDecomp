@@ -1,0 +1,13 @@
+??$GetInterface@VCTCBuyableHouse@@@CThing@@QBE_NPAPAVCTCBuyableHouse@@J@Z
+??$GetInterface@VCTCRegionDisplay@@@CThing@@QAE_NPAPAVCTCRegionDisplay@@J@Z
+??0?$vector@PBVCThing@@@@QAE@XZ
+??0CThingFilter_HasTC@@QAE@J@Z
+??1?$vector@PBVCThing@@@@QAE@XZ
+??A?$vector@PBVCThing@@@@QAEAAPBVCThing@@I@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?IsThingAlive@@YA_NPBVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?size@?$vector@PBVCThing@@@@QBEIXZ

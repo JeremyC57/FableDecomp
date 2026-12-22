@@ -1,0 +1,10 @@
+# leaf ?OnKill@CTCAvoidRegionExit@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CExitWeightIterator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CExitWeightIterator@@QAE@ABU0@@Z
+NEQ	NEQ	007e99f0	a	strong	21	189	y	y	?Erase@CExitWeightMap@@QAEXUCExitWeightIterator@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SExitWeightRange@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	y	??0SExitWeightRange@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase_Calls@@QBEPAVCThing@@XZ
+NEQ	NEQ	007e9250	a	strong	12	124	y	y	?UpdateMaxExitWeight@CTCAvoidRegionExit@@QAEXXZ
+NEQ	NEQ	007e9ae0	a	strong	118	83	y	y	?EqualRange@CExitWeightMap@@QAE?AUSExitWeightRange@@ABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	?RemoveFromExitWeights@CTCAvoidRegionExit@@QAEXXZ

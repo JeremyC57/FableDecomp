@@ -1,0 +1,15 @@
+addr       parity           behav  name
+005ba986   MATCH            PASS   _M_find
+
+WINS: 1
+  005ba986 MATCH std::_Rb_tree::??$_M_find@W4EClothingSuitPart@@@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@ABW4EClothingSuitPart@@@Z
+addr       parity           behav  name
+0066fa50   MATCH            PASS   SetMasterPlayer
+
+WINS: 1
+  0066fa50 MATCH CTCCoopSpirit::?SetMasterPlayer@CTCCoopSpirit@@QAEXABVCPlayer@@@Z
+addr       parity           behav  name
+006c77e0   MATCH            PASS   find
+
+WINS: 1
+  006c77e0 MATCH std::_Rb_tree<long,std::pair<const long, COpinionDeed* >,std::_Select1st<std::pair<const long, COpinionDeed* > >,std::less<long >,std::allocator<std::pair<const long, COpinionDeed* > > >::??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@1@ABJ@Z

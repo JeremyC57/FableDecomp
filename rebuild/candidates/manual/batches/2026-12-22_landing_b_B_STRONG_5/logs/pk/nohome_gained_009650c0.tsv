@@ -1,0 +1,12 @@
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0C3DVector@@QAE@MMM@Z
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??R?$unary_negate@VCThingFilter_In3DRange@@@std@@QBE_NABVCThing@@@Z
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?GetTypeFlags@CThing@@QBEKXZ
+?IsAlive@CThing@@QBE_NXZ
+?StatGetTypeFlags@CThingObject@@SIKXZ
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ

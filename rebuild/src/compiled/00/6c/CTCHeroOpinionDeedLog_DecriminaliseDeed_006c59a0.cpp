@@ -21,69 +21,35 @@
 // name is the PDB's (NF539). STLport map node = {color, parent, left, right, key +0x10, value +0x14}.
 // Shape: the node's value is read once for the null test, then re-read for the second store (the byte store through it
 // may alias the node); the key is a `long` bound directly to the map's `const long&` (no conversion temporary).
-#include "engine/C3DVector.h"
-class COpinionDeed { public:                          // 40 bytes (PDB layout)
-    long      DeedType;                        // +0x00 EOpinionDeedType
-    long      DeedHandle;                      // +0x04
-    C3DVector Position;                        // +0x08
-    long      FrameHappened;                   // +0x14
-    void*     PTarget[2];                      // +0x18 CIntelligentPointer<const CThing>
-    bool      WasSearchingForWitnesses;        // +0x20
-    bool      IsStillHappening;                // +0x21
-    bool      IsCrimeReportedToVillage;        // +0x22
-    bool      IsCrime;                         // +0x23
-    long      ExtraData;                       // +0x24
-};
-struct SDeedNode {                             // STLport _Rb_tree_node<pair<const long, COpinionDeed*> >
-    long          _M_color;                    // +0x00
-    SDeedNode*    _M_parent;                   // +0x04
-    SDeedNode*    _M_left;                     // +0x08
-    SDeedNode*    _M_right;                    // +0x0c
-    long          first;                       // +0x10
-    COpinionDeed* second;                      // +0x14
-};
-struct CDeedMap {                              // STLport map<long, COpinionDeed*>: header node, count, comparator
-    struct iterator {
-        SDeedNode* _M_node;
-        iterator() {}
-        iterator(SDeedNode* node) : _M_node(node) {}
-        SDeedNode* operator->() const { return _M_node; }
-        bool operator!=(const iterator& other) const { return _M_node != other._M_node; }
-    };
-    SDeedNode*    _M_header;                   // +0x00
-    unsigned long _M_node_count;               // +0x04
-    unsigned long _M_key_compare;              // +0x08
-    iterator find(const long& key);            // 0x006C77E0
-    iterator end() { return iterator(_M_header); }
-};
-#pragma auto_inline(off)
-// Same-TU body of the STLport map::find instantiation 0x006C77E0: lower_bound walk reading the key through its const reference.
-__declspec(noinline) CDeedMap::iterator CDeedMap::find(const long& key)
-{
-    SDeedNode* y = _M_header;
-    SDeedNode* x = _M_header->_M_parent;
-    while (x != 0) {
-        if (!(x->first < key)) {
-            y = x;
-            x = x->_M_left;
-        } else
-            x = x->_M_right;
-    }
-    if (y == _M_header || key < y->first)
-        return iterator(_M_header);
-    return iterator(y);
-}
-#pragma auto_inline(on)
-class CTCHeroOpinionDeedLog { public:                 // vtable 0x0125EA44
-    virtual void v00();
-    unsigned char _base[0x08];                 // +0x04 rest of the thing-component base
-    CDeedMap      OpinionDeedMap;              // +0x0c
-    void Decriminalise(long handle);
-};
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DECRIMINALISE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DEEDS
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_COMPLETE
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_CTOR_PASS27
+#define FABLE_RETAIL_DEED_FRAME_PASS29
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_NOINLINE
+#define FABLE_RETAIL_STLP_LIST_INSERT_DEFAULT_NOINLINE
+#include "engine/ETCInterfaceType.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTCBase.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
+#include "engine/COpinionDeed.h"
 
 void CTCHeroOpinionDeedLog::Decriminalise(long handle)
 {
-    CDeedMap::iterator it = OpinionDeedMap.find(handle);
+    std::map<long, COpinionDeed*>::iterator it = OpinionDeedMap.find(handle);
     if (it != OpinionDeedMap.end()) {
         if (it->second) {
             it->second->IsCrime = false;

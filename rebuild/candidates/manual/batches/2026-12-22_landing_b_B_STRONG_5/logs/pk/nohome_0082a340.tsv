@@ -1,0 +1,13 @@
+??$find_if@U?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@VCIsMarkerBoundToThing@CMiniMapDisplay@@@std@@YI?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@0@U10@0VCIsMarkerBoundToThing@CMiniMapDisplay@@@Z
+??0?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CIsMarkerBoundToThing@CMiniMapDisplay@@QAE@ABVCThing@@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??C?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QBEPAVCMarkerInfo@CMiniMapDisplay@@XZ
+??D?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QBEAAVCMarkerInfo@CMiniMapDisplay@@XZ
+??E?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEAAU01@XZ
+??RCIsMarkerBoundToThing@CMiniMapDisplay@@QBE_NABVCMarkerInfo@1@@Z
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?begin@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@2@XZ
+?end@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@2@XZ

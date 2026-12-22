@@ -1,0 +1,11 @@
+# leaf ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_ObjectHasProperty@@QAE@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CThingFilter_HasFreeActionPoint@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_HasTC@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingFilter_In3DRange@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CThingFilter_In3DRange@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CFilter_Bind4@@QAE@ABVCThingFilter_ObjectHasProperty@@ABVCThingFilter_HasFreeActionPoint@@ABVCThingFilter_HasTC@@ABUCThingFilter_NotIn3DRange@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+NEQ	NEQ	009650c0	a	strong	52	178	y	y	?GetPBestThing@CThingSearchTools@@QBE_NABUCFilter_Bind4@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CThingFilter_NotIn3DRange@@QAE@ABVCThingFilter_In3DRange@@@Z

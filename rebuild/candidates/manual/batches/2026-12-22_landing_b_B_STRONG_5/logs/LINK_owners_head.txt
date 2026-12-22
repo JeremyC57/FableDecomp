@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+007e93c0.obj : error LNK2005: "public: void __thiscall CExitWeightMap::Erase(struct CExitWeightIterator,struct CExitWeightIterator)" (?Erase@CExitWeightMap@@QAEXUCExitWeightIterator@@0@Z) already defined in 007e9360.obj
+007e93c0.obj : error LNK2005: "public: void __thiscall CTCAvoidRegionExit::UpdateBestDist(void)" (?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ) already defined in 007e9360.obj
+007e93c0.obj : error LNK2005: "public: struct SExitWeightRange __thiscall CExitWeightMap::EqualRange(class CThing * const &)" (?EqualRange@CExitWeightMap@@QAE?AUSExitWeightRange@@ABQAVCThing@@@Z) already defined in 007e9360.obj
+007e9410.obj : error LNK2005: "public: void __thiscall CExitWeightMap::Erase(struct CExitWeightIterator,struct CExitWeightIterator)" (?Erase@CExitWeightMap@@QAEXUCExitWeightIterator@@0@Z) already defined in 007e9360.obj
+007e9410.obj : error LNK2005: "public: struct SExitWeightRange __thiscall CExitWeightMap::EqualRange(class CThing * const &)" (?EqualRange@CExitWeightMap@@QAE?AUSExitWeightRange@@ABQAVCThing@@@Z) already defined in 007e9360.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_b_B_STRONG_5\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

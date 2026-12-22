@@ -1,0 +1,11 @@
+# leaf ?GetMap@CMaterialChunkMethods@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QBEPBVC3DMeshFileMapChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$?0VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAE@ABV?$CCountedPointer@VCChunkedFileChunk@@@@UCastTag@0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0$$CBVC3DMeshFileMapChunk@@@?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z
+NEQ	NEQ	00ac0e50	a	strong	102	132	y	y	?FindFirstMap@CMaterialChunkMethods@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ
+NEQ	NEQ	00ac0ee0	a	strong	179	209	y	y	?FindNextMap@CMaterialChunkMethods@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z

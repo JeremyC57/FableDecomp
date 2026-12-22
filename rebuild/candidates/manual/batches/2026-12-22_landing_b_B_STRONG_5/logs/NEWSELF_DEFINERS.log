@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 37959 landed candidate objects
+orphan check: preprocessor cache 37954 hits, 5 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37954 hits, 5 compiled ($S/orphan_cache)
+  ??$GetAllLeafThings@$$CBVCThingBuilding@@V?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPBestThing@V?$CFilter_Bind4@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@V?$unary_negate@VCThingFilter_In3DRange@@@std@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind4@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@V?$unary_negate@VCThingFilter_In3DRange@@@std@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_M_find@W4EClothingSuitPart@@@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@ABW4EClothingSuitPart@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find_if@U?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@VCIsMarkerBoundToThing@CMiniMapDisplay@@@std@@YI?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@0@U10@0VCIsMarkerBoundToThing@CMiniMapDisplay@@ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBU?$pair@KVC3DVector@@@std@@PAU12@@std@@YIPAU?$pair@KVC3DVector@@@0@PBU10@0PAU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@J@?$_Rb_tree@JU?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@1@ABJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddMode@CTCCreatureModeManager@@QAE_NV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z: 38 landed objects define or reference it, 38 not cleared
+  ?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnKill@CTCAvoidRegionExit@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSetInLimbo@CTCAvoidRegionExit@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMasterPlayer@CTCCoopSpirit@@QAEXABVCPlayer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_front@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z: 0 landed objects define or reference it, 0 not cleared

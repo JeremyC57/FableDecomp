@@ -1,0 +1,10 @@
+selection	2	2	same
+size	209	209	same
+value	0	0	same
+bytes	bfb25b15654cc6d847b70933b432dd5d1088a89f	bfb25b15654cc6d847b70933b432dd5d1088a89f	same
+relocs	4	4	same
+  reloc	+2c	type 20	?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z
+  reloc	+61	type 20	??3@YAXPAX@Z
+  reloc	+97	type 20	??3@YAXPAX@Z
+  reloc	+bf	type 20	??3@YAXPAX@Z
+IDENTICAL

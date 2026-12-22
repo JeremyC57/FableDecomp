@@ -1,0 +1,10 @@
+selection	2	2	same
+size	132	132	same
+value	0	0	same
+bytes	e6e0820000afe027c1ef2c1518c42b7a6ac059f0	e6e0820000afe027c1ef2c1518c42b7a6ac059f0	same
+relocs	4	4	same
+  reloc	+7	type 6	??_C@_04DLCDKOFJ@MMAP?$AA@
+  reloc	+15	type 20	?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z
+  reloc	+4a	type 20	??3@YAXPAX@Z
+  reloc	+72	type 20	??3@YAXPAX@Z
+IDENTICAL

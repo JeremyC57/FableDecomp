@@ -1,65 +1,44 @@
+// Behaviour test for 0x0066FA50 CTCCoopSpirit::SetMasterPlayer: the player's address goes to Master (+0x24), nothing else changes.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCCOOPSPIRIT_INTERFACE
+#define FABLE_RETAIL_CTCCOOPSPIRIT_SETMASTERPLAYER
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCCoopSpirit.h"
 #include <stdio.h>
 #include <string.h>
-
-struct CObserver
-{
-    unsigned long marker;
-};
-
-struct CObservable_0066fa50
-{
-    unsigned char prefix[0x24];
-    CObserver* exclusive_observer;
-    unsigned long suffix;
-};
-
-extern "C" void __fastcall
-CObservable_AddExclusiveObserver_0066fa50(
-    CObservable_0066fa50* self, void*, CObserver* observer);
 
 static int Check(int condition, const char* message)
 {
     if (!condition)
-    {
         printf("FAIL: %s\n", message);
-        return 0;
-    }
-    return 1;
+    return condition;
 }
 
 int main()
 {
+    unsigned long words[sizeof(CTCCoopSpirit) / 4 + 1];
+    unsigned long first = 1, second = 2;
+    memset(words, 0x5a, sizeof(words));
+    CTCCoopSpirit* spirit = reinterpret_cast<CTCCoopSpirit*>(words);
     int ok = 1;
-    CObservable_0066fa50 observable;
-    CObserver first;
-    CObserver second;
 
-    memset(&observable, 0x5a, sizeof(observable));
-    first.marker = 1;
-    second.marker = 2;
-
-    CObservable_AddExclusiveObserver_0066fa50(
-        &observable, 0, &first);
-    ok &= Check(observable.exclusive_observer == &first,
-                "setter must store the observer at offset 0x24");
-    ok &= Check(observable.prefix[0] == 0x5a &&
-                observable.prefix[0x23] == 0x5a &&
-                observable.suffix == 0x5a5a5a5a,
-                "setter must preserve adjacent object state");
-
-    CObservable_AddExclusiveObserver_0066fa50(
-        &observable, 0, &second);
-    ok &= Check(observable.exclusive_observer == &second,
-                "setter must replace an existing observer");
-
-    CObservable_AddExclusiveObserver_0066fa50(
-        &observable, 0, 0);
-    ok &= Check(observable.exclusive_observer == 0,
-                "setter must accept a null observer");
+    spirit->SetMasterPlayer(reinterpret_cast<const CPlayer&>(first));
+    ok &= Check(words[9] == reinterpret_cast<unsigned long>(&first), "the setter must store the player at offset 0x24");
+    spirit->SetMasterPlayer(reinterpret_cast<const CPlayer&>(second));
+    ok &= Check(words[9] == reinterpret_cast<unsigned long>(&second), "the setter must replace an existing player");
+    for (unsigned long i = 0; i < sizeof(words) / 4; ++i)
+        if (i != 9)
+            ok &= Check(words[i] == 0x5a5a5a5a, "the setter must keep the other members");
 
     if (!ok)
         return 1;
-
+    // the pass line of build_candidates.ps1, which keeps the row's first name
     puts("PASS CObservable::AddExclusiveObserver 0x0066FA50");
     return 0;
 }

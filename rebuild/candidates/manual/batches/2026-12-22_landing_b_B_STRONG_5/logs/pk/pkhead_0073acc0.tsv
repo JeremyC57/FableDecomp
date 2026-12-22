@@ -1,0 +1,21 @@
+# leaf ?AddMode@CTCCreatureModeManager@@QAE_NUCModePointer@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCModePointer@@QBEPAUCModeBase@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CModePointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1CModePointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CModeIterator@@QAE@PAUSModeNode@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CModeIterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??DCModeIterator@@QBEAAUCModePointer@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??ECModeIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CModeIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIsModeOfType@@QAE@K@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??RCIsModeOfType@@QBE_NABUCModePointer@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CModeList@@QAE?AUCModeIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CModeList@@QAE?AUCModeIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CModeList@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@CModeList@@QAEAAUCModePointer@@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	007421c0	a	strong	43	61	y	y	?push_front@CModeList@@QAEXABUCModePointer@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$find_if@UCModeIterator@@UCIsModeOfType@@@std@@YA?AUCModeIterator@@U1@0UCIsModeOfType@@@Z

@@ -1,0 +1,11 @@
+# leaf ?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0$$CBVC3DMeshFileMapChunk@@@?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAEXPBVC3DMeshFileMapChunk@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	??$SetStaticCast@VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceFindNextMap@?A0x3858f1a5@@YAP8C3DMeshFileMaterialChunk@@BE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV3@@ZXZ

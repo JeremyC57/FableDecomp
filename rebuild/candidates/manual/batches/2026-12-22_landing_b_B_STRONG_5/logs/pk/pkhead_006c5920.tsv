@@ -1,0 +1,7 @@
+# leaf ?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CDeedMapIterator@@QAE@PAUSDeedNode@@@Z
+NEQ	NEQ	006c77e0	a,b	strong	71	71	y	y	?find@COpinionDeedMap@@QAE?AUCDeedMapIterator@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CWitnessesSearchingDeed@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCWitnessesSearchingDeed@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?erase@CWitnessList@@QAEXPAUSWitnessNode@@@Z

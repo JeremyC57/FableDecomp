@@ -1,0 +1,7 @@
+# leaf ?push_front@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@QAEXABV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_M_create_node@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@2@ABV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?insert@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@2@U32@ABV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z

@@ -18,99 +18,37 @@
 // allocator's null-tested free, `--_M_node_count`. The iterator is the `push ecx` hidden-result slot; the key is
 // passed by reference to the argument's own slot. With find only declared VC re-reads the iterator from its slot
 // after the delete; the same-TU find body under auto_inline(off) is what keeps the node in edi (and the deed in ebx).
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
-
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DECRIMINALISE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DEEDS
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_COMPLETE
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_CTOR_PASS27
+#define FABLE_RETAIL_DEED_FRAME_PASS29
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_NOINLINE
+#define FABLE_RETAIL_STLP_LIST_INSERT_DEFAULT_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#include "engine/ETCInterfaceType.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
 #include "engine/CIntelligentPointer.h"
-class CThing;
-
-#include "engine/C3DVector.h"
-
-class COpinionDeed { public:                                  // Ego_r.pdb, 0x28 bytes
-    long                DeedType;                      // +0x00 EOpinionDeedType
-    long                DeedHandle;                    // +0x04
-    C3DVector           Position;                      // +0x08
-    long                FrameHappened;                 // +0x14
-    CIntelligentPointer<const CThing> PTarget;                       // +0x18
-    bool                WasSearchingForWitnesses;      // +0x20
-    bool                IsStillHappening;              // +0x21
-    bool                IsCrimeReportedToVillage;      // +0x22
-    bool                IsCrime;                       // +0x23
-    long                ExtraData;                     // +0x24
-};
-
-struct _Rb_tree_node_base {
-    unsigned char       _M_color;                      // +0x00
-    _Rb_tree_node_base* _M_parent;                     // +0x04
-    _Rb_tree_node_base* _M_left;                       // +0x08
-    _Rb_tree_node_base* _M_right;                      // +0x0C
-};
-struct SOpinionDeedNode : _Rb_tree_node_base {         // _Rb_tree_node<pair<const long, COpinionDeed*>>
-    long          first;                               // +0x10
-    COpinionDeed* second;                              // +0x14
-};
-
-_Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
-                                                 _Rb_tree_node_base*& leftmost,
-                                                 _Rb_tree_node_base*& rightmost);   // 0x0042A34E
-
-struct COpinionDeedIterator {
-    SOpinionDeedNode* _M_node;
-    COpinionDeedIterator(SOpinionDeedNode* node) : _M_node(node) { }
-    bool operator!=(const COpinionDeedIterator& other) const { return _M_node != other._M_node; }
-    SOpinionDeedNode* operator->() const { return _M_node; }
-};
-
-struct COpinionDeedMap {                               // retail map<long, COpinionDeed*>: header, count, compare
-    SOpinionDeedNode* _M_header;                       // +0x00
-    unsigned long     _M_node_count;                   // +0x04
-    unsigned char     _M_key_compare[4];               // +0x08
-    COpinionDeedIterator find(const long& key);        // 0x006C77E0
-    COpinionDeedIterator end() { return COpinionDeedIterator(_M_header); }
-    void erase(COpinionDeedIterator position)
-    {
-        SOpinionDeedNode* y = (SOpinionDeedNode*)_Rebalance_for_erase(position._M_node, _M_header->_M_parent,
-                                                                      _M_header->_M_left, _M_header->_M_right);
-        if (y != 0)
-            free(y);
-        --_M_node_count;
-    }
-};
-
-// Same-TU stand-in for the out-of-line find (the landed 0x006C77E0 body), under auto_inline(off): VC7.1 sees that
-// the hidden-result iterator does not escape and keeps the found node in edi across the delete.
-#pragma auto_inline(off)
-COpinionDeedIterator COpinionDeedMap::find(const long& key)
-{
-    SOpinionDeedNode* result = _M_header;
-    SOpinionDeedNode* n = (SOpinionDeedNode*)_M_header->_M_parent;
-    while (n) {
-        if (!(n->first < key)) {
-            result = n;
-            n = (SOpinionDeedNode*)n->_M_left;
-        }
-        else
-            n = (SOpinionDeedNode*)n->_M_right;
-    }
-    SOpinionDeedNode* found = result;
-    if (found == _M_header || key < found->first)
-        found = _M_header;
-    return COpinionDeedIterator(found);
-}
-#pragma auto_inline(on)
-
-class CTCHeroOpinionDeedLog { public:
-    virtual void v00();
-    unsigned char   _pad_0x04[0x8];                    // +0x04 CTCBase
-    COpinionDeedMap OpinionDeedMap;                    // +0x0C
-    void RemoveDeed(long handle);
-};
+#include "engine/CDefPointer.h"
+#include "engine/CTCBase.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
+#include "engine/COpinionDeed.h"
 
 void CTCHeroOpinionDeedLog::RemoveDeed(long handle)
 {
-    COpinionDeedIterator it = OpinionDeedMap.find(handle);
+    std::map<long, COpinionDeed*>::iterator it = OpinionDeedMap.find(handle);
     if (it != OpinionDeedMap.end()) {
         delete it->second;
         OpinionDeedMap.erase(it);

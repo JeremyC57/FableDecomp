@@ -1,0 +1,7 @@
+# leaf ??$find_if@V?$CListIterator@UCMarkerInfo@@@@VCIsMarkerBoundToThing@@@std@@YI?AV?$CListIterator@UCMarkerInfo@@@@V1@0VCIsMarkerBoundToThing@@@Z  source_a=yes  
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CListIterator@UCMarkerInfo@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$CListIterator@UCMarkerInfo@@@@QBEAAUCMarkerInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$CListIterator@UCMarkerInfo@@@@QAEAAV0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$CListIterator@UCMarkerInfo@@@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??RCIsMarkerBoundToThing@@QBE_NABUCMarkerInfo@@@Z

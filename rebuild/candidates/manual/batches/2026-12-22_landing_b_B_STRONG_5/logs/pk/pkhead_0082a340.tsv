@@ -1,0 +1,10 @@
+# leaf ?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMarkerIterator@@QAE@PAUSMarkerNode@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CMarkerIterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??CCMarkerIterator@@QBEPAUCMarkerInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CMarkerIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CMarkerList@@QAE?AUCMarkerIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CMarkerList@@QAE?AUCMarkerIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIsMarkerBoundToThing@@QAE@PBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag_0082a340@@QAE@XZ
+NEQ	NEQ	0082c720	a	strong	65	71	y	y	?FindIf_0082c720@@YI?AUCMarkerIterator@@U1@0UCIsMarkerBoundToThing@@ABUbidirectional_iterator_tag_0082a340@@@Z

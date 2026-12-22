@@ -1,0 +1,10 @@
+# leaf ?SetupInitialPlayerMode@CPlayer@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+NEQ	NEQ	0048d400	a	strong	57	140	y	y	?GetAllThings@CThingSearchTools@@QAEXABJAAU?$vector@PAVCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@PAVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCThing@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PAVCThing@@@@QAEAAPAVCThing@@K@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCoopSpirit@@@CThing@@QAE_NPAPAVCTCCoopSpirit@@J@Z

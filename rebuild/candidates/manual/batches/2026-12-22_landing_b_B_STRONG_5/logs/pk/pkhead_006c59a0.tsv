@@ -1,0 +1,6 @@
+# leaf ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CDeedMap@@QAE@PAUSDeedNode@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Citerator@CDeedMap@@QBEPAUSDeedNode@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@CDeedMap@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CDeedMap@@QAE?AUiterator@1@XZ
+NEQ	NEQ	006c77e0	a	strong	71	71	y	y	?find@CDeedMap@@QAE?AUiterator@1@ABJ@Z

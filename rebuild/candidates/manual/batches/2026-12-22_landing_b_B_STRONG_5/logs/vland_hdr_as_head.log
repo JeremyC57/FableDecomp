@@ -1,0 +1,54 @@
+addr       parity           behav  name
+004887c0   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 0048d400 labelled 'CThingSearchTools::GetAllThings<CThing,std::vector<CThing*>,CThingFilter_HasTC>'
+004887c0   RELOCATION_MATCH PASS   SetupInitialPlayerMode
+005b413d   RELOCATION_MATCH PASS   SetAsWearing
+006c59e0   RELOCATION_MATCH PASS   RemoveDeed
+0073acc0   RELOCATION_MATCH PASS   AddMode
+007e93c0   RELOCATION_MATCH PASS   OnRemove
+0082c720   RELOCATION_MATCH PASS   __find_if
+00ac0e50   RELOCATION_MATCH PASS   FindFirstMap
+
+WINS: 7
+  004887c0 RELOCATION_MATCH CPlayer::?SetupInitialPlayerMode@CPlayer@@AAEXXZ
+  005b413d RELOCATION_MATCH CTCInventoryClothing::?SetAsWearing@CTCInventoryClothing@@QAEXABVCCharString@@@Z
+  006c59e0 RELOCATION_MATCH CTCHeroOpinionDeedLog::?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  0073acc0 RELOCATION_MATCH CTCCreatureModeManager::?AddMode@CTCCreatureModeManager@@QAE_NV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z
+  007e93c0 RELOCATION_MATCH CTCAvoidRegionExit::?OnRemove@CTCAvoidRegionExit@@UAEXXZ
+  0082c720 RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@VCIsMarkerBoundToThing@CMiniMapDisplay@@@std@@YI?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@0@U10@0VCIsMarkerBoundToThing@CMiniMapDisplay@@ABUinput_iterator_tag@0@@Z
+  00ac0e50 RELOCATION_MATCH C3DMeshFileMaterialChunk::?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ
+addr       parity           behav  name
+004a0370   RELOCATION_MATCH PASS   DisplayCollectableRentInformation
+006c5920   RELOCATION_MATCH PASS   RemoveDeedStillSearchingForWitnesses
+006e1d80   MATCH            PASS   __uninitialized_copy
+007421c0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+007421c0   RELOCATION_MATCH PASS   push_front
+007e9410   RELOCATION_MATCH PASS   OnKill
+009650c0   WARN RELOC_NAME: ??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z -> 00916b10 labelled 'CThingCompare_Nearest::operator()<CThingObject>'
+009650c0   RELOCATION_MATCH PASS   GetPBestThing
+00ac0ee0   RELOCATION_MATCH PASS   FindNextMap
+
+WINS: 7
+  004a0370 RELOCATION_MATCH CWorld::?DisplayCollectableRentInformation@CWorld@@QBEXXZ
+  006c5920 RELOCATION_MATCH CTCHeroOpinionDeedLog::?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  006e1d80 MATCH std::??$__uninitialized_copy@PBU?$pair@KVC3DVector@@@std@@PAU12@@std@@YIPAU?$pair@KVC3DVector@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+  007421c0 RELOCATION_MATCH std::list<CCountedPointer<CModeBase> >::?push_front@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z
+  007e9410 RELOCATION_MATCH CTCAvoidRegionExit::?OnKill@CTCAvoidRegionExit@@UAEXXZ
+  009650c0 RELOCATION_MATCH CThingSearchTools::??$GetPBestThing@V?$CFilter_Bind4@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@V?$unary_negate@VCThingFilter_In3DRange@@@std@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind4@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@VCThingFilter_HasTC@@V?$unary_negate@VCThingFilter_In3DRange@@@std@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z
+  00ac0ee0 RELOCATION_MATCH C3DMeshFileMaterialChunk::?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z
+addr       parity           behav  name
+004ad780   RELOCATION_MATCH PASS   GetAllLeafThings
+006c59a0   RELOCATION_MATCH PASS   Decriminalise
+006e2000   RELOCATION_MATCH PASS   operator=
+007e9360   RELOCATION_MATCH PASS   OnSetInLimbo
+0082a340   RELOCATION_MATCH PASS   SetMarkerGraphic
+00965210   RELOCATION_MATCH PASS   FindPStealableItemOutsideTargetPointRange
+00ac1160   RELOCATION_MATCH PASS   GetMap
+
+WINS: 7
+  004ad780 RELOCATION_MATCH CThingSearchTools::??$GetAllLeafThings@$$CBVCThingBuilding@@V?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z
+  006c59a0 RELOCATION_MATCH CTCHeroOpinionDeedLog::?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  006e2000 RELOCATION_MATCH std::vector<std::pair<unsigned,C3DVector>>::??4?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  007e9360 RELOCATION_MATCH CTCAvoidRegionExit::?OnSetInLimbo@CTCAvoidRegionExit@@UAEX_N@Z
+  0082a340 RELOCATION_MATCH CMiniMapDisplay::?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z
+  00965210 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z
+  00ac1160 RELOCATION_MATCH C3DMeshFileMaterialChunk::?GetMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z

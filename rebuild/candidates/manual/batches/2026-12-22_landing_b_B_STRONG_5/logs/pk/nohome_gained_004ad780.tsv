@@ -1,0 +1,12 @@
+??$_Construct@PBVCThingBuilding@@PBV1@@std@@YAXPAPBVCThingBuilding@@ABQBV1@@Z
+??$_Destroy@PAPBVCThingBuilding@@@std@@YAXPAPBVCThingBuilding@@0@Z
+??$__destroy@PAPBVCThingBuilding@@PBV1@@std@@YAXPAPBVCThingBuilding@@00@Z
+??$__destroy_aux@PAPBVCThingBuilding@@@std@@YAXPAPBVCThingBuilding@@0ABU__true_type@0@@Z
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+?IsAlive@CThing@@QBE_NXZ
+?StatGetType@CThingBuilding@@SIJXZ
+?allocate@?$allocator@PBVCThingBuilding@@@std@@QAEPAPBVCThingBuilding@@IPBX@Z
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ

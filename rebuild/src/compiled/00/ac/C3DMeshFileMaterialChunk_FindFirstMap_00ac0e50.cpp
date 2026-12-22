@@ -1,42 +1,20 @@
 // C3DMeshFileMaterialChunk::FindFirstMap() const -- the const first sub-chunk of type "MMAP" (C3DMeshFileMapChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
 // Leaf: ?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC0E50, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
-// Identity: the pushed literal "MMAP" @ 0x0129EDD4 is C3DMeshFileMapChunk's chunk type (its constructor passes it); the material TU (C3DMeshFileMaterialChunk::GetMap 0x00AC1020 calls both pairs) places the const getter of that sub-chunk in C3DMeshFileMaterialChunk, and the callee is the const (QBE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
-//   Family F004 (57 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindFirstBone) is propagated.
-// Callees: CChunkedFileSuperChunk::FindFirstSubChunkOfType(const char*) const @ 0x00AA7F40 (QBE, const; the Ego_r order QBE FindFirst, QBE FindNext,
-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
-// Shape: `chunk; chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType())); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
-//   the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
-//   0x00CE1000 does); VC7.1 drops those stores as dead.
-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
-#include "engine/CCountedPointer.h"
-class CChunkedFileChunk {
-public:
-    virtual ~CChunkedFileChunk();
-};
-class CChunkedFileSuperChunk : public CChunkedFileChunk {
-public:
-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
-};
-class C3DMeshFileMapChunk : public CChunkedFileChunk {             // its own base does not enter this function
-public:
-    static const char* __fastcall GetStaticChunkType() { return "MMAP"; }   // literal @ 0x0129EDD4
-};
-class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk {
-public:
-    CCountedPointer<const C3DMeshFileMapChunk> FindFirstMap() const;
-};
-CCountedPointer<const C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindFirstMap() const
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK
+#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS
+#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_METHODS
+#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE
+#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_FINDMAP_BODY
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST
+#include "engine/C3DMeshFileMapChunk.h"
+#include "engine/C3DMeshFileMaterialChunk.h"
+
+namespace {
+// Fidelity: scaffolding, not retail: takes the address of the shared header's C3DMeshFileMaterialChunk::FindFirstMap so this object emits it out of
+// line as a pick-any COMDAT (retail 0x00AC0E50 is that out-of-line copy). Internal to this TU; never called.
+CCountedPointer<const C3DMeshFileMapChunk> (C3DMeshFileMaterialChunk::* ReferenceFindFirstMap())() const
 {
-    CCountedPointer<const C3DMeshFileMapChunk> chunk;
-    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType()));
-    return chunk;
+    return &C3DMeshFileMaterialChunk::FindFirstMap;
+}
 }
