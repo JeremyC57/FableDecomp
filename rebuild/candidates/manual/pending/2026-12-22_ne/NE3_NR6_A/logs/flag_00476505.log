@@ -1,0 +1,5 @@
+row 0x00476505 compiled by cl 13.10.3077 without and with /Gr
+-- without /Gr
+00476505 DIFF 38 [('??2@YAPAXIPAX@Z', 5), ('??0__false_type@
+-- with /Gr
+00476505 EQ 38 NAME_OK extra

@@ -2641,3 +2641,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00cd3625,00820f80	naming	claimed	B_SH_PLACEMENT_2, two callers
 2026-12-22	B	006eff60	naming	claimed	B_CAMERATAG_1, home of CProng's copy constructor
 2026-12-22	B	00562e70	naming	claimed	B_LHSTRING_1, include row of 00560d00 (its copy of 00569c30 differs)
+2026-12-22	B	00560bb0	naming	claimed	B_LHSTRING_1, test file only

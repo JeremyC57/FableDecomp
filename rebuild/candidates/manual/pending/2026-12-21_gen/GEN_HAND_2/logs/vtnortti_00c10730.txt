@@ -1,0 +1,5 @@
+??_7CItemVisitor@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b260c
+00c10730.obj ??_7CItemVisitor@@6B@ retail 012b260c slots 2 BAD notes 0
+  1 OK 00c10740 ??_ECItemVisitor@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00c10150 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

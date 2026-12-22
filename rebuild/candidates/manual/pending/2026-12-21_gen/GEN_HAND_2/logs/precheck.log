@@ -1,35 +1,35 @@
-pre-check at 0968d8a238
-[step 0] 05:02:19 +0s
-[step 0b] 05:02:30 +11s
-[step 0e] 05:02:30 +11s
-header snapshot: 17 staged sources / tests (0 new); HDR_AS_HEAD 5 rows
-[step 1] 05:02:30 +11s
-include_gate: 17 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 25 file(s)
-placeholder_gate: 18 staged files, 0 new placeholder identifiers
-[step 1e] 05:03:10 +51s
-header policy: 17 staged sources / tests, 0 gained warnings, 92 notes (HDR_GATE.txt)
-[step 1b] 05:03:11 +52s
+pre-check at 2b791f04b8
+[step 0] 11:05:45 +1s
+[step 0b] 11:06:10 +26s
+[step 0e] 11:06:10 +26s
+header snapshot: 19 staged sources / tests (0 new); HDR_AS_HEAD 5 rows
+[step 1] 11:06:11 +27s
+include_gate: 19 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 27 file(s)
+placeholder_gate: 20 staged files, 0 new placeholder identifiers
+[step 1e] 11:07:17 +93s
+header policy: 19 staged sources / tests, 0 gained warnings, 94 notes (HDR_GATE.txt)
+[step 1b] 11:07:18 +94s
 catalog edits 6
-oracle edits 9
-rows: 0; owners: 12
-[step 2] 05:03:12 +53s
+oracle edits 10
+rows: 0; owners: 13
+[step 2] 11:07:19 +95s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 3] 05:03:13 +54s
-table lines 21 to apply; 0 adds already in the table
-{'rewitness': 1, 'delete': 11, 'add': 9} misses 0
-multi-target before 39 after 39 new []
-self_symbols lines added 5 replaced (in-place rows) 4
-descriptive lines added/replaced 11 (already present 0 )
-self_symbols symbols at 2+ addresses: HEAD 875, now 873; widened or new 0
-respelt selves 9; descriptive lines left on an old spelling 0
-[step 3b] 05:03:14 +55s
+[step 3] 11:07:22 +98s
+table lines 24 to apply; 0 adds already in the table
+{'delete': 12, 'rewitness': 1, 'add': 11} misses 0
+multi-target before 38 after 38 new []
+self_symbols lines added 5 replaced (in-place rows) 5
+descriptive lines added/replaced 12 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 847, now 845; widened or new 0
+respelt selves 10; descriptive lines left on an old spelling 0
+[step 3b] 11:07:24 +100s
 # residual binders: 0
-[step 8] 05:03:37 +78s
-moves 20 expected 20
+[step 8] 11:07:47 +123s
+moves 21 expected 21
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step end] 05:03:54 +95s
+[step end] 11:08:18 +154s
 KIT_GEN_HAND_2_PRECHECK_PASS

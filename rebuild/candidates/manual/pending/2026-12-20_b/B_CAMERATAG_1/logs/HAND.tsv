@@ -1,0 +1,6 @@
+owner	old	new	target
+006f3c20	?_M_clear@CProngVector@@QAEXXZ	?_M_clear@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXXZ	006f3450
+004ce1b0	??2@YAPAXIPAX@Z	??2@YAPAXIPAX@Z	-
+004d1eb0	??2@YAPAXIPAX@Z	??2@YAPAXIPAX@Z	-
+006f4d00	??2@YAPAXIPAX@Z	??2@YAPAXIPAX@Z	-
+006eff60	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z	-

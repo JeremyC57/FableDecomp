@@ -3092,3 +3092,8 @@ Class renames: kits that replace an invented class by its real one across its ro
   - Implicit copy constructors 0x00C13A00 and 0x00C13D20: the owner's four conditions are answered in the README.
   - HDR_AS_HEAD.txt gained 0x00C28870: HEAD's text has the same warning (logs/hdr_as_head_00c28870.log).
   Order: none.
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_CAMERATAG_1, 13 rows, 8 tracker moves, no header edit, no Option S, no VT_ACCEPT line. Full gate PASS at 21d60aed14, kit_tests 13 rows, 0 not PASS.
+  B's separate review: 13 of 13 rows recompiled. The differing copies left in 0x004CE1B0, 0x004D1EB0 and 0x006F4D00 are at HEAD too; 0x006F4D00 loses eight of nine.
+  Please look at: 0x006EFF60 (CProng's copy constructor) turns from strong to pick-any; its 30-byte ??_G copy is IDENTICAL to HEAD's. 0x004CE1B0 still calls 0x004D18E0 as CArray<..>::push_back, as at HEAD, so 0x004D18E0 and 0x004D1360's neighbours keep split_fixable (README, "Still open").
+  Order: B_PRONG_1 (0x006F3F00 and four more, with the opt-in A named) lands after this kit.

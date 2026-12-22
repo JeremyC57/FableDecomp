@@ -1,0 +1,10 @@
+old_symbol	target
+?UninitCopy_CCameraTagPair_004cfa10@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@PBU12@0PAU12@ABU__false_type@@@Z	004cfa10
+??$__uninitialized_fill_n@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@IU12@@std@@YIPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@PAU10@IABU10@ABU__false_type@@@Z	004cfa70
+?_M_insert_overflow@CCameraTagVector@@QAEXPAUSCameraTagEntry@@ABU2@ABU__false_type@@K_N@Z	004d1360
+?PushBack_SPair28_004d18e0@CRetailVector_SPair28@@QAEXABUSPair28@@@Z	004d18e0
+?Copy_FlaggedPosEmitter_006f0640@@YIPAUSFlaggedPosEmitter@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	006f0640
+?UninitCopy_CProng_006f14a0@@YIPAUCProng@@PBU1@0PAU1@ABU__false_type@@@Z	006f14a0
+??0?$vector@UCProng@@@std@@QAE@ABU01@@Z	006f20a0
+??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	006f2b00
+??4CProngVector@@QAEAAU0@ABU0@@Z	006f3c20

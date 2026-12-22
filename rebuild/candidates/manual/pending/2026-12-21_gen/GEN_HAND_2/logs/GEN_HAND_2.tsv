@@ -18,5 +18,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c3a740	HAND	self	self	respell_existing_model	??0CInstanceFrameChannel@@QAE@XZ	00c3a740	
 00c3a760	HAND	self	self	respell_existing_model	??0CInstanceStartChannel@@QAE@XZ	00c3a760	
 00c3a780	HAND	self	self	respell_existing_model	??0CInstanceStopChannel@@QAE@XZ	00c3a780	
-012b260c	HAND	binding	binding	respell_existing_model	??_7CItemVisitor@@6B@	00c10730,00c10760,00c10770	
+012b260c	HAND	binding	binding	respell_existing_model	??_7CItemVisitor@@6B@	00c10730,00c10740,00c10760,00c10770	
 012b4158	HAND	binding	binding	respell_existing_model	??_7CVtable_012b4158@@6B@	00c2abd0	
+00c10740	HAND	self	self	respell_existing_model	??_GCItemVisitor@@UAEPAXI@Z	00c10740	
