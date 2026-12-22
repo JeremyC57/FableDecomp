@@ -55003,6 +55003,7 @@ $catalog = @(
         Module = 'CVtable_012b2614'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10820.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10820_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c10820_TEST PASS'
     }
     [pscustomobject]@{
@@ -55010,6 +55011,7 @@ $catalog = @(
         Module = 'CVtable_012b261c'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10840.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10840_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c10840_TEST PASS'
     }
     [pscustomobject]@{
@@ -55423,6 +55425,7 @@ $catalog = @(
         Module = 'CVtable_012b4170'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2abb0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2abb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2abb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -55430,6 +55433,7 @@ $catalog = @(
         Module = 'CVtable_012b4188'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ac80.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ac80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2ac80_TEST PASS'
     }
     [pscustomobject]@{
@@ -81874,6 +81878,7 @@ $catalog = @(
         Module = 'CVtable_012b2624'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10860.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10860_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c10860'
     }
     [pscustomobject]@{
@@ -82093,6 +82098,7 @@ $catalog = @(
         Module = 'CVtable_012b4168'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ab50.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ab50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2ab50'
     }
     [pscustomobject]@{
@@ -82100,6 +82106,7 @@ $catalog = @(
         Module = 'CVtable_012b4178'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2abe0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2abe0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2abe0'
     }
     [pscustomobject]@{
@@ -82107,6 +82114,7 @@ $catalog = @(
         Module = 'CVtable_012b4180'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ac30.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ac30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2ac30'
     }
     [pscustomobject]@{
@@ -154160,6 +154168,7 @@ $catalog = @(
         Module = 'CVtable_012b4180'
         Source = '00/c2/CVtable012b4180_CVtable012b4180_00c2a690.cpp'
         TestSource = '00/c2/CVtable012b4180_CVtable012b4180_00c2a690_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c2a690_TEST PASS'
     }
     [pscustomobject]@{
@@ -154167,6 +154176,7 @@ $catalog = @(
         Module = 'CVtable_012b4188'
         Source = '00/c2/CVtable012b4188_CVtable012b4188_00c2a6b0.cpp'
         TestSource = '00/c2/CVtable012b4188_CVtable012b4188_00c2a6b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c2a6b0_TEST PASS'
     }
     [pscustomobject]@{

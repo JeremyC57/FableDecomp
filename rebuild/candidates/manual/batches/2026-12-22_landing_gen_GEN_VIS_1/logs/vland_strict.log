@@ -1,0 +1,59 @@
+addr       parity           behav  name
+00c10860   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2a620   RELOCATION_MATCH PASS   CGridCursorUpdateVisitor
+00c2a700   RELOCATION_MATCH PASS   SendMessage012b4168
+00c2a7f0   WARN STANDIN_LEAF ?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z (catalog CUnprovenCollectionOwner_00C2A7F0::ApplyFilter; address-only name)
+00c2a7f0   RELOCATION_MATCH PASS   ApplyFilter
+00c2ab50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2ac20   RELOCATION_MATCH PASS   ~CAllocateEmitterVisitor
+00c2ac70   RELOCATION_MATCH PASS   ~CReleaseEmitterVisitor
+01213599   RELOCATION_MATCH PASS   Unwind@01213599
+
+WINS: 8
+  00c10860 RELOCATION_MATCH CVtable_012b2624::??_GCCollectAllItems@@UAEPAXI@Z
+  00c2a620 RELOCATION_MATCH CNavigatorStateMessage::??0CGridCursorUpdateVisitor@@QAE@E@Z
+  00c2a700 RELOCATION_MATCH _unattributed::?SendMessage012b4168@CNavigatorSwitch@@QAEXXZ
+  00c2a7f0 RELOCATION_MATCH CUnprovenCollectionOwner_00C2A7F0::?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z
+  00c2ab50 RELOCATION_MATCH CVtable_012b4168::??_GCSoundResourceResetVisitor@@UAEPAXI@Z
+  00c2ac20 RELOCATION_MATCH _global::??1CAllocateEmitterVisitor@@UAE@XZ
+  00c2ac70 RELOCATION_MATCH _global::??1CReleaseEmitterVisitor@@UAE@XZ
+  01213599 RELOCATION_MATCH _global::?SendState@CNavigatorSwitch@@QAEXE@Z
+addr       parity           behav  name
+00c1ec70   MATCH            PASS   MatchesKey
+00c2a690   RELOCATION_MATCH PASS   CAllocateEmitterVisitor
+00c2a750   RELOCATION_MATCH PASS   SendMessage012b4170
+00c2a840   WARN STANDIN_LEAF ?Handle@CAgentA_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z (catalog CUnprovenCollectionOwner_00C2A840::ApplyFilter; address-only name)
+00c2a840   RELOCATION_MATCH PASS   ApplyFilter
+00c2aba0   RELOCATION_MATCH PASS   ~CSoundResourceUpdateVisitor
+00c2ac30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01213575   RELOCATION_MATCH PASS   Unwind@01213575
+012135ab   RELOCATION_MATCH PASS   Unwind@012135ab
+
+WINS: 8
+  00c1ec70 MATCH CVisitedItem::?MatchesKey@CListItem@@QAEJJ@Z
+  00c2a690 RELOCATION_MATCH CVtable_012b4180::??0CAllocateEmitterVisitor@@QAE@PAUCAllocationKey@@@Z
+  00c2a750 RELOCATION_MATCH _unattributed::?SendMessage012b4170@CNavigatorSwitch@@QAEXXZ
+  00c2a840 RELOCATION_MATCH CUnprovenCollectionOwner_00C2A840::?Handle@CAgentA_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z
+  00c2aba0 RELOCATION_MATCH _global::??1CSoundResourceUpdateVisitor@@UAE@XZ
+  00c2ac30 RELOCATION_MATCH CVtable_012b4180::??_GCAllocateEmitterVisitor@@UAEPAXI@Z
+  01213575 RELOCATION_MATCH _global::?SendMessage012b4168@CNavigatorSwitch@@QAEXXZ
+  012135ab RELOCATION_MATCH _global::?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z
+addr       parity           behav  name
+00c1ecf0   MATCH            PASS   ContainsValue
+00c2a6b0   RELOCATION_MATCH PASS   CReleaseEmitterVisitor
+00c2a7a0   RELOCATION_MATCH PASS   SendState
+00c2ab40   RELOCATION_MATCH PASS   ~CSoundResourceResetVisitor
+00c2abe0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2ac50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01213587   RELOCATION_MATCH PASS   Unwind@01213587
+012135bd   RELOCATION_MATCH PASS   Unwind@012135bd
+
+WINS: 8
+  00c1ecf0 MATCH CVisitedItem::?ContainsValue@CListItem@@QAEJJ@Z
+  00c2a6b0 RELOCATION_MATCH CVtable_012b4188::??0CReleaseEmitterVisitor@@QAE@PAUCAllocationKey@@@Z
+  00c2a7a0 RELOCATION_MATCH CNavigatorSwitch::?SendState@CNavigatorSwitch@@QAEXE@Z
+  00c2ab40 RELOCATION_MATCH _global::??1CSoundResourceResetVisitor@@UAE@XZ
+  00c2abe0 RELOCATION_MATCH CVtable_012b4178::??_GCGridCursorUpdateVisitor@@UAEPAXI@Z
+  00c2ac50 RELOCATION_MATCH CVtable_012b4160::??_GCResourceWorldVisitor@@UAEPAXI@Z
+  01213587 RELOCATION_MATCH _global::?SendMessage012b4170@CNavigatorSwitch@@QAEXXZ
+  012135bd RELOCATION_MATCH _global::?Handle@CAgentA_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z

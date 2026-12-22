@@ -1,0 +1,19 @@
+00c10840.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c10820.obj
+00c2a7a0.obj : error LNK2005: "public: __thiscall CNavigatorStateMessage::CNavigatorStateMessage(unsigned char)" (??0CNavigatorStateMessage@@QAE@E@Z) already defined in 00c2a620.obj
+00c2a7a0.obj : error LNK2005: "public: void __thiscall CNavigatorSwitch::SendState(unsigned char)" (?SendState@CNavigatorSwitch@@QAEXE@Z) already defined in 00c2a620.obj
+00c2a7f0.obj : error LNK2005: "public: __thiscall CVtable_012b4180::CVtable_012b4180(void *)" (??0CVtable_012b4180@@QAE@PAX@Z) already defined in 00c2a690.obj
+00c2a840.obj : error LNK2005: "public: __thiscall CVtable_012b4188::CVtable_012b4188(void *)" (??0CVtable_012b4188@@QAE@PAX@Z) already defined in 00c2a6b0.obj
+00c2aba0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2ab40.obj
+00c2abb0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c10820.obj
+00c2abe0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c10860.obj
+00c2ac20.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2ab40.obj
+00c2ac70.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c2ab40.obj
+00c2ac80.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c10820.obj
+01213575.obj : error LNK2005: "public: void __thiscall CActivator_00c2a700::OnActivate(void)" (?OnActivate@CActivator_00c2a700@@QAEXXZ) already defined in 00c2a700.obj
+01213587.obj : error LNK2005: "public: void __thiscall CActivator_00c2a750::OnActivate(void)" (?OnActivate@CActivator_00c2a750@@QAEXXZ) already defined in 00c2a750.obj
+01213599.obj : error LNK2005: "public: __thiscall CNavigatorStateMessage::CNavigatorStateMessage(unsigned char)" (??0CNavigatorStateMessage@@QAE@E@Z) already defined in 00c2a620.obj
+01213599.obj : error LNK2005: "public: void __thiscall CNavigatorSwitch::SendState(unsigned char)" (?SendState@CNavigatorSwitch@@QAEXE@Z) already defined in 00c2a620.obj
+012135ab.obj : error LNK2005: "public: __thiscall CVtable_012b4180::CVtable_012b4180(void *)" (??0CVtable_012b4180@@QAE@PAX@Z) already defined in 00c2a690.obj
+012135ab.obj : error LNK2005: "public: void __thiscall CUnprovenCollectionOwner_00C2A7F0::ApplyFilter(void *)" (?ApplyFilter@CUnprovenCollectionOwner_00C2A7F0@@QAEXPAX@Z) already defined in 00c2a7f0.obj
+012135bd.obj : error LNK2005: "public: __thiscall CVtable_012b4188::CVtable_012b4188(void *)" (??0CVtable_012b4188@@QAE@PAX@Z) already defined in 00c2a6b0.obj
+012135bd.obj : error LNK2005: "public: void __thiscall CUnprovenCollectionOwner_00C2A840::ApplyFilter(void *)" (?ApplyFilter@CUnprovenCollectionOwner_00C2A840@@QAEXPAX@Z) already defined in 00c2a840.obj

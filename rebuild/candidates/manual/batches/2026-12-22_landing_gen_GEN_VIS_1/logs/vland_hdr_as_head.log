@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00c10150   RELOCATION_MATCH PASS   Visit
+00c10840   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00c10150 RELOCATION_MATCH CCollectFreeMatchesA::?Visit@CCollectFreeMatchesA@@UAEXPAUCListItem@@@Z
+  00c10840 RELOCATION_MATCH CVtable_012b261c::??_GCCollectFreeMatchesB@@UAEPAXI@Z
+addr       parity           behav  name
+00c10190   RELOCATION_MATCH PASS   Visit
+00c2abb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00c10190 RELOCATION_MATCH CCollectFreeMatchesB::?Visit@CCollectFreeMatchesB@@UAEXPAUCListItem@@@Z
+  00c2abb0 RELOCATION_MATCH CVtable_012b4170::??_GCSoundResourceUpdateVisitor@@UAEPAXI@Z
+addr       parity           behav  name
+00c10820   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2ac80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00c10820 RELOCATION_MATCH CVtable_012b2614::??_GCCollectFreeMatchesA@@UAEPAXI@Z
+  00c2ac80 RELOCATION_MATCH CVtable_012b4188::??_GCReleaseEmitterVisitor@@UAEPAXI@Z

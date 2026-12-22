@@ -1,0 +1,5 @@
+# leaf ?SendState@CNavigatorSwitch@@QAEXE@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c2abd0	a	pickany	7	7	y	y	??1CNavigatorStateMessage@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	18	-	y	y	??0CNavigatorStateMessage@@QAE@E@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L348
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SendState@CNavigatorSwitch@@QAEXE@Z

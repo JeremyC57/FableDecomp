@@ -1,9 +1,16 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-struct T { void Dtor_00c2abd0(); void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::VecDel(unsigned flags) {
-    this->Dtor_00c2abd0();
-    if (flags & 1) ::operator delete(this);
-    return this;
+// CGridCursorUpdateVisitor::`scalar deleting destructor'(unsigned int) -- calls the implicit destructor 0x00C2ABD0, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCGridCursorUpdateVisitor@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2ABE0, 30 bytes, thiscall `ret 4`.
+// Identity: slot 1 of vtable 0x012B4178; slot 0 is 0x00C2A470, landed as CGridCursorUpdateVisitor::Visit. libpk has no PDB or RTTI; the class name is descriptive (landed on the same table).
+// Shape: /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+// Naming (GEN5, 2026-12-22, kit GEN_VIS_1): the self was the stand-in ?VecDel@T@@QAEPAXI@Z.
+#include "libpk/CResourceVisitors.h"   // descriptive libpk model
+
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the class's vtable and this row's leaf. File-local; never called.
+void* MakeOne(const CGridCursorUpdateVisitor& other)
+{
+    return new CGridCursorUpdateVisitor(other);
+}
 }

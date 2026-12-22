@@ -1,0 +1,34 @@
+moves 31 expected 31
+
+MOVE	00c10730	split_unknown	->	agree_descriptive	1	??1CCollectFreeMatchesA@@UAE@XZ
+MOVE	00c10760	split_unknown	->	agree_descriptive	1	??1CCollectFreeMatchesB@@UAE@XZ
+MOVE	00c10770	split_unknown	->	agree_descriptive	1	??1CCollectAllItems@@UAE@XZ
+MOVE	00c10820	standin	->	agree_descriptive	1	??_GCCollectFreeMatchesA@@UAEPAXI@Z
+MOVE	00c10840	standin	->	agree_descriptive	1	??_GCCollectFreeMatchesB@@UAEPAXI@Z
+MOVE	00c10860	standin	->	agree_descriptive	1	??_GCCollectAllItems@@UAEPAXI@Z
+MOVE	00c2a620	agree_unverified	->	agree_descriptive	1	??0CGridCursorUpdateVisitor@@QAE@E@Z
+MOVE	00c2a690	standin	->	agree_descriptive	1	??0CAllocateEmitterVisitor@@QAE@PAUCAllocationKey@@@Z
+MOVE	00c2a6b0	standin	->	agree_descriptive	1	??0CReleaseEmitterVisitor@@QAE@PAUCAllocationKey@@@Z
+MOVE	00c2a700	split_unknown	->	agree_descriptive	1	?SendMessage012b4168@CNavigatorSwitch@@QAEXXZ
+MOVE	00c2a750	split_unknown	->	agree_descriptive	1	?SendMessage012b4170@CNavigatorSwitch@@QAEXXZ
+MOVE	00c2a7f0	split_unknown	->	standin	1	?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z
+MOVE	00c2a840	split_unknown	->	standin	1	?Handle@CAgentA_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z
+MOVE	00c2ab40	split_unknown	->	agree_descriptive	1	??1CSoundResourceResetVisitor@@UAE@XZ
+MOVE	00c2ab50	generated_linkonly	->	agree_descriptive	1	??_GCSoundResourceResetVisitor@@UAEPAXI@Z
+MOVE	00c2aba0	split_unknown	->	agree_descriptive	1	??1CSoundResourceUpdateVisitor@@UAE@XZ
+MOVE	00c2abb0	standin	->	agree_descriptive	1	??_GCSoundResourceUpdateVisitor@@UAEPAXI@Z
+MOVE	00c2abd0	split_unknown	->	agree_descriptive	1	??1CGridCursorUpdateVisitor@@UAE@XZ
+MOVE	00c2abe0	standin	->	agree_descriptive	1	??_GCGridCursorUpdateVisitor@@UAEPAXI@Z
+MOVE	00c2ac20	split_unknown	->	agree_descriptive	1	??1CAllocateEmitterVisitor@@UAE@XZ
+MOVE	00c2ac30	generated_linkonly	->	agree_descriptive	1	??_GCAllocateEmitterVisitor@@UAEPAXI@Z
+MOVE	00c2ac50	standin	->	agree_descriptive	1	??_GCResourceWorldVisitor@@UAEPAXI@Z
+MOVE	00c2ac70	split_unknown	->	agree_descriptive	1	??1CReleaseEmitterVisitor@@UAE@XZ
+MOVE	00c2ac80	standin	->	agree_descriptive	1	??_GCReleaseEmitterVisitor@@UAEPAXI@Z
+MOVE	01213575	standin	->	agree_std	1	?SendMessage012b4168@CNavigatorSwitch@@QAEXXZ
+MOVE	01213587	standin	->	agree_std	1	?SendMessage012b4170@CNavigatorSwitch@@QAEXXZ
+MOVE	012b4168	standin	->	agree_descriptive	1	
+MOVE	012b4170	standin	->	agree_descriptive	1	
+MOVE	012b4178	agree_unverified	->	agree_descriptive	1	
+MOVE	012b4180	standin	->	agree_descriptive	1	
+MOVE	012b4188	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

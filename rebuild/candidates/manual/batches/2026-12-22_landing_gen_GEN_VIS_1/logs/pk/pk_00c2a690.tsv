@@ -1,0 +1,10 @@
+# leaf ??0CAllocateEmitterVisitor@@QAE@PAUCAllocationKey@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CResourceWorldVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CResourceWorldVisitor@@UAE@XZ
+EQ	EQ	00c2ac50	b,c	pickany	31	31	n	y	??_GCResourceWorldVisitor@@UAEPAXI@Z
+EQ	EQ	00c2ac20	a2,b,c	pickany	7	7	n	y	??1CAllocateEmitterVisitor@@UAE@XZ
+EQ_AMBIG	EQ	00c2a7f0	b,c	strong	80	80	n	n	?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z
+EQ_AMBIG	NEQ	012135ab	c	strong	80	8	n	n	?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L609
+EQ	EQ	012135b3	a2	static	10	-	n	n	__ehhandler$?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z
+EQ	EQ	00c2ac30	b,c	pickany	30	30	n	y	??_GCAllocateEmitterVisitor@@UAEPAXI@Z

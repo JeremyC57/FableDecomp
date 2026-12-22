@@ -1,13 +1,38 @@
-// CUnprovenCollectionOwner_00C2A7F0::ApplyFilter(argument) -- construct a stack visitor and apply it to the embedded collection.
-// Leaf: ?ApplyFilter@CUnprovenCollectionOwner_00C2A7F0@@QAEXPAX@Z
-// Vendor naming wave V1 (one address, one name): 0x00C2A690 ??0CVtable_012b4180@@QAE@PAX@Z (was ??0CUnprovenVisitAdapter_00C2A690@@QAE@PAX@Z)
+// CDispatcherA_00c2c7e0::Register(CEvent_00c2c7e0*) -- wraps the argument in a CAllocateEmitterVisitor and hands it to the resource worlds embedded at +0x98 (virtual slot 10): every resource world with the event's key allocates for it
+// Leaf: ?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z
 // Flags: /EHsc
-// Identity: descriptive; own stack8 polymorphic visitor built by original constructor00C2A690 (actual complete same-TU body stores vtable012B4180 and Argument+4, no EDX clobber); own visitor virtual Visit00C2A580 slot0/deletingdtor slot1; true abstract base proven by actual dtor storingbasevtable012B4160. Owner embeddedcollection+0x98 Apply slot10 receives visitorreference. No original visitor/owner/collection/API/record spelling proven; source uses explicit unique descriptive names and void-pointer argument/node ABI projections.
-// Layout: actual original abstract visitor hierarchy under descriptive names, typed argument member and original two-slot visitor interface. Exact original constructor body compiled noinline above target conveys real clobber facts; no empty stand-in. Collection unknown slots0-9 explicitly descriptive; only slot10 used. Owner unknown prefix is not claimed as a recovered class/base. No shared libpk header.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2A7F0, thiscall, `ret 4`, EH state 0 while the visitor lives.
+// Identity (descriptive; libpk has no PDB or RTTI): the name its only caller already binds (CCombatEventSource_00c2c7e0::CreateParryBlockEvent 0x00C2C7E0 registers each new event through it).
+//   The visitor is the class of table 0x012B4180, whose slot 0 is landed as CAllocateEmitterVisitor::Visit; its constructor is 0x00C2A690.
+// Shape: the constructor's body is compiled out of line earlier in this unit, so VC7.1 knows which registers it leaves alone.
+// Naming (GEN5, 2026-12-22, kit GEN_VIS_1): the self was ?ApplyFilter@CUnprovenCollectionOwner_00C2A7F0@@QAEXPAX@Z, the visitor CVtable_012b4180.
+#include "libpk/CResourceVisitors.h"   // the visitors (descriptive libpk models)
 #ifdef _MSC_VER
 #define NOINLINE __declspec(noinline)
 #else
 #define NOINLINE __attribute__((noinline))
 #endif
-class CUnprovenVisitAdapterBase_012B4160{public:virtual void Visit(void*)=0;virtual ~CUnprovenVisitAdapterBase_012B4160(){}};class CVtable_012b4180:public CUnprovenVisitAdapterBase_012B4160{public:void* Argument;NOINLINE CVtable_012b4180(void*);virtual void Visit(void*);};CVtable_012b4180::CVtable_012b4180(void* p){Argument=p;}
-class CUnprovenVisitorCollection_00C2A7F0{public:virtual void UnknownSlot0(){}virtual void UnknownSlot1(){}virtual void UnknownSlot2(){}virtual void UnknownSlot3(){}virtual void UnknownSlot4(){}virtual void UnknownSlot5(){}virtual void UnknownSlot6(){}virtual void UnknownSlot7(){}virtual void UnknownSlot8(){}virtual void UnknownSlot9(){} virtual void Apply(CUnprovenVisitAdapterBase_012B4160&);};class CUnprovenCollectionOwner_00C2A7F0{public:unsigned char _unmodeled00[152];CUnprovenVisitorCollection_00C2A7F0 Collection;void ApplyFilter(void*);};void CUnprovenCollectionOwner_00C2A7F0::ApplyFilter(void* argument){CVtable_012b4180 visitor(argument);Collection.Apply(visitor);}
+
+NOINLINE CAllocateEmitterVisitor::CAllocateEmitterVisitor(CAllocationKey* owner)      // 0x00C2A690: this unit is that row's own source too
+{
+    m_owner = owner;
+}
+
+struct CEvent_00c2c7e0;
+class CUnprovenVisitorCollection_00C2A7F0 {      // the embedded list; only slot 10 is used here
+public:
+    virtual void UnknownSlot0() {} virtual void UnknownSlot1() {} virtual void UnknownSlot2() {} virtual void UnknownSlot3() {} virtual void UnknownSlot4() {}
+    virtual void UnknownSlot5() {} virtual void UnknownSlot6() {} virtual void UnknownSlot7() {} virtual void UnknownSlot8() {} virtual void UnknownSlot9() {}
+    virtual void Apply(CResourceWorldVisitor& visitor);
+};
+struct CDispatcherA_00c2c7e0 {
+    unsigned char _unmodeled00[0x98];
+    CUnprovenVisitorCollection_00C2A7F0 Collection;
+    void Register(CEvent_00c2c7e0* event);
+};
+
+void CDispatcherA_00c2c7e0::Register(CEvent_00c2c7e0* event)
+{
+    CAllocateEmitterVisitor visitor(reinterpret_cast<CAllocationKey*>(event));
+    Collection.Apply(visitor);
+}

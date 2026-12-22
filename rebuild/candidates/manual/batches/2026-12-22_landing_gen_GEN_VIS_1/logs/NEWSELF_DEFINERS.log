@@ -1,0 +1,28 @@
+orphan check: 24 symbols to census (--symbols)
+orphan check: 21 landed candidate objects
+orphan check: preprocessor cache 21 hits, 0 preprocessed, 21 hits repeated in full, 0 differ
+orphan check: symbol cache 21 hits, 0 compiled ($S/orphan_cache)
+  ??0CAllocateEmitterVisitor@@QAE@PAUCAllocationKey@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CGridCursorUpdateVisitor@@QAE@E@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CReleaseEmitterVisitor@@QAE@PAUCAllocationKey@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAllocateEmitterVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReleaseEmitterVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundResourceResetVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundResourceUpdateVisitor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAllocateEmitterVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCollectAllItems@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCollectFreeMatchesA@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCollectFreeMatchesB@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCGridCursorUpdateVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCReleaseEmitterVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCResourceWorldVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSoundResourceResetVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSoundResourceUpdateVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ContainsValue@CListItem@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Handle@CAgentA_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?MatchesKey@CListItem@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SendMessage012b4168@CNavigatorSwitch@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SendMessage012b4170@CNavigatorSwitch@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Visit@CCollectFreeMatchesA@@UAEXPAUCListItem@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Visit@CCollectFreeMatchesB@@UAEXPAUCListItem@@@Z: 1 landed objects define or reference it, 1 not cleared

@@ -1,0 +1,5 @@
+# leaf ?OnActivate@CActivator_00c2a750@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CParam_012b4170@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CParam_012b4170@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L339
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?OnActivate@CActivator_00c2a750@@QAEXXZ

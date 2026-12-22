@@ -1,0 +1,10 @@
+# leaf ??0CGridCursorUpdateVisitor@@QAE@E@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b4158@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b4158@@UAE@XZ
+EQ	EQ	00c2ac00	c	pickany	31	31	n	y	??_GCVtable_012b4158@@UAEPAXI@Z
+EQ	EQ	00c2abd0	a2,b,c	pickany	7	7	n	y	??1CGridCursorUpdateVisitor@@UAE@XZ
+EQ_AMBIG	EQ	00c2a7a0	b,c	strong	77	77	n	n	?SendState@CNavigatorSwitch@@QAEXE@Z
+EQ_AMBIG	NEQ	01213599	c	strong	77	8	n	n	?SendState@CNavigatorSwitch@@QAEXE@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L554
+EQ	EQ	012135a1	a2	static	10	-	n	n	__ehhandler$?SendState@CNavigatorSwitch@@QAEXE@Z
+EQ	EQ	00c2abe0	b,c	pickany	30	30	n	y	??_GCGridCursorUpdateVisitor@@UAEPAXI@Z

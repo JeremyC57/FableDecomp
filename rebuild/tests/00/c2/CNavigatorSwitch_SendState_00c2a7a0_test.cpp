@@ -1,9 +1,9 @@
 // Behaviour test for CNavigatorSwitch::SendState @ 0x00C2A7A0 (build a state message from the switch's own state byte and hand it to the receiver; the argument is ignored).
 #include <cstdio>
 
-struct CNavigatorStateMessage {
-    virtual ~CNavigatorStateMessage() { }
-    CNavigatorStateMessage(unsigned char state) : m_state(state) { }
+struct CGridCursorUpdateVisitor {
+    virtual ~CGridCursorUpdateVisitor() { }
+    CGridCursorUpdateVisitor(unsigned char state) : m_state(state) { }
     unsigned char m_state;
 };
 
@@ -11,7 +11,7 @@ struct CNavigatorReceiver {
     int received;
     unsigned char lastState;
     virtual ~CNavigatorReceiver() { }
-    virtual void Receive(CNavigatorStateMessage* message) { ++received; lastState = message->m_state; }
+    virtual void Receive(CGridCursorUpdateVisitor* message) { ++received; lastState = message->m_state; }
 };
 
 struct CNavigatorSwitch {
@@ -19,7 +19,7 @@ struct CNavigatorSwitch {
     CNavigatorReceiver m_receiver;
     void SendState(unsigned char)
     {
-        CNavigatorStateMessage message(m_state);
+        CGridCursorUpdateVisitor message(m_state);
         m_receiver.Receive(&message);
     }
 };

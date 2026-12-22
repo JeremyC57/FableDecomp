@@ -1,0 +1,9 @@
+# leaf ?SendMessage012b4170@CNavigatorSwitch@@QAEXXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b4150@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b4150@@UAE@XZ
+EQ	EQ	00c2ab70	c	pickany	31	31	n	y	??_GCVtable_012b4150@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSoundResourceUpdateVisitor@@QAE@XZ
+EQ	EQ	00c2aba0	a,a2,b,c	pickany	7	7	y	y	??1CSoundResourceUpdateVisitor@@UAE@XZ
+EQ	EQ	00c2abb0	b,c	pickany	30	30	n	y	??_GCSoundResourceUpdateVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L554
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SendMessage012b4170@CNavigatorSwitch@@QAEXXZ

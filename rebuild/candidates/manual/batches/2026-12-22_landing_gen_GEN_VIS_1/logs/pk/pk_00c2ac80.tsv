@@ -1,0 +1,7 @@
+# leaf ??_GCReleaseEmitterVisitor@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CResourceWorldVisitor@@UAE@XZ
+EQ	EQ	00c2ac50	b,c	pickany	31	31	n	y	??_GCResourceWorldVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CResourceWorldVisitor@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CReleaseEmitterVisitor@@QAE@ABV0@@Z
+EQ	EQ	00c2ac70	a,b,c	pickany	7	7	y	y	??1CReleaseEmitterVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?MakeOne@?A0xdcb2cb9b@@YAPAXABVCReleaseEmitterVisitor@@@Z

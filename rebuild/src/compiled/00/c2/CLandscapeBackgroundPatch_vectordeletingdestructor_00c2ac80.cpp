@@ -1,15 +1,16 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// CReleaseEmitterVisitor::`scalar deleting destructor'(unsigned int) -- calls the implicit destructor 0x00C2AC70, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCReleaseEmitterVisitor@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AC80, 30 bytes, thiscall `ret 4`.
+// Identity: slot 1 of vtable 0x012B4188; slot 0 is 0x00C2A5A0, landed as CReleaseEmitterVisitor::Visit. libpk has no PDB or RTTI; the class name is descriptive (landed on the same table).
+// Shape: /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+// Naming (GEN5, 2026-12-22, kit GEN_VIS_1): the self was the stand-in ?VecDel@T@@QAEPAXI@Z.
+#include "libpk/CResourceVisitors.h"   // descriptive libpk model
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00c2ac70(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the class's vtable and this row's leaf. File-local; never called.
+void* MakeOne(const CReleaseEmitterVisitor& other)
 {
-    CLandscapeBackgroundPatch_dtor_00c2ac70(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new CReleaseEmitterVisitor(other);
+}
 }

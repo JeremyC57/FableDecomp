@@ -1,15 +1,16 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// CCollectFreeMatchesB::`scalar deleting destructor'(unsigned int) -- calls the implicit destructor 0x00C10760, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCCollectFreeMatchesB@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C10840, 30 bytes, thiscall `ret 4`.
+// Identity: slot 1 of vtable 0x012B261C; slot 0 is 0x00C10190, landed as CCollectFreeMatchesB::Visit. libpk has no PDB or RTTI; the class name is descriptive (landed on the same table).
+// Shape: /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+// Naming (GEN5, 2026-12-22, kit GEN_VIS_1): the self was the stand-in ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+#include "engine/CItemVisitor.h"   // descriptive libpk model
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00c10760(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the class's vtable and this row's leaf. File-local; never called.
+void* MakeOne(const CCollectFreeMatchesB& other)
 {
-    CLandscapeBackgroundPatch_dtor_00c10760(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new CCollectFreeMatchesB(other);
+}
 }

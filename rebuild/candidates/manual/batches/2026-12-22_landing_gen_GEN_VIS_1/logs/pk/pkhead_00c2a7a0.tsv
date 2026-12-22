@@ -1,0 +1,5 @@
+# leaf ?SendState@CNavigatorSwitch@@QAEXE@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CNavigatorStateMessage@@QAE@XZ
+EQ	EQ	00c2a620	a	strong	18	18	y	y	??0CNavigatorStateMessage@@QAE@E@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L347
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SendState@CNavigatorSwitch@@QAEXE@Z

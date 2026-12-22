@@ -7,4 +7,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x012135BD, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Leaf: ?Handle@CAgentA_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c2/CUnprovenCollectionOwner00C2A840_ApplyFilter_00c2a840.cpp"

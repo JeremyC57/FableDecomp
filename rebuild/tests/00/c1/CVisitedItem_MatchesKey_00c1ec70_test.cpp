@@ -1,4 +1,4 @@
-// Behaviour test for 00c1ec70: CVisitedItem::MatchesKey -- while the claim source finds another (first, second) match for the key, hand the pair back to it; return the count
+// Behaviour test for 00c1ec70: CListItem::MatchesKey -- while the claim source finds another (first, second) match for the key, hand the pair back to it; return the count
 #include <cstdio>
 
 struct CClaimSource {
@@ -15,7 +15,7 @@ struct CClaimSource {
     }
 };
 
-struct CVisitedItem {
+struct CListItem {
     CClaimSource* m_pSource;
     virtual CClaimSource* GetClaimSource() { ++m_pSource->m_sourceCalls; return m_pSource; }
     long MatchesKey(long key)
@@ -35,7 +35,7 @@ int main()
     CClaimSource src; src.m_next = 0; src.m_n = 4; src.m_processed = 0; src.m_sourceCalls = 0;
     long pairs[4][3] = { { 5, 10, 11 }, { 6, 20, 21 }, { 5, 30, 31 }, { 5, 40, 41 } };
     for (int i = 0; i < 4; ++i) for (int j = 0; j < 3; ++j) src.m_pairs[i][j] = pairs[i][j];
-    CVisitedItem item; item.m_pSource = &src;
+    CListItem item; item.m_pSource = &src;
     if (item.MatchesKey(5) != 3 || src.m_processed != 3) { std::printf("00c1ec70_TEST FAIL\n"); return 1; }
     if (src.m_got[0][0] != 10 || src.m_got[0][1] != 11 || src.m_got[2][0] != 40 || src.m_got[2][1] != 41) { std::printf("00c1ec70_TEST FAIL\n"); return 1; }
     if (src.m_sourceCalls != 7) { std::printf("00c1ec70_TEST FAIL\n"); return 1; }   // fetched afresh for every call

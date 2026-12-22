@@ -1,0 +1,4 @@
+# leaf ??_GCResourceWorldVisitor@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CResourceWorldVisitor@@UAE@XZ
+EQ	EQ	00c2ac20	b,c	pickany	7	7	n	n	??1CAllocateEmitterVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?EmitVisitorDestructor@?A0xb42fe802@@YAXPAVCAllocateEmitterVisitor@@@Z

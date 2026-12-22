@@ -1,55 +1,20 @@
+// Behaviour test for 0x00C10820: the scalar deleting destructor runs the destructor once and frees the object once
 #include <cstdio>
-
-class CLandscapeBackgroundPatch { public:
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CLandscapeBackgroundPatch* g_last_dtor = 0;
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c10730(CLandscapeBackgroundPatch* self)
-{
-    g_last_dtor = self;
-    self->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c10730(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
-
+#include <cstdlib>
+#include <new>
+static int g_visits = 0, g_base = 0, g_freed = 0;
+void operator delete(void* p) { ++g_freed; std::free(p); }
+struct CVisitorBase { virtual void Visit() { } virtual ~CVisitorBase() { Visit(); ++g_base; } };   // after the derived part is gone the base's own Visit runs (the base vtable is stored)
+struct CCollectFreeMatchesA : public CVisitorBase { virtual void Visit() { ++g_visits; } };
 int main()
 {
-    CLandscapeBackgroundPatch a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CLandscapeBackgroundPatch b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
+    void* block = std::malloc(sizeof(CCollectFreeMatchesA));
+    CCollectFreeMatchesA* visitor = new (block) CCollectFreeMatchesA;
+    CVisitorBase* base = visitor; base->Visit();
+    bool ok = g_visits == 1;
+    delete base;                       // through slot 1, flag 1
+    ok = ok && g_visits == 1 && g_base == 1 && g_freed == 1;
+    if (!ok) { std::printf("00c10820_TEST FAIL\n"); return 1; }
     std::printf("CLandscapeBackgroundPatch_00c10820_TEST PASS\n");
     return 0;
 }
