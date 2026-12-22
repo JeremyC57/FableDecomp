@@ -1,6 +1,6 @@
 # PRIMITIVEHANDLE_LOCAL: 23 local CEnginePrimitiveHandle models whose destructor releases nothing
 
-Nothing here was compiled. READ = seen in objects, sources or retail bytes. INFERRED = to be confirmed by the first compile. Per row: rows.tsv.
+Written by reading; since then every draft of src/ and equal/ (not one_line/) was compiled with one.py and every leaf is RELOCATION_MATCH (sheet PRIMITIVEHANDLE_LOCAL_2, section 3). READ = seen in objects, sources or retail bytes. INFERRED = to be confirmed by the first compile. Per row: rows.tsv.
 
 ## What is wrong today (READ)
 - The models have no destructor, so the compiler makes one: 5 bytes, `jmp ~CBaseClass`. The handle's ??_G copy in the same objects (28 to 31 bytes) calls ~CBaseClass
@@ -34,7 +34,7 @@ Mechanism READ: 0057cdb5 declares ~CTCHeroStats only; its object has ??_GCTCHero
 RELEASE_ORIGINAL_SCOPES_PASS22 (the pointee deletes itself) with the default CIVCountedPointer::Release (which deletes too). The same double call is expanded in that
 object's exit destructors of hit_pos and hit_dir (_$E2, _$E5); retail 01229fc0 calls Delete once. No other CIVCountedPointer Release or destructor copy in the 508 objects does it. Sheet
 PRIMITIVEHANDLE_DTOR lists it as a local model; it is the shared header. INFERRED cure: define FABLE_RETAIL_CIVCOUNTEDPOINTER and _RELEASE_MEMBER, or the
-destructor declared only. Not drafted: the leaf has 5195 bytes and must be compiled first.
+destructor declared only. Drafted since, in sheet PRIMITIVEHANDLE_LOCAL_2.
 
 ## Risks
 - Compile first: 00af0380 (656 bytes) and 00afb7c0 (1038), then 00953630 00b3a910 00b3aae0: their models hold a plain scalar where the shared handle holds an object.
@@ -44,5 +44,5 @@ destructor declared only. Not drafted: the leaf has 5195 bytes and must be compi
 
 ## STATUS
 Drafts for 23 rows in src/, 19 fallbacks in one_line/, 19 end-state forms in equal/. All three patches dry-run clean on wt_coord. The 23 rows are the same at
-the claiming commit. Not compiled, not gated.
+the claiming commit. Compiled, not gated.
 CHECKED AT 11b723c571e283829eec86ac9782dfb4a99f7f02
