@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??0CEngineInternalPrimitiveAttached@@QAE@XZ	00b3a910	00b3a180	respell_batch B_PRIMHANDLE_2: every binder of this spelling is respelt (00b3a180)
+add	??0CTCShotDefinitionProjectile@NThingShot@@QAE@PAVCThing@@@Z	004dc991	004dc991	respell_batch B_PRIMHANDLE_2: the PDB spelling, bound by 004dc991
+add	??0CMovie@NUISystem@@QAE@ABV01@@Z	00548350	00548350	respell_batch B_PRIMHANDLE_2: the PDB spelling, bound by 00548350
+add	??0CTCWeaponTrail@@QAE@PAVCThing@@@Z	0076e620	0076e620	respell_batch B_PRIMHANDLE_2: the PDB spelling, bound by 0076e620
+add	??1CTCBulletTime@@UAE@XZ	0079d110	0079d110	respell_batch B_PRIMHANDLE_2: the PDB spelling, bound by 0079d110
+add	?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	00b38780	00b38780	respell_batch B_PRIMHANDLE_2: the PDB spelling, bound by 00b38780
+add	??0CEngineInternalAttachedPrimitive@@QAE@XZ	00b3a910	00b3a180	respell_batch B_PRIMHANDLE_2: the PDB spelling, bound by 00b3a180
+add	??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ	00b3aae0	00b3aae0	respell_batch B_PRIMHANDLE_2: the PDB spelling, bound by 00b3aae0
+add	?SetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXKABVCEnginePrimitive@@K@Z	00bbcf70	00bbcf70	respell_batch B_PRIMHANDLE_2: the PDB spelling, bound by 00bbcf70
+add	??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z	00bfbd80	00bfbd80	respell_batch B_PRIMHANDLE_2: the PDB spelling, bound by 00bfbd80

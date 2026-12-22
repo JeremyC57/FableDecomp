@@ -1,0 +1,2 @@
+old	new	address	note
+??0CEngineInternalPrimitiveAttached@@QAE@XZ	??0CEngineInternalAttachedPrimitive@@QAE@XZ	00b3a180	the call / reference to 0x00B3A910 (respell_batch)
