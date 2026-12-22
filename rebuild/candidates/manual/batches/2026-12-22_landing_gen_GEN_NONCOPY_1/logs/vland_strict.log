@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0099a2d0   RELOCATION_MATCH PASS   CBaseClass
+
+WINS: 1
+  0099a2d0 RELOCATION_MATCH CBaseClass::??0CBaseClass@@QAE@XZ

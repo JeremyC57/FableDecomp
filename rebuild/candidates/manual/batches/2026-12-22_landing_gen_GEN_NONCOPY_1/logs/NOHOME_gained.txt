@@ -1,0 +1,10 @@
+00415940	??0CGameComponent@@QAE@PAVCGame@@@Z	listed: unbooked, unreached
+00415940	??0CGameComponent_Concrete@@QAE@XZ	listed: unbooked, unreached
+0049bc70	??1CGameJoystickManager@@UAE@XZ	listed: unbooked, unreached
+009d6fa0	??0CBankFileAsyncEntry@@QAE@XZ	listed: unbooked, unreached
+00a07980	??0CRenderStateManager@@QAE@XZ	listed: unbooked, unreached
+00a19c00	??0CANavQuadTreeNode@@QAE@XZ	listed: unbooked, unreached
+00a630d0	??0CVertexShaderData@@QAE@XZ	listed: unbooked, unreached
+00aa8d50	??0CChunkedFileChunk@@QAE@XZ	listed: unbooked, unreached
+00ac6ae0	??0C3DOptimisedMeshBase@@QAE@XZ	listed: unbooked, unreached
+00b50be0	??1CEngineWeatherSettings@@UAE@XZ	listed: unbooked, unreached

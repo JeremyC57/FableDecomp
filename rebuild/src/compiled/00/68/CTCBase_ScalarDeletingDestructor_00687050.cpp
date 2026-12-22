@@ -10,23 +10,6 @@
 // manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
 // (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
 // copy at this address. One of 9 bodies of this shape.
-class CBaseClassNonCopyable { public:   // CBaseClassNonCopyable (Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ; was stand-in CBase_0099a300, naming wave 15)
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-};
-
-class CTCBase : public CBaseClassNonCopyable { public:
-    virtual ~CTCBase() { }
-};
-
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
-namespace {
-void* MakeOne()
-{
-    return new CTCBase;
-}
-}
+// TU (GEN5, 2026-12-22, kit GEN_NONCOPY_1): the unit of ~CTCBase (0x00686830) stores the vftable and emits this pick-any COMDAT with the same 36 bytes; the unit is included with no code of its own
+//   (Option S). The local model and its MakeOne helper went: they emitted an implicit default constructor of CTCBase that differed from the landed units' (retail has only CTCBase(CThing&), 0x00686800).
+#include "../src/compiled/00/68/CTCBase_CTCBase_00686830.cpp"

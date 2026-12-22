@@ -1,0 +1,8 @@
+# leaf ??_GCGameComponent@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??1CGameComponent@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDeviceResetCallback@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0CGameComponent@@QAE@PAVCGame@@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0CGameComponent_Concrete@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCGameComponent_Concrete@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	53	-	n	n	?ConstructCGameComponent@@YAXPAX@Z

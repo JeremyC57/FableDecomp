@@ -1,0 +1,56 @@
+addr       parity           behav  name
+00415940   WARN SHARED_HEADER_AVAILABLE CDeviceResetCallback (engine/CDeviceResetCallback.h)
+00415940   WARN SHARED_HEADER_AVAILABLE CGameComponent (engine/CGameComponent.h)
+00415940   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0099a2f0   RELOCATION_MATCH PASS   CBaseClassNonCopyable
+00a07980   WARN SHARED_HEADER_AVAILABLE CRenderStateCaptureBlock (engine/CRenderStateCaptureBlock.h)
+00a07980   WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h)
+00a07980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a630d0   WARN STANDIN_LEAF ??_GCVertexShaderData@@UAEPAXI@Z (catalog CVertexShaderData::`scalar_deleting_destructor'; names another function)
+00a630d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b50be0   WARN SHARED_HEADER_AVAILABLE CEngineWeatherSettings (engine/CEngineWeatherSettings.h)
+00b50be0   WARN STANDIN_LEAF ??_GCEngineWeatherSettings@@UAEPAXI@Z (catalog CEngineWeatherSettings::ScalarDeletingDestructor; names another function)
+00b50be0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 5
+  00415940 RELOCATION_MATCH CGameComponent::??_GCGameComponent@@UAEPAXI@Z
+  0099a2f0 RELOCATION_MATCH CBaseClassNonCopyable::??0CBaseClassNonCopyable@@IAE@XZ
+  00a07980 RELOCATION_MATCH CRenderStateManager::??_GCRenderStateManager@@UAEPAXI@Z
+  00a630d0 RELOCATION_MATCH CVertexShaderData::??_GCVertexShaderData@@UAEPAXI@Z
+  00b50be0 RELOCATION_MATCH CEngineWeatherSettings::??_GCEngineWeatherSettings@@UAEPAXI@Z
+addr       parity           behav  name
+0049bc70   WARN SHARED_HEADER_AVAILABLE CGameJoystickManager (engine/CGameJoystickManager.h)
+0049bc70   WARN STANDIN_LEAF ??_GCGameJoystickManager@@UAEPAXI@Z (catalog CGameJoystickManager::ScalarDeletingDestructor; names another function)
+0049bc70   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0099a470   WARN STANDIN_LEAF ??_GCBaseClassNonCopyable@@MAEPAXI@Z (catalog CBaseClass::ScalarDeletingDestructor; names another function)
+0099a470   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00a0d410   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa8d50   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa8d50   WARN STANDIN_LEAF ??_GCChunkedFileChunk@@UAEPAXI@Z (catalog CChunkedFileChunk::ScalarDeletingDestructor; names another function)
+00aa8d50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0099a2d0   RELOCATION_MATCH PASS   CBaseClass
+
+WINS: 5
+  0049bc70 RELOCATION_MATCH CGameJoystickManager::??_GCGameJoystickManager@@UAEPAXI@Z
+  0099a470 RELOCATION_MATCH CBaseClass::??_GCBaseClassNonCopyable@@MAEPAXI@Z
+  00a0d410 RELOCATION_MATCH CAInputProcess::??_GCAInputProcess@@UAEPAXI@Z
+  00aa8d50 RELOCATION_MATCH CChunkedFileChunk::??_GCChunkedFileChunk@@UAEPAXI@Z
+  0099a2d0 RELOCATION_MATCH CBaseClass::??0CBaseClass@@QAE@XZ
+addr       parity           behav  name
+00687050   WARN STANDIN_LEAF ??_GCTCBase@@UAEPAXI@Z (catalog CTCBase::ScalarDeletingDestructor; names another function)
+00687050   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+009d6fa0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+009d6fa0   WARN STANDIN_LEAF ??_GCBankFileAsyncEntry@@UAEPAXI@Z (catalog CBankFileAsyncEntry::ScalarDeletingDestructor; names another function)
+009d6fa0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00a19c00   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a19c00   WARN STANDIN_LEAF ??_GCANavQuadTreeNode@@UAEPAXI@Z (catalog CANavQuadTreeNode::ScalarDeletingDestructor; names another function)
+00a19c00   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00ac6ae0   WARN SHARED_HEADER_AVAILABLE C3DOptimisedMeshBase (engine/C3DOptimisedMeshBase.h)
+00ac6ae0   WARN STANDIN_LEAF ??_GC3DOptimisedMeshBase@@UAEPAXI@Z (catalog C3DOptimisedMeshBase::ScalarDeletingDestructor; names another function)
+00ac6ae0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 4
+  00687050 RELOCATION_MATCH CTCBase::??_GCTCBase@@UAEPAXI@Z
+  009d6fa0 RELOCATION_MATCH CBankFileAsyncEntry::??_GCBankFileAsyncEntry@@UAEPAXI@Z
+  00a19c00 RELOCATION_MATCH CANavQuadTreeNode::??_GCANavQuadTreeNode@@UAEPAXI@Z
+  00ac6ae0 RELOCATION_MATCH C3DOptimisedMeshBase::??_GC3DOptimisedMeshBase@@UAEPAXI@Z

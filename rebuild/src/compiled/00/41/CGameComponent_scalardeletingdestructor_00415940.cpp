@@ -12,12 +12,9 @@
 // a placement-new helper makes VC7.1 emit the vtable and ??_G here.
 #include <new>
 class CGame;
-class CBaseClassNonCopyable {
-public:
-    protected:
-    virtual ~CBaseClassNonCopyable();                    // 0x0099A300
-    public:
-};
+// Copies (GEN5, 2026-12-22): CBaseClassNonCopyable is the shared header class now. Its constructor is out of line (0x0099A2F0), as in retail, so this unit no longer emits a vftable
+//   of that base with a copy of its deleting destructor (0x0099A470) that calls the destructor where retail expands it.
+#include "engine/CBaseClassNonCopyable.h"
 class CDeviceResetCallback {
 public:
     virtual bool OnPreDeviceReset() = 0;

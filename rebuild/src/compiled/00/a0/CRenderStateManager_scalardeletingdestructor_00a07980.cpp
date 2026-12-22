@@ -8,11 +8,9 @@ class CRenderStateManager;
 // Naming (NF481 gen): 0x013CB508 ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A (was ?g_pRenderStateManager_013cb508@@3PAVCRenderStateManager@@A, DATA)
 class CRenderStateManager;  // NF481: forward declaration
 class CRenderStateCaptureBlock { friend class ::CRenderStateManager; private: static CRenderStateManager * StateManager; };  /* NF481: PDB declaration (bodiless, r3) */   // 0x013CB508
-struct CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-};
+// Copies (GEN5, 2026-12-22): CBaseClassNonCopyable is the shared header class now. Its constructor is out of line (0x0099A2F0), as in retail, so this unit no longer emits a vftable
+//   of that base with a copy of its deleting destructor (0x0099A470) that calls the destructor where retail expands it.
+#include "engine/CBaseClassNonCopyable.h"
 class CRenderStateManager : public CBaseClassNonCopyable { public:              // vtable 0x0129C978
     void* m_4;                                     // +0x04
     FABLE_FORCEINLINE virtual ~CRenderStateManager()

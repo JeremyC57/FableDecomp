@@ -7,11 +7,16 @@
 //   runs it first.
 // Fix (sweep2 1g): the landed text modelled a `class CBase` with no `// Leaf:` line, so grading fell back to the only
 //   function in the object; the model now names the real class, access and leaf.
-class CBaseClassNonCopyable {
-protected:
-    CBaseClassNonCopyable();
-    virtual ~CBaseClassNonCopyable();                   // vtable slot 0 (scalar deleting dtor 0x0099A470)
-};
+// Copies (GEN5, 2026-12-22): on the shared header classes. This unit emits the vftable 0x0129A7C4 and with it the deleting destructor; retail's (0x0099A470) expands both
+//   destructors, so they are inline here. The base constructor is expanded in place (one vftable store is left).
+#define FABLE_RETAIL_CBASECLASS_INLINE_DESTRUCTOR_PASS32
+#include "engine/CBaseClassNonCopyable.h"
+
+CBaseClass::CBaseClass()                                 // 0x0099A2D0, an include-only row of this unit
+{
+}
+
+inline CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
 
 CBaseClassNonCopyable::CBaseClassNonCopyable()
 {

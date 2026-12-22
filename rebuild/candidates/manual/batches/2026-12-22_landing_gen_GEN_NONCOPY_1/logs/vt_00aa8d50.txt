@@ -1,0 +1,5 @@
+00aa8d50.obj ??_7CChunkedFileChunk@@6B@ retail 0129e474 slots 1 BAD notes 0
+  0 OK 00aa8d50 ??_ECChunkedFileChunk@@UAEPAXI@Z ??_G bytes EQ (36)
+  RETAIL_LONGER next dword 00aa75d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+GATE2 BAD

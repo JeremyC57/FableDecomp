@@ -1,0 +1,8 @@
+00415940 no-home debt copy changed: ??0CGameComponent@@QAE@PAVCGame@@@Z
+00415940 no-home debt copy changed: ??0CGameComponent_Concrete@@QAE@XZ
+009d6fa0 no-home debt copy changed: ??0CBankFileAsyncEntry@@QAE@XZ
+00a07980 no-home debt copy changed: ??0CRenderStateManager@@QAE@XZ
+00a19c00 no-home debt copy changed: ??0CANavQuadTreeNode@@QAE@XZ
+00a630d0 no-home debt copy changed: ??0CVertexShaderData@@QAE@XZ
+00aa8d50 no-home debt copy changed: ??0CChunkedFileChunk@@QAE@XZ
+00ac6ae0 no-home debt copy changed: ??0C3DOptimisedMeshBase@@QAE@XZ

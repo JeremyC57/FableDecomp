@@ -1,0 +1,3 @@
+00a07980.obj ??_7CRenderStateManager@@6B@ retail 0129c978 slots 1 OK notes 0
+  0 OK 00a07980 ??_ECRenderStateManager@@UAEPAXI@Z ??_G bytes EQ (46)
+GATE2 OK

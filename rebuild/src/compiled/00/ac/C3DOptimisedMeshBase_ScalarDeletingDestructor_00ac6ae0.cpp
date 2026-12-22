@@ -10,11 +10,9 @@
 // manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
 // (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
 // copy at this address. One of 9 bodies of this shape.
-class CBaseClassNonCopyable { public:   // CBaseClassNonCopyable (Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ; was stand-in CBase_0099a300, naming wave 15)
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-};
+// Copies (GEN5, 2026-12-22): CBaseClassNonCopyable is the shared header class now. Its constructor is out of line (0x0099A2F0), as in retail, so this unit no longer emits a vftable
+//   of that base with a copy of its deleting destructor (0x0099A470) that calls the destructor where retail expands it.
+#include "engine/CBaseClassNonCopyable.h"
 
 class C3DOptimisedMeshBase : public CBaseClassNonCopyable { public:
     virtual ~C3DOptimisedMeshBase() { }

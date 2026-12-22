@@ -1,0 +1,3 @@
+00b50be0.obj ??_7CEngineWeatherSettings@@6B@ retail 012a2424 slots 1 OK notes 0
+  0 OK 00b50be0 ??_ECEngineWeatherSettings@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

@@ -17135,7 +17135,7 @@ address	symbol	status	leaf_given
 0099a2d0	??0CBaseClass@@QAE@XZ	RELOCATION_MATCH	??0CBaseClass
 0099a310	??0CInitBaseClass@@QAE@XZ	RELOCATION_MATCH	??0CInitBaseClass@
 0099a340	?Validate@CInitBaseClass@@UBEXXZ	MATCH	?Validate@CInitBaseClass@@UBEXXZ
-0099a470	??_GCBaseClass@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0099a470	??_GCBaseClassNonCopyable@@MAEPAXI@Z	RELOCATION_MATCH	??_GCBaseClassNonCopyable@@MAEPAXI@Z
 0099a540	??0CFileInformation@@QAE@XZ	RELOCATION_MATCH	??0CFileInformation
 0099a560	?SetLength@CDiskFileWin32@@UAEXJ@Z	RELOCATION_MATCH	SetLength
 0099a5a0	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	RELOCATION_MATCH	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ

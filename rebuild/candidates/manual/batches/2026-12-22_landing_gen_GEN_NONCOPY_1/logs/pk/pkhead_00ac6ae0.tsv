@@ -1,0 +1,5 @@
+# leaf ??_GC3DOptimisedMeshBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBaseClassNonCopyable@@QAE@XZ
+NEQ	NEQ	0099a470	b,c	pickany	30	31	n	n	??_GCBaseClassNonCopyable@@MAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0C3DOptimisedMeshBase@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@?A0x7ed8e543@@YAPAXXZ

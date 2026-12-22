@@ -1,0 +1,5 @@
+0099a2f0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+0099a2f0.obj ??_7CBaseClassNonCopyable@@6B@ retail 0129a7c4 slots 1 OK notes 0
+  0 OK 0099a470 ??_ECBaseClassNonCopyable@@MAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -1,0 +1,1 @@
+0099a470.obj : error LNK2005: "public: __thiscall CBaseClass::CBaseClass(void)" (??0CBaseClass@@QAE@XZ) already defined in 0099a2d0.obj

@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 19887 landed candidate objects
+orphan check: preprocessor cache 19885 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 19878 hits, 9 compiled ($S/orphan_cache)
+  ??_GCBaseClassNonCopyable@@MAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

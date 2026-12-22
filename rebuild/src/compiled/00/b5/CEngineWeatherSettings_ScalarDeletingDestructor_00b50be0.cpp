@@ -10,13 +10,12 @@
 // manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
 // (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
 // copy at this address. One of 9 bodies of this shape.
-class CBaseClassNonCopyable { public:   // CBaseClassNonCopyable (Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ; was stand-in CBase_0099a300, naming wave 15)
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-};
+// Copies (GEN5, 2026-12-22): CBaseClassNonCopyable is the shared header class now. Its constructor is out of line (0x0099A2F0), as in retail, so this unit no longer emits a vftable
+//   of that base with a copy of its deleting destructor (0x0099A470) that calls the destructor where retail expands it.
+#include "engine/CBaseClassNonCopyable.h"
 
 struct CEngineWeatherSettings : CBaseClassNonCopyable {
+    CEngineWeatherSettings();                  // 0x00B50FB0
     virtual ~CEngineWeatherSettings() { }
 };
 
@@ -25,8 +24,9 @@ struct CEngineWeatherSettings : CBaseClassNonCopyable {
 // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
 //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
 namespace {
-void* MakeOne()
+// Fidelity: scaffolding, not retail. The class's inline destructor stores its vftable, which makes VC7.1 emit the table and this row's leaf; the constructor (0x00B50FB0) is only declared here.
+void DestroyOne(CEngineWeatherSettings* object)
 {
-    return new CEngineWeatherSettings;
+    object->CEngineWeatherSettings::~CEngineWeatherSettings();
 }
 }

@@ -47502,3 +47502,4 @@ _CODA_3DSourceSetConeAngles@12	00c34180	00c34180
 ?CanUnload@CAnimationData@C3DAnimationInfo@@QBE_NXZ	00a25a70	00a25a70
 ??E?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Const_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAEAAU01@XZ	00a29e70	00a25a70
 ?UnloadResource@CAnimationData@C3DAnimationInfo@@UAE_NXZ	00a25ae0	00a25ae0
+??_GCBaseClassNonCopyable@@MAEPAXI@Z	0099a470	0099a470

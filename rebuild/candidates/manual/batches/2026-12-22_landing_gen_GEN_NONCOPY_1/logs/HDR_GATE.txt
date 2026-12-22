@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/49/CGameJoystickManager_ScalarDeletingDestructor_0049bc70.cpp: 1 declarations added to the local model of CGameJoystickManager, which has a shared header
+NOTE	rebuild/src/compiled/00/b5/CEngineWeatherSettings_ScalarDeletingDestructor_00b50be0.cpp: 1 declarations added to the local model of CEngineWeatherSettings, which has a shared header

@@ -1,0 +1,8 @@
+00415940.obj ??_7CBaseClassNonCopyable@@6B@ retail 0129a7c4 slots 1 BAD notes 1
+  0 BAD 0099a470 ??_ECBaseClassNonCopyable@@MAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00415940.obj ??_7CDeviceResetCallback@@6B@ retail 0122de50 slots 2 OK notes 0
+??_7CGameComponent@@6BCBaseClassNonCopyable@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CGameComponent@@6BCDeviceResetCallback@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CGameComponent_Concrete@@6BCBaseClassNonCopyable@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CGameComponent_Concrete@@6BCDeviceResetCallback@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD
