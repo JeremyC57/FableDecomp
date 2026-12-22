@@ -2569,3 +2569,4 @@ date	account	item	kind	status	note
 2026-12-22	B	009ee0a0,009ee100	naming	claimed	strong-copy kit B_STRONG_10: homes of the genericvar group (0x009EFA50 is B's; builder B4)
 2026-12-22	B	00834cd0,0041cce4	naming	claimed	B_STRONG_30: 0x00834CD0 is CAnimFilterAnyGroup's deleting destructor (RTTI 0x0127261C, Ego_r), not CAnimFilterBase's, whose copy is 0x0041CCE4 (builder B7)
 2026-12-22	B	005c2d32,005c024a	naming	claimed	SR3:CATEGORY: NInventory::CCategory vector push_back and its one wrong binder (builder B4)
+2026-12-22	B	006cc6b0,00894500	naming	claimed	GetDef<CThingCreatureDef>(long) group, home 0x00513160: follow-up kit after B_STRONG_2 has landed (builder B6)
