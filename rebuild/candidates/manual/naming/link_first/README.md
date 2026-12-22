@@ -107,5 +107,6 @@ variables that the row's file defines with a value or a type of its own.
 
 Landed rows whose code uses a name that stands for another address than retail holds at that place (`kit/calltargets.py` over all 54,946 landed rows of snapshot
 60702875d4, 413,430 references; the rows still wrong were compiled again at HEAD on 2026-12-22 16:40). The row check masks the address, so these rows count as
-matching, but a link would call the wrong function or store the wrong class table. Not read: 764 rows whose own name has an `?A0x` hash or a thunk name the
-script does not find in the object. The same run found two more wrong constants (0x00C9DD40, 0x00C9EF70, now in DATA_VALUES.tsv).
+matching, but a link would call the wrong function or store the wrong class table. A second run read the 764 rows the first one could not
+(anonymous-namespace hashes, thunk names, 425 rows whose recorded name is not the one the object defines) and found one more place and one more constant (0x0080C140).
+Two anonymous functions of one name count as one name (17 names), so a mix-up between them is not seen. The same run found two more wrong constants (0x00C9DD40, 0x00C9EF70, now in DATA_VALUES.tsv).
