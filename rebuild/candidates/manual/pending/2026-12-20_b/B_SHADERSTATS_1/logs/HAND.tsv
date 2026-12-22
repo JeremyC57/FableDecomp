@@ -1,0 +1,6 @@
+owner	old	new	target
+0098dd90	?Erase@CShaderChangeMap@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@U?$pair@VCCharString@@V1@@std@@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x829755ee@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x829755ee@@@std@@@2@U?$less@U?$pair@VCCharString@@V1@@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x829755ee@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x829755ee@@@std@@@2@@Z	0098d120
+01223ce0	?g_CStatic_0098dd10_013bc444@@3UCStatic_0098dd10@@A	?ShaderStats@?A0xd0bd2142@@3VCShaderStats@1@A	013bc444
+0122a4b0	?g_AutoTinyThunkObject_013bc444@@3UAutoTinyThunkTarget@@A	?ShaderStats@?A0x2802f612@@3VCShaderStats@1@A	013bc444
+0098dd10	??0CCharString@@QAE@ABV0@@Z	??0CCharString@@QAE@ABV0@@Z	-
+01223cc0	?NoneStr@CShaderStats@?A0x8d3a3643@@2VCCharString@@A	?NoneStr@CShaderStats@?A0xe20cc8b5@@2VCCharString@@B	013bc440
