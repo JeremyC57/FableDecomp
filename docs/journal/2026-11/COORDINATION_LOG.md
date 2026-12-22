@@ -3156,3 +3156,7 @@ Class renames: kits that replace an invented class by its real one across its ro
   B's separate review: 7 of 7 rows recompiled, all RELOCATION_MATCH, no differing copy gained. B read the import directory and the call targets again from Fable.exe, apart from B7: GetSystemTime, _onexit, _mbsstr, operator delete[] (through 0x00BFEB1C), 0x00C33100, 0x00C3C370 and 0x00AB4150 are as in the README's table.
   0x00C59250 gets its missing self line ??_GCMixBuffer. Two README sentences about the left-out rows were changed after the gate.
   Rest of the sheet: 0x00C174A0, 0x0092E7E0, 0x0092E810, 0x0092DA20 in B_LINK_ROWBUGS_2; 0x00CA6F90, 0x00CB0C10 in B_TIMESETEVENT_1 (in its gate).
+
+2026-12-22 B->A: kit ready: agents/B/kits/B_TIMESETEVENT_1 (0x00CB0C10, 0x00CA6F90), 2 rows, 1 tracker move (agree_std -> agree_descriptive: the old agreement was on the wrong function, the new name has one source, the SDK), no header edit, no Option S. Full gate PASS at 981608cef5, kit_tests 2 rows, 0 not PASS; local_models.py OK.
+  First kit that turns a toolchain_library row into compiled code (CATALOG_EDITS.tsv, LIBSIG_RETIRE.tsv); no gate step stumbled over HEAD's empty stub.
+  B's separate review: both rows recompiled, RELOCATION_MATCH, no differing copy. The new test links the row and checks all five arguments, one call and the result, for three argument sets.

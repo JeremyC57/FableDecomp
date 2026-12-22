@@ -1,0 +1,2 @@
+old	new	address	note
+_timeSetEvent@20	?CompatibleTimeSetEvent@@YGIIIP6GXIIKKK@ZKI@Z	00ca6f90	the call / reference to 0x00CB0C10 (respell_batch)

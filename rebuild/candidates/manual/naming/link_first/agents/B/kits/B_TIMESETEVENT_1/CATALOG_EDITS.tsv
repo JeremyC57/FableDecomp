@@ -1,0 +1,4 @@
+address	field	old	new
+00cb0c10	TestSource	-	00/cb/global_CompatibleTimeSetEvent_00cb0c10_test.cpp
+00cb0c10	PassPattern	-	00cb0c10_TEST PASS
+00cb0c10	Grade	toolchain_library	-
