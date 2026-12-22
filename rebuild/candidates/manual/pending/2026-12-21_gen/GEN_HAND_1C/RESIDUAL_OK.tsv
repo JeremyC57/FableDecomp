@@ -1,0 +1,5 @@
+symbol	reason
+?FindRandomElement@CExpressionMap@@QAEJJPAK@Z	respell_batch: the text census greps `CExpressionMap::FindRandomElement`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0086F510
+?InsertGrow@CRetailVector_SRecord32@@QAEXPAUSRecord32@@ABU2@ABUSScalarTag@@K_N@Z	respell_batch: the text census greps `CRetailVector_SRecord32::InsertGrow`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A96B30
+?OnInitialActivate@@YIXPAVCTCVillage@@@Z	respell_batch: the text census greps `?::?`, which also matches 20 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00870250
+?PushBack_SRecord32_00abed70@CRetailVector_SRecord32@@QAEXABUSRecord32@@@Z	respell_batch: the text census greps `CRetailVector_SRecord32::PushBack_SRecord32_00abed70`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00ABED70

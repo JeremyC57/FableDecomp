@@ -1,0 +1,13 @@
+// std::__uninitialized_copy(first, last, result, const __false_type&) over C3DVertex2 -- copy-construct [first, last) into raw storage
+// Leaf: ??$__uninitialized_copy@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A95A10, 87 bytes, `ret 8`, /Gr __fastcall.
+// Identity: the element is C3DVertex2 (32 bytes): the landed vector<C3DVertex2>::_M_fill_insert 0x00A97040 and C3DMeshFileVerticesChunk::AddVertex
+//   0x00ABCEB0 (PDB name) call this vector's bodies with that type, and engine/C3DVertex2.h's memberwise copy gives the retail bytes.
+// Callees: none. Callers: vector<C3DVertex2>::_M_insert_overflow 0x00A96B30 and _M_fill_insert 0x00A97040.
+// Body: the STLport 4.6 text of the shared model stlport/fable_containers.h, explicitly instantiated; same bytes as the earlier local model.
+// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in ?UninitCopy_Record32_00a95a10@@YIPAUSRecord32@@PBU1@0PAU1@ABU__false_type@@@Z.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVertex2.h"
+template C3DVertex2* __fastcall std::__uninitialized_copy<C3DVertex2*, C3DVertex2*>(C3DVertex2*, C3DVertex2*, C3DVertex2*, const std::__false_type&);

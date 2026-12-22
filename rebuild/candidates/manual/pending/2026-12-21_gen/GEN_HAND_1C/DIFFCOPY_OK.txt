@@ -1,0 +1,3 @@
+PROPOSAL (GEN5, 2026-12-22), for the coordinator's review; the line itself is in DIFFCOPY_REF.tsv:
+- ?_M_insert_overflow@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@IAEXPAVC3DVertex2@@ABV3@ABU__false_type@2@I_N@Z (0x00A96B30): landed 0x00A91640 emits its own pick-any copy, 261 bytes against 233, at HEAD already and IDENTICAL to HEAD's.
+- The row's own function does not use it; the unit's own pick-any copy of _M_fill_insert does (+12b). The kit does not touch the unit. With 0x00A96B30 a home, gen_cut.py removes every other copy.

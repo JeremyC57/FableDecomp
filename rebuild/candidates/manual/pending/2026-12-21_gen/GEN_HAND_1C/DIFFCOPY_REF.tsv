@@ -1,0 +1,2 @@
+home	row	symbol	reason
+00a96b30	00a91640	?_M_insert_overflow@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@IAEXPAVC3DVertex2@@ABV3@ABU__false_type@2@I_N@Z	the row's own function does not use the copy; the unit's own pick-any copy of vector<C3DVertex2>::_M_fill_insert does (at +12b), and the row binds _M_fill_insert to 0x00A97040, whose retail body calls 0x00A96B30 (retail's only callers: 0x00A97166, 0x00ABEDC6). With 0x00A96B30 a home, gen_cut.py drops every other copy. HEAD's object has the identical copy; the kit does not touch the unit

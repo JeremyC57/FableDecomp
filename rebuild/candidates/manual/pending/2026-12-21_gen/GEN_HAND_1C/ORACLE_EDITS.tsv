@@ -1,0 +1,19 @@
+address	field	old	new
+0086eff0	name	_global::CopyBackward_SElement12_0086eff0	std::__copy_backward<std::pair<EExpressionType, CExpressionSet::CEntry> >
+0086f1e0	name	_unattributed::UpperBound_CVectorMap_0086f1e0	CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<EExpressionType, CExpressionSet::CEntry> >::UpperBound
+0086f3e0	name	std::__unguarded_insertion_sort_aux	std::__unguarded_insertion_sort_aux<std::pair<EExpressionType, CExpressionSet::CEntry> >
+0086f510	name	CVectorMap<long, CIntelligentPointer<CThing> >::FindRandomElement	CExpressionSet::GetRandomExpression
+0086f600	name	CVectorMap::Add	CExpressionSet::Add
+0086fa00	name	std::__linear_insert	std::__linear_insert<std::pair<EExpressionType, CExpressionSet::CEntry> >
+0086fac0	name	__insertion_sort	std::__insertion_sort<std::pair<EExpressionType, CExpressionSet::CEntry> >
+0086fe60	name	_global::FinalInsertionSort_SElement12_0086fe60	std::__final_insertion_sort<std::pair<EExpressionType, CExpressionSet::CEntry> >
+008700a0	name	SGI::IntrosortLoop_Element12_008700a0	std::__introsort_loop<std::pair<EExpressionType, CExpressionSet::CEntry> >
+008701d0	name	std::sort	std::sort<std::pair<EExpressionType, CExpressionSet::CEntry> >
+00870230	name	CVectorMap<T_00870230>::Sort	CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<EExpressionType, CExpressionSet::CEntry> >::Sort
+00870250	name	CTCVillage::OnInitialActivate	CVectorMap<EExpressionType, CExpressionSet::CEntry, CKeyPairCompareLess<EExpressionType, CExpressionSet::CEntry> >::Update
+00a94950	name	std::__uninitialized_fill_n	std::__uninitialized_fill_n<C3DVertex2>
+00a95a10	name	_global::UninitCopy_Record32_00a95a10	std::__uninitialized_copy<C3DVertex2>
+00a96b30	name	std::vector::_M_insert_overflow	std::vector<C3DVertex2>::_M_insert_overflow
+00757500	name	CExpressionSet::TransferBinaryOut	CWoundMorphs::TransferBinaryOut
+0081ace0	name	CExpressionSet::TransferBinaryOut	CTextureMorphs::TransferBinaryOut
+0081ad50	name	CExpressionSet::TransferBinaryOut	CParticleMorphs::TransferBinaryOut
