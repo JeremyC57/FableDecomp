@@ -14,9 +14,13 @@
 class CThingBuilding;
 class CAIStateGroup_MinionWatchFires:public CAIStateGroupBase {
 public:virtual void Update();
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONWATCHFIRES_ISRUNNABLE
+    // Opt-in: vtable-slot-11 override ?IsRunnable@CAIStateGroup_MinionWatchFires@@UAE_NXZ (Ego_r.pdb + FableWin.pdb). Declaration only.
+    virtual bool IsRunnable();                                           // 0x00936210
+#endif
 protected:CIntelligentPointer<CThingBuilding> PBuildingOnFire;
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionWatchFires)==0x1c);
+FABLE_STATIC_ASSERT_AT(19, sizeof(CAIStateGroup_MinionWatchFires)==0x1c);
 #else
 #ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONWATCHFIRES_VIRTUAL_MODEL
 // Opt-in (NF429, 2026-11-25; generator NF322 genmodel.py as run by NF329 / NF427, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable

@@ -112,6 +112,13 @@ private:
 #else
     unsigned char _pad_0x13[0x4c - 0x13];                    // +0x13 DaySomeoneWillMoveIn .. IsResidential (opaque)
 #endif
+#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_COLLECTABLERENT
+    // Opt-in (row 0x004A0370): Ego_r.pdb / FableWin.pdb ?GetCurrentCollectableRentValue@CTCBuyableHouse@@QBEJXZ and
+    // ?GetMaxCollectableRentValue@CTCBuyableHouse@@QBEJXZ, out of line. Declarations only.
+public:
+    long GetCurrentCollectableRentValue() const;                         // 0x006C0160
+    long GetMaxCollectableRentValue() const;                             // 0x006C0270
+#endif
 #ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_RECEIVEDCONFIRMATION
     // Retail opt-in (workflow wf8, row 0x0072EB40 ?ReceivedConfirmation@CTCActionUseBuyHouse@@AAEXAAVCTCBuyableHouse@@@Z): the public
     // Ego_r.pdb / FableWin.pdb member functions that row calls out of line (?GetPrice@CTCBuyableHouse@@QBEJXZ 0x006C0120,

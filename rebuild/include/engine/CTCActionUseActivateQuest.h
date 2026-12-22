@@ -9,6 +9,10 @@
 #include "fable_string.h"
 #include "engine/CTCActionUseBase.h"
 class CTCActionUseActivateQuest : public CTCActionUseBase {
+#ifdef FABLE_RETAIL_CTCACTIONUSEACTIVATEQUEST_ONACTIONUSE
+public:   // Add-only opt-in (row 0x007EF600): Ego_r.pdb / FableWin.pdb ?OnActionUse@CTCActionUseActivateQuest@@UAEXAAVCThing@@@Z, the CTCActionUseBase slot-28 override
+    virtual void OnActionUse(CThing& user);
+#endif
 public:
     static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCActionUseActivateQuest"); }
 };

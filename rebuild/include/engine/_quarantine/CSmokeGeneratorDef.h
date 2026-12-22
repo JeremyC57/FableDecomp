@@ -8,6 +8,20 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CSMOKEGENERATORDEF_SUBDEF
+// Add-only opt-in (rows 0x00722740 / 0x00722590): the class over its retail base (RTTI .?AVCSmokeGeneratorDef@@ : CSubDefClassBase), inline StatGetTypeName.
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+class CSmokeGeneratorDef : public CSubDefClassBase {
+public:
+    static CCharString __fastcall StatGetTypeName() { return CCharString("CSmokeGeneratorDef", -1); }
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+    float GenerationDistance;                                            // +0x28
+    long  ParticleEmitter;                                               // +0x2c
+};
+#else
 #pragma pack(push, 1)
 class CSmokeGeneratorDef {
 public:
@@ -26,9 +40,10 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CSmokeGeneratorDef) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CSmokeGeneratorDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CSmokeGeneratorDef, GenerationDistance) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CSmokeGeneratorDef, ParticleEmitter) == 0x2c);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CSmokeGeneratorDef) == 0x30);
+FABLE_STATIC_ASSERT_AT(30, offsetof(CSmokeGeneratorDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CSmokeGeneratorDef, GenerationDistance) == 0x28);
+FABLE_STATIC_ASSERT_AT(32, offsetof(CSmokeGeneratorDef, ParticleEmitter) == 0x2c);
 
+#endif // FABLE_RETAIL_CSMOKEGENERATORDEF_SUBDEF
 #endif // FABLE_ENGINE_CSMOKEGENERATORDEF_H

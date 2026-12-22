@@ -99,6 +99,19 @@ public:
         unsigned char WeaponBasedFilter[12]; // Original CAnimFilterOfGroup.
 #endif
         long FramesBeforeRemovingSelf;bool Active;
+#ifdef FABLE_RETAIL_CMODEBASE_CISTYPE
+        // Opt-in (row 0x0073ACC0): FableWin.pdb ??0CIsType@CModeBase@CTCCreatureModeManager@@QAE@J@Z and
+        // ??RCIsType@CModeBase@CTCCreatureModeManager@@QBE_NABV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z, the predicate
+        // of AddMode's find_if and RemoveMode's remove_if. No layout change.
+    public:
+        class CIsType {
+        public:
+            CIsType(long type) : Type(type) { }
+            bool operator()(const CCountedPointer<CModeBase>& mode) const { return mode->GetType() == (unsigned long)Type; }
+        private:
+            long Type;
+        };
+#endif
     };
 #ifdef FABLE_RETAIL_CTCCREATUREMODEMANAGER_REGISTRY
     // Opt-in (row 0x0073B130 RegisterModes): FableWin.pdb ??0CRegisteredModeInfo@CTCCreatureModeManager@@QAE@P6IPAVCModeBase@1@AAVCThing@@@Z@Z

@@ -69,7 +69,13 @@ public:
  void SetEmitterUpdateParameters(const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long> & p0);
  void SetEmitterOrientation(const CRightHandedSet & p0);
  void SetEmitterPosition(const C3DVector & p0);
+#ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_SETALWAYSUPDATE_VISIBLE
+ // Add-only opt-in (row 0x006E0BE0 AttachToThing): the body of 0x006E0590 visible, as in retail's TU, which expands it in place (0x006E0D6D). Needs
+ // engine/CParticleEmitter.h (FABLE_RETAIL_CPARTICLEEMITTER, _INTERPOLATE) above. Only for a TU in which every call is expanded: no copy is emitted.
+ void SetAlwaysUpdate(bool p0) { AlwaysUpdate = p0; NParticleEngine::CParticleEmitter* emitter = PEmitter.Get(); if (emitter) emitter->SetAlwaysUpdate(p0); }
+#else
  void SetAlwaysUpdate(bool p0);
+#endif
  C3DVector GetEmitterPosition() const;
  void EnterTimelineEnd();
 #ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_ATTACHED_INLINE

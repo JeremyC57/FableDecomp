@@ -6,7 +6,11 @@
 // FableWin original type and donor02b68970 calls confirm the const GetTagger member.
 class CTCCreatureGroupTag:public CTCCreatureGroup {
 public:
+#ifdef FABLE_RETAIL_CTCCREATUREGROUP_STATGETINTERFACETYPE_INLINE
+ static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_CREATURE_GROUP_TAG;}
+#else
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType();
+#endif
  virtual ETCInterfaceType GetInterfaceType()const;
  static CTCBase* FABLE_FASTCALL Alloc(CThing&);
  static CCharString FABLE_FASTCALL StatGetClassTypeName();
@@ -26,6 +30,6 @@ public:
  virtual ~CTCCreatureGroupTag();
  CTCCreatureGroupTag& operator=(const CTCCreatureGroupTag&);
 };
-FABLE_STATIC_ASSERT(sizeof(CTCCreatureGroupTag)==0x38);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CTCCreatureGroupTag)==0x38);
 #endif
 #endif

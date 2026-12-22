@@ -230,6 +230,12 @@ public:
     // Retail opt-in (agentC38, row 0x00652FA4): Ego_r.pdb ?GetAssignedInputForContextSensitiveItemAction@CUserProfileManager@@QAE_NW4EGameAction@@_NJAAVCActionInputControl@@@Z (0x00408F50, landed).
     bool GetAssignedInputForContextSensitiveItemAction(EGameAction action, bool passive, long slot, CActionInputControl& control);   // 0x00408F50
 #endif
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SETUSENEWPROFILEVALUES
+    // Opt-in (row 0x00599D5C CFrontEndManager::DoPressStart): FableWin.pdb ?SetUseNewProfileValues@CUserProfileManager@@QAEX_N@Z (0x02011625),
+    // inline in retail (the row stores the byte +0x0C in place). The member (Ego_r.pdb UseNewProfileValues) stays opaque in this opt-in,
+    // as in SETTERS below.
+    void SetUseNewProfileValues(bool use) { reinterpret_cast<bool*>(this)[0x0c] = use; }
+#endif
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SETTERS
     // Nested opt-in (chunk 886, row 0x0041E6D3 NUISystem::CManager::Action): the option setters the UI actions call, out of line in
     // retail, FableWin.pdb / Ego_r.pdb spellings (?SetGamma@CUserProfileManager@@QAEXM_N@Z ...; the second bool is "use the new

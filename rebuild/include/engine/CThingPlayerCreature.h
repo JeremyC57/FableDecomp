@@ -33,6 +33,12 @@ class CThingObject;
 #endif
 #pragma pack(push, 1)
 class CThingPlayerCreature : public CThingCreatureBase {
+#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_RESETTHINGREACTIONS
+// Opt-in: Ego_r.pdb + FableWin.pdb ?ResetThingReactions@CThingPlayerCreature@@IAEXXZ (protected). Declaration only.
+protected:
+    void ResetThingReactions();                                          // 0x006AC140
+private:
+#endif
 #ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_ONDIE
 // NF62 opt-in (2026-11-17, row 0x006A9590): Ego_r.pdb ?OnDie@CThingPlayerCreature@@MAEXXZ (protected virtual, the CThing slot-11 override; vtable
 // 0x01245828 holds 0x006A9590). Declaration only: no layout change.

@@ -14,6 +14,11 @@ class CThing; class CThingCreatureBase;
 class CCreatureAction_ScorpionChargeInto : public CCombatActionBase {
 public:
     CCreatureAction_ScorpionChargeInto(CThingCreatureBase& creature, CThing& target, float charge_distance);   // 0x008C4E20
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGEINTO_INITIALISE
+    // Nested opt-in (row 0x008C44B0): Ego_r.pdb + FableWin.pdb ?Initialise@CCreatureAction_ScorpionChargeInto@@UAEXXZ. It overrides the slot
+    // CCombatActionBase::Initialise (slot 12) introduces, so no slot or offset changes.
+    virtual void Initialise();
+#endif
 protected:
     float                       ChargeDistance;                          // +0x114
     CIntelligentPointer<CThing> PObstruction;                            // +0x118
@@ -60,9 +65,9 @@ public:
     unsigned char PObstruction[0x8];                         // +0x118 CIntelligentPointer<CThing>
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionChargeInto) == 0x120);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionChargeInto, ChargeDistance) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionChargeInto, PObstruction) == 0x118);
+FABLE_STATIC_ASSERT_AT(63, sizeof(CCreatureAction_ScorpionChargeInto) == 0x120);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CCreatureAction_ScorpionChargeInto, ChargeDistance) == 0x114);
+FABLE_STATIC_ASSERT_AT(65, offsetof(CCreatureAction_ScorpionChargeInto, PObstruction) == 0x118);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ScorpionChargeInto {

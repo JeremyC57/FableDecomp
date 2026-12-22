@@ -221,6 +221,11 @@ template<class T> inline bool FABLE_FASTCALL operator!=(const CIntelligentPointe
 // in that TU right after Update's std::sort; retail evaluates the raw item first, then GetPItem, cmp (0x00931A53..0x00931A64).
 template<class T> inline bool FABLE_FASTCALL operator!=(const CIntelligentPointer<T>& pointer,const CBaseObject* item){return pointer.GetPItem()!=item;}
 #endif
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_ITEM_EQ
+// Retail opt-in (row 0x006E5790 CScriptConversation::AddPersonToConversation): the equality twin of _COMPARE_ITEM_NE, used by
+// the STLport __find<CIntelligentPointer<CThing>*,CThing*> body 0x006E66E0 (GetPItem, then the raw compare).
+template<class T> inline bool FABLE_FASTCALL operator==(const CIntelligentPointer<T>& pointer,const CBaseObject* item){return pointer.GetPItem()==item;}
+#endif
 #ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE
 // Retail opt-in (chunk 867, row 0x0064BFBA): the free comparison of a raw item with an intelligent pointer, FableWin.pdb
 // ??$?9VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z, out of line at 0x005CBDD2 (`mov ecx,<thing> ;
@@ -327,6 +332,21 @@ template<> inline CIntelligentPointer<CThingAICreature>::CIntelligentPointer();
 #endif
 template<> inline CIntelligentPointer<CThingAICreature>::CIntelligentPointer() {}
 FABLE_STATIC_ASSERT_AT(32281, sizeof(CIntelligentPointer<CThingAICreature>) == 8);
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CTHINGDEADCREATURE_SIZE_BODY
+// Fidelity: scaffolding, not retail. The scalar deleting destructor at 008FEA41 is compiled for size; same form as the
+// CThingAICreature block above. Include before any row-head optimize pragma (the restore uses optimize("",on)).
+class CThingDeadCreature;
+template<> inline CIntelligentPointer<CThingDeadCreature>::~CIntelligentPointer() {}
+template<> inline CIntelligentPointer<CThingDeadCreature>::CIntelligentPointer();
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CIntelligentPointer<CThingDeadCreature>::CIntelligentPointer() {}
+FABLE_STATIC_ASSERT_AT(8000, sizeof(CIntelligentPointer<CThingDeadCreature>) == 8);
 #ifdef _MSC_VER
 #pragma optimize("",on)
 #endif

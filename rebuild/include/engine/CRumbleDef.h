@@ -14,8 +14,14 @@
 class CRumbleDef : public CSubDefClassBase {
 public:
     unsigned char _pad_0x25[0x3];                                       // +0x25 (the alignment gap after the packed def base)
+#ifdef FABLE_RETAIL_CRUMBLEDEF_MAPS
+    // Opt-in (row 0x007F1B70): the two maps with their Ego_r.pdb types; needs EQuakeStrength / EQuakeLength complete and stlport/fable_map.h. Same layout.
+    std::map<EQuakeStrength, float> QuakeIntensities;                    // +0x28
+    std::map<EQuakeLength, float>   QuakeDurations;                      // +0x34
+#else
     unsigned char QuakeIntensities[0xc];                                // +0x28 std::map<EQuakeStrength, float>
     unsigned char QuakeDurations[0xc];                                  // +0x34 std::map<EQuakeLength, float>
+#endif
 #ifdef FABLE_RETAIL_CRUMBLEDEF_TYPENAME_INLINE
 // Opt-in (PLAN3 N2 S2_SPLIT26H): FableWin.pdb ?StatGetTypeName@CRumbleDef@@SI?AVCCharString@@XZ (public static fastcall; its 47-byte body is
 // emitted in the user object debug\tcd_rumble.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.

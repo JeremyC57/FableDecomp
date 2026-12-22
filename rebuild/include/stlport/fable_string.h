@@ -473,6 +473,13 @@ template<class C,class T,class A> inline bool FABLE_SCOREBOARD_STLP_CALL operato
 #ifdef FABLE_RETAIL_STLP_STRING_NE_CSTR_OUTOFLINE
 // B13A opt-in (row 0x008411D0): retail calls operator!=(const string&, const char*) out of line (0x00566EA0, cdecl). Declaration only.
 template<class C,class T,class A> bool __cdecl operator!=(const basic_string<C,T,A>& s,const C* c);
+#elif defined(FABLE_RETAIL_STLP_STRING_NE_CSTR_NOINLINE)
+// Opt-in (rows 0x005615C0 / 0x00561DC0): the body below, visible but kept out of line (0x00566EA0), so c2 knows the string is not changed.
+template<class C,class T,class A>
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+bool FABLE_SCOREBOARD_STLP_CALL operator!=(const basic_string<C,T,A>& s,const C* c) { return !(s==c); }
 #else
 template<class C,class T,class A> inline bool FABLE_SCOREBOARD_STLP_CALL operator!=(const basic_string<C,T,A>& s,const C* c) { return !(s==c); }
 #endif

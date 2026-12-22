@@ -19,7 +19,12 @@ class CVertexGroupBlockOptimiser {
     // B1 opt-in (kit B_TREEITER_1, row 0x00ADAE60, the map iterator's operator--): the nested CGroupInfo that Ego_r.pdb / FableWin.pdb name in
     // map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo> (class key V, pdb_class_keys.tsv). Declaration only; no layout change.
 public:
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_CGROUPINFO_BODY
+    // Nested opt-in (row 0x00ADBA40): Ego_r.pdb members and 8-byte size; FableWin 0x034FE040 ??0CGroupInfo@CVertexGroupBlockOptimiser@@QAE@XZ.
+    class CGroupInfo { public: CGroupInfo() : Count(0), BlockIndex(-1) { } unsigned long Count; long BlockIndex; };
+#else
     class CGroupInfo;
+#endif
 private:
 #endif
     CVertexGroupBlockList InputList;

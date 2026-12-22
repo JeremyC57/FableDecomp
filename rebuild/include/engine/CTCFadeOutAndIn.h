@@ -17,6 +17,10 @@ class CThing;
 class CTCFadeOutAndIn : public CTCBase {
 public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_FADE_OUT_AND_IN; }
+#ifdef FABLE_RETAIL_CTCFADEOUTANDIN_CTOR
+    // Opt-in (row 0x006C3C30): the constructor, out of line in retail. Declaration only: no layout change.
+    CTCFadeOutAndIn(CThing& thing);                                      // 0x006C3C30
+#endif
     void FadeOut(float time, bool);                                      // 0x006C3B70
     void FadeIn(float time, bool);                                       // 0x006C3BD0
     void AddThingToFade(CThing&);                                        // 0x006C3DF0

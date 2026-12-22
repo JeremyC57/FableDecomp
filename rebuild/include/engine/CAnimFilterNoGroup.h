@@ -15,6 +15,10 @@
 // this vtable), slot 2 0x00429A45 scalar deleting destructor. FableWin.pdb ??0CAnimFilterNoGroup@@QAE@XZ / ??1CAnimFilterNoGroup@@UAE@XZ
 // are inline: a temporary filter is `mov [tmp],0122FFDCh` ... `mov [tmp],0122FFCCh` (0x005B3EC3 / 0x005B3ED3). Same 4 bytes.
 #include "engine/CAnimFilterBase.h"
+#if defined(FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY) && defined(_MSC_VER)
+// Opt-in (row 0x007F90B0): a /O2 TU that builds this filter emits a 31-byte pick-any ??_G; the home 0x00429A45 is the size-mode copy.
+#pragma optimize("s", on)
+#endif
 class CAnimFilterNoGroup : public CAnimFilterBase {
 public:
     CAnimFilterNoGroup() { }
@@ -22,7 +26,10 @@ public:
     virtual CAnimFilterBase* Clone() const;                            // slot 1 0x00429A2F
     virtual ~CAnimFilterNoGroup() { }                                  // slot 2 0x00429A45
 };
-FABLE_STATIC_ASSERT(sizeof(CAnimFilterNoGroup) == 0x4);
+#if defined(FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY) && defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+FABLE_STATIC_ASSERT_AT(25, sizeof(CAnimFilterNoGroup) == 0x4);
 #else
 
 #pragma pack(push, 1)
@@ -31,8 +38,8 @@ struct CAnimFilterNoGroup {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CAnimFilterNoGroup) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CAnimFilterNoGroup, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CAnimFilterNoGroup) == 0x4);
+FABLE_STATIC_ASSERT_AT(35, offsetof(CAnimFilterNoGroup, __vftable) == 0x0);
 
 #endif // FABLE_RETAIL_CANIMFILTER
 

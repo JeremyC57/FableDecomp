@@ -70,12 +70,31 @@ public:
     // 0x005DBFD0). Declaration only.
     void GetRotationInAnimation(float& rotation) const;       // 0x005DBFD0
 #endif
+#ifdef FABLE_RETAIL_CANIMATIONENTRY_DTOR_DECL
+    // Opt-in (rows 0x00454404 / 0x005E2B30): Ego_r.pdb 0x00454F4A + FableWin.pdb 0x019F5FC4 ??1CAnimationEntry@@QAE@XZ, called out of line at
+    // 0x00451C89 (retail 0x00450BBA, 26 bytes: the Components pointer's release). Declaration only: no layout change.
+    ~CAnimationEntry();                                        // 0x00450BBA
+#endif
     long                                   BankIndex;     // +0x00
     CDefString                             AnimName;      // +0x04
     CDefString                             GroupName;     // +0x08
     CIVCountedPointer<CAnimComponentMap>   Components;    // +0x0c
 };
 FABLE_STATIC_ASSERT_AT(58, sizeof(CAnimationEntry) == 0x10);
+#ifdef FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_ULONG_CANIMATIONENTRY_SIZE_BODY
+// Opt-in (row 0x005E2B30 vector<pair<unsigned long, CAnimationEntry> >::reserve). Fidelity: scaffolding, not retail; the per-type form of
+// FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_LONG_CCHARSTRING_SIZE_BODY (stlport/fable_containers.h). Retail kept the 37-byte range destroy
+// 0x00454404 of a size-optimised TU. The reserve needs the body visible (the tag temporary sits in a dead argument slot); this explicit
+// specialization compiles the same STLport body under optimize("s"), so the row's pick-any copy equals its home. Include
+// stlport/fable_containers.h first, with FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL; no row-head optimize pragma before this include.
+#pragma optimize("s", on)
+namespace std {
+template<> inline __declspec(noinline) void __fastcall __destroy_aux<pair<unsigned long,CAnimationEntry>*>(pair<unsigned long,CAnimationEntry>* first,pair<unsigned long,CAnimationEntry>* last,const __false_type&) {
+    for(;first!=last;++first) first->~pair<unsigned long,CAnimationEntry>();   // _Destroy(&*first)
+}
+}
+#pragma optimize("", on)
+#endif
 #if defined(FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT) && defined(FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT_BODY)
 // p25E opt-in (row 0x00859EF0 CCombatActionBase::OnAnimationLoaded): the GetComponent<T> template body, visible in the TU as Lionhead's
 // header template was (retail calls the instances out of line: 0x00669CB0 <CAnimComponentCombatHandedness>, 0x00738A00

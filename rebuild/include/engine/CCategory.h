@@ -78,6 +78,11 @@ public:
  // leaf-referenced pick-any copy that differs from 0x006255B0 (121 v 120 bytes). Same spelling and access as the implicit one; no layout change.
  CCategory& operator=(const CCategory& other);                                                  // 0x006255B0
 #endif
+#ifdef FABLE_RETAIL_CCATEGORY_COPY_DECL
+ // Per-TU opt-in (rows 0x005C2929 / 0x005C2954 / 0x005C2C65; off by default): ??0CCategory@NInventory@@QAE@ABV01@@Z, the copy constructor the
+ // vector<CCategory> helpers call out of line at 0x005C2086. Declaration only, the constructor twin of FABLE_RETAIL_CCATEGORY_ASSIGN_DECL.
+ CCategory(const CCategory& other);                                                             // 0x005C2086
+#endif
 #ifdef FABLE_RETAIL_CCATEGORY_SETASSELECTED
  // hand3c opt-in (row 0x00621A20 CTCInventoryQuests::InitialiseQuestCardList): Ego_r.pdb / FableWin.pdb ?SetAsSelected@CCategory@NInventory@@QAEX_N@Z,
  // out of line in retail at 0x005BC934 (`push 1 ; mov ecx,eax ; call`, 0x00621C3A). Declaration only.

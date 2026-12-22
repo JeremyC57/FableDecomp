@@ -44,6 +44,11 @@ class CHeroCombatDef;class CThingCreatureBase;class CHeroExperienceDef;class CHe
 class CHitParameters;
 #endif
 class CTCHeroExperience:public CTCBase{
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_GETATTACKVARIATIONMULTIPLIER
+private:
+    // Opt-in (row 0x006D7120): both PDBs, private const (ABEMXZ). Declaration only.
+    float GetAttackVariationMultiplier() const;                          // 0x006D7120
+#endif
 #ifdef FABLE_RETAIL_BED_GLOBAL_UPDATE_PASS29
 public: void ResetExperiencePickUpMultiplier();
 #endif

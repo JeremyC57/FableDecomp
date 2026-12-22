@@ -135,7 +135,16 @@ private:
  bool FirstTimeCheckingCurrentRegion;
  unsigned char MapScreenPrimitiveHandles[12],MapScreenQuestPrimitiveHandles[12];
  unsigned char MapScreenTeleportPrimitiveHandles[12],MapScreenHousePrimitiveHandles[12];
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_FINDTELEPORTSFORACTIVEREGION
+ // Retail opt-in (row 0x005FD1D0): Ego_r.pdb type of ActiveRegionTeleportPositions (vector<C2DCoordI>, +0x1E8, 12 bytes) and
+ // ?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ (private, both PDBs). Same size and offsets.
+ unsigned char ActiveRegionQuestPositions[12];
+ std::vector<C2DCoordI> ActiveRegionTeleportPositions;
+ unsigned char ActiveRegionHousePositions[12];
+ void FindTeleportsForActiveRegion();                                 // 0x005FD1D0
+#else
  unsigned char ActiveRegionQuestPositions[12],ActiveRegionTeleportPositions[12],ActiveRegionHousePositions[12];
+#endif
  CCountedPointer<std::vector<unsigned __int64> > SerialisedTeleporterUIDs;
 #ifdef FABLE_RETAIL_CTCINVENTORYMAP_MAPMEMBERS
  unsigned char TeleportRegions[12];
@@ -183,6 +192,12 @@ private:
  void TeleportToActiveRegion();                                       // 0x005FBFA0
 public:
  void TeleportHeroToBoastingArea() const;                             // 0x005FB4B0
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_TELEPORTHEROTOGUILD
+ // Opt-in: Ego_r.pdb + FableWin.pdb ?TeleportHeroToTeleporter@CTCInventoryMap@@QBEXAAVCThing@@@Z and
+ // ?TeleportHeroToGuild@CTCInventoryMap@@QBEXXZ (public const). Declarations only.
+ void TeleportHeroToTeleporter(CThing& teleporter) const;             // 0x005FBD20
+ void TeleportHeroToGuild() const;                                    // 0x005FBD90
+#endif
 private:
  #endif
  #ifdef FABLE_RETAIL_CTCINVENTORYMAP_FRAMEUPDATE

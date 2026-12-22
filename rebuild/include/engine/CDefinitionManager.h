@@ -521,6 +521,33 @@ bool CDefClassBase::GetSubDef<CCarryableDef>(CDefPointer<const CCarryableDef>* o
 #pragma optimize("", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CABILITYDEF_SIZE_BODY
+// Nested add-only opt-in: the CAbilityDef twin of the CEntitySoundDef block below, same device and same conditions. Fidelity: scaffolding, not
+// retail: it is for link determinism and makes no claim about retail's text. Home 0x005936C2 (162 B, rebuild/src/compiled/00/59/CDefClassBase_GetSubDefCAbilityDef_005936c2.cpp:
+// optimize("y", off) / optimize("s", on)). engine/_quarantine/CAbilityDef.h needs FABLE_RETAIL_CABILITYDEF_SUBDEF and FABLE_RETAIL_CABILITYDEF_STATGETTYPENAME for the inline StatGetTypeName. The pair ends with
+// optimize("", on): valid only in a TU with no optimize pragma above this include.
+#include "engine/_quarantine/CAbilityDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CAbilityDef>(CDefPointer<const CAbilityDef>* out)const
+{
+ const CSubDefInfo* info=GetPSubDefInfo(CAbilityDef::StatGetTypeName());
+ if(info){
+  CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+  out->SetDynamicCast(def);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CENTITYSOUNDDEF_SIZE_BODY
 // Nested opt-in (AUTH23 2026-11-22, row 0x0066B370 CTCSoundPlayer::PlayAllSoundEvents). Fidelity: scaffolding, not retail: it is for link
 // determinism and makes no claim about retail's text. A /O2 TU that keeps the GetSubDef body visible emits its own pick-any copy of
@@ -893,6 +920,67 @@ template<> inline __declspec(noinline) bool CDefinitionManager::GetDef<CEngineDe
 #pragma optimize("", on)
 #endif
 
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_CHEROABILITYDEF_SIZE_BODY
+// Nested opt-in: the by-class-index twin of the NF349 global-index size bodies above, same device and same conditions. Fidelity:
+// scaffolding, not retail. Home row 0x005F89F2 (101 B, optimize("y", off) / optimize("s", on)); a /O2 TU that keeps the template body
+// visible emits a 113 B speed copy of ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z.
+// The body is the PASS22_GETDEF_INDEX_BODY template with T = CHeroAbilityDef. Valid only in a TU with no optimize pragma above this include.
+#ifndef FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#error the GetDef<T> size-body opt-ins need FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD (the retail re-reading SetDynamicCast)
+#endif
+class CHeroAbilityDef;
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefinitionManager::GetDef<CHeroAbilityDef>(const CCharString& type_name, long index, CDefPointer<const CHeroAbilityDef>* out) const
+{
+    if (index <= 0)
+        return false;
+    CDefPointer<const CDefClassBase> def = GetPDefFromClassIndex(type_name, index);
+    if (!def.IsNull()) {
+        out->SetDynamicCast(def);
+        return true;
+    }
+    return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_CEXPRESSIONDEF_SIZE_BODY
+// Nested opt-in: the by-instantiation-name twin of the NF349 global-index size bodies above, same device and same conditions. Fidelity:
+// scaffolding, not retail. Home row 0x00593666 (optimize("y", off) / optimize("s", on)); a /O2 TU that keeps the template body visible emits
+// a 104 B speed copy of ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z.
+// The body is the GETDEF_NAME_BODY + GETDEF_NAME_ORIGINAL_PASS26 template with T = CExpressionDef. Valid only in a TU with no optimize
+// pragma above this include. Needs CDefClassBase complete (engine/CDefClassBase.h).
+#ifndef FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#error the GetDef<T> size-body opt-ins need FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD (the retail re-reading SetDynamicCast)
+#endif
+class CExpressionDef;
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefinitionManager::GetDef<CExpressionDef>(const CCharString& name, CDefPointer<const CExpressionDef>* out) const
+{
+    CDefPointer<const CDefClassBase> def = GetPDefFromInstantiationName(name);
+    if (def.Get()) {
+        out->SetDynamicCast(def);
+        return true;
+    }
+    return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
 #if defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETPDEFCLASSINFO_INLINE) && defined(FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29)
 // Opt-in (plan 3 kit o04, advisor r23 finding r23-1): ?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z (Ego_r 0x00B05540,
 // FableWin 0x03061D20) is an inline in retail: 0x009AD580 GetPDefClassInfo(const CCharString&) and 0x009AFB90 LoadBinaryDefinitions

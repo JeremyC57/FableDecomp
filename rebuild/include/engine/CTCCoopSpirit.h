@@ -37,6 +37,11 @@ public:
     void AddScore(long amount);
     void ResetScore();
     float GetMeleeTargetRange() const;
+#ifdef FABLE_RETAIL_CTCCOOPSPIRIT_SETMASTERPLAYER
+    // Opt-in (row 0x004887C0): Ego_r.pdb / FableWin.pdb ?SetMasterPlayer@CTCCoopSpirit@@QAEXABVCPlayer@@@Z, out of line in retail
+    // (stores Master +0x24). Declaration only.
+    void SetMasterPlayer(const CPlayer& player);                            // 0x0066FA50
+#endif
 private:
     virtual void OnCreate();
     void SetAppearanceParticle(const CCharString&);
@@ -55,7 +60,7 @@ private:
     void UpdateAttractionToMaster();
     void UpdateScreenRestrictingForces();
 };
-FABLE_STATIC_ASSERT(sizeof(CTCCoopSpirit)==0x34);
+FABLE_STATIC_ASSERT_AT(58, sizeof(CTCCoopSpirit)==0x34);
 #endif
 
 #else
@@ -90,17 +95,17 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CTCCoopSpirit) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, NoMovementTimer) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, Score) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, OffscreenCounter) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, MovementVector_X) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, MovementVector_Y) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, MovementVector_Z) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, Master) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, PCoopSpiritDef_Object) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CTCCoopSpirit, PParticleEmitter) == 0x2c);
+FABLE_STATIC_ASSERT_AT(93, sizeof(CTCCoopSpirit) == 0x34);
+FABLE_STATIC_ASSERT_AT(94, offsetof(CTCCoopSpirit, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(95, offsetof(CTCCoopSpirit, NoMovementTimer) == 0xc);
+FABLE_STATIC_ASSERT_AT(96, offsetof(CTCCoopSpirit, Score) == 0x10);
+FABLE_STATIC_ASSERT_AT(97, offsetof(CTCCoopSpirit, OffscreenCounter) == 0x14);
+FABLE_STATIC_ASSERT_AT(98, offsetof(CTCCoopSpirit, MovementVector_X) == 0x18);
+FABLE_STATIC_ASSERT_AT(99, offsetof(CTCCoopSpirit, MovementVector_Y) == 0x1c);
+FABLE_STATIC_ASSERT_AT(100, offsetof(CTCCoopSpirit, MovementVector_Z) == 0x20);
+FABLE_STATIC_ASSERT_AT(101, offsetof(CTCCoopSpirit, Master) == 0x24);
+FABLE_STATIC_ASSERT_AT(102, offsetof(CTCCoopSpirit, PCoopSpiritDef_Object) == 0x28);
+FABLE_STATIC_ASSERT_AT(103, offsetof(CTCCoopSpirit, PParticleEmitter) == 0x2c);
 
 #endif // FABLE_ENGINE_CTCCOOPSPIRIT_H
 

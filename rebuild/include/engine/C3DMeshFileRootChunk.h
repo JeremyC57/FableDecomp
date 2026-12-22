@@ -8,6 +8,15 @@
 #include "engine/CChunkedFileSuperChunk.h"
 class C3DMeshFileRootChunk : public CChunkedFileSuperChunk {
 public:
+#ifdef FABLE_RETAIL_C3DMESHFILEROOTCHUNK_COUNTS
+    // Opt-in (rows 0x00A9B460 / 0x00A9B550): Ego_r.pdb / FableWin.pdb ?CountVertices@..@@QBEKXZ and ?CountTriangles@..@@QBEKXZ. Declarations only.
+    unsigned long CountVertices() const;                                     // 0x00A9B460
+    unsigned long CountTriangles() const;                                    // 0x00A9B550
+#ifndef FABLE_RETAIL_PHYSICS_MESH_READER_PASS30
+    CCountedPointer<const class C3DMeshFileSubMeshChunk> FindFirstSubMesh() const;                                                         // 0x00A9B030
+    CCountedPointer<const class C3DMeshFileSubMeshChunk> FindNextSubMesh(const CCountedPointer<const class C3DMeshFileSubMeshChunk>&) const; // 0x00A9B0C0
+#endif
+#endif
 #ifdef FABLE_RETAIL_QUADRIC_MESH_CTOR_PASS30
     CCountedPointer<class C3DMeshFileSubMeshChunk> FindFirstSubMesh();
     CCountedPointer<class C3DMeshFileSubMeshChunk> FindNextSubMesh(const CCountedPointer<const class C3DMeshFileSubMeshChunk>&);

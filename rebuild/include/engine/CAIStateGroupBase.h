@@ -72,6 +72,10 @@ protected:
 #ifdef FABLE_RETAIL_CAISTATEGROUPBASE_WAITMESSAGE
     template<class Filter> EAIActionReturn AIAction_WaitForMessageCallback(EAIActionRepeat,const Filter&,const CMessageEvent**);
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUPBASE_WAITFORMESSAGE
+    // Opt-in (row 0x0097D360): Ego_r.pdb 0x00848110 / FableWin.pdb 0x02893350, protected, out of line in retail. Declaration only.
+    EAIActionReturn AIAction_WaitForMessage(EMessageEventType type, const CThingCreatureBase* originator, long timeout);   // 0x0097D360
+#endif
 
 #ifdef FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29
 protected: void CreateItem(const CCharString&, const CCharString&);

@@ -17,6 +17,18 @@ protected:
     CCharString TriggerableObjectScriptName; // +e0 ctor529b35
     long TimesTriggered; // +e4; complete nativee8
 public: static CClass* __fastcall Alloc();
+#ifdef FABLE_RETAIL_CTHINGSWITCH_PEEKDEFINITION_EXPANDED
+    // Add-only opt-in (row 0x0083CC10 OnThingWithScriptNameApplied, which expands the accessor; the out-of-line copy stays 0x0083C1E0): never emits a copy.
+    // Needs the full DEF_CLASS_BASE models, FABLE_RETAIL_CTHING_MOREACCESS and engine/CGameDefinitionManager.h.
+protected:
+    FABLE_FORCEINLINE CDefPointer<const class CThingSwitchDef> PeekDefinition() const
+    {
+        CDefPointer<const class CThingSwitchDef> def;
+        PeekDefinitionManager().GetDef(GetDefGlobalIndex(), &def);
+        return def;
+    }
+public:
+#endif
 #ifdef FABLE_RETAIL_CTHINGSWITCH_PEEKDEFINITION
     // Retail opt-in (agentNF8, row 0x0083C1E0): Ego_r.pdb ?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ
     // (protected const, the def by value through the hidden pointer; out of line in retail at 0x0083C1E0, called by WorldUpdate

@@ -59,6 +59,12 @@ public:
 #ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
 class CScriptConversation::CConversationLine {
 public:
+#ifdef FABLE_RETAIL_CSCRIPTCONVERSATION_LINE_CTOR
+    // Opt-in (row 0x006E58A0 CScriptConversation::AddLineToConversation): Ego_r.pdb ??0CConversationLine@CScriptConversation@@QAE@JJABVCCharString@@_N@Z
+    // (Ego_r 0x0070EAA0), inline in retail (0x006E5900: the two indices, the string copy 0x0099EC30, the flag byte). No layout change.
+    CConversationLine(long person_speaking, long person_spoken_to, const CCharString& line_to_say, bool show_subtitle)
+        : PersonSpeaking(person_speaking), PersonSpokenTo(person_spoken_to), LineToSay(line_to_say), ShowSubtitle(show_subtitle) { }
+#endif
     long PersonSpeaking;
     long PersonSpokenTo;
     CCharString LineToSay;

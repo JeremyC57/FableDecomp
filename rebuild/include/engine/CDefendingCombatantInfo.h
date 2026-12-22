@@ -9,6 +9,9 @@ class CThingCreatureBase;class CThing;class CAttackPatternDef;
 #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PASS22_INIT
 class CCombatManager;class CWorldMap;class CCombatTypeDef;class CAttackingCombatantInfo;
 #endif
+#ifdef FABLE_RETAIL_CCOMBATRING_CTOR
+class CCombatTypeDef; // parameter type of the CCombatRing constructor (opt-in below)
+#endif
 #ifdef FABLE_RETAIL_CCOMBATRING_ISOUTERRING
 class CCombatTypeDef; // parameter type of CCombatRing::IsOuterRing (opt-in below)
 #endif
@@ -24,6 +27,12 @@ public:
   CThingCreatureBase* GetPOccupyingAttacker() const { return POccupier.Get(); }
 #endif
   C3DVector GetProngVector(float rotationAngle) const;                           // 0x006E7FD0
+#ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG_CTOR
+  // Per-TU opt-in (row 0x006EC380; off by default): the user constructor ??0CProng@CDefendingCombatantInfo@@QAE@ABVC3DVector@@@Z of both PDBs'
+  // type records, inline in retail (Blocked, the packed vector, the zero timer, then the empty POccupier). The copy constructor stays implicit
+  // (compiler-generated in both PDBs; retail 0x006EFF60). Use with FABLE_RETAIL_C3DVECTOR_PACKED: retail and the PDBs have Prong at +1.
+  CProng(const C3DVector& prong) : Blocked(false), Prong(prong), ProngBlockageTimer(0) {}
+#endif
   bool Blocked;C3DVector Prong;long ProngBlockageTimer;CIntelligentPointer<CThingCreatureBase> POccupier;};
 #else
  class CProng;
@@ -32,6 +41,10 @@ public:
  class CCombatWheel;
 #endif
  class CCombatRing {public:
+#ifdef FABLE_RETAIL_CCOMBATRING_CTOR
+  // Per-TU opt-in (row 0x006EC380; off by default): ??0CCombatRing@CDefendingCombatantInfo@@QAE@JABVCCombatTypeDef@@@Z. Declaration only.
+  CCombatRing(long index, const CCombatTypeDef& def);                            // 0x006EC380
+#endif
 #ifdef FABLE_RETAIL_COMBATRING_ASSIGN_PASS27
  private:
   void AssignAttackerToProng(CProng*,CThingCreatureBase*,CAttackingCombatantInfo*,bool);
@@ -77,7 +90,12 @@ public:
 #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
   // (same opt-in) ?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z (0x006E8520) and
   // ?GetRingRadius@..@@QBEMJ@Z (0x006E8850), out of line in retail. Declarations only.
+#ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_GETRING_BODY
+  // Per-TU opt-in (row 0x006E8520): the body of the FableWin.pdb debug copy 0x024111E0, a pick-any copy in every TU that uses it.
+  const CCombatRing* GetRing(long index) const { if (index >= 0 && (unsigned long)index < CombatRings.size()) return &CombatRings[index]; return 0; }
+#else
   const CCombatRing* GetRing(long index) const;                                  // 0x006E8520
+#endif
 #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PLACEMENTVECTOR
   // Retail opt-in (Codex pass 24). Both PDBs and the hidden result at
   // 0x006E89B0 identify this const method.
@@ -91,6 +109,10 @@ public:
   void Update();                                                                 // 0x006E8560
 #endif
   std::vector<CCombatRing> CombatRings;};
+#ifdef FABLE_RETAIL_CCOMBATANTINFO_COPIES_OUTOFLINE
+ // Opt-in (row 0x006ED270, see engine/CCombatantInfo.h): the implicit destructor, out of line in retail at 0x006F48A0 (landed).
+ ~CDefendingCombatantInfo();                                // 0x006F48A0
+#endif
  std::map<unsigned __int64,CThingCreatureBase*> Attackers;CCombatWheel CombatWheel;
  C3DVector LastVictimWheelUpdatePos;long LastWheelUpdateWorldFrame;CIntelligentPointer<CThing> PLastAttacker;
  CDefPointer<const CAttackPatternDef> PAttackPattern;long AttackPatternIndex;long FrameForNextInstruction;

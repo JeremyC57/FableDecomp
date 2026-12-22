@@ -43,6 +43,10 @@ public:
     // ?CreateMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z.
     CCountedPointer<C3DMeshFileMapChunk> CreateMap(EMaterialMapType);   // 0x00AC0C00
 #endif
+#ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_GETMAP
+    // Opt-in (row 0x00AC1160): the const lookup by map type, out of line in retail. Needs FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS. Declaration only.
+    CCountedPointer<const C3DMeshFileMapChunk> GetMap(enum EMaterialMapType) const;   // 0x00AC1160
+#endif
 #ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS
     // Opt-in (row 0x00AC53F0): Ego_r.pdb / FableWin.pdb public members; the getters are inline, the finders out of line.
     long GetMaterialIndex() const { return MaterialIndex; }            // ?GetMaterialIndex@C3DMeshFileMaterialChunk@@QBEJXZ
@@ -50,8 +54,27 @@ public:
     bool GetTwoSided() const { return TwoSided; }                      // ?GetTwoSided@C3DMeshFileMaterialChunk@@QBE_NXZ
     bool HasExtendedProperties() const;                                // 0x00ABFCD0
     CCountedPointer<const C3DMeshFileMaterialExtChunk> GetExtendedProperties() const;   // 0x00AC0B70
+#ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_FINDMAP_BODY
+    // Nested opt-in (row 0x00AC1160 GetMap; home rows 0x00AC0E50 / 0x00AC0EE0): the two finders' bodies visible to the caller, kept out of
+    // line. Needs C3DMeshFileMapChunk.h (FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE) first and FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST.
+    #pragma auto_inline(off)
+    __declspec(noinline) CCountedPointer<const C3DMeshFileMapChunk> FindFirstMap() const
+    {
+        CCountedPointer<const C3DMeshFileMapChunk> chunk;
+        chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType()));
+        return chunk;
+    }
+    __declspec(noinline) CCountedPointer<const C3DMeshFileMapChunk> FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous) const
+    {
+        CCountedPointer<const C3DMeshFileMapChunk> chunk;
+        chunk.SetStaticCast(FindNextSubChunkOfType(previous));
+        return chunk;
+    }
+    #pragma auto_inline(on)
+#else
     CCountedPointer<const C3DMeshFileMapChunk> FindFirstMap() const;   // 0x00AC0E50
     CCountedPointer<const C3DMeshFileMapChunk> FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>&) const;   // 0x00AC0EE0
+#endif
 #endif
 private:
     long MaterialIndex;

@@ -49,7 +49,12 @@ public:
 #else
  bool IsThingSmelt() const;
 #endif
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGHEARD_INLINE
+ // Opt-in (row 0x0091CDC0): expanded in retail (`mov al,[ebx+32h]`). Body only, no layout change.
+ bool IsThingHeard() const { return Heard; }
+#else
  bool IsThingHeard() const;
+#endif
 #ifdef FABLE_RETAIL_SEEK_ENEMY_UPDATE_PASS29
  bool IsThingPerceived() const { return IsThingLineOfSight() || IsThingSmelt(); }
 #else

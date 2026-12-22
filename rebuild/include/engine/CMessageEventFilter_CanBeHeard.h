@@ -9,6 +9,11 @@ class CThingAICreature;
 class CMessageEvent;
 class CMessageEventFilter_CanBeHeard {
 public:
+#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTER_CANBEHEARD_CTOR
+    // Opt-in (row 0x0090EE20 FindCallHomeEvent): the one-argument constructor over the single member, built in place in retail
+    // (0x0090EE50 `mov [esp+8],edx`, the brain's creature). Body only, no layout change.
+    CMessageEventFilter_CanBeHeard(CThingAICreature& creature) : Creature(&creature) {}
+#endif
     bool operator()(const CMessageEvent& event) const;                   // 0x006AF270
 private:
     CThingAICreature* Creature;                                          // +0x00

@@ -115,6 +115,22 @@ private:
  void ResetDefenderAttackPattern(CCombatantInfo& info, CDefPointer<const CAttackPatternDef> pattern);   // 0x006E8C30
 public:
 #endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_REGISTERATTACKEDCOMBATANT
+ // Opt-in (row 0x006ED270): Ego_r.pdb (0x00716C40) + FableWin.pdb (0x02413F00) private
+ // ?RegisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0@Z. Declaration only: no layout change.
+private:
+ void RegisterAttackedCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked);    // 0x006ED270
+public:
+#endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_FILLCOMBATSEQUENCELIST
+ // Opt-in (row 0x006EC4F0): Ego_r.pdb (0x00715AE0) + FableWin.pdb (0x0241AFE0) private const
+ // ?FillCombatSequenceList@CCombatManager@@ABEXAAVCThingCreatureBase@@0AAV?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@..@std@@@Z.
+ // Declaration only: no layout change.
+private:
+ void FillCombatSequenceList(CThingCreatureBase& attacker, CThingCreatureBase& defender,
+                             std::vector<CCountedPointer<CCombatSequenceBase> >& sequences) const;   // 0x006EC4F0
+public:
+#endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_GETCOMBATANTINFO_INLINE
  // Per-TU opt-in (chunk 1020, row 0x006E94D0): the public const ?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z
  // (out of line at 0x006E9360) with its body visible: the UniqueID copied into a key temporary and looked up in Combatants (the tree's
@@ -123,6 +139,10 @@ public:
  bool IsCreatureInAttackRingSector(const CThingCreatureBase& attacker)const;   // 0x006E94D0 ?IsCreatureInAttackRingSector@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z
 #else
  const CCombatantInfo& GetCombatantInfo(const CThingCreatureBase&)const;
+#endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_ISCREATUREONROTATINGCOMBATRING
+ // Opt-in: Ego_r.pdb + FableWin.pdb ?IsCreatureOnRotatingCombatRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z. Declaration only.
+ bool IsCreatureOnRotatingCombatRing(const CThingCreatureBase& creature) const;                                       // 0x006E93C0
 #endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_SETUPPLACEMENTWHEEL
  // Opt-in (hand4a, row 0x006ECEA0): Ego_r.pdb (0x007167A0) + FableWin.pdb (0x0241AD40) private

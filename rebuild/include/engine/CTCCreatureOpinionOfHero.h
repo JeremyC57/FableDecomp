@@ -135,6 +135,11 @@ inline COpinionSet::COpinionSet() : OpinionValues(5) {}
 #endif
 
 class CTCCreatureOpinionOfHero : public CTCBase {
+#ifdef FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SETHEROOPINIONENEMY
+    // Opt-in (row 0x0076D1B0): Ego_r.pdb 0x0058F640 + FableWin.pdb 0x01F44290 ?SetHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QAEX_N@Z, out of
+    // line in retail (0x006815D0). Declaration only: no layout change.
+public: void SetHeroOpinionEnemy(bool enemy);
+#endif
 #ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29
 public: bool OnHit(bool);
 #endif

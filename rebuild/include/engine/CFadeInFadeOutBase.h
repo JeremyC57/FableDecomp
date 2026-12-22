@@ -11,16 +11,26 @@
 #include "engine/CRGBColour.h"
 #endif
 
+#ifdef FABLE_RETAIL_CFADEINFADEOUTBASE_NATURAL_PADDING
+// Per-TU opt-in (row 0x00594880 vector<CFadeInFadeOutBase>::_M_insert_overflow): the PDB record has no padding members, so the
+// implicit copy constructor 0x00592D97 copies the named members only. Same offsets, same size.
+#pragma pack(push, 4)
+#else
 #pragma pack(push, 1)
+#endif
 class CFadeInFadeOutBase {
 public:
     bool          Active;                                    // +0x00
+#ifndef FABLE_RETAIL_CFADEINFADEOUTBASE_NATURAL_PADDING
     unsigned char _pad_0x01[0x3];                            // +0x01
+#endif
     float         FadeInTime;                                // +0x04
     float         FadeOutTime;                               // +0x08
     bool          Closing;                                   // +0x0c
     bool          Opening;                                   // +0x0d
+#ifndef FABLE_RETAIL_CFADEINFADEOUTBASE_NATURAL_PADDING
     unsigned char _pad_0x0e[0x2];                            // +0x0e
+#endif
     float         OpenTimer;                                 // +0x10
     float         CloseTimer;                                // +0x14
 #ifdef FABLE_RETAIL_CFADEINFADEOUTBASE_OPEN

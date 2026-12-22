@@ -30,6 +30,12 @@ private:
     bool FindChargeEvent();
 #endif                                            // 0x00963810
     bool IsScorpionChargingAtMe();                                     // 0x00963880
+#ifdef FABLE_RETAIL_CAISTATEGROUP_VERSUSSCORPIONKING_ISRUNNABLE
+    // Opt-in: vtable-slot-11 override ?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ (Ego_r.pdb + FableWin.pdb). Declaration only.
+protected:
+    virtual bool IsRunnable();                                         // 0x00963640
+private:
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_VERSUSSCORPIONKING_RTTI_DECLS
     // Opt-in (NF319, 2026-11-23): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

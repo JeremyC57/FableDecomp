@@ -16,6 +16,11 @@ public:
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
+#ifdef FABLE_RETAIL_CTAVERNGAMECOINBASEDEF_STATGETTYPENAME
+    // Opt-in (rows 0x008EFA00 / 0x008F00F0): FableWin.pdb ?StatGetTypeName@CTavernGameCoinBaseDef@@SI?AVCCharString@@XZ, inline in retail
+    // (GetSubDef<CTavernGameCoinBaseDef> 0x008F00F0 builds the literal in place). No layout change. Needs FABLE_RETAIL_CCHARSTRING.
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CTavernGameCoinBaseDef", -1); }
+#endif
     float CoinIDensity;
     float CoinRadius;
     float CoinEdgeRestitution;

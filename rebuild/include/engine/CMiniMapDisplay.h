@@ -69,7 +69,12 @@ public:
     class CIsMarkerBoundToThing {
     public:
         CIsMarkerBoundToThing(const CThing& thing) : PThing((CThing*)&thing) { }
+#ifdef FABLE_RETAIL_CMINIMAPDISPLAY_BOUNDTOTHING_BODY
+        // Retail opt-in (rows 0x0082C720 / 0x0082A340): the predicate body as retail expands it in __find_if (0x0082C736..0x0082C749).
+        bool operator()(const CMarkerInfo& marker) const { return marker.PThing.Get() == PThing && !marker.AutoMarker; }
+#else
         bool operator()(const CMarkerInfo& marker) const;
+#endif
     private:
         CThing* PThing;                                      // +0x00
     };
@@ -104,6 +109,10 @@ public:
     void DrawPreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front);   // 0x0082C060
     bool IsThingAsPosBeingDrawn(const C3DVector& pos) const;                                       // 0x00829D20
     C2DVector GetDrawPosition(const C3DVector& pos, const C2DBoxF& box) const;                      // 0x0082A020
+#endif
+#ifdef FABLE_RETAIL_CMINIMAPDISPLAY_SETMARKERGRAPHIC
+    // Retail opt-in (row 0x0082A340): Ego_r.pdb / FableWin.pdb ?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z. Declaration only.
+    void SetMarkerGraphic(const CThing& thing, long graphic_index);   // 0x0082A340
 #endif
     void RemoveAllMarkers();                                 // 0x0082A300
     void RemoveMarker(const CThing& thing);                  // 0x0082A380

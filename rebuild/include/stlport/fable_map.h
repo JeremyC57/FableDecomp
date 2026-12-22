@@ -685,9 +685,17 @@ public:
     const_iterator lower_bound(const K& key) const { return const_iterator(static_cast<_Link_type>(_M_lower_bound(key))); }
     iterator upper_bound(const K& key) { return iterator(static_cast<_Link_type>(_M_upper_bound(key))); }
     const_iterator upper_bound(const K& key) const { return const_iterator(static_cast<_Link_type>(_M_upper_bound(key))); }
+#if defined(FABLE_RETAIL_STLP_TREE_BOUNDS_EQUAL_RANGE_CALLED) && defined(_MSC_VER)
+    // Nested opt-in (row 0x00AD9470 CVertexGroupBlock::RemoveLast): the caller expands erase(const K&) and calls equal_range (0x005D8676)
+    // and erase(first, last) (0x005D8561); same bodies.
+    __declspec(noinline)
+#endif
     pair<iterator,iterator> equal_range(const K& key) { return pair<iterator,iterator>(lower_bound(key),upper_bound(key)); }
     pair<const_iterator,const_iterator> equal_range(const K& key) const { return pair<const_iterator,const_iterator>(lower_bound(key),upper_bound(key)); }
     void erase(iterator first,iterator last);
+#if defined(FABLE_RETAIL_STLP_TREE_BOUNDS_EQUAL_RANGE_CALLED) && defined(_MSC_VER)
+    FABLE_FORCEINLINE
+#endif
     size_t erase(const K& key) {
         pair<iterator,iterator> p=equal_range(key);
         size_t n=distance(p.first,p.second);
@@ -1203,10 +1211,15 @@ public:
     void erase(iterator position){_M_t.erase(position);}
 #endif
 #ifdef FABLE_RETAIL_STLP_TREE_ERASE_KEY
-#if defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY_CALLS) && defined(_MSC_VER)
+#if (defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY_CALLS) || defined(FABLE_RETAIL_STLP_TREE_BOUNDS_EQUAL_RANGE_CALLED)) && defined(_MSC_VER)
     FABLE_FORCEINLINE
 #endif
     size_t erase(const K& key){return _M_t.erase(key);}
+#endif
+#ifdef FABLE_RETAIL_STLP_MAP_RANGE
+    // Opt-in (row 0x00AD9470; needs FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE): STLport 4.6 _map.h equal_range and range erase, forwarding to the tree.
+    pair<iterator,iterator> equal_range(const K& key){return _M_t.equal_range(key);}
+    void erase(iterator first,iterator last){_M_t.erase(first,last);}
 #endif
 #if defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY) && !defined(FABLE_RETAIL_STLP_TREE_ERASE_KEY) && !defined(FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE)
     // NF210 opt-in (row 0x006ED510): STLport 4.6 _map.h `size_type erase(const key_type& __x) { return _M_t.erase(__x); }` over the
@@ -1485,6 +1498,19 @@ template<> template<> inline __declspec(noinline)
 _Rb_tree<long,pair<const long,long>,_Select1st<pair<const long,long> >,less<long>,allocator<pair<const long,long> > >::iterator
 _Rb_tree<long,pair<const long,long>,_Select1st<pair<const long,long> >,less<long>,allocator<pair<const long,long> > >::find<long>(const long& key)
 { return iterator(_M_find(key)); }
+}
+#pragma optimize("", on)
+#endif
+#ifdef FABLE_RETAIL_STLP_MAP_CCHARSTRING_LONG_CONSTFIND_SIZE_BODY
+// Opt-in (row 0x0098A9A0 CShaderRenderManager::CreatePixelShader), the _MAP_FIND_ULONG_LONG_SIZE_BODY device for the const
+// map<CCharString,long>::find. Fidelity: scaffolding, not retail: it is for link determinism. That /O2 TU expands the call and emits a
+// speed-mode pick-any copy, while retail's linker kept the 21-byte size-mode copy 0x0042BEF2. Needs fable_string.h first, no use of
+// this find before this point and no row-head optimize pragma above this include.
+#pragma optimize("s", on)
+namespace std {
+template<> inline map<CCharString,long,less<CCharString>,allocator<pair<const CCharString,long> > >::const_iterator
+map<CCharString,long,less<CCharString>,allocator<pair<const CCharString,long> > >::find(const CCharString& key) const
+{ return _M_t.find(key); }
 }
 #pragma optimize("", on)
 #endif

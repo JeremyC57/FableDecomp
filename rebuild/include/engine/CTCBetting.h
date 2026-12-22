@@ -12,6 +12,14 @@ public:
  virtual void ProcessInput(const class CInputEvent&, class CProcessedInput&, class CInputProcessBetting*);
  unsigned long PlaySoundW(const CCharString&);
 #endif
+#ifdef FABLE_RETAIL_CTCBETTING_GETBET
+ // Opt-in (rows 0x007E50C0 / 0x007E5680): FableWin.pdb ?GetBet@CTCBetting@@QAE?AVCWideString@@XZ. Declaration only.
+ CWideString GetBet();
+#endif
+#ifdef FABLE_RETAIL_CTCBETTING_DRAWPREPARE
+ // Opt-in (row 0x007E5680): both PDBs' override of the CTCBase slot. Declaration only.
+ virtual void DrawPreparePrimitivesForRendering(const class CEnginePrimitivePrepareInfo& info);
+#endif
  CWideString GetPlayersMoney();
  CWideString GetText(unsigned long);
  void GetHeroStats(CTCHeroStats**);

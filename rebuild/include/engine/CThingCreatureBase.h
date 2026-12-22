@@ -75,6 +75,12 @@ public:
     float GetCurrentSpeed() const;                                       // 0x00661CD0
 private:
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISPOSINFOV
+// Opt-in: Ego_r.pdb + FableWin.pdb ?IsPosInFOV@CThingCreatureBase@@QBE_NABVC3DVector@@_N@Z (retail 0x00665260). Declaration only.
+public:
+    bool IsPosInFOV(const C3DVector& pos, bool use_extended_fov) const;
+private:
+#endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISCHILD
 // Retail opt-in (agentC23, row 0x0058578B CTCInventory::OpenInventory; first written by the acctB lane): Ego_r.pdb / FableWin.pdb
 // ?IsChild@CThingCreatureBase@@QBE_NXZ, out of line at 0x00661F70 (the default branch declares it too). Declaration only.
@@ -138,13 +144,25 @@ public:
  virtual void OnCollision(ECollideType p0, const C3DVector& p1, const C3DVector& p2, CThing* p3);
 #endif
 
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_PEEKWFLASTATTACKEDBY
+public:
+ // Opt-in (row 0x00911C20 CAIStateGroup_ChickenPanic::IsRunnable): FableWin.pdb ?PeekWFLastAttackedByCreature@CThingCreatureBase@@QBEKXZ
+ // (0x01D8C1E0; no Ego_r.pdb copy: inline in retail, +0xFC read in place). Accessor only: no layout change.
+ unsigned long PeekWFLastAttackedByCreature()const{return WFLastAttackedByCreature;}
+#endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ATTACKEDBY
 public:
  // Retail opt-in (chunk 2015, row 0x0097FEA0): Ego_r.pdb / FableWin.pdb ?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ (out of
  // line at 0x006691C0: PLastAttackedByCreature (+0xF4) = 0 through a CIntelligentPointer<CThingCreatureBase> temporary; Ego_r donor
  // 0x005454B0) and the FableWin.pdb inline ?GetPLastAttackedByCreature@CThingCreatureBase@@QBEPAV1@XZ (`lea ecx,[eax+0F4h] ; call
  // GetPItem`, 0x00980354), as the FABLE_RETAIL_CTCTARGETINGAI_ATTACK accessor above. No layout change.
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_CLEARATTACKEDBY_BODY
+ // Nested opt-in (row 0x006AC140 CThingPlayerCreature::ResetThingReactions, which expands it on each list element, 0x006AC184): the
+ // landed 0x006691C0 body, in class. No layout change.
+ void ClearAttackedByCreature() { PLastAttackedByCreature = 0; }         // 0x006691C0
+#else
  void ClearAttackedByCreature();                                         // 0x006691C0
+#endif
 #ifndef FABLE_RETAIL_CTCTARGETINGAI_ATTACK
  CThingCreatureBase* GetPLastAttackedByCreature()const{return PLastAttackedByCreature.Get();}
 #endif
@@ -373,6 +391,15 @@ public:
     bool IsFollowingHeroThroughTeleporters() const { return FollowHeroThroughTeleporters; }
 protected:
 #endif // FABLE_RETAIL_CTHINGCREATUREBASE_ISFOLLOWINGTELEPORTERS
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_CREATEDEFAULTWEAPONS
+    // Add-only opt-in (row 0x00833A70): Ego_r.pdb ?CreateDefaultWeapons@CThingCreatureBase@@IAEXXZ. Declaration only.
+protected:
+    void CreateDefaultWeapons();                                         // 0x00664680
+#ifndef FABLE_RETAIL_CREATURE_ONCREATE_PASS27
+    virtual bool OnCreate();                                             // 0x00666310 ?OnCreate@CThingCreatureBase@@MAE_NXZ
+#endif
+protected:
+#endif
 #ifdef FABLE_RETAIL_CREATURE_ONCREATE_PASS27
     virtual bool OnCreate();
     void PlayCreatureContinuousSounds();

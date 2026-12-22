@@ -3,7 +3,196 @@
 // Overlay header (chunk 1009b): there is no promoted engine/CTCHeroMorph.h (the generated flattened layout sits in
 // engine/_quarantine/ with a reconciliation conflict). This file only carries a retail opt-in; without it the class is
 // forward-declared.
-#if defined(FABLE_RETAIL_CTCHEROMORPH) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOOTHINGS) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOONAMES)
+#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+// Retail opt-in (rows 0x0071C7C0 0x0071C9F0 0x0071D3B0 0x0071DBD0 0x0071DE80 and the sort helpers of CTextureLayerMap): the whole component with
+// its real base, members and access. Layout Ego_r.pdb CTCHeroMorph / CHeroMorphDef / CTextureMorphEntry / CParticleMorphs::CEntry (retail
+// offsets: vectors 12 bytes, lists 4). CTextureLayer's own members are not in the PDB; its shape is retail 0x00721A50 (a long, then
+// CCompositeBlendDesc through its copy constructor 0x005BA48A). Method names and access: Ego_r.pdb and FableWin.pdb, both.
+// Needs FABLE_RETAIL_ CTCBASE, CTCAPPEARANCEMORPHBASE, DEF_CLASS_BASE, CSUBDEF_CLASS_BASE and the complete CThing.
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/EHeroMorphType.h"
+#include "engine/CCompositeBlendDesc.h"
+#include "engine/CVectorMap.h"
+#include "engine/CDefPointer.h"
+#include "engine/CSubDefClassBase.h"
+#include "engine/CDefString.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CDateAndTime.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCAppearanceMorphBase.h"
+class CThingBaseDef;
+class CTexture;
+class CTextureMorphEntry {
+public:
+    EHeroMorphType MorphType;                           // +0x00
+    long TextureLayer;                                  // +0x04
+    long ReplacingTextureIndex;                         // +0x08
+    long BankIndex;                                     // +0x0c
+    ECompositeBlendType Blend;                          // +0x10
+};
+class CTextureMorphs {
+public:
+    bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CTextureMorphEntry>& entries) const;   // 0x0081B0B0 family
+private:
+    CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> > Morphs;
+};
+class CSkeletalMorphs {
+public:
+    class CEntry {
+    public:
+        CDefString MorphName;                           // +0x00
+        short Priority;                                 // +0x04
+        bool SupressesLowerMorphs;                      // +0x06 (PDB spelling)
+    };
+    bool GetAllMorphsOfType(unsigned long type, std::vector<CEntry>& entries) const;                // 0x0081AE50
+private:
+    CVectorMap<unsigned long, CEntry, CKeyPairCompareLess<unsigned long, CEntry> > Morphs;
+};
+enum EMeshLocationPoint { MESH_LOCATION_NONE, MESH_LOCATION_POS, MESH_LOCATION_DUMMY, MESH_LOCATION_HELPER };
+class CParticleMorphs {
+public:
+    class CEntry {
+    public:
+        EHeroMorphType MorphType;                       // +0x00
+        bool Blending;                                  // +0x04
+        EMeshLocationPoint Location;                    // +0x08
+        CDefString LocationName;                        // +0x0c
+        long LocationIndex;                             // +0x10
+        long ParticleIndex;                             // +0x14
+        long SecondParticleIndex;                       // +0x18
+        float StartAtMorphStrength;                     // +0x1c
+        float EndAtMorphStrength;                       // +0x20
+    };
+    bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CEntry>& entries) const;               // 0x0081B160
+private:
+    CVectorMap<EHeroMorphType, CEntry, CKeyPairCompareLess<EHeroMorphType, CEntry> > Morphs;
+};
+class CHeroMorphDef : public CSubDefClassBase {
+public:
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CHeroMorphDef", -1); }
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+    virtual void Transfer(CPersistContext&);
+    CTextureMorphs TextureMorphs;                       // +0x28
+    CSkeletalMorphs SkeletalMorphs;                     // +0x38
+    CParticleMorphs ParticleMorphs;                     // +0x48
+    CParticleMorphs IdleParticleMorphs;                 // +0x58
+};
+FABLE_STATIC_ASSERT(sizeof(CTextureMorphEntry) == 0x14);
+FABLE_STATIC_ASSERT(sizeof(CParticleMorphs::CEntry) == 0x24);
+FABLE_STATIC_ASSERT(sizeof(CHeroMorphDef) == 0x68);
+class CTCHeroMorph : public CTCAppearanceMorphBase {
+public:
+    class CTextureLayer {
+    public:
+        long TextureIndex;                              // +0x00 (name descriptive: passed CTextureMorphEntry::ReplacingTextureIndex)
+        CCompositeBlendDesc CompositeDesc;              // +0x04 (name descriptive)
+        CTextureLayer(long texture_index, const CCompositeBlendDesc& composite_desc)
+            : TextureIndex(texture_index), CompositeDesc(composite_desc) { }
+    };
+    typedef CVectorMap<long, CTextureLayer, CKeyPairCompareLess<long, CTextureLayer> > CTextureLayerMap;
+    static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_APPEARANCE_MORPH; }
+    float GetMorphStrength(EHeroMorphType morph_type) const;                                        // 0x0071BA60
+    void KillIdleParticles();                                                                       // 0x0071C1F0
+    void KillParticles();                                                                           // 0x0071C260
+private:
+    void CreateAlphaChannel(CTexture& texture, CTexture& alpha) const;                              // 0x0071BCD0
+    void AddParticles(EHeroMorphType type, float strength);                                         // 0x0071C7C0
+    void UpdateIdleParticles();                                                                     // 0x0071C9F0
+    void UpdateTattoos(CTextureLayerMap& layers) const;                                             // 0x0071D3B0
+    void AddCompositeTexture(EHeroMorphType type, float strength, CTextureLayerMap& layers) const;  // 0x0071DBD0
+    void UpdateTextureMorphs();                                                                     // 0x0071DE80
+    CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet> PMeshMorphSet;                           // +0x0c
+    std::list<CIntelligentPointer<CThing> > ParticleEmitters;                                       // +0x14
+    std::list<CIntelligentPointer<CThing> > IdleParticleEmitters;                                   // +0x18
+    std::vector<CDefPointer<const CThingBaseDef> > Tattoos;                                         // +0x1c
+    mutable std::map<CCharString, std::pair<long, CDateAndTime> > CustomToBankIndex;                // +0x28
+    long FrameTattoosChanged;                                                                       // +0x34
+    long FrameHeroBecameIdle;                                                                       // +0x38
+    bool IdleParticlesAdded;                                                                        // +0x3c
+    bool Changed;                                                                                   // +0x3d
+    float Strength, Berserk, Will, Skill, Age, Morality, Fatness, Tan;                              // +0x40
+    bool Teenager;                                                                                  // +0x60
+};
+FABLE_STATIC_ASSERT(sizeof(CTCHeroMorph::CTextureLayer) == 0x14);
+FABLE_STATIC_ASSERT(sizeof(CTCHeroMorph) == 0x64);
+#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
+// Nested opt-in (rows 0x00721A50 0x0071D3B0 0x0071DBD0 0x0071DE80): STLport's __uninitialized_copy (0x00720270) and __uninitialized_fill_n
+// (0x00720310) of the texture-layer pair, visible and out of line. Fidelity: scaffolding, not retail: retail expands CCompositeBlendDesc's
+// copy inside these two only and calls 0x005BA48A everywhere else, so _Construct's copy is written out member by member here.
+namespace std {
+template<> __declspec(noinline) inline pair<long, CTCHeroMorph::CTextureLayer>* FABLE_FASTCALL __uninitialized_copy(
+    pair<long, CTCHeroMorph::CTextureLayer>* first, pair<long, CTCHeroMorph::CTextureLayer>* last,
+    pair<long, CTCHeroMorph::CTextureLayer>* result, const __false_type&)
+{
+    pair<long, CTCHeroMorph::CTextureLayer>* cur = result;
+    for (; first != last; ++first, ++cur)
+        if (cur) {   // placement new's null test
+            cur->first = first->first;
+            cur->second.TextureIndex = first->second.TextureIndex;
+            cur->second.CompositeDesc.TextureIndex = first->second.CompositeDesc.TextureIndex;
+            cur->second.CompositeDesc.BlendType = first->second.CompositeDesc.BlendType;
+            const CRGBColour& diffuse = first->second.CompositeDesc.DiffuseColour;
+            cur->second.CompositeDesc.DiffuseColour.Initialise(diffuse.R, diffuse.G, diffuse.B, diffuse.A);
+            const CRGBColour& specular = first->second.CompositeDesc.SpecularColour;
+            cur->second.CompositeDesc.SpecularColour.Initialise(specular.R, specular.G, specular.B, specular.A);
+        }
+    return cur;
+}
+template<> __declspec(noinline) inline pair<long, CTCHeroMorph::CTextureLayer>* FABLE_FASTCALL __uninitialized_fill_n(
+    pair<long, CTCHeroMorph::CTextureLayer>* first, unsigned n, const pair<long, CTCHeroMorph::CTextureLayer>& x, const __false_type&)
+{
+    pair<long, CTCHeroMorph::CTextureLayer>* cur = first;
+    for (; n > 0; --n, ++cur)
+        if (cur) {   // placement new's null test
+            cur->first = x.first;
+            cur->second.TextureIndex = x.second.TextureIndex;
+            cur->second.CompositeDesc.TextureIndex = x.second.CompositeDesc.TextureIndex;
+            cur->second.CompositeDesc.BlendType = x.second.CompositeDesc.BlendType;
+            const CRGBColour& diffuse = x.second.CompositeDesc.DiffuseColour;
+            cur->second.CompositeDesc.DiffuseColour.Initialise(diffuse.R, diffuse.G, diffuse.B, diffuse.A);
+            const CRGBColour& specular = x.second.CompositeDesc.SpecularColour;
+            cur->second.CompositeDesc.SpecularColour.Initialise(specular.R, specular.G, specular.B, specular.A);
+        }
+    return cur;
+}
+}
+#endif
+#ifdef FABLE_RETAIL_CTCHEROMORPH_SKELETAL_UNINIT_INLINE
+// Nested opt-in (rows 0x0071CF70 / 0x0071DE80): with FABLE_STLP_OUTOFLINE_UNINIT_COPY / _FILL_N (the texture-layer vector's form), the same two
+// STLport helpers for the skeletal-morph pair stay inline: retail's _M_insert_overflow 0x00720F40 of that vector expands them.
+namespace std {
+template<> inline pair<CSkeletalMorphs::CEntry, float>* FABLE_FASTCALL __uninitialized_copy(
+    pair<CSkeletalMorphs::CEntry, float>* first, pair<CSkeletalMorphs::CEntry, float>* last,
+    pair<CSkeletalMorphs::CEntry, float>* result, const __false_type&)
+{
+    pair<CSkeletalMorphs::CEntry, float>* cur = result;
+    for (; first != last; ++first, ++cur)
+        _Construct(&*cur, *first);
+    return cur;
+}
+template<> inline pair<CSkeletalMorphs::CEntry, float>* FABLE_FASTCALL __uninitialized_fill_n(
+    pair<CSkeletalMorphs::CEntry, float>* first, unsigned n, const pair<CSkeletalMorphs::CEntry, float>& x, const __false_type&)
+{
+    pair<CSkeletalMorphs::CEntry, float>* cur = first;
+    for (; n > 0; --n, ++cur)
+        _Construct(&*cur, x);
+    return cur;
+}
+}
+#endif
+#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_SORT_DECL
+// Nested opt-in (row 0x0071DE80): that TU calls the layer map's sort (0x00721FE0) and expands the skeletal one. Declaration only.
+// Needs FABLE_RETAIL_STLP_SORT_FASTCALL.
+namespace std {
+template<> void FABLE_FASTCALL sort(pair<long, CTCHeroMorph::CTextureLayer>*, pair<long, CTCHeroMorph::CTextureLayer>*,
+                                    CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>);
+}
+#endif
+#elif defined(FABLE_RETAIL_CTCHEROMORPH) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOOTHINGS) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOONAMES)
 // Retail opt-in (chunk 1009b, row 0x0059FC17 CTCInventoryTrade::AlreadyHaveSpecial): the hero's morph component as the trade
 // screen reaches it. RTTI .?AVCTCHeroMorph@@ : CTCAppearanceMorphBase : CTCBase (ghidra_out/rtti_bases.tsv); no
 // CTCAppearanceMorphBase header exists, so the class derives CTCBase directly (both single-inheritance at offset 0). The GetTC key
@@ -51,8 +240,8 @@ private:
     typedef CVectorMap<EHeroMorphType, CEntry, CKeyPairCompareLess<EHeroMorphType, CEntry> > TMorphMultiMap;
     TMorphMultiMap Morphs;
 };
-FABLE_STATIC_ASSERT(sizeof(CParticleMorphs::CEntry)==0x24);
-FABLE_STATIC_ASSERT(sizeof(CParticleMorphs)==0x10);
+FABLE_STATIC_ASSERT_AT(54, sizeof(CParticleMorphs::CEntry)==0x24);
+FABLE_STATIC_ASSERT_AT(55, sizeof(CParticleMorphs)==0x10);
 
 class CHeroMorphDef : public CSubDefClassBase {
 public:
@@ -64,7 +253,7 @@ public:
     CParticleMorphs ParticleMorphs;
     CParticleMorphs IdleParticleMorphs;
 };
-FABLE_STATIC_ASSERT(sizeof(CHeroMorphDef)==0x68);
+FABLE_STATIC_ASSERT_AT(67, sizeof(CHeroMorphDef)==0x68);
 #endif
 #ifdef FABLE_RETAIL_CTCHEROMORPH_TATTOONAMES
 class CWideString;
@@ -85,7 +274,14 @@ private:
     unsigned char _unmodelled_0c[0x10];
 #endif
     std::vector<CDefPointer<const CThingBaseDef> > Tattoos;
-#ifdef FABLE_RETAIL_HERO_APPEARANCE_UPDATE_PASS30
+#ifdef FABLE_RETAIL_CTCHEROMORPH_TATTOO_CHANGE_MEMBERS
+    // Row 0x0071D7C0 AddTattoo(const CThing&) writes both: FrameTattoosChanged +0x34, Changed +0x3d (Ego_r.pdb members). No layout change.
+    unsigned char _unmodelled_28[0x0c];
+    long FrameTattoosChanged;
+    unsigned char _unmodelled_38[5];
+    bool Changed;
+    unsigned char _unmodelled_3e[2];
+#elif defined(FABLE_RETAIL_HERO_APPEARANCE_UPDATE_PASS30)
     unsigned char _unmodelled_28[0x0c];
     long FrameTattoosChanged;
     unsigned char _unmodelled_38[8];

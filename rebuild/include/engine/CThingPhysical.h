@@ -34,6 +34,12 @@ public:
 #endif
 
 private:
+#if defined(FABLE_RETAIL_CTHINGPHYSICAL_VALIDATEINITIALISATION) && !defined(FABLE_RETAIL_CREATURE_ONCREATE_PASS27)
+    // Add-only opt-in (row 0x00833A70): Ego_r.pdb / FableWin.pdb ?ValidateInitialisation@CThingPhysical@@IAE_NXZ (0x006A4D60), the declaration of the block below alone.
+protected:
+    bool ValidateInitialisation();
+private:
+#endif
 #ifdef FABLE_RETAIL_CREATURE_ONCREATE_PASS27
 public:
     void SetScale(float);

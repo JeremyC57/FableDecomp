@@ -76,5 +76,20 @@ private:
     long ExtraData1;                                                     // +0x18
     long ExtraData2;                                                     // +0x1c
 };
+#ifdef FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_CTOR_BODY
+// Opt-in (row 0x008954A0): the constructor body (retail 0x0084B010) visible but called out of line. Seeing that it does not keep the
+// address of the def pointer, VC7.1 releases the caller's CDefPointer in place (`dec dword ptr [ecx+4]`, 0x0089558F); a declaration
+// alone gives 286 v 274 bytes. Needs CThingCreatureBase complete and FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS. The home must be the same
+// pick-any body, landed together with the row.
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+inline CEventExpressionPerformedTo::CEventExpressionPerformedTo(CThingCreatureBase* performed_by, long duration_in_frames,
+    const CDefPointer<const CExpressionDef>& expression_def, long extra_data1, long extra_data2)
+    : PerformedBy(performed_by), PExpressionDef(expression_def), DurationInFrames(duration_in_frames), ExtraData1(extra_data1),
+      ExtraData2(extra_data2)
+{
+}
+#endif
 } // namespace NEntityEvents
 #endif

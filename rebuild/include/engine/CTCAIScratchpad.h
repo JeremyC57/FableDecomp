@@ -138,6 +138,10 @@ public: unsigned long IgnoringPhrase;
     unsigned long GetIgnoringPhrase() const { return IgnoringPhrase; }
 #endif
 public: C3DVector WanderCentrePoint;
+#ifdef FABLE_RETAIL_CTCAISCRATCHPAD_GETWANDERCENTREPOINT
+    // Add-only opt-in (row 0x0092C070): FableWin.pdb ?GetWanderCentrePoint@CTCAIScratchpad@@QBE?AVC3DVector@@XZ (by value), inline in retail (0x0092C11B copies it to a temporary).
+    C3DVector GetWanderCentrePoint() const { return WanderCentrePoint; }
+#endif
 public: float WanderMinDistance;
 public: float WanderMaxDistance;
 public: long GossipCounter;

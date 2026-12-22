@@ -11,8 +11,31 @@
 #endif
 #include "engine/CTCBase.h"
 class CCharString;
+#ifdef FABLE_RETAIL_CTCCHEST_MEMBERS
+#include "engine/CIntelligentPointer.h"
+// Add-only opt-in (rows 0x00750050 GetNumberOfKeysToUnlock / 0x00750540 Open): Ego_r.pdb COpenCloseHelper and the CTCChest members after the container base.
+class COpenCloseHelper {
+public:
+    void Open() { Opened = false; Closed = false; Opening = true; Closing = false; }   // ?Open@COpenCloseHelper@@QAEXXZ, inline in retail
+private:
+    bool Opened, Closed, Opening, Closing;                               // +0x00
+    float OpenCloseTransitionAmount, LastOpenCloseTransitionAmount;      // +0x04
+    float TotalTimeToOpen, TotalTimeToClose;                             // +0x0c
+};
+#pragma pack(push, 1)
+#endif
 class CTCChest : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_CTCCHEST_MEMBERS
+    long GetNumberOfKeysToUnlock(CCharString& key_name) const;           // 0x00750050 ?GetNumberOfKeysToUnlock@CTCChest@@QBEJAAVCCharString@@@Z
+    void SetPushableByHero(bool pushable);                               // 0x007502A0
+private:
+    unsigned char _pad_0x0c[0x1c - 0x0c];                                // +0x0c container base members (not modelled)
+    COpenCloseHelper ChestOpener;                                        // +0x1c
+    bool ChestOpen;                                                      // +0x30
+    CIntelligentPointer<CThing> POpenParticle;                           // +0x31
+public:
+#endif
     CCharString GetOpenAnimNameForCreature() const;                      // 0x00750240
     void Open();                                                         // 0x00750540
     void Close();                                                        // 0x007506C0
@@ -35,4 +58,7 @@ private:
 public:
 #endif // FABLE_RETAIL_CTCCHEST_VSLOTS2
 };
+#ifdef FABLE_RETAIL_CTCCHEST_MEMBERS
+#pragma pack(pop)
+#endif
 #endif

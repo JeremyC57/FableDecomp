@@ -57,10 +57,16 @@ private:
 // Both original PDB complete types: unary_function base, private UID word pair.
 class CMessageEventFilter_IsTargettedAtThing:public std::unary_function<CMessageEvent,bool> {
 public:
+#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL
+ // Opt-in (row 0x009226B0): the constructor declared only, for a TU that calls the strong home
+ // ??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z 0x006AF290 without emitting a pick-any copy of it.
+ CMessageEventFilter_IsTargettedAtThing(const CThing& thing);                                       // 0x006AF290
+#else
 #ifdef _MSC_VER
  __declspec(noinline)
 #endif
  CMessageEventFilter_IsTargettedAtThing(const CThing& thing):UID(thing.GetUniqueID()){}
+#endif
 #ifdef FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29
  bool operator()(const CMessageEvent& event)const;
 #else
@@ -83,6 +89,11 @@ public:
  // Opt-in (B3, row 0x00947E20): the constructor declared only, for a TU that calls the strong home
  // ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z 0x006AF2B0 without emitting a pick-any copy of it.
  CMessageEventFilter_IsOriginatedByThing(const CThing& thing);                                       // 0x006AF2B0
+#elif defined(FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_INLINE)
+ // Opt-in (row 0x009415B0 CAIStateGroup_KidPlayHopscotch::Cleanup): the same constructor (Ego_r.pdb 0x006C99A0
+ // ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z) without the noinline marker, for a TU whose retail bytes expand it in
+ // place (0x0094163A `mov ecx,[eax+18h]` .. 0x00941650). Same body, no layout change.
+ CMessageEventFilter_IsOriginatedByThing(const CThing& thing):UID(thing.GetUniqueID()){}
 #else
 #ifdef _MSC_VER
  __declspec(noinline)

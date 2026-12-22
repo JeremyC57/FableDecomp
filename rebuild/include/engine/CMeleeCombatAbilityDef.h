@@ -26,6 +26,11 @@ public:
     CHeroAbilityStatPackage StatsNeeded;
     long ComboMultiplierLowerBound;
     long ComboMultiplierUpperBound;
+#ifdef FABLE_RETAIL_CMELEECOMBATABILITYDEF_ISABILITYVALID
+    // Opt-in (row 0x00736590): Ego_r.pdb 0x0090EB90 + FableWin.pdb 0x02ADDD00 ?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z, out of line in
+    // retail (0x008E7040). Declaration only: no layout change.
+    bool IsAbilityValid(const class CThing& thing) const;
+#endif
 #ifdef FABLE_RETAIL_CMELEECOMBATABILITYDEF_ALLOC
 // Opt-in (agent DEF, 2026-12-06, row 0x004625E2 CMeleeCombatAbilityDef::Alloc): the static allocator ?Alloc@CMeleeCombatAbilityDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
 // Declaration only (elaborated `class`: needs no include); no layout change.

@@ -18,6 +18,40 @@
 class CMemoryAllocatorFixedSize : public CMemoryAllocatorBase {
 protected:
     class CMemoryAreaChunk;
+#ifdef FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CHUNKS
+    // Retail opt-in: the two nested records (Ego_r.pdb: CMemoryArea 4 bytes, CMemoryAreaChunk 24 bytes) and the protected chunk-list
+    // methods (Ego_r.pdb / FableWin.pdb, IAE / IBE). Declarations only; retail bodies 0x00A65E70 .. 0x00A66450.
+    class CMemoryArea {
+    public:
+        unsigned char AreaID;                    // +0x00
+        unsigned char NextAreaID;                // +0x01 (0xff: none)
+        unsigned char PreviousAreaID;            // +0x02
+        unsigned char AllocatorID;               // +0x03
+        // PDB names (FableWin.pdb, QAEXE@Z); inline in retail.
+        FABLE_FORCEINLINE void SetNextAreaID(unsigned char id) { NextAreaID = id; }
+        FABLE_FORCEINLINE void SetPreviousAreaID(unsigned char id) { PreviousAreaID = id; }
+        // Descriptive (from the landed 0x00A662A0): the neighbouring area, or null for id 0xff.
+        FABLE_FORCEINLINE CMemoryArea* GetNext(unsigned long size) { return NextAreaID != 255 ? (CMemoryArea*)((char*)this + (NextAreaID - AreaID) * size) : 0; }
+        FABLE_FORCEINLINE CMemoryArea* GetPrevious(unsigned long size) { return PreviousAreaID != 255 ? (CMemoryArea*)((char*)this + (PreviousAreaID - AreaID) * size) : 0; }
+    };
+    class CMemoryAreaChunk {
+    public:
+        void*             ThisChunkMem;          // +0x00
+        long              NoAllocatedAreas;      // +0x04
+        CMemoryAreaChunk* PNextChunk;            // +0x08
+        CMemoryAreaChunk* PPreviousChunk;        // +0x0c
+        CMemoryArea*      PFirstFreeArea;        // +0x10
+        CMemoryArea*      PFirstAllocatedArea;   // +0x14
+    };
+    void RemoveChunkFromList(CMemoryAreaChunk* chunk);            // 0x00A65E70
+    void InsertChunkAtListHead(CMemoryAreaChunk* chunk);          // 0x00A65EC0
+    void InsertChunkAtListTail(CMemoryAreaChunk* chunk);          // 0x00A65F00
+    unsigned long InternalAlloc(unsigned long size, void** mem);  // 0x00A65F40
+    void DeleteChunk(CMemoryAreaChunk* chunk);                    // 0x00A66160
+    CMemoryAreaChunk* CreateChunk(void* mem);                     // 0x00A661D0
+    void Validate(CMemoryAreaChunk* chunk);                       // 0x00A66260
+    CMemoryAreaChunk* NewChunk();                                 // 0x00A663D0
+#endif
     CMemoryAreaChunk* PFirstChunk;               // +0xc1c
     CMemoryAreaChunk* PLastChunk;                // +0xc20
     CMemoryAreaChunk* PCurrentAllocatorChunk;    // +0xc24
@@ -49,7 +83,7 @@ public:
     virtual unsigned long GetAllAllocatedAreas(void**,unsigned long);
     virtual float GetFragmentation();
 };
-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorFixedSize) == 0xc4c);
+FABLE_STATIC_ASSERT_AT(52, sizeof(CMemoryAllocatorFixedSize) == 0xc4c);
 #else
 struct CMemoryAreaChunk;
 
@@ -845,20 +879,20 @@ struct CMemoryAllocatorFixedSize {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorFixedSize) == 0xc4c);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, PFirstChunk) == 0xc1c);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, PLastChunk) == 0xc20);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, PCurrentAllocatorChunk) == 0xc24);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, AreaSize) == 0xc28);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, StatAreaSize) == 0xc2c);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, ChunkHeaderSize) == 0xc30);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, NoAreasPerChunk) == 0xc34);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, ChunkSize) == 0xc38);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, Flags) == 0xc3c);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, InternalFlags) == 0xc40);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, ExtraMemUsedByOS) == 0xc44);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorFixedSize, NoEmptyChunks) == 0xc48);
+FABLE_STATIC_ASSERT_AT(848, sizeof(CMemoryAllocatorFixedSize) == 0xc4c);
+FABLE_STATIC_ASSERT_AT(849, offsetof(CMemoryAllocatorFixedSize, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(850, offsetof(CMemoryAllocatorFixedSize, PFirstChunk) == 0xc1c);
+FABLE_STATIC_ASSERT_AT(851, offsetof(CMemoryAllocatorFixedSize, PLastChunk) == 0xc20);
+FABLE_STATIC_ASSERT_AT(852, offsetof(CMemoryAllocatorFixedSize, PCurrentAllocatorChunk) == 0xc24);
+FABLE_STATIC_ASSERT_AT(853, offsetof(CMemoryAllocatorFixedSize, AreaSize) == 0xc28);
+FABLE_STATIC_ASSERT_AT(854, offsetof(CMemoryAllocatorFixedSize, StatAreaSize) == 0xc2c);
+FABLE_STATIC_ASSERT_AT(855, offsetof(CMemoryAllocatorFixedSize, ChunkHeaderSize) == 0xc30);
+FABLE_STATIC_ASSERT_AT(856, offsetof(CMemoryAllocatorFixedSize, NoAreasPerChunk) == 0xc34);
+FABLE_STATIC_ASSERT_AT(857, offsetof(CMemoryAllocatorFixedSize, ChunkSize) == 0xc38);
+FABLE_STATIC_ASSERT_AT(858, offsetof(CMemoryAllocatorFixedSize, Flags) == 0xc3c);
+FABLE_STATIC_ASSERT_AT(859, offsetof(CMemoryAllocatorFixedSize, InternalFlags) == 0xc40);
+FABLE_STATIC_ASSERT_AT(860, offsetof(CMemoryAllocatorFixedSize, ExtraMemUsedByOS) == 0xc44);
+FABLE_STATIC_ASSERT_AT(861, offsetof(CMemoryAllocatorFixedSize, NoEmptyChunks) == 0xc48);
 
 #endif // FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
 #endif // FABLE_ENGINE_CMEMORYALLOCATORFIXEDSIZE_H

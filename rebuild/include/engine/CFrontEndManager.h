@@ -76,6 +76,14 @@ protected:
  CWideString GenerateAboutMessage() const;                                                               // 0x00594FDB
  void LoadProfile(const CWideString&);                                                                   // 0x0059899A
 #endif
+#ifdef FABLE_RETAIL_CFRONTENDMANAGER_DOPRESSSTART
+ // Opt-in (row 0x00599D5C): Ego_r.pdb / FableWin.pdb ?GotoNewProfileScreen@CFrontEndManager@NUISystem@@IAEXXZ,
+ // ?GotoProfileMenu@CFrontEndManager@NUISystem@@IAEXXZ and ?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ (protected). Declarations only.
+protected:
+ void GotoNewProfileScreen();                                                                            // 0x00595845
+ void GotoProfileMenu();                                                                                 // 0x00597B20
+ void DoPressStart();                                                                                    // 0x00599D5C
+#endif
 protected:
  CWideString MediaPlayerErrorString;
  std::list<CActionParam*> UIActionParams;

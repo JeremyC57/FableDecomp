@@ -20,6 +20,10 @@ enum EMaterialMapType;
 class C3DMeshFileMapChunk : public CChunkedFileSuperChunk {
 public:
     C3DMeshFileMapChunk();
+#ifdef FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE
+    // Opt-in (rows 0x00AC0E50 / 0x00AC0EE0): FableWin.pdb ?GetStaticChunkType@C3DMeshFileMapChunk@@SIPBDXZ, inline; literal 0x0129EDD4.
+    static const char* FABLE_FASTCALL GetStaticChunkType() { return "MMAP"; }
+#endif
 #ifdef FABLE_RETAIL_C3DMESHFILEMAPCHUNK_TYPE_CTOR
     // NF192 opt-in (2026-11-20, q4362, row 0x00AC0C00): Ego_r.pdb 0x00C3C940 / FableWin.pdb 0x0347D2D0 ??0C3DMeshFileMapChunk@@QAE@W4EMaterialMapType@@@Z,
     // inline in retail CreateMap 0x00AC0C00: the "MMAP" super-chunk base (0x00AA8360), vptr 0x0129EE34, MapType +0x2C, then the two

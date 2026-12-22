@@ -23,6 +23,12 @@ public:
     // Nested opt-in (chunk Q25, row 0x009658B0): Ego_r.pdb / FableWin.pdb ?Update@CAIStateGroup_RecoverStealableItem@@UAEXXZ.
     virtual void Update();                                               // 0x009658B0
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_FINDPSTEALABLEITEM
+private:
+    // Nested opt-in (row 0x00965210): Ego_r.pdb / FableWin.pdb
+    // ?FindPStealableItemOutsideTargetPointRange@CAIStateGroup_RecoverStealableItem@@ABEPAVCThing@@ABVC3DVector@@M@Z. Declaration only.
+    CThing* FindPStealableItemOutsideTargetPointRange(const C3DVector& target_point, float range) const;   // 0x00965210
+#endif
 protected:
     CIntelligentPointer<CThing> PStealableItem;                          // +0x14
     CIntelligentPointer<const CThing> PTargetPoint;                      // +0x1c

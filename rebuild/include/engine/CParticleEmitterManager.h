@@ -77,6 +77,11 @@ public:
  // as the landed CPSCRenderSprite ctor 0x00AFB7C0 spells it). No layout change.
  const long GetDefaultAlignmentMode()const{return 0;}
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATEEMITTERS
+ // Opt-in (rows 0x00AEB600 / 0x00AEB6D0): Ego_r.pdb / FableWin.pdb public members. Declarations only.
+ CParticleEmitter* CreateInterpolatedEmitter(const CParticleEmitter* from,const CParticleEmitter* to,float interpolate,const C3DVector& position,const CRightHandedSet& orientation); // 0x00AEB600
+ CParticleEmitter* CreateEmitter(long handle,const C3DVector& position,bool start,const CRightHandedSet& orientation);   // 0x00AEB6D0
+#endif
 #ifdef FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATE2D
  // Opt-in (chunk Q28, row 0x00AEB790): Ego_r.pdb / FableWin.pdb ?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@
  // QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z. Declaration only.

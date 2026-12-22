@@ -178,6 +178,12 @@ public:
     // [esi+10h],1`). Body only, no layout change.
     bool IsImmuneToAttack() const { return ImmuneToAttack; }
 #endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_ONCREATE
+    // Add-only opt-in (row 0x00833A70): Ego_r.pdb / FableWin.pdb ?OnCreate@CThingAICreature@@MAE_NXZ, the CThingCreatureBase override. Declaration only.
+protected:
+    virtual bool OnCreate();
+public:
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_INITFROMDEF
     // Nested opt-in (agentNF12, 2026-11-11, row 0x008338D0): Ego_r.pdb / FableWin.pdb ?InitialiseFromDef@CThingAICreature@@IAEXXZ (protected)
     // and ?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ (retail 0x00830DD0, out of line). Needs FABLE_RETAIL_CTHINGAICREATURE_LEVELSCRIPT

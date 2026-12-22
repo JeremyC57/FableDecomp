@@ -27,6 +27,11 @@ public:
 // native 005BA48A owner's size/frame settings. A row-head optimization follows the include.
 #pragma optimize("s", on)
 #pragma optimize("y", off)
+#ifdef FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
+// Opt-in (rows 0x0070A490 0x0071FF00 0x00720610 0x00720CB0 0x00721A50): with _COPY_OWNER_PASS26, the same visible body kept as a call.
+// Retail calls 0x005BA48A from these /O2 functions while using what the body leaves alone (registers, the argument's memory).
+__declspec(noinline)
+#endif
 inline CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& other)
     : TextureIndex(other.TextureIndex), BlendType(other.BlendType),
       DiffuseColour(other.DiffuseColour), SpecularColour(other.SpecularColour)

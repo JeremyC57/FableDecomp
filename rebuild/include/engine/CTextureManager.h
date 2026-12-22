@@ -40,6 +40,10 @@ class CManagedTexture;class CManagedTextureData;class CManagedTextureOwner;class
 class CPreallocTexturePool {
 public:
     CManagedTextureData* Allocate();                                     // 0x00A69830
+#ifdef FABLE_RETAIL_CTEXTUREMANAGER_POOL_INITIALISE
+    // Opt-in (row 0x00A6AAA0 CTextureManager::Initialise): both PDBs' initialiser (0x00A6A540). Declaration only.
+    void Initialise(unsigned long pool_index, unsigned long max_size, unsigned long count);
+#endif
     unsigned char _pad_0x00[0x3c];                                       // +0x00 (unnamed in the PDB extract)
     unsigned long Count;                                                 // +0x3c
     unsigned long MaxSize;                                               // +0x40

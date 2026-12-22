@@ -11,5 +11,9 @@ public:
 #endif
  virtual void Initialise();
  virtual void FinishAction();
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLGROUNDPOUND_PERFORMACTION
+    // Opt-in (row 0x008C6B20): both PDBs' ?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ. Overrides the base slot; no layout change.
+ virtual void PerformAction();
+#endif
 };
 #endif

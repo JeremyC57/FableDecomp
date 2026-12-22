@@ -40,6 +40,10 @@ public:
 #endif
 private:
     void PlayAnimation(const CAnimInit& init, long priority);            // 0x007F8DC0
+#ifdef FABLE_RETAIL_CTCANIMATINGOBJECT_CLEARQUEUEDANIMS
+    // Opt-in (row 0x007F90B0): FableWin.pdb ?ClearQueuedAnims@CTCAnimatingObject@@AAEXXZ, out of line in retail at 0x007F8BE0. Declaration only.
+    void ClearQueuedAnims();
+#endif
     bool                 Animating;                                      // +0x0c
     long                 CurrentAnimationPriority;                       // +0x10
     std::list<CAnimInit> QueuedAnims;                                    // +0x14

@@ -29,6 +29,12 @@ FABLE_STATIC_ASSERT_AT(2001, sizeof(CAIStateGroup_RangedCombatUsePreferredFirePo
 class CThing;class CThingCreatureBase;
 class CAIStateGroup_RangedCombatUsePreferredFirePoint:public CAIStateGroupBase {
 protected:void GetFirePointList(std::vector<CThing*>&);
+#ifdef FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_ISRUNNABLE
+ // Opt-in (row 0x0095D590): Ego_r.pdb ?IsRunnable@..@@UAE_NXZ (vtable slot 11) and ?CanUseRangedCombat@..@@IAE_NXZ. Declarations only.
+ bool CanUseRangedCombat();                                          // 0x0095D310
+public:
+ virtual bool IsRunnable();                                          // 0x0095D590
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_STILLRUNNABLE
  // Nested opt-in (chunk Q8, row 0x0095D0E0): Ego_r.pdb ?IsStillRunnable@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ
  // (protected, non-virtual), out of line at retail 0x0095D0E0. Declaration only: no layout change.

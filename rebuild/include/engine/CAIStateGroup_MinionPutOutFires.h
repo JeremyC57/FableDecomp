@@ -10,6 +10,11 @@ class CAIStateGroup_MinionPutOutFires : public CAIStateGroupBase {
 #ifdef FABLE_RETAIL_GOTOWELL_PASS29
     bool GoToWell();
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONPUTOUTFIRES_ISRUNNABLE
+    // Opt-in: vtable-slot-11 override ?IsRunnable@CAIStateGroup_MinionPutOutFires@@UAE_NXZ (Ego_r.pdb + FableWin.pdb). Declaration only.
+public: virtual bool IsRunnable();                                       // 0x00935AD0
+private:
+#endif
     CIntelligentPointer<CThingBuilding> PBuildingOnFire;
 #ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONPUTOUTFIRES_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x009020B4 CAIStateGroup_MinionPutOutFires::Alloc, which tail-jumps to it): the out-of-line

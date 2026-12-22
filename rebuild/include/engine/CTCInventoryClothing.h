@@ -126,6 +126,10 @@ public:
     // (public, Ego_r donor 0x005609A0). Declaration only.
     void RefreshDescriptions();                                                             // 0x005B690B
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_SETASWEARING
+    // Per-TU opt-in (row 0x005B413D): Ego_r.pdb / FableWin.pdb ?SetAsWearing@CTCInventoryClothing@@QAEXABVCCharString@@@Z. Declaration only.
+    void SetAsWearing(const CCharString& def_name);                                         // 0x005B413D
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_SELECT
     // Per-TU opt-in (chunk 1003, row 0x005B48A2): the CTCInventoryBase slot-33 override, vtable 0x0124356C slot 33 = 0x005B48A2, Ego_r.pdb /
     // FableWin.pdb ?OnItemSelected@CTCInventoryClothing@@UAEXJAA_N@Z (Ego_r donor 0x0056017E), and its callee

@@ -19,6 +19,9 @@
 class CCreatureAction_BriarRoseShotFarOutof : public CCombatActionBase {
 public:
     CCreatureAction_BriarRoseShotFarOutof(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008C39A0
+#ifdef FABLE_RETAIL_CCREATUREACTION_BRIARROSESHOTFAROUTOF_PERFORMACTION
+    virtual void PerformAction();                                        // add-only opt-in: slot 3 0x008C0900 ?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ
+#endif
 protected:
     CIntelligentPointer<CThing> PShot;                                   // +0x114
 };
@@ -43,8 +46,8 @@ public:
     unsigned char PShot[0x8];                                // +0x114 CIntelligentPointer<CThing>
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BriarRoseShotFarOutof) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BriarRoseShotFarOutof, PShot) == 0x114);
+FABLE_STATIC_ASSERT_AT(46, sizeof(CCreatureAction_BriarRoseShotFarOutof) == 0x11c);
+FABLE_STATIC_ASSERT_AT(47, offsetof(CCreatureAction_BriarRoseShotFarOutof, PShot) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BriarRoseShotFarOutof {

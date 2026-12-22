@@ -36,7 +36,9 @@ public:
  // it with no CTCNoiseDef vtable store, down to ~CDefPointeeBase's store of 0x01230BA0 and the ~CResource 0x009FC550 call. Only
  // FableWin.pdb (debug) has ??1CTCNoiseDef@@UAE@XZ; Ego_r.pdb inlines it. Without this macro the landed includers keep the declaration.
 #endif
+#ifndef FABLE_RETAIL_CTCNOISEDEF_IMPLICIT_ASSIGN   // add-only opt-in (row 0x007498E0): the implicit member-wise assignment, expanded by CTCNoise::OnCreate
  CTCNoiseDef & operator=(const CTCNoiseDef & p0);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CTCNoiseDef)==52);
 #endif

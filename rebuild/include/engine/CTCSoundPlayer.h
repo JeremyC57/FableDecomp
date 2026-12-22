@@ -45,6 +45,10 @@ public: CTCSoundPlayer(CThing&);
 #ifdef FABLE_RETAIL_CTCBERSERK_INITABILITY_PASS29
 public: void SetExtraTag(const CCharString& tag) { ExtraTag = tag; }
 #endif
+#ifdef FABLE_RETAIL_CTCSOUNDPLAYER_PLAYUNATTACHEDSAMPLE
+    // Add-only opt-in (rows 0x007C04A0 / 0x008C1F70): Ego_r.pdb / FableWin.pdb ?PlayUnattachedSample@CTCSoundPlayer@@QAEKJABVCSoundInit@@_N1@Z. Declaration only.
+    unsigned long PlayUnattachedSample(long sample, const class CSoundInit& init, bool loop, bool p3);   // 0x0066ACE0
+#endif
     unsigned long PlayAttachedCriteria(const CCharString&,bool,bool,bool,long);
 #ifdef FABLE_RETAIL_CTCSOUNDPLAYER_PLAYATTACHEDSOUNDEVENT
     // Retail opt-in (hand3c3, row 0x0078A690 CTCHeroRangedAttacks::FrameUpdate): ?PlayAttachedSoundEvent@CTCSoundPlayer@@QAEKABVCCharString@@_N11@Z
@@ -85,6 +89,10 @@ public: void SetExtraTag(const CCharString& tag) { ExtraTag = tag; }
     // Overlay opt-in (wfD4, row 0x006D1E30): Ego_r.pdb 0x00574450 ?SetSpecificSampleVolume@CTCSoundPlayer@@QAEXKM@Z, out of line in retail at
     // 0x0066AFF0 (reloc_bindings; the SetSpecificSamplePitch 0x0066AFA0 twin). Declaration only.
     void SetSpecificSampleVolume(unsigned long sampleID, float volume);  // 0x0066AFF0
+#endif
+#ifdef FABLE_RETAIL_CTCSOUNDPLAYER_ONINITIALACTIVATE
+    // Add-only opt-in (row 0x0066B040): Ego_r.pdb / FableWin.pdb ?OnInitialActivate@CTCSoundPlayer@@UAEXXZ, the CTCBase slot-6 override. Declaration only.
+    virtual void OnInitialActivate();                                    // 0x0066B040
 #endif
 #ifdef FABLE_RETAIL_CTCSOUNDPLAYER_VOICENAME
     // Opt-in (chunk 765, row 0x0066A9D0): Ego_r.pdb / FableWin.pdb ?SetVoiceName@CTCSoundPlayer@@QAEXABVCCharString@@@Z (VoiceName +0x14).

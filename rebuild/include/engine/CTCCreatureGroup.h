@@ -10,7 +10,13 @@
 class CThingMarker;class CThingVillage;class CThingAICreature;class CGroupMemberData;class C3DVector;class CTCCreatureGroupBoastingCrowd;
 class CTCCreatureGroup:public CTCBase {
 public:
+#ifdef FABLE_RETAIL_CTCCREATUREGROUP_STATGETINTERFACETYPE_INLINE
+ // Opt-in (row 0x00934920 CAIStateGroup_MinionKidGroupTag::IsRunnable): the constant accessor with its body (retail folds the id
+ // into the component lookups). No layout change.
+ static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_CREATURE_GROUP;}
+#else
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType();
+#endif
  virtual ETCInterfaceType GetInterfaceType()const;
  static CTCBase* FABLE_FASTCALL Alloc(CThing&);
  static CCharString FABLE_FASTCALL StatGetClassTypeName();
@@ -48,7 +54,7 @@ public:
 #endif
  CTCCreatureGroup& operator=(const CTCCreatureGroup&);
 };
-FABLE_STATIC_ASSERT(sizeof(CTCCreatureGroup)==36);
+FABLE_STATIC_ASSERT_AT(51, sizeof(CTCCreatureGroup)==36);
 #else
 // Retail opt-in (Codex pass18): Ego_r type record has MemberCount+0c,
 // ActiveMemberCount+10, ShutdownOnEmpty+14, Members+18. Original map occupies

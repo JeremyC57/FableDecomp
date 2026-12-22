@@ -21,6 +21,11 @@ class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BalverineDropInFromSky : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEDROPINFROMSKY_CTORS
+    // Opt-in (row 0x008CCD70): the two ctors of both PDBs. Both retail bodies store this class's vtable 0x0128390C. Declarations only.
+    CCreatureAction_BalverineDropInFromSky(CThingCreatureBase& creature);                    // 0x008CCBD0
+    CCreatureAction_BalverineDropInFromSky(CThingCreatureBase& creature, CThing& target);    // 0x008CCC10
+#endif
     virtual void FinishAction();                                          // slot 4 0x008CCB00 ?FinishAction@CCreatureAction_BalverineDropInFromSky@@UAEXXZ
     virtual long GetAnimDelayTime() const;                                // slot 6 0x008CD1F0 ?GetAnimDelayTime@CCreatureAction_BalverineDropInFromSky@@UBEJXZ
     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x008CD1E0 ?GetAnimationTransitionInTime@CCreatureAction_BalverineDropInFromSky@@UBEJXZ
@@ -31,7 +36,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BalverineDropInFromSky) == 0x114);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CCreatureAction_BalverineDropInFromSky) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BalverineDropInFromSky {

@@ -48,6 +48,13 @@ public:
 private:
     bool InformRelevantThingsOfDeed(long handle, CThingAICreature* creature, EOpinionPostDeedType postType,
                                     const CFaction* faction, bool b1);                                          // 0x006C6040
+#ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DECRIMINALISE
+    // Opt-in (row 0x006C59A0): Ego_r.pdb 0x006FCE50 / FableWin.pdb 0x01F28F60 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z (public).
+    // Declaration only: no layout change.
+public:
+    void Decriminalise(long handle);                                     // 0x006C59A0
+private:
+#endif
 #ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_CRIMES
     // e10 opt-in (row 0x0065CB6B CTCVillage::ReportCrime): Ego_r.pdb ?SetVillageForCrimes@CTCHeroOpinionDeedLog@@QAEXAAVCThing@@@Z (0x006C55E0),
     // ?SetCrimeDeedReportedToVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z (0x006C5A50), ?FindCriminalDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@PBVCThing@@@Z

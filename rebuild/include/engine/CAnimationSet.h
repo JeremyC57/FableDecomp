@@ -17,8 +17,17 @@ class CAnimFilterBase;
 // pairs; retail 0x10 bytes: CArray + compare + dirty). Needs the complete CAnimationEntry (engine/CAnimationEntry.h) first.
 #include "engine/CVectorMap.h"
 #endif
+#ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
+#include "engine/CDefString.h"
+class CMemoryDataInputStream;
+#endif
 class CAnimationSet {
 public:
+#ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
+    // Opt-in (row 0x005DD440): Ego_r.pdb / FableWin.pdb ?TransferBinaryIn@CAnimationSet@@QAEXAAVCMemoryDataInputStream@@@Z. With it
+    // DefaultGroup has its Ego_r.pdb type CDefString (same 4 bytes at +0x1C). Declaration only.
+    void TransferBinaryIn(CMemoryDataInputStream&);          // 0x005DD440
+#endif
 #ifdef FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
     bool AnimExists(const CCharString&,const CAnimFilterBase&)const;
 #endif
@@ -57,7 +66,11 @@ public:
     long          DefaultFlags;                              // +0x10
     long          DefaultTransitionTime;                     // +0x14
     long          DefaultDelay;                              // +0x18
+#ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
+    CDefString    DefaultGroup;                              // +0x1c
+#else
     unsigned char DefaultGroup[0x4];                         // +0x1c CDefString
+#endif
 };
 FABLE_STATIC_ASSERT_AT(56, sizeof(CAnimationSet) == 0x20);
 #endif // FABLE_ENGINE_CANIMATIONSET_H

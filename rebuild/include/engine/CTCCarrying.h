@@ -13,6 +13,10 @@
 class CThing;
 class CTCCarrying : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_CTCCARRYING_ONCREATE
+    // Add-only opt-in (row 0x006A2540): Ego_r.pdb / FableWin.pdb ?OnCreate@CTCCarrying@@UAEXXZ, the CTCBase slot-4 override. Declaration only.
+    virtual void OnCreate();                                             // 0x006A2540
+#endif
 #ifdef FABLE_RETAIL_POWERUP_SWORD_FIXTURE_PASS27
     CTCCarrying(CThing& thing);
 #endif
@@ -111,6 +115,14 @@ public:
     // ?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z, retail 0x006A2220 (const, the
     // STLport vector by reference). Declaration only; needs std::vector (stlport/fable_containers.h) before this header.
     void GetAllCarriedThings(std::vector<CThing*>& things) const;   // 0x006A2220
+#endif
+#ifdef FABLE_RETAIL_CTCCARRYING_RESETBYPASSFILTER
+    // Opt-in: Ego_r.pdb ?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXXZ (public). Declaration only.
+    void ResetAllCarriedThingsAsBypassFilter();              // 0x006A23E0
+#endif
+#ifdef FABLE_RETAIL_CTCCARRYING_ONSETINLIMBO
+    // Opt-in: Ego_r.pdb ?OnSetInLimbo@CTCCarrying@@UAEX_N@Z (overrides CTCBase slot 16). Declaration only.
+    virtual void OnSetInLimbo(bool in_limbo);                // 0x006A2370
 #endif
 #ifdef FABLE_RETAIL_CTCCARRYING_INTERPOLATEDPOS
     // Retail opt-in (agentC32, row 0x006A1A00): Ego_r.pdb 0x006C61A0 / FableWin.pdb 0x02216AF0

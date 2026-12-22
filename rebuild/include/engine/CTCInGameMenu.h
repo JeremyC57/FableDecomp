@@ -105,6 +105,10 @@ public:
 #endif
 private:
     void AddRegionAndTimeInfo(const CWideString&);                   // 0x0047F58B
+#ifdef FABLE_RETAIL_CTCINGAMEMENU_PEEKGUIDEF
+    // Opt-in (row 0x0047D5A3): Ego_r.pdb / FableWin.pdb ?PeekGuiDef@CTCInGameMenu@@ABEABVCPlayerGuiDef@@XZ (private). Declaration only.
+    const class CPlayerGuiDef& PeekGuiDef() const;                   // 0x0047D5A3
+#endif
     bool          InGameMenuOpen;                                    // +0x0c
 #ifdef FABLE_RETAIL_CTCINGAMEMENU_SAVELOAD
 #if defined(FABLE_RETAIL_CTCINGAMEMENU_OPENMENU) || defined(FABLE_RETAIL_CTCINGAMEMENU_SAVEGAME)

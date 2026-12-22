@@ -113,6 +113,13 @@ public:
  void Update();
 #endif
  void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_SHOULDSPAWN
+ // Opt-in (rows 0x00AEB600 / 0x00AEB6D0): PDB ?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z. Declaration only.
+ bool ShouldSpawn(const C3DVector& position) const;                    // 0x00AECF90
+#ifndef FABLE_RETAIL_EMITTER_CAMERA_ATTACHMENT_PASS29
+ void SetPosition(const C3DPositionInterpolator& position);            // 0x00AEDDC0 (opt-in above declares it otherwise)
+#endif
+#endif
 #ifdef FABLE_RETAIL_CPARTICLEEMITTER_CREATE2D
  // Opt-in (chunk Q28, row 0x00AEB790 CParticleEmitterManager::Create2DEmitter): Ego_r.pdb / FableWin.pdb
  // ?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ (inline in retail: the Emitter2D bit, `mov dx,[eax+40h] ; shr edx,0Bh ;

@@ -139,6 +139,42 @@ protected:
  }
 #elif defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_CALLER_PASS30) || defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_DECL_PASS30) || defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_ATTRACTORS)
  template<class T> FABLE_FORCE_SCAN_NOINLINE void UpdateScan(CPhysicsCollisionPointsObject& phys_obj,T& collision_objects,const C3DVector& origin,long test_type,float scale);
+#elif defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_WORLDMAP_SCAN_BODY)
+ // Opt-in (rows 0x008FC430 / 0x008FAC30 / 0x008FADB0): the retail body of ??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAE...
+ // (the landed 0x008FC430 text): one shared body, so the instance row and both callers emit the same pick-any copy.
+ template<class T> FABLE_FORCE_SCAN_NOINLINE void UpdateScan(CPhysicsCollisionPointsObject& points,T& container,const C3DVector& centre,long flags,float radius) {
+    unsigned long frame = CWorld::GetFrame();
+    long density = points.ScanDensity;
+    long step = frame % density;
+    TriggerFrame = frame;
+    float phase = (float)step / density;
+    if (TriggerFrame < frame + points.ScanDensity)
+    {
+        for (float theta = points.StartTheta; theta <= DELTA_NOTIONAL_ZERO + 0.5f; theta += points.DeltaTheta)
+        {
+            long count = (long)((1.0f - (theta - 0.25f) * (theta - 0.25f) * 14.3f) * points.ScanDensity);
+            if (frame % (points.ScanDensity / count) != 0)
+                continue;
+            std::list<std::pair<float, std::list<C3DVector> > >::iterator it = points.SmartPointList.begin();
+            bool found = false;
+            while (it != points.SmartPointList.end() && !found)
+            {
+                float ringTheta = (*it++).first;
+                if (ringTheta > theta - DELTA_NOTIONAL_ZERO && ringTheta < DELTA_NOTIONAL_ZERO + theta)
+                    found = true;
+            }
+            --it;
+            std::list<C3DVector>& ring = (*it).second;
+            if (ring.size() == (unsigned long)count)
+                ring.pop_front();
+            // the parentheses fix c2's scheduling region (see the row 0x008FC430)
+            C3DVector end = centre + UnitSet[2] * radius * ((cos(phase * 6.2831854820251465))) * (sin(theta * 6.2831854820251465))
+                                   + UnitSet[1] * radius * (sin(phase * 6.2831854820251465)) * (sin(theta * 6.2831854820251465))
+                                   + UnitSet[3] * radius * ((cos(theta * 6.2831854820251465)));
+            ring.push_back(end);
+        }
+    }
+ }
 #else
  template<class T> FABLE_FORCE_SCAN_NOINLINE void UpdateScan(CPhysicsCollisionPointsObject& phys_obj,T& collision_objects,const C3DVector& origin,long test_type,float scale) {
   unsigned long wf=GetCameraManager().GetWorld().GetFrame();

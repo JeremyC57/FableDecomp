@@ -172,6 +172,11 @@ public:
     // that read.
     long GetHUDAssignedAbilityLevel() const { return CurrentAssignedAbilityLevel; }
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_HUDEXPRESSIONLEVEL
+    // Opt-in (row 0x00657D90 CDrawAbilityButtonsPC::DrawExpressionList): FableWin.pdb 0x02112D20
+    // ?GetHUDAssignedExpressionLevel@CTCInventoryAbilities@@QBEJXZ (no Ego_r.pdb copy), inline in retail (reads CurrentAssignedExpressionLevel +0x1B8).
+    long GetHUDAssignedExpressionLevel() const { return CurrentAssignedExpressionLevel; }
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_ITEMLISTS
     // Opt-in (chunk 1008): the expression item-list builders, FableWin.pdb spellings (out of line in retail):
     // ?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@...@std@@PAVCList@NUISystem@@PAVCComponent@5@
@@ -212,6 +217,12 @@ public:
     // ?UpgradeAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z (public), out of line at 0x005EEEE6 (the landed 0x005747A3 binding).
     // Declaration only.
     void UpgradeAbility(EHeroAbility ability);                          // 0x005EEEE6
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_FORCELEVEL
+    // Opt-in: Ego_r.pdb + FableWin.pdb ?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z and
+    // ?UpdateWillMorph@CTCInventoryAbilities@@QAEXXZ (public). Declarations only.
+    void ForceAbilityLevelTo(EHeroAbility ability, long level);         // 0x005EEF84
+    void UpdateWillMorph();                                             // 0x005EE887
 #endif
 #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_SETLEVEL
     // Opt-in (chunk 1005, row 0x00576C4F UndoBuyAbility): Ego_r.pdb ?SetAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z,

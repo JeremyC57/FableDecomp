@@ -979,4 +979,30 @@ bool CThingSearchTools::GetPFirstThingInRoughArea(const C2DBoxI& area,const Filt
     return false;
 }
 #endif
+#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_HASTC_AICREATURE_SIZE_BODY
+// Opt-in (row 0x0090C1A0 CAIStateGroup_MinionGuardFollowPlayer::IsRunnable). Fidelity: scaffolding, not retail. The caller must see the
+// GetPBestThing<CThingFilter_HasTC,CThingCompare_Nearest,CThingAICreature> body (it loads the comparator's three words before storing
+// them, 0x0090C251; declared only, DIFFER(293v293)), and retail kept the copy of a size-optimised TU with an ebp frame, the landed owner
+// row 0x0065F744. Same body as the BESTTHING_BODY_NULLTEST template, compiled under the owner's pragmas (precedent:
+// FABLE_RETAIL_CTHINGCOMPARE_NEAREST_AICREATURE_SIZE_BODY, engine/CThingCompare_Nearest.h, which the includer needs too).
+// Include after engine/CThingFilter_HasTC.h, engine/CThingCompare_Nearest.h and engine/CThingAICreature.h.
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+template<> inline __declspec(noinline) bool CThingSearchTools::GetPBestThing(const CThingFilter_HasTC& filter,const CThingCompare_Nearest& compare,CThingAICreature** out) const {
+    CThingAICreature* best=0;
+    const std::list<CClass*>& things=PeekClassList();
+    for(std::list<CClass*>::const_iterator it=things.begin();it!=things.end();++it) {
+        CThingAICreature* thing=static_cast<CThingAICreature*>(*it);
+        unsigned long mask=CThingAICreature::StatGetTypeFlags();
+        if(thing->IsIncludedInThingScans() && (thing->GetTypeFlags()&mask)==mask) {
+            CThingAICreature* tthing=static_cast<CThingAICreature*>(*it);
+            if(tthing && filter(*tthing))
+                best=compare(best,tthing);
+        }
+    }
+    *out=best;
+    return best!=0;
+}
+#pragma optimize("", on)
+#endif
 #endif // FABLE_ENGINE_CTHINGSEARCHTOOLS_H

@@ -11,6 +11,10 @@ class CAIStateGroup_TavernKeeper:public CAIStateGroupBase {
 public:
  bool GetPaymentFinishedMessage();
  bool GetPaymentCancelledMessage();
+#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_GETPAYMENTREQUEST
+ // Opt-in: Ego_r.pdb / FableWin.pdb ?GetPaymentRequest@CAIStateGroup_TavernKeeper@@QAE_NXZ, public, out of line. Declaration only.
+ bool GetPaymentRequest();                                    // 0x009683A0
+#endif
 #ifdef FABLE_RETAIL_TAVERN_FILL_JUG_PASS30
  bool FillJug();
 #endif

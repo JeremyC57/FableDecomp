@@ -21,6 +21,10 @@ private:
     unsigned char PlayerStart; // +d4, original sole trailing member; native totald8
     unsigned char _pad_0xd5[3];
 public: static CClass* __fastcall Alloc();
+#ifdef FABLE_RETAIL_CTHINGHOLYSITE_ISPLAYERSTART
+    // Opt-in (row 0x0048D5C0): FableWin.pdb 0x01AD91B0 ?IsPlayerStart@CThingHolySite@@QBE_NXZ, expanded in retail (`mov cl,[eax+0D4h] ; test cl,cl`).
+    bool IsPlayerStart() const { return PlayerStart != 0; }
+#endif
 #ifdef FABLE_RETAIL_CTHINGHOLYSITE_DEFINITION
     // Retail opt-in (agentNF9, rows 0x0083BAB0 / 0x0083BB40 / 0x0083BBA0). Spellings: Ego_r.pdb / FableWin.pdb `@CThingHolySite@@`;
     // CThingHolySite vtable 0x012452DC slot 3 SerialiseGameState 0x0083BB40, slot 4 ConstructFromLevelScript 0x0083BBA0 (the catalog's

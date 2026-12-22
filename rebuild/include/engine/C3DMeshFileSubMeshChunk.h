@@ -10,6 +10,13 @@
 #include "fable_string.h"
 class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk {
 public:
+#ifdef FABLE_RETAIL_C3DMESHFILESUBMESHCHUNK_COUNTS
+    // Opt-in (rows 0x00A9B460 / 0x00A9B550): both PDBs ?CountVertices@..@@QBEKXZ / ?CountTriangles@..@@QBEKXZ, and the chunk type literal
+    // GetStaticChunkType() of the landed home row 0x00A9B030 (inline, "SUBM" at 0x0129E06C). No layout change.
+    unsigned long CountVertices() const;                                     // 0x00ABC080
+    unsigned long CountTriangles() const;                                    // 0x00ABC1B0
+    static const char* __fastcall GetStaticChunkType() { return "SUBM"; }
+#endif
 #ifdef FABLE_RETAIL_QUADRIC_MESH_CTOR_PASS30
     CCountedPointer<class C3DMeshFileBoneChunk> FindFirstBone();
     CCountedPointer<class C3DMeshFileBoneChunk> FindNextBone(const CCountedPointer<const class C3DMeshFileBoneChunk>&);

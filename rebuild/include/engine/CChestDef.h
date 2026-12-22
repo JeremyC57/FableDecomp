@@ -20,6 +20,11 @@ class CPersistContext;
 #pragma pack(push, 1)
 class CChestDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CCHESTDEF_STATGETTYPENAME
+    // Add-only opt-in (rows 0x00750050 / 0x00750540 CTCChest): the inline class-name accessor CDefClassBase::GetSubDef<CChestDef> 0x0074F7D0 builds its
+    // lookup key from (Ego_r.pdb / FableWin.pdb ?StatGetTypeName@CChestDef@@SI?AVCCharString@@XZ, literal "CChestDef"). No layout change.
+    static CCharString __fastcall StatGetTypeName() { return CCharString("CChestDef", -1); }
+#endif
     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DE204 ?Transfer@CChestDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0564 ?Copy@CChestDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D3840 ?GetSizeofClass@CChestDef@@UAEKXZ
@@ -34,15 +39,15 @@ public:
     long             OpenersRequired;                        // +0x38
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CChestDef) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CChestDef, PersistOnOpening) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CChestDef, _pad_0x26) == 0x26);
-FABLE_STATIC_ASSERT(offsetof(CChestDef, OpenParticleEffect) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CChestDef, DisplayMessageOnEmpty) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CChestDef, _pad_0x2d) == 0x2d);
-FABLE_STATIC_ASSERT(offsetof(CChestDef, OpenAnimationForCreature_PStringData) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CChestDef, OpenerObject) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CChestDef, OpenersRequired) == 0x38);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CChestDef) == 0x3c);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CChestDef, PersistOnOpening) == 0x25);
+FABLE_STATIC_ASSERT_AT(39, offsetof(CChestDef, _pad_0x26) == 0x26);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CChestDef, OpenParticleEffect) == 0x28);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CChestDef, DisplayMessageOnEmpty) == 0x2c);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CChestDef, _pad_0x2d) == 0x2d);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CChestDef, OpenAnimationForCreature_PStringData) == 0x30);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CChestDef, OpenerObject) == 0x34);
+FABLE_STATIC_ASSERT_AT(45, offsetof(CChestDef, OpenersRequired) == 0x38);
 #else
 #pragma pack(push, 1)
 class CChestDef {

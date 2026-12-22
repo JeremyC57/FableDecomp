@@ -9,6 +9,15 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CTHINGSWITCHDEF_VIRTUAL_MODEL
+// Add-only opt-in (rows 0x0083CC10 / 0x0083CFA0): the polymorphic class (Ego_r.pdb: CThingSwitchDef : CThingBaseDef, TriggerType ESwitchTriggerType +0x70).
+#include "engine/CThingBaseDef.h"
+enum ESwitchTriggerType;
+class CThingSwitchDef : public CThingBaseDef {
+public:
+    ESwitchTriggerType TriggerType;                          // +0x70
+};
+#else
 #pragma pack(push, 1)
 class CThingSwitchDef {
 public:
@@ -42,8 +51,9 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CThingSwitchDef) == 0x74);
-FABLE_STATIC_ASSERT(offsetof(CThingSwitchDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CThingSwitchDef, TriggerType) == 0x70);
+FABLE_STATIC_ASSERT_AT(45, sizeof(CThingSwitchDef) == 0x74);
+FABLE_STATIC_ASSERT_AT(46, offsetof(CThingSwitchDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(47, offsetof(CThingSwitchDef, TriggerType) == 0x70);
+#endif // FABLE_RETAIL_CTHINGSWITCHDEF_VIRTUAL_MODEL
 
 #endif // FABLE_ENGINE_CTHINGSWITCHDEF_H

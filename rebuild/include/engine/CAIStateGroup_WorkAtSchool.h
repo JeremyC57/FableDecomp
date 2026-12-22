@@ -18,6 +18,11 @@ struct CAIStateGroup_WorkAtSchool : public CAIStateGroupBase {
 #endif
 protected:
     bool MoveAndFace(C3DVector go_to, float proximity, C3DVector look_at);
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_STANDANDTALK
+    // Opt-in (row 0x00942EE0 CAIStateGroup_TellStory::Update): Ego_r.pdb + FableWin.pdb ?StandAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z (protected),
+    // out of line at 0x00942C70 (landed). Declaration only; no layout change.
+    bool StandAndTalk(float seconds);
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_INITSTATEGROUP
     // Nested opt-in (agent BEH11, 2026-12-06, row 0x009425E0; R522-7 port of agent BEH10's held respell): Ego_r.pdb + FableWin.pdb
     // ?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z, the override of CAIStateGroupBase's slot 13

@@ -137,7 +137,13 @@ public:
 #ifndef FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
     CScriptThing& operator=(const CScriptThing&);                        // 0x008AB980
 #endif
+#ifdef FABLE_RETAIL_CSCRIPTTHING_INLINE_EQUAL
+    // Opt-in (rows 0x008AB5D0 / 0x008A80F0): retail std::__find<CScriptThing*, CScriptThing> expands operator== (0x008AAE20) in place:
+    // the virtual slot 78 call on the imp objects.
+    bool operator==(const CScriptThing& other) const { return PImp->IsEqualTo(*other.PImp); }
+#else
     bool operator==(const CScriptThing&) const;                          // 0x008AAE20
+#endif
     bool operator!=(const CScriptThing&) const;                          // 0x008AAE40
     void SetImplementation(CCountedPointer<CScriptThing>);               // Ego_r.pdb / FableWin.pdb
 #ifdef FABLE_RETAIL_CSCRIPTTHING_ORIGINAL_ACCESS

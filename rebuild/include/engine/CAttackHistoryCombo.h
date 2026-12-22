@@ -16,9 +16,13 @@ enum EAttackHistoryType { };
 #endif
 class CAttackHistoryCombo {
 public:
+#ifdef FABLE_RETAIL_CATTACKHISTORYCOMBO_ISCOMBOSUCCESS
+    // Opt-in (rows 0x006D7080 / 0x006D7120): both PDBs, public const. Declaration only. Needs FABLE_RETAIL_STLP_LIST.
+    bool IsComboSuccess(const std::list<std::pair<EDamageAttribute,long> >& history) const;   // 0x006D7080
+#endif
     std::vector<std::pair<EAttackHistoryType,EDamageAttribute> > AttackCombo;   // +0x00
     float Multiplier;                                                             // +0x0C
 };
-FABLE_STATIC_ASSERT(sizeof(CAttackHistoryCombo)==0x10);
+FABLE_STATIC_ASSERT_AT(22, sizeof(CAttackHistoryCombo)==0x10);
 #endif
 #endif

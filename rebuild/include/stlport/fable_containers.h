@@ -273,7 +273,12 @@ template<class I,class O,class D> __declspec(noinline) O __fastcall __copy(I fir
 // (0x0074CA20, landed) from all three inline vector::erase bodies instead of expanding it; the body stays visible, kept out of line.
 template<class I,class O,class D> __declspec(noinline) O __fastcall __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
 #else
+#if defined(FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE)
+// Opt-in (rows 0x0046ED15 / 0x0047832D / 0x0047857D / 0x004788CA, def vectors' operator= in a /Os TU): the same STLport body expanded in place there.
+template<class I,class O,class D> FABLE_FORCEINLINE O __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
+#else
 template<class I,class O,class D> inline O __fastcall __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
+#endif
 #endif
     for(D n=last-first;n>0;--n) { *result=*first;++first;++result; } return result;
 }
@@ -313,8 +318,19 @@ inline void* __copy_trivial(const void* first,const void* last,void* result) {
     return last==first?result:(char*)memmove(result,first,(const char*)last-(const char*)first)+((const char*)last-(const char*)first);
 }
 #endif
+#ifdef FABLE_RETAIL_STLP_COPY_PTRS_FALSE_DECL
+// Per-TU opt-in (row 0x00F27BC0 vector<CHeroSoulsWaveDef>::operator=): the same /Gr COMDAT (0x00F27DA0, landed) only declared. Retail
+// stores the value-initialised tag byte before both calls (0x00F27C5F / 0x00F27C94), which VC7.1 drops when it sees that the body
+// never reads the tag.
+template<class Input,class Output> Output __fastcall __copy_ptrs(Input first,Input last,Output result,const __false_type&);
+#else
 #if defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || defined(FABLE_RETAIL_STLP_PASS22_FLARE_ABI)
 template<class Input,class Output> inline Output FABLE_FASTCALL __copy_ptrs(Input first,Input last,Output result,const __false_type&) {
+#elif defined(FABLE_RETAIL_STLP_COPY_PTRS_FALSE_FASTCALL_DECL)
+// Opt-in (row 0x0046ED15 vector<CQuickAccessItemButtonGuiDef>::operator=): called out of line as __fastcall (0x0046EFB8). Declaration only.
+template<class Input,class Output> Output FABLE_FASTCALL __copy_ptrs(Input first,Input last,Output result,const __false_type&);
+#elif defined(FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE)
+template<class Input,class Output> FABLE_FORCEINLINE Output __copy_ptrs(Input first,Input last,Output result,const __false_type&) {
 #elif defined(FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE) && defined(_MSC_VER)
 // NF68 opt-in (row 0x009F6890 vector<CInputEvent>::operator=): the same STLport body, kept out of line as a __fastcall COMDAT
 // (0x009F63B0: first in ecx, last in edx, result + tag on the stack, `ret 8`), as that retail TU calls it.
@@ -323,6 +339,7 @@ template<class Input,class Output> __declspec(noinline) Output __fastcall __copy
 #else
 template<class Input,class Output> inline Output __copy_ptrs(Input first,Input last,Output result,const __false_type&) {
 #endif
+#ifndef FABLE_RETAIL_STLP_COPY_PTRS_FALSE_FASTCALL_DECL
 #ifdef FABLE_RETAIL_ANIMATION_BUILDER_LONG_DISTANCE_PASS30
     // The settled 00AB1480 random-access copy uses a signed long distance in the 00AB1F30 caller.
     return __copy(first,last,result,random_access_iterator_tag(),(long*)0);
@@ -330,9 +347,11 @@ template<class Input,class Output> inline Output __copy_ptrs(Input first,Input l
     return __copy(first,last,result,random_access_iterator_tag(),(ptrdiff_t*)0);
 #endif
 }
+#endif
 #if defined(FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE) && !(defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || defined(FABLE_RETAIL_STLP_PASS22_FLARE_ABI)) && defined(_MSC_VER)
 #pragma auto_inline(on)
 #endif
+#endif // FABLE_RETAIL_STLP_COPY_PTRS_FALSE_DECL
 #if defined(FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27) && defined(_MSC_VER)
 template<class Input,class Output> __forceinline Output __copy_ptrs(Input first,Input last,Output result,const __true_type&) {
 #else
@@ -445,7 +464,15 @@ inline void FABLE_FASTCALL _Destroy(char*,char*) { }
 // NF87 opt-in (row 0x007AE0C0, the out-of-line _Construct of pair<const CCharString, vector<CCharString> >): the /Gr TU's _construct.h
 // _Construct as a __fastcall COMDAT (p in ecx, the value in edx; the placement-new null test, then the pair's two copy constructors).
 // The default branch's text with __fastcall on _Construct only.
+#if defined(FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_NOINLINE) && defined(_MSC_VER)
+// Nested opt-in (rows 0x00F27BC0 operator= and 0x00F27D50 _M_allocate_and_copy of vector<CHeroSoulsWaveDef>): the same body kept out
+// of line; retail expands the __uninitialized_copy loop there and calls _Construct 0x00F26F00 from it (0x00F27CE4 / 0x00F27D85).
+#pragma auto_inline(off)
+template<class T,class U> __declspec(noinline) void __fastcall _Construct(T* p,const U& v) { new(p) T(v); }
+#pragma auto_inline(on)
+#else
 template<class T,class U> inline void __fastcall _Construct(T* p,const U& v) { new(p) T(v); }
+#endif
 template<class T> inline void _Destroy(T* p) { p->~T(); }
 inline void _Destroy(char*,char*) { }
 #elif defined(FABLE_RETAIL_STLP_CONSTRUCT_BYVAL)
@@ -539,6 +566,10 @@ template<class I,class T> inline void __destroy(I first,I last,T*) {
     typedef typename __type_traits<T>::has_trivial_destructor Trivial;
     __destroy_aux(first,last,Trivial());
 }
+#ifdef FABLE_RETAIL_STLP_DESTROY_RANGE_FASTCALL_DECL
+// Opt-in (row 0x004788CA vector<CAbilityTrackLevelDef>::operator=): the range _Destroy called out of line as __fastcall (0x00478751). Declaration only.
+template<class I> void FABLE_FASTCALL _Destroy(I first,I last);
+#else
 #if defined(FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE_FASTCALL) && defined(_MSC_VER)
 // NF416 opt-in: see __destroy above (retail copy 0x005C1996).
 template<class I> FABLE_FORCEINLINE void __fastcall _Destroy(I first,I last) {
@@ -564,6 +595,7 @@ template<class I> inline void _Destroy(I first,I last) {
 #endif
     __destroy(first,last,(typename iterator_traits<I>::value_type*)0);
 }
+#endif
 #if defined(FABLE_RETAIL_STLP_DESTROY_RANGE_NOINLINE) && !(defined(FABLE_RETAIL_AUGMENTATION_PARTICLES) || defined(FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE)) && !(defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || defined(FABLE_RETAIL_STLP_PASS22_FLARE_ABI)) && defined(_MSC_VER)
 #pragma auto_inline(on)
 #endif
@@ -2669,6 +2701,29 @@ namespace NUISystem { class CComponent; }
 namespace std {
 template<> inline _List_base<NUISystem::CComponent*,allocator<NUISystem::CComponent*> >::~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
 #endif
+#ifdef FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY
+// Per-type opt-in (B_LISTSWAP_1; rows 0x004E0064 0x004E0080 0x004E0122 0x004E1261 0x004E1437 0x004E1856 0x004E74F8 0x0065B598), the form of the opt-in above
+// for both destructors of list<CIntelligentPointer<CThing> >. Fidelity: scaffolding, not retail. These size-mode rows expand ~list and call ~_List_base, and
+// their objects also emit a pick-any copy of ~list: in size mode a 5-byte `jmp ~_List_base`, which is not the body of its home 0x004B96F0. A link that takes a
+// copy before the home would keep the 5 bytes. VC7.1 takes a template instance's optimize mode at the end of the TU, but an explicit specialization is an
+// ordinary definition and takes the mode at its own point, so the two bodies below are the speed-mode bodies of the homes 0x004B96F0 and 0x004B8940. They are
+// the default ~list and ~_List_base above with _Tp = CIntelligentPointer<CThing>, token for token (STLport 4.6 _list.h); ~list is forceinline so that a
+// size-mode caller still expands it. Use with FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE (clear 0x004B8050 stays a call in both homes). Define the macros before
+// the first include of this header. Ends with optimize("", on), the command-line mode: a size-mode row sets its optimize pragma after this include.
+#if !defined(FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST) || defined(FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE) || defined(FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26) || defined(FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY)
+#error FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY specializes the default inline ~list and ~_List_base, with clear declared only
+#endif
+}
+#include "fable_compiler.h"
+class CThing;
+template<class T> class CIntelligentPointer;
+namespace std {
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+template<> inline _List_base<CIntelligentPointer<CThing>,allocator<CIntelligentPointer<CThing> > >::~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
+template<> FABLE_FORCEINLINE list<CIntelligentPointer<CThing>,allocator<CIntelligentPointer<CThing> > >::~list() { }
+#endif
 // _function_base.h / _algo.h
 template<class _Arg,class _Result> struct unary_function {
     typedef _Arg argument_type;
@@ -2798,6 +2853,9 @@ void __final_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_
 }
 #endif
 template<class _RandomAccessIter,class _Compare>
+#if defined(FABLE_RETAIL_STLP_SORT_FASTCALL_FORCE) && defined(_MSC_VER)
+__forceinline   // opt-in (row 0x0071DE80): that TU expands sort(first, last, comp) over the skeletal morphs in place
+#endif
 void __fastcall sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {
     if(__first!=__last) {
         __introsort_loop(__first,__last,(typename iterator_traits<_RandomAccessIter>::value_type*)0,__lg(__last-__first)*2,__comp);
@@ -3173,8 +3231,31 @@ inline void FABLE_STLP_FASTCALL __pop_heap_aux(_RandomAccessIterator __first,
 // Per-TU opt-in (chunk 892, row 0x00BEEDA0, the decal map's vector<pair<pair<long,long>,CEngineTextureDecal> > heap sort): STLport
 // 4.6 _heap.c __pop_heap, out of line in retail and __fastcall (the /Gr algorithm TU: first/last in ecx/edx, `ret 28h`), and
 // __adjust_heap declared only (out of line at 0x00BEEA00).
+#ifdef FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
+// Opt-in (row 0x0071FF00, the hero texture-layer map's sort): the STLport 4.6 _heap.c comparator __adjust_heap body, for the row that owns
+// the out-of-line instantiation; __push_heap stays a call (0x0071F710).
+template<class _RandomAccessIterator,class _Distance,class _Tp,class _Compare>
+void FABLE_STLP_FASTCALL __push_heap(_RandomAccessIterator first,_Distance holeIndex,_Distance topIndex,_Tp val,_Compare comp);
+template<class _RandomAccessIterator,class _Distance,class _Tp,class _Compare>
+void FABLE_STLP_FASTCALL __adjust_heap(_RandomAccessIterator first,_Distance holeIndex,_Distance len,_Tp val,_Compare comp) {
+    _Distance topIndex=holeIndex;
+    _Distance secondChild=2*holeIndex+2;
+    while(secondChild<len) {
+        if(comp(*(first+secondChild),*(first+(secondChild-1)))) secondChild--;
+        *(first+holeIndex)=*(first+secondChild);
+        holeIndex=secondChild;
+        secondChild=2*(secondChild+1);
+    }
+    if(secondChild==len) {
+        *(first+holeIndex)=*(first+(secondChild-1));
+        holeIndex=secondChild-1;
+    }
+    __push_heap(first,holeIndex,topIndex,val,comp);
+}
+#else
 template<class _RandomAccessIterator,class _Distance,class _Tp,class _Compare>
 void FABLE_STLP_FASTCALL __adjust_heap(_RandomAccessIterator first,_Distance holeIndex,_Distance len,_Tp val,_Compare comp);
+#endif
 template<class _RandomAccessIterator,class _Tp,class _Compare,class _Distance>
 void FABLE_STLP_FASTCALL __pop_heap(_RandomAccessIterator first,_RandomAccessIterator last,_RandomAccessIterator result,
                                     _Tp val,_Compare comp,_Distance*) {
@@ -3291,7 +3372,12 @@ __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex,
 template<class _RandomAccessIterator,class _Distance,class _Tp,class _Compare>
 void __fastcall __adjust_heap(_RandomAccessIterator first,_Distance holeIndex,_Distance len,_Tp val,_Compare comp);
 #endif
-#if !defined(FABLE_RETAIL_STLP_HEAP)
+#if defined(FABLE_RETAIL_STLP_SORT_HEAP_POP_HEAP_DECL) && !defined(FABLE_RETAIL_STLP_HEAP)
+// Row 0x00BEF350 (sort_heap over pair<pair<long,long>,CEngineTextureDecal>): that TU calls __pop_heap out of line (0x00BEEDA0), so it is
+// only declared here; the body stays with its owner row.
+template<class _RandomAccessIterator,class _Tp,class _Compare,class _Distance>
+void __fastcall __pop_heap(_RandomAccessIterator first,_RandomAccessIterator last,_RandomAccessIterator result,_Tp val,_Compare comp,_Distance*);
+#elif !defined(FABLE_RETAIL_STLP_HEAP)
 template<class _RandomAccessIterator,class _Tp,class _Compare,class _Distance>
 inline void __pop_heap(_RandomAccessIterator first,_RandomAccessIterator last,_RandomAccessIterator result,_Tp val,_Compare comp,_Distance*) {
     *result=*first;
@@ -3374,6 +3460,22 @@ void __fastcall __final_insertion_sort(_RandomAccessIter __first,_RandomAccessIt
     else
         __insertion_sort(__first,__last,__comp);
 }
+#endif
+#if defined(FABLE_RETAIL_STLP_VECTOR_BASE_FLOAT_SIZE_BODY) && !defined(FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30)
+// Opt-in (row 0x00889CB0). Fidelity: scaffolding, not retail. The float half of FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30 alone: retail kept
+// the /Os _Vector_base<float> 0x00450E3A but the /O2 _Vector_base<long> 0x0050FA40. No row-head optimize pragma before this header.
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline _Vector_base<float,allocator<float> >::_Vector_base(size_t n,const allocator<float>& a)
+        : _M_start(0), _M_finish(0), _M_end_of_storage(a,0) {
+        _M_start=_M_end_of_storage.allocate(n);
+        _M_finish=_M_start;
+        _M_end_of_storage._M_data=_M_start+n;
+    }
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
 #endif
 #ifdef FABLE_RETAIL_GET_OPINIONS_PASS30
 // The original float storage and fill constructors use the size-optimised native owners.

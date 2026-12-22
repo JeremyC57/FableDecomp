@@ -412,6 +412,11 @@ public:
 #endif
     void TransferBinaryOut(CDataOutputStream& stream,const bool& value) { stream.WriteEBOOL(value); }
     void TransferIn(CPersistContext&,CStringParser&,bool&);
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_BOOL_TRANSFEROUT_BODY
+    // Opt-in (row 0x007AE3D0 TransferMap<bool, CCharString>): both PDBs' ?TransferOut@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCCharString@@AB_N@Z, inline
+    // there (`+= "TRUE"` / `+= "FALSE"`). Needs FABLE_RETAIL_CCHARSTRING.
+    void TransferOut(CPersistContext&,CCharString& out,const bool& value) { if (value) out+="TRUE"; else out+="FALSE"; }
+#endif
 };
 #else
 #ifndef FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
@@ -447,6 +452,74 @@ template<class T> void CPersistTraits<T>::TransferBinaryIn(CMemoryDataInputStrea
     is.Read(&tval,sizeof(T));
     val=tval;
 #endif
+}
+#endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
+// Opt-in (rows 0x0040EFB0 / 0x0040F8A0 / 0x0040FE60): the three scalar instances of the generic body above as inline explicit specialisations, so
+// that a size-mode row (optimize pragmas placed AFTER its includes) emits the speed-mode pick-any copies of the homes instead of size-mode ones:
+// a specialisation takes the optimize state at its definition, a template the state at the end of the file. Same body, same spellings.
+// Works without FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY: an enum key's reader then stays declared only, as the map readers with enum keys need.
+#include "engine/CMemoryDataInputStream.h"
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_FLOAT_CLASS
+inline void CPersistTraits<float>::TransferBinaryIn(CMemoryDataInputStream& is,float& val) { float tval; is.Read(&tval,sizeof(float)); val=tval; }
+#else
+template<> inline void CPersistTraits<float>::TransferBinaryIn(CMemoryDataInputStream& is,float& val) { float tval; is.Read(&tval,sizeof(float)); val=tval; }
+#endif
+template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& is,unsigned long& val) { unsigned long tval; is.Read(&tval,sizeof(unsigned long)); val=tval; }
+template<> inline void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& is,long& val) { long tval; is.Read(&tval,sizeof(long)); val=tval; }
+#endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CDEFINDEX_BINARYIN_SIZE_BODY
+// Opt-in (row 0x00452335): FableWin.pdb ?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z, the size-mode
+// home: the long read goes into the parameter word and no CDefIndex is default-constructed. Scoped size-mode pragmas; a row that sets its own
+// optimize state must set it after this include.
+#include "engine/CDefIndex.h"
+#include "engine/CMemoryDataInputStream.h"
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
+template<> inline void CPersistTraits<CDefIndex>::TransferBinaryIn(CMemoryDataInputStream& is,CDefIndex& value) { value=CDefIndex(is.ReadSLONG()); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_BOOL_TRANSFERIN_BODY
+// Opt-in (rows 0x00580194 / 0x007AE3D0): the real body of the home 0x00403FF0, both PDBs' ?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z,
+// visible to its size-mode and speed-mode callers and kept out of line, as retail calls it; an explicit member body, so the copy is the speed-mode home's bytes
+// when the row's own optimize pragmas come after this include. Needs FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS, FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI,
+// FABLE_RETAIL_CSTRINGPARSER, FABLE_RETAIL_CPARSEDITEM, FABLE_RETAIL_CPERSISTCONTEXT.
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+inline void CPersistTraits<bool>::TransferIn(CPersistContext& context,CStringParser& parser,bool& value)
+{
+    CCharString token=parser.ReadAsString();
+    if (token.EqualsCaseInsensitive("TRUE")||token.EqualsCaseInsensitive("BTRUE"))
+        value=true;
+    else if (token.EqualsCaseInsensitive("FALSE")||token.EqualsCaseInsensitive("BFALSE"))
+        value=false;
+    else
+        context.PersistError(parser,"Unknown boolean value entry "+token);
+}
+#endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CDEFSTRING_TRANSFERIN_BODY
+// Opt-in (rows 0x007E3820 / 0x00F33480): both PDBs' ?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z. Its body
+// is visible in retail's vector TransferIn TU (the traits object lives in the parameter word of a tail call, no DefaultVal store). Needs
+// FABLE_RETAIL_CSTRINGPARSER, FABLE_RETAIL_CPERSISTCONTEXT, FABLE_RETAIL_CDEFSTRING, FABLE_RETAIL_CDEFSTRING_CTOR_SETSTRING, FABLE_RETAIL_CDEFSTRINGTABLE.
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDefString.h"
+template<> inline void CPersistTraits<CDefString>::TransferIn(CPersistContext& context,CStringParser& parser,CDefString& value)
+{
+    if (parser.ReadAsSymbol()!="\"") {
+        context.PersistError(parser,"Unable to find quoted string");
+        return;
+    }
+    value.SetString(parser.ReadAsStringUntilString("\""));
+    if (parser.ReadAsSymbol()!="\"")
+        context.PersistError(parser,"Unable to find closing quote");
 }
 #endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_CCHARSTRING_BINARYIN
@@ -545,6 +618,12 @@ public:
     CPersistTraits() : DefaultVal(0) { }
 #endif
     void TransferIn(CPersistContext&,CStringParser&,COpinionDeed*&);
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_COPINIONDEED_BINARY
+    // Opt-in (rows 0x006C88D0 / 0x006C5310): both PDBs' ?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z and
+    // ?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z. Declarations only.
+    void TransferBinaryIn(CMemoryDataInputStream&,COpinionDeed*&);
+    void TransferBinaryOut(CDataOutputStream&,COpinionDeed*&);
+#endif
 };
 template<> class CPersistTraits<C3DVector> {
 public:
@@ -558,6 +637,45 @@ public:
     CPersistTraits() : DefaultVal(0.0f,0.0f,0.0f) { }
     void TransferIn(CPersistContext&,CStringParser&,C3DVector&);
 };
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CINTELLIGENTPOINTER_CTHING_BINARY
+// Opt-in (rows 0x006C88D0 / 0x006C5310): both PDBs' ?TransferBinaryIn / ?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@. The reader is out of
+// line in retail (declared only); the writer is expanded in 0x006C5310: the unique ID of the thing, 0 for none.
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+template<> class CPersistTraits<CIntelligentPointer<CThing> > {
+public:
+    CIntelligentPointer<CThing> DefaultVal;
+    void TransferBinaryIn(CMemoryDataInputStream&,CIntelligentPointer<CThing>&);
+    void TransferBinaryOut(CDataOutputStream& stream,CIntelligentPointer<CThing>& value) {
+        unsigned __int64 uid=0;
+        if (value.Get()!=0)
+            uid=value.Get()->GetUniqueID();
+        stream.WriteUHUGE(uid);
+    }
+};
+#endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CCRIMEWAITINGFORBRIBE_BINARYIN
+// Opt-in (row 0x007B42D0): both PDBs' ?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCMemoryDataInputStream@@AAVCCrimeWaitingForBribe@@@Z,
+// declared only; DefaultVal from the PDB layout CPersistTraits<CCrimeWaitingForBribe> (size 8).
+#include "engine/CCrimeWaitingForBribe.h"
+template<> class CPersistTraits<CCrimeWaitingForBribe> {
+public:
+    CCrimeWaitingForBribe DefaultVal;
+    void TransferBinaryIn(CMemoryDataInputStream&,CCrimeWaitingForBribe&);
+};
+#endif
+#ifdef FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT
+// Opt-in (row 0x006C7BA0): both PDBs' ??$GFSerialiseVectorBinaryOut@<T>@@YIXAAVCDataOutputStream@@AAV?$vector@...@Z: the count, then every element.
+#include "stlport/fable_containers.h"
+template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& os,std::vector<T,std::allocator<T> >& vec)
+{
+    CPersistTraits<T> traits;
+    long count=vec.size();
+    os.WriteSLONG(count);
+    for (long i=0;i<count;++i)
+        traits.TransferBinaryOut(os,vec[i]);
+}
+#endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_PAIR
 // Retail opt-in (chunk 1018, row 0x006C9350): the partial specialisation behind Ego_r.pdb / FableWin.pdb
 // ?TransferIn@?$CPersistTraits@U?$pair@<A><B>@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@<A><B>@std@@@Z: a text pair
@@ -568,6 +686,22 @@ public:
 template<class A,class B> class CPersistTraits<std::pair<A,B> > {
 public:
     std::pair<A,B> DefaultVal;
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_PAIR_BINARY
+    // Opt-in (rows 0x006C9E40 / 0x006C7BA0): FableWin.pdb ?TransferBinaryIn / ?TransferBinaryOut@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@, inline in
+    // retail: each half through its own traits.
+    void TransferBinaryIn(CMemoryDataInputStream& is,std::pair<A,B>& value) {
+        CPersistTraits<A> firstTraits;
+        firstTraits.TransferBinaryIn(is,value.first);
+        CPersistTraits<B> secondTraits;
+        secondTraits.TransferBinaryIn(is,value.second);
+    }
+    void TransferBinaryOut(CDataOutputStream& stream,std::pair<A,B>& value) {
+        CPersistTraits<A> firstTraits;
+        firstTraits.TransferBinaryOut(stream,value.first);
+        CPersistTraits<B> secondTraits;
+        secondTraits.TransferBinaryOut(stream,value.second);
+    }
+#endif
     void TransferIn(CPersistContext& context,CStringParser& parser,std::pair<A,B>& value) {
         CPersistTraits<A> firstTraits;
         CPersistTraits<B> secondTraits;

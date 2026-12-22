@@ -30,6 +30,11 @@ private:
     bool IsExpressionPerfomedTo(const CCharString& expression, CIntelligentPointer<CThing>& performer) const;   // 0x00966290
 public:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_FINDPCRATE
+    // Opt-in: Ego_r.pdb + FableWin.pdb ?FindPCrate@CAIStateGroup_CarryCrateAndFollow@@ABEPAVCThing@@XZ (private const). Declaration only.
+private:
+    CThing* FindPCrate() const;                                          // 0x00965F30
+#endif
 protected:
     CIntelligentPointer<CThing> PCrate;                                  // +0x14
     CIntelligentPointer<CThing> PPreviouslyCarriedItem;                  // +0x1c

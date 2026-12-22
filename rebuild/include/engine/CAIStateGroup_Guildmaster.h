@@ -20,6 +20,10 @@
 class CThing; class CThingCreatureBase; class C3DVector;
 class CAIStateGroup_Guildmaster : public CAIStateGroupBase {
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_ONACTIVATE
+    // Opt-in: vtable-slot-2 override ?OnActivate@CAIStateGroup_Guildmaster@@UAEXXZ (Ego_r.pdb + FableWin.pdb). Declaration only.
+    virtual void OnActivate();                                           // slot 2  0x00977C40
+#endif
     virtual void Update();                                               // slot 12 0x00977E00
 protected:
     bool GetBetterTeleportPos(C3DVector& pos);                           // 0x00977820

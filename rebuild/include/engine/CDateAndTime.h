@@ -48,6 +48,9 @@ class CDateAndTime {protected:long Year;unsigned long Month,Day,Hour,Minute,Seco
 public: bool IsValid() const; // original PDB declaration; native 0x009E9C60
 #endif
 public: CDateAndTime();
+#ifdef FABLE_RETAIL_CDATEANDTIME_EQUALS
+bool operator==(const CDateAndTime& other) const;   // 0x009E9AD0 (row 0x0071D3B0; declaration only)
+#endif
 #ifdef FABLE_RETAIL_WAD_ADD_FILE_PASS24
 bool operator!=(const CDateAndTime& other) const;
 #endif

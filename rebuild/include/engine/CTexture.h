@@ -49,6 +49,14 @@ public:
 #endif
     CTexture() : PD3DTexture(0), ByteLength(0), AllocationSource(0) { }
     bool Initialise(const C2DExtentsI&,long,const CPixelFormat&,unsigned long,ESurfacePool,bool,bool);
+#ifdef FABLE_RETAIL_CTEXTURE_LOADFROMBITMAPFILE
+    // Opt-in (row 0x0071D3B0): Ego_r.pdb and FableWin.pdb ?LoadFromBitmapFile@CTexture@@QAE_NABVCWideString@@PBVC2DExtentsI@@PBVCPixelFormat@@
+    // JKW4ESurfacePool@@KKPAVCReturnedTextureLoadInfo@1@_N@Z, out of line at 0x009FA340. Declaration only.
+    class CReturnedTextureLoadInfo;
+    bool LoadFromBitmapFile(const class CWideString& filename, const C2DExtentsI* size, const CPixelFormat* format, long levels,
+                            unsigned long usage, ESurfacePool pool, unsigned long filter, unsigned long mip_filter,
+                            CReturnedTextureLoadInfo* info, bool);       // 0x009FA340
+#endif
 #ifdef FABLE_RETAIL_CTEXTURE_LOCK
     // Retail opt-in (chunk 1023, row 0x00B67270 CEngineLandscapeRenderer::BuildBlendingTables): Ego_r.pdb / FableWin.pdb
     // ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z (0x009FA450: hidden result, `push 0 ; push 0`) and ?Unlock@CTexture@@QAEXK@Z

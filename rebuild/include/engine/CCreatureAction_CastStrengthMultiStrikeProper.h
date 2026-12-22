@@ -20,14 +20,19 @@
 #include "engine/CCombatActionBase.h"
 class CCreatureAction_CastStrengthMultiStrikeProper : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKEPROPER_CTORS
+    // Add-only opt-in (rows 0x008E6BB0 / 0x008E6C90): Ego_r.pdb / FableWin.pdb, declarations only.
+    CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase& creature, CThingCreatureBase& target, long spell_level);   // 0x008E6BB0
+    CCreatureAction_CastStrengthMultiStrikeProper(CThingCreatureBase& creature, long spell_level);                               // 0x008E6C90
+#endif
     virtual void FinishAction();
     virtual CCreatureActionBase * Clone() const;
     virtual void Initialise();
     virtual bool IsBlockable() const;
     long          SpellLevel;                                // +0x114
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastStrengthMultiStrikeProper) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastStrengthMultiStrikeProper, SpellLevel) == 0x114);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_CastStrengthMultiStrikeProper) == 0x118);
+FABLE_STATIC_ASSERT_AT(30, offsetof(CCreatureAction_CastStrengthMultiStrikeProper, SpellLevel) == 0x114);
 #else
 
 #pragma pack(push, 1)

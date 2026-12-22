@@ -16,6 +16,10 @@
 class CMemoryDataInputStream;
 class CDataOutputStream;
 class CCharString;
+#ifdef FABLE_RETAIL_CSOUNDMAP_SHARED_CSOUNDPAIR
+// Opt-in (row 0x008C1F70): CSoundPair from its own header, for a TU that also includes engine/CSoundPair.h.
+#include "engine/CSoundPair.h"
+#else
 class CSoundPair {
 public:
     CSoundPair() { }                                         // FableWin.pdb ??0CSoundPair@@QAE@XZ: leaves both sounds unset
@@ -23,6 +27,7 @@ public:
     long FirstSound;                                         // +0x00
     long LastSound;                                          // +0x04
 };
+#endif
 class CSoundMap {
 public:
     void AddEntry(const CCharString& name,const CSoundPair& sounds);
@@ -34,6 +39,6 @@ public:
     CVectorMap<unsigned long,CSoundPair> SoundMap;           // +0x00
     CVectorMap<unsigned long,CDefString> CriteriaMap;        // +0x10
 };
-FABLE_STATIC_ASSERT(sizeof(CSoundMap)==0x20);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CSoundMap)==0x20);
 #endif
 #endif

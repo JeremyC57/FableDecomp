@@ -11,6 +11,18 @@ class CTCShotDefinitionMultiArrow : public CTCShotDefinitionBase {
 // Both complete original PDB type records; real lifetimes for self-contained fixtures.
 public: CTCShotDefinitionMultiArrow(CThing&); virtual ~CTCShotDefinitionMultiArrow();
 #endif
+#ifdef FABLE_RETAIL_MULTIARROW_GRAPHICS
+    // Add-only opt-in (rows 0x007BD2A7 / 0x007BDD77): FableWin.pdb ?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ and
+    // ?InitAttachedEffects@CTCShotDefinitionMultiArrow@NThingShot@@MAEXXZ, overrides of the base's virtuals (slots 32 and 34 of the retail vtable
+    // 0x0126DF34). Declarations only; the slots are right only with every base virtual declared.
+#if !defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ONHITBYMELEE) || !defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT) || !defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION)
+#error FABLE_RETAIL_MULTIARROW_GRAPHICS needs FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ONHITBYMELEE, _MOVEMENT and _COLLISION
+#endif
+public:
+    virtual long GetWeaponTrailGraphic() const;                          // 0x007BD2A7
+protected:
+    virtual void InitAttachedEffects();                                  // 0x007BDD77
+#endif
 protected:
 #ifdef FABLE_RETAIL_SHOT_UPDATEMOVEMENT_PASS26
     // Both original PDBs protected virtual MAE; native caller's virtual slot.

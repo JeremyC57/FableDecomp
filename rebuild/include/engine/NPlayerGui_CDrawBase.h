@@ -34,7 +34,12 @@ public:
     virtual void ClearPrimitives();
     unsigned char ScaleAlpha(unsigned char) const;
     const CPlayer& GetPlayer() const;
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_GETPLAYER_DECL
+    // Opt-in (row 0x00657D90): called out of line. Declaration only.
+    CPlayer& GetPlayer();                                                // 0x00643D7C
+#else
     CPlayer& GetPlayer() { return PlayerManager.GetMainPlayer(); }
+#endif
 protected:
     CPlayerGui& PlayerGui;
     CPlayerManager& PlayerManager;

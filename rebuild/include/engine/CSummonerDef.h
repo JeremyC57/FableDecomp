@@ -8,6 +8,11 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CSUMMONERDEF_TYPENAME
+// Opt-in (row 0x008CB940): the class-name helper GetSubDef<CSummonerDef> needs (FableWin.pdb ?StatGetTypeName@CSummonerDef@@SI?AVCCharString@@XZ; the
+// retail body 0x008CBFF0 pushes the name literal inline). Needs FABLE_RETAIL_CSUMMONERDEF_VIRTUAL_MODEL.
+#include "fable_string.h"
+#endif
 #ifdef FABLE_RETAIL_CSUMMONERDEF_VIRTUAL_MODEL
 // Opt-in (NF330, 2026-11-24; generator NF322 genmodel.py, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
 // 0x01232AEC (RTTI .?AVCSummonerDef@@ : CSubDefClassBase), 25 slots; the declared slots are this class's overrides (RTTI-port labels name CSummonerDef); every other slot stays the base's.
@@ -19,6 +24,9 @@ class CPersistContext;
 #pragma pack(push, 1)
 class CSummonerDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CSUMMONERDEF_TYPENAME
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CSummonerDef"); }
+#endif
 #ifdef FABLE_RETAIL_CSUMMONERDEF_ALLOC
 // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
 // ?Alloc@CSummonerDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
@@ -45,21 +53,21 @@ public:
     float         LightningOrbLifeSeconds;                   // +0x58
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CSummonerDef) == 0x5c);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, LightningRangeForAutomaticUse) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, LightningPercentChanceForRandomUse) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, LightningPercentChanceForBoastUse) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, LightningRandomChanceTestSeconds) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, LightningSecondsToWaitBeforeReuse) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, ChargeRangeNear) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, ChargeRangeFar) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, ChargeRangeAttackInterrupt) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, ChargeSecondsToWaitBeforeReuse) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, SummonerDeathExplosion) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, LightningOrb) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, LightningOrbAttackFireheart) == 0x54);
-FABLE_STATIC_ASSERT(offsetof(CSummonerDef, LightningOrbLifeSeconds) == 0x58);
+FABLE_STATIC_ASSERT_AT(48, sizeof(CSummonerDef) == 0x5c);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CSummonerDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CSummonerDef, LightningRangeForAutomaticUse) == 0x28);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CSummonerDef, LightningPercentChanceForRandomUse) == 0x2c);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CSummonerDef, LightningPercentChanceForBoastUse) == 0x30);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CSummonerDef, LightningRandomChanceTestSeconds) == 0x34);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CSummonerDef, LightningSecondsToWaitBeforeReuse) == 0x38);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CSummonerDef, ChargeRangeNear) == 0x3c);
+FABLE_STATIC_ASSERT_AT(56, offsetof(CSummonerDef, ChargeRangeFar) == 0x40);
+FABLE_STATIC_ASSERT_AT(57, offsetof(CSummonerDef, ChargeRangeAttackInterrupt) == 0x44);
+FABLE_STATIC_ASSERT_AT(58, offsetof(CSummonerDef, ChargeSecondsToWaitBeforeReuse) == 0x48);
+FABLE_STATIC_ASSERT_AT(59, offsetof(CSummonerDef, SummonerDeathExplosion) == 0x4c);
+FABLE_STATIC_ASSERT_AT(60, offsetof(CSummonerDef, LightningOrb) == 0x50);
+FABLE_STATIC_ASSERT_AT(61, offsetof(CSummonerDef, LightningOrbAttackFireheart) == 0x54);
+FABLE_STATIC_ASSERT_AT(62, offsetof(CSummonerDef, LightningOrbLifeSeconds) == 0x58);
 #else
 #pragma pack(push, 1)
 class CSummonerDef {

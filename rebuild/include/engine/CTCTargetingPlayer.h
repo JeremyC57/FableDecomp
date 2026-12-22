@@ -45,6 +45,11 @@ public:
 #endif
     void SetAsTargetNextThingInDirection(ETargetNextThingMethod method);   // 0x008023C0
 #endif
+#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_ISTARGETEDTHINGINRANGE
+public:
+    // Opt-in (row 0x008039A0): both PDBs' ?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z, override of base slot 38. Declaration only.
+    virtual bool IsTargetedThingInRange(unsigned long targeting_types) const;
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_FRAMEUPDATE
     // e06 egod opt-in (row 0x00805600): Ego_r.pdb ?FrameUpdate@CTCTargetingPlayer@@UAEXXZ (the CTCBase slot-9 override),
     // ?UpdateTargetThreatening@CTCTargetingPlayer@@QAEXXZ (0x00803280) and the protected ?PostProcessTargetedThing@CTCTargetingPlayer@@IAEXXZ

@@ -123,6 +123,13 @@ private:
 }
 #endif
 class CQuestManager : public CTBaseSingletonNoDefaultAlloc<CQuestManager> {
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ATTACHENTITIES
+public:
+    // Opt-in (row 0x004B26B0): Ego_r.pdb / FableWin.pdb ?AttachExistingScriptedEntitiesToScript@CQuestManager@@QAEXAAVCScriptBase@@@Z
+    // (public). Declaration only: no layout change.
+    void AttachExistingScriptedEntitiesToScript(class CScriptBase& script);   // 0x004B26B0
+private:
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ONDEACTIVATEENTITY
 public:
     // Opt-in (agent BEH53, row 0x005252B0): Ego_r.pdb 0x004B5100 / FableWin.pdb 0x01C5DD30
@@ -202,6 +209,16 @@ public:
     // out of line in retail at 0x004AF610 (called on the singleton's PClass object word 0x013B89FC, 0x0061B103). Declaration only.
     bool IsQuestActive(const CCharString& name) const;                   // 0x004AF610
 #endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVATETESTQUESTCARD
+    // Opt-in (row 0x0061AB30 CTCInventoryQuests::ActivateSelectedTestQuest): Ego_r.pdb 0x004BA340 / FableWin.pdb 0x01C57850
+    // ?ActivateTestQuestCard@CQuestManager@@QAE_NABVCCharString@@0@Z, out of line in retail at 0x004B4C50. Declaration only.
+public:
+    bool ActivateTestQuestCard(const CCharString& quest_name, const CCharString& card_def_name);   // 0x004B4C50
+#if !defined(FABLE_RETAIL_CQUESTMANAGER_CLEARQUESTPERSISTSCRIPT) && !defined(FABLE_RETAIL_QUEST_MANAGER_DEACTIVATE)
+    // Same row: Ego_r.pdb / FableWin.pdb ?ClearQuestPersistScript@CQuestManager@@QAEXABVCCharString@@@Z (0x004B39B0). Declaration only.
+    void ClearQuestPersistScript(const CCharString& quest_name);                                   // 0x004B39B0
+#endif
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUEST
     // Retail opt-in (agentC25, row 0x007EF200 CTCCarriedActionUseExpression::OnActionUse): Ego_r.pdb ?ActivateQuest@CQuestManager@@QAE_NABVCCharString@@_N1@Z,
     // out of line at 0x004B4A10 (push <load> ; push 0 ; push <name> ; mov ecx,[0x013B89FC] ; call). Declaration only; parameters as ActivateMultipleQuests.
@@ -229,9 +246,18 @@ public:
         // e01 opt-in (row 0x004B01B0 IsRegionValidInRegionLockingMode, on the full record): the REGIONLOCK block's inline ContainsRegion /
         // ContainsAnyRegions / GetRegions (same bodies; expanded in that row: std::__find 0x004B74E0, the by-value copy malloc / memmove /
         // free). Ego_d quest_manager.obj lists ContainsAnyRegions and GetRegions right after the row. Not with _CONTAINSREGION.
+#ifdef FABLE_RETAIL_CQUESTMANAGER_CONTAINSREGION_BOOL_ARMS
+        // Opt-in (row 0x004AFDD0): the body as its home 0x004AFD80 has it, so that this TU's pick-any copy equals the home's.
+        bool ContainsRegion(const CRegion& region) const { return std::find(Regions.begin(), Regions.end(), &region) != Regions.end() ? true : false; }
+#else
         bool ContainsRegion(const CRegion& region) const { return std::find(Regions.begin(), Regions.end(), &region) != Regions.end(); }
+#endif
         bool ContainsAnyRegions() const { return !Regions.empty(); }
         const std::vector<const CRegion*> GetRegions() const { return Regions; }
+#endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_ADDPREGION
+        // Opt-in (row 0x004B3860): Ego_r.pdb 0x004B6920 / FableWin.pdb 0x01C5FDE0. Declaration only.
+        void AddPRegion(const CRegion* region);              // 0x004B3860
 #endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_POSTBOAST
         // Retail opt-in (Codex pass20): both PDBs and native004b29d4 use QuestName+0x30.
@@ -282,6 +308,10 @@ public:
     // ?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z on the full nested CActiveQuest of
     // FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST (the REGIONLOCK block declares the same member on its partial nested record). Declaration only.
     CActiveQuest* GetActiveQuestFromScriptName(const CCharString& name) const;    // 0x004AF5B0
+#endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ISACTIVEQUESTINREGION
+    // Opt-in (row 0x004AFDD0): Ego_r.pdb 0x004B4D50 ?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z (FableWin.pdb too). Declaration only.
+    bool IsActiveQuestInRegion(const CRegion& region) const;             // 0x004AFDD0
 #endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK
     // e01: Ego_r.pdb / FableWin.pdb ?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z (retail 0x004B01B0). Declaration only.

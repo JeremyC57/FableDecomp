@@ -75,6 +75,11 @@ public:
     const NCameraModes::CBase* GetCameraMode() const { return CurrentMode.Get(); }
     const NCameraModes::CTools& GetCameraTools() const { return CamTools; }
 #endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_PUSHCAMERAMODE
+    // Opt-in (row 0x0056BE00 CTCBoastUI::GlobalUpdate): Ego_r.pdb / FableWin.pdb
+    // ?PushCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z (public). Declaration only.
+    void PushCameraMode(CCountedPointer<NCameraModes::CBase> mode);      // 0x006987A0
+#endif
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_BUILDINGMODE
     // Opt-in (NF62, row 0x0069AD10): Ego_r.pdb ?PushBuildingCameraMode@CGameCameraManager@@QAEXXZ (retail 0x0069AD10),
     // ?PushCombatCameraMode@CGameCameraManager@@QAEXXZ (retail 0x0069A8B0: the melee camera def through SetCameraManagerDef, then
@@ -85,6 +90,24 @@ public:
 private:
     bool IsObservedThingInMelee() const;                                 // 0x006994F0
 public:
+#endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_REMOVECOMBATCAMERAMODE
+    // Opt-in (row 0x0069A920): both PDBs' ?RemoveCombatCameraMode@CGameCameraManager@@QAEXXZ. Declaration only.
+    void RemoveCombatCameraMode();
+#endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_SETUPMAINCAMERAMANAGERSETDEF
+    // Opt-in (row 0x0069ADC0): both PDBs' private ?SetUpMainCameraManagerSetDef@CGameCameraManager@@AAEXXZ. Declaration only.
+private:
+    void SetUpMainCameraManagerSetDef();
+public:
+#endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_SETCAMERAMANAGERDEF_MODES
+    // Opt-in (row 0x0069A850): the private helpers SetCameraManagerDef calls, access as in the landed homes. Declarations only.
+private:
+    void InitManualCameraList();
+    void InitSpecialCameraList();
+public:
+    void PushCurrentManualMode();
 #endif
 private:
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
@@ -203,6 +226,14 @@ private:
     void PreloadScriptedCamera(CCountedPointer<NCameraModes::CScriptModuleBase> module);      // 0x00699B00
     void SwitchIntoScriptedControl();
     void UpdateCleanupFlags();                                                                // 0x00697C60
+#endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_PUSHZTARGETMODE
+    // Opt-in (row 0x00698E40): Ego_r.pdb / FableWin.pdb ?PushZTargetMode@CGameCameraManager@@QAEXXZ and the private
+    // ?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z (0x00698840). Declarations only: no layout change.
+public:
+    void PushZTargetMode();                                                                   // 0x00698E40
+private:
+    void PreparePendingMode(CDefPointer<const CCameraModeDef> def);                           // 0x00698840
 #endif
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_UPDATETRANSITIONS
     // Opt-in (b1208 run 14, row 0x0069A2A0): Ego_r.pdb 0x006C1560 / FableWin.pdb 0x021FE250 ?UpdateTransitions@CGameCameraManager@@AAEXXZ

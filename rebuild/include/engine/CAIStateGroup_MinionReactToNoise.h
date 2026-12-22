@@ -14,6 +14,9 @@
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_CAISTATEGROUPBASE, FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS.
 #include "engine/CAIStateGroupBase.h"
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTONOISE_NOISEPOSITION
+#include "engine/C3DVector.h"
+#endif
 class CAIBrain;
 class CCharString;
 class CThingAICreature;
@@ -35,23 +38,29 @@ public:
     virtual bool IsRunnable();                                            // slot 11 0x0091CDC0 ?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ
     virtual void Update();                                                // slot 12 0x0091CCC0 ?Update@CAIStateGroup_MinionReactToNoise@@UAEXXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTONOISE_NOISEPOSITION
+    C3DVector     NoisePosition;                             // +0x14 (row 0x0091CDC0: the member as Ego_r.pdb types it; same offsets)
+#else
     float         NoisePosition_X;                           // +0x14 C3DVector::X
     float         NoisePosition_Y;                           // +0x18 C3DVector::Y
     float         NoisePosition_Z;                           // +0x1c C3DVector::Z
+#endif
     bool          InvestigatingNoise;                        // +0x20
     bool          FoundNoiseMaker;                           // +0x21
     unsigned char _pad_0x22[0x2];                            // +0x22
     long          FrameOfLastInteraction;                    // +0x24
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToNoise) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, NoisePosition_X) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, NoisePosition_Y) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, NoisePosition_Z) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, InvestigatingNoise) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, FoundNoiseMaker) == 0x21);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, _pad_0x22) == 0x22);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToNoise, FrameOfLastInteraction) == 0x24);
+FABLE_STATIC_ASSERT_AT(47, sizeof(CAIStateGroup_MinionReactToNoise) == 0x28);
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTONOISE_NOISEPOSITION
+FABLE_STATIC_ASSERT_AT(48, offsetof(CAIStateGroup_MinionReactToNoise, NoisePosition_X) == 0x14);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CAIStateGroup_MinionReactToNoise, NoisePosition_Y) == 0x18);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CAIStateGroup_MinionReactToNoise, NoisePosition_Z) == 0x1c);
+#endif
+FABLE_STATIC_ASSERT_AT(51, offsetof(CAIStateGroup_MinionReactToNoise, InvestigatingNoise) == 0x20);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CAIStateGroup_MinionReactToNoise, FoundNoiseMaker) == 0x21);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CAIStateGroup_MinionReactToNoise, _pad_0x22) == 0x22);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CAIStateGroup_MinionReactToNoise, FrameOfLastInteraction) == 0x24);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

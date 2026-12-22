@@ -69,6 +69,10 @@ long GetTLY()const{return TLY;}
 long GetBRX()const{return BRX;}
 long GetBRY()const{return BRY;}
 #endif
+#ifdef FABLE_RETAIL_C2DBOXI_VALIDATEORIENTATION
+// Opt-in (row 0x0063E950): the landed 0x00A3A150 spelling, out of line. Declaration only.
+void ValidateOrientationAndFlip();                            // 0x00A3A150
+#endif
 #if defined(FABLE_RETAIL_C2DBOXI_CTORS) || defined(FABLE_RETAIL_C2DBOXI_ORIGINAL_FOUR_COORD_CTOR)
 // Retail opt-in (chunk 792, row 0x00AB8E10 CStaticFontBank::CStaticFontBank): Ego_r.pdb ??0C2DBoxI@@QAE@JJJJ@Z and
 // ??0C2DBoxI@@QAE@ABVC2DCoordI@@ABVC2DExtentsI@@@Z, inline (no out-of-line copy bound in Fable.exe).

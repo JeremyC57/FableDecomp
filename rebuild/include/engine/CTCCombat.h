@@ -19,6 +19,12 @@
 #include "stlport/fable_map.h"
 class CCombatManager;class CThingCreatureBase;class CCombatTypeDef;class CMeleeCombatAbilityDef;
 class CTCCombat:public CTCBase {
+#ifdef FABLE_RETAIL_CTCCOMBAT_ONCREATE
+    // Add-only opt-in (row 0x007363A0): Ego_r.pdb / FableWin.pdb ?OnCreate@CTCCombat@@EAEXXZ, the CTCBase override. Declaration only.
+private:
+    virtual void OnCreate();
+public:
+#endif
 #ifdef FABLE_RETAIL_CDRAWABILITYBUTTONS_TEST_CTORS_PASS27
 public:
     CTCCombat(CThing&);

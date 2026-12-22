@@ -61,6 +61,10 @@ virtual CChunkedFileChunk* CreateNewInstance() const;
 // the implicit one in place without a vtable store (0x00A4FDC0..: the CArray block freed, ~CCharString on BoneName, then the
 // out-of-line ~CChunkedFileSuperChunk 0x00AA8490). No layout change.
 void AddMatrix(const CMatrix3x4&);
+#ifdef FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_CLEARMATRICES
+// Opt-in (row 0x00AAF850 ReadFromFile, which expands it): Ego_r.pdb ?ClearMatrices@C3DAnimFileSequenceChunk@@QAEXK@Z. No layout change.
+void ClearMatrices(unsigned long reserve) { Matrices.clear(); Matrices.reserve(reserve); }
+#endif
 #else
 virtual ~C3DAnimFileSequenceChunk();
 #endif

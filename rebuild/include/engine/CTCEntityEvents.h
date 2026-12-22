@@ -18,6 +18,9 @@ namespace NEntityEvents{class CEventBase;}
 #ifdef FABLE_RETAIL_CTCENTITYEVENTS_REMOVEEVENTS
 namespace NEntityEvents{template<class F> class CConvFilterToCP;}
 #endif
+#ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
+#include "engine/NEntityEvents_EEventType.h"
+#endif
 class CTCEntityEvents:public CTCBase {
 public:
 #ifdef FABLE_RETAIL_CTCENTITYEVENTS_CTOR_PASS23
@@ -26,6 +29,11 @@ public: CTCEntityEvents(CThing&);
 #endif
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_ENTITY_EVENTS;}
  template<class E,class F> bool GetEvent(E**,const F&)const;
+#ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
+ // Nested opt-in (rows 0x0092C5A0 CAIStateGroup_MinionSleep::IsStillValid, 0x008643A0 NCreatureAI::Talk): Ego_r.pdb 0x00807420 + FableWin.pdb 0x025A8290
+ // ?HasEventOfType@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@@Z (retail 0x00811340, out of line). Declaration only.
+ bool HasEventOfType(NEntityEvents::EEventType type) const;         // 0x00811340
+#endif
 #ifdef FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
  // Nested opt-in (agentNF12, 2026-11-11, row 0x0083DDC0 CThingPhysicalSwitch::TriggerMe): Ego_r.pdb / FableWin.pdb
  // ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z (retail 0x008113C0, out of line). Declaration only.

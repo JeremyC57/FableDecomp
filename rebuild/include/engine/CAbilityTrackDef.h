@@ -5,6 +5,14 @@
 #include "stlport/fable_containers.h"
 // Layout: Ego_r ExperienceStat64/Abilities68/MaxedOutDescription84 -> native60/64/76.
 // Native stat access multiplies index by80; RTTI123649c proves CParentDefClassBase.
+#ifdef FABLE_RETAIL_CABILITYTRACKDEF_LEVEL_VECTOR_DECLS
+// Opt-in (row 0x0047857D vector<CAbilityTrackDef>::operator=): the Abilities vector's members that the implicit copies of this class call out of
+// line: operator= 0x004788CA and _Vector_base(n, alloc) 0x004787BE. Declarations only.
+namespace std {
+template<> vector<CAbilityTrackLevelDef>& vector<CAbilityTrackLevelDef>::operator=(const vector<CAbilityTrackLevelDef>&);
+template<> _Vector_base<CAbilityTrackLevelDef, allocator<CAbilityTrackLevelDef> >::_Vector_base(size_t, const allocator<CAbilityTrackLevelDef>&);
+}
+#endif
 class CPersistContext;
 class CAbilityTrackDef : public CParentDefClassBase {
 public:
@@ -22,5 +30,5 @@ public:
 #endif
     EHeroExperienceStatCategory ExperienceStat; std::vector<CAbilityTrackLevelDef> Abilities; long MaxedOutDescription;
 };
-FABLE_STATIC_ASSERT(sizeof(CAbilityTrackDef)==0x50);
+FABLE_STATIC_ASSERT_AT(25, sizeof(CAbilityTrackDef)==0x50);
 #endif

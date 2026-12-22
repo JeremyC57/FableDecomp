@@ -12,6 +12,11 @@
 #include "engine/CSubDefClassBase.h"
 class CCarryingDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CCARRYINGDEF_STATGETTYPENAME
+    // Add-only opt-in (row 0x006A2540 CTCCarrying::OnCreate): the inline class-name accessor CDefClassBase::GetSubDef<CCarryingDef> 0x006A2FA0 builds its
+    // lookup key from (Ego_r.pdb / FableWin.pdb ?StatGetTypeName@CCarryingDef@@SI?AVCCharString@@XZ, literal "CCarryingDef"). No layout change.
+    static CCharString __fastcall StatGetTypeName() { return CCharString("CCarryingDef", -1); }
+#endif
     std::vector<long> AvailableCarrySlots;                              // +0x28
     CDefString OverriddenDummyObject;                                   // +0x34
 #ifdef FABLE_RETAIL_CCARRYINGDEF_VIRTUAL_DECLS

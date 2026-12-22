@@ -31,6 +31,10 @@ public:
     static bool FABLE_FASTCALL AreThingsEnemies(const CThing& thing1, const CThing& thing2);   // 0x0076D2F0
 #endif
     void SetFaction(const CCharString& faction);
+#ifdef FABLE_RETAIL_CTCENEMY_ADDENEMYTHING
+    // Opt-in (row 0x0076D1B0): FableWin.pdb ?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z (the landed self row). Declaration only.
+    void AddEnemyThing(const CThing* enemy);                                  // 0x0076D1B0
+#endif
 #ifdef FABLE_RETAIL_CTCENEMY_ADDALLYTHING
     // Opt-in (NF124, q6326): Ego_r.pdb 0x0077B360 + FableWin.pdb 0x02606170 ?AddAllyThing@CTCEnemy@@QAEXABVCThing@@@Z = retail 0x0076D270
     // (landed self row; CTCSummonSpell::CreateMinion 0x0079ACC0 binds it).

@@ -173,12 +173,29 @@ template<class It,class T> __declspec(noinline) It FABLE_FASTCALL __find(It firs
  case 0:default:return last;
  }
 }
+#ifdef FABLE_RETAIL_STLP_FIND_FORWARDER_FORCEINLINE
+// Nested opt-in (row 0x008E7040): that caller expands the forwarder past the inline budget and calls __find 0x008E6FB0 directly.
+template<class It,class T> FABLE_FORCEINLINE It find(It first,It last,const T& value) {
+#else
 template<class It,class T> inline It find(It first,It last,const T& value) {
+#endif
 #else
 template<class It,class T> It FABLE_FASTCALL __find(It first,It last,const T& value,const random_access_iterator_tag&);
 template<class It,class T> inline It find(It first,It last,const T& value) {
 #endif
     return __find(first,last,value,random_access_iterator_tag());
+}
+#endif
+#ifdef FABLE_RETAIL_STLP_FIND_INPUT_NOINLINE_FORWARDER
+// Opt-in (home 0x00655CDC and its caller 0x0064639C CDrawPerceivers::RemovePerceivingThing): STLport 4.6 _algobase.h find for a list iterator,
+// a `__fastcall` COMDAT visible to the caller and called out of line; it forwards to __find(input_iterator_tag) 0x0065575F,
+// whose body is visible too (its unread tag is then homed in a dead argument slot). The tag object has the list iterator's category.
+template<class It,class T> __declspec(noinline) It FABLE_FASTCALL __find(It first,It last,const T& value,const input_iterator_tag&) {
+    while(first!=last&&!(*first==value)) ++first;
+    return first;
+}
+template<class It,class T> __declspec(noinline) It FABLE_FASTCALL find(It first,It last,const T& value) {
+    return __find(first,last,value,bidirectional_iterator_tag());
 }
 #endif
 #ifdef FABLE_RETAIL_STLP_FIND_NOINLINE_BODY_FORWARDER

@@ -29,6 +29,11 @@ private:
     bool TimeOut, InfoDisplay, UpdateWhilePaused;
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCREGIONDISPLAY_SETCURRENTAREANAMEEXTRA
+    // Opt-in (row 0x004A0370; needs FABLE_RETAIL_REGION_DRAW_PASS29 for the members): FableWin.pdb
+    // ?SetCurrentAreaNameExtra@CTCRegionDisplay@@QAEXABVCWideString@@@Z, inline in retail (0x004A04CE lea ecx,[esi+10h] ; call 0x0099B7D0).
+    void SetCurrentAreaNameExtra(const CWideString& extra) { CurrentAreaNameExtra = extra; }
+#endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_REGION_DISPLAY; }
 #ifdef FABLE_RETAIL_TARGETING_PLAYER_TEST_PASS27
     CTCRegionDisplay(CThing& thing);

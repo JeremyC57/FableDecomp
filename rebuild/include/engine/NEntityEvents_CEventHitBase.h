@@ -85,6 +85,10 @@ public:
 class CEventHitBase : public CEventBase {
 public:
     virtual ~CEventHitBase();                            // slot 0
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_CTOR
+    // Opt-in (row 0x00811830): Ego_r.pdb / FableWin.pdb ??0CEventHitBase@NEntityEvents@@QAE@ABVCHitParameters@@@Z, out of line in retail.
+    CEventHitBase(const CHitParameters& hit_params);     // 0x00811760
+#endif
     CThing* GetPHitBy() const;                           // 0x00810FC0 PHitParams->PThingHitting
     CThing* GetPWeaponUsed() const;                      // 0x00810FD0 PHitParams->PWeapon
 #ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_HITFLAGS

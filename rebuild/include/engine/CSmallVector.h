@@ -12,15 +12,24 @@
 #ifdef FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
 #define FABLE_CSMALLVECTOR_SCHAR_SIZE_APPLIED   // read by engine/CThingComponentSet.h (include-order guard)
 #endif
+#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+void* __cdecl operator new[](unsigned int);                             // 0x00BFEB22 (MSVCR71 ??_U@YAPAXI@Z)
+#endif
 void __cdecl operator delete[](void*);                                  // 0x00BFEB1C (MSVCR71 ??_V@YAXPAX@Z)
 template <class T, long N> class CSmallVector {
 public:
     CSmallVector() : Start(0), Size(0) { }
 #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+    CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
+#else
     CSmallVector(const CSmallVector&);
+#endif
     CSmallVector& operator=(const CSmallVector& other) { if (&other != this) Copy(other); return *this; }
+#ifndef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
 protected:
     void Copy(const CSmallVector& other);
+#endif
 public:
 #endif
     ~CSmallVector() { delete [] Start; Start = 0; Size = 0; }
@@ -36,6 +45,49 @@ public:
 #endif
     long size() const { return Size; }
     const T& operator[](unsigned long index) const { return Start[index]; }
+#endif
+#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+    // Opt-in (row 0x006F9F90 NAnimationEvents::CManager::LoadBinary): FableWin.pdb ?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@
+    // QAEXJABVCEvent@NAnimationEvents@@@Z, the body of the landed row 0x006FADE0, visible but kept out of line: retail calls it, and VC7.1
+    // then knows that neither the vector's nor the default event's address is kept. Members only, no layout change.
+#ifdef _MSC_VER
+    __declspec(noinline)
+#endif
+    void resize(long n, const T& fill) {
+        if (n > 0) {
+            T* next = new T[n];
+            for (int i = 0; i < Min(n, GetSize()); ++i)
+                next[i] = Start[i];
+            int extra = n - Size;
+            if (extra <= 0x7fffffff) {
+                if (extra > 0)
+                    for (int j = 0; j < n - Size; ++j)
+                        next[Size + j] = fill;
+                Clear();
+                Start = next;
+                Size = n;
+            }
+        }
+        else
+            Clear();
+    }
+    T& operator[](unsigned long index) { return Start[index]; }
+protected:
+    // FableWin.pdb ?Clear@..IAEXXZ, ?Allocate@..IAEXK@Z (retail 0x006FB110), ?Copy@..IAEXABV1@@Z (0x006FB5C0): the landed bodies.
+    // GetSize and Min: descriptive, the spellings of the landed row 0x006FADE0.
+    long GetSize() const { return Size; }
+    static const long& Min(const long& a, const long& b) { return a < b ? a : b; }
+    void Clear() { delete[] Start; Start = 0; Size = 0; }
+    void Allocate(unsigned long n) { Clear(); Start = new T[n]; Size = n; }
+#ifdef _MSC_VER
+    __declspec(noinline)
+#endif
+    void Copy(const CSmallVector& other) {
+        Allocate(other.Size);
+        for (unsigned long i = 0; i < other.Size; ++i)
+            Start[i] = other.Start[i];
+    }
+public:
 #endif
 protected:
     T*  Start;                                                           // +0x00

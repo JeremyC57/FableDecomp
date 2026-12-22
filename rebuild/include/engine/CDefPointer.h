@@ -226,6 +226,42 @@ private:
     }
 };
 #endif
+#ifdef FABLE_RETAIL_CDEFPOINTER_EQUAL
+// Add-only opt-in (row 0x00738810 std::__find over CTCCombat::AbilityList): FableWin.pdb ??$?8$$CBVCMeleeCombatAbilityDef@@@@YI_NABV?$CDefPointer@
+// $$CBVCMeleeCombatAbilityDef@@@@0@Z, the free template compare of two handles (__fastcall), inline in retail (0x00738829 `cmp [eax],esi`).
+template<class T> inline bool FABLE_FASTCALL operator==(const CDefPointer<T>& first, const CDefPointer<T>& second) { return first.Object == second.Object; }
+#endif
+#ifdef FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+// Opt-in (row 0x00666850 CThingCreatureBase::GetPhonemeAnim), the _CDEFCLASSBASE_RELEASE_SIZE_BODY device for CDefPointer<const
+// CCreatureDef>. Fidelity: scaffolding, not retail: a /O2 TU expands these members and emits speed-mode pick-any copies, while retail's
+// linker kept the size-mode homes 0x00485015, 0x004854AF and 0x00485657. The default bodies (SetDynamicCast: the _REREAD body, as its
+// home row sets). Not for a TU with an optimize pragma above this include.
+class CCreatureDef; class CDefClassBase;
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> FABLE_DEFPTR_INLINE void CDefPointer<const CCreatureDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> FABLE_DEFPTR_INLINE CDefPointer<const CCreatureDef>::~CDefPointer() { Release(); }
+template<> template<> FABLE_DEFPTR_INLINE void CDefPointer<const CCreatureDef>::SetDynamicCast(const CDefPointer<const CDefClassBase>& other)
+    {
+        if (Object != other.InternalGetObject()) {
+            Release();
+            Object = other.InternalGetObject();
+            if (Object) Object->AddRef();
+        }
+    }
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_TARGETED_WALK_HEROCOMBAT_HANDLE
 // The original size-optimized hero-combat handle bodies survive in several landed owners.
 class CHeroCombatDef;
@@ -247,6 +283,52 @@ template<> inline CDefPointer<const CHeroCombatDef>::~CDefPointer() { Release();
 #pragma optimize("",on)
 #endif
 
+#endif
+#ifdef FABLE_RETAIL_CDEFPOINTER_CRUMBLEDEF_RELEASE_SIZE_BODY
+// Opt-in (row 0x007F1B70): the CDEFCLASSBASE_RELEASE_SIZE_BODY device below for CDefPointer<const CRumbleDef> (rule: one opt-in per T). Scaffolding for link
+// determinism: a /O2 TU that compiles GetSubDef<CRumbleDef> emits pick-any copies of ?Release@?$CDefPointer@$$CBVCRumbleDef@@@@QAEXXZ (0x004D6B50) and
+// ??1?$CDefPointer@$$CBVCRumbleDef@@@@QAE@XZ (0x004D9AF7), whose homes are 24-byte size-mode copies. Same bodies as the class above. No optimize
+// pragma may be active in the row before this include.
+class CRumbleDef;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline void CDefPointer<const CRumbleDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> inline CDefPointer<const CRumbleDef>::~CDefPointer() { Release(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFPOINTER_CTARGETINGDEF_RELEASE_SIZE_BODY
+// Opt-in (rows 0x007F98E0 / 0x008039A0): the CDEFCLASSBASE_RELEASE_SIZE_BODY device below for CDefPointer<const CTargetingDef> (rule: one opt-in per T). Scaffolding for link
+// determinism: a /O2 TU that compiles GetSubDef<CTargetingDef> emits pick-any copies of ?Release@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXXZ (0x004D6954) and
+// ??1?$CDefPointer@$$CBVCTargetingDef@@@@QAE@XZ (0x004D9947), whose homes are 24-byte size-mode copies. Same bodies as the class above. No optimize
+// pragma may be active in the row before this include.
+class CTargetingDef;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline void CDefPointer<const CTargetingDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> inline CDefPointer<const CTargetingDef>::~CDefPointer() { Release(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #endif
 #ifdef FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 // Opt-in (PLAN6 P2_GSD_2, 2026-12-18 coordinator ruling for GetSubDef<T> binders in the template body form; the NF357 per-type
@@ -275,6 +357,50 @@ template<> FABLE_DEFPTR_INLINE void CDefPointer<CDefClassBase>::Release()
     }
 }
 template<> FABLE_DEFPTR_INLINE CDefPointer<CDefClassBase>::~CDefPointer() { Release(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY
+// Opt-in (row 0x008954A0): the CDEFCLASSBASE_RELEASE_SIZE_BODY device above for T = const CExpressionDef. Fidelity: scaffolding, not
+// retail. The homes 0x004D69EC / 0x004D99BF are size-mode copies; a /O2 TU that releases a CDefPointer<const CExpressionDef> would emit its
+// own 27-byte speed copies. Same bodies, same conditions (no optimize pragma before this include, default in-place Release).
+class CExpressionDef;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> FABLE_DEFPTR_INLINE void CDefPointer<const CExpressionDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> FABLE_DEFPTR_INLINE CDefPointer<const CExpressionDef>::~CDefPointer() { Release(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFPOINTER_CBONUSITEMDEF_SETDYNAMICCAST_SIZE_BODY
+// Add-only opt-in (rows 0x007E1EB0 / 0x007EDD60 / 0x007EDBE0 / 0x007ED870 / 0x00847BE0 and the home 0x007E1D30), same device and same conditions as the
+// block above. Fidelity: scaffolding, not retail. A /O2 TU that compiles GetSubDef<CBonusItemDef> emits its own copy of
+// ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCBonusItemDef@@@@..; the home 0x00592EE3 is the 50-byte copy of a size TU with the re-reading
+// body (FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD). This explicit specialization is that body under optimize("s", on); callers still expand it.
+class CDefClassBase;
+class CBonusItemDef;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> template<> FABLE_DEFPTR_INLINE void CDefPointer<const CBonusItemDef>::SetDynamicCast<const CDefClassBase>(const CDefPointer<const CDefClassBase>& other)
+{
+    if (Object != other.InternalGetObject()) {
+        Release();
+        Object = other.InternalGetObject();
+        if (Object) Object->AddRef();
+    }
+}
 #ifdef _MSC_VER
 #pragma optimize("", on)
 #endif

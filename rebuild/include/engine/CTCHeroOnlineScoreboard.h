@@ -100,11 +100,18 @@ public:
         CWideString Description;
         CCharString HomePageURL;
         int         NumMembers;
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_CTORS
+        // Opt-in (rows 0x005615C0 / 0x00561DC0): the inline default constructors; retail stores -1 into the ids before the fields are filled.
+        CClanInfo() : ClanID(-1), NumMembers(-1) { }
+#endif
     };
     class CClanMember { public:                                     // CTCHeroOnlineScoreboard::CClanMember (Ego_r.pdb, 0x0C)
         CWideString Name;                                           // +0x00
         long        MemberID;                                       // +0x04
         CWideString Description;                                    // +0x08
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_CTORS
+        CClanMember() : MemberID(-1) { }
+#endif
         bool operator==(const CWideString& name) { return Name == name; }
     };
 #ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ORIGINAL_ALIASES_PASS22
@@ -145,6 +152,16 @@ private:
     ENetworkSuccess UpdateTransaction();
     int GetDecryptedDocument(std::vector<std::string>&,const CCharString&);
     ENetworkSuccess DownloadScoreboardForSelectedClan();
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_REQUESTS
+    // Opt-in (rows 0x00561450 / 0x005615C0 / 0x00561980 / 0x00561DC0 / 0x005621B0): Ego_r.pdb + FableWin.pdb private members (AAE), out
+    // of line in retail. Declarations only.
+    CCharString CreateStringFromMyScores();                          // 0x0055F480
+    ENetworkSuccess UploadPlayerScores();                            // 0x00561450
+    ENetworkSuccess DownloadListOfMyClans();                         // 0x005615C0
+    ENetworkSuccess DownloadMyClansLogos();                          // 0x00561980
+    ENetworkSuccess DownloadMemberListForSelectedClan();             // 0x00561DC0
+    ENetworkSuccess DownloadLogosForThisClansMembers();              // 0x005621B0
+#endif
 #ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_LOGON_PASS28
     // Pass 28 0x00560D00. Both original PDBs and the GlobalUpdate call identify this private method.
     ENetworkSuccess LogOnToRegistrationServer(CCharString& errorText);

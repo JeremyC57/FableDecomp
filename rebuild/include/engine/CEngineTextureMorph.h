@@ -145,6 +145,9 @@ protected:
 #ifdef FABLE_RETAIL_HERO_MODIFIER_DRAW_PASS29
 public:
 #endif                       // +0x00
+#ifdef FABLE_RETAIL_CENGINETEXTUREMORPHSET_CLEARALL
+    void ClearAll();                                   // 0x006CA8B0 (row 0x0071DE80; Ego_r.pdb and FableWin.pdb)
+#endif
 #ifdef FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
     void AddTextureMorph(long original_texture,const CCompositeBlendDesc& blend);
 #endif

@@ -22,6 +22,10 @@ class CSteeringAgent;
 #pragma pack(push, 1)
 class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface {
 public:
+#ifdef FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_CTOR
+    // Add-only opt-in (row 0x006CD890): Ego_r.pdb / FableWin.pdb ??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z. Declaration only.
+    CGroundNavigatorExternalInterface(CThingCreatureBase& creature);
+#endif
     virtual bool IsMovementBlockedAt(const C3DVector&, const C3DVector&, bool&, bool&) const; // slot 0 0x006CDDF0 ?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
     virtual float GetTerrainDesirabilityAt(const C3DVector&) const;       // slot 1 0x006CD9B0 ?GetTerrainDesirabilityAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
     virtual float GetTerrainHeightAt(const C3DVector&) const;             // slot 2 0x006CD9C0 ?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
@@ -51,9 +55,9 @@ public:
     float               Radius;                              // +0x08
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CGroundNavigatorExternalInterface) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CGroundNavigatorExternalInterface, Creature) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CGroundNavigatorExternalInterface, Radius) == 0x8);
+FABLE_STATIC_ASSERT_AT(54, sizeof(CGroundNavigatorExternalInterface) == 0xc);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CGroundNavigatorExternalInterface, Creature) == 0x4);
+FABLE_STATIC_ASSERT_AT(56, offsetof(CGroundNavigatorExternalInterface, Radius) == 0x8);
 #else
 #pragma pack(push, 1)
 class CGroundNavigatorExternalInterface {

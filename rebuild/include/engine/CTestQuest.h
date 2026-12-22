@@ -17,10 +17,19 @@ public:
     CCharString QuestCardDefName;                            // +0x18
 };
 #ifdef FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#ifdef FABLE_RETAIL_CTESTQUEST_NAMECOMPARE_BINARY_FUNCTION
+#include "stlport/fable_containers.h"
+#endif
 // Retail opt-in (chunk 2016): the sort predicate of CTCInventoryQuests::GetTestQuestsToDisplay 0x0061A8A0, Ego_r.pdb 0x005A0AB0
 // ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z (class key V; the std::sort / _Med3 / _Adjust_heap instantiations over CTestQuest*
 // take it by value, VCTestQuestNameCompare@@). No members; operator() declared only (retail 0x006257C0's sort calls it).
+#ifdef FABLE_RETAIL_CTESTQUEST_NAMECOMPARE_BINARY_FUNCTION
+// Per-TU opt-in (row 0x0061A8A0; off by default): both PDBs' type records list std::binary_function<CTestQuest,CTestQuest,bool> as the
+// base class. Retail passes the empty comparator uninitialised to std::sort (0x0061A8A0), which needs that base.
+class CTestQuestNameCompare : public std::binary_function<CTestQuest, CTestQuest, bool> {
+#else
 class CTestQuestNameCompare {
+#endif
 public:
     bool operator()(const CTestQuest& a, const CTestQuest& b) const;
 };

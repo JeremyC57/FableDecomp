@@ -12,10 +12,14 @@
 // scalar deleting destructor (vtable 0x012FB498 slot 0, the vtable the ctor 0x00F28BA0 stores) runs the member vector's destructor and
 // then stores the CDefPointeeBase vptr 0x01230BA0 before ~CResource: it stores no vtable of its own, which only the
 // compiler-generated destructor does (a user-declared one stores it first; family K050).
+// Opt-in FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_COPY (row 0x00F27BC0): no user-declared copy constructor. Retail expands it inside
+// std::_Construct 0x00F26F00: CDefClassBase copy 0x0046644C, vptr 0x012FB498, NumWaveCreatures, Creatures copy 0x00F26FB0.
 class CHeroSoulsWaveDef : public CSubDefClassBase {
 public:
     CHeroSoulsWaveDef();
+#ifndef FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_COPY
     CHeroSoulsWaveDef(const CHeroSoulsWaveDef&);
+#endif
 #ifndef FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
     virtual ~CHeroSoulsWaveDef();
 #endif
@@ -29,5 +33,5 @@ public:
     long NumWaveCreatures;                                               // +0x28
     std::vector<CHeroSoulsCreatureDef, std::allocator<CHeroSoulsCreatureDef> > Creatures; // +0x2c
 };
-FABLE_STATIC_ASSERT(sizeof(CHeroSoulsWaveDef) == 0x38);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CHeroSoulsWaveDef) == 0x38);
 #endif

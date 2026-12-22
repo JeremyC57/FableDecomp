@@ -115,6 +115,11 @@ public:
     // Chunk 739 (CPSCUpdateNormal::ReadBinary 0x00B0B860): FableWin.pdb ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ, out of
     // line in retail (0x009950F0, hidden result pointer; the landed CDataInputStream_Read3DVector_009950f0 row).
     C3DVector Read3DVector();
+#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_READMATRIX3X4
+    // Nested opt-in (row 0x00AAF850 C3DAnimFileSequenceChunk::ReadFromFile): Ego_r.pdb / FableWin.pdb
+    // ?ReadMatrix3x4@CDataInputStream@@QAE?AVCMatrix3x4@@XZ, out of line in retail (0x00995340, hidden result pointer).
+    class CMatrix3x4 ReadMatrix3x4();                                // 0x00995340
+#endif
 #ifdef FABLE_RETAIL_CDATAINPUTSTREAM_READDATEANDTIME
     // Nested opt-in (row 0x00A60D40 CChecksumCacheFile::Open): Ego_r.pdb / FableWin.pdb ?ReadDateAndTime@CDataInputStream@@QAE?AVCDateAndTime@@XZ,
     // out of line in retail (0x00995770, hidden result pointer; the landed CDataInputStream_ReadDateAndTime_00995770 row).

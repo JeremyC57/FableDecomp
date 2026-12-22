@@ -23,6 +23,11 @@ public:
     // EMarriageState (the row compares it with 5, 0x00683049). Same layout.
     CHeroMarriageInfo() : WifeUID(0), MaritalHomeUID(0), State((EMarriageState)0), GayMarriage(false) { }
 #endif
+#if defined(FABLE_RETAIL_CHEROMARRIAGEINFO_COPY_CTOR_BODY)
+    CHeroMarriageInfo(const CHeroMarriageInfo& other) : WifeUID(other.WifeUID), MaritalHomeUID(other.MaritalHomeUID), State(other.State), GayMarriage(other.GayMarriage) { }
+#elif defined(FABLE_RETAIL_CHEROMARRIAGEINFO_COPY_CTOR)
+    CHeroMarriageInfo(const CHeroMarriageInfo& other);
+#endif
     unsigned __int64 WifeUID;                                // +0x00
     unsigned __int64 MaritalHomeUID;                         // +0x08
 #if defined(FABLE_RETAIL_CHEROMARRIAGEINFO_CTOR) || defined(FABLE_RETAIL_CHEROMARRIAGEINFO_STATE)

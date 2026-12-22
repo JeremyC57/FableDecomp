@@ -11,18 +11,29 @@
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #include "libpk/PKCTRMorphable.h"
 #endif
+#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+// Opt-in (rows 0x00C2F7D0 / 0x00C2FA20 / 0x00C2FC70; use with SSAMPLEHEADER_FORMAT and BANK_PLAY_FIELDS_PASS33 for the full records):
+// the parser and the records' out-of-line constructor, destructor and serialiser. Descriptive; libpk has no PDB. Declarations only.
+class PKSerialiseCParser {public:void* Reader;void* Writer;bool IsReading();bool TransferSize(unsigned long*);}; // 0x00C31960, 0x00C31B50
+#endif
 // Actual consumed record prefixes; no guessed full serialized tails.
 #ifdef FABLE_RETAIL_SSAMPLEHEADER_FORMAT
 // NF65 overlay opt-in (row 0x00C2E190 CBankProcessor::AddSample): the rest of the 0x20-byte sample record AddSample reads (+0x08 .. +0x1C:
 // length, data offset, the WAVEFORMATEX channels / format tag / sample rate, the loop points in samples, negative = none). Descriptive
 // member names (libpk has no PDB). The first two members and their offsets are unchanged.
 struct SSampleHeader {unsigned long m_number;CString m_fileName;
+#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+ SSampleHeader();~SSampleHeader();bool Serialise(PKSerialiseCParser& parser); // 0x00C3B930, 0x00C3B840, 0x00C3B850
+#endif
  unsigned long m_length,m_dataOffset;unsigned short m_channels,m_formatTag;unsigned long m_sampleRate;long m_loopStart,m_loopEnd;};
 #else
 struct SSampleHeader {unsigned long m_number;CString m_fileName;};
 #endif
 #ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
 struct SDriverRecord {
+#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+ SDriverRecord();~SDriverRecord();bool Serialise(PKSerialiseCParser& parser); // 0x00C3BAF0, 0x00C3B960, 0x00C3B970
+#endif
  unsigned long m_number,m_sample,unused;
  unsigned short driverGroup,group;
  unsigned priority;
@@ -37,7 +48,12 @@ FABLE_STATIC_ASSERT_AT(154, sizeof(SDriverRecord)==0x30);
 #else
 struct SDriverRecord {unsigned long m_number,m_sample;};
 #endif
+#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+struct CEventRecord {CString m_name;unsigned long* m_pValues;unsigned long m_valueCount; // 0x0C bytes: copy ctor 0x00C3B710
+ CEventRecord();~CEventRecord();bool Serialise(PKSerialiseCParser& parser);};  // 0x00C3B690, 0x00C3B6B0, 0x00C3B7A0
+#else
 struct CEventRecord;
+#endif
 // Native receivers0/10/20: shared16-slot typed-list prefix plus transfer/key slots.
 template<class T>class CBankRecordList:public PKCTRList<T>{public:
  CBankRecordList();
@@ -47,6 +63,9 @@ template<class T>class CBankRecordList:public PKCTRList<T>{public:
  virtual int IsKeyLess(const void*,const void*)const;
  virtual void TransferAllFrom(PKCTRList<T>*);
  virtual T*FindByKey(const unsigned long&);
+#ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+ bool Transfer(PKSerialiseCParser* archive);          // 0x00C2F7D0 / 0x00C2FA20 / 0x00C2FC70
+#endif
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
  PKCTRMorphable Container; // C304F0/C305E0/C306D0 embeds realC185B0 at+8.
 #else
@@ -76,6 +95,21 @@ class CIndexMap_00c3abd0:public PKCTRList<SIndexNode_00c3abd0>{public:
  void*Get(unsigned long);
  PKCTRRedblackTree Tree;
 };
+#ifdef FABLE_RETAIL_CDRIVERINDEXLIST
+// Opt-in (rows 0x00C3AF40 / AF70 / AF90 / AFB0, getter 0x00C3AB20): the driver index list whose TransferAllFrom is the landed 0x00C3AEB0
+// (?TransferAllFrom@CDriverIndexList@@), its four comparators in slot order and its node. Descriptive; libpk has no PDB.
+struct SDriverIndexNode{void*m_pValue;unsigned long m_index;
+ const unsigned long& GetKey() const;                                  // 0x00C3AB20 (same TU as the comparators, which rely on its register use)
+};
+class CDriverIndexList:public PKCTRList<SDriverIndexNode>{public:
+ CDriverIndexList();
+ virtual int IsEqual(const void*,const void*)const;                    // 0x00C3AF40
+ virtual int IsLess(const void*,const void*)const;                     // 0x00C3AF70
+ virtual int IsKeyEqual(const void*,const void*)const;                 // 0x00C3AF90
+ virtual int IsKeyLess(const void*,const void*)const;                  // 0x00C3AFB0
+ virtual void TransferAllFrom(PKCTRList<SDriverIndexNode>*);           // 0x00C3AEB0
+};
+#endif
 class CItem;
 class CNamedIndex:public PKCTRList<CItem>{public:
  CNamedIndex();
@@ -113,7 +147,13 @@ struct CEventTriggerRef{
 // driverMapc/sampleMap3c/registries6c,70/options74..7a. No invented inheritance.
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #ifdef FABLE_RETAIL_CSAMPLEINDEXMAP_ADD
+#ifdef FABLE_RETAIL_SSAMPLEINDEXNODE_GETKEY
+struct SSampleIndexNode{void*m_pValue;unsigned long m_index;SSampleIndexNode(void*,unsigned long);
+ const unsigned long& GetKey() const;                                  // 0x00C3B0B0 (same TU as the comparators, as SDriverIndexNode's)
+}; // 8 bytes; ctor 0x00C3B0C0
+#else
 struct SSampleIndexNode{void*m_pValue;unsigned long m_index;SSampleIndexNode(void*,unsigned long);}; // 8 bytes; ctor 0x00C3B0C0
+#endif
 #else
 struct SSampleIndexNode;
 #endif

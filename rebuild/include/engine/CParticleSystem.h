@@ -165,7 +165,31 @@ public:CParticleSystem();virtual ~CParticleSystem();
  // PDB accessors, donor02F3F4C0 and native AF5330/AF5380/AF22C0.
  const CParticleEmitter& GetParentEmitter()const{return *PParentEmitter;}
  typedef std::list<CParticle*>::iterator ParticleIterator;
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEARPARTICLE_BODY
+ // Opt-in (row 0x00AF56E0; home row 0x00AF5090): the ClearParticle body visible to the caller, kept out of line. Retail reloads neither the
+ // iterator nor its node after the call (0x00AF5709 mov ecx,[edi+8]), so the callee's body was known there. Needs CIEngine.h and CParticle.h.
+ #pragma auto_inline(off)
+ __declspec(noinline) void ClearParticle(ParticleIterator& it) {
+  CParticle* particle = *it;
+  CEnginePrimitiveHandle handle;
+  for (long group = 0; particle->GetParentHandle(group, handle); ++group) {
+   if (PEngine && !handle.IsNull()) {
+    long id;
+    for (long index = 0; particle->GetPrimID(group, index, id); ++index)
+     PEngine->ClearChildPrimitive(handle, id);
+    particle->ClearParentHandle(group);
+   }
+  }
+  particle->ClearAll();
+ }
+ #pragma auto_inline(on)
+#else
  void ClearParticle(ParticleIterator&);
+#endif
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_DELETEALLPARTICLES
+ // Opt-in (row 0x00AF56E0): Ego_r.pdb / FableWin.pdb ?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ. Declaration only.
+ void DeleteAllParticles();                                           // 0x00AF56E0
+#endif
 #ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEAR_ALL_PASS33
  // Ego_r 00AB83C0 and FableWin. Mutable engine handle reference.
  void ClearAllParticles(CEnginePrimitiveHandle&);
@@ -179,6 +203,13 @@ public:CParticleSystem();virtual ~CParticleSystem();
 #ifdef FABLE_RETAIL_CPARTICLESYSTEM_CLEARDECAL
  // Opt-in (row 0x00AF5430): Ego_r.pdb + FableWin.pdb ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@..CDecal..@std@@@Z.
  void ClearDecal(std::list<CDecal*>::iterator&);
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_DECAL_OWNERS
+ // Nested opt-in (rows 0x00AF5690 / 0x00AF5770 / 0x00AF58D0): Ego_r.pdb + FableWin.pdb DeleteDecal, DeleteAllDecals and
+ // ClearAllDecals(CEnginePrimitiveHandle&), out of line in retail. Declarations only (the iterator in retail's STLport spelling).
+ std::list<CDecal*>::iterator DeleteDecal(std::list<CDecal*>::iterator&);                          // 0x00AF5690
+ void DeleteAllDecals();                                                                           // 0x00AF5770
+ void ClearAllDecals(CEnginePrimitiveHandle&);                                                     // 0x00AF58D0
+#endif
 #endif
 #ifdef FABLE_RETAIL_CPARTICLESYSTEM_GETDECALLIST
  // Opt-in (wfD6, row 0x00B1F200): FableWin.pdb ?GetDecalList@CParticleSystem@NParticleEngine@@QAEAAV?$list@PAVCDecal@NParticleEngine@@..@std@@XZ

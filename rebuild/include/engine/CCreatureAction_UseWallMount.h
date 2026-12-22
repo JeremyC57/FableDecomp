@@ -20,13 +20,15 @@ class CThing; class CThingCreatureBase;
 class CCreatureAction_UseWallMount : public CCreatureActionBase {
 public:
     CCreatureAction_UseWallMount(CThingCreatureBase& creature, CThing& object_to_use);    // 0x00843610
+#ifndef FABLE_RETAIL_CCREATUREACTION_USEWALLMOUNT_IMPLICIT_DTOR   // opt-in (row 0x007EDBE0): the implicit destructor, expanded by OnActionUse
     virtual ~CCreatureAction_UseWallMount();                                               // 0x007DF380
+#endif
     virtual void Initialise();                                                             // ?Initialise@..@@UAEXXZ 0x00842140
     virtual void PerformAction();                                                          // ?PerformAction@..@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                                            // ?Clone@..@@UBEPAVCCreatureActionBase@@XZ 0x0084C0C0
     CIntelligentPointer<CThing> PObjectToUse;                                              // +0xA8
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_UseWallMount) == 0xb0);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_UseWallMount) == 0xb0);
 #else
 
 #ifdef FABLE_RETAIL_CCREATUREACTION_USEWALLMOUNT_VIRTUAL_MODEL
@@ -46,8 +48,8 @@ public:
     unsigned char PObjectToUse[0x8];                         // +0xa8 CIntelligentPointer<CThing>
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_UseWallMount) == 0xb0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_UseWallMount, PObjectToUse) == 0xa8);
+FABLE_STATIC_ASSERT_AT(49, sizeof(CCreatureAction_UseWallMount) == 0xb0);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CCreatureAction_UseWallMount, PObjectToUse) == 0xa8);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_UseWallMount {

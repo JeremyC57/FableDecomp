@@ -63,6 +63,10 @@ public:
  bool UpdateDeletePoint();                                             // 0x00762010
  bool UpdateSplit();                                                   // 0x007622C0
  bool UpdateDisplacePoints(const C3DVector& delta);                    // 0x00761200
+#ifdef FABLE_RETAIL_NSHAPE_CSHAPE_GETPOINTS
+ // Nested opt-in (row 0x00762E10 EditUpdateDisplacement): the by-value point list accessor, inline in retail (vector copy 0x006F0810).
+ std::vector<C3DVector> GetPoints()const{return Points;}
+#endif
 #endif
  CTCShapeManager& Owner;
  std::vector<C3DVector> Points;

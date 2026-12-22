@@ -14,18 +14,31 @@
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_DEF_CLASS_BASE.
 #include "engine/CSubDefClassBase.h"
+#ifdef FABLE_RETAIL_CHERODEF_TYPENAME
+#include "fable_string.h"
+#include "engine/EHeroTrainingStatus.h"
+#endif
 class CDefClassBase;
 class CPersistContext;
 #pragma pack(push, 1)
 class CHeroDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CHERODEF_TYPENAME
+    // Nested opt-in (row 0x0057ADB8 CTCHeroStats::ResetTrainingStatus): the inline class-name accessor CDefClassBase::GetSubDef<CHeroDef>
+    // 0x00580034 builds its lookup key from (literal "CHeroDef"), and DefaultHeroTrainingStatus typed as its Ego_r.pdb EHeroTrainingStatus. Same layout.
+    static CCharString __fastcall StatGetTypeName() { return CCharString("CHeroDef", -1); }
+#endif
     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DDEAA ?Transfer@CHeroDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0331 ?Copy@CHeroDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D3464 ?GetSizeofClass@CHeroDef@@UAEKXZ
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     long          DefaultTitle;                              // +0x28
+#ifdef FABLE_RETAIL_CHERODEF_TYPENAME
+    EHeroTrainingStatus DefaultHeroTrainingStatus;           // +0x2c
+#else
     unsigned char DefaultHeroTrainingStatus[0x4];            // +0x2c EHeroTrainingStatus
+#endif
 #ifdef FABLE_RETAIL_CHERODEF_ALLOC
 // Opt-in (agent DEF5, 2026-12-06, row 0x004D7CFF CHeroDef::Alloc): the static allocator ?Alloc@CHeroDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
 // Declaration only (elaborated `class`: needs no include); no layout change.

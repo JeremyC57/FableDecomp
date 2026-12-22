@@ -791,6 +791,11 @@ public:
     // FableWin.pdb 0x01F7D6A0 ?GetActiveTestQuests@CWorld@@QBEABV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@XZ (no Ego_r.pdb
     // or Fable.exe copy: inline, 0x0061A8AC adds 0xC4 to PeekWorld's result in place). No layout change.
     const std::vector<CTestQuest>& GetActiveTestQuests() const { return ActiveTestQuests; }
+#ifdef FABLE_RETAIL_CWORLD_TELEPORTHEROTOHSP
+    // Opt-in (row 0x0061AB30 CTCInventoryQuests::ActivateSelectedTestQuest): Ego_r.pdb 0x004A9EC0 / FableWin.pdb 0x01B470F0
+    // ?TeleportHeroToHSP@CWorld@@QAE_NABVCCharString@@@Z, out of line in retail at 0x004A0940. Declaration only.
+    bool TeleportHeroToHSP(const CCharString& hsp_name);                                           // 0x004A0940
+#endif
 #endif
     unsigned long               CreatureGenerationDisabledGroups; // +0xd0
     bool                        CreatureGenerationEnabled;   // +0xd4
