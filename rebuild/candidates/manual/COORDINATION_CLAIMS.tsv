@@ -2869,3 +2869,4 @@ date	account	item	kind	status	note
 2026-12-22	B	0047d21c,0047d78b,0062cf90,0064b668,0064d6a8,0064d92a,00659164,0065ac0e,0065b0b4,0065c781,00689df0,00690480,00896a30	naming	claimed	B_DELDTOR_4: IS_THING_ALIVE copies (the planned B_THINGALIVE_2)
 2026-12-22	B	00ca7210	naming	claimed	B_DSHOW_2: owner of the copy in 00ca48a0, self line only
 2026-12-22	B	00721240	naming	claimed	B_REFPAIRS_1: holds a differing copy of 005b26e9
+2026-12-22	B	00bfb590	naming	claimed	B_DELDTOR_4: differing copy of 00bfbd80 before its home
